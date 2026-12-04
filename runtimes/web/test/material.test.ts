@@ -126,7 +126,7 @@ describe('quarks-map materials', () => {
     const inst = playFx(fx, { from: [0, 1, 0], to: [1, 1, 0] });
     scene.add(inst.object);
     for (let i = 0; i < 12; i++) inst.step(1 / 60); // inside the release phase: the blade batch exists
-    const batches = (inst as unknown as { renderer: { batches: { material: THREE.ShaderMaterial }[] } }).renderer.batches;
+    const batches = (inst as unknown as { batch: { renderer: { batches: { material: THREE.ShaderMaterial }[] } } }).batch.renderer.batches;
     expect(batches.length).toBeGreaterThan(0);
     for (const b of batches) {
       expect(b.material.side).toBe(THREE.DoubleSide);

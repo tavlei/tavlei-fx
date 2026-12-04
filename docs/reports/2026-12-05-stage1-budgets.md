@@ -59,3 +59,26 @@ between instances) is this table. Single run on one machine; run-to-run noise wa
 
 Mobile: no frame time was measured (no device). The mobile budget stays the proxy (300 particles, 6 draw calls, overdraw
 2; guess).
+
+## After shared batching (#130)
+
+`createFx` now draws every play in one `FxBatch` (one quarks batched renderer per `Fx`; equal materials and meshes of
+many plays share a batch). Same bench, same PC, same method; `--batching own` runs the old per-play batches on the new
+code. Before = `main` at 7a4c253 (this report's run was 3f729e5).
+
+| effect | before ms (main) | own ms / draw calls | shared ms / draw calls | shared CPU ms |
+|---|---|---|---|---|
+| beam/pillar/toon | 36.0 | 32.6 / 784 | 9.0 / 14 | 4.5 |
+| environment_loop/torch/toon | 19.5 | 17.1 / 402 | 13.0 / 6 | 9.4 |
+| pickup/coin/toon | 9.0 | 8.6 / 201 | 3.8 / 6 | 1.0 |
+| projectile/orb/toon | 15.7 | 14.2 / 134 | 4.0 / 5 | 1.3 |
+| shield/dome/toon | 67.7 | 51.7 / 602 | 8.9 / 8 | 4.5 |
+| slash/arc/realistic | 66.1 | 52.1 / 438 | 8.3 / 16 | 4.3 |
+| status/burn/toon | 30.0 | 27.2 / 401 | 15.9 / 5 | 12.6 |
+
+- Profile before (shield, Chrome CPU profile): 67% of the time in `renderer.render`: per-batch instance buffer uploads
+  (`updateAttribute`, 25% self) and node material builds for ~1100 batch materials (16%); the particle step was 8%.
+- Profile after (status/burn, the slowest): about half is the quarks particle simulation (behaviours, noise), 17% the
+  batch buffer fill; rendering is no longer the top cost.
+- Draw calls are WebGPURenderer `info.render.drawCalls` of the last frame (output pass included).
+- Run-to-run noise is large on this PC (main shield: 50.9 ms in the run above, 52.0 and 67.7 ms in two runs today); single runs.
