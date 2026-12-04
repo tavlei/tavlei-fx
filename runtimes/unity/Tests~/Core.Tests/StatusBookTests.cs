@@ -49,7 +49,7 @@ namespace Tavlei.Fx.Core.Tests
             book.Remove(a, "burn");
             Assert.Equal(0, book.Remaining(a, "burn"));
             Assert.Equal(5, book.Remaining(a, "chill"));
-            Assert.Empty(book.Tick(10).Where(x => x.id == "burn"));
+            Assert.DoesNotContain(book.Tick(10), x => x.id == "burn");
             book.Remove(a, "burn"); // no-op
         }
 
