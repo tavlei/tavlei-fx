@@ -1,4 +1,5 @@
 import type { Gradient } from './fxir';
+import type { MaterialStack } from './material';
 import { linearToSrgb, srgbToLinear } from './semantics/render';
 import type { Taxonomy } from './taxonomy';
 
@@ -51,4 +52,19 @@ export function tintGradient(g: Gradient, ramp: string[]): Gradient {
     const b = lins[j + 1]!;
     return { ...k, color: toHex([0, 1, 2].map((c) => a[c]! + (b[c]! - a[c]!) * f)) };
   });
+}
+
+/**
+ * Tint fallback for material stacks: every `ramp` node with an authored gradient is recoloured onto the element's ramp
+ * with `tintGradient` (the same rule as the emitter gradients, so hard bands stay hard); `'element'` gradients already
+ * follow the element and stay as they are. Used when the element is not one the effect defines.
+ */
+export function tintMaterials<M extends Record<string, MaterialStack> | undefined>(materials: M, ramp: string[]): M {
+  if (!materials) return materials;
+  return Object.fromEntries(
+    Object.entries(materials).map(([k, s]) => [
+      k,
+      { nodes: s.nodes.map((n) => (n.node === 'ramp' && n.gradient !== 'element' ? { ...n, gradient: tintGradient(n.gradient, ramp) } : n)) },
+    ]),
+  ) as M;
 }

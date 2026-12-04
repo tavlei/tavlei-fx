@@ -4,6 +4,7 @@ import { dirname, resolve, sep } from 'node:path';
 import { build } from 'esbuild';
 import { chromium, type Page } from 'playwright';
 import { validateFxir } from '@tavlei-fx/spec';
+import { viewFor } from './view';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const rigPath = resolve(here, '../../../spec/render-rig.json');
@@ -29,7 +30,16 @@ async function bundleHarness(): Promise<string> {
 }
 
 /** `renderer`: 'webgl' (default, the stage 0 classic WebGLRenderer) or 'webgpu' (WebGPURenderer, WebGL2 backend). */
-export type RenderOptions = { fxPath: string; element?: string; seed: number; renderer?: 'webgl' | 'webgpu'; /** Folder served as the published assets (default runtimes/web/assets). */ assetRoot?: string };
+export type RenderOptions = {
+  fxPath: string;
+  element?: string;
+  seed: number;
+  renderer?: 'webgl' | 'webgpu';
+  /** Folder served as the published assets (default runtimes/web/assets). */
+  assetRoot?: string;
+  /** Rig view (view.ts): overrides the effect's `rigView`; default side. */
+  view?: string;
+};
 
 /** events.json entry: a clock event and the step it came out of (0 for the start events). */
 export type EventOut = { kind: string; step: number; phase?: string; seconds?: number; index?: number };
@@ -60,6 +70,7 @@ export async function createRunner(): Promise<Runner> {
       if (!checked.ok) throw new Error(`invalid FXIR ${opts.fxPath}: ${checked.errors.join('; ')}`);
       const fx = checked.fx;
       const element = opts.element ?? fx.defaultElement;
+      const view = viewFor(fx, opts.view);
       const page: Page = await browser.newPage({ viewport: { width: 640, height: 640 } }); // a fresh page per render
       try {
         const errors: string[] = [];
@@ -76,8 +87,8 @@ export async function createRunner(): Promise<Runner> {
         await page.goto('about:blank');
         await page.addScriptTag({ content: code });
         const res = (await page.evaluate(
-          ([f, r, e, s, k]) => (window as unknown as { renderRun: (...a: unknown[]) => Promise<unknown> }).renderRun(f, r, e, s, k),
-          [fx, rig, element, opts.seed, opts.renderer ?? 'webgl'] as const,
+          ([f, r, e, s, k, v]) => (window as unknown as { renderRun: (...a: unknown[]) => Promise<unknown> }).renderRun(f, r, e, s, k, v),
+          [fx, rig, element, opts.seed, opts.renderer ?? 'webgl', view] as const,
         )) as Omit<RunOutput, 'frames'> & { frames: string[] };
         if (errors.length) throw new Error(errors.join('\n'));
         const frames = res.frames.map((u) => Buffer.from(u.slice(u.indexOf(',') + 1), 'base64'));

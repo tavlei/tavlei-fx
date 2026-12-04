@@ -11,6 +11,7 @@ Shader "Tavlei/FX/Particle"
         _TfxTime ("Effect time (s)", Float) = 0
         [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src blend", Float) = 5
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst blend", Float) = 1
+        [Enum(UnityEngine.Rendering.CullMode)] _TfxCull ("Cull", Float) = 0
         _TfxFlipbookBlend ("_TfxFlipbookBlend", Float) = 0
         _TfxDistortionStrength ("_TfxDistortionStrength", Float) = 0
         _TfxDistortionScale ("_TfxDistortionScale", Float) = 0
@@ -38,7 +39,7 @@ Shader "Tavlei/FX/Particle"
             Tags { "LightMode" = "UniversalForward" }
             Blend [_SrcBlend] [_DstBlend]
             ZWrite Off
-            Cull Off
+            Cull [_TfxCull]
 
             HLSLPROGRAM
             #pragma target 3.5
@@ -63,6 +64,7 @@ Shader "Tavlei/FX/Particle"
                 float _TfxTime;
                 float _SrcBlend;
                 float _DstBlend;
+                float _TfxCull;
                 float _TfxFlipbookBlend;
                 float _TfxDistortionStrength;
                 float _TfxDistortionScale;

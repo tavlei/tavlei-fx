@@ -55,5 +55,40 @@ namespace Tavlei.Fx.Core.Tests
         {
             Assert.Throws<FxirException>(() => Tint.Apply(new FxGradient(), new[] { "#000000" }));
         }
+
+        [Fact]
+        public void StackVector()
+        {
+            var st = Vectors["stack"];
+            var ramp = Vectors["ramp"].Select(x => x.Value<string>()).ToList();
+            var raw = JObject.Parse(File.ReadAllText(Path.Combine(Paths.RepoRoot(), "spec", "test", "fixtures", "loop-min.json")));
+            raw["materials"] = st["materials"].DeepClone();
+            var fx = FxirParser.Parse(raw.ToString());
+            foreach (var m in ((JObject)st["expect"]).Properties())
+            {
+                var src = fx.Materials[m.Name];
+                var got = Tint.Stack(src, ramp);
+                var want = (JArray)m.Value["nodes"];
+                Assert.Equal(want.Count, got.Nodes.Count);
+                for (var i = 0; i < want.Count; i++)
+                {
+                    var w = want[i];
+                    var n = got.Nodes[i];
+                    Assert.Equal(w["node"].Value<string>(), n.Node);
+                    if (n.Node != "ramp") { Assert.Same(src.Nodes[i], n); continue; }
+                    if (w["gradient"].Type == JTokenType.String) { Assert.True(n.ElementGradient); continue; }
+                    var wg = Grad(w["gradient"]);
+                    Assert.Equal(wg.Keys.Count, n.Gradient.Keys.Count);
+                    for (var k = 0; k < wg.Keys.Count; k++)
+                    {
+                        Assert.Equal(Hex(wg.Keys[k]), Hex(n.Gradient.Keys[k]));
+                        Assert.Equal(wg.Keys[k].T, n.Gradient.Keys[k].T);
+                        Assert.Equal(wg.Keys[k].A, n.Gradient.Keys[k].A);
+                    }
+                    Assert.NotEqual(Hex(src.Nodes[i].Gradient.Keys[0]), Hex(n.Gradient.Keys[0])); // the source is not mutated
+                }
+            }
+            Assert.Null(Tint.Stack(null, ramp));
+        }
     }
 }
