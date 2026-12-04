@@ -29,3 +29,5 @@ body.embed header, body.embed h2 { display: none; }
 body.embed main { padding-top: 10px; }
 body.embed .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; padding: 0 10px; }
 body.embed .meta { padding: 4px 6px; }
+#sbs-link { color: var(--accent); text-decoration: none; margin-left: auto; }
+#sbs-link:hover { text-decoration: underline; }

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { compareDirs, judge, thresholds, type FrameMetrics } from "./compare";
+import { compareDirs, COVERAGE_FLOOR, thresholds, type AggregateMetrics, type FrameMetrics } from "./compare";
 
 /** Dirs under root that hold rendered frames (`frame_00.png`), as `/`-joined paths relative to root, sorted. */
 export function variantDirs(root: string): string[] {
@@ -14,19 +14,21 @@ export function variantDirs(root: string): string[] {
   return out.sort();
 }
 
-export type Row = { rel: string; pass: boolean; frames: FrameMetrics[]; failures: string[] };
+export type Row = { rel: string; pass: boolean; frames: FrameMetrics[]; aggregates: AggregateMetrics[]; failures: string[] };
 
 /** Compares every variant dir of webRoot with the same path under unityRoot. A variant missing in unity fails. */
 export function batchCompare(webRoot: string, unityRoot: string): Row[] {
   return variantDirs(webRoot).map((rel) => {
     const u = join(unityRoot, rel);
-    if (!existsSync(join(u, "frame_00.png"))) return { rel, pass: false, frames: [], failures: ["no unity render for this variant"] };
+    if (!existsSync(join(u, "frame_00.png"))) return { rel, pass: false, frames: [], aggregates: [], failures: ["no unity render for this variant"] };
     return { rel, ...compareDirs(join(webRoot, rel), u) };
   });
 }
 
-const worst = (f: FrameMetrics[], k: keyof FrameMetrics, dir: 1 | -1) =>
-  f.length ? (dir === 1 ? Math.max(...f.map((m) => m[k])) : Math.min(...f.map((m) => m[k]))) : NaN;
+const worst = <T extends object>(f: T[], k: keyof T & string, dir: 1 | -1): number => {
+  const v = f.map((m) => m[k] as unknown as number).filter(Number.isFinite);
+  return v.length ? (dir === 1 ? Math.max(...v) : Math.min(...v)) : NaN;
+};
 
 /** Markdown report: one table row per variant (worst frame per metric), then the failures. */
 export function renderMarkdown(rows: Row[], title = "Parity report"): string {
@@ -34,14 +36,14 @@ export function renderMarkdown(rows: Row[], title = "Parity report"): string {
   const lines = [
     `# ${title}`,
     "",
-    `Thresholds (${thresholds.status}): iou >= ${thresholds.iouMin}, colorDelta <= ${thresholds.colorDeltaMax}, centroidPx <= ${thresholds.centroidMaxPx}. Events must match exactly.`,
+    `Thresholds (${thresholds.status}): iou >= ${thresholds.iouMin}, colorDelta <= ${thresholds.colorDeltaMax}, centroidPx <= ${thresholds.centroidMaxPx}. Events must match exactly. A frame with mask coverage below ${COVERAGE_FLOOR * 100}% (guess) is empty: both empty passes the shape metrics, one empty fails. Aggregate columns (grid iou, hist distance) are informational, not judged yet.`,
     "",
-    "| variant | result | min iou | max colorDelta | max centroidPx | failures |",
-    "|---|---|---|---|---|---|",
+    "| variant | result | min iou | max colorDelta | max centroidPx | min gridIou | max histDistance | failures |",
+    "|---|---|---|---|---|---|---|---|",
   ];
   for (const r of rows)
     lines.push(
-      `| ${r.rel} | ${r.pass ? "PASS" : "FAIL"} | ${fmt(worst(r.frames, "iou", -1), 3)} | ${fmt(worst(r.frames, "colorDelta", 1), 1)} | ${fmt(worst(r.frames, "centroidPx", 1), 1)} | ${r.failures.length} |`,
+      `| ${r.rel} | ${r.pass ? "PASS" : "FAIL"} | ${fmt(worst(r.frames, "iou", -1), 3)} | ${fmt(worst(r.frames, "colorDelta", 1), 1)} | ${fmt(worst(r.frames, "centroidPx", 1), 1)} | ${fmt(worst(r.aggregates, "gridIou", -1), 3)} | ${fmt(worst(r.aggregates, "histDistance", 1), 3)} | ${r.failures.length} |`,
     );
   const bad = rows.filter((r) => !r.pass);
   if (bad.length) {

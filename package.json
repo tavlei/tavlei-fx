@@ -28,6 +28,7 @@
     "render": "npm run render -w @tavlei-fx/render --",
     "render:all": "npm run render:all -w @tavlei-fx/render --",
     "render:list": "npm run --silent render:list -w @tavlei-fx/render --",
+    "bench:web": "npm run bench -w @tavlei-fx/render --",
     "parity:batch": "npm run parity:batch -w @tavlei-fx/parity --",
     "parity:calibrate": "npm run parity:calibrate -w @tavlei-fx/parity --",
     "budget": "npm run budget -w @tavlei-fx/budget --",

@@ -2,6 +2,7 @@ import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createSbsHandler, sbsOptionsFromEnv } from './src/sbs-server';
 import { listEffects, servable, sourceRoot, worktreeNames, worktreesBase } from './src/listing';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -14,6 +15,12 @@ function galleryApi(): Plugin {
   return {
     name: 'tavlei-gallery-api',
     configureServer(server: ViteDevServer) {
+      // The blind side-by-side review page: /sbs, its API under /api/sbs (clips root: SBS_CLIPS_ROOT, votes: SBS_VOTES_FILE).
+      const sbs = createSbsHandler(sbsOptionsFromEnv());
+      server.middlewares.use((req, res, next) => {
+        if (/^\/sbs\/?(\?.*)?$/.test(req.url ?? '')) req.url = '/sbs.html';
+        sbs(req, res, next);
+      });
       server.middlewares.use((req, res, next) => {
         const url = new URL(req.url ?? '/', 'http://x');
         if (url.pathname === '/api/effects') {
@@ -65,5 +72,5 @@ export default defineConfig({
   plugins: [galleryApi()],
   // The spec index pulls in node:fs: the browser takes the runtime's browser-safe subset (as the runtime bundle and tools/render do).
   resolve: { dedupe: ['three'], alias: { '@tavlei-fx/spec': resolve(root, 'runtimes/web/src/spec-shim.ts') } },
-  server: { port: 4800, strictPort: true, fs: { allow: [root] } },
+  server: { port: Number(process.env.GALLERY_PORT) || 4800, strictPort: true, fs: { allow: [root] } },
 });
