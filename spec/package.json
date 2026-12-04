@@ -9,6 +9,7 @@
     "schema:export": "tsx scripts/export-schema.ts"
   },
   "dependencies": {
+    "js-yaml": "5.5.0",
     "zod": "4.6.7"
   }
 }

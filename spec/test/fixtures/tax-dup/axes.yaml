@@ -1,0 +1,3 @@
+version: 1
+axes:
+  - {id: role, file: role.yaml}
