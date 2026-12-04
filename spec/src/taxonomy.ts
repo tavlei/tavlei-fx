@@ -6,6 +6,8 @@ import type { Fxir } from './fxir';
 export type Taxonomy = {
   axes: Record<string, { values: Map<string, unknown> }>;
   statuses: Map<string, unknown>;
+  /** `search-aliases.yaml` entries (phrase search); empty when the file is absent. */
+  aliases?: unknown[];
 };
 
 type Entry = { id: string };
@@ -39,7 +41,14 @@ export function loadTaxonomy(dir: string): Taxonomy {
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
   }
-  return { axes, statuses };
+  let aliases: unknown[] = [];
+  try {
+    const doc = readYaml(join(dir, 'search-aliases.yaml'));
+    if (Array.isArray(doc?.aliases)) aliases = doc.aliases;
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
+  }
+  return { axes, statuses, aliases };
 }
 
 function levenshtein(a: string, b: string): number {

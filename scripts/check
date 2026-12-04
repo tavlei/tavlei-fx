@@ -26,6 +26,7 @@ node_checks() {
   echo "== typecheck"; npm run --silent typecheck
   echo "== npm test"; npm test --silent
   echo "== fx:check"; npm run --silent fx:check
+  echo "== catalog:check"; npm run --silent catalog:check
 }
 
 dotnet_tests() {
