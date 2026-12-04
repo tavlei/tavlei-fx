@@ -1,7 +1,7 @@
 {
   "name": "Tavlei.Fx.Testbed.Tests",
   "rootNamespace": "Tavlei.Fx.Testbed.Tests",
-  "references": [ "Tavlei.Fx", "Tavlei.Fx.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner" ],
+  "references": [ "Tavlei.Fx", "Tavlei.Fx.Core", "Tavlei.Fx.Testbed.Editor", "Unity.RenderPipelines.Universal.Runtime", "UnityEngine.TestRunner", "UnityEditor.TestRunner" ],
   "includePlatforms": [ "Editor" ],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
