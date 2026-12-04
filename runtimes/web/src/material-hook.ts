@@ -295,7 +295,7 @@ export function hookBatches(r: BaseBatchedRenderer): void {
     const src = b.settings.material;
     if (b.isWebGPUBatch) patchNodeBatchMaterial(b.material as THREE.Material, b.settings.renderMode);
     const hook = (src as HookSource).tfxHook;
-    if (!hook || process.env.X) continue;
+    if (!hook) continue;
     if (hook.kind === 'glsl' && !b.isWebGPUBatch) hookShaderMaterial(b.material as THREE.ShaderMaterial, hook);
     else if (hook.kind === 'node' && b.isWebGPUBatch) hookNodeMaterial(b.material as NodeBatchMaterial, hook.build, b.settings);
     else
