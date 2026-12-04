@@ -39,6 +39,7 @@ namespace Tavlei.Fx.Core.Tests
                     case "fresnel": m.Power = n["power"].Value<double>(); m.Bias = n["bias"].Value<double>(); break;
                     case "soft": m.Distance = n["distance"].Value<double>(); break;
                     case "emissive": m.Intensity = n["intensity"].Value<double>(); break;
+                    case "refraction": m.Strength = n["strength"].Value<double>(); m.Scale = n["scale"].Value<double>(); m.ScrollX = n["scroll"][0].Value<double>(); m.ScrollY = n["scroll"][1].Value<double>(); m.Source = n["source"].Value<string>(); break;
                 }
                 st.Nodes.Add(m);
             }

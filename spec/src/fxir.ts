@@ -254,6 +254,8 @@ export const FxirSchema = z
         if (!stack) bad(at('render', 'material'), `unknown material "${m}", expected ${quoted(materialNames) || '(no materials defined)'}`);
         else if (stack.nodes.some((n) => n.node === 'flipbook') && !e.textureSheet)
           bad(at('render', 'material'), `material "${m}" uses a flipbook node; emitter "${e.id}" needs a textureSheet`);
+        else if (stack.nodes.some((n) => n.node === 'refraction') && e.render.blend === 'additive')
+          bad(at('render', 'material'), `material "${m}" uses a refraction node; emitter "${e.id}" needs render.blend "alpha" or "premultiplied" (additive would add the scene to itself)`);
       }
     });
 

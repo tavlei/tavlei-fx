@@ -22,7 +22,8 @@ namespace Tavlei.Fx.Core
         private static readonly string[] MotionKinds = { "none", "straight", "arc", "homing" };
         private static readonly string[] Lifecycles = { "one_shot", "loop", "compound" };
         private static readonly string[] MeshKinds = { "quad", "ring", "cone", "crescent", "dome" };
-        private static readonly string[] NodeNames = { "flipbook", "distortion", "noise", "ramp", "dissolve", "fresnel", "soft", "emissive" };
+        private static readonly string[] NodeNames = { "flipbook", "distortion", "noise", "ramp", "dissolve", "fresnel", "soft", "emissive", "refraction" };
+        private static readonly string[] RefractionSources = { "noise", "radial", "normal" };
         private static readonly string[] RampInputs = { "mask", "alpha", "luma" };
         private static readonly string[] ShapeTypes = { "point", "sphere", "cone", "circle" };
 
@@ -202,6 +203,12 @@ namespace Tavlei.Fx.Core
                 case "fresnel": o.Power = Num(n, "power", path); o.Bias = Num(n, "bias", path); break;
                 case "soft": o.Distance = Num(n, "distance", path); break;
                 case "emissive": o.Intensity = Num(n, "intensity", path); break;
+                case "refraction":
+                    o.Strength = Num(n, "strength", path);
+                    o.Scale = Num(n, "scale", path);
+                    Vec2(n, "scroll", path, out o.ScrollX, out o.ScrollY);
+                    o.Source = Enum(n, "source", path, RefractionSources);
+                    break;
             }
             return o;
         }

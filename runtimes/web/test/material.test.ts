@@ -25,6 +25,18 @@ describe('materialFor', () => {
     expect(h.uniforms._BaseMap!.value).toBe(base);
   });
 
+  it('refraction: draws last, copies the framebuffer before each draw (GLSL); other materials do neither', () => {
+    const plan = planMaterial({ nodes: [{ node: 'refraction', strength: 0.03, scale: 2, scroll: [0, 0.5], source: 'noise' }] }, [], 'alpha');
+    const h = glsl(materialFor(plan, tex(), 'glsl'));
+    expect(h.drawLast).toBe(true);
+    expect(typeof h.beforeDraw).toBe('function');
+    expect(h.uniforms._TfxSceneTex!.value).toBeInstanceOf(THREE.FramebufferTexture);
+    expect((materialHook(materialFor(plan, tex(), 'tsl')) as { drawLast?: boolean }).drawLast).toBe(true);
+    const plain = glsl(materialFor(planMaterial(NOISE, [], 'alpha'), tex(), 'glsl'));
+    expect(plain.drawLast).toBeFalsy();
+    expect(plain.beforeDraw).toBeUndefined();
+  });
+
   it('no material: no keywords (stage 0 look: vertex colour × texture)', () => {
     const h = glsl(materialFor(planMaterial(undefined, [], 'alpha'), tex(), 'glsl'));
     expect(h.fragment).not.toMatch(/#define/);

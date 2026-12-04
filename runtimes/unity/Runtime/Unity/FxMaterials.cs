@@ -15,6 +15,7 @@ namespace Tavlei.Fx
         public const string ShaderName = "Tavlei/FX/Particle";
         const string UrpPackage = "com.unity.render-pipelines.universal";
         const string SoftKeyword = "_TFX_SOFT";
+        const string RefractionKeyword = "_TFX_REFRACTION";
 
         static readonly Dictionary<string, Material> Cache = new Dictionary<string, Material>();
         static readonly Dictionary<string, Texture2D> Ramps = new Dictionary<string, Texture2D>();
@@ -33,7 +34,7 @@ namespace Tavlei.Fx
             if (shader == null)
                 throw new InvalidOperationException("shader \"" + ShaderName + "\" not found\n" +
                                                     "Install " + UrpPackage + " (URP) and the com.tavlei.fx package with its Shaders folder");
-            if (!softChecked && plan.Keywords.Contains(SoftKeyword))
+            if (!softChecked && (plan.Keywords.Contains(SoftKeyword) || plan.Keywords.Contains(RefractionKeyword)))
             {
                 softChecked = true;
                 foreach (var w in CheckEnvironment()) Debug.LogWarning(w);
@@ -77,7 +78,8 @@ namespace Tavlei.Fx
         /// <summary>Problems of the active render pipeline, one message each (empty when fine).</summary>
         public static string[] CheckEnvironment() => CheckEnvironment(GraphicsSettings.currentRenderPipeline);
 
-        /// <summary>URP missing → an error naming the package; URP depth texture off → soft particles do not fade.</summary>
+        /// <summary>URP missing → an error naming the package; URP depth texture off → soft particles do not fade; URP opaque
+        /// texture off → refraction shows no scene.</summary>
         public static string[] CheckEnvironment(RenderPipelineAsset pipeline)
         {
             var o = new List<string>();
@@ -92,6 +94,10 @@ namespace Tavlei.Fx
             if (depth != null && !(bool)depth.GetValue(pipeline))
                 o.Add("URP depth texture is off, so soft particles (material node \"soft\") will not fade near surfaces\n" +
                       "Turn on Depth Texture in the URP asset (" + pipeline.name + ") or on the camera");
+            var opaque = pipeline.GetType().GetProperty("supportsCameraOpaqueTexture");
+            if (opaque != null && !(bool)opaque.GetValue(pipeline))
+                o.Add("URP opaque texture is off, so refraction (material node \"refraction\") has no scene to bend and draws black\n" +
+                      "Turn on Opaque Texture in the URP asset (" + pipeline.name + ") or on the camera");
             return o.ToArray();
         }
 

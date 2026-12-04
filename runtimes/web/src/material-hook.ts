@@ -14,6 +14,7 @@ import { RenderMode, type BaseBatchedRenderer } from 'three.quarks';
 import {
   Fn,
   attribute,
+  screenUV,
   cameraViewMatrix,
   ceil,
   cross,
@@ -38,19 +39,32 @@ import { softParticleFade, tileUV } from 'three.quarks/webgpu';
 export type Node = any;
 export type Blend = 'additive' | 'alpha' | 'premultiplied';
 /** Per-particle inputs every material node may read (the same names in GLSL: struct `TfxParticleInputs`). */
-export type ParticleInputs = { uv: Node; uv2: Node; frameBlend: Node; color: Node; age: Node; ndotv: Node; depthFade: Node };
-export type GlslHook = { vertexExtra: string; fragment: string; uniforms: Record<string, unknown> };
+export type ParticleInputs = {
+  uv: Node; uv2: Node; frameBlend: Node; color: Node; age: Node; ndotv: Node; depthFade: Node;
+  /** This fragment on the render target, 0..1, v up (both renderers). */
+  screenUv: Node;
+};
+/** `beforeDraw` runs before each batch of the material draws (WebGLRenderer, `onBeforeRender`): e.g. copy the scene.
+ * `drawLast`: the batch draws after the other transparent batches (renderOrder 1), so it sees them (refraction). */
+export type GlslHook = {
+  vertexExtra: string; fragment: string; uniforms: Record<string, unknown>; beforeDraw?: (r: THREE.WebGLRenderer) => void;
+  drawLast?: boolean;
+};
 export type NodeBuild = (inp: ParticleInputs) => { color: Node; alpha: Node };
 
 const HOOKED = '__tavleiFxHooked';
 /** The GLSL input struct every `tfxFragment` takes. */
 export const TFX_STRUCT =
-  'struct TfxParticleInputs { vec2 uv; vec2 uv2; float frameBlend; vec4 color; float age; float ndotv; float depthFade; };';
+  'struct TfxParticleInputs { vec2 uv; vec2 uv2; float frameBlend; vec4 color; float age; float ndotv; float depthFade; vec2 screenUv; };';
 const AGE = 'tfxAge';
 
 export type Hook =
-  | { kind: 'glsl'; vertexExtra: string; fragment: string; uniforms: Record<string, THREE.IUniform> }
-  | { kind: 'node'; build: NodeBuild };
+  | {
+    kind: 'glsl'; vertexExtra: string; fragment: string; uniforms: Record<string, THREE.IUniform>;
+    beforeDraw?: (r: THREE.WebGLRenderer) => void;
+    drawLast?: boolean;
+  }
+  | { kind: 'node'; build: NodeBuild; drawLast?: boolean };
 type HookSource = THREE.Material & { tfxHook?: Hook };
 
 function applyBlend(m: THREE.Material, blend: Blend): void {
@@ -93,15 +107,15 @@ export function particleNodeMaterial(build: NodeBuild, blend: Blend): THREE.Mate
  * A class of equal node source materials: every instance shares the hook (one quarks batch, one program) and draws
  * one uuid like any material, so callers can create one material per emitter and still batch together.
  */
-export function particleNodeMaterialClass(build: NodeBuild, blend: Blend): new () => THREE.Material {
-  const C = hookClass(THREE.MeshBasicMaterial, { kind: 'node', build }, (m) => applyBlend(m, blend));
+export function particleNodeMaterialClass(build: NodeBuild, blend: Blend, o: { drawLast?: boolean } = {}): new () => THREE.Material {
+  const C = hookClass(THREE.MeshBasicMaterial, { kind: 'node', build, drawLast: o.drawLast }, (m) => applyBlend(m, blend));
   return C as unknown as new () => THREE.Material;
 }
 
 /**
  * Source material for a quarks system drawn by the classic WebGLRenderer (GLSL ES 3.00 through three's ShaderMaterial).
  * `fragment` must define `vec4 tfxFragment(TfxParticleInputs inp)` returning linear RGB and alpha; the struct is
- * `{ vec2 uv; vec2 uv2; float frameBlend; vec4 color; float age; float ndotv; float depthFade; }`.
+ * `{ vec2 uv; vec2 uv2; float frameBlend; vec4 color; float age; float ndotv; float depthFade; vec2 screenUv; }`.
  * `vertexExtra` goes to the vertex shader's global scope; a `void tfxVertex()` defined there runs at the end of main.
  * `uniforms` are shared by every batch built from this material: change `material.uniforms[name].value` to animate.
  */
@@ -120,7 +134,10 @@ export function particleShaderMaterial(glsl: GlslHook, blend: Blend): THREE.Shad
 export function particleShaderMaterialClass(glsl: GlslHook, blend: Blend): new () => THREE.ShaderMaterial {
   const uniforms: Record<string, THREE.IUniform> = {};
   for (const [k, v] of Object.entries(glsl.uniforms)) uniforms[k] = v instanceof THREE.Uniform ? v : new THREE.Uniform(v);
-  const hook: Hook = { kind: 'glsl', vertexExtra: glsl.vertexExtra, fragment: glsl.fragment, uniforms };
+  const hook: Hook = {
+    kind: 'glsl', vertexExtra: glsl.vertexExtra, fragment: glsl.fragment, uniforms, beforeDraw: glsl.beforeDraw,
+    drawLast: glsl.drawLast,
+  };
   const C = hookClass(THREE.ShaderMaterial, hook, (m) => applyBlend(m, blend));
   return C as unknown as new () => THREE.ShaderMaterial;
 }
@@ -138,7 +155,8 @@ const VERT_END = '#include <soft_vertex>';
 const VARYINGS = `varying vec2 vTfxUv2;
 varying float vTfxFrameBlend;
 varying float vTfxAge;
-varying float vTfxNdotV;`;
+varying float vTfxNdotV;
+varying vec4 vTfxClip;`;
 
 function vertexTail(callVertex: boolean): string {
   return `
@@ -156,6 +174,7 @@ function vertexTail(callVertex: boolean): string {
 #else
   vTfxNdotV = 1.0;
 #endif
+  vTfxClip = gl_Position;
 ${callVertex ? '  tfxVertex();\n' : ''}`;
 }
 
@@ -180,7 +199,8 @@ void main() {
   float tfxSceneDepth = linearize_depth(texture2D(depthTexture, tfxScreen).r);
   tfxDepthFade = saturate(SOFT_INV_FADE_DISTANCE * ((tfxSceneDepth - SOFT_NEAR_FADE) - linearDepth));
 #endif
-  gl_FragColor = tfxFragment(TfxParticleInputs(vUv, vTfxUv2, vTfxFrameBlend, vColor, vTfxAge, vTfxNdotV, tfxDepthFade));
+  vec2 tfxScreenUv = 0.5 * vTfxClip.xy / vTfxClip.w + 0.5;
+  gl_FragColor = tfxFragment(TfxParticleInputs(vUv, vTfxUv2, vTfxFrameBlend, vColor, vTfxAge, vTfxNdotV, tfxDepthFade, tfxScreenUv));
 #ifdef USE_ALPHATEST
   if (gl_FragColor.a < alphaTest) discard;
 #endif
@@ -232,6 +252,7 @@ export function nodeInputs(settings: { uTileCount: number; vTileCount: number; r
     age: vertexStage(attribute(AGE, 'float')),
     ndotv: mesh ? normalView.dot(positionView.normalize().negate()) : float(1),
     depthFade: soft ? softParticleFade(hasDepth) : float(1),
+    screenUv: vec2(screenUV.x, screenUV.y.oneMinus()), // TSL's screenUV has v down
   };
 }
 
@@ -322,7 +343,11 @@ export function hookBatches(r: BaseBatchedRenderer): void {
     if (b.isWebGPUBatch) patchNodeBatchMaterial(b.material as THREE.Material, b.settings.renderMode);
     const hook = (src as HookSource).tfxHook;
     if (!hook) continue;
-    if (hook.kind === 'glsl' && !b.isWebGPUBatch) hookShaderMaterial(b.material as THREE.ShaderMaterial, hook);
+    if (hook.kind === 'glsl' && !b.isWebGPUBatch) {
+      hookShaderMaterial(b.material as THREE.ShaderMaterial, hook);
+      const before = hook.beforeDraw;
+      if (before) b.onBeforeRender = (r) => before(r as THREE.WebGLRenderer);
+    }
     else if (hook.kind === 'node' && b.isWebGPUBatch) hookNodeMaterial(b.material as NodeBatchMaterial, hook.build, b.settings);
     else
       throw new Error(
@@ -330,6 +355,7 @@ export function hookBatches(r: BaseBatchedRenderer): void {
           ? 'a GLSL particle material is drawn by WebGPURenderer; use particleNodeMaterial (pick by rendererKind)'
           : 'a TSL particle material is drawn by WebGLRenderer; use particleShaderMaterial (pick by rendererKind)',
       );
+    if (hook.drawLast) b.renderOrder = 1;
     if (!(b as unknown as Record<string, unknown>)[HOOKED]) {
       const update = b.update.bind(b);
       b.update = () => {

@@ -3,8 +3,15 @@
 import { z } from 'zod';
 import { GradientSchema, hex, nonNeg, pos, vec2, type Gradient } from './primitives';
 
-/** The only order nodes may appear in; each node at most once. The base texture is sampled after `distortion`. */
-export const NODE_ORDER = ['flipbook', 'distortion', 'noise', 'ramp', 'dissolve', 'fresnel', 'soft', 'emissive'] as const;
+/**
+ * The only order nodes may appear in; each node at most once. The base texture is sampled after `distortion`.
+ * `distortion` warps the effect's own texture uvs; `refraction` (last) bends the scene behind the particle (screen space).
+ */
+export const NODE_ORDER = ['flipbook', 'distortion', 'noise', 'ramp', 'dissolve', 'fresnel', 'soft', 'emissive', 'refraction'] as const;
+/** Where `refraction` takes its offset direction from: scrolling noise (heat haze), out from the sprite centre
+ * (shockwave), or the base texture's rg as a tangent-space normal (rg × 2 − 1). */
+export const REFRACTION_SOURCES = ['noise', 'radial', 'normal'] as const;
+export type RefractionSource = (typeof REFRACTION_SOURCES)[number];
 export type NodeName = (typeof NODE_ORDER)[number];
 
 export type MaterialNode =
@@ -15,7 +22,11 @@ export type MaterialNode =
   | { node: 'dissolve'; from: number; to: number; edge: number; edgeColor: string } // threshold over particle age
   | { node: 'fresnel'; power: number; bias: number }
   | { node: 'soft'; distance: number }
-  | { node: 'emissive'; intensity: number };
+  | { node: 'emissive'; intensity: number }
+  /** Screen-space distortion: rgb = scene colour behind at screen uv + direction × strength × alpha, times rgb; needs
+   * `render.blend` alpha or premultiplied. `strength` is in screen uv (0.02 = 2 % of the screen); `scale`/`scroll` drive
+   * the noise source. */
+  | { node: 'refraction'; strength: number; scale: number; scroll: [number, number]; source: RefractionSource };
 export type MaterialStack = { nodes: MaterialNode[] };
 
 const octaves = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]);
@@ -39,6 +50,7 @@ export const MaterialNodeSchema = z.discriminatedUnion('node', [
   z.strictObject({ node: z.literal('fresnel'), power: pos, bias: z.number() }),
   z.strictObject({ node: z.literal('soft'), distance: pos }),
   z.strictObject({ node: z.literal('emissive'), intensity: nonNeg }),
+  z.strictObject({ node: z.literal('refraction'), strength: z.number(), scale: pos, scroll: vec2, source: z.enum(REFRACTION_SOURCES) }),
 ]);
 
 /** Order, uniqueness and `noise` dependencies; each issue names the node index. */
