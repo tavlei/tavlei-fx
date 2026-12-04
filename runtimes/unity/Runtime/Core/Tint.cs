@@ -58,5 +58,22 @@ namespace Tavlei.Fx.Core
             }
             return o;
         }
+
+        /// <summary>Tint fallback for a material stack: ramp nodes with an authored gradient are recoloured with <see cref="Apply"/>
+        /// (hard bands stay hard); "element" ramps and other nodes are shared unchanged. Null stays null. Same as tintMaterials
+        /// in spec/src/palettes.ts.</summary>
+        public static FxMaterialStack Stack(FxMaterialStack stack, IReadOnlyList<string> ramp)
+        {
+            if (stack == null) return null;
+            var o = new FxMaterialStack();
+            foreach (var n in stack.Nodes)
+            {
+                if (n.Node != "ramp" || n.ElementGradient || n.Gradient == null) { o.Nodes.Add(n); continue; }
+                var c = n.MemberwiseCloneNode();
+                c.Gradient = Apply(n.Gradient, ramp);
+                o.Nodes.Add(c);
+            }
+            return o;
+        }
     }
 }

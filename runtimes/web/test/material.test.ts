@@ -3,7 +3,9 @@
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { planMaterial } from '@tavlei-fx/compiler';
-import type { Emitter, MaterialStack } from '@tavlei-fx/spec';
+import type { Emitter, Fxir, MaterialStack } from '@tavlei-fx/spec';
+import { playFx } from '../src/effect';
+import meshMin from '../../../spec/test/fixtures/mesh-min.json';
 import { materialFor, materialTexture, setMaterialTime, NO_DEPTH_LINE } from '../src/material';
 import { materialHook, type Hook } from '../src/material-hook';
 import { toQuarksConfig } from '../src/quarks-map';
@@ -90,6 +92,34 @@ describe('quarks-map materials', () => {
     const h = glsl(c.material as THREE.Material);
     expect(h.fragment).toMatch(/^#define _TFX_NOISE\n#define _TFX_RAMP\n/);
     expect(h.uniforms._TfxRampTex!.value).toBeInstanceOf(THREE.DataTexture);
+  });
+
+  it('render.cull picks the mesh side: absent/back = front faces, none = both, front = back faces (GLSL and TSL)', () => {
+    const dome = { mode: 'mesh' as const, mesh: { procedural: 'dome' as const, radius: 1, segments: 8 } };
+    for (const kind of ['glsl', 'tsl'] as const) {
+      const side = (cull?: 'none' | 'back' | 'front') =>
+        (toQuarksConfig(em(cull ? { ...dome, cull } : dome), [], getTextures(), { kind }).material as THREE.Material).side;
+      expect(side(), kind).toBe(THREE.FrontSide);
+      expect(side('back'), kind).toBe(THREE.FrontSide);
+      expect(side('none'), kind).toBe(THREE.DoubleSide);
+      expect(side('front'), kind).toBe(THREE.BackSide);
+    }
+  });
+
+  it('mesh ndotv is |dot(normal, view)| (compiler/src/ir.ts), so back faces get a rim, not a fill', () => {
+    const fx = structuredClone(meshMin) as unknown as Fxir;
+    delete (fx.emitters[0] as Partial<Emitter>).trail;
+    fx.emitters[0]!.render.cull = 'none';
+    const scene = new THREE.Scene();
+    const inst = playFx(fx, { from: [0, 1, 0], to: [1, 1, 0] });
+    scene.add(inst.object);
+    for (let i = 0; i < 12; i++) inst.step(1 / 60); // inside the release phase: the blade batch exists
+    const batches = (inst as unknown as { renderer: { batches: { material: THREE.ShaderMaterial }[] } }).renderer.batches;
+    expect(batches.length).toBeGreaterThan(0);
+    for (const b of batches) {
+      expect(b.material.side).toBe(THREE.DoubleSide);
+      expect(b.material.vertexShader).toContain('vTfxNdotV = abs(dot(tfxN, normalize(-mvPosition.xyz)));');
+    }
   });
 
   it("kind 'tsl' builds a node material", () => {

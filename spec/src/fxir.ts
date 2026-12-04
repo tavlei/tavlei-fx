@@ -127,6 +127,7 @@ const Emitter = z.strictObject({
     blend: z.enum(['additive', 'alpha', 'premultiplied']),
     intensity: nonNeg,
     material: z.string().min(1).optional(),
+    cull: z.enum(['none', 'back', 'front']).optional(),
   }),
 });
 
@@ -175,6 +176,7 @@ export const FxirSchema = z
     feel: z
       .strictObject({ shake: z.array(Shake).optional(), hitstop: z.strictObject({ seconds: pos }).optional() })
       .optional(),
+    rigView: z.enum(['side', 'elevated']).optional(),
   })
   .superRefine((fx, ctx) => {
     const bad = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message });
@@ -245,6 +247,8 @@ export const FxirSchema = z
 
       if (e.render.mode === 'mesh' && !e.render.mesh)
         bad(at('render', 'mesh'), 'render.mode "mesh" needs render.mesh (procedural or { file })');
+      if (e.render.cull !== undefined && e.render.mode !== 'mesh')
+        bad(at('render', 'cull'), 'render.cull works only with render.mode "mesh"; remove it from sprite emitters');
       if (e.rotation3d && e.render.mode !== 'mesh')
         bad(at('rotation3d'), 'rotation3d works only with render.mode "mesh"; use rotation for sprites');
 
@@ -357,6 +361,10 @@ export type Emitter = {
     intensity: number;
     /** Key into `Fxir.materials`. */
     material?: string;
+    /** Mesh mode only: which faces are not drawn. Absent = 'back': only front faces (counter-clockwise towards the
+     * camera; procedural meshes face outward), so a dome shows its near side. 'none' draws both faces (fresnel uses
+     * |n·v|, so back faces add a rim, not a fill); 'front' draws only the inside. */
+    cull?: 'none' | 'back' | 'front';
   };
 };
 /** `intensity` is a curve over the phase, 0..1 time. */
@@ -384,4 +392,7 @@ export type Fxir = {
   materials?: Record<string, MaterialStack>;
   lights?: Light[];
   feel?: { shake?: Shake[]; hitstop?: { seconds: number } };
+  /** Render-rig hint for previews and reference frames (spec/render-rig.json `views`); runtimes ignore it. Absent =
+   * 'side' (the default rig camera). 'elevated' looks down on the effect, for ground rings and decals. */
+  rigView?: 'side' | 'elevated';
 };

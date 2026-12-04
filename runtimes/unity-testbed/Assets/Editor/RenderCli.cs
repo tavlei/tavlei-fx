@@ -15,11 +15,12 @@ namespace Tavlei.Fx.Testbed
     /// first reaches loop.end (compound: proc at t = 0 from the clock start); lit effects get a ground disc. Stepping runs
     /// on after the last frame until the effect is done, so events.json ends with done.
     /// Unity -batchmode -projectPath runtimes/unity-testbed -executeMethod Tavlei.Fx.Testbed.RenderCli.Run
-    ///   -fx &lt;path&gt; -element &lt;id&gt; -seed &lt;n&gt; -out &lt;dir&gt;   → frame_00.png … frame_11.png</summary>
+    ///   -fx &lt;path&gt; -element &lt;id&gt; -seed &lt;n&gt; [-view side|elevated] -out &lt;dir&gt;   → frame_00.png … frame_11.png</summary>
     public static class RenderCli
     {
         [Serializable] class Cam { public float[] position; public float[] lookAt; }
-        [Serializable] class Rig { public int[] size; public string background; public float fovDegrees; public Cam camera; public float[] from; public float[] to; public int frames; public float[] point; public Ground ground; }
+        [Serializable] class Rig { public int[] size; public string background; public float fovDegrees; public Cam camera; public Views views; public float[] from; public float[] to; public int frames; public float[] point; public Ground ground; }
+        [Serializable] class Views { public Cam elevated; }
         [Serializable] class Ground { public float y; public float radius; public string color; }
 
         // Rig v1 values from the stage 1 plan (T11 adds them to spec/render-rig.json); used while the file lacks them.
@@ -27,13 +28,13 @@ namespace Tavlei.Fx.Testbed
         const float DefaultGroundRadius = 4f;
         const string DefaultGroundColor = "#3a3a40";
 
-        [Serializable] class BatchItem { public string fx; public string element; public int seed; public string @out; }
+        [Serializable] class BatchItem { public string fx; public string element; public int seed; public string @out; public string view; }
         [Serializable] class BatchList { public BatchItem[] items; }
 
         const int StepsPerSecond = 60;
 
         /// <summary>Unity -batchmode -projectPath runtimes/unity-testbed -executeMethod Tavlei.Fx.Testbed.RenderCli.RunBatch
-        ///   -batch &lt;list.json&gt;; list = [{ "fx", "element", "seed", "out" }]. Per item: frame_NN.png, events.json, counts.json.</summary>
+        ///   -batch &lt;list.json&gt;; list = [{ "fx", "element", "seed", "out", "view"? }]. Per item: frame_NN.png, events.json, counts.json.</summary>
         public static void RunBatch()
         {
             try
@@ -51,7 +52,7 @@ namespace Tavlei.Fx.Testbed
         public static void RenderBatchFile(string listPath)
         {
             var list = JsonUtility.FromJson<BatchList>("{\"items\":" + File.ReadAllText(listPath) + "}");
-            foreach (var it in list.items) Render(it.fx, it.element, it.seed, it.@out);
+            foreach (var it in list.items) Render(it.fx, it.element, it.seed, it.@out, string.IsNullOrEmpty(it.view) ? null : it.view);
         }
 
         public static void Run()
@@ -62,7 +63,7 @@ namespace Tavlei.Fx.Testbed
                 var element = Arg("-element", null);
                 var seedArg = Arg("-seed", null);
                 var outDir = Arg("-out");
-                Render(fxPath, element, seedArg == null ? (int?)null : int.Parse(seedArg), outDir);
+                Render(fxPath, element, seedArg == null ? (int?)null : int.Parse(seedArg), outDir, Arg("-view", null));
                 EditorApplication.Exit(0);
             }
             catch (Exception e)
@@ -72,7 +73,18 @@ namespace Tavlei.Fx.Testbed
             }
         }
 
-        public static void Render(string fxPath, string element, int? seed, string outDir)
+        /// <summary>The camera of a rig view (as tools/render/src/view.ts): an explicit <paramref name="view"/> wins, then the
+        /// effect's rigView, then side (= rig.camera, the reference frames); elevated = rig.views.elevated.</summary>
+        static (float[] position, float[] lookAt) CameraFor(Rig rig, FxirEffect fx, string view)
+        {
+            var v = view ?? fx.RigView ?? "side";
+            if (v == "side") return (rig.camera.position, rig.camera.lookAt);
+            if (v == "elevated" && rig.views != null && rig.views.elevated != null && rig.views.elevated.position != null && rig.views.elevated.position.Length == 3)
+                return (rig.views.elevated.position, rig.views.elevated.lookAt);
+            throw new ArgumentException("unknown view \"" + v + "\", expected side | elevated (spec/render-rig.json views)");
+        }
+
+        public static void Render(string fxPath, string element, int? seed, string outDir, string view = null)
         {
             var repo = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", ".."));
             var rig = JsonUtility.FromJson<Rig>(File.ReadAllText(Path.Combine(repo, "spec", "render-rig.json")));
@@ -94,8 +106,9 @@ namespace Tavlei.Fx.Testbed
             cam.allowHDR = false;
             cam.allowMSAA = false;
             cam.targetTexture = rt;
-            cam.transform.position = U(rig.camera.position);
-            cam.transform.LookAt(U(rig.camera.lookAt), Vector3.up);
+            var camAt = CameraFor(rig, fx, view);
+            cam.transform.position = U(camAt.position);
+            cam.transform.LookAt(U(camAt.lookAt), Vector3.up);
             var data = cam.GetUniversalAdditionalCameraData();
             data.renderPostProcessing = false;
             data.antialiasing = AntialiasingMode.None;

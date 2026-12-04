@@ -127,6 +127,9 @@ export type QuarksMapOptions = {
   elementRamp?: string[] | null;
 };
 
+/** FXIR `render.cull` → three side: the faces that are drawn. Absent = 'back' (front faces only). */
+const MESH_SIDE = { back: THREE.FrontSide, none: THREE.DoubleSide, front: THREE.BackSide } as const;
+
 const warned = new Set<string>();
 
 /**
@@ -154,7 +157,9 @@ function sourceMaterial(em: Emitter, textures: TextureSet, o: QuarksMapOptions):
   const stack = r.material ? o.materials?.[r.material] : undefined;
   if (r.material && !stack) throw new Error(`unknown material "${r.material}" on emitter "${em.id}"
 Define it under "materials" in the effect`);
-  return materialFor(planMaterial(stack, o.elementRamp ?? [], r.blend), map, o.kind ?? 'glsl');
+  const m = materialFor(planMaterial(stack, o.elementRamp ?? [], r.blend), map, o.kind ?? 'glsl');
+  if (r.mode === 'mesh') m.side = MESH_SIDE[r.cull ?? 'back']; // quarks copies it to the batch (and batches by it)
+  return m;
 }
 
 /**
