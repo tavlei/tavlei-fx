@@ -29,6 +29,7 @@ let dir: string;
 let colour: PNG;
 let stretch: PNG;
 let rest: PNG;
+let drift: PNG;
 
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), 'fx-semantics-'));
@@ -50,6 +51,12 @@ beforeAll(async () => {
       render: { mode: 'stretched', stretch: 0.5, texture: 'disc', blend: 'alpha', intensity: 1 } },
   ])));
   rest = PNG.sync.read((await renderFrames({ fxPath: restFx, seed: 1 }))[5]!);
+  const driftFx = join(dir, 'drift.fx.json');
+  writeFileSync(driftFx, JSON.stringify(effect([
+    { id: 'drift', anchor: 'source', size: 0.4, gravity: 0, velocity: [1, 0, 0], colorOverLifetime: flat('#ffffff', 1),
+      render: { mode: 'stretched', stretch: 0.5, texture: 'disc', blend: 'alpha', intensity: 1 } },
+  ])));
+  drift = PNG.sync.read((await renderFrames({ fxPath: driftFx, seed: 1 }))[5]!);
   colour = PNG.sync.read((await renderFrames({ fxPath: colourFx, seed: 1 }))[0]!);
   stretch = PNG.sync.read((await renderFrames({ fxPath: stretchFx, seed: 1 }))[5]!);
 }, 180_000);
@@ -114,5 +121,20 @@ describe('render semantics in the web reference render', () => {
     // a disc texture fills pi/4 of its square, a hard-edged square would fill ~1
     expect(n / (w * h), 'fill ratio').toBeLessThan(0.85);
     expect(n / (w * h), 'fill ratio').toBeGreaterThan(0.7);
+  });
+
+  it('a stretched particle with speed 0 that only drifts (FXIR velocity) is drawn, stretched along its drift', () => {
+    let n = 0, x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
+    for (let y = 0; y < drift.height; y++)
+      for (let x = 0; x < drift.width; x++) {
+        const i = (y * drift.width + x) * 4;
+        if ([0, 1, 2].some((c) => drift.data[i + c]! - bg[c]! > 10)) {
+          n++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+        }
+      }
+    expect(n, 'visible pixels').toBeGreaterThan(100);
+    // drift speed 1 m/s: length (0.4 + 1 * 0.5) / width 0.4, along x
+    const got = (x1 - x0 + 1) / (y1 - y0 + 1);
+    expect(Math.abs(got / 2.25 - 1), `length/width ${got.toFixed(2)} vs 2.25`).toBeLessThan(0.15);
   });
 });
