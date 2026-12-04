@@ -1,0 +1,27 @@
+{
+  "name": "@tavlei-fx/render",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run",
+    "render": "tsx src/cli.ts",
+    "sheet": "tsx src/sheet-cli.ts"
+  },
+  "dependencies": {
+    "@tavlei-fx/spec": "*",
+    "esbuild": "0.28.2",
+    "gifenc": "1.0.3",
+    "playwright": "1.65.2",
+    "pngjs": "7.0.0",
+    "three": "0.187.0",
+    "three.quarks": "0.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/pngjs": "6.0.5",
+    "@types/three": "0.187.0",
+    "tsx": "4.23.15"
+  }
+}

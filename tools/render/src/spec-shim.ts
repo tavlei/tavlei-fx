@@ -1,0 +1,5 @@
+// Browser-safe subset of @tavlei-fx/spec (the full index pulls in node:fs); the harness bundle aliases to this file.
+export type { Fxir } from '../../../spec/src/fxir';
+export { hitTime, phaseAt } from '../../../spec/src/semantics/timeline';
+export { anchorPosition, type Vec3 } from '../../../spec/src/semantics/motion';
+export { proceduralTexture } from '../../../spec/src/semantics/textures';
