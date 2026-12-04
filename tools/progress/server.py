@@ -4,7 +4,7 @@
 # ///
 """Live progress page for tavlei-fx.
 
-  uv run tools/progress/server.py serve [--port 4799]
+  uv run tools/progress/server.py serve [--port 4799] [--gallery-port 4800]
   uv run tools/progress/server.py now "text"
   uv run tools/progress/server.py agent <id> name=... task=... model=... lane=... state=running|done|failed
   uv run tools/progress/server.py agent-rm <id>
@@ -14,6 +14,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -23,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 STATE = HERE / "state.json"
 BOARD_TTL = 60
+GALLERY_PORT = 4800
 STALE_SECONDS = 30 * 60
 
 STAGES = [
@@ -146,6 +148,57 @@ def category_progress(root):
     return groups
 
 
+def effects_by_role(root):
+    """{role: [effect ids 'role/variant']} from effects/<role>/<variant>/<style>.fx.json (styles merged)."""
+    out = {}
+    eff = Path(root) / "effects"
+    if not eff.is_dir():
+        return out
+    for f in sorted(eff.glob("*/*/*.fx.json")):
+        role, variant = f.parent.parent.name, f.parent.name
+        ids = out.setdefault(role, [])
+        eid = f"{role}/{variant}"
+        if eid not in ids:
+            ids.append(eid)
+    return out
+
+
+def category_effects(root, gallery_list=None):
+    """Per taxonomy group: its roles, done effect ids, and ids pending review (from the gallery list, if it is up)."""
+    root = Path(root)
+    role_yaml = yaml.safe_load((root / "taxonomy" / "role.yaml").read_text(encoding="utf-8"))
+    roles_of = {}
+    for v in role_yaml.get("values", []):
+        if v.get("group"):
+            roles_of.setdefault(v["group"], []).append(v["id"])
+    done = effects_by_role(root)
+    pending = {}
+    for e in gallery_list or []:
+        if e.get("pending") and "/" in str(e.get("id", "")):
+            lst = pending.setdefault(e["id"].split("/")[0], [])
+            if e["id"] not in lst:
+                lst.append(e["id"])
+    out = {}
+    for g in role_yaml.get("groups", []):
+        roles = roles_of.get(g["id"], [])
+        out[g["id"]] = {
+            "roles": roles,
+            "done": [i for r in roles for i in done.get(r, [])],
+            "pending": [i for r in roles for i in pending.get(r, [])],
+        }
+    return out
+
+
+def fetch_gallery(port=None, timeout=1.5):
+    """The gallery's effect list, or None when its server is not running."""
+    try:
+        with urllib.request.urlopen(f"http://localhost:{port or GALLERY_PORT}/api/effects", timeout=timeout) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        return data if isinstance(data, list) else None
+    except Exception:
+        return None
+
+
 # ---------- state ----------
 
 def load_state():
@@ -214,11 +267,18 @@ def build_progress():
         agents.append({"id": aid, **a})
     agents.sort(key=lambda a: a.get("since", 0))
     updated = st.get("updated")
+    glist = fetch_gallery()
+    cats = category_progress(ROOT)
+    ce = category_effects(ROOT, glist)
+    for c in cats:
+        c.update(ce.get(c["id"], {"roles": [], "done": [], "pending": []}))
     return {
+        "gallery_up": glist is not None,
+        "gallery_port": GALLERY_PORT,
         "board": aggregate_board(items),
         "board_error": err,
         "board_fetched": _board["t"],
-        "categories": category_progress(ROOT),
+        "categories": cats,
         "now": st.get("now", ""),
         "agents": agents,
         "state_updated": updated,
@@ -269,6 +329,8 @@ if __name__ == "__main__":
         raise SystemExit(__doc__)
     if a[0] == "serve":
         port = int(a[a.index("--port") + 1]) if "--port" in a else 4799
+        if "--gallery-port" in a:
+            GALLERY_PORT = int(a[a.index("--gallery-port") + 1])
         serve(port)
     else:
         cli(a)

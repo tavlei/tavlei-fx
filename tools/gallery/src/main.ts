@@ -8,6 +8,10 @@ import { playFx, type FxInstance } from '../../../runtimes/web/src/effect';
 import { cameraFor, viewFor } from '../../render/src/view';
 import rigJson from '../../../spec/render-rig.json';
 import type { EffectEntry } from './listing';
+import { applyFilter, hasFilter, parseFilter } from './filter';
+
+const FILTER = parseFilter(location.search);
+if (FILTER.embed) document.body.classList.add('embed');
 
 THREE.ColorManagement.enabled = true;
 type Vec3 = [number, number, number];
@@ -239,7 +243,7 @@ async function sync(): Promise<void> {
   if (syncing) return;
   syncing = true;
   try {
-    const list = (await (await fetch('/api/effects', { cache: 'no-store' })).json()) as EffectEntry[];
+    const list = applyFilter((await (await fetch('/api/effects', { cache: 'no-store' })).json()) as EffectEntry[], FILTER);
     const ids = new Set(list.map(idOf));
     for (const [id, c] of cards) {
       if (!ids.has(id)) {
@@ -270,11 +274,25 @@ async function sync(): Promise<void> {
     layout(list);
     $('count').textContent = `${list.filter((e) => !e.pending).length} в main, ${list.filter((e) => e.pending).length} на проверке`;
     $('status').textContent = '';
+    $('all').hidden = !hasFilter(FILTER);
+    openRequested(list);
   } catch (err) {
     $('status').textContent = 'нет связи с сервером';
     console.error(String(err));
   } finally {
     syncing = false;
+  }
+}
+
+/** `?id=` opens the large view once, for the main card of that effect (else its pending one). */
+let requestedDone = false;
+function openRequested(list: EffectEntry[]): void {
+  if (requestedDone || FILTER.id === null) return;
+  const e = list.find((x) => x.id === FILTER.id && !x.pending) ?? list.find((x) => x.id === FILTER.id);
+  const c = e ? cards.get(idOf(e)) : undefined;
+  if (c) {
+    requestedDone = true;
+    openBig(c);
   }
 }
 
@@ -285,6 +303,12 @@ function layout(list: EffectEntry[]): void {
     ['На проверке', list.filter((e) => e.pending)],
   ];
   const frag = document.createDocumentFragment();
+  if (list.length === 0 && hasFilter(FILTER)) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = 'Нет эффектов для этого фильтра';
+    frag.append(p);
+  }
   for (const [title, items] of sections) {
     if (items.length === 0 && title !== 'Эффекты') continue;
     const h = document.createElement('h2');
