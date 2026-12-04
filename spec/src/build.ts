@@ -1,12 +1,38 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkTaxonomyRefs, loadTaxonomy } from './taxonomy';
+import type { Fxir } from './fxir';
 import { validateFxir } from './validate';
 
 const taxonomyDir = fileURLToPath(new URL('../../taxonomy', import.meta.url));
+const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
+
+export type BuildOptions = {
+  /** Root that `{ file }` texture and mesh paths are relative to; default: the repo root. */
+  assetRoot?: string;
+};
+
+/** `{ file }` textures and meshes must exist under `assetRoot` and have a sibling `<file>.provenance.json`. */
+export function checkAssetFiles(fx: Fxir, assetRoot: string): string[] {
+  const errors: string[] = [];
+  fx.emitters.forEach((e, i) => {
+    const refs: [string, unknown][] = [
+      [`emitters[${i}].render.texture`, e.render.texture],
+      [`emitters[${i}].render.mesh`, e.render.mesh],
+    ];
+    for (const [field, ref] of refs) {
+      if (!ref || typeof ref !== 'object' || !('file' in ref)) continue;
+      const file = (ref as { file: string }).file;
+      if (!existsSync(join(assetRoot, file))) errors.push(`${field}: file "${file}" does not exist; add it or fix the path`);
+      else if (!existsSync(join(assetRoot, `${file}.provenance.json`)))
+        errors.push(`${field}: file "${file}" has no "${file}.provenance.json"; add one (source, licence, tool)`);
+    }
+  });
+  return errors;
+}
 
 function sortKeys(v: unknown): unknown {
   if (Array.isArray(v)) return v.map(sortKeys);
@@ -39,9 +65,15 @@ const jsonName = (ts: string) => ts.replace(/\.fx\.ts$/, '.fx.json');
 
 /**
  * Imports every `**\/*.fx.ts` default export under `rootDir`, validates it (schema, then taxonomy) and writes the
- * `.fx.json` next to it, or under `outDir` with the same relative path.
+ * `.fx.json` next to it, or under `outDir` with the same relative path. `{ file }` assets are checked against
+ * `options.assetRoot` (default: the repo root).
  */
-export function buildEffects(rootDir: string, outDir?: string): { written: string[]; errors: string[] } {
+export function buildEffects(
+  rootDir: string,
+  outDir?: string,
+  options: BuildOptions = {},
+): { written: string[]; errors: string[] } {
+  const assetRoot = options.assetRoot ?? repoRoot;
   const written: string[] = [];
   const errors: string[] = [];
   const tax = loadTaxonomy(taxonomyDir);
@@ -55,7 +87,7 @@ export function buildEffects(rootDir: string, outDir?: string): { written: strin
       continue;
     }
     const v = validateFxir(fx);
-    const problems = v.ok ? checkTaxonomyRefs(v.fx, tax) : v.errors;
+    const problems = v.ok ? [...checkTaxonomyRefs(v.fx, tax), ...checkAssetFiles(v.fx, assetRoot)] : v.errors;
     if (problems.length) {
       for (const m of problems) errors.push(`${shown}: ${m}`);
       continue;

@@ -1,8 +1,8 @@
 {
-  "fxir": "0.1",
+  "fxir": "1.0",
   "id": "projectile/orb",
   "style": "toon",
-  "taxonomy": { "role": "projectile", "attach": ["world"], "lifecycle": "oneshot", "intensity": "medium", "perf": "light" },
+  "taxonomy": { "role": "projectile", "attach": ["world"], "lifecycle": "one_shot", "intensity": "medium", "perf": "light" },
   "duration": 2,
   "seed": 1,
   "phases": [

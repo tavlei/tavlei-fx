@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import { FxirSchema, type Fxir } from './fxir';
+import { FXIR_VERSION, FxirSchema, type Fxir } from './fxir';
 
 export type ValidationResult = { ok: true; fx: Fxir } | { ok: false; errors: string[] };
 
@@ -44,5 +44,14 @@ function describe(issue: z.core.$ZodIssue, root: unknown): string[] {
 export function validateFxir(json: unknown): ValidationResult {
   const r = FxirSchema.safeParse(json);
   if (r.success) return { ok: true, fx: r.data };
-  return { ok: false, errors: [...new Set(r.error.issues.flatMap((i) => describe(i, json)))] };
+  let errors = [...new Set(r.error.issues.flatMap((i) => describe(i, json)))];
+  const version = (json as { fxir?: unknown } | null)?.fxir;
+  if (version !== FXIR_VERSION && typeof version === 'string') {
+    errors = errors.filter((e) => !e.startsWith('fxir: '));
+    errors.unshift(
+      `fxir: version "${version}" is not read by this library, expected "${FXIR_VERSION}". ` +
+        `Migrate: set fxir "${FXIR_VERSION}" (defineEffect does it) and rename phase "charge" to "anticipation"`,
+    );
+  }
+  return { ok: false, errors };
 }

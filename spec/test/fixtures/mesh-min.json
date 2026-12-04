@@ -1,0 +1,42 @@
+{
+  "fxir": "1.0",
+  "id": "slash/arc",
+  "style": "toon",
+  "taxonomy": { "role": "slash", "attach": ["direction"], "lifecycle": "one_shot", "intensity": "damage", "perf": "pc" },
+  "duration": 0.8,
+  "seed": 9,
+  "phases": [
+    { "name": "anticipation", "start": 0, "end": 0.1 },
+    { "name": "release", "start": 0.1, "end": 0.3 },
+    { "name": "impact", "start": 0.3, "end": 0.45 },
+    { "name": "dissipation", "start": 0.45, "end": 0.8 }
+  ],
+  "motion": { "kind": "homing", "height": 0.2 },
+  "defaultElement": "fire",
+  "elements": { "fire": { "gradients": {} } },
+  "emitters": [
+    {
+      "id": "blade", "phase": "release", "anchor": "source", "aim": true, "loop": false, "maxParticles": 1,
+      "lifetime": 0.25, "speed": 0, "size": 1.2,
+      "rotation3d": [0, [-10, 10], 0],
+      "rate": 0, "bursts": [{ "time": 0, "count": 1 }], "shape": { "type": "point" }, "space": "local",
+      "colorOverLifetime": [{ "t": 0, "color": "#ffffff", "a": 1 }, { "t": 1, "color": "#ffffff", "a": 0 }],
+      "trail": { "lifetime": 0.5, "width": [[0, 1], [1, 0]], "colorOverTrail": [{ "t": 0, "color": "#ffffff", "a": 1 }], "minVertexDistance": 0.05 },
+      "render": {
+        "mode": "mesh",
+        "mesh": { "procedural": "crescent", "radius": 1, "width": 0.3, "arc": 160, "segments": 24 },
+        "texture": "soft_circle", "blend": "additive", "intensity": 1.5, "material": "edge"
+      }
+    }
+  ],
+  "materials": {
+    "edge": {
+      "nodes": [
+        { "node": "distortion", "strength": 0.1, "scale": 3, "scroll": [1, 0] },
+        { "node": "ramp", "input": "luma", "gradient": [{ "t": 0, "color": "#a3200c", "a": 1 }, { "t": 1, "color": "#fff2c8", "a": 1 }] },
+        { "node": "fresnel", "power": 2, "bias": 0.1 }
+      ]
+    }
+  },
+  "feel": { "shake": [{ "phase": "impact", "amplitude": 0.1, "frequency": 20, "seconds": 0.2 }], "hitstop": { "seconds": 0.06 } }
+}

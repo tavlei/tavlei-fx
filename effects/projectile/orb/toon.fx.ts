@@ -28,7 +28,7 @@ const gradients = (p: Palette): Record<string, Gradient> => ({
 
 const emitters: Emitter[] = [
   {
-    id: 'charge_glow', phase: 'charge', anchor: 'source', loop: false, maxParticles: 8,
+    id: 'charge_glow', phase: 'anticipation', anchor: 'source', loop: false, maxParticles: 8,
     lifetime: [0.26, 0.3], speed: 0, size: [0.5, 0.7], rate: 0, bursts: [{ time: 0, count: 4 }],
     shape: { type: 'sphere', radius: 0.15 }, space: 'local',
     colorOverLifetime: [], // replaced per element below
@@ -87,7 +87,7 @@ export default defineEffect({
   duration: 2,
   seed: 1,
   phases: [
-    { name: 'charge', start: 0, end: 0.3 },
+    { name: 'anticipation', start: 0, end: 0.3 },
     { name: 'travel', start: 0.3, end: 1.1 },
     { name: 'impact', start: 1.1, end: 1.4 },
     { name: 'linger', start: 1.4, end: 2 },
