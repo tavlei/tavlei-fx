@@ -24,6 +24,7 @@ export function hlslExpr(e: Expr, names: Map<Expr, string> = new Map(), top = tr
     case 'param':
       return e.type === 'vec2' ? `${e.name}.xy` : e.name;
     case 'sample': {
+      if (e.tex === 'scene') return `float4(SampleSceneColor(${r(e.uv)}), 1.0)`; // URP _CameraOpaqueTexture
       const t = e.tex === 'base' ? BASE_TEX : RAMP_TEX;
       return `SAMPLE_TEXTURE2D(${t}, sampler${t}, ${r(e.uv)})`;
     }
@@ -130,6 +131,7 @@ export function emitHlsl(): string {
     ndotv: 'abs(dot(normalize(IN.normalWS), normalize(IN.viewWS)))',
     depthFade: 'LinearEyeDepth(SampleSceneDepth(IN.screenPos.xy / IN.screenPos.w), _ZBufferParams) - IN.screenPos.w',
     time: TIME_PARAM,
+    screenUv: 'IN.screenPos.xy / IN.screenPos.w',
   };
   const frag = [
     ...(Object.keys(INPUTS) as (keyof typeof INPUTS)[]).map((k) => `${ty(INPUTS[k])} i_${k} = ${inputLines[k]};`),
@@ -167,6 +169,7 @@ ${NODE_ORDER.map((n) => `            #pragma shader_feature_local ${NODES[n].key
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
 
             TEXTURE2D(${BASE_TEX}); SAMPLER(sampler${BASE_TEX});
             TEXTURE2D(${RAMP_TEX}); SAMPLER(sampler${RAMP_TEX});

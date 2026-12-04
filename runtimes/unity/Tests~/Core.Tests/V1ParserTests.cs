@@ -44,6 +44,21 @@ namespace Tavlei.Fx.Core.Tests
         }
 
         [Fact]
+        public void ParsesRefractionAndRejectsAnUnknownSource()
+        {
+            var o = Base();
+            o["materials"] = JObject.Parse("{\"haze\":{\"nodes\":[{\"node\":\"refraction\",\"strength\":0.03,\"scale\":2,\"scroll\":[0,0.5],\"source\":\"radial\"}]}}");
+            var n = FxirParser.Parse(o.ToString()).Materials["haze"].Nodes[0];
+            Assert.Equal("refraction", n.Node);
+            Assert.Equal(0.03, n.Strength);
+            Assert.Equal(0.5, n.ScrollY);
+            Assert.Equal("radial", n.Source);
+            o["materials"]["haze"]["nodes"][0]["source"] = "uv";
+            var ex = Assert.Throws<FxirException>(() => FxirParser.Parse(o.ToString()));
+            Assert.Equal("materials.haze.nodes[0].source", ex.Path);
+        }
+
+        [Fact]
         public void ParsesTheV1Fields()
         {
             var o = Base();

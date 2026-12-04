@@ -189,6 +189,23 @@ describe('FXIR v1 schema', () => {
     expect(errs.some((e) => e.startsWith('emitters[0].render.material') && e.includes('flipbook') && e.includes('textureSheet'))).toBe(true);
   });
 
+  it('accepts refraction on an alpha-blended emitter; rejects it on an additive one', () => {
+    const j = fixture('mesh-min');
+    j.materials.haze = { nodes: [{ node: 'refraction', strength: 0.03, scale: 2, scroll: [0, 0.5], source: 'noise' }] };
+    j.emitters[0].render.material = 'haze';
+    j.emitters[0].render.blend = 'alpha';
+    expect(validateFxir(j).ok).toBe(true);
+    j.emitters[0].render.blend = 'additive';
+    const errs = errorsOf(j);
+    expect(errs.some((e) => e.startsWith('emitters[0].render.material') && e.includes('refraction') && e.includes('alpha'))).toBe(true);
+  });
+
+  it('rejects a refraction source that is not noise, radial or normal', () => {
+    const j = fixture('mesh-min');
+    j.materials.haze = { nodes: [{ node: 'refraction', strength: 0.03, scale: 2, scroll: [0, 0], source: 'uv' }] };
+    expect(errorsOf(j).some((e) => e.startsWith('materials.haze.nodes[0].source'))).toBe(true);
+  });
+
   it('rejects gradient with 9 keys (path names the emitter)', () => {
     const j = fixture('mesh-min');
     j.emitters[0].colorOverLifetime = Array.from({ length: 9 }, (_, i) => ({ t: i / 8, color: '#ffffff', a: 1 }));

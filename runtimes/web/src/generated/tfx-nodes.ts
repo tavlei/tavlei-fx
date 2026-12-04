@@ -8,11 +8,12 @@ type Fns = Record<'abs' | 'add' | 'bitXor' | 'div' | 'dot' | 'float' | 'floor' |
 const { abs, add, bitXor, div, dot, float, floor, fract, length, max, min, mix, mul, pow, saturate, shiftRight, smoothstep, step, sub, uint, vec2, vec3, vec4 } = TSL as unknown as Fns;
 
 /** Per-particle input nodes (the `ParticleInputs` contract) plus effect time in seconds. */
-export type TfxInputs = { uv: N; uv2: N; frameBlend: N; color: N; age: N; ndotv: N; depthFade: N; time: N };
-/** Uniform nodes by name (vec2 parameters are vec4 uniforms) and texture nodes `_BaseMap`, `_TfxRampTex`. */
+export type TfxInputs = { uv: N; uv2: N; frameBlend: N; color: N; age: N; ndotv: N; depthFade: N; time: N; screenUv: N };
+/** Uniform nodes by name (vec2 parameters are vec4 uniforms), texture nodes `_BaseMap`, `_TfxRampTex` and
+ * `tfxScene(uv)`: the linear scene colour behind at a screen uv (v up), used by refraction. */
 export type TfxParams = Record<string, N>;
 
-export const TFX_KEYWORDS = ['_TFX_FLIPBOOK', '_TFX_DISTORTION', '_TFX_NOISE', '_TFX_RAMP', '_TFX_DISSOLVE', '_TFX_FRESNEL', '_TFX_SOFT', '_TFX_EMISSIVE'] as const;
+export const TFX_KEYWORDS = ['_TFX_FLIPBOOK', '_TFX_DISTORTION', '_TFX_NOISE', '_TFX_RAMP', '_TFX_DISSOLVE', '_TFX_FRESNEL', '_TFX_SOFT', '_TFX_EMISSIVE', '_TFX_REFRACTION'] as const;
 export const TFX_PARAMS: readonly { name: string; type: 'float' | 'vec4' }[] = [
   { name: '_TfxFlipbookBlend', type: 'float' },
   { name: '_TfxDistortionStrength', type: 'float' },
@@ -31,6 +32,10 @@ export const TFX_PARAMS: readonly { name: string; type: 'float' | 'vec4' }[] = [
   { name: '_TfxFresnelBias', type: 'float' },
   { name: '_TfxSoftDistance', type: 'float' },
   { name: '_TfxEmissiveIntensity', type: 'float' },
+  { name: '_TfxRefractionStrength', type: 'float' },
+  { name: '_TfxRefractionScale', type: 'float' },
+  { name: '_TfxRefractionScroll', type: 'vec4' },
+  { name: '_TfxRefractionSource', type: 'vec4' },
 ];
 
 // T5 integer hash (32-bit unsigned) and tileable value noise, period 8 cells; fbm up to 4 octaves.
@@ -113,6 +118,15 @@ export function buildTfx(inp: TfxInputs, params: TfxParams, keywords: Iterable<s
   // emissive
   if (kw.has('_TFX_EMISSIVE')) {
     s = { ...s, rgb: mul(s.rgb, params._TfxEmissiveIntensity) };
+  }
+  // refraction
+  if (kw.has('_TFX_REFRACTION')) {
+    const t0 = add(mul(s.uv, params._TfxRefractionScale), mul(inp.time, params._TfxRefractionScroll.xy));
+    const t1 = tfxValueNoise(t0, float(1.0), float(2.0));
+    const t2 = tfxValueNoise(t0, float(1.0), float(3.0));
+    const t3 = params._BaseMap.sample(s.uv);
+    const t4 = params.tfxScene(add(inp.screenUv, mul(add(add(mul(mul(sub(vec2(t1, t2), float(0.5)), float(2.0)), params._TfxRefractionSource.x), mul(mul(sub(s.uv, float(0.5)), float(2.0)), params._TfxRefractionSource.y)), mul(sub(mul(t3.xy, float(2.0)), float(1.0)), params._TfxRefractionSource.z)), mul(params._TfxRefractionStrength, s.alpha))));
+    s = { ...s, rgb: mul(t4.rgb, s.rgb) };
   }
   return { color: s.rgb, alpha: s.alpha };
 }
