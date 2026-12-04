@@ -5,6 +5,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { playFx } from '../../../runtimes/web/src/effect';
+import { FxBatch } from '../../../runtimes/web/src/batch';
 import { texturesReady } from '../../../runtimes/web/src/textures';
 import { createRenderer } from '../../../runtimes/web/src/renderer';
 import { startClock, type FxEvent, type Fxir } from '@tavlei-fx/spec';
@@ -93,6 +94,8 @@ type Stage = {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   inst: ReturnType<typeof playFx>;
+  /** The shared batch the play draws in (the `createFx` path); flushed after every step. */
+  batch: FxBatch;
   draw: () => void;
   drawCalls: () => number;
   dispose: () => void;
@@ -155,12 +158,16 @@ async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: Ha
 
   const oneShot = fx.taxonomy.lifecycle === 'one_shot';
   const point = rig.point ?? DEFAULT_POINT;
+  // the play draws in a shared batch, as through createFx (made right before the play: the same uuid draw order as a
+  // batch the play owns)
+  const batch = new FxBatch(kind === 'webgpu' ? 'tsl' : 'glsl');
+  scene.add(batch.object);
   const inst = playFx(fx, {
+    batch,
     element,
     from: oneShot ? rig.from : point,
     to: oneShot ? rig.to : point,
     seed,
-    ...(kind === 'webgpu' ? { kind: 'tsl' as const } : {}),
   });
   scene.add(inst.object);
   const ground = rig.ground ?? DEFAULT_GROUND;
@@ -170,7 +177,7 @@ async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: Ha
     disc.position.y = ground.y - 0.001;
     scene.add(disc);
   }
-  return { canvas, scene, camera, inst, draw, drawCalls, dispose };
+  return { canvas, scene, camera, inst, batch, draw, drawCalls, dispose };
 }
 
 /** A generator that counts its draws. */
@@ -233,6 +240,7 @@ async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind
   let steps = 0;
   const step = () => {
     const ev = inst.step(STEP);
+    stage.batch.flush();
     steps++;
     ev.forEach((e, i) => events.push({ ...e, step: steps === 1 && i < startCount ? 0 : steps }));
     if (!stopped && steps / 60 >= loop!.end - 1e-9) {

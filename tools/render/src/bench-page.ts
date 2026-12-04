@@ -1,6 +1,7 @@
 // Runs inside Chromium (bundled by bench.ts). Frame time of N simultaneous plays of one effect on a WebGPURenderer.
 import * as THREE from 'three';
 import { playFx } from '../../../runtimes/web/src/effect';
+import { FxBatch } from '../../../runtimes/web/src/batch';
 import { texturesReady } from '../../../runtimes/web/src/textures';
 import { createRenderer } from '../../../runtimes/web/src/renderer';
 import type { Fxir } from '@tavlei-fx/spec';
@@ -11,6 +12,10 @@ export type BenchResult = {
   backend: string;
   plays: number;
   frames: number;
+  /** 'shared': all plays draw in one `FxBatch` (as `createFx` does); 'own': each play owns its batches. */
+  batching: 'shared' | 'own';
+  /** Draw calls of the last measured frame. */
+  drawCalls: number;
   /** Mean of (simulation step + render submit + GPU done) per frame, ms. */
   frameMs: number;
   /** Mean CPU part (step of all instances + render call), ms. */
@@ -20,7 +25,7 @@ export type BenchResult = {
   peakParticles: number;
 };
 
-async function bench(fx: Fxir, rig: Rig, element: string, view: RigView, plays: number, warmup: number, frames: number): Promise<BenchResult> {
+async function bench(fx: Fxir, rig: Rig, element: string, view: RigView, plays: number, warmup: number, frames: number, batching: 'shared' | 'own' = 'shared'): Promise<BenchResult> {
   const [w, h] = rig.size;
   const canvas = document.createElement('canvas');
   canvas.width = w;
@@ -49,7 +54,9 @@ async function bench(fx: Fxir, rig: Rig, element: string, view: RigView, plays: 
   const from = oneShot ? rig.from : pt, to = oneShot ? rig.to : pt;
   // Every play at the rig position: the worst case for overdraw. Starts are staggered across the effect's duration, and
   // a finished play restarts (pooling), so 100 plays are alive for the whole measurement.
-  const insts = Array.from({ length: plays }, () => playFx(fx, { element, from, to, seed: 1, kind: 'tsl' }));
+  const batch = batching === 'shared' ? new FxBatch('tsl') : undefined;
+  if (batch) scene.add(batch.object);
+  const insts = Array.from({ length: plays }, () => playFx(fx, { element, from, to, seed: 1, kind: 'tsl', batch }));
   insts.forEach((i) => scene.add(i.object));
   await texturesReady();
   const dt = 1 / 60;
@@ -57,9 +64,11 @@ async function bench(fx: Fxir, rig: Rig, element: string, view: RigView, plays: 
   insts.forEach((inst, k) => {
     for (let s = 0; s < Math.floor((k / plays) * lead); s++) inst.step(dt);
   });
+  batch?.flush();
   const device = backend.device;
   const times: number[] = [], cpu: number[] = [];
   let peak = 0;
+  let drawCalls = 0;
   for (let f = 0; f < warmup + frames; f++) {
     const t0 = performance.now();
     let particles = 0;
@@ -68,7 +77,9 @@ async function bench(fx: Fxir, rig: Rig, element: string, view: RigView, plays: 
       inst.step(dt);
       particles += (inst as unknown as { systems: { particleNum: number }[] }).systems.reduce((n, s) => n + s.particleNum, 0);
     }
+    batch?.flush();
     renderer.render(scene, camera);
+    drawCalls = renderer.info.render.drawCalls;
     const t1 = performance.now();
     await device.queue.onSubmittedWorkDone();
     const t2 = performance.now();
@@ -84,7 +95,7 @@ async function bench(fx: Fxir, rig: Rig, element: string, view: RigView, plays: 
   const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length;
   const sorted = [...times].sort((a, b) => a - b);
   return {
-    backend: 'webgpu', plays, frames,
+    backend: 'webgpu', plays, frames, batching, drawCalls,
     frameMs: mean(times), cpuMs: mean(cpu),
     p95Ms: sorted[Math.floor(0.95 * (sorted.length - 1))]!, maxMs: sorted[sorted.length - 1]!,
     peakParticles: peak,
