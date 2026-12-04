@@ -6,16 +6,24 @@ using UnityEngine.Rendering;
 
 namespace Tavlei.Fx
 {
-    /// <summary>Builds Shuriken particle systems from FXIR. Mirrors runtimes/web/src/quarks-map.ts.</summary>
+    /// <summary>Builds Shuriken particle systems from FXIR. Mirrors runtimes/web/src/quarks-map.ts. One emitter = one
+    /// ParticleSystem; each FXIR module maps in its own file under Modules/.</summary>
     public static class FxBuilder
     {
         /// <summary>Unity gradients hold at most 8 colour and 8 alpha keys.</summary>
-        public const int MaxGradientKeys = 8;
+        public const int MaxGradientKeys = FxConvert.MaxGradientKeys;
         const string ShaderName = "Universal Render Pipeline/Particles/Unlit";
         static readonly Dictionary<string, Material> Materials = new Dictionary<string, Material>();
 
-        /// <summary>Root object with one child ParticleSystem per emitter (same order, named by emitter id). Systems are
-        /// stopped; <see cref="FxHandle.Step"/> drives them.</summary>
+        /// <summary>Vertex streams the uber-shader reads (T13); set on every emitter.</summary>
+        static readonly List<ParticleSystemVertexStream> Streams = new List<ParticleSystemVertexStream>
+        {
+            ParticleSystemVertexStream.Position, ParticleSystemVertexStream.Color, ParticleSystemVertexStream.UV,
+            ParticleSystemVertexStream.UV2, ParticleSystemVertexStream.AnimBlend, ParticleSystemVertexStream.AgePercent,
+        };
+
+        /// <summary>Root object with one ParticleSystem per emitter, named by emitter id (sub emitters under their parent),
+        /// plus <c>light:&lt;id&gt;</c> lights. Systems are stopped; <see cref="FxHandle.Step"/> drives them.</summary>
         public static GameObject Build(FxirEffect fx, string element)
         {
             if (element == null) element = fx.DefaultElement;
@@ -25,34 +33,51 @@ namespace Tavlei.Fx
             {
                 var em = fx.Emitters[i];
                 var g = Elements.GradientFor(fx, em.Id, element);
-                gradients.Add(ToGradient(g, "elements." + element + ".gradients." + em.Id, em.Id));
+                gradients.Add(FxConvert.ToGradient(g, "elements." + element + ".gradients." + em.Id, em.Id));
             }
 
             var root = new GameObject("fx:" + fx.Id);
+            var systems = new Dictionary<string, ParticleSystem>();
             for (var i = 0; i < fx.Emitters.Count; i++)
-                BuildEmitter(fx, i, gradients[i], root.transform);
+                systems[fx.Emitters[i].Id] = BuildEmitter(fx, i, gradients[i], root.transform);
+            Modules.SubEmitters.Wire(fx, systems, root.transform);
+            Modules.Lights.Build(fx, element, root.transform);
             return root;
         }
 
-        static void BuildEmitter(FxirEffect fx, int index, Gradient gradient, Transform parent)
+        static ParticleSystem BuildEmitter(FxirEffect fx, int index, Gradient gradient, Transform root)
         {
             var em = fx.Emitters[index];
+            var path = "emitters[" + index + "]";
             var go = new GameObject(em.Id);
-            go.transform.SetParent(parent, false);
+            go.transform.SetParent(root, false);
             var ps = go.AddComponent<ParticleSystem>();
             ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             ps.useAutoRandomSeed = false;
             ps.randomSeed = (uint)(fx.Seed + index);
 
+            ApplyMain(ps, fx, em);
+            ApplyEmission(ps, em);
+            ApplyShape(ps.shape, em.Shape);
+            ApplyOverLifetime(ps, em, gradient);
+            Modules.TextureSheet.Apply(ps, em, path);
+            Modules.Noise.Apply(ps, em);
+            Modules.Collision.Apply(ps, em, root);
+            ApplyRenderer(ps, em, path);
+            return ps;
+        }
+
+        static void ApplyMain(ParticleSystem ps, FxirEffect fx, FxirEmitter em)
+        {
             var phase = fx.Phases.Find(p => p.Name == em.Phase);
             var main = ps.main;
             main.playOnAwake = false;
             main.duration = Mathf.Max(0.05f, (float)(phase != null ? phase.End - phase.Start : fx.Duration));
             main.loop = em.Loop;
-            main.startLifetime = Curve(em.Lifetime);
-            main.startSpeed = Curve(em.Speed);
-            main.startSize = Curve(em.Size);
-            if (em.Rotation != null) main.startRotation = Curve(em.Rotation);
+            main.startLifetime = FxConvert.Curve(em.Lifetime);
+            main.startSpeed = FxConvert.Curve(em.Speed);
+            main.startSize = FxConvert.Curve(em.Size);
+            if (em.Rotation != null) main.startRotation = FxConvert.Curve(em.Rotation);
             // FXIR intensity is a linear multiplier (web: startColor = intensity); Unity colours are sRGB here.
             var k = Mathf.LinearToGammaSpace((float)em.Render.Intensity);
             main.startColor = new Color(k, k, k, 1f);
@@ -61,7 +86,10 @@ namespace Tavlei.Fx
             main.maxParticles = em.MaxParticles;
             main.gravityModifier = 0f;
             main.cullingMode = ParticleSystemCullingMode.AlwaysSimulate;
+        }
 
+        static void ApplyEmission(ParticleSystem ps, FxirEmitter em)
+        {
             var emission = ps.emission;
             emission.enabled = true;
             emission.rateOverTime = (float)em.Rate;
@@ -69,9 +97,10 @@ namespace Tavlei.Fx
             for (var b = 0; b < bursts.Length; b++)
                 bursts[b] = new ParticleSystem.Burst((float)em.Bursts[b].Time, (short)em.Bursts[b].Count);
             emission.SetBursts(bursts);
+        }
 
-            ApplyShape(ps.shape, em.Shape);
-
+        static void ApplyOverLifetime(ParticleSystem ps, FxirEmitter em, Gradient gradient)
+        {
             var col = ps.colorOverLifetime;
             col.enabled = true;
             col.color = new ParticleSystem.MinMaxGradient(gradient);
@@ -80,7 +109,7 @@ namespace Tavlei.Fx
             {
                 var sol = ps.sizeOverLifetime;
                 sol.enabled = true;
-                sol.size = new ParticleSystem.MinMaxCurve(1f, LinearCurve(em.SizeOverLifetime));
+                sol.size = new ParticleSystem.MinMaxCurve(1f, FxConvert.LinearCurve(em.SizeOverLifetime));
             }
             if (em.Gravity.HasValue && em.Gravity.Value != 0)
             {
@@ -96,32 +125,27 @@ namespace Tavlei.Fx
             {
                 var vel = ps.velocityOverLifetime;
                 vel.enabled = true;
-                vel.space = main.simulationSpace == ParticleSystemSimulationSpace.World
+                vel.space = ps.main.simulationSpace == ParticleSystemSimulationSpace.World
                     ? ParticleSystemSimulationSpace.World : ParticleSystemSimulationSpace.Local;
                 var v = Coords.ToUnity((em.Velocity[0], em.Velocity[1], em.Velocity[2]));
                 vel.x = (float)v.x;
                 vel.y = (float)v.y;
                 vel.z = (float)v.z;
             }
+        }
 
-            var r = go.GetComponent<ParticleSystemRenderer>();
-            r.sharedMaterial = MaterialFor(em.Render.Texture, em.Render.Blend);
+        static void ApplyRenderer(ParticleSystem ps, FxirEmitter em, string path)
+        {
+            var r = ps.GetComponent<ParticleSystemRenderer>();
+            var material = MaterialFor(em.Render.Texture, em.Render.Blend);
+            r.sharedMaterial = material;
             r.shadowCastingMode = ShadowCastingMode.Off;
             r.receiveShadows = false;
             r.minParticleSize = 0f;
             r.maxParticleSize = 10f;
-            if (em.Render.Mode == "stretched")
-            {
-                // FXIR: length = size + speed * stretch (spec/src/semantics/render.ts).
-                var (lengthScale, velocityScale) = RenderSemantics.UnityStretchScales(em.Render.Stretch);
-                r.renderMode = ParticleSystemRenderMode.Stretch;
-                r.velocityScale = (float)velocityScale;
-                r.lengthScale = (float)lengthScale;
-            }
-            else
-            {
-                r.renderMode = ParticleSystemRenderMode.Billboard;
-            }
+            r.SetActiveVertexStreams(Streams);
+            Modules.MeshRender.Apply(ps, r, em, path);
+            Modules.Trail.Apply(ps, r, em, material, path);
         }
 
         static void ApplyShape(ParticleSystem.ShapeModule shape, FxirShape s)
@@ -156,50 +180,10 @@ namespace Tavlei.Fx
             }
         }
 
-        static ParticleSystem.MinMaxCurve Curve(FxRange r) =>
-            r.Min == r.Max ? new ParticleSystem.MinMaxCurve((float)r.Min) : new ParticleSystem.MinMaxCurve((float)r.Min, (float)r.Max);
-
-        /// <summary>FXIR gradient (sRGB) to a Unity gradient. Unity converts particle colours to linear in Linear space.</summary>
-        static Gradient ToGradient(FxGradient g, string path, string emitterId)
+        /// <summary>URP Particles/Unlit per texture and blend (T13 replaces this with the uber-shader material plans).</summary>
+        static Material MaterialFor(FxTextureRef texture, string blend)
         {
-            if (g.Keys.Count > MaxGradientKeys)
-                throw new FxirException(path, "emitter \"" + emitterId + "\" gradient has " + g.Keys.Count +
-                                              " keys; Unity supports at most " + MaxGradientKeys);
-            if (g.Keys.Count == 0)
-                throw new FxirException(path, "emitter \"" + emitterId + "\" gradient has no keys");
-            var colors = new GradientColorKey[g.Keys.Count];
-            var alphas = new GradientAlphaKey[g.Keys.Count];
-            for (var i = 0; i < g.Keys.Count; i++)
-            {
-                var k = g.Keys[i];
-                colors[i] = new GradientColorKey(new Color(k.R, k.G, k.B), k.T);
-                alphas[i] = new GradientAlphaKey(k.A, k.T);
-            }
-            var u = new Gradient { mode = GradientMode.Blend };
-            u.SetKeys(colors, alphas);
-            return u;
-        }
-
-        static AnimationCurve LinearCurve(List<FxCurveKey> keys)
-        {
-            var c = new AnimationCurve();
-            for (var i = 0; i < keys.Count; i++)
-            {
-                var inT = i > 0 ? Slope(keys[i - 1], keys[i]) : 0f;
-                var outT = i < keys.Count - 1 ? Slope(keys[i], keys[i + 1]) : 0f;
-                c.AddKey(new Keyframe((float)keys[i].T, (float)keys[i].Value, inT, outT));
-            }
-            c.preWrapMode = WrapMode.ClampForever;
-            c.postWrapMode = WrapMode.ClampForever;
-            return c;
-        }
-
-        static float Slope(FxCurveKey a, FxCurveKey b) =>
-            b.T > a.T ? (float)((b.Value - a.Value) / (b.T - a.T)) : 0f;
-
-        static Material MaterialFor(string texture, string blend)
-        {
-            var key = texture + "/" + blend;
+            var key = (string)texture + "/" + blend;
             if (Materials.TryGetValue(key, out var m) && m != null) return m;
             var shader = Shader.Find(ShaderName);
             if (shader == null) throw new InvalidOperationException("shader \"" + ShaderName + "\" not found; is URP installed?");
@@ -219,8 +203,7 @@ namespace Tavlei.Fx
             m.DisableKeyword("_SOFTPARTICLES_ON");
             m.DisableKeyword("_FADING_ON");
             m.renderQueue = (int)RenderQueue.Transparent;
-            var tex = FxTextures.Get(texture);
-            m.SetTexture("_BaseMap", tex);
+            m.SetTexture("_BaseMap", FxTextures.Get(texture));
             m.SetColor("_BaseColor", Color.white);
             Materials[key] = m;
             return m;

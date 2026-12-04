@@ -41,7 +41,33 @@ namespace Tavlei.Fx.Testbed.Tests
         public void Events_json_records_hit_at_step_66_for_the_orb()
         {
             var dir = RunList("hit", "[{\"fx\":\"FX\",\"element\":\"fire\",\"seed\":1,\"out\":\"OUT/a\"}]");
-            Assert.AreEqual("[{\"kind\":\"hit\",\"step\":66}]", File.ReadAllText(Path.Combine(dir, "a", "events.json")));
+            var events = File.ReadAllText(Path.Combine(dir, "a", "events.json"));
+            StringAssert.Contains("{\"kind\":\"hit\",\"step\":66}", events);
+            // rig v1 (T11): every clock event with its step; start events at step 0; stepping runs on to the end
+            Assert.AreEqual("[{\"kind\":\"phase\",\"phase\":\"anticipation\",\"step\":0}," +
+                            "{\"kind\":\"phase\",\"phase\":\"travel\",\"step\":18}," +
+                            "{\"kind\":\"phase\",\"phase\":\"impact\",\"step\":66},{\"kind\":\"hit\",\"step\":66}," +
+                            "{\"kind\":\"phase\",\"phase\":\"linger\",\"step\":84},{\"kind\":\"done\",\"step\":120}]", events);
+        }
+
+        static string FixturePath(string name) =>
+            Path.Combine(OrbFixture.RepoRoot, "spec", "test", "fixtures", name + ".json").Replace("\\", "/");
+
+        [Test]
+        public void Loop_fixture_renders_12_frames_with_stop_at_loop_end_and_done()
+        {
+            var dir = RunList("loop", "[{\"fx\":\"" + FixturePath("loop-min") + "\",\"element\":\"fire\",\"seed\":1,\"out\":\"OUT/a\"}]");
+            for (var i = 0; i < 12; i++) Assert.IsTrue(File.Exists(Path.Combine(dir, "a", "frame_" + i.ToString("00") + ".png")), "frame " + i);
+            var events = File.ReadAllText(Path.Combine(dir, "a", "events.json"));
+            StringAssert.Contains("{\"kind\":\"phase\",\"phase\":\"outro\",\"step\":79}", events); // stop requested once the clock reached loop.end (step 78); its events come out of step 79
+            StringAssert.EndsWith("{\"kind\":\"done\",\"step\":120}]", events);
+        }
+
+        [Test]
+        public void Compound_fixture_fires_proc_at_step_0()
+        {
+            var dir = RunList("compound", "[{\"fx\":\"" + FixturePath("compound-min") + "\",\"element\":\"fire\",\"seed\":1,\"out\":\"OUT/a\"}]");
+            StringAssert.Contains("{\"kind\":\"phase\",\"phase\":\"proc\",\"step\":0}", File.ReadAllText(Path.Combine(dir, "a", "events.json")));
         }
 
         [Test]
