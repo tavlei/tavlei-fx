@@ -99,8 +99,11 @@ class DriftBehavior implements Behavior {
 /** Pure mapping of one FXIR emitter (with the gradient chosen for the element) to quarks parameters. */
 export function toQuarksConfig(em: Emitter, gradient: Gradient, textures: TextureSet): QuarksSystemParams {
   const r = em.render;
+  // FXIR v1 adds spark/noise and { file } textures; the web runtime maps them in T8.
+  const map = typeof r.texture === 'string' && r.texture in textures ? textures[r.texture as keyof TextureSet] : undefined;
+  if (!map) throw new Error(`emitter "${em.id}": texture ${JSON.stringify(r.texture)} is not supported by this runtime yet`);
   const material = new THREE.MeshBasicMaterial({
-    map: textures[r.texture],
+    map,
     transparent: true,
     depthWrite: false,
     blending: r.blend === 'additive' ? THREE.AdditiveBlending : THREE.NormalBlending,
