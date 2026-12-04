@@ -44,9 +44,16 @@ export class TrailShape implements Behavior {
   reset(): void {}
 }
 
+/**
+ * A trail on a `local` emitter records *world* positions (Unity: trails.worldSpace on a local-space system): the particle
+ * rides its anchor and the ribbon stays behind it, which is what a projectile trail needs. quarks does this with a
+ * world-space system whose particles follow their local origin. A `world` emitter's trail follows its free particles.
+ */
 export function applyTrail(params: QuarksSystemParams, em: Emitter): void {
   if (!em.trail) return;
   params.renderMode = RenderMode.Trail;
-  params.rendererEmitterSettings = { startLength: new ConstantValue(RECORDS_PER_SECOND), followLocalOrigin: false };
+  const local = em.space === 'local';
+  if (local) params.worldSpace = true;
+  params.rendererEmitterSettings = { startLength: new ConstantValue(RECORDS_PER_SECOND), followLocalOrigin: local };
   params.behaviors!.push(new TrailShape(em.trail));
 }

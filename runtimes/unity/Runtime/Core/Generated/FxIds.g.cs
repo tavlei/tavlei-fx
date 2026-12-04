@@ -3,12 +3,24 @@ namespace Tavlei.Fx
 {
     public static class FxIds
     {
+        public static class Explosion
+        {
+            public const string Small = "explosion/small";
+        }
+        public static class Impact
+        {
+            public const string Spark = "impact/spark";
+        }
         public static class Projectile
         {
             public const string Orb = "projectile/orb";
         }
-        public static readonly string[] All = { "projectile/orb" };
+        public static class Slash
+        {
+            public const string Arc = "slash/arc";
+        }
+        public static readonly string[] All = { "explosion/small", "impact/spark", "projectile/orb", "slash/arc" };
         /// <summary>Every authored effect and style, "role/variant/style".</summary>
-        public static readonly string[] Keys = { "projectile/orb/toon" };
+        public static readonly string[] Keys = { "explosion/small/toon", "impact/spark/toon", "projectile/orb/toon", "slash/arc/toon" };
     }
 }

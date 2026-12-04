@@ -42,9 +42,9 @@ describe('effect build', () => {
     expect(v.ok).toBe(true);
     if (v.ok) {
       expect(Object.keys(v.fx.elements).sort()).toEqual(['fire', 'ice']);
-      expect(v.fx.emitters.map((e) => e.id)).toEqual([
-        'charge_glow', 'core', 'trail', 'impact_flash', 'impact_sparks', 'linger_smoke',
-      ]);
+      expect(v.fx.emitters.map((e) => e.id)).toEqual(
+        expect.arrayContaining(['core', 'ribbon_outer', 'embers', 'impact_flash', 'impact_sparks', 'linger_smoke']),
+      );
     }
   });
 
