@@ -28,10 +28,14 @@ namespace Tavlei.Fx
         public static Material For(MaterialPlan plan, Texture baseTex) => For(plan, baseTex, CullMode.Off);
 
         /// <summary>As <see cref="For(MaterialPlan, Texture)"/> with a cull mode (<c>_TfxCull</c>; FXIR render.cull on mesh emitters).</summary>
-        public static Material For(MaterialPlan plan, Texture baseTex, CullMode cull)
+        public static Material For(MaterialPlan plan, Texture baseTex, CullMode cull) => For(plan, baseTex, cull, 1f);
+
+        /// <summary>As <see cref="For(MaterialPlan, Texture, CullMode)"/> with FXIR render.intensity: a linear multiplier on the
+        /// particle's rgb (<c>_TfxColorScale</c>). It cannot ride on the particle colour, which Unity clamps at 1 (Color32).</summary>
+        public static Material For(MaterialPlan plan, Texture baseTex, CullMode cull, float intensity)
         {
             if (plan == null) throw new ArgumentNullException(nameof(plan));
-            var key = Key(plan, baseTex) + "|cull=" + (int)cull;
+            var key = Key(plan, baseTex) + "|cull=" + (int)cull + "|i=" + intensity.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
             if (Cache.TryGetValue(key, out var m) && m != null) return m;
             var shader = Shader.Find(ShaderName);
             if (shader == null)
@@ -47,6 +51,7 @@ namespace Tavlei.Fx
             m.SetFloat("_SrcBlend", (float)src);
             m.SetFloat("_DstBlend", (float)dst);
             m.SetFloat("_TfxCull", (float)cull);
+            m.SetFloat("_TfxColorScale", intensity);
             m.renderQueue = (int)RenderQueue.Transparent;
             m.SetTexture("_BaseMap", baseTex);
             foreach (var kw in plan.Keywords) m.EnableKeyword(kw);

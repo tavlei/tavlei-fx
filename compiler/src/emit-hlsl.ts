@@ -118,9 +118,12 @@ export function emitHlsl(): string {
     '[Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst blend", Float) = 1',
     // FXIR render.cull (mesh emitters; the builder sets it). Default Off: billboards draw whatever their winding.
     '[Enum(UnityEngine.Rendering.CullMode)] _TfxCull ("Cull", Float) = 0',
+    // FXIR render.intensity (the builder sets it). Unity keeps particle colours as Color32, which clamps at 1, so the
+    // multiplier rides on the material instead of the vertex colour (the web multiplies the vertex colour).
+    '_TfxColorScale ("Colour scale (render.intensity)", Float) = 1',
     ...params.map((p) => (p.vec ? `${p.name} ("${p.name}", Vector) = (0, 0, 0, 0)` : `${p.name} ("${p.name}", Float) = 0`)),
   ];
-  const cbuffer = [`float ${TIME_PARAM};`, 'float _SrcBlend;', 'float _DstBlend;', 'float _TfxCull;',
+  const cbuffer = [`float ${TIME_PARAM};`, 'float _SrcBlend;', 'float _DstBlend;', 'float _TfxCull;', 'float _TfxColorScale;',
     ...params.map((p) => `${p.vec ? 'float4' : 'float'} ${p.name};`)];
   const inputLines: Record<keyof typeof INPUTS, string> = {
     uv: 'IN.uvs.xy',
@@ -203,7 +206,7 @@ ${cbuffer.map((l) => `                ${l}`).join('\n')}
                 Varyings o;
                 VertexPositionInputs p = GetVertexPositionInputs(IN.positionOS.xyz);
                 o.positionCS = p.positionCS;
-                o.color = IN.color;
+                o.color = float4(IN.color.rgb * _TfxColorScale, IN.color.a);
                 o.uvs = IN.uvs;
                 o.blendAge = IN.blendAge;
                 o.normalWS = TransformObjectToWorldNormal(IN.normalOS);

@@ -12,7 +12,7 @@ import {
   SubParticleEmitMode,
   TrailParticle,
 } from 'three.quarks';
-import { proceduralMesh, type Emitter, type FxEvent, type Fxir, type Vec3 } from '@tavlei-fx/spec';
+import { proceduralMesh, proceduralTexture, type Emitter, type FxEvent, type Fxir, type Vec3 } from '@tavlei-fx/spec';
 import { playFx, type FxInstance } from '../src/effect';
 import { toQuarksConfig } from '../src/quarks-map';
 import { materialTexture } from '../src/material';
@@ -176,6 +176,16 @@ describe('modules: textures', () => {
     expect(textures.spark).toBe(getTextures().spark);
     const c = cfg(em({}, { texture: 'spark' }));
     expect(materialTexture(c.material as THREE.Material)).toBe(textures.spark);
+  });
+
+  it('procedural textures put the top row (y down) at v = 1, as file textures and Unity do', () => {
+    // WebGL uploads data row 0 at v = 0. Parity batch 2: the rows went in top first, so every procedural texture was
+    // upside down against Unity (beam guide ray noise, slash streaks).
+    const alpha = proceduralTexture('noise', 64);
+    const data = textures.noise.image.data as Uint8Array;
+    for (let y = 0; y < 64; y++)
+      for (let x = 0; x < 64; x++) expect(data[((63 - y) * 64 + x) * 4 + 3], `${x},${y}`).toBe(alpha[y * 64 + x]);
+    expect(textures.noise.flipY).toBe(false);
   });
 
   it('{ file } textures load from runtimes/web/assets', () => {
