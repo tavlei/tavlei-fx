@@ -18,7 +18,8 @@ where they differ.
 ## Engines
 - Unity 6, URP first. UPM package in `runtimes/unity`. ParticleSystem (Shuriken) built from FXIR; no VFX Graph assets.
 - Godot 4.4+ (Forward+, Mobile, Compatibility). Addon in `runtimes/godot`. Second release, after launch.
-- three.js WebGPU with WebGL2 fallback, on three.quarks. npm package in `runtimes/web`.
+- three.js on three.quarks, both renderers: classic `WebGLRenderer` (GLSL, launch path and parity reference) and
+  `WebGPURenderer` (TSL). npm package in `runtimes/web`.
 
 ## Work
 - Board = who does what (`scripts/task`, needs `jq`). Lanes as labels: `lane:unity`, `lane:no-unity`, `lane:blender`, `lane:owner`.

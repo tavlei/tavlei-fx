@@ -53,7 +53,7 @@ batchmode render, parity report.
    phase events, homing motion, effect meshes (procedural ring/cone/crescent + glTF).
 3. Element palettes as hex ramps in `taxonomy/element.yaml`; tint fallback when an effect has no element override.
 4. Effect registry and loader by id in both runtimes; Unity API `Fx.Play/Status/Loop`, pooling; web `fx.play`.
-5. three.js WebGPU path with WebGL2 fallback.
+5. three.js on both renderers: classic `WebGLRenderer` (GLSL) and `WebGPURenderer` (TSL); решение Claude 05.12.
 6. Unity editor window «effect browser» and bake-to-prefab.
 7. 10 reference effects across roles (projectile, slash, aoe/nova, beam, shield, status, explosion, impact, pickup,
    environment loop), toon and realistic where 1b allows; parity on all 10; calibrate thresholds.
