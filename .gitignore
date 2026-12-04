@@ -20,3 +20,4 @@ tools/progress/state.json
 !spec/bin/
 !compiler/bin/
 !tools/cli/bin/
+site/dist/

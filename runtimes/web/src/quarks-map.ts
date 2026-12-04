@@ -8,7 +8,6 @@ import {
   ConstantColor,
   ConstantValue,
   Gradient as QGradient,
-  IntervalValue,
   PiecewiseBezier,
   PointEmitter,
   RenderMode,
@@ -19,20 +18,23 @@ import {
   type Behavior,
   type EmitterShape,
   type ParticleSystemParameters,
-  type ValueGenerator,
 } from 'three.quarks';
-import type { Curve, Emitter, Gradient, Range } from '@tavlei-fx/spec';
-import type { TextureSet } from './textures';
+import type { Curve, Emitter, Gradient } from '@tavlei-fx/spec';
+import { textureFor, type TextureSet } from './textures';
+import { toValue } from './modules/values';
+import { applyTextureSheet } from './modules/texture-sheet';
+import { noiseBehavior } from './modules/noise';
+import { collisionBehavior } from './modules/collision';
+import { applyTrail } from './modules/trail';
+import { applyMesh } from './modules/mesh';
+
+export { toValue };
 
 export type QuarksSystemParams = ParticleSystemParameters;
 
 const DEG = Math.PI / 180;
 /** Guess (not set by the owner): FXIR `gravity` is a downward acceleration in m/s². */
 const GRAVITY_DIR = new QVector3(0, -1, 0);
-
-export function toValue(r: Range): ValueGenerator {
-  return typeof r === 'number' ? new ConstantValue(r) : new IntervalValue(r[0], r[1]);
-}
 
 /** sRGB hex to linear RGB through three's colour management. */
 function linear(hex: string): QVector3 {
@@ -96,14 +98,25 @@ class DriftBehavior implements Behavior {
   reset(): void {}
 }
 
-/** Pure mapping of one FXIR emitter (with the gradient chosen for the element) to quarks parameters. */
-export function toQuarksConfig(em: Emitter, gradient: Gradient, textures: TextureSet): QuarksSystemParams {
+const RENDER_MODES = {
+  billboard: RenderMode.BillBoard,
+  stretched: RenderMode.StretchedBillBoard,
+  horizontal: RenderMode.HorizontalBillBoard,
+  mesh: RenderMode.Mesh, // geometry from modules/mesh.ts
+} as const;
+
+/** Options the instance passes in: a `{ file }` mesh hands its geometry over once fetched. */
+export type QuarksMapOptions = { onMeshFile?: (g: THREE.BufferGeometry) => void };
+
+/**
+ * Pure mapping of one FXIR emitter (with the gradient chosen for the element) to quarks parameters. Behaviour order:
+ * colour, size, forces (gravity, drift), noise, collision (needs the final velocity), then module extras (frames,
+ * trail shape).
+ */
+export function toQuarksConfig(em: Emitter, gradient: Gradient, textures: TextureSet, o: QuarksMapOptions = {}): QuarksSystemParams {
   const r = em.render;
-  // FXIR v1 adds spark/noise and { file } textures; the web runtime maps them in T8.
-  const map = typeof r.texture === 'string' && r.texture in textures ? textures[r.texture as keyof TextureSet] : undefined;
-  if (!map) throw new Error(`emitter "${em.id}": texture ${JSON.stringify(r.texture)} is not supported by this runtime yet`);
   const material = new THREE.MeshBasicMaterial({
-    map,
+    map: textureFor(r.texture, textures),
     transparent: true,
     depthWrite: false,
     blending: r.blend === 'additive' ? THREE.AdditiveBlending : THREE.NormalBlending,
@@ -112,6 +125,10 @@ export function toQuarksConfig(em: Emitter, gradient: Gradient, textures: Textur
   if (em.sizeOverLifetime) behaviors.push(toSizeOverLife(em.sizeOverLifetime));
   if (em.gravity) behaviors.push(new ApplyForce(GRAVITY_DIR, new ConstantValue(em.gravity)));
   if (em.velocity) behaviors.push(new DriftBehavior(em.velocity));
+  const noise = noiseBehavior(em);
+  if (noise) behaviors.push(noise);
+  const collision = collisionBehavior(em);
+  if (collision) behaviors.push(collision);
 
   const params: QuarksSystemParams = {
     looping: em.loop,
@@ -132,11 +149,16 @@ export function toQuarksConfig(em: Emitter, gradient: Gradient, textures: Textur
     worldSpace: em.space === 'world',
     behaviors,
     material,
-    renderMode: r.mode === 'stretched' ? RenderMode.StretchedBillBoard : RenderMode.BillBoard,
+    renderMode: RENDER_MODES[r.mode],
   };
-  if (em.rotation !== undefined) params.startRotation = toValue(em.rotation);
+  // FXIR rotation is in degrees, quarks wants radians (stage 0 passed degrees; no stage 0 effect sets rotation).
+  if (em.rotation !== undefined) params.startRotation = toValue(em.rotation, DEG);
   // FXIR length = size + speed * stretch; needs the vertex patch in quarks-patch.ts (quarks multiplies both by size).
   if (r.mode === 'stretched') params.rendererEmitterSettings = { speedFactor: r.stretch ?? 0, lengthFactor: 1 };
+
+  // FXIR v1 modules (runtimes/web/src/modules)
+  applyTextureSheet(params, em);
+  applyMesh(params, em, o.onMeshFile);
+  applyTrail(params, em); // a trail emitter draws as a ribbon (overrides the render mode)
   return params;
 }
-
