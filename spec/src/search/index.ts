@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { load as yamlLoad } from 'js-yaml';
 import type { Taxonomy } from '../taxonomy';
-import { normalize, segment, termKey } from './text';
+import { segment, termKey } from './text';
+import { suggestIds } from '../suggest';
 
 export type CatalogCell = {
   key: string;
@@ -273,31 +274,7 @@ export function searchEffects(index: SearchIndex, phrase: string, opts: SearchOp
   return hits.slice(0, limit).map(({ demand: _d, rank: _r, ...h }) => h);
 }
 
-function levenshtein(a: string, b: string): number {
-  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i++) {
-    const cur = [i];
-    for (let j = 1; j <= b.length; j++)
-      cur[j] = Math.min(prev[j]! + 1, cur[j - 1]! + 1, prev[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1));
-    prev = cur;
-  }
-  return prev[b.length]!;
-}
-
 /** "Did you mean": up to 3 known ids or axis values close to a mistyped one (`projectle` -> `projectile`). */
 export function suggest(index: SearchIndex, unknownId: string): string[] {
-  const bad = normalize(unknownId).replace(/ /g, '_');
-  if (!bad) return [];
-  const max = bad.length <= 4 ? 1 : bad.length <= 8 ? 2 : 3;
-  return index.vocabulary
-    .map((v) => {
-      let d = levenshtein(bad, v);
-      // a bare variant ("orb") may stand for "projectile/orb"; cost one more than an exact variant
-      if (!bad.includes('/') && v.includes('/')) d = Math.min(d, levenshtein(bad, v.split('/')[1]!) + 1);
-      return { v, d };
-    })
-    .filter((x) => x.d <= max)
-    .sort((a, b) => a.d - b.d || (a.v < b.v ? -1 : 1))
-    .slice(0, 3)
-    .map((x) => x.v);
+  return suggestIds(unknownId, index.vocabulary);
 }
