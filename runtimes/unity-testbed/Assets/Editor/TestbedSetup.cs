@@ -29,6 +29,8 @@ namespace Tavlei.Fx.Testbed
             asset.supportsHDR = false;
             asset.msaaSampleCount = 1;
             asset.renderScale = 1f;
+            asset.supportsCameraDepthTexture = true;
+            asset.supportsCameraOpaqueTexture = true;
             EditorUtility.SetDirty(asset);
             GraphicsSettings.defaultRenderPipeline = asset;
             var current = QualitySettings.GetQualityLevel();

@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Create a fresh Unity project with com.tavlei.fx + URP, run one EditMode test file in it, print the result line.
+#   scripts/fresh-unity-project <dir> <testFile.cs> [--keep]
+# Used by the Unity package's own checks: proves the package works in a project that is not the testbed.
+set -euo pipefail
+export PYTHONUTF8=1
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+keep=0; args=()
+for a in "$@"; do if [ "$a" = "--keep" ]; then keep=1; else args+=("$a"); fi; done
+[ "${#args[@]}" -eq 2 ] || { echo "usage: scripts/fresh-unity-project <dir> <testFile.cs> [--keep]" >&2; exit 2; }
+dir="${args[0]}"; test_file="${args[1]}"
+[ -f "$test_file" ] || { echo "error: test file $test_file not found" >&2; exit 2; }
+[ ! -e "$dir" ] || { echo "error: $dir exists. Pick a new directory." >&2; exit 2; }
+
+v="$(sed -n 's/^m_EditorVersion: //p' "$root/runtimes/unity-testbed/ProjectSettings/ProjectVersion.txt" | tr -d '\r')"
+if [ -n "${UNITY:-}" ]; then exe="$UNITY"
+elif [ "$(uname -s)" = Darwin ]; then exe="/Applications/Unity/Hub/Editor/$v/Unity.app/Contents/MacOS/Unity"
+else exe="/c/Program Files/Unity/Hub/Editor/$v/Editor/Unity.exe"; fi
+[ -x "$exe" ] || { echo "error: Unity not found at $exe (set UNITY)" >&2; exit 1; }
+host() { if command -v cygpath >/dev/null; then cygpath -w "$1"; else echo "$1"; fi; }
+
+mkdir -p "$(dirname "$dir")"; dir="$(cd "$(dirname "$dir")" && pwd)/$(basename "$dir")"
+cleanup() { if [ "$keep" -eq 0 ]; then rm -rf "$dir"; fi; }
+trap cleanup EXIT
+log="$dir.log"
+
+echo "== create project $dir"
+"$exe" -batchmode -nographics -noaudio -silent-crashes -createProject "$(host "$dir")" -quit -logFile "$(host "$log")" || true
+[ -f "$dir/Packages/manifest.json" ] || { echo "error: project was not created; see $log" >&2; exit 1; }
+
+pkg="$root/runtimes/unity"
+python - "$dir/Packages/manifest.json" "$pkg" "$(grep -o '"com.unity.render-pipelines.universal": "[^"]*"' "$root/runtimes/unity-testbed/Packages/manifest.json" | cut -d'"' -f4)" <<'PY'
+import json, sys
+path, pkg, urp = sys.argv[1:4]
+m = json.load(open(path))
+d = m["dependencies"]
+d["com.tavlei.fx"] = "file:" + pkg.replace("\\", "/")
+d["com.unity.render-pipelines.universal"] = urp
+d.setdefault("com.unity.test-framework", "1.6.0")
+m["testables"] = sorted(set(m.get("testables", [])) | {"com.tavlei.fx"})
+json.dump(m, open(path, "w"), indent=2)
+PY
+
+mkdir -p "$dir/Assets/Tests"
+cp "$test_file" "$dir/Assets/Tests/"
+cat > "$dir/Assets/Tests/FreshProject.Tests.asmdef" <<'ASM'
+{
+  "name": "FreshProject.Tests",
+  "references": [ "UnityEngine.TestRunner", "UnityEditor.TestRunner", "Tavlei.Fx", "Tavlei.Fx.Core" ],
+  "includePlatforms": [ "Editor" ],
+  "overrideReferences": true,
+  "precompiledReferences": [ "nunit.framework.dll" ],
+  "autoReferenced": false,
+  "defineConstraints": [ "UNITY_INCLUDE_TESTS" ]
+}
+ASM
+
+echo "== run EditMode tests"
+xml="$dir/editmode.xml"; code=0
+"$exe" -batchmode -nographics -noaudio -silent-crashes -projectPath "$(host "$dir")" -runTests -testPlatform EditMode \
+  -testResults "$(host "$xml")" -logFile "$(host "$log")" || code=$?
+if [ ! -f "$xml" ]; then
+  echo "error: no test results (Unity exit $code); errors from the log:" >&2
+  grep -E "error CS|Exception|Error:" "$log" | head -20 >&2 || true
+  exit 1
+fi
+run="$(grep -m1 -o '<test-run [^>]*>' "$xml")"
+line=""
+for k in result total passed failed skipped; do line="$line$k=$(echo "$run" | grep -o " $k=\"[^\"]*\"" | cut -d'"' -f2) "; done
+echo "$line"
+[ "$keep" -eq 1 ] || rm -f "$log"
+echo "$run" | grep -q 'result="Passed"'
