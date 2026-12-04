@@ -45,7 +45,7 @@ class Instance implements FxInstance {
     private from: Vec3,
     private to: Vec3,
   ) {
-    this.hitAt = hitTime(fx);
+    this.hitAt = hitTime(fx) ?? Infinity;
     this.object.name = `fx:${fx.id}`;
     this.object.add(this.renderer);
     for (const a of ANCHORS) {

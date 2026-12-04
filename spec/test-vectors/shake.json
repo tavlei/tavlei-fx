@@ -1,0 +1,14 @@
+{
+  "about": "mulberry32 and camera shake. rng {seed, expected: first values, compare with 'tolerance'}; shake {shake: {amplitude, frequency, seconds}, tau, seed, expected: [x,y,z]}. Phase is irrelevant to the offset.",
+  "tolerance": 1e-09,
+  "rng": [
+    {"seed": 1, "expected": [0.6270739405881613]}
+  ],
+  "shake": [
+    {"name": "tau 0", "shake": {"amplitude": 0.1, "frequency": 20, "seconds": 0.4}, "tau": 0, "seed": 7, "expected": [0.007347685682224273, 0.03795364574734533, 0]},
+    {"name": "tau 0.05", "shake": {"amplitude": 0.1, "frequency": 20, "seconds": 0.4}, "tau": 0.05, "seed": 7, "expected": [0.005625571850452927, 0.03174390467482023, 0]},
+    {"name": "tau 0.2", "shake": {"amplitude": 0.1, "frequency": 20, "seconds": 0.4}, "tau": 0.2, "seed": 7, "expected": [0.0018369214205560616, -0.006514707536791353, 0]},
+    {"name": "tau = seconds is zero", "shake": {"amplitude": 0.1, "frequency": 20, "seconds": 0.4}, "tau": 0.4, "seed": 7, "expected": [0, 0, 0]},
+    {"name": "tau beyond seconds is zero", "shake": {"amplitude": 0.1, "frequency": 20, "seconds": 0.4}, "tau": 1, "seed": 7, "expected": [0, 0, 0]}
+  ]
+}
