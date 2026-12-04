@@ -180,7 +180,7 @@ namespace Tavlei.Fx.Testbed.Tests
             Assert.IsFalse(light.enabled, "intro: off");
             Steps(h, 41); // t = 0.7
             Assert.IsTrue(light.enabled);
-            Assert.AreEqual(0.75f, light.intensity, 1e-3f);
+            Assert.AreEqual(0.75f / Mathf.PI, light.intensity, 1e-3f, "curve 0.75 in three.js units; URP has no 1/pi in Lambert");
             Assert.AreEqual(new Vector3(1, 1, 1), light.transform.position); // anchor: target
         }
 

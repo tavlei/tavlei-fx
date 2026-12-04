@@ -30,16 +30,37 @@ namespace Tavlei.Fx
                 throw new FxirException(path, "emitter \"" + emitterId + "\" gradient has no keys");
             var colors = new GradientColorKey[g.Keys.Count];
             var alphas = new GradientAlphaKey[g.Keys.Count];
+            var times = KeyTimes(g);
             for (var i = 0; i < g.Keys.Count; i++)
             {
                 var k = g.Keys[i];
-                colors[i] = new GradientColorKey(new Color(k.R, k.G, k.B), k.T);
-                alphas[i] = new GradientAlphaKey(k.A, k.T);
+                colors[i] = new GradientColorKey(new Color(k.R, k.G, k.B), times[i]);
+                alphas[i] = new GradientAlphaKey(k.A, times[i]);
             }
             var u = new Gradient { mode = GradientMode.Blend };
             u.SetKeys(colors, alphas);
             return u;
         }
+
+        /// <summary>Hard band edges (two keys at one time, as FXIR writes them) are drawn wrong by the particle renderer: it
+        /// blends towards the next key across the whole band (burn ring in parity batch 1). Key times as Unity keeps them
+        /// (16-bit), each strictly after the one before: a repeated time moves the later key <see cref="EdgeStep"/> on
+        /// (at t = 1 the earlier key moves back instead).</summary>
+        public static float[] KeyTimes(FxGradient g)
+        {
+            var t = new float[g.Keys.Count];
+            for (var i = 0; i < t.Length; i++)
+            {
+                t[i] = Mathf.Clamp01(g.Keys[i].T);
+                if (i == 0 || t[i] > t[i - 1] + EdgeStep / 2) continue;
+                if (t[i - 1] + EdgeStep <= 1f) t[i] = t[i - 1] + EdgeStep;
+                else { t[i] = 1f; t[i - 1] = 1f - EdgeStep; }
+            }
+            return t;
+        }
+
+        /// <summary>Gap between the two keys of a hard band edge: 8/65535, a few steps of Unity's 16-bit key time.</summary>
+        public const float EdgeStep = 8f / 65535f;
 
         /// <summary>Piecewise linear AnimationCurve through the keys, clamped outside.</summary>
         public static AnimationCurve LinearCurve(List<FxCurveKey> keys)
