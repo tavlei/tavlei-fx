@@ -9,3 +9,5 @@ UserSettings/
 .godot/
 *.pyc
 tools/progress/state.json
+.venv-k6/
+probe-out/

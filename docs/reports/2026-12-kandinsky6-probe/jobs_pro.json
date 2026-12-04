@@ -1,0 +1,30 @@
+[
+  {
+    "id": "fire_explosion_small",
+    "seeds": [
+      13
+    ],
+    "prompt": "Visual effects stock footage on a pure black background, shot from far away: a small realistic fireball explosion floating in the middle of a large empty black frame. The explosion is small and occupies only the central third of the frame, with wide empty black margins on all sides that it never touches. A white-hot flash, then rolling orange and deep red flames that cool into dark grey smoke and fade fully to black. Static locked-off tripod camera, no zoom, no camera movement. No ground, no environment, no people, no text. Photorealistic fluid simulation. Audio: one deep explosion boom and a fading rumble. No dialogue, music, text or logos."
+  },
+  {
+    "id": "smoke_puff_small",
+    "seeds": [
+      23
+    ],
+    "prompt": "Visual effects stock footage on a pure black background, shot from far away: a small single puff of soft grey smoke bursts out in the middle of a large empty black frame, billows into rolling curls and dissipates completely. The puff stays small, occupying only the central third of the frame, with wide black margins on all sides that it never touches. Softly lit from above. Static locked-off tripod camera, no camera movement. No ground, no environment, no people, no text. Photorealistic fluid simulation. Audio: a soft whoosh. No dialogue, music, text or logos."
+  },
+  {
+    "id": "lightning_impact_small",
+    "seeds": [
+      63
+    ],
+    "prompt": "Visual effects element on a pure black background: a lightning impact flash in the middle of a large empty black frame, shot from far away; the whole effect stays small, inside the central third of the frame, with wide black margins on all sides that it never touches. A jagged bright blue-white electric bolt strikes down to a point at the centre, an intense white flash bursts out with branching crackling electric arcs and small sparks, then everything flickers and fades completely into the black. Static locked-off camera, no camera movement. Pure black void, no ground, no clouds, no environment, no people, no text. High quality game visual effect. Audio: a sharp thunder crack and electric buzzing crackle. No dialogue, music, text or logos."
+  },
+  {
+    "id": "toon_fire_burst",
+    "seeds": [
+      71
+    ],
+    "prompt": "Stylized cartoon visual effect on a pure black background: a toon fire burst in the exact centre of the frame, cel-shaded 2D anime effect animation with flat colours and hard-edged colour bands: a pale yellow core, a bright orange band and a dark red outer band, no gradients. Bold lobed flame shapes pop out with a quick overshoot, then shrink into a few round flat dark smoke puffs and vanish into the black. Hand-drawn animation look, limited palette. Static locked-off camera, no camera movement. Pure black void, no ground, no environment, no characters, no text. Audio: a punchy cartoon whoosh and pop. No dialogue, music, text or logos."
+  }
+]
