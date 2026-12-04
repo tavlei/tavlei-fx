@@ -30,7 +30,8 @@ and embedded by AI agents from one phrase, launched loudly for GitHub stars.
 ## Owner gates (Danila)
 | Gate | Needed before | Card |
 |---|---|---|
-| Final name (candidates «tavlei Open FX 3D», «tavlei Open FX»; OpenFX name clash risk) | reserving npm/OpenUPM names, stage 3 | #8 |
+| Final name: **`tavlei-fx`** (decided 04.12) | — | #8 (closed) |
+| Critic deadlock: an effect fails the critic 3 rounds, or < half of a batch passes (guess) → stop that cell/style, Studio Inbox item with frames and scores | any factory run | per case |
 | Look of the first effect in both engines | stage 1 start | stage 0 T11 |
 | Style probe pick (which 1–2 extra styles) and texture generators that pass | stage 2 style guides | stage 1b |
 | Who picks effects; who runs video and X | stage 2 step 7 (human pick) | #11 |
@@ -103,6 +104,16 @@ the final name, posts (X, Show HN, Reddit, Habr, zh/ja accounts), catalog listin
 ### Stage 6 — Godot (second release)
 Godot addon (`GPUParticles3D` from FXIR), `.gdshader` compiler target, Godot headless render and parity, Godot Asset
 Library listing, second announcement; Hugging Face dataset «brief ↔ FXIR ↔ frames» as a further news hook.
+
+## Parallel from day one
+Danila 04.12: parallelism matters. Beside the stage 0 chain, start now what does not depend on it: the live progress
+page, the model licence/selection research for 1b and the critic, then the Blender flipbook probe (1b.1) and style
+guides research (2.2). Keep 3–4 agents busy; after every report start the next independent card.
+
+## Live progress page
+`tools/progress/` on http://localhost:4799: overall bar, a bar per stage (from board 4 cards), a bar per library
+category (taxonomy roles: picked effects vs. core-set/catalog cells), the current stage and the running agents
+(from a local state file the orchestrator updates at every event).
 
 ## Board sync
 Cards per stage task go on board 4 with Stage, Area, Priority and lane labels; card #15 (Godot addon) moves to stage 6;
