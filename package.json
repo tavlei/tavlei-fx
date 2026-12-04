@@ -1,0 +1,19 @@
+{
+  "name": "tavlei-fx",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "workspaces": [
+    "spec"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "tsc -b spec",
+    "fx:build": "echo not yet: Task 5",
+    "fx:check": "echo not yet: Task 5"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

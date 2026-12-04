@@ -2,6 +2,7 @@
 # Run the repo checks locally (the same as CI will). Needs uv.
 #   scripts/check         everything available so far
 #   scripts/check lint    lint only
+#   scripts/check unity   Unity testbed EditMode tests (Task 9; skipped until then)
 # Grows with the project: compiler tests, FXIR schema validation, web/Godot/Unity runtime tests, parity renders.
 set -euo pipefail
 export PYTHONUTF8=1
@@ -20,8 +21,29 @@ tests() {
   echo "== memory tests"; uv run --quiet --frozen --project memory pytest -q memory/tests
 }
 
+node_checks() {
+  echo "== npm ci"; npm ci --silent
+  echo "== typecheck"; npm run --silent typecheck
+  echo "== npm test"; npm test --silent
+  echo "== fx:check"; npm run --silent fx:check
+}
+
+dotnet_tests() {
+  local proj="runtimes/unity/Tests~/Core.Tests"
+  if [ -d "$proj" ]; then
+    echo "== dotnet test"; dotnet test "$proj" --nologo -v q
+  else
+    echo "skip: Task 8"
+  fi
+}
+
+unity_tests() {
+  echo "skip: Task 9"
+}
+
 case "${1:-all}" in
   lint) lint ;;
-  all) lint; tests ;;
-  *) echo "usage: scripts/check [lint|all]" >&2; exit 2 ;;
+  unity) unity_tests ;;
+  all) lint; tests; node_checks; dotnet_tests ;;
+  *) echo "usage: scripts/check [lint|unity|all]" >&2; exit 2 ;;
 esac
