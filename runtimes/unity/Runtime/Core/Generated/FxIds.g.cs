@@ -7,10 +7,6 @@ namespace Tavlei.Fx
         {
             public const string Pillar = "beam/pillar";
         }
-        public static class Nova
-        {
-            public const string Ring = "nova/ring";
-        }
         public static class Projectile
         {
             public const string Orb = "projectile/orb";
@@ -19,8 +15,8 @@ namespace Tavlei.Fx
         {
             public const string Dome = "shield/dome";
         }
-        public static readonly string[] All = { "beam/pillar", "nova/ring", "projectile/orb", "shield/dome" };
+        public static readonly string[] All = { "beam/pillar", "projectile/orb", "shield/dome" };
         /// <summary>Every authored effect and style, "role/variant/style".</summary>
-        public static readonly string[] Keys = { "beam/pillar/toon", "nova/ring/toon", "projectile/orb/toon", "shield/dome/toon" };
+        public static readonly string[] Keys = { "beam/pillar/toon", "projectile/orb/toon", "shield/dome/toon" };
     }
 }
