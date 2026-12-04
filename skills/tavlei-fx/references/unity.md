@@ -68,7 +68,7 @@ Overloads:
 - `FxPlay.OnHit(Action<FxHitEvent>)` (`e.Position`, `e.Id`, `e.Element`), `.On("impact", Action)` (a phase name of the
   effect, else an error that lists them), `.OnDone(Action)`, `.Stop()`, `.Done`; `FxLoop.Stop()`, `.Done`;
   `FxStatus.Remove()`, `.Remaining` (seconds left).
-- `Fx.DefaultStyle = "realistic";` once at startup sets the style for every call (default `"toon"`).
+- `Fx.DefaultStyle = "realistic";` once at startup sets the style for every call. Without it an effect plays its default style: `toon`, else `realistic`, else the alphabetically first. An unknown style throws `FxNotFoundException` naming the available styles.
 - Opt-in feel: `Fx.ShakeCamera = Camera.main;` and `Fx.Hitstop += seconds => ...;`.
 
 The short id form works too: `Fx.Play("nova/ring:ice", transform.position)`.

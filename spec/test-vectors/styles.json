@@ -1,0 +1,10 @@
+{
+  "order": ["toon", "realistic"],
+  "cases": [
+    { "styles": ["toon"], "default": "toon" },
+    { "styles": ["realistic", "toon"], "default": "toon" },
+    { "styles": ["anime", "realistic"], "default": "realistic" },
+    { "styles": ["sci_fi_holo", "anime"], "default": "anime" },
+    { "styles": ["sci_fi_holo", "anime", "realistic", "toon"], "default": "toon" }
+  ]
+}

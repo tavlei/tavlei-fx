@@ -24,14 +24,34 @@ namespace Tavlei.Fx.Core.Tests
         }
 
         [Fact]
-        public void StylesKeepKeyOrderAndDefaultIsToonElseFirst()
+        public void StylesKeepKeyOrderAndDefaultFollowsTheFixedOrder()
         {
             string asked = null;
-            var reg = new FxRegistry(new[] { "a/b/realistic", "a/b/toon", "c/d/anime", "c/d/realistic" }, k => { asked = k; return Json; });
+            var reg = new FxRegistry(new[] { "a/b/realistic", "a/b/toon", "c/d/anime", "c/d/realistic", "e/f/sci_fi_holo", "e/f/anime" }, k => { asked = k; return Json; });
             Assert.Equal(new[] { "realistic", "toon" }, reg.Styles("a/b"));
             reg.Get("a/b"); Assert.Equal("a/b/toon", asked);
-            reg.Get("c/d"); Assert.Equal("c/d/anime", asked);
+            reg.Get("c/d"); Assert.Equal("c/d/realistic", asked);
             reg.Get("c/d", "realistic"); Assert.Equal("c/d/realistic", asked);
+            reg.Get("e/f"); Assert.Equal("e/f/anime", asked);
+        }
+
+        [Fact]
+        public void DefaultStyleEqualsTypeScriptVectors()
+        {
+            var vec = JObject.Parse(File.ReadAllText(Path.Combine(Paths.RepoRoot(), "spec", "test-vectors", "styles.json")));
+            Assert.Equal(vec["order"].Select(x => x.Value<string>()).ToArray(), Suggest.StyleOrder);
+            foreach (var c in vec["cases"])
+                Assert.Equal(c["default"].Value<string>(), Suggest.DefaultStyle(c["styles"].Select(x => x.Value<string>()).ToArray()));
+            Assert.Null(Suggest.DefaultStyle(new string[0]));
+        }
+
+        [Fact]
+        public void UnknownStyleSuggestsAvailableStyles()
+        {
+            var reg = new FxRegistry(new[] { "a/b/toon", "a/b/realistic" }, k => Json);
+            var ex = Assert.Throws<FxNotFoundException>(() => reg.Get("a/b", "realistc"));
+            Assert.Equal("unknown style \"realistc\". Did you mean \"realistic\"?", ex.Message);
+            Assert.Equal(new[] { "realistic" }, ex.Suggestions);
         }
 
         [Fact]

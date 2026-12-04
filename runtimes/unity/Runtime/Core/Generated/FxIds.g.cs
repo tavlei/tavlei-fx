@@ -20,5 +20,7 @@ namespace Tavlei.Fx
             public const string Burn = "status/burn";
         }
         public static readonly string[] All = { "environment_loop/torch", "pickup/coin", "projectile/orb", "status/burn" };
+        /// <summary>Every authored effect and style, "role/variant/style".</summary>
+        public static readonly string[] Keys = { "environment_loop/torch/toon", "pickup/coin/toon", "projectile/orb/toon", "status/burn/toon" };
     }
 }
