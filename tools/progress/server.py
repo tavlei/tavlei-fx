@@ -1,0 +1,274 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pyyaml"]
+# ///
+"""Live progress page for tavlei-fx.
+
+  uv run tools/progress/server.py serve [--port 4799]
+  uv run tools/progress/server.py now "text"
+  uv run tools/progress/server.py agent <id> name=... task=... model=... lane=... state=running|done|failed
+  uv run tools/progress/server.py agent-rm <id>
+"""
+import json
+import re
+import subprocess
+import sys
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+STATE = HERE / "state.json"
+BOARD_TTL = 60
+STALE_SECONDS = 30 * 60
+
+STAGES = [
+    ("0", "0 Каркас"),
+    ("1", "1 Компилятор и рантаймы"),
+    ("2", "2 Фабрика"),
+    ("3", "3 Skills и галерея"),
+    ("4", "4 Масштаб"),
+    ("5", "5 Запуск"),
+    ("6", "6 Godot"),
+]
+STATUSES = ["Todo", "In Progress", "In Review", "Done"]
+
+
+# ---------- pure aggregation ----------
+
+def norm_status(s):
+    s = (s or "").strip()
+    if s in STATUSES:
+        return s
+    return "Todo"  # Backlog and anything unknown count as not started
+
+
+def stage_key(item):
+    if (item.get("title") or "").startswith("[Этап 6]"):
+        return "6"
+    st = (item.get("stage") or "").strip()
+    return st.split(" ")[0] if st else ""
+
+
+def is_epic(item):
+    return item.get("kind") == "Epic" or (item.get("title") or "").startswith("[Epic]")
+
+
+def aggregate_board(items):
+    """Overall and per-stage done/total over non-epic cards."""
+    cards = [i for i in items if not is_epic(i)]
+    stages = {k: {"key": k, "name": n, "done": 0, "total": 0, "cards": []} for k, n in STAGES}
+    for c in cards:
+        k = stage_key(c)
+        if k not in stages:
+            continue
+        status = norm_status(c.get("status"))
+        s = stages[k]
+        s["total"] += 1
+        s["done"] += status == "Done"
+        num = c.get("number") or (c.get("content") or {}).get("number")
+        s["cards"].append({"number": num, "title": c.get("title"), "status": status,
+                           "labels": c.get("labels") or []})
+    lst = list(stages.values())
+    done = sum(s["done"] for s in lst)
+    total = sum(s["total"] for s in lst)
+    current = None
+    for s in lst:
+        if s["total"] and s["done"] < s["total"] and s["key"] != "6":
+            current = s["key"]
+            break
+    if current is None:
+        current = next((s["key"] for s in lst if s["total"] and s["done"] < s["total"]), None)
+    return {"overall": {"done": done, "total": total}, "stages": lst, "current_stage": current}
+
+
+def core_set_cells(root):
+    text = (Path(root) / "taxonomy" / "core-set.md").read_text(encoding="utf-8")
+    cells = re.findall(r"^\|\s*\d+\s*\|\s*`([^`]+)`", text, re.M)
+    return cells
+
+
+def _entry_role(entry):
+    if isinstance(entry, str):
+        key = entry
+    elif isinstance(entry, dict):
+        key = next((str(entry[k]) for k in ("cell", "effect", "id", "key") if entry.get(k)), "")
+    else:
+        return None
+    return key.split("/")[0] if "/" in key else None
+
+
+def count_picks(root):
+    """Return {role: n} from picks/*.yaml; entries without a role count under None."""
+    counts = {}
+    d = Path(root) / "picks"
+    if not d.is_dir():
+        return counts
+    for f in sorted(list(d.glob("*.yaml")) + list(d.glob("*.yml"))):
+        try:
+            data = yaml.safe_load(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(data, dict):
+            data = next((v for v in data.values() if isinstance(v, list)), [])
+        if not isinstance(data, list):
+            continue
+        for e in data:
+            r = _entry_role(e)
+            counts[r] = counts.get(r, 0) + 1
+    return counts
+
+
+def category_progress(root):
+    root = Path(root)
+    role_yaml = yaml.safe_load((root / "taxonomy" / "role.yaml").read_text(encoding="utf-8"))
+    groups = [{"id": g["id"], "name": g["name"], "target": 0, "made": 0, "picked": 0}
+              for g in role_yaml.get("groups", [])]
+    by_id = {g["id"]: g for g in groups}
+    role_group = {v["id"]: v["group"] for v in role_yaml.get("values", []) if v.get("group")}
+    for cell in core_set_cells(root):
+        g = role_group.get(cell.split("/")[0])
+        if g in by_id:
+            by_id[g]["target"] += 1
+    eff = root / "effects"
+    if eff.is_dir():
+        for role, g in role_group.items():
+            d = eff / role
+            if d.is_dir():
+                by_id[g]["made"] += sum(1 for _ in d.rglob("*.fx.json"))
+    for role, n in count_picks(root).items():
+        g = role_group.get(role)
+        if g in by_id:
+            by_id[g]["picked"] += n
+    return groups
+
+
+# ---------- state ----------
+
+def load_state():
+    try:
+        return json.loads(STATE.read_text(encoding="utf-8"))
+    except Exception:
+        return {"now": "", "agents": {}, "updated": None}
+
+
+def save_state(st):
+    st["updated"] = time.time()
+    STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def cli(argv):
+    st = load_state()
+    st.setdefault("agents", {})
+    cmd = argv[0]
+    if cmd == "now":
+        st["now"] = " ".join(argv[1:])
+    elif cmd == "agent":
+        aid = argv[1]
+        a = st["agents"].setdefault(aid, {"since": time.time()})
+        for kv in argv[2:]:
+            k, _, v = kv.partition("=")
+            a[k] = v
+    elif cmd == "agent-rm":
+        st["agents"].pop(argv[1], None)
+    else:
+        raise SystemExit(__doc__)
+    save_state(st)
+
+
+# ---------- board ----------
+
+_board = {"t": 0, "items": None, "error": None}
+
+
+def fetch_board():
+    if _board["items"] is not None and time.time() - _board["t"] < BOARD_TTL:
+        return _board["items"], _board["error"]
+    try:
+        out = subprocess.run(
+            ["gh", "project", "item-list", "4", "--owner", "tavlei", "--format", "json", "--limit", "300"],
+            capture_output=True, text=True, timeout=45, encoding="utf-8")
+        if out.returncode != 0:
+            raise RuntimeError(out.stderr.strip()[:200])
+        items = json.loads(out.stdout)["items"]
+        for i in items:
+            i["number"] = (i.get("content") or {}).get("number")
+        _board.update(t=time.time(), items=items, error=None)
+    except Exception as e:  # keep serving the last good data
+        _board["error"] = str(e)
+        _board["t"] = time.time() - BOARD_TTL + 10  # retry in 10 s
+        if _board["items"] is None:
+            _board["items"] = []
+    return _board["items"], _board["error"]
+
+
+def build_progress():
+    items, err = fetch_board()
+    st = load_state()
+    now = time.time()
+    agents = []
+    for aid, a in (st.get("agents") or {}).items():
+        agents.append({"id": aid, **a})
+    agents.sort(key=lambda a: a.get("since", 0))
+    updated = st.get("updated")
+    return {
+        "board": aggregate_board(items),
+        "board_error": err,
+        "board_fetched": _board["t"],
+        "categories": category_progress(ROOT),
+        "now": st.get("now", ""),
+        "agents": agents,
+        "state_updated": updated,
+        "state_age": (now - updated) if updated else None,
+        "stale": (updated is None) or (now - updated > STALE_SECONDS),
+        "server_time": now,
+    }
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def _send(self, code, body, ctype):
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        path = self.path.split("?")[0]
+        if path == "/api/progress":
+            try:
+                body = json.dumps(build_progress(), ensure_ascii=False).encode("utf-8")
+                self._send(200, body, "application/json; charset=utf-8")
+            except Exception as e:
+                self._send(500, json.dumps({"error": str(e)}).encode(), "application/json")
+        elif path in ("/", "/index.html"):
+            self._send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
+        else:
+            self._send(404, b"not found", "text/plain")
+
+
+def serve(port):
+    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    print(f"tavlei-fx progress: http://localhost:{port}", flush=True)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if not a:
+        raise SystemExit(__doc__)
+    if a[0] == "serve":
+        port = int(a[a.index("--port") + 1]) if "--port" in a else 4799
+        serve(port)
+    else:
+        cli(a)
