@@ -1,0 +1,74 @@
+# Axis: intensity. Riot's VFX tiers (03 s.4, [V] via gdad.wiki summary of the League VFX style guide).
+# Visual impact must match gameplay impact. Columns size..silhouette are from that table (relative, not numbers).
+# duration_hint: 03 marks these as [guess]; they are labelled estimate here and are not targets.
+axis: intensity
+values:
+  - id: idle
+    name: Idle
+    description: Ambient or idle particles; must not draw attention.
+    size: small
+    saturation: low
+    opacity: low
+    value_range: narrow
+    silhouette: blurry
+    synonyms:
+      en: [idle, ambient, subtle]
+    verified: sourced
+  - id: basic
+    name: Basic attack
+    description: Frequent small hits and auto-attacks.
+    size: small
+    saturation: low
+    opacity: low
+    value_range: narrow
+    silhouette: simple
+    duration_hint: "0.2-0.6 s (estimate)"
+    synonyms:
+      en: [basic, small, light, auto attack]
+    verified: sourced
+  - id: defensive
+    name: Defensive spell
+    description: Shields, heals, buffs; readable but calm.
+    size: medium
+    saturation: low
+    opacity: low
+    value_range: medium
+    silhouette: blurry
+    synonyms:
+      en: [defensive, support, buff]
+    verified: sourced
+  - id: damage
+    name: Damage spell
+    description: Normal damaging ability.
+    size: medium
+    saturation: high
+    opacity: high
+    value_range: medium
+    silhouette: clear
+    duration_hint: "0.6-1.5 s (estimate)"
+    synonyms:
+      en: [medium, normal, standard]
+    verified: sourced
+  - id: game_changer
+    name: Game changer
+    description: Big ability that changes a fight.
+    size: large
+    saturation: high
+    opacity: high
+    value_range: wide
+    silhouette: clear
+    synonyms:
+      en: [big, large, heavy, major]
+    verified: sourced
+  - id: ultimate
+    name: Ultimate
+    description: Signature move; largest, with camera shake and light.
+    size: largest
+    saturation: highest
+    opacity: highest
+    value_range: widest
+    silhouette: clear, impactful animation
+    duration_hint: "2-5 s plus linger (estimate)"
+    synonyms:
+      en: [ultimate, ult, huge, epic, super]
+    verified: sourced

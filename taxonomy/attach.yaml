@@ -1,0 +1,90 @@
+# Axis: attach. Where the effect lives and what it follows. Decides the runtime call:
+#   point/area -> Fx.Play(id, position) ; from_to/direction -> Fx.Play(id, from:, to:) ; unit -> Fx.Status / Fx.Attach ;
+#   weapon -> Fx.Attach(id, socket) ; screen -> Fx.Screen(id). (API names are a proposal; the runtime spec decides.)
+# Evidence: 01 table 2.1 'attach mode' exposed by only 4/14 catalogs (PD, RS, FB, PX), implicit elsewhere; 02 s.2 targeting
+# modes (self, unit, point, direction, area, line, cone, global, projectile path); rollshade from/to Vector3 or Object3D.
+# No demand signal for this axis.
+axis: attach
+values:
+  - id: caster
+    name: Caster
+    description: Spawned at the caster's socket (hand, chest, feet) and follows the caster.
+    anchors: [hand, chest, feet, origin]
+    follows: true
+    synonyms:
+      en: [self, caster, at hand, around player]
+    synonyms_unverified:
+      ru: [на персонаже, вокруг игрока]
+    verified: sourced
+  - id: unit
+    name: Unit body
+    description: Covers any character's body (overlay, rim, crawling arcs) sized from its bounds; follows it.
+    anchors: [body, head, feet, bounds]
+    follows: true
+    synonyms:
+      en: [on target, on body, overlay, status on character, unit target]
+    synonyms_unverified:
+      ru: [на цели, на теле]
+    verified: sourced
+  - id: point
+    name: World point
+    description: Placed at a static world position (impact point, campfire spot).
+    anchors: [position, normal]
+    follows: false
+    synonyms:
+      en: [point, at position, placed, world space]
+    synonyms_unverified:
+      ru: [в точке]
+    verified: sourced
+  - id: direction
+    name: Direction
+    description: Starts at an origin and goes along a vector with a range (skillshot, cone, line).
+    anchors: [origin, direction, range]
+    follows: false
+    synonyms:
+      en: [direction, skillshot, aimed, forward]
+    synonyms_unverified:
+      ru: [по направлению]
+    verified: sourced
+  - id: from_to
+    name: From A to B
+    description: Travels between two anchors, each a point or a tracked object (homing projectile, beam, chain, tether).
+    anchors: [from, to]
+    follows: true
+    synonyms:
+      en: [from to, between, homing, target locked, tether]
+    synonyms_unverified:
+      ru: [от A к B]
+    verified: sourced
+  - id: area
+    name: Ground area
+    description: Laid on the ground with a radius or shape (decal, telegraph, zone, magic circle, weather volume).
+    anchors: [center, radius, shape]
+    follows: false
+    synonyms:
+      en: [ground, area, aoe, decal, zone, radius]
+      ru: [декаль]
+    synonyms_unverified:
+      ru: [на земле]
+    verified: sourced
+  - id: weapon
+    name: Weapon
+    description: Bound to a weapon socket or blade edge (trail, enchant, muzzle).
+    anchors: [socket, blade_start, blade_end, muzzle]
+    follows: true
+    synonyms:
+      en: [weapon, blade, muzzle, enchant]
+    synonyms_unverified:
+      ru: [на оружии]
+    verified: sourced
+  - id: screen
+    name: Screen
+    description: Camera space (vignette, speed lines, flash, camera-following weather).
+    anchors: [camera]
+    follows: true
+    synonyms:
+      en: [screen, fullscreen, camera, post effect]
+      ja: [ポストエフェクト, 画面効果, 画面演出]
+    synonyms_unverified:
+      ru: [экран, пост-эффект]
+    verified: sourced

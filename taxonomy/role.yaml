@@ -1,0 +1,824 @@
+# Axis: role. What the effect does in gameplay. First segment of the effect id (<role>/<variant>).
+# Fields: attach (usual attach modes, attach.yaml), lifecycle (lifecycle.yaml), phases, anatomy (anatomy.yaml layers),
+# variants (example variant ids for the second id segment; open list), synonyms (from research [S] or standard words),
+# synonyms_unverified (research [U] or not confirmed), demand 1-5, supply (how many of 14 competitor catalogs carry it,
+# research 01 table 2.2), verified (see README).
+# Sources: 01 = competitor catalogs, 02 = game abilities/statuses, 03 = craft vocabulary, 04 = demand and synonyms.
+axis: role
+groups:
+  - {id: combat_hit, name: Hits and blasts}
+  - {id: melee, name: Melee}
+  - {id: delivery, name: Spell and weapon delivery}
+  - {id: area, name: Area}
+  - {id: movement, name: Movement and travel}
+  - {id: defense_support, name: Defense and support}
+  - {id: spawn_death, name: Spawn and death}
+  - {id: feedback, name: Gameplay feedback and rewards}
+  - {id: world, name: World and ambience}
+  - {id: screen, name: Screen}
+values:
+  # ---------------- combat_hit ----------------
+  - id: impact
+    name: Impact / hit
+    group: combat_hit
+    description: Burst where a hit lands; the core of game feel. Spark, flash, small ring.
+    attach: [point, unit]
+    lifecycle: one_shot
+    phases: [impact, dissipation]
+    anatomy: [flash, core, ring, sparks, light, linger]
+    variants: [spark, flash, blunt, critical, magic, parry, block]
+    synonyms:
+      en: [hit, hit effect, impact, strike, hit spark, hit flash, burst]
+      ru: [удар, попадание, эффект попадания]
+      zh: [受击特效, 命中特效, 受击爆点, 受击闪白, 火花]
+      ja: [ヒットエフェクト, 被弾エフェクト, インパクト, ヒット演出, 着弾, 火花, スパーク]
+    synonyms_unverified:
+      ru: [импакт, искры, вспышка]
+      zh: [打击特效]
+    demand: 5
+    demand_note: "04 A2 rank 1 (weight 5): in every pack, fresh tutorials in 2026. Supply 12/14."
+    supply: 12
+    verified: sourced
+  - id: impact_surface
+    name: Surface impact
+    parent: impact
+    group: combat_hit
+    description: Bullet or blow hitting a material; the surface picks debris, dust, sparks and decal (see `surfaces`).
+    attach: [point]
+    lifecycle: one_shot
+    phases: [impact, linger, dissipation]
+    anatomy: [flash, sparks, debris, smoke, decal]
+    variants: [bullet, melee, footstep]
+    synonyms:
+      en: [bullet impact, surface impact, bullet hole, impact decal]
+      ru: [попадание пули]
+      zh: [弹孔]
+      ja: [着弾]
+    synonyms_unverified:
+      ru: [след от пули]
+    demand: 3
+    demand_note: "estimate: shooter need in 02 section 4 is [K]; 04 A2 counts it inside rank 1 (Arsenal 'surface impacts 7'). PD FPS Gun pack 39."
+    supply: 3
+    verified: estimate
+  - id: explosion
+    name: Explosion
+    group: combat_hit
+    description: Blast with flash, fireball, shockwave, smoke, debris, scorch. From grenade pop to nuke.
+    attach: [point]
+    lifecycle: one_shot
+    phases: [anticipation, impact, hold, linger, dissipation]
+    anatomy: [anticipation, flash, core, ring, sparks, debris, smoke, decal, light, distortion]
+    variants: [small, large, nuke, implosion, barrel, magic, plasma]
+    synonyms:
+      en: [explosion, blast, boom, detonation, bomb, nuke]
+      ru: [взрыв]
+      zh: [爆炸]
+      ja: [爆発]
+    synonyms_unverified:
+      zh: [爆破]
+    demand: 5
+    demand_note: "04 A2 rank 2 (weight 5): Explosions 32 (Arsenal), 40 (Eric). Supply 14/14."
+    supply: 14
+    verified: sourced
+  # ---------------- melee ----------------
+  - id: slash
+    name: Slash / melee swing
+    group: melee
+    description: Arc of a weapon swing (sword, claw, axe). Crescent mesh or smear, sparks on contact.
+    attach: [weapon, caster, direction]
+    lifecycle: one_shot
+    phases: [anticipation, impact, dissipation]
+    anatomy: [mesh_shape, trail, sparks, flash, smoke]
+    variants: [arc, cross, spin, thrust, uppercut, claw, ground, combo]
+    synonyms:
+      en: [slash, swipe, cut, sword slash, swoosh, arc, crescent, sword trail]
+      ru: [росчерк, удар мечом]
+      zh: [刀光, 剑光, 剑气, 刀光拖尾, 挥砍轨迹, 残影]
+      ja: [斬撃, スラッシュ, 軌跡, 剣線, 剣戟, 剣残像, 残像]
+    synonyms_unverified:
+      ru: [слэш, взмах меча, след от меча]
+      zh: [斩击]
+    demand: 5
+    demand_note: "04 A2 rank 3 (weight 5): top Gabriel Aguiar video 199K views; recurring forum threads. Supply 11/14."
+    supply: 11
+    verified: sourced
+  - id: weapon_trail
+    name: Weapon trail / enchant
+    parent: slash
+    group: melee
+    description: Ribbon or glow that lives on a weapon while it moves or while an enchant lasts.
+    attach: [weapon]
+    lifecycle: loop
+    phases: [intro, loop, outro]
+    anatomy: [trail, glow, sparks, fresnel_rim]
+    variants: [ribbon, enchant, glow]
+    synonyms:
+      en: [weapon trail, sword trail, ribbon, weapon enchant]
+      ru: [след]
+      zh: [拖尾, 刀光拖尾]
+      ja: [トレイル, 軌跡]
+    synonyms_unverified:
+      ru: [трейл, шлейф, зачарование оружия]
+    demand: 3
+    demand_note: "estimate: Fab sells 'weapon enchantments' packs (04, Mythforge); supply trail 5/14."
+    supply: 5
+    verified: estimate
+  # ---------------- delivery ----------------
+  - id: cast
+    name: Cast / charge-up
+    group: delivery
+    description: Energy gathering at the hand or around the caster before a release; precast loop while channeling.
+    attach: [caster]
+    lifecycle: one_shot
+    phases: [anticipation]
+    anatomy: [anticipation, glow, sparks, ring, light]
+    variants: [charge, channel, precast, hand_flash]
+    synonyms:
+      en: [cast, charge, charge-up, gather, precast, wind-up, channeling]
+      ru: [зарядка]
+      zh: [蓄力, 聚气, 前摇]
+      ja: [チャージ]
+    synonyms_unverified:
+      ru: [каст, накопление]
+      ja: [溜め]
+    demand: 3
+    demand_note: "estimate: channel/charge in 10/14 sampled games (02 s.2); anticipation is a standard phase (03)."
+    verified: estimate
+  - id: muzzle
+    name: Muzzle flash
+    group: delivery
+    description: Short flash at a gun barrel or the start point of a projectile.
+    attach: [weapon, caster]
+    lifecycle: one_shot
+    phases: [impact]
+    anatomy: [flash, core, sparks, smoke, light]
+    variants: [gun, cannon, magic]
+    synonyms:
+      en: [muzzle flash, muzzle, gun fire]
+      ja: [マズルフラッシュ]
+    synonyms_unverified:
+      ru: [дульная вспышка]
+      zh: [枪口火焰, 枪口特效]
+    demand: 4
+    demand_note: "estimate: part of 04 A2 rank 5 bundle (muzzle 30 in Arsenal); supply 8/14."
+    supply: 8
+    verified: estimate
+  - id: projectile
+    name: Projectile
+    group: delivery
+    description: Object travelling from A to B or along a direction (bolt, orb, arrow, missile, bullet tracer).
+    attach: [from_to, direction]
+    lifecycle: loop
+    phases: [travel]
+    anatomy: [core, glow, trail, sparks]
+    variants: [orb, bolt, arrow, missile, tracer, lob, lance, disc, orbiting, bouncing]
+    synonyms:
+      en: [projectile, missile, bullet, bolt, orb, arrow, fireball, shot]
+      ru: [снаряд, проджектайл, пуля, ракета, стрела]
+      zh: [抛射物, 飞行道具, 弹道, 子弹, 飞弹, 火球]
+      ja: [バレット, 弾, 飛び道具, 魔法の矢, 弾丸]
+    demand: 5
+    demand_note: "04 A2 rank 5 (weight 5): Hovl Toon Projectiles 1,468 favourites; projectile in 14/14 games (02)."
+    supply: 7
+    verified: sourced
+  - id: beam
+    name: Beam / laser
+    group: delivery
+    description: Continuous ray between source and target or along a direction; tiling beam plus source and hit flares.
+    attach: [from_to, direction]
+    lifecycle: loop
+    phases: [intro, loop, outro]
+    anatomy: [mesh_shape, core, glow, sparks, flash, light]
+    variants: [laser, ray, tether, pillar]
+    synonyms:
+      en: [beam, laser, ray, lance, tether]
+      ru: [луч, лазер]
+      zh: [光束, 激光, 光柱]
+      ja: [ビーム, レーザー, 光線]
+    synonyms_unverified:
+      zh: [射线]
+    demand: 3.5
+    demand_note: "04 A2 rank 12 (weight 3.5): Eric Beam 29, Aguiar Vertical Beam 58K views. Supply 9/14."
+    supply: 9
+    verified: sourced
+  - id: cone
+    name: Cone / breath
+    group: delivery
+    description: Particle cone from the caster (breath, flamethrower, gust).
+    attach: [caster, direction]
+    lifecycle: loop
+    phases: [intro, loop, outro]
+    anatomy: [core, smoke, sparks, distortion]
+    variants: [breath, flamethrower, spray]
+    synonyms:
+      en: [cone, breath, flamethrower, spray]
+      ru: [огнемёт]
+    synonyms_unverified:
+      ru: [дыхание, конус]
+    demand: 3
+    demand_note: "estimate: cone/breath in 10/14 games (02 s.2); flamethrower in GA, ET, MasterMagicFX 2."
+    verified: estimate
+  - id: chain
+    name: Chain / bounce
+    group: delivery
+    description: Segmented bolt jumping between targets (chain lightning, chain frost).
+    attach: [from_to]
+    lifecycle: one_shot
+    phases: [travel, impact]
+    anatomy: [core, glow, sparks, flash, light]
+    variants: [lightning, bounce]
+    synonyms:
+      en: [chain, chain lightning, bounce, arc]
+      zh: [电弧]
+    synonyms_unverified:
+      ru: [цепная молния]
+    demand: 3
+    demand_note: "estimate: chain in 9/14 games (02 s.2); 04 A2 rank 9 lightning includes chain lightning."
+    verified: estimate
+  - id: sky_strike
+    name: Sky strike / meteor
+    group: delivery
+    description: Something falls from above onto a point (meteor, lightning strike, orbital beam, rain of arrows).
+    attach: [point, area]
+    lifecycle: one_shot
+    phases: [telegraph, travel, impact, linger, dissipation]
+    anatomy: [core, trail, flash, ring, debris, smoke, decal, light]
+    variants: [meteor, lightning_strike, orbital_beam, barrage]
+    synonyms:
+      en: [meteor, comet, meteor rain, lightning strike, orbital strike, barrage, rain of arrows]
+      zh: [陨石, 落雷, 雷击]
+      ja: [落雷]
+    synonyms_unverified:
+      ru: [метеорит, град]
+      zh: [流星, 箭雨]
+      ja: [隕石, メテオ]
+    demand: 3
+    demand_note: "04 A2 rank 20 (weight 3): Aguiar Meteor Rain 70K views. Supply 4/14."
+    supply: 4
+    verified: sourced
+  # ---------------- area ----------------
+  - id: aoe
+    name: Area burst at a point
+    group: area
+    description: Burst over a ground area at a chosen point, usually after a telegraph.
+    attach: [area, point]
+    lifecycle: one_shot
+    phases: [telegraph, impact, linger, dissipation]
+    anatomy: [flash, ring, core, debris, smoke, decal, light]
+    variants: [circle, eruption, spikes]
+    synonyms:
+      en: [aoe, area of effect, area spell, ground burst]
+      ru: [АОЕ-эффект]
+    synonyms_unverified:
+      ru: [удар по области]
+      zh: [范围技能]
+    demand: 3.5
+    demand_note: "04 A2 rank 16 (weight 3.5, shared with ground slam/shockwave); AoE circle in 13/14 games (02)."
+    verified: sourced
+  - id: nova
+    name: Nova / shockwave ring
+    group: area
+    description: Ring expanding from the caster or a point (frost nova, shockwave, pulse).
+    attach: [caster, point]
+    lifecycle: one_shot
+    phases: [anticipation, impact, dissipation]
+    anatomy: [flash, ring, sparks, smoke, distortion]
+    variants: [ring, pulse, shockwave]
+    synonyms:
+      en: [nova, shockwave, ring, pulse, blast wave, ripple]
+      ru: [ударная волна]
+      zh: [冲击波, 冰霜新星]
+      ja: [衝撃波, リング]
+    synonyms_unverified:
+      zh: [环形波, 气浪]
+      ja: [波紋]
+    demand: 3.5
+    demand_note: "estimate: nova in 12/14 games (02); shockwave counted in 04 A2 rank 16."
+    verified: estimate
+  - id: ground_slam
+    name: Ground slam / cracks
+    parent: aoe
+    group: area
+    description: Heavy blow into the ground at the caster; cracks, dust ring, rocks, spikes.
+    attach: [caster, area]
+    lifecycle: one_shot
+    phases: [anticipation, impact, linger, dissipation]
+    anatomy: [flash, ring, debris, dust, decal, environment_interaction]
+    variants: [slam, crack, spikes, quake]
+    synonyms:
+      en: [ground slam, ground crack, quake, ground spike, eruption]
+      ru: [удар по земле, шипы из земли]
+    synonyms_unverified:
+      zh: [地裂, 裂地, 地刺, 砸地]
+      ja: [地割れ, 地面叩きつけ]
+    demand: 3.5
+    demand_note: "04 A2 rank 16 (weight 3.5): Eric Explosion and Crack 40; Arsenal ground slam, ground spikes."
+    verified: sourced
+  - id: line_wave
+    name: Line / wave
+    group: area
+    description: Wave or rectangle sweeping forward from the caster (tsunami, fissure line, wave slash).
+    attach: [caster, direction]
+    lifecycle: one_shot
+    phases: [travel, dissipation]
+    anatomy: [mesh_shape, core, debris, smoke]
+    variants: [wave, fissure, wall]
+    synonyms:
+      en: [wave, line, fissure, wall]
+    synonyms_unverified:
+      ru: [волна]
+      zh: [波]
+    demand: 2.5
+    demand_note: "estimate: line/wave in 10/14 games (02 s.2); no direct demand weight in 04."
+    verified: estimate
+  - id: vortex
+    name: Vortex / tornado
+    group: area
+    description: Rotating column or swirl (tornado, whirlwind, black hole, whirlpool).
+    attach: [point, caster]
+    lifecycle: loop
+    phases: [intro, loop, outro]
+    anatomy: [mesh_shape, smoke, debris, sparks, distortion]
+    variants: [tornado, whirlwind, black_hole, whirlpool]
+    synonyms:
+      en: [tornado, whirlwind, vortex, cyclone, swirl]
+      zh: [龙卷风]
+    synonyms_unverified:
+      ru: [торнадо, вихрь]
+      zh: [旋风]
+      ja: [竜巻, 旋風]
+    demand: 3
+    demand_note: "04 A2 rank 17 (weight 3): Aguiar Fire Tornado 108K views. Supply 8/14."
+    supply: 8
+    verified: sourced
+  - id: zone
+    name: Zone / ground hazard
+    group: area
+    description: Persistent area on the ground (fire patch, poison puddle, ice surface, trap, mine).
+    attach: [area]
+    lifecycle: loop
+    phases: [intro, loop, outro]
+    anatomy: [decal, core, smoke, sparks, linger]
+    variants: [puddle, surface, trap, mine, wall]
+    synonyms:
+      en: [zone, ground effect, puddle, surface, trap, hazard]
+    synonyms_unverified:
+      ru: [зона, лужа, ловушка]
+    demand: 3
+    demand_note: "estimate: trap 11/14 and zone/surface 10/14 games (02 s.2); BG3 surfaces [K]."
+    verified: estimate
+  - id: telegraph
+    name: Telegraph / AoE indicator
+    group: area
+    description: Ground warning of a coming hit (circle, cone, line), fills up, fades when the hit resolves.
+    attach: [area]
+    lifecycle: loop
+    phases: [telegraph]
+    anatomy: [decal, ring, glow]
+    variants: [circle, cone, line, track_marker]
+    synonyms:
+      en: [telegraph, warning, aoe marker, danger zone, track marker, aoe indicator]
+      ru: [предупреждающий круг, декаль]
+      zh: [预警圈]
+    synonyms_unverified:
+      zh: [范围指示器]
+      ja: [範囲表示, 予兆, 攻撃予告]
+    demand: 2.5
+    demand_note: "04 A2 rank 24 (weight 2.5): high gameplay value, rarely sold alone. PD Telegraphs 35."
+    supply: 4
+    verified: sourced
+  - id: magic_circle
+    name: Magic circle / rune
+    group: area
+    description: Glowing rune or sigil on the ground or in the air under a cast or summon.
+    attach: [area, caster]
+    lifecycle: loop
+    phases: [intro, loop, outro]
+    anatomy: [decal, mesh_shape, glow, sparks]
+    variants: [ground, vertical, summon, sigil]
+    synonyms:
+      en: [magic circle, rune circle, sigil, glyph, summoning circle, spell circle]
+      ru: [магический круг]
+      ja: [魔法陣]
+    synonyms_unverified:
+      ru: [руна, печать]
+      zh: [魔法阵, 法阵]
+      ja: [ルーン]
+    demand: 4
+    demand_note: "04 A2 rank 8 (weight 4): Hovl Magic Circles Vol 1-4, Eric 14+12. Supply 7/14."
+    supply: 7
+    verified: sourced
+  # ---------------- movement ----------------
+  - id: dash
+    name: Dash / blink trail
+    group: movement
+    description: Fast move of a character (dash, charge, leap) with trail, afterimage and ground dust.
+    attach: [unit, from_to]
+    lifecycle: one_shot
+    phases: [anticipation, travel, dissipation]
+    anatomy: [trail, smoke, sparks, distortion]
+    variants: [dash, leap, afterimage, speed_lines]
+    synonyms:
+      en: [dash, charge, leap, blink, afterimage, speed lines]
+      zh: [移动拖尾, 残影]
+      ja: [残像]
+    synonyms_unverified:
+      ru: [рывок]
+    demand: 3
+    demand_note: "04 A2 rank 21 (weight 3, movement trails); dash in 12/14 games (02)."
+    verified: sourced
+  - id: teleport
+    name: Teleport in / out
+    group: movement
+    description: Character vanishes and appears (warp out, warp in).
+    attach: [unit, point]
+    lifecycle: one_shot
+    phases: [anticipation, impact, dissipation]
+    anatomy: [flash, core, ring, sparks, dissolve, light]
+    variants: [out, in, blink]
+    synonyms:
+      en: [teleport, warp, blink, warp in, warp out]
+      ru: [телепорт]
+      zh: [传送]
+      ja: [テレポート]
+    synonyms_unverified:
+      ja: [ワープ]
+    demand: 3.5
+    demand_note: "04 A2 rank 13 (weight 3.5, shared with portal)."
+    verified: sourced
+  - id: portal
+    name: Portal
+    group: movement
+    description: Standing gateway (swirl, rift, ring gate). Loops until closed.
+    attach: [point]
+    lifecycle: loop
+    phases: [intro, loop, outro]
+    anatomy: [mesh_shape, core, glow, sparks, distortion, light]
+    variants: [vertical, ground, rift]
+    synonyms:
+      en: [portal, gateway, rift, gate]
+      ru: [портал]
+      zh: [传送门]
+      ja: [ポータル]
+    demand: 3.5
+    demand_note: "04 A2 rank 13 (weight 3.5): Aguiar Portal 88K views. Supply 11/14."
+    supply: 11
+    verified: sourced
+  - id: movement
+    name: Movement polish
+    group: movement
+    description: Footstep dust, jump and land puffs, slide, swim bubbles, water wade.
+    attach: [unit, point]
+    lifecycle: one_shot
+    phases: [impact, dissipation]
+    anatomy: [dust, debris, smoke]
+    variants: [footstep, land, jump, slide, swim]
+    synonyms:
+      en: [footstep dust, landing dust, jump dust, slide]
+      ru: [пыль]
+    synonyms_unverified:
+      ru: [пыль от шагов, пыль при приземлении]
+    demand: 3
+    demand_note: "04 A2 rank 21 (weight 3); QZForge Movement pack (12 surfaces); supply 3/14."
+    supply: 3
+    verified: sourced
+  # ---------------- defense_support ----------------
+  - id: shield
+    name: Shield / barrier
+    group: defense_support
+    description: Dome, bubble or hex shell around a unit; hit ripple, dissolve in/out, break.
+    attach: [unit, caster, point]
+    lifecycle: compound
+    phases: [intro, loop, proc, outro]
+    anatomy: [mesh_shape, fresnel_rim, glow, dissolve, ring]
+    variants: [dome, bubble, hex, wall, hit_ripple, break]
+    synonyms:
+      en: [shield, barrier, force field, bubble, dome, ward]
+      ru: [щит, силовое поле]
+      zh: [护盾]
+      ja: [シールド]
+    synonyms_unverified:
+      ru: [купол]
+      zh: [屏障, 力场, 能量罩]
+      ja: [バリア, 防壁]
+    demand: 4
+    demand_note: "04 A2 rank 7 (weight 4): Eric 42 shields, three YouTube tutorials. Supply 11/14."
+    supply: 11
+    verified: sourced
+  - id: aura
+    name: Aura
+    group: defense_support
+    description: Persistent glow and motes around a unit (power-up, buff aura, charge aura).
+    attach: [unit, caster]
+    lifecycle: loop
+    phases: [intro, loop, outro]
+    anatomy: [decal, ring, glow, sparks, fresnel_rim]
+    variants: [power, buff, ring, flame]
+    synonyms:
+      en: [aura, glow, halo, power-up, charge aura]
+      ru: [аура, свечение, глоу]
+      zh: [光环, 增益光环]
+      ja: [オーラ]
+    synonyms_unverified:
+      zh: [气场]
+      ja: [纏い]
+    demand: 4
+    demand_note: "04 A2 rank 10 (weight 4, aura/buff/status group). Supply 6/14."
+    supply: 6
+    verified: sourced
+  - id: heal
+    name: Heal
+    group: defense_support
+    description: One-shot restore burst on a unit (rising motes, plus signs, ring).
+    attach: [unit]
+    lifecycle: one_shot
+    phases: [impact, dissipation]
+    anatomy: [ring, sparks, glow, linger]
+    variants: [burst, ring, bloom]
+    synonyms:
+      en: [heal, healing, regenerate, restoration, cure]
+      ru: [лечение, регенерация]
+      zh: [治疗, 治愈]
+      ja: [回復]
+    synonyms_unverified:
+      ru: [исцеление, хил]
+      zh: [回血]
+      ja: [ヒール]
+    demand: 4
+    demand_note: "estimate: heal in 11/14 games (02); in 04 A2 rank 10 group; Master MagicFX Healing."
+    verified: estimate
+  - id: status
+    name: Status effect
+    group: defense_support
+    description: Condition on a unit. Always two parts, a looping body overlay and a one-shot proc burst. Sub-kinds in
+      statuses.yaml (status/burn, status/freeze...).
+    attach: [unit]
+    lifecycle: compound
+    phases: [proc, loop, outro]
+    anatomy: [fresnel_rim, glow, sparks, smoke, decal]
+    variants_ref: statuses.yaml
+    synonyms:
+      en: [status effect, buff, debuff, condition, ailment, dot]
+      ru: [бафф, дебафф]
+      zh: [增益, 减益, 状态特效]
+      ja: [バフ, デバフ]
+    synonyms_unverified:
+      ja: [状態異常]
+    demand: 4
+    demand_note: "04 A2 rank 10 (weight 4). Supply 11/14 (heal/buff/status)."
+    supply: 11
+    verified: sourced
+  # ---------------- spawn_death ----------------
+  - id: summon
+    name: Summon
+    group: spawn_death
+    description: Creature or totem called into the world (circle, rise, burst).
+    attach: [point, area]
+    lifecycle: one_shot
+    phases: [anticipation, impact, dissipation]
+    anatomy: [decal, ring, core, smoke, sparks, light]
+    variants: [rise, drop, totem]
+    synonyms:
+      en: [summon, conjure, call]
+      zh: [召唤]
+    synonyms_unverified:
+      ru: [призыв]
+      ja: [召喚]
+    demand: 3
+    demand_note: "estimate: summon in 10/14 games (02); in 04 A2 rank 13 (portal/teleport/summon)."
+    verified: estimate
+  - id: spawn
+    name: Spawn / appear
+    group: spawn_death
+    description: Object or character appears (dissolve in, poof, respawn beam, egg hatch).
+    attach: [unit, point]
+    lifecycle: one_shot
+    phases: [anticipation, impact, dissipation]
+    anatomy: [dissolve, flash, ring, smoke, sparks]
+    variants: [dissolve_in, poof, respawn, beam_in]
+    synonyms:
+      en: [spawn, appear, respawn, dissolve in, materialize]
+      ja: [出現と消失]
+    synonyms_unverified:
+      ru: [появление, респаун]
+    demand: 4
+    demand_note: "04 A2 rank 6 (weight 4): Brackeys Dissolve 716K views; dissolve/spawn/death group."
+    verified: sourced
+  - id: death
+    name: Death / disintegrate
+    group: spawn_death
+    description: Character or object leaves (dissolve out, burn away, ash, soul rise, shatter).
+    attach: [unit]
+    lifecycle: one_shot
+    phases: [impact, linger, dissipation]
+    anatomy: [dissolve, sparks, smoke, debris, linger]
+    variants: [dissolve_out, burn_away, ash, soul, shatter]
+    synonyms:
+      en: [death, die, dissolve, disintegrate, burn away, soul]
+      ru: [смерть]
+      zh: [死亡特效, 溶解, 灰飞烟灭, 消散]
+      ja: [ディゾルブ, 消滅エフェクト]
+    synonyms_unverified:
+      ru: [растворение, дезинтеграция]
+      ja: [死亡演出]
+    demand: 4
+    demand_note: "04 A2 rank 6 (weight 4, dissolve/spawn/death group). Supply 5/14 spawn/death."
+    supply: 5
+    verified: sourced
+  # ---------------- feedback ----------------
+  - id: pickup
+    name: Pickup / collectible
+    group: feedback
+    description: Idle glint on a collectible plus collect burst (coin, gem, XP orb, heart, key).
+    attach: [point, unit]
+    lifecycle: compound
+    phases: [loop, proc]
+    anatomy: [glow, sparks, flash, ring]
+    variants: [coin, gem, xp_orb, heart, key, collect_burst, chest_open]
+    synonyms:
+      en: [pickup, collectible, coin sparkle, collect, power-up]
+      ru: [подбор предметов, монеты]
+      zh: [掉落]
+    synonyms_unverified:
+      zh: [拾取]
+      ja: [ドロップ]
+    demand: 3.5
+    demand_note: "04 A2 rank 15 (weight 3.5). Supply 10/14 pickup/loot/reward."
+    supply: 10
+    verified: sourced
+  - id: loot_beam
+    name: Loot beam (rarity)
+    parent: pickup
+    group: feedback
+    description: Light pillar over a dropped item, color by rarity tier.
+    attach: [point]
+    lifecycle: loop
+    phases: [intro, loop, outro]
+    anatomy: [mesh_shape, glow, sparks, decal]
+    variants: [common, uncommon, rare, epic, legendary]
+    synonyms:
+      en: [loot beam, loot drop, drop highlight, rarity beam]
+      zh: [光柱]
+    synonyms_unverified:
+      ja: [ルートビーム]
+    demand: 3.5
+    demand_note: "04 A2 rank 15: Aguiar Loot Drop (5 rarity levels) 58K views; Ultimate Loot VFX 199."
+    verified: sourced
+  - id: level_up
+    name: Level up
+    group: feedback
+    description: Progression burst on a unit (rising ring, column, sparkles).
+    attach: [unit]
+    lifecycle: one_shot
+    phases: [anticipation, impact, linger]
+    anatomy: [ring, mesh_shape, sparks, glow, light]
+    variants: [ring, pillar]
+    synonyms:
+      en: [level up, rank up, upgrade]
+      ru: [повышение уровня]
+      zh: [升级金光]
+    synonyms_unverified:
+      ja: [レベルアップ]
+    demand: 3
+    demand_note: "estimate: in 04 A2 rank 15 group; GA Level Up 12, ET Level Up 2."
+    verified: estimate
+  - id: celebration
+    name: Celebration / fireworks
+    group: feedback
+    description: Fireworks, confetti, victory burst.
+    attach: [point, screen]
+    lifecycle: one_shot
+    phases: [travel, impact, dissipation]
+    anatomy: [sparks, trail, flash, smoke]
+    variants: [fireworks, confetti]
+    synonyms:
+      en: [fireworks, confetti, celebration burst]
+      ru: [фейерверк]
+    synonyms_unverified:
+      zh: [烟花]
+      ja: [花火]
+    demand: 2
+    demand_note: "04 A2 rank 25 (weight 2). Supply 8/14."
+    supply: 8
+    verified: sourced
+  - id: world_ui
+    name: In-world UI
+    group: feedback
+    description: Gameplay markers in the 3D world (selection ring, waypoint, quest marker, interact highlight, ping,
+      damage number).
+    attach: [unit, point, area]
+    lifecycle: loop
+    phases: [intro, loop, outro]
+    anatomy: [decal, ring, glow, fresnel_rim]
+    variants: [selection_ring, waypoint, quest_marker, highlight, ping, damage_number]
+    synonyms:
+      en: [selection ring, waypoint, quest marker, highlight, ping, damage number, target marker]
+    synonyms_unverified:
+      ru: [маркер, подсветка]
+    demand: 2.5
+    demand_note: "estimate: gameplay-hook roles in 6/14 catalogs (01 table 2.1); 02 s.4 interaction feedback [K]."
+    verified: estimate
+  # ---------------- world ----------------
+  - id: environment_loop
+    name: Environment loop
+    group: world
+    description: Placed ambient loop (campfire, torch, candle, brazier, steam vent, fireflies, glowing crystals).
+    attach: [point]
+    lifecycle: loop
+    phases: [loop]
+    anatomy: [core, glow, sparks, smoke, light]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall]
+    synonyms:
+      en: [campfire, torch, candle, brazier, ambient, fireflies]
+      ru: [костёр, факел]
+      zh: [环境氛围特效, 萤火虫]
+      ja: [たいまつ]
+    synonyms_unverified:
+      ru: [эффекты окружения, свеча]
+      zh: [场景特效, 火炬]
+      ja: [環境エフェクト, 背景エフェクト]
+    demand: 4
+    demand_note: "estimate: 04 A2 rank 4 fire (weight 5) includes torch/campfire; rollshade ships 9 placed loops."
+    verified: estimate
+  - id: weather
+    name: Weather
+    group: world
+    description: Area or camera-following weather (rain, snow, fog, wind, leaves, ash, sandstorm).
+    attach: [area, screen]
+    lifecycle: loop
+    phases: [intro, loop, outro]
+    anatomy: [core, smoke, debris]
+    variants: [rain, snow, fog, leaves, ash, sandstorm, storm]
+    synonyms:
+      en: [rain, snow, fog, leaves, embers, fireflies, weather]
+      ru: [дождь, снег, туман]
+      zh: [雨雪, 飘雪, 落叶]
+      ja: [雨, 雪, 霧]
+    demand: 3
+    demand_note: "04 A2 rank 19 (weight 3). Supply 8/14."
+    supply: 8
+    verified: sourced
+  - id: smoke_cloud
+    name: Smoke / dust cloud
+    group: world
+    description: Standalone smoke, dust or steam (smoke bomb, poof, dust cloud, steam puff).
+    attach: [point, area]
+    lifecycle: one_shot
+    phases: [impact, linger, dissipation]
+    anatomy: [smoke, dust]
+    variants: [puff, bomb, dust, steam, column]
+    synonyms:
+      en: [smoke, fog, mist, dust, steam, poof]
+      ru: [дым, пыль, туман]
+      zh: [烟雾, 烟尘]
+      ja: [煙, 霧, 湯気]
+    synonyms_unverified:
+      ja: [土煙]
+    demand: 4
+    demand_note: "04 A2 rank 11 (weight 4). Supply 9/14."
+    supply: 9
+    verified: sourced
+  - id: splash
+    name: Liquid splash
+    group: world
+    description: Liquid burst or drip (water splash, blood splatter, acid splash, ripples).
+    attach: [point, unit]
+    lifecycle: one_shot
+    phases: [impact, linger, dissipation]
+    anatomy: [core, sparks, decal]
+    variants: [splash, splatter, drip, ripple]
+    synonyms:
+      en: [splash, splatter, ripple, drip, blood splatter]
+      ru: [брызги]
+      zh: [水花, 飙血]
+      ja: [水しぶき, 血しぶき]
+    synonyms_unverified:
+      zh: [血溅]
+    demand: 3
+    demand_note: "estimate: 04 A2 water rank 18 (3) and blood rank 23 (2.5); GA liquid loops/bursts."
+    verified: estimate
+  # ---------------- screen ----------------
+  - id: screen
+    name: Screen effect
+    group: screen
+    description: Camera-space feedback (damage vignette, speed lines, hit flash, frost edge, transition). Camera shake
+      and hit-stop are timeline events, not particles.
+    attach: [screen]
+    lifecycle: one_shot
+    phases: [impact, dissipation]
+    anatomy: [flash, distortion]
+    variants: [vignette, speed_lines, flash, frost_edge, transition]
+    synonyms:
+      en: [camera shake, hit stop, damage flash, vignette, speed lines, screen effect]
+      ru: [тряска камеры, hit stop]
+      zh: [震屏, 顿帧, 受击闪白]
+      ja: [カメラシェイク, ヒットストップ, ダメージフラッシュ, 画面揺れ, 画面効果]
+    synonyms_unverified:
+      ru: [пост-эффекты]
+      zh: [后处理特效]
+    demand: 2.5
+    demand_note: "04 A2 rank 26 (weight 2.5); often code, not asset."
+    supply: 3
+    verified: sourced
+# Surface materials for impact_surface and movement (02 s.4 [K]; QZForge 12 footstep surfaces in 01).
+surfaces: [concrete, stone, metal, wood, dirt, sand, gravel, grass, leaves, snow, mud, water, glass, flesh, lava]

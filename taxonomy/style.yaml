@@ -1,0 +1,184 @@
+# Axis: style. Each style gets its own authoring guide and critic rubric (spec section 0).
+# traits come from research 03 s.3; most per-family definitions there are synthesized ([U]), so `traits_verified`
+# says how solid each one is. demand: 01 s.2.3 says toon/stylized dominates supply; no measured demand per style.
+axis: style
+values:
+  - id: toon
+    name: Toon / cel
+    description: Flat color bands, hard edges, few colors, cartoon timing.
+    traits:
+      shape: bold simple silhouettes, puffy lobed smoke, crescents
+      textures: hand-made masks with hard edges, stepped dissolve, alpha clip
+      shading: hard-stop color ramps (2-4 bands), unlit, optional outline
+      motion: snappy, squash and stretch, scale pops
+      palette: saturated, few hues per effect
+      post: light bloom
+    traits_verified: estimate
+    synonyms:
+      en: [toon, cel, cartoon, cel-shaded, stylized]
+    synonyms_unverified:
+      ru: [мультяшный, тун]
+      zh: [卡通]
+      ja: [トゥーン, カートゥーン]
+    demand: 5
+    demand_note: "estimate: dominant supply (Epic Toon FX 1,213, Cartoon FX Free 9,419 favourites, most itch packs; 01 s.2.3)."
+    verified: estimate
+  - id: anime
+    name: Anime
+    description: Cel base with hand-drawn shapes, sharp swooshes, impact frames, star glints.
+    traits:
+      shape: sharp-tipped swoosh slashes, speed lines, smear arcs, star and sparkle glints
+      textures: drawn shapes, element glyph rings
+      shading: cel plus rim/fresnel glow, saturated core-to-edge gradients
+      motion: 1-2 frame impact frames, animation on twos, fast-in slow-out
+      palette: bright saturated, element color-coded
+      post: bloom, screen flashes
+    traits_verified: unverified
+    synonyms:
+      en: [anime, genshin-like, gacha style]
+      ja: [アニメ調]
+    synonyms_unverified:
+      ru: [аниме]
+      zh: [二次元, 日系]
+    demand_note: "no measured signal; PD Japanese and Xianxia packs, Hovl Anime effects pack and Chinese cultivator auras exist (01)."
+    verified: unverified
+  - id: painterly
+    name: Hand-painted
+    parent: toon
+    description: Painted (non-photo) textures, mix of soft and sharp shapes, concise detail (LoL, WoW).
+    traits:
+      shape: mix of soft and sharp shapes, directional blur for motion
+      textures: hand-painted, visible brush strokes, no photo detail
+      shading: painted light, unlit or soft lit
+      motion: readable primary then soft secondary
+      palette: theme palettes, analogous colors
+      post: optional grain
+    traits_verified: sourced
+    synonyms:
+      en: [hand-painted, painterly, league style, wow style]
+    synonyms_unverified:
+      ru: [рисованный]
+    demand_note: "Riot VFX style guide (03 s.3, [V])."
+    verified: unverified
+  - id: stylized_realistic
+    name: Stylized-realistic
+    description: Realistic layer structure (flash, fireball, smoke, sparks, debris) simplified and exaggerated (Overwatch-like).
+    traits:
+      shape: clean readable silhouettes, exaggerated scale
+      textures: stylized flipbooks, shaded smoke
+      shading: lit smoke with stylized ramps, strong glow
+      motion: many short layers, fast burst and longer fade
+      palette: saturated but readable
+      post: bloom, light distortion
+    traits_verified: estimate
+    synonyms:
+      en: [stylized, stylized realistic, semi-realistic, overwatch style]
+    synonyms_unverified:
+      ru: [стилизованный реализм]
+    demand_note: "03: Overwatch-style frag launcher breakdown ([V]); no demand number."
+    verified: unverified
+  - id: realistic
+    name: Realistic
+    description: Physically based look from fluid-sim flipbooks, blackbody fire, lit smoke, real lights.
+    traits:
+      shape: natural irregular forms, no gamey rings
+      textures: simulation flipbooks (Blender), normal/curvature-lit smoke
+      shading: lit, soft particles (depth fade), heat distortion
+      motion: physical, debris with gravity, smoke at least a few seconds
+      palette: blackbody fire, desaturated smoke
+      post: scene lights, distortion, light bloom
+    traits_verified: sourced
+    synonyms:
+      en: [realistic, photoreal, physically based, aaa]
+    synonyms_unverified:
+      ru: [реалистичный]
+      zh: [写实]
+      ja: [リアル]
+    demand: 3
+    demand_note: "estimate: thinner supply lines (kripto289 Realistic Effects Pack 4 ~7,200 favourites, Hovl realistic, Fab Realistic Fire); 01 s.2.3."
+    verified: estimate
+  - id: low_poly
+    name: Low-poly
+    description: Faceted mesh particles, flat colors, no or simple textures.
+    traits:
+      shape: shards, cubes, gems, geometric rings and cones
+      textures: none or flat gradients
+      shading: flat or vertex color
+      motion: scale pop, hard-edged dissolve
+      palette: flat, limited
+      post: none needed
+    traits_verified: unverified
+    synonyms:
+      en: [low poly, low-poly, polygon, flat shaded, faceted]
+    synonyms_unverified:
+      ru: [лоу-поли]
+    demand_note: "Polygon Particle FX 3,250 favourites, Polygon Arsenal 1,300+ effects, Low Poly VFX Kit (01, 04)."
+    verified: unverified
+  - id: pixel_3d
+    name: Pixel-3D
+    description: 3D effects rendered or snapped to a pixel grid with a limited palette.
+    traits:
+      shape: chunky readable blobs
+      textures: point-filtered, few-frame sprite animation
+      shading: posterized, dithered alpha
+      motion: low frame rate stepping
+      palette: limited (e.g. 4-color ramps)
+      post: low-res render target
+    traits_verified: unverified
+    synonyms:
+      en: [pixel, pixel art 3d, pixelated, retro]
+    synonyms_unverified:
+      ru: [пиксельный]
+      ja: [ドット絵]
+    demand_note: "PD Pixel Art 3D pack; pixelfx (2D) 11.1k stars shows interest in pixel FX (spec s.1)."
+    verified: unverified
+  - id: retro_psx
+    name: Retro PSX
+    parent: pixel_3d
+    description: Low-res, vertex wobble, affine textures, dithering (PS1 look).
+    traits:
+      shape: simple meshes
+      textures: low-res, nearest filter
+      shading: vertex lit, dithered
+      motion: jittery, low frame rate
+      palette: muted
+      post: dither, low-res
+    traits_verified: unverified
+    synonyms:
+      en: [psx, ps1, retro psx, lo-fi]
+    demand_note: "PD ships a per-effect modern / retro PSX switch (01)."
+    verified: unverified
+  - id: sci_fi_holo
+    name: Sci-fi holographic
+    description: Fresnel rims, scanlines, hex grids, glitch, additive energy.
+    traits:
+      shape: energy lines, hex shells, grids
+      textures: hex and grid masks, scanlines, scrolling noise
+      shading: additive, fresnel rim, chromatic split
+      motion: flicker, glitch offsets
+      palette: cyan, blue, magenta
+      post: bloom, chromatic aberration
+    traits_verified: unverified
+    synonyms:
+      en: [hologram, holographic, sci-fi, cyber, neon]
+    synonyms_unverified:
+      ru: [голограмма]
+      zh: [全息]
+      ja: [ホログラム]
+    demand_note: "rollshade Hologram shader, pixelfx Hologram, Fantasy Flower Holographic family (01)."
+    verified: unverified
+  - id: comic_ink
+    name: Comic / ink
+    description: Halftone dots, ink outlines, impact word-bursts, frame stepping.
+    traits:
+      shape: ink outlines, burst shapes, word bursts
+      textures: halftone, ink strokes
+      shading: posterized bands
+      motion: stepped frames
+      palette: print-like, limited
+      post: halftone, misregistration
+    traits_verified: unverified
+    synonyms:
+      en: [comic, halftone, ink, manga]
+    demand_note: "03 s.3 (inkwell NPR recipe); no demand signal."
+    verified: unverified

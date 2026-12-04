@@ -1,0 +1,395 @@
+# Statuses: sub-kinds of role `status` (ids are status/<id>). Every status has two parts:
+#   overlay - looping body effect while it lasts (attach: unit, lifecycle: compound)
+#   proc    - one-shot burst when applied / when it ticks / when it pops (buildup meters in Elden Ring and PoE)
+# A full status also has an icon and a ground part (02 s.3.1: icon + body + ground + sound); icons are out of scope.
+# games: research 02 table 3 count of 14 sampled games (author tally, approximate, for ordering only).
+# demand: estimate = round(games x 5 / 14), half up (README). Where 04 gives a weight it is noted.
+# kind: dot (damage over time), cc (crowd control), debuff, buff, state.
+statuses:
+  - id: chill
+    name: Chill / slow
+    kind: cc
+    element: ice
+    overlay: blue frost mist, icy feet, blue tint
+    proc: frost puff with small shards
+    synonyms:
+      en: [slow, chill, chilled, slowed, frostbite]
+      zh: [减速]
+    synonyms_unverified:
+      ru: [замедление]
+      ja: [鈍足]
+    games: 13
+    demand: 5
+    demand_note: "estimate from 02 count 13/14 (LoL slow, PoE Chill [V])."
+    verified: estimate
+  - id: stun
+    name: Stun
+    kind: cc
+    element: neutral
+    overlay: stars or birds orbiting above the head
+    proc: flash on hit with hit-stop
+    synonyms:
+      en: [stun, stunned, dazed]
+      ru: [оглушение]
+      zh: [晕眩, 眩晕]
+    synonyms_unverified:
+      ja: [スタン, 気絶]
+    games: 13
+    demand: 5
+    demand_note: "estimate from 02 count 13/14."
+    verified: estimate
+  - id: haste
+    name: Haste
+    kind: buff
+    element: wind
+    overlay: speed lines, afterimages, wind swirl at feet
+    proc: gust burst at feet
+    synonyms:
+      en: [haste, speed buff, speed up, sprint]
+    synonyms_unverified:
+      ru: [ускорение]
+      ja: [加速]
+    games: 13
+    demand: 5
+    demand_note: "estimate from 02 count 13/14."
+    verified: estimate
+  - id: burn
+    name: Burn / ignite
+    kind: dot
+    element: fire
+    overlay: flames on the body, ember trail, orange glow
+    proc: flare-up burst
+    synonyms:
+      en: [burn, burning, ignite, on fire]
+      zh: [燃烧]
+    synonyms_unverified:
+      ru: [горение, поджог]
+      ja: [炎上, 燃焼]
+    games: 11
+    demand: 4
+    demand_note: "estimate from 02 count 11/14 (PoE Ignite [V], Genshin Burning [V])."
+    verified: estimate
+  - id: poison
+    name: Poison
+    kind: dot
+    element: poison
+    overlay: green mist and bubbles, green tint, drips
+    proc: green puff
+    synonyms:
+      en: [poison, poisoned, toxic, venom]
+      zh: [中毒]
+      ja: [毒]
+    synonyms_unverified:
+      ru: [отравление, яд]
+    games: 11
+    demand: 4
+    demand_note: "estimate from 02 count 11/14."
+    verified: estimate
+  - id: shield
+    name: Shielded
+    kind: buff
+    element: neutral
+    overlay: dome or hex shell, shimmer
+    proc: hit ripple; shatter on break
+    synonyms:
+      en: [shielded, barrier, protected, ward]
+      ru: [щит]
+      zh: [护盾]
+      ja: [シールド]
+    games: 11
+    demand: 4
+    demand_note: "estimate from 02 count 11/14; see also role shield (04 A2 rank 7, weight 4)."
+    verified: estimate
+  - id: regen
+    name: Regeneration
+    kind: buff
+    element: nature
+    overlay: slow green or gold motes, plus signs
+    proc: heal pulse
+    synonyms:
+      en: [regen, regeneration, heal over time, hot, renew]
+      ru: [регенерация]
+    synonyms_unverified:
+      zh: [回血]
+    games: 11
+    demand: 4
+    demand_note: "estimate from 02 count 11/14."
+    verified: estimate
+  - id: root
+    name: Root / snare
+    kind: cc
+    element: nature
+    overlay: vines, roots or ice holding the feet
+    proc: roots burst from the ground
+    synonyms:
+      en: [root, rooted, snare, entangle, immobilize]
+    synonyms_unverified:
+      ru: [обездвиживание, корни]
+      zh: [定身, 禁锢]
+    games: 11
+    demand: 4
+    demand_note: "estimate from 02 count 11/14 (LoL Root [V])."
+    verified: estimate
+  - id: weaken
+    name: Weaken / vulnerable
+    kind: debuff
+    element: neutral
+    overlay: cracked shield mark, red downward arrows, jagged tint
+    proc: armor-break shatter
+    synonyms:
+      en: [weaken, weak, vulnerable, armor break, sunder, debuff]
+      ru: [дебафф]
+      zh: [减益]
+      ja: [デバフ]
+    synonyms_unverified:
+      ru: [ослабление]
+    games: 11
+    demand: 4
+    demand_note: "estimate from 02 count 11/14 (PoE Shock-as-vulnerability [V], ER Frostbite [V])."
+    verified: estimate
+  - id: freeze
+    name: Freeze
+    kind: cc
+    element: ice
+    overlay: ice block encasing the body, frozen shader
+    proc: freeze-in crackle; shatter when broken
+    synonyms:
+      en: [freeze, frozen, encase, ice block]
+      zh: [冰冻]
+    synonyms_unverified:
+      ru: [заморозка]
+      ja: [凍結]
+    games: 9
+    demand: 3
+    demand_note: "estimate from 02 count 9/14 (PoE Freeze [V], Genshin Frozen [V]); rollshade status 'freeze'."
+    verified: estimate
+  - id: shock
+    name: Shock / paralysis
+    kind: debuff
+    element: lightning
+    overlay: electric arcs crawling over the body, yellow sparks
+    proc: zap burst
+    synonyms:
+      en: [shock, shocked, paralysis, electrified, electro-charged]
+      ja: [電撃]
+    synonyms_unverified:
+      ru: [паралич, шок]
+      ja: [麻痺]
+    games: 8
+    demand: 3
+    demand_note: "estimate from 02 count 8/14."
+    verified: estimate
+  - id: charm
+    name: Charm
+    kind: cc
+    element: arcane
+    overlay: pink hearts above the head
+    proc: heart pop
+    synonyms:
+      en: [charm, charmed, seduce]
+    synonyms_unverified:
+      ru: [очарование]
+      ja: [魅了]
+    games: 8
+    demand: 3
+    demand_note: "estimate from 02 count 8/14 (charm/fear/taunt group, LoL forced action [V])."
+    verified: estimate
+  - id: fear
+    name: Fear / taunt
+    kind: cc
+    element: dark
+    overlay: shaking, dark purple wisps (fear); red aura (taunt)
+    proc: dark scream burst (fear); red flash (taunt)
+    synonyms:
+      en: [fear, feared, terrify, flee, taunt]
+    synonyms_unverified:
+      ru: [страх, провокация]
+      ja: [恐怖, 挑発]
+    games: 8
+    demand: 3
+    demand_note: "estimate from 02 count 8/14 (shared group with charm)."
+    verified: estimate
+  - id: curse
+    name: Curse / mark / doom
+    kind: debuff
+    element: dark
+    overlay: floating rune or sigil above the target, purple smoke
+    proc: sigil stamp; doom pops at end
+    synonyms:
+      en: [curse, cursed, mark, hex, doom]
+      ru: [проклятие]
+    synonyms_unverified:
+      zh: [诅咒]
+      ja: [呪い]
+    games: 8
+    demand: 3
+    demand_note: "estimate from 02 count 8/14; Arsenal curses 9 (04)."
+    verified: estimate
+  - id: invulnerable
+    name: Invulnerable / stasis
+    kind: state
+    element: holy
+    overlay: gold or white glow, bubble, desaturated body
+    proc: golden flash
+    synonyms:
+      en: [invulnerable, invincible, stasis, immune]
+    synonyms_unverified:
+      ru: [неуязвимость]
+      ja: [無敵]
+    games: 8
+    demand: 3
+    demand_note: "estimate from 02 count 8/14 (LoL Stasis [V])."
+    verified: estimate
+  - id: bleed
+    name: Bleed
+    kind: dot
+    element: blood
+    overlay: red drips
+    proc: blood burst (Elden Ring blood loss)
+    synonyms:
+      en: [bleed, bleeding, blood loss, rend, hemorrhage]
+    synonyms_unverified:
+      ru: [кровотечение]
+      ja: [出血]
+    games: 7
+    demand: 3
+    demand_note: "estimate from 02 count 7/14 (PoE [V], ER Blood Loss [V])."
+    verified: estimate
+  - id: sleep
+    name: Sleep
+    kind: cc
+    element: arcane
+    overlay: Zzz letters, purple mist, head droop
+    proc: purple mist puff
+    synonyms:
+      en: [sleep, asleep, drowsy]
+    synonyms_unverified:
+      ru: [сон]
+      ja: [睡眠]
+    games: 7
+    demand: 3
+    demand_note: "estimate from 02 count 7/14 (LoL Drowsy [V], ER Sleep [V])."
+    verified: estimate
+  - id: invisible
+    name: Invisible / stealth
+    kind: state
+    element: neutral
+    overlay: fade and shimmer, noise distortion
+    proc: shimmer-out dissolve
+    synonyms:
+      en: [invisible, stealth, cloak, camouflage]
+    synonyms_unverified:
+      ru: [невидимость]
+    games: 7
+    demand: 3
+    demand_note: "estimate from 02 count 7/14."
+    verified: estimate
+  - id: airborne
+    name: Airborne / knock-up
+    kind: cc
+    element: neutral
+    overlay: lift with shrinking ground shadow
+    proc: dust ring at launch
+    synonyms:
+      en: [airborne, knock up, knockback, launch, pull]
+    games: 6
+    demand: 2
+    demand_note: "estimate from 02 count 6/14 (LoL [V])."
+    verified: estimate
+  - id: silence
+    name: Silence
+    kind: debuff
+    element: arcane
+    overlay: muted mark above the head
+    proc: small seal stamp
+    synonyms:
+      en: [silence, silenced, mute]
+    games: 6
+    demand: 2
+    demand_note: "estimate from 02 count 6/14; often icon-only."
+    verified: estimate
+  - id: blind
+    name: Blind
+    kind: debuff
+    element: dark
+    overlay: dark swirl at the eyes
+    proc: ink burst at the face
+    synonyms:
+      en: [blind, blinded, nearsight]
+    games: 6
+    demand: 2
+    demand_note: "estimate from 02 count 6/14."
+    verified: estimate
+  - id: petrify
+    name: Petrify
+    kind: cc
+    element: earth
+    overlay: grey stone shader creeping up from the feet, cracks
+    proc: crumble on end
+    synonyms:
+      en: [petrify, petrified, stone, turn to stone]
+    synonyms_unverified:
+      ru: [окаменение]
+      ja: [石化]
+    games: 4
+    demand: 1
+    demand_note: "estimate from 02 count 4/14; rollshade and pixelfx ship it (supply)."
+    verified: estimate
+  - id: confusion
+    name: Confusion
+    kind: cc
+    element: arcane
+    overlay: spirals and stars circling the head
+    proc: swirl pop
+    synonyms:
+      en: [confused, confusion, dizzy]
+    games: 4
+    demand: 1
+    demand_note: "estimate from 02 count 4/14."
+    verified: estimate
+  - id: wet
+    name: Wet
+    kind: state
+    element: water
+    overlay: water sheen and drips
+    proc: splash
+    synonyms:
+      en: [wet, soaked, hydro]
+    games: 3
+    demand: 1
+    demand_note: "estimate from 02 count 3/14, but central for reactions (reactions.yaml)."
+    verified: estimate
+  - id: madness
+    name: Madness / berserk / rage
+    kind: state
+    element: fire
+    overlay: yellow or red flame on the head, twisted veins
+    proc: rage flare
+    synonyms:
+      en: [madness, berserk, rage, frenzy, enrage]
+    games: 3
+    demand: 1
+    demand_note: "estimate from 02 count 3/14 (ER Madness [V], LoL Berserk [V]); pixelfx 'Rage'."
+    verified: estimate
+  - id: dissolve
+    name: Dissolving
+    kind: state
+    element: fire
+    overlay: burning dissolve edge creeping over the body (progress-driven)
+    proc: ash burst when complete
+    synonyms:
+      en: [dissolve, disintegrate, burn away]
+      zh: [溶解]
+      ja: [ディゾルブ]
+    demand_note: "rollshade status (01); dissolve technique 04 A2 rank 6 (weight 4) is for the technique, not this status."
+    verified: unverified
+  - id: bless
+    name: Blessed
+    kind: buff
+    element: holy
+    overlay: halo and soft golden motes
+    proc: light ray from above
+    synonyms:
+      en: [bless, blessed, holy buff, divine favor]
+    demand_note: "rollshade status, pixelfx 'Blessing' (01); not in 02 table."
+    verified: unverified

@@ -1,0 +1,126 @@
+# Axis: genre fit. For search ranking and genre bundles only.
+# needs: ordered effect needs per genre from research 02 s.5 (author synthesis; games marked [K] there are unverified).
+# Genres below the line come only from Pixel Dreamer's genre packs (01 s.1.1): supply signal, no demand signal.
+axis: genre
+values:
+  - id: moba
+    name: MOBA
+    description: Top-down team battles (Dota 2, LoL).
+    needs: [projectile, telegraph, aoe, status, dash, shield, summon, aura, screen, world_ui]
+    camera: [top_down]
+    synonyms: {en: [moba, dota-like, lol-like]}
+    verified: sourced
+  - id: arpg
+    name: Action RPG / ARPG
+    description: Diablo, Path of Exile, Hades.
+    needs: [projectile, nova, chain, zone, status, loot_beam, impact, summon, aura, level_up]
+    camera: [top_down]
+    synonyms: {en: [arpg, diablo-like, hack and slash, roguelite]}
+    verified: sourced
+  - id: soulslike
+    name: Soulslike / action
+    description: Elden Ring, Dark Souls.
+    needs: [slash, weapon_trail, impact, status, telegraph, cast, death, environment_loop]
+    camera: [third_person]
+    synonyms: {en: [soulslike, souls-like, action rpg]}
+    verified: sourced
+  - id: element_rpg
+    name: Element / gacha RPG
+    description: Genshin-like; element auras and reaction bursts (reactions.yaml).
+    needs: [aura, status, projectile, slash, shield, vortex, world_ui]
+    camera: [third_person]
+    synonyms: {en: [gacha, genshin-like, anime rpg, element rpg]}
+    verified: sourced
+  - id: tactical_rpg
+    name: Tactical / CRPG
+    description: BG3, D&D 5e; spells per damage type, surfaces.
+    needs: [projectile, cone, aoe, beam, zone, status, heal, summon]
+    camera: [top_down, third_person]
+    synonyms: {en: [crpg, tactical rpg, turn based, dnd]}
+    verified: sourced
+  - id: monster_battle
+    name: Monster battle
+    description: Pokemon-like typed attacks.
+    needs: [impact, projectile, beam, weather, status, death]
+    camera: [third_person]
+    synonyms: {en: [monster battler, pokemon-like, creature collector]}
+    verified: estimate
+  - id: survivors_like
+    name: Survivors-like
+    description: Vampire Survivors-likes; many cheap instances, pooling is key.
+    needs: [projectile, aura, zone, pickup, screen, world_ui]
+    camera: [top_down]
+    perf: mobile
+    synonyms: {en: [survivors-like, bullet heaven, horde survival]}
+    verified: estimate
+  - id: mmorpg
+    name: MMORPG
+    description: WoW-like; school-colored spells, buffs, totems, portals.
+    needs: [projectile, status, aura, summon, level_up, loot_beam, portal]
+    camera: [third_person]
+    synonyms: {en: [mmo, mmorpg, wow-like]}
+    verified: estimate
+  - id: shooter
+    name: Shooter
+    description: FPS/TPS; muzzle, tracers, per-surface impacts, explosions.
+    needs: [muzzle, projectile, impact_surface, explosion, smoke_cloud, splash, screen]
+    camera: [first_person, third_person]
+    synonyms: {en: [fps, tps, shooter, military]}
+    verified: estimate
+  - id: survival
+    name: Survival / crafting
+    description: Campfires, weather, harvest chips, cooking steam.
+    needs: [environment_loop, weather, impact_surface, smoke_cloud, splash, screen]
+    camera: [first_person, third_person]
+    synonyms: {en: [survival, crafting, sandbox]}
+    verified: estimate
+  - id: platformer
+    name: Platformer / casual
+    description: Pickups, power-ups, jump dust, checkpoints, confetti.
+    needs: [pickup, aura, movement, celebration, environment_loop, impact]
+    camera: [side_view, third_person]
+    synonyms: {en: [platformer, casual, hyper casual, kids]}
+    verified: estimate
+  - id: coop_puzzle
+    name: Co-op / puzzle / adventure
+    description: Interaction highlights, doors, sparks, smoke, simple dissolves.
+    needs: [world_ui, portal, impact, smoke_cloud, spawn]
+    camera: [third_person, first_person]
+    synonyms: {en: [co-op, puzzle, adventure]}
+    verified: estimate
+  # ---- supply-only genres (Pixel Dreamer genre packs, 01 s.1.1) ----
+  - id: tower_defense
+    name: Tower defense
+    description: Turret shots, hits, enemy spawns, placement.
+    synonyms: {en: [tower defense, td]}
+    verified: unverified
+  - id: racing
+    name: Racing / kart
+    description: Boost trails, tire smoke, item hits.
+    synonyms: {en: [racing, kart]}
+    verified: unverified
+  - id: city_builder
+    name: City builder / strategy
+    description: Build placement, construction dust, selection.
+    synonyms: {en: [city builder, rts, strategy]}
+    verified: unverified
+  - id: horror
+    name: Horror
+    description: Fog, dark wisps, flicker, blood.
+    synonyms: {en: [horror]}
+    verified: unverified
+  - id: cozy
+    name: Cozy / farming
+    description: Harvest pops, cooking steam, sparkles.
+    synonyms: {en: [cozy, farming, life sim]}
+    verified: unverified
+  - id: card_game
+    name: Card game
+    description: Card play, buffs, damage on board.
+    synonyms: {en: [card game, deckbuilder, ccg]}
+    verified: unverified
+  - id: sports
+    name: Sports
+    description: Ball trails, goal bursts, crowd confetti.
+    synonyms: {en: [sports, ball game]}
+    verified: unverified

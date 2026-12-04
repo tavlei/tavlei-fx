@@ -1,0 +1,41 @@
+# Axis: perf. The lowest hardware tier the effect is built to fit. Spec asks for mobile / pc; handheld is in between.
+# budget_hint values come from 03 s.5 single-source blogs ([S], marked [guess]-level there). They are estimates to
+# validate on hardware, never targets. Rules (overdraw first, mesh-first, bake small effects) are [V] in 03.
+axis: perf
+values:
+  - id: mobile
+    name: Mobile
+    description: Phones and low-end GPUs. Overdraw is the main cost; mesh-first, baked textures, no post on the lowest tier.
+    budget_hint:
+      particles_per_effect: "50-200 (estimate, bugnet)"
+      particles_on_screen: "~2,000 (estimate)"
+      texture_size: "256 typical, 512 max (estimate, Nordeus)"
+    rules: [minimize overdraw, mesh particles for big flashes, bake multi-layer effects, avoid collision/noise/trails modules]
+    synonyms:
+      en: [mobile, low end, phone, webgl low]
+    synonyms_unverified:
+      ru: [мобилка, мобильный]
+      zh: [手游, 移动端]
+      ja: [モバイル]
+    verified: estimate
+  - id: handheld
+    name: Handheld / Steam Deck
+    description: Handheld PCs and mid-low laptops.
+    budget_hint:
+      particles_per_effect: "100-500 (estimate)"
+      particles_on_screen: "~3,000 (estimate)"
+    synonyms:
+      en: [steam deck, handheld, switch, laptop]
+    verified: estimate
+  - id: pc
+    name: PC / console
+    description: Desktop GPUs and consoles; WebGPU in the browser.
+    budget_hint:
+      particles_per_effect: "500-2,000 PC mid, 200-1,000 console (estimate)"
+      particles_on_screen: "~5,000-10,000 (estimate)"
+    synonyms:
+      en: [pc, desktop, console, high end]
+    synonyms_unverified:
+      ru: [ПК]
+      zh: [端游, PC]
+    verified: estimate

@@ -1,0 +1,102 @@
+# Element reactions: a one-shot burst when two elements meet on a target or a surface. Ids are reaction/<id>.
+# GENRE-SPECIFIC: Genshin-style element RPGs (genre element_rpg) and BG3-style surfaces (genre tactical_rpg).
+# Most games have no reactions (02 s.1.3); do not show these in default search results.
+# Each reaction tints from both elements; `any` = one of fire, water, ice, lightning (the absorbed element).
+# Names are generic words; Genshin's own names are listed as synonyms only.
+# Sources: 02 s.1.3 Genshin reactions [V]; BG3 surfaces [K] (unverified).
+genre: [element_rpg, tactical_rpg]
+reactions:
+  - id: steam_burst
+    name: Steam burst
+    elements: [fire, water]
+    visual: hissing steam cloud with a hot flash
+    synonyms: {en: [vaporize, steam, steam explosion]}
+    verified: sourced
+  - id: melt
+    name: Melt
+    elements: [fire, ice]
+    visual: ice cracks and drips into steam, orange-cyan flash
+    synonyms: {en: [melt, thaw]}
+    verified: sourced
+  - id: overload
+    name: Overload blast
+    elements: [fire, lightning]
+    visual: violent orange-violet explosion with knockback ring
+    synonyms: {en: [overloaded, overload, unstable blast]}
+    verified: sourced
+  - id: superconduct
+    name: Superconduct
+    elements: [ice, lightning]
+    visual: cold violet-white pulse, frost sparks
+    synonyms: {en: [superconduct, frost shock]}
+    verified: sourced
+  - id: electro_charge
+    name: Electro-charge
+    elements: [water, lightning]
+    visual: arcs jumping across a water sheen, repeated small zaps
+    synonyms: {en: [electro-charged, electrified water, conduct]}
+    verified: sourced
+  - id: flash_freeze
+    name: Flash freeze
+    elements: [water, ice]
+    visual: target encased in ice at once (leads to status/freeze)
+    synonyms: {en: [frozen, flash freeze]}
+    verified: sourced
+  - id: shatter
+    name: Shatter
+    elements: [ice, physical]
+    visual: frozen target shatters into ice shards
+    synonyms: {en: [shatter, ice break]}
+    verified: sourced
+  - id: swirl
+    name: Swirl
+    elements: [wind, any]
+    visual: wind vortex that spreads the other element's tint outward
+    synonyms: {en: [swirl, spread]}
+    verified: sourced
+  - id: crystallize
+    name: Crystallize
+    elements: [earth, any]
+    visual: crystal shard of the other element's color drops (pickup for a shield)
+    synonyms: {en: [crystallize, crystal shield]}
+    verified: sourced
+  - id: wildfire
+    name: Wildfire
+    elements: [nature, fire]
+    visual: plant matter catches fire, spreading flames
+    synonyms: {en: [burning, wildfire, kindle]}
+    verified: sourced
+  - id: bloom
+    name: Bloom
+    elements: [nature, water]
+    visual: seed cores sprout and burst
+    synonyms: {en: [bloom, seed burst]}
+    verified: sourced
+  - id: quicken
+    name: Quicken
+    elements: [nature, lightning]
+    visual: green-violet charged glow on the target
+    synonyms: {en: [quicken, catalyze, spread, aggravate]}
+    verified: sourced
+  # BG3-style surface reactions (surface zone + element). Unverified [K].
+  - id: surface_ignite
+    name: Surface ignite
+    elements: [fire, oil]
+    surface: true
+    visual: oil zone bursts into a fire zone
+    synonyms: {en: [oil fire, ignite surface, burning surface]}
+    verified: unverified
+  - id: surface_electrify
+    name: Surface electrify
+    elements: [water, lightning]
+    surface: true
+    visual: water zone turns into a crackling electrified zone
+    synonyms: {en: [electrified water, electrified surface]}
+    verified: unverified
+  - id: surface_freeze
+    name: Surface freeze
+    elements: [water, ice]
+    surface: true
+    visual: water zone freezes into slippery ice
+    synonyms: {en: [ice surface, frozen puddle]}
+    verified: unverified

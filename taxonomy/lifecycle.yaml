@@ -1,0 +1,92 @@
+# Axis: lifecycle, plus the phase vocabulary.
+# Evidence: 01 table 2.1 one-shot vs loop explicit in 8/14 catalogs; rollshade's three kinds (move / status / placed loop);
+# GA loops vs bursts; 03 s.2 anticipation -> impact -> dissipation and intro -> loop -> outro.
+axis: lifecycle
+values:
+  - id: one_shot
+    name: One-shot
+    description: Plays once and frees itself. Phases run in order, then the effect ends.
+    api: play
+    synonyms:
+      en: [one-shot, burst, single, fire and forget]
+      ru: [одноразовый, burst]
+      zh: [爆发]
+      ja: [バースト]
+    synonyms_unverified:
+      zh: [一次性]
+      ja: [ワンショット]
+    verified: sourced
+  - id: loop
+    name: Loop
+    description: Runs until stopped; optional intro and outro around a seamless loop.
+    api: loop / stop
+    synonyms:
+      en: [loop, looping, sustained, persistent, ambient]
+      ru: [зацикленный]
+      zh: [循环]
+    synonyms_unverified:
+      ja: [ループ]
+    verified: sourced
+  - id: compound
+    name: Loop with procs
+    description: A loop plus one-shot bursts fired on events. Status effects (body overlay + proc burst), shields (shell +
+      hit ripple + break), pickups (idle glint + collect burst).
+    api: apply / proc / remove
+    synonyms:
+      en: [status, buff, overlay with proc]
+    verified: sourced
+# Phases. duration_hint is from 03 s.2 (a 2D-oriented single guide, particlefx.studio [S]); adapt for 3D, never a target.
+phases:
+  - id: telegraph
+    name: Telegraph
+    description: Gameplay warning before a hit (ground marker); fades when the hit resolves.
+    synonyms: {en: [telegraph, warning, wind-up marker], zh: [预警圈]}
+  - id: anticipation
+    name: Anticipation / cast
+    description: Energy gathers and pulls inward, then an empty frame before the release.
+    duration_hint: "0.1-0.25 s for a quick hit [S]"
+    synonyms: {en: [anticipation, cast, charge, wind-up], zh: [前摇, 蓄力], ru: [подготовка]}
+  - id: release
+    name: Release
+    description: The moment energy leaves the source (muzzle flash, cast flash).
+    duration_hint: "muzzle/flash life 0.1-0.2 s [S]"
+    synonyms: {en: [release, launch, fire]}
+  - id: travel
+    name: Travel
+    description: Looping middle of a projectile, beam or dash.
+    synonyms: {en: [travel, flight, fly]}
+  - id: impact
+    name: Impact
+    description: Peak. Brightest, largest, shortest; emits the `hit` event.
+    duration_hint: "flash 0.03-0.1 s (1-3 frames), burst expanding 0.1-0.3 s [S]"
+    synonyms: {en: [impact, hit, climax, peak, burst], zh: [命中, 爆发]}
+  - id: hold
+    name: Hold / hit-stop
+    description: Short freeze for weight.
+    duration_hint: "0.05-0.15 s [S]"
+    synonyms: {en: [hit-stop, hold, stasis], zh: [顿帧], ja: [ヒットストップ]}
+  - id: linger
+    name: Linger
+    description: Residue after the hit (embers, decal, wisps); lower value, saturation and opacity than the primary [V Riot].
+    synonyms: {en: [linger, residue, aftermath, outro], zh: [余波]}
+  - id: dissipation
+    name: Dissipation
+    description: Fade-out; fast in, slow out.
+    duration_hint: "0.3-1 s [S]; anticipation + impact <= ~1/3 of total [S]"
+    synonyms: {en: [dissipation, fade-out, dissolve, ease-out], zh: [消散], ru: [затухание]}
+  - id: intro
+    name: Intro
+    description: Start of a loop effect (shield forms, portal opens).
+    synonyms: {en: [intro, start, open]}
+  - id: loop
+    name: Loop
+    description: Seamless repeating body of a loop effect.
+    synonyms: {en: [loop, sustain]}
+  - id: outro
+    name: Outro
+    description: End of a loop effect (shield dissolves, fire dies down). Remove visuals quickly when gameplay ends [V].
+    synonyms: {en: [outro, end, close]}
+  - id: proc
+    name: Proc
+    description: One-shot burst fired on an event during a loop (status applied or ticks, shield hit, pickup collected).
+    synonyms: {en: [proc, trigger, tick, on hit]}

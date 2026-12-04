@@ -1,0 +1,45 @@
+# Axis: camera. Views an effect is tuned and checked for. Evidence: 03 s.5 (Elementary Particles talk [V], Riot [V],
+# GoW Ragnarok article [V]; top-down specifics partly [U]). No demand signal.
+axis: camera
+values:
+  - id: top_down
+    name: Top-down / isometric
+    description: Small screen share; bold silhouettes, ground rings and decals dominate, thick shapes, few fine details.
+    tuning: [ground-plane shapes, thick silhouettes, low detail, subtle shake]
+    synonyms:
+      en: [top-down, isometric, iso, moba camera, overhead]
+    synonyms_unverified:
+      ru: [вид сверху, изометрия]
+      zh: [俯视角, 等距]
+      ja: [見下ろし]
+    verified: sourced
+  - id: third_person
+    name: Third-person
+    description: Room for extravagant effects; area visuals must match the gameplay area.
+    tuning: [velocity-aligned sprites plus a few billboards, area honesty]
+    synonyms:
+      en: [third person, tps, over the shoulder, action camera]
+    synonyms_unverified:
+      ru: [от третьего лица]
+      zh: [第三人称]
+      ja: [三人称]
+    verified: sourced
+  - id: first_person
+    name: First-person
+    description: Foreshortening toward the camera; muzzle and trails at screen center need compensation; no long trails
+      covering the screen.
+    tuning: [foreshortening compensation, more layered detail, short trails, strong shake]
+    synonyms:
+      en: [first person, fps, fpv]
+    synonyms_unverified:
+      ru: [от первого лица]
+      zh: [第一人称]
+      ja: [一人称]
+    verified: sourced
+  - id: side_view
+    name: Side view / 2.5D
+    description: Fixed side camera (platformers, fighting games); effects read in profile.
+    tuning: [profile silhouettes, depth layering]
+    synonyms:
+      en: [side view, 2.5d, side scroller, platformer camera]
+    verified: unverified

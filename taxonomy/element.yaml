@@ -1,0 +1,339 @@
+# Axis: element. A PARAMETER of an effect: palette (tint ramp) plus flavor (which particles, textures and secondary
+# layers it adds, e.g. ice adds shards, fire adds embers). Not a separate effect: projectile/orb with element=fire.
+# palette: Riot theme palettes (03 s.3, [V] via gdad.wiki) where given; others are estimates (palette_verified).
+# games_typed / games_themed: research 02 table 1.2 (Count A of 7 typed systems, Count B of 7 thematic).
+# demand: 04 A2 where it names the element; else estimate from 02 counts (see README).
+axis: element
+values:
+  - id: neutral
+    name: Neutral / untyped
+    description: No element. White or user tint; used for pure/true damage, UI and generic hits.
+    palette: [white, light grey]
+    palette_verified: estimate
+    flavor: clean sparks and rings only
+    synonyms:
+      en: [neutral, generic, pure, true damage, untyped, plain]
+    synonyms_unverified:
+      ru: [нейтральный]
+    demand_note: "02: Dota/LoL pure/true damage, 'no special visual; mostly white'."
+    verified: unverified
+  - id: physical
+    name: Physical
+    description: Kinetic hits with no magic (metal sparks, dust, debris). Sub-kinds slash, pierce, blunt matter for impacts.
+    palette: [warm white, orange sparks, grey-brown dust]
+    palette_verified: estimate
+    flavor: metal sparks, dust, debris chunks
+    synonyms:
+      en: [physical, kinetic, blunt, slash, pierce, metal]
+    synonyms_unverified:
+      ru: [физический]
+      zh: [物理]
+      ja: [物理]
+    games_typed: 6
+    games_themed: 7
+    demand: 5
+    demand_note: "estimate: tier-1 element in 02 (6/7 + 7/7); rollshade 'plain' element; hits and slashes rank 1 and 3 in 04."
+    verified: estimate
+  - id: fire
+    name: Fire
+    description: Flame, heat, embers, scorch.
+    palette: [red-orange, orange, yellow core, grey smoke]
+    palette_verified: sourced
+    flavor: flames, embers, heat distortion, scorch decal
+    synonyms:
+      en: [fire, flame, blaze, burning, inferno, pyro, heat]
+      ru: [огонь, пламя]
+      zh: [火焰, 火球]
+      ja: [炎, 火]
+    synonyms_unverified:
+      zh: [燃烧]
+      ja: [燃焼]
+    games_typed: 7
+    games_themed: 7
+    demand: 5
+    demand_note: "04 A2 rank 4 (weight 5); universal in 02 (7/7 + 7/7). Riot 'Gunpowder' palette for orange-red."
+    verified: sourced
+  - id: lava
+    name: Lava / magma
+    parent: fire
+    description: Molten rock; fire palette plus dark crust and slow glow.
+    palette: [dark crust, orange-red glow]
+    palette_verified: estimate
+    flavor: cracked crust, slow drips, glow veins
+    synonyms:
+      en: [lava, magma, molten]
+    synonyms_unverified:
+      ru: [лава]
+    demand_note: "01: Fab Lava & Lava Spike; GA Molten Steel liquid."
+    verified: unverified
+  - id: ice
+    name: Ice / cold
+    description: Frost, ice shards, snow, freeze.
+    palette: [cyan, white, low saturation]
+    palette_verified: sourced
+    flavor: shards, frost mist, snowflakes, crystal facets
+    synonyms:
+      en: [ice, frost, cold, freeze, snow, cryo, shards]
+      ru: [лёд, мороз]
+      zh: [冰霜]
+      ja: [氷]
+    synonyms_unverified:
+      ru: [заморозка, холод]
+      zh: [冰冻, 冰锥]
+      ja: [氷結, 冷気]
+    games_typed: 6
+    games_themed: 6
+    demand: 3.5
+    demand_note: "04 A2 rank 14 (weight 3.5): Eric Ice 35; tier-1 in 02."
+    verified: sourced
+  - id: lightning
+    name: Lightning / electric
+    description: Electricity, thunder, arcs, sparks.
+    palette: [white core, pale blue or yellow, violet variant]
+    palette_verified: estimate
+    flavor: branching arcs, crackle sparks, flicker
+    synonyms:
+      en: [lightning, thunder, electric, electro, shock, storm, zap, spark, arc]
+      ru: [молния, электричество]
+      zh: [闪电, 雷电, 电弧]
+      ja: [雷, 落雷, 電撃]
+    synonyms_unverified:
+      ja: [稲妻]
+    games_typed: 6
+    games_themed: 5
+    demand: 4
+    demand_note: "04 A2 rank 9 (weight 4): Eric 31. Supply 13/14 (01)."
+    verified: sourced
+  - id: water
+    name: Water
+    description: Water ball, splash, wave, bubbles; also 'wet'.
+    palette: [blue, white foam]
+    palette_verified: sourced
+    flavor: droplets, foam, ripples, caustics
+    synonyms:
+      en: [water, hydro, splash, wave, bubble, aqua]
+      ru: [вода, брызги]
+      zh: [水花, 水球]
+      ja: [水, 水しぶき]
+    synonyms_unverified:
+      zh: [水波]
+      ja: [波紋]
+    games_typed: 2
+    games_themed: 4
+    demand: 3
+    demand_note: "04 A2 rank 18 (weight 3)."
+    verified: sourced
+  - id: wind
+    name: Wind / air
+    description: Gusts, swirls, tornado, air blades.
+    palette: [light cyan, white]
+    palette_verified: sourced
+    flavor: curved streaks, leaves or dust carried, swirl lines
+    synonyms:
+      en: [wind, air, gust, anemo, swirl, cyclone]
+      zh: [龙卷风]
+    synonyms_unverified:
+      ru: [ветер, воздух]
+      zh: [风, 旋风, 风刃]
+      ja: [風, 旋風]
+    games_typed: 2
+    games_themed: 3
+    demand: 3
+    demand_note: "04 A2 rank 17 (weight 3, tornado/wind)."
+    verified: sourced
+  - id: earth
+    name: Earth / rock
+    description: Rocks, sand, spikes from the ground, cracks.
+    palette: [brown, ochre, grey stone]
+    palette_verified: estimate
+    flavor: rock chunks, dust, cracks, spikes
+    synonyms:
+      en: [earth, rock, stone, ground, geo, sand]
+      ru: [камень]
+    synonyms_unverified:
+      ru: [земля]
+      zh: [岩, 土]
+      ja: [土, 岩]
+    games_typed: 3
+    games_themed: 4
+    demand: 3
+    demand_note: "estimate: 02 nature/earth/rock 3/7 + 4/7; rollshade, PD, Fab carry earth sets."
+    verified: estimate
+  - id: crystal
+    name: Crystal
+    parent: earth
+    description: Faceted gem or crystal growth; earth with refraction and sharp facets.
+    palette: [amber, gem tints]
+    palette_verified: estimate
+    flavor: faceted shards, glints
+    synonyms:
+      en: [crystal, gem, crystallize, geo]
+    synonyms_unverified:
+      ru: [кристалл]
+    demand_note: "01: PD Amber Crystal Burst, Hovl HQ Crystals; 02 Genshin Crystallize."
+    verified: unverified
+  - id: nature
+    name: Nature
+    description: Plants, vines, roots, leaves, spores, blossom.
+    palette: [green, brown]
+    palette_verified: sourced
+    flavor: leaves, vines, petals, spores
+    synonyms:
+      en: [nature, plant, vine, root, leaf, dendro, druid, grass]
+    synonyms_unverified:
+      ru: [природа]
+      zh: [自然, 草]
+      ja: [自然]
+    games_typed: 3
+    games_themed: 4
+    demand: 3
+    demand_note: "estimate: 02 3/7 + 4/7; PD Nature & Druid pack, Fab Nature & Venom."
+    verified: estimate
+  - id: poison
+    name: Poison / toxic
+    description: Toxic gas, venom drips, bubbling green.
+    palette: [toxic green, yellow]
+    palette_verified: sourced
+    flavor: bubbles, gas clouds, drips
+    synonyms:
+      en: [poison, toxic, venom, miasma, gas]
+      zh: [毒, 中毒]
+      ja: [毒]
+    synonyms_unverified:
+      ru: [яд, токсичный]
+      zh: [毒雾]
+      ja: [毒霧]
+    games_typed: 3
+    games_themed: 5
+    demand: 3
+    demand_note: "04 A2 rank 22 (weight 3, poison/acid/dark/holy sets)."
+    verified: sourced
+  - id: acid
+    name: Acid / radioactive
+    parent: poison
+    description: Corrosive or radioactive liquid; poison palette with sizzle and burn.
+    palette: [acid green, yellow-green glow]
+    palette_verified: estimate
+    flavor: sizzle smoke, corrosive drips, glow
+    synonyms:
+      en: [acid, corrosive, radioactive, radiation]
+    synonyms_unverified:
+      ru: [кислота, радиация]
+    demand_note: "02: 5e Acid; 01: GA Radioactive Waste liquid, Fab Radioactive slash element."
+    verified: unverified
+  - id: dark
+    name: Dark / shadow
+    description: Shadow, necrotic, curse, soul drain.
+    palette: [purple, black, sickly green accent]
+    palette_verified: sourced
+    flavor: black smoke, tendrils, skulls, inverted glow
+    synonyms:
+      en: [dark, shadow, necrotic, curse, necro]
+      ru: [некромантия]
+      zh: [暗黑]
+    synonyms_unverified:
+      ru: [тьма, тень]
+      zh: [暗影]
+      ja: [闇, 影]
+    games_typed: 4
+    games_themed: 4
+    demand: 3
+    demand_note: "04 A2 rank 22 (weight 3): Eric Dark 18. Riot Void/Shadow Isle palettes."
+    verified: sourced
+  - id: void
+    name: Void / cosmic
+    description: Black holes, stars, nebula, chaos and fel energy.
+    palette: [deep purple, star blue, gold specks]
+    palette_verified: sourced
+    flavor: star specks, black core, gravitational swirl
+    synonyms:
+      en: [void, cosmic, astral, space, star, chaos, fel, celestial]
+    synonyms_unverified:
+      ru: [бездна, космос]
+      zh: [虚空, 星空]
+      ja: [虚空, 宇宙]
+    games_typed: 2
+    games_themed: 3
+    demand: 2
+    demand_note: "estimate: 02 chaos/void 2/7 + 3/7; Riot Celestial palette; Piloto Universe/Void."
+    verified: estimate
+  - id: arcane
+    name: Arcane / magic
+    description: Generic magic, force, psychic; violet-blue runes and sparkles.
+    palette: [purple, magenta, white core]
+    palette_verified: sourced
+    flavor: runes, sparkle fields, ribbons
+    synonyms:
+      en: [arcane, magic, mana, force, psychic, mystic, spell]
+      zh: [技能特效]
+      ja: [魔法エフェクト]
+    synonyms_unverified:
+      ru: [магия, аркана]
+      zh: [魔法, 奥术]
+      ja: [魔法]
+    games_typed: 5
+    games_themed: 5
+    demand: 3.5
+    demand_note: "estimate: 02 5/7 + 5/7; magic circles rank 8 in 04 skew arcane."
+    verified: estimate
+  - id: holy
+    name: Holy / light
+    description: Divine light, radiant, gold rays, feathers.
+    palette: [warm gold, white]
+    palette_verified: sourced
+    flavor: rays, feathers, halos, soft bloom
+    synonyms:
+      en: [holy, divine, light, radiant, smite, sacred]
+      zh: [圣光, 光明]
+      ja: [光]
+    synonyms_unverified:
+      ru: [святой свет, свет]
+      ja: [聖]
+    games_typed: 3
+    games_themed: 4
+    demand: 3
+    demand_note: "04 A2 rank 22 (weight 3): Eric Light 35, Fab Holy Light 18. Riot Heal palette (warm gold)."
+    verified: sourced
+  - id: blood
+    name: Blood
+    description: Blood splatter, bleed, life steal; check age rating.
+    palette: [dark red, crimson]
+    palette_verified: estimate
+    flavor: droplets, splatter decals, drips
+    synonyms:
+      en: [blood, gore, splatter, bleed, crimson]
+      ru: [gore]
+      zh: [血, 飙血]
+      ja: [血しぶき]
+    synonyms_unverified:
+      ru: [кровь]
+      zh: [血溅]
+      ja: [流血]
+    demand: 2.5
+    demand_note: "04 A2 rank 23 (weight 2.5); platform-dependent (age ratings)."
+    verified: sourced
+  - id: tech
+    name: Tech / sci-fi energy
+    description: Energy, plasma, lasers, EMP, holograms, glitch.
+    palette: [cyan, blue, magenta accent]
+    palette_verified: estimate
+    flavor: hex grids, scanlines, plasma, glitch
+    synonyms:
+      en: [sci-fi, tech, energy, plasma, laser, emp, hologram, hextech]
+    synonyms_unverified:
+      ru: [sci-fi, энергия, плазма]
+      zh: [科幻, 能量]
+      ja: [SF, エネルギー]
+    demand: 3
+    demand_note: "estimate: PD Sci-Fi & Energy 33, pixelfx sci-fi 12, Hovl sci-fi 1/2; shooters need plasma/EMP (02)."
+    verified: estimate
+  - id: sound
+    name: Sonic / thunderclap
+    description: Sound waves and thunderclap rings with no electricity.
+    palette: [white, pale tint]
+    palette_verified: estimate
+    flavor: concentric rings, air distortion
+    synonyms:
+      en: [sonic, sound, thunder wave, thunderclap]
+    demand_note: "02: 5e Thunder 1/7 + 2/7 (rare)."
+    verified: unverified

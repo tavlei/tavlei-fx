@@ -1,0 +1,147 @@
+# Chains: bundles of effects played in sequence, first-class in the catalog and API (bundle/<id>; prefix differs from role `chain`, chain lightning).
+# A chain shares one element and one style across members. Each member is a role (optionally role/variant) with the
+# phase it covers and the event that starts the next member. optional: true = may be skipped.
+# Evidence: projectile + hit + flash triple is the Hovl/Fab default (01: Niagara Projectiles 82 x 3 = 246);
+# PD CAST -> FLY -> HIT; rollshade from/to with hit events; 04 A2 notes "users ask for a whole chain";
+# 02 s.5 genre needs. Exact member lists below are my synthesis (verified: estimate unless noted).
+chains:
+  - id: gun_shot
+    name: Gun shot
+    members:
+      - {role: muzzle, phase: release}
+      - {role: projectile, variant: tracer, phase: travel}
+      - {role: impact_surface, phase: impact}
+    event: hit
+    verified: sourced
+  - id: spell_bolt
+    name: Spell bolt
+    members:
+      - {role: cast, phase: anticipation, optional: true}
+      - {role: muzzle, variant: magic, phase: release}
+      - {role: projectile, phase: travel}
+      - {role: impact, phase: impact}
+    event: hit
+    verified: sourced
+  - id: beam_attack
+    name: Beam attack
+    members:
+      - {role: cast, phase: anticipation}
+      - {role: beam, phase: loop}
+      - {role: impact, phase: loop, note: repeating hit at the beam end}
+    event: hit
+    verified: estimate
+  - id: meteor_strike
+    name: Meteor strike
+    members:
+      - {role: telegraph, phase: telegraph}
+      - {role: sky_strike, variant: meteor, phase: travel}
+      - {role: explosion, phase: impact}
+      - {role: zone, phase: linger, optional: true}
+    event: hit
+    verified: estimate
+  - id: lightning_call
+    name: Lightning call
+    members:
+      - {role: telegraph, phase: telegraph, optional: true}
+      - {role: sky_strike, variant: lightning_strike, phase: impact}
+      - {role: nova, phase: impact}
+    event: hit
+    verified: estimate
+  - id: aoe_spell
+    name: Area spell
+    members:
+      - {role: cast, phase: anticipation}
+      - {role: magic_circle, phase: telegraph, optional: true}
+      - {role: aoe, phase: impact}
+      - {role: zone, phase: linger, optional: true}
+    event: hit
+    verified: estimate
+  - id: chain_spell
+    name: Chain spell
+    members:
+      - {role: cast, phase: anticipation}
+      - {role: chain, phase: travel}
+      - {role: impact, phase: impact, note: once per target}
+    event: hit
+    verified: estimate
+  - id: melee_hit
+    name: Melee hit
+    members:
+      - {role: weapon_trail, phase: travel, optional: true}
+      - {role: slash, phase: impact}
+      - {role: impact, phase: impact}
+    event: hit
+    verified: estimate
+  - id: dash_strike
+    name: Dash strike
+    members:
+      - {role: dash, phase: travel}
+      - {role: slash, phase: impact}
+      - {role: impact, phase: impact}
+    event: hit
+    verified: estimate
+  - id: ground_slam_attack
+    name: Ground slam attack
+    members:
+      - {role: cast, phase: anticipation}
+      - {role: ground_slam, phase: impact}
+      - {role: smoke_cloud, variant: dust, phase: linger}
+    event: hit
+    verified: estimate
+  - id: grenade
+    name: Grenade
+    members:
+      - {role: projectile, variant: lob, phase: travel}
+      - {role: explosion, phase: impact}
+      - {role: smoke_cloud, phase: linger}
+    event: hit
+    verified: estimate
+  - id: status_cycle
+    name: Status cycle
+    members:
+      - {role: impact, phase: impact, optional: true}
+      - {role: status, part: proc, phase: proc, note: on apply}
+      - {role: status, part: overlay, phase: loop}
+      - {role: status, part: proc, phase: proc, note: on tick or pop, optional: true}
+    event: apply
+    verified: sourced
+  - id: shield_cycle
+    name: Shield cycle
+    members:
+      - {role: shield, phase: intro}
+      - {role: shield, phase: loop}
+      - {role: shield, variant: hit_ripple, phase: proc}
+      - {role: shield, variant: break, phase: outro}
+    event: hit
+    verified: estimate
+  - id: summon
+    name: Summon
+    members:
+      - {role: magic_circle, phase: anticipation}
+      - {role: summon, phase: impact}
+      - {role: aura, phase: loop, optional: true}
+    event: appear
+    verified: estimate
+  - id: teleport_move
+    name: Teleport move
+    members:
+      - {role: teleport, variant: out, phase: impact}
+      - {role: dash, phase: travel, optional: true}
+      - {role: teleport, variant: in, phase: impact}
+    event: appear
+    verified: sourced
+  - id: loot_drop
+    name: Loot drop
+    members:
+      - {role: spawn, variant: poof, phase: impact}
+      - {role: loot_beam, phase: loop}
+      - {role: pickup, variant: collect_burst, phase: proc}
+    event: collect
+    verified: estimate
+  - id: death_respawn
+    name: Death and respawn
+    members:
+      - {role: death, phase: impact}
+      - {role: spawn, variant: respawn, phase: impact}
+    event: appear
+    verified: estimate

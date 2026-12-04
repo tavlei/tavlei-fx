@@ -1,6 +1,7 @@
 # tavlei-fx — rules for agents
 
-Open-source (MIT) library of 3D game VFX for **Unity, Godot and three.js**, built for AI agents.
+Open-source (MIT) library of 3D game VFX for **Unity and three.js** at launch, **Godot** in the second release, built
+for AI agents.
 Repo `tavlei/tavlei-fx` (private until launch), board https://github.com/orgs/tavlei/projects/4.
 Design: `docs/superpowers/specs/2026-12-04-tavlei-fx-design.md`. Studio rules (`../AGENTS.md`) apply; this file wins
 where they differ.
@@ -16,11 +17,12 @@ where they differ.
 
 ## Engines
 - Unity 6, URP first. UPM package in `runtimes/unity`. ParticleSystem (Shuriken) built from FXIR; no VFX Graph assets.
-- Godot 4.4+ (Forward+, Mobile, Compatibility). Addon in `runtimes/godot`.
+- Godot 4.4+ (Forward+, Mobile, Compatibility). Addon in `runtimes/godot`. Second release, after launch.
 - three.js WebGPU with WebGL2 fallback, on three.quarks. npm package in `runtimes/web`.
 
 ## Work
-- Board = who does what (`scripts/task`, needs `jq`). Lanes as labels: `lane:unity`, `lane:no-unity`, `lane:owner`.
+- Board = who does what (`scripts/task`, needs `jq`). Lanes as labels: `lane:unity`, `lane:no-unity`, `lane:blender`, `lane:owner`.
+  GPU generation runs on the local 4090 (no H100 for now); stop the local LLM first (Desktop shortcut).
   Keep compiler/web/Godot work in the no-Unity lane; Unity parts are thin.
 - Branch + PR, squash-merge into `main`. `scripts/check` before every merge.
 - Agent test runs and renders are silent and windowless (no sound, `-batchmode -nographics` where possible).

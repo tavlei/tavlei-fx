@@ -1,0 +1,74 @@
+# tavlei-fx taxonomy v1: the facets (axes). Each axis has its own file with its values.
+# cardinality: one = an effect takes exactly one value; many = an effect may list several.
+# required: the effect metadata must set this axis (else the default applies, if one is given).
+version: 1
+axes:
+  - id: role
+    name: Role
+    file: role.yaml
+    description: What the effect does in gameplay (projectile, slash, aoe, shield, pickup...). The main grouping in every
+      catalog we studied (14 of 14 sources), so it is the first segment of the effect id.
+    cardinality: one
+    required: true
+  - id: element
+    name: Element
+    file: element.yaml
+    description: Theme and palette (fire, ice, lightning...). A parameter of the effect (tint, particle flavor, texture
+      preset), not a separate effect. Reactions reference two elements (reactions.yaml).
+    cardinality: one
+    required: false
+    default: neutral
+  - id: attach
+    name: Attach mode
+    file: attach.yaml
+    description: Where the effect lives and what it follows (caster, unit body, world point, direction, from A to B, ground
+      area, weapon, screen). Decides the runtime API call and its arguments.
+    cardinality: many
+    required: true
+  - id: lifecycle
+    name: Lifecycle
+    file: lifecycle.yaml
+    description: One-shot, loop, or compound (loop plus one-shot procs). The same file holds the phase vocabulary
+      (telegraph, anticipation, travel, impact, linger, dissipation...).
+    cardinality: one
+    required: true
+  - id: style
+    name: Style
+    file: style.yaml
+    description: Visual family (toon/cel, anime, stylized-realistic, realistic, low-poly, pixel-3D, sci-fi holographic...).
+      Each style has its own authoring guide and critic rubric.
+    cardinality: one
+    required: true
+  - id: intensity
+    name: Intensity tier
+    file: intensity.yaml
+    description: How loud the effect is relative to gameplay importance (idle ... ultimate). Drives size, saturation,
+      opacity, value range and silhouette (Riot tiers).
+    cardinality: one
+    required: true
+    default: damage
+  - id: camera
+    name: Camera
+    file: camera.yaml
+    description: Camera views the effect is tuned and checked for (top-down, third-person, first-person, side view).
+    cardinality: many
+    required: false
+    default: [third_person]
+  - id: perf
+    name: Performance tier
+    file: perf.yaml
+    description: Lowest hardware tier the effect is built to fit (mobile, handheld, pc). Budgets in perf.yaml are estimates.
+    cardinality: one
+    required: true
+    default: pc
+  - id: genre
+    name: Genre fit
+    file: genre.yaml
+    description: Game genres that typically need this effect. Used for search ranking and genre bundles, never for the id.
+    cardinality: many
+    required: false
+# Not axes (separate vocabularies):
+#   statuses.yaml  - status sub-kinds of role "status": body overlay loop + proc burst
+#   reactions.yaml - two-element reaction bursts (genre-specific)
+#   chains.yaml    - bundles of roles played in sequence (muzzle -> projectile -> impact)
+#   anatomy.yaml   - layers an author builds an effect from (flash, core, glow...); not searchable

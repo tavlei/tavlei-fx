@@ -1,0 +1,119 @@
+# Anatomy: the layers an author builds an effect from. Authoring vocabulary only, NOT a search axis.
+# Source: research 03 s.1 (realtimevfx frag-launcher breakdown [V], Riot guide [V], slotvfx [S]).
+# blend: additive (light-emitting), alpha (normal blend, smoke/dust/debris), mesh (shape with its own material),
+#        distortion (screen refraction), light (real dynamic light), decal (projected on ground), shader (on the target mesh).
+# priority: primary = carries the gameplay signal; secondary = theme and richness (Riot).
+# lifetime_share: rough share of the whole effect's length. All shares are ESTIMATES from the 03 timing notes, not targets.
+# Rules [V]: different layers die at different times; additive for light, alpha for smoke/dust/debris; outros lower
+# value/saturation/opacity than the primary; keep the bright solid part at hitbox size.
+layers:
+  - id: anticipation
+    name: Anticipation cue
+    blend: additive
+    priority: primary
+    lifetime_share: "short, before impact; anticipation + impact <= ~1/3 of total [S]"
+    purpose: Warns that something is coming; particles pulled inward, shrinking glow, then an empty frame.
+  - id: flash
+    name: Flash
+    blend: additive
+    priority: primary
+    lifetime_share: "1-3 frames (0.03-0.1 s) [S]"
+    purpose: Initial blast; brightest, largest, shortest element. Often paired with a light.
+  - id: core
+    name: Core
+    blend: additive
+    priority: primary
+    lifetime_share: "estimate: about a third (fireball 0.5-2 s in realistic explosions [S])"
+    purpose: The body of the effect (fireball, orb, hot center); high value and opacity.
+  - id: glow
+    name: Glow / halo
+    blend: additive
+    priority: secondary
+    lifetime_share: "estimate: follows the core"
+    purpose: Softens edges and adds energy; low opacity outside the hitbox.
+  - id: ring
+    name: Ring / shockwave
+    blend: additive
+    priority: primary
+    lifetime_share: "estimate: short, fast expand then thin out"
+    purpose: Shows force and area; a second ground-aligned ring adds volume. Avoid visible rings in realistic style.
+  - id: sparks
+    name: Sparks / embers
+    blend: additive
+    priority: secondary
+    lifetime_share: "estimate: short for sparks (~0.4 s in the 2D example [S]); embers longer and falling"
+    purpose: Crisp detail and direction; velocity-stretched, in jets from a few emitters.
+  - id: smoke
+    name: Smoke
+    blend: alpha
+    priority: secondary
+    lifetime_share: "longest layer; starts early, overtakes the fireball (realtime smoke >= ~5 s on PC, one artist [V])"
+    purpose: Aftermath and mass; material read (dark bomb smoke vs thin wisps).
+  - id: dust
+    name: Dust
+    blend: alpha
+    priority: secondary
+    lifetime_share: "estimate: medium to long"
+    purpose: Ground interaction and material read (brown ground dust); kicked up by shockwaves.
+  - id: debris
+    name: Debris / chunks
+    blend: mesh
+    priority: secondary
+    lifetime_share: "long; settles before fading (1.6-2 s in the 2D example [S])"
+    purpose: Physicality and material identity (rock, metal, ice); gravity by material, mostly up at ~45 deg.
+  - id: trail
+    name: Trail / ribbon
+    blend: additive
+    priority: primary
+    lifetime_share: "~0.15-0.2 s trail time for a fast projectile [S]"
+    purpose: Shows path and speed of projectiles, slashes and dashes.
+  - id: mesh_shape
+    name: Mesh shape
+    blend: mesh
+    priority: primary
+    lifetime_share: "estimate: the swing or travel length (slash ~0.3 s [S])"
+    purpose: Readable silhouette (slash arc, cone, dome, vortex, beam) with scrolling textures; cheap on mobile.
+  - id: distortion
+    name: Distortion / heat haze
+    blend: distortion
+    priority: secondary
+    lifetime_share: "estimate: follows the core or ring"
+    purpose: Air disturbance, heat, magic warp; subtle but missed when absent.
+  - id: decal
+    name: Ground decal
+    blend: decal
+    priority: secondary
+    lifetime_share: "long; outlives the effect"
+    purpose: Lasting mark (scorch, cracks, rune); shape matches the power (spiky for blasts).
+  - id: light
+    name: Dynamic light
+    blend: light
+    priority: secondary
+    lifetime_share: "1-2 frames for a flash [V one artist]; follows the core for loops"
+    purpose: Lights the surroundings; radius ~2-3x the fireball, desaturated blackbody color [V one artist].
+  - id: linger
+    name: Linger
+    blend: alpha
+    priority: secondary
+    lifetime_share: "the tail; dissipation 0.3-1 s [S]"
+    purpose: Residue (embers, wisps) telling that something happened; low value, saturation, opacity.
+  - id: fresnel_rim
+    name: Fresnel rim
+    blend: shader
+    priority: primary
+    lifetime_share: "the loop"
+    purpose: Rim glow on shields, auras and status overlays; readable shell.
+  - id: dissolve
+    name: Dissolve
+    blend: shader
+    priority: primary
+    lifetime_share: "intro or outro"
+    purpose: Noise-threshold erosion with a glowing edge; spawn, death, shield in/out.
+  - id: environment_interaction
+    name: Environment interaction
+    blend: alpha
+    priority: secondary
+    lifetime_share: "estimate: triggered as the shockwave passes"
+    purpose: Dust rings, bending grass; integrates the effect into the scene.
+# Effect-adjacent feelings (timeline events, not layers): camera shake, hit-stop, bloom kick, screen flash.
+feel_events: [camera_shake, hit_stop, bloom_kick, screen_flash]
