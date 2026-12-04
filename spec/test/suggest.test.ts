@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { notFound, suggestIds } from '../src/index';
+import { defaultStyle, notFound, STYLE_ORDER, suggestIds } from '../src/index';
 
 const vec = JSON.parse(readFileSync(new URL('../test-vectors/suggest.json', import.meta.url), 'utf8'));
 
@@ -18,4 +18,13 @@ describe('notFound', () => {
     expect(notFound('element', 'fyre', vec.elements)).toBe('unknown element "fyre". Did you mean "fire"?');
     expect(notFound('style', 'zzzz', ['toon', 'anime'])).toBe('unknown style "zzzz". Known: toon, anime');
   });
+});
+
+const styleVec = JSON.parse(readFileSync(new URL('../test-vectors/styles.json', import.meta.url), 'utf8'));
+
+describe('defaultStyle', () => {
+  it('uses the fixed order', () => expect(STYLE_ORDER).toEqual(styleVec.order));
+  for (const c of styleVec.cases)
+    it(`${c.styles.join(',')} -> ${c.default}`, () => expect(defaultStyle(c.styles)).toBe(c.default));
+  it('no styles -> undefined', () => expect(defaultStyle([])).toBeUndefined());
 });

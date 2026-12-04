@@ -25,7 +25,7 @@ import { effects } from '../src/generated/effects';
 
 const DT = 1 / 60;
 const orb = () => structuredClone(orbVector) as unknown as Fxir;
-const realOrb = () => structuredClone(effects['projectile/orb']) as unknown as Fxir;
+const realOrb = () => structuredClone(effects['projectile/orb/toon']) as unknown as Fxir;
 const base = orb().emitters[0]!;
 const textures = getTextures();
 const em = (over: Partial<Emitter> = {}, render: Partial<Emitter['render']> = {}): Emitter => ({

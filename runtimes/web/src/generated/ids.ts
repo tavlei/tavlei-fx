@@ -3,3 +3,10 @@ export type EffectId = 'explosion/small' | 'impact/spark' | 'projectile/orb' | '
 export type Element = 'acid' | 'arcane' | 'blood' | 'crystal' | 'dark' | 'earth' | 'fire' | 'holy' | 'ice' | 'lava' | 'lightning' | 'nature' | 'neutral' | 'physical' | 'poison' | 'sound' | 'tech' | 'void' | 'water' | 'wind';
 export type Style = 'anime' | 'comic_ink' | 'low_poly' | 'painterly' | 'pixel_3d' | 'realistic' | 'retro_psx' | 'sci_fi_holo' | 'stylized_realistic' | 'toon';
 export const effectIds: readonly EffectId[] = ['explosion/small', 'impact/spark', 'projectile/orb', 'slash/arc'];
+/** Authored styles per effect id, in alphabetical order (the default style is chosen by `defaultStyle`). */
+export const effectStyles: Readonly<Record<EffectId, readonly Style[]>> = {
+  'explosion/small': ['toon'],
+  'impact/spark': ['toon'],
+  'projectile/orb': ['toon'],
+  'slash/arc': ['toon'],
+};

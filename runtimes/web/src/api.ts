@@ -53,7 +53,6 @@ export type FxOptions = {
   registry?: FxRegistry;
 };
 
-const DEFAULT_STYLE = 'toon';
 
 const rootOf = (o: THREE.Object3D): THREE.Object3D => {
   while (o.parent) o = o.parent;
@@ -85,12 +84,12 @@ class FxImpl implements Fx {
   private disposed = false;
   private kind: 'glsl' | 'tsl';
   private registry: FxRegistry;
-  private style: string;
+  private style: string | undefined;
 
   constructor(private o: FxOptions) {
     this.kind = rendererKind(o.renderer);
     this.registry = o.registry ?? defaultRegistry();
-    this.style = o.style ?? DEFAULT_STYLE;
+    this.style = o.style;
   }
 
   play(ref: EffectRef, o: Parameters<Fx['play']>[1]): FxPlay {
@@ -178,7 +177,7 @@ class FxImpl implements Fx {
       throw new Error(`conflicting elements: "${ref}" says "${refElement}", the element option says "${o.element}"\nUse one of them.`);
     const ids = this.registry.ids();
     if (!ids.includes(id)) throw new Error(notFound('effect', id, ids));
-    const style = o.style ?? this.style;
+    const style = o.style ?? this.style ?? this.registry.defaultStyle(id)!;
     const fx = this.registry.get(id, style);
     if (!fx) throw new Error(notFound('style', style, this.registry.styles(id)));
     const element = refElement ?? o.element ?? fx.defaultElement;
