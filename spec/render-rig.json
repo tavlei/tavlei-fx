@@ -1,0 +1,11 @@
+{
+  "size": [512, 512],
+  "background": "#101014",
+  "fovDegrees": 40,
+  "camera": { "position": [0, 1.5, 6], "lookAt": [0, 1, 0] },
+  "from": [-2, 1, 0],
+  "to": [2, 1, 0],
+  "frames": 12,
+  "frameTime": "duration * (i + 0.5) / frames",
+  "stepSeconds": "1/60"
+}
