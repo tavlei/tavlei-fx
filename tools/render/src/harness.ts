@@ -84,8 +84,18 @@ function overdrawOf(systems: LiveSystem[], camera: THREE.PerspectiveCamera, size
  * compound: the same; the clock starts the proc phase at t = 0. Stepping runs on after the last frame until the effect
  * is done, so events end with `done`. A ground disc only when the effect has lights.
  */
-async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl'): Promise<RunResult> {
-  Math.random = mulberry32(seed); // whole simulation, instance creation included
+type Stage = {
+  canvas: HTMLCanvasElement;
+  scene: THREE.Scene;
+  camera: THREE.PerspectiveCamera;
+  inst: ReturnType<typeof playFx>;
+  draw: () => void;
+  drawCalls: () => number;
+  dispose: () => void;
+};
+
+/** Renderer, scene, camera, the effect instance and the ground disc: everything before the first step. */
+async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer): Promise<Stage> {
   THREE.ColorManagement.enabled = true;
   const [w, h] = rig.size;
   const canvas = document.createElement('canvas');
@@ -155,6 +165,53 @@ async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind
     disc.position.y = ground.y - 0.001;
     scene.add(disc);
   }
+  return { canvas, scene, camera, inst, draw, drawCalls, dispose };
+}
+
+/** A generator that counts its draws. */
+function counted(next: () => number): { next: () => number; n: () => number } {
+  let n = 0;
+  return { next: () => (n++, next()), n: () => n };
+}
+
+/**
+ * The seeded stream for a run, positioned where the particle simulation starts. WebGL (the reference): the stage 0
+ * stream, setup draws included (pinned bytes). WebGPU: three draws a different number of uuids while setting up and
+ * rendering node materials, which would give the particles other random numbers; so the WebGPU run sets up and renders
+ * off-stream, and its simulation continues the seeded stream where the reference's setup leaves it (counted by a dry
+ * reference setup). Parity then compares rendering, not two different particle clouds.
+ */
+async function seeded(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer): Promise<{ stage: Stage; offStream: () => number }> {
+  const offStream = mulberry32(seed ^ 0x5eed0ff);
+  if (kind === 'webgl') {
+    Math.random = mulberry32(seed); // whole simulation, instance creation included
+    return { stage: await setup(fx, rig, element, seed, kind), offStream };
+  }
+  const ref = counted(mulberry32(seed));
+  Math.random = ref.next;
+  (await setup(fx, rig, element, seed, 'webgl')).dispose();
+  Math.random = offStream;
+  const stage = await setup(fx, rig, element, seed, kind);
+  const sim = mulberry32(seed);
+  for (let i = 0; i < ref.n(); i++) sim();
+  Math.random = sim;
+  return { stage, offStream };
+}
+
+async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl'): Promise<RunResult> {
+  const { stage, offStream } = await seeded(fx, rig, element, seed, kind);
+  const { canvas, camera, inst, drawCalls, dispose } = stage;
+  const draw = () => {
+    if (kind === 'webgl') return stage.draw();
+    const sim = Math.random;
+    Math.random = offStream;
+    try {
+      stage.draw();
+    } finally {
+      Math.random = sim;
+    }
+  };
+  const oneShot = fx.taxonomy.lifecycle === 'one_shot';
 
   const loop = fx.phases.find((p) => p.name === 'loop');
   let stopped = oneShot || !loop;

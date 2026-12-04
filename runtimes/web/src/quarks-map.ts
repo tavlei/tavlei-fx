@@ -19,8 +19,10 @@ import {
   type EmitterShape,
   type ParticleSystemParameters,
 } from 'three.quarks';
-import type { Curve, Emitter, Gradient } from '@tavlei-fx/spec';
+import type { Curve, Emitter, Gradient, MaterialStack } from '@tavlei-fx/spec';
+import { planMaterial } from '@tavlei-fx/compiler';
 import { textureFor, type TextureSet } from './textures';
+import { materialFor, type MaterialKind } from './material';
 import { toValue } from './modules/values';
 import { applyTextureSheet } from './modules/texture-sheet';
 import { noiseBehavior } from './modules/noise';
@@ -105,8 +107,47 @@ const RENDER_MODES = {
   mesh: RenderMode.Mesh, // geometry from modules/mesh.ts
 } as const;
 
-/** Options the instance passes in: a `{ file }` mesh hands its geometry over once fetched. */
-export type QuarksMapOptions = { onMeshFile?: (g: THREE.BufferGeometry) => void };
+/**
+ * Options the instance passes in: a `{ file }` mesh hands its geometry over once fetched; `kind` is the renderer's
+ * material path ('glsl' default, 'tsl'); `materials` are the effect's material stacks (`fx.materials`), `elementRamp`
+ * the element's 5-stop ramp (for `ramp.gradient: 'element'`).
+ */
+export type QuarksMapOptions = {
+  onMeshFile?: (g: THREE.BufferGeometry) => void;
+  kind?: MaterialKind;
+  materials?: Record<string, MaterialStack>;
+  elementRamp?: string[] | null;
+};
+
+const warned = new Set<string>();
+
+/**
+ * The emitter's source material. Billboards and meshes go through the uber material (GLSL or TSL by `kind`): the
+ * plan of `render.material`, or no keywords (the stage 0 look: vertex colour × texture). Trails keep quarks' own trail
+ * material (the hooks do not cover ribbons yet); a material on a trail emitter is skipped with one warning.
+ */
+function sourceMaterial(em: Emitter, textures: TextureSet, o: QuarksMapOptions): THREE.Material {
+  const r = em.render;
+  const map = textureFor(r.texture, textures);
+  if (em.trail) {
+    if (r.material && !warned.has(em.id)) {
+      warned.add(em.id);
+      console.warn(`tavlei-fx: material "${r.material}" on trail emitter "${em.id}" is not applied yet; the trail draws vertex colour × texture.
+` +
+        'Move the material to a billboard or mesh emitter, or drop it.');
+    }
+    return new THREE.MeshBasicMaterial({
+      map,
+      transparent: true,
+      depthWrite: false,
+      blending: r.blend === 'additive' ? THREE.AdditiveBlending : THREE.NormalBlending,
+    });
+  }
+  const stack = r.material ? o.materials?.[r.material] : undefined;
+  if (r.material && !stack) throw new Error(`unknown material "${r.material}" on emitter "${em.id}"
+Define it under "materials" in the effect`);
+  return materialFor(planMaterial(stack, o.elementRamp ?? [], r.blend), map, o.kind ?? 'glsl');
+}
 
 /**
  * Pure mapping of one FXIR emitter (with the gradient chosen for the element) to quarks parameters. Behaviour order:
@@ -115,12 +156,7 @@ export type QuarksMapOptions = { onMeshFile?: (g: THREE.BufferGeometry) => void 
  */
 export function toQuarksConfig(em: Emitter, gradient: Gradient, textures: TextureSet, o: QuarksMapOptions = {}): QuarksSystemParams {
   const r = em.render;
-  const material = new THREE.MeshBasicMaterial({
-    map: textureFor(r.texture, textures),
-    transparent: true,
-    depthWrite: false,
-    blending: r.blend === 'additive' ? THREE.AdditiveBlending : THREE.NormalBlending,
-  });
+  const material = sourceMaterial(em, textures, o);
   const behaviors: Behavior[] = [toColorOverLife(gradient)];
   if (em.sizeOverLifetime) behaviors.push(toSizeOverLife(em.sizeOverLifetime));
   if (em.gravity) behaviors.push(new ApplyForce(GRAVITY_DIR, new ConstantValue(em.gravity)));

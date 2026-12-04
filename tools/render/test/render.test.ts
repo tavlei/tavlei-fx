@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { PNG } from 'pngjs';
+import { compareFrames, judge, DEFAULT_BG } from '../../parity/src/compare';
 import { renderFrames } from '../src/render';
 import { writeOutputs } from '../src/output';
 
@@ -73,6 +74,15 @@ describe('headless render on WebGPURenderer (WebGL2 backend)', () => {
     expect(g1a).toHaveLength(12);
     g1a.forEach((f, i) => expect(f.equals(g1b[i]!), `frame ${i}`).toBe(true));
     expect(g1a.some((f, i) => !f.equals(g2[i]!))).toBe(true);
+  });
+
+  it('orb passes parity against the WebGLRenderer reference on every frame (guess thresholds)', () => {
+    // The WebGPU run sets up and renders off the seeded stream (harness `seeded`), so its particles draw the same
+    // random numbers as the reference; before that, frames 7–10 failed.
+    g1a.forEach((f, i) => {
+      const m = compareFrames(PNG.sync.read(f), PNG.sync.read(s1a[i]!), DEFAULT_BG);
+      expect(judge(m), `frame ${i}`).toEqual([]);
+    });
   });
 
   it('frame 6 is not all background (the effect is drawn)', () => {
