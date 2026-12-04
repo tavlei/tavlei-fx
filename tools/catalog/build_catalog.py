@@ -1,0 +1,426 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pyyaml"]
+# ///
+"""Build catalog.yaml (the factory backlog) from taxonomy/*.yaml and taxonomy/core-set.md.
+
+Run: uv run tools/catalog/build_catalog.py [--out catalog.yaml] [--summary]
+
+Deterministic: same taxonomy in, byte-identical file out. Numbers here are ranking weights, not targets.
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+TAX = ROOT / "taxonomy"
+
+STYLES = ["toon", "realistic"]  # generated styles; core-set cells may use others
+GUESS_DEMAND = 2.5  # label "guess": used when the taxonomy gives no demand for a value
+W_ROLE, W_ELEM, W_STYLE = 0.5, 0.3, 0.2  # ranking weights (guess, not a target)
+
+MAGIC = ["fire", "ice", "lightning", "water", "wind", "earth", "poison", "dark", "arcane", "holy", "nature"]
+PHYS = ["physical", "neutral"]
+# Elements that make sense with the realistic style (physically grounded ones).
+REAL_ELEMENTS = {"physical", "neutral", "fire", "water", "earth", "wind", "ice", "lightning", "nature", "poison"}
+# Roles that get a realistic line, and of those, the ones whose realistic cell needs flipbooks.
+REAL_ROLES = {
+    "impact", "impact_surface", "explosion", "slash", "muzzle", "projectile", "beam", "cone", "sky_strike", "aoe",
+    "nova", "ground_slam", "vortex", "zone", "environment_loop", "weather", "smoke_cloud", "splash", "status",
+}
+FLIPBOOK_ROLES = {
+    "impact", "impact_surface", "explosion", "muzzle", "projectile", "cone", "sky_strike", "aoe", "nova",
+    "ground_slam", "vortex", "zone", "environment_loop", "smoke_cloud", "splash", "status",
+}
+REAL_STATUSES = {"burn", "poison", "freeze", "shock", "wet"}
+
+# Elements per role (default) with per-variant overrides. Only elements present in element.yaml are used.
+ROLE_ELEMENTS: dict[str, list[str]] = {
+    "impact": PHYS, "impact_surface": ["physical"], "explosion": ["fire", "physical"],
+    "slash": ["physical", "fire", "ice", "lightning", "dark", "holy"], "weapon_trail": ["physical", "fire", "ice", "lightning"],
+    "cast": MAGIC, "muzzle": ["physical"], "projectile": ["fire", "ice", "lightning", "arcane", "poison", "dark", "holy", "water"],
+    "beam": ["lightning", "fire", "holy", "arcane", "tech", "dark"], "cone": ["fire", "ice", "poison", "water", "wind"],
+    "chain": ["lightning", "arcane", "dark"], "sky_strike": ["fire", "lightning", "ice", "holy", "arcane"],
+    "aoe": ["fire", "ice", "lightning", "poison", "holy", "dark", "arcane", "nature"], "nova": ["fire", "ice", "lightning", "arcane", "holy", "dark"],
+    "ground_slam": ["earth", "fire", "ice", "lightning"], "line_wave": ["fire", "ice", "water", "earth", "lightning", "wind"],
+    "vortex": ["wind", "fire", "water", "dark", "void", "ice"], "zone": ["fire", "ice", "poison", "holy", "dark", "water", "nature"],
+    "telegraph": ["neutral"], "magic_circle": ["arcane", "fire", "ice", "holy", "dark", "nature"],
+    "dash": ["wind", "neutral", "lightning", "fire"], "teleport": ["arcane", "dark", "lightning", "void"],
+    "portal": ["arcane", "void", "tech", "dark", "holy"], "movement": ["earth", "wind", "water", "neutral"],
+    "shield": ["arcane", "holy", "fire", "ice", "lightning", "tech", "nature"], "aura": ["fire", "ice", "lightning", "holy", "dark", "nature", "arcane"],
+    "heal": ["holy", "nature", "arcane"], "summon": ["arcane", "dark", "holy", "nature"],
+    "spawn": ["arcane", "neutral", "tech", "holy"], "death": ["fire", "dark", "neutral", "arcane"],
+    "pickup": ["neutral", "holy", "arcane"], "loot_beam": ["neutral"], "level_up": ["holy", "arcane"],
+    "celebration": ["neutral"], "world_ui": ["neutral", "holy"],
+    "environment_loop": ["fire", "water", "nature", "arcane", "ice"], "weather": ["water", "ice", "wind", "earth", "nature"],
+    "smoke_cloud": ["neutral", "earth", "poison", "fire"], "splash": ["water", "poison", "blood"],
+    "screen": ["neutral", "ice", "fire", "blood"],
+}
+VARIANT_ELEMENTS: dict[tuple[str, str], list[str]] = {
+    ("impact", "magic"): ["arcane", "fire", "ice", "lightning", "holy", "dark"],
+    ("impact", "critical"): ["neutral"], ("impact", "parry"): ["physical"], ("impact", "block"): ["physical"],
+    ("explosion", "magic"): ["arcane", "dark"], ("explosion", "plasma"): ["tech"], ("explosion", "implosion"): ["void", "dark"],
+    ("explosion", "barrel"): ["fire"], ("explosion", "nuke"): ["fire"],
+    ("muzzle", "magic"): ["arcane", "fire", "ice", "lightning"], ("muzzle", "cannon"): ["fire", "physical"],
+    ("projectile", "arrow"): ["physical", "fire", "ice"], ("projectile", "tracer"): ["physical"],
+    ("projectile", "missile"): ["fire", "physical"], ("projectile", "lob"): ["fire", "poison", "water"],
+    ("projectile", "bolt"): ["lightning", "arcane", "ice"],
+    ("slash", "claw"): ["physical", "dark"], ("slash", "thrust"): ["physical", "lightning"],
+    ("beam", "pillar"): ["holy", "arcane", "fire"], ("beam", "laser"): ["tech", "fire"],
+    ("beam", "tether"): ["arcane", "nature", "dark"],
+    ("chain", "bounce"): ["arcane", "lightning"],
+    ("sky_strike", "meteor"): ["fire", "ice"], ("sky_strike", "lightning_strike"): ["lightning"],
+    ("sky_strike", "orbital_beam"): ["tech", "holy"], ("sky_strike", "barrage"): ["fire", "ice", "arcane"],
+    ("vortex", "tornado"): ["wind", "fire", "ice", "lightning"], ("vortex", "black_hole"): ["void", "dark"],
+    ("vortex", "whirlpool"): ["water"], ("vortex", "whirlwind"): ["wind", "fire"],
+    ("environment_loop", "campfire"): ["fire"], ("environment_loop", "torch"): ["fire"],
+    ("environment_loop", "candle"): ["fire"], ("environment_loop", "brazier"): ["fire"],
+    ("environment_loop", "steam_vent"): ["water"], ("environment_loop", "fireflies"): ["nature"],
+    ("environment_loop", "crystals"): ["arcane", "ice"], ("environment_loop", "waterfall"): ["water"],
+    ("weather", "rain"): ["water"], ("weather", "snow"): ["ice"], ("weather", "fog"): ["neutral"],
+    ("weather", "leaves"): ["nature"], ("weather", "ash"): ["fire"], ("weather", "sandstorm"): ["earth"],
+    ("weather", "storm"): ["lightning"],
+    ("smoke_cloud", "dust"): ["earth", "neutral"], ("smoke_cloud", "steam"): ["water"], ("smoke_cloud", "puff"): ["neutral"],
+    ("smoke_cloud", "bomb"): ["neutral", "poison"], ("smoke_cloud", "column"): ["fire", "neutral"],
+    ("splash", "splatter"): ["blood", "poison"], ("splash", "drip"): ["water", "poison"], ("splash", "ripple"): ["water"],
+    ("movement", "land"): ["earth"], ("movement", "footstep"): ["earth", "water"], ("movement", "jump"): ["wind"],
+    ("movement", "slide"): ["earth"], ("movement", "swim"): ["water"],
+    ("dash", "speed_lines"): ["wind"], ("dash", "afterimage"): ["arcane", "neutral"],
+    ("shield", "hit_ripple"): ["arcane", "tech"], ("shield", "break"): ["arcane", "ice"], ("shield", "wall"): ["arcane", "fire", "ice"],
+    ("pickup", "coin"): ["neutral"], ("pickup", "gem"): ["arcane"], ("pickup", "xp_orb"): ["arcane"],
+    ("pickup", "heart"): ["holy"], ("pickup", "key"): ["neutral"], ("pickup", "collect_burst"): ["neutral"],
+    ("pickup", "chest_open"): ["holy"],
+    ("death", "dissolve_out"): ["fire", "arcane", "neutral"], ("death", "burn_away"): ["fire"], ("death", "ash"): ["fire"],
+    ("death", "soul"): ["holy", "dark"], ("death", "shatter"): ["ice", "crystal"],
+    ("spawn", "dissolve_in"): ["arcane"], ("spawn", "poof"): ["neutral"], ("spawn", "respawn"): ["holy"],
+    ("spawn", "beam_in"): ["tech"],
+    ("heal", "bloom"): ["nature", "holy"],
+    ("screen", "frost_edge"): ["ice"], ("screen", "speed_lines"): ["neutral"], ("screen", "flash"): ["neutral"],
+    ("screen", "vignette"): ["blood", "neutral"], ("screen", "transition"): ["neutral"],
+    ("world_ui", "damage_number"): ["neutral"],
+}
+# Typical intensity per role, with per-variant overrides.
+ROLE_INTENSITY: dict[str, str] = {
+    "impact": "basic", "impact_surface": "basic", "explosion": "damage", "slash": "damage", "weapon_trail": "basic",
+    "cast": "basic", "muzzle": "basic", "projectile": "damage", "beam": "damage", "cone": "damage", "chain": "damage",
+    "sky_strike": "ultimate", "aoe": "damage", "nova": "damage", "ground_slam": "damage", "line_wave": "damage",
+    "vortex": "damage", "zone": "defensive", "telegraph": "idle", "magic_circle": "defensive", "dash": "basic",
+    "teleport": "basic", "portal": "idle", "movement": "basic", "shield": "defensive", "aura": "defensive",
+    "heal": "defensive", "summon": "damage", "spawn": "basic", "death": "basic", "pickup": "basic",
+    "loot_beam": "idle", "level_up": "damage", "celebration": "damage", "world_ui": "idle",
+    "environment_loop": "idle", "weather": "idle", "smoke_cloud": "basic", "splash": "basic", "screen": "basic",
+    "status": "basic",
+}
+VARIANT_INTENSITY: dict[tuple[str, str], str] = {
+    ("impact", "critical"): "damage", ("impact", "magic"): "damage", ("explosion", "small"): "damage",
+    ("explosion", "large"): "game_changer", ("explosion", "nuke"): "ultimate", ("explosion", "implosion"): "game_changer",
+    ("sky_strike", "lightning_strike"): "damage", ("beam", "pillar"): "game_changer", ("vortex", "tornado"): "damage",
+    ("pickup", "coin"): "idle", ("pickup", "gem"): "idle", ("pickup", "xp_orb"): "idle", ("pickup", "heart"): "idle",
+    ("pickup", "key"): "idle", ("level_up", "pillar"): "game_changer",
+}
+
+# One short line on how each role reads in gameplay.
+READS: dict[str, str] = {
+    "impact": "tells the player the hit landed; must read in the first frames and stay short so rapid hits do not pile up.",
+    "impact_surface": "shows what the shot hit; the surface material picks debris, dust, sparks and decal.",
+    "explosion": "marks a blast and its reach; flash first, then shock, fireball and a smoke tail that outlives the rest.",
+    "slash": "shows the sweep of a swing and where it ends; the arc direction tells the attack direction.",
+    "weapon_trail": "follows the weapon and shows its motion path; stays on while the enchant lasts or the weapon moves.",
+    "cast": "warns that a release is coming; energy gathers at the caster and hands off to the delivery effect.",
+    "muzzle": "marks the moment of firing at the barrel or hand; very short, and it hands over to the projectile.",
+    "projectile": "carries the attack from caster to target; the head reads at a distance and the trail shows direction.",
+    "beam": "a sustained line from source to target; the end point repeats the hit effect while it lasts.",
+    "cone": "a stream that covers a wedge in front of the caster; its width shows the real reach.",
+    "chain": "jumps between targets; each link must read as one visible hop.",
+    "sky_strike": "falls from above onto a marked spot; the lead-in warns, the landing delivers the hit.",
+    "aoe": "covers a ground area at one moment; the edge shows the real radius.",
+    "nova": "expands outward from the caster; the ring front is the damage edge.",
+    "ground_slam": "a heavy blow that cracks the ground and throws dust and debris; the weight comes from the pause and the shake.",
+    "line_wave": "travels along the ground in a line; the front is the hit edge.",
+    "vortex": "a spinning mass that holds its place or drifts; the rotation shows pull and danger.",
+    "zone": "stays on the ground and affects whoever stands in it; the boundary must stay readable for its whole life.",
+    "telegraph": "shows where and when an attack will land; clear on any ground, fills up as time runs out.",
+    "magic_circle": "a glyph on the ground or in the air that starts, holds and ends a spell; it signals a cast or a summon.",
+    "dash": "shows fast travel of the character; the trail shows direction and distance.",
+    "teleport": "marks the leave and arrive points; the two ends must match so the jump reads as one move.",
+    "portal": "a gate that stays open; the edge and the swirl show where it leads.",
+    "movement": "small feedback for steps, jumps and landings; subtle, so it never hides the character.",
+    "shield": "a barrier around the unit; shows when it takes a hit and when it breaks.",
+    "aura": "a loop around the unit that shows an active buff or power; low opacity so the body stays visible.",
+    "heal": "tells the player that health came back; soft and rising, easy to tell from damage.",
+    "summon": "brings a creature or object in; builds up, then the thing appears at the peak.",
+    "spawn": "a thing appears; the entrance must not hide the object for long.",
+    "death": "a thing leaves the world; it clears the object and leaves almost nothing behind.",
+    "pickup": "marks something to collect and confirms the collection; bright and small, never confused with enemies.",
+    "loot_beam": "a column of light over a drop; the colour and height tell the rarity from far away.",
+    "level_up": "a reward moment for the player; bigger and longer than a normal pickup.",
+    "celebration": "a short party moment: many small bright pieces, no gameplay meaning.",
+    "world_ui": "marks things in the world for the player (selection, waypoint, ping); clean and never noisy.",
+    "environment_loop": "a looping light or fire source in the level; the loop has no visible seam and it lights nearby things.",
+    "weather": "a loop over the whole view that sets the mood; must not hide gameplay.",
+    "smoke_cloud": "a puff of smoke or dust that hides or marks a spot; lobed shape and slow fade.",
+    "splash": "a liquid hit or drip; a quick rise and a fall under gravity.",
+    "screen": "a full-screen cue for state or impact; short, and easy to turn off.",
+    "status": "a loop on the body that shows a condition, plus a short flare when it starts or ends.",
+}
+
+CELL_RE = re.compile(r"^\|\s*(\d+)\s*\|\s*`([^`]+)`")
+
+
+def _load(name: str):
+    with open(TAX / name, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def load_taxonomy() -> dict:
+    roles = {v["id"]: v for v in _load("role.yaml")["values"]}
+    statuses = {v["id"]: v for v in _load("statuses.yaml")["statuses"]}
+    elements = {v["id"]: v for v in _load("element.yaml")["values"]}
+    styles = {v["id"]: v for v in _load("style.yaml")["values"]}
+    intensities = {v["id"]: v for v in _load("intensity.yaml")["values"]}
+    chains = _load("chains.yaml")["chains"]
+    core: list[str] = []
+    for line in (TAX / "core-set.md").read_text(encoding="utf-8").splitlines():
+        m = CELL_RE.match(line)
+        if m:
+            core.append(m.group(2))
+    return {"roles": roles, "statuses": statuses, "elements": elements, "styles": styles,
+            "intensities": intensities, "chains": chains, "core": core}
+
+
+def variants_of(tax: dict, role: str) -> list[str]:
+    if role == "status":
+        return list(tax["statuses"])
+    return list(tax["roles"][role].get("variants", []))
+
+
+def parse_key(key: str) -> dict:
+    head, element, style, intensity = key.split(":")
+    role, variant = head.split("/")
+    return {"role": role, "variant": variant, "element": element, "style": style, "intensity": intensity}
+
+
+def make_key(role: str, variant: str, element: str, style: str, intensity: str) -> str:
+    return f"{role}/{variant}:{element}:{style}:{intensity}"
+
+
+def validate_cells(cells: list[dict], tax: dict) -> list[str]:
+    """Return a list of errors; empty means the cells are consistent with the taxonomy."""
+    errors: list[str] = []
+    seen: set[str] = set()
+    for c in cells:
+        key = c.get("key", "?")
+        if key in seen:
+            errors.append(f"duplicate key {key}")
+        seen.add(key)
+        try:
+            p = parse_key(key)
+        except ValueError:
+            errors.append(f"{key}: malformed key")
+            continue
+        if p["role"] not in tax["roles"]:
+            errors.append(f"{key}: unknown role {p['role']}")
+        elif p["variant"] not in variants_of(tax, p["role"]):
+            errors.append(f"{key}: unknown variant {p['variant']} for role {p['role']}")
+        if p["element"] not in tax["elements"]:
+            errors.append(f"{key}: unknown element {p['element']}")
+        if p["style"] not in tax["styles"]:
+            errors.append(f"{key}: unknown style {p['style']}")
+        if p["intensity"] not in tax["intensities"]:
+            errors.append(f"{key}: unknown intensity {p['intensity']}")
+        for f in ("element", "style", "intensity"):
+            if c.get(f) != p[f]:
+                errors.append(f"{key}: field {f} does not match key")
+        if c.get("id") != f"{p['role']}/{p['variant']}":
+            errors.append(f"{key}: id does not match key")
+    return errors
+
+
+def _num(x, label: str) -> tuple[float, str]:
+    if isinstance(x, (int, float)):
+        return float(x), label
+    return GUESS_DEMAND, f"{label} guess {GUESS_DEMAND}"
+
+
+def demand_of(tax: dict, role: str, variant: str, element: str, style: str) -> tuple[float, str]:
+    if role == "status":
+        rd, rl = _num(tax["statuses"][variant].get("demand"), f"status {variant}")
+    else:
+        rd, rl = _num(tax["roles"][role].get("demand"), f"role {role}")
+    ed, el = _num(tax["elements"][element].get("demand"), f"element {element}")
+    sd, sl = _num(tax["styles"][style].get("demand"), f"style {style}")
+    d = round(W_ROLE * rd + W_ELEM * ed + W_STYLE * sd, 2)
+    return d, f"{W_ROLE}*{rl} {rd:g} + {W_ELEM}*{el} {ed:g} + {W_STYLE}*{sl} {sd:g} (weights are a guess)"
+
+
+def chains_of(tax: dict, role: str, variant: str) -> list[str]:
+    out = []
+    for ch in tax["chains"]:
+        for m in ch["members"]:
+            if m["role"] == role and m.get("variant") in (None, variant):
+                out.append(f"bundle/{ch['id']}")
+                break
+    return out
+
+
+def _cap(s: str) -> str:
+    return s[:1].upper() + s[1:]
+
+
+def make_brief(tax: dict, role: str, variant: str, element: str, style: str, intensity: str) -> str:
+    r = tax["roles"][role]
+    e = tax["elements"][element]
+    st = tax["styles"][style]
+    it = tax["intensities"][intensity]
+    if role == "status":
+        s = tax["statuses"][variant]
+        l1 = f"Status {variant} ({s['kind']}), {element}: {s['overlay']}; start or end flare: {s['proc']}."
+    else:
+        l1 = f"{r['name']}, variant {variant}, {element}: {_cap(r['description'].rstrip('.'))}. Element look: {e['flavor']}."
+    l2 = f"In play it {READS[role]} Intensity {intensity}: {it['size']} size, {it['saturation']} saturation, {it['silhouette']} silhouette."
+    t = st.get("traits", {})
+    if t:
+        l3 = f"Style {style}: shape {t['shape']}; shading {t['shading']}; motion {t['motion']}."
+    else:
+        l3 = f"Style {style}: {st.get('description', '').rstrip('.')}."
+    return "\n".join([l1, l2, l3])
+
+
+def make_cell(tax: dict, role: str, variant: str, element: str, style: str, intensity: str, core: bool) -> dict:
+    d, src = demand_of(tax, role, variant, element, style)
+    cell = {
+        "key": make_key(role, variant, element, style, intensity),
+        "id": f"{role}/{variant}",
+        "element": element,
+        "style": style,
+        "intensity": intensity,
+        "demand": d,
+        "demand_source": src,
+        "rank": 0,
+        "chain": chains_of(tax, role, variant),
+        "brief": make_brief(tax, role, variant, element, style, intensity),
+        "status": "todo",
+    }
+    if core:
+        cell["core"] = True
+    if style == "realistic" and role in FLIPBOOK_ROLES:
+        cell["needs"] = ["flipbook"]
+    return cell
+
+
+def generated_specs(tax: dict) -> list[tuple[str, str, str, str, str]]:
+    specs = []
+    for role in tax["roles"]:
+        if role == "status":
+            for sid, s in tax["statuses"].items():
+                if s["element"] in tax["elements"]:
+                    for style in STYLES:
+                        if style == "realistic" and sid not in REAL_STATUSES:
+                            continue
+                        specs.append((role, sid, s["element"], style, ROLE_INTENSITY["status"]))
+            continue
+        for v in variants_of(tax, role):
+            elems = VARIANT_ELEMENTS.get((role, v), ROLE_ELEMENTS.get(role, ["neutral"]))
+            intensity = VARIANT_INTENSITY.get((role, v), ROLE_INTENSITY[role])
+            for e in elems:
+                if e not in tax["elements"]:
+                    continue
+                for style in STYLES:
+                    if style == "realistic" and (role not in REAL_ROLES or e not in REAL_ELEMENTS):
+                        continue
+                    specs.append((role, v, e, style, intensity))
+    return specs
+
+
+def build(tax: dict) -> list[dict]:
+    by_key: dict[str, dict] = {}
+    for role, v, e, st, i in generated_specs(tax):
+        by_key[make_key(role, v, e, st, i)] = make_cell(tax, role, v, e, st, i, False)
+    core_index: dict[str, int] = {}
+    for n, key in enumerate(tax["core"]):
+        p = parse_key(key)
+        core_index[key] = n
+        by_key[key] = make_cell(tax, p["role"], p["variant"], p["element"], p["style"], p["intensity"], True)
+    order = list(tax["roles"])
+
+    def sort_key(c: dict):
+        p = parse_key(c["key"])
+        if c.get("core"):
+            return (0, core_index[c["key"]], 0, "", "", "", "", "")
+        return (1, 0, -c["demand"], order.index(p["role"]), p["element"], p["style"], p["variant"], p["intensity"])
+
+    cells = sorted(by_key.values(), key=sort_key)
+    for n, c in enumerate(cells, 1):
+        c["rank"] = n
+    return cells
+
+
+HEADER = """\
+# catalog.yaml: the factory backlog. GENERATED by tools/catalog/build_catalog.py from taxonomy/*.yaml; do not edit by hand.
+# Regenerate: uv run tools/catalog/build_catalog.py
+# Order: core-set cells first (core-set.md order), then demand desc, role, element, style. rank is the position.
+# demand is a ranking weight (guess where marked), not a target. The size of this file is NOT a launch target:
+# launch with the most needed cells, ranked by demand. Owner decides the cut and the style ratio.
+# status: todo | claimed | authored | reviewed | published (the factory moves cells forward; the builder starts at todo).
+"""
+
+
+class _Dumper(yaml.SafeDumper):
+    pass
+
+
+def _str_repr(dumper, data):
+    if chr(10) in data:
+        return dumper.represent_scalar("tag:yaml.org,2002:str", data + chr(10), style="|")
+    return dumper.represent_scalar("tag:yaml.org,2002:str", data)
+
+
+_Dumper.add_representer(str, _str_repr)
+
+
+def render(cells: list[dict]) -> str:
+    body = yaml.dump({"cells": cells}, Dumper=_Dumper, sort_keys=False, allow_unicode=True, width=10000, default_flow_style=False)
+    return HEADER + body
+
+
+def summary(tax: dict, cells: list[dict]) -> str:
+    groups = {g["id"]: g["name"] for g in _load("role.yaml")["groups"]}
+    per_group: dict[str, int] = {}
+    per_style: dict[str, int] = {}
+    for c in cells:
+        role = c["id"].split("/")[0]
+        g = "defense_support" if role == "status" else tax["roles"][role]["group"]
+        per_group[g] = per_group.get(g, 0) + 1
+        per_style[c["style"]] = per_style.get(c["style"], 0) + 1
+    lines = [f"total {len(cells)} (core {sum(1 for c in cells if c.get('core'))})", "by role group:"]
+    lines += [f"  {g} ({groups[g]}): {per_group[g]}" for g in groups if g in per_group]
+    lines.append("by style:")
+    lines += [f"  {s}: {n}" for s, n in sorted(per_style.items())]
+    lines.append(f"needs flipbook: {sum(1 for c in cells if 'needs' in c)}")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(ROOT / "catalog.yaml"))
+    ap.add_argument("--summary", action="store_true")
+    a = ap.parse_args()
+    tax = load_taxonomy()
+    cells = build(tax)
+    errs = validate_cells(cells, tax)
+    if errs:
+        print("\n".join(errs), file=sys.stderr)
+        return 1
+    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+        f.write(render(cells))
+    print(summary(tax, cells))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
