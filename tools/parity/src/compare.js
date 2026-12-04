@@ -1,0 +1,116 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { PNG } from "pngjs";
+export const thresholds = JSON.parse(readFileSync(new URL("../thresholds.json", import.meta.url), "utf8"));
+const MASK_MARGIN = 25;
+const BLUR_RADIUS = 4; // 9x9 box
+function parseHex(bg) {
+    const h = bg.replace("#", "");
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+}
+/** Mask: max channel exceeds bg's max channel by > 25, then 9x9 box blur of the mask, thresholded at 0.5. */
+function makeMask(p, bg) {
+    const { width: w, height: h, data } = p;
+    const bgMax = Math.max(...parseHex(bg));
+    const raw = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) {
+        const m = Math.max(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
+        raw[i] = m - bgMax > MASK_MARGIN ? 1 : 0;
+    }
+    const tmp = new Float32Array(w * h);
+    const out = new Uint8Array(w * h);
+    const n = 2 * BLUR_RADIUS + 1;
+    for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+            let s = 0;
+            for (let k = -BLUR_RADIUS; k <= BLUR_RADIUS; k++) {
+                const xx = x + k;
+                if (xx >= 0 && xx < w)
+                    s += raw[y * w + xx];
+            }
+            tmp[y * w + x] = s / n;
+        }
+    for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+            let s = 0;
+            for (let k = -BLUR_RADIUS; k <= BLUR_RADIUS; k++) {
+                const yy = y + k;
+                if (yy >= 0 && yy < h)
+                    s += tmp[yy * w + x];
+            }
+            out[y * w + x] = s / n >= 0.5 ? 1 : 0;
+        }
+    return out;
+}
+function stats(p, mask) {
+    let n = 0, r = 0, g = 0, b = 0, sx = 0, sy = 0;
+    for (let i = 0; i < mask.length; i++) {
+        if (!mask[i])
+            continue;
+        n++;
+        r += p.data[i * 4];
+        g += p.data[i * 4 + 1];
+        b += p.data[i * 4 + 2];
+        sx += i % p.width;
+        sy += Math.floor(i / p.width);
+    }
+    return n === 0 ? null : { n, rgb: [r / n, g / n, b / n], cx: sx / n, cy: sy / n };
+}
+export function compareFrames(a, b, bg) {
+    if (a.width !== b.width || a.height !== b.height)
+        throw new Error("frame sizes differ");
+    const ma = makeMask(a, bg), mb = makeMask(b, bg);
+    let inter = 0, union = 0;
+    for (let i = 0; i < ma.length; i++) {
+        if (ma[i] && mb[i])
+            inter++;
+        if (ma[i] || mb[i])
+            union++;
+    }
+    const sa = stats(a, ma), sb = stats(b, mb);
+    if (union === 0)
+        return { iou: 1, colorDelta: 0, centroidPx: 0 };
+    if (!sa || !sb)
+        return { iou: 0, colorDelta: Infinity, centroidPx: Infinity };
+    return {
+        iou: inter / union,
+        colorDelta: Math.hypot(sa.rgb[0] - sb.rgb[0], sa.rgb[1] - sb.rgb[1], sa.rgb[2] - sb.rgb[2]),
+        centroidPx: Math.hypot(sa.cx - sb.cx, sa.cy - sb.cy),
+    };
+}
+/** Failure reasons for one frame; empty means pass. */
+export function judge(m, t = thresholds) {
+    const f = [];
+    if (m.iou < t.iouMin)
+        f.push(`iou ${m.iou.toFixed(3)} < ${t.iouMin}`);
+    if (m.colorDelta > t.colorDeltaMax)
+        f.push(`colorDelta ${m.colorDelta.toFixed(1)} > ${t.colorDeltaMax}`);
+    if (m.centroidPx > t.centroidMaxPx)
+        f.push(`centroidPx ${m.centroidPx.toFixed(1)} > ${t.centroidMaxPx}`);
+    return f;
+}
+// Render rig background (spec/render-rig.json, stage 0 plan Global Constraints).
+export const DEFAULT_BG = "#101014";
+const FRAME = /^frame_(\d+)\.png$/;
+/** Rendered frames in a dir (`frame_NN.png`, by number); sheet.png, anim.gif and other files are not frames. */
+export function frameFiles(dir) {
+    return readdirSync(dir)
+        .filter((f) => FRAME.test(f))
+        .sort((a, b) => Number(FRAME.exec(a)[1]) - Number(FRAME.exec(b)[1]));
+}
+export function compareDirs(webDir, unityDir, bg = DEFAULT_BG) {
+    const wf = frameFiles(webDir), uf = frameFiles(unityDir);
+    const failures = [];
+    if (wf.length !== uf.length || wf.some((f, i) => f !== uf[i]))
+        failures.push(`frame lists differ: web ${wf.length}, unity ${uf.length}`);
+    const frames = [];
+    for (const f of wf.filter((x) => uf.includes(x))) {
+        const m = compareFrames(PNG.sync.read(readFileSync(join(webDir, f))), PNG.sync.read(readFileSync(join(unityDir, f))), bg);
+        frames.push(m);
+        for (const why of judge(m))
+            failures.push(`${f}: ${why}`);
+    }
+    if (frames.length === 0)
+        failures.push("no frames compared");
+    return { frames, pass: failures.length === 0, failures };
+}
