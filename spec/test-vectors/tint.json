@@ -1,0 +1,93 @@
+{
+  "note": "Expected values computed by the reference implementation (spec/src/palettes.ts); endpoints verified by hand: darkest key -> ramp[0], brightest -> ramp[4].",
+  "ramp": [
+    "#120604",
+    "#6a1c0a",
+    "#d2501a",
+    "#f2a040",
+    "#ffe6b0"
+  ],
+  "cases": [
+    {
+      "name": "fire ramp on an ice gradient",
+      "gradient": [
+        {
+          "t": 0,
+          "color": "#0a2a5e",
+          "a": 1
+        },
+        {
+          "t": 0.5,
+          "color": "#4aa8ff",
+          "a": 0.8
+        },
+        {
+          "t": 1,
+          "color": "#eaf8ff",
+          "a": 0
+        }
+      ],
+      "expect": [
+        {
+          "t": 0,
+          "color": "#120604",
+          "a": 1
+        },
+        {
+          "t": 0.5,
+          "color": "#ab3e14",
+          "a": 0.8
+        },
+        {
+          "t": 1,
+          "color": "#ffe6b0",
+          "a": 0
+        }
+      ]
+    },
+    {
+      "name": "flat gradient goes to the last stop",
+      "gradient": [
+        {
+          "t": 0,
+          "color": "#808080",
+          "a": 1
+        },
+        {
+          "t": 1,
+          "color": "#808080",
+          "a": 0.5
+        }
+      ],
+      "expect": [
+        {
+          "t": 0,
+          "color": "#ffe6b0",
+          "a": 1
+        },
+        {
+          "t": 1,
+          "color": "#ffe6b0",
+          "a": 0.5
+        }
+      ]
+    },
+    {
+      "name": "single key goes to the last stop",
+      "gradient": [
+        {
+          "t": 0.3,
+          "color": "#102030",
+          "a": 0.7
+        }
+      ],
+      "expect": [
+        {
+          "t": 0.3,
+          "color": "#ffe6b0",
+          "a": 0.7
+        }
+      ]
+    }
+  ]
+}

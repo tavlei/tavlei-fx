@@ -1,9 +1,10 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkTaxonomyRefs, loadTaxonomy } from './taxonomy';
+import { publish } from './publish';
 import type { Fxir } from './fxir';
 import { validateFxir } from './validate';
 
@@ -136,6 +137,46 @@ export function checkEffects(rootDir: string): string[] {
       if (!current.equals(readFileSync(w))) stale.push(`${rel}: stale, run npm run fx:build`);
     }
     return stale;
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/** `buildEffects`, then `publish` (generated runtime data) when every effect built. */
+export function buildAll(rootDir: string): { written: string[]; errors: string[] } {
+  const r = buildEffects(rootDir);
+  if (r.errors.length) return r;
+  try {
+    return { written: [...r.written, ...publish(rootDir).written], errors: [] };
+  } catch (e) {
+    return { written: r.written, errors: [(e as Error).message] };
+  }
+}
+
+/** Stale or missing generated files: effect JSON plus everything `publish` writes. `[]` when current. */
+export function checkAll(rootDir: string): string[] {
+  const stale = checkEffects(rootDir);
+  const tmp = mkdtempSync(join(tmpdir(), 'fxpub-'));
+  try {
+    const built = join(tmp, 'effects');
+    const out = join(tmp, 'out');
+    const b = buildEffects(rootDir, built);
+    if (b.errors.length) return stale;
+    const repo = fileURLToPath(new URL('../..', import.meta.url));
+    for (const w of publish(built, out).written) {
+      const rel = relative(out, w).split(sep).join('/');
+      let current: Buffer | undefined;
+      try {
+        current = readFileSync(join(repo, rel));
+      } catch {
+        stale.push(`${rel}: missing, run npm run fx:build`);
+        continue;
+      }
+      if (!current.equals(readFileSync(w))) stale.push(`${rel}: stale, run npm run fx:build`);
+    }
+    return stale;
+  } catch (e) {
+    return [...stale, (e as Error).message];
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
