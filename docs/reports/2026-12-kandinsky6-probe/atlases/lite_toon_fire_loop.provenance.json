@@ -1,0 +1,24 @@
+{
+  "asset": "lite_toon_fire_loop.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Stylized cartoon visual effect on a pure black background: a toon fire burst in the exact centre of the frame, cel-shaded 2D anime effect animation with flat colours and hard-edged colour bands: a pale yellow core, a bright orange band and a dark red outer band, no gradients. Bold lobed flame shapes pop out with a quick overshoot, then shrink into a few round flat dark smoke puffs and vanish into the black. Hand-drawn animation look, limited palette. Static locked-off camera, no camera movement. Pure black void, no ground, no environment, no characters, no text. Audio: a punchy cartoon whoosh and pop. No dialogue, music, text or logos.",
+    "seed": 71,
+    "steps": 10,
+    "guidance": 1.0,
+    "resolution": [
+      864,
+      480
+    ],
+    "num_frames": 121,
+    "hardware": "RTX 4090 24 GB, Windows 11"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py probe-out/lite/toon_fire_burst_s71/frames --out probe-out/atlas2/lite_toon_fire_loop --meta probe-out/lite/toon_fire_burst_s71/meta.json --name lite_toon_fire_loop --start 12 --end 92 --loop --crossfade 10 --black 0.09 --edge-fade 0.85",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-04"
+}

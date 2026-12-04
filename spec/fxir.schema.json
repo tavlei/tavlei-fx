@@ -1014,7 +1014,14 @@
                       "soft_circle",
                       "ring",
                       "spark",
-                      "noise"
+                      "noise",
+                      "disc",
+                      "ring_hard",
+                      "star",
+                      "puff",
+                      "streak",
+                      "crescent",
+                      "flash"
                     ]
                   },
                   {
@@ -1047,6 +1054,14 @@
               "material": {
                 "type": "string",
                 "minLength": 1
+              },
+              "cull": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "back",
+                  "front"
+                ]
               }
             },
             "required": [
@@ -1355,6 +1370,52 @@
                     "intensity"
                   ],
                   "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "node": {
+                      "type": "string",
+                      "const": "refraction"
+                    },
+                    "strength": {
+                      "type": "number"
+                    },
+                    "scale": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "scroll": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "noise",
+                        "radial",
+                        "normal"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "node",
+                    "strength",
+                    "scale",
+                    "scroll",
+                    "source"
+                  ],
+                  "additionalProperties": false
                 }
               ]
             }
@@ -1510,6 +1571,13 @@
         }
       },
       "additionalProperties": false
+    },
+    "rigView": {
+      "type": "string",
+      "enum": [
+        "side",
+        "elevated"
+      ]
     }
   },
   "required": [

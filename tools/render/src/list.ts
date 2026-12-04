@@ -7,9 +7,10 @@ const args = process.argv.slice(2);
 const base = process.env.INIT_CWD ?? process.cwd();
 const out = opt(args, 'out');
 if (!out) {
-  console.error('usage: npm run render:list -- --out out/ref [--only <role/variant>] [--effects <dir>] > list.json');
+  console.error('usage: npm run render:list -- --out out/ref [--only <role/variant>] [--effects <dir>] [--view side|elevated] > list.json');
   process.exit(2);
 }
 const jobs = listJobs(resolve(base, opt(args, 'effects') ?? 'effects'), opt(args, 'only'));
-const list = jobs.map((j) => ({ fx: j.fxPath, element: j.element, seed: j.seed, out: resolve(base, out, 'unity', j.rel) }));
+const view = opt(args, 'view');
+const list = jobs.map((j) => ({ fx: j.fxPath, element: j.element, seed: j.seed, out: resolve(base, out, 'unity', j.rel), ...(view ? { view } : {}) }));
 process.stdout.write(JSON.stringify(list, null, 2) + '\n');

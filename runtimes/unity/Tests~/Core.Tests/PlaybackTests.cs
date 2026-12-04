@@ -219,5 +219,8 @@ namespace Tavlei.Fx.Core.Tests
         [InlineData("meshes/blade.mesh.json", "TavleiFx/Meshes/blade.mesh")]
         [InlineData("blade", "TavleiFx/Meshes/blade.mesh")]
         public void MeshResourcePath(string file, string want) => Assert.Equal(want, ResourcePaths.Mesh(file));
+
+        [Fact]
+        public void EffectResourcePath() => Assert.Equal("TavleiFx/Effects/projectile/orb/toon.fx", ResourcePaths.Effect("projectile/orb", "toon"));
     }
 }

@@ -24,6 +24,7 @@ export function hlslExpr(e: Expr, names: Map<Expr, string> = new Map(), top = tr
     case 'param':
       return e.type === 'vec2' ? `${e.name}.xy` : e.name;
     case 'sample': {
+      if (e.tex === 'scene') return `float4(SampleSceneColor(${r(e.uv)}), 1.0)`; // URP _CameraOpaqueTexture
       const t = e.tex === 'base' ? BASE_TEX : RAMP_TEX;
       return `SAMPLE_TEXTURE2D(${t}, sampler${t}, ${r(e.uv)})`;
     }
@@ -115,9 +116,11 @@ export function emitHlsl(): string {
     `${TIME_PARAM} ("Effect time (s)", Float) = 0`,
     '[Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src blend", Float) = 5',
     '[Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst blend", Float) = 1',
+    // FXIR render.cull (mesh emitters; the builder sets it). Default Off: billboards draw whatever their winding.
+    '[Enum(UnityEngine.Rendering.CullMode)] _TfxCull ("Cull", Float) = 0',
     ...params.map((p) => (p.vec ? `${p.name} ("${p.name}", Vector) = (0, 0, 0, 0)` : `${p.name} ("${p.name}", Float) = 0`)),
   ];
-  const cbuffer = [`float ${TIME_PARAM};`, 'float _SrcBlend;', 'float _DstBlend;',
+  const cbuffer = [`float ${TIME_PARAM};`, 'float _SrcBlend;', 'float _DstBlend;', 'float _TfxCull;',
     ...params.map((p) => `${p.vec ? 'float4' : 'float'} ${p.name};`)];
   const inputLines: Record<keyof typeof INPUTS, string> = {
     uv: 'IN.uvs.xy',
@@ -128,6 +131,7 @@ export function emitHlsl(): string {
     ndotv: 'abs(dot(normalize(IN.normalWS), normalize(IN.viewWS)))',
     depthFade: 'LinearEyeDepth(SampleSceneDepth(IN.screenPos.xy / IN.screenPos.w), _ZBufferParams) - IN.screenPos.w',
     time: TIME_PARAM,
+    screenUv: 'IN.screenPos.xy / IN.screenPos.w',
   };
   const frag = [
     ...(Object.keys(INPUTS) as (keyof typeof INPUTS)[]).map((k) => `${ty(INPUTS[k])} i_${k} = ${inputLines[k]};`),
@@ -155,7 +159,7 @@ ${props.map((p) => `        ${p}`).join('\n')}
             Tags { "LightMode" = "UniversalForward" }
             Blend [_SrcBlend] [_DstBlend]
             ZWrite Off
-            Cull Off
+            Cull [_TfxCull]
 
             HLSLPROGRAM
             #pragma target 3.5
@@ -165,6 +169,7 @@ ${NODE_ORDER.map((n) => `            #pragma shader_feature_local ${NODES[n].key
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
 
             TEXTURE2D(${BASE_TEX}); SAMPLER(sampler${BASE_TEX});
             TEXTURE2D(${RAMP_TEX}); SAMPLER(sampler${RAMP_TEX});

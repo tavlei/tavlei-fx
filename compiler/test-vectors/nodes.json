@@ -1,13 +1,13 @@
 {
- "note": "Material node vectors (T6). Base texture: linear RGBA, bilinear clamp, row 0 at v = 0. Ramp: the stack's planMaterial ramp, sRGB bytes decoded to linear. Expected values come from the CPU evaluator; C# and shader ports match them.",
+ "note": "Material node vectors (T6). Base texture: linear RGBA, bilinear clamp, row 0 at v = 0. Ramp: the stack's planMaterial ramp, sRGB bytes decoded to linear. Scene (refraction): linear RGBA 4x4 like base, sampled at the input screenUv (v up); a case may carry a name when one node has several. Expected values come from the CPU evaluator; C# and shader ports match them.",
  "tolerance": 0.0001,
  "quadTolerance": {
-    "note": "Per-node quad renders vs the CPU evaluator, per channel x/255 linear: webgl/webgpu (T9, 8 fixed pixels), between = WebGLRenderer vs WebGPURenderer, unity (T13, 5 inputs). Guess: the owner did not set it.",
-    "status": "guess",
-    "webgl": 4,
-    "webgpu": 4,
-    "between": 4,
-    "unity": 6
+  "note": "Per-node quad renders vs the CPU evaluator, per channel x/255 linear: webgl/webgpu (T9, 8 fixed pixels), between = WebGLRenderer vs WebGPURenderer, unity (T13, 5 inputs). Guess: the owner did not set it.",
+  "status": "guess",
+  "webgl": 4,
+  "webgpu": 4,
+  "between": 4,
+  "unity": 6
  },
  "base": {
   "width": 4,
@@ -1441,6 +1441,460 @@
      "mask": 1
     }
    ]
+  },
+  {
+   "node": "refraction",
+   "name": "refraction",
+   "stack": {
+    "nodes": [
+     {
+      "node": "refraction",
+      "strength": 0.15,
+      "scale": 1.5,
+      "scroll": [
+       0.3,
+       -0.2
+      ],
+      "source": "noise"
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "uv": [
+      0.6846,
+      0.8088
+     ],
+     "uv2": [
+      0.7431,
+      0.5174
+     ],
+     "frameBlend": 0.389,
+     "color": [
+      0.349,
+      0.1691,
+      0.9423,
+      0.9596
+     ],
+     "age": 0.6378,
+     "ndotv": 0.5483,
+     "depthFade": 0.505,
+     "time": 0.1582,
+     "screenUv": [
+      0.375,
+      0.375
+     ]
+    },
+    {
+     "uv": [
+      0.3108,
+      0.3379
+     ],
+     "uv2": [
+      0.1974,
+      0.6572
+     ],
+     "frameBlend": 0.054,
+     "color": [
+      0.7882,
+      0.8768,
+      0.6636,
+      0.4339
+     ],
+     "age": 0.2956,
+     "ndotv": 0.5591,
+     "depthFade": 0.4813,
+     "time": 1.3667,
+     "screenUv": [
+      0.375,
+      0.375
+     ]
+    },
+    {
+     "uv": [
+      0.3022,
+      0.5596
+     ],
+     "uv2": [
+      0.9183,
+      0.731
+     ],
+     "frameBlend": 0.8123,
+     "color": [
+      0.8363,
+      0.3749,
+      0.0428,
+      0.9658
+     ],
+     "age": 0.5058,
+     "ndotv": 0.2311,
+     "depthFade": 0.4469,
+     "time": 0.5579,
+     "screenUv": [
+      0.375,
+      0.375
+     ]
+    },
+    {
+     "uv": [
+      0.3359,
+      0.1259
+     ],
+     "uv2": [
+      0.7765,
+      0.6912
+     ],
+     "frameBlend": 0.7965,
+     "color": [
+      0.2703,
+      0.548,
+      0.9786,
+      0.5035
+     ],
+     "age": 0.8353,
+     "ndotv": 0.5267,
+     "depthFade": 0.3524,
+     "time": 2.7093,
+     "screenUv": [
+      0.375,
+      0.375
+     ]
+    },
+    {
+     "uv": [
+      0.8652,
+      0.9293
+     ],
+     "uv2": [
+      0.7931,
+      0.1276
+     ],
+     "frameBlend": 0.4451,
+     "color": [
+      0.7374,
+      0.0578,
+      0.5002,
+      0.8729
+     ],
+     "age": 0.3672,
+     "ndotv": 0.2695,
+     "depthFade": 0.3112,
+     "time": 0.9353,
+     "screenUv": [
+      0.375,
+      0.375
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "rgba": [
+      0.119406,
+      0.129589,
+      0.160151,
+      0.265099
+     ],
+     "mask": 1
+    },
+    {
+     "rgba": [
+      0.356291,
+      0.510798,
+      0.184024,
+      0.323829
+     ],
+     "mask": 1
+    },
+    {
+     "rgba": [
+      0.183923,
+      0.259016,
+      0.013202,
+      0.32071
+     ],
+     "mask": 1
+    },
+    {
+     "rgba": [
+      0.115892,
+      0.20687,
+      0.086386,
+      0.401166
+     ],
+     "mask": 1
+    },
+    {
+     "rgba": [
+      0.135155,
+      0.036418,
+      0.095704,
+      0.639533
+     ],
+     "mask": 1
+    }
+   ]
+  },
+  {
+   "node": "refraction",
+   "name": "refraction_radial",
+   "stack": {
+    "nodes": [
+     {
+      "node": "refraction",
+      "strength": 0.15,
+      "scale": 1.5,
+      "scroll": [
+       0.3,
+       -0.2
+      ],
+      "source": "radial"
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "uv": [
+      0.3273,
+      0.0923
+     ],
+     "uv2": [
+      0.0181,
+      0.0737
+     ],
+     "frameBlend": 0.0556,
+     "color": [
+      0.3891,
+      0.214,
+      0.9545,
+      0.9395
+     ],
+     "age": 0.3436,
+     "ndotv": 0.5161,
+     "depthFade": 0.4013,
+     "time": 1.54,
+     "screenUv": [
+      0.375,
+      0.375
+     ]
+    },
+    {
+     "uv": [
+      0.1256,
+      0.82
+     ],
+     "uv2": [
+      0.0452,
+      0.1226
+     ],
+     "frameBlend": 0.2683,
+     "color": [
+      0.1099,
+      0.4581,
+      0.4421,
+      0.9515
+     ],
+     "age": 0.3053,
+     "ndotv": 0.0996,
+     "depthFade": 0.3861,
+     "time": 1.6695,
+     "screenUv": [
+      0.375,
+      0.375
+     ]
+    },
+    {
+     "uv": [
+      0.5468,
+      0.3876
+     ],
+     "uv2": [
+      0.2105,
+      0.7254
+     ],
+     "frameBlend": 0.6134,
+     "color": [
+      0.5308,
+      0.2977,
+      0.4736,
+      0.8084
+     ],
+     "age": 0.0387,
+     "ndotv": 0.5423,
+     "depthFade": 0.7169,
+     "time": 0.6772,
+     "screenUv": [
+      0.375,
+      0.375
+     ]
+    },
+    {
+     "uv": [
+      0.6518,
+      0.1562
+     ],
+     "uv2": [
+      0.8731,
+      0.5921
+     ],
+     "frameBlend": 0.8789,
+     "color": [
+      0.9848,
+      0.8094,
+      0.7339,
+      0.4395
+     ],
+     "age": 0.4661,
+     "ndotv": 0.1491,
+     "depthFade": 0.1395,
+     "time": 1.7231,
+     "screenUv": [
+      0.375,
+      0.375
+     ]
+    },
+    {
+     "uv": [
+      0.8783,
+      0.2492
+     ],
+     "uv2": [
+      0.999,
+      0.3508
+     ],
+     "frameBlend": 0.2212,
+     "color": [
+      0.4591,
+      0.2309,
+      0.2147,
+      0.6654
+     ],
+     "age": 0.712,
+     "ndotv": 0.7098,
+     "depthFade": 0.406,
+     "time": 2.4322,
+     "screenUv": [
+      0.375,
+      0.375
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "rgba": [
+      0.128032,
+      0.078651,
+      0.118825,
+      0.750317
+     ],
+     "mask": 1
+    },
+    {
+     "rgba": [
+      0.042093,
+      0.162376,
+      0.061435,
+      0.481261
+     ],
+     "mask": 1
+    },
+    {
+     "rgba": [
+      0.195466,
+      0.105359,
+      0.101698,
+      0.321017
+     ],
+     "mask": 1
+    },
+    {
+     "rgba": [
+      0.531299,
+      0.569725,
+      0.160101,
+      0.354938
+     ],
+     "mask": 1
+    },
+    {
+     "rgba": [
+      0.241609,
+      0.122904,
+      0.041819,
+      0.160979
+     ],
+     "mask": 1
+    }
+   ]
   }
- ]
+ ],
+ "scene": {
+  "width": 4,
+  "height": 4,
+  "data": [
+   0.5178,
+   0.8153,
+   0.8336,
+   1,
+   0.0966,
+   0.9474,
+   0.7904,
+   1,
+   0.5956,
+   0.473,
+   0.6405,
+   1,
+   0.3419,
+   0.1316,
+   0.8461,
+   1,
+   0.8417,
+   0.714,
+   0.2872,
+   1,
+   0.6967,
+   0.9268,
+   0.3829,
+   1,
+   0.0832,
+   0.7113,
+   0.1022,
+   1,
+   0.9272,
+   0.3433,
+   0.1631,
+   1,
+   0.5956,
+   0.8413,
+   0.3453,
+   1,
+   0.5578,
+   0.0541,
+   0.5778,
+   1,
+   0.8666,
+   0.6462,
+   0.3911,
+   1,
+   0.6645,
+   0.2675,
+   0.5428,
+   1,
+   0.6055,
+   0.7163,
+   0.5586,
+   1,
+   0.3336,
+   0.3632,
+   0.87,
+   1,
+   0.3939,
+   0.5698,
+   0.5011,
+   1,
+   0.7718,
+   0.6428,
+   0.3202,
+   1
+  ]
+ }
 }

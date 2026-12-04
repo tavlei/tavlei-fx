@@ -12,5 +12,7 @@ namespace Tavlei.Fx
             public const string Arc = "slash/arc";
         }
         public static readonly string[] All = { "projectile/orb", "slash/arc" };
+        /// <summary>Every authored effect and style, "role/variant/style".</summary>
+        public static readonly string[] Keys = { "projectile/orb/toon", "slash/arc/realistic" };
     }
 }

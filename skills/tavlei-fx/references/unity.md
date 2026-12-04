@@ -16,8 +16,9 @@ Unity resolves packages on its next focus or import. Without URP the API throws 
 
 ## Calls
 
-All of this is the planned API. TODO(stage 1 Task 15): `Fx`, `FxPlay`, `FxLoop`, `FxStatus` are not built yet.
-TODO(stage 1 Task 2): `FxIds` constants.
+Every call returns at once; the driver steps the effect in `Update` and reuses finished effects from a pool. Callbacks
+run inside that step, so register them right after the call. `FxIds` constants work in every overload:
+`Fx.Play(FxIds.Projectile.Orb, element: "fire", from: transform, to: enemy)`.
 
 ```csharp
 using Tavlei.Fx;
@@ -57,15 +58,26 @@ public class PlayerCaster : MonoBehaviour
 }
 ```
 
-Overloads (planned, stage 1 Task 15):
+Overloads:
 - `Fx.Play(string id, string element = null, Transform from = null, Transform to = null, string style = null)`
 - `Fx.Play(string id, Vector3 from, Vector3 to, string element = null, string style = null)`
 - `Fx.Play(string id, Vector3 at, string element = null, string style = null)`
 - `Fx.Status(Component target, string id, float seconds, string element = null, string style = null)`
 - `Fx.Loop(string id, Vector3 position, string element = null, string style = null)`
 - `Fx.Loop(string id, Transform parent, string element = null, string style = null)`
-- `FxPlay.OnHit(...)`, `.On("impact", ...)`, `.OnDone(...)`, `.Stop()`; `FxLoop.Stop()`; `FxStatus.Remove()`.
-- `Fx.DefaultStyle = "realistic";` once at startup sets the style for every call (default `"toon"`).
+- `FxPlay.OnHit(Action<FxHitEvent>)` (`e.Position`, `e.Id`, `e.Element`), `.On("impact", Action)` (a phase name of the
+  effect, else an error that lists them), `.OnDone(Action)`, `.Stop()`, `.Done`; `FxLoop.Stop()`, `.Done`;
+  `FxStatus.Remove()`, `.Remaining` (seconds left).
+- `Fx.DefaultStyle = "realistic";` once at startup sets the style for every call. Without it an effect plays its default style: `toon`, else `realistic`, else the alphabetically first. An unknown style throws `FxNotFoundException` naming the available styles.
 - Opt-in feel: `Fx.ShakeCamera = Camera.main;` and `Fx.Hitstop += seconds => ...;`.
 
 The short id form works too: `Fx.Play("nova/ring:ice", transform.position)`.
+
+Good to know:
+- Colour: any element works on any effect; one the effect has no look for is tinted onto the element's palette. A typo
+  (`"fyre"`) throws `unknown element "fyre". Did you mean "fire"?`; a wrong id throws the same kind of line plus
+  a `Search:` line.
+- `Stop()` on a loop or status plays the outro; calling it twice, or on a one-shot, does nothing.
+- A destroyed target mid-flight: the effect flies on to its last position and `OnHit` still fires once. A destroyed
+  status unit or loop parent ends the effect silently.
+- Hitstop and shake are opt-in; the library never touches `Time.timeScale`.

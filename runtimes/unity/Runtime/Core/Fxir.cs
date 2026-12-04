@@ -74,9 +74,10 @@ namespace Tavlei.Fx.Core
         public string Blend;   // additive | alpha | premultiplied
         public double Intensity;
         public string Material; // key into FxirEffect.Materials, null when absent
+        public string Cull = "back"; // mesh mode: none | back | front (faces not drawn); absent = back
     }
 
-    /// <summary>Procedural texture name (soft_circle | ring | spark | noise) or a repo-relative file.</summary>
+    /// <summary>Procedural texture name (soft_circle | ring | spark | noise | disc | ring_hard | star | puff | streak | crescent | flash) or a repo-relative file.</summary>
     public sealed class FxTextureRef
     {
         public string Name; // null for a file
@@ -132,10 +133,11 @@ namespace Tavlei.Fx.Core
     /// <summary>One material node; only the fields of its <see cref="Node"/> kind are set.</summary>
     public sealed class FxMaterialNode
     {
-        public string Node; // flipbook | distortion | noise | ramp | dissolve | fresnel | soft | emissive
+        public string Node; // flipbook | distortion | noise | ramp | dissolve | fresnel | soft | emissive | refraction
         public bool Blend;                                   // flipbook
-        public double Strength, Scale;                       // distortion; noise (Scale)
-        public double ScrollX, ScrollY;                      // distortion, noise
+        public double Strength, Scale;                       // distortion, refraction; noise (Scale)
+        public double ScrollX, ScrollY;                      // distortion, noise, refraction
+        public string Source;                                // refraction: noise | radial | normal
         public int Octaves, Seed;                            // noise
         public string Input;                                 // ramp: mask | alpha | luma
         public FxGradient Gradient;                          // ramp; null when ElementGradient
@@ -145,6 +147,9 @@ namespace Tavlei.Fx.Core
         public double Power, Bias;                           // fresnel
         public double Distance;                              // soft
         public double Intensity;                             // emissive
+
+        /// <summary>Shallow copy (gradients are shared until replaced).</summary>
+        public FxMaterialNode MemberwiseCloneNode() => (FxMaterialNode)MemberwiseClone();
     }
 
     public sealed class FxMaterialStack
@@ -230,6 +235,8 @@ namespace Tavlei.Fx.Core
         public List<FxirEmitter> Emitters = new List<FxirEmitter>();
         public Dictionary<string, FxMaterialStack> Materials = new Dictionary<string, FxMaterialStack>();
         public List<FxLight> Lights = new List<FxLight>();
+        /// <summary>Render-rig hint (side | elevated) for previews and reference frames; the runtime ignores it.</summary>
+        public string RigView = "side";
         public FxFeel Feel; // null when absent
         public string Lifecycle => Taxonomy.Lifecycle; // one_shot | loop | compound
     }

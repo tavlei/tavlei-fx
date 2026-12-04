@@ -2,19 +2,20 @@ import { readFileSync } from 'node:fs';
 import { NODE_ORDER, type MaterialStack } from '@tavlei-fx/spec';
 import { describe, expect, it } from 'vitest';
 import { evalMaterial, evalState, textureFromSrgb, type CpuInputs, type CpuTextures } from '../src/eval';
-import { STATE, typeOf } from '../src/ir';
+import { STATE, fbm, typeOf } from '../src/ir';
 import { NODES, PIPELINE, initialState } from '../src/nodes';
 import { planMaterial } from '../src/plan';
 
-type Case = { node: string; stack: MaterialStack; inputs: CpuInputs[]; expected: { rgba: number[]; mask: number }[] };
+type Case = { node: string; name?: string; stack: MaterialStack; inputs: CpuInputs[]; expected: { rgba: number[]; mask: number }[] };
 const vec = JSON.parse(readFileSync(new URL('../test-vectors/nodes.json', import.meta.url), 'utf8')) as {
   tolerance: number;
   base: CpuTextures['base'];
+  scene: CpuTextures['base'];
   cases: Case[];
 };
 const texFor = (stack: MaterialStack): CpuTextures => {
   const ramp = planMaterial(stack, [], 'additive').ramp;
-  return { base: vec.base, ramp: ramp ? textureFromSrgb(ramp) : null };
+  return { base: vec.base, scene: vec.scene, ramp: ramp ? textureFromSrgb(ramp) : null };
 };
 const inp = (o: Partial<CpuInputs> = {}): CpuInputs => ({
   uv: [0.3, 0.6], uv2: [0.7, 0.2], frameBlend: 0.25, color: [0.8, 0.4, 0.2, 0.9], age: 0.5, ndotv: 1,
@@ -35,7 +36,7 @@ describe('node library', () => {
 
   it('pipeline samples the base after distortion and before noise', () => {
     expect(PIPELINE.map((s) => s.name)).toEqual([
-      'flipbook', 'distortion', 'base_flipbook', 'base', 'noise', 'ramp', 'dissolve', 'fresnel', 'soft', 'emissive',
+      'flipbook', 'distortion', 'base_flipbook', 'base', 'noise', 'ramp', 'dissolve', 'fresnel', 'soft', 'emissive', 'refraction',
     ]);
   });
 
@@ -45,7 +46,7 @@ describe('node library', () => {
   });
 
   for (const c of vec.cases)
-    it(`evalMaterial matches nodes.json: ${c.node}`, () => {
+    it(`evalMaterial matches nodes.json: ${c.name ?? c.node}`, () => {
       c.inputs.forEach((i, k) => {
         const s = evalState(c.stack, i, texFor(c.stack));
         const got = [...s.rgb, s.alpha[0]!, s.mask[0]!];
@@ -119,5 +120,43 @@ describe('node maths (hand-checked)', () => {
     const r = evalMaterial(st, inp({ color: [1, 1, 1, 0.5] }), { base: white.base, ramp });
     // linear interpolation in linear light: the 0.5 texel position is linear 0.5 (± one 8-bit step)
     expect(r[0]).toBeCloseTo(0.5, 2);
+  });
+});
+
+describe('refraction (screen-space distortion)', () => {
+  // scene: 2×1, black on the left texel, white on the right; sampled at screen uv + offset.
+  const scene = { width: 2, height: 1, data: [0, 0, 0, 1, 1, 1, 1, 1] };
+  const tex = (base = white.base): CpuTextures => ({ base, scene });
+  const st = (source: 'noise' | 'radial' | 'normal', strength = 0.5): MaterialStack => ({
+    nodes: [{ node: 'refraction', strength, scale: 1, scroll: [0, 0], source }],
+  });
+  const at = (o: Partial<CpuInputs>) => inp({ color: [1, 1, 1, 1], screenUv: [0.5, 0.5], ...o });
+
+  it('strength 0 shows the scene right behind (texel boundary: 0.5)', () => {
+    const r = evalMaterial(st('radial', 0), at({ uv: [0.75, 0.5] }), tex());
+    [0.5, 0.5, 0.5, 1].forEach((x, i) => expect(r[i]).toBeCloseTo(x, 12));
+  });
+  it('radial: pushes outward from the sprite centre, by strength × alpha', () => {
+    expect(evalMaterial(st('radial'), at({ uv: [0.75, 0.5] }), tex())[0]).toBeCloseTo(1, 12); // offset +0.25
+    expect(evalMaterial(st('radial'), at({ uv: [0.25, 0.5] }), tex())[0]).toBeCloseTo(0, 12); // offset -0.25
+    const half = evalMaterial(st('radial'), at({ uv: [0.75, 0.5], color: [1, 1, 1, 0.5] }), tex());
+    expect(half[0]).toBeCloseTo(0.75, 12); // offset 0.125 → texel coordinate 0.75
+    expect(half[3]).toBeCloseTo(0.5, 12); // alpha unchanged
+  });
+  it('normal: base rg × 2 − 1 is the direction', () => {
+    const base = { width: 1, height: 1, data: [0, 0.5, 1, 1] }; // normal (-1, 0)
+    expect(evalMaterial(st('normal'), at({ uv: [0.9, 0.5] }), tex(base))[0]).toBeCloseTo(0, 12);
+  });
+  it('noise: direction is (fbm seed 2, fbm seed 3) − 0.5, × 2, at uv × scale + time × scroll', () => {
+    const big = { width: 64, height: 1, data: Array.from({ length: 64 * 4 }, (_, i) => (i % 4 === 3 ? 1 : Math.floor(i / 4) / 63)) };
+    const uv: [number, number] = [0.3, 0.7];
+    const dx = (fbm(uv[0], uv[1], 1, 2) - 0.5) * 2 * 0.1;
+    const r = evalMaterial(st('noise', 0.1), at({ uv }), { base: white.base, scene: big });
+    const u = 0.5 + dx;
+    expect(r[0]).toBeCloseTo((u * 64 - 0.5) / 63, 9);
+  });
+  it('tints the scene by the colour so far', () => {
+    const r = evalMaterial(st('radial', 0), at({ uv: [0.5, 0.5], color: [0.5, 1, 0.25, 1] }), tex());
+    [0.25, 0.5, 0.125].forEach((x, i) => expect(r[i]).toBeCloseTo(x, 12));
   });
 });

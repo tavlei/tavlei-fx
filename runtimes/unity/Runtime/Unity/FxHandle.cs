@@ -13,16 +13,21 @@ namespace Tavlei.Fx
         static readonly string[] Kinds = { "phase", "hit", "hitstop", "shake", "done" };
 
         readonly FxirEffect fx;
-        readonly Playback play;
+        ((double x, double y, double z) from, (double x, double y, double z) to) lastAt;
+        Playback play;
         readonly ParticleSystem[] systems;
         readonly bool[] withChildren;
         readonly Light[] lights;
         readonly Renderer[] renderers;
         readonly List<(string kind, Action<FxEvent> cb)> listeners = new List<(string, Action<FxEvent>)>();
         Targets targets;
+        ParticleSystem.Particle[] particles;
 
         /// <summary>Root object of the effect. Destroy it to remove the effect.</summary>
         public GameObject GameObject { get; }
+
+        /// <summary>Where the target was at the last step (Unity world). For a hit event: where it landed.</summary>
+        public Vector3 TargetPosition => lastAt.to.V();
 
         /// <summary>Steps taken. Inside an event callback: the step the event came out of (0 for the start events).</summary>
         public int Steps { get; private set; }
@@ -49,7 +54,25 @@ namespace Tavlei.Fx
             renderers = root.GetComponentsInChildren<ParticleSystemRenderer>(true);
             lights = new Light[fx.Lights.Count];
             for (var i = 0; i < lights.Length; i++) lights[i] = Modules.Lights.Find(root.transform, fx.Lights[i]);
-            PlaceAnchors(targets.Read());
+            lastAt = targets.Read();
+            PlaceAnchors(lastAt);
+        }
+
+        /// <summary>Starts the effect over for a pooled handle: new clock, new targets, no listeners, particles cleared.</summary>
+        internal void Reuse(Vector3 from, Vector3 to)
+        {
+            listeners.Clear();
+            play = new Playback(fx);
+            Steps = 0;
+            targets = new Targets(fx, () => from.D(), () => to.D());
+            foreach (var ps in systems)
+            {
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                SetEmission(ps, true);
+            }
+            lastAt = targets.Read();
+            PlaceAnchors(lastAt);
+            UpdateLights(lastAt);
         }
 
         /// <summary>Calls <paramref name="cb"/> for each event of a kind: phase | phase:&lt;name&gt; | hit | hitstop | shake | done.</summary>
@@ -63,8 +86,29 @@ namespace Tavlei.Fx
 
         public FxHandle OnHit(Action cb) => On("hit", _ => cb());
 
-        /// <summary>Loop / compound: jump to the outro at the next step (no outro: done). One-shot and repeats: no-op.</summary>
-        public void Stop() => play.Stop();
+        /// <summary>Loop / compound: jump to the outro at the next step (no outro: done); live loop particles finish their life
+        /// within the outro (<see cref="StopRule"/>). One-shot and repeats: no-op.</summary>
+        public void Stop()
+        {
+            if (!play.Stop()) return;
+            var fade = StopRule.Fade(fx);
+            var ids = new HashSet<string>(StopRule.Emitters(fx));
+            for (var i = 0; i < systems.Length; i++)
+            {
+                if (!ids.Contains(fx.Emitters[i].Id)) continue;
+                var ps = systems[i];
+                if (particles == null || particles.Length < ps.main.maxParticles) particles = new ParticleSystem.Particle[ps.main.maxParticles];
+                var n = ps.GetParticles(particles);
+                for (var j = 0; j < n; j++)
+                {
+                    var life = (double)particles[j].startLifetime;
+                    var (age, next) = StopRule.Particle(life - particles[j].remainingLifetime, life, fade);
+                    particles[j].startLifetime = (float)next;
+                    particles[j].remainingLifetime = (float)(next - age);
+                }
+                ps.SetParticles(particles, n);
+            }
+        }
 
         /// <summary>Compound: restart the proc phase and its emitters at the next step. Otherwise a no-op.</summary>
         public void Proc() => play.Proc();
@@ -81,6 +125,7 @@ namespace Tavlei.Fx
         {
             if (Steps == 0) Dispatch(play.StartEvents);
             var at = targets.Read();
+            lastAt = at;
             PlaceAnchors(at);
             var actions = play.BeginStep();
             for (var i = 0; i < systems.Length; i++)

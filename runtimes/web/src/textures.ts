@@ -5,11 +5,20 @@ export type TextureName = ProceduralTexture;
 /** Procedural textures by name. Each is built on first access (three's Texture draws Math.random for its uuid, so an
  * effect builds only the textures it uses; see `touchTextures`). */
 export type TextureSet = Record<TextureName, THREE.DataTexture>;
-export const TEXTURE_NAMES: readonly TextureName[] = ['soft_circle', 'ring', 'spark', 'noise'];
+// New names go at the end: touchTextures builds in this order, and three draws Math.random per texture (pinned sheets).
+export const TEXTURE_NAMES: readonly TextureName[] = [
+  'soft_circle', 'ring', 'spark', 'noise', 'disc', 'ring_hard', 'star', 'puff', 'streak', 'crescent', 'flash',
+];
 
 const SIZE = 64;
 const cache = new Map<TextureName, THREE.DataTexture>();
 const files = new Map<string, THREE.Texture>();
+const pending: Promise<void>[] = [];
+
+/** Resolves once every `{ file }` texture requested so far has loaded (or failed). Renders wait for it before frame 0. */
+export async function texturesReady(): Promise<void> {
+  await Promise.all(pending);
+}
 
 function build(name: TextureName): THREE.DataTexture {
   const alpha = proceduralTexture(name, SIZE);
@@ -60,7 +69,16 @@ export function fileTexture(file: string): THREE.Texture {
   let t = files.get(file);
   if (t) return t;
   const url = assetUrl(file);
-  t = typeof document !== 'undefined' ? new THREE.TextureLoader().load(url) : new THREE.Texture();
+  if (typeof document !== 'undefined') {
+    const settle = new Promise<void>((done) => {
+      t = new THREE.TextureLoader().load(url, () => done(), undefined, (e) => {
+        console.error(`texture "${file}" failed to load from ${url}: ${String(e)}`);
+        done();
+      });
+    });
+    pending.push(settle);
+  } else t = new THREE.Texture();
+  t = t!;
   t.colorSpace = THREE.SRGBColorSpace;
   t.userData.url = url;
   files.set(file, t);

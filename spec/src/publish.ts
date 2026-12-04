@@ -34,7 +34,7 @@ function refs(v: unknown, key: 'texture' | 'mesh', out: Set<string>): void {
 }
 
 /**
- * Writes the generated runtime data from the built `.fx.json` files under `rootDir` (sorted, byte-stable) to `outRoot`
+ * Writes the generated runtime data (one file per effect and style: `Effects/<role>/<variant>/<style>.fx.json`, the layout of `effects/`) from the built `.fx.json` files under `rootDir` (sorted, byte-stable) to `outRoot`
  * (default: the repo root). Every `{ file }` texture and mesh is copied from `assetRoot` (default: the repo root) with its
  * `.provenance.json`: to `runtimes/web/assets/<file>` and to Unity Resources (`TavleiFx/Textures/..`, `TavleiFx/Meshes/..`,
  * without the `textures/` or `meshes/` prefix). A missing file or provenance is an error. Returns the written paths.
@@ -56,25 +56,32 @@ export function publish(rootDir: string, outRoot: string = repoRoot, assetRoot: 
 
   const tax = loadTaxonomy(join(repoRoot, 'taxonomy'));
   const palettes = loadPalettes(tax);
-  const effects: [string, string][] = [];
+  const effects: [string, string, string][] = []; // id, style, text
   const textures = new Set<string>();
   const meshes = new Set<string>();
   for (const file of findJson(rootDir)) {
     const text = readFileSync(file, 'utf8');
-    const fx = JSON.parse(text) as { id: string };
-    effects.push([fx.id, text]);
+    const fx = JSON.parse(text) as { id: string; style: string };
+    if (effects.some((e) => e[0] === fx.id && e[1] === fx.style)) throw new Error(`effect "${fx.id}" style "${fx.style}" is authored twice`);
+    effects.push([fx.id, fx.style, text]);
     refs(fx, 'texture', textures);
     refs(fx, 'mesh', meshes);
   }
-  byKey(effects);
-  const ids = effects.map((e) => e[0]);
+  effects.sort((x, y) => (x[0] !== y[0] ? (x[0] < y[0] ? -1 : 1) : x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0));
+  const keys = effects.map((e) => `${e[0]}/${e[1]}`);
+  const ids = [...new Set(effects.map((e) => e[0]))];
+  const stylesOf = (id: string) => effects.filter((e) => e[0] === id).map((e) => e[1]);
   const elements = Object.keys(palettes);
   const styles = [...(tax.axes.style?.values.keys() ?? [])].sort();
 
   put(
     'runtimes/web/src/generated/ids.ts',
     `// ${HEADER}\nexport type EffectId = ${union(ids)};\nexport type Element = ${union(elements)};\nexport type Style = ${union(styles)};\n` +
-      `export const effectIds: readonly EffectId[] = [${ids.map((i) => `'${i}'`).join(', ')}];\n`,
+      `export const effectIds: readonly EffectId[] = [${ids.map((i) => `'${i}'`).join(', ')}];\n` +
+      `/** Authored styles per effect id, in alphabetical order (the default style is chosen by \`defaultStyle\`). */\n` +
+      `export const effectStyles: Readonly<Record<EffectId, readonly Style[]>> = {\n` +
+      ids.map((id) => `  '${id}': [${stylesOf(id).map((s) => `'${s}'`).join(', ')}],`).join('\n') +
+      `\n};\n`,
   );
   put(
     'runtimes/web/src/generated/palettes.ts',
@@ -82,8 +89,8 @@ export function publish(rootDir: string, outRoot: string = repoRoot, assetRoot: 
   );
   put(
     'runtimes/web/src/generated/effects.ts',
-    `// ${HEADER}\nimport type { EffectId } from './ids';\nexport const effects: Record<EffectId, unknown> = {\n` +
-      effects.map(([id, t]) => `  '${id}': ${t.trim().replace(/\n/g, '\n  ')},`).join('\n') +
+    `// ${HEADER}\n// Keys are \`role/variant/style\`.\nexport const effects: Record<string, unknown> = {\n` +
+      effects.map(([id, style, t]) => `  '${id}/${style}': ${t.trim().replace(/\n/g, '\n  ')},`).join('\n') +
       `\n};\n`,
   );
 
@@ -99,7 +106,9 @@ export function publish(rootDir: string, outRoot: string = repoRoot, assetRoot: 
     for (const [v, id] of vs) cs.push(`            public const string ${v} = "${id}";`);
     cs.push('        }');
   }
-  cs.push(`        public static readonly string[] All = { ${ids.map((i) => `"${i}"`).join(', ')} };`, '    }', '}', '');
+  cs.push(`        public static readonly string[] All = { ${ids.map((i) => `"${i}"`).join(', ')} };`);
+  cs.push(`        /// <summary>Every authored effect and style, "role/variant/style".</summary>`);
+  cs.push(`        public static readonly string[] Keys = { ${keys.map((k) => `"${k}"`).join(', ')} };`, '    }', '}', '');
   put('runtimes/unity/Runtime/Core/Generated/FxIds.g.cs', cs.join('\n'));
 
   const arr = (a?: string[]) => (a ? `new[] { ${a.map((s) => `"${s}"`).join(', ')} }` : 'null');
@@ -124,7 +133,7 @@ export function publish(rootDir: string, outRoot: string = repoRoot, assetRoot: 
   }
 
   for (const target of ['runtimes/unity/Runtime/Resources/TavleiFx', 'runtimes/web/assets']) {
-    for (const [id, text] of effects) put(`${target}/Effects/${id}.fx.json`, text);
+    for (const [id, style, text] of effects) put(`${target}/Effects/${id}/${style}.fx.json`, text);
   }
   for (const a of assets) {
     const src = join(assetRoot, a.file);

@@ -102,8 +102,14 @@ namespace Tavlei.Fx.Core
             return events;
         }
 
-        /// <summary>loop/compound: jump to the outro at the next step. One-shot and repeated stops are no-ops.</summary>
-        public void Stop() => State = Clock.RequestStop(Fx, State);
+        /// <summary>loop/compound: jump to the outro at the next step. One-shot and repeated stops are no-ops. Returns true
+        /// when this call started the stop (the engine then applies <see cref="StopRule"/> to live loop particles).</summary>
+        public bool Stop()
+        {
+            var was = State.Stopping || State.Done;
+            State = Clock.RequestStop(Fx, State);
+            return !was && State.Stopping;
+        }
 
         /// <summary>compound: restart the proc phase (its emitters restart at the next step). Otherwise a no-op.</summary>
         public void Proc()

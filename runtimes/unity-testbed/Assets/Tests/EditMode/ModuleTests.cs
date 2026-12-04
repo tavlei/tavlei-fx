@@ -397,5 +397,69 @@ namespace Tavlei.Fx.Testbed.Tests
             Ps(h.GameObject, "flames").GetComponent<ParticleSystemRenderer>().GetPropertyBlock(block);
             Assert.AreEqual(0.5f, block.GetFloat("_TfxTime"), 1e-5f);
         }
+
+        [Test]
+        public void Stop_ends_live_loop_particles_within_the_outro()
+        {
+            var fx = Fixture("loop-min"); // loop 0.3..1.3, outro 0.7 s
+            fx.Emitters[0].Lifetime = new FxRange { Min = 3, Max = 4 }; // longer than the outro: without the stop rule they outlive the effect
+            var h = Play(fx, Vector3.up, Vector3.up);
+            var flames = Ps(h.GameObject, "flames");
+            Steps(h, 60); // t = 1.0, inside the loop
+            Assert.Greater(flames.particleCount, 0);
+            var buf = new ParticleSystem.Particle[flames.main.maxParticles];
+            var n = flames.GetParticles(buf);
+            var before = new float[n];
+            for (var i = 0; i < n; i++) before[i] = 1 - buf[i].remainingLifetime / buf[i].startLifetime;
+            h.Stop();
+            Assert.AreEqual(n, flames.GetParticles(buf));
+            for (var i = 0; i < n; i++)
+            {
+                Assert.AreEqual(before[i], 1 - buf[i].remainingLifetime / buf[i].startLifetime, 1e-4f, "normalised age kept");
+                Assert.LessOrEqual(buf[i].remainingLifetime, (float)StopRule.Fade(fx) + 1e-4f);
+            }
+            h.Stop(); // a second stop is a no-op
+            Steps(h, 43); // 0.7 s = the outro, plus one step of float slack
+            Assert.IsTrue(h.Done);
+            Assert.AreEqual(0, flames.particleCount);
+        }
+
+        [Test]
+        public void Mesh_cull_maps_to_TfxCull_and_sprites_stay_off()
+        {
+            Material Mat(FxirEffect fx, string id) => Ps(Build(fx), id).GetComponent<ParticleSystemRenderer>().sharedMaterial;
+            var mesh = Fixture("mesh-min");
+            Assert.AreEqual((float)UnityEngine.Rendering.CullMode.Back, Mat(mesh, "blade").GetFloat("_TfxCull"), "absent = back");
+            mesh.Emitters[0].Render.Cull = "none";
+            Assert.AreEqual((float)UnityEngine.Rendering.CullMode.Off, Mat(mesh, "blade").GetFloat("_TfxCull"));
+            mesh.Emitters[0].Render.Cull = "front";
+            Assert.AreEqual((float)UnityEngine.Rendering.CullMode.Front, Mat(mesh, "blade").GetFloat("_TfxCull"));
+            Assert.AreEqual((float)UnityEngine.Rendering.CullMode.Off, Mat(Fixture("loop-min"), "flames").GetFloat("_TfxCull"), "billboards");
+        }
+
+        [Test]
+        public void Tint_fallback_recolours_authored_ramp_gradients()
+        {
+            static FxGradientKey K(float t, string hex)
+            {
+                ColorUtility.TryParseHtmlString(hex, out var c);
+                return new FxGradientKey { T = t, R = c.r, G = c.g, B = c.b, A = 1 };
+            }
+            var authored = new FxGradient();
+            authored.Keys.AddRange(new[] { K(0, "#1c1048"), K(0.5f, "#1c1048"), K(0.5f, "#c04adc"), K(1, "#c04adc") });
+            byte[] RampOf(string element)
+            {
+                var fx = Fixture("loop-min");
+                var node = fx.Materials["flame"].Nodes.Find(n => n.Node == "ramp");
+                node.ElementGradient = false;
+                node.Gradient = authored;
+                var m = Ps(Build(fx, element), "flames").GetComponent<ParticleSystemRenderer>().sharedMaterial;
+                return ((Texture2D)m.GetTexture("_TfxRampTex")).GetRawTextureData();
+            }
+            Assert.AreEqual(MaterialPlanner.BakeRamp(authored), RampOf("fire"), "an element the effect defines keeps the authored ramp");
+            var neutral = Elements.Ramp("neutral", "toon");
+            Assert.AreEqual(MaterialPlanner.BakeRamp(Tint.Apply(authored, neutral)), RampOf("neutral"));
+            Assert.AreNotEqual(RampOf("fire"), RampOf("neutral"));
+        }
     }
 }

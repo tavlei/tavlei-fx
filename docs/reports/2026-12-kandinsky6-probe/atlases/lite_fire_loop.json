@@ -1,0 +1,42 @@
+{
+  "name": "lite_fire_loop",
+  "fps": 24.0,
+  "frames": 64,
+  "cols": 8,
+  "rows": 8,
+  "cell": 256,
+  "loop": true,
+  "alpha": "straight; colour un-premultiplied from emission-over-black",
+  "source": {
+    "file": "frames",
+    "fps": 24.0,
+    "range": [
+      16,
+      80
+    ],
+    "crop": [
+      480,
+      0.5,
+      0.5
+    ],
+    "black": 0.05,
+    "alpha_gamma": 1.0,
+    "crossfade": 12,
+    "edge_fade": null
+  },
+  "stats": {
+    "border_luma_p99_max": 237.74,
+    "border_luma_p99_median": 206.03,
+    "frames_with_dirty_border": 64,
+    "seam_before": {
+      "seam_abs": 29.048,
+      "median_step_abs": 18.033,
+      "seam_ratio": 1.61
+    },
+    "seam_after": {
+      "seam_abs": 15.899,
+      "median_step_abs": 17.558,
+      "seam_ratio": 0.91
+    }
+  }
+}
