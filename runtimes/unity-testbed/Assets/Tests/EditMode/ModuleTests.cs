@@ -243,8 +243,9 @@ namespace Tavlei.Fx.Testbed.Tests
             r.GetActiveVertexStreams(got);
             CollectionAssert.AreEqual(new[]
             {
-                ParticleSystemVertexStream.Position, ParticleSystemVertexStream.Color, ParticleSystemVertexStream.UV,
-                ParticleSystemVertexStream.UV2, ParticleSystemVertexStream.AnimBlend, ParticleSystemVertexStream.AgePercent,
+                ParticleSystemVertexStream.Position, ParticleSystemVertexStream.Normal, ParticleSystemVertexStream.Color,
+                ParticleSystemVertexStream.UV, ParticleSystemVertexStream.UV2, ParticleSystemVertexStream.AnimBlend,
+                ParticleSystemVertexStream.AgePercent,
             }, got);
         }
 
@@ -355,6 +356,46 @@ namespace Tavlei.Fx.Testbed.Tests
             b.position = new Vector3(9, 9, 9);
             Steps(h, 70);
             Assert.AreEqual(OrbFixture.To.x, Ps(h.GameObject, "core").transform.position.x, 1e-4f);
+        }
+
+        [Test]
+        public void Every_emitter_uses_the_uber_shader()
+        {
+            foreach (var name in new[] { "loop-min", "mesh-min", "compound-min" })
+                foreach (var r in Build(Fixture(name)).GetComponentsInChildren<ParticleSystemRenderer>())
+                    Assert.AreEqual(FxMaterials.ShaderName, r.sharedMaterial.shader.name, name + "/" + r.name);
+            foreach (var r in Build(OrbFixture.Load(), "fire").GetComponentsInChildren<ParticleSystemRenderer>())
+            {
+                Assert.AreEqual(FxMaterials.ShaderName, r.sharedMaterial.shader.name, r.name);
+                Assert.IsEmpty(r.sharedMaterial.shaderKeywords, r.name + ": no material stack, no keywords");
+            }
+        }
+
+        [Test]
+        public void Material_stack_sets_keywords_params_and_the_element_ramp()
+        {
+            var fx = Fixture("loop-min");
+            foreach (var element in new[] { "fire" }) // the fixture overrides fire only
+            {
+                var m = Ps(Build(fx, element), "flames").GetComponent<ParticleSystemRenderer>().sharedMaterial;
+                CollectionAssert.AreEquivalent(new[] { "_TFX_FLIPBOOK", "_TFX_NOISE", "_TFX_RAMP", "_TFX_DISSOLVE", "_TFX_SOFT", "_TFX_EMISSIVE" },
+                    m.shaderKeywords, element);
+                Assert.AreEqual(2f, m.GetFloat("_TfxEmissiveIntensity"), element);
+                Assert.AreEqual(new Vector4(0f, 0.5f, 0f, 0f), m.GetVector("_TfxNoiseScroll"), element);
+                var want = MaterialPlanner.Plan(fx.Materials["flame"], Palettes.Ramps[element].Ramp).Ramp;
+                CollectionAssert.AreEqual(want, ((Texture2D)m.GetTexture("_TfxRampTex")).GetRawTextureData(), element);
+                Assert.AreEqual((float)UnityEngine.Rendering.BlendMode.One, m.GetFloat("_DstBlend"), element + ": additive");
+            }
+        }
+
+        [Test]
+        public void Effect_time_reaches_the_renderers()
+        {
+            var h = Play(Fixture("loop-min"), new Vector3(0, 1, 0), new Vector3(0, 1, 0));
+            Steps(h, 30);
+            var block = new MaterialPropertyBlock();
+            Ps(h.GameObject, "flames").GetComponent<ParticleSystemRenderer>().GetPropertyBlock(block);
+            Assert.AreEqual(0.5f, block.GetFloat("_TfxTime"), 1e-5f);
         }
     }
 }
