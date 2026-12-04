@@ -3,6 +3,10 @@ namespace Tavlei.Fx
 {
     public static class FxIds
     {
+        public static class Explosion
+        {
+            public const string Small = "explosion/small";
+        }
         public static class Impact
         {
             public const string Spark = "impact/spark";
@@ -11,6 +15,6 @@ namespace Tavlei.Fx
         {
             public const string Orb = "projectile/orb";
         }
-        public static readonly string[] All = { "impact/spark", "projectile/orb" };
+        public static readonly string[] All = { "explosion/small", "impact/spark", "projectile/orb" };
     }
 }
