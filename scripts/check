@@ -2,7 +2,7 @@
 # Run the repo checks locally (the same as CI will). Needs uv.
 #   scripts/check         everything available so far
 #   scripts/check lint    lint only
-#   scripts/check unity   Unity testbed EditMode tests (Task 9; skipped until then)
+#   scripts/check unity   Unity testbed EditMode tests (batchmode; needs the Unity editor, $UNITY overrides)
 # Grows with the project: compiler tests, FXIR schema validation, web/Godot/Unity runtime tests, parity renders.
 set -euo pipefail
 export PYTHONUTF8=1
@@ -26,6 +26,7 @@ node_checks() {
   echo "== typecheck"; npm run --silent typecheck
   echo "== npm test"; npm test --silent
   echo "== fx:check"; npm run --silent fx:check
+  echo "== catalog:check"; npm run --silent catalog:check
 }
 
 dotnet_tests() {
@@ -37,8 +38,42 @@ dotnet_tests() {
   fi
 }
 
+# Unity editor: $UNITY, else the pinned version from the testbed's ProjectVersion.txt in the default Hub folder.
+unity_exe() {
+  if [ -n "${UNITY:-}" ]; then echo "$UNITY"; return; fi
+  local v
+  v="$(sed -n 's/^m_EditorVersion: //p' runtimes/unity-testbed/ProjectSettings/ProjectVersion.txt | tr -d '\r')"
+  case "$(uname -s)" in
+    Darwin) echo "/Applications/Unity/Hub/Editor/$v/Unity.app/Contents/MacOS/Unity" ;;
+    *) echo "/c/Program Files/Unity/Hub/Editor/$v/Editor/Unity.exe" ;;
+  esac
+}
+
+# Host path for Unity (Windows paths under Git Bash).
+host_path() { if command -v cygpath >/dev/null; then cygpath -w "$1"; else echo "$1"; fi; }
+
 unity_tests() {
-  echo "skip: Task 9"
+  local exe out xml log code=0
+  exe="$(unity_exe)"
+  if [ ! -x "$exe" ]; then echo "error: Unity not found at $exe (set UNITY)" >&2; return 1; fi
+  out="$PWD/out/check-unity"; mkdir -p "$out"
+  xml="$out/editmode.xml"; log="$out/editmode.log"; rm -f "$xml"
+  echo "== unity EditMode tests (log: $log)"
+  "$exe" -batchmode -nographics -silent-crashes -projectPath "$(host_path runtimes/unity-testbed)" \
+    -runTests -testPlatform EditMode -testResults "$(host_path "$xml")" -logFile "$(host_path "$log")" || code=$?
+  if [ ! -f "$xml" ]; then
+    echo "error: no test results (Unity exit $code); errors from the log:" >&2
+    grep -E "error CS|Exception|Error:" "$log" | head -20 >&2 || true
+    return 1
+  fi
+  local run
+  run="$(grep -m1 -o '<test-run [^>]*>' "$xml")"
+  for k in result total passed failed skipped; do
+    printf '%s=%s ' "$k" "$(echo "$run" | grep -o " $k=\"[^\"]*\"" | cut -d'"' -f2)"
+  done
+  echo
+  grep -o '<test-case [^>]*result="Failed"[^>]*>' "$xml" | grep -o 'fullname="[^"]*"' | sed 's/^/FAILED /' || true
+  [ "$code" -eq 0 ] && echo "$run" | grep -q 'result="Passed"'
 }
 
 case "${1:-all}" in

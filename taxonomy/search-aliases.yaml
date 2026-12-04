@@ -1,0 +1,90 @@
+# Search aliases: whole phrases and inflected words that point at taxonomy values or at one effect variant, for
+# phrase search (spec/src/search). Used where the per-axis `synonyms` cannot say it: a compound that means two axes
+# at once ("fireball" = projectile/orb + fire), an adjective ("огненный" = fire), a phrase that picks one variant.
+# Each entry: `terms` (per language) and the targets it sets: role | variant (an effect id, role/variant) |
+# element | attach | intensity | style. All terms here are my own writing (en) and translations (ru, zh, ja) and are
+# not checked by native speakers: `unverified: true` gives them a lower weight in ranking, like `synonyms_unverified`.
+# Add an entry when a fixture phrase in spec/test/search.test.ts misses; keep it short.
+aliases:
+  - terms:
+      en: [fireball, fire ball]
+      ru: [огненный шар, огненный шарик, фаербол, файербол]
+      zh: [火球, 火球术]
+      ja: [ファイアボール, 火の玉]
+    variant: projectile/orb
+    element: fire
+  - terms:
+      ru: [огненный, огненная, огненное, огненные]
+      en: [fiery, flaming]
+      ja: [炎の, 火の]
+    element: fire
+    unverified: true
+  - terms:
+      ru: [ледяной, ледяная, ледяное, ледяные, морозный, замороженный]
+      en: [icy, frozen]
+      zh: [冰, 寒冰]
+      ja: [氷の, 凍結]
+    element: ice
+    unverified: true
+  - terms:
+      en: [lightning bolt, electric]
+      ru: [электрический, электрическая]
+      zh: [闪电, 雷电, 电击]
+      ja: [雷, 落雷, 電撃, 稲妻]
+    variant: chain/lightning
+    element: lightning
+    unverified: true
+  - terms:
+      en: [wave around player, ring around player, ripple around player, wave around me, wave around caster]
+      ru: [волна вокруг игрока, волна вокруг персонажа, кольцо вокруг игрока, нова]
+      zh: [新星, 周身冲击波]
+      ja: [ノヴァ, 周囲に広がる波, 周囲の波]
+    role: nova
+    attach: caster
+    unverified: true
+  - terms:
+      ru: [дождь, ливень, дождик]
+      zh: [下雨, 雨]
+      ja: [雨]
+    variant: weather/rain
+    element: water
+    unverified: true
+  - terms:
+      ru: [снег, снегопад]
+      zh: [下雪, 雪]
+      ja: [雪]
+    variant: weather/snow
+    element: ice
+    unverified: true
+  - terms:
+      ru: [туман]
+      zh: [雾]
+      ja: [霧]
+    variant: weather/fog
+    unverified: true
+  - terms:
+      ru: [телепортация, телепортироваться]
+      zh: [瞬移]
+      ja: [テレポート, 瞬間移動]
+    variant: teleport/blink
+    unverified: true
+  - terms:
+      zh: [盾]
+      ja: [盾, シールド]
+    role: shield
+    unverified: true
+  - terms:
+      zh: [斩, 劈砍]
+      ja: [斬, 斬撃]
+    role: slash
+    unverified: true
+  - terms:
+      ru: [лечебный, лечебная, целебный, целебная]
+    role: heal
+    unverified: true
+  - terms:
+      ru: [землетрясение]
+      zh: [地震]
+      ja: [地震]
+    variant: ground_slam/quake
+    unverified: true

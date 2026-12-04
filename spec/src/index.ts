@@ -6,3 +6,6 @@ export { anchorPosition, type Vec3 } from './semantics/motion';
 export { proceduralTexture } from './semantics/textures';
 export { defineEffect } from './dsl';
 export { buildEffects, checkEffects, stringifyFxir } from './build';
+
+export { buildSearchIndex, searchEffects, suggest, loadCatalog, type SearchIndex, type SearchHit, type SearchOptions, type CatalogCell } from './search';
+export { buildCatalogJson } from './search/catalog-json';
