@@ -6,7 +6,7 @@ using UnityEngine.Rendering.Universal;
 
 namespace Tavlei.Fx.Testbed
 {
-    /// <summary>One-time project setup: URP pipeline asset (no HDR, no MSAA), Linear colour space. Idempotent.
+    /// <summary>One-time project setup: URP pipeline asset (HDR colour buffer, 64-bit, no MSAA), Linear colour space. Idempotent.
     /// Run: Unity -batchmode -projectPath runtimes/unity-testbed -executeMethod Tavlei.Fx.Testbed.TestbedSetup.Run -quit</summary>
     public static class TestbedSetup
     {
@@ -26,7 +26,10 @@ namespace Tavlei.Fx.Testbed
                 asset = UniversalRenderPipelineAsset.Create(data);
                 AssetDatabase.CreateAsset(asset, AssetPath);
             }
-            asset.supportsHDR = false;
+            // HDR: particles blend in a float buffer, as the web rig (half-float target) and spec/src/semantics/render.ts:
+            // a colour above 1 (render.intensity) adds unclamped; only the final output clamps.
+            asset.supportsHDR = true;
+            asset.hdrColorBufferPrecision = HDRColorBufferPrecision._64Bits;
             asset.msaaSampleCount = 1;
             asset.renderScale = 1f;
             asset.supportsCameraDepthTexture = true;

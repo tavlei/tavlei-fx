@@ -94,6 +94,9 @@ namespace Tavlei.Fx.Core
 
         private bool Started(int i) => started.Contains(i);
 
+        /// <summary>Emitter i is in its phase (entered and not left yet): it spawns this step.</summary>
+        public bool Emitting(int i) => entered[i];
+
         /// <summary>Moves the clock by dt; returns this step's events (pending stop/proc events first).</summary>
         public List<FxEvent> Advance(double dt)
         {

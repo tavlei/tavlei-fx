@@ -112,6 +112,44 @@ namespace Tavlei.Fx.Core.Tests
             Assert.Equal((1.0, 2.0, -3.0), Coords.ToUnity((1, 2, 3)));
         }
 
+        [Theory]
+        [InlineData(62, 32, 0)]
+        [InlineData(62, 68, 0)]
+        [InlineData(180, 0, 0)]
+        [InlineData(10, -40, 75)]
+        [InlineData(0, 0, 30)]
+        [InlineData(30, 90, 10)]
+        public void EulerToUnityGivesTheMirroredRotation(double x, double y, double z)
+        {
+            // three.js Euler XYZ: R = Rx Ry Rz. Unity Euler: R = Ry Rx Rz. Mirroring z: M R M with M = diag(1, 1, -1).
+            var mirror = new double[,] { { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, -1 } };
+            var want = Mul(Mul(mirror, Mul(Mul(Rx(x), Ry(y)), Rz(z))), mirror);
+            var u = Coords.EulerToUnity(x, y, z);
+            var got = Mul(Mul(Ry(u.y), Rx(u.x)), Rz(u.z));
+            for (var i = 0; i < 3; i++)
+                for (var j = 0; j < 3; j++)
+                    Assert.InRange(got[i, j] - want[i, j], -1e-9, 1e-9);
+        }
+
+        [Fact]
+        public void EulerToUnityOneAxisIsASignFlip()
+        {
+            var u = Coords.EulerToUnity(40, 0, 0);
+            Assert.InRange(u.x + 40, -1e-9, 1e-9);
+            u = Coords.EulerToUnity(0, 0, 25);
+            Assert.InRange(u.z - 25, -1e-9, 1e-9);
+        }
+
+        private static double[,] Rx(double deg) { var a = deg * Math.PI / 180; return new[,] { { 1, 0, 0 }, { 0, Math.Cos(a), -Math.Sin(a) }, { 0, Math.Sin(a), Math.Cos(a) } }; }
+        private static double[,] Ry(double deg) { var a = deg * Math.PI / 180; return new[,] { { Math.Cos(a), 0, Math.Sin(a) }, { 0, 1, 0 }, { -Math.Sin(a), 0, Math.Cos(a) } }; }
+        private static double[,] Rz(double deg) { var a = deg * Math.PI / 180; return new[,] { { Math.Cos(a), -Math.Sin(a), 0 }, { Math.Sin(a), Math.Cos(a), 0 }, { 0, 0, 1 } }; }
+        private static double[,] Mul(double[,] a, double[,] b)
+        {
+            var o = new double[3, 3];
+            for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) for (var k = 0; k < 3; k++) o[i, j] += a[i, k] * b[k, j];
+            return o;
+        }
+
         private static (double, double, double) Vec(JToken t) =>
             (t[0].Value<double>(), t[1].Value<double>(), t[2].Value<double>());
     }

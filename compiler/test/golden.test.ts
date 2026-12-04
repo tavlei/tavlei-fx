@@ -105,3 +105,12 @@ describe('HLSL cull (FXIR render.cull)', () => {
     expect(s).toContain('float _TfxCull;');
   });
 });
+
+describe('HLSL colour scale (FXIR render.intensity)', () => {
+  it('multiplies the vertex rgb by _TfxColorScale (default 1): Unity particle colours clamp at 1', () => {
+    const s = emitHlsl();
+    expect(s).toContain('_TfxColorScale ("Colour scale (render.intensity)", Float) = 1');
+    expect(s).toContain('float _TfxColorScale;');
+    expect(s).toContain('o.color = float4(IN.color.rgb * _TfxColorScale, IN.color.a);');
+  });
+});

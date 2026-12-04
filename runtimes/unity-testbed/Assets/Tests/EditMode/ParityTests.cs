@@ -11,22 +11,34 @@ namespace Tavlei.Fx.Testbed.Tests
     /// <summary>Unity render differences from the web reference found by parity batch 1 (docs/reports/2026-12-05-parity-batch1.md).</summary>
     public class ParityTests
     {
-        static string Effect(string id) => Path.Combine(OrbFixture.RepoRoot, "effects", id, "toon.fx.json").Replace("\\", "/");
+        static string Effect(string id, string style = "toon") => Path.Combine(OrbFixture.RepoRoot, "effects", id, style + ".fx.json").Replace("\\", "/");
 
         /// <summary>Renders one effect with the batch rig; returns the frame's pixel at (x, y) with y down, as the PNG.</summary>
-        static Color32 Pixel(string id, string element, string name, int frame, int x, int y)
+        static Color32 Pixel(string id, string element, string name, int frame, int x, int y, string style = "toon")
         {
             var dir = Path.Combine(OrbFixture.RepoRoot, "out", "parity-test", name).Replace("\\", "/");
             if (Directory.Exists(dir)) Directory.Delete(dir, true);
             Directory.CreateDirectory(dir);
             var list = Path.Combine(dir, "list.json");
-            File.WriteAllText(list, "[{\"fx\":\"" + Effect(id) + "\",\"element\":\"" + element + "\",\"seed\":1,\"out\":\"" + dir + "/a\"}]");
+            File.WriteAllText(list, "[{\"fx\":\"" + Effect(id, style) + "\",\"element\":\"" + element + "\",\"seed\":1,\"out\":\"" + dir + "/a\"}]");
             RenderCli.RenderBatchFile(list);
             var tex = new Texture2D(2, 2);
             tex.LoadImage(File.ReadAllBytes(Path.Combine(dir, "a", "frame_" + frame.ToString("00") + ".png")));
             var c = tex.GetPixel(x, tex.height - 1 - y);
             UnityEngine.Object.DestroyImmediate(tex);
             return c;
+        }
+
+        /// <summary>As <see cref="Pixel"/>: the pixels x0..x1-1 of row y (y down) of one frame.</summary>
+        static Color32[] Row(string id, string element, string name, int frame, int y, int x0, int x1)
+        {
+            Pixel(id, element, name, frame, x0, y);
+            var tex = new Texture2D(2, 2);
+            tex.LoadImage(File.ReadAllBytes(Path.Combine(OrbFixture.RepoRoot, "out", "parity-test", name, "a", "frame_" + frame.ToString("00") + ".png")));
+            var o = new Color32[x1 - x0];
+            for (var x = x0; x < x1; x++) o[x - x0] = tex.GetPixel(x, tex.height - 1 - y);
+            UnityEngine.Object.DestroyImmediate(tex);
+            return o;
         }
 
         [Test]
@@ -79,6 +91,96 @@ namespace Tavlei.Fx.Testbed.Tests
                 .Select(m => m.DeclaringType.Name + "." + m.Name)
                 .ToList();
             CollectionAssert.IsEmpty(bad);
+        }
+        // ---- parity batch 2 ----
+
+        [Test]
+        public void Intensity_above_one_keeps_its_colour()
+        {
+            // beam/pillar holy frame 0: the guide ray (intensity 2.5, gold #fde998 at alpha 0.3). Particle colours are
+            // Color32 (clamped at 1) and the 8-bit rig target clamped each fragment before blending, so the ray drew
+            // grey-white (129, 129, 117) where the web draws gold (196, 181, 118).
+            var best = new Color32(0, 0, 0, 0);
+            foreach (var c in Row("beam/pillar", "holy", "intensity", 0, 100, 410, 436))
+                if (c.r > best.r) best = c;
+            Assert.GreaterOrEqual(best.r, 170, "ray brightest pixel " + best);
+            Assert.GreaterOrEqual(best.r - best.b, 60, "gold, not grey: " + best);
+        }
+
+        [Test]
+        public void Intensity_is_the_material_colour_scale()
+        {
+            var fx = FxirParser.Parse(File.ReadAllText(Effect("beam/pillar")));
+            var h = FxPlayer.Play(fx, Vector3.zero, Vector3.right, "holy");
+            try
+            {
+                var ps = h.GameObject.transform.Find("guide_ray").GetComponent<ParticleSystem>();
+                Assert.AreEqual(Color.white, ps.main.startColor.color);
+                Assert.AreEqual(2.5f, ps.GetComponent<ParticleSystemRenderer>().sharedMaterial.GetFloat("_TfxColorScale"), 1e-6f);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
+        }
+
+        [Test]
+        public void Rate_emission_spawns_as_quarks_does()
+        {
+            // shield/dome rim: rate 4 in the loop phase (from 0.3 s = step 18). quarks spawns its first rate particle one
+            // step after the phase starts; Unity's emission module waited 1/rate = 0.25 s (15 steps).
+            var fx = FxirParser.Parse(File.ReadAllText(Effect("shield/dome")));
+            var h = FxPlayer.Play(fx, Vector3.zero, Vector3.zero, "arcane");
+            try
+            {
+                var rim = h.GameObject.transform.Find("rim").GetComponent<ParticleSystem>();
+                for (var i = 0; i < 19; i++) h.Step(1f / 60f);
+                Assert.AreEqual(0, rim.particleCount, "step 19: loop entered, nothing spawned yet");
+                h.Step(1f / 60f);
+                Assert.AreEqual(1, rim.particleCount, "step 20: first rate particle");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
+        }
+
+        [Test]
+        public void Burst_between_steps_waits_for_the_next_step()
+        {
+            // shield/dome break_shards: burst of 16 at 0.04 s into the outro. quarks fires it at the first step that
+            // starts at or after 0.04 s; Unity fired it inside the step that crosses 0.04 s, one step early.
+            var fx = FxirParser.Parse(File.ReadAllText(Effect("shield/dome")));
+            var h = FxPlayer.Play(fx, Vector3.zero, Vector3.zero, "arcane");
+            try
+            {
+                var shards = h.GameObject.transform.Find("break_shards").GetComponent<ParticleSystem>();
+                for (var i = 0; i < 40; i++) h.Step(1f / 60f);
+                h.Stop(); // the outro starts with the next step
+                h.Step(1f / 60f); // outro emission time 0 → 1/60
+                h.Step(1f / 60f); // 1/60 → 2/60
+                h.Step(1f / 60f); // 2/60 → 3/60: 0.04 s falls inside this step
+                Assert.AreEqual(0, shards.particleCount, "not before the step that starts at 3/60 s");
+                h.Step(1f / 60f);
+                Assert.AreEqual(16, shards.particleCount);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
+        }
+
+        [Test]
+        public void Rotation3d_uses_the_three_js_euler_order()
+        {
+            // slash/arc realistic frame 2: the blade (rotation3d [62, 32, 0], two axes) passes (339, 120) on the web
+            // render. Per-axis Euler angles in Unity's Z-X-Y order stood the swing plane up elsewhere (iou 0).
+            var c = Pixel("slash/arc", "physical", "rot3d", 2, 339, 120, "realistic");
+            Assert.GreaterOrEqual(c.r, 150, "blade pixel " + c);
+        }
+
+        [Test]
+        public void Sprite_rotation_is_degrees()
+        {
+            var fx = FxirParser.Parse(File.ReadAllText(Effect("slash/arc", "realistic")));
+            var h = FxPlayer.Play(fx, Vector3.zero, Vector3.right, "physical");
+            try
+            {
+                var r = h.GameObject.transform.Find("flash").GetComponent<ParticleSystem>().main.startRotation; // FXIR [0, 360] degrees
+                Assert.AreEqual(2f * Mathf.PI, Mathf.Abs(r.constantMin - r.constantMax), 1e-4f);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
         }
     }
 }
