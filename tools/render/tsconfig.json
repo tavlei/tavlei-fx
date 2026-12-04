@@ -7,6 +7,6 @@
     "lib": ["ES2022", "DOM"],
     "resolveJsonModule": true
   },
-  "include": ["src", "test", "../../runtimes/web/src", "../../compiler/test-vectors/nodes.json"],
+  "include": ["src", "test", "../../runtimes/web/src", "../../compiler/test-vectors/nodes.json", "../parity/src"],
   "references": [{ "path": "../../compiler" }, { "path": "../../spec" }]
 }
