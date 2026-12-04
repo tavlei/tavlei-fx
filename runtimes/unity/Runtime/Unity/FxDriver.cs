@@ -120,7 +120,7 @@ namespace Tavlei.Fx
         // ---- the three calls --------------------------------------------------------------------------------------
 
         /// <summary>A pooled handle for the effect, started at <paramref name="from"/> / <paramref name="to"/> (world positions, or local to <paramref name="parent"/>).</summary>
-        FxRun Start(string idOrShort, string element, string style, Vector3 from, Vector3 to, Transform parent)
+        FxRun Launch(string idOrShort, string element, string style, Vector3 from, Vector3 to, Transform parent)
         {
             var r = EffectRef.Parse(idOrShort);
             var fx = Registry.Get(r.Id, style ?? Fx.StyleOrNull);
@@ -156,7 +156,7 @@ namespace Tavlei.Fx
                 from = fromT != null ? fromT.position : toT.position;
                 to = toT != null ? toT.position : from;
             }
-            var run = Start(id, element, style, from, to, null);
+            var run = Launch(id, element, style, from, to, null);
             if (fromT != null || toT != null) // live reads; a destroyed Transform throws and Targets keeps its last position
             {
                 var f = fromT;
@@ -173,7 +173,7 @@ namespace Tavlei.Fx
         internal FxLoop Loop(string id, string element, string style, Transform parent, Vector3 position)
         {
             // at a world position: from = to = position; under a parent: local zero, the root rides on the parent
-            return new FxLoop(Start(id, element, style, position, position, parent));
+            return new FxLoop(Launch(id, element, style, position, position, parent));
         }
 
         internal FxStatus Status(Component target, string id, float seconds, string element, string style)
@@ -187,7 +187,7 @@ namespace Tavlei.Fx
                 existing.Run.Handle.Proc();
                 return existing;
             }
-            var run = Start(id, element, style, Vector3.zero, Vector3.zero, target.transform);
+            var run = Launch(id, element, style, Vector3.zero, Vector3.zero, target.transform);
             var status = new FxStatus(run, target, run.Id);
             run.Status = status;
             book.Apply(target, run.Id, seconds);
