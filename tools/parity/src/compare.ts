@@ -88,9 +88,10 @@ export function judge(m: FrameMetrics, t: Thresholds = thresholds): string[] {
   return f;
 }
 
-const BG = "#000000";
+// Render rig background (spec/render-rig.json, stage 0 plan Global Constraints).
+export const DEFAULT_BG = "#101014";
 
-export function compareDirs(webDir: string, unityDir: string): { frames: FrameMetrics[]; pass: boolean; failures: string[] } {
+export function compareDirs(webDir: string, unityDir: string, bg: string = DEFAULT_BG): { frames: FrameMetrics[]; pass: boolean; failures: string[] } {
   const list = (d: string) => readdirSync(d).filter((f) => f.endsWith(".png")).sort();
   const wf = list(webDir), uf = list(unityDir);
   const failures: string[] = [];
@@ -98,7 +99,7 @@ export function compareDirs(webDir: string, unityDir: string): { frames: FrameMe
     failures.push(`frame lists differ: web ${wf.length}, unity ${uf.length}`);
   const frames: FrameMetrics[] = [];
   for (const f of wf.filter((x) => uf.includes(x))) {
-    const m = compareFrames(PNG.sync.read(readFileSync(join(webDir, f))), PNG.sync.read(readFileSync(join(unityDir, f))), BG);
+    const m = compareFrames(PNG.sync.read(readFileSync(join(webDir, f))), PNG.sync.read(readFileSync(join(unityDir, f))), bg);
     frames.push(m);
     for (const why of judge(m)) failures.push(`${f}: ${why}`);
   }
