@@ -211,5 +211,98 @@ namespace Tavlei.Fx.Testbed.Tests
             }
             finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
         }
+
+        [Test]
+        public void Fade_in_emitters_are_invisible_in_their_first_step()
+        {
+            // slash/arc realistic frame 1: air (refraction) and smear fade in from alpha 0. The web evaluates their
+            // colour one step late, so in their first step they are fully transparent (Unity drew them: centroid 77.7).
+            var fx = FxirParser.Parse(File.ReadAllText(Effect("slash/arc", "realistic")));
+            var h = FxPlayer.Play(fx, Vector3.zero, Vector3.right, "physical");
+            try
+            {
+                var air = h.GameObject.transform.Find("air").GetComponent<ParticleSystem>();
+                var smear = h.GameObject.transform.Find("smear").GetComponent<ParticleSystem>();
+                var buf = new ParticleSystem.Particle[1];
+                var guard = 0;
+                while (air.particleCount == 0 && guard++ < 120) h.Step(1f / 60f);
+                Assert.AreEqual(1, air.particleCount);
+                Assert.AreEqual(1, smear.particleCount);
+                air.GetParticles(buf);
+                Assert.AreEqual(0, buf[0].GetCurrentColor(air).a, "air alpha in its first step");
+                smear.GetParticles(buf);
+                Assert.AreEqual(0, buf[0].GetCurrentColor(smear).a, "smear alpha in its first step");
+                h.Step(1f / 60f);
+                air.GetParticles(buf);
+                Assert.Greater(buf[0].GetCurrentColor(air).a, 0, "air fades in from its second step");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
+        }
+
+        /// <summary>slash/arc realistic with one billboard particle: the hard "streak" texture (fat head at +u), size 1.6,
+        /// a fixed sprite rotation, white, rendered with the batch rig; returns the frame 3 path.</summary>
+        static string StreakFrame(int degrees)
+        {
+            var fx = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Effect("slash/arc", "realistic")));
+            var white = Newtonsoft.Json.Linq.JArray.Parse("[{\"a\":1,\"color\":\"#ffffff\",\"t\":0},{\"a\":1,\"color\":\"#ffffff\",\"t\":1}]");
+            var em = (Newtonsoft.Json.Linq.JObject)((Newtonsoft.Json.Linq.JArray)fx["emitters"]).First(e => (string)e["id"] == "flash_core");
+            em["lifetime"] = 1.5;
+            em["size"] = 1.6;
+            em["rotation"] = new Newtonsoft.Json.Linq.JArray(degrees, degrees);
+            em["colorOverLifetime"] = white;
+            em["render"]["texture"] = "streak";
+            em["render"]["intensity"] = 1;
+            fx["emitters"] = new Newtonsoft.Json.Linq.JArray(em);
+            foreach (var el in ((Newtonsoft.Json.Linq.JObject)fx["elements"]).Properties())
+                if (el.Value["gradients"] is Newtonsoft.Json.Linq.JObject)
+                    el.Value["gradients"] = new Newtonsoft.Json.Linq.JObject { ["flash_core"] = white.DeepClone() };
+            fx["lights"] = new Newtonsoft.Json.Linq.JArray();
+            var dir = Path.Combine(OrbFixture.RepoRoot, "out", "parity-test", "streak" + degrees).Replace("\\", "/");
+            if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(dir + "/streak.fx.json", fx.ToString());
+            File.WriteAllText(dir + "/list.json", "[{\"fx\":\"" + dir + "/streak.fx.json\",\"element\":\"physical\",\"seed\":1,\"out\":\"" + dir + "/a\"}]");
+            RenderCli.RenderBatchFile(dir + "/list.json");
+            return dir + "/a/frame_03.png";
+        }
+
+        /// <summary>Screen direction (degrees, counter-clockwise from +x, y up) from the streak's centroid to its fat head:
+        /// the principal axis of the bright pixels, signed by the third moment along it.</summary>
+        static double HeadDirection(string png)
+        {
+            var tex = new Texture2D(2, 2);
+            tex.LoadImage(File.ReadAllBytes(png));
+            var px = tex.GetPixels32();
+            int w = tex.width, h = tex.height;
+            UnityEngine.Object.DestroyImmediate(tex);
+            var bg = px[0];
+            double sw = 0, sx = 0, sy = 0;
+            var pts = new System.Collections.Generic.List<(double x, double y, double w)>();
+            for (var i = 0; i < px.Length; i++)
+            {
+                var v = (px[i].r + px[i].g + px[i].b - bg.r - bg.g - bg.b) / 3.0;
+                if (v < 20) continue;
+                double x = i % w, y = i / w; // GetPixels rows run bottom-up: y is up
+                pts.Add((x, y, v));
+                sw += v; sx += v * x; sy += v * y;
+            }
+            Assert.Greater(pts.Count, 500, "streak drawn");
+            double cx = sx / sw, cy = sy / sw, xx = 0, yy = 0, xy = 0;
+            foreach (var p in pts) { xx += p.w * (p.x - cx) * (p.x - cx); yy += p.w * (p.y - cy) * (p.y - cy); xy += p.w * (p.x - cx) * (p.y - cy); }
+            var th = 0.5 * Math.Atan2(2 * xy, xx - yy);
+            double skew = 0;
+            foreach (var p in pts) { var u = (p.x - cx) * Math.Cos(th) + (p.y - cy) * Math.Sin(th); skew += p.w * u * u * u; }
+            var deg = th * 180 / Math.PI + (skew < 0 ? 180 : 0);
+            return (deg % 360 + 360) % 360;
+        }
+
+        [Test]
+        public void Sprite_rotation_turns_counter_clockwise_as_on_the_web()
+        {
+            // Measured on the web reference (three.quarks, render rig, frame 3): head at 180.0 deg unrotated and 210.0 deg
+            // with rotation 30, so a positive FXIR rotation turns the sprite counter-clockwise on screen.
+            var turn = HeadDirection(StreakFrame(30)) - HeadDirection(StreakFrame(0));
+            Assert.AreEqual(30, turn, 3, "screen turn of rotation 30");
+        }
     }
 }

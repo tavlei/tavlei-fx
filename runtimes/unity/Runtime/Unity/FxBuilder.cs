@@ -77,7 +77,7 @@ namespace Tavlei.Fx
             main.startSpeed = FxConvert.Curve(em.Speed);
             main.startSize = FxConvert.Curve(em.Size);
             // FXIR rotation is degrees, Unity's start rotation radians. quarks turns sprites counter-clockwise on screen
-            // (its billboard vertex shader); Unity turns them clockwise (guess from the docs, not measured), hence -1.
+            // (its billboard vertex shader); Unity turns them clockwise, hence -1 (measured on the rig: ParityTests.Sprite_rotation_*).
             if (em.Rotation != null) main.startRotation = FxConvert.Radians(em.Rotation, -1);
             // FXIR intensity is a linear rgb multiplier (web: startColor = intensity). Unity stores particle colours as
             // Color32, which clamps at 1, so the multiplier is the material's _TfxColorScale (FxMaterials) instead.
