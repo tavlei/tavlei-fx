@@ -18,5 +18,6 @@ runtimes/unity-testbed/obj/
 **/obj/
 tools/progress/state.json
 !spec/bin/
+!compiler/bin/
 !tools/cli/bin/
 site/dist/
