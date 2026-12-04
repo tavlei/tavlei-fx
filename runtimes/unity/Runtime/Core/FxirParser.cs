@@ -6,7 +6,7 @@ using Newtonsoft.Json.Linq;
 
 namespace Tavlei.Fx.Core
 {
-    /// <summary>Parses FXIR 1.0 JSON (stage 0 subset; full v1 fields come in stage 1 T7). Trusts files built by the compiler but rejects bad enums and shapes with the JSON path.</summary>
+    /// <summary>Parses FXIR 1.0 JSON. Trusts files built by the compiler but rejects bad enums and shapes with the JSON path.</summary>
     public static class FxirParser
     {
         private static readonly string[] PhaseNames =
@@ -16,10 +16,14 @@ namespace Tavlei.Fx.Core
         };
         private static readonly string[] Anchors = { "source", "projectile", "target" };
         private static readonly string[] Spaces = { "local", "world" };
-        private static readonly string[] Modes = { "billboard", "stretched" };
-        private static readonly string[] Textures = { "soft_circle", "ring" };
-        private static readonly string[] Blends = { "additive", "alpha" };
-        private static readonly string[] MotionKinds = { "none", "straight", "arc" };
+        private static readonly string[] Modes = { "billboard", "stretched", "horizontal", "mesh" };
+        private static readonly string[] Textures = { "soft_circle", "ring", "spark", "noise" };
+        private static readonly string[] Blends = { "additive", "alpha", "premultiplied" };
+        private static readonly string[] MotionKinds = { "none", "straight", "arc", "homing" };
+        private static readonly string[] Lifecycles = { "one_shot", "loop", "compound" };
+        private static readonly string[] MeshKinds = { "quad", "ring", "cone", "crescent", "dome" };
+        private static readonly string[] NodeNames = { "flipbook", "distortion", "noise", "ramp", "dissolve", "fresnel", "soft", "emissive" };
+        private static readonly string[] RampInputs = { "mask", "alpha", "luma" };
         private static readonly string[] ShapeTypes = { "point", "sphere", "cone", "circle" };
 
         public static FxirEffect Parse(string json)
@@ -37,7 +41,9 @@ namespace Tavlei.Fx.Core
             }
 
             var version = Str(root, "fxir", "");
-            if (version != "1.0") throw new FxirException("fxir", "unsupported version \"" + version + "\", expected 1.0");
+            if (version != "1.0")
+                throw new FxirException("fxir", "version \"" + version + "\" is not read by this library, expected \"1.0\". " +
+                    "Migrate: set fxir \"1.0\" (defineEffect does it) and rename phase \"charge\" to \"anticipation\"");
 
             var fx = new FxirEffect
             {
@@ -52,25 +58,14 @@ namespace Tavlei.Fx.Core
             fx.Taxonomy = new FxirTaxonomy
             {
                 Role = Str(tax, "role", "taxonomy"),
-                Lifecycle = Str(tax, "lifecycle", "taxonomy"),
+                Lifecycle = Enum(tax, "lifecycle", "taxonomy", Lifecycles),
                 Intensity = Str(tax, "intensity", "taxonomy"),
                 Perf = Str(tax, "perf", "taxonomy"),
             };
             var attach = Arr(tax, "attach", "taxonomy");
             for (var i = 0; i < attach.Count; i++) fx.Taxonomy.Attach.Add(StrTok(attach[i], "taxonomy.attach[" + i + "]"));
 
-            var phases = Arr(root, "phases", "");
-            for (var i = 0; i < phases.Count; i++)
-            {
-                var path = "phases[" + i + "]";
-                var p = ObjTok(phases[i], path);
-                fx.Phases.Add(new FxirPhase
-                {
-                    Name = Enum(p, "name", path, PhaseNames),
-                    Start = Num(p, "start", path),
-                    End = Num(p, "end", path),
-                });
-            }
+            fx.Phases = ParsePhases(Arr(root, "phases", ""), "phases");
 
             fx.Motion = ParseMotion(Obj(root, "motion", ""), "motion");
 
@@ -93,7 +88,175 @@ namespace Tavlei.Fx.Core
             var emitters = Arr(root, "emitters", "");
             if (emitters.Count == 0) throw new FxirException("emitters", "expected at least one emitter");
             for (var i = 0; i < emitters.Count; i++) fx.Emitters.Add(ParseEmitter(ObjTok(emitters[i], "emitters[" + i + "]"), "emitters[" + i + "]"));
+
+            if (root["materials"] != null)
+            {
+                foreach (var m in Obj(root, "materials", "").Properties())
+                {
+                    var mp = "materials." + m.Name;
+                    var nodes = Arr(ObjTok(m.Value, mp), "nodes", mp);
+                    var stack = new FxMaterialStack();
+                    for (var i = 0; i < nodes.Count; i++) stack.Nodes.Add(ParseNode(ObjTok(nodes[i], mp + ".nodes[" + i + "]"), mp + ".nodes[" + i + "]"));
+                    fx.Materials[m.Name] = stack;
+                }
+            }
+
+            if (root["lights"] != null)
+            {
+                var lights = Arr(root, "lights", "");
+                for (var i = 0; i < lights.Count; i++)
+                {
+                    var lp = "lights[" + i + "]";
+                    var l = ObjTok(lights[i], lp);
+                    var color = Str(l, "color", lp);
+                    if (color != "element" && !TryHex(color, out _, out _, out _))
+                        throw new FxirException(lp + ".color", "expected a colour like \"#rrggbb\" or \"element\", got \"" + color + "\"");
+                    fx.Lights.Add(new FxLight
+                    {
+                        Id = Str(l, "id", lp),
+                        Anchor = Enum(l, "anchor", lp, Anchors),
+                        Phase = Enum(l, "phase", lp, PhaseNames),
+                        Color = color,
+                        Intensity = ParseCurve(Req(l, "intensity", lp), lp + ".intensity"),
+                        Range = Num(l, "range", lp),
+                    });
+                }
+            }
+
+            if (root["feel"] != null) fx.Feel = ParseFeel(Obj(root, "feel", ""), "feel");
             return fx;
+        }
+
+        public static List<FxirPhase> ParsePhases(JArray phases, string path)
+        {
+            var list = new List<FxirPhase>();
+            for (var i = 0; i < phases.Count; i++)
+            {
+                var pp = path + "[" + i + "]";
+                var p = ObjTok(phases[i], pp);
+                list.Add(new FxirPhase
+                {
+                    Name = Enum(p, "name", pp, PhaseNames),
+                    Start = Num(p, "start", pp),
+                    End = Num(p, "end", pp),
+                });
+            }
+            return list;
+        }
+
+        public static FxFeel ParseFeel(JObject f, string path)
+        {
+            var feel = new FxFeel();
+            if (f["shake"] != null)
+            {
+                var shakes = Arr(f, "shake", path);
+                for (var i = 0; i < shakes.Count; i++)
+                {
+                    var sp = path + ".shake[" + i + "]";
+                    var s = ObjTok(shakes[i], sp);
+                    feel.Shakes.Add(new FxShake
+                    {
+                        Phase = Enum(s, "phase", sp, PhaseNames),
+                        Amplitude = Num(s, "amplitude", sp),
+                        Frequency = Num(s, "frequency", sp),
+                        Seconds = Num(s, "seconds", sp),
+                    });
+                }
+            }
+            if (f["hitstop"] != null) feel.HitstopSeconds = Num(Obj(f, "hitstop", path), "seconds", path + ".hitstop");
+            return feel;
+        }
+
+        private static FxMaterialNode ParseNode(JObject n, string path)
+        {
+            var node = Enum(n, "node", path, NodeNames);
+            var o = new FxMaterialNode { Node = node };
+            switch (node)
+            {
+                case "flipbook": o.Blend = Bool(n, "blend", path); break;
+                case "distortion":
+                    o.Strength = Num(n, "strength", path);
+                    o.Scale = Num(n, "scale", path);
+                    Vec2(n, "scroll", path, out o.ScrollX, out o.ScrollY);
+                    break;
+                case "noise":
+                    o.Scale = Num(n, "scale", path);
+                    Vec2(n, "scroll", path, out o.ScrollX, out o.ScrollY);
+                    o.Octaves = (int)Num(n, "octaves", path);
+                    o.Seed = (int)Num(n, "seed", path);
+                    break;
+                case "ramp":
+                    o.Input = Enum(n, "input", path, RampInputs);
+                    var g = Req(n, "gradient", path);
+                    if (g.Type == JTokenType.String && g.Value<string>() == "element") o.ElementGradient = true;
+                    else o.Gradient = ParseGradient(g, Join(path, "gradient"));
+                    break;
+                case "dissolve":
+                    o.From = Num(n, "from", path);
+                    o.To = Num(n, "to", path);
+                    o.Edge = Num(n, "edge", path);
+                    o.EdgeColor = Str(n, "edgeColor", path);
+                    if (!TryHex(o.EdgeColor, out _, out _, out _))
+                        throw new FxirException(Join(path, "edgeColor"), "expected a colour like \"#rrggbb\", got \"" + o.EdgeColor + "\"");
+                    break;
+                case "fresnel": o.Power = Num(n, "power", path); o.Bias = Num(n, "bias", path); break;
+                case "soft": o.Distance = Num(n, "distance", path); break;
+                case "emissive": o.Intensity = Num(n, "intensity", path); break;
+            }
+            return o;
+        }
+
+        private static void Vec2(JObject o, string key, string path, out double x, out double y)
+        {
+            var p = Join(path, key);
+            var a = ArrTok(Req(o, key, path), p);
+            if (a.Count != 2) throw new FxirException(p, "expected [x, y]");
+            x = NumTok(a[0], p + "[0]");
+            y = NumTok(a[1], p + "[1]");
+        }
+
+        private static List<FxCurveKey> ParseCurve(JToken tok, string cp)
+        {
+            var keys = ArrTok(tok, cp);
+            var list = new List<FxCurveKey>();
+            for (var i = 0; i < keys.Count; i++)
+            {
+                var k = ArrTok(keys[i], cp + "[" + i + "]");
+                if (k.Count != 2) throw new FxirException(cp + "[" + i + "]", "expected [t, value]");
+                list.Add(new FxCurveKey { T = NumTok(k[0], cp + "[" + i + "][0]"), Value = NumTok(k[1], cp + "[" + i + "][1]") });
+            }
+            return list;
+        }
+
+        private static FxTextureRef ParseTexture(JToken t, string path)
+        {
+            if (t.Type == JTokenType.String)
+            {
+                var name = t.Value<string>();
+                if (Array.IndexOf(Textures, name) < 0)
+                    throw new FxirException(path, "unknown value \"" + name + "\", expected " + string.Join(" | ", Textures) + " | { file }");
+                return new FxTextureRef { Name = name };
+            }
+            var o = ObjTok(t, path);
+            return new FxTextureRef { File = Str(o, "file", path) };
+        }
+
+        private static FxMeshRef ParseMesh(JToken t, string path)
+        {
+            var o = ObjTok(t, path);
+            if (o["file"] != null) return new FxMeshRef { File = Str(o, "file", path) };
+            var kind = Enum(o, "procedural", path, MeshKinds);
+            var m = new FxMeshRef { Procedural = kind };
+            if (kind != "quad") m.Segments = (int)Num(o, "segments", path);
+            switch (kind)
+            {
+                case "ring": m.Inner = Num(o, "inner", path); m.Outer = Num(o, "outer", path); break;
+                case "cone":
+                    m.RadiusBottom = Num(o, "radiusBottom", path); m.RadiusTop = Num(o, "radiusTop", path); m.Height = Num(o, "height", path); break;
+                case "crescent": m.Radius = Num(o, "radius", path); m.Width = Num(o, "width", path); m.Arc = Num(o, "arc", path); break;
+                case "dome": m.Radius = Num(o, "radius", path); break;
+            }
+            return m;
         }
 
         public static FxirMotion ParseMotion(JObject m, string path)
@@ -107,7 +270,9 @@ namespace Tavlei.Fx.Core
             var em = new FxirEmitter
             {
                 Id = Str(e, "id", path),
-                Phase = Enum(e, "phase", path, PhaseNames),
+                Phase = e["phase"] != null ? Enum(e, "phase", path, PhaseNames) : null,
+                Sub = e["sub"] != null && Bool(e, "sub", path),
+                Aim = e["aim"] != null && Bool(e, "aim", path),
                 Anchor = Enum(e, "anchor", path, Anchors),
                 Loop = Bool(e, "loop", path),
                 MaxParticles = (int)Num(e, "maxParticles", path),
@@ -135,16 +300,87 @@ namespace Tavlei.Fx.Core
             if (type == "sphere" || type == "circle" || type == "cone") em.Shape.Radius = Num(s, "radius", sp);
             if (type == "cone") em.Shape.Angle = Num(s, "angle", sp);
 
-            if (e["sizeOverLifetime"] != null)
+            if (em.Phase == null && !em.Sub) throw new FxirException(Join(path, "phase"), "missing required field");
+
+            if (e["sizeOverLifetime"] != null) em.SizeOverLifetime = ParseCurve(e["sizeOverLifetime"], path + ".sizeOverLifetime");
+
+            if (e["rotation3d"] != null)
             {
-                var cp = path + ".sizeOverLifetime";
-                var keys = ArrTok(e["sizeOverLifetime"], cp);
-                em.SizeOverLifetime = new List<FxCurveKey>();
-                for (var i = 0; i < keys.Count; i++)
+                var r3 = path + ".rotation3d";
+                var a = ArrTok(e["rotation3d"], r3);
+                if (a.Count != 3) throw new FxirException(r3, "expected three ranges [x, y, z]");
+                em.Rotation3d = new FxRange[3];
+                for (var i = 0; i < 3; i++) em.Rotation3d[i] = RangeTok(a[i], r3 + "[" + i + "]");
+            }
+
+            if (e["textureSheet"] != null)
+            {
+                var tp = path + ".textureSheet";
+                var t = Obj(e, "textureSheet", path);
+                em.TextureSheet = new FxTextureSheet
                 {
-                    var k = ArrTok(keys[i], cp + "[" + i + "]");
-                    if (k.Count != 2) throw new FxirException(cp + "[" + i + "]", "expected [t, value]");
-                    em.SizeOverLifetime.Add(new FxCurveKey { T = NumTok(k[0], cp + "[" + i + "][0]"), Value = NumTok(k[1], cp + "[" + i + "][1]") });
+                    Cols = (int)Num(t, "cols", tp),
+                    Rows = (int)Num(t, "rows", tp),
+                    Frames = t["frames"] != null ? (int)NumTok(t["frames"], tp + ".frames") : (int?)null,
+                    Mode = Enum(t, "mode", tp, new[] { "lifetime", "fps" }),
+                    Fps = t["fps"] != null ? NumTok(t["fps"], tp + ".fps") : (double?)null,
+                    Cycles = t["cycles"] != null ? NumTok(t["cycles"], tp + ".cycles") : (double?)null,
+                    StartFrame = Range(t, "startFrame", tp, false),
+                };
+            }
+
+            if (e["noise"] != null)
+            {
+                var np = path + ".noise";
+                var n = Obj(e, "noise", path);
+                em.Noise = new FxNoise
+                {
+                    Strength = Num(n, "strength", np),
+                    Frequency = Num(n, "frequency", np),
+                    ScrollSpeed = Num(n, "scrollSpeed", np),
+                    Octaves = (int)Num(n, "octaves", np),
+                };
+            }
+
+            if (e["collision"] != null)
+            {
+                var kp = path + ".collision";
+                var c = Obj(e, "collision", path);
+                em.Collision = new FxCollision
+                {
+                    Plane = Enum(c, "plane", kp, new[] { "ground" }),
+                    Bounce = Num(c, "bounce", kp),
+                    Dampen = Num(c, "dampen", kp),
+                    LifetimeLoss = Num(c, "lifetimeLoss", kp),
+                };
+            }
+
+            if (e["trail"] != null)
+            {
+                var yp = path + ".trail";
+                var y = Obj(e, "trail", path);
+                em.Trail = new FxTrail
+                {
+                    Lifetime = Num(y, "lifetime", yp),
+                    Width = ParseCurve(Req(y, "width", yp), yp + ".width"),
+                    ColorOverTrail = ParseGradient(Req(y, "colorOverTrail", yp), yp + ".colorOverTrail"),
+                    MinVertexDistance = Num(y, "minVertexDistance", yp),
+                };
+            }
+
+            if (e["subEmitters"] != null)
+            {
+                var sp2 = path + ".subEmitters";
+                var subs = Arr(e, "subEmitters", path);
+                for (var i = 0; i < subs.Count; i++)
+                {
+                    var ip = sp2 + "[" + i + "]";
+                    var so = ObjTok(subs[i], ip);
+                    em.SubEmitters.Add(new FxSubEmitter
+                    {
+                        Trigger = Enum(so, "trigger", ip, new[] { "birth", "death" }),
+                        Emitter = Str(so, "emitter", ip),
+                    });
                 }
             }
 
@@ -162,10 +398,12 @@ namespace Tavlei.Fx.Core
             em.Render = new FxirRender
             {
                 Mode = Enum(r, "mode", rp, Modes),
-                Texture = Enum(r, "texture", rp, Textures),
+                Texture = ParseTexture(Req(r, "texture", rp), rp + ".texture"),
                 Blend = Enum(r, "blend", rp, Blends),
                 Intensity = Num(r, "intensity", rp),
                 Stretch = r["stretch"] != null ? NumTok(r["stretch"], rp + ".stretch") : 0,
+                Mesh = r["mesh"] != null ? ParseMesh(r["mesh"], rp + ".mesh") : null,
+                Material = r["material"] != null ? Str(r, "material", rp) : null,
             };
             return em;
         }
@@ -264,6 +502,11 @@ namespace Tavlei.Fx.Core
                 if (required) throw new FxirException(p, "missing required field");
                 return null;
             }
+            return RangeTok(t, p);
+        }
+
+        private static FxRange RangeTok(JToken t, string p)
+        {
             if (t.Type == JTokenType.Integer || t.Type == JTokenType.Float)
             {
                 var v = t.Value<double>();
