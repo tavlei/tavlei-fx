@@ -1,0 +1,22 @@
+{
+  "name": "@tavlei-fx/gallery",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Local live review page: every effect playing in the browser, plus effects pending in other git worktrees.",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tavlei-fx/spec": "*",
+    "three": "0.187.0",
+    "three.quarks": "0.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/three": "0.187.0",
+    "vite": "8.4.1"
+  }
+}

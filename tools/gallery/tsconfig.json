@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "outDir": "../../out/tsc/gallery",
+    "types": ["node", "vite/client"],
+    "lib": ["ES2022", "DOM"],
+    "resolveJsonModule": true
+  },
+  "include": ["src", "test", "vite.config.ts", "../../runtimes/web/src", "../render/src/view.ts", "../../spec/render-rig.json"],
+  "references": [{ "path": "../../compiler" }, { "path": "../../spec" }]
+}
