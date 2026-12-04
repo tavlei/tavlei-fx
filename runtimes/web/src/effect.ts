@@ -15,6 +15,7 @@ import { toQuarksConfig } from './quarks-map';
 import { patchBatches } from './quarks-patch';
 import { WebGPUBatchedRenderer } from 'three.quarks/webgpu';
 import { hookBatches } from './material-hook';
+import { setMaterialTime } from './material';
 import { getTextures, touchTextures } from './textures';
 import { ClockDriver } from './clock-driver';
 import { subDuration, wireSubEmitters } from './modules/sub-emitters';
@@ -56,6 +57,10 @@ export interface FxInstance {
   proc(): void;
   /** Effect lights, already parented to their anchors. */
   lights(): THREE.PointLight[];
+  /** Plays the same effect and element again from the start, with new targets, reusing this instance (pooling). */
+  reset(from: Target, to: Target): void;
+  /** Frees the particle systems and takes the object out of its parent. The instance is unusable afterwards. */
+  dispose(): void;
 }
 
 const ANCHORS = ['source', 'projectile', 'target'] as const;
@@ -112,6 +117,7 @@ class TargetReader {
 class Instance implements FxInstance {
   readonly object = new THREE.Group();
   private clock: ClockDriver;
+  private moving: boolean;
   private listeners = new Map<FxEvent['kind'], ((e: FxEvent) => void)[]>();
   private anchors = {} as Record<(typeof ANCHORS)[number], THREE.Object3D>;
   private renderer: BaseBatchedRenderer;
@@ -135,9 +141,9 @@ class Instance implements FxInstance {
     // WebGPU batches in linear colour: the same FXIR render semantics as the patched GLSL shaders (quarks-patch.ts)
     this.renderer = kind === 'tsl' ? new WebGPUBatchedRenderer({ colorSpaceMode: 'linear' }) : new BatchedRenderer();
     this.clock = new ClockDriver(fx);
-    const moving = fx.motion.kind !== 'none';
-    this.from = new TargetReader(opts.from, !moving);
-    this.to = new TargetReader(opts.to, fx.motion.kind === 'homing' || !moving);
+    this.moving = fx.motion.kind !== 'none';
+    this.from = new TargetReader(opts.from, !this.moving);
+    this.to = new TargetReader(opts.to, fx.motion.kind === 'homing' || !this.moving);
     this.object.name = `fx:${fx.id}`;
     this.object.add(this.renderer);
     for (const a of ANCHORS) {
@@ -151,7 +157,12 @@ class Instance implements FxInstance {
     const textures = getTextures();
     fx.emitters.forEach((em, i) => {
       const onMeshFile = (g: THREE.BufferGeometry) => (this.systems[i]!.instancingGeometry = g);
-      const params = toQuarksConfig(em, gradients[em.id] ?? em.colorOverLifetime, textures, { onMeshFile });
+      const params = toQuarksConfig(em, gradients[em.id] ?? em.colorOverLifetime, textures, {
+        onMeshFile,
+        kind,
+        materials: fx.materials,
+        elementRamp: ramp,
+      });
       const phase = fx.phases.find((p) => p.name === em.phase);
       params.duration = em.sub ? subDuration(em) : phase ? Math.max(phase.end - phase.start, 1e-6) : fx.duration;
       params.onlyUsedByOther = true; // emits only inside its phase window (sub emitters: only through the parent)
@@ -191,6 +202,28 @@ class Instance implements FxInstance {
 
   stop(): void {
     this.clock.stop();
+  }
+
+  reset(from: Target, to: Target): void {
+    this.clock = new ClockDriver(this.fx);
+    this.from = new TargetReader(from, !this.moving);
+    this.to = new TargetReader(to, this.fx.motion.kind === 'homing' || !this.moving);
+    this.listeners.clear();
+    this.restart.clear();
+    this.entered.fill(false);
+    this.systems.forEach((sys) => {
+      sys.restart();
+      sys.onlyUsedByOther = true;
+      sys.emitter.rotation.y = 0;
+    });
+    updateLights(this.fxLights, () => null);
+    this.placeAnchors(this.clock.t);
+    this.aim();
+  }
+
+  dispose(): void {
+    for (const sys of this.systems) sys.dispose();
+    this.object.removeFromParent();
   }
 
   proc(): void {
@@ -241,6 +274,7 @@ class Instance implements FxInstance {
       this.patch(); // quarks may rebuild batches when systems re-register
     }
     const events = this.clock.advance(dt);
+    for (const sys of this.systems) setMaterialTime(sys.material, this.clock.elapsed); // drawn after this step
     updateLights(this.fxLights, (p) => this.clock.progress(p));
     for (const e of events) for (const cb of this.listeners.get(e.kind) ?? []) cb(e);
     return events;

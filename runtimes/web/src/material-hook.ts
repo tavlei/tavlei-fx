@@ -40,12 +40,15 @@ export type Blend = 'additive' | 'alpha' | 'premultiplied';
 /** Per-particle inputs every material node may read (the same names in GLSL: struct `TfxParticleInputs`). */
 export type ParticleInputs = { uv: Node; uv2: Node; frameBlend: Node; color: Node; age: Node; ndotv: Node; depthFade: Node };
 export type GlslHook = { vertexExtra: string; fragment: string; uniforms: Record<string, unknown> };
-type NodeBuild = (inp: ParticleInputs) => { color: Node; alpha: Node };
+export type NodeBuild = (inp: ParticleInputs) => { color: Node; alpha: Node };
 
 const HOOKED = '__tavleiFxHooked';
+/** The GLSL input struct every `tfxFragment` takes. */
+export const TFX_STRUCT =
+  'struct TfxParticleInputs { vec2 uv; vec2 uv2; float frameBlend; vec4 color; float age; float ndotv; float depthFade; };';
 const AGE = 'tfxAge';
 
-type Hook =
+export type Hook =
   | { kind: 'glsl'; vertexExtra: string; fragment: string; uniforms: Record<string, THREE.IUniform> }
   | { kind: 'node'; build: NodeBuild };
 type HookSource = THREE.Material & { tfxHook?: Hook };
@@ -63,13 +66,14 @@ function applyBlend(m: THREE.Material, blend: Blend): void {
 // the same hook material share a batch and different hook materials never do.
 let nextHookId = 0;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function hookClass<B extends new (...a: any[]) => THREE.Material>(Base: B, hook: Hook): B {
+function hookClass<B extends new (...a: any[]) => THREE.Material>(Base: B, hook: Hook, init: (m: THREE.Material) => void): B {
   const type = `TavleiFxParticle${++nextHookId}`;
   const C = class extends Base {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     constructor(...a: any[]) {
       super(...a);
       this.type = type;
+      init(this);
     }
   };
   (C.prototype as unknown as HookSource).tfxHook = hook;
@@ -82,9 +86,16 @@ function hookClass<B extends new (...a: any[]) => THREE.Material>(Base: B, hook:
  * Soft particles: `inputs.depthFade` is 1 unless the system has soft particles; the build applies it.
  */
 export function particleNodeMaterial(build: NodeBuild, blend: Blend): THREE.Material {
-  const m = new (hookClass(THREE.MeshBasicMaterial, { kind: 'node', build }))();
-  applyBlend(m, blend);
-  return m;
+  return new (particleNodeMaterialClass(build, blend))();
+}
+
+/**
+ * A class of equal node source materials: every instance shares the hook (one quarks batch, one program) and draws
+ * one uuid like any material, so callers can create one material per emitter and still batch together.
+ */
+export function particleNodeMaterialClass(build: NodeBuild, blend: Blend): new () => THREE.Material {
+  const C = hookClass(THREE.MeshBasicMaterial, { kind: 'node', build }, (m) => applyBlend(m, blend));
+  return C as unknown as new () => THREE.Material;
 }
 
 /**
@@ -95,13 +106,28 @@ export function particleNodeMaterial(build: NodeBuild, blend: Blend): THREE.Mate
  * `uniforms` are shared by every batch built from this material: change `material.uniforms[name].value` to animate.
  */
 export function particleShaderMaterial(glsl: GlslHook, blend: Blend): THREE.ShaderMaterial {
+  const C = particleShaderMaterialClass(glsl, blend);
+  const m = new C();
+  m.uniforms = (materialHook(m) as Extract<Hook, { kind: 'glsl' }>).uniforms;
+  return m;
+}
+
+/**
+ * A class of equal GLSL source materials (see `particleNodeMaterialClass`). Instances keep `uniforms` empty: the hook
+ * carries them (`materialHook(m).uniforms`), so quarks' clone of the source copies no textures (three draws
+ * Math.random for every cloned texture's uuid; pinned renders depend on the draw count).
+ */
+export function particleShaderMaterialClass(glsl: GlslHook, blend: Blend): new () => THREE.ShaderMaterial {
   const uniforms: Record<string, THREE.IUniform> = {};
   for (const [k, v] of Object.entries(glsl.uniforms)) uniforms[k] = v instanceof THREE.Uniform ? v : new THREE.Uniform(v);
   const hook: Hook = { kind: 'glsl', vertexExtra: glsl.vertexExtra, fragment: glsl.fragment, uniforms };
-  const m = new (hookClass(THREE.ShaderMaterial, hook))();
-  m.uniforms = uniforms;
-  applyBlend(m, blend);
-  return m;
+  const C = hookClass(THREE.ShaderMaterial, hook, (m) => applyBlend(m, blend));
+  return C as unknown as new () => THREE.ShaderMaterial;
+}
+
+/** The hook of a tavlei-fx source material (or a clone of it), else undefined. */
+export function materialHook(m: THREE.Material): Hook | undefined {
+  return (m as HookSource).tfxHook;
 }
 
 // ---- GLSL ---------------------------------------------------------------------------------------------------
@@ -143,7 +169,7 @@ function fragmentShader(body: string): string {
 #include <tile_pars_fragment>
 #include <soft_pars_fragment>
 ${VARYINGS}
-struct TfxParticleInputs { vec2 uv; vec2 uv2; float frameBlend; vec4 color; float age; float ndotv; float depthFade; };
+${TFX_STRUCT}
 ${body}
 void main() {
   #include <clipping_planes_fragment>

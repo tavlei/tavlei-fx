@@ -21,3 +21,6 @@ tools/progress/state.json
 !compiler/bin/
 !tools/cli/bin/
 site/dist/
+runtimes/web/dist/
+examples/vite/node_modules/
+examples/vite/dist/

@@ -6,12 +6,9 @@ npm package `tavlei-fx`, peer dependency `three`. Works with the classic `WebGLR
 ## Install
 
 Available at launch: `npm i tavlei-fx`.
-Before launch (private repo, a local checkout): `npm i <path to the checkout>/runtimes/web`.
+Before launch (private repo, a local checkout): run `npm run build -w tavlei-fx` in the checkout, then `npm i <path to the checkout>/runtimes/web`.
 
 ## Calls
-
-All of this is the planned API. TODO(stage 1 Task 14): `createFx`, `fx.play`, `fx.loop`, `fx.status`, `fx.update`
-are not built yet.
 
 ```ts
 import * as THREE from 'three';
@@ -41,14 +38,13 @@ renderer.setAnimationLoop(() => {
 });
 ```
 
-Options (planned, stage 1 Task 14): `element`, `style`, `seed` on `play`; `element`, `style` on `loop` and `status`;
+Options: `element`, `style`, `seed` on `play`; `element`, `style` on `loop` and `status`;
 `createFx({ ..., style: 'realistic' })` sets the default style. Handles: `.onHit`, `.on(phase, cb)`, `.onDone`,
 `.stop()`. Opt-in feel: `fx.shakeCamera = camera; fx.onHitstop = (s) => ...;`. `fx.dispose()` on teardown.
 
 ## react-three-fiber
 
 ```tsx
-// TODO(stage 1 Task 14): planned API.
 import { useThree, useFrame } from '@react-three/fiber';
 import { useMemo, useEffect } from 'react';
 import { createFx } from 'tavlei-fx';

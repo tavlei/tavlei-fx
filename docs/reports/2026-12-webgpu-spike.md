@@ -55,6 +55,12 @@ Deterministic on both (same bytes twice, differs for seed 2). Against the `WebGL
 draw a different number of `Math.random` values outside the simulation (three's UUIDs for node materials), so particle
 randomness diverges. Single-particle colour and age match exactly (table above). T9/T14 own the per-effect parity.
 
+**Verified (S1 T9):** the cause was the random stream. Setup draws a different number of `Math.random` values on the
+two renderers (reference: 88 for renderer and composer plus 196 for the instance; node materials draw their own uuids,
+also while rendering). The harness now sets up and renders the WebGPU run off the seeded stream and continues the
+seeded stream where the reference's setup leaves it (`seeded` in `tools/render/src/harness.ts`). The orb then renders
+byte-identical frames on both renderers (fire and ice, all 12 frames); without the change frames 7–10 fail.
+
 ## Open points for later tasks
 
 - Real WebGPU backend run (needs a GPU runner or a headed browser with WebGPU).

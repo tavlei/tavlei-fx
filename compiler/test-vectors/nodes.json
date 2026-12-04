@@ -2,9 +2,12 @@
  "note": "Material node vectors (T6). Base texture: linear RGBA, bilinear clamp, row 0 at v = 0. Ramp: the stack's planMaterial ramp, sRGB bytes decoded to linear. Expected values come from the CPU evaluator; C# and shader ports match them.",
  "tolerance": 0.0001,
  "quadTolerance": {
-  "status": "guess",
-  "note": "Per-channel tolerance (x/255, linear) of per-node quad renders vs expected; guess (T13), not set by the owner.",
-  "unity": 6
+    "note": "Per-node quad renders vs the CPU evaluator, per channel x/255 linear: webgl/webgpu (T9, 8 fixed pixels), between = WebGLRenderer vs WebGPURenderer, unity (T13, 5 inputs). Guess: the owner did not set it.",
+    "status": "guess",
+    "webgl": 4,
+    "webgpu": 4,
+    "between": 4,
+    "unity": 6
  },
  "base": {
   "width": 4,
