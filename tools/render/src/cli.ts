@@ -1,9 +1,10 @@
 import { resolve } from 'node:path';
-import { renderFrames } from './render';
-import { writeOutputs } from './output';
+import { renderRun } from './render';
+import { writeRun } from './output';
+import { renderer } from './args';
 
 function usage(): never {
-  console.error('usage: npm run render -- <effect.fx.json> [--element fire] [--seed 1] --out <dir>');
+  console.error('usage: npm run render -- <effect.fx.json> [--element fire] [--seed 1] [--renderer webgl|webgpu] --out <dir>');
   process.exit(2);
 }
 
@@ -20,10 +21,10 @@ if (!Number.isInteger(seed)) usage();
 const base = process.env.INIT_CWD ?? process.cwd(); // npm runs workspace scripts from the workspace dir
 
 try {
-  const frames = await renderFrames({ fxPath: resolve(base, fxPath), element: opt('element'), seed });
+  const run = await renderRun({ fxPath: resolve(base, fxPath), element: opt('element'), seed, renderer: renderer(args) });
   const dir = resolve(base, out);
-  writeOutputs(dir, frames);
-  console.log(`rendered ${frames.length} frames -> ${dir}`);
+  writeRun(dir, run);
+  console.log(`rendered ${run.frames.length} frames -> ${dir}`);
 } catch (e) {
   console.error(e instanceof Error ? e.message : e);
   process.exit(1);
