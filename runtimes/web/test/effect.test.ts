@@ -40,10 +40,8 @@ describe('playFx', () => {
     expect(hits).toBe(1);
   });
 
-  it('unknown element throws listing fire, ice', () => {
-    expect(() => playFx(fx, { from, to, element: 'fyre' })).toThrow(
-      'element "fyre" not in effect; has: fire, ice',
-    );
+  it('unknown element throws with a suggestion (v1: notFound over taxonomy elements)', () => {
+    expect(() => playFx(fx, { from, to, element: 'fyre' })).toThrow('unknown element "fyre". Did you mean "fire"?');
   });
 
   it('done after duration', () => {
