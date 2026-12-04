@@ -58,7 +58,7 @@ namespace Tavlei.Fx.Core.Tests
             var path = Path.Combine(Root, "effects", "projectile", "orb", "toon.fx.json");
             var fx = FxirParser.Parse(File.ReadAllText(path));
             Assert.Equal("projectile/orb", fx.Id);
-            Assert.Equal(0.0 + 1.1, Timeline.HitTime(fx), 6);
+            Assert.Equal(0.0 + 1.1, Timeline.HitTime(fx).Value, 6);
         }
 
         [Fact]

@@ -11,12 +11,12 @@ namespace Tavlei.Fx.Core
             return null;
         }
 
-        /// <summary>Start of the impact phase; throws if the effect has none.</summary>
-        public static double HitTime(FxirEffect fx)
+        /// <summary>Start of the impact phase; null if the effect has none (same as TS).</summary>
+        public static double? HitTime(FxirEffect fx)
         {
             foreach (var p in fx.Phases)
                 if (p.Name == "impact") return p.Start;
-            throw new FxirException("phases", "effect \"" + fx.Id + "\" has no impact phase");
+            return null;
         }
     }
 }
