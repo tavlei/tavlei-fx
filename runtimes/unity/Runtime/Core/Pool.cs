@@ -26,11 +26,21 @@ namespace Tavlei.Fx.Core
             return item;
         }
 
-        public void Return(string key, T item)
+        /// <summary>Gives an item back. True when the pool kept it; false when it was not rented here or the cap is
+        /// reached (the caller then destroys it).</summary>
+        public bool Return(string key, T item)
         {
-            if (!rented.TryGetValue(key, out var r) || !r.Remove(item)) return; // not rented here: ignore (no double queue)
+            if (!rented.TryGetValue(key, out var r) || !r.Remove(item)) return false; // not rented here: ignore (no double queue)
             if (!free.TryGetValue(key, out var s)) free[key] = s = new Stack<T>();
-            if (s.Count < retain) s.Push(item);
+            if (s.Count >= retain) return false;
+            s.Push(item);
+            return true;
+        }
+
+        /// <summary>Forgets a rented item without retaining it (it was destroyed). A no-op for an unknown item.</summary>
+        public void Discard(string key, T item)
+        {
+            if (rented.TryGetValue(key, out var r)) r.Remove(item);
         }
 
         public int Retained(string key) => free.TryGetValue(key, out var s) ? s.Count : 0;
