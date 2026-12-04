@@ -15,6 +15,7 @@ import { toQuarksConfig } from './quarks-map';
 import { patchBatches } from './quarks-patch';
 import { WebGPUBatchedRenderer } from 'three.quarks/webgpu';
 import { hookBatches } from './material-hook';
+import { setMaterialTime } from './material';
 import { getTextures, touchTextures } from './textures';
 import { ClockDriver } from './clock-driver';
 import { subDuration, wireSubEmitters } from './modules/sub-emitters';
@@ -151,7 +152,12 @@ class Instance implements FxInstance {
     const textures = getTextures();
     fx.emitters.forEach((em, i) => {
       const onMeshFile = (g: THREE.BufferGeometry) => (this.systems[i]!.instancingGeometry = g);
-      const params = toQuarksConfig(em, gradients[em.id] ?? em.colorOverLifetime, textures, { onMeshFile });
+      const params = toQuarksConfig(em, gradients[em.id] ?? em.colorOverLifetime, textures, {
+        onMeshFile,
+        kind,
+        materials: fx.materials,
+        elementRamp: ramp,
+      });
       const phase = fx.phases.find((p) => p.name === em.phase);
       params.duration = em.sub ? subDuration(em) : phase ? Math.max(phase.end - phase.start, 1e-6) : fx.duration;
       params.onlyUsedByOther = true; // emits only inside its phase window (sub emitters: only through the parent)
@@ -241,6 +247,7 @@ class Instance implements FxInstance {
       this.patch(); // quarks may rebuild batches when systems re-register
     }
     const events = this.clock.advance(dt);
+    for (const sys of this.systems) setMaterialTime(sys.material, this.clock.elapsed); // drawn after this step
     updateLights(this.fxLights, (p) => this.clock.progress(p));
     for (const e of events) for (const cb of this.listeners.get(e.kind) ?? []) cb(e);
     return events;

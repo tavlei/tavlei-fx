@@ -4,8 +4,9 @@
     "rootDir": "../..",
     "outDir": "../../out/tsc/render",
     "types": ["node"],
-    "lib": ["ES2022", "DOM"]
+    "lib": ["ES2022", "DOM"],
+    "resolveJsonModule": true
   },
-  "include": ["src", "test", "../../runtimes/web/src"],
-  "references": [{ "path": "../../spec" }]
+  "include": ["src", "test", "../../runtimes/web/src", "../../compiler/test-vectors/nodes.json"],
+  "references": [{ "path": "../../compiler" }, { "path": "../../spec" }]
 }

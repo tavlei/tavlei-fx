@@ -10,6 +10,7 @@
     "sheet": "tsx src/sheet-cli.ts"
   },
   "dependencies": {
+    "@tavlei-fx/compiler": "*",
     "@tavlei-fx/spec": "*",
     "esbuild": "0.28.2",
     "gifenc": "1.0.3",

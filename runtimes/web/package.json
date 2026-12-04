@@ -9,6 +9,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@tavlei-fx/compiler": "*",
     "@tavlei-fx/spec": "*",
     "three": "0.187.0",
     "three.quarks": "0.18.0"
