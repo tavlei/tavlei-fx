@@ -8,11 +8,14 @@ import { listJobs } from './set';
 import { viewFor } from './view';
 
 // Web frame time with N simultaneous plays on WebGPURenderer, real GPU (installed Chrome; the bundled headless Chromium
-// only has SwiftShader). Usage: npm run bench -- [--plays 100] [--frames 300] [--warmup 60] [--only role/variant] [--json out.json]
+// only has SwiftShader). Usage: npm run bench -- [--plays 100] [--frames 300] [--warmup 60] [--batching shared|own]
+// [--only role/variant] [--json out.json]. `--batching own`: every play owns its batches (the runtime before #130).
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const base = process.env.INIT_CWD ?? process.cwd();
 const plays = Number(opt(args, 'plays') ?? 100), frames = Number(opt(args, 'frames') ?? 300), warmup = Number(opt(args, 'warmup') ?? 60);
+const batching = opt(args, 'batching') ?? 'shared';
+if (batching !== 'shared' && batching !== 'own') throw new Error(`--batching ${batching}: use shared or own`);
 const ORIGIN = 'https://bench.test'; // a secure context, so navigator.gpu exists
 const rig = JSON.parse(readFileSync(resolve(here, '../../../spec/render-rig.json'), 'utf8'));
 
@@ -61,13 +64,13 @@ try {
       }
       await page.addScriptTag({ content: code });
       const res = await page.evaluate(
-        ([f, r, e, v, n, wu, fr]) => (window as unknown as { bench: (...a: unknown[]) => Promise<unknown> }).bench(f, r, e, v, n, wu, fr),
-        [fx, rig, fx.defaultElement, viewFor(fx, undefined), plays, warmup, frames] as const,
+        ([f, r, e, v, n, wu, fr, b]) => (window as unknown as { bench: (...a: unknown[]) => Promise<unknown> }).bench(f, r, e, v, n, wu, fr, b),
+        [fx, rig, fx.defaultElement, viewFor(fx, undefined), plays, warmup, frames, batching] as const,
       );
       if (errors.length) throw new Error(errors.join('\n'));
       out.push({ variant: key, ...(res as object) });
-      const r = res as { frameMs: number; cpuMs: number; p95Ms: number; peakParticles: number };
-      console.log(`${key}: ${r.frameMs.toFixed(2)} ms/frame (cpu ${r.cpuMs.toFixed(2)}, p95 ${r.p95Ms.toFixed(2)}), peak ${r.peakParticles} particles over ${plays} plays`);
+      const r = res as { frameMs: number; cpuMs: number; p95Ms: number; peakParticles: number; drawCalls: number };
+      console.log(`${key}: ${r.frameMs.toFixed(2)} ms/frame (cpu ${r.cpuMs.toFixed(2)}, p95 ${r.p95Ms.toFixed(2)}), peak ${r.peakParticles} particles over ${plays} plays, ${r.drawCalls} draw calls (${batching})`);
     } finally {
       await page.close();
     }
