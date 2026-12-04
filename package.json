@@ -11,11 +11,12 @@
     "tools/parity",
     "tools/meshes",
     "tools/cli",
-    "skills"
+    "skills",
+    "site"
   ],
   "scripts": {
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "tsc -b spec compiler runtimes/web tools/render tools/parity tools/meshes tools/cli skills",
+    "typecheck": "tsc -b spec compiler runtimes/web tools/render tools/parity tools/meshes tools/cli skills site",
     "parity": "npm run parity -w @tavlei-fx/parity --",
     "fx:build": "tsx spec/bin/fx-build.ts effects",
     "fx:check": "tsx spec/bin/fx-build.ts --check effects && tsx compiler/bin/gen-shaders.ts --check && tsx compiler/bin/gen-glsl.ts --check",
@@ -23,7 +24,8 @@
     "catalog:check": "tsx spec/bin/catalog-json.ts --check",
     "render": "npm run render -w @tavlei-fx/render --",
     "sheet": "npm run sheet -w @tavlei-fx/render --",
-    "shaders:gen": "tsx compiler/bin/gen-shaders.ts && tsx compiler/bin/gen-glsl.ts"
+    "shaders:gen": "tsx compiler/bin/gen-shaders.ts && tsx compiler/bin/gen-glsl.ts",
+    "site:build": "npm run build -w @tavlei-fx/site"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

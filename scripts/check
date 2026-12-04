@@ -29,6 +29,7 @@ node_checks() {
   echo "== npm test"; npm test --silent
   echo "== fx:check"; npm run --silent fx:check
   echo "== catalog:check"; npm run --silent catalog:check
+  echo "== site:build"; npm run --silent site:build
 }
 
 dotnet_tests() {
