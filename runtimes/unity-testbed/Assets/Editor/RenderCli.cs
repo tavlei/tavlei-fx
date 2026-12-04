@@ -113,6 +113,7 @@ namespace Tavlei.Fx.Testbed
             Directory.CreateDirectory(outDir);
 
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            UseRigLighting();
             int w = rig.size[0], h = rig.size[1];
             var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 1 };
             rt.Create();
@@ -196,7 +197,24 @@ namespace Tavlei.Fx.Testbed
             }
         }
 
-        /// <summary>Lit ground disc (URP Lit, no collider) at rig ground y, so effect lights have something to light.</summary>
+        /// <summary>The rig is lit by the effect's own lights only, as the web harness (three.js scene with no ambient or
+        /// environment light). A new Unity scene has skybox ambient and skybox reflections, which lit the ground blue-grey
+        /// (torch in parity batch 1).</summary>
+        public static void UseRigLighting()
+        {
+            RenderSettings.skybox = null;
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientLight = Color.black;
+            RenderSettings.ambientIntensity = 0f;
+            RenderSettings.ambientProbe = new UnityEngine.Rendering.SphericalHarmonicsL2();
+            RenderSettings.defaultReflectionMode = UnityEngine.Rendering.DefaultReflectionMode.Custom;
+            RenderSettings.customReflectionTexture = null;
+            RenderSettings.reflectionIntensity = 0f;
+            RenderSettings.fog = false;
+        }
+
+        /// <summary>Lit ground disc (URP Lit, no collider) at rig ground y, so effect lights have something to light.
+        /// Matte as the web's MeshStandardMaterial defaults (roughness 1, metalness 0), no environment reflections.</summary>
         static GameObject MakeGround(Ground g)
         {
             var radius = g != null && g.radius > 0 ? g.radius : DefaultGroundRadius;
@@ -209,6 +227,10 @@ namespace Tavlei.Fx.Testbed
             var m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
             ColorUtility.TryParseHtmlString(color, out var c);
             m.SetColor("_BaseColor", c);
+            m.SetFloat("_Smoothness", 0f);
+            m.SetFloat("_Metallic", 0f);
+            m.SetFloat("_EnvironmentReflections", 0f);
+            m.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
             go.GetComponent<MeshRenderer>().sharedMaterial = m;
             return go;
         }

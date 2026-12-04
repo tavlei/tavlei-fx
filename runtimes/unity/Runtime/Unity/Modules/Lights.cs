@@ -29,9 +29,13 @@ namespace Tavlei.Fx.Modules
 
         public static Light Find(Transform root, FxLight l) => root.Find(Prefix + l.Id).GetComponent<Light>();
 
+        /// <summary>FXIR light intensity is three.js's (the reference): its Lambert term divides by pi, URP's does not, so
+        /// the same number lit the ground about 3x brighter in Unity (torch in parity batch 1).</summary>
+        public static float UnityIntensity(double intensity) => (float)(intensity / System.Math.PI);
+
         public static void Apply(Light light, double intensity)
         {
-            light.intensity = (float)intensity;
+            light.intensity = UnityIntensity(intensity);
             light.enabled = intensity > 0;
         }
     }
