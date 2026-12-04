@@ -20,5 +20,5 @@ export { buildEffects, checkEffects, buildAll, checkAll, checkPublished, stringi
 export { buildSearchIndex, searchEffects, suggest, loadCatalog, type SearchIndex, type SearchHit, type SearchOptions, type CatalogCell } from './search';
 export { buildCatalogJson } from './search/catalog-json';
 export { loadPalettes, rampFor, tintGradient, tintMaterials, type ElementRamp } from './palettes';
-export { suggestIds, notFound } from './suggest';
+export { suggestIds, notFound, defaultStyle, STYLE_ORDER } from './suggest';
 export { publish } from './publish';

@@ -50,21 +50,23 @@ namespace Tavlei.Fx.Core
 
         public IReadOnlyList<string> Styles(string id) => StylesOf(id);
 
-        /// <summary>The FXIR text of an effect (style null: as <see cref="Get"/> picks it); what a baked prefab keeps to replay.</summary>
+        public string DefaultStyle(string id) => Suggest.DefaultStyle(StylesOf(id));
+
+        /// <summary>The FXIR text of an effect (style null: <see cref="DefaultStyle"/>); what a baked prefab keeps to replay.</summary>
         public string Json(string id, string style = null)
         {
             var list = StylesOf(id);
-            if (style == null) style = list.Contains("toon") ? "toon" : list[0];
+            if (style == null) style = Suggest.DefaultStyle(list);
             else if (!list.Contains(style))
                 throw new FxNotFoundException(Suggest.NotFound("style", style, list), Suggest.Ids(style, list));
             return loadJson(id + "/" + style);
         }
 
-        /// <summary>style null: "toon" when the effect has it, else its first style.</summary>
+        /// <summary>style null: <see cref="DefaultStyle"/> (toon, realistic, then alphabetic).</summary>
         public FxirEffect Get(string id, string style = null)
         {
             var list = StylesOf(id);
-            if (style == null) style = list.Contains("toon") ? "toon" : list[0];
+            if (style == null) style = Suggest.DefaultStyle(list);
             else if (!list.Contains(style))
                 throw new FxNotFoundException(Suggest.NotFound("style", style, list), Suggest.Ids(style, list));
             var key = id + "/" + style;

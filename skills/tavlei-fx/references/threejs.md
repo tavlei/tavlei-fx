@@ -39,7 +39,7 @@ renderer.setAnimationLoop(() => {
 ```
 
 Options: `element`, `style`, `seed` on `play`; `element`, `style` on `loop` and `status`;
-`createFx({ ..., style: 'realistic' })` sets the default style. Handles: `.onHit`, `.on(phase, cb)`, `.onDone`,
+`createFx({ ..., style: 'realistic' })` sets the default style; without it each effect plays toon, else realistic, else the alphabetically first. An unknown style throws an error naming the available styles. Handles: `.onHit`, `.on(phase, cb)`, `.onDone`,
 `.stop()`. Opt-in feel: `fx.shakeCamera = camera; fx.onHitstop = (s) => ...;`. `fx.dispose()` on teardown.
 
 ## react-three-fiber

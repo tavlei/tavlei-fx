@@ -10,7 +10,7 @@ namespace Tavlei.Fx
     {
         static string defaultStyle;
 
-        /// <summary>Style used when a call gives none: "toon" until set (an effect without it plays its first style).</summary>
+        /// <summary>Style used when a call gives none. Reads "toon" until set; while unset each effect plays its default style (toon, else realistic, else the alphabetically first).</summary>
         public static string DefaultStyle
         {
             get => defaultStyle ?? "toon";

@@ -78,6 +78,14 @@ namespace Tavlei.Fx.Core.Tests
         }
 
         [Fact]
+        public void StyleIsOmittedOnlyWhenItIsTheEffectsDefaultStyle()
+        {
+            var fx = Fixture("orb-min");
+            Assert.DoesNotContain("style:", CopyCode.For(fx, null, "realistic", "realistic"));
+            Assert.Contains("style: \"toon\"", CopyCode.For(fx, null, "toon", "realistic"));
+        }
+
+        [Fact]
         public void UnknownLifecycleIsAnError()
         {
             Assert.Throws<FxirException>(() => CopyCode.For("a/b", "forever", null, null, null));

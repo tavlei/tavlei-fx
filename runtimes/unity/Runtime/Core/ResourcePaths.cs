@@ -12,8 +12,8 @@ namespace Tavlei.Fx.Core
             return f;
         }
 
-        /// <summary>"projectile/orb" → "TavleiFx/Effects/projectile/orb.fx" (the asset is orb.fx.json).</summary>
-        public static string Effect(string id) => "TavleiFx/Effects/" + id + ".fx";
+        /// <summary>"projectile/orb", "toon" → "TavleiFx/Effects/projectile/orb/toon.fx" (the asset is toon.fx.json).</summary>
+        public static string Effect(string id, string style) => "TavleiFx/Effects/" + id + "/" + style + ".fx";
 
         /// <summary>"textures/fire/x.png" or "fire/x" → "TavleiFx/Textures/fire/x".</summary>
         public static string Texture(string file) => "TavleiFx/Textures/" + Strip(file, "textures", ".png");
