@@ -131,12 +131,13 @@ namespace Tavlei.Fx.Testbed.Tests
         }
 
         [Test]
-        public void Unknown_element_throws_listing_defined_elements()
+        public void Unknown_element_throws_with_a_suggestion()
         {
+            // S1 T15: a name that is no taxonomy element at all is the same error as in the web runtime; a real taxonomy
+            // element the effect lacks is tinted instead (ApiTests).
             var fx = OrbFixture.Load();
-            var e = Assert.Throws<FxirException>(() => Build(fx, "fyre"));
-            StringAssert.Contains("fyre", e.Message);
-            StringAssert.Contains("fire, ice", e.Message);
+            var e = Assert.Throws<FxNotFoundException>(() => Build(fx, "fyre"));
+            Assert.AreEqual("unknown element \"fyre\". Did you mean \"fire\"?", e.Message);
         }
 
         [Test]
