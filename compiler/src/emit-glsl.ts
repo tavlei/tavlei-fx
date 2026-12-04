@@ -7,7 +7,7 @@ import {
   LUMA, MAX_OCTAVES, NOISE_PERIOD, STATE, isBinary, isUnary, lit, linearize, typeOf, v, type Expr, type ShadeState,
   type StateName,
 } from './ir';
-import { BASE_TEX, NODES, PIPELINE, RAMP_TEX, TIME_PARAM, initialState, type Stage } from './nodes';
+import { BASE_TEX, NODES, PIPELINE, RAMP_TEX, TIME_PARAM, initialState, stageUpdates, type Stage } from './nodes';
 
 /** Repo-relative path of the generated module. */
 export const GENERATED_GLSL = 'runtimes/web/src/generated/tfx-glsl.ts';
@@ -88,16 +88,9 @@ function block(fields: { field: StateName; expr: Expr }[], indent: string, decla
   return lines;
 }
 
-/** The fields a stage changes, as expressions over the old state (`var`), in state order. */
-function updates(st: Stage): { field: StateName; expr: Expr }[] {
-  const before = Object.fromEntries(STATE_NAMES.map((k) => [k, v(k)])) as ShadeState;
-  const after = st.apply(before);
-  return STATE_NAMES.filter((k) => after[k] !== before[k]).map((field) => ({ field, expr: after[field] }));
-}
-
 /** One pipeline stage as an `#ifdef` / `#ifndef` block (empty body for pass-through stages). */
 export function glslStage(st: Stage): string {
-  const body = updates(st);
+  const body = stageUpdates(st);
   const inner = body.length ? ['  {', ...block(body, '    ', false), '  }'] : [`  // ${st.name}: state unchanged`];
   const open = st.when === null ? null : st.when.startsWith('!') ? `#ifndef ${st.when.slice(1)}` : `#ifdef ${st.when}`;
   return [...(open ? [open] : []), ...inner, ...(open ? ['#endif'] : []), ''].join('\n');
