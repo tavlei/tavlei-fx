@@ -15,6 +15,10 @@ namespace Tavlei.Fx
         {
             public const string Orb = "projectile/orb";
         }
-        public static readonly string[] All = { "explosion/small", "impact/spark", "projectile/orb" };
+        public static class Slash
+        {
+            public const string Arc = "slash/arc";
+        }
+        public static readonly string[] All = { "explosion/small", "impact/spark", "projectile/orb", "slash/arc" };
     }
 }
