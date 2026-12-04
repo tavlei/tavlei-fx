@@ -12,14 +12,13 @@ namespace Tavlei.Fx
     {
         /// <summary>Unity gradients hold at most 8 colour and 8 alpha keys.</summary>
         public const int MaxGradientKeys = FxConvert.MaxGradientKeys;
-        const string ShaderName = "Universal Render Pipeline/Particles/Unlit";
-        static readonly Dictionary<string, Material> Materials = new Dictionary<string, Material>();
 
-        /// <summary>Vertex streams the uber-shader reads (T13); set on every emitter.</summary>
+        /// <summary>Vertex streams the uber-shader reads; set on every emitter. Normal feeds the fresnel node.</summary>
         static readonly List<ParticleSystemVertexStream> Streams = new List<ParticleSystemVertexStream>
         {
-            ParticleSystemVertexStream.Position, ParticleSystemVertexStream.Color, ParticleSystemVertexStream.UV,
-            ParticleSystemVertexStream.UV2, ParticleSystemVertexStream.AnimBlend, ParticleSystemVertexStream.AgePercent,
+            ParticleSystemVertexStream.Position, ParticleSystemVertexStream.Normal, ParticleSystemVertexStream.Color,
+            ParticleSystemVertexStream.UV, ParticleSystemVertexStream.UV2, ParticleSystemVertexStream.AnimBlend,
+            ParticleSystemVertexStream.AgePercent,
         };
 
         /// <summary>Root object with one ParticleSystem per emitter, named by emitter id (sub emitters under their parent),
@@ -39,13 +38,13 @@ namespace Tavlei.Fx
             var root = new GameObject("fx:" + fx.Id);
             var systems = new Dictionary<string, ParticleSystem>();
             for (var i = 0; i < fx.Emitters.Count; i++)
-                systems[fx.Emitters[i].Id] = BuildEmitter(fx, i, gradients[i], root.transform);
+                systems[fx.Emitters[i].Id] = BuildEmitter(fx, i, gradients[i], element, root.transform);
             Modules.SubEmitters.Wire(fx, systems, root.transform);
             Modules.Lights.Build(fx, element, root.transform);
             return root;
         }
 
-        static ParticleSystem BuildEmitter(FxirEffect fx, int index, Gradient gradient, Transform root)
+        static ParticleSystem BuildEmitter(FxirEffect fx, int index, Gradient gradient, string element, Transform root)
         {
             var em = fx.Emitters[index];
             var path = "emitters[" + index + "]";
@@ -63,7 +62,7 @@ namespace Tavlei.Fx
             Modules.TextureSheet.Apply(ps, em, path);
             Modules.Noise.Apply(ps, em);
             Modules.Collision.Apply(ps, em, root);
-            ApplyRenderer(ps, em, path);
+            ApplyRenderer(ps, fx, em, element, path);
             return ps;
         }
 
@@ -134,10 +133,10 @@ namespace Tavlei.Fx
             }
         }
 
-        static void ApplyRenderer(ParticleSystem ps, FxirEmitter em, string path)
+        static void ApplyRenderer(ParticleSystem ps, FxirEffect fx, FxirEmitter em, string element, string path)
         {
             var r = ps.GetComponent<ParticleSystemRenderer>();
-            var material = MaterialFor(em.Render.Texture, em.Render.Blend);
+            var material = MaterialFor(fx, em, element, path);
             r.sharedMaterial = material;
             r.shadowCastingMode = ShadowCastingMode.Off;
             r.receiveShadows = false;
@@ -180,33 +179,19 @@ namespace Tavlei.Fx
             }
         }
 
-        /// <summary>URP Particles/Unlit per texture and blend (T13 replaces this with the uber-shader material plans).</summary>
-        static Material MaterialFor(FxTextureRef texture, string blend)
+        /// <summary>The uber-shader material of an emitter: its material stack (none → plain texture times colour) planned with
+        /// the element's ramp (realistic ramp for style realistic when the element has one), through <see cref="FxMaterials"/>.</summary>
+        static Material MaterialFor(FxirEffect fx, FxirEmitter em, string element, string path)
         {
-            var key = (string)texture + "/" + blend;
-            if (Materials.TryGetValue(key, out var m) && m != null) return m;
-            var shader = Shader.Find(ShaderName);
-            if (shader == null) throw new InvalidOperationException("shader \"" + ShaderName + "\" not found; is URP installed?");
-            m = new Material(shader) { name = "tavlei_fx_" + key, hideFlags = HideFlags.DontSave };
-            var additive = blend == "additive";
-            m.SetFloat("_Surface", 1f);                 // transparent
-            m.SetFloat("_Blend", additive ? 2f : 0f);   // URP BlendMode: Alpha = 0, Additive = 2
-            m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
-            m.SetFloat("_DstBlend", (float)(additive ? BlendMode.One : BlendMode.OneMinusSrcAlpha));
-            m.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
-            m.SetFloat("_DstBlendAlpha", (float)(additive ? BlendMode.One : BlendMode.OneMinusSrcAlpha));
-            m.SetFloat("_ZWrite", 0f);
-            m.SetFloat("_Cull", (float)CullMode.Off);
-            m.SetOverrideTag("RenderType", "Transparent");
-            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-            m.DisableKeyword("_ALPHAPREMULTIPLY_ON");
-            m.DisableKeyword("_SOFTPARTICLES_ON");
-            m.DisableKeyword("_FADING_ON");
-            m.renderQueue = (int)RenderQueue.Transparent;
-            m.SetTexture("_BaseMap", FxTextures.Get(texture));
-            m.SetColor("_BaseColor", Color.white);
-            Materials[key] = m;
-            return m;
+            FxMaterialStack stack = null;
+            if (em.Render.Material != null && !fx.Materials.TryGetValue(em.Render.Material, out stack))
+                throw new FxirException(path + ".render.material", "unknown material \"" + em.Render.Material + "\"\n" +
+                                                                   "Define it under \"materials\" or remove render.material");
+            var ramp = new string[0];
+            if (element != null && Palettes.Ramps.TryGetValue(element, out var set))
+                ramp = fx.Style == "realistic" && set.RampRealistic != null ? set.RampRealistic : set.Ramp;
+            var plan = MaterialPlanner.Plan(stack, ramp, em.Render.Blend);
+            return FxMaterials.For(plan, FxTextures.Get(em.Render.Texture));
         }
     }
 }

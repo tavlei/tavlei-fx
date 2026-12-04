@@ -17,6 +17,7 @@ namespace Tavlei.Fx
         readonly ParticleSystem[] systems;
         readonly bool[] withChildren;
         readonly Light[] lights;
+        readonly Renderer[] renderers;
         readonly List<(string kind, Action<FxEvent> cb)> listeners = new List<(string, Action<FxEvent>)>();
         Targets targets;
 
@@ -45,6 +46,7 @@ namespace Tavlei.Fx
                 systems[i] = byName[fx.Emitters[i].Id];
                 withChildren[i] = Modules.SubEmitters.HasSubs(fx.Emitters[i]);
             }
+            renderers = root.GetComponentsInChildren<ParticleSystemRenderer>(true);
             lights = new Light[fx.Lights.Count];
             for (var i = 0; i < lights.Length; i++) lights[i] = Modules.Lights.Find(root.transform, fx.Lights[i]);
             PlaceAnchors(targets.Read());
@@ -102,6 +104,7 @@ namespace Tavlei.Fx
             }
             var events = play.Advance(dt);
             Steps++;
+            foreach (var r in renderers) FxMaterials.SetTime(r, (float)play.Time); // noise / distortion scroll
             UpdateLights(at);
             Dispatch(events);
         }
