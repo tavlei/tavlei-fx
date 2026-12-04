@@ -50,6 +50,21 @@ namespace Tavlei.Fx.Core.Tests
             }
         }
 
+        public static IEnumerable<object[]> SelectorCases() => Enumerable.Range(0, ((JArray)Vectors["selectors"]["cases"]).Count).Select(i => new object[] { i });
+
+        [Theory]
+        [MemberData(nameof(SelectorCases))]
+        public void ElementRampStepsAreNotTinted(int index)
+        {
+            var sel = Vectors["selectors"];
+            var raw = JObject.Parse(File.ReadAllText(Path.Combine(Paths.RepoRoot(), "spec", "test", "fixtures", "loop-min.json")));
+            raw["materials"] = sel["materials"].DeepClone();
+            var fx = FxirParser.Parse(raw.ToString());
+            var c = sel["cases"][index];
+            var material = c["material"].Type == JTokenType.Null ? null : c["material"].Value<string>();
+            Assert.Equal(c["tints"].Value<bool>(), Tint.TintsEmitter(fx.Materials, material));
+        }
+
         [Fact]
         public void RampOfTheWrongLengthIsRejected()
         {

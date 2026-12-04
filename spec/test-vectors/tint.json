@@ -202,5 +202,19 @@
         ]
       }
     }
+  },
+  "selectors": {
+    "note": "tintsEmitterGradient (spec/src/palettes.ts; C# Tint.TintsEmitter): in the tint fallback an emitter's gradient is NOT recoloured when its material has a ramp node with input \"luma\" and gradient \"element\": its colours are value steps that pick ramp stops (stop k = a grey of linear luma k/4), and recolouring them would pick the wrong stops. Every other emitter is tinted.",
+    "materials": {
+      "steps": { "nodes": [{ "node": "ramp", "input": "luma", "gradient": "element" }] },
+      "by_alpha": { "nodes": [{ "node": "ramp", "input": "alpha", "gradient": "element" }] },
+      "authored": { "nodes": [{ "node": "ramp", "input": "luma", "gradient": [{ "t": 0, "color": "#000000", "a": 1 }, { "t": 1, "color": "#ffffff", "a": 1 }] }] }
+    },
+    "cases": [
+      { "name": "element ramp by luma keeps its steps", "material": "steps", "tints": false },
+      { "name": "element ramp by alpha is tinted (colour does not pick stops)", "material": "by_alpha", "tints": true },
+      { "name": "authored ramp by luma is tinted", "material": "authored", "tints": true },
+      { "name": "no material is tinted", "material": null, "tints": true }
+    ]
   }
 }

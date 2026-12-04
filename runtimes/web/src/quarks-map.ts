@@ -88,16 +88,19 @@ function toShape(em: Emitter): EmitterShape {
   }
 }
 
-/** Constant drift velocity over lifetime (FXIR `velocity`, m/s). */
+/**
+ * Constant drift velocity over lifetime (FXIR `velocity`, m/s). The particle carries it as part of its velocity (so a
+ * stretched sprite stretches along its drift, as in Unity's velocityOverLifetime); the position update is quarks' own.
+ */
 class DriftBehavior implements Behavior {
   type = 'TavleiDrift';
   constructor(private v: [number, number, number]) {}
-  initialize(): void {}
-  update(p: { position: QVector3 }, dt: number): void {
-    p.position.x += this.v[0] * dt;
-    p.position.y += this.v[1] * dt;
-    p.position.z += this.v[2] * dt;
+  initialize(p: { velocity: QVector3 }): void {
+    p.velocity.x += this.v[0];
+    p.velocity.y += this.v[1];
+    p.velocity.z += this.v[2];
   }
+  update(): void {}
   frameUpdate(): void {}
   toJSON() {
     return { type: this.type, v: this.v };

@@ -51,7 +51,8 @@ namespace Tavlei.Fx.Core
                 throw new FxNotFoundException(Suggest.NotFound("element", element, known), Suggest.Ids(element, known));
             }
             foreach (var e in fx.Emitters)
-                if (e.Id == emitterId) return Tint.Apply(e.ColorOverLifetime, ramp);
+                if (e.Id == emitterId)
+                    return Tint.TintsEmitter(fx.Materials, e.Render.Material) ? Tint.Apply(e.ColorOverLifetime, ramp) : e.ColorOverLifetime;
             return GradientFor(fx, emitterId, fx.DefaultElement); // unknown emitter: the usual error
         }
 

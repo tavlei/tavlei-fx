@@ -1,5 +1,5 @@
 {
-  "about": "Shared contract for the TS spec and the C# runtime. 'effect' is a path relative to this file (valid FXIR). Case kinds: anchor {anchor, motion?, from, to, t, expected: [x,y,z]} (motion, when present, replaces the effect's motion; positions compare with 'positionTolerance'); phase {t, expected: name|null}; hitTime {expected}; texture {name, size, x, y, expected: byte}; stretch {size, speed, stretch, expected: length in metres} (stretched billboard length, compare with 'positionTolerance'); blend {blend, dst, src, intensity, alpha, expected: [r,g,b] bytes} (displayed sRGB bytes of one particle fragment over dst, blended in linear light).",
+  "about": "Shared contract for the TS spec and the C# runtime. 'effect' is a path relative to this file (valid FXIR). Case kinds: anchor {anchor, motion?, from, to, t, expected: [x,y,z]} (homing's optional height bulges like arc's; motion, when present, replaces the effect's motion; positions compare with 'positionTolerance'); phase {t, expected: name|null}; hitTime {expected}; texture {name, size, x, y, expected: byte}; stretch {size, speed, stretch, expected: length in metres} (stretched billboard length, compare with 'positionTolerance'); blend {blend, dst, src, intensity, alpha, expected: [r,g,b] bytes} (displayed sRGB bytes of one particle fragment over dst, blended in linear light).",
   "effect": "semantics-effect.json",
   "positionTolerance": 1e-6,
   "cases": [
@@ -9,6 +9,10 @@
     { "kind": "anchor", "name": "arc h=1 t=0.5", "anchor": "projectile", "motion": { "kind": "arc", "height": 1 }, "from": [-2, 1, 0], "to": [2, 1, 0], "t": 0.5, "expected": [-1, 1.75, 0] },
     { "kind": "anchor", "name": "arc h=1 t=0.7", "anchor": "projectile", "motion": { "kind": "arc", "height": 1 }, "from": [-2, 1, 0], "to": [2, 1, 0], "t": 0.7, "expected": [0, 2, 0] },
     { "kind": "anchor", "name": "straight t=1.5", "anchor": "projectile", "motion": { "kind": "straight" }, "from": [-2, 1, 0], "to": [2, 1, 0], "t": 1.5, "expected": [2, 1, 0] },
+    { "kind": "anchor", "name": "homing h=1 t=0.5 bulges like arc", "anchor": "projectile", "motion": { "kind": "homing", "height": 1 }, "from": [-2, 1, 0], "to": [2, 1, 0], "t": 0.5, "expected": [-1, 1.75, 0] },
+    { "kind": "anchor", "name": "homing h=1 t=0.7 peak", "anchor": "projectile", "motion": { "kind": "homing", "height": 1 }, "from": [-2, 1, 0], "to": [2, 1, 0], "t": 0.7, "expected": [0, 2, 0] },
+    { "kind": "anchor", "name": "homing h=1 t=1.5 lands on target", "anchor": "projectile", "motion": { "kind": "homing", "height": 1 }, "from": [-2, 1, 0], "to": [2, 1, 0], "t": 1.5, "expected": [2, 1, 0] },
+    { "kind": "anchor", "name": "homing without height is straight", "anchor": "projectile", "motion": { "kind": "homing" }, "from": [-2, 1, 0], "to": [2, 1, 0], "t": 0.7, "expected": [0, 1, 0] },
     { "kind": "anchor", "name": "zero distance arc h=1 t=0.7", "anchor": "projectile", "motion": { "kind": "arc", "height": 1 }, "from": [0, 0, 0], "to": [0, 0, 0], "t": 0.7, "expected": [0, 1, 0] },
     { "kind": "anchor", "name": "source is from", "anchor": "source", "from": [-2, 1, 0], "to": [2, 1, 0], "t": 0.7, "expected": [-2, 1, 0] },
     { "kind": "anchor", "name": "target is to", "anchor": "target", "from": [-2, 1, 0], "to": [2, 1, 0], "t": 0.7, "expected": [2, 1, 0] },
