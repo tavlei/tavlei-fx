@@ -12,6 +12,7 @@ Shader "Tavlei/FX/Particle"
         [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src blend", Float) = 5
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst blend", Float) = 1
         [Enum(UnityEngine.Rendering.CullMode)] _TfxCull ("Cull", Float) = 0
+        _TfxColorScale ("Colour scale (render.intensity)", Float) = 1
         _TfxFlipbookBlend ("_TfxFlipbookBlend", Float) = 0
         _TfxDistortionStrength ("_TfxDistortionStrength", Float) = 0
         _TfxDistortionScale ("_TfxDistortionScale", Float) = 0
@@ -71,6 +72,7 @@ Shader "Tavlei/FX/Particle"
                 float _SrcBlend;
                 float _DstBlend;
                 float _TfxCull;
+                float _TfxColorScale;
                 float _TfxFlipbookBlend;
                 float _TfxDistortionStrength;
                 float _TfxDistortionScale;
@@ -119,7 +121,7 @@ Shader "Tavlei/FX/Particle"
                 Varyings o;
                 VertexPositionInputs p = GetVertexPositionInputs(IN.positionOS.xyz);
                 o.positionCS = p.positionCS;
-                o.color = IN.color;
+                o.color = float4(IN.color.rgb * _TfxColorScale, IN.color.a);
                 o.uvs = IN.uvs;
                 o.blendAge = IN.blendAge;
                 o.normalWS = TransformObjectToWorldNormal(IN.normalOS);

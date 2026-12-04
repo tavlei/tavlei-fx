@@ -23,11 +23,14 @@ export async function texturesReady(): Promise<void> {
 function build(name: TextureName): THREE.DataTexture {
   const alpha = proceduralTexture(name, SIZE);
   const rgba = new Uint8Array(SIZE * SIZE * 4);
+  // Alpha rows are y down (row 0 = top of the image); WebGL uploads row 0 at v = 0, so rows go in bottom first:
+  // v = 1 is the top, as for file textures (TextureLoader flips) and the Unity runtime.
   for (let i = 0; i < alpha.length; i++) {
-    rgba[i * 4] = 255;
-    rgba[i * 4 + 1] = 255;
-    rgba[i * 4 + 2] = 255;
-    rgba[i * 4 + 3] = alpha[i]!;
+    const o = ((SIZE - 1 - Math.floor(i / SIZE)) * SIZE + (i % SIZE)) * 4;
+    rgba[o] = 255;
+    rgba[o + 1] = 255;
+    rgba[o + 2] = 255;
+    rgba[o + 3] = alpha[i]!;
   }
   const tex = new THREE.DataTexture(rgba, SIZE, SIZE, THREE.RGBAFormat);
   tex.colorSpace = THREE.NoColorSpace;

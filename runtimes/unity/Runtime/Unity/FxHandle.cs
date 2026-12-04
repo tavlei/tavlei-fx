@@ -17,6 +17,8 @@ namespace Tavlei.Fx
         Playback play;
         readonly ParticleSystem[] systems;
         readonly bool[] withChildren;
+        // Spawning as three.quarks counts it (Core Emission); Unity's emission module stays off while a handle drives.
+        readonly Emission[] emission;
         readonly Light[] lights;
         readonly Renderer[] renderers;
         readonly List<(string kind, Action<FxEvent> cb)> listeners = new List<(string, Action<FxEvent>)>();
@@ -46,10 +48,16 @@ namespace Tavlei.Fx
             withChildren = new bool[n];
             var byName = new Dictionary<string, ParticleSystem>();
             foreach (var ps in root.GetComponentsInChildren<ParticleSystem>(true)) byName[ps.name] = ps;
+            emission = new Emission[n];
             for (var i = 0; i < n; i++)
             {
                 systems[i] = byName[fx.Emitters[i].Id];
                 withChildren[i] = Modules.SubEmitters.HasSubs(fx.Emitters[i]);
+                if (!fx.Emitters[i].Sub)
+                {
+                    emission[i] = new Emission(fx.Emitters[i], systems[i].main.duration);
+                    SetEmission(systems[i], false);
+                }
             }
             renderers = root.GetComponentsInChildren<ParticleSystemRenderer>(true);
             lights = new Light[fx.Lights.Count];
@@ -65,10 +73,10 @@ namespace Tavlei.Fx
             play = new Playback(fx);
             Steps = 0;
             targets = new Targets(fx, () => from.D(), () => to.D());
-            foreach (var ps in systems)
+            for (var i = 0; i < systems.Length; i++)
             {
-                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-                SetEmission(ps, true);
+                systems[i].Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                if (emission[i] != null) emission[i] = new Emission(fx.Emitters[i], systems[i].main.duration);
             }
             lastAt = targets.Read();
             PlaceAnchors(lastAt);
@@ -134,24 +142,35 @@ namespace Tavlei.Fx
                 switch (actions[i])
                 {
                     case EmitterAction.Restart:
-                        SetEmission(ps, true);
-                        // restart: clears, reseeds (randomSeed) and emits from emission time 0 (bursts at phase start)
-                        ps.Simulate(dt, withChildren[i], true, false);
+                        // restart: clears and reseeds (randomSeed); emission time starts over (bursts at phase start)
+                        ps.Simulate(0f, withChildren[i], true, false);
+                        emission[i].Restart();
+                        Spawn(ps, emission[i].Step(dt));
+                        ps.Simulate(dt, withChildren[i], false, false);
                         break;
                     case EmitterAction.EmissionOff:
-                        SetEmission(ps, false); // phase over: no new particles, live ones finish their lifetime
+                        // phase over: no new particles, live ones finish their lifetime
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                     case EmitterAction.Simulate:
+                        if (emission[i] != null && play.Emitting(i)) Spawn(ps, emission[i].Step(dt));
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                 }
             }
+            for (var i = 0; i < systems.Length; i++)
+                if (fx.Emitters[i].Collision != null) particles = Modules.Collision.KeepAboveGround(systems[i], fx.Emitters[i], particles);
             var events = play.Advance(dt);
             Steps++;
             foreach (var r in renderers) FxMaterials.SetTime(r, (float)play.Time); // noise / distortion scroll
             UpdateLights(at);
             Dispatch(events);
+        }
+
+        /// <summary>New particles at the start of the step, before the system advances (they age dt in it, as on the web).</summary>
+        static void Spawn(ParticleSystem ps, int count)
+        {
+            if (count > 0) ps.Emit(count);
         }
 
         static void SetEmission(ParticleSystem ps, bool on)
