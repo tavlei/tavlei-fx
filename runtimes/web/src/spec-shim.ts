@@ -1,0 +1,15 @@
+// Browser-safe subset of @tavlei-fx/spec for the published bundle (the full index pulls in node:fs). `tsup.config.ts`
+// aliases `@tavlei-fx/spec` to this file.
+export type {
+  Fxir, Emitter, Light, MeshRef, PhaseName, ProceduralTexture, TextureRef, Gradient, Shake,
+} from '../../../spec/src/fxir';
+export { hitTime, phaseAt } from '../../../spec/src/semantics/timeline';
+export { anchorPosition, type Vec3 } from '../../../spec/src/semantics/motion';
+export { proceduralTexture } from '../../../spec/src/semantics/textures';
+export {
+  startClock, advanceClock, requestStop, triggerProc, phaseActive, applyStatus, type FxEvent, type ClockState,
+} from '../../../spec/src/semantics/clock';
+export { shakeOffset } from '../../../spec/src/semantics/shake';
+export { proceduralMesh, type MeshData } from '../../../spec/src/semantics/meshes';
+export { rampFor, tintGradient, type ElementRamp } from '../../../spec/src/palettes';
+export { notFound, suggestIds } from '../../../spec/src/suggest';
