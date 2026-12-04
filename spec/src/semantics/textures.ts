@@ -27,6 +27,29 @@ export function valueNoise(u: number, v: number): number {
   return top + (bottom - top) * fy;
 }
 
+/** Lobes of `puff` as [cx, cy, r] in the -1..1 square (y down): a flat cloud silhouette. */
+export const PUFF_LOBES: readonly (readonly [number, number, number])[] = [
+  [0, 0, 0.45], [0.5, 0, 0.36], [0.25, 0.433, 0.32], [-0.25, 0.433, 0.38], [-0.5, 0, 0.34], [-0.25, -0.433, 0.37],
+  [0.25, -0.433, 0.33],
+];
+
+/** Hard-edged masks: inside test at a point p of the -1..1 square. Only + - * and sqrt, so every engine matches. */
+function insideHard(name: 'disc' | 'ring_hard' | 'star' | 'puff', px: number, py: number): boolean {
+  const d2 = px * px + py * py;
+  if (name === 'disc') return d2 <= 0.81; // radius 0.9
+  if (name === 'ring_hard') return d2 <= 0.81 && d2 >= 0.5184; // radii 0.72..0.9
+  if (name === 'star') {
+    // four points: 0.7 astroid (sqrt|x| + sqrt|y|) + 0.3 diamond (|x| + |y|); tips at ~0.92
+    const ax = Math.abs(px);
+    const ay = Math.abs(py);
+    return 0.7 * (Math.sqrt(ax) + Math.sqrt(ay)) + 0.3 * (ax + ay) <= 0.95;
+  }
+  return PUFF_LOBES.some(([cx, cy, r]) => (px - cx) * (px - cx) + (py - cy) * (py - cy) <= r * r);
+}
+
+/** Supersamples per axis for the hard masks: a 1 px anti-aliased edge (alpha = covered samples / 16). */
+const SS = 4;
+
 /** Alpha bytes, row-major, y down. */
 export function proceduralTexture(name: ProceduralTexture, size: number): Uint8Array {
   const out = new Uint8Array(size * size);
@@ -34,7 +57,12 @@ export function proceduralTexture(name: ProceduralTexture, size: number): Uint8A
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++) {
       let a: number;
-      if (name === 'noise') a = valueNoise(x / size, y / size);
+      if (name === 'disc' || name === 'ring_hard' || name === 'star' || name === 'puff') {
+        let n = 0;
+        for (let j = 0; j < SS; j++)
+          for (let i = 0; i < SS; i++) if (insideHard(name, (x + (i + 0.5) / SS - c) / c, (y + (j + 0.5) / SS - c) / c)) n++;
+        a = n / (SS * SS);
+      } else if (name === 'noise') a = valueNoise(x / size, y / size);
       else if (name === 'spark') a = clamp01(1 - Math.abs((x + 0.5 - c) / c)) * clamp01(1 - 4 * Math.abs((y + 0.5 - c) / c)) ** 2;
       else {
         const r = Math.hypot(x + 0.5 - c, y + 0.5 - c) / c;
