@@ -15,9 +15,11 @@ statuses:
     synonyms:
       en: [slow, chill, chilled, slowed, frostbite]
       zh: [减速]
+      ja: [鈍足]
     synonyms_unverified:
       ru: [замедление]
-      ja: [鈍足]
+    synonym_sources:
+      ja: ["https://chigai.fenecilla.com/rpg-abnormal-states", "https://al.fg-games.co.jp/news/12339"]
     games: 13
     demand: 5
     demand_note: "estimate from 02 count 13/14 (LoL slow, PoE Chill [V])."
@@ -32,8 +34,9 @@ statuses:
       en: [stun, stunned, dazed]
       ru: [оглушение]
       zh: [晕眩, 眩晕]
-    synonyms_unverified:
       ja: [スタン, 気絶]
+    synonym_sources:
+      ja: ["https://al.fg-games.co.jp/news/12339", "https://chigai.fenecilla.com/rpg-abnormal-states"]
     games: 13
     demand: 5
     demand_note: "estimate from 02 count 13/14."
@@ -62,9 +65,12 @@ statuses:
     synonyms:
       en: [burn, burning, ignite, on fire]
       zh: [燃烧]
+      ja: [炎上]
     synonyms_unverified:
       ru: [горение, поджог]
-      ja: [炎上, 燃焼]
+      ja: [燃焼]
+    synonym_sources:
+      ja: ["https://w.atwiki.jp/puppet-guardian/pages/89.html"]
     games: 11
     demand: 4
     demand_note: "estimate from 02 count 11/14 (PoE Ignite [V], Genshin Burning [V])."
@@ -77,10 +83,13 @@ statuses:
     proc: green puff
     synonyms:
       en: [poison, poisoned, toxic, venom]
+      ru: [отравление]
       zh: [中毒]
       ja: [毒]
     synonyms_unverified:
-      ru: [отравление, яд]
+      ru: [яд]
+    synonym_sources:
+      ru: ["https://bindingofisaac.fandom.com/ru/wiki/%D0%AD%D1%84%D1%84%D0%B5%D0%BA%D1%82%D1%8B"]
     games: 11
     demand: 4
     demand_note: "estimate from 02 count 11/14."
@@ -109,8 +118,9 @@ statuses:
     synonyms:
       en: [regen, regeneration, heal over time, hot, renew]
       ru: [регенерация]
-    synonyms_unverified:
       zh: [回血]
+    synonym_sources:
+      zh: ["https://m.ali213.net/news/gl1809/266479.html"]
     games: 11
     demand: 4
     demand_note: "estimate from 02 count 11/14."
@@ -123,9 +133,11 @@ statuses:
     proc: roots burst from the ground
     synonyms:
       en: [root, rooted, snare, entangle, immobilize]
+      zh: [定身, 禁锢]
     synonyms_unverified:
       ru: [обездвиживание, корни]
-      zh: [定身, 禁锢]
+    synonym_sources:
+      zh: ["https://m.doyo.cn/article/397779"]
     games: 11
     demand: 4
     demand_note: "estimate from 02 count 11/14 (LoL Root [V])."
@@ -156,9 +168,11 @@ statuses:
     synonyms:
       en: [freeze, frozen, encase, ice block]
       zh: [冰冻]
+      ja: [凍結]
     synonyms_unverified:
       ru: [заморозка]
-      ja: [凍結]
+    synonym_sources:
+      ja: ["https://w.atwiki.jp/puppet-guardian/pages/89.html"]
     games: 9
     demand: 3
     demand_note: "estimate from 02 count 9/14 (PoE Freeze [V], Genshin Frozen [V]); rollshade status 'freeze'."
@@ -171,10 +185,11 @@ statuses:
     proc: zap burst
     synonyms:
       en: [shock, shocked, paralysis, electrified, electro-charged]
-      ja: [電撃]
+      ja: [電撃, 麻痺]
     synonyms_unverified:
       ru: [паралич, шок]
-      ja: [麻痺]
+    synonym_sources:
+      ja: ["https://chigai.fenecilla.com/rpg-abnormal-states", "https://game8.jp/octopathtraveler-sp/357235"]
     games: 8
     demand: 3
     demand_note: "estimate from 02 count 8/14."
@@ -187,9 +202,11 @@ statuses:
     proc: heart pop
     synonyms:
       en: [charm, charmed, seduce]
+      ja: [魅了]
     synonyms_unverified:
       ru: [очарование]
-      ja: [魅了]
+    synonym_sources:
+      ja: ["https://chigai.fenecilla.com/rpg-abnormal-states", "https://w.atwiki.jp/rs_wiki/pages/406.html"]
     games: 8
     demand: 3
     demand_note: "estimate from 02 count 8/14 (charm/fear/taunt group, LoL forced action [V])."
@@ -202,9 +219,11 @@ statuses:
     proc: dark scream burst (fear); red flash (taunt)
     synonyms:
       en: [fear, feared, terrify, flee, taunt]
+      ja: [恐怖]
     synonyms_unverified:
-      ru: [страх, провокация]
-      ja: [恐怖, 挑発]
+      ru: [страх]
+    synonym_sources:
+      ja: ["https://game8.jp/octopathtraveler-sp/357235"]
     games: 8
     demand: 3
     demand_note: "estimate from 02 count 8/14 (shared group with charm)."
@@ -218,9 +237,11 @@ statuses:
     synonyms:
       en: [curse, cursed, mark, hex, doom]
       ru: [проклятие]
-    synonyms_unverified:
       zh: [诅咒]
+    synonyms_unverified:
       ja: [呪い]
+    synonym_sources:
+      zh: ["https://taptap.cn/moment/15209105312449139"]
     games: 8
     demand: 3
     demand_note: "estimate from 02 count 8/14; Arsenal curses 9 (04)."
@@ -248,9 +269,11 @@ statuses:
     proc: blood burst (Elden Ring blood loss)
     synonyms:
       en: [bleed, bleeding, blood loss, rend, hemorrhage]
+      ja: [出血]
     synonyms_unverified:
       ru: [кровотечение]
-      ja: [出血]
+    synonym_sources:
+      ja: ["https://game8.jp/octopathtraveler-sp/357235"]
     games: 7
     demand: 3
     demand_note: "estimate from 02 count 7/14 (PoE [V], ER Blood Loss [V])."
@@ -263,9 +286,11 @@ statuses:
     proc: purple mist puff
     synonyms:
       en: [sleep, asleep, drowsy]
-    synonyms_unverified:
       ru: [сон]
       ja: [睡眠]
+    synonym_sources:
+      ru: ["https://game.capcom.com/manual/MHRISE/ru/switch/page/8/2"]
+      ja: ["https://chigai.fenecilla.com/rpg-abnormal-states", "https://game8.jp/octopathtraveler-sp/357235"]
     games: 7
     demand: 3
     demand_note: "estimate from 02 count 7/14 (LoL Drowsy [V], ER Sleep [V])."
@@ -328,9 +353,11 @@ statuses:
     proc: crumble on end
     synonyms:
       en: [petrify, petrified, stone, turn to stone]
+      ja: [石化]
     synonyms_unverified:
       ru: [окаменение]
-      ja: [石化]
+    synonym_sources:
+      ja: ["https://w.atwiki.jp/rs_wiki/pages/406.html"]
     games: 4
     demand: 1
     demand_note: "estimate from 02 count 4/14; rollshade and pixelfx ship it (supply)."

@@ -29,12 +29,16 @@ values:
     variants: [spark, flash, blunt, critical, magic, parry, block]
     synonyms:
       en: [hit, hit effect, impact, strike, hit spark, hit flash, burst]
-      ru: [удар, попадание, эффект попадания]
-      zh: [受击特效, 命中特效, 受击爆点, 受击闪白, 火花]
+      ru: [удар, попадание, эффект попадания, искры]
+      zh: [受击特效, 命中特效, 受击爆点, 受击闪白, 火花, 打击火花]
       ja: [ヒットエフェクト, 被弾エフェクト, インパクト, ヒット演出, 着弾, 火花, スパーク]
     synonyms_unverified:
-      ru: [импакт, искры, вспышка]
+      ru: [импакт, вспышка]
       zh: [打击特效]
+    synonym_sources:
+      ru: ["https://skillbox.ru/media/gamedev/kak-rabotaet-sistema-chastits-v-unity-i-chto-s-eye-pomoshchyu-mozhno-sdelat"]
+      zh: ["https://gameres.com/847380.html"]
+      ja: ["https://unity-effect.com/245"]
     demand: 5
     demand_note: "04 A2 rank 1 (weight 5): in every pack, fresh tutorials in 2026. Supply 12/14."
     supply: 12
@@ -74,8 +78,6 @@ values:
       ru: [взрыв]
       zh: [爆炸]
       ja: [爆発]
-    synonyms_unverified:
-      zh: [爆破]
     demand: 5
     demand_note: "04 A2 rank 2 (weight 5): Explosions 32 (Arsenal), 40 (Eric). Supply 14/14."
     supply: 14
@@ -93,11 +95,13 @@ values:
     synonyms:
       en: [slash, swipe, cut, sword slash, swoosh, arc, crescent, sword trail]
       ru: [росчерк, удар мечом]
-      zh: [刀光, 剑光, 剑气, 刀光拖尾, 挥砍轨迹, 残影]
+      zh: [刀光, 剑光, 剑气, 刀光拖尾, 挥砍轨迹, 残影, 斩击]
       ja: [斬撃, スラッシュ, 軌跡, 剣線, 剣戟, 剣残像, 残像]
     synonyms_unverified:
       ru: [слэш, взмах меча, след от меча]
-      zh: [斩击]
+    synonym_sources:
+      zh: ["https://cgioo.com/thread-38559-1-1.html", "https://blog.csdn.net/weixin_32349561/article/details/167333868"]
+      ja: ["https://kurokumasoft.com/2024/05/07/howto-make-slash-effect-in-unity"]
     demand: 5
     demand_note: "04 A2 rank 3 (weight 5): top Gabriel Aguiar video 199K views; recurring forum threads. Supply 11/14."
     supply: 11
@@ -137,10 +141,11 @@ values:
       en: [cast, charge, charge-up, gather, precast, wind-up, channeling]
       ru: [зарядка]
       zh: [蓄力, 聚气, 前摇]
-      ja: [チャージ]
+      ja: [チャージ, 溜め]
     synonyms_unverified:
       ru: [каст, накопление]
-      ja: [溜め]
+    synonym_sources:
+      ja: ["https://feynman.co.jp/unityforest/game-create-lesson/fps-game/charge-attack"]
     demand: 3
     demand_note: "estimate: channel/charge in 10/14 sampled games (02 s.2); anticipation is a standard phase (03)."
     verified: estimate
@@ -155,10 +160,14 @@ values:
     variants: [gun, cannon, magic]
     synonyms:
       en: [muzzle flash, muzzle, gun fire]
+      zh: [枪口火焰]
       ja: [マズルフラッシュ]
     synonyms_unverified:
       ru: [дульная вспышка]
-      zh: [枪口火焰, 枪口特效]
+      zh: [枪口特效]
+    synonym_sources:
+      zh: ["https://developer.aliyun.com/article/1552360"]
+      ja: ["https://unity.moon-bear.com/zombie-slayer-2/effects"]
     demand: 4
     demand_note: "estimate: part of 04 A2 rank 5 bundle (muzzle 30 in Arsenal); supply 8/14."
     supply: 8
@@ -193,10 +202,10 @@ values:
     synonyms:
       en: [beam, laser, ray, lance, tether]
       ru: [луч, лазер]
-      zh: [光束, 激光, 光柱]
+      zh: [光束, 激光, 光柱, 射线]
       ja: [ビーム, レーザー, 光線]
-    synonyms_unverified:
-      zh: [射线]
+    synonym_sources:
+      zh: ["https://gameres.com/848821.html"]
     demand: 3.5
     demand_note: "04 A2 rank 12 (weight 3.5): Eric Beam 29, Aguiar Vertical Beam 58K views. Supply 9/14."
     supply: 9
@@ -215,6 +224,8 @@ values:
       ru: [огнемёт]
     synonyms_unverified:
       ru: [дыхание, конус]
+    synonym_sources:
+      ru: ["https://dtf.ru/highcore/690831-uchimsya-delat-vizualnye-effekty-podrobnyi-tutorial-ot-razrabotchikov-tanks-a-lot"]
     demand: 3
     demand_note: "estimate: cone/breath in 10/14 games (02 s.2); flamethrower in GA, ET, MasterMagicFX 2."
     verified: estimate
@@ -246,12 +257,17 @@ values:
     variants: [meteor, lightning_strike, orbital_beam, barrage]
     synonyms:
       en: [meteor, comet, meteor rain, lightning strike, orbital strike, barrage, rain of arrows]
-      zh: [陨石, 落雷, 雷击]
-      ja: [落雷]
+      ru: [метеорит]
+      zh: [陨石, 落雷, 雷击, 流星]
+      ja: [落雷, 隕石]
     synonyms_unverified:
-      ru: [метеорит, град]
-      zh: [流星, 箭雨]
-      ja: [隕石, メテオ]
+      ru: [град]
+      zh: [箭雨]
+      ja: [メテオ]
+    synonym_sources:
+      ru: ["https://habr.com/ru/articles/324288"]
+      zh: ["https://bilibili.com/video/BV14HWMzCE4G"]
+      ja: ["https://webtech.co.jp/help/ja/spritestudio/download/ss5download/sample58/effect_sample"]
     demand: 3
     demand_note: "04 A2 rank 20 (weight 3): Aguiar Meteor Rain 70K views. Supply 4/14."
     supply: 4
@@ -342,11 +358,15 @@ values:
     variants: [tornado, whirlwind, black_hole, whirlpool]
     synonyms:
       en: [tornado, whirlwind, vortex, cyclone, swirl]
-      zh: [龙卷风]
-    synonyms_unverified:
       ru: [торнадо, вихрь]
+      zh: [龙卷风]
+      ja: [竜巻]
+    synonyms_unverified:
       zh: [旋风]
-      ja: [竜巻, 旋風]
+      ja: [旋風]
+    synonym_sources:
+      ru: ["https://habr.com/ru/articles/668332"]
+      ja: ["https://shoeisha.co.jp/book/detail/9784798189369"]
     demand: 3
     demand_note: "04 A2 rank 17 (weight 3): Aguiar Fire Tornado 108K views. Supply 8/14."
     supply: 8
@@ -379,10 +399,11 @@ values:
     synonyms:
       en: [telegraph, warning, aoe marker, danger zone, track marker, aoe indicator]
       ru: [предупреждающий круг, декаль]
-      zh: [预警圈]
+      zh: [预警圈, 范围指示器]
     synonyms_unverified:
-      zh: [范围指示器]
       ja: [範囲表示, 予兆, 攻撃予告]
+    synonym_sources:
+      zh: ["https://assetstore.u3d.cn/packages/vfx/particles/spells/assetstore-package-20002260", "https://blog.moyuta.com/posts/unity-ui-10-skill-range-indicator"]
     demand: 2.5
     demand_note: "04 A2 rank 24 (weight 2.5): high gameplay value, rarely sold alone. PD Telegraphs 35."
     supply: 4
@@ -398,12 +419,16 @@ values:
     variants: [ground, vertical, summon, sigil]
     synonyms:
       en: [magic circle, rune circle, sigil, glyph, summoning circle, spell circle]
-      ru: [магический круг]
+      ru: [магический круг, руна]
+      zh: [法阵]
       ja: [魔法陣]
     synonyms_unverified:
-      ru: [руна, печать]
-      zh: [魔法阵, 法阵]
+      ru: [печать]
+      zh: [魔法阵]
       ja: [ルーン]
+    synonym_sources:
+      ru: ["https://forums.unrealengine.com/t/community-tutorial-niagara-ue5/2859354"]
+      zh: ["https://bilibili.com/video/BV1dUSuB5EYi"]
     demand: 4
     demand_note: "04 A2 rank 8 (weight 4): Hovl Magic Circles Vol 1-4, Eric 14+12. Supply 7/14."
     supply: 7
@@ -494,13 +519,15 @@ values:
     variants: [dome, bubble, hex, wall, hit_ripple, break]
     synonyms:
       en: [shield, barrier, force field, bubble, dome, ward]
-      ru: [щит, силовое поле]
+      ru: [щит, силовое поле, купол]
       zh: [护盾]
-      ja: [シールド]
+      ja: [シールド, バリア]
     synonyms_unverified:
-      ru: [купол]
       zh: [屏障, 力场, 能量罩]
-      ja: [バリア, 防壁]
+      ja: [防壁]
+    synonym_sources:
+      ru: ["https://forums.unrealengine.com/t/community-tutorial-niagara-ue5/2859354", "https://habr.com/en/articles/352228"]
+      ja: ["https://gihyo.jp/book/2019/978-4-297-10681-2", "https://particlefx.studio/ja/effects/fire-shield-buff"]
     demand: 4
     demand_note: "04 A2 rank 7 (weight 4): Eric 42 shields, three YouTube tutorials. Supply 11/14."
     supply: 11
@@ -537,13 +564,15 @@ values:
     variants: [burst, ring, bloom]
     synonyms:
       en: [heal, healing, regenerate, restoration, cure]
-      ru: [лечение, регенерация]
-      zh: [治疗, 治愈]
-      ja: [回復]
+      ru: [лечение, регенерация, исцеление, хил, хилка]
+      zh: [治疗, 治愈, 治疗特效]
+      ja: [回復, ヒール, 回復エフェクト]
     synonyms_unverified:
-      ru: [исцеление, хил]
       zh: [回血]
-      ja: [ヒール]
+    synonym_sources:
+      ru: ["https://masterveda.ru/baff-i-debaff-chto-eto", "https://igrosup.ru/slovar/khil", "https://escorenews.com/ru/article/64882-novyj-vayp-i-patch-0-16-0-dlya-escape-from-tarkov-unikalnyj-rejim-orujie-i-prestij"]
+      zh: ["https://particlefx.studio/zh/effects/chain-heal", "https://2ds.cn/ue5-%E6%B2%BB%E7%96%97%E6%8A%80%E8%83%BD%E7%89%B9%E6%95%88%E5%88%B6%E4%BD%9C%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8%E5%85%89%E6%95%88%E4%BC%A0%E8%BE%BE%E6%81%A2%E5%A4%8D%E7%9A%84%E8%A7%86%E8%A7%89-16"]
+      ja: ["https://feynman.co.jp/unityforest/game-create-lesson/srpg-game/debuff-heal-magic", "https://particlefx.studio/ja/effects/fire-shield-buff"]
     demand: 4
     demand_note: "estimate: heal in 11/14 games (02); in 04 A2 rank 10 group; Master MagicFX Healing."
     verified: estimate
@@ -561,9 +590,9 @@ values:
       en: [status effect, buff, debuff, condition, ailment, dot]
       ru: [бафф, дебафф]
       zh: [增益, 减益, 状态特效]
-      ja: [バフ, デバフ]
-    synonyms_unverified:
-      ja: [状態異常]
+      ja: [バフ, デバフ, 状態異常]
+    synonym_sources:
+      ja: ["https://game8.jp/octopathtraveler-sp/357235"]
     demand: 4
     demand_note: "04 A2 rank 10 (weight 4). Supply 11/14 (heal/buff/status)."
     supply: 11
@@ -638,10 +667,11 @@ values:
     synonyms:
       en: [pickup, collectible, coin sparkle, collect, power-up]
       ru: [подбор предметов, монеты]
-      zh: [掉落]
+      zh: [掉落, 拾取]
     synonyms_unverified:
-      zh: [拾取]
       ja: [ドロップ]
+    synonym_sources:
+      zh: ["https://cgioo.com/thread-38559-1-1.html"]
     demand: 3.5
     demand_note: "04 A2 rank 15 (weight 3.5). Supply 10/14 pickup/loot/reward."
     supply: 10
@@ -677,8 +707,9 @@ values:
       en: [level up, rank up, upgrade]
       ru: [повышение уровня]
       zh: [升级金光]
-    synonyms_unverified:
       ja: [レベルアップ]
+    synonym_sources:
+      ja: ["https://feynman.co.jp/unityforest/game-create-lesson/non-field-rpg/level-up-system"]
     demand: 3
     demand_note: "estimate: in 04 A2 rank 15 group; GA Level Up 12, ET Level Up 2."
     verified: estimate
@@ -694,9 +725,11 @@ values:
     synonyms:
       en: [fireworks, confetti, celebration burst]
       ru: [фейерверк]
-    synonyms_unverified:
       zh: [烟花]
+    synonyms_unverified:
       ja: [花火]
+    synonym_sources:
+      zh: ["https://learn.u3d.cn/tutorial/unity-vfx-wang"]
     demand: 2
     demand_note: "04 A2 rank 25 (weight 2). Supply 8/14."
     supply: 8
@@ -771,9 +804,9 @@ values:
       en: [smoke, fog, mist, dust, steam, poof]
       ru: [дым, пыль, туман]
       zh: [烟雾, 烟尘]
-      ja: [煙, 霧, 湯気]
-    synonyms_unverified:
-      ja: [土煙]
+      ja: [煙, 霧, 湯気, 土煙]
+    synonym_sources:
+      ja: ["https://developer.aiming-inc.com/design/post-12795"]
     demand: 4
     demand_note: "04 A2 rank 11 (weight 4). Supply 9/14."
     supply: 9
