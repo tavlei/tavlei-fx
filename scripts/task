@@ -1,0 +1,218 @@
+#!/usr/bin/env bash
+# Team task board (GitHub Project "tavlei-fx", tavlei #4) for people and agents. Needs gh with the
+# `project` scope (gh auth refresh -s project).
+#   scripts/task list [--all]              open tasks by priority: Todo, In Progress, In Review (--all adds Backlog)
+#   scripts/task mine                      your open tasks by priority
+#   scripts/task next                      your highest-priority Todo task that is not blocked
+#   scripts/task block N M                 mark issue N as blocked by issue M
+#   scripts/task epic "title" [options]    create an epic (same options as new; Kind=Epic)
+#   scripts/task sub N M [K ...]           put issues M, K, ... under epic/parent N (task tree)
+#   scripts/task tree [N]                  tree of epic N with progress, or all open epics
+#   scripts/task show N                    issue N with its log (comments)
+#   scripts/task start N [--force]         assign yourself, In Progress, log "Started." (refuses blocked tasks)
+#   scripts/task log N "text"              add a log entry (comment) to issue N
+#   scripts/task review N                  status In Review (a PR with "Closes #N" is open)
+#   scripts/task done N                    status Done (normally automatic when the PR merges)
+#   scripts/task set N Field=Value ...     change fields, e.g. set 23 Priority=P1 Stage="1 Компилятор и рантаймы"
+#   scripts/task add N [Field=Value ...]   put an existing issue on the board (default Status=Todo)
+#   scripts/task new "title" [--body B] [--stage S] [--area A] [--kind K] [--priority P]
+#                    [--assignee LOGIN] [--status ST] [--type Task|Bug|Feature] [--parent EPIC]
+# Field values: see `scripts/task fields`.
+set -euo pipefail
+
+OWNER=tavlei
+NUMBER=4
+PROJECT_ID=PVT_kwDOE4Tzzs4BunR3   # node id of project #4; stable for the project's lifetime
+REPO=tavlei/tavlei-fx
+AGENT=${TASK_AGENT:-}
+# GitHub GraphQL is rate-limited (5000 points/hour per user, shared by all tools and agents). Issues, comments,
+# assignees, sub-issues and dependencies go through REST (a separate budget); the project board needs GraphQL,
+# so field IDs are loaded once per run and several fields are set in one mutation.
+
+die() { echo "task: $*" >&2; exit 1; }
+command -v jq >/dev/null || die "needs jq (brew install jq)"
+
+FIELDS_JSON=""
+load_fields() { [ -n "$FIELDS_JSON" ] || FIELDS_JSON=$(gh project field-list "$NUMBER" --owner "$OWNER" --format json); }
+
+item_id() { # N -> project item id of issue N on this board
+  gh api graphql -f query="{ repository(owner:\"${REPO%/*}\", name:\"${REPO#*/}\") { issue(number:$1) {
+      projectItems(first:10) { nodes { id project { number } } } } } }" \
+    --jq ".data.repository.issue.projectItems.nodes[] | select(.project.number == $NUMBER) | .id"
+}
+
+set_fields() { # ITEM "Field=Option" ... — one GraphQL mutation for all fields
+  local item=$1 m="mutation {" i=0 pair ids
+  shift
+  load_fields
+  for pair in "$@"; do
+    ids=$(jq -r --arg f "${pair%%=*}" --arg o "${pair#*=}" \
+      '.fields[] | select(.name == $f) | .id + " " + ((.options // [])[] | select(.name == $o) | .id)' <<<"$FIELDS_JSON")
+    [ -n "$ids" ] || die "unknown value '${pair#*=}' for field '${pair%%=*}' (see: scripts/task fields)"
+    m+=" f$i: updateProjectV2ItemFieldValue(input:{ projectId:\"$PROJECT_ID\", itemId:\"$item\", fieldId:\"${ids% *}\",
+      value:{ singleSelectOptionId:\"${ids#* }\" } }) { clientMutationId }"
+    i=$((i + 1))
+  done
+  gh api graphql -f query="$m }" >/dev/null
+}
+
+set_status() { # N STATUS
+  local item
+  item=$(item_id "$1")
+  [ -n "$item" ] || die "issue #$1 is not on the board; add it: gh project item-add $NUMBER --owner $OWNER --url https://github.com/$REPO/issues/$1"
+  set_fields "$item" "Status=$2"
+}
+
+issue_id() { gh api "repos/$REPO/issues/$1" --jq .id; }   # REST database id (sub-issues, dependencies)
+
+open_blockers() { # N -> "#M, #K" of open issues N waits for
+  gh api "repos/$REPO/issues/$1/dependencies/blocked_by" --jq '[.[] | select(.state == "open") | "#\(.number)"] | join(", ")'
+}
+
+log_entry() { # N TEXT
+  local prefix=""
+  [ -n "$AGENT" ] && prefix="**$AGENT:** "
+  gh api "repos/$REPO/issues/$1/comments" -f body="${prefix}$2" >/dev/null
+}
+
+# blockers -> lines "N<TAB>#M, #K" for open issues that wait for other open issues
+blockers() {
+  gh api graphql -f query="{ repository(owner:\"${REPO%/*}\", name:\"${REPO#*/}\") { issues(states:OPEN, first:100) {
+      nodes { number blockedBy(first:20) { nodes { number state } } } } } }" --jq \
+    '.data.repository.issues.nodes[] | {n: .number, b: [.blockedBy.nodes[] | select(.state == "OPEN") | "#\(.number)"]}
+     | select(.b | length > 0) | "\(.n)\t\(.b | join(", "))"'
+}
+
+# rows JQ_FILTER -> tab-separated rows sorted by priority, then status (In Progress first), then number
+rows() {
+  gh project item-list "$NUMBER" --owner "$OWNER" --format json --limit 500 --jq \
+    ".items[] | select($1) | [
+      ({\"P0\":0,\"P1\":1,\"P2\":2}[.priority // \"\"] // 3),
+      ({\"In Progress\":0,\"In Review\":1,\"Todo\":2,\"Backlog\":3}[.status // \"\"] // 4),
+      .content.number, (.priority // \"-\"), (.status // \"-\"), .title,
+      ((.assignees // []) | join(\", \")), (.stage // \"\"), (.area // \"\")] | @tsv" |
+    sort -t "$(printf '\t')" -k1,1n -k2,2n -k3,3n
+}
+
+# list JQ_FILTER -> human lines with a "waits for" marker
+list() {
+  local b
+  b=$(blockers | tr '\n' ';')
+  rows "$1" | awk -F '\t' -v blk="$b" '
+    BEGIN { n = split(blk, l, ";"); for (i = 1; i <= n; i++) { split(l[i], kv, "\t"); w[kv[1]] = kv[2] } }
+    { mark = ($3 in w) ? "  ⏳ ждёт " w[$3] : ""
+      printf "%s  #%s  [%s]  %s  — %s  (%s, %s)%s\n", $4, $3, $5, $6, $7, $8, $9, mark }'
+}
+
+cmd=${1:-help}
+shift || true
+case "$cmd" in
+  list)
+    if [ "${1:-}" = "--all" ]; then list '.status != "Done"'
+    else list '.status == "Todo" or .status == "In Progress" or .status == "In Review"'; fi ;;
+  mine)
+    me=$(gh api user --jq .login)
+    list "(.status != \"Done\") and ((.assignees // []) | index(\"$me\"))" ;;
+  next)
+    me=$(gh api user --jq .login)
+    picked=$(list "(.status == \"Todo\") and ((.assignees // []) | index(\"$me\"))" | grep -v "⏳" | head -1 || true)
+    if [ -n "$picked" ]; then echo "Следующая: $picked"
+    else echo "Нет свободных задач Todo: всё в работе или ждёт других (scripts/task mine)"; fi ;;
+  block)
+    [ -n "${1:-}" ] && [ -n "${2:-}" ] || die "usage: task block N M   (N waits for M)"
+    gh api -X POST "repos/$REPO/issues/$1/dependencies/blocked_by" -F issue_id="$(issue_id "$2")" >/dev/null
+    echo "#$1 ждёт #$2" ;;
+  show)
+    [ -n "${1:-}" ] || die "usage: task show N"
+    gh issue view "$1" --repo "$REPO" --comments ;;
+  start)
+    [ -n "${1:-}" ] || die "usage: task start N [--force]"
+    waits=$(open_blockers "$1")
+    if [ -n "$waits" ] && [ "${2:-}" != "--force" ]; then
+      die "#$1 ждёт $waits — сначала их (или --force, если договорились)"
+    fi
+    gh api "repos/$REPO/issues/$1/assignees" -f "assignees[]=$(gh api user --jq .login)" >/dev/null
+    set_status "$1" "In Progress"
+    log_entry "$1" "Started." ;;
+  log)
+    [ -n "${1:-}" ] && [ -n "${2:-}" ] || die "usage: task log N \"text\""
+    log_entry "$1" "$2" ;;
+  review) [ -n "${1:-}" ] || die "usage: task review N"; set_status "$1" "In Review" ;;
+  done) [ -n "${1:-}" ] || die "usage: task done N"; set_status "$1" "Done" ;;
+  new|epic)
+    title=${1:-}; [ -n "$title" ] || die "usage: task $cmd \"title\" [--body B] [--stage S] ..."
+    shift
+    body="" status=Todo assignee="" fields=() type=Task parent=""
+    if [ "$cmd" = epic ]; then fields+=("Kind=Epic"); type=Epic; fi
+    while [ $# -gt 0 ]; do
+      case "$1" in
+        --body) body=$2 ;;
+        --status) status=$2 ;;
+        --assignee) assignee=$2 ;;
+        --type) type=$2 ;;
+        --parent) parent=$2 ;;
+        --stage) fields+=("Stage=$2") ;;
+        --area) fields+=("Area=$2") ;;
+        --kind) fields+=("Kind=$2") ;;
+        --priority) fields+=("Priority=$2") ;;
+        *) die "unknown option $1" ;;
+      esac
+      shift 2
+    done
+    args=(-f title="$title" -f body="${body:-—}" -f type="$type")
+    [ -n "$assignee" ] && args+=(-f "assignees[]=$assignee")
+    created=$(gh api "repos/$REPO/issues" "${args[@]}" --jq '[.number, .id, .node_id, .html_url] | @tsv')
+    IFS=$'\t' read -r n dbid nid url <<<"$created"
+    item=$(gh api graphql -f query="mutation { addProjectV2ItemById(input:{ projectId:\"$PROJECT_ID\", contentId:\"$nid\" }) {
+      item { id } } }" --jq .data.addProjectV2ItemById.item.id)
+    set_fields "$item" "Status=$status" "${fields[@]}"
+    if [ -n "$parent" ]; then
+      gh api -X POST "repos/$REPO/issues/$parent/sub_issues" -F sub_issue_id="$dbid" >/dev/null
+    fi
+    echo "$url" ;;
+  set)
+    [ -n "${1:-}" ] && [ -n "${2:-}" ] || die "usage: task set N Field=Value ..."
+    n=$1; shift
+    item=$(item_id "$n")
+    [ -n "$item" ] || die "issue #$n is not on the board (scripts/task add $n)"
+    set_fields "$item" "$@"
+    echo "#$n: $*" ;;
+  add)
+    [ -n "${1:-}" ] || die "usage: task add N [Field=Value ...]"
+    n=$1; shift
+    nid=$(gh api "repos/$REPO/issues/$n" --jq .node_id)
+    item=$(gh api graphql -f query="mutation { addProjectV2ItemById(input:{ projectId:\"$PROJECT_ID\", contentId:\"$nid\" }) {
+      item { id } } }" --jq .data.addProjectV2ItemById.item.id)
+    set_fields "$item" "Status=Todo" "$@"
+    echo "#$n на доске" ;;
+  sub)
+    [ -n "${1:-}" ] && [ -n "${2:-}" ] || die "usage: task sub N M [K ...]   (M, K under N)"
+    parent=$1; shift
+    for child in "$@"; do
+      gh api -X POST "repos/$REPO/issues/$parent/sub_issues" -F sub_issue_id="$(issue_id "$child")" >/dev/null
+      echo "#$child → под #$parent"
+    done ;;
+  tree)
+    tree_of() {
+      # shellcheck disable=SC2016  # $e is a jq variable, not shell
+      gh api graphql -f query="{ repository(owner:\"${REPO%/*}\", name:\"${REPO#*/}\") { issue(number:$1) {
+          number title state subIssuesSummary { completed total }
+          subIssues(first:100) { nodes { number title state subIssuesSummary { completed total }
+            subIssues(first:100) { nodes { number title state } } } } } } }" --jq '
+        def mark: if .state == "CLOSED" then "✓" else "·" end;
+        def prog: if (.subIssuesSummary.total // 0) > 0 then "  [\(.subIssuesSummary.completed)/\(.subIssuesSummary.total)]" else "" end;
+        .data.repository.issue as $e
+        | "\($e | mark) #\($e.number) \($e.title)\($e | prog)",
+          ($e.subIssues.nodes[] | "   \(mark) #\(.number) \(.title)\(prog)",
+            (.subIssues.nodes[] | "      \(mark) #\(.number) \(.title)"))'
+    }
+    if [ -n "${1:-}" ]; then tree_of "$1"
+    else
+      for n in $(rows '.kind == "Epic" and .status != "Done"' | cut -f3); do tree_of "$n"; echo; done
+    fi ;;
+  fields)
+    gh project field-list "$NUMBER" --owner "$OWNER" --format json --jq \
+      '.fields[] | select(.options) | "\(.name): \([.options[].name] | join(" | "))"' ;;
+  help|-h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) die "unknown command '$cmd' (scripts/task help)" ;;
+esac

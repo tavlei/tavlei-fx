@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Run the repo checks locally (the same as CI will). Needs uv.
+#   scripts/check         everything available so far
+#   scripts/check lint    lint only
+# Grows with the project: compiler tests, FXIR schema validation, web/Godot/Unity runtime tests, parity renders.
+set -euo pipefail
+export PYTHONUTF8=1
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+SHELLCHECK="shellcheck-py==0.11.0.1"
+ruff() { uv run --quiet --frozen --project memory ruff "$@"; }
+
+lint() {
+  echo "== ruff format"; ruff format --check memory
+  echo "== ruff check"; ruff check memory
+  echo "== shellcheck"; uvx --quiet --from "$SHELLCHECK" shellcheck -x memory/bin/mem scripts/check scripts/task
+}
+
+tests() {
+  echo "== memory tests"; uv run --quiet --frozen --project memory pytest -q memory/tests
+}
+
+case "${1:-all}" in
+  lint) lint ;;
+  all) lint; tests ;;
+  *) echo "usage: scripts/check [lint|all]" >&2; exit 2 ;;
+esac

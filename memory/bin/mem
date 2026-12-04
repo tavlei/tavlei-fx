@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# tavlei-fx shared memory CLI: `memory/bin/mem <command>` from anywhere in the repo or its worktrees.
+# One virtualenv per clone (in the git common dir), shared by all worktrees. Hooks never fail.
+set -uo pipefail
+MEMORY="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if ! command -v uv >/dev/null 2>&1; then
+  [ "${1:-}" = "hook" ] && exit 0
+  echo "tavlei-fx memory needs uv: https://docs.astral.sh/uv/getting-started/installation/" >&2
+  exit 1
+fi
+COMMON="$(cd "$MEMORY" && cd "$(git rev-parse --git-common-dir)" && pwd)"
+export UV_PROJECT_ENVIRONMENT="$COMMON/game-memory/venv"
+if [ "${1:-}" = "hook" ]; then
+  uv run --quiet --frozen --project "$MEMORY" mem "$@" 2>/dev/null || true
+  exit 0
+fi
+exec uv run --quiet --frozen --project "$MEMORY" mem "$@"

@@ -1,0 +1,10 @@
+.claude/worktrees/
+__pycache__/
+.venv/
+node_modules/
+Library/
+Temp/
+Logs/
+UserSettings/
+.godot/
+*.pyc

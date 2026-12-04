@@ -1,0 +1,7 @@
+{"type":"summary","summary":"x"}
+{"type":"user","sessionId":"s-claude-1","cwd":"/work/evolve","message":{"role":"user","content":"Let's make epoch 2 shorter"}}
+{"type":"user","sessionId":"s-claude-1","cwd":"/work/evolve","message":{"role":"user","content":"<system-reminder>ignore me</system-reminder>"}}
+{"type":"assistant","sessionId":"s-claude-1","message":{"role":"assistant","content":[{"type":"text","text":"Cut it to 35 minutes."},{"type":"tool_use","name":"Edit","input":{}}]}}
+{"type":"user","sessionId":"s-claude-1","message":{"role":"user","content":[{"type":"tool_result","content":"ok"}]}}
+{"type":"assistant","isSidechain":true,"message":{"role":"assistant","content":[{"type":"text","text":"subagent chatter"}]}}
+not json

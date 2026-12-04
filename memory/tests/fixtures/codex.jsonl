@@ -1,0 +1,7 @@
+{"timestamp":"t","type":"session_meta","payload":{"session_id":"s-codex-1","id":"s-codex-1","cwd":"/work/evolve"}}
+{"timestamp":"t","type":"response_item","payload":{"type":"message","role":"developer","content":[{"type":"input_text","text":"developer instructions"}]}}
+{"timestamp":"t","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"<recommended_plugins>list</recommended_plugins>"}]}}
+{"timestamp":"t","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Which netcode library?"}]}}
+{"timestamp":"t","type":"response_item","payload":{"type":"reasoning","summary":[]}}
+{"timestamp":"t","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"FishNet with FishySteamworks."}]}}
+{"timestamp":"t","type":"event_msg","payload":{"type":"agent_message","message":"dup"}}
