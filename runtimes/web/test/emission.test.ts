@@ -21,7 +21,7 @@ function quarksSpawned(c: Case): number[] {
   const out: number[] = [];
   let last = 0;
   for (let i = 0; i < c.spawned.length; i++) {
-    sys.update(c.dt);
+    (sys as unknown as { update(dt: number): void }).update(c.dt); // private in the typings; the renderer calls it
     out.push(sys.particleNum - last);
     last = sys.particleNum;
   }
