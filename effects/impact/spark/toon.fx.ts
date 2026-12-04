@@ -19,7 +19,7 @@ const gradients = (p: Palette): Record<string, Gradient> => ({
   ring: bandsAt([[0, p[4], 1], [0.4, p[3], 0.8], [0.75, p[2], 0.5]]),
   sparks: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.55, p[2], 1]]),
   glint: bands([[p[3], 0.8], [p[2], 0.6]]),
-  debris: bands([[p[1], 1], [p[0], 1]]),
+  debris: bands([[DUST, 1], [p[1], 1]]),
   smoke: bandsAt([[0, DUST, 1], [0.45, p[1], 1]]),
 });
 
@@ -107,11 +107,11 @@ const emitters: Emitter[] = [
   {
     // low-poly chunks (three-sided cones) knocked off the surface: tumble out, fall and bounce
     id: 'debris', phase: 'impact', anchor: 'target', loop: false, maxParticles: 6,
-    lifetime: [0.45, 0.6], speed: [1.6, 2.8], size: [0.07, 0.11], rate: 0, bursts: [{ time: 0, count: 5 }],
+    lifetime: [0.45, 0.6], speed: [1.8, 3], size: [0.12, 0.16], rate: 0, bursts: [{ time: 0, count: 5 }],
     rotation3d: [[0, 360], [0, 360], [0, 360]],
     shape: { type: 'sphere', radius: 0.05 }, space: 'world',
     colorOverLifetime: [],
-    sizeOverLifetime: [[0, 1], [0.8, 1], [1, 0]],
+    sizeOverLifetime: [[0, 0.2], [0.12, 1], [0.8, 1], [1, 0]],
     gravity: 9,
     collision: { plane: 'ground', bounce: 0.35, dampen: 0.4, lifetimeLoss: 0 },
     render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: 0.6, radiusTop: 0, height: 0.9, segments: 3 }, texture: 'disc', blend: 'alpha', intensity: 1 },

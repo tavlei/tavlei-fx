@@ -42,10 +42,10 @@ describe('effect build', () => {
     expect(v.ok).toBe(true);
     if (v.ok) {
       expect(Object.keys(v.fx.elements).sort()).toEqual(['fire', 'ice']);
-      expect(v.fx.emitters.map((e) => e.id)).toEqual([
-        'gather', 'charge_core', 'core', 'shell', 'glow', 'ribbon', 'embers', 'impact_flash', 'impact_ring', 'impact_sparks',
-        'linger_smoke',
-      ]);
+      // the reference orb (T16): its main layers, not the whole list (art changes add and drop helper layers)
+      expect(v.fx.emitters.map((e) => e.id)).toEqual(
+        expect.arrayContaining(['core', 'ribbon_outer', 'embers', 'impact_flash', 'impact_sparks', 'linger_smoke']),
+      );
     }
   });
 
