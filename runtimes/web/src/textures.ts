@@ -1,11 +1,15 @@
 import * as THREE from 'three';
-import { proceduralTexture } from '@tavlei-fx/spec';
+import { proceduralTexture, type ProceduralTexture, type TextureRef } from '@tavlei-fx/spec';
 
-export type TextureName = 'soft_circle' | 'ring';
+export type TextureName = ProceduralTexture;
+/** Procedural textures by name. Each is built on first access (three's Texture draws Math.random for its uuid, so an
+ * effect builds only the textures it uses; see `touchTextures`). */
 export type TextureSet = Record<TextureName, THREE.DataTexture>;
+export const TEXTURE_NAMES: readonly TextureName[] = ['soft_circle', 'ring', 'spark', 'noise'];
 
 const SIZE = 64;
 const cache = new Map<TextureName, THREE.DataTexture>();
+const files = new Map<string, THREE.Texture>();
 
 function build(name: TextureName): THREE.DataTexture {
   const alpha = proceduralTexture(name, SIZE);
@@ -22,17 +26,47 @@ function build(name: TextureName): THREE.DataTexture {
   tex.generateMipmaps = false;
   tex.minFilter = THREE.LinearFilter;
   tex.magFilter = THREE.LinearFilter;
+  if (name === 'noise') tex.wrapS = tex.wrapT = THREE.RepeatWrapping; // period = texture size (semantics/textures.ts)
   tex.needsUpdate = true;
   return tex;
 }
 
-/** Procedural textures (white RGB, alpha from the mask), built once per name. */
+export function getTexture(name: TextureName): THREE.DataTexture {
+  let t = cache.get(name);
+  if (!t) cache.set(name, (t = build(name)));
+  return t;
+}
+
+/** Procedural textures (white RGB, alpha from the mask), built once per name on first access. */
 export function getTextures(): TextureSet {
   const out = {} as TextureSet;
-  for (const name of ['soft_circle', 'ring'] as const) {
-    let t = cache.get(name);
-    if (!t) cache.set(name, (t = build(name)));
-    out[name] = t;
-  }
+  for (const name of TEXTURE_NAMES) Object.defineProperty(out, name, { get: () => getTexture(name), enumerable: true });
   return out;
+}
+
+/** Builds, in the fixed order of TEXTURE_NAMES, the procedural textures `refs` use (deterministic Math.random draws). */
+export function touchTextures(refs: readonly TextureRef[]): void {
+  for (const name of TEXTURE_NAMES) if (refs.includes(name)) getTexture(name);
+}
+
+/** URL of a published asset: `{ file }` paths are repo-relative and published under `runtimes/web/assets/`. */
+export function assetUrl(file: string): string {
+  return new URL(`../assets/${file}`, import.meta.url).href;
+}
+
+/** A `{ file }` texture (sRGB colour), loaded once per path. Without a DOM (Node tests) it stays an empty Texture
+ * carrying its URL in `userData.url`. */
+export function fileTexture(file: string): THREE.Texture {
+  let t = files.get(file);
+  if (t) return t;
+  const url = assetUrl(file);
+  t = typeof document !== 'undefined' ? new THREE.TextureLoader().load(url) : new THREE.Texture();
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.userData.url = url;
+  files.set(file, t);
+  return t;
+}
+
+export function textureFor(ref: TextureRef, set: TextureSet): THREE.Texture {
+  return typeof ref === 'string' ? set[ref] : fileTexture(ref.file);
 }
