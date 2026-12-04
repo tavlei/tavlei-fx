@@ -19,6 +19,7 @@ export function anchorPosition(
     from[1] + (to[1] - from[1]) * s,
     from[2] + (to[2] - from[2]) * s,
   ];
-  if (fx.motion.kind === 'arc') pos[1] += fx.motion.height * 4 * s * (1 - s);
+  // arc: bulge of `height` at mid travel; homing: the same bulge when `height` is set (none = straight)
+  if (fx.motion.kind === 'arc' || fx.motion.kind === 'homing') pos[1] += (fx.motion.height ?? 0) * 4 * s * (1 - s);
   return pos;
 }

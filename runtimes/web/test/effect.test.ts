@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { hitTime, rampFor, stopFade, tintGradient, type Fxir } from '@tavlei-fx/spec';
 import { bakeRamp } from '@tavlei-fx/compiler';
+import { ColorOverLife } from 'three.quarks';
 import { materialHook } from '../src/material-hook';
 import { palettes as defaultPalettes } from '../src/generated/palettes';
 import { playFx } from '../src/effect';
@@ -129,5 +130,22 @@ describe('playFx', () => {
     const neutral = rampFor(defaultPalettes, 'neutral', banded.style);
     expect(rampOf('neutral')).toEqual(Array.from(bakeRamp(tintGradient(authored, neutral))));
     expect(rampOf('neutral')).not.toEqual(rampOf('fire'));
+  });
+  it('tint fallback keeps the value steps of an emitter whose material picks element ramp stops by luma', () => {
+    const steps = structuredClone(loopMin) as unknown as Fxir;
+    const node = steps.materials!.flame!.nodes.find((n) => n.node === 'ramp')! as { input: string };
+    const gradient = [{ t: 0, color: '#ffffff', a: 1 }, { t: 0.5, color: '#898989', a: 1 }, { t: 1, color: '#898989', a: 0 }];
+    steps.emitters[0]!.colorOverLifetime = gradient;
+    steps.elements.fire = { gradients: {} };
+    const colourOf = (element: string) => {
+      const inst = playFx(steps, { from: [0, 1, 0], to: [0, 1, 0], element });
+      const sys = (inst as unknown as { systems: { behaviors: unknown[] }[] }).systems[0]!;
+      const b = sys.behaviors.find((x) => x instanceof ColorOverLife) as ColorOverLife;
+      return JSON.stringify(b.color);
+    };
+    node.input = 'alpha'; // colour does not pick stops: tinted like any gradient
+    expect(colourOf('neutral')).not.toBe(colourOf('fire'));
+    node.input = 'luma'; // colours are steps: left alone, the ramp node recolours them
+    expect(colourOf('neutral')).toBe(colourOf('fire'));
   });
 });

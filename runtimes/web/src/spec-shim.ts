@@ -11,7 +11,7 @@ export {
 } from '../../../spec/src/semantics/clock';
 export { shakeOffset } from '../../../spec/src/semantics/shake';
 export { proceduralMesh, type MeshData } from '../../../spec/src/semantics/meshes';
-export { rampFor, tintGradient, tintMaterials, type ElementRamp } from '../../../spec/src/palettes';
+export { rampFor, tintGradient, tintMaterials, tintsEmitterGradient, type ElementRamp } from '../../../spec/src/palettes';
 export { notFound, suggestIds, defaultStyle, STYLE_ORDER } from '../../../spec/src/suggest';
 export { NODE_ORDER, type MaterialNode, type MaterialStack } from '../../../spec/src/material';
 export { srgbToLinear, linearToSrgb } from '../../../spec/src/semantics/render';

@@ -59,6 +59,17 @@ namespace Tavlei.Fx.Core
             return o;
         }
 
+        /// <summary>Whether the tint fallback recolours an emitter's gradient. Not when its material has a ramp node with input
+        /// "luma" and gradient "element": the colours are value steps that pick ramp stops, so recolouring would pick the
+        /// wrong ones. Same as tintsEmitterGradient in spec/src/palettes.ts.</summary>
+        public static bool TintsEmitter(IReadOnlyDictionary<string, FxMaterialStack> materials, string material)
+        {
+            if (material == null || materials == null || !materials.TryGetValue(material, out var stack) || stack == null) return true;
+            foreach (var n in stack.Nodes)
+                if (n.Node == "ramp" && n.Input == "luma" && n.ElementGradient) return false;
+            return true;
+        }
+
         /// <summary>Tint fallback for a material stack: ramp nodes with an authored gradient are recoloured with <see cref="Apply"/>
         /// (hard bands stay hard); "element" ramps and other nodes are shared unchanged. Null stays null. Same as tintMaterials
         /// in spec/src/palettes.ts.</summary>

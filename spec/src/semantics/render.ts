@@ -5,7 +5,9 @@
  * Stretched billboard (`render.mode: 'stretched'`): the quad is `size` wide across the velocity and
  * `size + speed * stretch` long along it (metres; `stretch` is in seconds), with its head at the particle and its tail
  * behind it. At rest it is a round billboard; `stretch` adds the distance the particle covers in `stretch` seconds.
- * Speed is the particle's current speed, gravity included.
+ * Speed is the particle's current speed, gravity and the emitter's `velocity` drift included (the sprite stretches
+ * along its drift; Unity's velocityOverLifetime does the same). With no velocity at all the axis is undefined and the
+ * sprite is a round billboard (view-space +x is the nominal axis).
  */
 export function stretchedLength(size: number, speed: number, stretch: number): number {
   return size + speed * stretch;
