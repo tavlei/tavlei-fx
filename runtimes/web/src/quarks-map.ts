@@ -44,8 +44,16 @@ function linear(hex: string): QVector3 {
   return new QVector3(c.r, c.g, c.b);
 }
 
+/** Gap that replaces a zero-width segment between two keys at one t (a hard band edge). */
+const EDGE = 1e-5;
+
 export function toColorOverLife(g: Gradient): ColorOverLife {
-  const keys = g.length > 0 && g[0]!.t > 0 ? [{ ...g[0]!, t: 0 }, ...g] : g;
+  const keys = (g.length > 0 && g[0]!.t > 0 ? [{ ...g[0]!, t: 0 }, ...g] : g).map((k) => ({ ...k }));
+  // three.quarks lerps over a zero-width segment as 0/0 and returns NaN exactly at a hard band edge (a transparent
+  // black quad in the render): pull the earlier key of each pair a hair back.
+  for (let i = keys.length - 1; i > 0; i--) {
+    if (keys[i - 1]!.t >= keys[i]!.t) keys[i - 1]!.t = Math.max(0, keys[i]!.t - EDGE);
+  }
   return new ColorOverLife(
     new QGradient(
       keys.map((k) => [linear(k.color), k.t] as [QVector3, number]),
