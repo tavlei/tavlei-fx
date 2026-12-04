@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { loadPalettes, loadTaxonomy, rampFor, tintGradient, tintMaterials } from '../src/index';
+import { loadPalettes, loadTaxonomy, rampFor, tintGradient, tintMaterials, tintsEmitterGradient } from '../src/index';
 
 const tax = loadTaxonomy(fileURLToPath(new URL('../../taxonomy', import.meta.url)));
 const vec = JSON.parse(readFileSync(new URL('../test-vectors/tint.json', import.meta.url), 'utf8'));
@@ -33,4 +33,7 @@ describe('palettes', () => {
     expect(vec.stack.materials).toEqual(before); // input not mutated
     expect(tintMaterials(undefined, vec.ramp)).toBeUndefined();
   });
+  for (const c of vec.selectors.cases)
+    it(`tint vector: element ramp steps: ${c.name}`, () =>
+      expect(tintsEmitterGradient(vec.selectors.materials, c.material ?? undefined)).toBe(c.tints));
 });
