@@ -1,0 +1,183 @@
+{
+ "note": "planMaterial vectors (T6): ramp is the 256x1 RGBA8 sRGB strip as hex; element ramps from taxonomy/element.yaml via rampFor(element, style).",
+ "cases": [
+  {
+   "name": "flipbook soft emissive",
+   "stack": {
+    "nodes": [
+     {
+      "node": "flipbook",
+      "blend": true
+     },
+     {
+      "node": "soft",
+      "distance": 0.3
+     },
+     {
+      "node": "emissive",
+      "intensity": 2.5
+     }
+    ]
+   },
+   "element": "fire",
+   "style": "toon",
+   "blend": "additive",
+   "plan": {
+    "shader": "Tavlei/FX/Particle",
+    "blend": "additive",
+    "keywords": [
+     "_TFX_FLIPBOOK",
+     "_TFX_SOFT",
+     "_TFX_EMISSIVE"
+    ],
+    "floats": {
+     "_TfxFlipbookBlend": 1,
+     "_TfxSoftDistance": 0.3,
+     "_TfxEmissiveIntensity": 2.5
+    },
+    "vectors": {},
+    "ramp": null
+   }
+  },
+  {
+   "name": "noise ramp element dissolve",
+   "stack": {
+    "nodes": [
+     {
+      "node": "noise",
+      "scale": 1.5,
+      "scroll": [
+       0.2,
+       -0.1
+      ],
+      "octaves": 3,
+      "seed": 7
+     },
+     {
+      "node": "ramp",
+      "input": "mask",
+      "gradient": "element"
+     },
+     {
+      "node": "dissolve",
+      "from": 0,
+      "to": 1,
+      "edge": 0.1,
+      "edgeColor": "#ffe0a0"
+     }
+    ]
+   },
+   "element": "fire",
+   "style": "toon",
+   "blend": "alpha",
+   "plan": {
+    "shader": "Tavlei/FX/Particle",
+    "blend": "alpha",
+    "keywords": [
+     "_TFX_NOISE",
+     "_TFX_RAMP",
+     "_TFX_DISSOLVE"
+    ],
+    "floats": {
+     "_TfxNoiseScale": 1.5,
+     "_TfxNoiseOctaves": 3,
+     "_TfxNoiseSeed": 7,
+     "_TfxDissolveFrom": 0,
+     "_TfxDissolveTo": 1,
+     "_TfxDissolveEdge": 0.1
+    },
+    "vectors": {
+     "_TfxNoiseScroll": [
+      0.2,
+      -0.1,
+      0,
+      0
+     ],
+     "_TfxRampInput": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "_TfxDissolveEdgeColor": [
+      1,
+      0.7454042095403874,
+      0.35153259950043936,
+      1
+     ]
+    },
+    "ramp": "3a0a08ff3d0b08ff410b08ff440c08ff470c08ff4a0d08ff4c0d08ff4f0e08ff510e09ff540f09ff560f09ff581009ff5a1009ff5d1009ff5f1109ff611109ff631209ff641209ff661209ff681309ff6a1309ff6c1409ff6d1409ff6f1409ff71150aff72150aff74150aff75160aff77160aff79160aff7a170aff7c170aff7d170aff7e180aff80180aff81180aff83190aff84190aff85190aff87190bff881a0bff891a0bff8a1a0bff8c1b0bff8d1b0bff8e1b0bff8f1b0bff911c0bff921c0bff931c0bff941d0bff951d0bff961d0bff971d0bff991e0bff9a1e0bff9b1e0cff9c1e0cff9d1f0cff9e1f0cff9f1f0cffa01f0cffa1200cffa2200cffa3200cffa5220cffa6240cffa8250cffa9270dffab280dffac2a0dffae2b0dffaf2d0dffb12e0dffb22f0effb3300effb5320effb6330effb7340effb9350effba360effbb370effbd380fffbe390fffbf3a0fffc03b0fffc23c0fffc33d0fffc43e0fffc53f10ffc64010ffc84010ffc94110ffca4210ffcb4310ffcc4410ffcd4510ffcf4511ffd04611ffd14711ffd24811ffd34911ffd44911ffd54a11ffd64b11ffd74b11ffd84c12ffda4d12ffdb4e12ffdc4e12ffdd4f12ffde5012ffdf5012ffe05112ffe15213ffe25213ffe35313ffe45413ffe55413ffe65513ffe75513ffe85613ffe95713ffea5714ffeb5814ffec5914ffed5914ffee5a14ffee5b15ffee5d16ffef5f17ffef6218ffef6419fff0661afff0681afff0691bfff06b1cfff16d1dfff16f1efff1711ffff1721ffff27420fff27621fff27721fff37922fff37b23fff37c24fff37e24fff47f25fff48125fff48226fff48327fff58527fff58628fff58828fff68929fff68a2afff68c2afff68d2bfff78e2bfff7902cfff7912cfff7922dfff8932dfff8952efff8962efff8972ffff9982ffff99930fff99b30fffa9c31fffa9d31fffa9e32fffa9f32fffba033fffba133fffba234fffba334fffca535fffca635fffca735fffca836fffda936fffdaa37fffdab37fffdac37fffead38fffeae38fffeaf39fffeb039ffffb13affffb23affffb33effffb444ffffb548ffffb74dffffb851ffffb955ffffba59ffffbb5cffffbd60ffffbe63ffffbf66ffffc069ffffc16cffffc26fffffc371ffffc474ffffc677ffffc779ffffc87bffffc97effffca80ffffcb82ffffcc85ffffcd87ffffce89ffffcf8bffffd08dffffd18fffffd291ffffd393ffffd495ffffd597ffffd699ffffd79bffffd89cffffd99effffdaa0ffffdba2ffffdca3ffffdda5ffffdea7ffffdfa8ffffe0aaffffe0abffffe1adffffe2afffffe3b0ffffe4b2ffffe5b3ffffe6b5ffffe7b6ffffe8b8ffffe9b9ffffe9baffffeabcffffebbdffffecbfffffedc0ffffeec1ffffefc3ffffefc4fffff0c5fffff1c7fffff2c8ff"
+   }
+  },
+  {
+   "name": "distortion ramp gradient fresnel",
+   "stack": {
+    "nodes": [
+     {
+      "node": "distortion",
+      "strength": 0.1,
+      "scale": 3,
+      "scroll": [
+       0,
+       0.5
+      ]
+     },
+     {
+      "node": "ramp",
+      "input": "alpha",
+      "gradient": [
+       {
+        "t": 0,
+        "color": "#000000",
+        "a": 0
+       },
+       {
+        "t": 1,
+        "color": "#80c0ff",
+        "a": 1
+       }
+      ]
+     },
+     {
+      "node": "fresnel",
+      "power": 3,
+      "bias": 0
+     }
+    ]
+   },
+   "element": "ice",
+   "style": "realistic",
+   "blend": "premultiplied",
+   "plan": {
+    "shader": "Tavlei/FX/Particle",
+    "blend": "premultiplied",
+    "keywords": [
+     "_TFX_DISTORTION",
+     "_TFX_RAMP",
+     "_TFX_FRESNEL"
+    ],
+    "floats": {
+     "_TfxDistortionStrength": 0.1,
+     "_TfxDistortionScale": 3,
+     "_TfxFresnelPower": 3,
+     "_TfxFresnelBias": 0
+    },
+    "vectors": {
+     "_TfxDistortionScroll": [
+      0,
+      0.5,
+      0,
+      0
+     ],
+     "_TfxRampInput": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    "ramp": "0000000003070d01060d160208121c030b1622040e1a2605101d2a0612202e0714233208152535091727380a182a3b0b1a2c3d0c1b2e400d1c2f420e1e31450f1f3347102035491121364b1222384d1323394f14243b5115253c5316263e5517273f56182840581929425a1a2a435c1b2b445d1c2b455f1d2c46601e2d48621f2e4963202f4a65212f4b6622304c6823314d6924324e6a25324f6c2633506d2734516e28345270293553712a3654722b3655732c3756752d3857762e3858772f39597830395a79313a5a7a323b5b7c333b5c7d343c5d7e353c5e7f363d5f80373d6081383e6082393f61833a3f62843b4063853c4063863d4164873e4165883f4266894042678a4143678b4243688c4344698d4444698e45456a8f46456b9047466c9148466c9249476d934a476e944b486e944c486f954d4970964e4970974f4a7198504a7299514a729a524b739b534b749b544c749c554c759d564d769e574d769f584e779f594e77a05a4e78a15b4f79a25c4f79a35d507aa35e507ba45f517ba560517ca661517ca762527da763527da864537ea965537faa66537faa675480ab685480ac695481ad6a5581ad6b5582ae6c5683af6d5683af6e5684b06f5784b1705785b2715885b2725886b3735886b4745987b4755987b5765988b6775a88b6785a89b7795a8ab87a5b8ab97b5b8bb97c5b8bba7d5c8cbb7e5c8cbb7f5d8dbc805d8dbd815d8ebd825e8ebe835e8fbe845e8fbf855f90c0865f90c0875f91c1886091c2896091c28a6092c38b6192c48c6193c48d6193c58e6294c58f6294c6906295c7916395c7926396c8936396c8946497c9956497ca966498ca976498cb986599cb996599cc9a6599cd9b669acd9c669ace9d669bce9e679bcf9f679cd0a0679cd0a1689dd1a2689dd1a3689dd2a4689ed2a5699ed3a6699fd4a7699fd4a86aa0d5a96aa0d5aa6aa0d6ab6ba1d6ac6ba1d7ad6ba2d7ae6ba2d8af6ca3d8b06ca3d9b16ca3dab26da4dab36da4dbb46da5dbb56da5dcb66ea5dcb76ea6ddb86ea6ddb96fa7deba6fa7debb6fa7dfbc6fa8dfbd70a8e0be70a9e0bf70a9e1c070a9e2c171aae2c271aae3c371abe3c472abe4c572abe4c672ace5c772ace5c873ade6c973ade6ca73ade7cb73aee7cc74aee8cd74aee8ce74afe9cf74afe9d075b0ead175b0ead275b0ebd375b1ebd476b1ecd576b1ecd676b2edd777b2edd877b3eed977b3eeda77b3eedb78b4efdc78b4efdd78b4f0de78b5f0df79b5f1e079b6f1e179b6f2e279b6f2e37ab7f3e47ab7f3e57ab7f4e67ab8f4e77bb8f5e87bb8f5e97bb9f6ea7bb9f6eb7bb9f6ec7cbaf7ed7cbaf7ee7cbbf8ef7cbbf8f07dbbf9f17dbcf9f27dbcfaf37dbcfaf47ebdfbf57ebdfbf67ebdfbf77ebefcf87fbefcf97fbefdfa7fbffdfb7fbffefc80bffefd80c0fffe80c0ffff"
+   }
+  }
+ ]
+}
