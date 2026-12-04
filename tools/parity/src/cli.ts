@@ -1,10 +1,9 @@
 import { writeFileSync } from "node:fs";
+import { parseArgs } from "./args";
 import { compareDirs, judge, thresholds } from "./compare";
 
 const args = process.argv.slice(2);
-const oi = args.indexOf("--out");
-const out = oi >= 0 ? args[oi + 1] : undefined;
-const dirs = args.filter((_, i) => i !== oi && i !== oi + 1);
+const { dirs, out } = parseArgs(args);
 if (dirs.length !== 2) {
   console.error("usage: npm run parity -- <webDir> <unityDir> [--out report.json]");
   process.exit(2);
