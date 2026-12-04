@@ -15,6 +15,7 @@ export type MaterialPlan = {
 
 export const RAMP_WIDTH = 256;
 const RAMP_INPUT = { mask: [1, 0, 0, 0], alpha: [0, 1, 0, 0], luma: [0, 0, 1, 0] } as const;
+const REFRACTION_SOURCE = { noise: [1, 0, 0, 0], radial: [0, 1, 0, 0], normal: [0, 0, 1, 0] } as const;
 
 const hexLinear = (hex: string): [number, number, number] =>
   [1, 3, 5].map((i) => srgbToLinear(parseInt(hex.slice(i, i + 2), 16) / 255)) as [number, number, number];
@@ -38,6 +39,11 @@ function values(n: MaterialNode): Record<string, number | [number, number, numbe
       return { distance: n.distance };
     case 'emissive':
       return { intensity: n.intensity };
+    case 'refraction':
+      return {
+        strength: n.strength, scale: n.scale, scroll: [n.scroll[0], n.scroll[1], 0, 0],
+        source: [...REFRACTION_SOURCE[n.source]] as [number, number, number, number],
+      };
   }
 }
 

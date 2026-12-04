@@ -78,5 +78,18 @@ namespace Tavlei.Fx.Testbed.Tests
             Assert.IsTrue(asset.supportsCameraDepthTexture);
             Assert.IsTrue(asset.supportsCameraOpaqueTexture);
         }
+
+        [Test]
+        public void View_side_is_the_default_camera_and_elevated_looks_down()
+        {
+            var dir = RunList("view", "[{\"fx\":\"FX\",\"element\":\"fire\",\"seed\":1,\"out\":\"OUT/default\"}," +
+                                      "{\"fx\":\"FX\",\"element\":\"fire\",\"seed\":1,\"out\":\"OUT/side\",\"view\":\"side\"}," +
+                                      "{\"fx\":\"FX\",\"element\":\"fire\",\"seed\":1,\"out\":\"OUT/elevated\",\"view\":\"elevated\"}]");
+            byte[] Frame(string sub) => File.ReadAllBytes(Path.Combine(dir, sub, "frame_06.png"));
+            CollectionAssert.AreEqual(Frame("default"), Frame("side"), "side = the rig camera, byte for byte");
+            CollectionAssert.AreNotEqual(Frame("default"), Frame("elevated"));
+            Assert.Throws<System.ArgumentException>(() =>
+                RunList("view-bad", "[{\"fx\":\"FX\",\"element\":\"fire\",\"seed\":1,\"out\":\"OUT/a\",\"view\":\"top\"}]"));
+        }
     }
 }

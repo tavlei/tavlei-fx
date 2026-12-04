@@ -44,7 +44,15 @@ namespace Tavlei.Fx.Core
             new[] { -0.5, 0.0, 0.34 }, new[] { -0.25, -0.433, 0.37 }, new[] { 0.25, -0.433, 0.33 },
         };
 
-        private static bool IsHard(string name) => name == "disc" || name == "ring_hard" || name == "star" || name == "puff";
+        /// <summary>Rays of <c>flash</c> as (cos, sin, length); same as FLASH_RAYS in TS.</summary>
+        private static readonly double[][] FlashRays =
+        {
+            new[] { 1.0, 0.0, 0.95 }, new[] { 0.5, 0.8660254037844386, 0.75 }, new[] { -0.5, 0.8660254037844386, 0.75 },
+        };
+        private const double FlashRayWidth = 0.14;
+
+        private static bool IsHard(string name) => name == "disc" || name == "ring_hard" || name == "star" || name == "puff" ||
+                                                   name == "streak" || name == "crescent" || name == "flash";
 
         /// <summary>Hard-edged masks: inside test at a point of the -1..1 square (only + - * and sqrt, as in TS).</summary>
         private static bool InsideHard(string name, double px, double py)
@@ -58,6 +66,24 @@ namespace Tavlei.Fx.Core
                 var ay = Math.Abs(py);
                 return 0.7 * (Math.Sqrt(ax) + Math.Sqrt(ay)) + 0.3 * (ax + ay) <= 0.95;
             }
+            if (name == "streak")
+            {
+                var hx = px - 0.6;
+                if (hx * hx + py * py <= 0.0625) return true;
+                return px >= -0.95 && px <= 0.6 && Math.Abs(py) <= (0.25 * (px + 0.95)) / 1.55;
+            }
+            if (name == "crescent")
+            {
+                var iy = py - 0.3;
+                return d2 <= 0.81 && px * px + iy * iy > 0.49;
+            }
+            if (name == "flash")
+            {
+                if (d2 <= 0.0484) return true;
+                foreach (var r in FlashRays)
+                    if (Math.Abs(px * r[0] + py * r[1]) / r[2] + Math.Abs(py * r[0] - px * r[1]) / FlashRayWidth <= 1) return true;
+                return false;
+            }
             foreach (var l in PuffLobes)
                 if ((px - l[0]) * (px - l[0]) + (py - l[1]) * (py - l[1]) <= l[2] * l[2]) return true;
             return false;
@@ -70,7 +96,7 @@ namespace Tavlei.Fx.Core
         public static byte[] Alpha(string name, int size)
         {
             if (name != "soft_circle" && name != "ring" && name != "spark" && name != "noise" && !IsHard(name))
-                throw new FxirException("texture", "unknown texture \"" + name + "\", expected soft_circle | ring | spark | noise | disc | ring_hard | star | puff");
+                throw new FxirException("texture", "unknown texture \"" + name + "\", expected soft_circle | ring | spark | noise | disc | ring_hard | star | puff | streak | crescent | flash");
             var o = new byte[size * size];
             var c = size / 2.0;
             for (var y = 0; y < size; y++)

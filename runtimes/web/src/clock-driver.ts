@@ -58,8 +58,11 @@ export class ClockDriver {
     return events;
   }
 
-  stop(): void {
+  /** Returns true when this call started the stop (loop / compound, first call). */
+  stop(): boolean {
+    const before = this.s;
     this.s = requestStop(this.fx, this.s);
+    return this.s !== before;
   }
 
   /** Returns true when the proc phase restarted. */

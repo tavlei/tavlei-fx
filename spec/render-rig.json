@@ -3,6 +3,10 @@
   "background": "#101014",
   "fovDegrees": 40,
   "camera": { "position": [0, 1.5, 6], "lookAt": [0, 1, 0] },
+  "views": {
+    "about": "Camera per view (FXIR rigView, or --view on the render commands). side = camera (about 5 degrees above the effect plane, the default; reference frames use it). elevated: same distance to lookAt, 35 degrees above the plane (35 is a guess by Claude, not set by the owner), for ground rings and decals.",
+    "elevated": { "position": [0, 4.45, 4.93], "lookAt": [0, 1, 0] }
+  },
   "from": [-1.4, 1, 0],
   "to": [1.4, 1, 0],
   "frames": 12,

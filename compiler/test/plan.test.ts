@@ -20,8 +20,8 @@ const palettes = loadPalettes(loadTaxonomy(fileURLToPath(new URL('../../taxonomy
 const hex = (b: Uint8Array | null) => (b ? Buffer.from(b).toString('hex') : null);
 
 describe('planMaterial', () => {
-  it('plans.json has 3 stacks, one with ramp "element"', () => {
-    expect(vec.cases).toHaveLength(3);
+  it('plans.json has 6 stacks (one with ramp "element", one per refraction source)', () => {
+    expect(vec.cases).toHaveLength(6);
     expect(vec.cases.some((c) => c.stack.nodes.some((n) => n.node === 'ramp' && n.gradient === 'element'))).toBe(true);
   });
 

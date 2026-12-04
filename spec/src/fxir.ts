@@ -50,7 +50,7 @@ const TextureFile = z.strictObject({
     .regex(/^textures\/.+/, 'expected a repo-relative path under "textures/", like "textures/smoke.png"')
     .refine(noDotDot, { message: 'use "/" separators and no ".." in texture paths' }),
 });
-const TextureRef = z.union([z.enum(['soft_circle', 'ring', 'spark', 'noise', 'disc', 'ring_hard', 'star', 'puff']), TextureFile]);
+const TextureRef = z.union([z.enum(['soft_circle', 'ring', 'spark', 'noise', 'disc', 'ring_hard', 'star', 'puff', 'streak', 'crescent', 'flash']), TextureFile]);
 
 const segments = z.number().int().min(3).max(256);
 const MeshFile = z.strictObject({
@@ -127,6 +127,7 @@ const Emitter = z.strictObject({
     blend: z.enum(['additive', 'alpha', 'premultiplied']),
     intensity: nonNeg,
     material: z.string().min(1).optional(),
+    cull: z.enum(['none', 'back', 'front']).optional(),
   }),
 });
 
@@ -175,6 +176,7 @@ export const FxirSchema = z
     feel: z
       .strictObject({ shake: z.array(Shake).optional(), hitstop: z.strictObject({ seconds: pos }).optional() })
       .optional(),
+    rigView: z.enum(['side', 'elevated']).optional(),
   })
   .superRefine((fx, ctx) => {
     const bad = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message });
@@ -245,6 +247,8 @@ export const FxirSchema = z
 
       if (e.render.mode === 'mesh' && !e.render.mesh)
         bad(at('render', 'mesh'), 'render.mode "mesh" needs render.mesh (procedural or { file })');
+      if (e.render.cull !== undefined && e.render.mode !== 'mesh')
+        bad(at('render', 'cull'), 'render.cull works only with render.mode "mesh"; remove it from sprite emitters');
       if (e.rotation3d && e.render.mode !== 'mesh')
         bad(at('rotation3d'), 'rotation3d works only with render.mode "mesh"; use rotation for sprites');
 
@@ -254,6 +258,8 @@ export const FxirSchema = z
         if (!stack) bad(at('render', 'material'), `unknown material "${m}", expected ${quoted(materialNames) || '(no materials defined)'}`);
         else if (stack.nodes.some((n) => n.node === 'flipbook') && !e.textureSheet)
           bad(at('render', 'material'), `material "${m}" uses a flipbook node; emitter "${e.id}" needs a textureSheet`);
+        else if (stack.nodes.some((n) => n.node === 'refraction') && e.render.blend === 'additive')
+          bad(at('render', 'material'), `material "${m}" uses a refraction node; emitter "${e.id}" needs render.blend "alpha" or "premultiplied" (additive would add the scene to itself)`);
       }
     });
 
@@ -292,8 +298,10 @@ export type Shape =
   | { type: 'sphere'; radius: number }
   | { type: 'cone'; angle: number; radius: number }
   | { type: 'circle'; radius: number };
-/** `disc`, `ring_hard`, `star`, `puff`: hard-edged toon masks (semantics/textures.ts). */
-export type ProceduralTexture = 'soft_circle' | 'ring' | 'spark' | 'noise' | 'disc' | 'ring_hard' | 'star' | 'puff';
+/** `disc`, `ring_hard`, `star`, `puff`: hard-edged toon masks; `streak` (tapered blade streak along +u, head at the
+ * right), `crescent` (slash arc), `flash` (six-ray burst): hard-edged blade and impact masks (semantics/textures.ts). */
+export type ProceduralTexture =
+  | 'soft_circle' | 'ring' | 'spark' | 'noise' | 'disc' | 'ring_hard' | 'star' | 'puff' | 'streak' | 'crescent' | 'flash';
 /** A `{ file }` is repo-relative under `textures/` and needs a sibling `.provenance.json` (checked by buildEffects). */
 export type TextureRef = ProceduralTexture | { file: string };
 export type ProceduralMesh =
@@ -357,6 +365,10 @@ export type Emitter = {
     intensity: number;
     /** Key into `Fxir.materials`. */
     material?: string;
+    /** Mesh mode only: which faces are not drawn. Absent = 'back': only front faces (counter-clockwise towards the
+     * camera; procedural meshes face outward), so a dome shows its near side. 'none' draws both faces (fresnel uses
+     * |n·v|, so back faces add a rim, not a fill); 'front' draws only the inside. */
+    cull?: 'none' | 'back' | 'front';
   };
 };
 /** `intensity` is a curve over the phase, 0..1 time. */
@@ -384,4 +396,7 @@ export type Fxir = {
   materials?: Record<string, MaterialStack>;
   lights?: Light[];
   feel?: { shake?: Shake[]; hitstop?: { seconds: number } };
+  /** Render-rig hint for previews and reference frames (spec/render-rig.json `views`); runtimes ignore it. Absent =
+   * 'side' (the default rig camera). 'elevated' looks down on the effect, for ground rings and decals. */
+  rigView?: 'side' | 'elevated';
 };

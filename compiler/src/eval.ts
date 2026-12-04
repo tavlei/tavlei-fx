@@ -15,10 +15,11 @@ export type CpuInputs = {
   ndotv: number;
   depthFade: number;
   time: number;
+  screenUv?: [number, number]; // needed by `refraction` only
 };
 /** RGBA texels, linear 0..1, row-major, row 0 at v = 0. Sampled bilinear with clamp, texel centres at (i + 0.5)/w. */
 export type CpuTexture = { width: number; height: number; data: ArrayLike<number> };
-export type CpuTextures = { base: CpuTexture; ramp?: CpuTexture | null };
+export type CpuTextures = { base: CpuTexture; ramp?: CpuTexture | null; scene?: CpuTexture | null };
 
 export type EvalEnv = {
   inputs: CpuInputs;
@@ -92,6 +93,7 @@ export function evalExpr(e: Expr, env: EvalEnv, memo = new Map<Expr, number[]>()
       break;
     case 'input': {
       const x = env.inputs[e.name as InputName];
+      if (x === undefined) throw new Error(`input "${e.name}" has no value`);
       out = typeof x === 'number' ? [x] : [...x];
       break;
     }
@@ -108,7 +110,7 @@ export function evalExpr(e: Expr, env: EvalEnv, memo = new Map<Expr, number[]>()
       break;
     }
     case 'sample': {
-      const t = e.tex === 'base' ? env.tex.base : env.tex.ramp;
+      const t = env.tex[e.tex];
       if (!t) throw new Error(`texture "${e.tex}" is missing`);
       const [u, v] = r(e.uv);
       out = sampleTexture(t, u!, v!);

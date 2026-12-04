@@ -6,7 +6,9 @@ export type TextureName = ProceduralTexture;
  * effect builds only the textures it uses; see `touchTextures`). */
 export type TextureSet = Record<TextureName, THREE.DataTexture>;
 // New names go at the end: touchTextures builds in this order, and three draws Math.random per texture (pinned sheets).
-export const TEXTURE_NAMES: readonly TextureName[] = ['soft_circle', 'ring', 'spark', 'noise', 'disc', 'ring_hard', 'star', 'puff'];
+export const TEXTURE_NAMES: readonly TextureName[] = [
+  'soft_circle', 'ring', 'spark', 'noise', 'disc', 'ring_hard', 'star', 'puff', 'streak', 'crescent', 'flash',
+];
 
 const SIZE = 64;
 const cache = new Map<TextureName, THREE.DataTexture>();
