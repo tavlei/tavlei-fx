@@ -1,0 +1,8 @@
+{
+  "note": "Copy to inputs.json. One entry per effect; verdict is the Opus/human verdict (pass|revise). Paths are examples, fill from the stage 1 references and rejected drafts.",
+  "items": [
+    { "effect_id": "example/hit-spark", "style": "toon", "round": 1,
+      "dark_sheet": "path/to/dark.png", "light_sheet": "path/to/light.png",
+      "meta": "role=hit element=fire intensity=basic", "reference_verdict": "pass" }
+  ]
+}
