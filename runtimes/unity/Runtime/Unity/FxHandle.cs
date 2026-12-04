@@ -19,6 +19,8 @@ namespace Tavlei.Fx
         readonly bool[] withChildren;
         // Spawning as three.quarks counts it (Core Emission); Unity's emission module stays off while a handle drives.
         readonly Emission[] emission;
+        // Colour / size over lifetime one step late, as three.quarks evaluates them (Core OverLife).
+        readonly Modules.LifeValues[] lifeValues;
         readonly Light[] lights;
         readonly Renderer[] renderers;
         readonly List<(string kind, Action<FxEvent> cb)> listeners = new List<(string, Action<FxEvent>)>();
@@ -49,10 +51,12 @@ namespace Tavlei.Fx
             var byName = new Dictionary<string, ParticleSystem>();
             foreach (var ps in root.GetComponentsInChildren<ParticleSystem>(true)) byName[ps.name] = ps;
             emission = new Emission[n];
+            lifeValues = new Modules.LifeValues[n];
             for (var i = 0; i < n; i++)
             {
                 systems[i] = byName[fx.Emitters[i].Id];
                 withChildren[i] = Modules.SubEmitters.HasSubs(fx.Emitters[i]);
+                lifeValues[i] = Modules.LifeValues.TakeOver(systems[i]);
                 if (!fx.Emitters[i].Sub)
                 {
                     emission[i] = new Emission(fx.Emitters[i], systems[i].main.duration);
@@ -160,6 +164,7 @@ namespace Tavlei.Fx
             }
             for (var i = 0; i < systems.Length; i++)
                 if (fx.Emitters[i].Collision != null) particles = Modules.Collision.KeepAboveGround(systems[i], fx.Emitters[i], particles);
+            for (var i = 0; i < systems.Length; i++) particles = lifeValues[i].Apply(dt, particles);
             var events = play.Advance(dt);
             Steps++;
             foreach (var r in renderers) FxMaterials.SetTime(r, (float)play.Time); // noise / distortion scroll

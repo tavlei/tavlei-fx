@@ -182,5 +182,34 @@ namespace Tavlei.Fx.Testbed.Tests
             }
             finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
         }
+
+        [Test]
+        public void Size_over_life_is_one_step_late_as_on_the_web()
+        {
+            // beam/pillar pillar: one particle at the impact start, life 1.45 s, size curve 0.75 -> 1.3 within 3% of life.
+            // quarks evaluates over-life values at the age before the step adds dt (spec/test-vectors/over-life.json).
+            var fx = FxirParser.Parse(File.ReadAllText(Effect("beam/pillar")));
+            var em = fx.Emitters.Find(e => e.Id == "pillar");
+            var h = FxPlayer.Play(fx, Vector3.zero, Vector3.right, "holy");
+            try
+            {
+                var ps = h.GameObject.transform.Find("pillar").GetComponent<ParticleSystem>();
+                var buf = new ParticleSystem.Particle[1];
+                var dt = 1f / 60f;
+                var guard = 0;
+                while (ps.particleCount == 0 && guard++ < 120) h.Step(dt);
+                Assert.AreEqual(1, ps.particleCount);
+                for (var k = 1; k <= 3; k++)
+                {
+                    ps.GetParticles(buf);
+                    var age = buf[0].startLifetime - buf[0].remainingLifetime;
+                    Assert.AreEqual(k * dt, age, 1e-4f, "age after step " + k);
+                    var want = em.Size.Min * Curves.Evaluate(em.SizeOverLifetime, (k - 1) * dt / em.Lifetime.Min);
+                    Assert.AreEqual(want, buf[0].GetCurrentSize(ps), 1e-3, "size after step " + k);
+                    h.Step(dt);
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
+        }
     }
 }
