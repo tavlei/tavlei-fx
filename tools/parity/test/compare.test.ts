@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PNG } from "pngjs";
-import { compareFrames, judge } from "../src/compare";
+import { compareDirs, compareFrames, frameFiles, judge } from "../src/compare";
 
 const W = 128;
 function frame(draw: (x: number, y: number) => [number, number, number] | null): PNG {
@@ -43,5 +46,40 @@ describe("compareFrames", () => {
     expect(m.iou).toBe(1);
     expect(m.colorDelta).toBe(0);
     expect(m.centroidPx).toBe(0);
+  });
+});
+
+describe("compareDirs", () => {
+  it("compares only frame_NN.png files: sheet.png and other files are not frames", () => {
+    const root = mkdtempSync(join(tmpdir(), "parity-"));
+    try {
+      for (const side of ["web", "unity"]) {
+        const d = join(root, side);
+        mkdirSync(d);
+        const same = PNG.sync.write(disc(64, 64, [255, 128, 0]));
+        writeFileSync(join(d, "frame_00.png"), same);
+        writeFileSync(join(d, "frame_01.png"), same);
+        writeFileSync(join(d, "anim.gif"), "GIF89a");
+        // a contact sheet that differs between the sides would fail the run if it were read as a frame
+        writeFileSync(join(d, "sheet.png"), PNG.sync.write(disc(side === "web" ? 20 : 100, 64, [0, 0, 255])));
+      }
+      expect(frameFiles(join(root, "web"))).toEqual(["frame_00.png", "frame_01.png"]);
+      const res = compareDirs(join(root, "web"), join(root, "unity"), "#000000");
+      expect(res.frames).toHaveLength(2);
+      expect(res.failures).toEqual([]);
+      expect(res.pass).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("orders frames by number, not by name", () => {
+    const root = mkdtempSync(join(tmpdir(), "parity-"));
+    try {
+      for (const f of ["frame_10.png", "frame_2.png", "frame_01.png"]) writeFileSync(join(root, f), "");
+      expect(frameFiles(root)).toEqual(["frame_01.png", "frame_2.png", "frame_10.png"]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });

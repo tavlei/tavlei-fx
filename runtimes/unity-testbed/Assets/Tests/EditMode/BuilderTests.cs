@@ -55,6 +55,24 @@ namespace Tavlei.Fx.Testbed.Tests
         }
 
         [Test]
+        public void Stretched_emitters_get_length_size_plus_speed_times_stretch()
+        {
+            var fx = OrbFixture.Load();
+            var go = Build(fx, "fire");
+            var stretched = 0;
+            foreach (var r in go.GetComponentsInChildren<ParticleSystemRenderer>())
+            {
+                var em = fx.Emitters.Find(e => e.Id == r.name);
+                if (em.Render.Mode != "stretched") continue;
+                stretched++;
+                Assert.AreEqual(ParticleSystemRenderMode.Stretch, r.renderMode, r.name);
+                Assert.AreEqual(1f, r.lengthScale, 1e-6f, r.name);
+                Assert.AreEqual((float)em.Render.Stretch, r.velocityScale, 1e-6f, r.name);
+            }
+            Assert.Greater(stretched, 0, "the orb fixture has a stretched emitter");
+        }
+
+        [Test]
         public void Blend_modes_map_to_additive_and_alpha_materials()
         {
             var fx = OrbFixture.Load();

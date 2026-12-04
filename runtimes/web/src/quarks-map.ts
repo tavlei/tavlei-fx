@@ -132,7 +132,8 @@ export function toQuarksConfig(em: Emitter, gradient: Gradient, textures: Textur
     renderMode: r.mode === 'stretched' ? RenderMode.StretchedBillBoard : RenderMode.BillBoard,
   };
   if (em.rotation !== undefined) params.startRotation = toValue(em.rotation);
-  if (r.mode === 'stretched') params.rendererEmitterSettings = { speedFactor: r.stretch ?? 0, lengthFactor: 0 };
+  // FXIR length = size + speed * stretch; needs the vertex patch in quarks-patch.ts (quarks multiplies both by size).
+  if (r.mode === 'stretched') params.rendererEmitterSettings = { speedFactor: r.stretch ?? 0, lengthFactor: 1 };
   return params;
 }
 

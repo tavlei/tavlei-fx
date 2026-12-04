@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { anchorPosition, hitTime, phaseAt, proceduralTexture, validateFxir, type Fxir } from '../src/index';
+import { anchorPosition, blendPixel, hitTime, phaseAt, proceduralTexture, stretchedLength, validateFxir, type Fxir } from '../src/index';
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const vectors = JSON.parse(readFileSync(here('../test-vectors/semantics.json'), 'utf8'));
@@ -24,6 +24,10 @@ describe('shared semantics vectors', () => {
       else if (c.kind === 'hitTime') expect(hitTime(fx)).toBe(c.expected);
       else if (c.kind === 'texture')
         expect(proceduralTexture(c.name, c.size)[c.y * c.size + c.x]).toBe(c.expected);
+      else if (c.kind === 'stretch')
+        expect(Math.abs(stretchedLength(c.size, c.speed, c.stretch) - c.expected)).toBeLessThanOrEqual(tol);
+      else if (c.kind === 'blend')
+        expect(blendPixel(c.blend, c.dst, c.src, c.intensity, c.alpha)).toEqual(c.expected);
       else throw new Error(`unknown case kind ${c.kind}`);
     });
   });

@@ -62,6 +62,8 @@ describe('toQuarksConfig', () => {
   it('maps render mode and phase length', () => {
     const cfg = toQuarksConfig(emitter({ mode: 'stretched', stretch: 2 }), base.colorOverLifetime, textures);
     expect(cfg.renderMode).toBe(RenderMode.StretchedBillBoard);
+    // FXIR length = size + speed * stretch: velocity term scaled by stretch, one size of base length (with the shader patch).
+    expect(cfg.rendererEmitterSettings).toEqual({ speedFactor: 2, lengthFactor: 1 });
     expect(toQuarksConfig(base, base.colorOverLifetime, textures).renderMode).toBe(RenderMode.BillBoard);
   });
 });

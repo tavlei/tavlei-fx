@@ -1,5 +1,8 @@
 // Runs inside headless Chromium (bundled by esbuild). Renders the 12 rig frames and returns PNG data URLs.
 import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { playFx } from '../../../runtimes/web/src/effect';
 import type { Fxir } from '@tavlei-fx/spec';
 
@@ -38,13 +41,22 @@ function renderFrames(fx: Fxir, rig: Rig, element: string, seed: number): string
   renderer.setSize(w, h, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
-  renderer.setClearColor(new THREE.Color(rig.background), 1);
 
   const scene = new THREE.Scene();
+  // Scene background, not setClearColor: three converts a clear colour for the target bound when it is set (the canvas).
+  scene.background = new THREE.Color(rig.background);
   const camera = new THREE.PerspectiveCamera(rig.fovDegrees, w / h, 0.1, 100);
   camera.position.fromArray(rig.camera.position);
   camera.lookAt(new THREE.Vector3().fromArray(rig.camera.lookAt));
   camera.updateMatrixWorld(true);
+
+  // FXIR blends in linear light (spec/src/semantics/render.ts): draw into a linear half-float target, then encode to
+  // sRGB once in the output pass. Drawing straight to the canvas would blend sRGB-encoded values.
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType }));
+  composer.setPixelRatio(1);
+  composer.setSize(w, h);
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(new OutputPass());
 
   const inst = playFx(fx, { element, from: rig.from, to: rig.to, seed });
   scene.add(inst.object);
@@ -57,9 +69,10 @@ function renderFrames(fx: Fxir, rig: Rig, element: string, seed: number): string
       inst.step(STEP);
       steps++;
     }
-    renderer.render(scene, camera);
+    composer.render();
     out.push(canvas.toDataURL('image/png'));
   }
+  composer.dispose();
   renderer.dispose();
   return out;
 }
