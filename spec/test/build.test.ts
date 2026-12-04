@@ -17,7 +17,7 @@ afterEach(() => {
 });
 
 const minimal = (role: string) => `export default {
-  fxir: '0.1', id: 'projectile/x', style: 'toon',
+  fxir: '1.0', id: 'projectile/x', style: 'toon',
   taxonomy: { role: '${role}', attach: ['from_to'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
   duration: 1, seed: 1, phases: [{ name: 'travel', start: 0, end: 1 }], motion: { kind: 'straight' },
   defaultElement: 'fire',

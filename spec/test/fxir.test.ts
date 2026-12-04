@@ -13,7 +13,7 @@ function errorsOf(json: unknown): string[] {
   return r.errors;
 }
 
-describe('FXIR v0', () => {
+describe('FXIR v1 (orb fixture)', () => {
   it('validates the minimal orb fixture', () => {
     const r = validateFxir(load());
     expect(r.ok).toBe(true);
@@ -63,7 +63,7 @@ describe('FXIR v0', () => {
   it('error names path and allowed values for bad blend', () => {
     const j = load();
     j.emitters[0].render.blend = 'add';
-    expect(errorsOf(j)).toContain('emitters[0].render.blend: expected "additive" | "alpha", got "add"');
+    expect(errorsOf(j)).toContain('emitters[0].render.blend: expected "additive" | "alpha" | "premultiplied", got "add"');
   });
 
   it('exported JSON schema equals z.toJSONSchema(FxirSchema)', () => {

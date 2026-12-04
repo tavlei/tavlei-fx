@@ -426,7 +426,7 @@ export const effects: Record<EffectId, unknown> = {
         ],
         "loop": false,
         "maxParticles": 8,
-        "phase": "charge",
+        "phase": "anticipation",
         "rate": 0,
         "render": {
           "blend": "additive",
@@ -841,7 +841,7 @@ export const effects: Record<EffectId, unknown> = {
         ]
       }
     ],
-    "fxir": "0.1",
+    "fxir": "1.0",
     "id": "projectile/orb",
     "motion": {
       "height": 0.4,
@@ -850,7 +850,7 @@ export const effects: Record<EffectId, unknown> = {
     "phases": [
       {
         "end": 0.3,
-        "name": "charge",
+        "name": "anticipation",
         "start": 0
       },
       {

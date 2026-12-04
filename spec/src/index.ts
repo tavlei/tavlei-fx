@@ -1,4 +1,6 @@
 export * from './fxir';
+export * from './material';
+export { MAX_GRADIENT_KEYS } from './primitives';
 export { validateFxir, type ValidationResult } from './validate';
 export { loadTaxonomy, checkTaxonomyRefs, type Taxonomy } from './taxonomy';
 export { phaseAt, hitTime } from './semantics/timeline';

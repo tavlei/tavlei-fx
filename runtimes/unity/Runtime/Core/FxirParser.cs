@@ -6,10 +6,14 @@ using Newtonsoft.Json.Linq;
 
 namespace Tavlei.Fx.Core
 {
-    /// <summary>Parses FXIR 0.1 JSON. Trusts files built by the compiler but rejects bad enums and shapes with the JSON path.</summary>
+    /// <summary>Parses FXIR 1.0 JSON (stage 0 subset; full v1 fields come in stage 1 T7). Trusts files built by the compiler but rejects bad enums and shapes with the JSON path.</summary>
     public static class FxirParser
     {
-        private static readonly string[] PhaseNames = { "charge", "travel", "impact", "linger" };
+        private static readonly string[] PhaseNames =
+        {
+            "telegraph", "anticipation", "release", "travel", "impact", "hold", "linger", "dissipation",
+            "intro", "loop", "outro", "proc",
+        };
         private static readonly string[] Anchors = { "source", "projectile", "target" };
         private static readonly string[] Spaces = { "local", "world" };
         private static readonly string[] Modes = { "billboard", "stretched" };
@@ -33,7 +37,7 @@ namespace Tavlei.Fx.Core
             }
 
             var version = Str(root, "fxir", "");
-            if (version != "0.1") throw new FxirException("fxir", "unsupported version \"" + version + "\", expected 0.1");
+            if (version != "1.0") throw new FxirException("fxir", "unsupported version \"" + version + "\", expected 1.0");
 
             var fx = new FxirEffect
             {

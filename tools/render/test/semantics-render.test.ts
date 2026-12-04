@@ -12,13 +12,13 @@ const bg = [0x10, 0x10, 0x14];
 
 function effect(emitters: object[]): object {
   return {
-    fxir: '0.1', id: 'test/render_semantics', style: 'test',
+    fxir: '1.0', id: 'test/render_semantics', style: 'test',
     taxonomy: { role: 'test', attach: ['world'], lifecycle: 'one_shot', intensity: 'low', perf: 'pc' },
     duration: 2, seed: 1,
-    phases: [{ name: 'charge', start: 0, end: 1 }, { name: 'impact', start: 1, end: 2 }],
+    phases: [{ name: 'anticipation', start: 0, end: 1 }, { name: 'impact', start: 1, end: 2 }],
     motion: { kind: 'none' }, defaultElement: 'plain', elements: { plain: { gradients: {} } },
     emitters: emitters.map((e) => ({
-      phase: 'charge', loop: false, maxParticles: 1, lifetime: 10, speed: 0, rate: 0,
+      phase: 'anticipation', loop: false, maxParticles: 1, lifetime: 10, speed: 0, rate: 0,
       bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', ...e,
     })),
   };
