@@ -1,0 +1,39 @@
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+
+const bin = fileURLToPath(new URL('../bin/tavlei-fx.mjs', import.meta.url));
+const run = (...args: string[]) => {
+  const r = spawnSync(process.execPath, [bin, ...args], { encoding: 'utf8' });
+  return { code: r.status, out: r.stdout, err: r.stderr };
+};
+
+describe('tavlei-fx CLI', () => {
+  it('find --json', () => {
+    const r = run('find', 'fireball', '--style', 'toon', '--limit', '2', '--json');
+    expect(r.code).toBe(0);
+    const j = JSON.parse(r.out);
+    expect(j.hits.length).toBeLessThanOrEqual(2);
+    expect(j.hits[0].id).toBe('projectile/orb');
+  });
+  it('find prints text', () => {
+    const r = run('find', 'ice nova');
+    expect(r.code).toBe(0);
+    expect(r.out).toContain('nova/ring');
+  });
+  it('show', () => {
+    const r = run('show', 'projectile/orb:fire');
+    expect(r.code).toBe(0);
+    expect(r.out).toContain('projectile/orb');
+  });
+  it('list --role', () => {
+    const r = run('list', '--role', 'nova');
+    expect(r.code).toBe(0);
+    expect(r.out).toContain('nova/ring');
+  });
+  it('error path: unknown id prints Did you mean and exits 1', () => {
+    const r = run('show', 'projectle/orb');
+    expect(r.code).toBe(1);
+    expect(r.err).toContain('Did you mean: projectile/orb');
+  });
+});
