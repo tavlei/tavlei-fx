@@ -152,7 +152,7 @@ function vertexTail(callVertex: boolean): string {
   vTfxAge = tfxAge;
 #ifdef TFX_MESH
   vec3 tfxN = normalize(normalMatrix * (mat3(matrix) * normal));
-  vTfxNdotV = dot(tfxN, normalize(-mvPosition.xyz));
+  vTfxNdotV = abs(dot(tfxN, normalize(-mvPosition.xyz))); // |n·v| (compiler/src/ir.ts): back faces as front
 #else
   vTfxNdotV = 1.0;
 #endif
@@ -230,7 +230,7 @@ export function nodeInputs(settings: { uTileCount: number; vTileCount: number; r
     frameBlend: tiled ? vertexStage(fract(uvTile)) : float(0),
     color: attribute('color', 'vec4'),
     age: vertexStage(attribute(AGE, 'float')),
-    ndotv: mesh ? normalView.dot(positionView.normalize().negate()) : float(1),
+    ndotv: mesh ? normalView.dot(positionView.normalize().negate()).abs() : float(1), // |n·v|, as the GLSL path
     depthFade: soft ? softParticleFade(hasDepth) : float(1),
   };
 }

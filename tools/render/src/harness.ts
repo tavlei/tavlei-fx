@@ -8,12 +8,15 @@ import { playFx } from '../../../runtimes/web/src/effect';
 import { texturesReady } from '../../../runtimes/web/src/textures';
 import { createRenderer } from '../../../runtimes/web/src/renderer';
 import { startClock, type FxEvent, type Fxir } from '@tavlei-fx/spec';
+import { cameraFor, type RigCamera, type RigView } from './view';
 
 export type Rig = {
   size: [number, number];
   background: string;
   fovDegrees: number;
-  camera: { position: [number, number, number]; lookAt: [number, number, number] };
+  camera: RigCamera;
+  /** Cameras of the other views (see view.ts); `side` is `camera`. */
+  views?: Record<string, unknown>;
   from: [number, number, number];
   to: [number, number, number];
   frames: number;
@@ -96,7 +99,7 @@ type Stage = {
 };
 
 /** Renderer, scene, camera, the effect instance and the ground disc: everything before the first step. */
-async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer): Promise<Stage> {
+async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer, view: RigView): Promise<Stage> {
   THREE.ColorManagement.enabled = true;
   const [w, h] = rig.size;
   const canvas = document.createElement('canvas');
@@ -106,8 +109,9 @@ async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: Ha
   // Scene background, not setClearColor: three converts a clear colour for the target bound when it is set (the canvas).
   scene.background = new THREE.Color(rig.background);
   const camera = new THREE.PerspectiveCamera(rig.fovDegrees, w / h, 0.1, 100);
-  camera.position.fromArray(rig.camera.position);
-  camera.lookAt(new THREE.Vector3().fromArray(rig.camera.lookAt));
+  const cam = cameraFor(rig, view);
+  camera.position.fromArray(cam.position);
+  camera.lookAt(new THREE.Vector3().fromArray(cam.lookAt));
   camera.updateMatrixWorld(true);
 
   let draw: () => void;
@@ -182,25 +186,25 @@ function counted(next: () => number): { next: () => number; n: () => number } {
  * off-stream, and its simulation continues the seeded stream where the reference's setup leaves it (counted by a dry
  * reference setup). Parity then compares rendering, not two different particle clouds.
  */
-async function seeded(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer): Promise<{ stage: Stage; offStream: () => number }> {
+async function seeded(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer, view: RigView): Promise<{ stage: Stage; offStream: () => number }> {
   const offStream = mulberry32(seed ^ 0x5eed0ff);
   if (kind === 'webgl') {
     Math.random = mulberry32(seed); // whole simulation, instance creation included
-    return { stage: await setup(fx, rig, element, seed, kind), offStream };
+    return { stage: await setup(fx, rig, element, seed, kind, view), offStream };
   }
   const ref = counted(mulberry32(seed));
   Math.random = ref.next;
-  (await setup(fx, rig, element, seed, 'webgl')).dispose();
+  (await setup(fx, rig, element, seed, 'webgl', view)).dispose();
   Math.random = offStream;
-  const stage = await setup(fx, rig, element, seed, kind);
+  const stage = await setup(fx, rig, element, seed, kind, view);
   const sim = mulberry32(seed);
   for (let i = 0; i < ref.n(); i++) sim();
   Math.random = sim;
   return { stage, offStream };
 }
 
-async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl'): Promise<RunResult> {
-  const { stage, offStream } = await seeded(fx, rig, element, seed, kind);
+async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl', view: RigView = 'side'): Promise<RunResult> {
+  const { stage, offStream } = await seeded(fx, rig, element, seed, kind, view);
   const { canvas, camera, inst, drawCalls, dispose } = stage;
   const draw = () => {
     if (kind === 'webgl') return stage.draw();

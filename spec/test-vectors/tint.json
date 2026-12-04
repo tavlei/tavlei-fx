@@ -89,5 +89,118 @@
         }
       ]
     }
-  ]
+  ],
+  "stack": {
+    "note": "tintMaterials (spec/src/palettes.ts; C# Tint.Stack) with the ramp above: authored ramp-node gradients are tinted like emitter gradients (hard bands stay hard); \"element\" gradients and other nodes are unchanged.",
+    "materials": {
+      "banded": {
+        "nodes": [
+          {
+            "node": "noise",
+            "scale": 2,
+            "scroll": [
+              0,
+              0.5
+            ],
+            "octaves": 2,
+            "seed": 7
+          },
+          {
+            "node": "ramp",
+            "input": "mask",
+            "gradient": [
+              {
+                "t": 0,
+                "color": "#1c1048",
+                "a": 1
+              },
+              {
+                "t": 0.5,
+                "color": "#1c1048",
+                "a": 1
+              },
+              {
+                "t": 0.5,
+                "color": "#c04adc",
+                "a": 1
+              },
+              {
+                "t": 1,
+                "color": "#c04adc",
+                "a": 0.5
+              }
+            ]
+          },
+          {
+            "node": "emissive",
+            "intensity": 2
+          }
+        ]
+      },
+      "follows": {
+        "nodes": [
+          {
+            "node": "ramp",
+            "input": "alpha",
+            "gradient": "element"
+          }
+        ]
+      }
+    },
+    "expect": {
+      "banded": {
+        "nodes": [
+          {
+            "node": "noise",
+            "scale": 2,
+            "scroll": [
+              0,
+              0.5
+            ],
+            "octaves": 2,
+            "seed": 7
+          },
+          {
+            "node": "ramp",
+            "input": "mask",
+            "gradient": [
+              {
+                "t": 0,
+                "color": "#120604",
+                "a": 1
+              },
+              {
+                "t": 0.5,
+                "color": "#120604",
+                "a": 1
+              },
+              {
+                "t": 0.5,
+                "color": "#ffe6b0",
+                "a": 1
+              },
+              {
+                "t": 1,
+                "color": "#ffe6b0",
+                "a": 0.5
+              }
+            ]
+          },
+          {
+            "node": "emissive",
+            "intensity": 2
+          }
+        ]
+      },
+      "follows": {
+        "nodes": [
+          {
+            "node": "ramp",
+            "input": "alpha",
+            "gradient": "element"
+          }
+        ]
+      }
+    }
+  }
 }
