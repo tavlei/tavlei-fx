@@ -4,6 +4,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { playFx } from '../../../runtimes/web/src/effect';
+import { createRenderer } from '../../../runtimes/web/src/renderer';
 import type { Fxir } from '@tavlei-fx/spec';
 
 export type Rig = {
@@ -29,7 +30,15 @@ function mulberry32(seed: number): () => number {
 
 const STEP = 1 / 60;
 
-function renderFrames(fx: Fxir, rig: Rig, element: string, seed: number): string[] {
+/** 'webgl' (default): the stage 0 classic WebGLRenderer, the parity reference. 'webgpu': WebGPURenderer (WebGL2 backend). */
+export type HarnessRenderer = 'webgl' | 'webgpu';
+
+async function renderFrames(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl'): Promise<string[]> {
+  if (kind === 'webgpu') return renderFramesWebGpu(fx, rig, element, seed);
+  return renderFramesWebGl(fx, rig, element, seed);
+}
+
+function renderFramesWebGl(fx: Fxir, rig: Rig, element: string, seed: number): string[] {
   Math.random = mulberry32(seed); // whole simulation, instance creation included
   THREE.ColorManagement.enabled = true;
   const [w, h] = rig.size;
@@ -73,6 +82,49 @@ function renderFrames(fx: Fxir, rig: Rig, element: string, seed: number): string
     out.push(canvas.toDataURL('image/png'));
   }
   composer.dispose();
+  renderer.dispose();
+  return out;
+}
+
+function rigCamera(rig: Rig): THREE.PerspectiveCamera {
+  const [w, h] = rig.size;
+  const camera = new THREE.PerspectiveCamera(rig.fovDegrees, w / h, 0.1, 100);
+  camera.position.fromArray(rig.camera.position);
+  camera.lookAt(new THREE.Vector3().fromArray(rig.camera.lookAt));
+  camera.updateMatrixWorld(true);
+  return camera;
+}
+
+// WebGPURenderer with its WebGL2 backend (headless Chromium has no WebGPU adapter under SwiftShader). With an sRGB
+// output it draws into its own linear half-float target and encodes once at the end, like the composer above.
+async function renderFramesWebGpu(fx: Fxir, rig: Rig, element: string, seed: number): Promise<string[]> {
+  Math.random = mulberry32(seed);
+  THREE.ColorManagement.enabled = true;
+  const [w, h] = rig.size;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const renderer = await createRenderer(canvas, { backend: 'webgl2' });
+  renderer.setPixelRatio(1);
+  renderer.setSize(w, h, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(rig.background);
+  const camera = rigCamera(rig);
+  const inst = playFx(fx, { element, from: rig.from, to: rig.to, seed, kind: 'tsl' });
+  scene.add(inst.object);
+  const out: string[] = [];
+  let steps = 0;
+  for (let i = 0; i < rig.frames; i++) {
+    const target = Math.floor((fx.duration * (i + 0.5)) / rig.frames / STEP + 1e-9);
+    while (steps < target) {
+      inst.step(STEP);
+      steps++;
+    }
+    renderer.render(scene, camera);
+    out.push(canvas.toDataURL('image/png'));
+  }
   renderer.dispose();
   return out;
 }

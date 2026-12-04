@@ -5,6 +5,7 @@
   "license": "MIT",
   "workspaces": [
     "spec",
+    "compiler",
     "runtimes/web",
     "tools/render",
     "tools/parity",
@@ -14,14 +15,15 @@
   ],
   "scripts": {
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "tsc -b spec runtimes/web tools/render tools/parity tools/meshes tools/cli skills",
+    "typecheck": "tsc -b spec compiler runtimes/web tools/render tools/parity tools/meshes tools/cli skills",
     "parity": "npm run parity -w @tavlei-fx/parity --",
     "fx:build": "tsx spec/bin/fx-build.ts effects",
-    "fx:check": "tsx spec/bin/fx-build.ts --check effects",
+    "fx:check": "tsx spec/bin/fx-build.ts --check effects && tsx compiler/bin/gen-shaders.ts --check && tsx compiler/bin/gen-glsl.ts --check",
     "catalog:json": "tsx spec/bin/catalog-json.ts",
     "catalog:check": "tsx spec/bin/catalog-json.ts --check",
     "render": "npm run render -w @tavlei-fx/render --",
-    "sheet": "npm run sheet -w @tavlei-fx/render --"
+    "sheet": "npm run sheet -w @tavlei-fx/render --",
+    "shaders:gen": "tsx compiler/bin/gen-shaders.ts && tsx compiler/bin/gen-glsl.ts"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

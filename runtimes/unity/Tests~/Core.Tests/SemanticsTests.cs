@@ -55,7 +55,7 @@ namespace Tavlei.Fx.Core.Tests
                 Assert.Equal(exp, Timeline.PhaseAt(fx, c["t"].Value<double>()));
             }
             else if (kind == "hitTime")
-                Assert.InRange(Math.Abs(Timeline.HitTime(fx) - c["expected"].Value<double>()), 0, tol);
+                Assert.InRange(Math.Abs(Timeline.HitTime(fx).Value - c["expected"].Value<double>()), 0, tol);
             else if (kind == "texture")
             {
                 var size = c["size"].Value<int>();
@@ -77,11 +77,11 @@ namespace Tavlei.Fx.Core.Tests
         }
 
         [Fact]
-        public void HitTimeThrowsWithoutImpactPhase()
+        public void HitTimeIsNullWithoutImpactPhase()
         {
             var fx = FxirParser.Parse(File.ReadAllText(Path.Combine(VectorDir, Vectors["effect"].Value<string>())));
             fx.Phases.Clear();
-            Assert.Throws<FxirException>(() => Timeline.HitTime(fx));
+            Assert.Null(Timeline.HitTime(fx));
         }
 
         [Fact]

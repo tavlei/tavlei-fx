@@ -22,7 +22,8 @@ async function bundleHarness(): Promise<string> {
   return res.outputFiles[0]!.text;
 }
 
-export type RenderOptions = { fxPath: string; element?: string; seed: number };
+/** `renderer`: 'webgl' (default, the stage 0 classic WebGLRenderer) or 'webgpu' (WebGPURenderer, WebGL2 backend). */
+export type RenderOptions = { fxPath: string; element?: string; seed: number; renderer?: 'webgl' | 'webgpu' };
 
 /** Renders the rig frames of an .fx.json in headless Chromium; returns PNG bytes per frame. */
 export async function renderFrames(opts: RenderOptions): Promise<Buffer[]> {
@@ -47,8 +48,8 @@ export async function renderFrames(opts: RenderOptions): Promise<Buffer[]> {
     await page.goto('about:blank');
     await page.addScriptTag({ content: code });
     const urls = (await page.evaluate(
-      ([f, r, e, s]) => (window as unknown as { renderFx: (...a: unknown[]) => string[] }).renderFx(f, r, e, s),
-      [fx, rig, element, opts.seed] as const,
+      ([f, r, e, s, k]) => (window as unknown as { renderFx: (...a: unknown[]) => Promise<string[]> }).renderFx(f, r, e, s, k),
+      [fx, rig, element, opts.seed, opts.renderer ?? 'webgl'] as const,
     )) as string[];
     if (errors.length) throw new Error(errors.join('\n'));
     return urls.map((u) => Buffer.from(u.slice(u.indexOf(',') + 1), 'base64'));
