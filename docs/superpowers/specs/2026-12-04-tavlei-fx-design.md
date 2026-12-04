@@ -1,11 +1,11 @@
-# commune-fx: открытая библиотека 3D-эффектов для Unity, Godot и three.js — дизайн
+# tavlei-fx: открытая библиотека 3D-эффектов для Unity, Godot и three.js — дизайн
 
-Статус: **черновик на утверждение** (Данила). Рабочее название `commune-fx`, финальное имя выбирает владелец.
+Статус: **черновик на утверждение** (Данила). Рабочее название `tavlei-fx`, финальное имя выбирает владелец.
 Основание: [анализ open source](../../../../reports/opensource-gamedev-analysis-2026-12-04.md), [конкуренты 3D VFX](../../../../reports/3d-vfx-competitors-2026-12-04.md).
 
 ## 1. Цель
 Огромная бесплатная (MIT) библиотека готовых 3D-эффектов для игр. Работает в **Unity, Godot и three.js**, и любой агент (Claude Code, Codex, Cursor) встраивает эффекты в проект одной фразой.
-Это то, что pixelfx сделал для 2D (11.1k звёзд за 37 дней), но в 3D и для трёх движков. Цель — известность бренда CommuneGames.
+Это то, что pixelfx сделал для 2D (11.1k звёзд за 37 дней), но в 3D и для трёх движков. Цель — известность бренда tavlei.
 
 **Чего ещё нет ни у кого** (по анализу конкурентов):
 - одна библиотека сразу на три движка;
@@ -15,19 +15,19 @@
 ## 2. Что получает пользователь
 **Unity** (главный движок):
 ```
-Package Manager → Add from git URL → https://github.com/CommuneGames/commune-fx.git?path=/unity
+Package Manager → Add from git URL → https://github.com/tavlei/tavlei-fx.git?path=/unity
 ```
 ```csharp
 Fx.Play("fire/meteor", from: hand, to: enemy).OnHit(e => enemy.Damage(10));
 Fx.Status(enemy, "ice/frozen", seconds: 3);
 Fx.Loop("arcane/portal", position);
 ```
-**Godot**: addon `addons/commune_fx`, `CommuneFx.play("fire/meteor", from, to)`.
-**three.js**: `npm i commune-fx`, `fx.play('fire/meteor', { from, to })`.
+**Godot**: addon `addons/tavlei_fx`, `TavleiFx.play("fire/meteor", from, to)`.
+**three.js**: `npm i tavlei-fx`, `fx.play('fire/meteor', { from, to })`.
 **Любой другой движок**: экспорт флипбуков (PNG + JSON) и сэмплов.
 
 **Claude Code и другие агенты:**
-- `/plugin marketplace add CommuneGames/commune-fx` или `npx skills add CommuneGames/commune-fx`.
+- `/plugin marketplace add tavlei/tavlei-fx` или `npx skills add tavlei/tavlei-fx`.
 - Skill сам определяет движок проекта, ставит пакет, находит эффект по описанию («ледяная волна вокруг игрока»), встраивает его и подгоняет цвет и масштаб.
 - Делает новый эффект циклом рендер → смотрит → чинит (раздел 6).
 - В Unity skill может работать через уже установленный Unity MCP (CoplayDev/официальный), но **не требует его**: базовый путь — правка файлов и C#.
@@ -83,7 +83,7 @@ Fx.Loop("arcane/portal", position);
 ### 4.2 Бэкенды
 | Движок | Рантайм | Что генерирует компилятор |
 |---|---|---|
-| **Unity** 6 (URP первым; Built-in и HDRP позже) | UPM-пакет `com.communegames.fx`: C#-рантайм, который строит `ParticleSystem` по FXIR. Плюс URP-шейдеры. Плюс editor-окно «браузер эффектов». Плюс запекание в `.prefab` по кнопке | `.fx.json` + `.shader`/HLSL. Prefab собирается редактором, а не генерацией YAML |
+| **Unity** 6 (URP первым; Built-in и HDRP позже) | UPM-пакет `com.tavlei.fx`: C#-рантайм, который строит `ParticleSystem` по FXIR. Плюс URP-шейдеры. Плюс editor-окно «браузер эффектов». Плюс запекание в `.prefab` по кнопке | `.fx.json` + `.shader`/HLSL. Prefab собирается редактором, а не генерацией YAML |
 | **Godot** 4.4+ (Forward+, Mobile, Compatibility) | addon на GDScript: собирает `GPUParticles3D` по FXIR. Плюс браузер эффектов в редакторе | `.gdshader` + готовые `.tscn` (текстовый формат, удобен агентам) |
 | **three.js** (WebGPU, фолбэк WebGL2) | npm-пакет поверх three.quarks + наши TSL-материалы и таймлайн | ESM-модуль + JSON |
 | Любой | флипбук-экспорт: PNG-атлас + JSON (fps, loop, pivot) | рендер из three.js |
@@ -100,7 +100,7 @@ Fx.Loop("arcane/portal", position);
 
 ## 5. Структура репозитория
 ```
-commune-fx/
+tavlei-fx/
   spec/            FXIR JSON Schema, DSL (TypeScript)
   compiler/        FXIR → TSL / gdshader / HLSL, → .tscn, → флипбуки
   effects/         исходники эффектов (.fx.ts → .fx.json), по стихиям
@@ -109,7 +109,7 @@ commune-fx/
     godot/         addon
     web/           npm-пакет поверх three.quarks
   tools/           headless-рендер, contact sheet, проверки, паритет
-  skills/          Claude/agent skills: commune-fx (использовать), commune-fx-author (делать новые)
+  skills/          Claude/agent skills: tavlei-fx (использовать), tavlei-fx-author (делать новые)
   gallery/         сайт для GitHub Pages
   .claude-plugin/  маркетплейс для /plugin
   docs/superpowers/specs/, memory/, scripts/check, scripts/task  (скелет студии)
@@ -175,7 +175,7 @@ commune-fx/
 - **Диск** (на C: 79 ГБ свободно) → Unity Library в worktree только для Unity-задач, удалять после.
 
 ## 10. Решения владельца
-1. **Финальное имя** (рабочее `commune-fx`).
+1. **Финальное имя** (рабочее `tavlei-fx`).
 2. **Стиль первой волны:** стилизованный/тун (моя рекомендация: самый большой спрос у инди) или реалистичный.
 3. **Размер на запуск** — число ставит Данила.
 4. **Репо публичное с первого дня или закрытое до запуска.** Рекомендую закрытое до запуска: звёзды приходят в день анонса.
