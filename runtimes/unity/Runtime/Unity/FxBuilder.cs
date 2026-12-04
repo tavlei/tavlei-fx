@@ -76,10 +76,12 @@ namespace Tavlei.Fx
             main.startLifetime = FxConvert.Curve(em.Lifetime);
             main.startSpeed = FxConvert.Curve(em.Speed);
             main.startSize = FxConvert.Curve(em.Size);
-            if (em.Rotation != null) main.startRotation = FxConvert.Curve(em.Rotation);
-            // FXIR intensity is a linear multiplier (web: startColor = intensity); Unity colours are sRGB here.
-            var k = Mathf.LinearToGammaSpace((float)em.Render.Intensity);
-            main.startColor = new Color(k, k, k, 1f);
+            // FXIR rotation is degrees, Unity's start rotation radians. quarks turns sprites counter-clockwise on screen
+            // (its billboard vertex shader); Unity turns them clockwise (guess from the docs, not measured), hence -1.
+            if (em.Rotation != null) main.startRotation = FxConvert.Radians(em.Rotation, -1);
+            // FXIR intensity is a linear rgb multiplier (web: startColor = intensity). Unity stores particle colours as
+            // Color32, which clamps at 1, so the multiplier is the material's _TfxColorScale (FxMaterials) instead.
+            main.startColor = Color.white;
             main.simulationSpace = em.Space == "world" ? ParticleSystemSimulationSpace.World : ParticleSystemSimulationSpace.Local;
             main.scalingMode = ParticleSystemScalingMode.Hierarchy;
             main.maxParticles = em.MaxParticles;
@@ -195,7 +197,8 @@ namespace Tavlei.Fx
             // tint fallback (an element the effect does not define): authored ramp gradients follow the element too
             if (!fx.Elements.ContainsKey(element) && ramp.Length > 0) stack = Tint.Stack(stack, ramp);
             var plan = MaterialPlanner.Plan(stack, ramp, em.Render.Blend);
-            return FxMaterials.For(plan, FxTextures.Get(em.Render.Texture), FxMaterials.Cull(em.Render.Mode, em.Render.Cull));
+            return FxMaterials.For(plan, FxTextures.Get(em.Render.Texture), FxMaterials.Cull(em.Render.Mode, em.Render.Cull),
+                (float)em.Render.Intensity);
         }
     }
 }
