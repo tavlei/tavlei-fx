@@ -115,7 +115,13 @@ namespace Tavlei.Fx.Testbed
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             UseRigLighting();
             int w = rig.size[0], h = rig.size[1];
-            var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 1 };
+            // The camera draws into a linear half-float target and the frame is encoded to sRGB bytes once (Blit to `rt`),
+            // as the web rig (HalfFloat target + OutputPass) and spec/src/semantics/render.ts: blending happens in linear
+            // light unclamped, so a colour above 1 (render.intensity) adds in full. An 8-bit target clamps every fragment
+            // to 1 before blending (beam guide ray at intensity 2.5 went grey-white in parity batch 2).
+            var hdr = new RenderTexture(w, h, 24, RenderTextureFormat.ARGBHalf, RenderTextureReadWrite.Linear) { antiAliasing = 1 };
+            hdr.Create();
+            var rt = new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 1 };
             rt.Create();
             var cam = new GameObject("rig_camera").AddComponent<Camera>();
             cam.clearFlags = CameraClearFlags.SolidColor;
@@ -124,9 +130,9 @@ namespace Tavlei.Fx.Testbed
             cam.fieldOfView = rig.fovDegrees; // vertical, as three.js
             cam.nearClipPlane = 0.1f;
             cam.farClipPlane = 100f;
-            cam.allowHDR = false;
+            cam.allowHDR = true;
             cam.allowMSAA = false;
-            cam.targetTexture = rt;
+            cam.targetTexture = hdr;
             var camAt = CameraFor(rig, fx, view);
             cam.transform.position = U(camAt.position);
             cam.transform.LookAt(U(camAt.lookAt), Vector3.up);
@@ -164,6 +170,7 @@ namespace Tavlei.Fx.Testbed
                 foreach (var ps in systems) particles += ps.particleCount;
                 counts.Add("{\"particles\":" + particles + ",\"systems\":" + systems.Length + "}");
                 cam.Render();
+                Graphics.Blit(hdr, rt); // linear → sRGB bytes, clamped once
                 var prev = RenderTexture.active;
                 RenderTexture.active = rt;
                 tex.ReadPixels(new Rect(0, 0, w, h), 0, 0, false);
@@ -181,6 +188,7 @@ namespace Tavlei.Fx.Testbed
             if (ground != null) UnityEngine.Object.DestroyImmediate(ground);
             cam.targetTexture = null;
             rt.Release();
+            hdr.Release();
         }
 
         /// <summary>T4 events.json entry: kind and step, plus phase / seconds / index where the event has one.</summary>

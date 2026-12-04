@@ -120,3 +120,81 @@ def test_category_effects_without_gallery_has_no_pending(tmp_path):
 
 def test_fetch_gallery_returns_none_when_down():
     assert server.fetch_gallery(port=1, timeout=0.3) is None  # negative control: nothing listens on port 1
+
+
+# ---------- board polling: slow TTL, back-off, forced refresh (gh is mocked) ----------
+
+class FakeClock:
+    def __init__(self):
+        self.t = 1000.0
+
+    def __call__(self):
+        return self.t
+
+
+def _setup(monkeypatch, results):
+    """results: list of item lists or Exceptions, consumed one per gh call."""
+    clock = FakeClock()
+    calls = []
+
+    def fake_gh():
+        calls.append(clock.t)
+        r = results[min(len(calls) - 1, len(results) - 1)]
+        if isinstance(r, Exception):
+            raise r
+        return [dict(i) for i in r]
+
+    monkeypatch.setattr(server.time, "time", clock)
+    monkeypatch.setattr(server, "_run_gh", fake_gh)
+    server._board.update(t=0, items=None, error=None, fails=0, next=0, forced=0)
+    return clock, calls
+
+
+def test_ttl_is_five_minutes(monkeypatch):
+    clock, calls = _setup(monkeypatch, [ITEMS])
+    server.fetch_board()
+    clock.t += 299
+    server.fetch_board()
+    assert len(calls) == 1  # negative control: old BOARD_TTL=60 refetches here
+    clock.t += 2
+    server.fetch_board()
+    assert len(calls) == 2
+
+
+def test_backoff_grows_resets_and_keeps_last_good(monkeypatch):
+    boom = RuntimeError("API rate limit exceeded")
+    clock, calls = _setup(monkeypatch, [ITEMS, boom, boom, boom, boom, boom, boom, boom, ITEMS])
+    good, _ = server.fetch_board()
+    clock.t += 301
+    items, err = server.fetch_board()  # first failure
+    assert err and items == good  # last good board still served
+    delays = []
+    for _ in range(5):
+        n = len(calls)
+        step = 0
+        while len(calls) == n and step < 1000:
+            clock.t += 1
+            step += 1
+            items, err = server.fetch_board()
+        delays.append(step)
+        assert items == good
+    assert delays == [60, 120, 240, 480, 600]  # negative control: old code retried every 10 s
+    while len(calls) < 9:
+        clock.t += 10
+        server.fetch_board()
+    assert server._board["fails"] == 0 and server._board["error"] is None
+    assert server._board["next"] - clock.t > 200  # back to the normal TTL
+
+
+def test_forced_refresh_rate_limited(monkeypatch):
+    clock, calls = _setup(monkeypatch, [ITEMS])
+    server.fetch_board()
+    clock.t += 5
+    server.fetch_board(force=True)
+    assert len(calls) == 2
+    clock.t += 10
+    server.fetch_board(force=True)
+    assert len(calls) == 2  # within 30 s of the last forced refresh: served from cache
+    clock.t += 31
+    server.fetch_board(force=True)
+    assert len(calls) == 3

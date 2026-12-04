@@ -1,0 +1,112 @@
+{
+  "about": "Particles spawned per step by one emitter, as three.quarks counts them (the web reference). Each case steps dt from emission time 0 and lists the particles spawned in each step. Checked against quarks in runtimes/web/test/emission.test.ts and against Core Emission in runtimes/unity/Tests~/Core.Tests/EmissionTests.cs. dt values are exact in binary (and under quarks' 0.1 s step clamp) so the counts do not depend on rounding.",
+  "cases": [
+    {
+      "name": "rate: first particle one step after the start, then every 1/rate",
+      "rate": 4,
+      "duration": 10,
+      "looping": false,
+      "bursts": [],
+      "dt": 0.0625,
+      "spawned": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "rate above the step rate",
+      "rate": 24,
+      "duration": 10,
+      "looping": false,
+      "bursts": [],
+      "dt": 0.0625,
+      "spawned": [
+        0,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "burst at 0 fires in the first step; a burst between steps waits for the next step start",
+      "rate": 0,
+      "duration": 10,
+      "looping": false,
+      "bursts": [
+        {
+          "time": 0,
+          "count": 3
+        },
+        {
+          "time": 0.1,
+          "count": 2
+        },
+        {
+          "time": 0.125,
+          "count": 1
+        }
+      ],
+      "dt": 0.0625,
+      "spawned": [
+        3,
+        0,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "looping: time wraps past the duration and the bursts repeat",
+      "rate": 0,
+      "duration": 0.125,
+      "looping": true,
+      "bursts": [
+        {
+          "time": 0,
+          "count": 1
+        }
+      ],
+      "dt": 0.0625,
+      "spawned": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "one-shot: rate ends once the time is past the duration",
+      "rate": 16,
+      "duration": 0.125,
+      "looping": false,
+      "bursts": [],
+      "dt": 0.0625,
+      "spawned": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
