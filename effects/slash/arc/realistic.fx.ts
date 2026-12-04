@@ -116,11 +116,11 @@ const emitters: Emitter[] = [
   {
     // contact flash: an uneven six-ray burst, one to two frames
     // contact glint: a few soft streaks of random length and angle (uneven, never a symmetric star), 1-2 frames
-    id: 'flash', phase: 'impact', anchor: 'target', loop: false, maxParticles: 4, rate: 0, bursts: [{ time: 0, count: 4 }],
-    lifetime: [0.05, 0.09], speed: 0, size: [0.45, 1.3], rotation: [0, 360],
+    id: 'flash', phase: 'impact', anchor: 'target', loop: false, maxParticles: 6, rate: 0, bursts: [{ time: 0, count: 6 }],
+    lifetime: [0.04, 0.09], speed: 0, size: [0.25, 0.95], rotation: [0, 360],
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'spark', blend: 'additive', intensity: 1.6 },
+    render: { mode: 'billboard', texture: 'spark', blend: 'additive', intensity: 1.3 },
   },
   {
     id: 'flash_core', phase: 'impact', anchor: 'target', ...once(),

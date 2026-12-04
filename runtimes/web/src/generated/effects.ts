@@ -3141,7 +3141,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "target",
         "bursts": [
           {
-            "count": 4,
+            "count": 6,
             "time": 0
           }
         ],
@@ -3164,16 +3164,16 @@ export const effects: Record<string, unknown> = {
         ],
         "id": "flash",
         "lifetime": [
-          0.05,
+          0.04,
           0.09
         ],
         "loop": false,
-        "maxParticles": 4,
+        "maxParticles": 6,
         "phase": "impact",
         "rate": 0,
         "render": {
           "blend": "additive",
-          "intensity": 1.6,
+          "intensity": 1.3,
           "mode": "billboard",
           "texture": "spark"
         },
@@ -3185,8 +3185,8 @@ export const effects: Record<string, unknown> = {
           "type": "point"
         },
         "size": [
-          0.45,
-          1.3
+          0.25,
+          0.95
         ],
         "sizeOverLifetime": [
           [
