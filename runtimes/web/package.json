@@ -1,0 +1,19 @@
+{
+  "name": "tavlei-fx",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tavlei-fx/spec": "*",
+    "three": "0.187.0",
+    "three.quarks": "0.18.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0"
+  }
+}
