@@ -16,3 +16,4 @@ runtimes/unity-testbed/UserSettings/
 runtimes/unity-testbed/obj/
 **/bin/
 **/obj/
+tools/progress/state.json
