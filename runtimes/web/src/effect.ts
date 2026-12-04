@@ -52,7 +52,7 @@ class Instance implements FxInstance {
   ) {
     // WebGPU batches in linear colour: the same FXIR render semantics as the patched GLSL shaders (quarks-patch.ts)
     this.renderer = kind === 'tsl' ? new WebGPUBatchedRenderer({ colorSpaceMode: 'linear' }) : new BatchedRenderer();
-    this.hitAt = hitTime(fx);
+    this.hitAt = hitTime(fx) ?? Infinity;
     this.object.name = `fx:${fx.id}`;
     this.object.add(this.renderer);
     for (const a of ANCHORS) {

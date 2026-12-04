@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "outDir": "../../out/tsc/meshes",
+    "types": ["node"]
+  },
+  "include": ["gltf-to-mesh.ts", "test"],
+  "references": [{ "path": "../../spec" }]
+}

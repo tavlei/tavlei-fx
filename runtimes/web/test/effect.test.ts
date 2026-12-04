@@ -18,7 +18,7 @@ describe('playFx', () => {
     for (let i = 0; i < 65; i++) inst.step(DT);
     expect(hits).toBe(0);
     inst.step(DT);
-    expect(inst.time).toBeCloseTo(hitTime(fx), 6);
+    expect(inst.time).toBeCloseTo(hitTime(fx)!, 6);
     expect(hits).toBe(1);
     for (let i = 0; i < 120; i++) inst.step(DT);
     expect(inst.time).toBeGreaterThan(2);

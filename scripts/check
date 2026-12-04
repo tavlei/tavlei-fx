@@ -3,6 +3,8 @@
 #   scripts/check         everything available so far
 #   scripts/check lint    lint only
 #   scripts/check unity   Unity testbed EditMode tests (batchmode; needs the Unity editor, $UNITY overrides)
+#   scripts/check unity-render <list.json> <outRoot>   batch render (list: [{fx, element, seed, out}]); outRoot is
+#                         informational (each item's "out" is where frames go)
 # Grows with the project: compiler tests, FXIR schema validation, web/Godot/Unity runtime tests, parity renders.
 set -euo pipefail
 export PYTHONUTF8=1
@@ -14,7 +16,7 @@ ruff() { uv run --quiet --frozen --project memory ruff "$@"; }
 lint() {
   echo "== ruff format"; ruff format --check memory
   echo "== ruff check"; ruff check memory
-  echo "== shellcheck"; uvx --quiet --from "$SHELLCHECK" shellcheck -x memory/bin/mem scripts/check scripts/task
+  echo "== shellcheck"; uvx --quiet --from "$SHELLCHECK" shellcheck -x memory/bin/mem scripts/check scripts/task scripts/fresh-unity-project
 }
 
 tests() {
@@ -59,7 +61,8 @@ unity_tests() {
   out="$PWD/out/check-unity"; mkdir -p "$out"
   xml="$out/editmode.xml"; log="$out/editmode.log"; rm -f "$xml"
   echo "== unity EditMode tests (log: $log)"
-  "$exe" -batchmode -nographics -silent-crashes -projectPath "$(host_path runtimes/unity-testbed)" \
+  # no -nographics: the batch render tests need the GPU (still windowless, silent: -batchmode -noaudio)
+  "$exe" -batchmode -noaudio -silent-crashes -projectPath "$(host_path runtimes/unity-testbed)" \
     -runTests -testPlatform EditMode -testResults "$(host_path "$xml")" -logFile "$(host_path "$log")" || code=$?
   if [ ! -f "$xml" ]; then
     echo "error: no test results (Unity exit $code); errors from the log:" >&2
@@ -76,9 +79,22 @@ unity_tests() {
   [ "$code" -eq 0 ] && echo "$run" | grep -q 'result="Passed"'
 }
 
+unity_render() {
+  local list="${1:?usage: scripts/check unity-render <list.json> <outRoot>}" outRoot="${2:?usage: scripts/check unity-render <list.json> <outRoot>}"
+  local exe log code=0
+  exe="$(unity_exe)"
+  if [ ! -x "$exe" ]; then echo "error: Unity not found at $exe (set UNITY)" >&2; return 1; fi
+  mkdir -p "$outRoot"; log="$outRoot/unity-render.log"
+  echo "== unity batch render (log: $log)"
+  "$exe" -batchmode -noaudio -silent-crashes -projectPath "$(host_path runtimes/unity-testbed)"     -executeMethod Tavlei.Fx.Testbed.RenderCli.RunBatch -batch "$(host_path "$(cd "$(dirname "$list")" && pwd)/$(basename "$list")")"     -logFile "$(host_path "$log")" || code=$?
+  if [ "$code" -ne 0 ]; then grep -E "error CS|Exception|Error:" "$log" | head -20 >&2 || true; fi
+  return "$code"
+}
+
 case "${1:-all}" in
   lint) lint ;;
   unity) unity_tests ;;
+  unity-render) shift; unity_render "$@" ;;
   all) lint; tests; node_checks; dotnet_tests ;;
-  *) echo "usage: scripts/check [lint|unity|all]" >&2; exit 2 ;;
+  *) echo "usage: scripts/check [lint|unity|unity-render|all]" >&2; exit 2 ;;
 esac
