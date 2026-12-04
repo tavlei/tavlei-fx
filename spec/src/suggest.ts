@@ -37,3 +37,12 @@ export function notFound(kind: 'effect' | 'element' | 'style', got: string, know
   const first = `unknown ${kind} "${got}". ` + (s.length ? `Did you mean ${s.map((x) => `"${x}"`).join(' | ')}?` : `Known: ${known.join(', ')}`);
   return kind === 'effect' ? `${first}\nSearch: npx tavlei-fx search "${got}"` : first;
 }
+
+/** Default style order: these first, in this order; every other style after them, alphabetically. */
+export const STYLE_ORDER: readonly string[] = ['toon', 'realistic'];
+
+/** The style an effect plays when none is asked for: the first of `STYLE_ORDER`, else the alphabetically first. */
+export function defaultStyle(styles: readonly string[]): string | undefined {
+  for (const s of STYLE_ORDER) if (styles.includes(s)) return s;
+  return [...styles].sort()[0];
+}

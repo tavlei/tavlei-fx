@@ -348,6 +348,40 @@ describe('default registry and styles', () => {
     expect(hits).toBe(1);
   });
 
+  it('registry default style: toon, else realistic, else the alphabetically first (per id)', () => {
+    const toon = variant({ id: 'projectile/orb', style: 'toon' });
+    const real = variant({ id: 'projectile/orb', style: 'realistic' });
+    const anime = variant({ id: 'projectile/orb', style: 'anime' });
+    const keyOf = (fxs: Record<string, Fxir>) => {
+      const registry = createRegistry(fxs);
+      return registry.defaultStyle('projectile/orb');
+    };
+    expect(keyOf({ 'projectile/orb/realistic': real, 'projectile/orb/toon': toon })).toBe('toon');
+    expect(keyOf({ 'projectile/orb/realistic': real, 'projectile/orb/anime': anime })).toBe('realistic');
+    expect(keyOf({ 'projectile/orb/sci_fi_holo': anime, 'projectile/orb/anime': anime })).toBe('anime');
+    expect(createRegistry({}).defaultStyle('projectile/orb')).toBeUndefined();
+  });
+
+  it('play({ style }) picks that style; the pool key carries it', () => {
+    const { fx } = setup({
+      'projectile/orb/realistic': variant({ id: 'projectile/orb', style: 'realistic' }),
+      'projectile/orb/anime': variant({ id: 'projectile/orb', style: 'anime' }),
+    });
+    fx.play('projectile/orb', { at: POS });
+    fx.play('projectile/orb', { at: POS, style: 'anime' as never });
+    fx.play('projectile/orb', { at: POS, style: 'realistic' });
+    const keys = lives(fx).map((l) => (l as unknown as { key: string }).key);
+    expect(keys).toEqual(['projectile/orb/toon/fire', 'projectile/orb/anime/fire', 'projectile/orb/realistic/fire']);
+  });
+
+  it('an unknown style names the available styles of that id', () => {
+    const { fx } = setup({ 'projectile/orb/realistic': variant({ id: 'projectile/orb', style: 'realistic' }) });
+    expect(() => fx.play('projectile/orb', { at: POS, style: 'realistc' as never })).toThrow(
+      'unknown style "realistc". Did you mean "realistic"?',
+    );
+    expect(() => fx.play('projectile/orb', { at: POS, style: 'zzzzzzzzzz' as never })).toThrow(/Known: realistic, toon/);
+  });
+
   it('createFx({ style }) sets the default style', () => {
     const real = variant({ id: 'projectile/orb', style: 'realistic' });
     const { fx } = setup({ 'projectile/orb/realistic': real }, { style: 'realistic' });

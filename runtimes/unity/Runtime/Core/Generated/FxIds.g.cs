@@ -8,5 +8,7 @@ namespace Tavlei.Fx
             public const string Orb = "projectile/orb";
         }
         public static readonly string[] All = { "projectile/orb" };
+        /// <summary>Every authored effect and style, "role/variant/style".</summary>
+        public static readonly string[] Keys = { "projectile/orb/toon" };
     }
 }
