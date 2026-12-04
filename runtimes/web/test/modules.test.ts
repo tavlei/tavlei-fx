@@ -15,6 +15,7 @@ import {
 import { proceduralMesh, type Emitter, type FxEvent, type Fxir, type Vec3 } from '@tavlei-fx/spec';
 import { playFx, type FxInstance } from '../src/effect';
 import { toQuarksConfig } from '../src/quarks-map';
+import { materialTexture } from '../src/material';
 import { getTextures, assetUrl } from '../src/textures';
 import { SheetFrames } from '../src/modules/texture-sheet';
 import { GroundCollision } from '../src/modules/collision';
@@ -163,15 +164,15 @@ describe('modules: textures', () => {
     expect(textures.noise.wrapS).toBe(THREE.RepeatWrapping);
     expect(textures.spark).toBe(getTextures().spark);
     const c = cfg(em({}, { texture: 'spark' }));
-    expect((c.material as THREE.MeshBasicMaterial).map).toBe(textures.spark);
+    expect(materialTexture(c.material as THREE.Material)).toBe(textures.spark);
   });
 
   it('{ file } textures load from runtimes/web/assets', () => {
     expect(assetUrl('textures/smoke/puff.png')).toMatch(/\/runtimes\/web\/assets\/textures\/smoke\/puff\.png$/);
     const c = cfg(em({}, { texture: { file: 'textures/smoke/puff.png' } }));
-    const map = (c.material as THREE.MeshBasicMaterial).map!;
+    const map = materialTexture(c.material as THREE.Material)!;
     expect(map.userData.url).toBe(assetUrl('textures/smoke/puff.png'));
-    expect(map).toBe((cfg(em({}, { texture: { file: 'textures/smoke/puff.png' } })).material as THREE.MeshBasicMaterial).map);
+    expect(map).toBe(materialTexture(cfg(em({}, { texture: { file: 'textures/smoke/puff.png' } })).material as THREE.Material));
   });
 });
 
