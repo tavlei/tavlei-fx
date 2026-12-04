@@ -31,7 +31,7 @@ namespace Tavlei.Fx
             for (var i = 0; i < fx.Emitters.Count; i++)
             {
                 var em = fx.Emitters[i];
-                var g = Elements.GradientFor(fx, em.Id, element);
+                var g = Elements.GradientOrTint(fx, em.Id, element);
                 gradients.Add(FxConvert.ToGradient(g, "elements." + element + ".gradients." + em.Id, em.Id));
             }
 
@@ -187,9 +187,7 @@ namespace Tavlei.Fx
             if (em.Render.Material != null && !fx.Materials.TryGetValue(em.Render.Material, out stack))
                 throw new FxirException(path + ".render.material", "unknown material \"" + em.Render.Material + "\"\n" +
                                                                    "Define it under \"materials\" or remove render.material");
-            var ramp = new string[0];
-            if (element != null && Palettes.Ramps.TryGetValue(element, out var set))
-                ramp = fx.Style == "realistic" && set.RampRealistic != null ? set.RampRealistic : set.Ramp;
+            var ramp = Elements.Ramp(element, fx.Style) ?? new string[0];
             var plan = MaterialPlanner.Plan(stack, ramp, em.Render.Blend);
             return FxMaterials.For(plan, FxTextures.Get(em.Render.Texture));
         }

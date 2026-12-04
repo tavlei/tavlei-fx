@@ -37,7 +37,7 @@ options, says so.
    | everything else (explosion, impact, nova, slash, heal…) | `Fx.Play(id, position)` | `fx.play(id, { at })` |
 
    ```csharp
-   // Unity. TODO(stage 1 Task 15): Tavlei.Fx.Fx is not built yet; this is the planned API.
+   // Unity
    using Tavlei.Fx;
    Fx.Play("nova/ring", transform.position, element: "ice");
    ```

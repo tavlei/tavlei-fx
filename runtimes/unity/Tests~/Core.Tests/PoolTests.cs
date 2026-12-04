@@ -56,5 +56,27 @@ namespace Tavlei.Fx.Core.Tests
             Assert.Equal(0, pool.Retained("y"));
             Assert.NotSame(a, pool.Rent("y", () => new object()));
         }
+
+        [Fact]
+        public void ReturnSaysWhetherTheItemWasKept()
+        {
+            var pool = new FxPool<object>(1);
+            var a = pool.Rent("k", () => new object());
+            var b = pool.Rent("k", () => new object());
+            Assert.True(pool.Return("k", a));
+            Assert.False(pool.Return("k", b)); // over the cap: the caller destroys it
+            Assert.False(pool.Return("k", new object())); // never rented here
+        }
+
+        [Fact]
+        public void DiscardForgetsARentedItemWithoutRetainingIt()
+        {
+            var pool = new FxPool<object>(8);
+            var a = pool.Rent("k", () => new object());
+            pool.Discard("k", a);
+            Assert.Equal(0, pool.Retained("k"));
+            Assert.False(pool.Return("k", a)); // no longer rented
+            pool.Discard("k", a); // no-op
+        }
     }
 }
