@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PNG } from "pngjs";
 
@@ -100,9 +100,40 @@ export function frameFiles(dir: string): string[] {
     .sort((a, b) => Number(FRAME.exec(a)![1]) - Number(FRAME.exec(b)![1]));
 }
 
+export type EventEntry = { kind: string; step: number; phase?: string; seconds?: number; index?: number };
+
+/** `phase:impact@66`, `hit@66`, `hitstop(0.05)@66`, `shake#0@66`, `done@120`. */
+export function eventLabel(e: EventEntry): string {
+  const what =
+    e.kind === "phase" ? `phase:${e.phase}` : e.kind === "hitstop" ? `hitstop(${e.seconds})` : e.kind === "shake" ? `shake#${e.index}` : e.kind;
+  return `${what}@${e.step}`;
+}
+
+/** Events must match exactly in both engines (order inside one step is not significant). Failure lines name the events. */
+export function compareEvents(web: EventEntry[], unity: EventEntry[]): string[] {
+  const key = (e: EventEntry) => `${String(e.step).padStart(8, "0")} ${eventLabel(e)}`;
+  const w = web.map(key).sort(), u = unity.map(key).sort();
+  const strip = (k: string) => k.slice(9);
+  const failures: string[] = [];
+  const left = [...u];
+  for (const k of w) {
+    const j = left.indexOf(k);
+    if (j >= 0) left.splice(j, 1);
+    else failures.push(`event ${strip(k)} in web, not in unity`);
+  }
+  for (const k of left) failures.push(`event ${strip(k)} in unity, not in web`);
+  return failures;
+}
+
 export function compareDirs(webDir: string, unityDir: string, bg: string = DEFAULT_BG): { frames: FrameMetrics[]; pass: boolean; failures: string[] } {
   const wf = frameFiles(webDir), uf = frameFiles(unityDir);
   const failures: string[] = [];
+  const we = join(webDir, "events.json"), ue = join(unityDir, "events.json");
+  if (existsSync(we) || existsSync(ue)) {
+    if (!existsSync(we)) failures.push("events.json missing in web");
+    else if (!existsSync(ue)) failures.push("events.json missing in unity");
+    else failures.push(...compareEvents(JSON.parse(readFileSync(we, "utf8")), JSON.parse(readFileSync(ue, "utf8"))));
+  }
   if (wf.length !== uf.length || wf.some((f, i) => f !== uf[i]))
     failures.push(`frame lists differ: web ${wf.length}, unity ${uf.length}`);
   const frames: FrameMetrics[] = [];

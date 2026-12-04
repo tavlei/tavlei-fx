@@ -6,6 +6,8 @@
   "from": [-1.4, 1, 0],
   "to": [1.4, 1, 0],
   "frames": 12,
+  "point": [0, 1, 0],
+  "ground": { "y": 0, "radius": 4, "color": "#3a3a40", "whenLit": true },
   "frameTime": "duration * (i + 0.5) / frames",
   "stepSeconds": "1/60"
 }
