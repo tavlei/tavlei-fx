@@ -11,6 +11,8 @@
   "to": [1.4, 1, 0],
   "frames": 12,
   "point": [0, 1, 0],
+  "singleAnchor": [0, 0, 0],
+  "singleAnchorAbout": "решение Claude: a one-shot whose emitters all sit on source or all on target (no projectile, no aim; tools/render/src/view.ts isSingleAnchor) plays centred on the ground plane (from = to = singleAnchor), not at from/to (x = +-1.4, y = 1: near the frame edge, ground effects floating). One-shots that span from to (projectile, beam, slash) keep from/to.",
   "ground": { "y": 0, "radius": 4, "color": "#3a3a40", "whenLit": true },
   "frameTime": "duration * (i + 0.5) / frames",
   "stepSeconds": "1/60"

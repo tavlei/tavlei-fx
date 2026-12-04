@@ -68,7 +68,8 @@ export function toSizeOverLife(c: Curve): SizeOverLife {
   const segs: [Bezier, number][] = [];
   const first = c[0]!;
   if (first[0] > 0) segs.push([line(first[1], first[1]), 0]);
-  for (let i = 0; i < c.length - 1; i++) segs.push([line(c[i]![1], c[i + 1]![1]), c[i]![0]]);
+  // a step (two keys at one t) is no segment: quarks divides by the segment width, 0/0 = NaN size exactly at the step
+  for (let i = 0; i < c.length - 1; i++) if (c[i + 1]![0] > c[i]![0]) segs.push([line(c[i]![1], c[i + 1]![1]), c[i]![0]]);
   const last = c[c.length - 1]!;
   if (last[0] < 1 || c.length === 1) segs.push([line(last[1], last[1]), last[0]]);
   return new SizeOverLife(new PiecewiseBezier(segs));
