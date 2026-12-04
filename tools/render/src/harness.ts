@@ -1,11 +1,12 @@
-// Runs inside headless Chromium (bundled by esbuild). Renders the 12 rig frames and returns PNG data URLs.
+// Runs inside headless Chromium (bundled by esbuild). Renders the 12 rig frames and returns PNG data URLs, plus the
+// events, particle counts and perf metrics of the run.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { playFx } from '../../../runtimes/web/src/effect';
 import { createRenderer } from '../../../runtimes/web/src/renderer';
-import type { Fxir } from '@tavlei-fx/spec';
+import { startClock, type FxEvent, type Fxir } from '@tavlei-fx/spec';
 
 export type Rig = {
   size: [number, number];
@@ -15,6 +16,10 @@ export type Rig = {
   from: [number, number, number];
   to: [number, number, number];
   frames: number;
+  /** loop/compound effects play here (from = to = point). */
+  point?: [number, number, number];
+  /** Lit ground disc, drawn only when the effect has lights (and `whenLit` is not false). */
+  ground?: { y: number; radius: number; color: string; whenLit?: boolean };
 };
 
 function mulberry32(seed: number): () => number {
@@ -33,24 +38,59 @@ const STEP = 1 / 60;
 /** 'webgl' (default): the stage 0 classic WebGLRenderer, the parity reference. 'webgpu': WebGPURenderer (WebGL2 backend). */
 export type HarnessRenderer = 'webgl' | 'webgpu';
 
-async function renderFrames(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl'): Promise<string[]> {
-  if (kind === 'webgpu') return renderFramesWebGpu(fx, rig, element, seed);
-  return renderFramesWebGl(fx, rig, element, seed);
+/** One events.json entry: the clock event plus the step it came out of (0 for the start events). */
+export type EventOut = FxEvent & { step: number };
+export type Metrics = { peakParticles: number; drawCalls: number; overdraw: number };
+export type RunResult = {
+  frames: string[];
+  events: EventOut[];
+  counts: { frames: { particles: number; systems: number }[] };
+  metrics: Metrics;
+};
+
+const DEFAULT_POINT: [number, number, number] = [0, 1, 0];
+const DEFAULT_GROUND = { y: 0, radius: 4, color: '#3a3a40', whenLit: true };
+
+type LiveSystem = {
+  particleNum: number;
+  particles: { position: THREE.Vector3; size: THREE.Vector3 }[];
+  worldSpace: boolean;
+  emitter: THREE.Object3D;
+};
+
+/** Sum of projected particle quad areas / screen area, every live particle, no clipping or overlap merging. */
+function overdrawOf(systems: LiveSystem[], camera: THREE.PerspectiveCamera, size: [number, number]): number {
+  const [w, h] = size;
+  const pxPerUnitAt1 = h / (2 * Math.tan((camera.fov * Math.PI) / 360));
+  const p = new THREE.Vector3();
+  let area = 0;
+  for (const sys of systems) {
+    for (let i = 0; i < sys.particleNum; i++) {
+      const part = sys.particles[i]!;
+      p.copy(part.position);
+      if (!sys.worldSpace) p.applyMatrix4(sys.emitter.matrixWorld);
+      const dist = -p.applyMatrix4(camera.matrixWorldInverse).z;
+      if (dist <= camera.near) continue;
+      const k = pxPerUnitAt1 / dist;
+      area += part.size.x * k * part.size.y * k;
+    }
+  }
+  return area / (w * h);
 }
 
-function renderFramesWebGl(fx: Fxir, rig: Rig, element: string, seed: number): string[] {
+/**
+ * Plays the effect with the rig (spec/render-rig.json v1) and returns frames, events, counts and metrics.
+ * one_shot: from to. loop: plays at `point`, stop requested after the step where the clock first reaches loop.end.
+ * compound: the same; the clock starts the proc phase at t = 0. Stepping runs on after the last frame until the effect
+ * is done, so events end with `done`. A ground disc only when the effect has lights.
+ */
+async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl'): Promise<RunResult> {
   Math.random = mulberry32(seed); // whole simulation, instance creation included
   THREE.ColorManagement.enabled = true;
   const [w, h] = rig.size;
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(1);
-  renderer.setSize(w, h, false);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NoToneMapping;
-
   const scene = new THREE.Scene();
   // Scene background, not setClearColor: three converts a clear colour for the target bound when it is set (the canvas).
   scene.background = new THREE.Color(rig.background);
@@ -59,74 +99,96 @@ function renderFramesWebGl(fx: Fxir, rig: Rig, element: string, seed: number): s
   camera.lookAt(new THREE.Vector3().fromArray(rig.camera.lookAt));
   camera.updateMatrixWorld(true);
 
-  // FXIR blends in linear light (spec/src/semantics/render.ts): draw into a linear half-float target, then encode to
-  // sRGB once in the output pass. Drawing straight to the canvas would blend sRGB-encoded values.
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType }));
-  composer.setPixelRatio(1);
-  composer.setSize(w, h);
-  composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new OutputPass());
+  let draw: () => void;
+  let drawCalls: () => number;
+  let dispose: () => void;
+  if (kind === 'webgpu') {
+    // WebGPURenderer with its WebGL2 backend (headless Chromium has no WebGPU adapter under SwiftShader). With an sRGB
+    // output it draws into its own linear half-float target and encodes once at the end, like the composer below.
+    const renderer = await createRenderer(canvas, { backend: 'webgl2' });
+    renderer.setPixelRatio(1);
+    renderer.setSize(w, h, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    draw = () => renderer.render(scene, camera);
+    drawCalls = () => renderer.info.render.drawCalls;
+    dispose = () => renderer.dispose();
+  } else {
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(w, h, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    // FXIR blends in linear light (spec/src/semantics/render.ts): draw into a linear half-float target, then encode to
+    // sRGB once in the output pass. Drawing straight to the canvas would blend sRGB-encoded values.
+    const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType }));
+    composer.setPixelRatio(1);
+    composer.setSize(w, h);
+    composer.addPass(new RenderPass(scene, camera));
+    composer.addPass(new OutputPass());
+    renderer.info.autoReset = false;
+    draw = () => {
+      renderer.info.reset();
+      composer.render();
+    };
+    drawCalls = () => renderer.info.render.calls - 1; // minus the output pass quad
+    dispose = () => {
+      composer.dispose();
+      renderer.dispose();
+    };
+  }
 
-  const inst = playFx(fx, { element, from: rig.from, to: rig.to, seed });
+  const oneShot = fx.taxonomy.lifecycle === 'one_shot';
+  const point = rig.point ?? DEFAULT_POINT;
+  const inst = playFx(fx, {
+    element,
+    from: oneShot ? rig.from : point,
+    to: oneShot ? rig.to : point,
+    seed,
+    ...(kind === 'webgpu' ? { kind: 'tsl' as const } : {}),
+  });
   scene.add(inst.object);
+  const ground = rig.ground ?? DEFAULT_GROUND;
+  if ((fx.lights ?? []).length > 0 && ground.whenLit !== false) {
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(ground.radius, 48), new THREE.MeshStandardMaterial({ color: ground.color }));
+    disc.rotation.x = -Math.PI / 2;
+    disc.position.y = ground.y - 0.001;
+    scene.add(disc);
+  }
 
-  const out: string[] = [];
+  const loop = fx.phases.find((p) => p.name === 'loop');
+  let stopped = oneShot || !loop;
+  const startCount = startClock(fx).events.length;
+  const events: EventOut[] = [];
   let steps = 0;
+  const step = () => {
+    const ev = inst.step(STEP);
+    steps++;
+    ev.forEach((e, i) => events.push({ ...e, step: steps === 1 && i < startCount ? 0 : steps }));
+    if (!stopped && steps / 60 >= loop!.end - 1e-9) {
+      inst.stop();
+      stopped = true;
+    }
+  };
+
+  const systems = (inst as unknown as { systems: LiveSystem[] }).systems;
+  const frames: string[] = [];
+  const counts: { particles: number; systems: number }[] = [];
+  let peak = { particles: -1, drawCalls: 0, overdraw: 0 };
   for (let i = 0; i < rig.frames; i++) {
     const target = Math.floor((fx.duration * (i + 0.5)) / rig.frames / STEP + 1e-9); // rounded down to whole steps
-    while (steps < target) {
-      inst.step(STEP);
-      steps++;
-    }
-    composer.render();
-    out.push(canvas.toDataURL('image/png'));
+    while (steps < target) step();
+    const particles = systems.reduce((n, s) => n + s.particleNum, 0);
+    counts.push({ particles, systems: systems.length });
+    draw();
+    frames.push(canvas.toDataURL('image/png'));
+    if (particles > peak.particles) peak = { particles, drawCalls: drawCalls(), overdraw: overdrawOf(systems, camera, rig.size) };
   }
-  composer.dispose();
-  renderer.dispose();
-  return out;
+  const cap = Math.ceil(fx.duration * 60) + 600;
+  while (!inst.done && steps < cap) step();
+  dispose();
+  const metrics = { peakParticles: Math.max(0, peak.particles), drawCalls: peak.drawCalls, overdraw: Number(peak.overdraw.toFixed(4)) };
+  return { frames, events, counts: { frames: counts }, metrics };
 }
 
-function rigCamera(rig: Rig): THREE.PerspectiveCamera {
-  const [w, h] = rig.size;
-  const camera = new THREE.PerspectiveCamera(rig.fovDegrees, w / h, 0.1, 100);
-  camera.position.fromArray(rig.camera.position);
-  camera.lookAt(new THREE.Vector3().fromArray(rig.camera.lookAt));
-  camera.updateMatrixWorld(true);
-  return camera;
-}
-
-// WebGPURenderer with its WebGL2 backend (headless Chromium has no WebGPU adapter under SwiftShader). With an sRGB
-// output it draws into its own linear half-float target and encodes once at the end, like the composer above.
-async function renderFramesWebGpu(fx: Fxir, rig: Rig, element: string, seed: number): Promise<string[]> {
-  Math.random = mulberry32(seed);
-  THREE.ColorManagement.enabled = true;
-  const [w, h] = rig.size;
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  const renderer = await createRenderer(canvas, { backend: 'webgl2' });
-  renderer.setPixelRatio(1);
-  renderer.setSize(w, h, false);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NoToneMapping;
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(rig.background);
-  const camera = rigCamera(rig);
-  const inst = playFx(fx, { element, from: rig.from, to: rig.to, seed, kind: 'tsl' });
-  scene.add(inst.object);
-  const out: string[] = [];
-  let steps = 0;
-  for (let i = 0; i < rig.frames; i++) {
-    const target = Math.floor((fx.duration * (i + 0.5)) / rig.frames / STEP + 1e-9);
-    while (steps < target) {
-      inst.step(STEP);
-      steps++;
-    }
-    renderer.render(scene, camera);
-    out.push(canvas.toDataURL('image/png'));
-  }
-  renderer.dispose();
-  return out;
-}
-
-(window as unknown as { renderFx: typeof renderFrames }).renderFx = renderFrames;
+(window as unknown as { renderRun: typeof renderRun }).renderRun = renderRun;
