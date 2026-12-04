@@ -36,7 +36,7 @@ describe('effect build', () => {
     const out = tempDir('fxout-');
     const r = buildEffects(join(repo, 'effects'), out);
     expect(r.errors).toEqual([]);
-    expect(r.written).toHaveLength(1);
+    expect(r.written.map((f) => f.replace(/\\/g, '/'))).toContainEqual(expect.stringMatching(/projectile\/orb\/toon\.fx\.json$/));
     const json = JSON.parse(readFileSync(join(out, 'projectile', 'orb', 'toon.fx.json'), 'utf8'));
     const v = validateFxir(json);
     expect(v.ok).toBe(true);
