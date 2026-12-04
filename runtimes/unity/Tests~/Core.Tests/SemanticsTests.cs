@@ -63,6 +63,16 @@ namespace Tavlei.Fx.Core.Tests
                 Assert.Equal(size * size, a.Length);
                 Assert.Equal(c["expected"].Value<int>(), (int)a[c["y"].Value<int>() * size + c["x"].Value<int>()]);
             }
+            else if (kind == "stretch")
+                Assert.InRange(Math.Abs(RenderSemantics.StretchedLength(c["size"].Value<double>(), c["speed"].Value<double>(),
+                    c["stretch"].Value<double>()) - c["expected"].Value<double>()), 0, tol);
+            else if (kind == "blend")
+            {
+                var px = RenderSemantics.BlendPixel(c["blend"].Value<string>(), c["dst"].Value<string>(), c["src"].Value<string>(),
+                    c["intensity"].Value<double>(), c["alpha"].Value<double>());
+                var e = (JArray)c["expected"];
+                Assert.Equal(new[] { e[0].Value<int>(), e[1].Value<int>(), e[2].Value<int>() }, px);
+            }
             else throw new InvalidOperationException("unknown case kind " + kind);
         }
 
@@ -83,6 +93,17 @@ namespace Tavlei.Fx.Core.Tests
                 var p = Motion.AnchorPosition(fx, "projectile", (0, 0, 0), (0, 0, 0), t);
                 Assert.False(double.IsNaN(p.x) || double.IsNaN(p.y) || double.IsNaN(p.z));
             }
+        }
+
+        [Theory]
+        [InlineData(0.07, 5, 0.12)]
+        [InlineData(0.2, 0, 0.5)]
+        [InlineData(0.3, 4, 0)]
+        public void UnityStretchScalesGiveTheFxirLength(double size, double speed, double stretch)
+        {
+            // Shuriken stretched billboard: length = size * lengthScale + speed * velocityScale.
+            var (lengthScale, velocityScale) = RenderSemantics.UnityStretchScales(stretch);
+            Assert.InRange(Math.Abs(size * lengthScale + speed * velocityScale - RenderSemantics.StretchedLength(size, speed, stretch)), 0, 1e-9);
         }
 
         [Fact]

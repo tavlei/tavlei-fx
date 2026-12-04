@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { BatchedRenderer, ParticleSystem } from 'three.quarks';
 import { anchorPosition, hitTime, type Fxir, type Vec3 } from '@tavlei-fx/spec';
 import { toQuarksConfig } from './quarks-map';
+import { patchBatches } from './quarks-patch';
 import { getTextures } from './textures';
 
 export type PlayOptions = { element?: string; from: Vec3; to: Vec3; seed?: number };
@@ -66,6 +67,7 @@ class Instance implements FxInstance {
       this.systems.push(sys);
       this.entered.push(false);
     }
+    patchBatches(this.renderer);
   }
 
   get done(): boolean {
@@ -104,7 +106,10 @@ class Instance implements FxInstance {
       sys.onlyUsedByOther = !active;
     });
     // quarks removes systems that are not in a Scene, so particles only advance once the object is added to one
-    if (this.inScene()) this.renderer.update(dt);
+    if (this.inScene()) {
+      this.renderer.update(dt);
+      patchBatches(this.renderer); // quarks may rebuild batches when systems re-register
+    }
     this.time = t + dt;
     if (!this.hitFired && this.time >= this.hitAt - EPS) {
       this.hitFired = true;

@@ -112,10 +112,11 @@ namespace Tavlei.Fx
             r.maxParticleSize = 10f;
             if (em.Render.Mode == "stretched")
             {
-                // quarks: length = (speed * stretch + lengthFactor 0) * size — the Unity formula it copies.
+                // FXIR: length = size + speed * stretch (spec/src/semantics/render.ts).
+                var (lengthScale, velocityScale) = RenderSemantics.UnityStretchScales(em.Render.Stretch);
                 r.renderMode = ParticleSystemRenderMode.Stretch;
-                r.velocityScale = (float)em.Render.Stretch;
-                r.lengthScale = 0f;
+                r.velocityScale = (float)velocityScale;
+                r.lengthScale = (float)lengthScale;
             }
             else
             {

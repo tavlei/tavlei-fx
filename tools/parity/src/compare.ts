@@ -91,9 +91,17 @@ export function judge(m: FrameMetrics, t: Thresholds = thresholds): string[] {
 // Render rig background (spec/render-rig.json, stage 0 plan Global Constraints).
 export const DEFAULT_BG = "#101014";
 
+const FRAME = /^frame_(\d+)\.png$/;
+
+/** Rendered frames in a dir (`frame_NN.png`, by number); sheet.png, anim.gif and other files are not frames. */
+export function frameFiles(dir: string): string[] {
+  return readdirSync(dir)
+    .filter((f) => FRAME.test(f))
+    .sort((a, b) => Number(FRAME.exec(a)![1]) - Number(FRAME.exec(b)![1]));
+}
+
 export function compareDirs(webDir: string, unityDir: string, bg: string = DEFAULT_BG): { frames: FrameMetrics[]; pass: boolean; failures: string[] } {
-  const list = (d: string) => readdirSync(d).filter((f) => f.endsWith(".png")).sort();
-  const wf = list(webDir), uf = list(unityDir);
+  const wf = frameFiles(webDir), uf = frameFiles(unityDir);
   const failures: string[] = [];
   if (wf.length !== uf.length || wf.some((f, i) => f !== uf[i]))
     failures.push(`frame lists differ: web ${wf.length}, unity ${uf.length}`);

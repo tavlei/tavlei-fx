@@ -1,0 +1,94 @@
+// Pixel checks of the FXIR render semantics (spec/src/semantics/render.ts) in the reference renderer.
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { PNG } from 'pngjs';
+import { blendPixel, proceduralTexture } from '@tavlei-fx/spec';
+import { renderFrames } from '../src/render';
+
+const BG = '#101014';
+const bg = [0x10, 0x10, 0x14];
+
+function effect(emitters: object[]): object {
+  return {
+    fxir: '0.1', id: 'test/render_semantics', style: 'test',
+    taxonomy: { role: 'test', attach: ['world'], lifecycle: 'one_shot', intensity: 'low', perf: 'pc' },
+    duration: 2, seed: 1,
+    phases: [{ name: 'charge', start: 0, end: 1 }, { name: 'impact', start: 1, end: 2 }],
+    motion: { kind: 'none' }, defaultElement: 'plain', elements: { plain: { gradients: {} } },
+    emitters: emitters.map((e) => ({
+      phase: 'charge', loop: false, maxParticles: 1, lifetime: 10, speed: 0, rate: 0,
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', ...e,
+    })),
+  };
+}
+const flat = (color: string, a: number) => [{ t: 0, color, a }, { t: 1, color, a }];
+
+let dir: string;
+let colour: PNG;
+let stretch: PNG;
+
+beforeAll(async () => {
+  dir = mkdtempSync(join(tmpdir(), 'fx-semantics-'));
+  const colourFx = join(dir, 'colour.fx.json');
+  writeFileSync(colourFx, JSON.stringify(effect([
+    { id: 'opaque', anchor: 'source', size: 0.6, colorOverLifetime: flat('#ee5a14', 1),
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 } },
+    { id: 'glow', anchor: 'target', size: 0.6, colorOverLifetime: flat('#ffffff', 0.5),
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.6 } },
+  ])));
+  const stretchFx = join(dir, 'stretch.fx.json');
+  writeFileSync(stretchFx, JSON.stringify(effect([
+    { id: 'spark', anchor: 'source', size: 0.2, gravity: 2, colorOverLifetime: flat('#ffffff', 1),
+      render: { mode: 'stretched', stretch: 0.5, texture: 'soft_circle', blend: 'additive', intensity: 1 } },
+  ])));
+  colour = PNG.sync.read((await renderFrames({ fxPath: colourFx, seed: 1 }))[0]!);
+  stretch = PNG.sync.read((await renderFrames({ fxPath: stretchFx, seed: 1 }))[5]!);
+}, 180_000);
+
+afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+/** Pixel with the largest channel sum in columns [x0, x1). */
+function peak(p: PNG, x0: number, x1: number): number[] {
+  let best = [0, 0, 0];
+  for (let y = 0; y < p.height; y++)
+    for (let x = x0; x < x1; x++) {
+      const i = (y * p.width + x) * 4;
+      const px = [p.data[i]!, p.data[i + 1]!, p.data[i + 2]!];
+      if (px[0]! + px[1]! + px[2]! > best[0]! + best[1]! + best[2]!) best = px;
+    }
+  return best;
+}
+
+// Peak texture coverage of the 64 px soft_circle (the four centre texels; bilinear sampling keeps it at the centre).
+const tex = proceduralTexture('soft_circle', 64);
+const texPeak = tex[32 * 64 + 32]! / 255;
+
+describe('render semantics in the web reference render', () => {
+  it('an alpha-blended particle shows its sRGB hex colour (blended in linear light)', () => {
+    const want = blendPixel('alpha', BG, '#ee5a14', 1, texPeak);
+    peak(colour, 0, 256).forEach((c, i) => expect(Math.abs(c - want[i]!), `channel ${i}: ${c} vs ${want[i]}`).toBeLessThanOrEqual(3));
+  });
+
+  it('an additive glow adds its linear colour times intensity and alpha', () => {
+    const want = blendPixel('additive', BG, '#ffffff', 0.6, 0.5 * texPeak);
+    peak(colour, 256, 512).forEach((c, i) => expect(Math.abs(c - want[i]!), `channel ${i}: ${c} vs ${want[i]}`).toBeLessThanOrEqual(3));
+  });
+
+  it('a stretched particle is size + speed * stretch long and size wide', () => {
+    let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
+    for (let y = 0; y < stretch.height; y++)
+      for (let x = 0; x < stretch.width; x++) {
+        const i = (y * stretch.width + x) * 4;
+        if ([0, 1, 2].some((c) => stretch.data[i + c]! - bg[c]! > 10)) {
+          x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+        }
+      }
+    // frame 5: floor(2 * 5.5 / 12 * 60) = 55 steps of 1/60 s; falling under gravity 2 -> speed 2 * 55 / 60
+    const speed = (2 * 55) / 60;
+    const want = (0.2 + speed * 0.5) / 0.2;
+    const got = (y1 - y0 + 1) / (x1 - x0 + 1);
+    expect(Math.abs(got / want - 1), `length/width ${got.toFixed(2)} vs ${want.toFixed(2)}`).toBeLessThan(0.15);
+  });
+});

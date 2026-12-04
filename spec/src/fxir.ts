@@ -156,8 +156,10 @@ export type Emitter = {
   sizeOverLifetime?: Curve;
   velocity?: [number, number, number];
   gravity?: number;
+  /** Colours are sRGB; intensity scales linear colour; blending is in linear light. See semantics/render.ts. */
   render: {
     mode: 'billboard' | 'stretched';
+    /** Seconds: a stretched quad is `size + speed * stretch` long and `size` wide (semantics/render.ts). */
     stretch?: number;
     texture: 'soft_circle' | 'ring';
     blend: 'additive' | 'alpha';
