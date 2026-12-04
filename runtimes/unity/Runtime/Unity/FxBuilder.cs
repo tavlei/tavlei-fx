@@ -62,7 +62,7 @@ namespace Tavlei.Fx
             Modules.TextureSheet.Apply(ps, em, path);
             Modules.Noise.Apply(ps, em);
             Modules.Collision.Apply(ps, em, root);
-            ApplyRenderer(ps, fx, em, element, path);
+            ApplyRenderer(ps, fx, em, element, path, index);
             return ps;
         }
 
@@ -133,11 +133,14 @@ namespace Tavlei.Fx
             }
         }
 
-        static void ApplyRenderer(ParticleSystem ps, FxirEffect fx, FxirEmitter em, string element, string path)
+        static void ApplyRenderer(ParticleSystem ps, FxirEffect fx, FxirEmitter em, string element, string path, int index)
         {
             var r = ps.GetComponent<ParticleSystemRenderer>();
             var material = MaterialFor(fx, em, element, path);
             r.sharedMaterial = material;
+            // Draw order is emitter order (as the web batches). Emitters overlap, so sorting by camera distance
+            // alone leaves the order to chance (burn: outer licks drawn over the inner flame in parity batch 1).
+            r.sortingOrder = index;
             r.shadowCastingMode = ShadowCastingMode.Off;
             r.receiveShadows = false;
             r.minParticleSize = 0f;
