@@ -91,7 +91,7 @@ namespace Tavlei.Fx
         {
             for (var i = 0; i < systems.Length; i++)
             {
-                var p = Motion.AnchorPosition(fx, fx.Emitters[i].Anchor, from, to, t);
+                var p = Tavlei.Fx.Core.Motion.AnchorPosition(fx, fx.Emitters[i].Anchor, from, to, t);
                 systems[i].transform.localPosition = new Vector3((float)p.x, (float)p.y, (float)p.z);
             }
         }

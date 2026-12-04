@@ -9,11 +9,12 @@
     "runtimes/web",
     "tools/render",
     "tools/parity",
+    "tools/meshes",
     "tools/cli"
   ],
   "scripts": {
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "tsc -b spec compiler runtimes/web tools/render tools/parity tools/cli",
+    "typecheck": "tsc -b spec compiler runtimes/web tools/render tools/parity tools/meshes tools/cli",
     "parity": "npm run parity -w @tavlei-fx/parity --",
     "fx:build": "tsx spec/bin/fx-build.ts effects",
     "fx:check": "tsx spec/bin/fx-build.ts --check effects && tsx compiler/bin/gen-glsl.ts --check",
