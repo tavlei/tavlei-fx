@@ -8,7 +8,7 @@ import { playFx } from '../../../runtimes/web/src/effect';
 import { texturesReady } from '../../../runtimes/web/src/textures';
 import { createRenderer } from '../../../runtimes/web/src/renderer';
 import { startClock, type FxEvent, type Fxir } from '@tavlei-fx/spec';
-import { cameraFor, type RigCamera, type RigView } from './view';
+import { cameraFor, placementFor, type RigCamera, type RigView } from './view';
 
 export type Rig = {
   size: [number, number];
@@ -22,6 +22,8 @@ export type Rig = {
   frames: number;
   /** loop/compound effects play here (from = to = point). */
   point?: [number, number, number];
+  /** Single-anchor one-shots (view.ts `isSingleAnchor`) play here: from = to = singleAnchor. Default centred on the ground. */
+  singleAnchor?: [number, number, number];
   /** Lit ground disc, drawn only when the effect has lights (and `whenLit` is not false). */
   ground?: { y: number; radius: number; color: string; whenLit?: boolean };
 };
@@ -52,7 +54,6 @@ export type RunResult = {
   metrics: Metrics;
 };
 
-const DEFAULT_POINT: [number, number, number] = [0, 1, 0];
 const DEFAULT_GROUND = { y: 0, radius: 4, color: '#3a3a40', whenLit: true };
 
 type LiveSystem = {
@@ -153,12 +154,11 @@ async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: Ha
     };
   }
 
-  const oneShot = fx.taxonomy.lifecycle === 'one_shot';
-  const point = rig.point ?? DEFAULT_POINT;
+  const place = placementFor(fx, rig);
   const inst = playFx(fx, {
     element,
-    from: oneShot ? rig.from : point,
-    to: oneShot ? rig.to : point,
+    from: place.from,
+    to: place.to,
     seed,
     ...(kind === 'webgpu' ? { kind: 'tsl' as const } : {}),
   });

@@ -19,12 +19,13 @@ namespace Tavlei.Fx.Testbed
     public static class RenderCli
     {
         [Serializable] class Cam { public float[] position; public float[] lookAt; }
-        [Serializable] class Rig { public int[] size; public string background; public float fovDegrees; public Cam camera; public Views views; public float[] from; public float[] to; public int frames; public float[] point; public Ground ground; }
+        [Serializable] class Rig { public int[] size; public string background; public float fovDegrees; public Cam camera; public Views views; public float[] from; public float[] to; public int frames; public float[] point; public float[] singleAnchor; public Ground ground; }
         [Serializable] class Views { public Cam elevated; }
         [Serializable] class Ground { public float y; public float radius; public string color; }
 
         // Rig v1 values from the stage 1 plan (T11 adds them to spec/render-rig.json); used while the file lacks them.
         static readonly float[] DefaultPoint = { 0f, 1f, 0f };
+        static readonly float[] DefaultSingleAnchor = { 0f, 0f, 0f };
         const float DefaultGroundRadius = 4f;
         const string DefaultGroundColor = "#3a3a40";
 
@@ -84,6 +85,25 @@ namespace Tavlei.Fx.Testbed
             throw new ArgumentException("unknown view \"" + v + "\", expected side | elevated (spec/render-rig.json views)");
         }
 
+        /// <summary>A one-shot whose emitters all sit on source or all on target (no projectile, no aim): nothing spans from to
+        /// (as tools/render/src/view.ts isSingleAnchor).</summary>
+        public static bool IsSingleAnchor(FxirEffect fx)
+        {
+            if (fx.Lifecycle != "one_shot" || fx.Emitters.Count == 0) return false;
+            var first = fx.Emitters[0].Anchor;
+            if (first == "projectile") return false;
+            return fx.Emitters.TrueForAll(e => e.Anchor == first && !e.Aim);
+        }
+
+        /// <summary>Where the rig plays the effect (as view.ts placementFor): loop and compound at point; a single-anchor
+        /// one-shot at singleAnchor (centred, on the ground); other one-shots from to.</summary>
+        public static (float[] from, float[] to) PlacementFor(FxirEffect fx, float[] from, float[] to, float[] point, float[] singleAnchor)
+        {
+            if (fx.Lifecycle != "one_shot") { var p = point != null && point.Length == 3 ? point : DefaultPoint; return (p, p); }
+            if (IsSingleAnchor(fx)) { var s = singleAnchor != null && singleAnchor.Length == 3 ? singleAnchor : DefaultSingleAnchor; return (s, s); }
+            return (from, to);
+        }
+
         public static void Render(string fxPath, string element, int? seed, string outDir, string view = null)
         {
             var repo = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", ".."));
@@ -115,9 +135,9 @@ namespace Tavlei.Fx.Testbed
             data.renderShadows = false;
 
             var oneShot = fx.Lifecycle == "one_shot";
-            var point = rig.point != null && rig.point.Length == 3 ? rig.point : DefaultPoint;
+            var place = PlacementFor(fx, rig.from, rig.to, rig.point, rig.singleAnchor);
             var ground = fx.Lights.Count > 0 ? MakeGround(rig.ground) : null;
-            var handle = FxPlayer.Play(fx, U(oneShot ? rig.from : point), U(oneShot ? rig.to : point), element);
+            var handle = FxPlayer.Play(fx, U(place.from), U(place.to), element);
             var loop = fx.Phases.Find(p => p.Name == "loop");
             var stopped = oneShot || loop == null;
             var dt = 1f / StepsPerSecond;
