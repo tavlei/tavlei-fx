@@ -1,0 +1,4 @@
+axis: role
+values:
+  - {id: a}
+  - {id: a}
