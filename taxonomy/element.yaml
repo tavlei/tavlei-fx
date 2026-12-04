@@ -49,12 +49,16 @@ values:
     flavor: flames, embers, heat distortion, scorch decal
     synonyms:
       en: [fire, flame, blaze, burning, inferno, pyro, heat]
-      ru: [огонь, пламя]
-      zh: [火焰, 火球]
-      ja: [炎, 火]
+      ru: [огонь, пламя, фаербол]
+      zh: [火焰, 火球, 火球术]
+      ja: [炎, 火, ファイアボール]
     synonyms_unverified:
       zh: [燃烧]
       ja: [燃焼]
+    synonym_sources:
+      ru: ["https://unitystore.ru/asset.php?slug=fire-spell-effects"]
+      zh: ["https://blog.csdn.net/weixin_29015483/article/details/167635983"]
+      ja: ["https://shoeisha.co.jp/book/detail/9784798189369"]
     games_typed: 7
     games_themed: 7
     demand: 5
