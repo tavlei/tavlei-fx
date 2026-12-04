@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { ColorOverLife, ConstantValue, IntervalValue, RenderMode, SizeOverLife } from 'three.quarks';
 import type { Emitter, Fxir } from '@tavlei-fx/spec';
-import { toColorOverLife, toQuarksConfig } from '../src/quarks-map';
+import { toColorOverLife, toQuarksConfig, toSizeOverLife } from '../src/quarks-map';
 import { getTextures } from '../src/textures';
 import vector from '../../../spec/test-vectors/semantics-effect.json';
 
@@ -99,5 +99,18 @@ describe('toColorOverLife', () => {
     expect(g.genColor([], new THREE.Vector4(), 0.25).x).toBeCloseTo(1);
     expect(g.genColor([], new THREE.Vector4(), 0.75).z).toBeCloseTo(1);
     expect(g.genColor([], new THREE.Vector4(), 0.75).w).toBeCloseTo(0.5);
+  });
+});
+
+describe('toSizeOverLife', () => {
+  it('a step (two keys at one t) gives a finite size exactly at the step', () => {
+    // three.quarks' PiecewiseBezier divides by the segment width: a zero-width segment gives NaN exactly at t = step,
+    // and a NaN size collapses the particle for that frame. The map must not hand it a zero-width segment.
+    const size = toSizeOverLife([[0, 1], [0.5, 1], [0.5, 0.25], [1, 0.25]]);
+    const f = size.size as unknown as { genValue(m: number[], t: number): number };
+    for (const t of [0, 0.25, 0.5, 0.75, 1]) expect(Number.isFinite(f.genValue([], t)), `t=${t}`).toBe(true);
+    expect(f.genValue([], 0.25)).toBeCloseTo(1);
+    expect(f.genValue([], 0.75)).toBeCloseTo(0.25);
+    expect([1, 0.25]).toContain(f.genValue([], 0.5)); // the step itself: either side, never NaN
   });
 });
