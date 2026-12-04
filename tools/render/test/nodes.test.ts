@@ -9,10 +9,10 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { MaterialStack } from '@tavlei-fx/spec';
 import { evalMaterial, planMaterial, textureFromSrgb, type CpuInputs, type CpuTexture } from '@tavlei-fx/compiler';
-import { QUAD_PIXELS, quadBase, type QuadInputs } from '../src/quad-harness';
+import { QUAD_PIXELS, quadBase, quadScene, type QuadInputs } from '../src/quad-harness';
 import { renderFrames } from '../src/render';
 
-type Case = { node: string; stack: MaterialStack; inputs: CpuInputs[] };
+type Case = { node: string; name?: string; stack: MaterialStack; inputs: CpuInputs[] };
 type Tolerance = { status: 'guess'; webgl: number; webgpu: number; between: number };
 const vectors = JSON.parse(readFileSync(resolve(__dirname, '../../../compiler/test-vectors/nodes.json'), 'utf8')) as {
   quadTolerance: Tolerance;
@@ -81,6 +81,7 @@ function quadInputs(c: Case): QuadInputs {
 }
 
 const base: CpuTexture = quadBase();
+const scene: CpuTexture = quadScene();
 /** CPU reference at one quad pixel, as 0..255 (clamped like the RGBA8 target). */
 function reference(stack: MaterialStack | undefined, q: QuadInputs, x: number, y: number): number[] {
   const uv: [number, number] = [(x + 0.5) / SIZE, (y + 0.5) / SIZE];
@@ -88,8 +89,8 @@ function reference(stack: MaterialStack | undefined, q: QuadInputs, x: number, y
   const ramp = stack ? planMaterial(stack, [], 'alpha').ramp : null;
   const out = evalMaterial(
     stack,
-    { ...q, uv, uv2: [uv[0] + off[0], uv[1] + off[1]], depthFade: q.depthFade ?? 1e9 },
-    { base, ramp: ramp ? textureFromSrgb(ramp) : null },
+    { ...q, uv, uv2: [uv[0] + off[0], uv[1] + off[1]], depthFade: q.depthFade ?? 1e9, screenUv: uv },
+    { base, scene, ramp: ramp ? textureFromSrgb(ramp) : null },
   );
   return out.map((v) => Math.min(1, Math.max(0, v)) * 255);
 }
@@ -102,6 +103,7 @@ function worst(a: (x: number, y: number) => number[], b: (x: number, y: number) 
 }
 
 const cases: Case[] = [{ node: 'none', stack: { nodes: [] }, inputs: vectors.cases[0]!.inputs }, ...vectors.cases];
+const key = (c: Case) => c.name ?? c.node;
 const renders = new Map<string, number[]>();
 
 describe('per-node quads', () => {
@@ -112,19 +114,19 @@ describe('per-node quads', () => {
 
   for (const c of cases)
     for (const r of RENDERERS)
-      it(`${c.node} on ${r} matches evalMaterial at 8 pixels`, async () => {
+      it(`${key(c)} on ${r} matches evalMaterial at 8 pixels`, async () => {
         const q = quadInputs(c);
         const bytes = await quad(c.stack, q, r);
-        renders.set(`${c.node}:${r}`, bytes);
+        renders.set(`${key(c)}:${r}`, bytes);
         expect(bytes).toHaveLength(SIZE * SIZE * 4);
         expect(worst((x, y) => at(bytes, x, y), (x, y) => reference(c.stack, q, x, y))).toBeLessThanOrEqual(TOL[r]);
         expect(errors).toEqual([]);
       }, 60_000);
 
   for (const c of cases)
-    it(`the two renderers agree: ${c.node}`, () => {
-      const gl = renders.get(`${c.node}:webgl`);
-      const gpu = renders.get(`${c.node}:webgpu`);
+    it(`the two renderers agree: ${key(c)}`, () => {
+      const gl = renders.get(`${key(c)}:webgl`);
+      const gpu = renders.get(`${key(c)}:webgpu`);
       expect(gl && gpu, 'both renders ran').toBeTruthy();
       expect(worst((x, y) => at(gl!, x, y), (x, y) => at(gpu!, x, y))).toBeLessThanOrEqual(TOL.between);
     });
@@ -134,7 +136,7 @@ describe('per-node quads', () => {
       const plain = renders.get(`none:${r}`)!;
       for (const c of vectors.cases) {
         const q = quadInputs(c);
-        expect(worst((x, y) => at(plain, x, y), (x, y) => reference(c.stack, q, x, y)), `${c.node} ${r}`)
+        expect(worst((x, y) => at(plain, x, y), (x, y) => reference(c.stack, q, x, y)), `${key(c)} ${r}`)
           .toBeGreaterThan(TOL[r]);
       }
     }

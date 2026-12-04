@@ -29,6 +29,10 @@ Shader "Tavlei/FX/Particle"
         _TfxFresnelBias ("_TfxFresnelBias", Float) = 0
         _TfxSoftDistance ("_TfxSoftDistance", Float) = 0
         _TfxEmissiveIntensity ("_TfxEmissiveIntensity", Float) = 0
+        _TfxRefractionStrength ("_TfxRefractionStrength", Float) = 0
+        _TfxRefractionScale ("_TfxRefractionScale", Float) = 0
+        _TfxRefractionScroll ("_TfxRefractionScroll", Vector) = (0, 0, 0, 0)
+        _TfxRefractionSource ("_TfxRefractionSource", Vector) = (0, 0, 0, 0)
     }
     SubShader
     {
@@ -53,9 +57,11 @@ Shader "Tavlei/FX/Particle"
             #pragma shader_feature_local _TFX_FRESNEL
             #pragma shader_feature_local _TFX_SOFT
             #pragma shader_feature_local _TFX_EMISSIVE
+            #pragma shader_feature_local _TFX_REFRACTION
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
 
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_TfxRampTex); SAMPLER(sampler_TfxRampTex);
@@ -82,6 +88,10 @@ Shader "Tavlei/FX/Particle"
                 float _TfxFresnelBias;
                 float _TfxSoftDistance;
                 float _TfxEmissiveIntensity;
+                float _TfxRefractionStrength;
+                float _TfxRefractionScale;
+                float4 _TfxRefractionScroll;
+                float4 _TfxRefractionSource;
             CBUFFER_END
 
             struct Attributes
@@ -163,6 +173,7 @@ Shader "Tavlei/FX/Particle"
                 float i_ndotv = abs(dot(normalize(IN.normalWS), normalize(IN.viewWS)));
                 float i_depthFade = LinearEyeDepth(SampleSceneDepth(IN.screenPos.xy / IN.screenPos.w), _ZBufferParams) - IN.screenPos.w;
                 float i_time = _TfxTime;
+                float2 i_screenUv = IN.screenPos.xy / IN.screenPos.w;
                 float2 uv = i_uv;
                 float2 uv2 = i_uv2;
                 float3 rgb = i_color.rgb;
@@ -248,6 +259,18 @@ Shader "Tavlei/FX/Particle"
                 #if defined(_TFX_EMISSIVE)
                 {
                     float3 n_rgb = (rgb * _TfxEmissiveIntensity);
+                    rgb = n_rgb;
+                }
+                #endif
+                // refraction
+                #if defined(_TFX_REFRACTION)
+                {
+                    float2 t0 = ((uv * _TfxRefractionScale) + (i_time * _TfxRefractionScroll.xy));
+                    float t1 = tfxValueNoise(t0, 1.0, 2.0);
+                    float t2 = tfxValueNoise(t0, 1.0, 3.0);
+                    float4 t3 = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv);
+                    float4 t4 = float4(SampleSceneColor((i_screenUv + ((((((float2(t1, t2) - 0.5) * 2.0) * _TfxRefractionSource.x) + (((uv - 0.5) * 2.0) * _TfxRefractionSource.y)) + (((t3.xy * 2.0) - 1.0) * _TfxRefractionSource.z)) * (_TfxRefractionStrength * alpha)))), 1.0);
+                    float3 n_rgb = (t4.rgb * rgb);
                     rgb = n_rgb;
                 }
                 #endif

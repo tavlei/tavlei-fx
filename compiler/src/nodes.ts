@@ -22,6 +22,10 @@ export const keywordOf = (node: NodeName) => `_TFX_${node.toUpperCase()}`;
 /** Engine texture names: the base texture and the 256×1 ramp (sRGB). */
 export const BASE_TEX = '_BaseMap';
 export const RAMP_TEX = '_TfxRampTex';
+/** GLSL scene copy (WebGLRenderer: copied from the framebuffer before the batch draws) and its sRGB-decode flag. Unity
+ * samples URP's `_CameraOpaqueTexture`; TSL calls `params.tfxScene(uv)` (viewportSharedTexture). */
+export const SCENE_TEX = '_TfxSceneTex';
+export const SCENE_SRGB = '_TfxSceneSrgb';
 /** Effect time uniform (seconds; set by the runtime, not the engine clock). */
 export const TIME_PARAM = '_TfxTime';
 
@@ -89,6 +93,22 @@ export const NODES: Record<NodeName, NodeDef> = {
     alpha: mul(s.alpha, saturate(div(input('depthFade'), q('distance')))),
   })),
   emissive: def('emissive', [['intensity', 'float']], (s, q) => ({ ...s, rgb: mul(s.rgb, q('intensity')) })),
+  // Screen-space distortion: the scene behind at screenUv + dir × strength × alpha, tinted by rgb. `source` is a one-hot
+  // selector (noise, radial, normal) in xyz; noise uses seeds 2 and 3 so it differs from `distortion`'s field.
+  refraction: def(
+    'refraction',
+    [['strength', 'float'], ['scale', 'float'], ['scroll', 'vec2'], ['source', 'vec4']],
+    (s, q) => {
+      const at = scrolled(s.uv, q('scale'), q('scroll'));
+      const noise = mul(sub(vec(valueNoise(at, c(1), c(2)), valueNoise(at, c(1), c(3))), c(0.5)), c(2));
+      const radial = mul(sub(s.uv, c(0.5)), c(2));
+      const normal = sub(mul(swizzle(sample('base', s.uv), 'xy'), c(2)), c(1));
+      const src = q('source');
+      const dir = add(add(mul(noise, swizzle(src, 'x')), mul(radial, swizzle(src, 'y'))), mul(normal, swizzle(src, 'z')));
+      const uv = add(input('screenUv'), mul(dir, mul(q('strength'), s.alpha)));
+      return { ...s, rgb: mul(swizzle(sample('scene', uv), 'rgb'), s.rgb) };
+    },
+  ),
 };
 
 /** State before any node: input uvs, vertex colour, mask 1. */

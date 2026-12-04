@@ -12,6 +12,7 @@ export const INPUTS = {
   ndotv: 1, // |dot(normal, view)| 0..1; 1 for billboards facing the camera
   depthFade: 1, // scene depth minus fragment depth, metres
   time: 1, // effect time, seconds (deterministic; not the engine clock)
+  screenUv: 2, // this fragment's position on the render target, 0..1, v up (refraction)
 } as const;
 export type InputName = keyof typeof INPUTS;
 
@@ -20,6 +21,8 @@ export const STATE = { uv: 2, uv2: 2, rgb: 3, alpha: 1, mask: 1 } as const;
 export type StateName = keyof typeof STATE;
 
 export type ParamType = 'float' | 'vec2' | 'vec4';
+/** Textures a material samples: its base texture, the ramp strip and the scene behind it (linear, screen uv v up). */
+export type SampleTex = 'base' | 'ramp' | 'scene';
 export type BinaryOp = 'add' | 'sub' | 'mul' | 'div' | 'min' | 'max' | 'pow' | 'step' | 'dot';
 export type UnaryOp = 'saturate' | 'abs' | 'fract' | 'floor' | 'length' | 'luma';
 
@@ -28,7 +31,7 @@ export type Expr =
   | { op: 'input'; name: InputName }
   | { op: 'var'; name: StateName } // the current value of a state field (uber-shader emission)
   | { op: 'param'; name: string; type: ParamType }
-  | { op: 'sample'; tex: 'base' | 'ramp'; uv: Expr }
+  | { op: 'sample'; tex: SampleTex; uv: Expr }
   | { op: BinaryOp; a: Expr; b: Expr }
   | { op: UnaryOp; a: Expr }
   | { op: 'lerp'; a: Expr; b: Expr; t: Expr }
@@ -57,7 +60,7 @@ export const c = (...v: number[]): Expr => ({ op: 'const', v });
 export const input = (name: InputName): Expr => ({ op: 'input', name });
 export const v = (name: StateName): Expr => ({ op: 'var', name });
 export const param = (name: string, type: ParamType = 'float'): Expr => ({ op: 'param', name, type });
-export const sample = (tex: 'base' | 'ramp', uv: Expr): Expr => ({ op: 'sample', tex, uv });
+export const sample = (tex: SampleTex, uv: Expr): Expr => ({ op: 'sample', tex, uv });
 const bin = (op: BinaryOp) => (a: Expr, b: Expr): Expr => ({ op, a, b });
 export const add = bin('add');
 export const sub = bin('sub');

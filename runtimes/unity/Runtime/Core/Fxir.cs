@@ -77,7 +77,7 @@ namespace Tavlei.Fx.Core
         public string Cull = "back"; // mesh mode: none | back | front (faces not drawn); absent = back
     }
 
-    /// <summary>Procedural texture name (soft_circle | ring | spark | noise | disc | ring_hard | star | puff) or a repo-relative file.</summary>
+    /// <summary>Procedural texture name (soft_circle | ring | spark | noise | disc | ring_hard | star | puff | streak | crescent | flash) or a repo-relative file.</summary>
     public sealed class FxTextureRef
     {
         public string Name; // null for a file
@@ -133,10 +133,11 @@ namespace Tavlei.Fx.Core
     /// <summary>One material node; only the fields of its <see cref="Node"/> kind are set.</summary>
     public sealed class FxMaterialNode
     {
-        public string Node; // flipbook | distortion | noise | ramp | dissolve | fresnel | soft | emissive
+        public string Node; // flipbook | distortion | noise | ramp | dissolve | fresnel | soft | emissive | refraction
         public bool Blend;                                   // flipbook
-        public double Strength, Scale;                       // distortion; noise (Scale)
-        public double ScrollX, ScrollY;                      // distortion, noise
+        public double Strength, Scale;                       // distortion, refraction; noise (Scale)
+        public double ScrollX, ScrollY;                      // distortion, noise, refraction
+        public string Source;                                // refraction: noise | radial | normal
         public int Octaves, Seed;                            // noise
         public string Input;                                 // ramp: mask | alpha | luma
         public FxGradient Gradient;                          // ramp; null when ElementGradient

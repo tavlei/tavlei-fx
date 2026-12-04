@@ -5,7 +5,7 @@ import * as THREE from 'three';
 // The wrapper the T3 hook (runtimes/web/src/material-hook.ts) puts around `tfxFragment`: the same struct, inputs from
 // varyings, the result straight to the colour output.
 const STRUCT =
-  'struct TfxParticleInputs { vec2 uv; vec2 uv2; float frameBlend; vec4 color; float age; float ndotv; float depthFade; };';
+  'struct TfxParticleInputs { vec2 uv; vec2 uv2; float frameBlend; vec4 color; float age; float ndotv; float depthFade; vec2 screenUv; };';
 const VERTEX = `varying vec2 vUv;
 void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 const wrap = (body: string, main: string) => `${STRUCT}\nvarying vec2 vUv;\n${body}\nvoid main() {\n${main}\n}\n`;
@@ -43,7 +43,7 @@ function compile(fragments: string[], types: UniformTypes): string[][] {
       vertexShader: VERTEX,
       fragmentShader: wrap(
         body,
-        '  gl_FragColor = tfxFragment(TfxParticleInputs(vUv, vUv, 0.5, vec4(1.0), 0.5, 1.0, 1.0));',
+        '  gl_FragColor = tfxFragment(TfxParticleInputs(vUv, vUv, 0.5, vec4(1.0), 0.5, 1.0, 1.0, vUv));',
       ),
     });
     quad.material = m;
