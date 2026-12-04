@@ -1,0 +1,36 @@
+{
+  "about": "What stop() does to live particles (spec/src/semantics/stop.ts; C# Core StopRule). particle {age, life, fade} -> expect {age, life} (seconds, compared with 'tolerance'). effect: 'base' is a valid FXIR (repo-relative); a case patches 'phases' and 'emitters' (each {id, phase?, sub?, subEmitters?}, the rest copied from the base's first emitter) and expects stopFade and stopEmitters.",
+  "tolerance": 1e-09,
+  "base": "spec/test/fixtures/loop-min.json",
+  "particle": [
+    {"name": "dies within the fade anyway: unchanged", "age": 0.3, "life": 0.5, "fade": 0.7, "expect": {"age": 0.3, "life": 0.5}},
+    {"name": "remaining equal to the fade: unchanged", "age": 0.5, "life": 1.0, "fade": 0.5, "expect": {"age": 0.5, "life": 1.0}},
+    {"name": "long-lived: same normalised age, remaining = fade", "age": 1.0, "life": 5.0, "fade": 0.5, "expect": {"age": 0.125, "life": 0.625}},
+    {"name": "just born: whole life squeezed into the fade", "age": 0.0, "life": 4.0, "fade": 0.25, "expect": {"age": 0.0, "life": 0.25}},
+    {"name": "no outro: dies at once", "age": 0.2, "life": 0.6, "fade": 0, "expect": {"age": 0.6, "life": 0.6}}
+  ],
+  "effect": [
+    {
+      "name": "loop with outro: fade = outro length, only the loop emitter",
+      "phases": [{"name": "intro", "start": 0, "end": 0.3}, {"name": "loop", "start": 0.3, "end": 1.3}, {"name": "outro", "start": 1.3, "end": 2}],
+      "emitters": [{"id": "pop", "phase": "intro"}, {"id": "flames", "phase": "loop"}, {"id": "burst", "phase": "outro"}],
+      "expect": {"stopFade": 0.7, "stopEmitters": ["flames"]}
+    },
+    {
+      "name": "loop without outro: fade 0",
+      "phases": [{"name": "loop", "start": 0, "end": 2}],
+      "emitters": [{"id": "flames", "phase": "loop"}],
+      "expect": {"stopFade": 0, "stopEmitters": ["flames"]}
+    },
+    {
+      "name": "sub emitters of a loop emitter fade with it",
+      "phases": [{"name": "loop", "start": 0, "end": 1.5}, {"name": "outro", "start": 1.5, "end": 2}],
+      "emitters": [
+        {"id": "sparks", "sub": true},
+        {"id": "flames", "phase": "loop", "subEmitters": [{"trigger": "death", "emitter": "sparks"}]},
+        {"id": "smoke", "phase": "outro"}
+      ],
+      "expect": {"stopFade": 0.5, "stopEmitters": ["sparks", "flames"]}
+    }
+  ]
+}

@@ -25,10 +25,13 @@ namespace Tavlei.Fx
 
         /// <summary>The material for a plan and base texture: keywords, floats, vectors, blend, base map and the ramp
         /// (256x1 RGBA32 sRGB, bilinear, clamp). The same plan and texture give the same material.</summary>
-        public static Material For(MaterialPlan plan, Texture baseTex)
+        public static Material For(MaterialPlan plan, Texture baseTex) => For(plan, baseTex, CullMode.Off);
+
+        /// <summary>As <see cref="For(MaterialPlan, Texture)"/> with a cull mode (<c>_TfxCull</c>; FXIR render.cull on mesh emitters).</summary>
+        public static Material For(MaterialPlan plan, Texture baseTex, CullMode cull)
         {
             if (plan == null) throw new ArgumentNullException(nameof(plan));
-            var key = Key(plan, baseTex);
+            var key = Key(plan, baseTex) + "|cull=" + (int)cull;
             if (Cache.TryGetValue(key, out var m) && m != null) return m;
             var shader = Shader.Find(ShaderName);
             if (shader == null)
@@ -43,6 +46,7 @@ namespace Tavlei.Fx
             var (src, dst) = Blend(plan.Blend);
             m.SetFloat("_SrcBlend", (float)src);
             m.SetFloat("_DstBlend", (float)dst);
+            m.SetFloat("_TfxCull", (float)cull);
             m.renderQueue = (int)RenderQueue.Transparent;
             m.SetTexture("_BaseMap", baseTex);
             foreach (var kw in plan.Keywords) m.EnableKeyword(kw);
@@ -51,6 +55,19 @@ namespace Tavlei.Fx
             if (plan.Ramp != null) m.SetTexture("_TfxRampTex", Ramp(plan.Ramp));
             Cache[key] = m;
             return m;
+        }
+
+        /// <summary>FXIR render.cull of an emitter: none → Off, back → Back, front → Front for meshes; other render modes Off.</summary>
+        public static CullMode Cull(string mode, string cull)
+        {
+            if (mode != "mesh") return CullMode.Off;
+            switch (cull ?? "back")
+            {
+                case "none": return CullMode.Off;
+                case "back": return CullMode.Back;
+                case "front": return CullMode.Front;
+                default: throw new FxirException("render.cull", "unknown cull \"" + cull + "\", expected none | back | front");
+            }
         }
 
         /// <summary>Straight colour: additive = SrcAlpha One, alpha = SrcAlpha OneMinusSrcAlpha, premultiplied = One

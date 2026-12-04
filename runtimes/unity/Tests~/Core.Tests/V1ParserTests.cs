@@ -124,5 +124,34 @@ namespace Tavlei.Fx.Core.Tests
             o["emitters"][0]["sub"] = true;
             Assert.Null(FxirParser.Parse(o.ToString()).Emitters[0].Phase);
         }
+
+        private static JObject Fixture(string name) => JObject.Parse(File.ReadAllText(Path.Combine(Root, "spec", "test", "fixtures", name + ".json")));
+
+        [Fact]
+        public void RenderCullDefaultsToBackAndIsMeshOnly()
+        {
+            var o = Fixture("mesh-min");
+            Assert.Equal("back", FxirParser.Parse(o.ToString()).Emitters[0].Render.Cull);
+            o["emitters"][0]["render"]["cull"] = "none";
+            Assert.Equal("none", FxirParser.Parse(o.ToString()).Emitters[0].Render.Cull);
+            o["emitters"][0]["render"]["cull"] = "both";
+            Assert.StartsWith("emitters[0].render.cull", Assert.Throws<FxirException>(() => FxirParser.Parse(o.ToString())).Message);
+            var sprite = Fixture("loop-min");
+            sprite["emitters"][0]["render"]["cull"] = "back";
+            var e = Assert.Throws<FxirException>(() => FxirParser.Parse(sprite.ToString()));
+            Assert.StartsWith("emitters[0].render.cull", e.Message);
+            Assert.Contains("mesh", e.Message);
+        }
+
+        [Fact]
+        public void RigViewDefaultsToSide()
+        {
+            var o = Fixture("loop-min");
+            Assert.Equal("side", FxirParser.Parse(o.ToString()).RigView);
+            o["rigView"] = "elevated";
+            Assert.Equal("elevated", FxirParser.Parse(o.ToString()).RigView);
+            o["rigView"] = "top";
+            Assert.StartsWith("rigView", Assert.Throws<FxirException>(() => FxirParser.Parse(o.ToString())).Message);
+        }
     }
 }

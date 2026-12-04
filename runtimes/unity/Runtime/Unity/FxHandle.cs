@@ -21,6 +21,7 @@ namespace Tavlei.Fx
         readonly Renderer[] renderers;
         readonly List<(string kind, Action<FxEvent> cb)> listeners = new List<(string, Action<FxEvent>)>();
         Targets targets;
+        ParticleSystem.Particle[] particles;
 
         /// <summary>Root object of the effect. Destroy it to remove the effect.</summary>
         public GameObject GameObject { get; }
@@ -85,8 +86,29 @@ namespace Tavlei.Fx
 
         public FxHandle OnHit(Action cb) => On("hit", _ => cb());
 
-        /// <summary>Loop / compound: jump to the outro at the next step (no outro: done). One-shot and repeats: no-op.</summary>
-        public void Stop() => play.Stop();
+        /// <summary>Loop / compound: jump to the outro at the next step (no outro: done); live loop particles finish their life
+        /// within the outro (<see cref="StopRule"/>). One-shot and repeats: no-op.</summary>
+        public void Stop()
+        {
+            if (!play.Stop()) return;
+            var fade = StopRule.Fade(fx);
+            var ids = new HashSet<string>(StopRule.Emitters(fx));
+            for (var i = 0; i < systems.Length; i++)
+            {
+                if (!ids.Contains(fx.Emitters[i].Id)) continue;
+                var ps = systems[i];
+                if (particles == null || particles.Length < ps.main.maxParticles) particles = new ParticleSystem.Particle[ps.main.maxParticles];
+                var n = ps.GetParticles(particles);
+                for (var j = 0; j < n; j++)
+                {
+                    var life = (double)particles[j].startLifetime;
+                    var (age, next) = StopRule.Particle(life - particles[j].remainingLifetime, life, fade);
+                    particles[j].startLifetime = (float)next;
+                    particles[j].remainingLifetime = (float)(next - age);
+                }
+                ps.SetParticles(particles, n);
+            }
+        }
 
         /// <summary>Compound: restart the proc phase and its emitters at the next step. Otherwise a no-op.</summary>
         public void Proc() => play.Proc();

@@ -19,6 +19,7 @@ namespace Tavlei.Fx.Core
         private static readonly string[] Modes = { "billboard", "stretched", "horizontal", "mesh" };
         private static readonly string[] Textures = { "soft_circle", "ring", "spark", "noise", "disc", "ring_hard", "star", "puff", "streak", "crescent", "flash" };
         private static readonly string[] Blends = { "additive", "alpha", "premultiplied" };
+        private static readonly string[] Culls = { "none", "back", "front" };
         private static readonly string[] MotionKinds = { "none", "straight", "arc", "homing" };
         private static readonly string[] Lifecycles = { "one_shot", "loop", "compound" };
         private static readonly string[] MeshKinds = { "quad", "ring", "cone", "crescent", "dome" };
@@ -125,6 +126,7 @@ namespace Tavlei.Fx.Core
             }
 
             if (root["feel"] != null) fx.Feel = ParseFeel(Obj(root, "feel", ""), "feel");
+            if (root["rigView"] != null) fx.RigView = Enum(root, "rigView", "", new[] { "side", "elevated" });
             return fx;
         }
 
@@ -411,7 +413,10 @@ namespace Tavlei.Fx.Core
                 Stretch = r["stretch"] != null ? NumTok(r["stretch"], rp + ".stretch") : 0,
                 Mesh = r["mesh"] != null ? ParseMesh(r["mesh"], rp + ".mesh") : null,
                 Material = r["material"] != null ? Str(r, "material", rp) : null,
+                Cull = r["cull"] != null ? Enum(r, "cull", rp, Culls) : "back",
             };
+            if (r["cull"] != null && em.Render.Mode != "mesh")
+                throw new FxirException(rp + ".cull", "render.cull works only with render.mode \"mesh\"; remove it from sprite emitters");
             return em;
         }
 

@@ -28,6 +28,33 @@ describe('FXIR v1 schema', () => {
     }
   });
 
+  it('render.cull: none | back | front on mesh emitters (absent = back); other modes and values rejected', () => {
+    for (const c of ['none', 'back', 'front']) {
+      const j = fixture('mesh-min');
+      j.emitters[0].render.cull = c;
+      const r = validateFxir(j);
+      expect(r.ok ? [] : r.errors, c).toEqual([]);
+    }
+    const bad = fixture('mesh-min');
+    bad.emitters[0].render.cull = 'both';
+    expect(errorsOf(bad).some((e) => e.startsWith('emitters[0].render.cull'))).toBe(true);
+    const sprite = fixture('loop-min');
+    sprite.emitters[0].render.cull = 'back';
+    expect(errorsOf(sprite).some((e) => e.startsWith('emitters[0].render.cull') && e.includes('mesh'))).toBe(true);
+  });
+
+  it('rigView: side | elevated (a render-rig hint); other values rejected', () => {
+    for (const v of ['side', 'elevated']) {
+      const j = fixture('loop-min');
+      j.rigView = v;
+      const r = validateFxir(j);
+      expect(r.ok ? [] : r.errors, v).toEqual([]);
+    }
+    const j = fixture('loop-min');
+    j.rigView = 'top';
+    expect(errorsOf(j).some((e) => e.startsWith('rigView'))).toBe(true);
+  });
+
   it('rejects v0 file with a message naming fxir "0.1" and "1.0"', () => {
     const j = fixture('loop-min');
     j.fxir = '0.1';

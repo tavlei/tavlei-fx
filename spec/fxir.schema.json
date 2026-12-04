@@ -1054,6 +1054,14 @@
               "material": {
                 "type": "string",
                 "minLength": 1
+              },
+              "cull": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "back",
+                  "front"
+                ]
               }
             },
             "required": [
@@ -1563,6 +1571,13 @@
         }
       },
       "additionalProperties": false
+    },
+    "rigView": {
+      "type": "string",
+      "enum": [
+        "side",
+        "elevated"
+      ]
     }
   },
   "required": [

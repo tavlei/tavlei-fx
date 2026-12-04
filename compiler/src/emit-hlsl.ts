@@ -116,9 +116,11 @@ export function emitHlsl(): string {
     `${TIME_PARAM} ("Effect time (s)", Float) = 0`,
     '[Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src blend", Float) = 5',
     '[Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst blend", Float) = 1',
+    // FXIR render.cull (mesh emitters; the builder sets it). Default Off: billboards draw whatever their winding.
+    '[Enum(UnityEngine.Rendering.CullMode)] _TfxCull ("Cull", Float) = 0',
     ...params.map((p) => (p.vec ? `${p.name} ("${p.name}", Vector) = (0, 0, 0, 0)` : `${p.name} ("${p.name}", Float) = 0`)),
   ];
-  const cbuffer = [`float ${TIME_PARAM};`, 'float _SrcBlend;', 'float _DstBlend;',
+  const cbuffer = [`float ${TIME_PARAM};`, 'float _SrcBlend;', 'float _DstBlend;', 'float _TfxCull;',
     ...params.map((p) => `${p.vec ? 'float4' : 'float'} ${p.name};`)];
   const inputLines: Record<keyof typeof INPUTS, string> = {
     uv: 'IN.uvs.xy',
@@ -157,7 +159,7 @@ ${props.map((p) => `        ${p}`).join('\n')}
             Tags { "LightMode" = "UniversalForward" }
             Blend [_SrcBlend] [_DstBlend]
             ZWrite Off
-            Cull Off
+            Cull [_TfxCull]
 
             HLSLPROGRAM
             #pragma target 3.5
