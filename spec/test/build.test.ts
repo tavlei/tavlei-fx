@@ -36,16 +36,15 @@ describe('effect build', () => {
     const out = tempDir('fxout-');
     const r = buildEffects(join(repo, 'effects'), out);
     expect(r.errors).toEqual([]);
-    expect(r.written).toContain(join(out, 'projectile', 'orb', 'toon.fx.json')); // other reference effects build too
+    expect(r.written.map((f) => f.replace(/\\/g, '/'))).toContainEqual(expect.stringMatching(/projectile\/orb\/toon\.fx\.json$/));
     const json = JSON.parse(readFileSync(join(out, 'projectile', 'orb', 'toon.fx.json'), 'utf8'));
     const v = validateFxir(json);
     expect(v.ok).toBe(true);
     if (v.ok) {
       expect(Object.keys(v.fx.elements).sort()).toEqual(['fire', 'ice']);
-      // the reference orb (T16): its main layers, not the whole list (art changes add and drop helper layers)
-      expect(v.fx.emitters.map((e) => e.id)).toEqual(
-        expect.arrayContaining(['core', 'ribbon_outer', 'embers', 'impact_flash', 'impact_sparks', 'linger_smoke']),
-      );
+      expect(v.fx.emitters.map((e) => e.id)).toEqual([
+        'charge_glow', 'core', 'trail', 'impact_flash', 'impact_sparks', 'linger_smoke',
+      ]);
     }
   });
 
