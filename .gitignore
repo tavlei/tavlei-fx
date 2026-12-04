@@ -8,3 +8,4 @@ Logs/
 UserSettings/
 .godot/
 *.pyc
+tools/progress/state.json
