@@ -1018,7 +1018,10 @@
                       "disc",
                       "ring_hard",
                       "star",
-                      "puff"
+                      "puff",
+                      "streak",
+                      "crescent",
+                      "flash"
                     ]
                   },
                   {
