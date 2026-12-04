@@ -153,21 +153,19 @@ export function buildAll(rootDir: string): { written: string[]; errors: string[]
   }
 }
 
-/** Stale or missing generated files: effect JSON plus everything `publish` writes. `[]` when current. */
-export function checkAll(rootDir: string): string[] {
-  const stale = checkEffects(rootDir);
+/**
+ * Stale or missing published files: publishes the built `.fx.json` files in `builtDir` to a temp dir and byte-compares
+ * each file with `publishedRoot` (default: the repo root). `{ file }` assets come from `assetRoot`.
+ */
+export function checkPublished(builtDir: string, publishedRoot: string = repoRoot, assetRoot: string = repoRoot): string[] {
   const tmp = mkdtempSync(join(tmpdir(), 'fxpub-'));
   try {
-    const built = join(tmp, 'effects');
-    const out = join(tmp, 'out');
-    const b = buildEffects(rootDir, built);
-    if (b.errors.length) return stale;
-    const repo = fileURLToPath(new URL('../..', import.meta.url));
-    for (const w of publish(built, out).written) {
-      const rel = relative(out, w).split(sep).join('/');
+    const stale: string[] = [];
+    for (const w of publish(builtDir, tmp, assetRoot).written) {
+      const rel = relative(tmp, w).split(sep).join('/');
       let current: Buffer | undefined;
       try {
-        current = readFileSync(join(repo, rel));
+        current = readFileSync(join(publishedRoot, rel));
       } catch {
         stale.push(`${rel}: missing, run npm run fx:build`);
         continue;
@@ -176,7 +174,20 @@ export function checkAll(rootDir: string): string[] {
     }
     return stale;
   } catch (e) {
-    return [...stale, (e as Error).message];
+    return [(e as Error).message];
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/** Stale or missing generated files: effect JSON plus everything `publish` writes. `[]` when current. */
+export function checkAll(rootDir: string): string[] {
+  const stale = checkEffects(rootDir);
+  const tmp = mkdtempSync(join(tmpdir(), 'fxpub-'));
+  try {
+    const built = join(tmp, 'effects');
+    if (buildEffects(rootDir, built).errors.length) return stale;
+    return [...stale, ...checkPublished(built)];
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

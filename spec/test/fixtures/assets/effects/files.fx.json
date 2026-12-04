@@ -1,0 +1,7 @@
+{
+  "id": "projectile/files",
+  "emitters": [
+    { "id": "a", "render": { "mode": "mesh", "mesh": { "file": "meshes/tri.mesh.json" }, "texture": { "file": "textures/fx/dot.png" } } },
+    { "id": "b", "render": { "mode": "billboard", "texture": "soft_circle" } }
+  ]
+}

@@ -23,22 +23,23 @@ function findJson(dir: string): string[] {
   return out;
 }
 
-/** Every string value stored under a `texture` or `mesh` key, anywhere in an effect. */
+/** Every `{ file }` stored under a `texture` or `mesh` key, anywhere in an effect. */
 function refs(v: unknown, key: 'texture' | 'mesh', out: Set<string>): void {
   if (Array.isArray(v)) v.forEach((x) => refs(x, key, out));
   else if (v && typeof v === 'object')
     for (const [k, x] of Object.entries(v)) {
-      if (k === key && typeof x === 'string') out.add(x);
+      if (k === key && x && typeof x === 'object' && typeof (x as { file?: unknown }).file === 'string') out.add((x as { file: string }).file);
       else refs(x, key, out);
     }
 }
 
 /**
  * Writes the generated runtime data from the built `.fx.json` files under `rootDir` (sorted, byte-stable) to `outRoot`
- * (default: the repo root). Textures without a procedural definition and meshes are looked up in `textures/` and
- * `meshes/` at the repo root; a texture file without `.provenance.json` is an error. Returns the written paths.
+ * (default: the repo root). Every `{ file }` texture and mesh is copied from `assetRoot` (default: the repo root) with its
+ * `.provenance.json`: to `runtimes/web/assets/<file>` and to Unity Resources (`TavleiFx/Textures/..`, `TavleiFx/Meshes/..`,
+ * without the `textures/` or `meshes/` prefix). A missing file or provenance is an error. Returns the written paths.
  */
-export function publish(rootDir: string, outRoot: string = repoRoot): { written: string[] } {
+export function publish(rootDir: string, outRoot: string = repoRoot, assetRoot: string = repoRoot): { written: string[] } {
   const written: string[] = [];
   const put = (rel: string, text: string) => {
     const p = join(outRoot, rel);
@@ -108,19 +109,28 @@ export function publish(rootDir: string, outRoot: string = repoRoot): { written:
   pc.push('        };', '    }', '}', '');
   put('runtimes/unity/Runtime/Core/Generated/Palettes.g.cs', pc.join('\n'));
 
+  const assets: { file: string; unity: string }[] = [];
+  const addAsset = (file: string, dir: 'textures' | 'meshes', unityDir: string) => {
+    const f = file.replace(/\\/g, '/');
+    if (!f.startsWith(`${dir}/`)) throw new Error(`"${file}" must be under ${dir}/`);
+    assets.push({ file: f, unity: `${unityDir}/${f.slice(dir.length + 1)}` });
+  };
+  for (const t of [...textures].sort()) addAsset(t, 'textures', 'Textures');
+  for (const m of [...meshes].sort()) addAsset(m, 'meshes', 'Meshes');
+  for (const a of assets) {
+    const src = join(assetRoot, a.file);
+    if (!existsSync(src)) throw new Error(`file "${a.file}" does not exist under ${assetRoot}; add it or fix the path`);
+    if (!existsSync(`${src}.provenance.json`)) throw new Error(`file "${a.file}" has no "${a.file}.provenance.json"; add one (source, licence, tool)`);
+  }
+
   for (const target of ['runtimes/unity/Runtime/Resources/TavleiFx', 'runtimes/web/assets']) {
     for (const [id, text] of effects) put(`${target}/Effects/${id}.fx.json`, text);
-    for (const t of [...textures].sort()) {
-      const png = join(repoRoot, 'textures', `${t}.png`);
-      if (!existsSync(png)) continue; // procedural texture, nothing to copy
-      const prov = `${png}.provenance.json`;
-      if (!existsSync(prov)) throw new Error(`texture "${t}" has no .provenance.json: add textures/${t}.png.provenance.json`);
-      copy(png, `${target}/Textures/${t}.png`);
-      copy(prov, `${target}/Textures/${t}.png.provenance.json`);
-    }
-    for (const m of [...meshes].sort()) {
-      const src = join(repoRoot, 'meshes', `${m}.mesh.json`);
-      if (existsSync(src)) copy(src, `${target}/Meshes/${m}.mesh.json`);
+  }
+  for (const a of assets) {
+    const src = join(assetRoot, a.file);
+    for (const dest of [`runtimes/web/assets/${a.file}`, `runtimes/unity/Runtime/Resources/TavleiFx/${a.unity}`]) {
+      copy(src, dest);
+      copy(`${src}.provenance.json`, `${dest}.provenance.json`);
     }
   }
   return { written };
