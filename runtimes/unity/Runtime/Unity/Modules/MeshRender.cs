@@ -33,12 +33,25 @@ namespace Tavlei.Fx.Modules
             }
             if (em.Rotation3d != null)
             {
-                // FXIR degrees, three.js axes. Mirroring z (Unity) negates rotations about x and y; z keeps its sign.
+                // FXIR degrees, three.js axes and Euler order XYZ; Unity applies Z, X, Y. A fixed rotation is converted
+                // exactly (Coords.EulerToUnity). Random ranges are drawn per axis, so they keep the per-axis mapping:
+                // mirroring z (Unity) negates rotations about x and y; z keeps its sign.
                 var main = ps.main;
                 main.startRotation3D = true;
-                main.startRotationX = FxConvert.Radians(em.Rotation3d[0], -1);
-                main.startRotationY = FxConvert.Radians(em.Rotation3d[1], -1);
-                main.startRotationZ = FxConvert.Radians(em.Rotation3d[2], 1);
+                var r3 = em.Rotation3d;
+                if (r3[0].Min == r3[0].Max && r3[1].Min == r3[1].Max && r3[2].Min == r3[2].Max)
+                {
+                    var u = Coords.EulerToUnity(r3[0].Min, r3[1].Min, r3[2].Min);
+                    main.startRotationX = (float)(u.x * Mathf.Deg2Rad);
+                    main.startRotationY = (float)(u.y * Mathf.Deg2Rad);
+                    main.startRotationZ = (float)(u.z * Mathf.Deg2Rad);
+                }
+                else
+                {
+                    main.startRotationX = FxConvert.Radians(r3[0], -1);
+                    main.startRotationY = FxConvert.Radians(r3[1], -1);
+                    main.startRotationZ = FxConvert.Radians(r3[2], 1);
+                }
             }
         }
     }
