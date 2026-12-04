@@ -182,9 +182,10 @@ function counted(next: () => number): { next: () => number; n: () => number } {
 /**
  * The seeded stream for a run, positioned where the particle simulation starts. WebGL (the reference): the stage 0
  * stream, setup draws included (pinned bytes). WebGPU: three draws a different number of uuids while setting up and
- * rendering node materials, which would give the particles other random numbers; so the WebGPU run sets up and renders
- * off-stream, and its simulation continues the seeded stream where the reference's setup leaves it (counted by a dry
- * reference setup). Parity then compares rendering, not two different particle clouds.
+ * rendering node materials, which would give the particles other random numbers; so the WebGPU run sets up off-stream,
+ * and its simulation continues the seeded stream where the reference's setup leaves it (counted by a dry reference
+ * setup). Frames render off-stream on both renderers (see `renderRun`). Parity then compares rendering, not two
+ * different particle clouds.
  */
 async function seeded(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer, view: RigView): Promise<{ stage: Stage; offStream: () => number }> {
   const offStream = mulberry32(seed ^ 0x5eed0ff);
@@ -206,8 +207,14 @@ async function seeded(fx: Fxir, rig: Rig, element: string, seed: number, kind: H
 async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl', view: RigView = 'side'): Promise<RunResult> {
   const { stage, offStream } = await seeded(fx, rig, element, seed, kind, view);
   const { canvas, camera, inst, drawCalls, dispose } = stage;
-  const draw = () => {
-    if (kind === 'webgl') return stage.draw();
+  // Every frame renders off the simulation stream, on both renderers: a renderer may draw random numbers lazily on its
+  // first frame (WebGLRenderer makes a uuid'd DFG LUT DataTexture for the lit ground's MeshStandardMaterial: 8 draws),
+  // and the particles emitted after that frame would then differ per renderer.
+  const draw = async () => {
+    // WebGPURenderer updates per-frame node uniforms (light intensity, colour, position) only when its node frame
+    // advances, which its own requestAnimationFrame loop does; drawing frames back to back without yielding kept the
+    // lights at their first-frame values. Wait one animation frame, as a real app's render loop does.
+    if (kind === 'webgpu') await new Promise<void>((done) => requestAnimationFrame(() => done()));
     const sim = Math.random;
     Math.random = offStream;
     try {
@@ -243,7 +250,7 @@ async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind
     while (steps < target) step();
     const particles = systems.reduce((n, s) => n + s.particleNum, 0);
     counts.push({ particles, systems: systems.length });
-    draw();
+    await draw();
     frames.push(canvas.toDataURL('image/png'));
     if (particles > peak.particles) peak = { particles, drawCalls: drawCalls(), overdraw: overdrawOf(systems, camera, rig.size) };
   }
