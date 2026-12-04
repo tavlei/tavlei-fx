@@ -4,5 +4,5 @@
     "rootDir": ".",
     "outDir": "../out/tsc/spec"
   },
-  "include": ["src", "test", "scripts"]
+  "include": ["src", "test", "scripts", "bin"]
 }
