@@ -54,7 +54,7 @@ const emitters: Emitter[] = [
   {
     // smoke first in the list: it draws under the fireball
     id: 'smoke', phase: 'linger', anchor: 'target', loop: false, maxParticles: 8,
-    lifetime: [0.75, 1], speed: [0.3, 0.6], size: [0.5, 0.7], rotation: [0, 360], rate: 0,
+    lifetime: [0.7, 0.9], speed: [0.3, 0.6], size: [0.5, 0.7], rotation: [0, 360], rate: 0,
     bursts: [{ time: 0, count: 3 }, { time: 0.08, count: 2 }, { time: 0.16, count: 2 }],
     shape: { type: 'sphere', radius: 0.3 }, space: 'world',
     colorOverLifetime: [],
@@ -65,11 +65,11 @@ const emitters: Emitter[] = [
   {
     // lobed fireball: flat colour per step of the element ramp, burning open with a dark rim
     id: 'fireball', phase: 'impact', anchor: 'target', loop: false, maxParticles: 8,
-    lifetime: [0.6, 0.8], speed: [0.5, 1], size: [0.6, 0.8], rotation: [0, 360], rate: 0,
+    lifetime: [0.6, 0.8], speed: [0.3, 0.6], size: [0.6, 0.8], rotation: [0, 360], rate: 0,
     bursts: [{ time: 0, count: 5 }, { time: 0.05, count: 3 }],
     shape: { type: 'sphere', radius: 0.12 }, space: 'world',
     colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.35], [0.15, 1.15], [0.3, 1], [1, 0.85]],
+    sizeOverLifetime: [[0, 0.35], [0.15, 1.15], [0.3, 1], [1, 0.6]],
     velocity: [0, 0.5, 0],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, material: 'fireball' },
   },
@@ -124,7 +124,7 @@ const emitters: Emitter[] = [
     rotation3d: [[0, 360], [0, 360], [0, 360]],
     shape: { type: 'sphere', radius: 0.1 }, space: 'world',
     colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.1, 1], [0.85, 1], [1, 0]],
+    sizeOverLifetime: [[0, 0], [0.12, 1], [0.85, 1], [1, 0]],
     gravity: 9,
     collision: { plane: 'ground', bounce: 0.35, dampen: 0.4, lifetimeLoss: 0 },
     render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: 0.6, radiusTop: 0, height: 0.9, segments: 3 }, texture: 'disc', blend: 'alpha', intensity: 1 },
@@ -136,13 +136,13 @@ export default defineEffect({
   id: 'explosion/small',
   style: 'toon',
   taxonomy: { role: 'explosion', attach: ['point'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
-  duration: 1.6,
+  duration: 1.45,
   seed: 1,
   phases: [
     { name: 'anticipation', start: 0, end: 0.1 },
     { name: 'impact', start: 0.1, end: 0.35 },
     { name: 'linger', start: 0.35, end: 0.9 },
-    { name: 'dissipation', start: 0.9, end: 1.6 },
+    { name: 'dissipation', start: 0.9, end: 1.45 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'fire',
@@ -153,7 +153,7 @@ export default defineEffect({
     // with a dark hard rim around each hole
     fireball: {
       nodes: [
-        { node: 'noise', scale: 0.75, scroll: [0, 0.2], octaves: 1, seed: 7 },
+        { node: 'noise', scale: 0.4, scroll: [0, 0.15], octaves: 1, seed: 7 },
         { node: 'ramp', input: 'luma', gradient: 'element' },
         { node: 'dissolve', from: 0.05, to: 0.9, edge: 0.05, edgeColor: '#6a1a0a' },
       ],

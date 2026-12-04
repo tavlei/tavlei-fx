@@ -3,7 +3,7 @@ import type { EffectId } from './ids';
 export const effects: Record<EffectId, unknown> = {
   'explosion/small': {
     "defaultElement": "fire",
-    "duration": 1.6,
+    "duration": 1.45,
     "elements": {
       "fire": {
         "gradients": {
@@ -429,8 +429,8 @@ export const effects: Record<EffectId, unknown> = {
         ],
         "id": "smoke",
         "lifetime": [
-          0.75,
-          1
+          0.7,
+          0.9
         ],
         "loop": false,
         "maxParticles": 8,
@@ -580,13 +580,13 @@ export const effects: Record<EffectId, unknown> = {
           ],
           [
             1,
-            0.85
+            0.6
           ]
         ],
         "space": "world",
         "speed": [
-          0.5,
-          1
+          0.3,
+          0.6
         ],
         "velocity": [
           0,
@@ -1059,10 +1059,10 @@ export const effects: Record<EffectId, unknown> = {
         "sizeOverLifetime": [
           [
             0,
-            0.3
+            0
           ],
           [
-            0.1,
+            0.12,
             1
           ],
           [
@@ -1139,10 +1139,10 @@ export const effects: Record<EffectId, unknown> = {
           {
             "node": "noise",
             "octaves": 1,
-            "scale": 0.75,
+            "scale": 0.4,
             "scroll": [
               0,
-              0.2
+              0.15
             ],
             "seed": 7
           },
@@ -1181,7 +1181,7 @@ export const effects: Record<EffectId, unknown> = {
         "start": 0.35
       },
       {
-        "end": 1.6,
+        "end": 1.45,
         "name": "dissipation",
         "start": 0.9
       }
