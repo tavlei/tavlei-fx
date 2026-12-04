@@ -27,7 +27,8 @@ export type SearchHit = {
 };
 
 type Axis = 'role' | 'variant' | 'element' | 'attach' | 'intensity' | 'style';
-type Entry = { axis: Axis; value: string; w: number };
+/** `auto`: a variant entry made from an effect id or a status name, not from a hand-written alias. */
+type Entry = { axis: Axis; value: string; w: number; auto?: boolean };
 
 export type SearchIndex = {
   cells: CatalogCell[];
@@ -86,7 +87,10 @@ export function buildSearchIndex(tax: Taxonomy, catalog: CatalogCell[]): SearchI
     const map = k.kind === 'cjk' ? cjkTerms : wordTerms;
     const list = map.get(k.key) ?? [];
     const dup = list.find((x) => x.axis === entry.axis && x.value === entry.value);
-    if (dup) dup.w = Math.max(dup.w, entry.w);
+    if (dup) {
+      dup.w = Math.max(dup.w, entry.w);
+      if (!entry.auto) dup.auto = false;
+    }
     else list.push({ ...entry });
     map.set(k.key, list);
     if (k.kind === 'cjk') maxCjk = Math.max(maxCjk, [...k.key].length);
@@ -115,12 +119,12 @@ export function buildSearchIndex(tax: Taxonomy, catalog: CatalogCell[]): SearchI
   const ids = new Set(catalog.map((c) => c.id));
   for (const id of ids) {
     const [role, variant] = id.split('/');
-    if (role !== 'status' && variant) add(variant.replace(/_/g, ' '), { axis: 'variant', value: id, w: VERIFIED });
+    if (role !== 'status' && variant) add(variant.replace(/_/g, ' '), { axis: 'variant', value: id, w: VERIFIED, auto: true });
   }
   for (const [sid, raw] of tax.statuses) {
     const id = `status/${sid}`;
     if (!ids.has(id)) continue;
-    for (const [t, w] of termsOf({ ...(raw as Raw), id: sid })) add(t, { axis: 'variant', value: id, w });
+    for (const [t, w] of termsOf({ ...(raw as Raw), id: sid })) add(t, { axis: 'variant', value: id, w, auto: true });
   }
 
   const vocabulary = new Set<string>(ids);
@@ -152,6 +156,19 @@ function lookupWord(index: SearchIndex, key: string): Entry[] | undefined {
 
 type Match = { entries: Entry[]; len: number };
 
+/** A word that is the very id of an element or role ("fire", "lightning") and also the name of another variant
+ * (status/burn lists "fire", chain/lightning ends in "lightning") means the element or role: the auto variant entry
+ * is dropped from that match. A status named like the word itself (status/poison for "poison") stays. */
+function dropShadowed(entries: Entry[], key: string): Entry[] {
+  const named = entries.some((e) => e.axis !== 'variant' && e.value.replace(/_/g, ' ') === key);
+  if (!named) return entries;
+  return entries.filter((e) => !(e.axis === 'variant' && e.auto && e.value !== `status/${key.replace(/ /g, '_')}`));
+}
+
+/** Roles that only describe how an effect sits ("healing aura" is a heal, not an aura): they count less beside another role. */
+const MODIFIER_ROLES = new Set(['aura']);
+const MODIFIER_FACTOR = 0.4;
+
 /**
  * Latin/Cyrillic: greedy longest match over stemmed tokens.
  * CJK: every dictionary substring is a match, then a shorter match inside a longer one drops the entries on axes
@@ -167,7 +184,7 @@ function matchTerms(index: SearchIndex, phrase: string): Match[] {
         for (let n = Math.min(index.maxWords, t.length - i); n >= 1; n--) {
           const entries = n === 1 ? lookupWord(index, t[i]!) : index.wordTerms.get(t.slice(i, i + n).join(' '));
           if (entries) {
-            found.push({ entries, len: n });
+            found.push({ entries: dropShadowed(entries, n === 1 ? t[i]! : t.slice(i, i + n).join(' ')), len: n });
             step = n;
             break;
           }
@@ -210,6 +227,9 @@ export function searchEffects(index: SearchIndex, phrase: string, opts: SearchOp
     }
   }
   if (best.size === 0) return [];
+  const roles = [...best.keys()].filter((k) => k.startsWith('role:'));
+  if (roles.some((k) => !MODIFIER_ROLES.has(k.slice(5))))
+    for (const r of MODIFIER_ROLES) if (best.has(`role:${r}`)) best.set(`role:${r}`, best.get(`role:${r}`)! * MODIFIER_FACTOR);
 
   const hits: (SearchHit & { demand: number; rank: number })[] = [];
   for (const c of index.cells) {
