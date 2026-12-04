@@ -7,9 +7,8 @@ export function phaseAt(fx: Fxir, t: number): PhaseName | null {
   return null;
 }
 
-/** Start of the 'impact' phase; throws if the effect has none. */
-export function hitTime(fx: Fxir): number {
+/** Start of the 'impact' phase; null when the effect has none. */
+export function hitTime(fx: Fxir): number | null {
   const p = fx.phases.find((x) => x.name === 'impact');
-  if (!p) throw new Error(`effect "${fx.id}" has no impact phase`);
-  return p.start;
+  return p ? p.start : null;
 }

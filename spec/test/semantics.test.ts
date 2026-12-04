@@ -32,7 +32,7 @@ describe('shared semantics vectors', () => {
     });
   });
 
-  it('hitTime throws without an impact phase', () => {
-    expect(() => hitTime({ ...fx, phases: [] })).toThrow(/no impact phase/);
+  it('hitTime is null without an impact phase', () => {
+    expect(hitTime({ ...fx, phases: [] })).toBeNull();
   });
 });

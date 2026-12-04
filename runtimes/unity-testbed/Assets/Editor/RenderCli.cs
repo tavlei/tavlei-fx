@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Text;
 using Tavlei.Fx.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -16,7 +18,32 @@ namespace Tavlei.Fx.Testbed
         [Serializable] class Cam { public float[] position; public float[] lookAt; }
         [Serializable] class Rig { public int[] size; public string background; public float fovDegrees; public Cam camera; public float[] from; public float[] to; public int frames; }
 
+        [Serializable] class BatchItem { public string fx; public string element; public int seed; public string @out; }
+        [Serializable] class BatchList { public BatchItem[] items; }
+
         const int StepsPerSecond = 60;
+
+        /// <summary>Unity -batchmode -projectPath runtimes/unity-testbed -executeMethod Tavlei.Fx.Testbed.RenderCli.RunBatch
+        ///   -batch &lt;list.json&gt;; list = [{ "fx", "element", "seed", "out" }]. Per item: frame_NN.png, events.json, counts.json.</summary>
+        public static void RunBatch()
+        {
+            try
+            {
+                RenderBatchFile(Arg("-batch"));
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("RenderCli batch failed: " + e);
+                EditorApplication.Exit(1);
+            }
+        }
+
+        public static void RenderBatchFile(string listPath)
+        {
+            var list = JsonUtility.FromJson<BatchList>("{\"items\":" + File.ReadAllText(listPath) + "}");
+            foreach (var it in list.items) Render(it.fx, it.element, it.seed, it.@out);
+        }
 
         public static void Run()
         {
@@ -68,12 +95,19 @@ namespace Tavlei.Fx.Testbed
             var handle = FxPlayer.Play(fx, U(rig.from), U(rig.to), element);
             var dt = 1f / StepsPerSecond;
             var steps = 0;
+            var events = new List<string>();
+            var counts = new List<string>();
+            handle.OnHit(() => events.Add("{\"kind\":\"hit\",\"step\":" + (steps + 1) + "}")); // fires inside step number steps+1
+            var systems = handle.GameObject.GetComponentsInChildren<ParticleSystem>();
             var tex = new Texture2D(w, h, TextureFormat.RGB24, false, false);
             for (var i = 0; i < rig.frames; i++)
             {
                 var frameTime = fx.Duration * (i + 0.5) / rig.frames;
                 var target = (int)Math.Floor(frameTime * StepsPerSecond + 1e-9); // frame times round down to whole steps
                 while (steps < target) { handle.Step(dt); steps++; }
+                var particles = 0;
+                foreach (var ps in systems) particles += ps.particleCount;
+                counts.Add("{\"particles\":" + particles + ",\"systems\":" + systems.Length + "}");
                 cam.Render();
                 var prev = RenderTexture.active;
                 RenderTexture.active = rt;
@@ -82,6 +116,8 @@ namespace Tavlei.Fx.Testbed
                 RenderTexture.active = prev;
                 File.WriteAllBytes(Path.Combine(outDir, "frame_" + i.ToString("00") + ".png"), tex.EncodeToPNG());
             }
+            File.WriteAllText(Path.Combine(outDir, "events.json"), "[" + string.Join(",", events) + "]");
+            File.WriteAllText(Path.Combine(outDir, "counts.json"), "{\"frames\":[" + string.Join(",", counts) + "]}");
             Debug.Log("RenderCli: wrote " + rig.frames + " frames of " + fx.Id + " (" + (element ?? fx.DefaultElement) +
                       ", seed " + fx.Seed + ") to " + outDir);
             UnityEngine.Object.DestroyImmediate(handle.GameObject);

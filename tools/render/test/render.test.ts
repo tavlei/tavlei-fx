@@ -58,3 +58,27 @@ describe('headless render', () => {
     }
   });
 });
+
+describe('headless render on WebGPURenderer (WebGL2 backend)', () => {
+  let g1a: Buffer[];
+  let g1b: Buffer[];
+  let g2: Buffer[];
+  beforeAll(async () => {
+    g1a = await renderFrames({ fxPath, element: 'fire', seed: 1, renderer: 'webgpu' });
+    g1b = await renderFrames({ fxPath, element: 'fire', seed: 1, renderer: 'webgpu' });
+    g2 = await renderFrames({ fxPath, element: 'fire', seed: 2, renderer: 'webgpu' });
+  }, 180_000);
+
+  it('stage 0 orb renders identical bytes twice and differs for seed 2', () => {
+    expect(g1a).toHaveLength(12);
+    g1a.forEach((f, i) => expect(f.equals(g1b[i]!), `frame ${i}`).toBe(true));
+    expect(g1a.some((f, i) => !f.equals(g2[i]!))).toBe(true);
+  });
+
+  it('frame 6 is not all background (the effect is drawn)', () => {
+    const { data } = PNG.sync.read(g1a[6]!);
+    let bright = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i]! - 0x10 > 30) bright++;
+    expect(bright).toBeGreaterThan(100);
+  });
+});

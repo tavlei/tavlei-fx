@@ -4,8 +4,14 @@ export { MAX_GRADIENT_KEYS } from './primitives';
 export { validateFxir, type ValidationResult } from './validate';
 export { loadTaxonomy, checkTaxonomyRefs, type Taxonomy } from './taxonomy';
 export { phaseAt, hitTime } from './semantics/timeline';
+export {
+  startClock, advanceClock, requestStop, triggerProc, phaseActive, applyStatus,
+  type FxEvent, type ClockState, type StatusState,
+} from './semantics/clock';
+export { mulberry32, shakeOffset } from './semantics/shake';
+export { proceduralMesh, type MeshData } from './semantics/meshes';
 export { anchorPosition, type Vec3 } from './semantics/motion';
-export { proceduralTexture } from './semantics/textures';
+export { proceduralTexture, valueNoise, ihash } from './semantics/textures';
 export { stretchedLength, blendPixel, srgbToLinear, linearToSrgb } from './semantics/render';
 export { defineEffect } from './dsl';
 export { buildEffects, checkEffects, buildAll, checkAll, stringifyFxir } from './build';

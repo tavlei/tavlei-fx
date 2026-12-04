@@ -1,11 +1,15 @@
 import * as THREE from 'three';
-import { BatchedRenderer, ParticleSystem } from 'three.quarks';
+import { BatchedRenderer, ParticleSystem, type BaseBatchedRenderer } from 'three.quarks';
 import { anchorPosition, hitTime, type Fxir, type Vec3 } from '@tavlei-fx/spec';
 import { toQuarksConfig } from './quarks-map';
 import { patchBatches } from './quarks-patch';
+import { WebGPUBatchedRenderer } from 'three.quarks/webgpu';
+import { hookBatches } from './material-hook';
 import { getTextures } from './textures';
 
-export type PlayOptions = { element?: string; from: Vec3; to: Vec3; seed?: number };
+/** `kind`: material path of the renderer that draws the effect ('glsl' = classic WebGLRenderer, default; 'tsl' =
+ * WebGPURenderer); pick it with `rendererKind(renderer)`. */
+export type PlayOptions = { element?: string; from: Vec3; to: Vec3; seed?: number; kind?: 'glsl' | 'tsl' };
 
 export interface FxInstance {
   readonly object: THREE.Object3D;
@@ -24,7 +28,7 @@ export function playFx(fx: Fxir, opts: PlayOptions): FxInstance {
   const element = opts.element ?? fx.defaultElement;
   const def = fx.elements[element];
   if (!def) throw new Error(`element "${element}" not in effect; has: ${Object.keys(fx.elements).join(', ')}`);
-  return new Instance(fx, def.gradients, opts.from, opts.to);
+  return new Instance(fx, def.gradients, opts.from, opts.to, opts.kind ?? 'glsl');
 }
 
 class Instance implements FxInstance {
@@ -34,7 +38,7 @@ class Instance implements FxInstance {
   private hitFired = false;
   private hitCbs: (() => void)[] = [];
   private anchors = {} as Record<(typeof ANCHORS)[number], THREE.Object3D>;
-  private renderer = new BatchedRenderer();
+  private renderer: BaseBatchedRenderer;
   /** One system per FXIR emitter, same order. */
   readonly systems: ParticleSystem[] = [];
   private entered: boolean[] = [];
@@ -44,8 +48,11 @@ class Instance implements FxInstance {
     gradients: Fxir['elements'][string]['gradients'],
     private from: Vec3,
     private to: Vec3,
+    private kind: 'glsl' | 'tsl',
   ) {
-    this.hitAt = hitTime(fx);
+    // WebGPU batches in linear colour: the same FXIR render semantics as the patched GLSL shaders (quarks-patch.ts)
+    this.renderer = kind === 'tsl' ? new WebGPUBatchedRenderer({ colorSpaceMode: 'linear' }) : new BatchedRenderer();
+    this.hitAt = hitTime(fx) ?? Infinity;
     this.object.name = `fx:${fx.id}`;
     this.object.add(this.renderer);
     for (const a of ANCHORS) {
@@ -67,7 +74,12 @@ class Instance implements FxInstance {
       this.systems.push(sys);
       this.entered.push(false);
     }
-    patchBatches(this.renderer);
+    this.patch();
+  }
+
+  private patch(): void {
+    if (this.kind === 'glsl') patchBatches(this.renderer as BatchedRenderer);
+    hookBatches(this.renderer);
   }
 
   get done(): boolean {
@@ -108,7 +120,7 @@ class Instance implements FxInstance {
     // quarks removes systems that are not in a Scene, so particles only advance once the object is added to one
     if (this.inScene()) {
       this.renderer.update(dt);
-      patchBatches(this.renderer); // quarks may rebuild batches when systems re-register
+      this.patch(); // quarks may rebuild batches when systems re-register
     }
     this.time = t + dt;
     if (!this.hitFired && this.time >= this.hitAt - EPS) {
