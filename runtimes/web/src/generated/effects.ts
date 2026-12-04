@@ -4688,29 +4688,29 @@ export const effects: Record<EffectId, unknown> = {
   },
   'slash/arc': {
     "defaultElement": "physical",
-    "duration": 0.7,
+    "duration": 0.55,
     "elements": {
       "fire": {
         "gradients": {
           "blade": [
             {
               "a": 1,
-              "color": "#ffb23a",
+              "color": "#ee5a14",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#ffb23a",
-              "t": 0.5
+              "color": "#ee5a14",
+              "t": 0.55
             },
             {
               "a": 1,
-              "color": "#ee5a14",
-              "t": 0.5
+              "color": "#a3200c",
+              "t": 0.55
             },
             {
               "a": 1,
-              "color": "#ee5a14",
+              "color": "#a3200c",
               "t": 1
             }
           ],
@@ -4739,12 +4739,12 @@ export const effects: Record<EffectId, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#a3200c",
+              "color": "#7a6a5c",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#a3200c",
+              "color": "#7a6a5c",
               "t": 1
             }
           ],
@@ -4770,6 +4770,18 @@ export const effects: Record<EffectId, unknown> = {
               "t": 1
             }
           ],
+          "flash": [
+            {
+              "a": 1,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
           "glint": [
             {
               "a": 1,
@@ -4789,6 +4801,30 @@ export const effects: Record<EffectId, unknown> = {
             {
               "a": 1,
               "color": "#fff2c8",
+              "t": 1
+            }
+          ],
+          "smear": [
+            {
+              "a": 0.9,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0.9,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "smear2": [
+            {
+              "a": 0.95,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0.95,
+              "color": "#ffffff",
               "t": 1
             }
           ],
@@ -4831,22 +4867,22 @@ export const effects: Record<EffectId, unknown> = {
           "blade": [
             {
               "a": 1,
-              "color": "#f2c98a",
+              "color": "#c88a4a",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#f2c98a",
-              "t": 0.5
+              "color": "#c88a4a",
+              "t": 0.55
             },
             {
               "a": 1,
-              "color": "#c88a4a",
-              "t": 0.5
+              "color": "#6e5a4a",
+              "t": 0.55
             },
             {
               "a": 1,
-              "color": "#c88a4a",
+              "color": "#6e5a4a",
               "t": 1
             }
           ],
@@ -4875,12 +4911,12 @@ export const effects: Record<EffectId, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#6e5a4a",
+              "color": "#7a6a5c",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#6e5a4a",
+              "color": "#7a6a5c",
               "t": 1
             }
           ],
@@ -4906,6 +4942,18 @@ export const effects: Record<EffectId, unknown> = {
               "t": 1
             }
           ],
+          "flash": [
+            {
+              "a": 1,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
           "glint": [
             {
               "a": 1,
@@ -4925,6 +4973,30 @@ export const effects: Record<EffectId, unknown> = {
             {
               "a": 1,
               "color": "#fff4e0",
+              "t": 1
+            }
+          ],
+          "smear": [
+            {
+              "a": 0.9,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0.9,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "smear2": [
+            {
+              "a": 0.95,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0.95,
+              "color": "#ffffff",
               "t": 1
             }
           ],
@@ -5037,7 +5109,7 @@ export const effects: Record<EffectId, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0
+            "time": 0.045
           }
         ],
         "colorOverLifetime": [
@@ -5053,7 +5125,7 @@ export const effects: Record<EffectId, unknown> = {
           }
         ],
         "id": "blade_back",
-        "lifetime": 0.36,
+        "lifetime": 0.44,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -5093,14 +5165,14 @@ export const effects: Record<EffectId, unknown> = {
         "sizeOverLifetime": [
           [
             0,
-            0.75
+            0.55
           ],
           [
-            0.12,
-            1.06
+            0.1,
+            1.18
           ],
           [
-            0.4,
+            0.3,
             1
           ],
           [
@@ -5117,33 +5189,33 @@ export const effects: Record<EffectId, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0
+            "time": 0.045
           }
         ],
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#f2c98a",
+            "color": "#c88a4a",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#f2c98a",
-            "t": 0.5
+            "color": "#c88a4a",
+            "t": 0.55
           },
           {
             "a": 1,
-            "color": "#c88a4a",
-            "t": 0.5
+            "color": "#6e5a4a",
+            "t": 0.55
           },
           {
             "a": 1,
-            "color": "#c88a4a",
+            "color": "#6e5a4a",
             "t": 1
           }
         ],
         "id": "blade",
-        "lifetime": 0.34,
+        "lifetime": 0.42,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -5183,14 +5255,14 @@ export const effects: Record<EffectId, unknown> = {
         "sizeOverLifetime": [
           [
             0,
-            0.75
+            0.55
           ],
           [
-            0.12,
-            1.06
+            0.1,
+            1.18
           ],
           [
-            0.4,
+            0.3,
             1
           ],
           [
@@ -5207,7 +5279,7 @@ export const effects: Record<EffectId, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0
+            "time": 0.045
           }
         ],
         "colorOverLifetime": [
@@ -5233,7 +5305,7 @@ export const effects: Record<EffectId, unknown> = {
           }
         ],
         "id": "edge",
-        "lifetime": 0.2,
+        "lifetime": 0.24,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -5241,12 +5313,13 @@ export const effects: Record<EffectId, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
+          "material": "cut",
           "mesh": {
             "arc": 150,
             "procedural": "crescent",
             "radius": 1.12,
             "segments": 32,
-            "width": 0.16
+            "width": 0.1
           },
           "mode": "mesh",
           "texture": "disc"
@@ -5272,14 +5345,14 @@ export const effects: Record<EffectId, unknown> = {
         "sizeOverLifetime": [
           [
             0,
-            0.75
+            0.55
           ],
           [
-            0.12,
-            1.06
+            0.1,
+            1.18
           ],
           [
-            0.4,
+            0.3,
             1
           ],
           [
@@ -5295,8 +5368,213 @@ export const effects: Record<EffectId, unknown> = {
         "anchor": "source",
         "bursts": [
           {
+            "count": 1,
+            "time": 0.045
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "flash",
+        "lifetime": 0.03,
+        "loop": false,
+        "maxParticles": 1,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "additive",
+          "intensity": 1,
+          "mesh": {
+            "arc": 170,
+            "procedural": "crescent",
+            "radius": 1.16,
+            "segments": 32,
+            "width": 0.56
+          },
+          "mode": "mesh",
+          "texture": "disc"
+        },
+        "rotation3d": [
+          [
+            90,
+            90
+          ],
+          [
+            -35,
+            -35
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.82,
+        "sizeOverLifetime": [
+          [
+            0,
+            1.1
+          ],
+          [
+            1,
+            1.18
+          ]
+        ],
+        "space": "local",
+        "speed": 0
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0.9,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "smear",
+        "lifetime": 0.025,
+        "loop": false,
+        "maxParticles": 1,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mesh": {
+            "arc": 120,
+            "procedural": "crescent",
+            "radius": 1.1,
+            "segments": 32,
+            "width": 0.1
+          },
+          "mode": "mesh",
+          "texture": "disc"
+        },
+        "rotation3d": [
+          [
+            90,
+            90
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.82,
+        "sizeOverLifetime": [
+          [
+            0,
+            1
+          ]
+        ],
+        "space": "local",
+        "speed": 0
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.005
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0.95,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.95,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "smear2",
+        "lifetime": 0.04,
+        "loop": false,
+        "maxParticles": 1,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mesh": {
+            "arc": 140,
+            "procedural": "crescent",
+            "radius": 1.1,
+            "segments": 32,
+            "width": 0.16
+          },
+          "mode": "mesh",
+          "texture": "disc"
+        },
+        "rotation3d": [
+          [
+            90,
+            90
+          ],
+          [
+            -5,
+            -5
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.82,
+        "sizeOverLifetime": [
+          [
+            0,
+            1
+          ]
+        ],
+        "space": "local",
+        "speed": 0
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [
+          {
             "count": 8,
-            "time": 0.02
+            "time": 0.045
           }
         ],
         "colorOverLifetime": [
@@ -5331,7 +5609,7 @@ export const effects: Record<EffectId, unknown> = {
             "t": 1
           }
         ],
-        "gravity": 4,
+        "gravity": 1.5,
         "id": "sparks",
         "lifetime": [
           0.25,
@@ -5343,12 +5621,12 @@ export const effects: Record<EffectId, unknown> = {
         "rate": 0,
         "render": {
           "blend": "additive",
-          "intensity": 1.6,
+          "intensity": 1,
           "mode": "billboard",
           "texture": "disc"
         },
         "shape": {
-          "radius": 0.75,
+          "radius": 0.85,
           "type": "sphere"
         },
         "size": [
@@ -5418,19 +5696,19 @@ export const effects: Record<EffectId, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#6e5a4a",
+            "color": "#7a6a5c",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#6e5a4a",
+            "color": "#7a6a5c",
             "t": 1
           }
         ],
         "id": "dust",
         "lifetime": [
-          0.3,
-          0.4
+          0.25,
+          0.3
         ],
         "loop": false,
         "maxParticles": 4,
@@ -5512,9 +5790,9 @@ export const effects: Record<EffectId, unknown> = {
           {
             "node": "noise",
             "octaves": 1,
-            "scale": 0.5,
+            "scale": 0.12,
             "scroll": [
-              2,
+              1.2,
               0
             ],
             "seed": 4
@@ -5549,7 +5827,7 @@ export const effects: Record<EffectId, unknown> = {
         "start": 0.2
       },
       {
-        "end": 0.7,
+        "end": 0.55,
         "name": "dissipation",
         "start": 0.42
       }
