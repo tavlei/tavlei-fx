@@ -47,11 +47,13 @@ namespace Tavlei.Fx.Core
 
         public IReadOnlyList<string> Styles(string id) => StylesOf(id);
 
-        /// <summary>style null: "toon" when the effect has it, else its first style.</summary>
+        public string DefaultStyle(string id) => Suggest.DefaultStyle(StylesOf(id));
+
+        /// <summary>style null: <see cref="DefaultStyle"/> (toon, realistic, then alphabetic).</summary>
         public FxirEffect Get(string id, string style = null)
         {
             var list = StylesOf(id);
-            if (style == null) style = list.Contains("toon") ? "toon" : list[0];
+            if (style == null) style = Suggest.DefaultStyle(list);
             else if (!list.Contains(style))
                 throw new FxNotFoundException(Suggest.NotFound("style", style, list), Suggest.Ids(style, list));
             var key = id + "/" + style;
