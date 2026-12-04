@@ -5,94 +5,154 @@ using UnityEngine;
 
 namespace Tavlei.Fx
 {
-    /// <summary>A playing effect. <see cref="Step"/> follows the stepping protocol: anchors move to their position at the
-    /// step's start time, then the particles advance by dt. Same rules as runtimes/web/src/effect.ts.</summary>
+    /// <summary>A playing effect, driven by <see cref="Playback"/> (the lifecycle clock). <see cref="Step"/> follows the
+    /// stepping protocol: anchors move to their position at the step's start time, emitters start / stop by phase, the
+    /// particles advance by dt, then the clock advances and the step's events are dispatched.</summary>
     public sealed class FxHandle
     {
-        const double Eps = 1e-9;
-        readonly FxirEffect fx;
-        readonly (double, double, double) from, to;
-        readonly ParticleSystem[] systems;
-        readonly FxirPhase[] phases;
-        readonly bool[] started, entered;
-        readonly double? hitAt;
-        readonly List<Action> hitCallbacks = new List<Action>();
-        double time;
-        bool hitFired;
+        static readonly string[] Kinds = { "phase", "hit", "hitstop", "shake", "done" };
 
-        /// <summary>Root object of the effect (one child per emitter). Destroy it to remove the effect.</summary>
+        readonly FxirEffect fx;
+        readonly Playback play;
+        readonly ParticleSystem[] systems;
+        readonly bool[] withChildren;
+        readonly Light[] lights;
+        readonly List<(string kind, Action<FxEvent> cb)> listeners = new List<(string, Action<FxEvent>)>();
+        Targets targets;
+
+        /// <summary>Root object of the effect. Destroy it to remove the effect.</summary>
         public GameObject GameObject { get; }
+
+        /// <summary>Steps taken. Inside an event callback: the step the event came out of (0 for the start events).</summary>
+        public int Steps { get; private set; }
+
+        /// <summary>One-shot: past its duration. Loop / compound: after <see cref="Stop"/> and the outro.</summary>
+        public bool Done => play.Done;
 
         internal FxHandle(FxirEffect fx, GameObject root, Vector3 from, Vector3 to)
         {
             this.fx = fx;
             GameObject = root;
-            this.from = (from.x, from.y, from.z);
-            this.to = (to.x, to.y, to.z);
-            hitAt = Timeline.HitTime(fx);
+            play = new Playback(fx);
+            targets = new Targets(fx, () => from.D(), () => to.D());
             var n = fx.Emitters.Count;
             systems = new ParticleSystem[n];
-            phases = new FxirPhase[n];
-            started = new bool[n];
-            entered = new bool[n];
+            withChildren = new bool[n];
+            var byName = new Dictionary<string, ParticleSystem>();
+            foreach (var ps in root.GetComponentsInChildren<ParticleSystem>(true)) byName[ps.name] = ps;
             for (var i = 0; i < n; i++)
             {
-                systems[i] = root.transform.GetChild(i).GetComponent<ParticleSystem>();
-                var name = fx.Emitters[i].Phase;
-                phases[i] = fx.Phases.Find(p => p.Name == name);
+                systems[i] = byName[fx.Emitters[i].Id];
+                withChildren[i] = Modules.SubEmitters.HasSubs(fx.Emitters[i]);
             }
-            PlaceAnchors(0);
+            lights = new Light[fx.Lights.Count];
+            for (var i = 0; i < lights.Length; i++) lights[i] = Modules.Lights.Find(root.transform, fx.Lights[i]);
+            PlaceAnchors(targets.Read());
         }
 
-        public FxHandle OnHit(Action cb)
+        /// <summary>Calls <paramref name="cb"/> for each event of a kind: phase | phase:&lt;name&gt; | hit | hitstop | shake | done.</summary>
+        public FxHandle On(string kind, Action<FxEvent> cb)
         {
-            hitCallbacks.Add(cb);
+            if (Array.IndexOf(Kinds, kind) < 0 && !(kind != null && kind.StartsWith("phase:")))
+                throw new ArgumentException("unknown event kind \"" + kind + "\", expected phase | phase:<name> | hit | hitstop | shake | done");
+            listeners.Add((kind, cb));
             return this;
         }
 
-        public bool Done => time >= fx.Duration - Eps;
+        public FxHandle OnHit(Action cb) => On("hit", _ => cb());
+
+        /// <summary>Loop / compound: jump to the outro at the next step (no outro: done). One-shot and repeats: no-op.</summary>
+        public void Stop() => play.Stop();
+
+        /// <summary>Compound: restart the proc phase and its emitters at the next step. Otherwise a no-op.</summary>
+        public void Proc() => play.Proc();
+
+        /// <summary>Live positions (Unity world). Homing reads them every step; straight / arc / none read them now and
+        /// keep them. A read that throws (destroyed target) keeps the last known position.</summary>
+        public FxHandle SetTargets(Func<Vector3> from, Func<Vector3> to)
+        {
+            targets = new Targets(fx, () => from().D(), () => to().D());
+            return this;
+        }
 
         public void Step(float dt)
         {
-            var t = time;
-            PlaceAnchors(t);
+            if (Steps == 0) Dispatch(play.StartEvents);
+            var at = targets.Read();
+            PlaceAnchors(at);
+            var actions = play.BeginStep();
             for (var i = 0; i < systems.Length; i++)
             {
                 var ps = systems[i];
-                var ph = phases[i];
-                var active = ph != null && t >= ph.Start - Eps && t < ph.End - Eps;
-                if (active && !entered[i])
+                switch (actions[i])
                 {
-                    entered[i] = true;
-                    var em = ps.emission;
-                    em.enabled = true;
-                    // restart: clears, reseeds (randomSeed) and emits from emission time 0 (bursts at phase start)
-                    ps.Simulate(dt, false, true, false);
-                    started[i] = true;
-                    continue;
+                    case EmitterAction.Restart:
+                        SetEmission(ps, true);
+                        // restart: clears, reseeds (randomSeed) and emits from emission time 0 (bursts at phase start)
+                        ps.Simulate(dt, withChildren[i], true, false);
+                        break;
+                    case EmitterAction.EmissionOff:
+                        SetEmission(ps, false); // phase over: no new particles, live ones finish their lifetime
+                        ps.Simulate(dt, withChildren[i], false, false);
+                        break;
+                    case EmitterAction.Simulate:
+                        ps.Simulate(dt, withChildren[i], false, false);
+                        break;
                 }
-                if (!active && entered[i])
-                {
-                    entered[i] = false;
-                    var em = ps.emission;
-                    em.enabled = false; // phase over: no new particles, live ones finish their lifetime
-                }
-                if (started[i]) ps.Simulate(dt, false, false, false);
             }
-            time = t + dt;
-            if (!hitFired && hitAt.HasValue && time >= hitAt.Value - Eps)
+            var events = play.Advance(dt);
+            Steps++;
+            UpdateLights(at);
+            Dispatch(events);
+        }
+
+        static void SetEmission(ParticleSystem ps, bool on)
+        {
+            var em = ps.emission;
+            em.enabled = on;
+        }
+
+        Vector3 Anchor(string anchor, ((double, double, double) from, (double, double, double) to) at) =>
+            Tavlei.Fx.Core.Motion.AnchorPosition(fx, anchor, at.from, at.to, play.Time).V();
+
+        void PlaceAnchors(((double x, double y, double z) from, (double x, double y, double z) to) at)
+        {
+            Quaternion? aim = null;
+            for (var i = 0; i < systems.Length; i++)
             {
-                hitFired = true;
-                foreach (var cb in hitCallbacks) cb();
+                var em = fx.Emitters[i];
+                if (em.Sub) continue; // rides on its parent
+                var t = systems[i].transform;
+                t.localPosition = Anchor(em.Anchor, at);
+                if (!em.Aim) continue;
+                if (aim == null)
+                {
+                    // Core yaw is in FXIR (three.js) axes; Unity flips z, which negates a Y rotation.
+                    var a = Aim.YawRadians(Coords.ToUnity(at.from), Coords.ToUnity(at.to));
+                    aim = Quaternion.Euler(0f, -(float)(a * Mathf.Rad2Deg), 0f);
+                }
+                t.localRotation = aim.Value;
             }
         }
 
-        void PlaceAnchors(double t)
+        void UpdateLights(((double, double, double) from, (double, double, double) to) at)
         {
-            for (var i = 0; i < systems.Length; i++)
+            for (var i = 0; i < lights.Length; i++)
             {
-                var p = Tavlei.Fx.Core.Motion.AnchorPosition(fx, fx.Emitters[i].Anchor, from, to, t);
-                systems[i].transform.localPosition = new Vector3((float)p.x, (float)p.y, (float)p.z);
+                var l = fx.Lights[i];
+                lights[i].transform.localPosition = Anchor(l.Anchor, at);
+                Modules.Lights.Apply(lights[i], play.LightIntensity(l));
+            }
+        }
+
+        void Dispatch(IReadOnlyList<FxEvent> events)
+        {
+            foreach (var e in events)
+            {
+                var kind = Kinds[(int)e.Kind];
+                var name = e.ToString();
+                foreach (var (k, cb) in listeners.ToArray())
+                    if (k == kind || k == name) cb(e);
             }
         }
     }
