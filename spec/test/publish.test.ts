@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,8 +30,36 @@ describe('publish', () => {
   it('generates ids from authored effects', () => {
     const out = temp('pub-ids');
     publish(effects, out);
-    expect(readFileSync(join(out, 'runtimes/web/src/generated/ids.ts'), 'utf8')).toContain("export type EffectId = 'projectile/orb';");
+    expect(readFileSync(join(out, 'runtimes/web/src/generated/ids.ts'), 'utf8')).toMatch(/export type EffectId = [^;]*'projectile\/orb'[^;]*;/);
     expect(readFileSync(join(out, 'runtimes/unity/Runtime/Core/Generated/FxIds.g.cs'), 'utf8')).toContain('Orb = "projectile/orb"');
+  });
+  it('publishes every style of an id to Effects/<role>/<variant>/<style>.fx.json, and lists them per id', () => {
+    const src = temp('pub-styles-src');
+    const toon = JSON.parse(readFileSync(join(effects, 'projectile/orb/toon.fx.json'), 'utf8'));
+    for (const style of ['toon', 'realistic'])
+      mkdirSync(join(src, 'projectile/orb'), { recursive: true }), writeFileSync(join(src, `projectile/orb/${style}.fx.json`), JSON.stringify({ ...toon, style }));
+    const out = temp('pub-styles-out');
+    const got = publish(src, out).written.map((p) => p.slice(out.length + 1).split(sep).join('/'));
+    for (const root of ['runtimes/web/assets', 'runtimes/unity/Runtime/Resources/TavleiFx'])
+      for (const style of ['toon', 'realistic']) expect(got).toContain(`${root}/Effects/projectile/orb/${style}.fx.json`);
+    expect(got.filter((p) => p.endsWith('orb.fx.json'))).toEqual([]);
+    const ids = readFileSync(join(out, 'runtimes/web/src/generated/ids.ts'), 'utf8');
+    expect(ids).toContain("'projectile/orb': ['realistic', 'toon'],");
+    const effectsTs = readFileSync(join(out, 'runtimes/web/src/generated/effects.ts'), 'utf8');
+    expect(effectsTs).toContain("'projectile/orb/realistic':");
+    expect(effectsTs).toContain("'projectile/orb/toon':");
+    expect(readFileSync(join(out, 'runtimes/unity/Runtime/Core/Generated/FxIds.g.cs'), 'utf8')).toContain(
+      'Keys = { "projectile/orb/realistic", "projectile/orb/toon" }',
+    );
+  });
+  it('refuses two files with the same id and style', () => {
+    const src = temp('pub-dup');
+    const toon = readFileSync(join(effects, 'projectile/orb/toon.fx.json'), 'utf8');
+    mkdirSync(join(src, 'a'), { recursive: true });
+    mkdirSync(join(src, 'b'), { recursive: true });
+    writeFileSync(join(src, 'a/toon.fx.json'), toon);
+    writeFileSync(join(src, 'b/toon.fx.json'), toon);
+    expect(() => publish(src, temp('pub-dup-out'))).toThrow(/"projectile\/orb" style "toon" is authored twice/);
   });
   it('fx:check passes now and fails when a published copy is edited (negative control)', { timeout: 60_000 }, () => {
     expect(checkAll(effects)).toEqual([]);

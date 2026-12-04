@@ -4,7 +4,7 @@ import { writeRun } from './output';
 import { renderer } from './args';
 
 function usage(): never {
-  console.error('usage: npm run render -- <effect.fx.json> [--element fire] [--seed 1] [--renderer webgl|webgpu] --out <dir>');
+  console.error('usage: npm run render -- <effect.fx.json> [--element fire] [--seed 1] [--renderer webgl|webgpu] [--view side|elevated] --out <dir>');
   process.exit(2);
 }
 
@@ -21,7 +21,7 @@ if (!Number.isInteger(seed)) usage();
 const base = process.env.INIT_CWD ?? process.cwd(); // npm runs workspace scripts from the workspace dir
 
 try {
-  const run = await renderRun({ fxPath: resolve(base, fxPath), element: opt('element'), seed, renderer: renderer(args) });
+  const run = await renderRun({ fxPath: resolve(base, fxPath), element: opt('element'), seed, renderer: renderer(args), view: opt('view') });
   const dir = resolve(base, out);
   writeRun(dir, run);
   console.log(`rendered ${run.frames.length} frames -> ${dir}`);

@@ -3,8 +3,12 @@ import { BatchedRenderer, ParticleSystem, type BaseBatchedRenderer } from 'three
 import {
   anchorPosition,
   notFound,
+  stopEmitters,
+  stopFade,
+  stopParticle,
   rampFor,
   tintGradient,
+  tintMaterials,
   type ElementRamp,
   type FxEvent,
   type Fxir,
@@ -51,7 +55,8 @@ export interface FxInstance {
   on(kind: FxEvent['kind'], cb: (e: FxEvent) => void): FxInstance;
   /** Fires once, when the impact phase starts. */
   onHit(cb: () => void): FxInstance;
-  /** loop/compound: jump to the outro (done after it). one_shot, and a second stop: no-op. */
+  /** loop/compound: jump to the outro (done after it); live loop particles finish their life within the outro (shared
+   * stop rule). one_shot, and a second stop: no-op. */
   stop(): void;
   /** compound: restart the proc phase and its emitters. Otherwise a no-op. */
   proc(): void;
@@ -74,7 +79,10 @@ const ANCHORS = ['source', 'projectile', 'target'] as const;
 export function playFx(fx: Fxir, opts: PlayOptions): FxInstance {
   const element = opts.element ?? fx.defaultElement;
   const pal = opts.palettes ?? defaultPalettes;
-  return new Instance(fx, gradientsFor(fx, element, pal), rampOrNull(pal, element, fx.style), opts, opts.kind ?? 'glsl');
+  const ramp = rampOrNull(pal, element, fx.style);
+  // tint fallback (an element the effect does not define): authored material ramps follow the element too
+  const materials = !fx.elements[element] && ramp ? tintMaterials(fx.materials, ramp) : fx.materials;
+  return new Instance(fx, gradientsFor(fx, element, pal), ramp, materials, opts, opts.kind ?? 'glsl');
 }
 
 /** Emitter id → gradient. An element of the effect uses its overrides; any other taxonomy element tints every emitter's
@@ -134,6 +142,7 @@ class Instance implements FxInstance {
     private fx: Fxir,
     gradients: Record<string, Gradient>,
     ramp: string[] | null,
+    materials: Fxir['materials'],
     opts: PlayOptions,
     private kind: 'glsl' | 'tsl',
   ) {
@@ -160,7 +169,7 @@ class Instance implements FxInstance {
       const params = toQuarksConfig(em, gradients[em.id] ?? em.colorOverLifetime, textures, {
         onMeshFile,
         kind,
-        materials: fx.materials,
+        materials,
         elementRamp: ramp,
       });
       const phase = fx.phases.find((p) => p.name === em.phase);
@@ -201,7 +210,20 @@ class Instance implements FxInstance {
   }
 
   stop(): void {
-    this.clock.stop();
+    if (!this.clock.stop()) return;
+    // shared stop rule (spec/src/semantics/stop.ts): live loop particles finish their life within the outro
+    const fade = stopFade(this.fx);
+    const ids = new Set(stopEmitters(this.fx));
+    this.fx.emitters.forEach((em, i) => {
+      if (!ids.has(em.id)) return;
+      const sys = this.systems[i]!;
+      for (let j = 0; j < sys.particleNum; j++) {
+        const p = sys.particles[j]!;
+        const r = stopParticle(p.age, p.life, fade);
+        p.age = r.age;
+        p.life = r.life;
+      }
+    });
   }
 
   reset(from: Target, to: Target): void {

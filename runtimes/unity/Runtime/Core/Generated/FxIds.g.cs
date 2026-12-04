@@ -20,5 +20,7 @@ namespace Tavlei.Fx
             public const string Dome = "shield/dome";
         }
         public static readonly string[] All = { "beam/pillar", "nova/ring", "projectile/orb", "shield/dome" };
+        /// <summary>Every authored effect and style, "role/variant/style".</summary>
+        public static readonly string[] Keys = { "beam/pillar/toon", "nova/ring/toon", "projectile/orb/toon", "shield/dome/toon" };
     }
 }

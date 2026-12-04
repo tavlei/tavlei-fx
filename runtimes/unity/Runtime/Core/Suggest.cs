@@ -70,6 +70,16 @@ namespace Tavlei.Fx.Core
                 .ToArray();
         }
 
+        /// <summary>Default style order: these first, in this order; every other style after them, alphabetically (spec STYLE_ORDER).</summary>
+        public static readonly string[] StyleOrder = { "toon", "realistic" };
+
+        /// <summary>The style played when none is asked for: the first of <see cref="StyleOrder"/>, else the alphabetically first.</summary>
+        public static string DefaultStyle(IReadOnlyList<string> styles)
+        {
+            foreach (var s in StyleOrder) if (styles.Contains(s)) return s;
+            return styles.OrderBy(x => x, StringComparer.Ordinal).FirstOrDefault();
+        }
+
         /// <summary>The error text for a wrong effect, element or style name ("effect" | "element" | "style").</summary>
         public static string NotFound(string kind, string got, IReadOnlyList<string> known)
         {

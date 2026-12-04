@@ -95,3 +95,13 @@ describe('generated TSL', () => {
     }
   });
 });
+
+describe('HLSL cull (FXIR render.cull)', () => {
+  it('culling is a material property (_TfxCull, default Off), not a fixed Cull Off', () => {
+    const s = emitHlsl();
+    expect(s).toContain('Cull [_TfxCull]');
+    expect(s).not.toContain('Cull Off');
+    expect(s).toContain('[Enum(UnityEngine.Rendering.CullMode)] _TfxCull ("Cull", Float) = 0');
+    expect(s).toContain('float _TfxCull;');
+  });
+});

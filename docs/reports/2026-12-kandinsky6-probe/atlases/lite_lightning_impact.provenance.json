@@ -1,0 +1,24 @@
+{
+  "asset": "lite_lightning_impact.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Visual effects element on a pure black background: a lightning impact flash in the centre of the frame. A jagged bright blue-white electric bolt strikes down to a point at the centre, an intense white flash bursts out with branching crackling electric arcs and small sparks, then everything flickers and fades completely into the black. Static locked-off camera, no camera movement. Pure black void, no ground, no clouds, no environment, no people, no text. High quality game visual effect. Audio: a sharp thunder crack and electric buzzing crackle. No dialogue, music, text or logos.",
+    "seed": 62,
+    "steps": 10,
+    "guidance": 1.0,
+    "resolution": [
+      864,
+      480
+    ],
+    "num_frames": 121,
+    "hardware": "RTX 4090 24 GB, Windows 11"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py probe-out/lite/lightning_impact_s62/frames --out probe-out/atlas2/lite_lightning_impact --meta probe-out/lite/lightning_impact_s62/meta.json --name lite_lightning_impact --start 28 --end 112 --black 0.05 --edge-fade 0.55",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-04"
+}
