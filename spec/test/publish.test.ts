@@ -1,10 +1,10 @@
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
-import { checkAll, publish } from '../src/index';
+import { checkAll, checkPublished, publish } from '../src/index';
 
 const repo = fileURLToPath(new URL('../..', import.meta.url));
 const effects = join(repo, 'effects');
@@ -55,5 +55,73 @@ describe('publish', () => {
     expect(run("const ok: EffectId = 'projectile/orb'; void ok;").status).toBe(0);
     expect(run("// @ts-expect-error unknown id\nconst bad: EffectId = 'projectil/orb'; void bad;").status).toBe(0);
     expect(run("const bad: EffectId = 'projectil/orb'; void bad;").status).not.toBe(0);
+  });
+});
+
+describe('publish {file} assets', () => {
+  const fixtures = join(repo, 'spec/test/fixtures/assets');
+  const fx = join(fixtures, 'effects');
+  const rels = (root: string, rs: string[]) => rs.map((p) => p.slice(root.length + 1).split(sep).join('/'));
+  const want = [
+    'runtimes/web/assets/textures/fx/dot.png',
+    'runtimes/web/assets/textures/fx/dot.png.provenance.json',
+    'runtimes/web/assets/meshes/tri.mesh.json',
+    'runtimes/web/assets/meshes/tri.mesh.json.provenance.json',
+    'runtimes/unity/Runtime/Resources/TavleiFx/Textures/fx/dot.png',
+    'runtimes/unity/Runtime/Resources/TavleiFx/Textures/fx/dot.png.provenance.json',
+    'runtimes/unity/Runtime/Resources/TavleiFx/Meshes/tri.mesh.json',
+    'runtimes/unity/Runtime/Resources/TavleiFx/Meshes/tri.mesh.json.provenance.json',
+  ];
+
+  it('copies textures, meshes and provenance to both runtimes, byte-identical to the source', () => {
+    const out = temp('pub-assets');
+    const { written } = publish(fx, out, fixtures);
+    const got = rels(out, written);
+    for (const w of want) expect(got).toContain(w);
+    const src = (rel: string) => readFileSync(join(fixtures, rel));
+    for (const root of ['runtimes/web/assets', 'runtimes/unity/Runtime/Resources/TavleiFx']) {
+      const web = root.includes('web');
+      const t = web ? 'textures/fx/dot.png' : 'Textures/fx/dot.png';
+      const m = web ? 'meshes/tri.mesh.json' : 'Meshes/tri.mesh.json';
+      expect(readFileSync(join(out, root, t)).equals(src('textures/fx/dot.png'))).toBe(true);
+      expect(readFileSync(join(out, root, `${t}.provenance.json`)).equals(src('textures/fx/dot.png.provenance.json'))).toBe(true);
+      expect(readFileSync(join(out, root, m)).equals(src('meshes/tri.mesh.json'))).toBe(true);
+      expect(readFileSync(join(out, root, `${m}.provenance.json`)).equals(src('meshes/tri.mesh.json.provenance.json'))).toBe(true);
+    }
+  });
+  it('is byte-stable with assets', () => {
+    const a = temp('pa-a');
+    const b = temp('pa-b');
+    const ra = publish(fx, a, fixtures).written;
+    const rb = publish(fx, b, fixtures).written;
+    expect(rels(a, ra)).toEqual(rels(b, rb));
+    for (let i = 0; i < ra.length; i++) expect(readFileSync(ra[i]!).equals(readFileSync(rb[i]!))).toBe(true);
+  });
+  it('fails when a texture has no provenance file', () => {
+    const root = temp('pa-noprov');
+    cpSync(fixtures, root, { recursive: true });
+    rmSync(join(root, 'textures/fx/dot.png.provenance.json'));
+    expect(() => publish(join(root, 'effects'), temp('pa-out'), root)).toThrow(/dot\.png.*provenance/);
+  });
+  it('fails when a referenced file is missing', () => {
+    const root = temp('pa-nofile');
+    cpSync(fixtures, root, { recursive: true });
+    rmSync(join(root, 'meshes/tri.mesh.json'));
+    expect(() => publish(join(root, 'effects'), temp('pa-out'), root)).toThrow(/tri\.mesh\.json/);
+  });
+  it('checkPublished passes on a fresh publish, fails when a copy is edited or missing', () => {
+    const pub = temp('pa-pub');
+    publish(fx, pub, fixtures);
+    expect(checkPublished(fx, pub, fixtures)).toEqual([]);
+    for (const rel of want) {
+      const f = join(pub, rel);
+      const orig = readFileSync(f);
+      appendFileSync(f, 'x');
+      expect(checkPublished(fx, pub, fixtures).join('\n')).toContain(`${rel}: stale`);
+      rmSync(f);
+      expect(checkPublished(fx, pub, fixtures).join('\n')).toContain(`${rel}: missing`);
+      writeFileSync(f, orig);
+    }
+    expect(checkPublished(fx, pub, fixtures)).toEqual([]);
   });
 });

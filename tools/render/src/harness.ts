@@ -5,6 +5,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { playFx } from '../../../runtimes/web/src/effect';
+import { texturesReady } from '../../../runtimes/web/src/textures';
 import { createRenderer } from '../../../runtimes/web/src/renderer';
 import { startClock, type FxEvent, type Fxir } from '@tavlei-fx/spec';
 
@@ -211,6 +212,7 @@ async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind
       Math.random = sim;
     }
   };
+  await texturesReady(); // `{ file }` textures load before the first frame, so renders are deterministic
   const oneShot = fx.taxonomy.lifecycle === 'one_shot';
 
   const loop = fx.phases.find((p) => p.name === 'loop');

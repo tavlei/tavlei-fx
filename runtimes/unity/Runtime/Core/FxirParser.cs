@@ -17,7 +17,7 @@ namespace Tavlei.Fx.Core
         private static readonly string[] Anchors = { "source", "projectile", "target" };
         private static readonly string[] Spaces = { "local", "world" };
         private static readonly string[] Modes = { "billboard", "stretched", "horizontal", "mesh" };
-        private static readonly string[] Textures = { "soft_circle", "ring", "spark", "noise" };
+        private static readonly string[] Textures = { "soft_circle", "ring", "spark", "noise", "disc", "ring_hard", "star", "puff" };
         private static readonly string[] Blends = { "additive", "alpha", "premultiplied" };
         private static readonly string[] MotionKinds = { "none", "straight", "arc", "homing" };
         private static readonly string[] Lifecycles = { "one_shot", "loop", "compound" };
