@@ -4,6 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PNG } from "pngjs";
 import { compareDirs, compareFrames, frameFiles, judge } from "../src/compare";
+import { batchCompare, renderMarkdown } from "../src/batch";
+import { quantiles } from "../src/calibrate";
 
 const W = 128;
 function frame(draw: (x: number, y: number) => [number, number, number] | null): PNG {
@@ -78,6 +80,59 @@ describe("compareDirs", () => {
     try {
       for (const f of ["frame_10.png", "frame_2.png", "frame_01.png"]) writeFileSync(join(root, f), "");
       expect(frameFiles(root)).toEqual(["frame_01.png", "frame_2.png", "frame_10.png"]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("events parity", () => {
+  const write = (dir: string, events: unknown[]) => {
+    mkdirSync(dir, { recursive: true });
+    for (let i = 0; i < 2; i++) {
+      const f = frame((x, y) => ((x - 64) ** 2 + (y - 64) ** 2 <= 100 ? [255, 128, 0] : null));
+      writeFileSync(join(dir, `frame_${String(i).padStart(2, "0")}.png`), PNG.sync.write(f));
+    }
+    writeFileSync(join(dir, "events.json"), JSON.stringify(events));
+  };
+  const ev = (hit: number) => [
+    { kind: "phase", phase: "travel", step: 0 },
+    { kind: "phase", phase: "impact", step: hit },
+    { kind: "hit", step: hit },
+  ];
+  it("same events PASS; a hit one step late FAILs naming the event (negative control)", () => {
+    const root = mkdtempSync(join(tmpdir(), "parity-events-"));
+    try {
+      write(join(root, "a"), ev(66));
+      write(join(root, "b"), ev(66));
+      write(join(root, "c"), ev(67));
+      expect(compareDirs(join(root, "a"), join(root, "b")).pass).toBe(true);
+      const bad = compareDirs(join(root, "a"), join(root, "c"));
+      expect(bad.pass).toBe(false);
+      expect(bad.failures).toContain("event hit@66 in web, not in unity");
+      expect(bad.failures).toContain("event hit@67 in unity, not in web");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("batch and calibrate", () => {
+  it("compares every variant dir, fails a variant missing in unity, and quantiles are ordered", () => {
+    const root = mkdtempSync(join(tmpdir(), "parity-batch-"));
+    try {
+      for (const side of ["web", "unity"])
+        for (const v of side === "web" ? ["x/y/toon/fire", "x/y/toon/ice"] : ["x/y/toon/fire"]) {
+          const d = join(root, side, v);
+          mkdirSync(d, { recursive: true });
+          writeFileSync(join(d, "frame_00.png"), PNG.sync.write(disc(64, 64, [255, 128, 0])));
+        }
+      const rows = batchCompare(join(root, "web"), join(root, "unity"));
+      expect(rows.map((r) => [r.rel, r.pass])).toEqual([["x/y/toon/fire", true], ["x/y/toon/ice", false]]);
+      expect(renderMarkdown(rows)).toContain("| x/y/toon/ice | FAIL |");
+      const q = quantiles([5, 1, 3, 2, 4])!;
+      expect([q.min, q.p50, q.max]).toEqual([1, 3, 5]);
+      expect(q.p10).toBeLessThan(q.p90);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

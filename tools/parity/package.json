@@ -6,7 +6,9 @@
   "license": "MIT",
   "scripts": {
     "test": "vitest run",
-    "parity": "tsx src/cli.ts"
+    "parity": "tsx src/cli.ts",
+    "parity:batch": "tsx src/batch.ts",
+    "parity:calibrate": "tsx src/calibrate.ts"
   },
   "dependencies": {
     "pngjs": "7.0.0"
