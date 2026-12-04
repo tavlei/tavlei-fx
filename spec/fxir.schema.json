@@ -1014,7 +1014,11 @@
                       "soft_circle",
                       "ring",
                       "spark",
-                      "noise"
+                      "noise",
+                      "disc",
+                      "ring_hard",
+                      "star",
+                      "puff"
                     ]
                   },
                   {

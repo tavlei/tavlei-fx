@@ -1,12 +1,16 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { dirname, resolve, sep } from 'node:path';
 import { build } from 'esbuild';
 import { chromium, type Page } from 'playwright';
 import { validateFxir } from '@tavlei-fx/spec';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const rigPath = resolve(here, '../../../spec/render-rig.json');
+
+const ASSET_ORIGIN = 'http://tavlei-fx.invalid';
+const publishedAssets = resolve(here, '../../../runtimes/web/assets');
+const MIME: Record<string, string> = { '.png': 'image/png', '.json': 'application/json' };
 
 async function bundleHarness(): Promise<string> {
   const res = await build({
@@ -17,13 +21,15 @@ async function bundleHarness(): Promise<string> {
     platform: 'browser',
     target: 'es2022',
     alias: { '@tavlei-fx/spec': resolve(here, 'spec-shim.ts') },
+    // The runtime resolves `{ file }` URLs against import.meta.url; in the iife it is a fixed fake origin served by the route.
+    define: { 'import.meta.url': JSON.stringify(`${ASSET_ORIGIN}/web/src/textures.js`) },
     logLevel: 'silent',
   });
   return res.outputFiles[0]!.text;
 }
 
 /** `renderer`: 'webgl' (default, the stage 0 classic WebGLRenderer) or 'webgpu' (WebGPURenderer, WebGL2 backend). */
-export type RenderOptions = { fxPath: string; element?: string; seed: number; renderer?: 'webgl' | 'webgpu' };
+export type RenderOptions = { fxPath: string; element?: string; seed: number; renderer?: 'webgl' | 'webgpu'; /** Folder served as the published assets (default runtimes/web/assets). */ assetRoot?: string };
 
 /** events.json entry: a clock event and the step it came out of (0 for the start events). */
 export type EventOut = { kind: string; step: number; phase?: string; seconds?: number; index?: number };
@@ -58,6 +64,15 @@ export async function createRunner(): Promise<Runner> {
       try {
         const errors: string[] = [];
         page.on('pageerror', (e) => errors.push(String(e)));
+        const root = resolve(opts.assetRoot ?? publishedAssets);
+        await page.route(`${ASSET_ORIGIN}/web/assets/**`, (route) => {
+          const rel = decodeURIComponent(new URL(route.request().url()).pathname.slice('/web/assets/'.length));
+          const file = resolve(root, rel);
+          const ext = file.slice(file.lastIndexOf('.')).toLowerCase();
+          if (!file.startsWith(root + sep) || !(ext in MIME) || !existsSync(file) || !statSync(file).isFile())
+            return route.fulfill({ status: 404, body: 'not found' });
+          return route.fulfill({ status: 200, contentType: MIME[ext]!, headers: { 'access-control-allow-origin': '*' }, body: readFileSync(file) });
+        });
         await page.goto('about:blank');
         await page.addScriptTag({ content: code });
         const res = (await page.evaluate(

@@ -76,7 +76,7 @@ namespace Tavlei.Fx.Core
         public string Material; // key into FxirEffect.Materials, null when absent
     }
 
-    /// <summary>Procedural texture name (soft_circle | ring | spark | noise) or a repo-relative file.</summary>
+    /// <summary>Procedural texture name (soft_circle | ring | spark | noise | disc | ring_hard | star | puff) or a repo-relative file.</summary>
     public sealed class FxTextureRef
     {
         public string Name; // null for a file

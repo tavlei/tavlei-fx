@@ -50,7 +50,7 @@ const TextureFile = z.strictObject({
     .regex(/^textures\/.+/, 'expected a repo-relative path under "textures/", like "textures/smoke.png"')
     .refine(noDotDot, { message: 'use "/" separators and no ".." in texture paths' }),
 });
-const TextureRef = z.union([z.enum(['soft_circle', 'ring', 'spark', 'noise']), TextureFile]);
+const TextureRef = z.union([z.enum(['soft_circle', 'ring', 'spark', 'noise', 'disc', 'ring_hard', 'star', 'puff']), TextureFile]);
 
 const segments = z.number().int().min(3).max(256);
 const MeshFile = z.strictObject({
@@ -292,7 +292,8 @@ export type Shape =
   | { type: 'sphere'; radius: number }
   | { type: 'cone'; angle: number; radius: number }
   | { type: 'circle'; radius: number };
-export type ProceduralTexture = 'soft_circle' | 'ring' | 'spark' | 'noise';
+/** `disc`, `ring_hard`, `star`, `puff`: hard-edged toon masks (semantics/textures.ts). */
+export type ProceduralTexture = 'soft_circle' | 'ring' | 'spark' | 'noise' | 'disc' | 'ring_hard' | 'star' | 'puff';
 /** A `{ file }` is repo-relative under `textures/` and needs a sibling `.provenance.json` (checked by buildEffects). */
 export type TextureRef = ProceduralTexture | { file: string };
 export type ProceduralMesh =
