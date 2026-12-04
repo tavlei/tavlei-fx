@@ -1,0 +1,9 @@
+{
+  "status": "guess",
+  "maxRounds": 3,
+  "maxRoundsSource": "spec s.10 (owner)",
+  "batchPassMin": 0.5,
+  "batchSize": 10,
+  "critic": { "minEach": 6, "minReadabilityTechnical": 7, "minMean": 7.0 },
+  "note": "Everything except maxRounds is a guess (docs/style/critic-rubric.md, spec s.10). A guess that misfires is reported, not obeyed."
+}
