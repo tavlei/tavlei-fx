@@ -3,10 +3,22 @@ namespace Tavlei.Fx
 {
     public static class FxIds
     {
+        public static class Beam
+        {
+            public const string Pillar = "beam/pillar";
+        }
+        public static class Nova
+        {
+            public const string Ring = "nova/ring";
+        }
         public static class Projectile
         {
             public const string Orb = "projectile/orb";
         }
-        public static readonly string[] All = { "projectile/orb" };
+        public static class Shield
+        {
+            public const string Dome = "shield/dome";
+        }
+        public static readonly string[] All = { "beam/pillar", "nova/ring", "projectile/orb", "shield/dome" };
     }
 }
