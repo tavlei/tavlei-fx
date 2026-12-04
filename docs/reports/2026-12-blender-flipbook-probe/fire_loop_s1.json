@@ -1,0 +1,33 @@
+{
+  "kind": "fire_loop",
+  "seed": 1,
+  "fps": 30,
+  "frames": 64,
+  "cols": 8,
+  "rows": 8,
+  "cell": 256,
+  "loop": true,
+  "alpha": "premultiplied",
+  "color": "sRGB",
+  "order": "row-major, top-left first",
+  "sim_frames": [
+    40,
+    119
+  ],
+  "seam_mad": 0.00399,
+  "step_mad_mean": 0.00429,
+  "step_mad_max": 0.00547,
+  "alpha_mean_first": 0.0034,
+  "alpha_mean_last": 0.0034,
+  "alpha_mean_max": 0.0035,
+  "bake_seconds": 220.4,
+  "render_seconds": 93.9,
+  "sim": {
+    "res": 96,
+    "noise_upres": 2,
+    "samples": 64,
+    "threads": 12
+  },
+  "seam_mad_before_crossfade": 0.00307,
+  "crossfade_frames": 16
+}

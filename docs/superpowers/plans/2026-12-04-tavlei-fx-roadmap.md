@@ -91,6 +91,15 @@ batchmode render, parity report.
 4. Flipbook export (PNG atlas + JSON) for any engine.
 **Exit:** a fresh Claude Code session embeds a named effect into a fresh Unity project from one phrase.
 
+### Discoverability and agent DX (runs beside stages 1–5)
+Plan: `docs/discoverability/2026-12-discoverability-plan.md`. Key product tasks: one taxonomy search function wrapped as an
+MCP server, CLI `npx tavlei-fx` and `catalog.json`; "Did you mean" errors; effect ids as TS/C# types; `llms.txt`;
+a page per effect on our own domain (HTML text, poster, video, .md copy, hreflang en/ru/zh/ja); README/topics/keywords
+tuned to real queries; launch-day submissions (Search Consoles, Bing+IndexNow, Yandex, Brave, Baidu, Context7, DeepWiki,
+MCP Registry, skills.sh); a weekly probe that asks AIs and coding agents and records whether they cite or install us
+(first run before launch). Main risk: the agent writes its own ParticleSystem instead of using a library. Competitor
+in agent search: NixieFX (three.js).
+
 ### Stage 4 — Scale
 Run the factory down the catalog; weekly owner pick batches; coverage report by axis; recount the schedule after stage 2.
 **Exit:** launch count reached with both launch styles present.
