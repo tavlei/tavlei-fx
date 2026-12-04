@@ -15,7 +15,7 @@ namespace Tavlei.Fx
         readonly ParticleSystem[] systems;
         readonly FxirPhase[] phases;
         readonly bool[] started, entered;
-        readonly double hitAt;
+        readonly double? hitAt;
         readonly List<Action> hitCallbacks = new List<Action>();
         double time;
         bool hitFired;
@@ -80,7 +80,7 @@ namespace Tavlei.Fx
                 if (started[i]) ps.Simulate(dt, false, false, false);
             }
             time = t + dt;
-            if (!hitFired && time >= hitAt - Eps)
+            if (!hitFired && hitAt.HasValue && time >= hitAt.Value - Eps)
             {
                 hitFired = true;
                 foreach (var cb in hitCallbacks) cb();
