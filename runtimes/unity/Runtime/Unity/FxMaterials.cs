@@ -15,6 +15,7 @@ namespace Tavlei.Fx
         public const string ShaderName = "Tavlei/FX/Particle";
         const string UrpPackage = "com.unity.render-pipelines.universal";
         const string SoftKeyword = "_TFX_SOFT";
+        const string RefractionKeyword = "_TFX_REFRACTION";
 
         static readonly Dictionary<string, Material> Cache = new Dictionary<string, Material>();
         static readonly Dictionary<string, Texture2D> Ramps = new Dictionary<string, Texture2D>();
@@ -24,16 +25,19 @@ namespace Tavlei.Fx
 
         /// <summary>The material for a plan and base texture: keywords, floats, vectors, blend, base map and the ramp
         /// (256x1 RGBA32 sRGB, bilinear, clamp). The same plan and texture give the same material.</summary>
-        public static Material For(MaterialPlan plan, Texture baseTex)
+        public static Material For(MaterialPlan plan, Texture baseTex) => For(plan, baseTex, CullMode.Off);
+
+        /// <summary>As <see cref="For(MaterialPlan, Texture)"/> with a cull mode (<c>_TfxCull</c>; FXIR render.cull on mesh emitters).</summary>
+        public static Material For(MaterialPlan plan, Texture baseTex, CullMode cull)
         {
             if (plan == null) throw new ArgumentNullException(nameof(plan));
-            var key = Key(plan, baseTex);
+            var key = Key(plan, baseTex) + "|cull=" + (int)cull;
             if (Cache.TryGetValue(key, out var m) && m != null) return m;
             var shader = Shader.Find(ShaderName);
             if (shader == null)
                 throw new InvalidOperationException("shader \"" + ShaderName + "\" not found\n" +
                                                     "Install " + UrpPackage + " (URP) and the com.tavlei.fx package with its Shaders folder");
-            if (!softChecked && plan.Keywords.Contains(SoftKeyword))
+            if (!softChecked && (plan.Keywords.Contains(SoftKeyword) || plan.Keywords.Contains(RefractionKeyword)))
             {
                 softChecked = true;
                 foreach (var w in CheckEnvironment()) Debug.LogWarning(w);
@@ -42,6 +46,7 @@ namespace Tavlei.Fx
             var (src, dst) = Blend(plan.Blend);
             m.SetFloat("_SrcBlend", (float)src);
             m.SetFloat("_DstBlend", (float)dst);
+            m.SetFloat("_TfxCull", (float)cull);
             m.renderQueue = (int)RenderQueue.Transparent;
             m.SetTexture("_BaseMap", baseTex);
             foreach (var kw in plan.Keywords) m.EnableKeyword(kw);
@@ -50,6 +55,19 @@ namespace Tavlei.Fx
             if (plan.Ramp != null) m.SetTexture("_TfxRampTex", Ramp(plan.Ramp));
             Cache[key] = m;
             return m;
+        }
+
+        /// <summary>FXIR render.cull of an emitter: none → Off, back → Back, front → Front for meshes; other render modes Off.</summary>
+        public static CullMode Cull(string mode, string cull)
+        {
+            if (mode != "mesh") return CullMode.Off;
+            switch (cull ?? "back")
+            {
+                case "none": return CullMode.Off;
+                case "back": return CullMode.Back;
+                case "front": return CullMode.Front;
+                default: throw new FxirException("render.cull", "unknown cull \"" + cull + "\", expected none | back | front");
+            }
         }
 
         /// <summary>Straight colour: additive = SrcAlpha One, alpha = SrcAlpha OneMinusSrcAlpha, premultiplied = One
@@ -77,7 +95,8 @@ namespace Tavlei.Fx
         /// <summary>Problems of the active render pipeline, one message each (empty when fine).</summary>
         public static string[] CheckEnvironment() => CheckEnvironment(GraphicsSettings.currentRenderPipeline);
 
-        /// <summary>URP missing → an error naming the package; URP depth texture off → soft particles do not fade.</summary>
+        /// <summary>URP missing → an error naming the package; URP depth texture off → soft particles do not fade; URP opaque
+        /// texture off → refraction shows no scene.</summary>
         public static string[] CheckEnvironment(RenderPipelineAsset pipeline)
         {
             var o = new List<string>();
@@ -92,6 +111,10 @@ namespace Tavlei.Fx
             if (depth != null && !(bool)depth.GetValue(pipeline))
                 o.Add("URP depth texture is off, so soft particles (material node \"soft\") will not fade near surfaces\n" +
                       "Turn on Depth Texture in the URP asset (" + pipeline.name + ") or on the camera");
+            var opaque = pipeline.GetType().GetProperty("supportsCameraOpaqueTexture");
+            if (opaque != null && !(bool)opaque.GetValue(pipeline))
+                o.Add("URP opaque texture is off, so refraction (material node \"refraction\") has no scene to bend and draws black\n" +
+                      "Turn on Opaque Texture in the URP asset (" + pipeline.name + ") or on the camera");
             return o.ToArray();
         }
 

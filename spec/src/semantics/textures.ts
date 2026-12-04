@@ -33,8 +33,20 @@ export const PUFF_LOBES: readonly (readonly [number, number, number])[] = [
   [0.25, -0.433, 0.33],
 ];
 
-/** Hard-edged masks: inside test at a point p of the -1..1 square. Only + - * and sqrt, so every engine matches. */
-function insideHard(name: 'disc' | 'ring_hard' | 'star' | 'puff', px: number, py: number): boolean {
+/** Rays of `flash` as [cos, sin, length]: three lines through the centre (0°, 60°, 120°), six rays, the horizontal pair
+ * longest. Each ray is a thin diamond |u| / length + |v| / FLASH_RAY_WIDTH <= 1 along its axis. */
+export const FLASH_RAYS: readonly (readonly [number, number, number])[] = [
+  [1, 0, 0.95], [0.5, 0.8660254037844386, 0.75], [-0.5, 0.8660254037844386, 0.75],
+];
+const FLASH_RAY_WIDTH = 0.14;
+
+/** The hard-edged mask names (anti-aliased by supersampling). */
+export const HARD_MASKS = ['disc', 'ring_hard', 'star', 'puff', 'streak', 'crescent', 'flash'] as const;
+type HardMask = (typeof HARD_MASKS)[number];
+const isHard = (name: ProceduralTexture): name is HardMask => (HARD_MASKS as readonly string[]).includes(name);
+
+/** Hard-edged masks: inside test at a point p of the -1..1 square. Only + - * abs and sqrt, so every engine matches. */
+function insideHard(name: HardMask, px: number, py: number): boolean {
   const d2 = px * px + py * py;
   if (name === 'disc') return d2 <= 0.81; // radius 0.9
   if (name === 'ring_hard') return d2 <= 0.81 && d2 >= 0.5184; // radii 0.72..0.9
@@ -43,6 +55,22 @@ function insideHard(name: 'disc' | 'ring_hard' | 'star' | 'puff', px: number, py
     const ax = Math.abs(px);
     const ay = Math.abs(py);
     return 0.7 * (Math.sqrt(ax) + Math.sqrt(ay)) + 0.3 * (ax + ay) <= 0.95;
+  }
+  if (name === 'streak') {
+    // a blade streak along +x: round head (centre 0.6, radius 0.25), body tapering linearly to a point at x = -0.95
+    const hx = px - 0.6;
+    if (hx * hx + py * py <= 0.0625) return true;
+    return px >= -0.95 && px <= 0.6 && Math.abs(py) <= (0.25 * (px + 0.95)) / 1.55;
+  }
+  if (name === 'crescent') {
+    // a slash: disc radius 0.9 minus a disc radius 0.7 centred 0.3 lower; thick on top, tips at (±0.586, 0.683)
+    const iy = py - 0.3;
+    return d2 <= 0.81 && px * px + iy * iy > 0.49;
+  }
+  if (name === 'flash') {
+    if (d2 <= 0.0484) return true; // core, radius 0.22
+    return FLASH_RAYS.some(([cs, sn, len]) =>
+      Math.abs(px * cs + py * sn) / len + Math.abs(py * cs - px * sn) / FLASH_RAY_WIDTH <= 1);
   }
   return PUFF_LOBES.some(([cx, cy, r]) => (px - cx) * (px - cx) + (py - cy) * (py - cy) <= r * r);
 }
@@ -57,7 +85,7 @@ export function proceduralTexture(name: ProceduralTexture, size: number): Uint8A
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++) {
       let a: number;
-      if (name === 'disc' || name === 'ring_hard' || name === 'star' || name === 'puff') {
+      if (isHard(name)) {
         let n = 0;
         for (let j = 0; j < SS; j++)
           for (let i = 0; i < SS; i++) if (insideHard(name, (x + (i + 0.5) / SS - c) / c, (y + (j + 0.5) / SS - c) / c)) n++;

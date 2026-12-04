@@ -7,7 +7,7 @@ import {
   LUMA, MAX_OCTAVES, NOISE_PERIOD, STATE, isBinary, isUnary, lit, linearize, typeOf, v, type Expr, type ShadeState,
   type StateName,
 } from './ir';
-import { BASE_TEX, NODES, PIPELINE, RAMP_TEX, TIME_PARAM, initialState, stageUpdates, type Stage } from './nodes';
+import { BASE_TEX, NODES, PIPELINE, RAMP_TEX, SCENE_SRGB, SCENE_TEX, TIME_PARAM, initialState, stageUpdates, type Stage } from './nodes';
 
 /** Repo-relative path of the generated module. */
 export const GENERATED_GLSL = 'runtimes/web/src/generated/tfx-glsl.ts';
@@ -36,7 +36,7 @@ export function glslExpr(e: Expr, names: Map<Expr, string> = new Map(), top = fa
     case 'param':
       return e.type === 'vec2' ? `${e.name}.xy` : e.name; // vec2 params are vec4 uniforms
     case 'sample':
-      return `texture(${TEX[e.tex]}, ${r(e.uv)})`;
+      return e.tex === 'scene' ? `tfxSampleScene(${r(e.uv)})` : `texture(${TEX[e.tex]}, ${r(e.uv)})`;
     case 'dot':
       return `dot(${r(e.a)}, ${r(e.b)})`;
     case 'length':
@@ -98,7 +98,9 @@ export function glslStage(st: Stage): string {
 
 /** Uniform name → GLSL type: textures, time and every node parameter (vec2 params as vec4). */
 export function glslUniforms(): Record<string, 'float' | 'vec4' | 'sampler2D'> {
-  const u: Record<string, 'float' | 'vec4' | 'sampler2D'> = { [BASE_TEX]: 'sampler2D', [RAMP_TEX]: 'sampler2D', [TIME_PARAM]: 'float' };
+  const u: Record<string, 'float' | 'vec4' | 'sampler2D'> = {
+    [BASE_TEX]: 'sampler2D', [RAMP_TEX]: 'sampler2D', [SCENE_TEX]: 'sampler2D', [SCENE_SRGB]: 'float', [TIME_PARAM]: 'float',
+  };
   for (const n of Object.values(NODES)) for (const p of n.params) u[p.name] = p.type === 'float' ? 'float' : 'vec4';
   return u;
 }
@@ -152,6 +154,13 @@ export function glslFragment(): string {
 ${Object.entries(u).map(([name, type]) => `uniform ${type} ${name};`).join('\n')}
 
 ${noiseFunctions()}
+
+// The scene behind (refraction): the framebuffer copy, decoded to linear when it holds sRGB bytes (${SCENE_SRGB} = 1).
+vec4 tfxSampleScene(vec2 uv) {
+  vec4 c = texture(${SCENE_TEX}, uv);
+  vec3 lin = mix(c.rgb / 12.92, pow((c.rgb + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c.rgb));
+  return vec4(mix(c.rgb, lin, ${SCENE_SRGB}), c.a);
+}
 
 vec4 tfxFragment(TfxParticleInputs inp) {
 ${initLines.join('\n')}

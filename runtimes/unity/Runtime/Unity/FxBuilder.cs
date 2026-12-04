@@ -180,7 +180,8 @@ namespace Tavlei.Fx
         }
 
         /// <summary>The uber-shader material of an emitter: its material stack (none → plain texture times colour) planned with
-        /// the element's ramp (realistic ramp for style realistic when the element has one), through <see cref="FxMaterials"/>.</summary>
+        /// the element's ramp (realistic ramp for style realistic when the element has one), through <see cref="FxMaterials"/>.
+        /// Tint fallback elements also recolour the stack's authored ramp gradients (<see cref="Tint.Stack"/>).</summary>
         static Material MaterialFor(FxirEffect fx, FxirEmitter em, string element, string path)
         {
             FxMaterialStack stack = null;
@@ -188,8 +189,10 @@ namespace Tavlei.Fx
                 throw new FxirException(path + ".render.material", "unknown material \"" + em.Render.Material + "\"\n" +
                                                                    "Define it under \"materials\" or remove render.material");
             var ramp = Elements.Ramp(element, fx.Style) ?? new string[0];
+            // tint fallback (an element the effect does not define): authored ramp gradients follow the element too
+            if (!fx.Elements.ContainsKey(element) && ramp.Length > 0) stack = Tint.Stack(stack, ramp);
             var plan = MaterialPlanner.Plan(stack, ramp, em.Render.Blend);
-            return FxMaterials.For(plan, FxTextures.Get(em.Render.Texture));
+            return FxMaterials.For(plan, FxTextures.Get(em.Render.Texture), FxMaterials.Cull(em.Render.Mode, em.Render.Cull));
         }
     }
 }

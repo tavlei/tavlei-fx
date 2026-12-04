@@ -178,6 +178,144 @@
     },
     "ramp": "0000000003070d01060d160208121c030b1622040e1a2605101d2a0612202e0714233208152535091727380a182a3b0b1a2c3d0c1b2e400d1c2f420e1e31450f1f3347102035491121364b1222384d1323394f14243b5115253c5316263e5517273f56182840581929425a1a2a435c1b2b445d1c2b455f1d2c46601e2d48621f2e4963202f4a65212f4b6622304c6823314d6924324e6a25324f6c2633506d2734516e28345270293553712a3654722b3655732c3756752d3857762e3858772f39597830395a79313a5a7a323b5b7c333b5c7d343c5d7e353c5e7f363d5f80373d6081383e6082393f61833a3f62843b4063853c4063863d4164873e4165883f4266894042678a4143678b4243688c4344698d4444698e45456a8f46456b9047466c9148466c9249476d934a476e944b486e944c486f954d4970964e4970974f4a7198504a7299514a729a524b739b534b749b544c749c554c759d564d769e574d769f584e779f594e77a05a4e78a15b4f79a25c4f79a35d507aa35e507ba45f517ba560517ca661517ca762527da763527da864537ea965537faa66537faa675480ab685480ac695481ad6a5581ad6b5582ae6c5683af6d5683af6e5684b06f5784b1705785b2715885b2725886b3735886b4745987b4755987b5765988b6775a88b6785a89b7795a8ab87a5b8ab97b5b8bb97c5b8bba7d5c8cbb7e5c8cbb7f5d8dbc805d8dbd815d8ebd825e8ebe835e8fbe845e8fbf855f90c0865f90c0875f91c1886091c2896091c28a6092c38b6192c48c6193c48d6193c58e6294c58f6294c6906295c7916395c7926396c8936396c8946497c9956497ca966498ca976498cb986599cb996599cc9a6599cd9b669acd9c669ace9d669bce9e679bcf9f679cd0a0679cd0a1689dd1a2689dd1a3689dd2a4689ed2a5699ed3a6699fd4a7699fd4a86aa0d5a96aa0d5aa6aa0d6ab6ba1d6ac6ba1d7ad6ba2d7ae6ba2d8af6ca3d8b06ca3d9b16ca3dab26da4dab36da4dbb46da5dbb56da5dcb66ea5dcb76ea6ddb86ea6ddb96fa7deba6fa7debb6fa7dfbc6fa8dfbd70a8e0be70a9e0bf70a9e1c070a9e2c171aae2c271aae3c371abe3c472abe4c572abe4c672ace5c772ace5c873ade6c973ade6ca73ade7cb73aee7cc74aee8cd74aee8ce74afe9cf74afe9d075b0ead175b0ead275b0ebd375b1ebd476b1ecd576b1ecd676b2edd777b2edd877b3eed977b3eeda77b3eedb78b4efdc78b4efdd78b4f0de78b5f0df79b5f1e079b6f1e179b6f2e279b6f2e37ab7f3e47ab7f3e57ab7f4e67ab8f4e77bb8f5e87bb8f5e97bb9f6ea7bb9f6eb7bb9f6ec7cbaf7ed7cbaf7ee7cbbf8ef7cbbf8f07dbbf9f17dbcf9f27dbcfaf37dbcfaf47ebdfbf57ebdfbf67ebdfbf77ebefcf87fbefcf97fbefdfa7fbffdfb7fbffefc80bffefd80c0fffe80c0ffff"
    }
+  },
+  {
+   "name": "refraction noise",
+   "stack": {
+    "nodes": [
+     {
+      "node": "refraction",
+      "strength": 0.04,
+      "scale": 2.5,
+      "scroll": [
+       0,
+       0.6
+      ],
+      "source": "noise"
+     }
+    ]
+   },
+   "element": "fire",
+   "style": "realistic",
+   "blend": "alpha",
+   "plan": {
+    "shader": "Tavlei/FX/Particle",
+    "blend": "alpha",
+    "keywords": [
+     "_TFX_REFRACTION"
+    ],
+    "floats": {
+     "_TfxRefractionStrength": 0.04,
+     "_TfxRefractionScale": 2.5
+    },
+    "vectors": {
+     "_TfxRefractionScroll": [
+      0,
+      0.6,
+      0,
+      0
+     ],
+     "_TfxRefractionSource": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "ramp": null
+   }
+  },
+  {
+   "name": "refraction radial",
+   "stack": {
+    "nodes": [
+     {
+      "node": "refraction",
+      "strength": 0.04,
+      "scale": 2.5,
+      "scroll": [
+       0,
+       0.6
+      ],
+      "source": "radial"
+     }
+    ]
+   },
+   "element": "fire",
+   "style": "realistic",
+   "blend": "alpha",
+   "plan": {
+    "shader": "Tavlei/FX/Particle",
+    "blend": "alpha",
+    "keywords": [
+     "_TFX_REFRACTION"
+    ],
+    "floats": {
+     "_TfxRefractionStrength": 0.04,
+     "_TfxRefractionScale": 2.5
+    },
+    "vectors": {
+     "_TfxRefractionScroll": [
+      0,
+      0.6,
+      0,
+      0
+     ],
+     "_TfxRefractionSource": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    "ramp": null
+   }
+  },
+  {
+   "name": "refraction normal",
+   "stack": {
+    "nodes": [
+     {
+      "node": "refraction",
+      "strength": 0.04,
+      "scale": 2.5,
+      "scroll": [
+       0,
+       0.6
+      ],
+      "source": "normal"
+     }
+    ]
+   },
+   "element": "fire",
+   "style": "realistic",
+   "blend": "alpha",
+   "plan": {
+    "shader": "Tavlei/FX/Particle",
+    "blend": "alpha",
+    "keywords": [
+     "_TFX_REFRACTION"
+    ],
+    "floats": {
+     "_TfxRefractionStrength": 0.04,
+     "_TfxRefractionScale": 2.5
+    },
+    "vectors": {
+     "_TfxRefractionScroll": [
+      0,
+      0.6,
+      0,
+      0
+     ],
+     "_TfxRefractionSource": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    "ramp": null
+   }
   }
  ]
 }

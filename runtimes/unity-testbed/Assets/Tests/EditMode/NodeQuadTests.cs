@@ -21,19 +21,21 @@ namespace Tavlei.Fx.Testbed.Tests
         static readonly string VectorsPath = Path.Combine(OrbFixture.RepoRoot, "compiler", "test-vectors", "nodes.json");
         static JObject vectors;
         static JObject Vectors => vectors ?? (vectors = JObject.Parse(File.ReadAllText(VectorsPath)));
-        static JObject Case(string node) => (JObject)((JArray)Vectors["cases"]).First(c => c["node"].Value<string>() == node);
+        /// <summary>A case by name: its "name" when it has one (several cases of one node), else its node.</summary>
+        static string NameOf(JToken c) => (c["name"] ?? c["node"]).Value<string>();
+        static JObject Case(string name) => (JObject)((JArray)Vectors["cases"]).First(c => NameOf(c) == name);
 
         /// <summary>Per-channel tolerance of the Unity quad: nodes.json quadTolerance.unity / 255 (guess).</summary>
         static float Tolerance => Vectors["quadTolerance"]["unity"].Value<float>() / 255f;
 
         public static IEnumerable<string> NodeNames() =>
-            ((JArray)JObject.Parse(File.ReadAllText(VectorsPath))["cases"]).Select(c => c["node"].Value<string>());
+            ((JArray)JObject.Parse(File.ReadAllText(VectorsPath))["cases"]).Select(NameOf);
 
         static readonly Color Sentinel = new Color(-1f, -1f, -1f, -1f); // a quad that draws nothing reads back as this
 
         readonly List<UnityEngine.Object> made = new List<UnityEngine.Object>();
         RenderTexture rt;
-        Texture2D readback, depth;
+        Texture2D readback, depth, scene;
 
         [SetUp]
         public void Setup()
@@ -56,11 +58,17 @@ namespace Tavlei.Fx.Testbed.Tests
             UnityEngine.Object.DestroyImmediate(rt);
             foreach (var o in made) if (o != null) UnityEngine.Object.DestroyImmediate(o);
             made.Clear();
+            scene = null;
         }
 
-        Texture2D BaseTexture()
+        Texture2D BaseTexture() => VectorTexture("base");
+
+        /// <summary>The scene behind (refraction): nodes.json "scene", bound as URP's _CameraOpaqueTexture.</summary>
+        Texture2D SceneTexture() => VectorTexture("scene");
+
+        Texture2D VectorTexture(string key)
         {
-            var b = Vectors["base"];
+            var b = Vectors[key];
             int w = b["width"].Value<int>(), h = b["height"].Value<int>();
             var tex = new Texture2D(w, h, TextureFormat.RGBAFloat, false, true)
             {
@@ -116,6 +124,8 @@ namespace Tavlei.Fx.Testbed.Tests
                 cmd.SetGlobalVector("_WorldSpaceCameraPos", new Vector4(0f, 0f, 1e4f, 0f));
                 cmd.SetGlobalVector("_ZBufferParams", new Vector4(0f, 0f, 0f, 1f / (1f + df))); // eye depth 1 + df, quad at w = 1
                 cmd.SetGlobalTexture("_CameraDepthTexture", depth);
+                // refraction samples the opaque texture at the pixel's screen uv: (1.5, 1.5) / 4 = nodes.json screenUv (0.375, 0.375)
+                cmd.SetGlobalTexture("_CameraOpaqueTexture", scene ?? (scene = SceneTexture()));
                 cmd.DrawMesh(Quad(inp), Matrix4x4.identity, m, 0, 0, mpb);
                 Graphics.ExecuteCommandBuffer(cmd);
             }
@@ -175,7 +185,7 @@ namespace Tavlei.Fx.Testbed.Tests
             var m = new Material(shader);
             made.Add(m);
             var keywords = shader.keywordSpace.keywords;
-            Assert.AreEqual(8, keywords.Count(k => k.name.StartsWith("_TFX_")), string.Join(", ", keywords.Select(k => k.name)));
+            Assert.AreEqual(9, keywords.Count(k => k.name.StartsWith("_TFX_")), string.Join(", ", keywords.Select(k => k.name)));
             foreach (var k in keywords) if (k.name.StartsWith("_TFX_")) m.SetKeyword(k, true);
             var async = ShaderUtil.allowAsyncCompilation;
             ShaderUtil.allowAsyncCompilation = false;
@@ -207,6 +217,24 @@ namespace Tavlei.Fx.Testbed.Tests
                 StringAssert.Contains("soft", w[0]);
             }
             finally { asset.supportsCameraDepthTexture = was; }
+        }
+
+        [Test]
+        public void Opaque_texture_off_gives_a_refraction_warning()
+        {
+            var asset = (UniversalRenderPipelineAsset)GraphicsSettings.currentRenderPipeline;
+            Assert.IsNotNull(asset);
+            Assert.IsEmpty(FxMaterials.CheckEnvironment(), "testbed: URP with the opaque texture on");
+            var was = asset.supportsCameraOpaqueTexture;
+            try
+            {
+                asset.supportsCameraOpaqueTexture = false;
+                var w = FxMaterials.CheckEnvironment();
+                Assert.AreEqual(1, w.Length, string.Join("\n", w));
+                StringAssert.Contains("opaque texture", w[0]);
+                StringAssert.Contains("refraction", w[0]);
+            }
+            finally { asset.supportsCameraOpaqueTexture = was; }
         }
 
         [Test]
@@ -262,6 +290,7 @@ namespace Tavlei.Fx.Testbed.Tests
                     case "fresnel": m.Power = n["power"].Value<double>(); m.Bias = n["bias"].Value<double>(); break;
                     case "soft": m.Distance = n["distance"].Value<double>(); break;
                     case "emissive": m.Intensity = n["intensity"].Value<double>(); break;
+                    case "refraction": m.Strength = n["strength"].Value<double>(); m.Scale = n["scale"].Value<double>(); m.ScrollX = n["scroll"][0].Value<double>(); m.ScrollY = n["scroll"][1].Value<double>(); m.Source = n["source"].Value<string>(); break;
                 }
                 st.Nodes.Add(m);
             }

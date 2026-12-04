@@ -44,6 +44,21 @@ namespace Tavlei.Fx.Core.Tests
         }
 
         [Fact]
+        public void ParsesRefractionAndRejectsAnUnknownSource()
+        {
+            var o = Base();
+            o["materials"] = JObject.Parse("{\"haze\":{\"nodes\":[{\"node\":\"refraction\",\"strength\":0.03,\"scale\":2,\"scroll\":[0,0.5],\"source\":\"radial\"}]}}");
+            var n = FxirParser.Parse(o.ToString()).Materials["haze"].Nodes[0];
+            Assert.Equal("refraction", n.Node);
+            Assert.Equal(0.03, n.Strength);
+            Assert.Equal(0.5, n.ScrollY);
+            Assert.Equal("radial", n.Source);
+            o["materials"]["haze"]["nodes"][0]["source"] = "uv";
+            var ex = Assert.Throws<FxirException>(() => FxirParser.Parse(o.ToString()));
+            Assert.Equal("materials.haze.nodes[0].source", ex.Path);
+        }
+
+        [Fact]
         public void ParsesTheV1Fields()
         {
             var o = Base();
@@ -108,6 +123,35 @@ namespace Tavlei.Fx.Core.Tests
             Assert.Equal("emitters[0].phase", ex.Path);
             o["emitters"][0]["sub"] = true;
             Assert.Null(FxirParser.Parse(o.ToString()).Emitters[0].Phase);
+        }
+
+        private static JObject Fixture(string name) => JObject.Parse(File.ReadAllText(Path.Combine(Root, "spec", "test", "fixtures", name + ".json")));
+
+        [Fact]
+        public void RenderCullDefaultsToBackAndIsMeshOnly()
+        {
+            var o = Fixture("mesh-min");
+            Assert.Equal("back", FxirParser.Parse(o.ToString()).Emitters[0].Render.Cull);
+            o["emitters"][0]["render"]["cull"] = "none";
+            Assert.Equal("none", FxirParser.Parse(o.ToString()).Emitters[0].Render.Cull);
+            o["emitters"][0]["render"]["cull"] = "both";
+            Assert.StartsWith("emitters[0].render.cull", Assert.Throws<FxirException>(() => FxirParser.Parse(o.ToString())).Message);
+            var sprite = Fixture("loop-min");
+            sprite["emitters"][0]["render"]["cull"] = "back";
+            var e = Assert.Throws<FxirException>(() => FxirParser.Parse(sprite.ToString()));
+            Assert.StartsWith("emitters[0].render.cull", e.Message);
+            Assert.Contains("mesh", e.Message);
+        }
+
+        [Fact]
+        public void RigViewDefaultsToSide()
+        {
+            var o = Fixture("loop-min");
+            Assert.Equal("side", FxirParser.Parse(o.ToString()).RigView);
+            o["rigView"] = "elevated";
+            Assert.Equal("elevated", FxirParser.Parse(o.ToString()).RigView);
+            o["rigView"] = "top";
+            Assert.StartsWith("rigView", Assert.Throws<FxirException>(() => FxirParser.Parse(o.ToString())).Message);
         }
     }
 }

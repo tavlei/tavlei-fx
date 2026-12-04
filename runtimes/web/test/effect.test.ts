@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { hitTime, type Fxir } from '@tavlei-fx/spec';
+import { hitTime, rampFor, stopFade, tintGradient, type Fxir } from '@tavlei-fx/spec';
+import { bakeRamp } from '@tavlei-fx/compiler';
+import { materialHook } from '../src/material-hook';
+import { palettes as defaultPalettes } from '../src/generated/palettes';
 import { playFx } from '../src/effect';
 import vector from '../../../spec/test-vectors/semantics-effect.json';
+import loopMin from '../../../spec/test/fixtures/loop-min.json';
 
 const fx = structuredClone(vector) as unknown as Fxir;
 fx.elements.ice = { gradients: { core: [{ t: 0, color: '#88ccff', a: 1 }, { t: 1, color: '#ffffff', a: 0 }] } };
@@ -80,5 +84,50 @@ describe('playFx', () => {
     scene.add(early.object);
     for (let i = 0; i < 10; i++) early.step(DT);
     expect((early as unknown as { systems: { particleNum: number }[] }).systems[0]!.particleNum).toBe(0);
+  });
+
+  it('stop() ends loop particles within the outro (shared stop rule), keeping their normalised age', () => {
+    const loopFx = structuredClone(loopMin) as unknown as Fxir;
+    loopFx.emitters[0]!.lifetime = [3, 4]; // longer than the outro (0.7 s): without the rule they outlive the effect
+    const scene = new THREE.Scene();
+    const inst = playFx(loopFx, { from: [0, 1, 0], to: [0, 1, 0] });
+    scene.add(inst.object);
+    for (let i = 0; i < 60; i++) inst.step(DT); // t = 1.0, inside the loop
+    const sys = (inst as unknown as { systems: { particleNum: number; particles: { age: number; life: number }[] }[] }).systems[0]!;
+    expect(sys.particleNum).toBeGreaterThan(0);
+    const before = sys.particles.slice(0, sys.particleNum).map((p) => p.age / p.life);
+    inst.stop();
+    const after = sys.particles.slice(0, sys.particleNum);
+    after.forEach((p, i) => {
+      expect(p.age / p.life).toBeCloseTo(before[i]!, 9);
+      expect(p.life - p.age).toBeLessThanOrEqual(stopFade(loopFx) + 1e-9);
+    });
+    inst.stop(); // a second stop is a no-op
+    for (let i = 0; i < 41; i++) inst.step(DT);
+    expect(inst.done).toBe(false);
+    inst.step(DT); // 42 steps = 0.7 s = the outro
+    expect(inst.done).toBe(true);
+    expect(sys.particleNum).toBe(0);
+  });
+
+  it('tint fallback recolours authored ramp-node gradients onto the element ramp (hard bands stay hard)', () => {
+    const banded = structuredClone(loopMin) as unknown as Fxir;
+    const authored = [
+      { t: 0, color: '#1c1048', a: 1 }, { t: 0.5, color: '#1c1048', a: 1 },
+      { t: 0.5, color: '#c04adc', a: 1 }, { t: 1, color: '#c04adc', a: 1 },
+    ];
+    const node = banded.materials!.flame!.nodes.find((n) => n.node === 'ramp')!;
+    (node as { gradient: unknown }).gradient = authored;
+    const rampOf = (element: string) => {
+      const inst = playFx(banded, { from: [0, 1, 0], to: [0, 1, 0], element });
+      const m = (inst as unknown as { systems: { material: THREE.Material }[] }).systems[0]!.material;
+      const h = materialHook(m) as { uniforms: Record<string, THREE.IUniform> };
+      return Array.from((h.uniforms._TfxRampTex!.value as THREE.DataTexture).image.data as Uint8Array);
+    };
+    // an element the effect defines keeps the authored ramp; a fallback element gets it tinted onto its ramp
+    expect(rampOf('fire')).toEqual(Array.from(bakeRamp(authored)));
+    const neutral = rampFor(defaultPalettes, 'neutral', banded.style);
+    expect(rampOf('neutral')).toEqual(Array.from(bakeRamp(tintGradient(authored, neutral))));
+    expect(rampOf('neutral')).not.toEqual(rampOf('fire'));
   });
 });
