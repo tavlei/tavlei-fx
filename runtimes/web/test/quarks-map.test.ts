@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { ColorOverLife, ConstantValue, IntervalValue, RenderMode, SizeOverLife } from 'three.quarks';
 import type { Emitter, Fxir } from '@tavlei-fx/spec';
-import { toQuarksConfig } from '../src/quarks-map';
+import { toColorOverLife, toQuarksConfig } from '../src/quarks-map';
 import { getTextures } from '../src/textures';
 import vector from '../../../spec/test-vectors/semantics-effect.json';
 
@@ -80,5 +80,24 @@ describe('textures', () => {
     const centre = ((size / 2) * size + size / 2) * 4;
     expect(data[centre + 3]).toBeGreaterThan(200);
     expect(data[3]).toBe(0);
+  });
+});
+
+describe('toColorOverLife', () => {
+  it('hard bands (two keys at one t) give a finite colour exactly at the band edge', () => {
+    // three.quarks lerps over the zero-width segment between equal keys and returns NaN at t = edge (seen as a
+    // transparent black quad in a render). The map must not hand it a zero-width segment.
+    const col = toColorOverLife([
+      { t: 0, color: '#ff0000', a: 1 }, { t: 0.5, color: '#ff0000', a: 1 },
+      { t: 0.5, color: '#0000ff', a: 0.5 }, { t: 1, color: '#0000ff', a: 0.5 },
+    ]);
+    const g = col.color as unknown as { genColor(m: number[], c: THREE.Vector4, t: number): THREE.Vector4 };
+    for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+      const c = g.genColor([], new THREE.Vector4(), t);
+      expect([c.x, c.y, c.z, c.w].every(Number.isFinite), `t=${t}`).toBe(true);
+    }
+    expect(g.genColor([], new THREE.Vector4(), 0.25).x).toBeCloseTo(1);
+    expect(g.genColor([], new THREE.Vector4(), 0.75).z).toBeCloseTo(1);
+    expect(g.genColor([], new THREE.Vector4(), 0.75).w).toBeCloseTo(0.5);
   });
 });
