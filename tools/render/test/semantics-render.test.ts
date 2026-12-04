@@ -28,6 +28,7 @@ const flat = (color: string, a: number) => [{ t: 0, color, a }, { t: 1, color, a
 let dir: string;
 let colour: PNG;
 let stretch: PNG;
+let rest: PNG;
 
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), 'fx-semantics-'));
@@ -43,6 +44,12 @@ beforeAll(async () => {
     { id: 'spark', anchor: 'source', size: 0.2, gravity: 2, colorOverLifetime: flat('#ffffff', 1),
       render: { mode: 'stretched', stretch: 0.5, texture: 'soft_circle', blend: 'additive', intensity: 1 } },
   ])));
+  const restFx = join(dir, 'rest.fx.json');
+  writeFileSync(restFx, JSON.stringify(effect([
+    { id: 'rest', anchor: 'source', size: 0.4, gravity: 0, colorOverLifetime: flat('#ffffff', 1),
+      render: { mode: 'stretched', stretch: 0.5, texture: 'disc', blend: 'alpha', intensity: 1 } },
+  ])));
+  rest = PNG.sync.read((await renderFrames({ fxPath: restFx, seed: 1 }))[5]!);
   colour = PNG.sync.read((await renderFrames({ fxPath: colourFx, seed: 1 }))[0]!);
   stretch = PNG.sync.read((await renderFrames({ fxPath: stretchFx, seed: 1 }))[5]!);
 }, 180_000);
@@ -90,5 +97,22 @@ describe('render semantics in the web reference render', () => {
     const want = (0.2 + speed * 0.5) / 0.2;
     const got = (y1 - y0 + 1) / (x1 - x0 + 1);
     expect(Math.abs(got / want - 1), `length/width ${got.toFixed(2)} vs ${want.toFixed(2)}`).toBeLessThan(0.15);
+  });
+
+  it('a stretched particle at rest is a round billboard of its size (no NaN, not invisible)', () => {
+    let n = 0, x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
+    for (let y = 0; y < rest.height; y++)
+      for (let x = 0; x < rest.width; x++) {
+        const i = (y * rest.width + x) * 4;
+        if ([0, 1, 2].some((c) => rest.data[i + c]! - bg[c]! > 10)) {
+          n++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+        }
+      }
+    expect(n, 'visible pixels').toBeGreaterThan(100);
+    const w = x1 - x0 + 1, h = y1 - y0 + 1;
+    expect(Math.abs(w / h - 1), `bbox ${w}x${h}`).toBeLessThan(0.1);
+    // a disc texture fills pi/4 of its square, a hard-edged square would fill ~1
+    expect(n / (w * h), 'fill ratio').toBeLessThan(0.85);
+    expect(n / (w * h), 'fill ratio').toBeGreaterThan(0.7);
   });
 });

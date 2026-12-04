@@ -68,3 +68,13 @@ export function tintMaterials<M extends Record<string, MaterialStack> | undefine
     ]),
   ) as M;
 }
+
+/**
+ * Whether the tint fallback recolours an emitter's gradient. Not when the emitter's material has a `ramp` node with
+ * input `luma` and gradient `'element'`: its gradient colours are value steps that pick ramp stops (stop k = a grey of
+ * linear luma k/4), so they already follow any element and recolouring them would pick the wrong stops.
+ */
+export function tintsEmitterGradient(materials: Record<string, MaterialStack> | undefined, material: string | undefined): boolean {
+  const stack = material === undefined ? undefined : materials?.[material];
+  return !stack?.nodes.some((n) => n.node === 'ramp' && n.input === 'luma' && n.gradient === 'element');
+}

@@ -9,6 +9,7 @@ import {
   rampFor,
   tintGradient,
   tintMaterials,
+  tintsEmitterGradient,
   type ElementRamp,
   type FxEvent,
   type Fxir,
@@ -95,7 +96,7 @@ function gradientsFor(fx: Fxir, element: string, pal: Record<string, ElementRamp
     throw new Error(notFound('element', element, known));
   }
   const ramp = rampFor(pal, element, fx.style);
-  return Object.fromEntries(fx.emitters.map((e) => [e.id, tintGradient(e.colorOverLifetime, ramp)]));
+  return Object.fromEntries(fx.emitters.map((e) => [e.id, tintsEmitterGradient(fx.materials, e.render.material) ? tintGradient(e.colorOverLifetime, ramp) : e.colorOverLifetime]));
 }
 
 function rampOrNull(pal: Record<string, ElementRamp>, element: string, style: string): string[] | null {

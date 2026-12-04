@@ -11,7 +11,13 @@ const FRAG_FROM = '#include <tonemapping_fragment>';
 const FRAG_TO = '#include <tonemapping_fragment>\n    #include <colorspace_fragment>';
 const STRETCH_FROM = 'mvPosition.xyz -= (position.x + 0.5) * viewVelocity * (1.0 + lengthFactor / vlength) * avgSize;';
 export const STRETCH_PATCHED =
-  'mvPosition.xyz -= (position.x + 0.5) * (viewVelocity + viewVelocity / max(vlength, 1e-6) * lengthFactor * avgSize);';
+  'mvPosition.xyz -= (position.x + 0.5) * (viewVelocity + fxDir * lengthFactor * avgSize);';
+// At rest (no velocity) the stretch axis is undefined: use view-space +x, so the particle is a round billboard of its
+// size (render.ts: "at rest it is a round billboard"). Moving particles keep the exact quarks expressions.
+const SIDE_FROM = 'mvPosition.xyz += position.y * normalize(cross(mvPosition.xyz, viewVelocity)) * avgSize;';
+const SIDE_PATCHED =
+  'bool fxRest = vlength < 1e-6; vec3 fxDir = fxRest ? vec3(1.0, 0.0, 0.0) : viewVelocity / vlength; ' +
+  'mvPosition.xyz += position.y * normalize(cross(mvPosition.xyz, fxRest ? fxDir : viewVelocity)) * avgSize;';
 const PATCHED = '__tavleiFxPatched';
 
 function fail(what: string): never {
@@ -25,7 +31,8 @@ export function patchShaders(m: THREE.ShaderMaterial): void {
   m.fragmentShader = m.fragmentShader.replace(FRAG_FROM, FRAG_TO);
   if (m.vertexShader.includes('uniform float speedFactor;')) {
     if (!m.vertexShader.includes(STRETCH_FROM)) fail(STRETCH_FROM);
-    m.vertexShader = m.vertexShader.replace(STRETCH_FROM, STRETCH_PATCHED);
+    if (!m.vertexShader.includes(SIDE_FROM)) fail(SIDE_FROM);
+    m.vertexShader = m.vertexShader.replace(STRETCH_FROM, STRETCH_PATCHED).replace(SIDE_FROM, SIDE_PATCHED);
   }
   m.userData[PATCHED] = true;
   m.needsUpdate = true;

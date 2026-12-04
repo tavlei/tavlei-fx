@@ -27,8 +27,10 @@ import {
   normalView,
   positionGeometry,
   positionView,
+  select,
   uv,
   vec2,
+  vec3,
   vec4,
   vertexStage,
 } from 'three/tsl';
@@ -279,9 +281,12 @@ function fxirStretchedPositionView(): Node {
     const mvPosition = modelViewMatrix.mul(vec4(offset, 1.0)).xyz;
     const viewVelocity = cameraViewMatrix.mul(vec4(modelNormalMatrix.mul(velocity.xyz), 0.0)).xyz;
     const vlength = viewVelocity.length();
-    const side = cross(mvPosition, viewVelocity).normalize().mul(positionGeometry.y).mul(avgSize);
+    // at rest the stretch axis is undefined: view-space +x, a round billboard of its size (same rule as quarks-patch.ts)
+    const rest = vlength.lessThan(1e-6);
+    const dir = select(rest, vec3(1, 0, 0), viewVelocity.div(max(vlength, 1e-6)));
+    const side = cross(mvPosition, select(rest, dir, viewVelocity)).normalize().mul(positionGeometry.y).mul(avgSize);
     const along = viewVelocity
-      .add(viewVelocity.div(max(vlength, 1e-6)).mul(velocity.w).mul(avgSize))
+      .add(dir.mul(velocity.w).mul(avgSize))
       .mul(positionGeometry.x.add(0.5));
     return mvPosition.add(side).sub(along);
   })();

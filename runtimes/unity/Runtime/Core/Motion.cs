@@ -21,7 +21,7 @@ namespace Tavlei.Fx.Core
             var x = from.Item1 + (to.Item1 - from.Item1) * s;
             var y = from.Item2 + (to.Item2 - from.Item2) * s;
             var z = from.Item3 + (to.Item3 - from.Item3) * s;
-            if (fx.Motion.Kind == "arc") y += fx.Motion.Height * 4 * s * (1 - s);
+            if (fx.Motion.Kind == "arc" || fx.Motion.Kind == "homing") y += fx.Motion.Height * 4 * s * (1 - s);
             return (x, y, z);
         }
     }

@@ -386,6 +386,17 @@ describe('homing and targets', () => {
     expect(inst.object.getObjectByName('anchor:target')!.position.toArray()).toEqual([2, 1, 2]);
   });
 
+  it('homing height lifts the projectile mid-flight like arc', () => {
+    const fx = orb();
+    fx.motion = { kind: 'homing', height: 1 };
+    const inst = playFx(fx, { from: [-2, 1, 0], to: [2, 1, 0] });
+    const proj = inst.object.getObjectByName('anchor:projectile')!;
+    let peak = 0;
+    for (let i = 0; i < 80; i++) { run(inst, 1); peak = Math.max(peak, proj.position.y); }
+    expect(peak).toBeGreaterThan(1.9);
+    expect(peak).toBeLessThan(2.05);
+  });
+
   it('target removed mid-flight → hit fires once, last position used', () => {
     const scene = new THREE.Scene();
     const target = new THREE.Object3D();

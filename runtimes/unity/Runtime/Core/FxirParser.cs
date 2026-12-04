@@ -271,7 +271,7 @@ namespace Tavlei.Fx.Core
         public static FxirMotion ParseMotion(JObject m, string path)
         {
             var kind = Enum(m, "kind", path, MotionKinds);
-            return new FxirMotion { Kind = kind, Height = kind == "arc" ? Num(m, "height", path) : 0 };
+            return new FxirMotion { Kind = kind, Height = kind == "arc" || (kind == "homing" && m["height"] != null) ? Num(m, "height", path) : 0 };
         }
 
         private static FxirEmitter ParseEmitter(JObject e, string path)
