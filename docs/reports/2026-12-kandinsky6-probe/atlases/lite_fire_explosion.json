@@ -1,0 +1,32 @@
+{
+  "name": "lite_fire_explosion",
+  "fps": 14.769,
+  "frames": 64,
+  "cols": 8,
+  "rows": 8,
+  "cell": 256,
+  "loop": false,
+  "alpha": "straight; colour un-premultiplied from emission-over-black",
+  "source": {
+    "file": "frames",
+    "fps": 24.0,
+    "range": [
+      14,
+      118
+    ],
+    "crop": [
+      480,
+      0.5,
+      0.5
+    ],
+    "black": 0.1,
+    "alpha_gamma": 1.0,
+    "crossfade": 0,
+    "edge_fade": 0.6
+  },
+  "stats": {
+    "border_luma_p99_max": 67.62,
+    "border_luma_p99_median": 37.29,
+    "frames_with_dirty_border": 92
+  }
+}
