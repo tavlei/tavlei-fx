@@ -29,40 +29,37 @@ function bands(stops: [color: string, a: number][]): Gradient {
 const R = 0.95;
 const dome = { procedural: 'dome' as const, radius: R, segments: 48 };
 
-/** Shell bands: transparent-dark, violet, pink. Defensive tier: low saturation, so no white band in the shell. */
-const shellBands = (p: Palette) => bands([[p[0], 1], [p[0], 1], [mute(p[1], 0.35), 1], [mute(p[2], 0.45), 1]]);
+/** Shell bands (3): transparent-dark, violet, pink. Defensive tier: low saturation, so no white band in the shell. */
+const shellBands = (p: Palette) => bands([[p[0], 1], [mute(p[1], 0.35), 1], [mute(p[2], 0.45), 1]]);
 
 const materials = (p: Palette): Record<string, MaterialStack> => ({
   // Intro: the shell dissolves in (threshold falls over the particle's life).
   shell_in: {
     nodes: [
-      { node: 'distortion', strength: 0.12, scale: 1, scroll: [0.05, 0.15] },
-      { node: 'noise', scale: 2.5, scroll: [0.03, 0.12], octaves: 2, seed: 2 },
+            { node: 'noise', scale: 1, scroll: [0, 0.06], octaves: 1, seed: 2 },
       { node: 'ramp', input: 'mask', gradient: shellBands(p) },
       { node: 'dissolve', from: 0.95, to: 0, edge: 0.06, edgeColor: mute(p[3], 0.35) },
       { node: 'fresnel', power: 1.7, bias: 0 },
-      { node: 'emissive', intensity: 1.3 },
+      { node: 'emissive', intensity: 0.9 },
     ],
   },
   // Loop: shimmer bands scroll slowly over the shell; strong rim, faint centre (the unit stays readable inside).
   shell: {
     nodes: [
-      { node: 'distortion', strength: 0.12, scale: 1, scroll: [0.05, 0.15] },
-      { node: 'noise', scale: 2.5, scroll: [0.03, 0.12], octaves: 2, seed: 2 },
+            { node: 'noise', scale: 1, scroll: [0, 0.06], octaves: 1, seed: 2 },
       { node: 'ramp', input: 'mask', gradient: shellBands(p) },
-      { node: 'dissolve', from: 0.38, to: 0.38, edge: 0, edgeColor: p[1] },
-      { node: 'fresnel', power: 1.7, bias: 0 },
+      { node: 'dissolve', from: 0.45, to: 0.45, edge: 0, edgeColor: p[1] },
+      { node: 'fresnel', power: 2.6, bias: 0 },
       { node: 'emissive', intensity: 1.9 },
     ],
   },
   // Outro: the shell breaks up (threshold rises), edges flash light pink.
   shell_out: {
     nodes: [
-      { node: 'distortion', strength: 0.12, scale: 1, scroll: [0.05, 0.15] },
-      { node: 'noise', scale: 2.5, scroll: [0.03, 0.12], octaves: 2, seed: 2 },
+            { node: 'noise', scale: 1, scroll: [0, 0.06], octaves: 1, seed: 2 },
       { node: 'ramp', input: 'mask', gradient: shellBands(p) },
-      { node: 'dissolve', from: 0.05, to: 1, edge: 0.08, edgeColor: p[4] },
-      { node: 'fresnel', power: 1.4, bias: 0.1 },
+      { node: 'dissolve', from: 0.1, to: 1, edge: 0.06, edgeColor: mute(p[3], 0.2) },
+      { node: 'fresnel', power: 1.4, bias: 0.15 },
       { node: 'emissive', intensity: 2 },
     ],
   },
@@ -71,11 +68,41 @@ const materials = (p: Palette): Record<string, MaterialStack> => ({
     nodes: [
       { node: 'ramp', input: 'alpha', gradient: [
           { t: 0, color: '#000000', a: 1 }, { t: 0.6, color: '#000000', a: 1 },
-          { t: 0.6, color: mute(p[2], 0.45), a: 1 }, { t: 0.85, color: mute(p[2], 0.45), a: 1 },
-          { t: 0.85, color: mute(p[3], 0.35), a: 1 }, { t: 1, color: mute(p[3], 0.35), a: 1 },
+          { t: 0.6, color: mute(p[1], 0.2), a: 1 }, { t: 0.85, color: mute(p[1], 0.2), a: 1 },
+          { t: 0.85, color: mute(p[2], 0.2), a: 1 }, { t: 1, color: mute(p[2], 0.2), a: 1 },
         ],
       },
       { node: 'emissive', intensity: 1.1 },
+    ],
+  },
+  // Outro rim: the rim line breaks into arcs (noise patches on the billboard) and they wink out one by one.
+  rim_out: {
+    nodes: [
+      { node: 'noise', scale: 3, scroll: [0, 0], octaves: 1, seed: 9 },
+      { node: 'ramp', input: 'alpha', gradient: [
+          { t: 0, color: '#000000', a: 1 }, { t: 0.6, color: '#000000', a: 1 },
+          { t: 0.6, color: mute(p[1], 0.2), a: 1 }, { t: 0.85, color: mute(p[1], 0.2), a: 1 },
+          { t: 0.85, color: mute(p[2], 0.2), a: 1 }, { t: 1, color: mute(p[2], 0.2), a: 1 },
+        ],
+      },
+      { node: 'dissolve', from: 0.15, to: 1, edge: 0, edgeColor: p[3] },
+      { node: 'emissive', intensity: 1.2 },
+    ],
+  },
+  // Outline: a slightly larger alpha-blended shell, visible only at grazing angles (high fresnel power) = a thin deep
+  // violet contour that keeps the silhouette on light backgrounds, where the additive layers wash out.
+  outline: {
+    nodes: [
+      { node: 'noise', scale: 1, scroll: [0, 0], octaves: 1, seed: 4 },
+      { node: 'ramp', input: 'mask', gradient: bands([[p[1], 1]]) },
+      { node: 'fresnel', power: 3, bias: 0 },
+    ],
+  },
+  // Break shards: flat two-band chips.
+  shard: {
+    nodes: [
+      { node: 'noise', scale: 1, scroll: [0, 0], octaves: 1, seed: 12 },
+      { node: 'ramp', input: 'mask', gradient: bands([[mute(p[2], 0.2), 1], [mute(p[3], 0.2), 1]]) },
     ],
   },
   // Hit: the whole shell flashes bright for a moment.
@@ -100,14 +127,17 @@ const gradients = (p: Palette): Record<string, Gradient> => ({
   rim_in: [{ t: 0, color: p[3], a: 0 }, { t: 0.1, color: p[3], a: 1 }, { t: 0.9, color: p[3], a: 1 }, { t: 1, color: p[3], a: 0 }],
   shell: steady(p[2]),
   shell_low: steady(p[2]),
+  outline: steady(p[1]),
+  outline_low: steady(p[1]),
   rim: steady(p[3]),
+  rim_out: bands([[p[3], 1], [p[3], 1], [p[3], 0.8]]),
   motes: bands([[p[4], 1], [p[3], 1], [p[2], 0.6]]),
   shell_out: bands([[p[3], 1], [p[2], 1], [p[2], 0.8], [p[1], 0.5]]),
   shell_out_low: bands([[p[3], 1], [p[2], 1], [p[2], 0.8], [p[1], 0.5]]),
-  break_flash: bands([[p[4], 1], [p[3], 0.7]]),
-  break_shards: bands([[p[4], 1], [p[3], 1], [p[2], 0.7]]),
+  break_flash: bands([[p[4], 1], [p[3], 0.8], [p[3], 0.4]]),
+  break_shards: bands([[p[3], 1], [p[3], 1], [p[2], 0.7]]),
   hit_flash: bands([[p[4], 1], [p[3], 0.8]]),
-  hit_ring: bands([[mute(p[3], 0.3), 1], [mute(p[3], 0.3), 0.9], [p[2], 0.5]]),
+  hit_ring: bands([[mute(p[2], 0.2), 1], [mute(p[2], 0.2), 0.8], [p[1], 0.5]]),
   hit_shell: bands([[p[3], 1], [p[3], 0.8], [p[2], 0.4]]),
   hit_shell_low: bands([[p[3], 1], [p[3], 0.8], [p[2], 0.4]]),
   hit_sparks: bands([[p[4], 1], [p[3], 1], [p[2], 0.7]]),
@@ -117,8 +147,8 @@ const gradients = (p: Palette): Record<string, Gradient> => ({
 function halves(e: Emitter): Emitter[] {
   return [e, { ...e, id: `${e.id}_low`, rotation3d: [180, 0, 0] }];
 }
-const shellMesh = (material: string, mesh = dome) =>
-  ({ mode: 'mesh', mesh, texture: 'noise', blend: 'additive', intensity: 1, material }) as const;
+const shellMesh = (material: string, blend: 'additive' | 'alpha' = 'additive') =>
+  ({ mode: 'mesh', mesh: dome, texture: 'noise', blend, intensity: 1, material }) as const;
 
 const LOOP = { start: 0.3, end: 1.6 };
 /** Loop layers: short overlapping particles (rate 1/period, life = period + fade) whose linear fades sum to a constant,
@@ -157,6 +187,12 @@ const emitters: Emitter[] = [
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     render: shellMesh('shell'),
   }),
+  ...halves({
+    id: 'outline', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2,
+    lifetime: loopLife, speed: 0, size: 1.06, rate: 1 / LOOP_PERIOD, bursts: [],
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    render: shellMesh('outline', 'alpha'),
+  }),
   {
     // The ring texture peaks at 0.8 of the half size: size = 2 * R / 0.8 puts the line on the silhouette.
     id: 'rim', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2,
@@ -175,25 +211,37 @@ const emitters: Emitter[] = [
   // Outro: the shell breaks into pieces with a flash and flying shards.
   ...halves({
     id: 'shell_out', phase: 'outro', anchor: 'source', loop: false, maxParticles: 2,
-    lifetime: 0.4, speed: 0, size: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.45, speed: 0, size: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 1], [0.12, 0.9], [0.25, 1.12], [1, 1.2]],
+    sizeOverLifetime: [[0, 1], [0.12, 0.93], [0.25, 1.04], [1, 1.06]],
     render: shellMesh('shell_out'),
   }),
   {
-    id: 'break_flash', phase: 'outro', anchor: 'source', loop: false, maxParticles: 2,
-    lifetime: 0.12, speed: 0, size: 1.8, rate: 0, bursts: [{ time: 0, count: 1 }],
+    id: 'rim_out', phase: 'outro', anchor: 'source', loop: false, maxParticles: 2,
+    lifetime: 0.45, speed: 0, size: (2 * R) / 0.8, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.7], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.9, material: 'banded' },
+    sizeOverLifetime: [[0, 1], [1, 1.03]],
+    render: { mode: 'billboard', texture: 'ring', blend: 'additive', intensity: 1, material: 'rim_out' },
+  },
+  {
+    id: 'break_flash', phase: 'outro', anchor: 'source', loop: false, maxParticles: 2,
+    // A bright flash of the rim line (same banded ring as the loop rim), held for a beat as the shell cracks.
+    lifetime: 0.14, speed: 0, size: (2 * R) / 0.8, rate: 0, bursts: [{ time: 0, count: 1 }],
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.96], [0.4, 1.03], [1, 1.04]],
+    render: { mode: 'billboard', texture: 'ring', blend: 'additive', intensity: 1.6, material: 'rim' },
   },
   {
     id: 'break_shards', phase: 'outro', anchor: 'source', loop: false, maxParticles: 40,
-    lifetime: [0.4, 0.5], speed: [2.5, 4.5], size: [0.07, 0.12], rate: 0, bursts: [{ time: 0.04, count: 30 }],
+    lifetime: [0.35, 0.45], speed: [1.5, 3], size: [0.2, 0.3], rate: 0, bursts: [{ time: 0.04, count: 16 }],
+    rotation3d: [[0, 360], [0, 360], [0, 360]],
     shape: { type: 'sphere', radius: R * 0.9 }, space: 'world', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 1], [1, 0.2]],
+    sizeOverLifetime: [[0, 1], [0.6, 0.9], [1, 0]],
     gravity: 4,
-    render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'additive', intensity: 1.6 },
+    render: {
+      mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: 0.45, radiusTop: 0, height: 1, segments: 3 },
+      texture: 'noise', blend: 'additive', intensity: 1, material: 'shard',
+    },
   },
   // Proc (hit): flash at the front of the shell, a ripple ring spreading over it, the shell flares, sparks.
   {
@@ -211,7 +259,7 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.1], [0.4, 0.75], [1, 1]],
     render: {
       mode: 'mesh', mesh: { procedural: 'ring', inner: R * 0.88, outer: R, segments: 64 },
-      texture: 'noise', blend: 'additive', intensity: 1.5,
+      texture: 'noise', blend: 'additive', intensity: 1,
     },
   },
   ...halves({
@@ -249,6 +297,7 @@ export default defineEffect({
   materials: materials(ARCANE),
   lights: [
     { id: 'shield_light', anchor: 'source', phase: 'loop', color: 'element', intensity: [[0, 1.5], [1, 1.5]], range: 4 },
+    { id: 'break_light', anchor: 'source', phase: 'outro', color: 'element', intensity: [[0, 2.5], [0.3, 1], [1, 0]], range: 4 },
     { id: 'hit_light', anchor: 'source', phase: 'proc', color: 'element', intensity: [[0, 4], [1, 0]], range: 4 },
   ],
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: arcane[e.id]! })),
