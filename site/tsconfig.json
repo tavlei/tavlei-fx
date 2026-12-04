@@ -5,5 +5,5 @@
     "outDir": "../out/tsc/site",
     "types": ["node"]
   },
-  "include": ["src", "test", "bin"]
+  "include": ["src", "test", "scripts"]
 }
