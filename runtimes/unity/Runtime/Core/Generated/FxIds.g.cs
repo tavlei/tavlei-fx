@@ -7,6 +7,14 @@ namespace Tavlei.Fx
         {
             public const string Pillar = "beam/pillar";
         }
+        public static class EnvironmentLoop
+        {
+            public const string Torch = "environment_loop/torch";
+        }
+        public static class Pickup
+        {
+            public const string Coin = "pickup/coin";
+        }
         public static class Projectile
         {
             public const string Orb = "projectile/orb";
@@ -15,8 +23,12 @@ namespace Tavlei.Fx
         {
             public const string Dome = "shield/dome";
         }
-        public static readonly string[] All = { "beam/pillar", "projectile/orb", "shield/dome" };
+        public static class Status
+        {
+            public const string Burn = "status/burn";
+        }
+        public static readonly string[] All = { "beam/pillar", "environment_loop/torch", "pickup/coin", "projectile/orb", "shield/dome", "status/burn" };
         /// <summary>Every authored effect and style, "role/variant/style".</summary>
-        public static readonly string[] Keys = { "beam/pillar/toon", "projectile/orb/toon", "shield/dome/toon" };
+        public static readonly string[] Keys = { "beam/pillar/toon", "environment_loop/torch/toon", "pickup/coin/toon", "projectile/orb/toon", "shield/dome/toon", "status/burn/toon" };
     }
 }

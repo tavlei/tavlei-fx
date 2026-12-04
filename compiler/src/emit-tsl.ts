@@ -25,6 +25,7 @@ export function tslExpr(e: Expr, names: Map<Expr, string> = new Map(), top = tru
     case 'param':
       return e.type === 'vec2' ? `params.${e.name}.xy` : `params.${e.name}`;
     case 'sample':
+      if (e.tex === 'scene') return `params.tfxScene(${r(e.uv)})`;
       return `params.${e.tex === 'base' ? BASE_TEX : RAMP_TEX}.sample(${r(e.uv)})`;
     case 'luma':
       return `dot(${r(e.a)}, vec3(${LUMA.map(lit).join(', ')}))`;
@@ -102,7 +103,8 @@ const { ${imports.join(', ')} } = TSL as unknown as Fns;
 
 /** Per-particle input nodes (the \`ParticleInputs\` contract) plus effect time in seconds. */
 export type TfxInputs = { ${(Object.keys(INPUTS) as (keyof typeof INPUTS)[]).map((k) => `${k}: N`).join('; ')} };
-/** Uniform nodes by name (vec2 parameters are vec4 uniforms) and texture nodes \`${BASE_TEX}\`, \`${RAMP_TEX}\`. */
+/** Uniform nodes by name (vec2 parameters are vec4 uniforms), texture nodes \`${BASE_TEX}\`, \`${RAMP_TEX}\` and
+ * \`tfxScene(uv)\`: the linear scene colour behind at a screen uv (v up), used by refraction. */
 export type TfxParams = Record<string, N>;
 
 export const TFX_KEYWORDS = [${NODE_ORDER.map((n) => `'${NODES[n].keyword}'`).join(', ')}] as const;

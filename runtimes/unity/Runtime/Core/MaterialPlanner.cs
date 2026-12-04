@@ -17,7 +17,7 @@ namespace Tavlei.Fx.Core
     public static class MaterialPlanner
     {
         public const int RampWidth = 256;
-        private static readonly string[] NodeOrder = { "flipbook", "distortion", "noise", "ramp", "dissolve", "fresnel", "soft", "emissive" };
+        private static readonly string[] NodeOrder = { "flipbook", "distortion", "noise", "ramp", "dissolve", "fresnel", "soft", "emissive", "refraction" };
 
         private static string Pascal(string s) => char.ToUpperInvariant(s[0]) + s.Substring(1);
         private static string Name(string node, string param) => "_Tfx" + Pascal(node) + Pascal(param);
@@ -125,6 +125,10 @@ namespace Tavlei.Fx.Core
                     case "fresnel": F(p, n.Node, "power", n.Power); F(p, n.Node, "bias", n.Bias); break;
                     case "soft": F(p, n.Node, "distance", n.Distance); break;
                     case "emissive": F(p, n.Node, "intensity", n.Intensity); break;
+                    case "refraction":
+                        F(p, n.Node, "strength", n.Strength); F(p, n.Node, "scale", n.Scale); V(p, n.Node, "scroll", n.ScrollX, n.ScrollY);
+                        V(p, n.Node, "source", n.Source == "noise" ? 1 : 0, n.Source == "radial" ? 1 : 0, n.Source == "normal" ? 1 : 0, 0);
+                        break;
                 }
             }
             return p;

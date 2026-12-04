@@ -50,7 +50,7 @@ const TextureFile = z.strictObject({
     .regex(/^textures\/.+/, 'expected a repo-relative path under "textures/", like "textures/smoke.png"')
     .refine(noDotDot, { message: 'use "/" separators and no ".." in texture paths' }),
 });
-const TextureRef = z.union([z.enum(['soft_circle', 'ring', 'spark', 'noise', 'disc', 'ring_hard', 'star', 'puff']), TextureFile]);
+const TextureRef = z.union([z.enum(['soft_circle', 'ring', 'spark', 'noise', 'disc', 'ring_hard', 'star', 'puff', 'streak', 'crescent', 'flash']), TextureFile]);
 
 const segments = z.number().int().min(3).max(256);
 const MeshFile = z.strictObject({
@@ -258,6 +258,8 @@ export const FxirSchema = z
         if (!stack) bad(at('render', 'material'), `unknown material "${m}", expected ${quoted(materialNames) || '(no materials defined)'}`);
         else if (stack.nodes.some((n) => n.node === 'flipbook') && !e.textureSheet)
           bad(at('render', 'material'), `material "${m}" uses a flipbook node; emitter "${e.id}" needs a textureSheet`);
+        else if (stack.nodes.some((n) => n.node === 'refraction') && e.render.blend === 'additive')
+          bad(at('render', 'material'), `material "${m}" uses a refraction node; emitter "${e.id}" needs render.blend "alpha" or "premultiplied" (additive would add the scene to itself)`);
       }
     });
 
@@ -296,8 +298,10 @@ export type Shape =
   | { type: 'sphere'; radius: number }
   | { type: 'cone'; angle: number; radius: number }
   | { type: 'circle'; radius: number };
-/** `disc`, `ring_hard`, `star`, `puff`: hard-edged toon masks (semantics/textures.ts). */
-export type ProceduralTexture = 'soft_circle' | 'ring' | 'spark' | 'noise' | 'disc' | 'ring_hard' | 'star' | 'puff';
+/** `disc`, `ring_hard`, `star`, `puff`: hard-edged toon masks; `streak` (tapered blade streak along +u, head at the
+ * right), `crescent` (slash arc), `flash` (six-ray burst): hard-edged blade and impact masks (semantics/textures.ts). */
+export type ProceduralTexture =
+  | 'soft_circle' | 'ring' | 'spark' | 'noise' | 'disc' | 'ring_hard' | 'star' | 'puff' | 'streak' | 'crescent' | 'flash';
 /** A `{ file }` is repo-relative under `textures/` and needs a sibling `.provenance.json` (checked by buildEffects). */
 export type TextureRef = ProceduralTexture | { file: string };
 export type ProceduralMesh =
