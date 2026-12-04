@@ -145,6 +145,45 @@ describe('phrase search', () => {
   });
 });
 
+describe('ranking: what the first hit should be', () => {
+  const first = (p: string) => searchEffects(index, p, { limit: 5 });
+  const lowestRank = (role: string) =>
+    [...catalog].filter((c) => c.id.startsWith(`${role}/`)).sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9))[0]!;
+  const topDemand = (element: string) =>
+    Math.max(...catalog.filter((c) => c.element === element).map((c) => c.demand ?? 0));
+
+  it.each(['fire', 'огонь'])('%s: the top hit is a fire-element cell, not a status', (p) => {
+    const [hit] = first(p);
+    expect(hit!.element).toBe('fire');
+    expect(hit!.id.startsWith('status/')).toBe(false);
+  });
+
+  it.each(['лечебная аура', 'healing aura'])('%s: the role is heal', (p) => {
+    expect(first(p)[0]!.id.startsWith('heal/')).toBe(true);
+  });
+
+  it.each(['projectile', 'снаряд'])('%s: the top variant is the highest-demand one (lowest rank)', (p) => {
+    const [hit] = first(p);
+    expect(hit!.key).toBe(lowestRank('projectile').key);
+    expect(hit!.key).toBe('projectile/orb:fire:toon:damage');
+  });
+
+  it('lightning: the top hits are the highest-demand lightning cells', () => {
+    const top = first('lightning');
+    expect(top[0]!.key).toBe('projectile/bolt:lightning:toon:damage');
+    for (const h of top) expect(catalog.find((c) => c.key === h.key)!.demand).toBe(topDemand('lightning'));
+    expect(top.every((h) => h.element === 'lightning')).toBe(true);
+  });
+
+  it('雷: the top hit is a lightning cell', () => expect(first('雷')[0]!.element).toBe('lightning'));
+
+  it('negative control: a word that really names a status still finds the status first', () => {
+    expect(first('burning')[0]!.id).toBe('status/burn');
+    expect(first('aura')[0]!.id.startsWith('aura/')).toBe(true);
+    expect(first('heal')[0]!.id.startsWith('heal/')).toBe(true);
+  });
+});
+
 describe('suggest ("Did you mean")', () => {
   it('fixes a typo in a role', () => expect(suggest(index, 'projectle')).toContain('projectile'));
   it('fixes a typo in an effect id', () => expect(suggest(index, 'projectil/orb')[0]).toBe('projectile/orb'));
