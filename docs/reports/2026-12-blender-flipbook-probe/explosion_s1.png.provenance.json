@@ -1,0 +1,22 @@
+{
+  "asset": "explosion_s1.png",
+  "made_by": "tavlei-fx",
+  "licence": "CC0-1.0",
+  "tool": "Blender 5.2.2 LTS + Mantaflow (gas), Cycles CPU",
+  "generator": "simulation (no AI model)",
+  "script": "tools/textures/blender/flipbook.py",
+  "args": [
+    "--kind",
+    "explosion",
+    "--frames",
+    "64",
+    "--cell",
+    "256",
+    "--out",
+    "docs/reports/2026-12-blender-flipbook-probe",
+    "--seed",
+    "1"
+  ],
+  "seed": 1,
+  "created": "2026-12-04T21:26:00+0300"
+}

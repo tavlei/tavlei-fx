@@ -1,0 +1,10 @@
+{
+  "effects": ["projectile/orb", "projectile/arrow", "status/burn"],
+  "elements": ["fire", "ice", "water", "wind"],
+  "cases": [
+    { "known": "effects", "unknown": "projectil/orb", "expect": ["projectile/orb"] },
+    { "known": "effects", "unknown": "orb", "expect": ["projectile/orb"] },
+    { "known": "elements", "unknown": "fyre", "expect": ["fire"] },
+    { "known": "elements", "unknown": "zzzz", "expect": [] }
+  ]
+}

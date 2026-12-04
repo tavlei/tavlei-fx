@@ -1,0 +1,54 @@
+import type { Gradient } from './fxir';
+import { linearToSrgb, srgbToLinear } from './semantics/render';
+import type { Taxonomy } from './taxonomy';
+
+/** 5 sRGB stops, dark to hot (taxonomy/element.yaml). */
+export type ElementRamp = { ramp: string[]; rampRealistic?: string[] };
+
+const HEX = /^#[0-9a-fA-F]{6}$/;
+
+function stops(v: unknown, where: string): string[] {
+  if (!Array.isArray(v) || v.length !== 5 || !v.every((s) => typeof s === 'string' && HEX.test(s)))
+    throw new Error(`${where}: expected 5 "#rrggbb" stops`);
+  return v as string[];
+}
+
+export function loadPalettes(tax: Taxonomy): Record<string, ElementRamp> {
+  const out: Record<string, ElementRamp> = {};
+  for (const [id, raw] of [...(tax.axes.element?.values ?? [])].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    const e = raw as { ramp?: unknown; ramp_realistic?: unknown };
+    const r: ElementRamp = { ramp: stops(e.ramp, `element ${id}.ramp`) };
+    if (e.ramp_realistic !== undefined) r.rampRealistic = stops(e.ramp_realistic, `element ${id}.ramp_realistic`);
+    out[id] = r;
+  }
+  return out;
+}
+
+export function rampFor(p: Record<string, ElementRamp>, element: string, style: string): string[] {
+  const e = p[element];
+  if (!e) throw new Error(`no palette for element "${element}"`);
+  return style === 'realistic' && e.rampRealistic ? e.rampRealistic : e.ramp;
+}
+
+const toLin = (hex: string): [number, number, number] =>
+  [1, 3, 5].map((i) => srgbToLinear(parseInt(hex.slice(i, i + 2), 16) / 255)) as [number, number, number];
+const lum = (c: [number, number, number]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+const toHex = (c: number[]) =>
+  '#' + c.map((x) => Math.round(Math.min(1, Math.max(0, linearToSrgb(x))) * 255).toString(16).padStart(2, '0')).join('');
+
+/** Recolours a gradient by luminance onto a 5-stop ramp (tint fallback). Alpha and `t` are unchanged. */
+export function tintGradient(g: Gradient, ramp: string[]): Gradient {
+  const lins = ramp.map(toLin);
+  const ls = g.map((k) => lum(toLin(k.color)));
+  const lo = Math.min(...ls);
+  const hi = Math.max(...ls);
+  return g.map((k, i) => {
+    const u = hi - lo < 1e-6 ? 1 : (ls[i]! - lo) / (hi - lo);
+    const p = 4 * u;
+    const j = Math.min(3, Math.floor(p));
+    const f = p - j;
+    const a = lins[j]!;
+    const b = lins[j + 1]!;
+    return { ...k, color: toHex([0, 1, 2].map((c) => a[c]! + (b[c]! - a[c]!) * f)) };
+  });
+}

@@ -1,0 +1,46 @@
+{
+  "fxir": "1.0",
+  "id": "status/burning",
+  "style": "toon",
+  "taxonomy": { "role": "status", "attach": ["unit"], "lifecycle": "compound", "intensity": "damage", "perf": "pc" },
+  "duration": 1.5,
+  "seed": 5,
+  "phases": [
+    { "name": "proc", "start": 0, "end": 0.4 },
+    { "name": "intro", "start": 0, "end": 0.2 },
+    { "name": "loop", "start": 0.2, "end": 1.2 },
+    { "name": "outro", "start": 1.2, "end": 1.5 }
+  ],
+  "motion": { "kind": "none" },
+  "defaultElement": "fire",
+  "elements": { "fire": { "gradients": {} } },
+  "emitters": [
+    {
+      "id": "body", "phase": "loop", "anchor": "target", "loop": true, "maxParticles": 32,
+      "lifetime": 0.5, "speed": 0.4, "size": 0.25,
+      "rate": 20, "bursts": [], "shape": { "type": "sphere", "radius": 0.5 }, "space": "local",
+      "colorOverLifetime": [{ "t": 0, "color": "#ffb23a", "a": 1 }, { "t": 1, "color": "#a3200c", "a": 0 }],
+      "subEmitters": [{ "trigger": "death", "emitter": "ember" }],
+      "render": { "mode": "billboard", "texture": "soft_circle", "blend": "additive", "intensity": 1 }
+    },
+    {
+      "id": "ember", "sub": true, "anchor": "target", "loop": false, "maxParticles": 16,
+      "lifetime": 0.3, "speed": [1, 2], "size": 0.05,
+      "rate": 0, "bursts": [{ "time": 0, "count": 2 }], "shape": { "type": "point" }, "space": "world",
+      "colorOverLifetime": [{ "t": 0, "color": "#fff2c8", "a": 1 }],
+      "gravity": 3,
+      "collision": { "plane": "ground", "bounce": 0.4, "dampen": 0.2, "lifetimeLoss": 0.1 },
+      "render": { "mode": "stretched", "stretch": 0.05, "texture": "spark", "blend": "additive", "intensity": 1 }
+    },
+    {
+      "id": "proc_flash", "phase": "proc", "anchor": "target", "loop": false, "maxParticles": 1,
+      "lifetime": 0.2, "speed": 0, "size": 1,
+      "rate": 0, "bursts": [{ "time": 0, "count": 1 }], "shape": { "type": "point" }, "space": "local",
+      "colorOverLifetime": [{ "t": 0, "color": "#ffffff", "a": 1 }],
+      "render": { "mode": "billboard", "texture": "ring", "blend": "premultiplied", "intensity": 1 }
+    }
+  ],
+  "lights": [
+    { "id": "glow", "anchor": "target", "phase": "loop", "color": "element", "intensity": [[0, 1], [1, 0.5]], "range": 2 }
+  ]
+}

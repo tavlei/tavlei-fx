@@ -1,0 +1,11 @@
+{
+  "name": "com.tavlei.fx",
+  "version": "0.0.1",
+  "displayName": "Tavlei FX",
+  "description": "Game VFX built from FXIR files (ParticleSystem). Core logic is pure C#.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}

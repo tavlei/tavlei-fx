@@ -1,0 +1,13 @@
+{
+  "name": "Tavlei.Fx.Testbed.Editor",
+  "rootNamespace": "Tavlei.Fx.Testbed",
+  "references": [ "Tavlei.Fx", "Tavlei.Fx.Core", "Unity.RenderPipelines.Universal.Runtime" ],
+  "includePlatforms": [ "Editor" ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

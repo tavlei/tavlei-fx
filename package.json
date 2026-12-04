@@ -1,0 +1,43 @@
+{
+  "name": "tavlei-fx",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "workspaces": [
+    "spec",
+    "compiler",
+    "runtimes/web",
+    "tools/render",
+    "tools/parity",
+    "tools/budget",
+    "tools/meshes",
+    "tools/cli",
+    "skills",
+    "site"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present && npm run test:examples",
+    "test:examples": "vitest run --dir examples/vite",
+    "typecheck": "tsc -b spec compiler runtimes/web tools/render tools/parity tools/budget tools/meshes tools/cli skills site",
+    "parity": "npm run parity -w @tavlei-fx/parity --",
+    "fx:build": "tsx spec/bin/fx-build.ts effects",
+    "fx:check": "tsx spec/bin/fx-build.ts --check effects && tsx compiler/bin/gen-shaders.ts --check && tsx compiler/bin/gen-glsl.ts --check",
+    "catalog:json": "tsx spec/bin/catalog-json.ts",
+    "catalog:check": "tsx spec/bin/catalog-json.ts --check",
+    "render": "npm run render -w @tavlei-fx/render --",
+    "render:all": "npm run render:all -w @tavlei-fx/render --",
+    "render:list": "npm run --silent render:list -w @tavlei-fx/render --",
+    "parity:batch": "npm run parity:batch -w @tavlei-fx/parity --",
+    "parity:calibrate": "npm run parity:calibrate -w @tavlei-fx/parity --",
+    "budget": "npm run budget -w @tavlei-fx/budget --",
+    "sheet": "npm run sheet -w @tavlei-fx/render --",
+    "shaders:gen": "tsx compiler/bin/gen-shaders.ts && tsx compiler/bin/gen-glsl.ts",
+    "site:build": "npm run build -w @tavlei-fx/site"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

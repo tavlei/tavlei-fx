@@ -1,0 +1,15 @@
+{
+  "name": "@tavlei-fx/budget",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run",
+    "budget": "tsx src/budget.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "tsx": "4.23.15"
+  }
+}

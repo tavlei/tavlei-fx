@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "../out/tsc/compiler"
+  },
+  "include": ["src", "test", "bin"],
+  "exclude": ["test/golden"],
+  "references": [{ "path": "../spec" }]
+}
