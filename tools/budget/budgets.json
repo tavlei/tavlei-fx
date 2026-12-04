@@ -1,0 +1,5 @@
+{
+  "status": "guess",
+  "mobile": { "peakParticles": 300, "drawCalls": 6, "overdraw": 2 },
+  "pc": { "peakParticles": 2000, "drawCalls": 16, "overdraw": 6 }
+}

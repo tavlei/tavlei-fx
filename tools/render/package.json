@@ -7,7 +7,9 @@
   "scripts": {
     "test": "vitest run",
     "render": "tsx src/cli.ts",
-    "sheet": "tsx src/sheet-cli.ts"
+    "sheet": "tsx src/sheet-cli.ts",
+    "render:all": "tsx src/all.ts",
+    "render:list": "tsx src/list.ts"
   },
   "dependencies": {
     "@tavlei-fx/compiler": "*",
