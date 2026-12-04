@@ -21,6 +21,8 @@ namespace Tavlei.Fx.Modules
             t.colorOverTrail = new ParticleSystem.MinMaxGradient(FxConvert.ToGradient(src.ColorOverTrail, path + ".trail.colorOverTrail", em.Id));
             t.inheritParticleColor = true;
             t.dieWithParticles = true;
+            // A trail on a local emitter records world positions (rides its anchor, ribbon stays behind; web: trail.ts).
+            t.worldSpace = em.Space == "local";
             t.textureMode = ParticleSystemTrailTextureMode.Stretch;
             r.trailMaterial = material;
         }

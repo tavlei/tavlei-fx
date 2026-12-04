@@ -1,0 +1,31 @@
+{
+  "fxir": "1.0",
+  "id": "slash/arc",
+  "style": "realistic",
+  "taxonomy": { "role": "slash", "attach": ["direction"], "lifecycle": "one_shot", "intensity": "damage", "perf": "pc" },
+  "duration": 1.2,
+  "seed": 1,
+  "phases": [
+    { "name": "anticipation", "start": 0, "end": 0.2 },
+    { "name": "impact", "start": 0.2, "end": 0.5 },
+    { "name": "dissipation", "start": 0.5, "end": 1.2 }
+  ],
+  "motion": { "kind": "none" },
+  "defaultElement": "physical",
+  "elements": { "physical": { "gradients": {} } },
+  "emitters": [
+    {
+      "id": "sparks", "phase": "impact", "anchor": "target", "aim": true, "loop": false, "maxParticles": 24,
+      "lifetime": [0.35, 0.75], "speed": [2.5, 6], "size": [0.03, 0.05],
+      "rate": 0, "bursts": [{ "time": 0.05, "count": 16 }, { "time": 0.08, "count": 7 }],
+      "shape": { "type": "cone", "angle": 55, "radius": 0.05 }, "space": "world",
+      "colorOverLifetime": [{ "t": 0, "color": "#fff6dc", "a": 1 }, { "t": 0.5, "color": "#ffc860", "a": 1 }, { "t": 1, "color": "#7a1e08", "a": 0 }],
+      "gravity": 9.8,
+      "collision": { "plane": "ground", "bounce": 0.3, "dampen": 0.5, "lifetimeLoss": 0.8 },
+      "render": { "mode": "billboard", "texture": "soft_circle", "blend": "additive", "intensity": 2 }
+    }
+  ],
+  "lights": [
+    { "id": "contact_light", "anchor": "target", "phase": "impact", "color": "#f2dcc0", "intensity": [[0, 0], [0.1, 6], [0.6, 1.5], [1, 0]], "range": 3 }
+  ]
+}

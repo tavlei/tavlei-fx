@@ -3,6 +3,14 @@ namespace Tavlei.Fx
 {
     public static class FxIds
     {
+        public static class EnvironmentLoop
+        {
+            public const string Torch = "environment_loop/torch";
+        }
+        public static class Pickup
+        {
+            public const string Coin = "pickup/coin";
+        }
         public static class Projectile
         {
             public const string Orb = "projectile/orb";
@@ -11,8 +19,12 @@ namespace Tavlei.Fx
         {
             public const string Arc = "slash/arc";
         }
-        public static readonly string[] All = { "projectile/orb", "slash/arc" };
+        public static class Status
+        {
+            public const string Burn = "status/burn";
+        }
+        public static readonly string[] All = { "environment_loop/torch", "pickup/coin", "projectile/orb", "slash/arc", "status/burn" };
         /// <summary>Every authored effect and style, "role/variant/style".</summary>
-        public static readonly string[] Keys = { "projectile/orb/toon", "slash/arc/realistic" };
+        public static readonly string[] Keys = { "environment_loop/torch/toon", "pickup/coin/toon", "projectile/orb/toon", "slash/arc/realistic", "status/burn/toon" };
     }
 }
