@@ -58,6 +58,9 @@ namespace Tavlei.Fx
             Kill(d.gameObject);
         }
 
+        /// <summary>The effects the runtime plays (packaged, or the source set by <see cref="UseSource"/>), for editor tools. Does not create the driver.</summary>
+        public static FxRegistry CurrentRegistry() => instance != null ? instance.Registry : (source != null ? source() : Packaged());
+
         /// <summary>Effects currently playing.</summary>
         public static int ActiveCount => instance == null ? 0 : instance.runs.Count;
 
