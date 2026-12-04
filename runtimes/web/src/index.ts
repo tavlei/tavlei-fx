@@ -6,4 +6,4 @@ export {
 export { playFx, type PlayOptions, type FxInstance, type Target } from './effect';
 export { createRenderer, rendererKind, type FxRenderer } from './renderer';
 export { toQuarksConfig, type QuarksSystemParams } from './quarks-map';
-export { getTextures, getTexture, assetUrl, type TextureSet, type TextureName } from './textures';
+export { getTextures, getTexture, assetUrl, texturesReady, type TextureSet, type TextureName } from './textures';
