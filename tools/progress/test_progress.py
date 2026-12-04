@@ -82,3 +82,41 @@ def test_cli_state(tmp_path, monkeypatch):
     assert s["now"] == "hello world" and s["agents"]["a1"]["name"] == "X"
     server.cli(["agent-rm", "a1"])
     assert server.load_state()["agents"] == {}
+
+
+def test_effects_by_role_merges_styles_and_ignores_other_files(tmp_path):
+    for rel in ("pickup/coin/toon.fx.json", "pickup/coin/realistic.fx.json", "pickup/gem/toon.fx.json",
+                "shield/dome/toon.fx.json", "shield/readme.md"):
+        f = tmp_path / "effects" / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("{}")
+    r = server.effects_by_role(tmp_path)
+    assert r == {"pickup": ["pickup/coin", "pickup/gem"], "shield": ["shield/dome"]}
+
+
+def _taxonomy(tmp_path):
+    (tmp_path / "taxonomy").mkdir()
+    (tmp_path / "taxonomy" / "role.yaml").write_text(
+        "groups:\n  - {id: g1, name: One}\n  - {id: g2, name: Two}\n"
+        "values:\n  - {id: pickup, group: g1}\n  - {id: shield, group: g1}\n  - {id: beam, group: g2}\n")
+
+
+def test_category_effects_groups_roles_done_and_pending(tmp_path):
+    _taxonomy(tmp_path)
+    f = tmp_path / "effects" / "pickup" / "coin" / "toon.fx.json"
+    f.parent.mkdir(parents=True)
+    f.write_text("{}")
+    gal = [{"id": "pickup/coin", "pending": False}, {"id": "shield/dome", "pending": True},
+           {"id": "shield/dome", "pending": True}, {"id": "beam/ray", "pending": False}]
+    r = server.category_effects(tmp_path, gal)
+    assert r["g1"] == {"roles": ["pickup", "shield"], "done": ["pickup/coin"], "pending": ["shield/dome"]}
+    assert r["g2"] == {"roles": ["beam"], "done": [], "pending": []}  # empty category -> UI says "no effects yet"
+
+
+def test_category_effects_without_gallery_has_no_pending(tmp_path):
+    _taxonomy(tmp_path)
+    assert server.category_effects(tmp_path, None)["g1"]["pending"] == []
+
+
+def test_fetch_gallery_returns_none_when_down():
+    assert server.fetch_gallery(port=1, timeout=0.3) is None  # negative control: nothing listens on port 1

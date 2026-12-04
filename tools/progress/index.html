@@ -28,22 +28,36 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;colo
 .chip.Done{color:var(--green);border-color:var(--green)}.chip.InProgress{color:var(--blue);border-color:var(--blue)}.chip.InReview{color:var(--amber);border-color:var(--amber)}
 .cat .row{display:flex;justify-content:space-between;margin-bottom:8px}.cat .nums{color:var(--dim);font-size:14px;margin-top:8px;display:flex;justify-content:space-between}
 .cat .bar{height:10px;margin-bottom:6px}
+.step{cursor:pointer;font:inherit;font-size:14px;color:var(--dim)}.step:hover{border-color:var(--blue)}.step.sel{border-color:var(--blue);background:rgba(77,155,255,.14);color:var(--text)}
+.step.done{color:var(--green)}.step.cur{color:var(--text)}
+#tlcards{margin-bottom:14px;padding:10px 14px;background:var(--card2);border-radius:12px}
+#loading{text-align:center;color:var(--dim);font-size:20px;padding:48px 24px}
+.cat{cursor:pointer}.cat:hover{border-color:var(--blue)}.cat.open{grid-column:1/-1;border-color:var(--blue)}
+.cat .hint{color:var(--dim);font-size:13px;margin-top:6px}
+.panel{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:12px;cursor:default}.cat.open .panel{display:block}
+.panel iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:12px;background:#121317;margin-top:10px}
+.panel .ids{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.panel .ids a{color:var(--text);text-decoration:none}.panel .ids a:hover{border-color:var(--blue)}
+.panel .none{color:var(--dim);font-size:15px;padding:6px 0}
 .foot{margin-top:36px;color:var(--dim);font-size:14px}.warn{color:var(--red);font-weight:600}
 .st-running{color:var(--blue)}.st-done{color:var(--green)}.st-failed{color:var(--red)}
 </style></head><body><main>
 <h1>tavlei-fx: как далеко мы продвинулись</h1><div class="sub">Доска проекта и библиотека эффектов, обновляется само</div>
+<div id="loading" class="card">загрузка…</div>
+<div id="content" hidden>
 <h2>ВСЁ ВМЕСТЕ</h2>
 <div class="card"><div class="big"><b id="pct">0%</b><div style="flex:1"><div class="bar"><i id="obar"></i></div></div><span class="sub" id="ocnt"></span></div></div>
 <h2>ГДЕ МЫ СЕЙЧАС</h2>
-<div class="card"><div class="timeline" id="tl"></div><div class="now" id="now"></div><div id="agents"></div></div>
+<div class="card"><div class="timeline" id="tl"></div><div id="tlcards"></div><div class="now" id="now"></div><div id="agents"></div></div>
 <h2>ЭТАПЫ</h2><div class="grid" id="stages"></div>
 <h2>БИБЛИОТЕКА ПО КАТЕГОРИЯМ</h2>
 <div class="sub" style="margin:-6px 0 14px">цель = ячейки стартового набора. «Сделано» = файлы эффектов, «отобрано» = выбранные человеком.</div>
 <div class="grid" id="cats"></div>
+</div>
 <div class="foot" id="foot"></div>
 </main>
 <script>
-const $=id=>document.getElementById(id);let D=null,open=new Set();
+const $=id=>document.getElementById(id);let D=null,open=new Set(),selStage=null,openCat=new Set();
 const pct=(a,b)=>b?Math.round(100*a/b):0;
 const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const RU={Todo:"К работе","In Progress":"В работе","In Review":"На проверке",Done:"Готово"};
@@ -52,18 +66,48 @@ function setBar(id,p){const e=$(id);if(e)requestAnimationFrame(()=>e.style.width
 function render(d){
  const o=d.board.overall,p=pct(o.done,o.total);$("pct").textContent=p+"%";$("ocnt").textContent=o.done+" из "+o.total+" задач";setBar("obar",p);
  const cur=d.board.current_stage;
- $("tl").innerHTML=d.board.stages.filter(s=>s.key!=="6").map(s=>`<div class="step ${s.total&&s.done==s.total?"done":""} ${s.key===cur?"cur":""}">${esc(s.name)}</div>`).join("");
+ const tabs=d.board.stages.filter(s=>s.key!=="6");if(selStage===null||!tabs.some(s=>s.key===selStage))selStage=cur??tabs[0]?.key;
+ $("tl").innerHTML=tabs.map(s=>`<button class="step ${s.total&&s.done==s.total?"done":""} ${s.key===cur?"cur":""} ${s.key===selStage?"sel":""}" data-k="${s.key}">${esc(s.name)}</button>`).join("");
+ document.querySelectorAll("#tl .step").forEach(e=>e.onclick=()=>{selStage=e.dataset.k;render(D)});
+ const ss=d.board.stages.find(s=>s.key===selStage);
+ $("tlcards").innerHTML=ss?(ss.cards.map(c=>`<div class="c"><span class="chip ${c.status.replace(" ","")}">${RU[c.status]}</span><span class="t">${c.number?"#"+c.number+" ":""}${esc(c.title)}</span></div>`).join("")||'<div class="sub">Карточек пока нет</div>'):"";
  $("now").textContent=d.now||"Пока ничего не записано";
  $("agents").innerHTML=d.agents.length?`<table><tr><th>Агент</th><th>Задача</th><th>Модель</th><th>Линия</th><th>Статус</th><th>Давно</th></tr>`+d.agents.map(a=>`<tr><td>${esc(a.name||a.id)}</td><td>${esc(a.task)}</td><td>${esc(a.model)}</td><td>${esc(a.lane)}</td><td class="st-${esc(a.state)}">${{running:"работает",done:"готов",failed:"упал"}[a.state]||esc(a.state)}</td><td>${since(a.since)}</td></tr>`).join("")+"</table>":`<div class="sub">Агентов сейчас нет</div>`;
  $("stages").innerHTML=d.board.stages.map(s=>{const q=pct(s.done,s.total);return`<div class="card stage ${open.has(s.key)?"open":""}" data-k="${s.key}"><div class="row"><b>${esc(s.name)}</b><span class="cnt">${s.done} из ${s.total} · ${q}%</span></div><div class="bar"><i style="width:${q}%"></i></div><div class="cards">${s.cards.map(c=>`<div class="c"><span class="chip ${c.status.replace(" ","")}">${RU[c.status]}</span><span class="t">${c.number?"#"+c.number+" ":""}${esc(c.title)}</span></div>`).join("")||'<div class="sub">Карточек пока нет</div>'}</div></div>`}).join("");
  document.querySelectorAll(".stage").forEach(e=>e.onclick=()=>{const k=e.dataset.k;open.has(k)?open.delete(k):open.add(k);e.classList.toggle("open")});
- $("cats").innerHTML=d.categories.map(c=>`<div class="card cat"><div class="row"><b>${esc(c.name)}</b><span class="sub">цель ${c.target}</span></div><div class="bar"><i style="width:${pct(c.made,c.target)}%"></i></div><div class="bar blue"><i style="width:${pct(c.picked,c.target)}%"></i></div><div class="nums"><span>сделано ${c.made} (${pct(c.made,c.target)}%)</span><span>отобрано ${c.picked} (${pct(c.picked,c.target)}%)</span></div></div>`).join("");
+ renderCats(d)
 }
+function catInner(c){return`<div class="row"><b>${esc(c.name)}</b><span class="sub">цель ${c.target} · ${c.done.length+c.pending.length?"▾":"пока нет эффектов"}</span></div><div class="bar"><i style="width:${pct(c.made,c.target)}%"></i></div><div class="bar blue"><i style="width:${pct(c.picked,c.target)}%"></i></div><div class="nums"><span>сделано ${c.made} (${pct(c.made,c.target)}%)</span><span>отобрано ${c.picked} (${pct(c.picked,c.target)}%)</span></div>`}
+function panelHtml(c,d){
+ if(!c.done.length&&!c.pending.length)return`<div class="none">пока нет эффектов</div>`;
+ const q=encodeURIComponent(c.roles.join(","));const g="http://localhost:"+d.gallery_port;
+ const chips=(a,cls)=>a.map(i=>`<a class="chip ${cls}" target="_blank" href="${g}/?id=${encodeURIComponent(i)}">${esc(i)}</a>`).join("");
+ return`<div class="sub">Готово: ${c.done.length} · на проверке: ${c.pending.length}</div><div class="ids">${chips(c.done,"Done")}${chips(c.pending,"InReview")}</div>`+
+  (d.gallery_up?`<iframe data-src="${g}/?role=${q}&embed=1" title="${esc(c.name)}"></iframe>`:`<div class="none">Галерея не запущена: npm run gallery</div>`)}
+// Category cards are keyed and updated in place, so an open iframe keeps playing across the 10 s refresh.
+function renderCats(d){
+ const box=$("cats");
+ d.categories.forEach(c=>{
+  let e=document.getElementById("cat-"+c.id);
+  if(!e){e=document.createElement("div");e.id="cat-"+c.id;e.className="card cat";e.innerHTML='<div class="head"></div><div class="panel"></div>';
+   e.querySelector(".head").onclick=()=>{const o=!e.classList.contains("open");e.classList.toggle("open",o);o?openCat.add(c.id):openCat.delete(c.id);if(o)fillPanel(e,c.id,true)};
+   box.append(e)}
+  e.classList.toggle("open",openCat.has(c.id));
+  e.querySelector(".head").innerHTML=catInner(c);
+  e._c=c;e._d=d;
+  if(openCat.has(c.id))fillPanel(e,c.id,false)});
+}
+function fillPanel(e,id,force){
+ const c=e._c,d=e._d,p=e.querySelector(".panel");const html=panelHtml(c,d);
+ const key=JSON.stringify([c.done,c.pending,d.gallery_up]);
+ if(!force&&p._key===key)return;
+ // keep a playing iframe when only the surrounding list is unchanged
+ p._key=key;p.innerHTML=html;const f=p.querySelector("iframe");if(f)f.src=f.dataset.src}
 function foot(){if(!D)return;const age=D.state_updated?Math.round(Date.now()/1000-D.state_updated):null;
  let t="Обновлено "+Math.round((Date.now()-D.fetched)/1000)+" с назад";
  if(age!==null)t+=" · заметки обновлены "+Math.round(age/60)+" мин назад";
  let h=esc(t);if(D.stale)h+=` <span class="warn">· заметки о текущей работе устарели (больше 30 мин) или не записаны</span>`;
  if(D.board_error)h+=` <span class="warn">· доска недоступна: ${esc(D.board_error)}</span>`;$("foot").innerHTML=h}
-async function load(){try{const r=await fetch("/api/progress");D=await r.json();D.fetched=Date.now();render(D)}catch(e){$("foot").innerHTML='<span class="warn">Сервер не отвечает</span>'}foot()}
+async function load(){try{const r=await fetch("/api/progress");D=await r.json();D.fetched=Date.now();render(D);$("loading").hidden=true;$("content").hidden=false}catch(e){if(!D)$("loading").textContent="Сервер не отвечает";$("foot").innerHTML='<span class="warn">Сервер не отвечает</span>'}foot()}
 load();setInterval(load,10000);setInterval(foot,1000);
 </script></body></html>

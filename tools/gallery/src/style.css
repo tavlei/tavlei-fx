@@ -22,3 +22,10 @@ button:hover, select:hover { border-color: var(--accent); }
 #big .bar { display: flex; gap: 8px; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line); }
 #big .bar b { flex: 1; font-weight: 600; }
 #big-view { flex: 1; margin: 14px 18px; min-height: 0; }
+#all { color: var(--accent); text-decoration: none; }
+#all:hover { text-decoration: underline; }
+.empty { color: var(--dim); padding: 0 18px; }
+body.embed header, body.embed h2 { display: none; }
+body.embed main { padding-top: 10px; }
+body.embed .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; padding: 0 10px; }
+body.embed .meta { padding: 4px 6px; }
