@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tavlei-fx: прогресс</title>
+<style>
+:root{--bg:#0b1226;--card:#141d38;--card2:#1a2547;--line:#263257;--text:#e8ecf8;--dim:#8f9bbf;--red:#ff4d5e;--blue:#4d9bff;--green:#46d19a;--amber:#f5b94a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 14px;color:var(--dim);font-weight:600;letter-spacing:.02em}
+.sub{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.bar{height:14px;background:var(--card2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--red),#ff7a6b);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar.blue>i{background:linear-gradient(90deg,var(--blue),#7cc0ff)}
+.big{display:flex;align-items:baseline;gap:16px;margin-bottom:12px}.big b{font-size:56px;line-height:1}
+.big .bar{height:22px}
+.timeline{display:flex;gap:8px;margin:6px 0 16px}
+.step{flex:1;text-align:center;padding:10px 6px;border-radius:12px;background:var(--card2);color:var(--dim);font-size:14px;border:1px solid transparent}
+.step.done{color:var(--green)}.step.cur{background:rgba(255,77,94,.14);border-color:var(--red);color:var(--text);font-weight:600}
+.now{font-size:20px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:var(--dim);font-weight:500;padding:6px 8px}td{padding:8px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.stage{cursor:pointer}.stage .row{display:flex;justify-content:space-between;margin-bottom:10px;gap:12px}
+.stage .cnt{color:var(--dim);white-space:nowrap}
+.cards{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.stage.open .cards,.stage:hover .cards{display:block}
+.c{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:14px}.c span.t{flex:1}
+.chip{font-size:12px;padding:2px 9px;border-radius:99px;white-space:nowrap;border:1px solid var(--line);color:var(--dim)}
+.chip.Done{color:var(--green);border-color:var(--green)}.chip.InProgress{color:var(--blue);border-color:var(--blue)}.chip.InReview{color:var(--amber);border-color:var(--amber)}
+.cat .row{display:flex;justify-content:space-between;margin-bottom:8px}.cat .nums{color:var(--dim);font-size:14px;margin-top:8px;display:flex;justify-content:space-between}
+.cat .bar{height:10px;margin-bottom:6px}
+.foot{margin-top:36px;color:var(--dim);font-size:14px}.warn{color:var(--red);font-weight:600}
+.st-running{color:var(--blue)}.st-done{color:var(--green)}.st-failed{color:var(--red)}
+</style></head><body><main>
+<h1>tavlei-fx: как далеко мы продвинулись</h1><div class="sub">Доска проекта и библиотека эффектов, обновляется само</div>
+<h2>ВСЁ ВМЕСТЕ</h2>
+<div class="card"><div class="big"><b id="pct">0%</b><div style="flex:1"><div class="bar"><i id="obar"></i></div></div><span class="sub" id="ocnt"></span></div></div>
+<h2>ГДЕ МЫ СЕЙЧАС</h2>
+<div class="card"><div class="timeline" id="tl"></div><div class="now" id="now"></div><div id="agents"></div></div>
+<h2>ЭТАПЫ</h2><div class="grid" id="stages"></div>
+<h2>БИБЛИОТЕКА ПО КАТЕГОРИЯМ</h2>
+<div class="sub" style="margin:-6px 0 14px">цель = ячейки стартового набора. «Сделано» = файлы эффектов, «отобрано» = выбранные человеком.</div>
+<div class="grid" id="cats"></div>
+<div class="foot" id="foot"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let D=null,open=new Set();
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const RU={Todo:"К работе","In Progress":"В работе","In Review":"На проверке",Done:"Готово"};
+function since(t){if(!t)return"";const s=Math.max(0,Date.now()/1000-t);if(s<90)return Math.round(s)+" с";if(s<5400)return Math.round(s/60)+" мин";return(s/3600).toFixed(1)+" ч"}
+function setBar(id,p){const e=$(id);if(e)requestAnimationFrame(()=>e.style.width=p+"%")}
+function render(d){
+ const o=d.board.overall,p=pct(o.done,o.total);$("pct").textContent=p+"%";$("ocnt").textContent=o.done+" из "+o.total+" задач";setBar("obar",p);
+ const cur=d.board.current_stage;
+ $("tl").innerHTML=d.board.stages.filter(s=>s.key!=="6").map(s=>`<div class="step ${s.total&&s.done==s.total?"done":""} ${s.key===cur?"cur":""}">${esc(s.name)}</div>`).join("");
+ $("now").textContent=d.now||"Пока ничего не записано";
+ $("agents").innerHTML=d.agents.length?`<table><tr><th>Агент</th><th>Задача</th><th>Модель</th><th>Линия</th><th>Статус</th><th>Давно</th></tr>`+d.agents.map(a=>`<tr><td>${esc(a.name||a.id)}</td><td>${esc(a.task)}</td><td>${esc(a.model)}</td><td>${esc(a.lane)}</td><td class="st-${esc(a.state)}">${{running:"работает",done:"готов",failed:"упал"}[a.state]||esc(a.state)}</td><td>${since(a.since)}</td></tr>`).join("")+"</table>":`<div class="sub">Агентов сейчас нет</div>`;
+ $("stages").innerHTML=d.board.stages.map(s=>{const q=pct(s.done,s.total);return`<div class="card stage ${open.has(s.key)?"open":""}" data-k="${s.key}"><div class="row"><b>${esc(s.name)}</b><span class="cnt">${s.done} из ${s.total} · ${q}%</span></div><div class="bar"><i style="width:${q}%"></i></div><div class="cards">${s.cards.map(c=>`<div class="c"><span class="chip ${c.status.replace(" ","")}">${RU[c.status]}</span><span class="t">${c.number?"#"+c.number+" ":""}${esc(c.title)}</span></div>`).join("")||'<div class="sub">Карточек пока нет</div>'}</div></div>`}).join("");
+ document.querySelectorAll(".stage").forEach(e=>e.onclick=()=>{const k=e.dataset.k;open.has(k)?open.delete(k):open.add(k);e.classList.toggle("open")});
+ $("cats").innerHTML=d.categories.map(c=>`<div class="card cat"><div class="row"><b>${esc(c.name)}</b><span class="sub">цель ${c.target}</span></div><div class="bar"><i style="width:${pct(c.made,c.target)}%"></i></div><div class="bar blue"><i style="width:${pct(c.picked,c.target)}%"></i></div><div class="nums"><span>сделано ${c.made} (${pct(c.made,c.target)}%)</span><span>отобрано ${c.picked} (${pct(c.picked,c.target)}%)</span></div></div>`).join("");
+}
+function foot(){if(!D)return;const age=D.state_updated?Math.round(Date.now()/1000-D.state_updated):null;
+ let t="Обновлено "+Math.round((Date.now()-D.fetched)/1000)+" с назад";
+ if(age!==null)t+=" · заметки обновлены "+Math.round(age/60)+" мин назад";
+ let h=esc(t);if(D.stale)h+=` <span class="warn">· заметки о текущей работе устарели (больше 30 мин) или не записаны</span>`;
+ if(D.board_error)h+=` <span class="warn">· доска недоступна: ${esc(D.board_error)}</span>`;$("foot").innerHTML=h}
+async function load(){try{const r=await fetch("/api/progress");D=await r.json();D.fetched=Date.now();render(D)}catch(e){$("foot").innerHTML='<span class="warn">Сервер не отвечает</span>'}foot()}
+load();setInterval(load,10000);setInterval(foot,1000);
+</script></body></html>

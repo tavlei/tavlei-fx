@@ -1,9 +1,11 @@
 import io
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 from conftest import run
 
 from game_memory import cli
@@ -33,6 +35,13 @@ def test_hook_survives_garbage(paths, monkeypatch):
     assert cli.main(["hook", "claude", "session-end"]) == 0
 
 
+def _bash_is_wsl() -> bool:
+    # On Windows, CreateProcess finds the WSL launcher System32/bash.exe before any bash on PATH.
+    root = os.environ.get("SYSTEMROOT", "")
+    return sys.platform == "win32" and bool(root) and (Path(root) / "System32" / "bash.exe").exists()
+
+
+@pytest.mark.skipif(_bash_is_wsl(), reason="bash on PATH is WSL bash (System32), which cannot run the wrapper")
 def test_bin_wrapper_hook_exits_zero_without_payload(paths):
     done = subprocess.run(
         ["bash", (Path(cli.__file__).resolve().parent.parent / "bin" / "mem").as_posix(), "hook", "claude", "nonsense"],

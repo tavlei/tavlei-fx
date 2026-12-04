@@ -1,0 +1,110 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { checkTaxonomyRefs, loadTaxonomy } from './taxonomy';
+import { validateFxir } from './validate';
+
+const taxonomyDir = fileURLToPath(new URL('../../taxonomy', import.meta.url));
+
+function sortKeys(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(sortKeys);
+  if (v && typeof v === 'object')
+    return Object.fromEntries(
+      Object.keys(v)
+        .sort()
+        .map((k) => [k, sortKeys((v as Record<string, unknown>)[k])]),
+    );
+  return v;
+}
+
+/** 2-space indent, sorted keys, trailing newline. */
+export function stringifyFxir(fx: unknown): string {
+  return JSON.stringify(sortKeys(fx), null, 2) + '\n';
+}
+
+function findEffectFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const e of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) {
+      if (e.name !== 'node_modules') out.push(...findEffectFiles(p));
+    } else if (e.name.endsWith('.fx.ts')) out.push(p);
+  }
+  return out;
+}
+
+const jsonName = (ts: string) => ts.replace(/\.fx\.ts$/, '.fx.json');
+
+/**
+ * Imports every `**\/*.fx.ts` default export under `rootDir`, validates it (schema, then taxonomy) and writes the
+ * `.fx.json` next to it, or under `outDir` with the same relative path.
+ */
+export function buildEffects(rootDir: string, outDir?: string): { written: string[]; errors: string[] } {
+  const written: string[] = [];
+  const errors: string[] = [];
+  const tax = loadTaxonomy(taxonomyDir);
+  for (const file of findEffectFiles(rootDir)) {
+    const shown = relative(rootDir, file) || file;
+    let fx: unknown;
+    try {
+      fx = loadDefault(file);
+    } catch (e) {
+      errors.push(`${shown}: ${(e as Error).message}`);
+      continue;
+    }
+    const v = validateFxir(fx);
+    const problems = v.ok ? checkTaxonomyRefs(v.fx, tax) : v.errors;
+    if (problems.length) {
+      for (const m of problems) errors.push(`${shown}: ${m}`);
+      continue;
+    }
+    const target = outDir ? join(outDir, jsonName(relative(rootDir, file))) : jsonName(file);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, stringifyFxir(v.ok ? v.fx : fx));
+    written.push(target);
+  }
+  return { written, errors };
+}
+
+const specDir = fileURLToPath(new URL('..', import.meta.url));
+// Files outside a "type": "module" package load as CJS, which nests the default export one level deeper.
+const LOADER =
+  'const m = await import(process.argv[1]); let d = m.default; if (d && typeof d === "object" && "default" in d && !("fxir" in d)) d = d.default; process.stdout.write(JSON.stringify(d) ?? "undefined");';
+
+/** Runs the `.fx.ts` in a child Node with tsx, so `buildEffects` stays synchronous and engine-independent. */
+function loadDefault(file: string): unknown {
+  const r = spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', LOADER, pathToFileURL(file).href], {
+    cwd: specDir,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  if (r.error) throw r.error;
+  if (r.status !== 0) throw new Error(`cannot load: ${(r.stderr || '').trim().split(/\r?\n/).slice(-3).join(' | ')}`);
+  if (r.stdout === 'undefined') throw new Error('no default export (expected export default defineEffect({...}))');
+  return JSON.parse(r.stdout);
+}
+
+/** Stale or missing generated files under `rootDir`: builds to a temp dir and byte-compares. `[]` when current. */
+export function checkEffects(rootDir: string): string[] {
+  const tmp = mkdtempSync(join(tmpdir(), 'fxcheck-'));
+  try {
+    const { written, errors } = buildEffects(rootDir, tmp);
+    const stale = [...errors];
+    for (const w of written) {
+      const rel = relative(tmp, w);
+      let current: Buffer | undefined;
+      try {
+        current = readFileSync(join(rootDir, rel));
+      } catch {
+        stale.push(`${rel}: missing, run npm run fx:build`);
+        continue;
+      }
+      if (!current.equals(readFileSync(w))) stale.push(`${rel}: stale, run npm run fx:build`);
+    }
+    return stale;
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}

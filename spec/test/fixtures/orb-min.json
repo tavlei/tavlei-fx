@@ -1,0 +1,27 @@
+{
+  "fxir": "0.1",
+  "id": "projectile/orb",
+  "style": "toon",
+  "taxonomy": { "role": "projectile", "attach": ["world"], "lifecycle": "oneshot", "intensity": "medium", "perf": "light" },
+  "duration": 2,
+  "seed": 1,
+  "phases": [
+    { "name": "travel", "start": 0, "end": 1 },
+    { "name": "impact", "start": 1, "end": 1.5 }
+  ],
+  "motion": { "kind": "straight" },
+  "defaultElement": "fire",
+  "elements": {
+    "fire": { "gradients": { "core": [{ "t": 0, "color": "#ff8800", "a": 1 }, { "t": 1, "color": "#ff2200", "a": 0 }] } },
+    "ice": { "gradients": { "core": [{ "t": 0, "color": "#88ddff", "a": 1 }, { "t": 1, "color": "#2244ff", "a": 0 }] } }
+  },
+  "emitters": [
+    {
+      "id": "core", "phase": "travel", "anchor": "projectile", "loop": true, "maxParticles": 100,
+      "lifetime": [0.3, 0.5], "speed": 0, "size": [0.2, 0.3],
+      "rate": 30, "bursts": [], "shape": { "type": "sphere", "radius": 0.1 }, "space": "world",
+      "colorOverLifetime": [{ "t": 0, "color": "#ffffff", "a": 1 }, { "t": 1, "color": "#ffffff", "a": 0 }],
+      "render": { "mode": "billboard", "texture": "soft_circle", "blend": "additive", "intensity": 1 }
+    }
+  ]
+}
