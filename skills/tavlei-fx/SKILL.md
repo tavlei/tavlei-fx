@@ -42,7 +42,7 @@ options, says so.
    Fx.Play("nova/ring", transform.position, element: "ice");
    ```
    ```ts
-   // three.js. TODO(stage 1 Task 14): createFx is not built yet; this is the planned API.
+   // three.js
    import { createFx } from 'tavlei-fx';
    const fx = createFx({ scene, renderer, camera });
    fx.play('nova/ring:ice', { at: player });

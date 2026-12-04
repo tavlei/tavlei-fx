@@ -56,6 +56,10 @@ export interface FxInstance {
   proc(): void;
   /** Effect lights, already parented to their anchors. */
   lights(): THREE.PointLight[];
+  /** Plays the same effect and element again from the start, with new targets, reusing this instance (pooling). */
+  reset(from: Target, to: Target): void;
+  /** Frees the particle systems and takes the object out of its parent. The instance is unusable afterwards. */
+  dispose(): void;
 }
 
 const ANCHORS = ['source', 'projectile', 'target'] as const;
@@ -112,6 +116,7 @@ class TargetReader {
 class Instance implements FxInstance {
   readonly object = new THREE.Group();
   private clock: ClockDriver;
+  private moving: boolean;
   private listeners = new Map<FxEvent['kind'], ((e: FxEvent) => void)[]>();
   private anchors = {} as Record<(typeof ANCHORS)[number], THREE.Object3D>;
   private renderer: BaseBatchedRenderer;
@@ -135,9 +140,9 @@ class Instance implements FxInstance {
     // WebGPU batches in linear colour: the same FXIR render semantics as the patched GLSL shaders (quarks-patch.ts)
     this.renderer = kind === 'tsl' ? new WebGPUBatchedRenderer({ colorSpaceMode: 'linear' }) : new BatchedRenderer();
     this.clock = new ClockDriver(fx);
-    const moving = fx.motion.kind !== 'none';
-    this.from = new TargetReader(opts.from, !moving);
-    this.to = new TargetReader(opts.to, fx.motion.kind === 'homing' || !moving);
+    this.moving = fx.motion.kind !== 'none';
+    this.from = new TargetReader(opts.from, !this.moving);
+    this.to = new TargetReader(opts.to, fx.motion.kind === 'homing' || !this.moving);
     this.object.name = `fx:${fx.id}`;
     this.object.add(this.renderer);
     for (const a of ANCHORS) {
@@ -191,6 +196,28 @@ class Instance implements FxInstance {
 
   stop(): void {
     this.clock.stop();
+  }
+
+  reset(from: Target, to: Target): void {
+    this.clock = new ClockDriver(this.fx);
+    this.from = new TargetReader(from, !this.moving);
+    this.to = new TargetReader(to, this.fx.motion.kind === 'homing' || !this.moving);
+    this.listeners.clear();
+    this.restart.clear();
+    this.entered.fill(false);
+    this.systems.forEach((sys) => {
+      sys.restart();
+      sys.onlyUsedByOther = true;
+      sys.emitter.rotation.y = 0;
+    });
+    updateLights(this.fxLights, () => null);
+    this.placeAnchors(this.clock.t);
+    this.aim();
+  }
+
+  dispose(): void {
+    for (const sys of this.systems) sys.dispose();
+    this.object.removeFromParent();
   }
 
   proc(): void {
