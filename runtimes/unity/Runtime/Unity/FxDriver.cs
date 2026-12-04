@@ -12,9 +12,6 @@ namespace Tavlei.Fx
     {
         /// <summary>Handles kept per effect, element and style. Guess (same as the web runtime and Core's FxPool tests); past it new ones are made and extras destroyed.</summary>
         const int PoolRetain = 8;
-        /// <summary>Only "toon" is authored for stage 1; Resources cannot be listed, so the registry assumes it for every id in <see cref="FxIds.All"/>.
-        /// When a second style ships (T19) the publisher has to list styles per id.</summary>
-        const string AuthoredStyle = "toon";
 
         static FxDriver instance;
         static Func<FxRegistry> source;
@@ -95,14 +92,15 @@ namespace Tavlei.Fx
 
         static FxRegistry Packaged()
         {
-            var keys = new List<string>();
-            foreach (var id in FxIds.All) keys.Add(id + "/" + AuthoredStyle);
-            return new FxRegistry(keys, key =>
+            // Resources cannot be listed, so the publisher writes every authored "role/variant/style" key into FxIds.Keys.
+            return new FxRegistry(FxIds.Keys, key =>
             {
-                var id = key.Substring(0, key.LastIndexOf('/'));
-                var asset = Resources.Load<TextAsset>(ResourcePaths.Effect(id));
+                var cut = key.LastIndexOf('/');
+                var id = key.Substring(0, cut);
+                var style = key.Substring(cut + 1);
+                var asset = Resources.Load<TextAsset>(ResourcePaths.Effect(id, style));
                 if (asset == null)
-                    throw new InvalidOperationException("effect file TavleiFx/Effects/" + id + ".fx.json is missing from the package\n" +
+                    throw new InvalidOperationException("effect file TavleiFx/Effects/" + id + "/" + style + ".fx.json is missing from the package\n" +
                                                         "Run npm run fx:build in the tavlei-fx repo, or reinstall com.tavlei.fx");
                 return asset.text;
             });

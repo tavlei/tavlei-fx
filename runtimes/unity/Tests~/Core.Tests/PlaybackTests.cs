@@ -221,6 +221,6 @@ namespace Tavlei.Fx.Core.Tests
         public void MeshResourcePath(string file, string want) => Assert.Equal(want, ResourcePaths.Mesh(file));
 
         [Fact]
-        public void EffectResourcePath() => Assert.Equal("TavleiFx/Effects/projectile/orb.fx", ResourcePaths.Effect("projectile/orb"));
+        public void EffectResourcePath() => Assert.Equal("TavleiFx/Effects/projectile/orb/toon.fx", ResourcePaths.Effect("projectile/orb", "toon"));
     }
 }

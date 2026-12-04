@@ -4,12 +4,12 @@ namespace Tavlei.Fx.Core
     public static class CopyCode
     {
         /// <summary>one_shot → <c>Fx.Play</c>, loop → <c>Fx.Loop</c>, compound → <c>Fx.Status</c> (3 s is a guess placeholder).
-        /// Element and style are written only when they differ from the defaults (the effect's own element, "toon").</summary>
-        public static string For(string id, string lifecycle, string element, string style, string defaultElement)
+        /// Element and style are written only when they differ from the defaults (the effect's own element, <paramref name="defaultStyle"/> = the registry default for the id).</summary>
+        public static string For(string id, string lifecycle, string element, string style, string defaultElement, string defaultStyle = "toon")
         {
             var extra = "";
             if (element != null && element != defaultElement) extra += ", element: \"" + element + "\"";
-            if (style != null && style != "toon") extra += ", style: \"" + style + "\"";
+            if (style != null && style != defaultStyle) extra += ", style: \"" + style + "\"";
             switch (lifecycle)
             {
                 case "one_shot": return "Fx.Play(\"" + id + "\", from: from, to: to" + extra + ");";
@@ -20,7 +20,7 @@ namespace Tavlei.Fx.Core
             }
         }
 
-        public static string For(FxirEffect fx, string element, string style) =>
-            For(fx.Id, fx.Lifecycle, element, style, fx.DefaultElement);
+        public static string For(FxirEffect fx, string element, string style, string defaultStyle = "toon") =>
+            For(fx.Id, fx.Lifecycle, element, style, fx.DefaultElement, defaultStyle);
     }
 }

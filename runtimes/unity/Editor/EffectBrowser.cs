@@ -85,7 +85,7 @@ namespace Tavlei.Fx.Editor
         {
             selected = e;
             element = filter.Element ?? e.DefaultElement;
-            style = filter.Style != null && e.Styles.Contains(filter.Style) ? filter.Style : e.Styles.Contains("toon") ? "toon" : e.Styles[0];
+            style = filter.Style != null && e.Styles.Contains(filter.Style) ? filter.Style : FxDriver.CurrentRegistry().DefaultStyle(e.Id);
             StartPreview();
         }
 
@@ -104,7 +104,7 @@ namespace Tavlei.Fx.Editor
                 if (GUILayout.Button("Copy code") && selected != null)
                 {
                     var fx = FxDriver.CurrentRegistry().Get(selected.Id, style);
-                    EditorGUIUtility.systemCopyBuffer = CopyCode.For(fx, element, style);
+                    EditorGUIUtility.systemCopyBuffer = CopyCode.For(fx, element, style, FxDriver.CurrentRegistry().DefaultStyle(selected.Id));
                     status = "Copied: " + EditorGUIUtility.systemCopyBuffer;
                 }
                 if (GUILayout.Button("Bake to prefab") && selected != null) BakeSelected();
