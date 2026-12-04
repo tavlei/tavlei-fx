@@ -1,0 +1,24 @@
+:root { color-scheme: dark; --bg: #121317; --card: #1b1d23; --line: #2a2d36; --text: #d9dbe1; --dim: #8b8f9b; --accent: #5b8cff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; display: flex; gap: 14px; align-items: baseline; padding: 10px 18px; background: var(--bg); border-bottom: 1px solid var(--line); }
+h1 { font-size: 16px; margin: 0; font-weight: 600; }
+h2 { font-size: 13px; font-weight: 600; margin: 22px 18px 8px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+#count, #status { color: var(--dim); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; padding: 0 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.card.pending { border-color: #7a5b1f; }
+.view { aspect-ratio: 4 / 3; cursor: pointer; background: #101014; }
+.meta { display: flex; align-items: center; gap: 6px; padding: 6px 8px; }
+.meta .id { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta .id small { color: var(--dim); margin-left: 4px; }
+.tag { color: #e0b252; font-size: 11px; padding: 0 6px; border: 1px solid #7a5b1f; border-radius: 10px; white-space: nowrap; }
+.err { color: #ff8a8a; padding: 4px 8px; font-size: 12px; }
+select, button { background: #262932; color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; font: inherit; cursor: pointer; }
+button:hover, select:hover { border-color: var(--accent); }
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 10; }
+#big { position: fixed; inset: 0; z-index: 8; background: rgba(10, 11, 14, .96); display: flex; flex-direction: column; }
+#big[hidden] { display: none; }
+#big .bar { display: flex; gap: 8px; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+#big .bar b { flex: 1; font-weight: 600; }
+#big-view { flex: 1; margin: 14px 18px; min-height: 0; }

@@ -1,0 +1,69 @@
+import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { listEffects, servable, sourceRoot, worktreeNames, worktreesBase } from './src/listing';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, '../..');
+
+const MIME: Record<string, string> = { '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
+
+/** `/api/effects` (the list), `/api/file/<source>/<rel>` (read-only effect and asset files), and a push when files change. */
+function galleryApi(): Plugin {
+  return {
+    name: 'tavlei-gallery-api',
+    configureServer(server: ViteDevServer) {
+      server.middlewares.use((req, res, next) => {
+        const url = new URL(req.url ?? '/', 'http://x');
+        if (url.pathname === '/api/effects') {
+          res.setHeader('content-type', 'application/json');
+          res.setHeader('cache-control', 'no-store');
+          res.end(JSON.stringify(listEffects(root)));
+          return;
+        }
+        const m = /^\/api\/file\/([^/]+)\/(.+)$/.exec(url.pathname);
+        if (!m) return next();
+        let rel: string;
+        try {
+          rel = decodeURIComponent(m[2]!);
+        } catch {
+          res.statusCode = 400;
+          res.end('bad path');
+          return;
+        }
+        const base = sourceRoot(root, decodeURIComponent(m[1]!));
+        const file = base ? servable(base, rel) : null;
+        if (!file || !existsSync(file) || !statSync(file).isFile()) {
+          res.statusCode = 404;
+          res.end('not found');
+          return;
+        }
+        res.setHeader('content-type', MIME[file.slice(file.lastIndexOf('.')).toLowerCase()] ?? 'application/octet-stream');
+        res.setHeader('cache-control', 'no-store');
+        createReadStream(file).pipe(res);
+      });
+
+      // Watch effects of main and of every worktree; the page re-reads the list and reloads what changed.
+      const wt = worktreesBase(root);
+      const dirs = [join(root, 'effects'), ...worktreeNames(wt.base).map((w) => join(wt.base, '.claude', 'worktrees', w, 'effects'))];
+      const watched = dirs.filter((d) => existsSync(d));
+      server.watcher.add(watched);
+      let timer: NodeJS.Timeout | undefined;
+      const changed = (f: string): void => {
+        if (!f.endsWith('.fx.json')) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => server.ws.send({ type: 'custom', event: 'gallery:changed', data: {} }), 150);
+      };
+      for (const ev of ['add', 'change', 'unlink'] as const) server.watcher.on(ev, changed);
+    },
+  };
+}
+
+export default defineConfig({
+  root: here,
+  plugins: [galleryApi()],
+  // The spec index pulls in node:fs: the browser takes the runtime's browser-safe subset (as the runtime bundle and tools/render do).
+  resolve: { dedupe: ['three'], alias: { '@tavlei-fx/spec': resolve(root, 'runtimes/web/src/spec-shim.ts') } },
+  server: { port: 4800, strictPort: true, fs: { allow: [root] } },
+});
