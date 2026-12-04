@@ -3,7 +3,7 @@
 import { NODE_ORDER, type MaterialNode } from '@tavlei-fx/spec';
 import {
   add, c, div, dot, input, lerp, luma, max, mul, pow, sample, saturate, smoothstep, step, sub, swizzle, valueNoise, vec,
-  type Expr, type ParamType, type ShadeState, param as p,
+  type Expr, type ParamType, type ShadeState, type StateName, param as p, v,
 } from './ir';
 
 export type NodeName = MaterialNode['node'];
@@ -137,4 +137,21 @@ export const PIPELINE: Stage[] = NODE_ORDER.flatMap((n): Stage[] => {
 export function stageActive(st: Stage, keywords: ReadonlySet<string>): boolean {
   if (st.when === null) return true;
   return st.when.startsWith('!') ? !keywords.has(st.when.slice(1)) : keywords.has(st.when);
+}
+
+/** The state as variables (`var` exprs): what an uber-shader stage reads. */
+export function varState(): ShadeState {
+  return { uv: v('uv'), uv2: v('uv2'), rgb: v('rgb'), alpha: v('alpha'), mask: v('mask') };
+}
+
+/**
+ * The fields a stage assigns in an uber-shader, each as an expression over the old state variables (`var`), in
+ * ShadeState order. Emitters compute every new value before assigning any (all reads see the old state).
+ */
+export function stageUpdates(st: Stage): { field: StateName; expr: Expr }[] {
+  const before = varState();
+  const after = st.apply(before);
+  return (Object.keys(before) as StateName[])
+    .filter((k) => after[k] !== before[k])
+    .map((field) => ({ field, expr: after[field] }));
 }

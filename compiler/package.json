@@ -11,5 +11,8 @@
   },
   "dependencies": {
     "@tavlei-fx/spec": "*"
+  },
+  "devDependencies": {
+    "three": "0.187.0"
   }
 }
