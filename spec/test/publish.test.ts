@@ -30,7 +30,7 @@ describe('publish', () => {
   it('generates ids from authored effects', () => {
     const out = temp('pub-ids');
     publish(effects, out);
-    expect(readFileSync(join(out, 'runtimes/web/src/generated/ids.ts'), 'utf8')).toContain("export type EffectId = 'projectile/orb';");
+    expect(readFileSync(join(out, 'runtimes/web/src/generated/ids.ts'), 'utf8')).toMatch(/export type EffectId = [^;]*'projectile\/orb'/);
     expect(readFileSync(join(out, 'runtimes/unity/Runtime/Core/Generated/FxIds.g.cs'), 'utf8')).toContain('Orb = "projectile/orb"');
   });
   it('fx:check passes now and fails when a published copy is edited (negative control)', { timeout: 60_000 }, () => {

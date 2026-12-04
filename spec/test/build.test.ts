@@ -36,14 +36,15 @@ describe('effect build', () => {
     const out = tempDir('fxout-');
     const r = buildEffects(join(repo, 'effects'), out);
     expect(r.errors).toEqual([]);
-    expect(r.written).toHaveLength(1);
+    expect(r.written).toContain(join(out, 'projectile', 'orb', 'toon.fx.json')); // other reference effects build too
     const json = JSON.parse(readFileSync(join(out, 'projectile', 'orb', 'toon.fx.json'), 'utf8'));
     const v = validateFxir(json);
     expect(v.ok).toBe(true);
     if (v.ok) {
       expect(Object.keys(v.fx.elements).sort()).toEqual(['fire', 'ice']);
       expect(v.fx.emitters.map((e) => e.id)).toEqual([
-        'charge_glow', 'core', 'trail', 'impact_flash', 'impact_sparks', 'linger_smoke',
+        'gather', 'charge_core', 'core', 'shell', 'glow', 'ribbon', 'embers', 'impact_flash', 'impact_ring', 'impact_sparks',
+        'linger_smoke',
       ]);
     }
   });

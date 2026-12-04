@@ -134,6 +134,17 @@ describe('modules: quarks objects', () => {
     expect(recs[0]!.color.w).toBeLessThan(0.05);
   });
 
+  it('trail on a local emitter records world positions (follows its anchor); on a world emitter it stays as it was', () => {
+    const trail = { lifetime: 0.5, width: [[0, 1]] as [number, number][], colorOverTrail: base.colorOverLifetime, minVertexDistance: 0 };
+    const local = cfg(em({ space: 'local', trail }));
+    expect(local.worldSpace).toBe(true);
+    expect((local.rendererEmitterSettings as { followLocalOrigin: boolean }).followLocalOrigin).toBe(true);
+    const world = cfg(em({ space: 'world', trail }));
+    expect(world.worldSpace).toBe(true);
+    expect((world.rendererEmitterSettings as { followLocalOrigin: boolean }).followLocalOrigin).toBe(false);
+    expect(cfg(em({ space: 'local' })).worldSpace).toBe(false); // no trail: local stays local
+  });
+
   it('render horizontal → HorizontalBillBoard; billboard stays BillBoard', () => {
     expect(cfg(em({}, { mode: 'horizontal' })).renderMode).toBe(RenderMode.HorizontalBillBoard);
     expect(cfg(base).renderMode).toBe(RenderMode.BillBoard);
