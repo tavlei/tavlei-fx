@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tavlei-fx: сравнение видео</title>
+    <link rel="stylesheet" href="/src/sbs.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Сравнение видео</h1>
+      <button id="tab-vote" class="on">Голосование</button>
+      <button id="tab-totals">Итоги</button>
+      <a href="/">Эффекты</a>
+      <span id="status"></span>
+    </header>
+    <main id="vote">
+      <div id="empty" hidden>Пока нет пар: нужны клипы минимум двух генераторов с одним prompt_id.</div>
+      <div id="stage" hidden>
+        <div id="prompt"></div>
+        <div class="tools">
+          <button id="speed">1×</button>
+          <button id="restart">Сначала</button>
+        </div>
+        <div class="videos">
+          <figure><video id="vl" muted loop playsinline></video><figcaption id="nl">Левый</figcaption></figure>
+          <figure><video id="vr" muted loop playsinline></video><figcaption id="nr">Правый</figcaption></figure>
+        </div>
+        <div class="votes">
+          <button data-v="left"><kbd>1</kbd> Левый лучше</button>
+          <button data-v="tie"><kbd>2</kbd> Одинаково</button>
+          <button data-v="right"><kbd>3</kbd> Правый лучше</button>
+          <button data-v="bad"><kbd>4</kbd> Оба плохо</button>
+        </div>
+        <input id="comment" maxlength="500" placeholder="Комментарий (по желанию)" />
+      </div>
+    </main>
+    <main id="totals" hidden></main>
+    <script type="module" src="/src/sbs-page.ts"></script>
+  </body>
+</html>
