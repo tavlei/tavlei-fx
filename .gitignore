@@ -8,3 +8,11 @@ Logs/
 UserSettings/
 .godot/
 *.pyc
+out/
+runtimes/unity-testbed/Library/
+runtimes/unity-testbed/Temp/
+runtimes/unity-testbed/Logs/
+runtimes/unity-testbed/UserSettings/
+runtimes/unity-testbed/obj/
+**/bin/
+**/obj/
