@@ -7,7 +7,8 @@ import { compareFrames, judge, DEFAULT_BG } from '../../parity/src/compare';
 import { renderFrames } from '../src/render';
 import { writeOutputs } from '../src/output';
 
-const fxPath = resolve(__dirname, '../../../effects/projectile/orb/toon.fx.json');
+// The stage 0 orb, frozen as a fixture when T16 redrew the real effect: these tests pin the harness, not the look.
+const fxPath = resolve(__dirname, '../../../spec/test/fixtures/orb-stage0.json');
 let s1a: Buffer[];
 let s1b: Buffer[];
 let s2: Buffer[];

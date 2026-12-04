@@ -160,7 +160,8 @@ describe('stage 0 look through the uber path', () => {
   // sha256 of frame 6 of the stage 0 orb (fire, seed 1, WebGLRenderer), rendered on main before this task (37c72c9).
   const BEFORE = '4be7636a5e19b5f7ce911044139038dd1b5cefc24c0167379ec5b7b8e19078fb';
   it('no-material emitter renders the same bytes as before this task (orb, frame 6, WebGLRenderer)', async () => {
-    const fxPath = resolve(__dirname, '../../../effects/projectile/orb/toon.fx.json');
+    // the stage 0 orb, frozen as a fixture when T16 redrew the real one
+    const fxPath = resolve(__dirname, '../../../spec/test/fixtures/orb-stage0.json');
     const frames = await renderFrames({ fxPath, element: 'fire', seed: 1 });
     expect(createHash('sha256').update(frames[6]!).digest('hex')).toBe(BEFORE);
   }, 180_000);
