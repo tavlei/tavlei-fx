@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:24:55.583Z",
+  "critic": "opus",
+  "fxHash": "f61c73c065a9ed3a52262e68b3906559945664e5803a27cbada126f59333e3c7",
+  "key": {
+    "id": "weapon_trail/enchant",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/enchant",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Licks now read as tapered tongues rising off the arc behind a bold banded tip star (frames 3-9), with a clean star burst at the stop (frame 9) and the last tongues going out (frames 10-11). A few small outlined dots still show along the core line near the tip (frames 4, 8); readable on the light sheet.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

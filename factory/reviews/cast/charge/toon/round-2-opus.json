@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:20:35.392Z",
+  "critic": "opus",
+  "fxHash": "effce6a3d258a6b3466df3f51f5faaae36d3debbe17c5f168443ce96c064604f",
+  "key": {
+    "id": "cast/charge",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/charge",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Build reads: rings collapse while the orb grows (frames 1-3). The hold now moves: the orb and the eight-spiked corona throb against each other, motes stream in and sparks spit out (frames 4-10), on both sheets. Release star in a ring (frame 11); frame 12 is only a fading ring, faint on the light sheet.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

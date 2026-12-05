@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:57:41.561Z",
+  "critic": "opus",
+  "fxHash": "b7243d95753f1378f5e7882d4d9bab26603b123848d6985f7955443c072eb9dc",
+  "key": {
+    "id": "impact_surface/melee",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/melee",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "A strong heavy hit: crescent smear and star pop (frame 1), hard ground ring, sparks and chunks (frames 2-4), puffs rolling out (frames 5-7) and a crack mark that stays (frames 8-12). Value order is right and the light sheet keeps every shape. Heavier than the bullet, as it should be.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
