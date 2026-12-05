@@ -1,0 +1,40 @@
+{
+  "effect_id": "shield/wall",
+  "style": "toon",
+  "round": 4,
+  "scores": {
+    "readability": 8,
+    "value_colour": 7,
+    "timing_weight": 8,
+    "layering_richness": 8,
+    "style_fidelity": 7,
+    "technical": 7
+  },
+  "mean": 7.5,
+  "style_checks": [
+    {
+      "check": "<= 4 colour bands",
+      "ok": true
+    },
+    {
+      "check": "hard edges",
+      "ok": true
+    },
+    {
+      "check": "smoke is alpha and flat-banded",
+      "ok": true
+    },
+    {
+      "check": "no smooth gradient cores",
+      "ok": true
+    },
+    {
+      "check": "scale pop present",
+      "ok": true
+    }
+  ],
+  "light_bg_ok": true,
+  "verdict": "pass",
+  "fixes": [],
+  "notes": "The hold now builds: rain streaks (3-5), a hit flash at 6, a crack that spreads from 7 to 10 and a rim that brightens to white at 10, then a coloured star burst with a ring of shards (11) that reads on the light sheet too, and shards fly out at 12. The frame is still a square window and vanishes between 10 and 11 instead of breaking into bars. The early streaks (4-5) are random rain with no link to the hit."
+}

@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:48:56.086Z",
+  "critic": "opus",
+  "fxHash": "0503f4e1273d5da2c8830f0519712c738bd985e62e0fd0de409082e1ec477456",
+  "key": {
+    "id": "aura/flame",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/flame",
+    "fixes": [
+      {
+        "change": "Merge the separate teardrops into one lobed flame body with 2-3 tongues (wide base, core-to-tip bands), and add a ground ring or decal so it reads as an aura around a body, not a floating clump.",
+        "criterion": "layering_richness",
+        "layer": null
+      },
+      {
+        "change": "Give the hold a surge: one taller flare at 5-6 and 9, and let the flames shrink over 10-12 instead of dropping to puffs at 12.",
+        "criterion": "timing_weight",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The triangles are now upward teardrops with a cream core, orange mid and dark-red tips (2-10), so the value order is right. They are still separate sharp spikes in a small floating clump: at 2 and 9 they read as spikes or carrots, and in the ice element as icicles (2-10). The hold is a flicker of the same clump (3-10) and ends in four grey-brown puffs (12) that are nearly invisible on the light sheet.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
