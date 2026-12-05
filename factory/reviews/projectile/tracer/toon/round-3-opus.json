@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:53:48.828Z",
+  "critic": "opus",
+  "fxHash": "2639709d3b46106ac511d96f826ffcbd97616655da909bbdeb5c1502f848d8eb",
+  "key": {
+    "id": "projectile/tracer",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/tracer",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The streak is now a hard-edged tapered cone with white core and amber band (f3-f5), no soft halo, and the f5 cut and f6 dark half-disc are gone. 7s because the darkest band sits at the leading tip (f3-f5), the shot is thin, and the sparks after the hit (f7-f8) are few. Timing stays very readable: star f1-f2, streak f3-f5, impact f6, smoke f7-f12.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

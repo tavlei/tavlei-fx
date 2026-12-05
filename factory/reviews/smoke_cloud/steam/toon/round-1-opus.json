@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:19:54.933Z",
+  "critic": "opus",
+  "fxHash": "c2668b38c0c270ab490e4daaa2aa91be745685dfd0325bb9f42d39b2a1b8b7d4",
+  "key": {
+    "id": "smoke_cloud/steam",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/steam",
+    "fixes": [
+      {
+        "change": "Shift the puff ramp toward near-white with a pale blue shadow band; the saturated mid-blue mass in frames 4-8 reads as a blue cloud or water blob, not steam.",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "Make the steam rise and stretch upward into tapering wisps over frames 5-10 with slow fade; now it hovers in place (4-8) and then scatters sideways into small puffs (9-10).",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      },
+      {
+        "change": "Give the ground ring a hard stepped edge instead of the soft blur in frames 1-2, and drop the stray white puff hanging below the cloud in frame 3.",
+        "criterion": "technical",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Burst with ring and droplets (1-3) is snappy and lobed puffs have clean hard edges on both sheets. But the saturated blue body (4-8) does not read as steam, and the cloud does not rise; it breaks apart sideways in frames 9-10 and is gone by 11. The ring in frames 1-2 has a soft gradient falloff that breaks the toon hard-edge rule.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
