@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T13:28:04.816Z",
+  "critic": "opus",
+  "fxHash": "c8640f345601290a32f127b628a066f2c81fabd691594455d49d2e250c19de62",
+  "key": {
+    "id": "cone/breath",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/breath",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Now a cone that widens with reach from a cream mouth through yellow and orange to a thin red rim (f4-f10), with grey smoke above, also on light bg. Layering is the weak point: the embers are almost invisible and there is no front-edge lick, so it is mostly one mass of puffs (f5-f10). f1 flash then f2 small start is a deliberate pop; outro detaches and drifts (f11-f12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

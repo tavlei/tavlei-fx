@@ -1,9 +1,10 @@
-// cone/spray, toon (fire, ice, poison, water, wind): a wide spray of droplets. Intro: a lobed puff pops at the nozzle;
-// loop: a fan of hard droplets (teardrops: dark big drops behind, saturated drops, pale small drops in front) shot in a wide wedge,
-// each arcing down under gravity and shrinking out at the reach, over a short pale mist plume at the nozzle and a few
-// flat mist puffs where the fan opens; outro: the spray stops and a few dark puffs drift. A wide fan of separate drops
-// where cone/breath is rolling billows and cone/flamethrower a narrow jet. All alpha, hard masks. Forward is local +X
-// (aimed at `to`). Numbers are art, tuned by eye on the factory renders; none is a target.
+// cone/spray, toon (fire, ice, poison, water, wind): a wide spray of droplets. Intro: a lobed puff pops at the nozzle
+// and the first drops fly; loop: a clear wedge of fat teardrop drops with hard ends, all thrown at one spread speed so
+// the fan has a steady outer edge, symmetric about its axis, shrinking out at the reach. Drops come in three bands (a mid band
+// behind, a saturated body, small pale drops near the axis), none near-black; a pale plume holds the nozzle, the
+// brightest value. Outro: the spray stops and the last drops fly on and shrink out. A wide fan of separate drops
+// where cone/breath is rolling billows and cone/flamethrower a narrow jet of tongues. All alpha, hard masks. Forward is
+// local +X (aimed at `to`). Numbers are art, tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -29,93 +30,76 @@ const INTRO = 0.2;
 const LOOP_END = 2.2;
 const END = 2.75;
 const at = { anchor: 'source' as const, aim: true, space: 'world' as const };
-
+/** Forward speed and drop life: the fan reaches about FWD * LIFE. */
+const FWD = 2.0;
+const LIFE = 0.62;
+/** Spread speed (one magnitude, random direction): the half-angle of the fan is about atan(SPREAD / FWD). */
+const SPREAD = 1.55;
+/** Halfway between two sRGB colours. */
+function mix(a: string, b: string): string {
+  const h = (s: string, i: number) => parseInt(s.slice(1 + 2 * i, 3 + 2 * i), 16);
+  return '#' + [0, 1, 2].map((i) => Math.round((h(a, i) + h(b, i)) / 2).toString(16).padStart(2, '0')).join('');
+}
 const look = (p: Palette): Record<string, Gradient> => ({
-  mist: bandsAt([[0, p[2], 1], [0.5, p[1], 1]]),
-  drops_back: bandsAt([[0, p[1], 1], [0.6, p[0], 1]]),
-  drops: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
-  drops_hot: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-  plume_back: bandsAt([[0, p[1], 1]]),
+  drops_back: bandsAt([[0, p[2], 0], [0.08, p[2], 1], [0.7, mix(p[1], p[2]), 1]]),
+  drops: bandsAt([[0, p[3], 0], [0.08, p[3], 1], [0.5, p[2], 1]]),
+  drops_hot: bandsAt([[0, p[4], 0], [0.08, p[4], 1], [0.5, p[3], 1]]),
+  plume_back: bandsAt([[0, p[2], 1]]),
   plume: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-  pop_back: bandsAt([[0, p[1], 1]]),
+  pop_back: bandsAt([[0, p[2], 1]]),
   pop: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]),
-  fade: bandsAt([[0, p[1], 1], [0.6, p[0], 1]]),
 });
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p)]));
 const BASE = ELEMENTS.fire!;
-
-/** Spray: forward and slightly up, wide random spread, gravity bends every drop down by the reach. */
-const SPRAY = { velocity: [2.6, 1, 0] as [number, number, number], gravity: 5 };
-
+const drop = (stretch: number) => ({ mode: 'stretched' as const, stretch, texture: 'streak' as const, blend: 'alpha' as const, intensity: 1 });
+const puff = { mode: 'billboard' as const, texture: 'puff' as const, blend: 'alpha' as const, intensity: 1 };
+/** Drops: forward with one spread speed in a random direction, no gravity, so the fan is symmetric about its axis. */
+const SPRAY = { velocity: [FWD, 0, 0] as [number, number, number], shape: { type: 'sphere' as const, radius: 0.03 } };
+const DROP_SIZE: [number, number][] = [[0, 0.35], [0.15, 1], [0.8, 1.05], [1, 0]];
+// Draw order (one order, emitter order): dark drops, body drops, pale drops, the nozzle plume on top.
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
-    // Flat mist puffs where the fan opens: hidden at the nozzle, then a quick lobed puff that shrinks out.
-    id: 'mist', phase: 'loop', ...at, loop: true, maxParticles: 14, rate: 16, bursts: [],
-    lifetime: [0.4, 0.46], speed: [0.3, 0.9], size: [0.44, 0.54], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.05 }, velocity: [2.5, 0.25, 0],
-    sizeOverLifetime: [[0, 0], [0.3, 0.2], [0.5, 0.9], [0.75, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  },
-  {
-    // Big dark drops: the outer band of the fan.
-    id: 'drops_back', phase: 'loop', ...at, loop: true, maxParticles: 40, rate: 42, bursts: [{ time: 0, count: 5 }],
-    lifetime: [0.54, 0.6], speed: [0.6, 1.5], size: [0.17, 0.21], ...SPRAY,
-    shape: { type: 'sphere', radius: 0.04 },
-    sizeOverLifetime: [[0, 0.4], [0.15, 1], [0.8, 1], [1, 0]],
-    render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1 },
+    // Mid-dark drops: the back band, a little bigger.
+    id: 'drops_back', phase: 'loop', ...at, loop: true, maxParticles: 40, rate: 40, bursts: [{ time: 0, count: 3 }],
+    lifetime: [LIFE, LIFE + 0.04], speed: [SPREAD, SPREAD + 0.08], size: [0.52, 0.58], ...SPRAY,
+    sizeOverLifetime: DROP_SIZE, render: drop(0.022),
   },
   {
     // Saturated drops: the body of the fan.
-    id: 'drops', phase: 'loop', ...at, loop: true, maxParticles: 40, rate: 46, bursts: [{ time: 0, count: 6 }],
-    lifetime: [0.5, 0.56], speed: [0.5, 1.4], size: [0.13, 0.16], ...SPRAY,
-    shape: { type: 'sphere', radius: 0.04 },
-    sizeOverLifetime: [[0, 0.4], [0.15, 1], [0.8, 1], [1, 0]],
-    render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1 },
+    id: 'drops', phase: 'loop', ...at, loop: true, maxParticles: 40, rate: 56, bursts: [{ time: 0, count: 4 }],
+    lifetime: [LIFE - 0.04, LIFE], speed: [SPREAD - 0.08, SPREAD], size: [0.44, 0.48], ...SPRAY,
+    sizeOverLifetime: DROP_SIZE, render: drop(0.022),
   },
   {
     // Pale small drops near the axis, drawn on top.
-    id: 'drops_hot', phase: 'loop', ...at, loop: true, maxParticles: 20, rate: 28, bursts: [{ time: 0, count: 3 }],
-    lifetime: [0.4, 0.46], speed: [0.2, 0.8], size: [0.1, 0.12], ...SPRAY,
-    shape: { type: 'point' },
-    sizeOverLifetime: [[0, 0.5], [0.15, 1], [0.8, 1], [1, 0]],
-    render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1 },
+    id: 'drops_hot', phase: 'loop', ...at, loop: true, maxParticles: 20, rate: 26, bursts: [{ time: 0, count: 3 }],
+    lifetime: [0.4, 0.46], speed: [0.3, 0.6], size: [0.3, 0.34], ...SPRAY,
+    sizeOverLifetime: DROP_SIZE, render: drop(0.02),
   },
   {
-    // Nozzle plume: a short pale cone of mist, outlined, the brightest value; it holds the start of the fan.
+    // Nozzle plume: a short pale puff stream, outlined, the brightest value; it holds the start of the fan.
     id: 'plume_back', phase: 'loop', ...at, loop: true, maxParticles: 12, rate: 30, bursts: [{ time: 0, count: 3 }],
-    lifetime: [0.16, 0.18], speed: [0.1, 0.3], size: [0.34, 0.38], rotation: [0, 360],
-    shape: { type: 'point' }, velocity: [2.4, 0.2, 0],
-    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 0.4]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+    lifetime: [0.16, 0.18], speed: [0.1, 0.3], size: [0.36, 0.4], rotation: [0, 360],
+    shape: { type: 'point' }, velocity: [2.2, 0.15, 0],
+    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 0.4]], render: puff,
   },
   {
     id: 'plume', phase: 'loop', ...at, loop: true, maxParticles: 12, rate: 30, bursts: [{ time: 0, count: 3 }],
-    lifetime: [0.14, 0.16], speed: [0.1, 0.3], size: [0.24, 0.27], rotation: [0, 360],
-    shape: { type: 'point' }, velocity: [2.4, 0.2, 0],
-    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 0.4]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+    lifetime: [0.14, 0.16], speed: [0.1, 0.3], size: [0.27, 0.3], rotation: [0, 360],
+    shape: { type: 'point' }, velocity: [2.2, 0.15, 0],
+    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 0.4]], render: puff,
   },
   {
     // Intro: one lobed puff pops at the nozzle (scale pop), outlined.
     id: 'pop_back', phase: 'intro', ...at, loop: false, maxParticles: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
     lifetime: 0.22, speed: 0, size: 0.8, rotation: 15, shape: { type: 'point' }, velocity: [1.2, 0, 0],
-    sizeOverLifetime: [[0, 0.3], [0.3, 1.15], [0.6, 0.85], [1, 0]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+    sizeOverLifetime: [[0, 0.3], [0.3, 1.15], [0.6, 0.85], [1, 0]], render: puff,
   },
   {
     id: 'pop', phase: 'intro', ...at, loop: false, maxParticles: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
     lifetime: 0.22, speed: 0, size: 0.6, rotation: 15, shape: { type: 'point' }, velocity: [1.2, 0, 0],
-    sizeOverLifetime: [[0, 0.3], [0.3, 1.15], [0.6, 0.85], [1, 0]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  },
-  {
-    // Outro: the spray stops; three dark puffs drift off and shrink out.
-    id: 'fade', phase: 'outro', ...at, loop: false, maxParticles: 4, rate: 0, bursts: [{ time: 0.02, count: 3 }],
-    lifetime: [0.4, 0.48], speed: [0.2, 0.4], size: [0.34, 0.42], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.15 }, velocity: [1.5, 0.4, 0],
-    sizeOverLifetime: [[0, 0.3], [0.3, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+    sizeOverLifetime: [[0, 0.3], [0.3, 1.15], [0.6, 0.85], [1, 0]], render: puff,
   },
 ];
 

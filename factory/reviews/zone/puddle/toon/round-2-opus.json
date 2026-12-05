@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T13:28:19.521Z",
+  "critic": "opus",
+  "fxHash": "5020dd152eb24d9e79b7a670c051c9114d4a95098815626d4d9563ea9dedfb9e",
+  "key": {
+    "id": "zone/puddle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/puddle",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Reads instantly as a lava pool with a shine crescent (f2-f10); the dark outer band is now a thin rim and mid orange dominates. Bubbles grow, pop into rings and droplets (f5-f11) but cluster in the middle third and the pool itself barely moves (f2-f3); the drain shrinks cleanly (f11-f12) on both backgrounds.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

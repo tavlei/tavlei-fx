@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:07:46.082Z",
+  "critic": "opus",
+  "fxHash": "f676054beea0276bf593c94263f004d6c21fa2a2960266f4beff2cd39e729995",
+  "key": {
+    "id": "zone/trap",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/trap",
+    "fixes": [
+      {
+        "change": "Add a bite impact: a small dust or spark burst and a ground flash where the teeth meet on f3/f7; now the trap is ring, teeth and a faint star only (f5-f10).",
+        "criterion": "layering_richness",
+        "layer": "teeth"
+      },
+      {
+        "change": "Keep the teeth moving in the hold (f5-f6 and f9-f10 are identical).",
+        "criterion": "timing_weight",
+        "layer": "teeth"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The inner plate is gone, the teeth now bite inward with the glyph flash on the beat (f3-f4, f7-f8), and the outro closes the teeth before the ring fades (f11-f12), on both backgrounds. It is still sparse: ring, teeth and a faint star with no impact on the bite, the hold repeats (f5-f6, f9-f10), and the f3 star has soft edges (f3 light).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
