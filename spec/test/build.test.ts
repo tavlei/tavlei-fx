@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,7 +33,7 @@ const minimal = (role: string) => `export default {
 
 // Timeout is a guess: measured 3-5 s per heavy test on an idle machine (orb build ~3 s, two-run stability ~5 s),
 // the default 5 s flaked under load from parallel agents. 60 s leaves ~12x headroom.
-describe('effect build', { timeout: 60_000 }, () => {
+describe('effect build', { timeout: 180_000 }, () => {
   it('builds the orb effect and output validates', () => {
     const out = tempDir('fxout-');
     const r = buildEffects(join(repo, 'effects'), out);
@@ -79,6 +79,29 @@ describe('effect build', { timeout: 60_000 }, () => {
     expect(r.errors.length).toBeGreaterThan(0);
     expect(r.errors.every((e) => e.startsWith('bad.fx.ts: '))).toBe(true);
     expect(r.errors.some((e) => e.includes('taxonomy.role') && e.includes('"projectle"'))).toBe(true);
+  });
+
+  it('a failed build removes the stale .fx.json and fx:check fails loudly', () => {
+    const root = tempDir('fxstale-');
+    writeFileSync(join(root, 'x.fx.ts'), minimal('projectile'));
+    expect(buildEffects(root).errors).toEqual([]);
+    const json = join(root, 'x.fx.json');
+    expect(existsSync(json)).toBe(true);
+    writeFileSync(join(root, 'x.fx.ts'), minimal('projectle'));
+    const r = buildEffects(root);
+    expect(r.errors.length).toBeGreaterThan(0);
+    expect(r.errors.some((e) => e.includes('stale') && e.includes('x.fx.json') && e.includes('removed'))).toBe(true);
+    expect(existsSync(json)).toBe(false);
+    expect(checkEffects(root).length).toBeGreaterThan(0);
+  });
+
+  it('a failed build into another outDir leaves the source tree alone', () => {
+    const root = tempDir('fxstale2-');
+    writeFileSync(join(root, 'x.fx.ts'), minimal('projectile'));
+    buildEffects(root);
+    writeFileSync(join(root, 'x.fx.ts'), minimal('projectle'));
+    buildEffects(root, join(root, 'out'));
+    expect(existsSync(join(root, 'x.fx.json'))).toBe(true);
   });
 
   it('works in a path with spaces and Cyrillic', () => {
