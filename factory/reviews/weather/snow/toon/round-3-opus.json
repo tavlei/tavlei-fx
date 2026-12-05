@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:40:47.025Z",
+  "critic": "opus",
+  "fxHash": "8a1e5513de02c46f42c218941dbbe433862330abc7761d5c5544a3474a88700a",
+  "key": {
+    "id": "weather/snow",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/snow",
+    "fixes": [
+      {
+        "change": "split flakes into 2-3 depth layers (large slow near flakes, small fast far flakes) with different value and size so it reads as falling snow, not one sheet",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "spread the emitter as a wide box above the area and give flakes a clear downward drift; frames 1-12 show a round ball-shaped cluster",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "use near-white flakes with a light blue mid band and a darker outline band instead of one flat cyan value",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.2,
+    "notes": "Every frame (1-12) shows one round clump of flat cyan stars and dots, so it reads as a sparkle ball, not snowfall; no downward motion or depth is visible between frames. All flakes share one value and size range, with a few stray crescents (3-11) as the only second element. Density drops in frame 12, a visible beat in a loop.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 4,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

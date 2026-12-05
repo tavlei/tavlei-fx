@@ -32,13 +32,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: portal/vertical
       style: toon
     renderedHash: b701a69266e1901f27029b38a3e706020f67e64440f8a9d51e3269fe79bffd27
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - teleport/blink:arcane:toon:basic
       - teleport/blink:lightning:toon:basic
@@ -102,13 +102,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: nova/ring
       style: toon
     renderedHash: 38b1ddb0b4554175e5933be008b0c1ad564026f2c7d7925a29953e4eaa8fa3b5
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - pickup/collect_burst:neutral:toon:basic
     checks:
@@ -134,13 +134,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: pickup/collect_burst
       style: toon
     renderedHash: e18ffb040b920be9354bf14c8b53f2ed00f2e716a97c323b9b53d37344cadde9
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - loot_beam/rare:neutral:toon:idle
     checks:
@@ -166,13 +166,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: loot_beam/rare
       style: toon
     renderedHash: 1459c6ea570b3ba374cd78768e2295c35365fc5feef706a33293839418224495
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - ground_slam/slam:earth:toon:damage
       - ground_slam/slam:fire:toon:damage
@@ -201,13 +201,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: ground_slam/slam
       style: toon
     renderedHash: 4687d3301f3cbd127cb756bf1ecf181cd4fe51dce960b62b55b1fe114f132746
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - aoe/circle:fire:toon:damage
       - aoe/circle:lightning:toon:damage
@@ -240,13 +240,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: aoe/circle
       style: toon
     renderedHash: d77a038307eb5ae53e6f082a4a6d7ce5b6f1fe6d14116897815a41f383e91f0f
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - vortex/tornado:wind:toon:damage
       - vortex/tornado:fire:toon:game_changer
@@ -276,13 +276,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: vortex/tornado
       style: toon
     renderedHash: 863f4d87f59c597724ad8a0922f9f6102e7697bbcea2454a43ac1a45a02d8bad
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - splash/splash:water:toon:basic
       - splash/splash:poison:toon:basic
@@ -310,12 +310,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: splash/splash
       style: toon
     renderedHash: 7882a29e779d286a6e9de4a62563d6da3d18d8837bc862c46d972cff6a30af5f
     rounds: 3
-    state: critic
+    state: passed
   - cells:
       - weather/snow:ice:toon:idle
     checks:
@@ -341,12 +342,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: weather/snow
       style: toon
     renderedHash: 8a1e5513de02c46f42c218941dbbe433862330abc7761d5c5544a3474a88700a
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: toon
