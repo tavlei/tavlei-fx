@@ -40,3 +40,16 @@ export function blendPixel(
     return Math.round(linearToSrgb(Math.min(1, Math.max(0, o))) * 255);
   }) as [number, number, number];
 }
+
+/**
+ * Layer draw order: emitter ids bottom to top. Layers draw in ascending `render.order` (absent = 0; later = on top);
+ * equal orders keep emitter order (a stable sort). On the web an order is the batch `renderOrder` (times 2, so a
+ * refraction batch draws right after its own order with +1) and a different order never shares a batch; in Unity
+ * it is `sortingOrder = order * 1000 + emitter index`.
+ */
+export function drawSequence(emitters: readonly { id: string; render: { order?: number } }[]): string[] {
+  return emitters
+    .map((e, i) => ({ id: e.id, order: e.render.order ?? 0, i }))
+    .sort((a, b) => a.order - b.order || a.i - b.i)
+    .map((e) => e.id);
+}

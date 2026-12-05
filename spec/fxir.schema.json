@@ -1062,6 +1062,11 @@
                   "back",
                   "front"
                 ]
+              },
+              "order": {
+                "type": "integer",
+                "minimum": -10,
+                "maximum": 10
               }
             },
             "required": [
