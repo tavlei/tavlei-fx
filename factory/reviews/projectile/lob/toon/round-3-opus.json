@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:21:59.749Z",
+  "critic": "opus",
+  "fxHash": "991f4a6ba2731bbc55ed80340f51cbe2afd5b346f5e8be429a32cf4d32cdbe13",
+  "key": {
+    "id": "projectile/lob",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/lob",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round 3: blob, arc and smoke trail read in frames 1-7; star flash in frame 8; ring with splat lobes and splash drops in frames 9-10; the dark specks are gone and the linger is light. The splat still sits mostly inside the ring, which is acceptable at this scale.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

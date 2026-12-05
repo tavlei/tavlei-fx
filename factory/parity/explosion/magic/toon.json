@@ -1,25 +1,23 @@
 {
   "v": 1,
-  "at": "2026-12-05T04:21:55.167Z",
+  "at": "2026-12-05T10:26:42.861Z",
   "engines": {
     "unity": "fail",
     "web": "pass"
   },
   "failures": [
-    "arcane: frame_08.png: iou 0.493 < 0.5",
-    "arcane: frame_09.png: iou 0.355 < 0.5",
-    "arcane: frame_10.png: iou 0.077 < 0.5",
-    "arcane: frame_11.png: web drew nothing (coverage 0.00% < floor 0.2%) while unity drew 0.59%",
-    "dark: frame_06.png: iou 0.368 < 0.5",
-    "dark: frame_06.png: centroidPx 42.9 > 16",
-    "neutral: frame_08.png: iou 0.457 < 0.5",
-    "neutral: frame_09.png: iou 0.463 < 0.5",
-    "neutral: frame_10.png: web drew nothing (coverage 0.19% < floor 0.2%) while unity drew 0.34%"
+    "arcane: frame_09.png: centroidPx 9.9 > mixed 1.1 + 8",
+    "arcane: frame_10.png: centroidPx 15.0 > mixed 5.2 + 8",
+    "neutral: frame_02.png: meanIou 0.879 < mixed 0.995 - 0.082",
+    "neutral: frame_02.png: areaRatio 0.885 < mixed 1.000 - 0.080",
+    "neutral: frame_03.png: meanIou 0.794 < mixed 0.992 - 0.084",
+    "neutral: frame_03.png: areaRatio 0.799 < mixed 1.000 - 0.080",
+    "neutral: frame_09.png: centroidPx 14.1 > mixed 1.3 + 8"
   ],
   "fxHash": "e1d490f04dfe0c15fd223f6795f374df06da9788764297e09890219af4347d45",
   "key": {
     "id": "explosion/magic",
     "style": "toon"
   },
-  "thresholds": "210d3524c74633256591726a131269c9e9326e41"
+  "thresholds": "3b0dc37c398954c1a788aa87844a83dd634327d5"
 }

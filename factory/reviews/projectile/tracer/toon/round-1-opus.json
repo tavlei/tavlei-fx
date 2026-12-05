@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:06:45.534Z",
+  "critic": "opus",
+  "fxHash": "6d4385524163d52be3d935c94ec6c9faf312e4d4becffecf9c922cad2b83fafd",
+  "key": {
+    "id": "projectile/tracer",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/tracer",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Fast physical tracer: outlined hot capsule with a glint in frames 2-4, a crisp star pop and ring on the hit in frames 5-6, small dust that fades by frame 10. Reads on both sheets; short and snappy as a tracer should be.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

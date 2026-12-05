@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:17:07.702Z",
+  "critic": "opus",
+  "fxHash": "4c88a05897be1016c22327fd13c7be9f83751c4d2dfca910129014bbc3fb0a31",
+  "key": {
+    "id": "projectile/orbiting",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/orbiting",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round 2: the thin outlined orbit ring now ties the two satellites to the orb (frames 3-7), so the orbit identity reads; star flash in frame 8, ringed impact and fling in frames 9-10, puffs fade by frame 12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

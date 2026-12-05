@@ -11,7 +11,11 @@ export type FrameMetrics = {
   /** Set when exactly one engine drew (almost) nothing: that engine's name. Shape metrics are not meaningful then. */
   emptyIn?: "web" | "unity";
 };
-export type Thresholds = { status: string; iouMin: number; colorDeltaMax: number; centroidMaxPx: number };
+export type Thresholds = {
+  status: string; iouMin: number; colorDeltaMax: number; centroidMaxPx: number;
+  /** Seeded verdict (random emitters): seeds per engine and mean-mask limits. Guesses, see thresholds.json. */
+  seeded?: { seeds: number; judgeCoverage: number; iouMargin: number; areaMargin: number; noiseScale: number; centroidMarginPx: number };
+};
 
 export const thresholds: Thresholds = JSON.parse(
   readFileSync(new URL("../thresholds.json", import.meta.url), "utf8"),
@@ -32,7 +36,7 @@ function parseHex(bg: string): [number, number, number] {
 }
 
 /** Mask: max channel exceeds bg's max channel by > 25, then 9x9 box blur of the mask, thresholded at 0.5. */
-function makeMask(p: PNG, bg: string): Uint8Array {
+export function makeMask(p: PNG, bg: string): Uint8Array {
   const { width: w, height: h, data } = p;
   const bgMax = Math.max(...parseHex(bg));
   const raw = new Float32Array(w * h);

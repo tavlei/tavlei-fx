@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
-import { checkAll, checkPublished, publish, publishWebAssets, WEB_ASSETS } from '../src/index';
+import { checkAll, checkPublished, publish } from '../src/index';
 
 const repo = fileURLToPath(new URL('../..', import.meta.url));
 const effects = join(repo, 'effects');
@@ -61,7 +61,8 @@ describe('publish', () => {
     writeFileSync(join(src, 'b/toon.fx.json'), toon);
     expect(() => publish(src, temp('pub-dup-out'))).toThrow(/"projectile\/orb" style "toon" is authored twice/);
   });
-  it('fx:check passes now and fails when a published copy is edited (negative control)', { timeout: 180_000 }, () => {
+  // Runs fx:check twice over every effect; 60 s timed out with 8 agents rendering.
+  it('fx:check passes now and fails when a published copy is edited (negative control)', { timeout: 240_000 }, () => {
     expect(checkAll(effects)).toEqual([]);
     const f = join(repo, 'runtimes/web/src/generated/ids.ts');
     const orig = readFileSync(f);
@@ -137,11 +138,11 @@ describe('publish {file} assets', () => {
     rmSync(join(root, 'meshes/tri.mesh.json'));
     expect(() => publish(join(root, 'effects'), temp('pa-out'), root)).toThrow(/tri\.mesh\.json/);
   });
-  it('checkPublished passes on a fresh publish, fails when a committed copy is edited or missing', () => {
+  it('checkPublished passes on a fresh publish, fails when a copy is edited or missing', () => {
     const pub = temp('pa-pub');
     publish(fx, pub, fixtures);
     expect(checkPublished(fx, pub, fixtures)).toEqual([]);
-    for (const rel of want.filter((w) => !w.startsWith(`${WEB_ASSETS}/`))) {
+    for (const rel of want) {
       const f = join(pub, rel);
       const orig = readFileSync(f);
       appendFileSync(f, 'x');
@@ -151,34 +152,5 @@ describe('publish {file} assets', () => {
       writeFileSync(f, orig);
     }
     expect(checkPublished(fx, pub, fixtures)).toEqual([]);
-  });
-});
-
-describe('web assets are build output, not committed', () => {
-  const fixtures = join(repo, 'spec/test/fixtures/assets');
-  const fx = join(fixtures, 'effects');
-  it('checkPublished ignores runtimes/web/assets (gitignored; fx:assets, npm install and the web build write it)', () => {
-    const pub = temp('wa-pub');
-    publish(fx, pub, fixtures);
-    rmSync(join(pub, WEB_ASSETS), { recursive: true, force: true });
-    expect(checkPublished(fx, pub, fixtures)).toEqual([]);
-  });
-  it('publishWebAssets writes only runtimes/web/assets: effects, textures, meshes and provenance', () => {
-    const out = temp('wa-out');
-    const got = publishWebAssets(fx, out, fixtures).written.map((p) => p.slice(out.length + 1).split(sep).join('/'));
-    expect(got.length).toBeGreaterThan(0);
-    for (const g of got) expect(g.startsWith(`${WEB_ASSETS}/`)).toBe(true);
-    expect(got).toContain(`${WEB_ASSETS}/textures/fx/dot.png`);
-    expect(got).toContain(`${WEB_ASSETS}/meshes/tri.mesh.json.provenance.json`);
-    expect(got.some((g) => g.startsWith(`${WEB_ASSETS}/Effects/`) && g.endsWith('.fx.json'))).toBe(true);
-    const full = temp('wa-full');
-    const all = publish(fx, full, fixtures).written.map((p) => p.slice(full.length + 1).split(sep).join('/'));
-    expect(all.filter((p) => p.startsWith(`${WEB_ASSETS}/`)).sort()).toEqual([...got].sort());
-  });
-  it('the repo commits no copy under runtimes/web/assets', () => {
-    const r = spawnSync('git', ['ls-files', WEB_ASSETS], { cwd: repo, encoding: 'utf8' });
-    expect(r.status).toBe(0);
-    expect(r.stdout.trim()).toBe('');
-    expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toMatch(/^runtimes\/web\/assets\/$/m);
   });
 });
