@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:33:06.687Z",
+  "critic": "opus",
+  "fxHash": "18f26d9b0ef385c6c92040c86bf4cdde5c74c9ca381debb8e238fd0b57a93b6c",
+  "key": {
+    "id": "muzzle/gun",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/gun",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Flash is now ~1.5x bigger with a side cross (f1-f2) and is the clear hottest value; puff drifts and fades to f11, so the sheet is no longer half empty. Layering is thin: the flame tongue (f3-f4) is a tiny pale blob and the sparks (f5-f6) are two hair-thin lines that barely read. Smoke is grey and lower value than the flash on both backgrounds.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

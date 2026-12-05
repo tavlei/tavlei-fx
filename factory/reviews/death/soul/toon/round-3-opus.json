@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:45:55.664Z",
+  "critic": "opus",
+  "fxHash": "c325fff39dbf4d6daeaf0ac6353e74b61ad9ccdd27a9b7b224ba9d69fec41510",
+  "key": {
+    "id": "death/soul",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/soul",
+    "fixes": [
+      {
+        "change": "replace the feathered alpha falloff on the ground ring with a hard-stepped 2-band ring mask (alpha clip), it is visibly blurry in frames 1-4 on both backgrounds and in both elements",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "raise smoke value one step or add the 1-2 px dark outline band so the dark-purple puffs separate from the #101014 background (frames 3-7)",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "add a 2-3 frame overshoot/squash on the soul teardrop after the flash (frames 2-4) and a stretch while rising, instead of a rigid shape that only translates and shrinks",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The rising teardrop soul with a near-white core, ring telegraph (1), flash (2) and staggered death of ring (5), smoke (8) and soul (11) reads clearly on both backgrounds, and holy is as good as dark. The ground ring has soft feathered edges in frames 1-4, which breaks the toon hard-edge rule, and the dark-purple smoke puffs sit close to the dark background in frames 3-7. The soul shape is rigid from frame 3 to 11 with no visible scale overshoot, so the motion lacks cartoon snap.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

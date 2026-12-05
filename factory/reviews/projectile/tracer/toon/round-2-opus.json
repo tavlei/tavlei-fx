@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:33:15.112Z",
+  "critic": "opus",
+  "fxHash": "48cc304d3bc066cabfbc128bb277cbd76f94ec76519a0d0f69328e265603aac0",
+  "key": {
+    "id": "projectile/tracer",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/tracer",
+    "fixes": [
+      {
+        "change": "The streak (f3-f5) is still a smooth gradient ellipse with a soft dark halo; rebuild it as a hard 3-band tapered ribbon (white core, amber mid, dark rim), no halo",
+        "criterion": "style_fidelity",
+        "layer": null
+      },
+      {
+        "change": "Fix f5 where the streak is cut off with a hard vertical edge and a gap before the head, and the dark half-disc left of the f6 impact star",
+        "criterion": "technical",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Sparks were added off the impact (f7-f8) and timing is still very readable (f1-f2 muzzle, f3-f5 streak, f6 star). But the audit's main fault remains: the streak body (f3-f5) is a soft gradient ellipse with a blurred halo. New artefacts: a hard vertical cut and gap in the f5 streak, and a dark half-disc beside the f6 star.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
