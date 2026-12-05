@@ -1,6 +1,6 @@
-// impact/shatter, realistic: an ice shatter from a generated clip (Kandinsky 6 Lite video → 4x4 flipbook at 256 px,
+// aoe/eruption, realistic: an ice eruption (a shatter bursting out of the ground) from a generated clip (Kandinsky 6 Lite video → 4x4 flipbook at 256 px,
 // textures/flipbooks/k6lite/ice_shatter_s51.png; 16 frames, frame blend on) with authored game layers so it reads as a
-// hit: a cold flash, a frost ring on the ground, real ice shards that fly, fall and skip, and frost mist that settles.
+// game burst: a cold flash, a frost ring on the ground, real ice shards that fly, fall and skip, and frost mist that settles.
 // The flipbook carries its own colour (white tint); other elements recolour it by brightness. Numbers are art, tuned
 // by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -61,9 +61,9 @@ const emitters: Emitter[] = [
 ];
 
 export default defineEffect({
-  id: 'impact/shatter',
+  id: 'aoe/eruption',
   style: 'realistic',
-  taxonomy: { role: 'impact', attach: ['point'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
+  taxonomy: { role: 'aoe', attach: ['area', 'point'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
   duration: 1.6,
   seed: 1,
   phases: [

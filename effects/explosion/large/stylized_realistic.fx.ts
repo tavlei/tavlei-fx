@@ -1,4 +1,5 @@
-// explosion/burst, toon: a cel-shaded fire burst from a generated clip (Wan 2.2 + Lightning video → 8x8 flipbook,
+// explosion/large, stylized_realistic (the generated-clip family; toon cells belong to the factory batches): a
+// cel-shaded fire burst from a generated clip (Wan 2.2 + Lightning video → 8x8 flipbook,
 // textures/flipbooks/wan22/toon_fire_burst_s171.png) with authored toon layers so it reads as a game pop: a flat flash
 // disc, a hard ring on the ground, banded flame chunks that pop out and fall, and round toon smoke puffs that rise.
 // The flipbook carries its own colour (white tint); other elements recolour it by brightness, so it plays as ice,
@@ -60,9 +61,9 @@ const emitters: Emitter[] = [
 ];
 
 export default defineEffect({
-  id: 'explosion/burst',
-  style: 'toon',
-  taxonomy: { role: 'explosion', attach: ['point'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
+  id: 'explosion/large',
+  style: 'stylized_realistic',
+  taxonomy: { role: 'explosion', attach: ['point'], lifecycle: 'one_shot', intensity: 'game_changer', perf: 'pc' },
   duration: 1.5,
   seed: 1,
   phases: [

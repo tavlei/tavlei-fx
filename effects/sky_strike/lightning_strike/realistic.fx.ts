@@ -1,4 +1,4 @@
-// sky_strike/lightning_strike, stylized_realistic: a lightning impact from a generated clip (Kandinsky 6 Lite video →
+// sky_strike/lightning_strike, realistic: a lightning impact from a generated clip (Kandinsky 6 Lite video →
 // 8x8 flipbook, textures/flipbooks/k6lite/lightning_impact_s62.png; additive) with authored layers so it lands as a
 // strike: a bolt column, a white flash, a charred mark, a ring on the ground, crackling sparks and
 // a flickering light. The flipbook carries its own colour; other elements recolour it by brightness. Numbers are art,
@@ -67,7 +67,7 @@ const emitters: Emitter[] = [
 
 export default defineEffect({
   id: 'sky_strike/lightning_strike',
-  style: 'stylized_realistic',
+  style: 'realistic',
   taxonomy: { role: 'sky_strike', attach: ['point'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
   duration: 2,
   seed: 1,
