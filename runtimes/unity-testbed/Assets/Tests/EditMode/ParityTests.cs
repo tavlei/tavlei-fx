@@ -367,7 +367,7 @@ namespace Tavlei.Fx.Testbed.Tests
             // (runtimes/web): 2 live at step 0, 3 until step 46, 1 at 47, 0 at 48, then the rate particle
             // of step 49 alone until step 72, 2 from step 73. Unity kept 0 from step 49 to 71 (coin f06-f08 drew nothing):
             // its float step (1f/60f) made rate emission spawn at step 48, where the cap of 3 dropped it (Core StepTime).
-            // Steps 47-48 are left out: Unity's float lifetime ends the burst pair one step later than quarks (not fixed).
+            // Steps 47-48: Unity's float lifetime ended the particles of steps 0-1 a step later than quarks (Core Lifespan).
             var fx = FxirParser.Parse(File.ReadAllText(Effect("pickup/coin")));
             var h = FxPlayer.Play(fx, Vector3.zero, Vector3.zero, "neutral");
             try
@@ -377,14 +377,95 @@ namespace Tavlei.Fx.Testbed.Tests
                 for (var s = 0; s < 76; s++)
                 {
                     h.Step(1f / 60f);
-                    if (s == 47 || s == 48) continue;
                     var counts = new[] { "outline", "rim", "face" }
                         .Select(id => h.GameObject.transform.Find(id).GetComponent<ParticleSystem>().particleCount);
                     got.Add(s + ":" + string.Join("/", counts));
-                    var n = s == 0 ? 2 : s <= 46 ? 3 : s <= 72 ? 1 : 2;
+                    var n = s == 0 ? 2 : s <= 46 ? 3 : s == 47 ? 1 : s == 48 ? 0 : s <= 72 ? 1 : 2;
                     want.Add(s + ":" + n + "/" + n + "/" + n);
                 }
                 Assert.IsTrue(want.SequenceEqual(got), "first difference: want " + want.Zip(got, (w, g) => w + " got " + g).FirstOrDefault(p => p.Split(" got ")[0] != p.Split(" got ")[1]) + "; all: " + string.Join(" ", got));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
+        }
+            static Newtonsoft.Json.Linq.JObject Vector(string name) =>
+            Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(OrbFixture.RepoRoot, "spec", "test-vectors", name)));
+
+        [Test]
+        public void Particles_die_on_the_step_quarks_ends_them()
+        {
+            // spec/test-vectors/death.json: one particle of a burst at 0 with a fixed lifetime (pickup/coin pop, changed),
+            // stepped as the rig does. Unity's float lifetime ended it a step late (life 0.8, 1, 1.2) or early (0.4, 0.5).
+            var bad = new System.Collections.Generic.List<string>();
+            foreach (var c in Vector("death.json")["cases"])
+            {
+                var fx = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Effect("pickup/coin")));
+                var ems = (Newtonsoft.Json.Linq.JArray)fx["emitters"];
+                var pop = ems.First(e => (string)e["id"] == "pop");
+                ems.Clear();
+                pop["lifetime"] = c["life"];
+                pop["bursts"] = Newtonsoft.Json.Linq.JArray.Parse("[{\"time\":0,\"count\":1}]");
+                ems.Add(pop);
+                var h = FxPlayer.Play(FxirParser.Parse(fx.ToString()), Vector3.zero, Vector3.zero, "neutral");
+                try
+                {
+                    var ps = h.GameObject.transform.Find("pop").GetComponent<ParticleSystem>();
+                    var dt = (float)(double)c["dt"];
+                    var alive = 0;
+                    for (var s = 1; s < 1000; s++)
+                    {
+                        h.Step(dt);
+                        if (ps.particleCount == 0) break;
+                        alive = s;
+                    }
+                    if (alive != (int)c["steps"]) bad.Add(c["name"] + ": " + alive + " steps, quarks " + c["steps"]);
+                }
+                finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
+            }
+            Assert.IsEmpty(bad, string.Join("; ", bad));
+        }
+
+        [Test]
+        public void Hard_band_edges_show_the_later_colour_from_the_edge_on()
+        {
+            // spec/test-vectors/gradient-edge.json: quarks draws the later key from the edge (and a rounding below it) on;
+            // Unity drew the earlier one there (pickup/coin pop at frame 1, fraction 0.5: colorDelta 85.8).
+            var bad = new System.Collections.Generic.List<string>();
+            foreach (var c in Vector("gradient-edge.json")["cases"])
+            {
+                var g = new FxGradient();
+                foreach (var k in c["keys"])
+                {
+                    ColorUtility.TryParseHtmlString((string)k["color"], out var col);
+                    g.Keys.Add(new FxGradientKey { T = (float)k["t"], R = col.r, G = col.g, B = col.b, A = (float)k["a"] });
+                }
+                var u = (Gradient)typeof(FxPlayer).Assembly.GetType("Tavlei.Fx.FxConvert") // internal
+                    .GetMethod("ToGradient", BindingFlags.Public | BindingFlags.Static).Invoke(null, new object[] { g, "keys", "e" });
+                foreach (var s in c["samples"])
+                {
+                    var want = g.Keys[(int)s["want"]];
+                    var got = u.Evaluate((float)(double)s["t"]);
+                    if (Math.Abs(got.r - want.R) > 0.01f || Math.Abs(got.g - want.G) > 0.01f || Math.Abs(got.b - want.B) > 0.01f || Math.Abs(got.a - want.A) > 0.01f)
+                        bad.Add(c["name"] + " t=" + s["t"] + ": " + got + ", want key " + s["want"]);
+                }
+            }
+            Assert.IsEmpty(bad, string.Join("; ", bad));
+        }
+
+        [Test]
+        public void Coin_pop_shows_its_second_band_at_frame_1()
+        {
+            // pickup/coin pop (life 0.2, born at step 6) at rig frame 1 (step 12): quarks evaluates its colour at life
+            // fraction 0.5, the band edge, and draws #a8a8b0. Unity drew #dcdce0.
+            var fx = FxirParser.Parse(File.ReadAllText(Effect("pickup/coin")));
+            var h = FxPlayer.Play(fx, Vector3.zero, Vector3.zero, "neutral");
+            try
+            {
+                for (var s = 0; s < 12; s++) h.Step(1f / 60f);
+                var ps = h.GameObject.transform.Find("pop").GetComponent<ParticleSystem>();
+                var buf = new ParticleSystem.Particle[1];
+                Assert.AreEqual(1, ps.GetParticles(buf));
+                Color32 c = buf[0].startColor;
+                Assert.AreEqual(new[] { 0xa8, 0xa8, 0xb0 }, new[] { (int)c.r, c.g, c.b }, "pop colour " + c);
             }
             finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
         }

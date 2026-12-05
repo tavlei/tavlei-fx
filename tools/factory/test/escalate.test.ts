@@ -23,7 +23,7 @@ describe('escalation', () => {
   });
   it('batch body gives the pass rate and the three options', () => {
     const e = escalation('batch', {
-      batch: 'b1', style: 'toon', gate: { passRate: 0.4, stop: true, finished: 10, passed: 4 }, failed: [key],
+      batch: 'b1', style: 'toon', gate: { passRate: 0.4, stop: true, finished: 10, passed: 4, escalated: [key] }, failed: [key],
     });
     expect(e.body).toContain('4 of 10');
     expect(e.body).toContain(key.id);

@@ -113,6 +113,8 @@ export const BatchJob = z.object({
   note: str.optional(),
   /** fxHash of the effect when it was last rendered by `batch run`; a different current hash means the job is stale. */
   renderedHash: str.optional(),
+  /** Jev/local rejects since the last Opus review (reset when an Opus review is recorded). */
+  filterRejects: z.number().int().min(0).optional(),
 });
 export type BatchJob = z.infer<typeof BatchJob>;
 
@@ -172,6 +174,8 @@ export type Rules = {
   maxRounds: number;
   batchPassMin: number;
   batchSize: number;
+  /** Guess: filter (Jev/local) rejects per Opus round before the job goes to Opus anyway. Optional for old rules files. */
+  filterRetryMax?: number;
   critic: { minEach: number; minReadabilityTechnical: number; minMean: number };
 };
 

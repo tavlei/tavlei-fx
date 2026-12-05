@@ -1,0 +1,15 @@
+{
+  "about": "Steps one particle stays alive in three.quarks (the web reference): born by a burst at time 0 with a fixed lifetime, stepped by dt; 'steps' counts the steps after which it is still alive (drawn). quarks adds dt to the particle's age (a double) each step and removes it at the end of the step where age >= life, so with life a whole number of steps the summed rounding decides: life 0.2 at 1/60 lives 12 steps (twelve 1/60 sum to just under 0.2, so it dies at step 13), life 0.5 lives 30 (dies at step 31). Unity's float lifetime ended these one step off either way (pickup/coin rim at life 0.8: a step late). Checked against quarks in runtimes/web/test/death.test.ts and against Core Lifespan in runtimes/unity/Tests~/Core.Tests/LifespanTests.cs.",
+  "cases": [
+    { "name": "life 0.8 at 1/60 (pickup/coin rim, face, outline)", "life": 0.8, "dt": 0.016666666666666666, "steps": 47 },
+    { "name": "life 0.5 at 1/60", "life": 0.5, "dt": 0.016666666666666666, "steps": 30 },
+    { "name": "life 0.2 at 1/60 (pickup/coin pop)", "life": 0.2, "dt": 0.016666666666666666, "steps": 12 },
+    { "name": "life 0.4 at 1/60", "life": 0.4, "dt": 0.016666666666666666, "steps": 24 },
+    { "name": "life 1 at 1/60", "life": 1, "dt": 0.016666666666666666, "steps": 59 },
+    { "name": "life 1.2 at 1/60", "life": 1.2, "dt": 0.016666666666666666, "steps": 71 },
+    { "name": "life 0.36 at 1/60 (pickup/coin glint)", "life": 0.36, "dt": 0.016666666666666666, "steps": 21 },
+    { "name": "life 0.3 at 1/30", "life": 0.3, "dt": 0.03333333333333333, "steps": 8 },
+    { "name": "life 0.25 at 1/16 (exact in binary)", "life": 0.25, "dt": 0.0625, "steps": 3 },
+    { "name": "life 0.31 at 1/60 (not a whole number of steps)", "life": 0.31, "dt": 0.016666666666666666, "steps": 18 }
+  ]
+}
