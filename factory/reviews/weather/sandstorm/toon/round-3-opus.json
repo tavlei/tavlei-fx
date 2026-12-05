@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T17:44:44.900Z",
+  "critic": "opus",
+  "fxHash": "24073f5515ead1c1edcc38a20edfb00bf54014a637644652d57f79de615aab15",
+  "key": {
+    "id": "weather/sandstorm",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/sandstorm",
+    "fixes": [
+      {
+        "change": "Raise the value and opacity of the dust sheets on light: the storm nearly disappears in frames 3-4 and 12 on the light sheet.",
+        "criterion": "readability",
+        "layer": "dust sheets"
+      },
+      {
+        "change": "Bring back a warmer, higher-contrast band order (light sand core, mid ochre, darker rim); frames 3-12 drift to beige-grey with no focal value.",
+        "criterion": "value_colour",
+        "layer": "dust sheets"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Better wind direction from the long horizontal streaks and depth from the smaller far bands (frames 1-12); crescents not spinning was not marked down. The dust drifts to beige-grey with no focal value (frames 3-12), and on the light sheet it nearly vanishes (frames 3-4, 12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
