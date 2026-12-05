@@ -266,13 +266,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: status/stun
       style: toon
     renderedHash: 1bdc29cb964951cddd2cf8960b2a84c5390b6265ec317bf36df8cdfe3782df37
-    rounds: 3
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/freeze:ice:toon:basic
     checks:
