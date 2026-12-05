@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:13:10.862Z",
+  "critic": "opus",
+  "fxHash": "8bd7b8e2cf65f9a45cb28eb24f2e688b7a5379f5af9935899a3493a44d9b6d8c",
+  "key": {
+    "id": "shield/hex",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/hex",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The fill is now a flat hexagon edge to edge (2-10) and the inner panel hex holds on the light sheet. Cells flicker inside the frame (3-10), the intro snaps in (1) and the shatter into hex shards reads well (11-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:13:09.118Z",
+  "critic": "opus",
+  "fxHash": "7023d07f2c5b12473966825820c0098eea064b7823f823650a029ec455e3b04f",
+  "key": {
+    "id": "magic_circle/vertical",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/vertical",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "The outer ring now draws first (1) and the plate and sigil pop in after it (2); the rune arcs step around the ring between frames (4-10), so the circle is alive. Hexagram, star core and the flash-and-burst outro (11-12) read cleanly on both backgrounds.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
