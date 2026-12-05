@@ -1,0 +1,8 @@
+{
+  "endpoint": "http://127.0.0.1:8090/v1",
+  "model": null,
+  "licence": null,
+  "licenceSource": null,
+  "timeoutMs": 300000,
+  "filter": { "status": "guess", "rejectBelowMean": 5 }
+}

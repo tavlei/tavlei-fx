@@ -16,4 +16,7 @@ export function fxHash(fxJsonPath: string): string {
 // All paths are repo-relative with forward slashes.
 export const variantPath = (k: VariantKey): string => `effects/${k.id}/${k.style}.fx.json`;
 export const reviewPath = (k: VariantKey, round: number): string => `factory/reviews/${k.id}/${k.style}/round-${round}.json`;
+/** The three critics never share a file: local filter, Jev filter, Opus critic. (`reviewPath` = the old plain name, still read.) */
+export const filterReviewPath = (k: VariantKey, round: number, critic: 'local' | 'jev'): string =>
+  `factory/reviews/${k.id}/${k.style}/round-${round}-${critic}.json`;
 export const parityPath = (k: VariantKey): string => `factory/parity/${k.id}/${k.style}.json`;
