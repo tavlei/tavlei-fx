@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:19:51.919Z",
+  "critic": "opus",
+  "fxHash": "d38acdfa9444b41baf53500e293685018ecb9ce8ad8ebd51c2351aff0dc41731",
+  "key": {
+    "id": "environment_loop/waterfall",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/waterfall",
+    "fixes": [
+      {
+        "change": "Make the loop steady-state: pre-warm/random start offsets so the column is full-height in every frame; it grows from a tiny blob in frame 1 and vanishes leaving only mist in frame 12, a visible loop jump.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Give the fall a waterfall silhouette: a flat lip/top edge, a wider sheet, and clearly downward-streaking bands; the lobed rounded top in frames 5-11 reads as a blue flame or geyser column, and the whole thing is small in frame.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Raise mist opacity/value contrast and keep it at the base splash; on the light sheet the mist puffs nearly vanish (frames 3-12), and the base foam should stay constant instead of appearing only from frame 4.",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Frame 1 shows a tiny blob and frame 12 shows only mist with no column, so the loop pops instead of flowing. In frames 5-11 the rounded, lobed top and narrow width read more like a blue flame or geyser than a waterfall with a lip. On the light sheet the pale mist puffs (frames 4-6, 12) almost disappear, leaving only the core.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 4,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits (ambient loop does not out-shine)",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

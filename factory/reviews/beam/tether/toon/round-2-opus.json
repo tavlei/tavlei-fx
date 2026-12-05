@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:34:24.439Z",
+  "critic": "opus",
+  "fxHash": "23e12917422934282b01f08408b58770922fe46a03826d046c0243057eccd7fb",
+  "key": {
+    "id": "beam/tether",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/tether",
+    "fixes": [
+      {
+        "change": "remove the soft grey halo around the target ring (hard alpha-clip its outer edge); on the light sheet it reads as a dirty smooth-gradient smudge in every element (frames 4, 5, 7, 10, 12)",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "add a 1-2 frame release where the beam retracts or thins toward the target instead of vanishing between frame 11 and 12; and draw the beam on frame 4 at latch so the hit and connection land together",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "cut the count of small ellipse and star flecks inside the beam and keep the travelling bulge moving one way; now the bulge jumps position frame to frame (frames 6, 7, 9, 11) and the interior reads busy",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The fire, travel, latch and sustain read clearly as a tether between two fixed points (frames 1-4, beam endpoints stable in frames 5-11), with a dark outline band that carries the silhouette on the light sheet. The target ring has a soft grey halo on light (frames 5, 7, 10) and the projectile tips fade as smooth tapers (frames 2-3), breaking the hard-edge rule. The release is a one-frame cut to a small remnant (frame 12), and arcane, dark and nature are equally good, with dark the closest to arcane in hue.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T13:02:04.321Z",
+  "critic": "opus",
+  "fxHash": "7fa4297b1bf7ca4511525b23ebc3c87ca46d48f72bf42b65ce1590a2d8c1aff7",
+  "key": {
+    "id": "smoke_cloud/dust",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/dust",
+    "fixes": [
+      {
+        "change": "Raise the value of the outer/outline band in the hold and outro (frames 6-10): on dark bg it drops to near-black and the silhouette vanishes, on light bg it turns into a heavy soot-black blob; keep it a mid brown/grey a step darker than the mid band, not near-black.",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "Break the V/check-mark arrangement of the mid-band puffs in frames 5-8 (puffs line up in two straight arms with a hollow); randomise puff positions around a lobed rounded mass so it reads as one dust cloud.",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "Make the debris/sparks fewer-but-bigger (2-3x size) and let a few outlive frame 4, or add a low ground-dust skirt, so the secondary layer reads at gameplay scale; also darken the neutral core one step so it is not lost on the light bg (neutral light frames 1-3).",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "Strong scale pop and hard-edged lobed puffs in frames 1-3, but the outer band jumps from brown (frame 5) to near-black (frames 6-10), which disappears on dark bg and reads as soot on light bg, and the puffs form an odd V shape in frames 5-8. In the neutral element the light-grey core nearly matches the light bg in frames 1-3, and the dark outline puffs are almost invisible on dark bg in frames 7-10. Sparks are tiny and gone after frame 4; frames 11-12 are empty.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

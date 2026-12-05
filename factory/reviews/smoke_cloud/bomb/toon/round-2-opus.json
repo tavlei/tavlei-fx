@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:34:21.563Z",
+  "critic": "opus",
+  "fxHash": "28ac29b5587646ee8b90033819f96e2912218a7d8a2aaef5b8f516d86ef0f96f",
+  "key": {
+    "id": "smoke_cloud/bomb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/bomb",
+    "fixes": [
+      {
+        "change": "replace the soft blurred falloff on the ring with a hard alpha-clipped edge; on the light sheet it smears into a dark grey halo around the puff (frame 2)",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "give the anticipation star a darker outline band or raise its value contrast; the neutral element's star almost vanishes on the light background (neutral light frame 1)",
+        "criterion": "readability",
+        "layer": "flash"
+      },
+      {
+        "change": "enlarge or drop the tiny hollow bubble circles; at 1-2 px they read as noise, not a layer (frames 3-9)",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.8,
+    "notes": "Lobed flat-banded puffs with a clear pop (frame 2 overshoot, frame 3 settle) and staggered dissipation into small dark puffs (frames 9-11, empty at 12) read well as a toxic smoke bomb on both backgrounds for poison. The ring in frame 2 has a soft gradient edge that shows as a dark smudge on the light sheet, the only non-hard edge in the effect. Neutral is the worst element: its frame 1 star is near-invisible on light, and its grey bands are lower-contrast than poison's (frames 5-8).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:34:27.445Z",
+  "critic": "opus",
+  "fxHash": "2fb341418cffac774716efd7b1e0d8c165ee8bbe565a252039a139b6215737d9",
+  "key": {
+    "id": "portal/rift",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "portal/rift",
+    "fixes": [
+      {
+        "change": "fix the loop seam: the spiky fringe is dense in frame 12 and gone in frame 1, so the rim visibly pops each cycle; give the fringe emitter a prewarm/random start offset so spike density is constant across frames 1-12",
+        "criterion": "technical",
+        "layer": "sparks"
+      },
+      {
+        "change": "remove or shrink the large white teardrop blobs dripping out of the bottom of the rift (frames 2-3, 5-6, 8-9, 11); they are the brightest thing in frame, outshine the rim and vanish to near-invisible on the light sheet",
+        "criterion": "timing_weight",
+        "layer": "linger"
+      },
+      {
+        "change": "replace the soft inner gradient band at the top of the rim (frames 1-12) with a hard 2-3 band step and clean up the fuzzy/aliased outline at the top on the light sheet (frames 1, 2, 6)",
+        "criterion": "style_fidelity",
+        "layer": "fresnel_rim"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "The vertical slit with dark interior reads as a rift in every element, but it is thin and small in frame (frames 1-12) and its silhouette is mostly the spiky fringe, which reads as fur on the light sheet (frames 7-12). The spike fringe jumps from dense in frame 12 to absent in frame 1, a clear loop pop, and the white drip blobs at the bottom (frames 2, 8, 9, 11) are brighter than the rim. The inner pale band of the rim is a soft gradient and the top outline is blurry on the light sheet (frames 1, 2, 6).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
