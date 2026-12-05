@@ -33,8 +33,8 @@ jobs:
       id: screen/flash
       style: toon
     renderedHash: c73d644cfaaf41252894b3efcefff199cdef0f3c24914c2ae582a5db929ce99a
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - screen/speed_lines:neutral:toon:basic
     checks:
@@ -97,8 +97,8 @@ jobs:
       id: screen/transition
       style: toon
     renderedHash: e5a59d8f916d491781050b8a20f1642ccc3d3bfe469ebcfc48e934a713dc1b71
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - status/blind:dark:toon:basic
     checks:
@@ -129,8 +129,8 @@ jobs:
       id: status/blind
       style: toon
     renderedHash: a0cf728effc70b6a617e46ca6a3ff210cba3c2a1bde3b9323b69285204abbb72
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - status/airborne:neutral:toon:basic
     checks:
@@ -161,8 +161,8 @@ jobs:
       id: status/airborne
       style: toon
     renderedHash: b9c41ff56c6815187447781ebecdfcf84f9ec4206bde04825c5776ac13f5e4ee
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - celebration/confetti:neutral:toon:damage
     checks:
@@ -193,8 +193,8 @@ jobs:
       id: celebration/confetti
       style: toon
     renderedHash: 79336d5f575318f56fd028217432cd19ebd697b3b481b3ac191d3ac0e93d6156
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - celebration/fireworks:neutral:toon:damage
     checks:
@@ -289,8 +289,8 @@ jobs:
       id: status/petrify
       style: toon
     renderedHash: 8e527e93ffba165418a217b584c6c603841bffb53c5fb35eebac9bffa2aa94ea
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - status/wet:water:toon:basic
     checks:
