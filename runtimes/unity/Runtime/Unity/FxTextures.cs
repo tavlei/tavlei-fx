@@ -5,11 +5,11 @@ using UnityEngine;
 namespace Tavlei.Fx
 {
     /// <summary>Particle textures. Procedural ones (white RGB, alpha from <see cref="ProceduralTextures"/>) are built once per
-    /// name, same size and filtering as the web runtime (64 px, bilinear, no mipmaps). File textures load from
+    /// name, same size, filtering and mips as the web runtime (soft: 64 px bilinear, no mips; hard masks: 512 px trilinear
+    /// over the spec's own mip chain, <see cref="ProceduralTextures.Mips"/>). File textures load from
     /// Resources/TavleiFx/Textures, where <c>npm run fx:build</c> copies them.</summary>
     public static class FxTextures
     {
-        public const int Size = 64;
         static readonly Dictionary<string, Texture2D> Cache = new Dictionary<string, Texture2D>();
 
         public static Texture2D Get(FxTextureRef t) => t.IsFile ? File(t.File) : Get(t.Name);
@@ -27,19 +27,26 @@ namespace Tavlei.Fx
         public static Texture2D Get(string name)
         {
             if (Cache.TryGetValue(name, out var tex) && tex != null) return tex;
-            var alpha = ProceduralTextures.Alpha(name, Size);
-            tex = new Texture2D(Size, Size, TextureFormat.RGBA32, false, true)
+            var size = ProceduralTextures.Size(name);
+            var hard = ProceduralTextures.IsHardMask(name);
+            tex = new Texture2D(size, size, TextureFormat.RGBA32, hard, true)
             {
                 name = "tavlei_fx_" + name,
-                filterMode = FilterMode.Bilinear,
+                filterMode = hard ? FilterMode.Trilinear : FilterMode.Bilinear,
                 wrapMode = TextureWrapMode.Clamp,
                 hideFlags = HideFlags.DontSave,
             };
-            var px = new Color32[Size * Size];
-            for (var y = 0; y < Size; y++)
-                for (var x = 0; x < Size; x++)
-                    px[(Size - 1 - y) * Size + x] = new Color32(255, 255, 255, alpha[y * Size + x]); // Core rows are y down
-            tex.SetPixels32(px);
+            var levels = hard ? ProceduralTextures.Mips(name, size) : new[] { ProceduralTextures.Alpha(name, size) };
+            for (var m = 0; m < levels.Length; m++)
+            {
+                var s = size >> m;
+                var alpha = levels[m];
+                var px = new Color32[s * s];
+                for (var y = 0; y < s; y++)
+                    for (var x = 0; x < s; x++)
+                        px[(s - 1 - y) * s + x] = new Color32(255, 255, 255, alpha[y * s + x]); // Core rows are y down
+                tex.SetPixels32(px, m);
+            }
             tex.Apply(false, false);
             Cache[name] = tex;
             return tex;
