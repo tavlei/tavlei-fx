@@ -30,35 +30,32 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'neutral',
   elements: { neutral: { gradients: {} } },
-  materials: {
-    smoke: { nodes: [{ node: 'soft', distance: 0.25 }] },
-  },
   emitters: [
     {
       // Dark base puffs: the silhouette. Pop past full size in the first frames, then settle and swell slowly.
       id: 'body', phase: 'impact', anchor: 'target', loop: false, maxParticles: 12,
       lifetime: [1.3, 1.6], speed: [0.2, 0.7], size: [0.95, 1.25], rate: 0, bursts: [{ time: 0, count: 9 }],
       shape: { type: 'circle', radius: 0.45 }, space: 'world', velocity: [0, 0.45, 0], rotation: [0, 360],
-      colorOverLifetime: [{ t: 0, color: N[1], a: 0.95 }, { t: 0.4, color: N[1], a: 0.85 }, { t: 0.4, color: N[1], a: 0.6 }, { t: 0.75, color: N[1], a: 0.45 }, { t: 1, color: N[1], a: 0 }],
-      sizeOverLifetime: [[0, 0.2], [0.1, 1.15], [0.25, 0.95], [0.8, 1.1], [1, 1.2]],
-      render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, material: 'smoke' },
+      colorOverLifetime: [{ t: 0, color: N[1], a: 1 }, { t: 1, color: N[1], a: 1 }],
+      sizeOverLifetime: [[0, 0.2], [0.1, 1.15], [0.25, 0.95], [0.75, 1.05], [1, 0]],
+      render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
     },
     {
       // Light puffs on top: smaller, brighter, they melt away before the base does.
       id: 'light', phase: 'impact', anchor: 'target', loop: false, maxParticles: 6,
       lifetime: [1.0, 1.3], speed: [0.2, 0.6], size: [0.85, 1.05], rate: 0, bursts: [{ time: 0.02, count: 4 }],
       shape: { type: 'circle', radius: 0.2 }, space: 'world', velocity: [0, 0.75, 0], rotation: [0, 360],
-      colorOverLifetime: [{ t: 0, color: N[3], a: 0.9 }, { t: 0.5, color: N[3], a: 0.7 }, { t: 1, color: N[3], a: 0 }],
-      sizeOverLifetime: [[0, 0.2], [0.1, 1.2], [0.28, 0.95], [1, 1.1]],
-      render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, material: 'smoke' },
+      colorOverLifetime: [{ t: 0, color: N[3], a: 1 }, { t: 1, color: N[3], a: 1 }],
+      sizeOverLifetime: [[0, 0.2], [0.1, 1.2], [0.28, 0.95], [0.7, 1], [1, 0]],
+      render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
     },
     {
       // Ring: a thin hard ring snaps out and is gone first.
       id: 'ring', phase: 'impact', anchor: 'target', loop: false, maxParticles: 1,
       lifetime: 0.5, speed: 0, size: 2.4, rate: 0, bursts: [{ time: 0, count: 1 }],
       shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: [{ t: 0, color: N[1], a: 0.95 }, { t: 0.5, color: N[1], a: 0.8 }, { t: 1, color: N[1], a: 0 }],
-      sizeOverLifetime: [[0, 0.25], [0.3, 1.1], [1, 1.25]],
+      colorOverLifetime: [{ t: 0, color: N[1], a: 1 }, { t: 1, color: N[1], a: 1 }],
+      sizeOverLifetime: [[0, 0.25], [0.3, 1.1], [0.8, 1.25], [1, 0]],
       render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
     },
     {
@@ -69,6 +66,24 @@ export default defineEffect({
       colorOverLifetime: bandsAt([[0, N[4], 1], [0.5, N[3], 1], [0.8, N[2], 0.8]]),
       sizeOverLifetime: [[0, 0.4], [0.15, 1.2], [1, 0]],
       render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    },
+    {
+      // Dust: a low ring of small flat puffs kicked out along the ground; it dies before the smoke.
+      id: 'dust', phase: 'impact', anchor: 'target', loop: false, maxParticles: 8,
+      lifetime: [0.35, 0.5], speed: [1.2, 1.8], size: [0.3, 0.4], rate: 0, bursts: [{ time: 0, count: 7 }],
+      shape: { type: 'circle', radius: 0.2 }, space: 'world', velocity: [0, 0.1, 0], rotation: [0, 360],
+      colorOverLifetime: [{ t: 0, color: N[2], a: 1 }, { t: 1, color: N[2], a: 1 }],
+      sizeOverLifetime: [[0, 0.4], [0.2, 1.1], [1, 0]],
+      render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+    },
+    {
+      // Debris: a few dark specks thrown up that fall back.
+      id: 'debris', phase: 'impact', anchor: 'target', loop: false, maxParticles: 6,
+      lifetime: [0.35, 0.5], speed: [1.0, 1.8], size: [0.09, 0.14], rate: 0, bursts: [{ time: 0, count: 5 }],
+      shape: { type: 'cone', angle: 50, radius: 0.1 }, space: 'world', gravity: 3,
+      colorOverLifetime: [{ t: 0, color: N[0], a: 1 }, { t: 1, color: N[0], a: 1 }],
+      sizeOverLifetime: [[0, 1], [0.8, 1], [1, 0]],
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     },
   ],
 });

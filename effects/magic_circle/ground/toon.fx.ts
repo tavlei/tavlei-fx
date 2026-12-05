@@ -31,7 +31,7 @@ const steady = (color: string, a: number): Gradient => [
 const p = ARCANE;
 const m = (i: number, k = 0.3) => mute(p[i]!, k);
 
-type Layer = { id: string; tex: 'disc' | 'ring_hard' | 'star'; size: number; rot?: number; color: string; a: number };
+type Layer = { id: string; tex: 'disc' | 'ring_hard' | 'star' | 'puff'; size: number; rot?: number; color: string; a: number };
 /** Backing disc, rings and glyph: bottom to top. */
 const layers: Layer[] = [
   { id: 'base', tex: 'disc', size: 3.0, color: '#4a4560', a: 1 },
@@ -39,7 +39,8 @@ const layers: Layer[] = [
   { id: 'mid', tex: 'ring_hard', size: 2.2, color: m(1, 0.2), a: 1 },
   { id: 'star_a', tex: 'star', size: 2.3, rot: 0, color: m(3), a: 1 },
   { id: 'star_b', tex: 'star', size: 2.3, rot: 45, color: m(2), a: 1 },
-  { id: 'core', tex: 'disc', size: 1.1, color: m(4, 0.05), a: 1 },
+  // A puff hub: drawn after the stars (batches draw per texture in order of first use), so it stays on top.
+  { id: 'core', tex: 'puff', size: 1.1, color: m(4, 0.05), a: 1 },
 ];
 
 const flatRender = (tex: Layer['tex']) => ({ mode: 'horizontal' as const, texture: tex, blend: 'alpha' as const, intensity: 1 });
@@ -51,7 +52,7 @@ const emitters: Emitter[] = [
     lifetime: INTRO + 0.1, speed: 0, size: l.size, rotation: l.rot ?? 0, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local',
     colorOverLifetime: [{ t: 0, color: l.color, a: 0 }, { t: 0.1, color: l.color, a: l.a }, { t: 1, color: l.color, a: l.a }],
-    sizeOverLifetime: [[0, 0.15], [0.3, 1.18], [0.5, 0.97], [0.7, 1], [1, 1]],
+    sizeOverLifetime: [[0, 0.15], [0.3, 1], [0.53, 1.2], [0.8, 1], [1, 1]],
     render: flatRender(l.tex),
   })),
   ...layers.map((l): Emitter => ({
@@ -65,7 +66,7 @@ const emitters: Emitter[] = [
     id: 'pulse', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4,
     lifetime: 0.6, speed: 0, size: 2.6, rate: 1 / PERIOD, bursts: [],
     shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: [{ t: 0, color: m(4, 0.05), a: 1 }, { t: 0.5, color: m(4, 0.05), a: 1 }, { t: 1, color: m(4, 0.05), a: 0 }],
+    colorOverLifetime: [{ t: 0, color: m(3), a: 1 }, { t: 0.5, color: m(3), a: 1 }, { t: 1, color: m(3), a: 0 }],
     sizeOverLifetime: [[0, 0.3], [1, 1]],
     render: flatRender('ring_hard'),
   },
@@ -93,7 +94,7 @@ const emitters: Emitter[] = [
 export default defineEffect({
   id: 'magic_circle/ground',
   style: 'toon',
-  taxonomy: { role: 'magic_circle', attach: ['area'], lifecycle: 'loop', intensity: 'defensive', perf: 'mobile' },
+  taxonomy: { role: 'magic_circle', attach: ['area'], lifecycle: 'loop', intensity: 'defensive', perf: 'pc' },
   duration: END,
   seed: 1,
   phases: [

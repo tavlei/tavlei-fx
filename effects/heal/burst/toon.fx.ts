@@ -17,6 +17,8 @@ function mute(hex: string, k: number): string {
 }
 const p = HOLY;
 const m = (i: number, k = 0.25) => mute(p[i]!, k);
+/** Bright gold between bands 1 and 2: dark enough to show on light ground, never brown. */
+const GOLD = mute('#cc9210', 0.05);
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -32,7 +34,7 @@ const emitters: Emitter[] = [
     id: 'glow', phase: 'impact', anchor: 'target', loop: false, maxParticles: 1,
     lifetime: 0.9, speed: 0, size: 2.2, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: [{ t: 0, color: m(2), a: 0 }, { t: 0.15, color: m(2), a: 0.4 }, { t: 0.6, color: m(2), a: 0.3 }, { t: 1, color: m(2), a: 0 }],
+    colorOverLifetime: [{ t: 0, color: m(2), a: 0 }, { t: 0.15, color: m(2), a: 0.6 }, { t: 0.6, color: m(2), a: 0.5 }, { t: 1, color: m(2), a: 0 }],
     sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.1]],
     render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
@@ -41,20 +43,20 @@ const emitters: Emitter[] = [
     id: 'ring', phase: 'impact', anchor: 'target', loop: false, maxParticles: 2,
     lifetime: 0.9, speed: 0, size: 2.6, rate: 0, bursts: [{ time: 0, count: 1 }, { time: 0.18, count: 1 }],
     shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: [{ t: 0, color: m(3), a: 1 }, { t: 0.4, color: m(3), a: 1 }, { t: 0.4, color: m(2), a: 0.8 }, { t: 0.7, color: m(2), a: 0.8 }, { t: 1, color: m(2), a: 0 }],
+    colorOverLifetime: [{ t: 0, color: m(2), a: 1 }, { t: 0.4, color: m(2), a: 1 }, { t: 0.4, color: m(2), a: 0.8 }, { t: 0.7, color: m(2), a: 0.8 }, { t: 1, color: m(2), a: 0 }],
     sizeOverLifetime: [[0, 0.2], [0.3, 1.1], [1, 1.2]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
-    // Motes, under layer: saturated gold (mid value) so the column still shows on light ground; fades by alpha only.
-    id: 'motes_dark', phase: 'impact', anchor: 'target', loop: false, maxParticles: 40,
-    lifetime: [0.8, 1.1], speed: 0, size: [0.34, 0.5], rate: 0,
-    bursts: [{ time: 0.02, count: 7 }, { time: 0.15, count: 7 }, { time: 0.3, count: 7 }, { time: 0.45, count: 6 }],
-    shape: { type: 'circle', radius: 0.5 }, space: 'world', velocity: [0, 1.5, 0],
+    // Motes, under layer: bright gold four-point stars (not discs), hard edges; they die by shrinking, staggered.
+    id: 'motes_dark', phase: 'impact', anchor: 'target', loop: false, maxParticles: 24,
+    lifetime: [0.6, 1.1], speed: 0, size: [0.3, 0.46], rate: 0,
+    bursts: [{ time: 0.02, count: 4 }, { time: 0.15, count: 4 }, { time: 0.3, count: 4 }, { time: 0.45, count: 3 }],
+    shape: { type: 'circle', radius: 0.5 }, space: 'world', velocity: [0, 1.5, 0], rotation: [-20, 20],
     noise: { strength: 0.3, frequency: 1.2, scrollSpeed: 0.8, octaves: 1 },
-    colorOverLifetime: [{ t: 0, color: m(1, 0.1), a: 1 }, { t: 0.6, color: m(1, 0.1), a: 0.8 }, { t: 1, color: m(1, 0.1), a: 0 }],
+    colorOverLifetime: [{ t: 0, color: GOLD, a: 1 }, { t: 1, color: GOLD, a: 1 }],
     sizeOverLifetime: [[0, 0.2], [0.15, 1], [0.7, 0.8], [1, 0]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'motes', phase: 'impact', anchor: 'target', loop: false, maxParticles: 24,
@@ -62,17 +64,17 @@ const emitters: Emitter[] = [
     bursts: [{ time: 0.05, count: 4 }, { time: 0.2, count: 4 }, { time: 0.35, count: 4 }, { time: 0.5, count: 3 }],
     shape: { type: 'circle', radius: 0.5 }, space: 'world', velocity: [0, 1.7, 0],
     noise: { strength: 0.3, frequency: 1.2, scrollSpeed: 0.8, octaves: 1 },
-    colorOverLifetime: [{ t: 0, color: m(3), a: 1 }, { t: 0.5, color: m(2), a: 1 }, { t: 1, color: m(2), a: 0 }],
-    sizeOverLifetime: [[0, 0.2], [0.15, 1], [0.7, 0.8], [1, 0]],
+    colorOverLifetime: [{ t: 0, color: m(2, 0.1), a: 1 }, { t: 1, color: m(2, 0.1), a: 1 }],
+    sizeOverLifetime: [[0, 0.2], [0.15, 1], [0.6, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     // Focal point backing: the same star, larger, in saturated gold so the white star reads on light ground.
     id: 'focus_back', phase: 'impact', anchor: 'target', loop: false, maxParticles: 2,
-    lifetime: 0.7, speed: 0, size: 1.7, rate: 0, bursts: [{ time: 0.03, count: 1 }],
+    lifetime: 0.7, speed: 0, size: 2.2, rate: 0, bursts: [{ time: 0.03, count: 1 }],
     shape: { type: 'point' }, space: 'world', velocity: [0, 0.9, 0],
-    colorOverLifetime: [{ t: 0, color: m(1, 0.1), a: 1 }, { t: 0.6, color: m(1, 0.1), a: 0.9 }, { t: 1, color: m(1, 0.1), a: 0 }],
-    sizeOverLifetime: [[0, 0.3], [0.2, 1.2], [0.5, 1], [1, 0.6]],
+    colorOverLifetime: [{ t: 0, color: GOLD, a: 1 }, { t: 0.7, color: GOLD, a: 1 }, { t: 1, color: GOLD, a: 1 }],
+    sizeOverLifetime: [[0, 0.3], [0.2, 1.2], [0.5, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
@@ -80,8 +82,8 @@ const emitters: Emitter[] = [
     id: 'focus', phase: 'impact', anchor: 'target', loop: false, maxParticles: 2,
     lifetime: 0.7, speed: 0, size: 1.1, rate: 0, bursts: [{ time: 0.03, count: 1 }],
     shape: { type: 'point' }, space: 'world', velocity: [0, 0.9, 0],
-    colorOverLifetime: [{ t: 0, color: m(4, 0.05), a: 1 }, { t: 0.6, color: m(4, 0.05), a: 1 }, { t: 1, color: m(4, 0.05), a: 0 }],
-    sizeOverLifetime: [[0, 0.3], [0.2, 1.2], [0.5, 1], [1, 0.6]],
+    colorOverLifetime: [{ t: 0, color: m(4, 0.05), a: 1 }, { t: 1, color: m(4, 0.05), a: 1 }],
+    sizeOverLifetime: [[0, 0.3], [0.2, 1.2], [0.5, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {

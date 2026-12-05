@@ -22,10 +22,10 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
  * way; overlapping blades read as one jagged zigzag. Three sizes stacked: dark blue silhouette, blue body, light core. */
 const bolt = (id: string, size: [number, number], color: string, rate: number, rot: number): Emitter => ({
   id, phase: 'travel', anchor: 'projectile', loop: true, maxParticles: 60,
-  lifetime: [0.32, 0.38], speed: 0, size, rate, bursts: [{ time: 0, count: 1 }],
+  lifetime: [0.2, 0.24], speed: 0, size, rate, bursts: [{ time: 0, count: 1 }],
   shape: { type: 'sphere', radius: 0.05 }, space: 'world', rotation: [-rot, rot],
   colorOverLifetime: bandsAt([[0, color, 1], [0.75, color, 0.8]]),
-  sizeOverLifetime: [[0, 1.1], [0.6, 1], [1, 0.2]],
+  sizeOverLifetime: [[0, 1], [0.7, 1], [1, 0.4]],
   render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1 },
 });
 
@@ -47,9 +47,9 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.3], [0.5, 1.1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
-  bolt('bolt_outline', [0.68, 0.82], L[1], 110, 75),
-  bolt('bolt', [0.36, 0.46], L[2], 110, 75),
-  bolt('bolt_core', [0.2, 0.28], L[4], 110, 75),
+  bolt('bolt_outline', [0.42, 0.5], L[1], 90, 60),
+  bolt('bolt', [0.3, 0.36], L[2], 90, 60),
+  bolt('bolt_core', [0.17, 0.21], L[4], 90, 60),
   {
     // Fork sparks: stars thrown off the bolt head.
     id: 'forks', phase: 'travel', anchor: 'projectile', loop: true, maxParticles: 30,
@@ -62,10 +62,10 @@ const emitters: Emitter[] = [
   {
     // Impact: dark flash burst, light flash on top, ring, sparks.
     id: 'flash_dark', phase: 'impact', anchor: 'target', loop: false, maxParticles: 1,
-    lifetime: 0.3, speed: 0, size: 1.5, rate: 0, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.2, speed: 0, size: 1.3, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: bandsAt([[0, L[2], 1], [0.6, L[1], 0.6]]),
-    sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [1, 1]],
+    colorOverLifetime: bandsAt([[0, L[2], 1], [0.5, L[1], 1]]),
+    sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [1, 0.6]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   },
   {
@@ -78,9 +78,9 @@ const emitters: Emitter[] = [
   },
   {
     id: 'ring', phase: 'impact', anchor: 'target', loop: false, maxParticles: 1,
-    lifetime: 0.32, speed: 0, size: 1.15, rate: 0, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.26, speed: 0, size: 0.85, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: bandsAt([[0, L[3], 1], [0.4, L[2], 0.8], [0.75, L[2], 0.4]]),
+    colorOverLifetime: bandsAt([[0, L[2], 1], [0.5, L[1], 1]]),
     sizeOverLifetime: [[0, 0.3], [0.3, 1.1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },

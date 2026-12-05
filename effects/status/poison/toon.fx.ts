@@ -20,29 +20,41 @@ const fade = (color: string, a: number, inn = 0.15, out = 0.6, color2 = color): 
   { t: 0, color, a: 0 }, { t: inn, color, a }, { t: out, color: color2, a }, { t: 1, color: color2, a: 0 },
 ];
 
+/** Opaque flat colour; the particle leaves by shrinking, never by fading (no see-through overlaps). */
+const solid = (color: string): Gradient => [{ t: 0, color, a: 1 }, { t: 1, color, a: 1 }];
+
 const LOOP_END = 1.8;
 const END = 2.4;
 const flat = (mode: 'billboard' | 'stretched' | 'horizontal', texture: 'disc' | 'ring_hard' | 'puff' | 'star' | 'streak' | 'soft_circle' | 'flash', blend: 'alpha' | 'additive' = 'alpha', stretch?: number) =>
-  ({ mode, texture, blend, intensity: 1, ...(stretch ? { stretch } : {}), ...(texture === 'puff' ? { material: 'soft' } : {}) }) as Emitter['render'];
+  ({ mode, texture, blend, intensity: 1, ...(stretch ? { stretch } : {}) }) as Emitter['render'];
 
 const emitters: Emitter[] = [
   {
-    // Mist: flat lobed puffs, dark green silhouette band, a lighter band on top of it.
-    id: 'mist', phase: 'loop', anchor: 'source', loop: true, maxParticles: 20,
-    lifetime: [1.0, 1.3], speed: 0, size: [0.5, 0.7], rate: 7, bursts: [{ time: 0, count: 4 }],
+    // Mist: three flat opaque bands, big dark puffs under, mid puffs, a few light ones on top. Puffs leave by shrinking.
+    id: 'mist', phase: 'loop', anchor: 'source', loop: true, maxParticles: 10,
+    lifetime: [1.0, 1.3], speed: 0, size: [0.55, 0.75], rate: 4, bursts: [{ time: 0, count: 3 }],
     shape: { type: 'sphere', radius: 0.55 }, space: 'world', velocity: [0, 0.35, 0], rotation: [0, 360],
     noise: { strength: 0.2, frequency: 1, scrollSpeed: 0.4, octaves: 1 },
-    colorOverLifetime: fade(P[2], 0.55, 0.2, 0.55, P[2]),
-    sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 1.25]],
+    colorOverLifetime: solid(P[1]),
+    sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.7, 1.1], [1, 0]],
     render: flat('billboard', 'puff'),
   },
   {
-    id: 'mist_light', phase: 'loop', anchor: 'source', loop: true, maxParticles: 12,
-    lifetime: [0.8, 1.0], speed: 0, size: [0.3, 0.4], rate: 5, bursts: [],
-    shape: { type: 'sphere', radius: 0.55 }, space: 'world', velocity: [0, 0.45, 0], rotation: [0, 360],
+    id: 'mist_mid', phase: 'loop', anchor: 'source', loop: true, maxParticles: 8,
+    lifetime: [0.9, 1.2], speed: 0, size: [0.36, 0.5], rate: 3, bursts: [{ time: 0.02, count: 2 }],
+    shape: { type: 'sphere', radius: 0.55 }, space: 'world', velocity: [0, 0.35, 0], rotation: [0, 360],
     noise: { strength: 0.2, frequency: 1, scrollSpeed: 0.4, octaves: 1 },
-    colorOverLifetime: fade(P[3], 0.8, 0.2, 0.5, P[3]),
-    sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.1]],
+    colorOverLifetime: solid(P[2]),
+    sizeOverLifetime: [[0, 0.3], [0.25, 1], [0.7, 1.05], [1, 0]],
+    render: flat('billboard', 'puff'),
+  },
+  {
+    id: 'mist_light', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6,
+    lifetime: [0.8, 1.0], speed: 0, size: [0.2, 0.28], rate: 2, bursts: [],
+    shape: { type: 'sphere', radius: 0.55 }, space: 'world', velocity: [0, 0.35, 0], rotation: [0, 360],
+    noise: { strength: 0.2, frequency: 1, scrollSpeed: 0.4, octaves: 1 },
+    colorOverLifetime: solid(P[3]),
+    sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.7, 1], [1, 0]],
     render: flat('billboard', 'puff'),
   },
   {
@@ -69,8 +81,8 @@ const emitters: Emitter[] = [
     id: 'outro_puff', phase: 'outro', anchor: 'source', loop: false, maxParticles: 8,
     lifetime: [0.5, 0.6], speed: 0, size: [0.4, 0.5], rate: 0, bursts: [{ time: 0.02, count: 5 }],
     shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0, 0.7, 0], rotation: [0, 360],
-    colorOverLifetime: fade(P[2], 0.5, 0.1, 0.4, P[2]),
-    sizeOverLifetime: [[0, 0.8], [1, 1.3]],
+    colorOverLifetime: solid(P[1]),
+    sizeOverLifetime: [[0, 0.8], [0.6, 1.1], [1, 0]],
     render: flat('billboard', 'puff'),
   },
   {
@@ -78,8 +90,8 @@ const emitters: Emitter[] = [
     id: 'proc_ring_back', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1,
     lifetime: 0.36, speed: 0, size: 2.0, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: [{ t: 0, color: P[1], a: 1 }, { t: 0.4, color: P[1], a: 0.9 }, { t: 1, color: P[1], a: 0 }],
-    sizeOverLifetime: [[0, 0.3], [0.3, 1.1], [1, 1.2]],
+    colorOverLifetime: solid(P[1]),
+    sizeOverLifetime: [[0, 0.3], [0.3, 1.1], [0.8, 1.2], [1, 0]],
     render: flat('billboard', 'ring_hard'),
   },
   {
@@ -87,16 +99,16 @@ const emitters: Emitter[] = [
     id: 'proc_ring', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1,
     lifetime: 0.36, speed: 0, size: 1.8, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: [{ t: 0, color: P[3], a: 1 }, { t: 0.4, color: P[3], a: 1 }, { t: 0.4, color: P[2], a: 0.7 }, { t: 1, color: P[2], a: 0 }],
-    sizeOverLifetime: [[0, 0.3], [0.3, 1.1], [1, 1.2]],
+    colorOverLifetime: [{ t: 0, color: P[3], a: 1 }, { t: 0.4, color: P[3], a: 1 }, { t: 0.4, color: P[2], a: 1 }, { t: 1, color: P[2], a: 1 }],
+    sizeOverLifetime: [[0, 0.3], [0.3, 1.1], [0.8, 1.2], [1, 0]],
     render: flat('billboard', 'ring_hard'),
   },
   {
     id: 'proc_puff', phase: 'proc', anchor: 'source', loop: false, maxParticles: 10,
     lifetime: [0.45, 0.6], speed: [0.5, 1.2], size: [0.4, 0.55], rate: 0, bursts: [{ time: 0, count: 7 }],
     shape: { type: 'sphere', radius: 0.15 }, space: 'world', rotation: [0, 360],
-    colorOverLifetime: [{ t: 0, color: P[3], a: 1 }, { t: 0.35, color: P[3], a: 1 }, { t: 0.35, color: P[2], a: 0.9 }, { t: 1, color: P[2], a: 0 }],
-    sizeOverLifetime: [[0, 0.3], [0.15, 1.25], [0.4, 1], [1, 1.2]],
+    colorOverLifetime: [{ t: 0, color: P[3], a: 1 }, { t: 0.35, color: P[3], a: 1 }, { t: 0.35, color: P[1], a: 1 }, { t: 1, color: P[1], a: 1 }],
+    sizeOverLifetime: [[0, 0.3], [0.15, 1.25], [0.4, 1], [1, 0]],
     render: flat('billboard', 'puff'),
   },
   {
@@ -123,6 +135,5 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'poison',
   elements: { poison: { gradients: {} } },
-  materials: { soft: { nodes: [{ node: 'soft', distance: 0.25 }] } },
   emitters,
 });
