@@ -37,7 +37,7 @@ jobs:
       id: magic_circle/ground
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - magic_circle/summon:holy:toon:damage
       - magic_circle/summon:fire:toon:defensive
@@ -73,7 +73,7 @@ jobs:
       id: magic_circle/summon
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - sky_strike/lightning_strike:lightning:toon:damage
     checks:
@@ -103,7 +103,7 @@ jobs:
       id: sky_strike/lightning_strike
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - chain/lightning:lightning:toon:damage
       - chain/lightning:arcane:toon:damage
@@ -135,7 +135,7 @@ jobs:
       id: chain/lightning
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - heal/burst:holy:toon:defensive
       - heal/burst:arcane:toon:defensive
@@ -167,7 +167,7 @@ jobs:
       id: heal/burst
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - status/poison:poison:toon:basic
     checks:
@@ -197,7 +197,7 @@ jobs:
       id: status/poison
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - status/chill:ice:toon:basic
     checks:
@@ -227,7 +227,7 @@ jobs:
       id: status/chill
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - status/stun:neutral:toon:basic
     checks:
@@ -287,7 +287,7 @@ jobs:
       id: status/freeze
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - smoke_cloud/puff:neutral:toon:basic
     checks:
@@ -317,6 +317,6 @@ jobs:
       id: smoke_cloud/puff
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
 localFilter: on
 style: toon
