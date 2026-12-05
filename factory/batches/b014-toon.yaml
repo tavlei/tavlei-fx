@@ -65,8 +65,8 @@ jobs:
       id: pickup/xp_orb
       style: toon
     renderedHash: 6a1e6e9ae5074cc1434e7d09e6e2569d221c90215d3bc1a8876b12fc8045262b
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - line_wave/fissure:fire:toon:damage
       - line_wave/fissure:lightning:toon:damage
@@ -272,8 +272,8 @@ jobs:
       id: status/weaken
       style: toon
     renderedHash: 955ecb83a67a8909b5bdfe8124eaa7c32a9fa0c5e3f8b8730cc578082f09d18f
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - spawn/poof:neutral:toon:basic
     checks:
@@ -337,7 +337,7 @@ jobs:
       id: chain/bounce
       style: toon
     renderedHash: 1f78b2e9fee6bb235b914c4b09a1ee85f2c8c8d3a6f8fd6292bc8b0527453ba8
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: toon
