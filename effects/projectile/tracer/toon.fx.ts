@@ -1,8 +1,9 @@
 // projectile/tracer, toon: a bullet tracer from `from` to `to` (damage intensity, physical). Anticipation: a tiny
-// outlined muzzle pop. Travel: a long thin capsule of light (a stretched disc riding the head, re-spawned every frame,
-// so its length is its stretch, not a trail of dots) in three bands: dark outline, warm body, near-white core, with a
-// few hot metal sparks shed behind it. Impact: a small outlined star, a ricochet fan of stretched sparks, a hard ring
-// and a puff of dust. Linger: two grey-brown dust puffs. Light-background read: every shape is alpha with the ramp's
+// outlined muzzle pop. Travel: a hard tapered ribbon (three stacked trails: dark rim, amber body, near-white core, fat
+// at the head and thin at the tail, no soft halo) with a glint on the tip and a few hot metal flecks shed behind it.
+// Impact (a ricochet, not the shared star-ring-puff): a narrow spiky hit star, three long bright ricochet sparks
+// glancing back up off the surface, a spray of small chips falling, and a dull grey dust puff knocked back. Linger:
+// two grey dust puffs. Light-background read: every shape is alpha with the ramp's
 // darkest stop as the outline. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -13,6 +14,9 @@ const RAMPS: Record<string, Palette> = {
   physical: ['#2a2420', '#6e5a4a', '#c88a4a', '#f2c98a', '#fff4e0'],
 };
 
+/** Dust: a low-saturation warm grey, dark to light, so the outro sits below the amber tracer. */
+const GREY = ['#3c3834', '#6a645e', '#9a928a'] as const;
+
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   return stops.flatMap(([t, color, a], i) => [
@@ -22,10 +26,10 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 
 const look = (p: Palette): Record<string, Gradient> => ({
-  dust: bandsAt([[0, p[1], 0.8], [0.45, p[1], 0.55], [0.8, p[0], 0.3]]),
-  hit_dust: bandsAt([[0, p[3], 0.85], [0.4, p[2], 0.7], [0.75, p[1], 0.45]]),
+  dust: bandsAt([[0, GREY[1], 0.7], [0.45, GREY[1], 0.5], [0.8, GREY[0], 0.28]]),
+  hit_dust: bandsAt([[0, GREY[2], 0.85], [0.35, GREY[1], 0.7], [0.75, GREY[0], 0.45]]),
   body_outline: bandsAt([[0, p[0], 1]]),
-  body: bandsAt([[0, p[2], 1]]),
+  body: bandsAt([[0, p[3], 1]]),
   body_hot: bandsAt([[0, p[4], 1]]),
   shed: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
   glint: bandsAt([[0, p[4], 1]]),
@@ -33,20 +37,27 @@ const look = (p: Palette): Record<string, Gradient> => ({
   pop: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   flash_outline: bandsAt([[0, p[0], 1]]),
   flash: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
-  ring_outline: bandsAt([[0, p[0], 1], [0.5, p[0], 0.6]]),
-  ring: bandsAt([[0, p[3], 1], [0.45, p[2], 0.9]]),
-  ricochet: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
+  ricochet: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
+  chips: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 1]]),
 });
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p)]));
 const BASE = ELEMENTS.physical!;
 const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
-/** The tracer body: re-spawned every frame on the head with a slow forward drift; its stretch makes the length. */
-const capsule = { phase: 'travel' as const, anchor: 'projectile' as const, aim: true, loop: true, rate: 60, bursts: [],
-  maxParticles: 4, lifetime: 0.03, speed: 0, velocity: [1, 0, 0] as [number, number, number],
+const TRAVEL = 0.17;
+/** The tracer body: one particle riding the head for the whole flight, drawn as a ribbon of its last positions. */
+const ribbon = { phase: 'travel' as const, anchor: 'projectile' as const, loop: false, rate: 0, // dies just before the hit
+  bursts: [{ time: 0, count: 1 }], maxParticles: 1, lifetime: TRAVEL - 0.03, speed: 0,
   shape: { type: 'point' as const }, space: 'local' as const, colorOverLifetime: [] };
+/** Ribbon length as a share of the flight; fat at the head, thin at the tail. */
+const tail = (lifetime: number) => ({ lifetime, width: [[0, 1], [0.5, 0.7], [1, 0.15]] as [number, number][],
+  colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0 });
+/** The tip glint: re-spawned every frame on the head. */
+const capsule = { phase: 'travel' as const, anchor: 'projectile' as const, aim: true, loop: true, rate: 60, bursts: [],
+  maxParticles: 4, lifetime: 0.03, speed: 0, shape: { type: 'point' as const }, space: 'local' as const,
+  colorOverLifetime: [] };
 
-// Draw order: batches draw in the order of their first emitter: dust puffs, stretched discs (body, ricochet), stars, ring.
+// Draw order: batches draw in the order of their first emitter: dust puffs, ribbons, stretched discs, stars.
 const emitters: Emitter[] = [
   {
     // Linger: two dust puffs drifting up where it hit.
@@ -65,17 +76,17 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
-    // The tracer: outline capsule, warm body, hot core, all the same length behind the head.
-    id: 'body_outline', ...capsule, size: 0.25,
-    render: { mode: 'stretched', stretch: 1.25, texture: 'disc', blend: 'alpha', intensity: 1 },
+    // The tracer: three stacked ribbons (rim, body, core), each a little shorter and thinner than the one under it.
+    id: 'body_outline', ...ribbon, size: 0.3, trail: tail(0.8),
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'body', ...capsule, size: 0.18,
-    render: { mode: 'stretched', stretch: 1.15, texture: 'disc', blend: 'alpha', intensity: 1 },
+    id: 'body', ...ribbon, size: 0.22, trail: tail(0.74),
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'body_hot', ...capsule, size: 0.09,
-    render: { mode: 'stretched', stretch: 0.7, texture: 'disc', blend: 'alpha', intensity: 1 },
+    id: 'body_hot', ...ribbon, size: 0.1, trail: tail(0.5),
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     // Hot metal flecks shed behind the head, falling a little.
@@ -91,11 +102,20 @@ const emitters: Emitter[] = [
   },
 
   {
-    id: 'ricochet', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.14, 0.2], speed: [3, 4.5], size: [0.06, 0.07], bursts: [{ time: 0, count: 6 }],
-    shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [-2.2, 1.2, 0], gravity: 9,
+    // Ricochet: three long bright sparks glancing back up off the surface, slowing as they rise (no outline: sparks).
+    id: 'ricochet', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 3,
+    lifetime: 0.17, speed: [1, 1.6], size: 0.07, bursts: [{ time: 0, count: 3 }],
+    shape: { type: 'sphere', radius: 0.02 }, space: 'world', velocity: [-4, 3.4, 0], gravity: 6,
+    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.6, 0.9], [1, 0]],
+    render: { mode: 'stretched', stretch: 0.07, texture: 'disc', blend: 'alpha', intensity: 1 },
+  },
+  {
+    // Chips: small flecks knocked out of the surface, falling.
+    id: 'chips', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
+    lifetime: [0.2, 0.28], speed: [1.6, 2.6], size: [0.04, 0.06], bursts: [{ time: 0.01, count: 7 }],
+    shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [-1.2, 1.4, 0], gravity: 12,
     colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0]],
-    render: { mode: 'stretched', stretch: 0.045, texture: 'disc', blend: 'alpha', intensity: 1 },
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     // Muzzle pop at the start point: an outlined star, two frames.
@@ -111,30 +131,17 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
-    // Impact flash: a small outlined star, pops past full size, ~2 frames.
+    // Impact flash: a narrow six-ray hit star, outlined, pops past full size, ~2 frames.
     id: 'flash_outline', phase: 'impact', anchor: 'target', ...once(),
-    lifetime: 0.08, size: 1.0, rotation: 10, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.08, size: 1.05, rotation: 30, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.7], [0.25, 1.2], [1, 0.2]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'flash', phase: 'impact', anchor: 'target', ...once(),
-    lifetime: 0.08, size: 0.76, rotation: 10, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.08, size: 0.84, rotation: 30, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.7], [0.25, 1.2], [1, 0.2]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
-  },
-  {
-    // A small hard ring snapping out behind the flash.
-    id: 'ring_outline', phase: 'impact', anchor: 'target', ...once(0.01),
-    lifetime: 0.12, size: 0.86, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.12]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
-  },
-  {
-    id: 'ring', phase: 'impact', anchor: 'target', ...once(0.01),
-    lifetime: 0.12, size: 0.79, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.12]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   },
 ];
 
@@ -146,8 +153,8 @@ export default defineEffect({
   seed: 1,
   phases: [
     { name: 'anticipation', start: 0, end: 0.05 },
-    { name: 'travel', start: 0.05, end: 0.22 },
-    { name: 'impact', start: 0.22, end: 0.34 },
+    { name: 'travel', start: 0.05, end: 0.05 + TRAVEL },
+    { name: 'impact', start: 0.05 + TRAVEL, end: 0.34 },
     { name: 'linger', start: 0.34, end: 0.6 },
   ],
   motion: { kind: 'straight' },
