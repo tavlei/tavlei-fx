@@ -82,6 +82,39 @@ describe('sub emitters fire on the web', () => {
   });
 });
 
+describe('a sub emission stays with its own carrier (quarks recycles dead particle objects)', () => {
+  // Carriers rise at 2 m/s for 0.5 s and die near y = 1, one born and one dying every step. quarks hands a dead
+  // carrier's object to the next spawn; a sub emission that kept following that object moved to the new carrier (y ~ 0).
+  const carrier = () =>
+    em({ id: 'c', phase: 'impact', loop: true, lifetime: 0.5, rate: 60, bursts: [], speed: 0, velocity: [0, 2, 0], gravity: 0, shape: { type: 'point' }, space: 'world', maxParticles: 100, subEmitters: [{ trigger: 'death', emitter: 'pop' }] });
+  const kid = (space: 'world' | 'local') =>
+    pop({ lifetime: 2, bursts: [{ time: 0, count: 1 }, { time: 0.2, count: 1 }], speed: 0, velocity: [0, 0, 0], gravity: 0, shape: { type: 'point' }, space, maxParticles: 500 });
+  /** World y of every sub particle alive after `steps`. */
+  function subYs(space: 'world' | 'local', rate = 60, steps = 90): number[] {
+    const { inst } = play(effect([{ ...carrier(), rate }, kid(space)], 1.5), steps, 'pop', [0, 0, 0]);
+    const s = systems(inst)[1]!;
+    return Array.from({ length: s.particleNum }, (_, k) => {
+      const q = s.particles[k]! as unknown as { position: THREE.Vector3; parentMatrix?: THREE.Matrix4 };
+      const v = q.position.clone();
+      if (q.parentMatrix) v.applyMatrix4(q.parentMatrix);
+      return v.y;
+    });
+  }
+
+  for (const space of ['world', 'local'] as const)
+    it(`death sub (${space} space): every particle is born where its carrier died, also the later burst`, () => {
+      const ys = subYs(space);
+      expect(ys.length).toBeGreaterThan(40);
+      for (const y of ys) expect(y).toBeGreaterThan(0.9);
+    });
+
+  it('control: carriers 3 steps apart (no object reused at once) were already right', () => {
+    const ys = subYs('world', 20);
+    expect(ys.length).toBeGreaterThan(10);
+    for (const y of ys) expect(y).toBeGreaterThan(0.9);
+  });
+});
+
 describe('ground death fires death sub emitters', () => {
   const sub = () => pop({ bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, speed: 0, space: 'world' });
   const faller = (collision: NonNullable<Emitter['collision']>) =>

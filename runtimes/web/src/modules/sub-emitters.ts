@@ -1,6 +1,6 @@
 // FXIR `subEmitters` → quarks EmitSubParticleSystem (birth / death). A sub emitter (`sub: true`) has no phase: it emits
 // only through its parent (onlyUsedByOther), once per parent particle event.
-import { EmitSubParticleSystem, SubParticleEmitMode, type ParticleSystem } from 'three.quarks';
+import { EmitSubParticleSystem, SubParticleEmitMode, type Particle, type ParticleSystem } from 'three.quarks';
 import type { Emitter, Fxir } from '@tavlei-fx/spec';
 
 /**
@@ -13,6 +13,37 @@ export function subDuration(em: Emitter): number {
   return Math.max(lastBurst + 1 / 60, em.rate > 0 ? life : 0);
 }
 
+type Stamped = Particle & { fxSpawn?: number };
+type SubEmission = { particle?: Stamped; fxSpawn?: number };
+let spawns = 0;
+
+/**
+ * EmitSubParticleSystem that lets go of its carrier once the carrier's particle object is reused. quarks keeps the
+ * parent particle object in each sub emission and moves the emission to it every frame while `age < life`; a dead
+ * particle's object goes back to the pool and the next spawn reuses it (age 0), so an emission still running (a later
+ * burst, a rate, local-space sub particles riding its matrix) jumped to the new carrier. Every spawn now gets a stamp;
+ * an emission follows its particle only while the stamp is the one it was triggered with, else it stays where its
+ * carrier was last (Unity triggers from a copy of the dying particle: no such reuse).
+ */
+class OwnCarrierSubEmitter extends EmitSubParticleSystem {
+  private get emissions(): SubEmission[] {
+    return (this as unknown as { subEmissions: SubEmission[] }).subEmissions;
+  }
+  override initialize(particle: Particle): void {
+    (particle as Stamped).fxSpawn = ++spawns;
+  }
+  override update(particle: Particle, delta: number): void {
+    const subs = this.emissions;
+    const n = subs.length;
+    super.update(particle, delta);
+    for (let i = n; i < subs.length; i++) subs[i]!.fxSpawn = (particle as Stamped).fxSpawn;
+  }
+  override frameUpdate(delta: number): void {
+    for (const s of this.emissions) if (s.particle && s.particle.fxSpawn !== s.fxSpawn) s.particle = undefined;
+    super.frameUpdate(delta);
+  }
+}
+
 /** Adds the sub-emitter behaviours; `systems` are in `fx.emitters` order. */
 export function wireSubEmitters(fx: Fxir, systems: readonly ParticleSystem[]): void {
   fx.emitters.forEach((em, i) => {
@@ -20,7 +51,7 @@ export function wireSubEmitters(fx: Fxir, systems: readonly ParticleSystem[]): v
       const j = fx.emitters.findIndex((e) => e.id === s.emitter);
       if (j < 0) throw new Error(`emitter "${em.id}": sub emitter "${s.emitter}" not in effect\nFix the effect: npm run fx:build validates it`);
       const mode = s.trigger === 'birth' ? SubParticleEmitMode.Birth : SubParticleEmitMode.Death;
-      systems[i]!.addBehavior(new EmitSubParticleSystem(systems[i]!, false, systems[j]!.emitter, mode));
+      systems[i]!.addBehavior(new OwnCarrierSubEmitter(systems[i]!, false, systems[j]!.emitter, mode));
     }
   });
 }

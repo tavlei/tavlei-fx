@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T17:09:05.633Z",
+  "critic": "opus",
+  "fxHash": "786fb59d9cbdc60bdbf505c6173db0d1750e5e91b4a535a29c9ee890a54df103",
+  "key": {
+    "id": "screen/frost_edge",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/frost_edge",
+    "fixes": [
+      {
+        "change": "follow the screen rectangle: grow frost from the four edges and thickest in the corners; now it is a centred circle (f1-f12) that leaves the corners empty and reads as a porthole, not a full-view effect",
+        "criterion": "readability",
+        "layer": "frost_border"
+      },
+      {
+        "change": "make the inward spike tips the lightest band (white-cyan) and the base darker; the dark navy spikes (f3-f11) read as teeth or a gear",
+        "criterion": "value_colour",
+        "layer": "crystal spikes"
+      },
+      {
+        "change": "make f12 match f1 for the loop, or ease the f2 white band and f12 thick band; f1 thin ring and f12 thick ring jump",
+        "criterion": "technical",
+        "layer": "frost_border"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6,
+    "notes": "Does not read as a full-view effect: every frame (f1-f12) is a circular ring centred in the view with empty corners, like a porthole or gear. The jagged crystal fringe is toon-hard and banded, but its darkest band is on the inner tips (f3-f11) so it reads as teeth; f2 is a pure-white band and f12 a thick pale band, so the loop ends do not match.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
