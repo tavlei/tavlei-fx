@@ -1,0 +1,226 @@
+{
+ "set": "rubric-v1",
+ "variant": "status_burn_toon_fire",
+ "run": 1,
+ "latencyMs": 417,
+ "response": {
+  "model": "typesafe/jev-1.14-20261014",
+  "answers": {
+   "score_readability": {
+    "type": "score",
+    "score": 5.7,
+    "legend": {
+     "0": "Unusable in every frame: Cannot tell what it is in the frame at impact; or glow hides the shape",
+     "1": "Bad in most frames: Cannot tell what it is in the frame at impact; or glow hides the shape",
+     "2": "Cannot tell what it is in the frame at impact; or glow hides the shape",
+     "3": "Weak: mostly like \"Cannot tell what it is in the frame at impact; or glow hides the shape\", with a few good moments",
+     "4": "Just below acceptable: close to \"Role is clear at peak; silhouette muddy in some frames or on the light background\", with one clear defect of the kind \"Cannot tell what it is in the frame at impact; or glow hides the shape\"",
+     "5": "Role is clear at peak; silhouette muddy in some frames or on the light background",
+     "6": "Good: the problems of \"Role is clear at peak; silhouette muddy in some frames or on the light background\" are mostly fixed, but it is not yet \"Clear silhouette at peak and in every phase, also on light bg and when desaturated; bright solid part is hitbox-sized, glow low\"",
+     "7": "Very good: nearly \"Clear silhouette at peak and in every phase, also on light bg and when desaturated; bright solid part is hitbox-sized, glow low\", with one small flaw",
+     "8": "Clear silhouette at peak and in every phase, also on light bg and when desaturated; bright solid part is hitbox-sized, glow low",
+     "9": "Exceptional: \"Clear silhouette at peak and in every phase, also on light bg and when desaturated; bright solid part is hitbox-sized, glow low\", and nothing at all to fix"
+    },
+    "probabilities": {
+     "0": 0,
+     "1": 0.02,
+     "2": 0.02,
+     "3": 0.03,
+     "4": 0.14,
+     "5": 0.24,
+     "6": 0.21,
+     "7": 0.2,
+     "8": 0.13,
+     "9": 0.01
+    },
+    "confidence": 0.45
+   },
+   "score_value_colour": {
+    "type": "score",
+    "score": 6.81,
+    "legend": {
+     "0": "Unusable in every frame: Pure 0/100% values across layers, or 3+ fighting hues; outros as bright as the primary",
+     "1": "Bad in most frames: Pure 0/100% values across layers, or 3+ fighting hues; outros as bright as the primary",
+     "2": "Pure 0/100% values across layers, or 3+ fighting hues; outros as bright as the primary",
+     "3": "Weak: mostly like \"Pure 0/100% values across layers, or 3+ fighting hues; outros as bright as the primary\", with a few good moments",
+     "4": "Just below acceptable: close to \"Value order mostly right; one layer too saturated or two hues compete\", with one clear defect of the kind \"Pure 0/100% values across layers, or 3+ fighting hues; outros as bright as the primary\"",
+     "5": "Value order mostly right; one layer too saturated or two hues compete",
+     "6": "Good: the problems of \"Value order mostly right; one layer too saturated or two hues compete\" are mostly fixed, but it is not yet \"Highest value at the contact point, focus from contrast; palette matches the style guide and element; outros lower value, saturation and opacity\"",
+     "7": "Very good: nearly \"Highest value at the contact point, focus from contrast; palette matches the style guide and element; outros lower value, saturation and opacity\", with one small flaw",
+     "8": "Highest value at the contact point, focus from contrast; palette matches the style guide and element; outros lower value, saturation and opacity",
+     "9": "Exceptional: \"Highest value at the contact point, focus from contrast; palette matches the style guide and element; outros lower value, saturation and opacity\", and nothing at all to fix"
+    },
+    "probabilities": {
+     "0": 0.01,
+     "1": 0.02,
+     "2": 0.02,
+     "3": 0.02,
+     "4": 0.08,
+     "5": 0.05,
+     "6": 0.04,
+     "7": 0.26,
+     "8": 0.42,
+     "9": 0.08
+    },
+    "confidence": 0.47
+   },
+   "score_timing_weight": {
+    "type": "score",
+    "score": 7.02,
+    "legend": {
+     "0": "Unusable in every frame: All layers start and die together; no anticipation or no dissipation; feels floaty",
+     "1": "Bad in most frames: All layers start and die together; no anticipation or no dissipation; feels floaty",
+     "2": "All layers start and die together; no anticipation or no dissipation; feels floaty",
+     "3": "Weak: mostly like \"All layers start and die together; no anticipation or no dissipation; feels floaty\", with a few good moments",
+     "4": "Just below acceptable: close to \"Phases present; one beat too long or short; weak sense of impact\", with one clear defect of the kind \"All layers start and die together; no anticipation or no dissipation; feels floaty\"",
+     "5": "Phases present; one beat too long or short; weak sense of impact",
+     "6": "Good: the problems of \"Phases present; one beat too long or short; weak sense of impact\" are mostly fixed, but it is not yet \"Anticipation, impact, dissipation visible and proportioned; layers die at different times; fast-in slow-out; hit has weight\"",
+     "7": "Very good: nearly \"Anticipation, impact, dissipation visible and proportioned; layers die at different times; fast-in slow-out; hit has weight\", with one small flaw",
+     "8": "Anticipation, impact, dissipation visible and proportioned; layers die at different times; fast-in slow-out; hit has weight",
+     "9": "Exceptional: \"Anticipation, impact, dissipation visible and proportioned; layers die at different times; fast-in slow-out; hit has weight\", and nothing at all to fix"
+    },
+    "probabilities": {
+     "0": 0,
+     "1": 0.01,
+     "2": 0,
+     "3": 0.01,
+     "4": 0.03,
+     "5": 0.07,
+     "6": 0.11,
+     "7": 0.33,
+     "8": 0.42,
+     "9": 0.02
+    },
+    "confidence": 0.59
+   },
+   "score_layering_richness": {
+    "type": "score",
+    "score": 6.64,
+    "legend": {
+     "0": "Unusable in every frame: One or two layers; flat",
+     "1": "Bad in most frames: One or two layers; flat",
+     "2": "One or two layers; flat",
+     "3": "Weak: mostly like \"One or two layers; flat\", with a few good moments",
+     "4": "Just below acceptable: close to \"Primary plus some secondary; missing a layer that the role needs (smoke, sparks, light, decal)\", with one clear defect of the kind \"One or two layers; flat\"",
+     "5": "Primary plus some secondary; missing a layer that the role needs (smoke, sparks, light, decal)",
+     "6": "Good: the problems of \"Primary plus some secondary; missing a layer that the role needs (smoke, sparks, light, decal)\" are mostly fixed, but it is not yet \"Primary and secondary layers per the style recipe, staggered, no redundant layers; looks rich without clutter\"",
+     "7": "Very good: nearly \"Primary and secondary layers per the style recipe, staggered, no redundant layers; looks rich without clutter\", with one small flaw",
+     "8": "Primary and secondary layers per the style recipe, staggered, no redundant layers; looks rich without clutter",
+     "9": "Exceptional: \"Primary and secondary layers per the style recipe, staggered, no redundant layers; looks rich without clutter\", and nothing at all to fix"
+    },
+    "probabilities": {
+     "0": 0,
+     "1": 0.01,
+     "2": 0.01,
+     "3": 0.02,
+     "4": 0.05,
+     "5": 0.13,
+     "6": 0.17,
+     "7": 0.28,
+     "8": 0.31,
+     "9": 0.02
+    },
+    "confidence": 0.42
+   },
+   "score_style_fidelity": {
+    "type": "score",
+    "score": 5.66,
+    "legend": {
+     "0": "Unusable in every frame: Reads as another style",
+     "1": "Bad in most frames: Reads as another style",
+     "2": "Reads as another style",
+     "3": "Weak: mostly like \"Reads as another style\", with a few good moments",
+     "4": "Just below acceptable: close to \"Mostly the style; one layer breaks it (e.g. smooth gradient in toon)\", with one clear defect of the kind \"Reads as another style\"",
+     "5": "Mostly the style; one layer breaks it (e.g. smooth gradient in toon)",
+     "6": "Good: the problems of \"Mostly the style; one layer breaks it (e.g. smooth gradient in toon)\" are mostly fixed, but it is not yet \"Unmistakably the style: shape, palette, textures, motion all per its guide\"",
+     "7": "Very good: nearly \"Unmistakably the style: shape, palette, textures, motion all per its guide\", with one small flaw",
+     "8": "Unmistakably the style: shape, palette, textures, motion all per its guide",
+     "9": "Exceptional: \"Unmistakably the style: shape, palette, textures, motion all per its guide\", and nothing at all to fix"
+    },
+    "probabilities": {
+     "0": 0,
+     "1": 0.02,
+     "2": 0.02,
+     "3": 0.04,
+     "4": 0.15,
+     "5": 0.28,
+     "6": 0.12,
+     "7": 0.22,
+     "8": 0.14,
+     "9": 0.01
+    },
+    "confidence": 0.44
+   },
+   "score_technical": {
+    "type": "score",
+    "score": 4.97,
+    "legend": {
+     "0": "Unusable in every frame: Hard clipping into floor or screen, visible popping, texture edges, loop jump",
+     "1": "Bad in most frames: Hard clipping into floor or screen, visible popping, texture edges, loop jump",
+     "2": "Hard clipping into floor or screen, visible popping, texture edges, loop jump",
+     "3": "Weak: mostly like \"Hard clipping into floor or screen, visible popping, texture edges, loop jump\", with a few good moments",
+     "4": "Just below acceptable: close to \"One minor artefact (a one-frame pop, slight sprite edge)\", with one clear defect of the kind \"Hard clipping into floor or screen, visible popping, texture edges, loop jump\"",
+     "5": "One minor artefact (a one-frame pop, slight sprite edge)",
+     "6": "Good: the problems of \"One minor artefact (a one-frame pop, slight sprite edge)\" are mostly fixed, but it is not yet \"No hard clipping (soft particles), no popping at spawn/death, no sprite edges, loops seamless, flipbook ends on black\"",
+     "7": "Very good: nearly \"No hard clipping (soft particles), no popping at spawn/death, no sprite edges, loops seamless, flipbook ends on black\", with one small flaw",
+     "8": "No hard clipping (soft particles), no popping at spawn/death, no sprite edges, loops seamless, flipbook ends on black",
+     "9": "Exceptional: \"No hard clipping (soft particles), no popping at spawn/death, no sprite edges, loops seamless, flipbook ends on black\", and nothing at all to fix"
+    },
+    "probabilities": {
+     "0": 0.01,
+     "1": 0.06,
+     "2": 0.09,
+     "3": 0.08,
+     "4": 0.2,
+     "5": 0.16,
+     "6": 0.1,
+     "7": 0.16,
+     "8": 0.12,
+     "9": 0.02
+    },
+    "confidence": 0.24
+   },
+   "check_toon_bands": {
+    "type": "noul",
+    "noul": 0.76
+   },
+   "check_toon_hard_edges": {
+    "type": "noul",
+    "noul": 0.73
+   },
+   "check_toon_smoke_flat": {
+    "type": "noul",
+    "noul": 0.75
+   },
+   "check_toon_no_gradient_core": {
+    "type": "noul",
+    "noul": 0.79
+   },
+   "check_toon_scale_pop": {
+    "type": "noul",
+    "noul": 0.77
+   },
+   "check_all_primary_brightest": {
+    "type": "noul",
+    "noul": 0.6
+   },
+   "check_light_bg_ok": {
+    "type": "noul",
+    "noul": 0.88
+   }
+  },
+  "usage": {
+   "input_tokens": 13417,
+   "output_tokens": 247,
+   "cost": 0.000563514,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000563514,
+    "upstream_inference_prompt_cost": 0.000563514,
+    "upstream_inference_completions_cost": 0
+   }
+  },
+  "id": "gen-dec-1796431982-Gjb0npbdh8I7mAmltNiY",
+  "provider": "TypeSafe"
+ }
+}

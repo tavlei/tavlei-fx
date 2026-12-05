@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { criticPaths, loadReviews, nextRound, nextStep } from '../critic';
 import type { CritiqueInput } from '../critic-common';
 import { jevCritique, loadJevCfg } from '../critic-jev';
+import { QUESTION_SETS } from '../jev-question-sets';
 import { localCritique, loadLocalCfg } from '../critic-local';
 import { BatchManifest, readRecord, Review, writeRecord, type CheckReport, type Rules } from '../records';
 import { filterReviewPath, repoRoot } from '../repo';
@@ -58,16 +59,19 @@ export async function filterBatch(root: string, batch: string, backend: 'jev' | 
 
 export async function run(args: string[]): Promise<number> {
   const bi = args.indexOf('--backend');
+  const qi = args.indexOf('--questions');
   const backend = bi >= 0 ? args[bi + 1] : 'local';
-  const batch = args.find((a, i) => !a.startsWith('--') && i !== bi + 1);
-  if (!batch || (backend !== 'jev' && backend !== 'local')) {
-    process.stderr.write('usage: npm run factory -- critic-local <batch> [--backend jev|local]\n');
+  const questions = qi >= 0 ? args[qi + 1] : undefined;
+  const values = new Set([bi, qi].filter((i) => i >= 0).map((i) => i + 1));
+  const batch = args.find((a, i) => !a.startsWith('--') && !values.has(i));
+  if (!batch || (backend !== 'jev' && backend !== 'local') || (questions !== undefined && !QUESTION_SETS[questions])) {
+    process.stderr.write(`usage: npm run factory -- critic-local <batch> [--backend jev|local] [--questions ${Object.keys(QUESTION_SETS).join('|')}]\n`);
     return 1;
   }
   const root = repoRoot();
   try {
     const critique: Critique = backend === 'jev'
-      ? (i) => jevCritique(i, loadJevCfg(root), { root })
+      ? (i) => jevCritique(i, loadJevCfg(root), { root, questionSet: questions })
       : (i) => localCritique(i, loadLocalCfg(root), { root });
     for (const l of await filterBatch(root, batch, backend, critique)) process.stdout.write(`${l}\n`);
     return 0;
