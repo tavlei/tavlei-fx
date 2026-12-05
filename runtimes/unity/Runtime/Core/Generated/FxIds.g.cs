@@ -7,9 +7,22 @@ namespace Tavlei.Fx
         {
             public const string Pillar = "beam/pillar";
         }
+        public static class Chain
+        {
+            public const string Lightning = "chain/lightning";
+        }
         public static class EnvironmentLoop
         {
             public const string Torch = "environment_loop/torch";
+        }
+        public static class Heal
+        {
+            public const string Burst = "heal/burst";
+        }
+        public static class MagicCircle
+        {
+            public const string Ground = "magic_circle/ground";
+            public const string Summon = "magic_circle/summon";
         }
         public static class Pickup
         {
@@ -23,16 +36,28 @@ namespace Tavlei.Fx
         {
             public const string Dome = "shield/dome";
         }
+        public static class SkyStrike
+        {
+            public const string LightningStrike = "sky_strike/lightning_strike";
+        }
         public static class Slash
         {
             public const string Arc = "slash/arc";
         }
+        public static class SmokeCloud
+        {
+            public const string Puff = "smoke_cloud/puff";
+        }
         public static class Status
         {
             public const string Burn = "status/burn";
+            public const string Chill = "status/chill";
+            public const string Freeze = "status/freeze";
+            public const string Poison = "status/poison";
+            public const string Stun = "status/stun";
         }
-        public static readonly string[] All = { "beam/pillar", "environment_loop/torch", "pickup/coin", "projectile/orb", "shield/dome", "slash/arc", "status/burn" };
+        public static readonly string[] All = { "beam/pillar", "chain/lightning", "environment_loop/torch", "heal/burst", "magic_circle/ground", "magic_circle/summon", "pickup/coin", "projectile/orb", "shield/dome", "sky_strike/lightning_strike", "slash/arc", "smoke_cloud/puff", "status/burn", "status/chill", "status/freeze", "status/poison", "status/stun" };
         /// <summary>Every authored effect and style, "role/variant/style".</summary>
-        public static readonly string[] Keys = { "beam/pillar/toon", "environment_loop/torch/toon", "pickup/coin/toon", "projectile/orb/toon", "shield/dome/toon", "slash/arc/realistic", "status/burn/toon" };
+        public static readonly string[] Keys = { "beam/pillar/toon", "chain/lightning/toon", "environment_loop/torch/toon", "heal/burst/toon", "magic_circle/ground/toon", "magic_circle/summon/toon", "pickup/coin/toon", "projectile/orb/toon", "shield/dome/toon", "sky_strike/lightning_strike/toon", "slash/arc/realistic", "smoke_cloud/puff/toon", "status/burn/toon", "status/chill/toon", "status/freeze/toon", "status/poison/toon", "status/stun/toon" };
     }
 }
