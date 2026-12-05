@@ -28,8 +28,8 @@ const END = 2.8;
 const P = LOOP_END - INTRO;
 
 /** Column height and base radius (m): the tier's main read. */
-const H = 1.1;
-const R = 0.14;
+const H = 1.3;
+const R = 0.19;
 
 /** Flat mesh texture: one inner cell of a 4 x 4 sheet over `disc` lies inside the disc, so a mesh is one flat colour. */
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
@@ -72,7 +72,7 @@ const c = {
 const PIECES: PieceDef[] = [
   {
     id: 'base_ring', look: flat(c.edge, 0.85), delay: 0, out: 0.42,
-    em: { size: 0.68, render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 } },
+    em: { size: 0.85, render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 } },
   },
   { id: 'edge', look: flat(c.edge, 0.8), delay: 0.04, out: 0.36, em: { size: 1, ...spire(R, H, 0.22, 'front') } },
   { id: 'body', look: flat(c.body, 0.7), delay: 0.06, out: 0.33, em: { size: 1, ...spire(R * 0.78, H * 0.97, 0.22, 'front') } },
@@ -103,7 +103,7 @@ const extras: Emitter[] = [
   },
   {
     // Pulse: a thin ring runs out from the base once per period.
-    id: 'pulse', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: 0.6, speed: 0, size: 0.68, rate: 0,
+    id: 'pulse', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: 0.6, speed: 0, size: 0.85, rate: 0,
     bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
     colorOverLifetime: bandsAt([[0, c.hi, 0.95], [0.3, c.body, 0.8], [0.7, c.body, 0.35]]),
     sizeOverLifetime: [[0, 1], [0.3, 1.45], [1, 1.75]],
@@ -145,11 +145,12 @@ const extras: Emitter[] = [
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
-    // Motes: a few small stars drift up beside the column and pop away.
-    id: 'motes', phase: 'loop', anchor: 'source', loop: true, maxParticles: 8, lifetime: [0.7, 0.9], speed: 0,
-    size: [0.07, 0.09], rate: 8, bursts: [], rotation: [-20, 20], shape: { type: 'circle', radius: R * 1.9 }, space: 'local',
-    velocity: [0, 0.6, 0], colorOverLifetime: bandsAt([[0, c.core, 1], [0.4, c.hi, 1], [0.75, c.edge, 0.8]]),
-    sizeOverLifetime: [[0, 0.2], [0.15, 1.2], [0.4, 1], [1, 0]],
+    // Motes: small and larger stars (about four large ones a second) float up along the beam with a scale pop and pop
+    // away, so the hold stays alive between the tip glints.
+    id: 'motes', phase: 'loop', anchor: 'source', loop: true, maxParticles: 14, lifetime: [0.8, 1.0], speed: 0,
+    size: [0.07, 0.18], rate: 10, bursts: [], rotation: [-20, 20], shape: { type: 'circle', radius: R * 1.7 }, space: 'local',
+    velocity: [0, 1.0, 0], colorOverLifetime: bandsAt([[0, c.core, 1], [0.45, c.hi, 1], [0.75, c.body, 0.85]]),
+    sizeOverLifetime: [[0, 0.2], [0.12, 1.25], [0.25, 1], [0.8, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {

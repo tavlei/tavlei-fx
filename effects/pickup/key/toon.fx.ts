@@ -1,11 +1,11 @@
 // pickup/key, toon (neutral): marks a key to collect and confirms the collection. Its read is tall and narrow, not a
 // round token. Loop (idle): a tall six-ray glint (long arm vertical) in three value bands (dark outline, light body, pale
-// warm-cream heart) that dips, scale-pops and settles on a steady beat (every 0.8 s); light dashes with a dark back
-// band rise above the key like a beacon; small warm-cream stars pop on and off around it between beats. Proc (collect):
-// a big six-ray flash with a dark outline (the hottest, largest frame), a dark-backed light streak that zips straight up
-// and squashes as it slows, crescent swooshes that spin out and step down, and short sparks. Element neutral: value bands
-// of the neutral ramp; the only hue is a pale warm accent on the glint heart and the twinkles (a secondary accent, per the
-// toon guide), chosen by Claude to give the grey key a brass hint, not set by the owner. Numbers are art, tuned by eye.
+// warm-cream heart) that dips, scale-pops and settles on a steady beat (every 0.8 s); white and warm arcs flicker on
+// around a tilted ring about the key at a new angle each time (the circling secondary layer); small warm-cream stars pop
+// around it between beats. Proc (collect): a big six-ray flash with a dark outline (the hottest, largest frame), a light
+// streak that zips straight up and squashes as it slows, and short sparks. Element neutral: value bands of the neutral
+// ramp; the only hue is a pale warm accent (glint heart, arcs, twinkles, sparks), a secondary accent per the toon guide,
+// chosen by Claude to give the grey key a brass hint, not set by the owner. Numbers are art, tuned by eye on the renders.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -30,6 +30,8 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render' | '
 }
 
 const LOOP_END = 1.6;
+/** A held full-alpha cell of `disc`: a flat solid fill for meshes. */
+const SOLID = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 /** Glint beat: one per 0.8 s. Each glint dips (anticipation), pops past its size, settles and shrinks into the next. */
 const BEAT = 0.8;
 const GLINT_POP: [number, number][] = [[0, 0.6], [0.07, 0.45], [0.16, 1.35], [0.28, 0.95], [0.8, 0.9], [1, 0.6]];
@@ -50,21 +52,6 @@ export default defineEffect({
   defaultElement: 'neutral',
   elements: { neutral: { gradients: {} } },
   emitters: [
-    // Beacon: dashes rising above the key. A dark back dash under a light one, so they read on both backgrounds.
-    em({
-      id: 'beacon_back', phase: 'loop', loop: true, maxParticles: 6, lifetime: 0.8, size: 0.16, rate: 5,
-      bursts: [{ time: 0, count: 2 }], shape: { type: 'circle', radius: 0.18 }, space: 'world', velocity: [0, 0.9, 0],
-      colorOverLifetime: bandsAt([[0, N[1], 0], [0.1, N[1], 1], [0.75, N[1], 0.6]]),
-      sizeOverLifetime: [[0, 0.4], [0.15, 1], [0.75, 1], [1, 0]],
-      render: { mode: 'stretched', stretch: 0.5, texture: 'streak', blend: 'alpha', intensity: 1 },
-    }),
-    em({
-      id: 'beacon', phase: 'loop', loop: true, maxParticles: 6, lifetime: 0.8, size: 0.1, rate: 5,
-      bursts: [{ time: 0, count: 2 }], shape: { type: 'circle', radius: 0.18 }, space: 'world', velocity: [0, 0.9, 0],
-      colorOverLifetime: bandsAt([[0, N[4], 0], [0.1, N[4], 1], [0.4, N[3], 1], [0.75, N[2], 0.8]]),
-      sizeOverLifetime: [[0, 0.4], [0.15, 1], [0.75, 1], [1, 0]],
-      render: { mode: 'stretched', stretch: 0.42, texture: 'streak', blend: 'alpha', intensity: 1 },
-    }),
     // Glint outline: the darkest band, clearly larger, so the six-ray shape reads on light ground.
     em({
       id: 'glint_back', phase: 'loop', loop: true, maxParticles: 3, lifetime: BEAT, size: 1.3, rate: 1 / BEAT, rotation: 90,
@@ -94,14 +81,20 @@ export default defineEffect({
       sizeOverLifetime: [[0, 0], [0.2, 1.25], [0.45, 1], [1, 0]],
       render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
     }),
-    // Collect: the key's light zips straight up (long while fast), squashes as it slows and pops away.
+    // Orbit: short arcs flicker on around a tilted ring about the key, at a new angle each time, so the hold has a
+    // secondary layer that keeps circling between the glint beats. Each arc steps white, warm cream, mid grey, dark grey
+    // over its short life, so every frame holds light arcs (dark ground) and grey arcs (light ground) on the ring.
     em({
-      id: 'zip_back', phase: 'proc', lifetime: 0.34, size: 0.42, space: 'world', velocity: [0, 5.5, 0], gravity: 15,
-      bursts: [{ time: 0.02, count: 1 }],
-      colorOverLifetime: bandsAt([[0, N[1], 1], [0.6, N[0], 1]]),
-      sizeOverLifetime: ZIP_SIZE,
-      render: { mode: 'stretched', stretch: 0.13, texture: 'streak', blend: 'alpha', intensity: 1 },
+      id: 'orbit', phase: 'loop', loop: true, maxParticles: 6, lifetime: 0.3, size: 1, rate: 12, textureSheet: SOLID,
+      bursts: [{ time: 0, count: 3 }], rotation3d: [68, [0, 360], 0],
+      colorOverLifetime: bandsAt([[0, N[4], 1], [0.25, WARM, 1], [0.5, N[2], 1], [0.78, N[1], 1]]),
+      sizeOverLifetime: [[0, 0.85], [0.25, 1.05], [1, 1]],
+      render: {
+        mode: 'mesh', mesh: { procedural: 'crescent', radius: 0.48, width: 0.085, arc: 70, segments: 20 },
+        texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none',
+      },
     }),
+    // Collect: the key's light zips straight up (long while fast), squashes as it slows and pops away.
     em({
       id: 'zip', phase: 'proc', lifetime: 0.34, size: 0.24, space: 'world', velocity: [0, 5.5, 0], gravity: 15,
       bursts: [{ time: 0.02, count: 1 }],
@@ -109,18 +102,10 @@ export default defineEffect({
       sizeOverLifetime: ZIP_SIZE,
       render: { mode: 'stretched', stretch: 0.12, texture: 'streak', blend: 'alpha', intensity: 1 },
     }),
-    // Collect: crescent swooshes spin out to the sides and step down in value.
-    em({
-      id: 'swooshes', phase: 'proc', maxParticles: 6, lifetime: [0.36, 0.44], size: [0.42, 0.5], speed: [2.0, 2.5],
-      bursts: [{ time: 0.03, count: 6 }], shape: { type: 'circle', radius: 0.15 }, space: 'local', rotation: [0, 360],
-      colorOverLifetime: bandsAt([[0, N[4], 1], [0.3, N[3], 1], [0.6, N[2], 1], [0.85, N[1], 1]]),
-      sizeOverLifetime: [[0, 0.4], [0.2, 1.15], [0.6, 1], [1, 0]],
-      render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
-    }),
     // Collect: short sparks spray up and out, falling a little.
     em({
       id: 'sparks', phase: 'proc', maxParticles: 12, lifetime: [0.3, 0.42], size: [0.07, 0.09], speed: [3, 4],
-      bursts: [{ time: 0.02, count: 10 }], shape: { type: 'cone', angle: 60, radius: 0.05 }, space: 'world', gravity: 6,
+      bursts: [{ time: 0.02, count: 12 }], shape: { type: 'cone', angle: 60, radius: 0.05 }, space: 'world', gravity: 6,
       colorOverLifetime: bandsAt([[0, N[4], 1], [0.35, WARM, 1], [0.7, N[2], 1]]),
       sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]],
       render: { mode: 'stretched', stretch: 0.045, texture: 'streak', blend: 'alpha', intensity: 1 },

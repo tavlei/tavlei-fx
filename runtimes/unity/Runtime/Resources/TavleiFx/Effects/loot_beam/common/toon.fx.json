@@ -638,10 +638,10 @@
         "cull": "front",
         "intensity": 1,
         "mesh": {
-          "height": 0.8,
+          "height": 1.05,
           "procedural": "cone",
-          "radiusBottom": 0.13,
-          "radiusTop": 0.0286,
+          "radiusBottom": 0.15,
+          "radiusTop": 0.033,
           "segments": 24
         },
         "mode": "mesh",
@@ -710,10 +710,10 @@
         "cull": "front",
         "intensity": 1,
         "mesh": {
-          "height": 0.8,
+          "height": 1.05,
           "procedural": "cone",
-          "radiusBottom": 0.13,
-          "radiusTop": 0.0286,
+          "radiusBottom": 0.15,
+          "radiusTop": 0.033,
           "segments": 24
         },
         "mode": "mesh",
@@ -778,10 +778,10 @@
         "cull": "front",
         "intensity": 1,
         "mesh": {
-          "height": 0.8,
+          "height": 1.05,
           "procedural": "cone",
-          "radiusBottom": 0.13,
-          "radiusTop": 0.0286,
+          "radiusBottom": 0.15,
+          "radiusTop": 0.033,
           "segments": 24
         },
         "mode": "mesh",
@@ -846,10 +846,10 @@
         "cull": "front",
         "intensity": 1,
         "mesh": {
-          "height": 0.776,
+          "height": 1.0185,
           "procedural": "cone",
-          "radiusBottom": 0.1014,
-          "radiusTop": 0.022308,
+          "radiusBottom": 0.11699999999999999,
+          "radiusTop": 0.02574,
           "segments": 24
         },
         "mode": "mesh",
@@ -918,10 +918,10 @@
         "cull": "front",
         "intensity": 1,
         "mesh": {
-          "height": 0.776,
+          "height": 1.0185,
           "procedural": "cone",
-          "radiusBottom": 0.1014,
-          "radiusTop": 0.022308,
+          "radiusBottom": 0.11699999999999999,
+          "radiusTop": 0.02574,
           "segments": 24
         },
         "mode": "mesh",
@@ -986,10 +986,10 @@
         "cull": "front",
         "intensity": 1,
         "mesh": {
-          "height": 0.776,
+          "height": 1.0185,
           "procedural": "cone",
-          "radiusBottom": 0.1014,
-          "radiusTop": 0.022308,
+          "radiusBottom": 0.11699999999999999,
+          "radiusTop": 0.02574,
           "segments": 24
         },
         "mode": "mesh",
@@ -1058,7 +1058,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.325,
+      "size": 0.375,
       "sizeOverLifetime": [
         [
           0,
@@ -1115,7 +1115,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.325,
+      "size": 0.375,
       "sizeOverLifetime": [
         [
           0,
@@ -1168,7 +1168,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.325,
+      "size": 0.375,
       "sizeOverLifetime": [
         [
           0,
@@ -1217,10 +1217,10 @@
         "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 0.6880000000000001,
+          "height": 0.903,
           "procedural": "cone",
-          "radiusBottom": 0.0468,
-          "radiusTop": 0.01404,
+          "radiusBottom": 0.054,
+          "radiusTop": 0.0162,
           "segments": 24
         },
         "mode": "mesh",
@@ -1290,10 +1290,10 @@
         "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 0.6880000000000001,
+          "height": 0.903,
           "procedural": "cone",
-          "radiusBottom": 0.0468,
-          "radiusTop": 0.01404,
+          "radiusBottom": 0.054,
+          "radiusTop": 0.0162,
           "segments": 24
         },
         "mode": "mesh",
@@ -1359,10 +1359,10 @@
         "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 0.6880000000000001,
+          "height": 0.903,
           "procedural": "cone",
-          "radiusBottom": 0.0468,
-          "radiusTop": 0.01404,
+          "radiusBottom": 0.054,
+          "radiusTop": 0.0162,
           "segments": 24
         },
         "mode": "mesh",
@@ -1639,7 +1639,15 @@
         },
         {
           "count": 1,
+          "time": 0.75
+        },
+        {
+          "count": 1,
           "time": 1.25
+        },
+        {
+          "count": 1,
+          "time": 1.75
         }
       ],
       "colorOverLifetime": [
@@ -1685,9 +1693,9 @@
         }
       ],
       "id": "pulse",
-      "lifetime": 0.55,
+      "lifetime": 0.9,
       "loop": true,
-      "maxParticles": 2,
+      "maxParticles": 3,
       "phase": "loop",
       "rate": 0,
       "render": {
@@ -1703,15 +1711,19 @@
       "sizeOverLifetime": [
         [
           0,
-          1.1
+          1.05
         ],
         [
-          0.25,
-          1.5
+          0.2,
+          1.35
+        ],
+        [
+          0.6,
+          1.75
         ],
         [
           1,
-          1.8
+          2
         ]
       ],
       "space": "local",
@@ -1789,7 +1801,7 @@
       "speed": 0,
       "velocity": [
         0,
-        0.888888888888889,
+        1.1666666666666667,
         0
       ]
     },
@@ -1875,7 +1887,7 @@
       "speed": 0,
       "velocity": [
         0,
-        0.888888888888889,
+        1.1666666666666667,
         0
       ]
     },
@@ -1934,7 +1946,7 @@
         20
       ],
       "shape": {
-        "radius": 0.247,
+        "radius": 0.285,
         "type": "circle"
       },
       "size": [
@@ -2027,7 +2039,7 @@
         20
       ],
       "shape": {
-        "radius": 0.26,
+        "radius": 0.3,
         "type": "sphere"
       },
       "size": [

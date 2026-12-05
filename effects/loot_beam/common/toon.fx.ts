@@ -29,8 +29,8 @@ const END = 2.8;
 const P = LOOP_END - INTRO;
 
 /** Column height and base radius (m): the tier's main read. */
-const H = 0.8;
-const R = 0.13;
+const H = 1.05;
+const R = 0.15;
 
 /** Flat mesh texture: one inner cell of a 4 x 4 sheet over `disc` lies inside the disc, so a mesh is one flat colour. */
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
@@ -111,11 +111,12 @@ const extras: Emitter[] = [
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
-    // Pulse: on each beat's peak a thin ring runs out from the base, white first, then slate, and fades.
-    id: 'pulse', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: 0.55, speed: 0, size: 0.62, rate: 0,
-    bursts: [{ time: 0.25, count: 1 }, { time: 1.25, count: 1 }], shape: { type: 'point' }, space: 'local',
+    // Pulse: staggered rings run out from the base every quarter period (two on the beats), so one or two are always
+    // on their way out; white first, then slate, and fade.
+    id: 'pulse', phase: 'loop', anchor: 'source', loop: true, maxParticles: 3, lifetime: 0.9, speed: 0, size: 0.62, rate: 0,
+    bursts: [0.25, 0.75, 1.25, 1.75].map((time) => ({ time, count: 1 })), shape: { type: 'point' }, space: 'local',
     colorOverLifetime: bandsAt([[0, c.core, 1], [0.25, c.hi, 0.9], [0.5, c.edge, 0.7], [0.75, c.edge, 0.35]]),
-    sizeOverLifetime: [[0, 1.1], [0.25, 1.5], [1, 1.8]],
+    sizeOverLifetime: [[0, 1.05], [0.2, 1.35], [0.6, 1.75], [1, 2.0]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {

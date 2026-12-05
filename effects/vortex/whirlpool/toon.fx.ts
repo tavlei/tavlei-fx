@@ -1,8 +1,9 @@
 // vortex/whirlpool, toon (water): a flat swirl in the water that holds its place and drags things down. Intro: a
 // ripple runs out and the funnel sinks open past full size, throwing a few drops; loop: a shallow bowl of two water
-// bands (deep and mid) spiralling down to a point, thin foam streaks on it, a flat skirt of foam crescents spiralling in
-// round its lip, ripples closing in on the lip and drops flicked up and falling back; everything turns once per loop
-// cycle (no seam). Outro: the bowl fills back in, a splash jumps up from the centre and a last ring of foam runs out.
+// bands (a dark see-through deep band and a mid band) spiralling down to a point, a closed white foam lip (the
+// brightest value), a flat skirt of foam crescents spiralling in round it, ripples closing in on the lip and drops
+// flicked up and falling back; everything turns once per loop cycle (no seam). Outro: the bowl fills back in, a splash
+// jumps up from the centre and a closed last ring of foam runs out.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -30,17 +31,17 @@ const look = (p: Palette): Record<string, Gradient> => ({
   open_ripple: bandsAt([[0, p[4], 1], [0.35, p[3], 0.9], [0.7, p[2], 0.5]]),
   open_bowl: bandsAt([[0, p[2], 1]]),
   open_drops: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-  deep: bandsAt([[0, p[1], 1]]),
-  mid: bandsAt([[0, p[2], 1]]),
-  foam: bandsAt([[0, p[4], 1]]),
+  deep: bandsAt([[0, p[1], 0.72]]),
+  mid: bandsAt([[0, p[2], 0.9]]),
+  lip_a: bandsAt([[0, p[4], 1]]),
+  lip_b: bandsAt([[0, p[4], 1]]),
   skirt: bandsAt([[0, p[3], 1]]),
   ripples: bandsAt([[0, p[3], 0], [0.12, p[3], 0.9], [0.6, p[2], 0.8]]),
-  flecks: bandsAt([[0, p[4], 1], [0.55, p[3], 1]]),
   drops: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-  fill: bandsAt([[0, p[2], 1]]),
-  fill_foam: bandsAt([[0, p[4], 1]]),
+  fill: bandsAt([[0, p[2], 0.9]]),
   splash: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.7]]),
-  splash_ring: bandsAt([[0, p[3], 0.85], [0.35, p[2], 0.55], [0.7, p[2], 0.25]]),
+  splash_ring_a: bandsAt([[0, p[3], 0.85], [0.35, p[2], 0.55], [0.7, p[2], 0.25]]),
+  splash_ring_b: bandsAt([[0, p[3], 0.85], [0.35, p[2], 0.55], [0.7, p[2], 0.25]]),
 });
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p)]));
 const BASE = ELEMENTS.water!;
@@ -65,13 +66,12 @@ const meshLayer = (id: string, mesh: typeof bowl | typeof skirt, kind: 'wide' | 
   id, ...cycle, size: scale, textureSheet: turning(startFrame), ...(mesh === bowl ? { rotation3d: FLIP } : {}),
   render: { mode: 'mesh', mesh, texture: STRIPES(kind), blend: 'alpha', intensity: 1, cull: 'none' },
 });
-/** A thin water ring lying flat (r = 1 m at size 1), cut open by the disc mask into a long foam arc with tapered ends;
- * a random yaw puts the gap anywhere. */
-const ripple = (width: number) => ({
-  mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner: 1 - width, outer: 1, segments: 64 }, texture: 'disc' as const,
+/** A thin water ring lying flat (r = `outer` m at size 1), cut open by the disc mask into a long foam arc with tapered
+ * ends; a random yaw puts the gap anywhere. Two of them half a turn apart make a closed ring of even width. */
+const ripple = (width: number, outer = 1) => ({
+  mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner: outer - width, outer, segments: 64 }, texture: 'disc' as const,
   blend: 'alpha' as const, intensity: 1, cull: 'none' as const,
 });
-const flat = (texture: 'crescent') => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1 });
 
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   // Intro: a ripple runs out, the bowl sinks open past full size, a few drops jump.
@@ -90,22 +90,22 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     velocity: [0, 2.6, 0], gravity: 9, sizeOverLifetime: [[0, 0.5], [0.2, 1.2], [0.5, 1], [1, 0.4]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
-  // Loop: two water bands (deep, then mid half a turn on, so together they fill the bowl), foam streaks on top.
+  // Loop: two water bands, a dark see-through deep band and the mid band half a turn on (so together they fill the
+  // bowl). The mid copy is a little smaller, so it sits clear above the deep one (no depth fight on the shared edges).
   meshLayer('deep', bowl, 'wide'),
-  meshLayer('mid', bowl, 'wide', 32),
-  meshLayer('foam', bowl, 'thin', 0, 0.97),
+  meshLayer('mid', bowl, 'wide', 32, 0.96),
   meshLayer('skirt', skirt, 'thin'),
+  // The foam lip: the brightest value, a closed white ring round the mouth (two arcs half a turn apart).
+  ...(['lip_a', 'lip_b'] as const).map((id) => ({
+    id, ...cycle, rotation3d: [0, id === 'lip_a' ? 0 : 180, 0] as [number, number, number],
+    sizeOverLifetime: [[0, 1], [0.06, 1.05], [0.2, 1], [0.5, 1], [0.56, 1.05], [0.7, 1], [1, 1]] as [number, number][],
+    render: ripple(0.1, 1.24),
+  })),
   {
     // Ripples closing in on the lip: the pull.
     id: 'ripples', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 1.5, bursts: [{ time: 0, count: 1 }],
     maxParticles: 3, lifetime: 1, speed: 0, size: 2.1, shape: { type: 'point' }, rotation3d: [0, [0, 360], 0],
     sizeOverLifetime: [[0, 1], [1, 0.6]], render: ripple(0.05),
-  },
-  {
-    // Foam flecks: crescents flicking on the lip at random angles.
-    id: 'flecks', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 8, bursts: [{ time: 0, count: 2 }],
-    maxParticles: 4, lifetime: 0.3, speed: 0, size: [2.7, 3], rotation: [0, 360], shape: { type: 'point' },
-    sizeOverLifetime: [[0, 0.88], [0.25, 1.02], [1, 0.94]], render: flat('crescent'),
   },
   {
     // Drops flicked up off the lip, falling back.
@@ -120,20 +120,18 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     sizeOverLifetime: [[0, 1], [0.35, 1.06], [1, 0]],
   },
   {
-    ...meshLayer('fill_foam', bowl, 'thin', 0, 0.97), phase: 'outro', loop: false, maxParticles: 1, lifetime: 0.25,
-    sizeOverLifetime: [[0, 1], [0.35, 1.06], [1, 0]],
-  },
-  {
     id: 'splash', phase: 'outro', anchor: 'source', space: 'local', loop: false, rate: 0, bursts: [{ time: 0.1, count: 12 }],
     maxParticles: 12, lifetime: [0.4, 0.48], speed: [1, 1.8], size: [0.14, 0.2], shape: { type: 'sphere', radius: 0.15 },
     velocity: [0, 3.4, 0], gravity: 10, sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [0.5, 1], [1, 0.3]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
-  {
-    id: 'splash_ring', phase: 'outro', anchor: 'source', space: 'local', loop: false, rate: 0, bursts: [{ time: 0.1, count: 1 }],
-    maxParticles: 1, lifetime: 0.4, speed: 0, size: 2.1, shape: { type: 'point' }, rotation3d: [0, [0, 360], 0],
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.8], [1, 1]], render: ripple(0.08),
-  },
+  // The last foam ring runs out closed (two arcs half a turn apart) and fades evenly.
+  ...(['splash_ring_a', 'splash_ring_b'] as const).map((id) => ({
+    id, phase: 'outro' as const, anchor: 'source' as const, space: 'local' as const, loop: false, rate: 0,
+    bursts: [{ time: 0.1, count: 1 }], maxParticles: 1, lifetime: 0.4, speed: 0, size: 2.1, shape: { type: 'point' as const },
+    rotation3d: [0, id === 'splash_ring_a' ? 30 : 210, 0] as [number, number, number],
+    sizeOverLifetime: [[0, 0.3], [0.35, 0.8], [1, 1]] as [number, number][], render: ripple(0.08),
+  })),
 ];
 
 export default defineEffect({
