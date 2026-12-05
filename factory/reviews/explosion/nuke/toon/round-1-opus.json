@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:36:21.609Z",
+  "critic": "opus",
+  "fxHash": "63d37e5653bdf249ec8591309cdbbb58c246a3c012a587a9371512b043855a0a",
+  "key": {
+    "id": "explosion/nuke",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/nuke",
+    "fixes": [
+      {
+        "change": "Build a mushroom: a rising stem column (stacked lobed puffs moving up) and a wide flattened cap that grows and rolls at the top from frame 3 on; today frames 2-3 are a round fireball like a large explosion.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Smoke must keep the mushroom shape (cap wider than stem, base skirt/ground ring) through frames 4-9 instead of drifting into scattered clusters.",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add a wide flat ground shockwave ring at the base that outlives the flash, to sell the ultimate tier scale.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Frames 2-3 read as a round fireball with a ring, the same silhouette as explosion/large; no stem or cap appears at any frame. Frames 4-9 smoke is scattered lobed puffs with no mushroom shape. Ultimate tier is not visibly bigger than a large explosion.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

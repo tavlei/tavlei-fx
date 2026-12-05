@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:25:05.368Z",
+  "critic": "opus",
+  "fxHash": "8644ad5d47516d72f5e74287e26b5a02f6531e1bf9340cd1734464a3c34399ca",
+  "key": {
+    "id": "sky_strike/meteor",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/meteor",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear sky strike in fire and ice: the ground telegraph fills in frames 1-4, a lobed meteor drops onto it in frames 3-5, a white-warm flash and burst read cleanly in frames 5-7, then opaque smoke shrinks out by frame 10 with nothing left in frames 11-12. The fireball centre is now clean (frame 6) and the light sheet keeps every phase readable. Weak spots: the meteor still reads as a flower-shaped puff rather than a rock (frames 3-5), and the smoke is one flat dark mass that is barely visible on the dark sheet (frame 9).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:05:35.894Z",
+  "critic": "opus",
+  "fxHash": "2b9bc3eec25f84c3c4bce244494c2e4b8812555612cf39db8d9026d7a5d42b1f",
+  "key": {
+    "id": "impact/flash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/flash",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Scale pop from a small burst in frame 1 to a cream core and star spikes in frame 2, then a dashed ring (frame 3), ring outro (frames 4-5) and smoke puffs that darken and drift (frames 6-11): clear phases with layers dying at different times. The core turns a flat grey-brown disc in frame 4, which is a little muddy, and only three small puffs remain in frames 6-11. It reads well on the light sheet in all frames, with the brown spikes as natural outlines (frames 2-4).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
