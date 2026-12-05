@@ -29,12 +29,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: movement/footstep
       style: toon
     renderedHash: d8288600bd3b6a19da9798af545294574d43ac5eff4588f534fb6fc35f4572cf
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - movement/slide:earth:toon:basic
     checks:
@@ -60,12 +61,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: movement/slide
       style: toon
     renderedHash: 0be01df52caf07409c772576f20246cd3a5b503cb919e60a70cd8ea638e2fdf6
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - movement/swim:water:toon:basic
     checks:
@@ -91,12 +93,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: movement/swim
       style: toon
     renderedHash: 8d20ccf4c444296192cbb939780bbde6f3b13098b83026492e9a4ccc39acfcce
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - movement/jump:wind:toon:basic
     checks:
@@ -122,12 +125,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: movement/jump
       style: toon
     renderedHash: c890d7c15da04abad24a27eff0f64ce8e16b9434f1e1f4a0bead473ed03ee0ac
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/curse:dark:toon:basic
     checks:
@@ -153,12 +157,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/curse
       style: toon
     renderedHash: 6dd5f0398b8a31916447dfdba5c13136fb34fae9d3f5eff2b741e37b6f35bca1
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/fear:dark:toon:basic
     checks:
@@ -184,12 +189,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/fear
       style: toon
     renderedHash: 31805f1a1963878b5c6d43bbe740de8c86c9000041635337059cd925e8d45fe9
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/invulnerable:holy:toon:basic
     checks:
@@ -215,12 +221,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/invulnerable
       style: toon
     renderedHash: 65d5ccb12ecb22dd8749511fe35d08ab7f679b6dfdb9b0d4bddb6019d18d8c9c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - weather/sandstorm:earth:toon:idle
     checks:
@@ -246,12 +253,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weather/sandstorm
       style: toon
     renderedHash: b686d4a650bd57261dda410cd05b7c59d81a61f3e007876d417ebb27b65ca124
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/leaves:nature:toon:idle
     checks:
@@ -277,12 +285,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weather/leaves
       style: toon
     renderedHash: dbdac3c4c6f267710f1ea2af0780375f4052a5c66da96cd62574df0d847cbd73
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/rain:water:toon:idle
     checks:
@@ -308,11 +317,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weather/rain
       style: toon
     renderedHash: e495ad1ab30782d3ab020b71912e56c990fb6a77ebfddfad54ac19056fb854b2
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon
