@@ -97,11 +97,11 @@ namespace Tavlei.Fx.Testbed.Tests
         [Test]
         public void Intensity_above_one_keeps_its_colour()
         {
-            // beam/pillar holy frame 0: the guide ray (intensity 2.5, gold #fde998 at alpha 0.3). Particle colours are
+            // beam/pillar holy frame 0: the guide ray (intensity 2.5, gold #fde998 at alpha 0.3; rig from/to at x = +-1 since #157, the row was x 410-436 at +-1.4). Particle colours are
             // Color32 (clamped at 1) and the 8-bit rig target clamped each fragment before blending, so the ray drew
             // grey-white (129, 129, 117) where the web draws gold (196, 181, 118).
             var best = new Color32(0, 0, 0, 0);
-            foreach (var c in Row("beam/pillar", "holy", "intensity", 0, 100, 410, 436))
+            foreach (var c in Row("beam/pillar", "holy", "intensity", 0, 100, 366, 392))
                 if (c.r > best.r) best = c;
             Assert.GreaterOrEqual(best.r, 170, "ray brightest pixel " + best);
             Assert.GreaterOrEqual(best.r - best.b, 60, "gold, not grey: " + best);
@@ -164,9 +164,9 @@ namespace Tavlei.Fx.Testbed.Tests
         [Test]
         public void Rotation3d_uses_the_three_js_euler_order()
         {
-            // slash/arc realistic frame 2: the blade (rotation3d [62, 32, 0], two axes) passes (339, 120) on the web
+            // slash/arc realistic frame 2: the blade (rotation3d [62, 32, 0], two axes) passes (382, 120) on the web (was 339 before the rig narrowed from/to to +-1 in #157)
             // render. Per-axis Euler angles in Unity's Z-X-Y order stood the swing plane up elsewhere (iou 0).
-            var c = Pixel("slash/arc", "physical", "rot3d", 2, 339, 120, "realistic");
+            var c = Pixel("slash/arc", "physical", "rot3d", 2, 382, 120, "realistic");
             Assert.GreaterOrEqual(c.r, 150, "blade pixel " + c);
         }
 
