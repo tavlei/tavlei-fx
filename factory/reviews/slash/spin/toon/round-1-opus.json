@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:36:25.882Z",
+  "critic": "opus",
+  "fxHash": "e7dfe9f519f5d2f66f4caf1e8e61385ae73b174285220e189d31445783438c0b",
+  "key": {
+    "id": "slash/spin",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/spin",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Flat elliptical sweep reads as a horizontal spin at frames 3-7, flash frame 5 and ring frame 6, dust ring of puffs frames 8-12. Frames 1-2 are empty, a slightly long lead-in.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
