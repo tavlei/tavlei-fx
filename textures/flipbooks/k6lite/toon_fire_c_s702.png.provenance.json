@@ -1,0 +1,38 @@
+{
+  "asset": "toon_fire_c_s702.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Hand-drawn cartoon VFX element plate on a pure black background: a hand-drawn cartoon fire: bold flat yellow, orange and red flame shape with round sparks. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The flame bobs and flickers in place, sparks float up and pop. A steady stream: the same shape and size throughout, no beginning and no end. Locked-off camera, nothing else in the frame.",
+    "seed": 702,
+    "steps": 10,
+    "guidance": 1.0,
+    "resolution": [
+      576,
+      320
+    ],
+    "num_frames": 65,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/clips/kandinsky6-lite/toon_fire_loop_c_s702.mp4 --out C:/tavlei-gen/atlases/v4/k6lite/toon_fire_loop_c_s702 --meta C:/tavlei-gen/raw/k6_r3/toon_fire_loop_c_s702/meta.json --name kandinsky6-lite_toon_fire_loop_c_s702 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --start 2 --end 55 --loop --crossfade 8",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "toon_fire_loop_c_s702.png",
+    "sha256": "2415d30f9141d8fc627237ecf1d215d1c5628af1e2f3f783f39b12aa45df5061"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py toon_fire_loop_c_s702.png textures/flipbooks/k6lite/toon_fire_c_s702.png --cols 8 --rows 8 --cell 128 --rgb-bits 6",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 28.981,
+    "loop": true,
+    "alpha": "straight"
+  }
+}
