@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T17:49:04.860Z",
+  "critic": "opus",
+  "fxHash": "8eb001338c360b049e0fa14a7a81317e8ca8b1cba9aa74700e6a49f9e8602297",
+  "key": {
+    "id": "splash/splatter",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/splatter",
+    "fixes": [
+      {
+        "change": "fade the pool bands and spurs as one alpha; on the light sheet at f11-f12 the stacked translucent lobes and spurs show through each other as grey ghost shapes",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "let 3-5 droplets land outside the pool as small satellite dots that stay with it; now every droplet is gone by f6 and the hold f6-f10 is the pool alone",
+        "criterion": "layering_richness",
+        "layer": "droplets"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The pool now has three bands (dark rim, crimson, pink core, f4-f11) and the droplets fall into it by f5 instead of hanging, which fixes both round 1 faults. After f6 nothing but the pool remains, so the spread of the hit is lost, and on the light sheet the fading pool shows its overlapping translucent layers (f11-f12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

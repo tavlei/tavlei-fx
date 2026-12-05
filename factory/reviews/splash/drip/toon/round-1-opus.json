@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T17:09:07.348Z",
+  "critic": "opus",
+  "fxHash": "e7d59153012c5e60d5321a690b792cacff34c8f2d9a56936f6b14ddb9c9eff13",
+  "key": {
+    "id": "splash/drip",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/drip",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Clear teardrop forms and falls f1-f5, a near-white star flash marks contact at f6 and a light-blue crown plus droplets at f7-f8 give the hit weight, then the puddle steps down in value and fades f9-f12. Fall plus impact takes about half the run (f1-f6), longer than the 1/3 guide, but it reads as the drip's build-up; poison (f6-f8) matches water band for band. Light sheet stays readable with the outlined drop and puddle (f2-f12), only the f6 flash thins to an outline.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

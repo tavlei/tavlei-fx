@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:26:57.815Z",
+  "critic": "opus",
+  "fxHash": "90b87ca9b48d8df7619e3195b5805cc56e4f0d8cce5ca41b4952c98735d2b49c",
+  "key": {
+    "id": "weather/fog",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/fog",
+    "fixes": [
+      {
+        "change": "scroll the strips sideways at different speeds per layer; the strip shapes sit in the same place in every frame (f1-f12), and only the white glints change",
+        "criterion": "timing_weight",
+        "layer": "fog_bank"
+      },
+      {
+        "change": "give the strips lobed, puffy top edges and lower alpha so they read as mist; the smooth lens-shaped opaque bars with a clear gap in the middle (f1-f12) read as blinds or bars",
+        "criterion": "readability",
+        "layer": "fog_bank"
+      },
+      {
+        "change": "lighten the lower slate bands toward the upper grey; on the light sheet they are dark bars (f1-f12), and the white glints pop on and off between frames (f3-f4, f7-f8)",
+        "criterion": "value_colour",
+        "layer": "lower strips"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "Now full-width, edge to edge at two heights (f1-f12), the dark crescents are gone, and f1 matches f12. But the strips never drift, only white glints flicker on and off (f3-f4, f7-f8), and the smooth opaque lens bars with a clean gap between them read as blinds rather than fog, darkest at the bottom on the light sheet.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
