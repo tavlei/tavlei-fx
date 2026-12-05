@@ -40,8 +40,8 @@ jobs:
       id: projectile/bouncing
       style: toon
     renderedHash: 9e285b5f834380d70d00a2f72d9b4d0aa033fba1759b37e18260e5c6ede1b256
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - projectile/disc:fire:toon:damage
       - projectile/disc:lightning:toon:damage
@@ -79,8 +79,8 @@ jobs:
       id: projectile/disc
       style: toon
     renderedHash: f4fdf9e15081aa9971566cdf696e93e9f97f8da2c1b0fbde81e3c4a121465ba5
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - projectile/lance:fire:toon:damage
       - projectile/lance:lightning:toon:damage
@@ -185,8 +185,8 @@ jobs:
       id: projectile/missile
       style: toon
     renderedHash: 249aa25cf8a9787edf07c1bc3ec731253b8e74901f6c775d8defb06759b89b89
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - projectile/orbiting:fire:toon:damage
       - projectile/orbiting:lightning:toon:damage
@@ -224,8 +224,8 @@ jobs:
       id: projectile/orbiting
       style: toon
     renderedHash: 5eea7d00abff32cafa4b18dee3b89d9108aa5f14519fbd2c15ad3fa98dec480e
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - projectile/tracer:physical:toon:damage
     checks:
@@ -256,8 +256,8 @@ jobs:
       id: projectile/tracer
       style: toon
     renderedHash: 48cc304d3bc066cabfbc128bb277cbd76f94ec76519a0d0f69328e265603aac0
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - muzzle/cannon:fire:toon:basic
       - muzzle/cannon:physical:toon:basic
@@ -321,8 +321,8 @@ jobs:
       id: muzzle/gun
       style: toon
     renderedHash: 18f26d9b0ef385c6c92040c86bf4cdde5c74c9ca381debb8e238fd0b57a93b6c
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - magic_circle/sigil:fire:toon:defensive
       - magic_circle/sigil:arcane:toon:defensive

@@ -1,0 +1,40 @@
+{
+  "effect_id": "projectile/lob",
+  "style": "toon",
+  "round": 4,
+  "scores": {
+    "readability": 8,
+    "value_colour": 8,
+    "timing_weight": 7,
+    "layering_richness": 8,
+    "style_fidelity": 8,
+    "technical": 7
+  },
+  "mean": 7.7,
+  "style_checks": [
+    {
+      "check": "<= 4 colour bands",
+      "ok": true
+    },
+    {
+      "check": "hard edges",
+      "ok": true
+    },
+    {
+      "check": "smoke is alpha and flat-banded",
+      "ok": true
+    },
+    {
+      "check": "no smooth gradient cores",
+      "ok": true
+    },
+    {
+      "check": "scale pop present",
+      "ok": true
+    }
+  ],
+  "light_bg_ok": true,
+  "verdict": "pass",
+  "fixes": [],
+  "notes": "f8 impact is now a large 3-band lobed fireball with a near-white core, the hottest frame of the sheet, and f9 throws sparks and puffs outward. The trail cools from red to grey along the arc (f4-f7). Minor: the shot pops from a big orange blob at f2 to a smaller banded ball at f3."
+}
