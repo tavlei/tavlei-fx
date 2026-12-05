@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:39:14.248Z",
+  "critic": "opus",
+  "fxHash": "51f1c90fca759ece8f358da7b80048e120c27e19aadfa58f2583766a7c6ad130",
+  "key": {
+    "id": "telegraph/cone",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/cone",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Fill sweeps out across frames 2-8, flash fills the cone at frame 9, crescent shockwave and stars release at frames 10-11 and the outline fades by 12. Edges are thin but keep a dark outline on the light sheet (all frames).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
