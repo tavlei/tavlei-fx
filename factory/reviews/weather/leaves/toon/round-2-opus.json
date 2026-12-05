@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T16:41:38.743Z",
+  "critic": "opus",
+  "fxHash": "b0559f76e4cb327bad6be221d3ef89d7877cf71fd7fb7d163cc90633e060600c",
+  "key": {
+    "id": "weather/leaves",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/leaves",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Leaves now use a 2-band leaf mask with hard edges and a diagonal drift (frames 1-12), clearly toon. The count is lower and readable; richness is modest (leaves, gust crescents and pollen dots only), and on light the darkest band of some leaves is heavy (frames 4-8).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

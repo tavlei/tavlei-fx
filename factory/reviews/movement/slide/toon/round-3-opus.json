@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T17:44:40.897Z",
+  "critic": "opus",
+  "fxHash": "32c1a6de0e48f9a31a90556f52eeacdc0ad07332657d1f5d3607b24571618c0e",
+  "key": {
+    "id": "movement/slide",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/slide",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Exactly 7 on every criterion, for these reasons: readability, a clear V-wedge with the dust attached (frames 6-12); value, a hot cream/white contact point at the tip in frames 2-11 with the puffs now duller than the streaks; timing, a crescent lead-in in 1-5 and streaks outliving the puffs to 12; layering, crescent, contact flash, streaks and puffs with no redundancy. Style: hard-edged lobed puffs and tapered streaks, but the puffs are one flat tone (frames 6-10), which is why style is not 8. Technical: no pops or detached pieces (frames 9-12), but on light the puffs are pale (frames 4-8), which is why it is not 8.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

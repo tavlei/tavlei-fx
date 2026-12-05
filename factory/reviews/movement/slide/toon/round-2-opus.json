@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T16:41:37.544Z",
+  "critic": "opus",
+  "fxHash": "6c45db0d09a7541965f95163b11ff1cb15fcb051b785555756689407414e9f38",
+  "key": {
+    "id": "movement/slide",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/slide",
+    "fixes": [
+      {
+        "change": "Add a clear hot cream/white contact point at the leading tip: frames 4-10 are one mid-tan value with only a pinprick of white.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Lower the trailing puffs' saturation/value against the streaks so the wedge reads front-to-back (frames 6-10 puffs and streaks share the same tan).",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Fixed: the detached front puff is gone and dust stays attached to the wedge (frames 9-12), which reads as a slide from frame 6. Value is flat, with puffs and streaks the same tan and no clear hottest point (frames 4-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

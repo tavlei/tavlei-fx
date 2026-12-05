@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T16:41:33.950Z",
+  "critic": "opus",
+  "fxHash": "01c753e4f60dd168985d9a8a7f0171d0cec2e3dd9dc214d6f1f15d3ea321dcc9",
+  "key": {
+    "id": "movement/footstep",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/footstep",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Fixed: the crescent now fades with the puffs (frames 8-10) instead of lingering alone, and the light-bg smoke stays warm instead of grey (frames 8-10). Flash/star pop in 1-2, puffs settle 3-7, pebbles die first (9), puff last (10); frames 11-12 are empty.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
