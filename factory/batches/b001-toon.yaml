@@ -197,7 +197,7 @@ jobs:
       style: toon
     renderedHash: 99d787ff78ae04a30ffd5ec9b7cbad82ecf423ecc7f88e8e5453310f3f48f1aa
     rounds: 3
-    state: critic
+    state: escalated
   - cells:
       - projectile/bolt:lightning:toon:damage
       - projectile/bolt:arcane:toon:damage
