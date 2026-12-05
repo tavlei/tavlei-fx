@@ -37,6 +37,12 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
     { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
   ]);
 }
+/** Same as `bandsAt`, but the last band fades its alpha to 0 by t = 1 (a soft exit, no pop). */
+function bandsFade(stops: [t: number, color: string, a: number][]): Gradient {
+  const g = bandsAt(stops);
+  g[g.length - 1] = { ...g[g.length - 1]!, a: 0 };
+  return g;
+}
 /** Each layer carries its colour as a function of the element palette; the default element is the base colour. */
 function assemble(layers: Layer[], def: string) {
   const grads = (p: P) => Object.fromEntries(layers.map((l) => [l.id, l.col(p)]));
@@ -64,7 +70,7 @@ const layers: Layer[] = [
     // Ground disc: the area marker, dark and low; the last thing to leave.
     ...flat, id: 'ground', phase: 'impact', maxParticles: 1, lifetime: 0.9, speed: 0, size: (RAD / 0.45) * 0.9, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.2], [0.3, 1], [1, 1]],
-    col: (p) => bandsAt([[0, p[2], 0.55], [0.45, p[1], 0.4], [0.75, p[1], 0.2]]), render: hz('disc'),
+    col: (p) => bandsFade([[0, p[1], 0.5], [0.4, p[1], 0.4], [0.6, p[0], 0.3], [0.75, p[0], 0.2]]), render: hz('disc'),
   },
   {
     // Anticipation: a ring contracts onto the caster.

@@ -48,11 +48,12 @@ function assemble(layers: Layer[], def: string) {
 }
 
 
-const R = 0.38; // end-point radius (m); the ends sit at x = +-1.4, so everything stays inside the frame
+const R0 = 0.38; // end-point radius (m); the ends sit at x = +-1.4, so everything stays inside the frame
 
 type Anchor = 'source' | 'target';
 /** One end of the jump: `p0` = start of its flash. Layers get the end's id prefix. */
-function end(pre: string, anchor: Anchor, shrink: boolean, tIn: 'anticipation' | 'impact', tFlash: 'release' | 'impact', tOut: 'release' | 'impact' | 'dissipation'): Layer[] {
+function end(pre: string, anchor: Anchor, shrink: boolean, tIn: 'anticipation' | 'impact', tFlash: 'release' | 'impact', tOut: 'release' | 'impact' | 'dissipation', k = 1): Layer[] {
+  const R = R0 * k;
   const common = { anchor, loop: false, speed: 0 as number, rate: 0, shape: { type: 'point' as const }, space: 'local' as const };
   return [
     {
@@ -103,8 +104,26 @@ function end(pre: string, anchor: Anchor, shrink: boolean, tIn: 'anticipation' |
   ];
 }
 
+/** The link: banded streaks shot from the leave point toward the arrive point (x +2 m), so it reads as one move. */
+const link: Layer[] = [
+  {
+    id: 'link_streaks', phase: 'release', anchor: 'source', loop: false, maxParticles: 14, lifetime: [0.22, 0.3], speed: 0, size: [0.22, 0.3], rate: 0,
+    bursts: [{ time: 0, count: 5 }, { time: 0.05, count: 5 }, { time: 0.1, count: 4 }], shape: { type: 'sphere', radius: 0.25 }, space: 'world',
+    velocity: [7, 0, 0], sizeOverLifetime: [[0, 0.9], [0.4, 1], [1, 0.3]],
+    col: (p) => bandsAt([[0, p[3], 1], [0.5, p[2], 1], [0.8, p[1], 0.8]]),
+    render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1 },
+  },
+  {
+    id: 'link_wisps', phase: 'release', anchor: 'source', loop: false, maxParticles: 6, lifetime: [0.3, 0.4], speed: 0, size: [0.2, 0.3], rate: 0,
+    bursts: [{ time: 0, count: 3 }, { time: 0.08, count: 3 }], shape: { type: 'sphere', radius: 0.15 }, space: 'world', rotation: [0, 360],
+    velocity: [4.5, 0.3, 0], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.3]],
+    col: (p) => bandsAt([[0, p[2], 0.9], [0.5, p[1], 0.7]]), render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+  },
+];
+
 const layers: Layer[] = [
-  ...end('out', 'source', true, 'anticipation', 'release', 'release'),
+  ...link,
+  ...end('out', 'source', true, 'anticipation', 'release', 'release', 1.5),
   ...end('in', 'target', false, 'impact', 'impact', 'dissipation'),
 ];
 
@@ -123,7 +142,7 @@ export default defineEffect({
   motion: { kind: 'none' },
   ...assemble(layers, 'arcane'),
   lights: [
-    { id: 'out_light', anchor: 'source', phase: 'release', color: 'element', intensity: [[0, 3], [1, 0]], range: 1.8 },
-    { id: 'in_light', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 3.5], [1, 0.5]], range: 1.8 },
+    { id: 'out_light', anchor: 'source', phase: 'release', color: 'element', intensity: [[0, 1.6], [1, 0]], range: 1.4 },
+    { id: 'in_light', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 1.8], [1, 0]], range: 1.4 },
   ],
 });

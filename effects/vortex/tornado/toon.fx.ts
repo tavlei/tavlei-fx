@@ -52,20 +52,24 @@ const INTRO = 0.3;
 const LOOP_END = 2.3;
 const END = 2.8;
 
-const cone = (k: number) => ({ procedural: 'cone' as const, radiusBottom: 0.07 * k, radiusTop: 0.8 * k, height: H, segments: 28 });
+const cone = (k: number, h = H) => ({ procedural: 'cone' as const, radiusBottom: 0.07 * k, radiusTop: 0.8 * k * (h / H), height: h, segments: 28 });
 const at = { anchor: 'source' as const, shape: { type: 'point' as const }, space: 'local' as const, speed: 0 };
 
 function funnel(phase: 'intro' | 'loop' | 'outro', life: number, s: [number, number][]): Layer[] {
   const loop = phase === 'loop';
   const base = { ...at, phase, loop, maxParticles: 4, lifetime: life, size: 1, rate: loop ? 2 : 0, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: s };
-  const m = (id: string, k: number, material: string, col: (p: P) => Gradient): Layer => ({
-    ...base, id: `${id}_${phase}`, col, render: { mode: 'mesh', mesh: cone(k), texture: 'noise', blend: 'alpha', intensity: 1, material, cull: 'none' },
+  // Stacked tiers: shorter, fatter cones nest over the tall one, so the funnel reads as hard horizontal bands; scrolling
+  // diagonal swirl streaks (dark and light) run over the whole body.
+  const m = (id: string, k: number, h: number, material: string, col: (p: P) => Gradient, alpha = 1): Layer => ({
+    ...base, id: `${id}_${phase}`, col, render: { mode: 'mesh', mesh: cone(k, h), texture: 'noise', blend: 'alpha', intensity: alpha, material, cull: 'none' },
   });
   return [
-    m('outline', 1.12, 'solid', (p) => bandsAt([[0, p[0], 0.75]])),
-    m('body', 1.0, 'solid', (p) => bandsAt([[0, p[2], 0.95]])),
-    m('dark', 1.02, 'streaks_lo', (p) => bandsAt([[0, p[1], 0.9]])),
-    m('light', 1.04, 'streaks_hi', (p) => bandsAt([[0, p[4], 1]])),
+    m('outline', 1.12, H, 'solid', (p) => bandsAt([[0, p[0], 0.85]])),
+    m('body', 1.0, H, 'solid', (p) => bandsAt([[0, p[2], 1]])),
+    m('tier1', 1.03, H * 0.72, 'solid', (p) => bandsAt([[0, p[3], 1]])),
+    m('tier2', 1.06, H * 0.46, 'solid', (p) => bandsAt([[0, p[1], 1]])),
+    m('tier3', 1.09, H * 0.22, 'solid', (p) => bandsAt([[0, p[3], 1]])),
+    m('light', 1.12, H, 'streaks_hi', (p) => bandsAt([[0, p[3], 1]])),
   ];
 }
 
@@ -79,7 +83,7 @@ const layers: Layer[] = [
     shape: { type: 'sphere', radius: 0.25 }, space: 'world', velocity: [1.1, 1.9, 0],
     noise: { strength: 0.6, frequency: 1.2, scrollSpeed: 0.8, octaves: 1 },
     sizeOverLifetime: [[0, 0.6], [0.2, 1], [1, 0.1]],
-    col: (p) => bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
+    col: (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 1]]),
     render: { mode: 'stretched', stretch: 0.1, texture: 'streak', blend: 'alpha', intensity: 1 },
   },
   {
@@ -97,10 +101,25 @@ const layers: Layer[] = [
     col: (p) => bandsAt([[0, p[2], 0.85], [0.5, p[1], 0.6], [0.8, p[0], 0.35]]), render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
+    // Ground contact: flat dust rings drop from the tip to the floor and spread there.
+    ...at, id: 'ground_ring', phase: 'loop', loop: true, maxParticles: 6, lifetime: [0.5, 0.6], size: [0.6, 0.8], rate: 5, bursts: [{ time: 0, count: 1 }],
+    space: 'world', velocity: [0, -3, 0], collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 },
+    sizeOverLifetime: [[0, 0.5], [0.4, 1.2], [1, 1.6]],
+    col: (p) => bandsAt([[0, p[3], 0.9], [0.5, p[2], 0.7], [0.8, p[1], 0.4]]), render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+  },
+  {
+    // Dust column from tip to floor.
+    ...at, id: 'dust_low', phase: 'loop', loop: true, maxParticles: 12, lifetime: [0.4, 0.6], size: [0.25, 0.4], rate: 14, bursts: [{ time: 0, count: 3 }],
+    shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0.4, -1.6, 0], rotation: [0, 360],
+    collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 },
+    sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 0.8]],
+    col: (p) => bandsAt([[0, p[2], 0.9], [0.5, p[1], 0.7]]), render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+  },
+  {
     // Spin-up ring at the tip.
     ...at, id: 'pop', phase: 'intro', loop: false, maxParticles: 1, lifetime: 0.28, size: 1.1, rate: 0, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.3], [0.5, 1.3], [1, 1.5]],
-    col: (p) => bandsAt([[0, p[3], 1], [0.5, p[2], 0.8]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    col: (p) => bandsAt([[0, p[2], 1], [0.5, p[1], 0.9]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
 ];
 
@@ -122,14 +141,14 @@ export default defineEffect({
     solid: { nodes: [] },
     streaks_lo: {
       nodes: [
-        { node: 'noise', scale: 2, scroll: [0.5, 0], octaves: 1, seed: 4 },
-        { node: 'dissolve', from: 0.42, to: 0.42, edge: 0, edgeColor: '#ffffff' },
+        { node: 'noise', scale: 5, scroll: [0.5, 0], octaves: 1, seed: 4 },
+        { node: 'dissolve', from: 0.7, to: 0.7, edge: 0, edgeColor: '#ffffff' },
       ],
     },
     streaks_hi: {
       nodes: [
-        { node: 'noise', scale: 3, scroll: [1, 0], octaves: 1, seed: 9 },
-        { node: 'dissolve', from: 0.68, to: 0.68, edge: 0, edgeColor: '#ffffff' },
+        { node: 'noise', scale: 4, scroll: [1, 0], octaves: 1, seed: 9 },
+        { node: 'dissolve', from: 0.86, to: 0.86, edge: 0, edgeColor: '#ffffff' },
       ],
     },
   },

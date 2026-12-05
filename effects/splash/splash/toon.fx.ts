@@ -37,6 +37,12 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
     { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
   ]);
 }
+/** Same as `bandsAt`, but the last band fades its alpha to 0 by t = 1 (a soft exit, no pop). */
+function bandsFade(stops: [t: number, color: string, a: number][]): Gradient {
+  const g = bandsAt(stops);
+  g[g.length - 1] = { ...g[g.length - 1]!, a: 0 };
+  return g;
+}
 /** Each layer carries its colour as a function of the element palette; the default element is the base colour. */
 function assemble(layers: Layer[], def: string) {
   const grads = (p: P) => Object.fromEntries(layers.map((l) => [l.id, l.col(p)]));
@@ -50,36 +56,42 @@ function assemble(layers: Layer[], def: string) {
 const flat = { anchor: 'source' as const, loop: false, rate: 0, shape: { type: 'point' as const }, space: 'local' as const, speed: 0 };
 const hz = (texture: 'ring_hard' | 'disc' | 'puff'): Emitter['render'] => ({ mode: 'horizontal', texture, blend: 'alpha', intensity: 1 });
 
+const CROWN = (k: number) => ({ procedural: 'cone' as const, radiusBottom: 0.45 * k, radiusTop: 0.85 * k, height: 1.0, segments: 14 });
+
 const layers: Layer[] = [
   {
     // Puddle: a dark disc with a lighter disc inside, pops wide and settles, shrinks away last.
-    ...flat, id: 'puddle_dark', phase: 'impact', maxParticles: 1, lifetime: 1.0, size: 1.5, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.2], [0.15, 1.15], [0.3, 1], [0.8, 0.95], [1, 0.4]], col: (p) => bandsAt([[0, p[0], 0.95], [0.8, p[0], 0.5]]), render: hz('disc'),
+    ...flat, id: 'puddle_dark', phase: 'impact', maxParticles: 1, lifetime: 1.2, size: 2.1, bursts: [{ time: 0, count: 1 }],
+    sizeOverLifetime: [[0, 0.2], [0.15, 1.15], [0.3, 1], [0.8, 0.95], [1, 0.4]], col: (p) => bandsFade([[0, p[0], 0.95], [0.6, p[0], 0.6], [0.8, p[0], 0.35]]), render: hz('disc'),
   },
   {
-    ...flat, id: 'puddle', phase: 'impact', maxParticles: 1, lifetime: 1.0, size: 1.25, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.2], [0.15, 1.15], [0.3, 1], [0.8, 0.95], [1, 0.4]], col: (p) => bandsAt([[0, p[2], 1], [0.5, p[1], 0.95], [0.8, p[1], 0.6]]), render: hz('disc'),
+    ...flat, id: 'puddle', phase: 'impact', maxParticles: 1, lifetime: 1.2, size: 1.75, bursts: [{ time: 0, count: 1 }],
+    sizeOverLifetime: [[0, 0.2], [0.15, 1.15], [0.3, 1], [0.8, 0.95], [1, 0.4]], col: (p) => bandsFade([[0, p[2], 1], [0.5, p[1], 0.95], [0.7, p[1], 0.6], [0.85, p[1], 0.3]]), render: hz('disc'),
   },
   {
     // Ripples: two thin rings, one after the other, dark and light.
-    ...flat, id: 'ripple_dark', phase: 'impact', maxParticles: 2, lifetime: 0.55, size: 2.0, bursts: [{ time: 0.04, count: 1 }, { time: 0.2, count: 1 }],
+    ...flat, id: 'ripple_dark', phase: 'impact', maxParticles: 2, lifetime: 0.55, size: 2.8, bursts: [{ time: 0.04, count: 1 }, { time: 0.2, count: 1 }],
     sizeOverLifetime: [[0, 0.3], [0.5, 0.8], [1, 1]], col: (p) => bandsAt([[0, p[0], 1], [0.5, p[0], 0.7], [0.8, p[0], 0.3]]), render: hz('ring_hard'),
   },
   {
-    ...flat, id: 'ripple', phase: 'impact', maxParticles: 2, lifetime: 0.55, size: 1.85, bursts: [{ time: 0.04, count: 1 }, { time: 0.2, count: 1 }],
+    ...flat, id: 'ripple', phase: 'impact', maxParticles: 2, lifetime: 0.55, size: 2.6, bursts: [{ time: 0.04, count: 1 }, { time: 0.2, count: 1 }],
     sizeOverLifetime: [[0, 0.3], [0.5, 0.8], [1, 1]], col: (p) => bandsAt([[0, p[4], 1], [0.4, p[3], 0.9], [0.75, p[2], 0.5]]), render: hz('ring_hard'),
   },
   {
-    // Crown tines: streaks shot up around a small circle.
-    ...flat, id: 'tines', phase: 'impact', maxParticles: 12, lifetime: [0.3, 0.42], size: [0.24, 0.34], bursts: [{ time: 0, count: 8 }],
-    shape: { type: 'circle', radius: 0.3 }, space: 'world', velocity: [0, 3.4, 0], gravity: 6,
-    sizeOverLifetime: [[0, 0.7], [0.3, 1.1], [1, 0.1]],
-    col: (p) => bandsAt([[0, p[3], 1], [0.5, p[2], 1]]), render: { mode: 'stretched', stretch: 0.1, texture: 'streak', blend: 'alpha', intensity: 1 },
+    // Crown: a flared sheet of water that shoots up at impact (outline, body, light lip), then collapses.
+    ...flat, id: 'crown_dark', phase: 'impact', maxParticles: 1, lifetime: 0.55, size: 1.06, bursts: [{ time: 0, count: 1 }],
+    sizeOverLifetime: [[0, 0.2], [0.18, 1.1], [0.4, 1], [1, 0.3]], col: (p) => bandsAt([[0, p[0], 1], [0.7, p[0], 0.7], [0.9, p[0], 0.3]]),
+    render: { mode: 'mesh', mesh: CROWN(1.08), texture: 'noise', blend: 'alpha', intensity: 1, material: 'solid', cull: 'none' },
+  },
+  {
+    ...flat, id: 'crown', phase: 'impact', maxParticles: 1, lifetime: 0.55, size: 1, bursts: [{ time: 0, count: 1 }],
+    sizeOverLifetime: [[0, 0.2], [0.18, 1.1], [0.4, 1], [1, 0.3]], col: (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.7, p[2], 0.7], [0.9, p[1], 0.3]]),
+    render: { mode: 'mesh', mesh: CROWN(1), texture: 'noise', blend: 'alpha', intensity: 1, material: 'solid', cull: 'none' },
   },
   {
     // Droplets: hard discs flung up and out, falling back; saturated mid values.
-    ...flat, id: 'drops', phase: 'impact', maxParticles: 24, lifetime: [0.5, 0.75], speed: [0.8, 1.5], size: [0.1, 0.18], bursts: [{ time: 0.02, count: 16 }],
-    shape: { type: 'cone', angle: 45, radius: 0.15 }, space: 'world', gravity: 9, velocity: [0, 1.8, 0],
+    ...flat, id: 'drops', phase: 'impact', maxParticles: 40, lifetime: [0.7, 1.0], speed: [1.4, 2.6], size: [0.14, 0.26], bursts: [{ time: 0.02, count: 22 }],
+    shape: { type: 'cone', angle: 60, radius: 0.2 }, space: 'world', gravity: 7, velocity: [0, 3.0, 0],
     sizeOverLifetime: [[0, 0.8], [0.15, 1.2], [0.8, 1], [1, 0.3]],
     col: (p) => bandsAt([[0, p[2], 1], [0.7, p[1], 1]]), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
@@ -102,6 +114,7 @@ export default defineEffect({
     { name: 'dissipation', start: 0.4, end: 1.3 },
   ],
   motion: { kind: 'none' },
+  materials: { solid: { nodes: [] } },
   rigView: 'elevated',
   ...assemble(layers, 'water'),
 });

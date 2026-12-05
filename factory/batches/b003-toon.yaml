@@ -22,21 +22,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.999, coverageRatio 0.999, histDistance 0.036
+      - detail: gridIou 0.999, coverageRatio 0.999, histDistance 0.028
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 49.46% on light vs 17.48% on dark (need >=
+      - detail: "peak frame_00.png: coverage 48.93% on light vs 15.80% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: portal/vertical
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - teleport/blink:arcane:toon:basic
       - teleport/blink:lightning:toon:basic
@@ -61,15 +61,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 41.48% on light vs 3.17% on dark (need >=
+      - detail: "peak frame_00.png: coverage 42.53% on light vs 3.54% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: teleport/blink
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - nova/ring:ice:toon:damage
       - nova/ring:fire:toon:damage
@@ -103,8 +103,8 @@ jobs:
     key:
       id: nova/ring
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - pickup/collect_burst:neutral:toon:basic
     checks:
@@ -189,15 +189,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 66.94% on light vs 16.87% on dark (need >=
+      - detail: "peak frame_05.png: coverage 66.94% on light vs 17.52% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: ground_slam/slam
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - aoe/circle:fire:toon:damage
       - aoe/circle:lightning:toon:damage
@@ -233,8 +233,8 @@ jobs:
     key:
       id: aoe/circle
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - vortex/tornado:wind:toon:damage
       - vortex/tornado:fire:toon:game_changer
@@ -254,21 +254,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.966, coverageRatio 0.997, histDistance 0.054
+      - detail: gridIou 0.965, coverageRatio 0.989, histDistance 0.066
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 48.66% on light vs 13.85% on dark (need >=
+      - detail: "peak frame_05.png: coverage 52.07% on light vs 15.06% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: vortex/tornado
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - splash/splash:water:toon:basic
       - splash/splash:poison:toon:basic
@@ -292,15 +292,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 7.23% on light vs 6.85% on dark (need >=
+      - detail: "peak frame_01.png: coverage 15.85% on light vs 15.56% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: splash/splash
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - weather/snow:ice:toon:idle
     checks:
@@ -316,20 +316,20 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.601, coverageRatio 0.907, histDistance 0.010
+      - detail: gridIou 0.549, coverageRatio 0.969, histDistance 0.065
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 5.66% on light vs 5.97% on dark (need >=
+      - detail: "peak frame_00.png: coverage 10.21% on light vs 10.70% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: weather/snow
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
 localFilter: on
 style: toon

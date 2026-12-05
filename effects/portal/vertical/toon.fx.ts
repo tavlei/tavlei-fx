@@ -54,8 +54,10 @@ function body(phase: 'intro' | 'loop' | 'outro', life: number, s: [number, numbe
     a('inner', D * 0.98, 'disc', (p) => bandsAt([[0, p[0], 0.92]])),
     a('inner_mid', D * 0.8, 'disc', (p) => bandsAt([[0, p[1], 0.75]])),
     a('rim_dark', D * 1.07, 'ring_hard', (p) => bandsAt([[0, p[0], 1]])),
-    a('rim_body', D, 'ring_hard', (p) => bandsAt([[0, p[2], 1]])),
-    a('rim_light', D * 0.945, 'ring_hard', (p) => bandsAt([[0, p[3], 1]])),
+    a('rim_body', D, 'ring_hard', (p) => bandsAt([[0, p[1], 1]])),
+    a('rim_light', D * 0.945, 'ring_hard', (p) => bandsAt([[0, p[2], 1]])),
+    a('core', D * 0.34, 'disc', (p) => bandsAt([[0, p[3], 1]])),
+    a('core_hot', D * 0.2, 'disc', (p) => bandsAt([[0, p[4], 1]])),
   ];
 }
 
@@ -64,28 +66,19 @@ const layers: Layer[] = [
   ...body('loop', 0.5, [[0, 1], [1, 1]]),
   ...body('outro', 0.5, [[0, 1], [0.35, 1.08], [1, 0.1]]),
   {
-    // Warm glow behind the gate: the only soft, additive layer.
-    id: 'glow', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6,
-    lifetime: 0.8, speed: 0, size: 2.6, rate: 3, bursts: [{ time: 0, count: 2 }],
-    shape: { type: 'point' }, space: 'local',
-    sizeOverLifetime: [[0, 1], [1, 1]],
-    col: (p) => bandsAt([[0, p[2], 0.1]]),
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
-  },
-  {
     // Swirl arcs: fat crescents that spawn around the rim, shrink as they sink into the centre.
-    id: 'swirl', phase: 'loop', anchor: 'source', loop: true, maxParticles: 24,
-    lifetime: [0.7, 0.8], speed: -0.9, size: [0.5, 0.6], rate: 14, bursts: [{ time: 0, count: 5 }],
+    id: 'swirl', phase: 'loop', anchor: 'source', loop: true, maxParticles: 8,
+    lifetime: [0.7, 0.8], speed: -0.9, size: [0.5, 0.6], rate: 5, bursts: [{ time: 0, count: 2 }],
     shape: { type: 'sphere', radius: 0.78 }, space: 'local', rotation: [0, 360],
     sizeOverLifetime: [[0, 0.5], [0.2, 1.1], [0.55, 0.9], [1, 0.1]],
-    col: (p) => bandsAt([[0, p[3], 0.95], [0.5, p[2], 0.9], [0.8, p[1], 0.8]]),
+    col: (p) => bandsAt([[0, p[2], 0.95], [0.5, p[2], 0.9], [0.8, p[1], 0.8]]),
     render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
   },
   {
     // Streaks pulled into the centre.
-    id: 'streaks', phase: 'loop', anchor: 'source', loop: true, maxParticles: 20,
-    lifetime: [0.45, 0.55], speed: -1.5, size: [0.22, 0.3], rate: 16, bursts: [{ time: 0, count: 4 }],
-    shape: { type: 'sphere', radius: 0.8 }, space: 'local',
+    id: 'streaks', phase: 'loop', anchor: 'source', loop: true, maxParticles: 8,
+    lifetime: [0.3, 0.4], speed: -1.0, size: [0.22, 0.3], rate: 6, bursts: [{ time: 0, count: 1 }],
+    shape: { type: 'sphere', radius: 0.9 }, space: 'local',
     sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.1]],
     col: (p) => bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
     render: { mode: 'stretched', stretch: 0.12, texture: 'streak', blend: 'alpha', intensity: 1 },

@@ -37,6 +37,12 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
     { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
   ]);
 }
+/** Same as `bandsAt`, but the last band fades its alpha to 0 by t = 1 (a soft exit, no pop). */
+function bandsFade(stops: [t: number, color: string, a: number][]): Gradient {
+  const g = bandsAt(stops);
+  g[g.length - 1] = { ...g[g.length - 1]!, a: 0 };
+  return g;
+}
 /** Each layer carries its colour as a function of the element palette; the default element is the base colour. */
 function assemble(layers: Layer[], def: string) {
   const grads = (p: P) => Object.fromEntries(layers.map((l) => [l.id, l.col(p)]));
@@ -58,18 +64,18 @@ const layers: Layer[] = [
     // Fill: grows during the telegraph, stays through impact, dims in steps.
     ...flat, id: 'fill', phase: 'telegraph', maxParticles: 1, lifetime: 1.4, size: S * 0.96, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.1], [0.32, 1], [1, 1]],
-    col: (p) => bandsAt([[0, p[1], 0.35], [0.36, p[3], 0.85], [0.46, p[2], 0.7], [0.7, p[1], 0.3]]), render: hz('disc'),
+    col: (p) => bandsFade([[0, p[1], 0.35], [0.36, p[3], 0.85], [0.46, p[2], 0.7], [0.7, p[1], 0.3]]), render: hz('disc'),
   },
   {
     // Edge: dark outline, light body; pulses at the telegraph, flashes at impact, thins away.
     ...flat, id: 'edge_dark', phase: 'telegraph', maxParticles: 1, lifetime: 1.4, size: S * 1.06, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 1], [0.36, 1], [0.4, 1.06], [0.5, 1], [1, 1]],
-    col: (p) => bandsAt([[0, p[0], 1], [0.8, p[0], 0.8], [0.9, p[0], 0.4]]), render: hz('ring_hard'),
+    col: (p) => bandsFade([[0, p[0], 1], [0.7, p[0], 0.8], [0.85, p[0], 0.4]]), render: hz('ring_hard'),
   },
   {
     ...flat, id: 'edge', phase: 'telegraph', maxParticles: 1, lifetime: 1.4, size: S, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 1], [0.36, 1], [0.4, 1.06], [0.5, 1], [1, 1]],
-    col: (p) => bandsAt([[0, p[2], 1], [0.36, p[4], 1], [0.5, p[3], 1], [0.75, p[2], 0.6]]), render: hz('ring_hard'),
+    col: (p) => bandsFade([[0, p[2], 1], [0.36, p[3], 1], [0.5, p[3], 1], [0.75, p[2], 0.6]]), render: hz('ring_hard'),
   },
   {
     // Inner telegraph ring contracts onto the centre.

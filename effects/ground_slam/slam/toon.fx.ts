@@ -86,14 +86,14 @@ const layers: Layer[] = [
     // Dust puffs: flat lobed puffs rolling out.
     ...flat, id: 'dust', phase: 'impact', maxParticles: 14, lifetime: [0.55, 0.7], speed: [1.2, 2.0], size: [0.55, 0.8], bursts: [{ time: 0.04, count: 10 }],
     shape: { type: 'circle', radius: 0.3 }, rotation: [0, 360], sizeOverLifetime: [[0, 0.4], [0.35, 1], [1, 1.25]],
-    col: (p) => bandsAt([[0, p[2], 0.85], [0.5, p[1], 0.6], [0.8, p[1], 0.3]]), render: hz('puff'),
+    col: (p) => bandsAt([[0, p[3], 0.9], [0.5, p[2], 0.75], [0.8, p[2], 0.35]]), render: hz('puff'),
   },
   {
-    // Rock chunks thrown up and falling back (billboards, dark-to-mid discs and crescents).
-    ...flat, id: 'chunks', phase: 'impact', maxParticles: 16, lifetime: [0.55, 0.8], speed: [2, 3.4], size: [0.16, 0.26], bursts: [{ time: 0.02, count: 12 }],
+    // Rock chunks thrown up and falling back (chunky billboard discs, light to mid).
+    ...flat, id: 'chunks', phase: 'impact', maxParticles: 16, lifetime: [0.55, 0.8], speed: [2, 3.4], size: [0.2, 0.32], bursts: [{ time: 0.02, count: 12 }],
     shape: { type: 'cone', angle: 55, radius: 0.2 }, space: 'world', gravity: 9, velocity: [0, 2.5, 0], rotation: [0, 360],
     sizeOverLifetime: [[0, 1], [0.8, 1], [1, 0.2]],
-    col: (p) => bandsAt([[0, p[2], 1], [0.4, p[1], 1], [0.8, p[0], 1]]), render: bb('crescent'),
+    col: (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.8, p[1], 1]]), render: bb('disc'),
   },
   {
     // Shards: bright streaks shot upward.

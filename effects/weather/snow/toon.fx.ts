@@ -53,27 +53,43 @@ const END = 2.9;
 const at = { anchor: 'source' as const, shape: { type: 'sphere' as const, radius: 1.9 }, space: 'world' as const, speed: 0 };
 type Ph = 'intro' | 'loop' | 'outro';
 
-function fall(phase: Ph, k: number): Layer[] {
+/** One depth plane of the fall: `vy` fall speed, `size` flake size, `tex` and `ci` the colour band, `a` alpha, `rate` per second. */
+type Plane = { id: string; vy: number; size: [number, number]; tex: 'star' | 'disc'; ci: number; a: number; rate: number; life: [number, number] };
+const PLANES: Plane[] = [
+  { id: 'far', vy: -1.0, size: [0.09, 0.14], tex: 'disc', ci: 2, a: 0.7, rate: 66, life: [1.1, 1.3] },
+  { id: 'flakes', vy: -1.6, size: [0.18, 0.3], tex: 'star', ci: 1, a: 1, rate: 62, life: [1.0, 1.2] },
+  { id: 'dots', vy: -1.8, size: [0.07, 0.12], tex: 'disc', ci: 2, a: 1, rate: 78, life: [0.9, 1.1] },
+  { id: 'near', vy: -2.6, size: [0.3, 0.42], tex: 'star', ci: 1, a: 0.85, rate: 13, life: [0.7, 0.9] },
+];
+
+/**
+ * Pre-warm: the intro already emits at the steady rate, plus one burst of flakes whose lives are cut short (as if they
+ * had been falling for a while) that start at full size, so frame 1 shows a full field and the loop has no warm-up.
+ */
+function fall(phase: Ph): Layer[] {
   const loop = phase === 'loop';
-  const common = { ...at, phase, loop, collision: { plane: 'ground' as const, bounce: 0, dampen: 1, lifetimeLoss: 1 }, velocity: [0.15, -0.9, 0] as [number, number, number], noise: { strength: 0.35, frequency: 0.8, scrollSpeed: 0.5, octaves: 1 as const } };
-  return [
-    {
-      ...common, id: `flakes_${phase}`, maxParticles: 260, lifetime: [1.3, 1.6], size: [0.14, 0.24], rate: loop ? 70 : 0, bursts: loop ? [{ time: 0, count: 50 }] : [{ time: 0, count: Math.round(10 * k) }],
-      rotation: [0, 90], sizeOverLifetime: [[0, 0], [0.12, 1], [0.85, 1], [1, 0]],
-      col: (p) => bandsAt([[0, p[1], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
-    },
-    {
-      ...common, id: `dots_${phase}`, maxParticles: 260, lifetime: [1.2, 1.5], size: [0.07, 0.12], rate: loop ? 90 : 0, bursts: loop ? [{ time: 0, count: 70 }] : [{ time: 0, count: Math.round(12 * k) }],
-      sizeOverLifetime: [[0, 0], [0.12, 1], [0.85, 1], [1, 0]],
-      col: (p) => bandsAt([[0, p[2], 1]]), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
-    },
-  ];
+  const intro = phase === 'intro';
+  const mk = (pl: Plane, id: string, over: Partial<Layer>): Layer => ({
+    ...at, shape: { type: 'sphere', radius: 1.75 }, id, phase, loop, maxParticles: 400,
+    collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 }, velocity: [0.15, pl.vy, 0],
+    noise: { strength: 0.35, frequency: 0.8, scrollSpeed: 0.5, octaves: 1 },
+    lifetime: pl.life, size: pl.size, rate: phase === 'outro' ? 0 : pl.rate, bursts: [], rotation: [0, 90],
+    sizeOverLifetime: [[0, 0], [0.12, 1], [0.85, 1], [1, 0]],
+    col: (p) => bandsAt([[0, p[pl.ci]!, pl.a]]), render: { mode: 'billboard', texture: pl.tex, blend: 'alpha', intensity: 1 },
+    ...over,
+  });
+  const out = PLANES.map((pl) => mk(pl, `${pl.id}_${phase}`, {}));
+  if (intro) {
+    // Short-lived flakes at full size from frame 1: they die before the loop settles, so they add no bump to it.
+    for (const pl of PLANES) out.push(mk(pl, `${pl.id}_warm`, { rate: 0, lifetime: [0.1, 1.2], bursts: [{ time: 0, count: Math.round(pl.rate * 1.3) }], sizeOverLifetime: [[0, 1], [0.85, 1], [1, 0]] }));
+  }
+  return out;
 }
 
 const layers: Layer[] = [
-  ...fall('intro', 0.6),
-  ...fall('loop', 1),
-  ...fall('outro', 0.5),
+  ...fall('intro'),
+  ...fall('loop'),
+  ...fall('outro'),
   {
     // Glints: a few near-white shards on a dark backing-free mid band.
     ...at, id: 'glints', phase: 'loop', loop: true, maxParticles: 10, lifetime: [0.5, 0.7], size: [0.16, 0.24], rate: 5, bursts: [{ time: 0.1, count: 1 }],
