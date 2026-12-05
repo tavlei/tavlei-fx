@@ -29,9 +29,15 @@ const look = ({ p, smoke }: { p: Palette; smoke: readonly [string, string] }, in
   const warm = invert ? p[1] : p[3];
   return {
     motes: bandsAt([[0, p[2], 1], [0.5, warm, 1]]),
-    dust: bandsAt([[0, smoke[0], 0.8], [0.5, smoke[1], 0.6], [0.85, smoke[1], 0.3]]),
+    dust_l: bandsAt([[0, smoke[0], 0.8], [0.5, smoke[1], 0.6], [0.85, smoke[1], 0.3]]),
+    dust_r: bandsAt([[0, smoke[0], 0.8], [0.5, smoke[1], 0.6], [0.85, smoke[1], 0.3]]),
+    stem_hold: bandsAt([[0, smoke[0], 0.95], [0.5, smoke[1], 0.85], [0.85, smoke[1], 0.45]]),
+    stem_linger: bandsAt([[0, smoke[0], 0.95], [0.5, smoke[1], 0.85], [0.85, smoke[1], 0.45]]),
+    stem_dissip: bandsAt([[0, smoke[0], 0.95], [0.5, smoke[1], 0.85], [0.85, smoke[1], 0.45]]),
     stem: bandsAt([[0, smoke[0], 0.95], [0.5, smoke[1], 0.85], [0.85, smoke[1], 0.45]]),
     cap: bandsAt([[0, p[2], 0.95], [0.35, smoke[0], 0.9], [0.7, smoke[1], 0.8], [0.9, smoke[1], 0.4]]),
+    cap_l: bandsAt([[0, p[2], 0.95], [0.35, smoke[0], 0.9], [0.7, smoke[1], 0.8], [0.9, smoke[1], 0.4]]),
+    cap_r: bandsAt([[0, p[2], 0.95], [0.35, smoke[0], 0.9], [0.7, smoke[1], 0.8], [0.9, smoke[1], 0.4]]),
     cap_core: bandsAt([[0, warm, 1], [0.3, p[2], 1], [0.6, p[1], 0.9]]),
     glow: [{ t: 0, color: p[2], a: invert ? 0.15 : 0.3 }, { t: 1, color: p[1], a: 0 }],
     smoke: bandsAt([[0, smoke[0], 0.95], [0.5, smoke[1], 0.85], [0.85, smoke[1], 0.45]]),
@@ -63,36 +69,41 @@ const scaleE = (e: Emitter): Emitter => ({
 // Draw order: emitters that share a texture and blend share a batch, and batches draw in the order of their first
 // emitter, so the order below is: ground rune and smoke behind, the dome from the rim in, flash and sparkles on top.
 const emitters: Emitter[] = [
-  {
-    // Dust bank: wide low puffs rolling out along the ground behind the dome.
-    id: 'dust', phase: 'impact', anchor: 'target', ...once, maxParticles: 12,
-    lifetime: [1.0, 1.3], speed: [0.8, 1.4], size: [0.45, 0.6], bursts: [{ time: 0.1, count: 10 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0, 0.2, 0], colorOverLifetime: [],
+  // Dust skirt: wide low puffs rolling out flat along the ground to both sides from the base of the stem.
+  ...([['dust_l', -1], ['dust_r', 1]] as const).map(([id, sx]): Emitter => ({
+    id, phase: 'impact', anchor: 'target', ...once, maxParticles: 7,
+    lifetime: [1.3, 1.6], speed: [0.2, 0.5], size: [0.45, 0.6], bursts: [{ time: 0.03, count: 6 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0.8 * sx, 0.15, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 0.6]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  },
-  {
-    // Stem: lobed puffs streaming up from the blast into a column.
-    id: 'stem', phase: 'impact', anchor: 'target', ...once, maxParticles: 16,
-    lifetime: [1.0, 1.3], speed: [0.0, 0.1], size: [0.4, 0.5], bursts: [{ time: 0.0, count: 3 }, { time: 0.1, count: 3 }, { time: 0.2, count: 3 }, { time: 0.3, count: 3 }],
-    rotation: [0, 360], shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [0, 1.5, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.8, 1.1], [1, 0.5]],
+  })),
+  // Stem: lobed puffs launched straight up one after another on the same path, so they stack into a column that slows
+  // under the cap (gravity). Phases are short, so the column is fed from four phases in turn.
+  ...([['stem', 'impact', [0, 0.06, 0.12]], ['stem_hold', 'hold', [0, 0.07, 0.14]], ['stem_linger', 'linger', [0, 0.1, 0.2, 0.3]], ['stem_dissip', 'dissipation', [0, 0.12, 0.24]]] as const).map(
+    ([id, phase, times]): Emitter => ({
+      id, phase, anchor: 'target', ...once, maxParticles: 8,
+      lifetime: [1.6, 1.8], speed: 0, size: [0.5, 0.58], bursts: times.map((time) => ({ time, count: 2 })),
+      rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 2.6, 0], gravity: 1.6,
+      colorOverLifetime: [],
+      sizeOverLifetime: [[0, 0.5], [0.15, 1], [0.8, 1], [1, 0.4]],
+      render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+    })),
+  // Mushroom cap: big banded lobes shot up (centre) and up-and-out (left, right); gravity stops their climb at the top
+  // of the stem while the side lobes keep spreading, so they flatten into a wide cap. Hot first, cooling into smoke.
+  ...([['cap_l', -0.75], ['cap', 0], ['cap_r', 0.75]] as const).map(([id, vx]): Emitter => ({
+    id, phase: 'impact', anchor: 'target', ...once, maxParticles: 4,
+    lifetime: [1.6, 1.8], speed: [0.1, 0.3], size: [0.85, 1.0], bursts: [{ time: 0.1, count: 3 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.25 }, space: 'world', velocity: [vx, 3.0, 0], gravity: 2.4, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.8, 1.1], [1, 0.5]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  },
+  })),
   {
-    // Mushroom cap: a few big banded lobes rising and spreading on top of the stem, cooling from hot to smoke.
-    id: 'cap', phase: 'impact', anchor: 'target', ...once, maxParticles: 8,
-    lifetime: [1.2, 1.4], speed: [0.5, 0.9], size: [0.8, 1.0], bursts: [{ time: 0.35, count: 7 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.85 }, space: 'world', velocity: [0, 1.4, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.25, 1], [0.8, 1.1], [1, 0.6]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  },
-  {
-    id: 'cap_core', phase: 'impact', anchor: 'target', ...once, maxParticles: 3,
-    lifetime: [0.8, 0.9], speed: [0.1, 0.2], size: [0.55, 0.7], bursts: [{ time: 0.3, count: 3 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0, 1.4, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 0.4]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+    // Cap core: hot lobes riding up the middle of the cap, cooling before the cap does.
+    id: 'cap_core', phase: 'impact', anchor: 'target', ...once, maxParticles: 4,
+    lifetime: [1.1, 1.2], speed: 0, size: [0.7, 0.8], bursts: [{ time: 0.1, count: 3 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.2 }, space: 'world', velocity: [0, 3.0, 0], gravity: 2.4, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.3], [0.3, 1], [1, 0.5]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
   },
 
   {
@@ -102,15 +113,6 @@ const emitters: Emitter[] = [
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [], velocity: [0, 1, 0],
     sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.9]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.35 },
-  },
-  {
-    // Smoke: lobed flat-banded puffs born inside the dome, rolling up out of it; the last layer to go.
-    id: 'smoke', phase: 'impact', anchor: 'target', ...once, maxParticles: 12,
-    lifetime: [1.42, 1.72], speed: [0.4, 0.7], size: [0.7, 0.95], bursts: [{ time: 0.08, count: 3 }],
-    rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0, 0.6, 0],
-    colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.2], [0.2, 0.85], [0.7, 1.05], [1, 0.45]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
     // Echo ring: thinner and later, follows the main ring out.

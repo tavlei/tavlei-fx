@@ -123,18 +123,21 @@ const puffs = (id: string, t: number, count: number, size: [number, number], vel
   sizeOverLifetime: [[0, 0.3], [0.2, 1], [1, 0.6]],
   render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
 });
-const windup = (id: string, rot: Rot, arc = 110, t = 0.02, anchor: 'source' | 'target' = 'source', reach = REACH): Emitter => ({
+const windup = (id: string, rot: Rot, arc = 110, t = 0.02, anchor: 'source' | 'target' = 'source', reach = REACH, width = 0.26): Emitter => ({
   id, phase: 'anticipation', anchor, aim: true, ...once(t),
   lifetime: 0.08, size: 1, rotation3d: rot, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
   sizeOverLifetime: [[0, 0.8], [1, 1.05]],
-  render: { mode: 'mesh', mesh: arcMesh(0.26, arc, reach), texture: 'disc', blend: 'alpha', intensity: 1 },
+  render: { mode: 'mesh', mesh: arcMesh(width, arc, reach), texture: 'disc', blend: 'alpha', intensity: 1 },
 });
 
 const emitters: Emitter[] = [
   puffs('puffs', 0.3, 4, [0.3, 0.4], [-0.5, 0.4, 0]),
-  windup('windup', [84, 40, 20]),
+  // Wind-up: a thin dark preview of the middle rake where the marks will land (not a wide arc elsewhere).
+  windup('windup', [84, -6, 20], 80, 0.02, 'source', 1.7),
+  // The three rakes: one short swipe each over the same small sweep, staggered a frame apart, landing side by side;
+  // later rakes hold a little less so all three fade out together.
   ...[-0.2, 0, 0.2].flatMap((off, k) => [
-    ...stroke({ k, t0: 0.06 + k * 0.025, rot0: [84, 24, 20], rot1: [84, -24, 20], steps: 3, arc: 95, wmul: 0.4, reach: 1.7 + off, stepDt: 0.04, life: 0.1, hold: 0.28 }),
+    ...stroke({ k, t0: 0.04 + k * 0.03, rot0: [84, -6, 20], rot1: [84, -24, 20], steps: 3, arc: 95, wmul: 0.4, reach: 1.7 + off, stepDt: 0.035, life: 0.09, hold: 0.26 - k * 0.03 }),
   ]),
   ...[0, 1, 2].flatMap((k) => hit(k, 0.17 + k * 0.03, 0.7, 5)),
 ];

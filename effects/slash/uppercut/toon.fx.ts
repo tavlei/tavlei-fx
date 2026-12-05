@@ -132,9 +132,10 @@ const windup = (id: string, rot: Rot, arc = 110, t = 0.02, anchor: 'source' | 't
 
 const emitters: Emitter[] = [
   puffs('puffs', 0.3, 5, [0.34, 0.46], [0, 1.2, 0]),
-  windup('windup', [84, 30, 70]),
-  ...stroke({ k: 0, t0: 0.1, rot0: [84, 24, 70], rot1: [84, -26, 70], steps: 4, arc: 110, wmul: 1.5 }),
-  ...hit(0, 0.21, 1.3, 12),
+  windup('windup', [84, -46, 70]),
+  // One blade at a time (life about one step), so the rising cut never overlaps its own earlier pose into an X.
+  ...stroke({ k: 0, t0: 0.04, rot0: [84, -40, 70], rot1: [84, -16, 70], steps: 4, arc: 110, wmul: 1.8, life: 0.09, hold: 0.16 }),
+  ...hit(0, 0.21, 0.9, 12),
   {
     id: 'speed', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 10,
     lifetime: [0.25, 0.4], speed: [2, 3.5], size: [0.1, 0.14], bursts: [{ time: 0.22, count: 8 }],

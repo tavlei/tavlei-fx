@@ -1,5 +1,5 @@
 // slash/ground, toon: a downward cleave that bites into the ground. A wind-up crescent rises, the blade sweeps down flat to the floor, and
-// the contact throws speed lines, dust puffs and sparks forward along the ground.
+// the contact tears a flat crack forward along the floor line, with speed lines, a trail of dust puffs and sparks.
 // Light-background read: alpha-blended flat bands with the element's darkest stop as the outline band; no additive layer.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -44,6 +44,8 @@ const look = (p: Palette, invert = false): Record<string, Gradient> => {
     sparks: bandsAt([[0, hot, 1], [0.3, warm, 1], [0.65, p[2], 1]]),
     speed: bandsAt([[0, hot, 1], [0.35, warm, 1], [0.7, p[2], 0.8]]),
     speed_outline: bandsAt([[0, ink, 0.9]]),
+    crest_outline: bandsAt([[0, ink, 1]]),
+    crest: bandsAt([[0, warm, 1], [0.5, p[2], 1]]),
     crack: bandsAt([[0, ink, 0.9], [0.6, p[0], 0.5]]),
     crack_core: bandsAt([[0, p[2], 0.9], [0.5, p[1], 0.6]]),
   };
@@ -130,6 +132,19 @@ const windup = (id: string, rot: Rot, arc = 110, t = 0.02, anchor: 'source' | 't
   render: { mode: 'mesh', mesh: arcMesh(0.26, arc, reach), texture: 'disc', blend: 'alpha', intensity: 1 },
 });
 
+const crack = (id: string, size: number, t: number): Emitter => ({
+  id, phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 1, lifetime: 0.42, speed: 0, size,
+  bursts: [{ time: t, count: 1 }], shape: { type: 'point' }, space: 'local', velocity: [1.6, 0, 0], colorOverLifetime: [],
+  sizeOverLifetime: [[0, 0.5], [0.2, 1], [0.8, 1], [1, 0.3]],
+  render: { mode: 'stretched', stretch: 0.9, texture: 'streak', blend: 'alpha', intensity: 1 },
+});
+/** Ground wave front: a crescent ')' riding forward along the floor line from the contact, thick edge leading (outline under a body). */
+const crest = (id: string, size: number, t: number): Emitter => ({
+  id, phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 1, lifetime: 0.4, speed: 0, size, rotation: -90,
+  bursts: [{ time: t, count: 1 }], shape: { type: 'point' }, space: 'local', velocity: [1.6, 0, 0], colorOverLifetime: [],
+  sizeOverLifetime: [[0, 0.4], [0.2, 1.1], [0.6, 1], [1, 0.4]],
+  render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
+});
 const emitters: Emitter[] = [
   {
     id: 'speed_outline', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 3, lifetime: 0.22, speed: 0,
@@ -143,9 +158,15 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 0.2]],
     render: { mode: 'stretched', stretch: 0.12, texture: 'streak', blend: 'alpha', intensity: 1 },
   },
-  puffs('dust', 0.21, 8, [0.4, 0.56], [0.8, 0.3, 0], 0.5),
-  windup('windup', [84, 30, 60]),
-  ...stroke({ k: 0, t0: 0.1, rot0: [84, 20, 80], rot1: [84, 20, 6], steps: 4, arc: 110 }),
+  // Ground crack: a long dark flat band with a lighter core torn forward along the floor line from the contact, and a
+  // crescent crest riding its front edge like a wave through the ground.
+  crack('crack', 0.9, 0.19), crack('crack_core', 0.45, 0.2),
+  crest('crest_outline', 0.95, 0.19), crest('crest', 0.8, 0.2),
+  // Dust kicked along the crack: bursts one after another with falling speeds, so they spread in a row along the floor.
+  ...[0.2, 0.25, 0.3, 0.35].map((t, i) => puffs(`dust_${i}`, t, 2, [0.4, 0.52], [1.3 - i * 0.38, 0.1, 0], 0.08)),
+  windup('windup', [84, 20, 80]),
+  // The cleave: starts at once (no empty lead-in), sweeps down flat onto the floor and holds there a moment.
+  ...stroke({ k: 0, t0: 0.0, rot0: [84, 20, 80], rot1: [84, 20, 6], steps: 4, arc: 110, stepDt: 0.05, hold: 0.14 }),
   ...hit(0, 0.21, 1.3, 14),
 ];
 

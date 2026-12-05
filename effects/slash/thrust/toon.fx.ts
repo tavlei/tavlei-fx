@@ -1,4 +1,5 @@
-// slash/thrust, toon: a lunging stab. A short wind-up pulls back, three banded speed lines shoot along the aim line into the target, and
+// slash/thrust, toon: a lunging stab. A short dark wind-up pulls back, a fat banded lance with a pyramid tip shoots along the aim line into the target
+// between two speed lines, and
 // the contact lands a star flash with a hard ring and sparks thrown back along the line.
 // Light-background read: alpha-blended flat bands with the element's darkest stop as the outline band; no additive layer.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
@@ -37,6 +38,7 @@ const look = (p: Palette, invert = false): Record<string, Gradient> => {
     outline: bandsAt([[0, ink, 1]]),
     body: bandsAt([[0, p[2], 1], [0.6, p[1], 1]]),
     lead: bandsAt([[0, hot, 1], [0.7, warm, 1]]),
+    lead_outline: bandsAt([[0, ink, 1]]),
     ring_outline: bandsAt([[0, ink, 1], [0.5, ink, 0.6]]),
     ring: bandsAt([[0, warm, 1], [0.5, p[2], 0.85]]),
     flash_outline: bandsAt([[0, ink, 1]]),
@@ -136,13 +138,38 @@ const line = (id: string, t: number, size: number, off: number): Emitter => ({
   sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 0.4]],
   render: { mode: 'stretched', stretch: 0.055, texture: 'streak', blend: 'alpha', intensity: 1 },
 });
+/** The lance: a fat tapered streak flying from the hand to the target, its round head hidden under a pyramid tip. */
+const lance = (id: string, size: number, t: number): Emitter => ({
+  id, phase: 'impact', anchor: 'source', aim: true, loop: false, rate: 0, maxParticles: 1, lifetime: 0.27, speed: 0, size,
+  bursts: [{ time: t, count: 1 }], shape: { type: 'point' }, space: 'local', velocity: [7.2, 0, 0], colorOverLifetime: [],
+  sizeOverLifetime: [[0, 0.6], [0.25, 1.1], [0.8, 1], [1, 0.5]],
+  render: { mode: 'stretched', stretch: 0.13, texture: 'streak', blend: 'alpha', intensity: 1 },
+});
+const tip = (id: string, size: number, t: number, order: number): Emitter => ({
+  id, phase: 'impact', anchor: 'source', aim: true, loop: false, rate: 0, maxParticles: 1, lifetime: 0.27, speed: 0, size,
+  bursts: [{ time: t, count: 1 }], shape: { type: 'point' }, space: 'local', velocity: [7.2, 0, 0], rotation3d: [0, 0, -90],
+  colorOverLifetime: [],
+  sizeOverLifetime: [[0, 0.6], [0.25, 1.1], [0.8, 1], [1, 0.5]],
+  render: {
+    mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: 0.36, radiusTop: 0, height: 1, segments: 4 },
+    texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order,
+  },
+});
 const emitters: Emitter[] = [
   puffs('puffs', 0.3, 4, [0.3, 0.4], [-0.8, 0.4, 0]),
-  windup('windup', [84, 0, 0], 60),
-  line('speed_outline_0', 0.095, 1.0, 0), line('speed_0', 0.1, 0.7, 0),
-  line('speed_outline_1', 0.115, 0.7, 0.15), line('speed_1', 0.12, 0.48, 0.15),
-  line('speed_outline_2', 0.13, 0.7, -0.15), line('speed_2', 0.135, 0.48, -0.15),
-  ...hit(0, 0.24, 1.3, 12),
+  // Wind-up: a short dark streak pulled back toward the hand along the aim line (no crescent: this is a stab).
+  {
+    id: 'windup', phase: 'anticipation', anchor: 'source', aim: true, ...once(0.01),
+    lifetime: 0.09, size: 0.3, shape: { type: 'point' }, space: 'local', velocity: [-3, 0, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.6], [1, 1]],
+    render: { mode: 'stretched', stretch: 0.15, texture: 'streak', blend: 'alpha', intensity: 1 },
+  },
+  lance('speed_outline_0', 0.5, 0), lance('speed_0', 0.34, 0),
+  tip('lead_outline', 0.7, 0, 1), tip('lead', 0.5, 0, 2),
+  // Speed lines along the thrust, above and below the lance.
+  line('speed_outline_1', 0.03, 0.34, 0.5), line('speed_1', 0.035, 0.22, 0.5),
+  line('speed_outline_2', 0.05, 0.34, -0.5), line('speed_2', 0.055, 0.22, -0.5),
+  ...hit(0, 0.17, 0.85, 12),
 ];
 
 const fan = (g: Record<string, Gradient>): Record<string, Gradient> =>
