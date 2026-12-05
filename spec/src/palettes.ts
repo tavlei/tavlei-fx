@@ -1,5 +1,5 @@
 import type { Gradient } from './fxir';
-import type { MaterialStack } from './material';
+import { NODE_ORDER, type MaterialNode, type MaterialStack } from './material';
 import { linearToSrgb, srgbToLinear } from './semantics/render';
 import type { Taxonomy } from './taxonomy';
 
@@ -58,27 +58,40 @@ export function tintGradient(g: Gradient, ramp: string[]): Gradient {
   });
 }
 
+/** A flipbook node with `recolor: true` (the clip's brightness picks the element's ramp in the tint fallback). */
+const recolors = (s: MaterialStack | undefined) => !!s?.nodes.some((n) => n.node === 'flipbook' && n.recolor === true);
+const ELEMENT_BY_LUMA: MaterialNode = { node: 'ramp', input: 'luma', gradient: 'element' };
+
 /**
  * Tint fallback for material stacks: every `ramp` node with an authored gradient is recoloured onto the element's ramp
  * with `tintGradient` (the same rule as the emitter gradients, so hard bands stay hard); `'element'` gradients already
- * follow the element and stay as they are. Used when the element is not one the effect defines.
+ * follow the element and stay as they are. A stack whose `flipbook` node has `recolor: true` (and no ramp node) gets a
+ * ramp node by luma onto the element's ramp, in node order: a generated fire clip plays as ice or arcane. Used when the
+ * element is not one the effect defines; the effect's own elements keep the clip's colour.
  */
 export function tintMaterials<M extends Record<string, MaterialStack> | undefined>(materials: M, ramp: string[]): M {
   if (!materials) return materials;
   return Object.fromEntries(
-    Object.entries(materials).map(([k, s]) => [
-      k,
-      { nodes: s.nodes.map((n) => (n.node === 'ramp' && n.gradient !== 'element' ? { ...n, gradient: tintGradient(n.gradient, ramp) } : n)) },
-    ]),
+    Object.entries(materials).map(([k, s]) => {
+      const nodes = s.nodes.map((n) => (n.node === 'ramp' && n.gradient !== 'element' ? { ...n, gradient: tintGradient(n.gradient, ramp) } : n));
+      if (recolors(s) && !nodes.some((n) => n.node === 'ramp')) {
+        const rank = NODE_ORDER.indexOf('ramp');
+        const at = nodes.findIndex((n) => NODE_ORDER.indexOf(n.node) > rank);
+        nodes.splice(at < 0 ? nodes.length : at, 0, ELEMENT_BY_LUMA);
+      }
+      return [k, { nodes }];
+    }),
   ) as M;
 }
 
 /**
  * Whether the tint fallback recolours an emitter's gradient. Not when the emitter's material has a `ramp` node with
  * input `luma` and gradient `'element'`: its gradient colours are value steps that pick ramp stops (stop k = a grey of
- * linear luma k/4), so they already follow any element and recolouring them would pick the wrong stops.
+ * linear luma k/4), so they already follow any element and recolouring them would pick the wrong stops. Nor when its
+ * flipbook recolours (`recolor: true`): the ramp by luma carries the colour.
  */
 export function tintsEmitterGradient(materials: Record<string, MaterialStack> | undefined, material: string | undefined): boolean {
   const stack = material === undefined ? undefined : materials?.[material];
+  if (recolors(stack)) return false; // the inserted ramp carries the colour; the white gradient stays white
   return !stack?.nodes.some((n) => n.node === 'ramp' && n.input === 'luma' && n.gradient === 'element');
 }

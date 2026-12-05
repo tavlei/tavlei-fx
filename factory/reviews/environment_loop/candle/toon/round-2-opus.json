@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:22:38.125Z",
+  "critic": "opus",
+  "fxHash": "92248a408c9a47e8771152423478c3bf7f9c431e8881df3dc11b3c25fc18e476",
+  "key": {
+    "id": "environment_loop/candle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/candle",
+    "fixes": [
+      {
+        "change": "The loop (frames 4-9) is one flame shape with a faint halo and nothing else; add a rare secondary: a single small rising ember star or a thin lobed smoke wisp every few seconds above the tip.",
+        "criterion": "layering_richness",
+        "layer": null
+      },
+      {
+        "change": "The dark-red tip licks have soft, smeared edges (frames 3, 5, 8, clearest on the light sheet); clip their alpha hard like the orange and cream bands.",
+        "criterion": "style_fidelity",
+        "layer": null
+      },
+      {
+        "change": "Ignition (frames 1-3) grows without overshoot; make frame 2-3 flame briefly taller than the loop height, then settle, for the toon scale pop.",
+        "criterion": "timing_weight",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Frames 4-9 show a clean 4-band teardrop flame (dark red tips, orange, light orange, cream core) that reads on both sheets and loops calmly, with an outro of red stub and alpha smoke puffs over the wick (11-12). The loop has no secondary layer at all, only a faint halo (4-9), and the dark-red tip licks look soft-edged on the light sheet (3, 5, 8). Ignition grows from a small drop (1-3) with no overshoot pop.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

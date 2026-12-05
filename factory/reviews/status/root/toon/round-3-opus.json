@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:51:34.397Z",
+  "critic": "opus",
+  "fxHash": "f61c0722aa021bae5a0a1fe303e8b7e3300af963c91b094b57386a23e883655c",
+  "key": {
+    "id": "status/root",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/root",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear phases: ground telegraph ring and dirt puffs (1), roots burst up with an overshoot (2), light flash ring (3), banded outlined hold with a second pulse (4-10), roots withering into the decal (11-12). The root blades read more as a generic spike cone than tangled vines (4-10), and the brightest value sits on the flash ring rather than the roots (3, 7). Frame 2 carries a soft blurred halo that turns a grey haze on the light sheet, and the thinning blades leave hairline slivers (11-12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
