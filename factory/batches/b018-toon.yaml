@@ -29,12 +29,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: splash/drip
       style: toon
     renderedHash: e7d59153012c5e60d5321a690b792cacff34c8f2d9a56936f6b14ddb9c9eff13
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - splash/splatter:poison:toon:basic
       - splash/splatter:blood:toon:basic
@@ -61,12 +62,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: splash/splatter
       style: toon
     renderedHash: d9afb6e5fb575f4d60e410d4596546957b81f838c27f8c07ff6e3fe87abc6a9e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - splash/ripple:water:toon:basic
     checks:
@@ -92,12 +94,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: splash/ripple
       style: toon
     renderedHash: b4fc2b878b06c5382ab3b33efd18bc9afbb719bb37a2f6135af971812d445e0a
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - screen/frost_edge:ice:toon:basic
     checks:
@@ -123,12 +126,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: screen/frost_edge
       style: toon
     renderedHash: 786fb59d9cbdc60bdbf505c6173db0d1750e5e91b4a535a29c9ee890a54df103
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/bleed:blood:toon:basic
     checks:
@@ -154,12 +158,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/bleed
       style: toon
     renderedHash: 0835a9f2994fbac3f8b715f89ddaf7bdf43abee95e8cbf4cd2bbb485395fd112
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/invisible:neutral:toon:basic
     checks:
@@ -185,13 +190,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: status/invisible
       style: toon
     renderedHash: d4e64e823ddd7a75e08d782a7e094c72265212c6f2131838c06df0bbacb591b5
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/fog:neutral:toon:idle
     checks:
@@ -217,13 +222,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: weather/fog
       style: toon
     renderedHash: 6970a3e8f9ccafd0068dd9740b4c59f51e7a7dee915b4c079408a5c1914bc57c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/bless:holy:toon:basic
     checks:
@@ -249,12 +254,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/bless
       style: toon
     renderedHash: f7d2a9ff93361cae0e54a3b579883fa26f1683ae6e6ee21b969242844b49095c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - world_ui/highlight:holy:toon:idle
       - world_ui/highlight:neutral:toon:idle
@@ -281,13 +287,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: world_ui/highlight
       style: toon
     renderedHash: e5e6cb1471c235e5c08c64f0c14ecb4fe88cf2f0fe7215f7eb2aca11b850619d
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - world_ui/ping:holy:toon:idle
       - world_ui/ping:neutral:toon:idle
@@ -314,12 +320,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: world_ui/ping
       style: toon
     renderedHash: 3eea34c439b23e752474f49a30990073c33c7be42e463d1e0ab5ed8a95b16424
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
 localFilter: on
 style: toon
