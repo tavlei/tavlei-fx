@@ -90,21 +90,21 @@ const build = (p: Palette): Emitter[] => [
   }),
   // Arrival.
   em({
-    id: 'land_ring', phase: 'dissipation', anchor: 'target', lifetime: 0.28, size: 1.6,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 0.8], [0.75, p[2], 0.35]]),
+    id: 'land_ring', phase: 'impact', anchor: 'target', lifetime: 0.34, size: 1.6,
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 0.9], [0.75, p[1], 0.5]]),
     sizeOverLifetime: [[0, 0.2], [0.3, 0.8], [1, 1.1]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'land_star', phase: 'dissipation', anchor: 'target', lifetime: 0.16, size: 0.6,
+    id: 'land_star', phase: 'impact', anchor: 'target', lifetime: 0.16, size: 0.6,
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.6, p[3], 0.9], [0.85, p[3], 0.4]]),
     sizeOverLifetime: [[0, 0.4], [0.25, 1.25], [1, 0.4]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'land_dust', phase: 'dissipation', anchor: 'target', lifetime: [0.4, 0.5], size: [0.3, 0.38], maxParticles: 4,
+    id: 'land_dust', phase: 'impact', anchor: 'target', lifetime: [0.4, 0.5], size: [0.3, 0.38], maxParticles: 4,
     bursts: [{ time: 0, count: 3 }], shape: { type: 'sphere', radius: 0.15 }, space: 'world', speed: [0.3, 0.6], rotation: [0, 360],
-    colorOverLifetime: bandsAt([[0, p[2], 0.5], [0.5, p[1], 0.32], [0.8, p[1], 0.14]]),
+    colorOverLifetime: bandsAt([[0, p[2], 0.7], [0.5, p[1], 0.5], [0.8, p[1], 0.3]]),
     sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.25]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
@@ -121,7 +121,8 @@ export default defineEffect({
   phases: [
     { name: 'anticipation', start: 0, end: 0.18 },
     { name: 'travel', start: 0.18, end: 0.55 },
-    { name: 'dissipation', start: 0.55, end: 1 },
+    { name: 'impact', start: 0.55, end: 0.62 },
+    { name: 'dissipation', start: 0.62, end: 1 },
   ],
   motion: { kind: 'straight' },
   defaultElement: 'wind',

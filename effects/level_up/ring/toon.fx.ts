@@ -30,13 +30,13 @@ const build = (p: Palette): Emitter[] => [
   // Anticipation: gather.
   em({
     id: 'gather', phase: 'anticipation', lifetime: 0.3, size: 2.6,
-    colorOverLifetime: bandsAt([[0, p[2], 0], [0.2, p[3], 0.9], [0.8, p[4], 1]]),
+    colorOverLifetime: bandsAt([[0, p[2], 0], [0.2, p[2], 0.9], [0.8, p[3], 1]]),
     sizeOverLifetime: [[0, 1], [0.8, 0.28], [1, 0.2]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'motes', phase: 'anticipation', lifetime: [0.25, 0.3], size: [0.07, 0.1], speed: [0, 0], maxParticles: 16,
-    bursts: [{ time: 0, count: 12 }], shape: { type: 'cone', angle: 80, radius: 1 }, space: 'world', velocity: [0, 1.4, 0],
+    bursts: [{ time: 0, count: 12 }], shape: { type: 'sphere', radius: 1 }, space: 'world', velocity: [0, 1.4, 0],
     colorOverLifetime: bandsAt([[0, p[3], 0], [0.2, p[4], 1], [0.8, p[3], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.5, 1], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
@@ -50,7 +50,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'flash', phase: 'impact', lifetime: 0.14, size: 2.2,
-    colorOverLifetime: bandsAt([[0, p[4], 0.85], [0.3, p[3], 0.6], [0.7, p[2], 0.25]]),
+    colorOverLifetime: bandsAt([[0, p[3], 0.7], [0.3, p[2], 0.5], [0.7, p[2], 0.2]]),
     sizeOverLifetime: [[0, 0.2], [0.25, 1.1], [1, 0.9]],
     render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
@@ -65,22 +65,22 @@ const build = (p: Palette): Emitter[] => [
   em({
     id: 'rings', phase: 'impact', lifetime: 0.7, size: 1.95, maxParticles: 6,
     bursts: [{ time: 0, count: 1 }, { time: 0.1, count: 1 }, { time: 0.2, count: 1 }], space: 'world', velocity: [0, 2.2, 0],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.7, p[2], 0.5]]),
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[2], 1], [0.7, p[1], 0.5]]),
     sizeOverLifetime: [[0, 0.6], [0.2, 1.1], [1, 0.9]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   // Light beams around the unit.
   em({
-    id: 'beams', phase: 'impact', lifetime: [0.55, 0.8], size: [0.08, 0.13], speed: [3.5, 5.5], maxParticles: 40,
-    bursts: [{ time: 0, count: 14 }, { time: 0.12, count: 10 }], shape: { type: 'cone', angle: 2, radius: 0.75 }, space: 'world',
+    id: 'beams', phase: 'impact', lifetime: [0.55, 0.8], size: [0.08, 0.13], speed: 0, maxParticles: 40,
+    bursts: [{ time: 0, count: 14 }, { time: 0.12, count: 10 }], shape: { type: 'sphere', radius: 0.55 }, space: 'world', velocity: [0, 4.5, 0],
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.6]]),
     sizeOverLifetime: [[0, 0.5], [0.15, 1], [1, 0.3]],
-    render: { mode: 'stretched', stretch: 0.12, texture: 'streak', blend: 'alpha', intensity: 1 },
+    render: { mode: 'stretched', stretch: 0.04, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
   // Linger: star sparkles drift up.
   em({
     id: 'sparkles', phase: 'linger', lifetime: [0.7, 1.1], size: [0.1, 0.17], speed: 0, maxParticles: 24, rate: 16,
-    bursts: [{ time: 0, count: 8 }], shape: { type: 'cone', angle: 3, radius: 0.8 }, space: 'world', velocity: [0, 1, 0], rotation: [-20, 20],
+    bursts: [{ time: 0, count: 8 }], shape: { type: 'sphere', radius: 0.8 }, space: 'world', velocity: [0, 1, 0], rotation: [-20, 20],
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 0.9], [0.8, p[2], 0.5]]),
     sizeOverLifetime: [[0, 0], [0.2, 1], [0.6, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },

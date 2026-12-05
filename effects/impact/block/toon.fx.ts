@@ -26,7 +26,7 @@ const build = (p: Palette): Emitter[] => [
   em({
     id: 'dust', phase: 'dissipation', lifetime: [0.35, 0.45], size: [0.26, 0.32], maxParticles: 4,
     bursts: [{ time: 0, count: 2 }], shape: { type: 'circle', radius: 0.15 }, space: 'world', speed: [0.2, 0.4], rotation: [0, 360],
-    colorOverLifetime: bandsAt([[0, p[2], 0.5], [0.5, p[1], 0.32], [0.8, p[1], 0.14]]),
+    colorOverLifetime: bandsAt([[0, p[1], 0.7], [0.5, p[1], 0.5], [0.8, p[0], 0.25]]),
     sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
@@ -38,7 +38,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'ring', phase: 'impact', lifetime: 0.26, size: 1.95,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 0.9], [0.7, p[2], 0.45]]),
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.35, p[2], 0.9], [0.7, p[1], 0.5]]),
     sizeOverLifetime: [[0, 0.25], [0.3, 0.85], [1, 1.1]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
@@ -52,7 +52,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'arcs', phase: 'impact', lifetime: 0.18, size: 1.4, rotation: [-60, -60],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1], [0.8, p[3], 0.5]]),
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.5, p[2], 1], [0.8, p[2], 0.5]]),
     sizeOverLifetime: [[0, 0.3], [0.25, 1.1], [1, 0.85]],
     render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
   }),
@@ -71,7 +71,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'core', phase: 'impact', lifetime: 0.15, size: 0.44,
-    colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.2, p[4], 1], [0.6, p[3], 1], [0.85, p[3], 0.4]]),
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.6, p[3], 1], [0.85, p[3], 0.4]]),
     sizeOverLifetime: [[0, 0.4], [0.2, 1.25], [0.6, 1], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),

@@ -9,7 +9,7 @@ namespace Tavlei.Fx
         }
         public static class Dash
         {
-            public const string Dash = "dash/dash";
+            public const string DashId = "dash/dash";
         }
         public static class EnvironmentLoop
         {

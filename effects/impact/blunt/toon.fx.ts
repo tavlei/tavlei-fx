@@ -27,7 +27,7 @@ const build = (p: Palette): Emitter[] => [
   em({
     id: 'dust', phase: 'impact', lifetime: [0.5, 0.65], size: [0.5, 0.62], maxParticles: 12,
     bursts: [{ time: 0.02, count: 9 }], shape: { type: 'circle', radius: 0.3 }, space: 'world', speed: [0.9, 1.5], rotation: [0, 360], gravity: 0.5,
-    colorOverLifetime: bandsAt([[0, p[2], 0.7], [0.45, p[1], 0.5], [0.75, p[1], 0.22]]),
+    colorOverLifetime: bandsAt([[0, p[1], 0.85], [0.45, p[1], 0.65], [0.75, p[0], 0.3]]),
     sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.3]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
@@ -39,7 +39,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'ring', phase: 'impact', lifetime: 0.28, size: 2.2,
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 0.85], [0.75, p[2], 0.4]]),
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[2], 0.9], [0.75, p[1], 0.5]]),
     sizeOverLifetime: [[0, 0.2], [0.25, 0.8], [1, 1.05]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
@@ -59,12 +59,12 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'burst', phase: 'impact', lifetime: 0.2, size: 1.2,
-    colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.15, p[4], 1], [0.55, p[3], 1], [0.82, p[3], 0.5]]),
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.55, p[2], 1], [0.82, p[2], 0.55]]),
     sizeOverLifetime: [[0, 0.3], [0.2, 1.3], [0.55, 1], [1, 0.6]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'core', phase: 'impact', lifetime: 0.16, size: 0.7,
+    id: 'core', phase: 'impact', lifetime: 0.16, size: 0.5,
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.6, p[3], 1], [0.85, p[3], 0.4]]),
     sizeOverLifetime: [[0, 0.5], [0.2, 1.2], [0.6, 1], [1, 0.4]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },

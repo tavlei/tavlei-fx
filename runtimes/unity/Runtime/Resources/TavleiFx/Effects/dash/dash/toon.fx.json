@@ -114,32 +114,32 @@
         ],
         "land_dust": [
           {
-            "a": 0.5,
+            "a": 0.7,
             "color": "#ee5a14",
             "t": 0
           },
           {
-            "a": 0.5,
+            "a": 0.7,
             "color": "#ee5a14",
             "t": 0.5
           },
           {
-            "a": 0.32,
+            "a": 0.5,
             "color": "#a3200c",
             "t": 0.5
           },
           {
-            "a": 0.32,
+            "a": 0.5,
             "color": "#a3200c",
             "t": 0.8
           },
           {
-            "a": 0.14,
+            "a": 0.3,
             "color": "#a3200c",
             "t": 0.8
           },
           {
-            "a": 0.14,
+            "a": 0.3,
             "color": "#a3200c",
             "t": 1
           }
@@ -147,32 +147,32 @@
         "land_ring": [
           {
             "a": 1,
-            "color": "#fff2c8",
+            "color": "#ffb23a",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#fff2c8",
-            "t": 0.4
-          },
-          {
-            "a": 0.8,
             "color": "#ffb23a",
             "t": 0.4
           },
           {
-            "a": 0.8,
-            "color": "#ffb23a",
-            "t": 0.75
+            "a": 0.9,
+            "color": "#ee5a14",
+            "t": 0.4
           },
           {
-            "a": 0.35,
+            "a": 0.9,
             "color": "#ee5a14",
             "t": 0.75
           },
           {
-            "a": 0.35,
-            "color": "#ee5a14",
+            "a": 0.5,
+            "color": "#a3200c",
+            "t": 0.75
+          },
+          {
+            "a": 0.5,
+            "color": "#a3200c",
             "t": 1
           }
         ],
@@ -450,32 +450,32 @@
         ],
         "land_dust": [
           {
-            "a": 0.5,
+            "a": 0.7,
             "color": "#8fa8ff",
             "t": 0
           },
           {
-            "a": 0.5,
+            "a": 0.7,
             "color": "#8fa8ff",
             "t": 0.5
           },
           {
-            "a": 0.32,
+            "a": 0.5,
             "color": "#5148c8",
             "t": 0.5
           },
           {
-            "a": 0.32,
+            "a": 0.5,
             "color": "#5148c8",
             "t": 0.8
           },
           {
-            "a": 0.14,
+            "a": 0.3,
             "color": "#5148c8",
             "t": 0.8
           },
           {
-            "a": 0.14,
+            "a": 0.3,
             "color": "#5148c8",
             "t": 1
           }
@@ -483,32 +483,32 @@
         "land_ring": [
           {
             "a": 1,
-            "color": "#fbfcff",
+            "color": "#cfe0ff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#fbfcff",
-            "t": 0.4
-          },
-          {
-            "a": 0.8,
             "color": "#cfe0ff",
             "t": 0.4
           },
           {
-            "a": 0.8,
-            "color": "#cfe0ff",
-            "t": 0.75
+            "a": 0.9,
+            "color": "#8fa8ff",
+            "t": 0.4
           },
           {
-            "a": 0.35,
+            "a": 0.9,
             "color": "#8fa8ff",
             "t": 0.75
           },
           {
-            "a": 0.35,
-            "color": "#8fa8ff",
+            "a": 0.5,
+            "color": "#5148c8",
+            "t": 0.75
+          },
+          {
+            "a": 0.5,
+            "color": "#5148c8",
             "t": 1
           }
         ],
@@ -786,32 +786,32 @@
         ],
         "land_dust": [
           {
-            "a": 0.5,
+            "a": 0.7,
             "color": "#a8a8b0",
             "t": 0
           },
           {
-            "a": 0.5,
+            "a": 0.7,
             "color": "#a8a8b0",
             "t": 0.5
           },
           {
-            "a": 0.32,
+            "a": 0.5,
             "color": "#6b6b73",
             "t": 0.5
           },
           {
-            "a": 0.32,
+            "a": 0.5,
             "color": "#6b6b73",
             "t": 0.8
           },
           {
-            "a": 0.14,
+            "a": 0.3,
             "color": "#6b6b73",
             "t": 0.8
           },
           {
-            "a": 0.14,
+            "a": 0.3,
             "color": "#6b6b73",
             "t": 1
           }
@@ -819,32 +819,32 @@
         "land_ring": [
           {
             "a": 1,
-            "color": "#fafafc",
+            "color": "#dcdce0",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#fafafc",
-            "t": 0.4
-          },
-          {
-            "a": 0.8,
             "color": "#dcdce0",
             "t": 0.4
           },
           {
-            "a": 0.8,
-            "color": "#dcdce0",
-            "t": 0.75
+            "a": 0.9,
+            "color": "#a8a8b0",
+            "t": 0.4
           },
           {
-            "a": 0.35,
+            "a": 0.9,
             "color": "#a8a8b0",
             "t": 0.75
           },
           {
-            "a": 0.35,
-            "color": "#a8a8b0",
+            "a": 0.5,
+            "color": "#6b6b73",
+            "t": 0.75
+          },
+          {
+            "a": 0.5,
+            "color": "#6b6b73",
             "t": 1
           }
         ],
@@ -1122,32 +1122,32 @@
         ],
         "land_dust": [
           {
-            "a": 0.5,
+            "a": 0.7,
             "color": "#8fd3d4",
             "t": 0
           },
           {
-            "a": 0.5,
+            "a": 0.7,
             "color": "#8fd3d4",
             "t": 0.5
           },
           {
-            "a": 0.32,
+            "a": 0.5,
             "color": "#4a8f94",
             "t": 0.5
           },
           {
-            "a": 0.32,
+            "a": 0.5,
             "color": "#4a8f94",
             "t": 0.8
           },
           {
-            "a": 0.14,
+            "a": 0.3,
             "color": "#4a8f94",
             "t": 0.8
           },
           {
-            "a": 0.14,
+            "a": 0.3,
             "color": "#4a8f94",
             "t": 1
           }
@@ -1155,32 +1155,32 @@
         "land_ring": [
           {
             "a": 1,
-            "color": "#f6fffd",
+            "color": "#cdf1ee",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#f6fffd",
-            "t": 0.4
-          },
-          {
-            "a": 0.8,
             "color": "#cdf1ee",
             "t": 0.4
           },
           {
-            "a": 0.8,
-            "color": "#cdf1ee",
-            "t": 0.75
+            "a": 0.9,
+            "color": "#8fd3d4",
+            "t": 0.4
           },
           {
-            "a": 0.35,
+            "a": 0.9,
             "color": "#8fd3d4",
             "t": 0.75
           },
           {
-            "a": 0.35,
-            "color": "#8fd3d4",
+            "a": 0.5,
+            "color": "#4a8f94",
+            "t": 0.75
+          },
+          {
+            "a": 0.5,
+            "color": "#4a8f94",
             "t": 1
           }
         ],
@@ -1960,40 +1960,40 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#f6fffd",
+          "color": "#cdf1ee",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#f6fffd",
-          "t": 0.4
-        },
-        {
-          "a": 0.8,
           "color": "#cdf1ee",
           "t": 0.4
         },
         {
-          "a": 0.8,
-          "color": "#cdf1ee",
-          "t": 0.75
+          "a": 0.9,
+          "color": "#8fd3d4",
+          "t": 0.4
         },
         {
-          "a": 0.35,
+          "a": 0.9,
           "color": "#8fd3d4",
           "t": 0.75
         },
         {
-          "a": 0.35,
-          "color": "#8fd3d4",
+          "a": 0.5,
+          "color": "#4a8f94",
+          "t": 0.75
+        },
+        {
+          "a": 0.5,
+          "color": "#4a8f94",
           "t": 1
         }
       ],
       "id": "land_ring",
-      "lifetime": 0.28,
+      "lifetime": 0.34,
       "loop": false,
       "maxParticles": 16,
-      "phase": "dissipation",
+      "phase": "impact",
       "rate": 0,
       "render": {
         "blend": "alpha",
@@ -2066,7 +2066,7 @@
       "lifetime": 0.16,
       "loop": false,
       "maxParticles": 16,
-      "phase": "dissipation",
+      "phase": "impact",
       "rate": 0,
       "render": {
         "blend": "alpha",
@@ -2105,32 +2105,32 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.5,
+          "a": 0.7,
           "color": "#8fd3d4",
           "t": 0
         },
         {
-          "a": 0.5,
+          "a": 0.7,
           "color": "#8fd3d4",
           "t": 0.5
         },
         {
-          "a": 0.32,
+          "a": 0.5,
           "color": "#4a8f94",
           "t": 0.5
         },
         {
-          "a": 0.32,
+          "a": 0.5,
           "color": "#4a8f94",
           "t": 0.8
         },
         {
-          "a": 0.14,
+          "a": 0.3,
           "color": "#4a8f94",
           "t": 0.8
         },
         {
-          "a": 0.14,
+          "a": 0.3,
           "color": "#4a8f94",
           "t": 1
         }
@@ -2142,7 +2142,7 @@
       ],
       "loop": false,
       "maxParticles": 4,
-      "phase": "dissipation",
+      "phase": "impact",
       "rate": 0,
       "render": {
         "blend": "alpha",
@@ -2200,9 +2200,14 @@
       "start": 0.18
     },
     {
+      "end": 0.62,
+      "name": "impact",
+      "start": 0.55
+    },
+    {
       "end": 1,
       "name": "dissipation",
-      "start": 0.55
+      "start": 0.62
     }
   ],
   "seed": 1,

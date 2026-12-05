@@ -1501,6 +1501,12 @@
           "time": 0
         }
       ],
+      "collision": {
+        "bounce": 0.2,
+        "dampen": 0.6,
+        "lifetimeLoss": 0.3,
+        "plane": "ground"
+      },
       "colorOverLifetime": [
         {
           "a": 1,
@@ -1533,11 +1539,11 @@
           "t": 1
         }
       ],
-      "gravity": 8,
+      "gravity": 5,
       "id": "sparks",
       "lifetime": [
-        0.35,
-        0.6
+        0.3,
+        0.45
       ],
       "loop": false,
       "maxParticles": 24,
@@ -1575,8 +1581,13 @@
       ],
       "space": "world",
       "speed": [
-        4,
-        7
+        3,
+        5
+      ],
+      "velocity": [
+        0,
+        1.5,
+        0
       ]
     },
     {
@@ -1587,6 +1598,12 @@
           "time": 0
         }
       ],
+      "collision": {
+        "bounce": 0.3,
+        "dampen": 0.6,
+        "lifetimeLoss": 0.2,
+        "plane": "ground"
+      },
       "colorOverLifetime": [
         {
           "a": 1,
@@ -1619,11 +1636,11 @@
           "t": 1
         }
       ],
-      "gravity": 9,
+      "gravity": 6,
       "id": "chunks",
       "lifetime": [
-        0.6,
-        0.8
+        0.5,
+        0.65
       ],
       "loop": false,
       "maxParticles": 10,
@@ -1660,8 +1677,13 @@
       ],
       "space": "world",
       "speed": [
-        3,
-        5.5
+        2.5,
+        4
+      ],
+      "velocity": [
+        0,
+        1.5,
+        0
       ]
     },
     {

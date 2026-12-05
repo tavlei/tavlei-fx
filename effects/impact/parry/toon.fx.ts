@@ -28,7 +28,7 @@ const blade = (id: string, vx: number, vy: number, p: Palette, back: boolean): E
     id, phase: 'impact', lifetime: back ? 0.26 : 0.2, size: back ? 0.4 : 0.26, velocity: [vx, vy, 0],
     colorOverLifetime: back
       ? bandsAt([[0, p[1], 1], [0.5, p[0], 0.75], [0.85, p[0], 0.3]])
-      : bandsAt([[0, '#ffffff', 1], [0.2, p[4], 1], [0.6, p[3], 0.95], [0.85, p[3], 0.45]]),
+      : bandsAt([[0, p[3], 1], [0.6, p[2], 0.95], [0.85, p[2], 0.5]]),
     sizeOverLifetime: [[0, 0.15], [0.2, 1.1], [0.55, 1], [1, 0.6]],
     render: { mode: 'stretched', stretch: back ? 11 : 10, texture: 'streak', blend: 'alpha', intensity: 1 },
   });
@@ -43,7 +43,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'ring', phase: 'impact', lifetime: 0.26, size: 1.7,
-    colorOverLifetime: bandsAt([[0, p[3], 0.9], [0.4, p[2], 0.7], [0.75, p[1], 0.35]]),
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 0.9], [0.75, p[1], 0.5]]),
     sizeOverLifetime: [[0, 0.15], [0.3, 0.8], [1, 1.1]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
@@ -64,7 +64,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'core', phase: 'impact', lifetime: 0.16, size: 0.42,
-    colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.2, p[4], 1], [0.6, p[3], 1], [0.85, p[3], 0.4]]),
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.6, p[3], 1], [0.85, p[3], 0.4]]),
     sizeOverLifetime: [[0, 0.4], [0.2, 1.25], [0.6, 1], [1, 0.3]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
