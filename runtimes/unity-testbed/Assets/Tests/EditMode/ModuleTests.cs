@@ -46,6 +46,112 @@ namespace Tavlei.Fx.Testbed.Tests
 
         static void Steps(FxHandle h, int n) { for (var i = 0; i < n; i++) h.Step(OrbFixture.Dt); }
 
+        /// <summary>A weapon-tip trail (semantics-effect, rate 240 point emitter on the projectile, 8 m in the 0.8 s travel):
+        /// x of the particles each step 30..33 spawned (they are appended after the live ones).</summary>
+        List<float[]> TipSpawns(string space, string motion)
+        {
+            var fx = FxirParser.Parse(File.ReadAllText(Path.Combine(OrbFixture.RepoRoot, "spec", "test-vectors", "semantics-effect.json")));
+            fx.Motion = new FxirMotion { Kind = motion };
+            var e = fx.Emitters[0];
+            e.Rate = 240;
+            e.Lifetime = new FxRange { Min = 1, Max = 1 };
+            e.MaxParticles = 1000;
+            e.Shape = new FxirShape { Type = "point" };
+            e.Space = space;
+            var h = Play(fx, new Vector3(-4, 1, 0), new Vector3(4, 1, 0));
+            var ps = Ps(h.GameObject, e.Id);
+            var buf = new ParticleSystem.Particle[1000];
+            var out_ = new List<float[]>();
+            for (var step = 1; step <= 33; step++)
+            {
+                var before = ps.particleCount;
+                h.Step(OrbFixture.Dt);
+                if (step < 30) continue;
+                var n = ps.GetParticles(buf);
+                var xs = new float[n - before];
+                for (var k = before; k < n; k++) xs[k - before] = buf[k].position.x;
+                out_.Add(xs);
+            }
+            return out_;
+        }
+
+        [Test]
+        public void Spawn_spread_lays_one_steps_rate_particles_along_a_fast_emitters_path()
+        {
+            var per = 8f / 0.8f / 60f;
+            foreach (var xs in TipSpawns("world", "straight"))
+            {
+                Assert.AreEqual(4, xs.Length);
+                for (var k = 1; k < xs.Length; k++) Assert.AreEqual(per / 4, xs[k] - xs[k - 1], 1e-3f);
+            }
+        }
+
+        [Test]
+        public void Spawn_spread_negative_control_still_and_local_emitters_spawn_at_one_point()
+        {
+            foreach (var xs in TipSpawns("world", "none"))
+            {
+                Assert.AreEqual(4, xs.Length);
+                for (var k = 1; k < xs.Length; k++) Assert.AreEqual(xs[0], xs[k], 1e-5f);
+            }
+            foreach (var xs in TipSpawns("local", "straight"))
+            {
+                Assert.AreEqual(4, xs.Length);
+                for (var k = 1; k < xs.Length; k++) Assert.AreEqual(xs[0], xs[k], 1e-5f);
+            }
+        }
+
+        /// <summary>Rate particles a looping rate 0.5 mesh emitter (one burst per loop start, cap 2, 2 s loop) spawns in 13 s.</summary>
+        int LowRateLoopBirths(double lifetime)
+        {
+            var fx = Fixture("loop-min");
+            fx.Materials.Clear();
+            fx.Phases = new List<FxirPhase>
+            {
+                new FxirPhase { Name = "intro", Start = 0, End = 0.5 },
+                new FxirPhase { Name = "loop", Start = 0.5, End = 2.5 },
+                new FxirPhase { Name = "outro", Start = 2.5, End = 3 },
+            };
+            fx.Duration = 3;
+            var e = fx.Emitters[0];
+            e.Rate = 0.5;
+            e.Lifetime = new FxRange { Min = lifetime, Max = lifetime };
+            e.MaxParticles = 2;
+            e.Bursts = new List<FxirBurst> { new FxirBurst { Time = 0, Count = 1 } };
+            e.Noise = null;
+            e.TextureSheet = null;
+            e.Render.Material = null;
+            var h = Play(fx, Vector3.zero, Vector3.zero);
+            var ps = Ps(h.GameObject, e.Id);
+            var births = 0;
+            var buf = new ParticleSystem.Particle[2];
+            var seen = new HashSet<uint>();
+            for (var step = 0; step < 13 * 60; step++)
+            {
+                h.Step(OrbFixture.Dt);
+                var n = ps.GetParticles(buf);
+                for (var k = 0; k < n; k++) if (seen.Add(buf[k].randomSeed)) births++;
+            }
+            return births;
+        }
+
+        [Test]
+        public void Low_rate_loop_keeps_emitting_under_its_cap()
+        {
+            // 6 loop starts (one burst each) plus one rate particle per 2 s: the rate ones were lost before
+            var capped = LowRateLoopBirths(2.1);
+            Assert.AreEqual(LowRateLoopBirths(1), capped, "negative control: with lifetime 1 the cap never fills");
+            Assert.GreaterOrEqual(capped, 12);
+        }
+
+        [Test]
+        public void Hard_masks_sample_anisotropically_soft_textures_do_not()
+        {
+            Assert.AreEqual(ProceduralTextures.HardMaskAnisotropy, FxTextures.Get("ring_hard").anisoLevel);
+            Assert.Greater(ProceduralTextures.HardMaskAnisotropy, 1);
+            Assert.AreEqual(1, FxTextures.Get("soft_circle").anisoLevel); // negative control
+        }
+
         [Test]
         public void TextureSheet_maps_grid_lifetime_and_cycles()
         {

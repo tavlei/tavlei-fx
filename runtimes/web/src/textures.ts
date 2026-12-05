@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { isHardMask, proceduralMips, proceduralTexture, textureSize, type ProceduralTexture, type TextureRef } from '@tavlei-fx/spec';
+import { isHardMask, proceduralMips, proceduralTexture, textureAnisotropy, textureSize, type ProceduralTexture, type TextureRef } from '@tavlei-fx/spec';
 
 export type TextureName = ProceduralTexture;
 /** Procedural textures by name. Each is built on first access (three's Texture draws Math.random for its uuid, so an
@@ -34,7 +34,8 @@ function rgbaOf(alpha: Uint8Array, size: number): Uint8Array {
 }
 
 /** Soft textures: 64 px, bilinear, no mipmaps. Hard masks: 512 px, trilinear over the spec's own mip chain (the same
- * bytes in every engine; spec/src/semantics/textures.ts `proceduralMips`). */
+ * bytes in every engine; spec/src/semantics/textures.ts `proceduralMips`), anisotropic (`textureAnisotropy`: a horizontal
+ * ring at a grazing angle keeps its hard edge). The renderer clamps the level to what the GPU supports. */
 function build(name: TextureName): THREE.DataTexture {
   const size = textureSize(name);
   const tex = new THREE.DataTexture(rgbaOf(proceduralTexture(name, size), size), size, size, THREE.RGBAFormat);
@@ -48,6 +49,7 @@ function build(name: TextureName): THREE.DataTexture {
       return { data: rgbaOf(a, s), width: s, height: s } as unknown as ImageData;
     });
     tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.anisotropy = textureAnisotropy(name);
   } else tex.minFilter = THREE.LinearFilter;
   if (name === 'noise') tex.wrapS = tex.wrapT = THREE.RepeatWrapping; // period = texture size (semantics/textures.ts)
   tex.needsUpdate = true;
