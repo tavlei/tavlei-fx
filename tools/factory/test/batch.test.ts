@@ -152,6 +152,27 @@ describe('runBatch', () => {
     expect(readRecord(join(root, 'factory/batches/b001-toon.yaml'), BatchManifest).jobs[0]!.state).toBe('authored');
   });
 
+  it('a review recorded while batch run renders is not overwritten by the stale manifest copy', async () => {
+    const root = batchRepo('authored');
+    const mPath = join(root, 'factory/batches/b001-toon.yaml');
+    const inner = renderStub(root);
+    const exec: Exec = (cmd, args, o) => {
+      if (args.includes('render:all')) {
+        // like `factory review` on the other job, mid-render
+        const cur = readRecord(mPath, BatchManifest);
+        cur.jobs[1]!.state = 'passed';
+        cur.jobs[1]!.rounds = 2;
+        writeRecord(mPath, cur);
+      }
+      return inner(cmd, args, o);
+    };
+    const res = await runBatch('b001-toon', { root, exec, log, filter: 'off', check: (dir) => report(dir.split(/[\\/]/).pop()!, dir.endsWith('neutral')) });
+    const disk = readRecord(mPath, BatchManifest);
+    expect(disk.jobs[1]).toMatchObject({ state: 'passed', rounds: 2 });
+    expect(res.manifest.jobs[1]!.state).toBe('passed');
+    expect(disk.jobs[0]!.state).toBe('authored'); // this run's own change is kept
+  });
+
   it('passing checks hand the job to the Jev filter, then an Opus critic brief is written', async () => {
     const root = batchRepo('authored');
     const seen: string[] = [];
