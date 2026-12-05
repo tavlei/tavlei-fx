@@ -50,7 +50,8 @@ describe('effect build', { timeout: 60_000 }, () => {
     }
   });
 
-  it('build is byte-stable across two runs', () => {
+  // Builds every effect twice; 60 s timed out with 8 agents rendering.
+  it('build is byte-stable across two runs', { timeout: 240_000 }, () => {
     const a = tempDir('fxa-');
     const b = tempDir('fxb-');
     buildEffects(join(repo, 'effects'), a);
