@@ -34,6 +34,9 @@ namespace Tavlei.Fx
                 name = "tavlei_fx_" + name,
                 filterMode = hard ? FilterMode.Trilinear : FilterMode.Bilinear,
                 wrapMode = TextureWrapMode.Clamp,
+                // the web samples with anisotropy 1 (three.js default); a project forcing anisotropic filtering on
+                // (Quality: Forced On) overrides this and draws flat sprites at grazing angles crisper than the web
+                anisoLevel = 1,
                 hideFlags = HideFlags.DontSave,
             };
             var levels = hard ? ProceduralTextures.Mips(name, size) : new[] { ProceduralTextures.Alpha(name, size) };

@@ -1,26 +1,11 @@
 {
   "v": 1,
-  "at": "2026-12-05T03:51:46.985Z",
+  "at": "2026-12-05T04:21:55.167Z",
   "engines": {
-    "unity": "fail",
+    "unity": "pass",
     "web": "pass"
   },
-  "failures": [
-    "arcane: frame_00.png: iou 0.107 < 0.5",
-    "arcane: frame_01.png: iou 0.100 < 0.5",
-    "arcane: frame_02.png: iou 0.413 < 0.5",
-    "arcane: frame_02.png: centroidPx 24.7 > 16",
-    "arcane: frame_03.png: centroidPx 18.2 > 16",
-    "arcane: frame_05.png: centroidPx 16.4 > 16",
-    "arcane: frame_06.png: centroidPx 16.8 > 16",
-    "neutral: frame_00.png: iou 0.073 < 0.5",
-    "neutral: frame_01.png: iou 0.090 < 0.5",
-    "neutral: frame_02.png: iou 0.257 < 0.5",
-    "neutral: frame_02.png: centroidPx 20.5 > 16",
-    "neutral: frame_03.png: iou 0.493 < 0.5",
-    "neutral: frame_03.png: centroidPx 20.3 > 16",
-    "neutral: frame_04.png: centroidPx 17.0 > 16"
-  ],
+  "failures": [],
   "fxHash": "0fcdcf4f004582f961843f55fdb58e27791cf24492c6b9ed69c5614a81729e1d",
   "key": {
     "id": "spawn/dissolve_in",
