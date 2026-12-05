@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:29:58.891Z",
+  "critic": "opus",
+  "fxHash": "a0cf728effc70b6a617e46ca6a3ff210cba3c2a1bde3b9323b69285204abbb72",
+  "key": {
+    "id": "status/blind",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/blind",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Readability 7 (blindfold plus swirl eyes clear on both sheets, 2-11), value 7 (new lighter lobe band and white eye cores, 3-9), timing 7 (onset 1, hold 2-9, dispersal 10-12, but the hold is near static). Layering 7 (cloud, eyes, motes, drips, puffs; motes are tiny, 3-9) and style 7 (flat lobed bands, hard edges). Technical 7 (clean loop and fade, but the drips turn grey on the light sheet, 3, 4, 7, 10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

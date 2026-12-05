@@ -11,6 +11,7 @@ import { createRenderer } from '../../../runtimes/web/src/renderer';
 import { startClock, type FxEvent, type Fxir } from '@tavlei-fx/spec';
 import { cameraFor, placementFor, type RigCamera, type RigView } from './view';
 import { DEFAULT_GROUND, makeGround, type Ground } from './ground';
+import { overdrawOf, type OverdrawSystem as LiveSystem } from './overdraw';
 
 export type Rig = {
   size: [number, number];
@@ -60,33 +61,6 @@ export type RunResult = {
   seam?: string[];
 };
 
-
-type LiveSystem = {
-  particleNum: number;
-  particles: { position: THREE.Vector3; size: THREE.Vector3 }[];
-  worldSpace: boolean;
-  emitter: THREE.Object3D;
-};
-
-/** Sum of projected particle quad areas / screen area, every live particle, no clipping or overlap merging. */
-function overdrawOf(systems: LiveSystem[], camera: THREE.PerspectiveCamera, size: [number, number]): number {
-  const [w, h] = size;
-  const pxPerUnitAt1 = h / (2 * Math.tan((camera.fov * Math.PI) / 360));
-  const p = new THREE.Vector3();
-  let area = 0;
-  for (const sys of systems) {
-    for (let i = 0; i < sys.particleNum; i++) {
-      const part = sys.particles[i]!;
-      p.copy(part.position);
-      if (!sys.worldSpace) p.applyMatrix4(sys.emitter.matrixWorld);
-      const dist = -p.applyMatrix4(camera.matrixWorldInverse).z;
-      if (dist <= camera.near) continue;
-      const k = pxPerUnitAt1 / dist;
-      area += part.size.x * k * part.size.y * k;
-    }
-  }
-  return area / (w * h);
-}
 
 /**
  * Plays the effect with the rig (spec/render-rig.json v1) and returns frames, events, counts and metrics.

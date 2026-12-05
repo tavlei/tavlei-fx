@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:39:22.087Z",
+  "critic": "opus",
+  "fxHash": "883f6465ad5b4890ebc49f71bdcdc3702197d15fcb23fd0074c364813d71f523",
+  "key": {
+    "id": "world_ui/waypoint",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/waypoint",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Chevrons pulse top to bottom over frames 1-5, the base ring flashes at 5 and sends a pulse ring that steps white, cream, ochre over frames 6-8 before leaving, with drips at 6-7 and 10-11. The pulse ring is still full size at frame 8 and gone at 9, which keeps technical at 7.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

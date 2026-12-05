@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:07:53.013Z",
+  "critic": "opus",
+  "fxHash": "75ec51554e22055dfe64c7809add89431fbb18135ca2f4b52a2f704879193b86",
+  "key": {
+    "id": "telegraph/track_marker",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/track_marker",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The square closes in over frames 1-6 and flashes at 7-9; at frame 10 a shrunken square stays under the star and ground arcs, and the arcs and star then darken over frames 11-12. The round-1 one-frame swap is gone.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

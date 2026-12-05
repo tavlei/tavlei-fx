@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:06:05.638Z",
+  "critic": "opus",
+  "fxHash": "61da58bcd68bc81a7932ac64ae03d7137bfe559a88ff2f92957a1bdfd5ef84dc",
+  "key": {
+    "id": "screen/speed_lines",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/speed_lines",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Full-screen radial lines with a pulse ring that wraps the seam (11-12-1-2) and a clear empty centre in every frame. The white-core streaks thin to hairlines on the light sheet (1, 4), and the ring drops out in one step from 2 to 3 after a darker frame.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
