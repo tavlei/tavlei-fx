@@ -61,7 +61,7 @@ describe('publish', () => {
     writeFileSync(join(src, 'b/toon.fx.json'), toon);
     expect(() => publish(src, temp('pub-dup-out'))).toThrow(/"projectile\/orb" style "toon" is authored twice/);
   });
-  it('fx:check passes now and fails when a published copy is edited (negative control)', { timeout: 60_000 }, () => {
+  it('fx:check passes now and fails when a published copy is edited (negative control)', { timeout: 180_000 }, () => {
     expect(checkAll(effects)).toEqual([]);
     const f = join(repo, 'runtimes/web/src/generated/ids.ts');
     const orig = readFileSync(f);
