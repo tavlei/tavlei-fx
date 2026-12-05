@@ -112,15 +112,22 @@ const PIECES: PieceDef[] = [
  * pop past full size and shrink away fast: a spiky, flickering power silhouette. */
 const spikes = (id: string, o: { radius: number; size: [number, number]; life: [number, number]; rate: number; lift: number; max: number; width: number }): Emitter => ({
   id, phase: 'loop', anchor: 'source', loop: true, maxParticles: o.max, lifetime: o.life, speed: 0, size: o.size, rate: o.rate,
-  bursts: [], shape: { type: 'circle', radius: o.radius }, space: 'world', velocity: [0, o.lift, 0],
+  bursts: [], shape: { type: 'sphere', radius: o.radius }, space: 'world', velocity: [0, o.lift, 0],
   rotation3d: [[-8, 8], [0, 0], [-8, 8]], colorOverLifetime: [], textureSheet: FLAT,
   sizeOverLifetime: [[0, 0.2], [0.15, 1.15], [0.35, 1], [1, 0]],
   render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: o.width, radiusTop: 0, height: 1, segments: 8 }, texture: 'disc', blend: 'alpha', intensity: 1 },
 });
 
+/** Intro copy of a loop stream: stepped bursts late in the intro, so spikes already run when the loop starts. */
+const warm = (e: Emitter, times: number[], count: number): Emitter =>
+  ({ ...e, id: `${e.id}_warm`, phase: 'intro', loop: false, rate: 0, bursts: times.map((time) => ({ time, count })) });
+// Spawned in a sphere around the body (not a disc at its middle), so spikes surge over the whole shell.
+const SPIKES = spikes('spikes', { radius: 0.95, size: [0.6, 0.9], life: [0.22, 0.3], rate: 44, lift: 2.0, max: 16, width: 0.12 });
+const SPIKES_HOT = spikes('spikes_hot', { radius: 0.75, size: [0.4, 0.6], life: [0.18, 0.24], rate: 30, lift: 1.6, max: 10, width: 0.09 });
+
 const extras: Emitter[] = [
-  spikes('spikes', { radius: 0.6, size: [0.6, 0.9], life: [0.22, 0.3], rate: 44, lift: 2.0, max: 16, width: 0.12 }),
-  spikes('spikes_hot', { radius: 0.4, size: [0.4, 0.6], life: [0.18, 0.24], rate: 30, lift: 1.6, max: 10, width: 0.09 }),
+  SPIKES, SPIKES_HOT,
+  warm(SPIKES, [0.22, 0.28, 0.34], 4), warm(SPIKES_HOT, [0.26, 0.32, 0.38], 3),
   {
     // Speed lines: thin bright streaks shoot up around the shell.
     id: 'streaks', phase: 'loop', anchor: 'source', loop: true, maxParticles: 10, lifetime: [0.2, 0.26], speed: 0, size: [0.08, 0.1],
@@ -156,8 +163,10 @@ const look = (p: Palette, invert: boolean): Record<string, Gradient> => {
   const c = colours(p, invert);
   return {
     ...pieceLooks(PIECES, c),
-    spikes: bandsAt([[0, c.hi, 1], [0.35, c.band, 1], [0.75, c.shade, 1]]),
-    spikes_hot: bandsAt([[0, c.core, 1], [0.4, c.hi, 1]]),
+    spikes: bandsAt([[0, c.hi, 1], [0.2, c.band, 1], [0.55, c.shade, 1]]),
+    spikes_hot: bandsAt([[0, c.core, 1], [0.25, c.hi, 1], [0.6, c.band, 1]]),
+    spikes_warm: bandsAt([[0, c.hi, 1], [0.2, c.band, 1], [0.55, c.shade, 1]]),
+    spikes_hot_warm: bandsAt([[0, c.core, 1], [0.25, c.hi, 1], [0.6, c.band, 1]]),
     streaks: bandsAt([[0, c.core, 1], [0.5, c.hi, 1]]),
     crackle: bandsAt([[0, c.core, 1], [0.5, c.hi, 1]]),
     pulse: bandsAt([[0, c.hi, 1], [0.35, c.band, 0.8], [0.7, c.band, 0.4]]),

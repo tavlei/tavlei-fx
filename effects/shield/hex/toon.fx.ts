@@ -99,14 +99,17 @@ const hex = (inner: number, outer: number, turn = 0) => ({
   rotation3d: [90, turn, 0] as [number, number, number],
   render: { mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner, outer, segments: 6 }, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 },
 });
+/** Flat mesh texture: one inner cell of a 4 x 4 sheet over `disc` lies inside the disc, so the mesh draws one flat colour
+ * edge to edge (no texture seam, no round edge). */
+const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
+const hexFlat = (inner: number, outer: number) => ({ ...hex(inner, outer), textureSheet: FLAT });
 
 // Back to front: glow, inner panel lines, outline, rim.
 const PIECES: PieceDef[] = [
   { id: 'glow', colour: (c) => flat(c.glow, 0.1), delay: 0.04, em: { size: D(RH * 1.1), ...sprite('soft_circle', 'additive') } },
-  // Fill: a disc whose edge hides under the outline band (a flat 6-segment fill mesh shows its texture seam).
-  { id: 'fill', colour: (c) => flat(c.fill, 0.34), delay: 0.02, em: { size: D(RH * 0.9), ...sprite('disc') } },
-  { id: 'panel', colour: (c) => flat(c.rim, 0.75), delay: 0.1, em: { size: 1, ...hex(RH * 0.6, RH * 0.645) } },
-  { id: 'panel2', colour: (c) => flat(c.rim, 0.75), delay: 0.1, em: { size: 1, ...hex(RH * 0.6, RH * 0.645, 180) } },
+  // Fill: a flat hexagon under the outline band.
+  { id: 'fill', colour: (c) => flat(c.fill, 0.34), delay: 0.02, em: { size: 1, ...hexFlat(0, RH * 0.9) } },
+  { id: 'panel', colour: (c) => flat(c.mid), delay: 0.1, em: { size: 1, ...hexFlat(RH * 0.6, RH * 0.645) } },
   { id: 'core', colour: (c) => flat(c.shade, 0.6), delay: 0.14, em: { size: 1, ...hex(RH * 0.26, RH * 0.32) } },
   { id: 'outline', colour: (c) => flat(c.ink), delay: 0, em: { size: 1, ...hex(RH * 0.9, RH * 1.06) } },
   { id: 'outline2', colour: (c) => flat(c.ink), delay: 0, em: { size: 1, ...hex(RH * 0.9, RH * 1.06, 180) } },

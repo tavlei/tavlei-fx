@@ -358,73 +358,37 @@
         ],
         "panel": [
           {
-            "a": 0.75,
-            "color": "#e3a3e3",
+            "a": 1,
+            "color": "#af57c4",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#e3a3e3",
-            "t": 1
-          }
-        ],
-        "panel2": [
-          {
-            "a": 0.75,
-            "color": "#e3a3e3",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#e3a3e3",
-            "t": 1
-          }
-        ],
-        "panel2_in": [
-          {
-            "a": 0.75,
-            "color": "#e3a3e3",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#e3a3e3",
-            "t": 1
-          }
-        ],
-        "panel2_out": [
-          {
-            "a": 0.75,
-            "color": "#e3a3e3",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#e3a3e3",
+            "a": 1,
+            "color": "#af57c4",
             "t": 1
           }
         ],
         "panel_in": [
           {
-            "a": 0.75,
-            "color": "#e3a3e3",
+            "a": 1,
+            "color": "#af57c4",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#e3a3e3",
+            "a": 1,
+            "color": "#af57c4",
             "t": 1
           }
         ],
         "panel_out": [
           {
-            "a": 0.75,
-            "color": "#e3a3e3",
+            "a": 1,
+            "color": "#af57c4",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#e3a3e3",
+            "a": 1,
+            "color": "#af57c4",
             "t": 1
           }
         ],
@@ -890,73 +854,37 @@
         ],
         "panel": [
           {
-            "a": 0.75,
-            "color": "#eeb45a",
+            "a": 1,
+            "color": "#d2632f",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#eeb45a",
-            "t": 1
-          }
-        ],
-        "panel2": [
-          {
-            "a": 0.75,
-            "color": "#eeb45a",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#eeb45a",
-            "t": 1
-          }
-        ],
-        "panel2_in": [
-          {
-            "a": 0.75,
-            "color": "#eeb45a",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#eeb45a",
-            "t": 1
-          }
-        ],
-        "panel2_out": [
-          {
-            "a": 0.75,
-            "color": "#eeb45a",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#eeb45a",
+            "a": 1,
+            "color": "#d2632f",
             "t": 1
           }
         ],
         "panel_in": [
           {
-            "a": 0.75,
-            "color": "#eeb45a",
+            "a": 1,
+            "color": "#d2632f",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#eeb45a",
+            "a": 1,
+            "color": "#d2632f",
             "t": 1
           }
         ],
         "panel_out": [
           {
-            "a": 0.75,
-            "color": "#eeb45a",
+            "a": 1,
+            "color": "#d2632f",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#eeb45a",
+            "a": 1,
+            "color": "#d2632f",
             "t": 1
           }
         ],
@@ -1422,73 +1350,37 @@
         ],
         "panel": [
           {
-            "a": 0.75,
-            "color": "#f7e8ab",
+            "a": 1,
+            "color": "#e9c362",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#f7e8ab",
-            "t": 1
-          }
-        ],
-        "panel2": [
-          {
-            "a": 0.75,
-            "color": "#f7e8ab",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#f7e8ab",
-            "t": 1
-          }
-        ],
-        "panel2_in": [
-          {
-            "a": 0.75,
-            "color": "#f7e8ab",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#f7e8ab",
-            "t": 1
-          }
-        ],
-        "panel2_out": [
-          {
-            "a": 0.75,
-            "color": "#f7e8ab",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#f7e8ab",
+            "a": 1,
+            "color": "#e9c362",
             "t": 1
           }
         ],
         "panel_in": [
           {
-            "a": 0.75,
-            "color": "#f7e8ab",
+            "a": 1,
+            "color": "#e9c362",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#f7e8ab",
+            "a": 1,
+            "color": "#e9c362",
             "t": 1
           }
         ],
         "panel_out": [
           {
-            "a": 0.75,
-            "color": "#f7e8ab",
+            "a": 1,
+            "color": "#e9c362",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#f7e8ab",
+            "a": 1,
+            "color": "#e9c362",
             "t": 1
           }
         ],
@@ -1954,73 +1846,37 @@
         ],
         "panel": [
           {
-            "a": 0.75,
-            "color": "#bfe7f0",
+            "a": 1,
+            "color": "#71bdd7",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#bfe7f0",
-            "t": 1
-          }
-        ],
-        "panel2": [
-          {
-            "a": 0.75,
-            "color": "#bfe7f0",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#bfe7f0",
-            "t": 1
-          }
-        ],
-        "panel2_in": [
-          {
-            "a": 0.75,
-            "color": "#bfe7f0",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#bfe7f0",
-            "t": 1
-          }
-        ],
-        "panel2_out": [
-          {
-            "a": 0.75,
-            "color": "#bfe7f0",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#bfe7f0",
+            "a": 1,
+            "color": "#71bdd7",
             "t": 1
           }
         ],
         "panel_in": [
           {
-            "a": 0.75,
-            "color": "#bfe7f0",
+            "a": 1,
+            "color": "#71bdd7",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#bfe7f0",
+            "a": 1,
+            "color": "#71bdd7",
             "t": 1
           }
         ],
         "panel_out": [
           {
-            "a": 0.75,
-            "color": "#bfe7f0",
+            "a": 1,
+            "color": "#71bdd7",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#bfe7f0",
+            "a": 1,
+            "color": "#71bdd7",
             "t": 1
           }
         ],
@@ -2486,73 +2342,37 @@
         ],
         "panel": [
           {
-            "a": 0.75,
-            "color": "#d3e0f7",
+            "a": 1,
+            "color": "#96a9ea",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#d3e0f7",
-            "t": 1
-          }
-        ],
-        "panel2": [
-          {
-            "a": 0.75,
-            "color": "#d3e0f7",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#d3e0f7",
-            "t": 1
-          }
-        ],
-        "panel2_in": [
-          {
-            "a": 0.75,
-            "color": "#d3e0f7",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#d3e0f7",
-            "t": 1
-          }
-        ],
-        "panel2_out": [
-          {
-            "a": 0.75,
-            "color": "#d3e0f7",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#d3e0f7",
+            "a": 1,
+            "color": "#96a9ea",
             "t": 1
           }
         ],
         "panel_in": [
           {
-            "a": 0.75,
-            "color": "#d3e0f7",
+            "a": 1,
+            "color": "#96a9ea",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#d3e0f7",
+            "a": 1,
+            "color": "#96a9ea",
             "t": 1
           }
         ],
         "panel_out": [
           {
-            "a": 0.75,
-            "color": "#d3e0f7",
+            "a": 1,
+            "color": "#96a9ea",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#d3e0f7",
+            "a": 1,
+            "color": "#96a9ea",
             "t": 1
           }
         ],
@@ -3018,73 +2838,37 @@
         ],
         "panel": [
           {
-            "a": 0.75,
-            "color": "#bae09b",
+            "a": 1,
+            "color": "#67ad4f",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#bae09b",
-            "t": 1
-          }
-        ],
-        "panel2": [
-          {
-            "a": 0.75,
-            "color": "#bae09b",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#bae09b",
-            "t": 1
-          }
-        ],
-        "panel2_in": [
-          {
-            "a": 0.75,
-            "color": "#bae09b",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#bae09b",
-            "t": 1
-          }
-        ],
-        "panel2_out": [
-          {
-            "a": 0.75,
-            "color": "#bae09b",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#bae09b",
+            "a": 1,
+            "color": "#67ad4f",
             "t": 1
           }
         ],
         "panel_in": [
           {
-            "a": 0.75,
-            "color": "#bae09b",
+            "a": 1,
+            "color": "#67ad4f",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#bae09b",
+            "a": 1,
+            "color": "#67ad4f",
             "t": 1
           }
         ],
         "panel_out": [
           {
-            "a": 0.75,
-            "color": "#bae09b",
+            "a": 1,
+            "color": "#67ad4f",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#bae09b",
+            "a": 1,
+            "color": "#67ad4f",
             "t": 1
           }
         ],
@@ -3550,73 +3334,37 @@
         ],
         "panel": [
           {
-            "a": 0.75,
-            "color": "#9ce9f4",
+            "a": 1,
+            "color": "#38bcd4",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#9ce9f4",
-            "t": 1
-          }
-        ],
-        "panel2": [
-          {
-            "a": 0.75,
-            "color": "#9ce9f4",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#9ce9f4",
-            "t": 1
-          }
-        ],
-        "panel2_in": [
-          {
-            "a": 0.75,
-            "color": "#9ce9f4",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#9ce9f4",
-            "t": 1
-          }
-        ],
-        "panel2_out": [
-          {
-            "a": 0.75,
-            "color": "#9ce9f4",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#9ce9f4",
+            "a": 1,
+            "color": "#38bcd4",
             "t": 1
           }
         ],
         "panel_in": [
           {
-            "a": 0.75,
-            "color": "#9ce9f4",
+            "a": 1,
+            "color": "#38bcd4",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#9ce9f4",
+            "a": 1,
+            "color": "#38bcd4",
             "t": 1
           }
         ],
         "panel_out": [
           {
-            "a": 0.75,
-            "color": "#9ce9f4",
+            "a": 1,
+            "color": "#38bcd4",
             "t": 0
           },
           {
-            "a": 0.75,
-            "color": "#9ce9f4",
+            "a": 1,
+            "color": "#38bcd4",
             "t": 1
           }
         ],
@@ -3932,13 +3680,24 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "mode": "billboard",
+        "mesh": {
+          "inner": 0,
+          "outer": 0.9450000000000001,
+          "procedural": "ring",
+          "segments": 6
+        },
+        "mode": "mesh",
         "texture": "disc"
       },
+      "rotation3d": [
+        90,
+        0,
+        0
+      ],
       "shape": {
         "type": "point"
       },
-      "size": 2.1,
+      "size": 1,
       "sizeOverLifetime": [
         [
           0,
@@ -3962,7 +3721,14 @@
         ]
       ],
       "space": "local",
-      "speed": 0
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      }
     },
     {
       "anchor": "source",
@@ -3993,13 +3759,24 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "mode": "billboard",
+        "mesh": {
+          "inner": 0,
+          "outer": 0.9450000000000001,
+          "procedural": "ring",
+          "segments": 6
+        },
+        "mode": "mesh",
         "texture": "disc"
       },
+      "rotation3d": [
+        90,
+        0,
+        0
+      ],
       "shape": {
         "type": "point"
       },
-      "size": 2.1,
+      "size": 1,
       "sizeOverLifetime": [
         [
           0,
@@ -4023,7 +3800,14 @@
         ]
       ],
       "space": "local",
-      "speed": 0
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      }
     },
     {
       "anchor": "source",
@@ -4054,13 +3838,24 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "mode": "billboard",
+        "mesh": {
+          "inner": 0,
+          "outer": 0.9450000000000001,
+          "procedural": "ring",
+          "segments": 6
+        },
+        "mode": "mesh",
         "texture": "disc"
       },
+      "rotation3d": [
+        90,
+        0,
+        0
+      ],
       "shape": {
         "type": "point"
       },
-      "size": 2.1,
+      "size": 1,
       "sizeOverLifetime": [
         [
           0,
@@ -4076,7 +3871,14 @@
         ]
       ],
       "space": "local",
-      "speed": 0
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      }
     },
     {
       "anchor": "source",
@@ -4088,13 +3890,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.75,
-          "color": "#9ce9f4",
+          "a": 1,
+          "color": "#38bcd4",
           "t": 0
         },
         {
-          "a": 0.75,
-          "color": "#9ce9f4",
+          "a": 1,
+          "color": "#38bcd4",
           "t": 1
         }
       ],
@@ -4148,7 +3950,14 @@
         ]
       ],
       "space": "local",
-      "speed": 0
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      }
     },
     {
       "anchor": "source",
@@ -4160,13 +3969,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.75,
-          "color": "#9ce9f4",
+          "a": 1,
+          "color": "#38bcd4",
           "t": 0
         },
         {
-          "a": 0.75,
-          "color": "#9ce9f4",
+          "a": 1,
+          "color": "#38bcd4",
           "t": 1
         }
       ],
@@ -4220,7 +4029,14 @@
         ]
       ],
       "space": "local",
-      "speed": 0
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      }
     },
     {
       "anchor": "source",
@@ -4232,13 +4048,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.75,
-          "color": "#9ce9f4",
+          "a": 1,
+          "color": "#38bcd4",
           "t": 0
         },
         {
-          "a": 0.75,
-          "color": "#9ce9f4",
+          "a": 1,
+          "color": "#38bcd4",
           "t": 1
         }
       ],
@@ -4284,215 +4100,14 @@
         ]
       ],
       "space": "local",
-      "speed": 0
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0.1
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0.75,
-          "color": "#9ce9f4",
-          "t": 0
-        },
-        {
-          "a": 0.75,
-          "color": "#9ce9f4",
-          "t": 1
-        }
-      ],
-      "id": "panel2_in",
-      "lifetime": 0.30000000000000004,
-      "loop": false,
-      "maxParticles": 2,
-      "phase": "intro",
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mesh": {
-          "inner": 0.63,
-          "outer": 0.67725,
-          "procedural": "ring",
-          "segments": 6
-        },
-        "mode": "mesh",
-        "texture": "disc"
-      },
-      "rotation3d": [
-        90,
-        180,
-        0
-      ],
-      "shape": {
-        "type": "point"
-      },
-      "size": 1,
-      "sizeOverLifetime": [
-        [
-          0,
-          0.2
-        ],
-        [
-          0.45,
-          1.14
-        ],
-        [
-          0.7,
-          0.95
-        ],
-        [
-          0.85,
-          1.02
-        ],
-        [
-          1,
-          1
-        ]
-      ],
-      "space": "local",
-      "speed": 0
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0.75,
-          "color": "#9ce9f4",
-          "t": 0
-        },
-        {
-          "a": 0.75,
-          "color": "#9ce9f4",
-          "t": 1
-        }
-      ],
-      "id": "panel2",
-      "lifetime": 2,
-      "loop": true,
-      "maxParticles": 2,
-      "phase": "loop",
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mesh": {
-          "inner": 0.63,
-          "outer": 0.67725,
-          "procedural": "ring",
-          "segments": 6
-        },
-        "mode": "mesh",
-        "texture": "disc"
-      },
-      "rotation3d": [
-        90,
-        180,
-        0
-      ],
-      "shape": {
-        "type": "point"
-      },
-      "size": 1,
-      "sizeOverLifetime": [
-        [
-          0,
-          1
-        ],
-        [
-          0.25,
-          1.025
-        ],
-        [
-          0.5,
-          1
-        ],
-        [
-          0.75,
-          1.025
-        ],
-        [
-          1,
-          1
-        ]
-      ],
-      "space": "local",
-      "speed": 0
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0.75,
-          "color": "#9ce9f4",
-          "t": 0
-        },
-        {
-          "a": 0.75,
-          "color": "#9ce9f4",
-          "t": 1
-        }
-      ],
-      "id": "panel2_out",
-      "lifetime": 0.16,
-      "loop": false,
-      "maxParticles": 2,
-      "phase": "outro",
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mesh": {
-          "inner": 0.63,
-          "outer": 0.67725,
-          "procedural": "ring",
-          "segments": 6
-        },
-        "mode": "mesh",
-        "texture": "disc"
-      },
-      "rotation3d": [
-        90,
-        180,
-        0
-      ],
-      "shape": {
-        "type": "point"
-      },
-      "size": 1,
-      "sizeOverLifetime": [
-        [
-          0,
-          1
-        ],
-        [
-          0.6,
-          1.1
-        ],
-        [
-          1,
-          1.16
-        ]
-      ],
-      "space": "local",
-      "speed": 0
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      }
     },
     {
       "anchor": "source",

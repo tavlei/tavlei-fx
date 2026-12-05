@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:17:35.924Z",
+  "critic": "opus",
+  "fxHash": "549f07f3d310834abcbcd92cfe1a382615220494056c0245a5f87f109fc808b1",
+  "key": {
+    "id": "shield/wall",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/wall",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "A thin scan frame now runs out from the hub on the beat (3-4, 7-8), so the idle pane lives, and the pane flashes bright before it breaks into falling chips (11-12). Frame, rim and hub read on both backgrounds (2-10); it is still a plain square pane rather than a wide barrier.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

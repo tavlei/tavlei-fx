@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:55:02.406Z",
+  "critic": "opus",
+  "fxHash": "51ee82fac0f104a8459996d5c4be3a1d0afc12a3d560b5e7e5581580c04cb7ea",
+  "key": {
+    "id": "shield/bubble",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/bubble",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "A clean cel bubble: dark outline, bright rim, bottom shade band and a gloss crescent read on both backgrounds (3-10). It grows in with snapping rings (1-2) and pops into a ring and droplets (11-12). The idle loop is quiet (only glints, 4-10), fine for a defensive tier.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

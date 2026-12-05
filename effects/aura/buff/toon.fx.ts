@@ -1,6 +1,6 @@
-// aura/buff, toon: a buff on a unit (defensive intensity). Flat cel up-chevrons (thin tapered arches) rise through the
+// aura/buff, toon: a buff on a unit (defensive intensity). Flat cel up-arrows (filled triangles) rise through the
 // body and pop away above the head, thin halo rings leave a flat waist ring and climb past the head, star sparkles
-// twinkle upward, over a low body glow. It lands with a ring snap and a burst of chevrons (intro), holds with one
+// twinkle upward, over a low body glow. It lands with a ring snap and a burst of arrows (intro), holds with one
 // particle per steady layer per loop period, halos on the period and steady random streams (the loop is seamless),
 // and ends with the waist ring shrinking away under a last puff of sparkles. One look, recoloured per element; dark
 // inverts the value order. Defensive tier: muted bands, low glow, the body stays visible. Rendered in the elevated rig view (flat rings). Numbers
@@ -106,10 +106,10 @@ const PIECES: PieceDef[] = [
   { id: 'waist', colour: (c) => flat(c.band), delay: 0, out: 0.3, em: { size: 1, ...ring(0.63, 0.77) } },
 ];
 
-/** Up-chevron: a thin tapered arch (crescent mesh centred on top) facing the camera, drawn flat by FLAT. */
+/** Up-arrow: a flat filled triangle (3-segment ring mesh, no hole) stood up facing the camera, apex up, flat by FLAT. */
 const chevronMesh = {
   textureSheet: FLAT, rotation3d: [90, 90, 0] as [number, number, number],
-  render: { mode: 'mesh' as const, mesh: { procedural: 'crescent' as const, radius: 0.2, width: 0.09, arc: 120, segments: 24 }, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 },
+  render: { mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner: 0, outer: 0.17, segments: 3 }, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 },
 };
 const chevron = (id: string, size: [number, number], extra: Partial<Emitter> = {}): Emitter => ({
   id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 16, lifetime: [0.6, 0.7], speed: 0, size, rate: 7,

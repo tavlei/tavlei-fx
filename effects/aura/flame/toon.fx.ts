@@ -111,6 +111,14 @@ const tongues = (id: string, o: { radius: number; size: [number, number]; life: 
   },
 });
 
+/** Intro copy of a loop stream: stepped bursts late in the intro, so the flames already burn when the loop starts
+ * (no empty frame between the intro flare and the loop). */
+const warm = (e: Emitter, times: number[], count: number): Emitter =>
+  ({ ...e, id: `${e.id}_warm`, phase: 'intro', loop: false, rate: 0, bursts: times.map((time) => ({ time, count })) });
+const OUTER = tongues('outer', { radius: 0.6, size: [0.75, 1.0], life: [0.4, 0.5], rate: 30, lift: 0.8, max: 24 });
+const MID = tongues('mid', { radius: 0.48, size: [0.55, 0.72], life: [0.32, 0.4], rate: 26, lift: 0.7, max: 16 });
+const CORE = tongues('core', { radius: 0.32, size: [0.36, 0.48], life: [0.24, 0.3], rate: 20, lift: 0.6, max: 10 });
+
 const extras: Emitter[] = [
   {
     // Lobed puffs rise off the flame tips now and then (flat, alpha, banded).
@@ -119,9 +127,8 @@ const extras: Emitter[] = [
     colorOverLifetime: [], sizeOverLifetime: [[0, 0], [0.45, 0], [0.52, 0.9], [1, 1.3]], ...sprite('puff'),
   },
   // Flame bands from the outside in: a dark outer band (the outline of the silhouette), the mid band, the hot core.
-  tongues('outer', { radius: 0.6, size: [0.75, 1.0], life: [0.4, 0.5], rate: 30, lift: 0.8, max: 24 }),
-  tongues('mid', { radius: 0.48, size: [0.55, 0.72], life: [0.32, 0.4], rate: 26, lift: 0.7, max: 16 }),
-  tongues('core', { radius: 0.32, size: [0.36, 0.48], life: [0.24, 0.3], rate: 20, lift: 0.6, max: 10 }),
+  OUTER, MID, CORE,
+  warm(OUTER, [0.16, 0.22, 0.28, 0.34], 4), warm(MID, [0.2, 0.27, 0.34], 3), warm(CORE, [0.24, 0.3, 0.36], 2),
   {
     // Embers: small stars drift up and away, twinkling out.
     id: 'embers', phase: 'loop', anchor: 'source', loop: true, maxParticles: 14, lifetime: [0.6, 0.9], speed: [0.2, 0.4],
@@ -131,8 +138,8 @@ const extras: Emitter[] = [
   },
   {
     // Intro: the aura catches with a flare of big tongues that pop past full size.
-    ...tongues('flare', { radius: 0.6, size: [0.75, 0.95], life: [0.3, 0.38], rate: 0, lift: 1.2, max: 12 }),
-    phase: 'intro', loop: false, bursts: [{ time: 0.02, count: 9 }],
+    ...tongues('flare', { radius: 0.5, size: [0.5, 0.95], life: [0.26, 0.34], rate: 0, lift: 1.2, max: 12 }),
+    phase: 'intro', loop: false, bursts: [{ time: 0.02, count: 4 }, { time: 0.07, count: 3 }],
   },
   {
     // Outro: the flames die and leave a few dark puffs.
@@ -151,6 +158,9 @@ const look = (p: Palette, invert: boolean): Record<string, Gradient> => {
     outer: bandsAt([[0, c.band, 1], [0.6, c.shade, 1]]),
     mid: bandsAt([[0, c.hi, 1], [0.35, c.band, 1]]),
     core: bandsAt([[0, c.core, 1]]),
+    outer_warm: bandsAt([[0, c.band, 1], [0.6, c.shade, 1]]),
+    mid_warm: bandsAt([[0, c.hi, 1], [0.35, c.band, 1]]),
+    core_warm: bandsAt([[0, c.core, 1]]),
     embers: bandsAt([[0, c.core, 1], [0.35, c.hi, 1], [0.75, c.band, 0.8]]),
     flare: bandsAt([[0, c.hi, 1], [0.3, c.band, 1], [0.7, c.shade, 1]]),
     out_smoke: bandsAt([[0, smoke, 0.75], [0.65, smoke, 0.5]]),

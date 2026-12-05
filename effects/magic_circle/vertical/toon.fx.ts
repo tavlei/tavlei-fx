@@ -104,7 +104,7 @@ const PIECES: PieceDef[] = [
   },
   // Seal plate: a translucent dark-band disc behind the runes, drawn flat (inner texture cell, no seam), so the
   // circle keeps a solid face on a light background.
-  { id: 'plate', colour: (c) => flat(c.plate, 0.3), delay: 0, out: 0.42, breathe: true, em: { size: S, ...meshR(ring(0, 1.05)), textureSheet: { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 } } },
+  { id: 'plate', colour: (c) => flat(c.plate, 0.3), delay: 0.14, out: 0.42, breathe: true, em: { size: S, ...meshR(ring(0, 1.05)), textureSheet: { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 } } },
   // Outer ring: dark outline band under a fat mid band; each drawn twice (turned 180) to hide the mesh texture seam.
   { id: 'outer_ink', colour: (c) => flat(c.ink), delay: 0, out: 0.42, breathe: true, em: { size: S, ...meshR(ring(1.02, 1.22)) } },
   { id: 'outer_ink2', colour: (c) => flat(c.ink), delay: 0, out: 0.42, breathe: true, em: { size: S, ...meshR(ring(1.02, 1.22), 180) } },
@@ -155,15 +155,27 @@ const extras: Emitter[] = [
   },
 ];
 
+/** Rune band turn in the loop: the three arcs step clockwise in STEPS stepped beats (cel "on twos" motion, no smooth
+ * spin); 120 degrees per loop period, so with three arcs 120 degrees apart the band looks the same one period later
+ * (seamless). One emitter per arc and step, each held for one step (a hair longer, so no frame falls between). */
+const STEPS = 6;
+const ARC_TURNS = [30, 150, 270];
+const steppedArcs: Emitter[] = ARC_TURNS.flatMap((turn, i) =>
+  Array.from({ length: STEPS }, (_, k): Emitter => ({
+    ...one, size: S, ...meshR(arc, turn - (120 / STEPS) * k), id: `arc${i}_s${k}`, phase: 'loop', loop: true,
+    lifetime: P / STEPS + 0.002, bursts: [{ time: (k * P) / STEPS, count: 1 }], sizeOverLifetime: [[0, 1], [1, 1]],
+  } as Emitter)),
+);
 const look = (p: Palette, invert: boolean): Look => {
   const c = colours(p, invert);
   const out: Look = {};
   for (const d of PIECES) {
     const g = d.colour(c);
     out[`${d.id}_in`] = g;
-    out[d.id] = g;
+    if (!/^arc\d$/.test(d.id)) out[d.id] = g; // the rune arcs loop as stepped emitters (steppedArcs)
     out[`${d.id}_out`] = g;
   }
+  for (const e of steppedArcs) out[e.id] = flat(c.hi);
   out.pulse = bandsAt([[0, c.hi, 1], [0.35, c.band, 0.8], [0.7, c.band, 0.4]]);
   out.sparks = bandsAt([[0, c.core, 1], [0.4, c.hi, 1], [0.75, c.band, 1]]);
   out.flash = bandsAt([[0, c.core, 1], [0.5, c.hi, 1]]);
@@ -173,7 +185,7 @@ const look = (p: Palette, invert: boolean): Look => {
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k === 'dark')]));
 const BASE = ELEMENTS.arcane!;
-const emitters: Emitter[] = [...PIECES.flatMap(piece), ...extras];
+const emitters: Emitter[] = [...PIECES.flatMap(piece).filter((e) => !/^arc\d$/.test(e.id)), ...steppedArcs, ...extras];
 
 export default defineEffect({
   id: 'magic_circle/vertical',

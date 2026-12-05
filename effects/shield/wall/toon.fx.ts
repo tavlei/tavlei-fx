@@ -1,7 +1,7 @@
 // shield/wall, toon: a square energy pane standing in front of a unit (defensive intensity). A cel panel facing the
-// camera: a faint pane with an inner frame and a small hub square, a dark outline band and a bright rim band; the pane flares in four
-// stepped beats per loop (bursts on the loop period, so the loop is seamless) and sheds rising star motes. It grows
-// out from the centre with an overshoot, takes a hit with a flash, a ripple ring and sparks (proc) and breaks into
+// camera: a faint pane with an inner frame and a small hub square, a dark outline band and a bright rim band; a thin scan frame runs
+// out from the hub twice per loop (bursts on the loop period, so the loop is seamless) and sheds rising star motes. It grows
+// out from the centre with an overshoot, takes a hit with a flash, a panel-shaped ripple frame and sparks (proc) and breaks into
 // falling square chips in the outro. One look, recoloured per element from its taxonomy ramp. Defensive tier: muted bands.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -57,7 +57,7 @@ type PieceDef = {
 const one = { anchor: 'source', speed: 0, rate: 0, shape: { type: 'point' }, space: 'local', maxParticles: 2, colorOverLifetime: [] } as const;
 /** Breath: two slow swells per loop period. */
 const BREATH: Curve = [[0, 1], [0.25, 1.025], [0.5, 1], [0.75, 1.025], [1, 1]];
-const OUT_LIFE = 0.16;
+const OUT_LIFE = 0.28;
 /** Burst: the bubble swells and is gone at the end of the particle (one frame), as a bubble pops. */
 const POP: Curve = [[0, 1], [0.6, 1.1], [1, 1.16]];
 
@@ -83,10 +83,6 @@ const square = (inner: number, outer: number) => ({
   textureSheet: FLAT, rotation3d: [90, 45, 0] as [number, number, number],
   render: { mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner, outer, segments: 4 }, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 },
 });
-const ringFlat = (inner: number, outer: number) => ({
-  textureSheet: FLAT, rotation3d: [90, 0, 0] as [number, number, number],
-  render: { mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner, outer, segments: 48 }, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 },
-});
 const sprite = (texture: 'disc' | 'soft_circle' | 'star', blend: 'alpha' | 'additive' = 'alpha') =>
   ({ render: { mode: 'billboard' as const, texture, blend, intensity: 1 } });
 
@@ -103,10 +99,10 @@ const PIECES: PieceDef[] = [
 
 const extras: Emitter[] = [
   {
-    // Shimmer: the pane flares lighter in one stepped beat, four times per loop period.
-    id: 'shimmer', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: 0.12, speed: 0, size: 1, rate: 0,
-    bursts: [0, 1, 2, 3].map((k) => ({ time: (k * P) / 4, count: 1 })), shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: [], ...square(0, O * 0.9),
+    // Scan: a thin square frame runs out from the hub to the rim twice per loop period (bursts on the period: seamless).
+    id: 'shimmer', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: 0.5, speed: 0, size: 1, rate: 0,
+    bursts: [0, 1].map((k) => ({ time: (k * P) / 2, count: 1 })), shape: { type: 'point' }, space: 'local',
+    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [1, 3.1]], ...square(O * 0.27, O * 0.3),
   },
   {
     // Motes rise off the pane.
@@ -114,11 +110,11 @@ const extras: Emitter[] = [
     rate: 12, bursts: [], rotation: [-20, 20], shape: { type: 'circle', radius: IN }, space: 'local', velocity: [0, 0.7, 0],
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.2], [0.15, 1.2], [0.4, 1], [1, 0]], ...sprite('star'),
   },
-  // Proc (hit): a flash and a ripple ring at the hit, the pane flares.
+  // Proc (hit): a flash and a panel-shaped ripple frame at the hit, the pane flares.
   {
     id: 'hit_ripple', phase: 'proc', anchor: 'source', loop: false, maxParticles: 2, lifetime: 0.34, speed: 0, size: 1, rate: 0,
     bursts: [{ time: 0, count: 1 }, { time: 0.09, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.15], [0.45, 0.7], [1, 0.9]], ...ringFlat(0.72, 0.8),
+    sizeOverLifetime: [[0, 0.3], [0.45, 0.8], [1, 0.95]], ...square(O * 0.88, O * 0.96),
   },
   {
     id: 'hit_flash', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1, lifetime: 0.12, speed: 0, size: 0.8, rate: 0,
@@ -130,7 +126,12 @@ const extras: Emitter[] = [
     size: [0.1, 0.14], rate: 0, bursts: [{ time: 0, count: 6 }], rotation: [-20, 20], shape: { type: 'circle', radius: 0.05 },
     space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 1.2], [0.4, 1], [1, 0]], ...sprite('star'),
   },
-  // Outro: the pane flashes and breaks into chips that drop.
+  // Outro: the pane flashes bright (the break beat), then breaks into chips that drop.
+  {
+    id: 'break_flash', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: OUT_LIFE - 0.04, speed: 0, size: 1,
+    rate: 0, bursts: [{ time: 0.02, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [0.5, 1.06], [1, 1.02]], ...square(0, O * 0.92),
+  },
   {
     id: 'chips', phase: 'outro', anchor: 'source', loop: false, maxParticles: 24, lifetime: [0.4, 0.5], speed: [0.4, 1.2],
     size: [0.9, 1.3], rate: 0, bursts: [{ time: OUT_LIFE - 0.02, count: 20 }], rotation3d: [[90, 90], [0, 90], [0, 0]],
@@ -143,7 +144,8 @@ const look = (p: Palette): Record<string, Gradient> => {
   const c = colours(p);
   const out: Record<string, Gradient> = {};
   for (const d of PIECES) for (const id of [`${d.id}_in`, d.id, `${d.id}_out`]) out[id] = d.colour(c);
-  out.shimmer = bandsAt([[0, c.rim, 0.22], [0.5, c.rim, 0.1]]);
+  out.shimmer = bandsAt([[0, c.rim, 0.9], [0.6, c.rim, 0.45]]);
+  out.break_flash = bandsAt([[0, c.hi, 0.9], [0.4, c.rim, 0.7], [0.75, c.hi, 0.9]]);
   out.motes = bandsAt([[0, c.hi, 1], [0.4, c.rim, 1], [0.75, c.mid, 1]]);
   out.hit_ripple = bandsAt([[0, c.hi, 1], [0.4, c.rim, 0.9], [0.75, c.mid, 0.6]]);
   out.hit_flash = bandsAt([[0, c.hi, 1], [0.5, c.rim, 1]]);

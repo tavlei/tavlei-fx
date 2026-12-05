@@ -3249,11 +3249,10 @@
         "blend": "alpha",
         "intensity": 1,
         "mesh": {
-          "arc": 120,
-          "procedural": "crescent",
-          "radius": 0.2,
-          "segments": 24,
-          "width": 0.09
+          "inner": 0,
+          "outer": 0.17,
+          "procedural": "ring",
+          "segments": 3
         },
         "mode": "mesh",
         "texture": "disc"
@@ -3641,11 +3640,10 @@
         "blend": "alpha",
         "intensity": 1,
         "mesh": {
-          "arc": 120,
-          "procedural": "crescent",
-          "radius": 0.2,
-          "segments": 24,
-          "width": 0.09
+          "inner": 0,
+          "outer": 0.17,
+          "procedural": "ring",
+          "segments": 3
         },
         "mode": "mesh",
         "texture": "disc"
