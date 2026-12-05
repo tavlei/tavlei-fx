@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:07:40.911Z",
+  "critic": "opus",
+  "fxHash": "5bd24ab4f53b34b656340ebee38b92ad0647ee0e99c2d89c2cedaacc095c32fb",
+  "key": {
+    "id": "explosion/nuke",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/nuke",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Now reads as a mushroom cloud: banded fireball frames 2-3, then a hot cap rising on a stacked stem with a dust skirt rolling out both ways at frames 4-7, cooling to smoke by frame 8. Frame 4 stem base splits into two short legs, and frames 10-11 leave one stray column chunk; light sheet keeps the cap and stem silhouette.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
