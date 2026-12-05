@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:17:08.876Z",
+  "critic": "opus",
+  "fxHash": "b24849c6a1c7630127a0998a36b521d91954a5ef0c1fbf7a9b87e13f9965c5cb",
+  "key": {
+    "id": "muzzle/gun",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/gun",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round 2: flash on frame 1, flash plus teardrop cone in frame 2, flecks and a small banded smoke puff in frames 3-8, clear from frame 9. Small, crisp and short, right for a basic gun shot.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

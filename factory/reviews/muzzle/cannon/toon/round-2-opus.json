@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:17:11.183Z",
+  "critic": "opus",
+  "fxHash": "a9345f9d362ac41ee9d6d078e26e443149b2da125898d69451a12e9719f51b06",
+  "key": {
+    "id": "muzzle/cannon",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/cannon",
+    "fixes": [
+      {
+        "change": "The effect is over by frame 7 but runs to frame 12: shorten the duration so the smoke roll fills the clip.",
+        "criterion": "timing_weight",
+        "layer": "effect"
+      },
+      {
+        "change": "Five empty trailing frames (8-12): trim the dissipation phase to where the smoke ends.",
+        "criterion": "technical",
+        "layer": "effect"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Round 2: flash, cone and a lighter orange smoke ball read well in frames 1-7; the clip then sits empty for five frames.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

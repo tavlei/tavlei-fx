@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:22:55.408Z",
+  "critic": "opus",
+  "fxHash": "54a821b2df370857c39666cb6a1e5a3c0fafb181cce26eaf17c6c590a358d159",
+  "key": {
+    "id": "muzzle/cannon",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/cannon",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round 3: six-ray flash on frame 1, flash plus long teardrop cone in frame 2, the cone collapsing into a banded smoke roll in frames 3-6 that greys and breaks up by frame 10; only the last two frames are empty now. Flash and cone keep their outline on the light sheet.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
