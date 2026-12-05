@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:39:19.486Z",
+  "critic": "opus",
+  "fxHash": "5ec014f5c242cf085eee94aa2c966a18601a5b2d23c0fa8a0aa84a3f569920f5",
+  "key": {
+    "id": "world_ui/quest_marker",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/quest_marker",
+    "fixes": [
+      {
+        "change": "frame 12 is smaller and lower than frame 1, which also carries the burst rays, so the loop jumps: make the bob return to the frame-1 pose and move the burst off the seam",
+        "criterion": "technical",
+        "layer": "marker"
+      },
+      {
+        "change": "add a soft stepped halo or ground ring behind the mark; frames 3-12 are only the mark plus 1-3 glints",
+        "criterion": "layering_richness",
+        "layer": "glints"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The gold exclamation reads at once in all frames; the burst at frames 1-2 is the only event and frames 3-12 are a near-static hold with tiny glints. The size drop at frames 11-12 against the full burst at frame 1 makes a visible seam.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

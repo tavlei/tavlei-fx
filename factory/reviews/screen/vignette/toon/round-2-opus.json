@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:07:48.345Z",
+  "critic": "opus",
+  "fxHash": "ed405c8426527f5c17fa375707967913b9ee61287b63c43bad683aad32888b4e",
+  "key": {
+    "id": "screen/vignette",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/vignette",
+    "fixes": [
+      {
+        "change": "the loop still jumps: frames 11-12 fade to a ghost and frame 1 is back at full strength with every blob. Either ramp bands and blobs in over frames 1-2 or hold strength through frame 12 so the seam matches",
+        "criterion": "technical",
+        "layer": "bands"
+      },
+      {
+        "change": "on the light sheet the inner bands wash out to grey-pink (frames 1-12); raise band alpha or darken the band hue so they stay red",
+        "criterion": "value_colour",
+        "layer": "bands"
+      },
+      {
+        "change": "blobs are near-static over frames 2-10; add a pulse peak (grow and shrink the outer band) so the vignette breathes",
+        "criterion": "timing_weight",
+        "layer": "blobs"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "The bands now reach the corners (frames 1-10), which fixes the round-1 porthole, but frames 11-12 fade to a ghost and frame 1 returns at full strength, so the loop still jumps. On the light sheet the inner bands read grey-pink, not blood red (frames 1-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

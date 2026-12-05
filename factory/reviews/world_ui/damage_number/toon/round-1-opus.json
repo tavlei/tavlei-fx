@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:39:17.791Z",
+  "critic": "opus",
+  "fxHash": "f5a4acce08c4ed8f47af2eeac662f5405196e524f348861d48f61c22321d1ad0",
+  "key": {
+    "id": "world_ui/damage_number",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/damage_number",
+    "fixes": [
+      {
+        "change": "the 74 is fully opaque at frame 11 and gone at frame 12: fade or shrink it over frames 10-12 the way the 17 dims at frames 5-6",
+        "criterion": "technical",
+        "layer": "digits"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The 17 pops in with sparks at frame 1, dims by 6 as the 74 pops in with sparks, then rises and fades; digits read clearly on both sheets with a dark outline. Only the second number blinks out in one frame (11 to 12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
