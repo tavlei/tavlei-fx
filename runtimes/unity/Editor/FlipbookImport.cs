@@ -11,7 +11,7 @@ namespace Tavlei.Fx.Editor
         public const string Folder = "/TavleiFx/Textures/flipbooks/";
 
         public static bool IsFlipbook(string assetPath) =>
-            assetPath.Replace('\', '/').Contains(Folder) && assetPath.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase);
+            assetPath.Replace('\\', '/').Contains(Folder) && assetPath.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase);
 
         public override uint GetVersion() => 1; // bump to reimport every atlas when the settings change
 
