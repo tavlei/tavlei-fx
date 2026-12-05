@@ -1,16 +1,16 @@
 {
   "effect_id": "weapon_trail/glow",
   "style": "toon",
-  "round": 4,
+  "round": 5,
   "scores": {
     "readability": 7,
     "value_colour": 7,
     "timing_weight": 7,
-    "layering_richness": 6,
-    "style_fidelity": 6,
-    "technical": 6
+    "layering_richness": 7,
+    "style_fidelity": 7,
+    "technical": 7
   },
-  "mean": 6.5,
+  "mean": 7.0,
   "style_checks": [
     {
       "check": "<= 4 colour bands",
@@ -34,23 +34,7 @@
     }
   ],
   "light_bg_ok": true,
-  "verdict": "escalate",
-  "fixes": [
-    {
-      "criterion": "technical",
-      "layer": null,
-      "change": "Trail: hide the disc stack; f3 and f10-f11 show chains of separate circles and f5-f8 show overlapping round disc outlines inside the body"
-    },
-    {
-      "criterion": "style_fidelity",
-      "layer": null,
-      "change": "Trail bands: replace the bubbly overlapping-disc interior with flat continuous bands; for lightning, add a jagged or forked edge so it reads as electric"
-    },
-    {
-      "criterion": "layering_richness",
-      "layer": null,
-      "change": "Differentiate from weapon_trail/ribbon: add a lightning-specific secondary layer (short arcs off the blade) instead of the same crescent plus star"
-    }
-  ],
-  "notes": "The sausage and the soft halo are gone: it is now a crisp tapered crescent with a white flash star at the peak (f5) and hard edges on both backgrounds (f4-f9). But the body is built from visible round discs: bead chains at f3 and f10-f11 and bubbly circle outlines inside f5-f8. It is now the same shape and timing as weapon_trail/ribbon in a blue tint (compare f4-f9), so it still does not justify itself as a separate effect."
+  "verdict": "pass",
+  "fixes": [],
+  "notes": "Every axis is 7 for a reason. R: crisp crescent at f5-f9, but the f3 starburst nearly vanishes on the light bg. V: white head, blue body, dark rim in order, but white stars are lost on light (f3-f6). T: f3 flash, fast sweep, tail tapers out f10-f12, but the ribbon lingers to f12. L: ribbon, starburst forks and sparks, but the forks read as clustered stars, not lightning arcs (f5-f8). S: flat bands and hard edges, but 3-4 overlapping stars clutter the head (f6-f8). Tc: no beads and a clean tail (f9-f12); the silhouette is still close to weapon_trail/ribbon."
 }

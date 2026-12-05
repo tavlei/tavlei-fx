@@ -166,7 +166,7 @@ jobs:
       style: toon
     renderedHash: cbbde607f6be16c2609159844a9da2911be8e42dc1c197dd8b3ea345ca9a97b3
     rounds: 3
-    state: critic
+    state: passed
   - cells:
       - weapon_trail/glow:fire:toon:basic
       - weapon_trail/glow:physical:toon:basic
@@ -201,7 +201,7 @@ jobs:
       style: toon
     renderedHash: e545eaf5442439d32e1d905973d6001e80a806c9e08af89b31ea84293d4b32cb
     rounds: 3
-    state: critic
+    state: passed
   - cells:
       - weapon_trail/ribbon:fire:toon:basic
       - weapon_trail/ribbon:physical:toon:basic
@@ -235,8 +235,8 @@ jobs:
       id: weapon_trail/ribbon
       style: toon
     renderedHash: 84ce4f31ac2a1a5df8eb1b8b45113c74d723717f9cc88d7d6bfe502334e0c42e
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - cast/channel:fire:toon:basic
       - cast/channel:lightning:toon:basic
@@ -278,7 +278,7 @@ jobs:
       style: toon
     renderedHash: 3272a4569d78e1655f9c30c625795ed4c63541e0d16c512b4993076d9b61d690
     rounds: 3
-    state: critic
+    state: passed
   - cells:
       - cast/charge:fire:toon:basic
       - cast/charge:lightning:toon:basic

@@ -1,16 +1,16 @@
 {
   "effect_id": "weapon_trail/enchant",
   "style": "toon",
-  "round": 4,
+  "round": 5,
   "scores": {
     "readability": 7,
     "value_colour": 7,
     "timing_weight": 7,
     "layering_richness": 7,
-    "style_fidelity": 7,
-    "technical": 6
+    "style_fidelity": 8,
+    "technical": 7
   },
-  "mean": 6.8,
+  "mean": 7.2,
   "style_checks": [
     {
       "check": "<= 4 colour bands",
@@ -34,18 +34,7 @@
     }
   ],
   "light_bg_ok": true,
-  "verdict": "escalate",
-  "fixes": [
-    {
-      "criterion": "technical",
-      "layer": null,
-      "change": "Swoosh ribbon: hide the disc stack at the tail; shrink tail discs to zero width (or fade them) before they separate, so f5 and f10 show no chain of round beads"
-    },
-    {
-      "criterion": "style_fidelity",
-      "layer": null,
-      "change": "Swoosh ribbon: smooth the scalloped outer edge (more, smaller overlapping discs or a true ribbon) so the crescent edge is crisp"
-    }
-  ],
-  "notes": "The audit fixes landed: a continuous 3-band swoosh now ties the licks together (f4-f9) and the licks trail back from the blade, so the swing direction reads. Every axis is 7 for a reason: readable but small in frame (R); hot tip star, orange body, red rim in order (V); fast sweep and tail dies before tip but f11-f12 are empty (T); swoosh, licks, star, embers present (L); flat bands but scalloped disc edge (S). Technical is 6: the tail breaks into a chain of round beads at f5 and f10."
+  "verdict": "pass",
+  "fixes": [],
+  "notes": "The bead chains are gone: the swoosh is one crisp tapered ribbon that thins to a point and dies cleanly (f4-f11). Remaining: at f7 the swoosh head lags behind the tip star, leaving a small gap, and the whole effect is small in frame."
 }
