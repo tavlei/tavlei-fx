@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:21:55.167Z",
+  "engines": {
+    "unity": "fail",
+    "web": "pass"
+  },
+  "failures": [
+    "arcane: frame_08.png: iou 0.493 < 0.5",
+    "arcane: frame_09.png: iou 0.355 < 0.5",
+    "arcane: frame_10.png: iou 0.077 < 0.5",
+    "arcane: frame_11.png: web drew nothing (coverage 0.00% < floor 0.2%) while unity drew 0.59%",
+    "dark: frame_06.png: iou 0.368 < 0.5",
+    "dark: frame_06.png: centroidPx 42.9 > 16",
+    "neutral: frame_08.png: iou 0.457 < 0.5",
+    "neutral: frame_09.png: iou 0.463 < 0.5",
+    "neutral: frame_10.png: web drew nothing (coverage 0.19% < floor 0.2%) while unity drew 0.34%"
+  ],
+  "fxHash": "e1d490f04dfe0c15fd223f6795f374df06da9788764297e09890219af4347d45",
+  "key": {
+    "id": "explosion/magic",
+    "style": "toon"
+  },
+  "thresholds": "210d3524c74633256591726a131269c9e9326e41"
+}

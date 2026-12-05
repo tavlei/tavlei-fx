@@ -44,11 +44,13 @@ namespace Tavlei.Fx.Testbed.Tests
         [Test]
         public void Rig_ground_is_lit_only_by_the_effect_lights()
         {
-            // torch frame 5, far edge of the ground disc: the web renders it near black (no ambient light in its scene).
-            // Unity's default skybox ambient lit it blue-grey (45, 54, 70).
+            // torch frame 5, far edge of the ground disc: the web leaves it at the rig background #101014 (the ground is an
+            // additive light receiver, no ambient light in its scene). Unity's default skybox ambient lit it blue-grey
+            // (45, 54, 70); an opaque ground rendered it black.
             var c = Pixel("environment_loop/torch", "fire", "ground", 5, 10, 500);
-            Assert.LessOrEqual(Math.Max(c.r, Math.Max(c.g, c.b)), 12, "ground far from the light: " + c);
-            Assert.LessOrEqual(c.b, c.r, "no blue ambient: " + c);
+            Assert.AreEqual(0x10, c.r, 3, "ground far from the light is the background: " + c);
+            Assert.AreEqual(0x10, c.g, 3, "ground far from the light is the background: " + c);
+            Assert.AreEqual(0x14, c.b, 3, "ground far from the light is the background: " + c);
         }
 
         [Test]
@@ -294,6 +296,118 @@ namespace Tavlei.Fx.Testbed.Tests
             foreach (var p in pts) { var u = (p.x - cx) * Math.Cos(th) + (p.y - cy) * Math.Sin(th); skew += p.w * u * u * u; }
             var deg = th * 180 / Math.PI + (skew < 0 ? 180 : 0);
             return (deg % 360 + 360) % 360;
+        }
+
+        /// <summary>explosion/magic with only its ground rune: one white sprite (<paramref name="texture"/>, size 2) in
+        /// <paramref name="mode"/>, no size curve, rendered with the batch rig; returns frame 3 as grey levels (y down) and its width.</summary>
+        static (int[] grey, int w) RuneFrame(string mode, string texture)
+        {
+            var fx = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Effect("explosion/magic")));
+            var white = Newtonsoft.Json.Linq.JArray.Parse("[{\"a\":1,\"color\":\"#ffffff\",\"t\":0},{\"a\":1,\"color\":\"#ffffff\",\"t\":1}]");
+            var em = (Newtonsoft.Json.Linq.JObject)((Newtonsoft.Json.Linq.JArray)fx["emitters"]).First(e => (string)e["id"] == "rune");
+            em["size"] = 2.0;
+            em.Remove("sizeOverLifetime");
+            em["colorOverLifetime"] = white;
+            em["render"]["texture"] = texture;
+            em["render"]["mode"] = mode;
+            fx["emitters"] = new Newtonsoft.Json.Linq.JArray(em);
+            foreach (var el in ((Newtonsoft.Json.Linq.JObject)fx["elements"]).Properties())
+                if (el.Value["gradients"] is Newtonsoft.Json.Linq.JObject)
+                    el.Value["gradients"] = new Newtonsoft.Json.Linq.JObject { ["rune"] = white.DeepClone() };
+            fx["lights"] = new Newtonsoft.Json.Linq.JArray();
+            var dir = Path.Combine(OrbFixture.RepoRoot, "out", "parity-test", "rune-" + mode + "-" + texture).Replace("\\", "/");
+            if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(dir + "/rune.fx.json", fx.ToString());
+            File.WriteAllText(dir + "/list.json", "[{\"fx\":\"" + dir + "/rune.fx.json\",\"element\":\"neutral\",\"seed\":1,\"out\":\"" + dir + "/a\"}]");
+            RenderCli.RenderBatchFile(dir + "/list.json");
+            var tex = new Texture2D(2, 2);
+            tex.LoadImage(File.ReadAllBytes(dir + "/a/frame_03.png"));
+            var px = tex.GetPixels32();
+            var w = tex.width;
+            UnityEngine.Object.DestroyImmediate(tex);
+            return (px.Select(c => (c.r + c.g + c.b) / 3).ToArray(), w);
+        }
+
+        /// <summary>Width in pixels of the widest row of the white "disc" rune (<see cref="RuneFrame"/>) at half its
+        /// brightness (half-height edges do not move with the edge blur of either engine).</summary>
+        static int DiscWidth(string mode)
+        {
+            var (px, w) = RuneFrame(mode, "disc");
+            var h = px.Length / w;
+            var bg = px[0];
+            var peak = px.Max();
+            var half = bg + (peak - bg) / 2.0;
+            var widest = 0;
+            for (var y = 0; y < h; y++)
+            {
+                int x0 = -1, x1 = -1;
+                for (var x = 0; x < w; x++)
+                {
+                    if (px[y * w + x] < half) continue;
+                    if (x0 < 0) x0 = x;
+                    x1 = x;
+                }
+                if (x0 >= 0) widest = Math.Max(widest, x1 - x0 + 1);
+            }
+            Assert.Greater(widest, 50, mode + " disc drawn");
+            return widest;
+        }
+
+        [Test]
+        public void Horizontal_sprite_is_as_wide_as_a_billboard()
+        {
+            // Measured on the web reference (three.quarks, render rig, frame 3, size 2, widest row at half brightness):
+            // billboard 208.4 px, horizontal 213.5 px (a flat disc seen from above the ground is a little wider than its
+            // billboard: perspective). Unity's HorizontalBillboard drew it 148 px, 1/sqrt(2) as wide (parity run 7: the
+            // rune rings of explosion/magic and spawn/dissolve_in).
+            var ratio = (double)DiscWidth("horizontal") / DiscWidth("billboard");
+            Assert.AreEqual(213.5 / 208.4, ratio, 0.03, "horizontal / billboard width");
+        }
+
+        [Test]
+        public void Textures_sample_without_anisotropic_filtering_as_on_the_web()
+        {
+            // A flat ring seen at a grazing angle (rune, "ring_hard", horizontal, size 2, frame 3). The web samples with
+            // anisotropy 1 (three.js default): of the pixels above 10% brightness, 42.3% are partial (10-90%). The
+            // testbed's Ultra quality forced anisotropic filtering on, which drew the ring crisp (parity run 7: rune
+            // rings of spawn/dissolve_in frame 0 and explosion/magic).
+            var (px, _) = RuneFrame("horizontal", "ring_hard");
+            int bg = px[0], peak = px.Max();
+            var lit = px.Select(v => (v - bg) / (double)(peak - bg)).Where(v => v > 0.1).ToList();
+            Assert.AreEqual(0.423, lit.Count(v => v < 0.9) / (double)lit.Count, 0.04, "partial share of the ring's pixels");
+        }
+
+        [Test]
+        public void Horizontal_quad_is_size_across()
+        {
+            // explosion/magic rune (horizontal, size 2.4, size curve 0.3 at birth): the baked quad after the first step is
+            // FXIR size times the curve across (RenderSemantics.QuadSide), as the web draws it.
+            var fx = FxirParser.Parse(File.ReadAllText(Effect("explosion/magic")));
+            var em = fx.Emitters.Find(e => e.Id == "rune");
+            var h = FxPlayer.Play(fx, Vector3.zero, Vector3.zero, "neutral");
+            var cam = new GameObject("bake camera").AddComponent<Camera>();
+            var mesh = new Mesh();
+            try
+            {
+                cam.transform.position = new Vector3(0, 4, -6);
+                cam.transform.LookAt(Vector3.zero);
+                var ps = h.GameObject.transform.Find("rune").GetComponent<ParticleSystem>();
+                var guard = 0;
+                while (ps.particleCount == 0 && guard++ < 120) h.Step(1f / 60f);
+                Assert.AreEqual(1, ps.particleCount);
+                ps.GetComponent<ParticleSystemRenderer>().BakeMesh(mesh, cam);
+                var want = RenderSemantics.QuadSide("horizontal", em.Size.Min * Curves.Evaluate(em.SizeOverLifetime, 0));
+                Assert.AreEqual(want, mesh.bounds.size.x, want * 0.01, "quad width");
+                Assert.AreEqual(want, mesh.bounds.size.z, want * 0.01, "quad depth");
+                Assert.AreEqual(0, mesh.bounds.size.y, 1e-4, "flat on the ground");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(mesh);
+                UnityEngine.Object.DestroyImmediate(cam.gameObject);
+                UnityEngine.Object.DestroyImmediate(h.GameObject);
+            }
         }
 
         [Test]

@@ -146,6 +146,8 @@ export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<
   const web = engineRoot(out, 'web');
   const rerun = engineRoot(out, 'web-rerun');
   const hasSrc = (j: BatchJob) => existsSync(join(root, variantPath(j.key).replace(/\.fx\.json$/, '.fx.ts')));
+  // Rebuild first, so a .fx.ts edited since the last run reaches .fx.json before staleness is judged and before rendering.
+  const built = m.jobs.some((j) => j.state !== 'skipped' && hasSrc(j)) ? exec('npm', ['run', 'fx:build'], { cwd: root }) : undefined;
   // A job is stale when its effect changed since its last render (or, for old manifests, since its last real review).
   const isStale = (j: BatchJob): boolean => {
     if (j.state === 'skipped' || !hasSrc(j)) return false;
@@ -156,13 +158,10 @@ export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<
   };
   const work = m.jobs.filter((j) => ((j.state === 'briefed' || j.state === 'authored') && hasSrc(j)) || isStale(j));
 
-  if (work.length) {
-    const b = exec('npm', ['run', 'fx:build'], { cwd: root });
-    if (b.code !== 0) {
-      for (const j of work) Object.assign(j, { state: 'authored', note: `fix: fx:build failed: ${lastLines(b.out)}` });
-      writeRecord(mPath, m);
-      return { manifest: m, actions: work.map((j) => `${kstr(j.key)}: ${j.note}`) };
-    }
+  if (work.length && built && built.code !== 0) {
+    for (const j of work) Object.assign(j, { state: 'authored', note: `fix: fx:build failed: ${lastLines(built.out)}` });
+    writeRecord(mPath, m);
+    return { manifest: m, actions: work.map((j) => `${kstr(j.key)}: ${j.note}`) };
   }
   for (const j of work) {
     const fxPath = join(root, variantPath(j.key));
