@@ -96,7 +96,7 @@ const layers: Layer[] = [
   streak('smear', 'smear', 1.6, 0.48, 0.4, 'soft_circle', 'alpha', 1, 'smear'),
   // the piercing streak held in the target, back along the aim line: dark body, element glow, hot core
   streak('body', 'body', 1.75, 0.3, HOLD, 'soft_circle', 'alpha', 1),
-  streak('body_tip', 'body', 0.75, 0.26, HOLD * 0.8, 'soft_circle', 'alpha', 1),
+  streak('body_tip', 'body', 0.85, 0.3, HOLD * 0.8, 'soft_circle', 'alpha', 1),
   streak('glow', 'glow', 1.8, 0.3, HOLD * 0.7, 'spark', 'additive', 1.1),
   streak('core', 'core', 1.7, 0.14, HOLD, 'spark', 'additive', 2.2),
   {
@@ -118,6 +118,13 @@ const layers: Layer[] = [
     shape: { type: 'sphere', radius: 0.05 }, space: 'world', colorOverLifetime: [], velocity: [0.8, 0.9, 0], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.25, dampen: 0.7, lifetimeLoss: 0.8 },
     render: { mode: 'stretched', stretch: 0.035, texture: 'spark', blend: 'additive', intensity: 2.4 },
+  },
+  {
+    // a jet of hot sparks driven straight out of the far side at contact, then the slower spray falls
+    id: 'jet', look: 'sparks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 22,
+    bursts: [{ time: 0, count: 8 }, { time: 0.05, count: 6 }, { time: 0.1, count: 5 }], lifetime: [0.1, 0.2], speed: [0.2, 0.9], size: [0.016, 0.026],
+    shape: { type: 'sphere', radius: 0.03 }, space: 'world', colorOverLifetime: [], velocity: [4.2, 0.25, 0], gravity: 4,
+    render: { mode: 'stretched', stretch: 0.07, texture: 'spark', blend: 'additive', intensity: 2.8, order: 1 },
   },
   {
     id: 'haze', look: 'haze', phase: 'impact', anchor: 'target', ...once(0.01), lifetime: 0.5, size: 1.2,
@@ -148,7 +155,7 @@ const layers: Layer[] = [
   },
   {
     // lightning: a generated arc burst at the tip (late, thinner frames, at the clip's own fps)
-    id: 'arcs', look: 'clip', only: 'lightning', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.25, size: 0.6, rotation: -20,
+    id: 'arcs', look: 'clip', only: 'lightning', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.25, size: 0.45, rotation: -20,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
     textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: 28.981, startFrame: 40 },
     render: { mode: 'billboard', texture: ARCS, blend: 'additive', intensity: 1.2, material: 'clip' },
@@ -193,6 +200,7 @@ export default defineEffect({
       ],
     },
   },
-  lights: [{ id: 'tip', anchor: 'target', phase: 'impact', color: 'element', range: 2.2, intensity: [[0, 3], [0.15, 1.2], [0.5, 0.3], [1, 0]] }],
+  // a short flick of light at the tip; its range stays above the floor so no ellipse floats under the hit
+  lights: [{ id: 'tip', anchor: 'target', phase: 'impact', color: 'element', range: 1.0, intensity: [[0, 2.4], [0.12, 0.6], [0.25, 0], [1, 0]] }],
   feel: { shake: [{ phase: 'impact', amplitude: 0.03, frequency: 28, seconds: 0.12 }], hitstop: { seconds: 0.04 } },
 });

@@ -106,16 +106,16 @@ function cut(s: Cut): Layer[] {
     { ...base, id: `lead_${s.k}`, look: 'lead', ...once(s.t), lifetime: 0.05, rotation3d: rotLead,
       render: { mode: 'mesh', mesh: crescent(s.radius - 0.03, s.width * 0.6, s.arc * 0.56), texture: 'streak', blend: 'additive', intensity: 1.1 * s.power } },
     { ...base, id: `body_${s.k}`, look: 'body', ...once(s.t + 0.035), lifetime: s.life, rotation3d: rot,
-      render: { mode: 'mesh', mesh: crescent(s.radius + 0.06, s.width * 1.8, s.arc + 4), texture: 'streak', blend: 'alpha', intensity: 1 } },
+      render: { mode: 'mesh', mesh: crescent(s.radius + 0.06, s.width * 1.8, s.arc + 4), texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'body_erode' } },
     { ...base, id: `blade_${s.k}`, look: 'blade', ...once(s.t + 0.035), lifetime: s.life, rotation3d: rot,
       sizeOverLifetime: [[0, 0.98], [0.3, 1], [1, 1.01]],
       render: { mode: 'mesh', mesh: crescent(s.radius - 0.03, s.width * 0.62, s.arc - 4), texture: 'streak', blend: 'additive', intensity: 1.2 * s.power, material: 'blade_erode' } },
     {
-      // contact glint: a few soft streaks of random length and angle, 2-3 frames, never a symmetric star
+      // contact glint: a few soft hot spots clustered unevenly, 2-3 frames, no star shape
       id: `glint_${s.k}`, look: 'glint', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 5,
-      bursts: [{ time: tc, count: 4 }], lifetime: [0.05, 0.08 * s.power], speed: 0, size: [0.2 * s.power, 0.7 * s.power], rotation: [0, 360],
-      shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
-      render: { mode: 'billboard', texture: 'spark', blend: 'additive', intensity: 1.3 },
+      bursts: [{ time: tc, count: 3 }], lifetime: [0.04, 0.08 * s.power], speed: 0, size: [0.12 * s.power, 0.32 * s.power], rotation: [0, 360],
+      shape: { type: 'sphere', radius: 0.04 }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.4 },
     },
     {
       // hot sparks thrown along the sweep, falling and skipping off the ground
@@ -128,7 +128,6 @@ function cut(s: Cut): Layer[] {
   ];
 }
 
-const ARC = { file: 'textures/flipbooks/k6lite/lightning_impact_s62.png' } as const;
 const SHATTER = { file: 'textures/flipbooks/k6lite/ice_shatter_s51.png' } as const;
 
 /** Finisher contact time (impact phase seconds). */
@@ -138,7 +137,7 @@ const F = T3 + 0.035;
 /** Fire on the finisher: carriers fly from the hand to points along the finisher's arc and die there just as the
  * blade lands; each fires flame licks streaming along the sweep (hot additive over a deeper alpha body, so they read on
  * both backgrounds) and a puff of soot. No flipbook: nothing with square edges. */
-const LICK_N = 8;
+const LICK_N = 12;
 const LICK_R = 2.15;
 const LICK_C = dir(15, 0.12), LICK_D = dir(-75, 0);
 /** Carrier flight (s): long enough that the sim's last step does not cut it short. */
@@ -149,7 +148,8 @@ const licks: Layer[] = Array.from({ length: LICK_N }, (_, k) => {
   const th = (-0.55 + 1.3 * f) * 40 / DEG; // from the back of the arc to its head
   const p: V3 = LICK_C.map((c, i) => LICK_R * (Math.cos(th) * c + Math.sin(th) * LICK_D[i]!)) as V3;
   const tg: V3 = LICK_C.map((c, i) => -Math.sin(th) * c + Math.cos(th) * LICK_D[i]!) as V3;
-  const t0 = r3(F - CARRY + 0.012 * f);
+  // uneven: alternate carriers land a beat later, so the licks never line up like teeth
+  const t0 = r3(F - CARRY + 0.02 * f + (k % 3) * 0.018);
   const sub = { sub: true, anchor: 'source' as const, aim: true, loop: false, rate: 0, space: 'world' as const, colorOverLifetime: [], only: 'fire' as const };
   const vel = (k1: number, up: number): V3 => [r3(tg[0] * k1 + 0.1), r3(tg[1] * k1 + up), r3(tg[2] * k1)];
   return [
@@ -157,11 +157,11 @@ const licks: Layer[] = Array.from({ length: LICK_N }, (_, k) => {
       shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: p.map((x) => r3(x / CARRY)) as V3,
       subEmitters: ['lickb', 'lick', 'soot'].map((e) => ({ trigger: 'death' as const, emitter: `${e}_${k}` })),
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0 } },
-    { ...sub, id: `lickb_${k}`, look: 'lick_body', maxParticles: 3, bursts: [{ time: 0, count: 2 }], lifetime: [0.22, 0.34], speed: [0.1, 0.3],
-      size: [0.1, 0.15], shape: { type: 'sphere', radius: 0.1 }, velocity: vel(1.4, 0.9), sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.4]],
+    { ...sub, id: `lickb_${k}`, look: 'lick_body', maxParticles: 3, bursts: [{ time: 0, count: 2 }], lifetime: [0.18, 0.34], speed: [0.1, 0.4],
+      size: [0.06, 0.14], shape: { type: 'sphere', radius: 0.16 }, noise: { strength: 0.7, frequency: 3, scrollSpeed: 2, octaves: 2 }, velocity: vel(1.4, 0.9), sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.4]],
       render: { mode: 'stretched', stretch: 0.2, texture: 'soft_circle', blend: 'alpha', intensity: 1 } },
-    { ...sub, id: `lick_${k}`, look: 'lick', maxParticles: 4, bursts: [{ time: 0, count: 3 }], lifetime: [0.16, 0.3], speed: [0.1, 0.4],
-      size: [0.06, 0.1], shape: { type: 'sphere', radius: 0.1 }, velocity: vel(1.6, 1.0), sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.3]],
+    { ...sub, id: `lick_${k}`, look: 'lick', maxParticles: 4, bursts: [{ time: 0, count: 2 }], lifetime: [0.12, 0.3], speed: [0.1, 0.5],
+      size: [0.035, 0.09], shape: { type: 'sphere', radius: 0.16 }, noise: { strength: 0.7, frequency: 3, scrollSpeed: 2, octaves: 2 }, velocity: vel(1.6, 1.0), sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.3]],
       render: { mode: 'stretched', stretch: 0.2, texture: 'soft_circle', blend: 'additive', intensity: 1.8 } },
     { ...sub, id: `soot_${k}`, look: 'soot', maxParticles: 2, bursts: [{ time: 0.05, count: 1 }], lifetime: [0.6, 0.85], speed: [0.05, 0.15],
       size: [0.16, 0.24], rotation: [0, 360], shape: { type: 'sphere', radius: 0.06 }, velocity: vel(0.3, 0.45), sizeOverLifetime: [[0, 0.6], [1, 1.8]],
@@ -187,12 +187,6 @@ const layers: Layer[] = [
   ...cut({ k: 2, t: 0.165, anchor: 'target', radius: 0.82, c: dir(-72, 0.6), d: dir(-162, 0), arc: 110, width: 0.3, life: 0.16, power: 0.9, sparks: 8, spray: [-1.6, 0.3, 0] }),
   ...cut({ k: 3, t: T3, anchor: 'source', radius: 2.15, c: dir(15, 0.12), d: dir(-75, 0), arc: 80, width: 0.48, life: 0.28, power: 1.15, sparks: 22, spray: [0.3, -1.2, 0] }),
   {
-    // the finisher raised high before it falls: a faint streak far back on its arc
-    id: 'wind_3', look: 'wind', phase: 'impact', anchor: 'source', aim: true, ...once(T3 - 0.08), lifetime: 0.1, size: 1,
-    rotation3d: orient(...turn(dir(15, 0.12), dir(-75, 0), -32)), shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    render: { mode: 'mesh', mesh: crescent(1.85, 0.26, 44), texture: 'streak', blend: 'additive', intensity: 1 },
-  },
-  {
     // air bent by the finisher (style recipe: blade streak + air distortion)
     id: 'air', look: 'air', phase: 'impact', anchor: 'source', aim: true, ...once(T3 + 0.03), lifetime: 0.32, size: 1,
     rotation3d: orient(dir(17, 0.12), dir(-73, 0)), shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
@@ -215,12 +209,12 @@ const layers: Layer[] = [
     render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.2 },
   },
   {
-    // lightning: branching arcs crawl over the contact (generated electric arc, at its own fps)
-    id: 'arcs', look: 'clip', only: 'lightning', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 3,
-    bursts: [{ time: 0.07, count: 1 }, { time: 0.2, count: 1 }, { time: F, count: 1 }], lifetime: [0.2, 0.3], speed: 0, size: [0.5, 0.65], rotation: [0, 360],
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: 21.041 },
-    render: { mode: 'billboard', texture: ARC, blend: 'additive', intensity: 1.5, material: 'clip' },
+    // lightning: short jagged discharges jump off each contact in uneven directions (no flipbook star)
+    id: 'arcs', look: 'crackle', only: 'lightning', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 26,
+    bursts: [{ time: 0.07, count: 6 }, { time: 0.2, count: 6 }, { time: F, count: 10 }], lifetime: [0.05, 0.12], speed: [1.6, 3.2], size: [0.012, 0.022],
+    shape: { type: 'sphere', radius: 0.05 }, space: 'world', colorOverLifetime: [],
+    noise: { strength: 1.4, frequency: 7, scrollSpeed: 4, octaves: 3 },
+    render: { mode: 'stretched', stretch: 0.035, texture: 'spark', blend: 'additive', intensity: 2.4 },
   },
   {
     id: 'crackle', look: 'crackle', only: 'lightning', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 16,
@@ -284,8 +278,15 @@ export default defineEffect({
     clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }] },
     blade_erode: {
       nodes: [
-        { node: 'noise', scale: 6, scroll: [0, 0], octaves: 2, seed: 11 },
-        { node: 'dissolve', from: 0, to: 0.95, edge: 0.06, edgeColor: '#fff4e4' },
+        { node: 'noise', scale: 2.5, scroll: [0, 0], octaves: 3, seed: 11 },
+        { node: 'dissolve', from: 0, to: 0.95, edge: 0.08, edgeColor: '#fff4e4' },
+      ],
+    },
+    // the dark body breaks up from its ends as it fades: broad noise, no fine teeth
+    body_erode: {
+      nodes: [
+        { node: 'noise', scale: 1.8, scroll: [0, 0], octaves: 3, seed: 4 },
+        { node: 'dissolve', from: 0, to: 0.8, edge: 0.12, edgeColor: '#2a2420' },
       ],
     },
     // ragged motion smear: warped uvs rag the clean crescent outline; noise eats it as it fades

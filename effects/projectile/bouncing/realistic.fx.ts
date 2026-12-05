@@ -1,14 +1,14 @@
-// projectile/bouncing, realistic: a ball dropped from the hand that bounces three times along the ground to the target
-// (damage intensity). The ball is a real physics particle: thrown along the flight at the projectile's speed, pulled by
-// gravity and bounced off the ground plane (FXIR collision), so its arcs and ground contacts are physical and it rises
-// back to the target height at the end. Every ball layer shares the same spawn and physics, so they move as one body;
-// a tapered streak ribbon (FXIR trail) draws the arc path behind it. At each contact (timed to the bounce) the ground
-// takes a small hit: a puff, a spray thrown up off the ground and a mark that stays. Element looks: fire is a burning
-// ember with flame licks, embers and scorch marks; lightning a crackling knot (generated electric-arc loop, Kandinsky 6
-// Lite video, textures/flipbooks/k6lite/electric_arc_c_s702.png) with sparks and burn marks; ice a frosted ball with
-// shards and frost patches; poison a gas glob with green drops and splats; water a glossy drop with splashes and wet
-// spots. Puffs and gas are soft blobs with warped, noise-eroded edges (a tintable material), tinted per element.
-// On hit: a flash, a burst puff and a spray that falls and settles. Numbers are art, tuned by eye on the renders;
+// projectile/bouncing, realistic: a ball dropped from the hand that bounces along the ground, each bounce lower, and
+// lands hard on the target spot (damage intensity). The ball is a real physics particle: thrown along the flight at
+// the projectile's speed, pulled by gravity and bounced off the ground plane (FXIR collision, bounce < 1), so its arcs
+// decay and its ground contacts are physical. Every ball layer shares the same spawn and physics, so they move as one
+// body; a tapered streak ribbon (FXIR trail) draws the arc path behind it. At each contact (timed to the bounce) the
+// ground takes a small hit: a puff, a spray thrown up off the ground and a mark that stays. The last contact is the
+// hit: the brightest frame, a flash on the ground with sparks or drops and a dust burst thrown up from the contact.
+// Element looks: fire is a glowing ember with flame licks and scorch marks; lightning a charged tracer with crackle
+// sparks and burn marks; ice a frosted ball with shards and frost patches; poison a toxic gas glob (natural olive-green,
+// not neon) with drops and splats; water a glossy drop with splashes and wet spots. Puffs and gas are soft blobs with
+// warped, noise-eroded edges (a tintable material), tinted per element. Numbers are art, tuned by eye on the renders;
 // none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -19,26 +19,26 @@ const RAMPS: Record<string, Palette> = {
   fire: ['#3a0a08', '#a3200c', '#ee5a14', '#ffb23a', '#fff2c8'],
   lightning: ['#1e1a44', '#5148c8', '#8fa8ff', '#cfe0ff', '#fbfcff'],
   ice: ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'],
-  poison: ['#142408', '#3f7a14', '#8cd41f', '#d2f060', '#fafde0'],
+  // Poison: a natural toxic olive-green (the taxonomy ramp's neon green reads as a toy here).
+  poison: ['#161c08', '#3c5016', '#6e8a28', '#b4c45a', '#eef2cc'],
   water: ['#08224a', '#1650b0', '#2f8fe6', '#8ed0f7', '#eefaff'],
 };
-const ARC = { file: 'textures/flipbooks/k6lite/electric_arc_c_s702.png' } as const;
-/** The arc atlas: 64 frames at 28.981 fps (its provenance), a seamless loop. */
-const ARC_FPS = 28.981;
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const only = (el: string, els: string[], gr: Gradient): Gradient => (els.includes(el) ? gr : gr.map((k) => ({ ...k, a: 0 })));
 
-// Flight: the ball leaves the hand at the flight height H (rig: 1 m over the ground), falls, and bounces elastically.
-// Fall time FALL, so contacts come at FALL, 3·FALL, 5·FALL and it is back at H over the target at 6·FALL.
+// Flight: the ball leaves the hand at the flight height H (rig: 1 m over the ground) and falls for FALL; each bounce
+// keeps BOUNCE of its upward speed, so the arcs last 2·BOUNCE·FALL, then 2·BOUNCE²·FALL. The third contact is the hit,
+// right under the target.
 const LAUNCH = 0.04;
-const FALL = 0.175;
-const FLIGHT = 6 * FALL;
+const FALL = 0.3;
+const BOUNCE = 0.72;
+const contacts = [FALL, FALL * (1 + 2 * BOUNCE), FALL * (1 + 2 * BOUNCE + 2 * BOUNCE * BOUNCE)];
+const FLIGHT = contacts[2]!;
 const HIT = LAUNCH + FLIGHT;
 const H = 1;
 const GRAVITY = (2 * H) / (FALL * FALL);
 /** Rig distance from `from` to `to` (2 m); the ball's forward speed matches the projectile's, so contacts sit under it. */
 const SPAN = 2;
-const contacts = [FALL, 3 * FALL, 5 * FALL];
 
 const look = (p: Palette, el: string): Record<string, Gradient> => {
   const hot = el === 'fire' || el === 'lightning';
@@ -51,18 +51,17 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     vapour: g([[0, puff, 0.7], [0.85, puff, 0.7], [1, puff, 0]]),
     // Water: spray that falls out of the air fast; the others hang.
     hit_puff: el === 'fire'
-      ? g([[0, p[3], 0], [0.04, p[2], 1], [0.12, p[1], 1], [0.3, puff, 0.95], [0.6, puff, 0.7], [0.85, puff, 0.25], [1, puff, 0]])
+      ? g([[0, p[3], 0], [0.03, p[3], 0], [0.05, p[2], 1], [0.12, p[1], 1], [0.3, puff, 0.95], [0.6, puff, 0.7], [0.85, puff, 0.25], [1, puff, 0]])
       : el === 'water' || el === 'ice'
-      ? g([[0, puff, 0], [0.05, puff, 1], [0.35, puff, 0.85], [0.65, puff, 0], [1, puff, 0]])
-      : g([[0, puff, 0], [0.05, puff, 1], [0.45, puff, 0.85], [0.8, puff, 0.3], [1, puff, 0]]),
+      ? g([[0, puff, 0], [0.03, puff, 0], [0.06, puff, 1], [0.35, puff, 0.85], [0.65, puff, 0], [1, puff, 0]])
+      : g([[0, puff, 0], [0.03, puff, 0], [0.06, puff, 1], [0.45, puff, 0.85], [0.8, puff, 0.3], [1, puff, 0]]),
     body: g([[0, el === 'fire' ? p[1] : el === 'lightning' ? p[1] : p[2], 0], [0.03, el === 'fire' || el === 'lightning' ? p[1] : p[2], 0.95], [0.97, hot ? p[1] : p[2], 0.95], [1, p[2], 0]]),
     shade: only(el, ['ice', 'poison', 'water'], g([[0, p[1], 0], [0.03, p[1], 0.8], [0.97, p[1], 0.8], [1, p[1], 0]])),
     licks: only(el, ['fire', 'poison'], el === 'fire'
       ? g([[0, p[3], 0], [0.03, p[3], 0.9], [0.97, p[3], 0.9], [1, p[3], 0]])
       : g([[0, p[3], 0], [0.03, p[2], 0.7], [0.97, p[2], 0.7], [1, p[2], 0]])),
-    arcs: only(el, ['lightning'], g([[0, '#ffffff', 0], [0.03, '#ffffff', 1], [0.97, '#ffffff', 1], [1, '#ffffff', 0]])),
     core: g([[0, p[4], 0], [0.03, p[4], hot ? 1 : 0.8], [0.97, p[4], hot ? 1 : 0.8], [1, p[4], 0]]),
-    glow: g([[0, p[3], 0], [0.03, p[3], hot ? 0.5 : 0.18], [0.97, p[3], hot ? 0.35 : 0.18], [1, p[3], 0]]),
+    glow: g([[0, p[3], 0], [0.03, p[3], hot ? 0.35 : 0.14], [0.97, p[3], hot ? 0.3 : 0.14], [1, p[3], 0]]),
     streak: g([[0, p[2], 0.85], [0.9, p[2], 0.85], [1, p[2], 0]]),
     streak_core: g([[0, p[4], 0.9], [0.92, p[4], 0.9], [1, p[4], 0]]),
     contact_flash: g([[0, p[4], 0], [0.08, p[4], 0], [0.15, p[3], hot ? 0.9 : 0.5], [1, p[2], 0]]),
@@ -70,10 +69,11 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     spray_hot: only(el, ['fire', 'lightning'], g([[0, p[4], 0], [0.1, p[4], 0], [0.15, p[4], 1], [0.6, p[3], 1], [1, p[2], 0]])),
     spray_drops: only(el, ['ice', 'poison', 'water'], g([[0, p[3], 0], [0.1, p[3], 0], [0.15, p[3], 1], [0.6, p[2], 1], [1, p[2], 0]])),
     // Hot elements flash hard; the wet and frozen ones only glint (their spray carries the hit).
-    hit_flash: hot ? g([[0, p[4], 1], [0.5, p[3], 0.7], [1, p[2], 0]]) : g([[0, p[4], 0.8], [0.3, p[3], 0.3], [0.6, p[2], 0], [1, p[2], 0]]),
-    hit_hot: only(el, ['fire', 'lightning'], g([[0, p[4], 1], [0.4, p[3], 1], [1, p[2], 0]])),
-    hit_drops: only(el, ['ice', 'poison', 'water'], g([[0, p[3], 1], [0.5, p[2], 1], [1, p[1], 0]])),
-    hit_arcs: only(el, ['lightning'], g([[0, '#ffffff', 1], [0.6, '#ffffff', 0.8], [1, '#ffffff', 0]])),
+    hit_flash: hot
+      ? g([[0, p[4], 0], [0.05, p[4], 0], [0.08, p[4], 1], [0.5, p[3], 0.7], [1, p[2], 0]])
+      : g([[0, p[4], 0], [0.05, p[4], 0], [0.08, p[4], 0.9], [0.4, p[3], 0.35], [0.7, p[2], 0], [1, p[2], 0]]),
+    hit_hot: only(el, ['fire', 'lightning'], g([[0, p[4], 0], [0.04, p[4], 0], [0.06, p[4], 1], [0.4, p[3], 1], [1, p[2], 0]])),
+    hit_drops: only(el, ['ice', 'poison', 'water'], g([[0, p[3], 0], [0.04, p[3], 0], [0.06, p[3], 1], [0.5, p[2], 1], [1, p[1], 0]])),
   };
 };
 
@@ -84,14 +84,21 @@ const BASE = ELEMENTS.fire!;
 const ball = (o: Pick<Emitter, 'id' | 'size' | 'render'> & Partial<Emitter>): Emitter => ({
   phase: 'travel', anchor: 'projectile', aim: true, loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 1,
   lifetime: FLIGHT + 0.03, speed: 0, shape: { type: 'point' }, space: 'world', velocity: [SPAN / FLIGHT, 0, 0],
-  gravity: GRAVITY, collision: { plane: 'ground', bounce: 1, dampen: 0, lifetimeLoss: 0 }, colorOverLifetime: [], ...o,
+  gravity: GRAVITY, collision: { plane: 'ground', bounce: BOUNCE, dampen: 0, lifetimeLoss: 0 }, colorOverLifetime: [], ...o,
 });
 /** A contact layer: emitted on the projectile (right over the ball) at each contact and driven straight down to the
- * ground in one or two steps (hidden until it lands): `bounce` sets what it keeps going up. */
+ * ground in two steps (hidden until it lands): `bounce` sets what it keeps going up. The collision looks one step
+ * ahead, so the first step must not reach below ground: keep the spawn speed under 2 m/s and the shape a point. */
 const contact = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Emitter>, count = 1, bounce = 0, dampen = 1): Emitter => ({
   phase: 'travel', anchor: 'projectile', loop: false, rate: 0, speed: 0, maxParticles: 3 * count,
   bursts: contacts.map((time) => ({ time: time - 0.02, count })), shape: { type: 'point' }, space: 'world',
-  velocity: [0, -60, 0], collision: { plane: 'ground', bounce, dampen, lifetimeLoss: 0 }, colorOverLifetime: [], ...o,
+  velocity: [0, -57, 0], collision: { plane: 'ground', bounce, dampen, lifetimeLoss: 0 }, colorOverLifetime: [], ...o,
+});
+/** A hit layer: the same trick at the hit, from the target (over the last contact) straight down to the ground. */
+const atHit = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Emitter>, count = 1, bounce = 0, dampen = 1): Emitter => ({
+  phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: count,
+  bursts: [{ time: 0, count }], shape: { type: 'point' }, space: 'world',
+  velocity: [0, -57, 0], collision: { plane: 'ground', bounce, dampen, lifetimeLoss: 0 }, colorOverLifetime: [], ...o,
 });
 
 // Draw order: marks under everything (-2); puffs (-1); ball and ribbons; flashes and sparks on top (1).
@@ -107,14 +114,12 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.5]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
   }, 2, 0, 0.9),
-  {
-    // Hit: a burst puff where the ball strikes, hanging and drifting up.
-    id: 'hit_puff', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
-    lifetime: [0.9, 1.1], speed: [0.3, 0.6], size: [0.45, 0.6], bursts: [{ time: 0, count: 4 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 0.4, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.15]],
+  atHit({
+    // Hit: a dust burst thrown up and out from the last contact, hanging and drifting up.
+    id: 'hit_puff', lifetime: [0.9, 1.1], speed: [0.6, 1.2], size: [0.5, 0.7], rotation: [0, 360], gravity: -0.8,
+    shape: { type: 'point' }, sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
-  },
+  }, 6, 0, 0.6),
   ball({
     // Vapour ribbon: smoke, haze, mist, gas or spray left along the arc path.
     id: 'vapour', size: 0.24,
@@ -141,13 +146,8 @@ const emitters: Emitter[] = [
     id: 'licks', size: [0.26, 0.34], maxParticles: 3, bursts: [{ time: 0, count: 3 }], rotation: [0, 360],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
   }),
-  ball({
-    // Lightning: the generated arc loop crackling round the ball.
-    id: 'arcs', size: 0.48, textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: ARC_FPS },
-    render: { mode: 'billboard', texture: ARC, blend: 'additive', intensity: 1.5, material: 'clip', order: 1 },
-  }),
-  ball({ id: 'glow', size: 0.46, render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: 1 } }),
-  ball({ id: 'core', size: 0.14, render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.8, order: 1 } }),
+  ball({ id: 'glow', size: 0.32, render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: 1 } }),
+  ball({ id: 'core', size: 0.1, render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.4, order: 1 } }),
   contact({
     // A quick glow on the ground at each contact.
     id: 'contact_flash', lifetime: 0.2, size: 0.5,
@@ -155,45 +155,33 @@ const emitters: Emitter[] = [
   }),
   contact({
     // Embers (fire) / crackle sparks (lightning) thrown up off the ground at each contact.
-    id: 'spray_hot', lifetime: [0.3, 0.5], speed: [1.6, 2.6], size: [0.02, 0.03], gravity: 9.8,
-    shape: { type: 'sphere', radius: 0.05 },
+    id: 'spray_hot', lifetime: [0.3, 0.5], speed: [0.8, 1.5], size: [0.02, 0.03], gravity: 9.8,
+    shape: { type: 'point' },
     render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.2, order: 1 },
-  }, 8, 0.04, 0),
+  }, 8, 0.05, 0),
   contact({
     // Shards (ice) / drops (poison, water) splashed up off the ground at each contact.
-    id: 'spray_drops', lifetime: [0.35, 0.55], speed: [1.4, 2.2], size: [0.03, 0.045], gravity: 9.8,
-    shape: { type: 'sphere', radius: 0.05 },
+    id: 'spray_drops', lifetime: [0.35, 0.55], speed: [0.8, 1.4], size: [0.03, 0.045], gravity: 9.8,
+    shape: { type: 'point' },
     render: { mode: 'stretched', stretch: 0.04, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
-  }, 8, 0.04, 0),
-  {
-    id: 'hit_flash', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1,
-    lifetime: 0.22, size: 0.42, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.05]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.6, order: 1 },
-  },
-  {
-    // Lightning: the arc knot bursts out over the hit and dies.
-    id: 'hit_arcs', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1,
-    lifetime: 0.3, size: 0.62, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]], textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: ARC_FPS },
-    render: { mode: 'billboard', texture: ARC, blend: 'additive', intensity: 1.5, material: 'clip', order: 1 },
-  },
-  {
-    // Hit spray, hot: sparks thrown out, falling and skipping on the ground.
-    id: 'hit_hot', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 26,
-    lifetime: [0.45, 0.8], speed: [1.6, 2.8], size: [0.02, 0.035], bursts: [{ time: 0, count: 22 }],
-    shape: { type: 'sphere', radius: 0.08 }, space: 'world', gravity: 9.8,
-    collision: { plane: 'ground', bounce: 0.35, dampen: 0.4, lifetimeLoss: 0.3 }, colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.2, order: 1 },
-  },
-  {
-    // Hit spray, wet / frozen: drops and shards thrown out, falling and settling.
-    id: 'hit_drops', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 22,
-    lifetime: [0.5, 0.85], speed: [1.3, 2.3], size: [0.035, 0.05], bursts: [{ time: 0, count: 18 }],
-    shape: { type: 'sphere', radius: 0.08 }, space: 'world', gravity: 9.8,
-    collision: { plane: 'ground', bounce: 0.2, dampen: 0.6, lifetimeLoss: 0.2 }, colorOverLifetime: [],
+  }, 8, 0.05, 0),
+  atHit({
+    // Hit flash on the ground at the last contact: the brightest moment of the effect.
+    id: 'hit_flash', lifetime: 0.26, size: 0.45, rotation: [0, 360], sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 1.1]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.8, material: 'cloud', order: 1 },
+  }),
+  atHit({
+    // Hit spray, hot: sparks thrown up off the contact, falling and settling.
+    id: 'hit_hot', lifetime: [0.45, 0.8], speed: [0.9, 1.6], size: [0.02, 0.035], gravity: 9.8,
+    shape: { type: 'point' },
+    render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.4, order: 1 },
+  }, 24, 0.065, 0),
+  atHit({
+    // Hit spray, wet / frozen: drops and shards thrown up off the contact, falling and settling.
+    id: 'hit_drops', lifetime: [0.5, 0.85], speed: [0.9, 1.5], size: [0.035, 0.05], gravity: 9.8,
+    shape: { type: 'point' },
     render: { mode: 'stretched', stretch: 0.04, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
-  },
+  }, 18, 0.055, 0),
 ];
 
 export default defineEffect({
@@ -219,11 +207,10 @@ export default defineEffect({
       { node: 'dissolve', from: 0, to: 0.3, edge: 0.3, edgeColor: '#2a2420' },
       { node: 'soft', distance: 0.3 },
     ] },
-    clip: { nodes: [{ node: 'flipbook', blend: true }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! })),
   lights: [
-    { id: 'hit', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 1.5], [1, 0]], range: 1 },
+    { id: 'hit', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 2], [1, 0]], range: 1.2 },
   ],
   feel: { shake: [{ phase: 'impact', amplitude: 0.02, frequency: 24, seconds: 0.12 }] },
 });

@@ -18,7 +18,6 @@ const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(
 
 const look = (p: Palette, fire: boolean): Record<string, Gradient> => ({
   scorch: g([[0, '#1c1412', 0], [0.03, '#1c1412', 0.85], [0.75, '#1c1412', 0.7], [1, '#1c1412', 0]]),
-  ground_flash: g([[0, p[4], 1], [0.35, p[3], 0.6], [1, p[2], 0]]),
   // Smoke: lighter, lit outer billows round the soot (desaturated grey-brown, thin smoke lighter).
   smoke: fire
     ? g([[0, '#6a5a50', 0], [0.04, '#6a625c', 0.8], [0.5, '#6a625c', 0.6], [1, '#6e6a68', 0]])
@@ -32,9 +31,9 @@ const look = (p: Palette, fire: boolean): Record<string, Gradient> => ({
     : g([[0, '#7a6450', 0], [0.05, '#6e5a48', 1], [0.6, '#66584c', 0.9], [1, '#6e645a', 0]]),
   // Fireball licks: hot core to orange, deep red, then soot as they burn out.
   fireball: fire
-    ? g([[0, p[4], 1], [0.2, p[3], 1], [0.4, p[2], 0.9], [0.6, p[1], 0.75], [0.8, '#3a2a24', 0.5], [1, '#3a2a24', 0]])
-    : g([[0, p[4], 1], [0.15, p[3], 0.95], [0.4, '#b89670', 0.85], [0.7, '#8a7058', 0.6], [1, '#7a6450', 0]]),
-  core: g([[0, p[4], 1], [0.3, p[4], 0.9], [0.6, p[3], 0.5], [1, p[2], 0]]),
+    ? g([[0, p[4], 1], [0.2, p[3], 1], [0.42, p[2], 0.95], [0.62, p[1], 0.85], [0.82, '#3a2a24', 0.55], [1, '#3a2a24', 0]])
+    : g([[0, p[4], 1], [0.2, p[3], 1], [0.42, p[2], 0.9], [0.65, '#9a7a5a', 0.75], [0.85, '#8a7058', 0.5], [1, '#7a6450', 0]]),
+  core: g([[0, p[4], 1], [0.35, p[4], 0.85], [0.7, p[3], 0.45], [1, p[2], 0]]),
   flash: g([[0, p[4], 1], [0.4, p[4], 0.7], [1, p[3], 0]]),
   sparks: fire
     ? g([[0, p[4], 1], [0.3, p[3], 1], [0.8, p[2], 0.9], [1, p[1], 0]])
@@ -87,40 +86,32 @@ const emitters: Emitter[] = [
   {
     // Fireball: a handful of soft flame licks thrown up and out, lumpy and asymmetric, burning out fast.
     id: 'fireball', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
-    lifetime: [0.45, 0.65], speed: [0.9, 1.8], size: [0.75, 1.05], bursts: [{ time: 0, count: 7 }], rotation: [0, 360],
-    shape: { type: 'cone', angle: 55, radius: 0.15 }, space: 'world', velocity: [0, 0.5, 0], gravity: -0.5, colorOverLifetime: [],
+    lifetime: [0.8, 1.0], speed: [0.5, 1.0], size: [0.7, 0.95], bursts: [{ time: 0, count: 7 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.2 }, space: 'world', velocity: [0, 0.9, 0], gravity: -0.5, colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.5], [0.2, 1], [1, 1.25]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
   },
   {
     // Hot core: the white-yellow heart of the pop, dying first.
     id: 'core', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 0.42, size: 0.9, bursts: [{ time: 0, count: 1 }], velocity: [0, 1.4, 0],
+    lifetime: 0.6, size: 0.8, bursts: [{ time: 0, count: 1 }], velocity: [0, 1.0, 0],
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 0.55]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.6, order: 1 },
   },
   {
-    // Ground flash: lights the ground under the pop for a few frames.
-    id: 'ground_flash', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 0.3, size: 2.2, bursts: [{ time: 0, count: 1 }],
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.1]],
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.4, order: -1 },
-  },
-  {
-    // Flash: a white-hot pinpoint, two or three frames.
+    // Flash: a white-hot pinpoint with a ragged, noise-broken edge, two or three frames.
     id: 'flash', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 0.16, size: 1.5, bursts: [{ time: 0, count: 1 }], velocity: [0, 1.5, 0],
+    lifetime: 0.16, size: 1.2, bursts: [{ time: 0, count: 1 }], velocity: [0, 1.5, 0], rotation: [0, 360],
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 0.9]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2, order: 1 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2, material: 'cloud', order: 1 },
   },
   {
     // Sparks: short hot streaks in a few jets, arcing down and skipping on the ground.
     id: 'sparks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 30,
-    lifetime: [0.35, 0.7], speed: [3.5, 6.5], size: [0.03, 0.05], bursts: [{ time: 0.01, count: 26 }],
-    shape: { type: 'cone', angle: 65, radius: 0.1 }, space: 'world', gravity: 9.8,
+    lifetime: [0.35, 0.7], speed: [2.2, 4.2], size: [0.03, 0.05], bursts: [{ time: 0.01, count: 26 }],
+    shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 3.6, 0], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.35, dampen: 0.45, lifetimeLoss: 0.3 }, colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [1, 0.5]],
     render: { mode: 'stretched', stretch: 0.04, texture: 'spark', blend: 'additive', intensity: 2.2, order: 1 },
@@ -135,10 +126,10 @@ const emitters: Emitter[] = [
   {
     // Debris: dark grit chunks thrown up at about 45 degrees, falling, bouncing once and settling.
     id: 'debris', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 20,
-    lifetime: [0.9, 1.4], speed: [2.5, 4.5], size: [0.035, 0.065], bursts: [{ time: 0.02, count: 16 }], rotation: [0, 360],
-    shape: { type: 'cone', angle: 50, radius: 0.15 }, space: 'world', gravity: 9.8,
+    lifetime: [0.9, 1.4], speed: [1.4, 2.8], size: [0.03, 0.05], bursts: [{ time: 0.02, count: 16 }],
+    shape: { type: 'sphere', radius: 0.12 }, space: 'world', velocity: [0, 3.2, 0], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.25, dampen: 0.6, lifetimeLoss: 0 }, colorOverLifetime: [],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'stretched', stretch: 0.03, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   },
 ];
 

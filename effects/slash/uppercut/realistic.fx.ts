@@ -1,9 +1,9 @@
 // slash/uppercut, realistic: a rising cut in a vertical plane beside the wielder. The blade's hot edge (a noise-eroded
 // steel streak, head first) starts low in front, scraping near the ground, and whips up over the shoulder, slow at first
-// and accelerating (ease-in), redrawn in short steps with a ragged air wake fading behind it. Where the edge passes the
+// and accelerating (ease-in), redrawn in short steps with a soft open air wake fading behind it. Where the edge passes the
 // contact height, carriers fire sparks and grit thrown upward along the blade's path that then arc over and fall under
-// gravity, a short contact glint, and dust kicked up at the low start; fire adds flame licks, lightning branching arc
-// bursts (generated flipbooks). Numbers are art, tuned by eye on the rig sheets; none is a target.
+// gravity, a short contact glint, and dust kicked up at the low start; fire adds streaming flame licks, lightning short
+// crackling zaps. Numbers are art, tuned by eye on the rig sheets; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -15,11 +15,6 @@ const RAMPS: Record<string, Palette> = {
   lightning: ['#1e1a44', '#5148c8', '#8fa8ff', '#cfe0ff', '#fbfcff'],
   ice: ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'],
 };
-const FLAME = { file: 'textures/flipbooks/k6lite/fire_torch_s644.png' } as const;
-const ARCS = { file: 'textures/flipbooks/k6lite/lightning_impact_s62.png' } as const;
-/** The atlases' frame rates (their provenance): flame 64 frames at 28.981 fps, arcs 64 at 21.041. */
-const FPS = 28.981;
-const ARC_FPS = 21.041;
 
 /** Swing radius (m) around the shoulder pivot; the plane is stood up (-90 = vertical, facing the camera) and leaned a
  * little toward it so the arc keeps some depth. */
@@ -28,8 +23,8 @@ const TILT = -78;
 /** Swing: the edge starts at angle PHI0 (deg; 0 = forward, 90 = up) and rises SWEEP deg in SWEEP_T s, eased in by EASE. */
 const PHI0 = -52;
 const SWEEP = 160;
-const SWEEP_T = 0.26;
-const EASE = 1.8;
+const SWEEP_T = 0.34;
+const EASE = 1.35;
 /** Angle of the edge at swing fraction f (0..1 of SWEEP_T), and the fraction at which it reaches angle phi. */
 const phiAt = (f: number) => PHI0 + SWEEP * f ** EASE;
 const fAt = (phi: number) => ((phi - PHI0) / SWEEP) ** (1 / EASE);
@@ -54,37 +49,36 @@ const v3 = (a: number[]): [number, number, number] => [r2(a[0]!), r2(a[1]!), r2(
 
 const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const off = g([0, '#000000', 0], [1, '#000000', 0]);
-const white = (...keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
-/** Hidden flipbook emitters stay white too: the atlas carries the colour, so its tint is alpha only. */
-const offW = white([0, 0], [1, 0]);
 
 /** One look per gradient key; emitter ids map to a key by dropping numeric suffixes (`edge_3` -> `edge`). */
 function look(el: string, p: Palette): Record<string, Gradient> {
   const body: Record<string, string> = { physical: '#4a3e34', fire: '#8a1c0a', lightning: '#3e36a8', ice: '#22628c' };
-  const wake: Record<string, string> = { physical: '#6e5c4c', fire: '#a8381a', lightning: '#3a40a8', ice: '#2a7cb0' };
+  const wake: Record<string, string> = { physical: '#3e342c', fire: '#3e1408', lightning: '#181a4c', ice: '#143e62' };
   const sparkMid: Record<string, string> = { physical: '#ffc860', fire: '#ffb23a', lightning: '#cfe0ff', ice: '#d8f6ff' };
   const sparkEnd: Record<string, string> = { physical: '#c8501a', fire: '#c83a10', lightning: '#6a70e0', ice: '#5ec4e6' };
   const chips: Record<string, [string, number]> = {
-    physical: ['#4e4238', 1], fire: ['#4a2e24', 1], lightning: ['#3a3650', 0.85], ice: ['#8ad4ee', 0.95],
+    physical: ['#4e4238', 1], fire: ['#4a2e24', 1], lightning: ['#3a3650', 0.85], ice: ['#4aa0cc', 1],
   };
   const puff: Record<string, [string, string, number]> = {
-    physical: ['#8c7e70', '#6a6058', 0.22], fire: ['#6a5e56', '#4e4642', 0.3],
-    lightning: ['#8c8ca8', '#6a6a80', 0.05], ice: ['#a8c8da', '#94b4c6', 0.28],
+    physical: ['#5a5048', '#4a423c', 0.3], fire: ['#4a403a', '#3a3430', 0.32],
+    lightning: ['#4a4a60', '#3c3c50', 0.14], ice: ['#3a5a70', '#344e60', 0.32],
   };
   const [cc, ca2] = chips[el]!;
   const wa = el === 'lightning' ? 1 : el === 'fire' ? 0.95 : 0.8;
   const [pc0, pc1, pa] = puff[el]!;
+  const sk = el === 'ice' ? 0.6 : 1; // ice glints are thinner than hot sparks
   return {
     windup: g([0, p[3], 0], [0.4, p[4], 0.5], [1, p[3], 0]),
-    edge: g([0, p[4], 1], [0.35, p[4], 0.9], [0.7, p[3], 0.5], [1, p[2], 0]),
+    // the leading edge is near-white whatever the element: the brightest thing in the frame while the blade passes
+    edge: g([0, '#ffffff', 1], [0.35, p[4], 0.95], [0.7, p[3], 0.55], [1, p[2], 0]),
     body: g([0, body[el]!, 0.55], [0.4, body[el]!, 0.4], [1, body[el]!, 0]),
     wake: g([0, wake[el]!, wa], [0.25, wake[el]!, wa * 0.65], [0.75, wake[el]!, wa * 0.25], [1, wake[el]!, 0]),
     carrier: off,
-    sparks: g([0, '#fffaf0', 1], [0.2, sparkMid[el]!, 1], [0.65, sparkEnd[el]!, 0.85], [1, sparkEnd[el]!, 0]),
+    sparks: g([0, '#fffaf0', sk], [0.2, sparkMid[el]!, sk], [0.65, sparkEnd[el]!, sk * 0.85], [1, sparkEnd[el]!, 0]),
     chips: g([0, cc, ca2], [0.85, cc, ca2], [1, cc, 0]),
     puff: g([0, pc0, 0], [0.1, pc0, pa], [0.5, pc1, pa * 0.6], [1, pc1, 0]),
-    flame: el === 'fire' ? white([0, 0], [0.1, 0.9], [0.5, 0.55], [1, 0]) : offW,
-    arcs: el === 'lightning' ? white([0, 0.9], [0.3, 0.8], [0.6, 0.35], [1, 0]) : offW,
+    flame: el === 'fire' ? g([0, '#fff2c8', 0.9], [0.25, '#ffb23a', 0.85], [0.6, '#ee5a14', 0.5], [1, '#a3200c', 0]) : off,
+    arcs: el === 'lightning' ? g([0, '#ffffff', 1], [0.4, p[3], 0.9], [1, p[2], 0]) : off,
     flash: g([0, p[4], 1], [0.5, p[3], 0.6], [1, p[2], 0]),
   };
 }
@@ -110,22 +104,23 @@ const steps: Emitter[] = Array.from({ length: STEPS }, (_, i) => {
   }];
   if (i % 2 === 0) out.unshift({
     ...base, id: `body_${i}`, ...once(t), lifetime: 0.1, rotation3d: at(phi, EDGE_ARC + 10),
-    render: { mode: 'mesh', mesh: crescent(0.26, EDGE_ARC + 10), texture: 'streak', blend: 'alpha', intensity: 1, material: 'edge_erode', cull: 'none' },
+    render: { mode: 'mesh', mesh: crescent(0.26, EDGE_ARC + 10), texture: 'streak', blend: 'alpha', intensity: 1, cull: 'none' },
   });
   return out;
 }).flat();
-/** The air wake: wide soft crescents laid behind the edge as it passes, each fading over ~0.3 s. */
-const WAKES = 4;
-const WAKE_ARC = 84;
+/** The air wake: an open tapered streak (head on the edge, tail thinning to a point; a hard `streak` mask, unlike the
+ * soft wake of slash/spin) laid behind the edge as it passes, each fading over ~0.3 s, so frame to frame the cut stays one continuous path. */
+const WAKES = 3;
+const WAKE_ARC = 120;
 /** Each wake's head sits on the edge when it is laid; its tail never reaches back past the start of the swing. */
 const wakes: Emitter[] = Array.from({ length: WAKES }, (_, i) => {
   const f = (i + 1) / WAKES;
   const head = phiAt(f) - 4;
   const arc = Math.max(30, Math.min(WAKE_ARC, head - PHI0 + 6));
   return {
-    ...base, id: `wake_${i}`, ...once(r2(Math.max(0, SWEEP_T * f - 0.03))), lifetime: 0.36, rotation3d: at(head, arc),
+    ...base, id: `wake_${i}`, ...once(r2(Math.max(0, SWEEP_T * f - 0.03))), lifetime: 0.22, rotation3d: at(head, arc),
     sizeOverLifetime: [[0, 1], [1, 1.04]],
-    render: { mode: 'mesh', mesh: crescent(0.34, r2(arc), R + 0.08), texture: 'noise', blend: 'alpha', intensity: 1, material: 'wake_erode', cull: 'none' },
+    render: { mode: 'mesh', mesh: crescent(0.5, r2(arc), R + 0.2), texture: 'streak', blend: 'alpha', intensity: 1, cull: 'none' },
   } as Emitter;
 });
 
@@ -134,7 +129,7 @@ const rimHits: Emitter[] = Array.from({ length: RIM }, (_, k) => {
   const phi = HITS[k]!;
   const tPass = SWEEP_T * fAt(phi);
   const p = rim(phi), tg = tan(phi);
-  const n = k === CONTACT ? 22 : k > CONTACT ? 10 : 5; // most at the contact, a trail after it
+  const n = k === CONTACT ? 14 : k > CONTACT ? 7 : 4; // most at the contact, a trail after it
   const sub = { sub: true, anchor: 'source' as const, aim: true, loop: false, rate: 0, space: 'world' as const, colorOverLifetime: [] };
   return [
     {
@@ -149,7 +144,7 @@ const rimHits: Emitter[] = Array.from({ length: RIM }, (_, k) => {
       // sparks thrown up along the blade's path, arcing over and falling, skipping on the ground
       ...sub, id: `sparks_${k}`, maxParticles: n + 2, bursts: [{ time: 0, count: n }],
       lifetime: [0.35, 0.7], speed: [0.6, 1.6], size: [0.018, 0.03], shape: { type: 'sphere', radius: 0.05 },
-      velocity: v3([tg[0] * 2.0 + p[0] * 0.5 + 1.0, tg[1] * 2.0 + 1.6, tg[2] * 2.0]), gravity: 9.8,
+      velocity: v3([tg[0] * 2.0 + p[0] * 0.5 + 1.15, tg[1] * 2.0 + 1.6, tg[2] * 2.0]), gravity: 9.8,
       collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.8 },
       render: { mode: 'stretched', stretch: 0.045, texture: 'spark', blend: 'additive', intensity: 2.4 },
     },
@@ -169,22 +164,19 @@ const rimHits: Emitter[] = Array.from({ length: RIM }, (_, k) => {
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
     },
     {
-      // fire: a flame lick torn off the edge, carried along the tangent and rising
-      ...sub, id: `flame_${k}`, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-      lifetime: [0.26, 0.34], speed: 0, size: [0.26, 0.34], rotation: [-15, 15],
-      shape: { type: 'point' }, velocity: v3([tg[0] * 0.9, 0.7, tg[2] * 0.9]),
-      sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.8]],
-      textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS, startFrame: [0, 40] },
-      render: { mode: 'billboard', texture: FLAME, blend: 'additive', intensity: 1.2, material: 'clip' },
+      // fire: flame licks torn off the edge, streaming up along the cut (velocity-stretched), cooling as they go
+      ...sub, id: `flame_${k}`, maxParticles: 4, bursts: [{ time: 0, count: 3 }],
+      lifetime: [0.16, 0.26], speed: [0.1, 0.4], size: [0.07, 0.11], shape: { type: 'sphere', radius: 0.06 },
+      velocity: v3([tg[0] * 2.4, tg[1] * 2.4 + 0.3, tg[2] * 2.4]),
+      sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 0.7]],
+      render: { mode: 'stretched', stretch: 0.16, texture: 'streak', blend: 'additive', intensity: 1.3 },
     },
     {
-      // lightning: a crackling arc burst where the edge passes
-      ...sub, id: `arcs_${k}`, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-      lifetime: 0.16, speed: 0, size: [0.24, 0.32], rotation: [0, 360],
-      shape: { type: 'point' }, velocity: v3([tg[0] * 0.6, 0, tg[2] * 0.6]),
-      sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
-      textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: ARC_FPS }, // one-shot clip: always from frame 0
-      render: { mode: 'billboard', texture: ARCS, blend: 'additive', intensity: 0.9, material: 'clip' },
+      // lightning: short crackling discharges jumping off the edge along the cut (thin zaps, no star shapes)
+      ...sub, id: `arcs_${k}`, maxParticles: 4, bursts: [{ time: 0, count: 3 }],
+      lifetime: [0.04, 0.08], speed: [1.5, 3], size: [0.012, 0.02], shape: { type: 'sphere', radius: 0.04 },
+      velocity: v3([tg[0] * 3, tg[1] * 3, tg[2] * 3]),
+      render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.2 },
     },
   ].filter((e) => !(e.id === `puff_${k}` && k >= DUSTY)) as Emitter[];
 }).flat();
@@ -202,10 +194,10 @@ const emitters: Emitter[] = [
   ...rimHits,
   {
     // the contact glint: two frames, fired by the contact carrier
-    id: 'flash', sub: true, anchor: 'source', aim: true, ...once(0), lifetime: 0.07, size: 0.8,
+    id: 'flash', sub: true, anchor: 'source', aim: true, ...once(0), lifetime: 0.07, size: 0.3,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.8]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.8 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.3 },
   },
 ];
 
@@ -227,22 +219,13 @@ export default defineEffect({
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: fan(ELEMENTS.physical!)[e.id]! })),
   materials: {
     // the hot edge erodes from its thin tail toward the head as it dies
-    edge_erode: { nodes: [{ node: 'noise', scale: 5, scroll: [0, 0], octaves: 2, seed: 11 }, { node: 'dissolve', from: 0, to: 0.9, edge: 0.04, edgeColor: '#ffffff' }] },
-    // the air wake: warped (ragged outline), soft, and broken up by noise as it fades
-    wake_erode: {
-      nodes: [
-        { node: 'distortion', strength: 0.2, scale: 3, scroll: [0, 0] },
-        { node: 'noise', scale: 2, scroll: [0, 0], octaves: 2, seed: 7 },
-        { node: 'dissolve', from: 0.15, to: 0.75, edge: 0.03, edgeColor: '#ffffff' },
-      ],
-    },
+    edge_erode: { nodes: [{ node: 'noise', scale: 2, scroll: [0, 0], octaves: 1, seed: 11 }, { node: 'dissolve', from: 0, to: 0.9, edge: 0.04, edgeColor: '#ffffff' }] },
     dust_breakup: {
       nodes: [
         { node: 'distortion', strength: 0.35, scale: 1.5, scroll: [0.02, 0.06] },
 
       ],
     },
-    clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }] },
   },
   lights: [
     { id: 'contact_light', anchor: 'source', phase: 'impact', color: 'element', intensity: [[0, 0], [0.5, 0.6], [0.62, 2.4], [0.8, 1], [1, 0]], range: 1.6 },

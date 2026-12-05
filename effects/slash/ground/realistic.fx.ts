@@ -1,11 +1,11 @@
-// slash/ground, realistic: a downward cleave that strikes the ground. The blade is raised behind (a faint streak high on
-// its arc), then chops straight down: a tall velocity-stretched streak standing on the strike point (hot core, element
+// slash/ground, realistic: a downward cleave that strikes the ground. The blade falls along the chop's own line (a
+// streak coming down onto the strike point), then chops: a tall velocity-stretched streak standing on the strike point (hot core, element
 // glow, a thin dark body so it reads on a light background, an air smear). At contact a short white-hot flash and
-// uneven rays, then a fissure rips forward along the ground in three quick growths with a shock line racing ahead of
+// uneven rays and a dust kick thrown up at about 45 degrees with rock debris, then a fissure rips forward along the ground in three quick growths with a shock line racing ahead of
 // it; rock chunks and grit are kicked up along the crack and fall back under gravity, skipping and settling; dust rolls
 // along the line and lingers. A dark ground mark (crack and scuffed crater, render.order -1) stays under everything.
-// Elements colour the blade and the crack's glow and add their own layer: fire flame licks out of the crack (generated
-// torch flame flipbook) and embers, lightning arcs crawling along the crack, ice shards bursting up and a low frost
+// Elements colour the blade and the crack's glow and add their own layer: fire a blackbody burst at contact, low flame
+// licks escaping the crack and embers, lightning arcs crawling along the crack, ice shards bursting up and a low frost
 // mist. A layer that belongs to another element is fully transparent. All emitters sit on the target, so the rig plays
 // it on the ground plane. Numbers are art, tuned by eye on the rig sheets; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -31,7 +31,7 @@ const white = (...keys: [t: number, a: number][]): Gradient => keys.map(([t, a])
 const HIDDEN: Gradient = g([0, '#ffffff', 0], [1, '#ffffff', 0]);
 
 const LOOKS: Record<string, (p: Pal) => Gradient> = {
-  wind: (p) => g([0, p.light, 0], [0.4, p.light, 0.4], [1, p.mid, 0]),
+  wind: (p) => g([0, p.light, 0.5], [0.5, p.hot, 0.8], [1, p.light, 0.6]),
   core: (p) => g([0, p.hot, 1], [0.3, p.light, 0.95], [0.65, p.mid, 0.5], [1, p.low, 0]),
   glow: (p) => g([0, p.light, 0.3], [0.3, p.mid, 0.18], [1, p.low, 0]),
   body: (p) => g([0, p.dark[0], 0.95], [0.5, p.dark[1], 0.85], [1, p.dark[1], 0]),
@@ -44,6 +44,9 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   crater: (p) => g([0, p.scorch, 0], [0.02, p.scorch, 0.9], [0.7, p.scorch, 0.75], [1, p.scorch, 0]),
   sparks: (p) => g([0, p.spark[0], 1], [0.25, p.spark[1], 1], [0.6, p.spark[2], 0.9], [1, p.spark[3], 0]),
   rocks: () => g([0, '#76665a', 1], [0.85, '#5a4c40', 1], [1, '#5a4c40', 0]),
+  kick: (p) => g([0, p.smoke[1], 0.6], [0.15, p.smoke[1], 0.55], [0.5, p.smoke[0], 0.3], [1, p.smoke[0], 0]),
+  lick: () => g([0, '#ffc860', 0.9], [0.35, '#e8742a', 0.7], [1, '#7a2a14', 0]),
+  blackbody: () => g([0, '#fff6e0', 1], [0.25, '#ffd27a', 0.85], [0.55, '#e8742a', 0.45], [1, '#7a2a14', 0]),
   dust: (p) => g([0, p.smoke[1], 0], [0.1, p.smoke[1], 0.36], [0.45, p.smoke[1], 0.16], [1, p.smoke[1], 0]),
   haze: () => white([0, 0], [0.15, 0.8], [0.6, 0.45], [1, 0]),
   clip: () => white([0, 0], [0.1, 1], [0.6, 0.8], [1, 0]),
@@ -84,17 +87,22 @@ const UP: V3 = norm([-0.22, 1, 0]);
 const FWD: V3 = [1, 0, 0];
 
 /** Ground direction at `deg` around +y from +x (positive turns away from the camera). */
+/** The falling blade: the carrier climbs FALL_H along UP in FALL_UP s; the streak falls back in FALL_T s. */
+const FALL_H = 2.0;
+const FALL_UP = 0.05;
+const FALL_T = 0.09;
+const r3 = (x: number) => Math.round(x * 1000) / 1000;
+
 const ground = (deg: number): V3 => [Math.cos(deg / DEG), 0, -Math.sin(deg / DEG)];
 /** Cracks: [direction deg, length, start (impact s)]: the main run forward, two forward branches, a short one back. */
 const CRACKS: [number, number, number][] = [[2, 2.0, 0.07], [24, 1.0, 0.09], [-20, 0.8, 0.12], [168, 0.55, 0.05]];
 
-const TORCH = { file: 'textures/flipbooks/k6lite/fire_torch_s644.png' } as const;
 
 const layers: Layer[] = [
   // ---- ground mark first: order -1 draws it under everything ----
-  ...CRACKS.map(([deg, len, t], i) => held(`mark_${i}`, 'mark', ground(deg), len * 1.03, 0.2, 1.6, t + 0.04, 'soft_circle', 'alpha', 1, { order: -1, material: 'mark_erode' })),
+  ...CRACKS.map(([deg, len, t], i) => held(`mark_${i}`, 'mark', ground(deg), len * 1.03, 0.28, 1.6, t + 0.04, 'soft_circle', 'alpha', 1, { order: -1, material: 'mark_erode' })),
   {
-    id: 'crater', look: 'crater', phase: 'impact', anchor: 'target', ...once(0.01), lifetime: 1.6, size: 1.4, rotation: [0, 360],
+    id: 'crater', look: 'crater', phase: 'impact', anchor: 'target', ...once(0.01), lifetime: 1.6, size: 1.1, rotation: [0, 360],
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.1, 1], [1, 1.05]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
   },
@@ -104,11 +112,25 @@ const layers: Layer[] = [
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.06, 1], [1, 1.02]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
   },
+  // anticipation: the blade falls along the chop's own path. An invisible carrier rises up that path and dies; the
+  // falling streak it releases comes down the same line and lands on the strike point as the impact starts.
   {
-    // anticipation: the blade raised high behind, a faint streak on its way over
-    id: 'wind', look: 'wind', phase: 'anticipation', ...once(0.02), anchor: 'target', lifetime: 0.12, size: 1,
-    rotation3d: orient(dir(128, 0.1), dir(38, 0)), shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    render: { mode: 'mesh', mesh: { procedural: 'crescent', radius: 1.9, width: 0.22, arc: 46, segments: 48 }, texture: 'streak', blend: 'additive', intensity: 1 },
+    id: 'carrier', look: 'wind', phase: 'anticipation', anchor: 'target', ...once(0), lifetime: FALL_UP, size: 0.01,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: UP.map((v) => r3((v * FALL_H) / FALL_UP)) as V3,
+    subEmitters: [{ trigger: 'death', emitter: 'fall_body' }, { trigger: 'death', emitter: 'fall' }],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0 },
+  },
+  {
+    sub: true, id: 'fall_body', look: 'body', anchor: 'target', loop: false, rate: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
+    lifetime: FALL_T, speed: 0, size: 0.16, shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
+    velocity: UP.map((v) => r3((-v * FALL_H) / FALL_T)) as V3,
+    render: { mode: 'stretched', stretch: 0.045, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+  },
+  {
+    sub: true, id: 'fall', look: 'wind', anchor: 'target', loop: false, rate: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
+    lifetime: FALL_T, speed: 0, size: 0.08, shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
+    velocity: UP.map((v) => r3((-v * FALL_H) / FALL_T)) as V3,
+    render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 1.8 },
   },
   // the chop: a tall streak standing on the strike point
   held('smear', 'smear', UP, 2.1, 0.5, 0.36, 0.0, 'soft_circle', 'alpha', 1, { material: 'smear' }),
@@ -145,11 +167,19 @@ const layers: Layer[] = [
     render: { mode: 'stretched', stretch: 0.035, texture: 'spark', blend: 'additive', intensity: 2.4 },
   },
   {
+    // the dust kick at contact: thrown up and forward at about 45 degrees, then sinking and spreading
+    id: 'kick', look: 'kick', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 16,
+    bursts: [{ time: 0, count: 10 }, { time: 0.03, count: 5 }], lifetime: [0.55, 0.85], speed: [0.3, 1.0], size: [0.16, 0.3], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.08 }, space: 'world', colorOverLifetime: [], velocity: [1.2, 1.4, 0], gravity: 2.2,
+    sizeOverLifetime: [[0, 0.6], [0.3, 1.2], [1, 2]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_soft' },
+  },
+  {
     // rock chunks kicked up along the crack in three waves, tumbling down and settling
     id: 'rocks', look: 'rocks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
-    bursts: [{ time: 0.02, count: 6 }, { time: 0.07, count: 5 }, { time: 0.12, count: 5 }], lifetime: [0.9, 1.3], speed: [1.2, 2.6],
+    bursts: [{ time: 0, count: 8 }, { time: 0.07, count: 4 }, { time: 0.12, count: 4 }], lifetime: [0.8, 1.2], speed: [1.0, 2.2],
     size: [0.08, 0.15], rotation3d: [[0, 180], [0, 180], [0, 180]],
-    shape: { type: 'cone', angle: 35, radius: 0.15 }, space: 'world', colorOverLifetime: [], velocity: [1.8, 0.8, 0], gravity: 9.8,
+    shape: { type: 'cone', angle: 35, radius: 0.15 }, space: 'world', colorOverLifetime: [], velocity: [1.2, 1.5, 0], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.25, dampen: 0.6, lifetimeLoss: 0 },
     render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'puff', blend: 'alpha', intensity: 1 },
   },
@@ -167,12 +197,19 @@ const layers: Layer[] = [
   },
   // ---- element layers along the crack ----
   {
-    // fire: flame licks out of the crack (generated torch flame, played over life), drifting along it
-    id: 'flames', look: 'clip', only: 'fire', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 6,
-    bursts: [{ time: 0.05, count: 2 }, { time: 0.12, count: 2 }], lifetime: [0.5, 0.7], speed: [0.1, 0.3], size: [0.5, 0.75], rotation: [-10, 10],
-    shape: { type: 'sphere', radius: 0.15 }, space: 'world', colorOverLifetime: [], velocity: [1.6, 0.5, 0],
-    sizeOverLifetime: [[0, 0.4], [0.25, 1], [1, 0.75]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', startFrame: [0, 24] },
-    render: { mode: 'billboard', texture: TORCH, blend: 'alpha', intensity: 1.1, material: 'clip' },
+    // fire: a blackbody burst at contact, white-yellow cooling to dull red within a few frames
+    id: 'burst', look: 'blackbody', only: 'fire', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
+    bursts: [{ time: 0, count: 3 }], lifetime: [0.14, 0.24], speed: [0.2, 0.6], size: [0.35, 0.55], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.06 }, space: 'world', colorOverLifetime: [], velocity: [0.3, 0.6, 0], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.2]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.3, material: 'burst_breakup' },
+  },
+  {
+    // fire: low licks escaping the crack as it opens, streaming forward and up, burning out fast
+    id: 'licks', look: 'lick', only: 'fire', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
+    bursts: [{ time: 0.04, count: 6 }, { time: 0.09, count: 6 }, { time: 0.14, count: 4 }], lifetime: [0.15, 0.3], speed: [0.2, 0.6], size: [0.035, 0.07],
+    shape: { type: 'sphere', radius: 0.25 }, space: 'world', colorOverLifetime: [], velocity: [0.9, 0.9, 0],
+    noise: { strength: 0.6, frequency: 3, scrollSpeed: 2, octaves: 2 },
+    render: { mode: 'stretched', stretch: 0.15, texture: 'soft_circle', blend: 'additive', intensity: 1.6 },
   },
   {
     id: 'embers', look: 'embers', only: 'fire', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 20,
@@ -245,6 +282,13 @@ export default defineEffect({
         { node: 'distortion', strength: 0.25, scale: 3, scroll: [0, 0] },
         { node: 'noise', scale: 3, scroll: [0, 0], octaves: 3, seed: 9 },
         { node: 'dissolve', from: 0, to: 0.3, edge: 0.02, edgeColor: '#2a2420' },
+      ],
+    },
+    burst_breakup: {
+      nodes: [
+        { node: 'distortion', strength: 0.3, scale: 2, scroll: [0, 0.3] },
+        { node: 'noise', scale: 2.5, scroll: [0, 0.2], octaves: 3, seed: 8 },
+        { node: 'dissolve', from: 0, to: 0.7, edge: 0.08, edgeColor: '#ffb060' },
       ],
     },
     smear: { nodes: [{ node: 'distortion', strength: 0.18, scale: 2, scroll: [0, 0] }, { node: 'soft', distance: 0.3 }] },
