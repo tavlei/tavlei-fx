@@ -1,7 +1,8 @@
 // status/blind, toon, dark: a blinded unit. Loop: an ink blindfold sits across the eyes: lobed ink puffs (dark violet
 // bodies on a lighter violet rim: the dark element's inverted glow, so it reads on dark and light ground) pop in along
 // a band at eye height, drift round the head and shrink away, one after another, so the band churns but never opens.
-// Over it two lilac swirls spin where the eyes are (stepped, on twos), and a few ink drops drip off the band. Proc
+// A lighter violet middle band runs along it. Over it two lilac swirls with near-white lavender cores spin where the eyes
+// are (stepped, on twos), two lavender star motes orbit the head, and a few ink drops drip off the band. Proc
 // (blind starts or is re-applied): an ink burst at the face: an inverted flash (a dark six-ray star on a lilac rim),
 // ink puffs and splatter flung out. Outro: the band breaks up into paler puffs that drift off and a few lilac glints
 // pop as the sight comes back. Basic tier: small, low saturation.
@@ -65,6 +66,12 @@ const puffPair = (id: string, size: number): Emitter[] => [
     colorOverLifetime: bandsAt([[0, D[2], 1], [0.15, D[1], 1]]), sizeOverLifetime: PUFF_POP,
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
+  sub({
+    // The lighter middle band: a smaller violet puff along the middle of the band.
+    id: `${id}_mid`, lifetime: PUFF_LIFE, size: size * 0.5, velocity: [0.28, 0, 0], rotation: [0, 360],
+    colorOverLifetime: bandsAt([[0, D[3], 1], [0.15, D[2], 1]]), sizeOverLifetime: PUFF_POP,
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
+  }),
 ];
 const band: Emitter[] = SPOTS.flatMap((at, i) => {
   const size = i === 0 || i === 5 ? 0.3 : 0.38;
@@ -90,7 +97,7 @@ const swirls: Emitter[] = EYES.flatMap((at, e) =>
       }),
       sub({
         id: `swirl${e}_${j}_small`, lifetime: STEP_T + 0.008, size: 0.21, rotation: angle + 180,
-        colorOverLifetime: bandsAt([[0, D[3], 1]]),
+        colorOverLifetime: bandsAt([[0, D[4], 1]]),
         render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1, order: 2 },
       }),
     ];
@@ -98,6 +105,27 @@ const swirls: Emitter[] = EYES.flatMap((at, e) =>
     return [carrier(`swirl${e}_${j}_carrier`, 'loop', at, arcs.map((x) => x.id), times), ...arcs];
   }),
 );
+
+// ---- Motes orbiting the head: two near-white lavender stars on a violet rim, opposite each other, step round a tilted
+// ellipse at eye height (eight spots, one step every 0.1 s, on twos like the swirls).
+const ORBIT = Array.from({ length: 8 }, (_, j): Vec3 => {
+  const a = (j / 8) * 2 * Math.PI;
+  return [0.66 * Math.cos(a), EYE + 0.05 - 0.12 * Math.sin(a), 0.3 * Math.sin(a)];
+});
+const motes: Emitter[] = [
+  ...ORBIT.map((at, j) => carrier(`mote_carrier${j}`, 'loop', at, ['mote_rim', 'mote'],
+    Array.from({ length: Math.round(P / (4 * STEP_T)) }, (_, k) => (j % 4) * STEP_T + k * 4 * STEP_T))),
+  sub({
+    id: 'mote_rim', maxParticles: 6, lifetime: STEP_T + 0.008, size: 0.17, rotation: 0,
+    colorOverLifetime: bandsAt([[0, D[2], 1]]),
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
+  }),
+  sub({
+    id: 'mote', maxParticles: 6, lifetime: STEP_T + 0.008, size: 0.11, rotation: 0,
+    colorOverLifetime: bandsAt([[0, D[4], 1]]),
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 4 },
+  }),
+];
 
 // ---- Drips: small ink drops fall off the band.
 const drips: Emitter[] = [
@@ -181,5 +209,5 @@ export default defineEffect({
   defaultElement: 'dark',
   elements: { dark: { gradients: {} } },
   // Draw order: rims under bodies (order -1), band and drips (0), swirls (2), flash and glints (3-4).
-  emitters: [...band, ...drips, ...swirls, ...proc, ...outro],
+  emitters: [...band, ...drips, ...swirls, ...motes, ...proc, ...outro],
 });

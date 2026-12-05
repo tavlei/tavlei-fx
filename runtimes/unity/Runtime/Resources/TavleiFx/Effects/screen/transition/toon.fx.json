@@ -1,6 +1,6 @@
 {
   "defaultElement": "neutral",
-  "duration": 1.42,
+  "duration": 1.27,
   "elements": {
     "neutral": {
       "gradients": {}
@@ -2154,7 +2154,7 @@
         }
       ],
       "id": "hold",
-      "lifetime": 0.395,
+      "lifetime": 0.245,
       "loop": true,
       "maxParticles": 3,
       "phase": "loop",
@@ -2619,7 +2619,7 @@
         }
       ],
       "id": "hold_stripe",
-      "lifetime": 0.35000000000000003,
+      "lifetime": 0.2,
       "loop": false,
       "maxParticles": 9,
       "rate": 0,
@@ -2666,8 +2666,107 @@
         "startFrame": 5
       },
       "velocity": [
-        2.3564324780988484,
-        -0.587524603599193,
+        4.123756836672985,
+        -1.0281680562985878,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#a9bcff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#a9bcff",
+          "t": 0.35
+        },
+        {
+          "a": 1,
+          "color": "#6f86d6",
+          "t": 0.35
+        },
+        {
+          "a": 1,
+          "color": "#6f86d6",
+          "t": 0.7
+        },
+        {
+          "a": 1,
+          "color": "#3b4c9c",
+          "t": 0.7
+        },
+        {
+          "a": 1,
+          "color": "#3b4c9c",
+          "t": 0.85
+        },
+        {
+          "a": 0.5,
+          "color": "#3b4c9c",
+          "t": 0.85
+        },
+        {
+          "a": 0.5,
+          "color": "#3b4c9c",
+          "t": 1
+        }
+      ],
+      "id": "motes",
+      "lifetime": [
+        0.24,
+        0.34
+      ],
+      "loop": true,
+      "maxParticles": 24,
+      "phase": "loop",
+      "rate": 60,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": "star"
+      },
+      "rotation": [
+        -15,
+        15
+      ],
+      "shape": {
+        "radius": 3,
+        "type": "sphere"
+      },
+      "size": [
+        0.12,
+        0.2
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.2,
+          1.2
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          1,
+          0.4
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        0.6792070083931975,
+        -0.1693453269197674,
         0
       ]
     },
@@ -2746,7 +2845,7 @@
         }
       ],
       "id": "sheen_band",
-      "lifetime": 0.33,
+      "lifetime": 0.18000000000000002,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -2757,79 +2856,6 @@
         "mesh": {
           "inner": 199.84,
           "outer": 200.16,
-          "procedural": "ring",
-          "segments": 256
-        },
-        "mode": "mesh",
-        "order": 2,
-        "texture": "disc"
-      },
-      "rotation3d": [
-        [
-          90,
-          90
-        ],
-        [
-          0.703125,
-          0.703125
-        ],
-        [
-          0,
-          0
-        ]
-      ],
-      "shape": {
-        "type": "point"
-      },
-      "size": 1,
-      "space": "world",
-      "speed": 0,
-      "sub": true,
-      "textureSheet": {
-        "cols": 4,
-        "fps": 0.001,
-        "mode": "fps",
-        "rows": 4,
-        "startFrame": 5
-      },
-      "velocity": [
-        18.851459824790787,
-        -4.700196828793544,
-        0
-      ]
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 1,
-          "color": "#a9bcff",
-          "t": 0
-        },
-        {
-          "a": 1,
-          "color": "#a9bcff",
-          "t": 1
-        }
-      ],
-      "id": "sheen_line",
-      "lifetime": 0.33,
-      "loop": false,
-      "maxParticles": 2,
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "cull": "none",
-        "intensity": 1,
-        "mesh": {
-          "inner": 199.95,
-          "outer": 200.05,
           "procedural": "ring",
           "segments": 256
         },
@@ -2866,8 +2892,81 @@
         "startFrame": 5
       },
       "velocity": [
-        18.851459824790787,
-        -4.700196828793544,
+        32.99005469338388,
+        -8.225344450388702,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#a9bcff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#a9bcff",
+          "t": 1
+        }
+      ],
+      "id": "sheen_line",
+      "lifetime": 0.18000000000000002,
+      "loop": false,
+      "maxParticles": 2,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "inner": 199.95,
+          "outer": 200.05,
+          "procedural": "ring",
+          "segments": 256
+        },
+        "mode": "mesh",
+        "order": 4,
+        "texture": "disc"
+      },
+      "rotation3d": [
+        [
+          90,
+          90
+        ],
+        [
+          0.703125,
+          0.703125
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      },
+      "velocity": [
+        32.99005469338388,
+        -8.225344450388702,
         0
       ]
     },
@@ -4960,14 +5059,14 @@
       "start": 0
     },
     {
-      "end": 0.8,
+      "end": 0.65,
       "name": "loop",
       "start": 0.45
     },
     {
-      "end": 1.42,
+      "end": 1.27,
       "name": "outro",
-      "start": 0.8
+      "start": 0.65
     }
   ],
   "seed": 1,

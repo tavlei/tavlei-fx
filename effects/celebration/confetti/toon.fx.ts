@@ -1,22 +1,19 @@
 // celebration/confetti, toon (neutral; damage tier): a party popper going off at the ground. Anticipation: a cream bulb
 // swells at the mouth. Pop: a gold four-point flash over a dark amber backing star, a few gold spark streaks and a pale
-// puff, and a fountain of flat paper bursts up: square cards in five saturated toon hues (red, yellow, cyan, magenta,
-// green) and a few curled paper strips. At the top of its throw each piece hands over to a falling twin (sub emitters on
-// its death) that sinks slowly with a sideways drift and flips (its size snaps thin and back, out of step), then fades.
-// Outline: every falling piece is two sub emitters fired at one death point with no randomness (fixed lifetime, speed 0,
-// fixed tilt and drift), a darker hue band drawn under (order 0) a slightly smaller face (order 1), so they stay stacked.
-// Paper has no drag in FXIR, so the slow fall is that hand-over, not physics. Numbers are art, tuned by eye on the
+// puff, and a fountain of flat paper bursts up: square cards in cyan and magenta with a yellow accent, and a few curled
+// paper strips, tumbled to random 3D angles. At the top of its throw each piece hands over to a falling twin (a sub
+// emitter on its death) that falls, sways on noise and flips (its size snaps thin and back, out of step, and it shows its
+// darker back band as it turns), then fades out before the end. Paper has no drag in FXIR, so the slow fall is that
+// hand-over, not physics. Numbers are art, tuned by eye on the
 // factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
-/** Paper hues: [face, outline band]. Saturated toon colours; the outline is the same hue two steps darker. */
+/** Paper hues: [face, back band]. Saturated toon colours; the back is the same hue two steps darker. */
 const HUES = {
-  red: ['#ff4d4d', '#8c1a26'],
-  yellow: ['#ffd23a', '#9a5c0c'],
   cyan: ['#38c8f2', '#13568a'],
   magenta: ['#f24ab4', '#78185e'],
-  green: ['#6ee04a', '#22702a'],
+  yellow: ['#ffc21a', '#9a5c0c'],
 } as const;
 type Hue = keyof typeof HUES;
 /** Warm pop accents (flash, sparks, bulb) and a pale cool puff. */
@@ -37,14 +34,14 @@ const END = 2.0;
 /** One inner cell of a 4 x 4 sheet over `disc`: a mesh draws one flat colour (a paper card with square corners). */
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 
-type V3 = [number, number, number];
+type V3R = [number, number];
 const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
   anchor: 'source', loop: false, maxParticles: 2, speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', ...o,
 });
 const sprite = (texture: 'disc' | 'star' | 'puff' | 'streak', mode: 'billboard' | 'stretched' = 'billboard', stretch?: number) =>
   ({ mode, ...(stretch ? { stretch } : {}), texture, blend: 'alpha' as const, intensity: 1 });
-const meshRender = (mesh: NonNullable<Emitter['render']['mesh']>, order?: number) =>
-  ({ mode: 'mesh' as const, mesh, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const, ...(order ? { order } : {}) });
+const meshRender = (mesh: NonNullable<Emitter['render']['mesh']>) =>
+  ({ mode: 'mesh' as const, mesh, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const });
 const QUAD = { procedural: 'quad' as const };
 /** A curled paper strip: a thin arc; its outline is the same arc, wider, so it shows on both edges. */
 const curl = (width: number) => ({ procedural: 'crescent' as const, radius: 0.5, width, arc: 210, segments: 24 });
@@ -57,42 +54,46 @@ const FLIPS: [number, number][][] = [
 ];
 const RISE: [number, number][] = [[0, 0.3], [0.12, 1.25], [0.3, 1], [0.6, 0.35], [0.8, 1], [1, 1]];
 
-type Piece = { id: string; hue: Hue; count: number; size: number; tilt: V3; drift: number; fall: number; flip: number; strip?: boolean };
+type Piece = { id: string; hue: Hue; count: number; size: number; flip: number; turn: number; strip?: boolean };
 
-/** A paper group: rising pieces thrown up by the pop; each death fires an outline band and a face that fall together. */
+/** A paper group: rising pieces thrown up by the pop; each death fires a falling twin that sinks, sways on noise and
+ * flips. Two-tone paper: the face hue, and the darker back band once as the piece turns over (`turn`, staggered per
+ * group so the cloud never darkens at once). */
 function paper(p: Piece): Emitter[] {
-  const [face, edge] = HUES[p.hue];
-  const fall = { lifetime: p.fall, maxParticles: p.count + 2, rotation3d: p.tilt, velocity: [p.drift, -0.85, 0] as V3, gravity: 0.2,
-    sizeOverLifetime: FLIPS[p.flip]!, textureSheet: FLAT };
-  const fade = (c: string) => bandsAt([[0, c, 1], [0.86, c, 0.5]]);
+  const [face, back] = HUES[p.hue];
+  const look = { textureSheet: FLAT, rotation3d: [[0, 360], [0, 360], [0, 360]] as [V3R, V3R, V3R] };
   return [
-    em({ id: `${p.id}_edge`, sub: true, size: p.strip ? p.size : p.size * 1.32, ...fall, colorOverLifetime: fade(edge),
-      render: meshRender(p.strip ? curl(0.3) : QUAD) }),
-    em({ id: `${p.id}_face`, sub: true, size: p.size, ...fall, colorOverLifetime: fade(face),
-      render: meshRender(p.strip ? curl(0.15) : QUAD, 1) }),
     em({
-      id: p.id, phase: 'impact', lifetime: [0.42, 0.58], size: p.size, maxParticles: p.count + 2, bursts: [{ time: 0, count: p.count }],
-      textureSheet: FLAT, rotation3d: [[0, 360], [0, 360], [0, 360]],
+      id: `${p.id}_fall`, sub: true, lifetime: [0.95, 1.05], size: p.size, maxParticles: p.count + 2, ...look,
+      speed: [0.15, 0.45], shape: { type: 'sphere', radius: 0.03 }, velocity: [0, -1.25, 0], gravity: 0.6,
+      noise: { strength: 0.42, frequency: 1.7, scrollSpeed: 0.6, octaves: 1 },
+      colorOverLifetime: bandsAt([[0, face, 1], [p.turn, back, 1], [p.turn + 0.14, face, 1], [0.76, face, 0.4]]),
+      sizeOverLifetime: FLIPS[p.flip]!,
+      render: meshRender(p.strip ? curl(0.22) : QUAD),
+    }),
+    em({
+      id: p.id, phase: 'impact', lifetime: [0.42, 0.58], size: p.size, maxParticles: p.count + 2, bursts: [{ time: 0, count: p.count }], ...look,
       speed: [0.7, 1.9], shape: { type: 'sphere', radius: 0.06 }, velocity: [0, 5.6, 0], gravity: 9.5,
-      subEmitters: [{ trigger: 'death', emitter: `${p.id}_edge` }, { trigger: 'death', emitter: `${p.id}_face` }],
-      colorOverLifetime: bandsAt([[0, face, 1]]), sizeOverLifetime: RISE,
+      subEmitters: [{ trigger: 'death', emitter: `${p.id}_fall` }],
+      colorOverLifetime: bandsAt([[0, face, 1], [0.6, back, 1], [0.8, face, 1]]), sizeOverLifetime: RISE,
       render: meshRender(p.strip ? curl(0.22) : QUAD),
     }),
   ];
 }
 
-const CARD = 0.11;
+const CARD = 0.12;
+/** Two main hues (cyan, magenta) and one accent (yellow), fewer pieces of the accent. */
 const PIECES: Piece[] = [
-  { id: 'red_a', hue: 'red', count: 11, size: CARD, tilt: [20, 35, 10], drift: 0.22, fall: 1.3, flip: 0 },
-  { id: 'yellow_a', hue: 'yellow', count: 11, size: CARD, tilt: [-15, -40, 30], drift: -0.24, fall: 1.36, flip: 2 },
-  { id: 'cyan_a', hue: 'cyan', count: 11, size: CARD, tilt: [10, -65, -15], drift: 0.18, fall: 1.4, flip: 1 },
-  { id: 'magenta_a', hue: 'magenta', count: 11, size: CARD, tilt: [30, -20, 45], drift: -0.16, fall: 1.33, flip: 0 },
-  { id: 'green_a', hue: 'green', count: 11, size: CARD, tilt: [-30, -10, 15], drift: 0.2, fall: 1.27, flip: 2 },
-  { id: 'strip_yellow', hue: 'yellow', count: 5, size: 0.2, tilt: [70, 30, 20], drift: 0.12, fall: 1.35, flip: 1, strip: true },
-  { id: 'strip_cyan', hue: 'cyan', count: 5, size: 0.2, tilt: [60, -50, -30], drift: -0.14, fall: 1.3, flip: 2, strip: true },
+  { id: 'cyan_a', hue: 'cyan', count: 12, size: CARD, flip: 0, turn: 0.18 },
+  { id: 'magenta_a', hue: 'magenta', count: 12, size: CARD, flip: 1, turn: 0.3 },
+  { id: 'cyan_b', hue: 'cyan', count: 9, size: CARD * 0.85, flip: 2, turn: 0.42 },
+  { id: 'magenta_b', hue: 'magenta', count: 9, size: CARD * 0.85, flip: 0, turn: 0.24 },
+  { id: 'yellow_a', hue: 'yellow', count: 9, size: CARD * 0.9, flip: 1, turn: 0.36 },
+  { id: 'strip_cyan', hue: 'cyan', count: 4, size: 0.2, flip: 2, turn: 0.5, strip: true },
+  { id: 'strip_magenta', hue: 'magenta', count: 4, size: 0.2, flip: 1, turn: 0.12, strip: true },
 ];
 
-// Draw order: bulb, puff, paper outlines (order 0), sparks and flash; paper faces on top (order 1).
+// Draw order is emitter order (one order): bulb, puff, paper, sparks, flash on top.
 const emitters: Emitter[] = [
   // Anticipation: a cream bulb swells at the popper mouth, then bursts with the pop.
   em({

@@ -1,7 +1,7 @@
 // screen/transition, toon (neutral; basic): a slanted night-curtain wipe that covers the whole view, holds, and wipes on.
 // Intro (cover): a deep indigo curtain with lighter diagonal stripes slides in from the left behind a warm banded leading
 // edge (an amber band, a pale gold line, a rust outline) and snaps to a stop over the whole view. Loop (hold, e.g. while
-// a level loads): the stripes drift one gap a cycle and a blue sheen line runs across, so the hold is alive and the loop
+// a level loads): the stripes scroll one gap a cycle, star motes twinkle and drift slower, and a blue sheen line runs across; the loop
 // is exact. Outro (reveal, on stop()): the curtain slides on out to the right, its trailing edge banded the same way, and
 // the view opens from the left. Star sparks (gold to amber to rust) flick off the moving edges and hang behind the reveal.
 // In a game the same layers sit on a camera-facing plane.
@@ -13,7 +13,7 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 import { carry, type Vec3 } from '../../../spec/src/bands';
 
 /** Night curtain (the neutral element's own accent hue): deep indigo body, stripes, sheen. */
-const C = { body: '#141a3d', stripe: '#232d66', sheenBand: '#3b4c9c', sheenLine: '#a9bcff' } as const;
+const C = { body: '#141a3d', stripe: '#232d66', sheenBand: '#3b4c9c', sheenLine: '#a9bcff', mote: '#6f86d6' } as const;
 /** Warm leading edge and sparks: rust outline, amber band, pale gold line. */
 const W = { ol: '#7a2f0c', band: '#f29a2e', line: '#ffe9a8', spark: '#fff4cf' } as const;
 
@@ -27,8 +27,8 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const flat = (c: string, a = 1): Gradient => bandsAt([[0, c, a]]);
 
 const INTRO = 0.45;
-const LOOP_END = 0.8;
-const END = 1.42;
+const LOOP_END = 0.65;
+const END = 1.27;
 const P = LOOP_END - INTRO;
 
 /** Carrier flight: one simulation step (a carrier fires its band where it stands then). */
@@ -175,8 +175,16 @@ const emitters: Emitter[] = [
     colorOverLifetime: flat(C.body), render: { ...QUAD, order: 0 },
   },
   ...stripes('hold', 'loop', STRIPES, STRIPE_GAP / P, P),
+  {
+    // Star motes on the held curtain: a slower second layer that drifts along with the stripes and twinkles.
+    id: 'motes', phase: 'loop', anchor: 'source', space: 'world', loop: true, maxParticles: 24, lifetime: [0.24, 0.34],
+    speed: 0, size: [0.12, 0.2], rate: 60, bursts: [], shape: { type: 'sphere', radius: 3 }, velocity: along(0.7), rotation: [-15, 15],
+    colorOverLifetime: bandsAt([[0, C.sheenLine, 1], [0.35, C.mote, 1], [0.7, C.sheenBand, 1], [0.85, C.sheenBand, 0.5]]),
+    sizeOverLifetime: [[0, 0.3], [0.2, 1.2], [0.4, 1], [1, 0.4]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
+  },
   { ...carrier('sheen_carrier', 'loop', SHEEN_FROM + R, SHEEN.map((b) => b.id), true) },
-  ...SHEEN.map((b, i) => moving(b.id, SHEEN_SPEED, P - 0.02, b.color, STAND, { ...arc(R + b.from, R + b.to), order: 2 + i })),
+  ...SHEEN.map((b, i) => moving(b.id, SHEEN_SPEED, P - 0.02, b.color, STAND, { ...arc(R + b.from, R + b.to), order: 3 + i })),
   // ---- Outro: reveal.
   ...curtain('out', 'outro', 0, -1, REVEAL_LIFE, OUT_SPEED),
   // Sparks left behind the trailing edge: they hang, twinkle and go (the residue).

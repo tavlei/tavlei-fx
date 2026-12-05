@@ -1,14 +1,15 @@
 // status/airborne, toon (neutral; basic): a unit knocked up and held in the air. Loop: a flat cool-slate shadow lies on the
 // ground under the unit (about a metre below the anchor) and breathes smaller and back on each beat; thin lift rings
 // rise from the shadow toward the feet and shrink (sky-blue band on a deep blue band), short white-to-sky updraft
-// streaks slide up past the body and a few small sparks drift up. Proc (the launch): a sky dust ring snaps out flat along the ground with cool slate puffs
+// streaks (outlined) slide up past the body inside a sky-blue wind funnel cut into upright strands, and a few small
+// sparks drift up. Proc (the launch): a sky dust ring snaps out flat along the ground with cool slate puffs
 // pushed out low, and a wide shadow shrinks to the loop's size as the unit leaves the ground.
 // Ground layers ride unseen carriers (spec/src/bands.ts `carry`) that fire their sub emitters at the ground; the bands of
 // one ring share a carrier, so they stay concentric. Small (basic tier); the effect's own sky hue over a cool slate shadow, hard bands.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import { carry } from '../../../spec/src/bands';
-import type { Emitter, Gradient } from '../../../spec/src/fxir';
+import type { Emitter, Gradient, MaterialStack } from '../../../spec/src/fxir';
 
 type Palette = readonly [string, string, string, string, string];
 /** taxonomy/element.yaml ramp of neutral, dark to light. */
@@ -46,6 +47,36 @@ const carrier = (id: string, y: number, subs: string[], o: Partial<Emitter>): Em
   ...o,
 });
 
+/** Updraft streak bands: one stroke `STREAK_LEN` long; both bands share the head (same reach), so the outline shows on
+ * every side (stretched length = size + speed * stretch, spec/src/bands.ts `capsule`). */
+const STREAK_V = 1.9;
+const STREAK_LEN = 0.3;
+const STREAK_REACH = 0.04;
+const STREAK_BACK = 0.085;
+const STREAK_CORE = 0.045;
+const stretchFor = (w: number) => (STREAK_LEN + 2 * STREAK_REACH - w) / STREAK_V;
+
+/** Wind funnel: a tapered cone from the shadow up round the unit, cut by noise into upright wind strands. One noise field;
+ * a lower threshold is a wider strand, so the deep blue outline band shows round the sky band. */
+const CUTS = { outline: 0.58, fill: 0.64 } as const;
+type Band = keyof typeof CUTS;
+const materials: Record<string, MaterialStack> = Object.fromEntries(
+  (Object.keys(CUTS) as Band[]).map((b) => [`funnel_${b}`, { nodes: [
+    { node: 'distortion', strength: 0.06, scale: 1.5, scroll: [0, 0] },
+    { node: 'noise', scale: 3, scroll: [0, 0], octaves: 1, seed: 7 },
+    { node: 'dissolve', from: CUTS[b], to: CUTS[b], edge: 0, edgeColor: '#000000' },
+  ] }]),
+);
+/** One thin middle row of the `disc` mask, held: opaque round the cone, noise cells tall and narrow (upright strands). */
+const STRIP = { cols: 1, rows: 15, mode: 'fps' as const, fps: 0.0001, startFrame: 7 };
+/** The cone is turned upside down (rotation3d 180): wide round the unit at the anchor, narrowing down to the shadow. */
+const funnel = (id: string, b: Band, grow: number, color: string, a: number): Emitter => em({
+  id, phase: 'loop', loop: true, rate: 20, lifetime: 0.1, size: 1, maxParticles: 4, space: 'local', textureSheet: STRIP,
+  rotation3d: [180, 0, 0], colorOverLifetime: flatC(color, a),
+  render: { mode: 'mesh', texture: 'disc', blend: 'alpha', intensity: 1, material: `funnel_${b}`, cull: 'none',
+    mesh: { procedural: 'cone', radiusBottom: 0.42 + grow, radiusTop: 0.16 + grow, height: 0.9, segments: 32 } },
+});
+
 /** Shadow breath: wide on the beat's low point, narrow as the unit bobs up; same value at both ends (no seam). */
 const BREATH: [number, number][] = [[0, 1], [0.45, 0.8], [1, 1]];
 /** Lift ring: pops in, rises and shrinks toward the feet. */
@@ -59,29 +90,32 @@ const emitters: Emitter[] = [
     id: 'shadow', sub: true, lifetime: BEAT, size: 0.8,
     colorOverLifetime: flatC(SHADOW, 0.5), sizeOverLifetime: BREATH, render: flat('disc'),
   }),
+  // Loop: the wind funnel, held identical copies (20 per second, each 0.1 s): no seam.
+  funnel('funnel_outline', 'outline', 0.012, S[1], 0.7),
+  funnel('funnel', 'fill', 0, S[2], 0.6),
   // Proc: the launch shadow, wide at take-off, shrinking under the loop shadow as the unit leaves the ground.
   carrier('launch_carrier', GROUND, ['launch_shadow', 'dust_ring_back', 'dust_ring', 'dust'], { phase: 'proc' }),
   em({
-    id: 'launch_shadow', sub: true, lifetime: 0.5, size: 1.3,
+    id: 'launch_shadow', sub: true, lifetime: 0.65, size: 1.3,
     colorOverLifetime: bandsAt([[0, SHADOW, 0.4], [0.5, SHADOW, 0.25], [0.8, SHADOW, 0.12]]),
     sizeOverLifetime: [[0, 1], [1, 0.6]], render: flat('disc'),
   }),
-  // Proc: the dust ring snaps out along the ground (pale band on a dark band) and fades over three frames.
+  // Proc: the dust ring snaps out along the ground (pale band on a dark band) and fades in steps over about four frames.
   em({
-    id: 'dust_ring_back', sub: true, lifetime: 0.4, size: 2.3,
-    colorOverLifetime: bandsAt([[0, S[1], 1], [0.4, S[1], 0.6], [0.7, S[1], 0.3]]),
-    sizeOverLifetime: [[0, 0.2], [0.25, 0.75], [1, 1]], render: flat('ring_hard'),
+    id: 'dust_ring_back', sub: true, lifetime: 0.62, size: 2.3,
+    colorOverLifetime: bandsAt([[0, S[1], 1], [0.3, S[1], 0.75], [0.55, S[1], 0.5], [0.8, S[1], 0.25]]),
+    sizeOverLifetime: [[0, 0.2], [0.2, 0.7], [1, 1.05]], render: flat('ring_hard'),
   }),
   em({
-    id: 'dust_ring', sub: true, lifetime: 0.4, size: 2.18,
-    colorOverLifetime: bandsAt([[0, S[4], 1], [0.12, S[3], 1], [0.4, S[2], 0.6], [0.7, S[2], 0.3]]),
-    sizeOverLifetime: [[0, 0.2], [0.25, 0.75], [1, 1]], render: flat('ring_hard'),
+    id: 'dust_ring', sub: true, lifetime: 0.62, size: 2.18,
+    colorOverLifetime: bandsAt([[0, S[4], 1], [0.15, S[3], 1], [0.45, S[2], 0.7], [0.75, S[2], 0.35]]),
+    sizeOverLifetime: [[0, 0.2], [0.2, 0.7], [1, 1.05]], render: flat('ring_hard'),
   }),
   // Proc: slate dust puffs pushed out low along the ground.
   em({
-    id: 'dust', sub: true, lifetime: [0.45, 0.6], size: [0.22, 0.3], maxParticles: 6, bursts: [{ time: 0, count: 5 }],
-    speed: [1.4, 1.9], shape: { type: 'sphere', radius: 0.15 }, velocity: [0, 0.35, 0], gravity: 1.2, rotation: [0, 360],
-    colorOverLifetime: bandsAt([[0, DUST[0], 0.85], [0.45, DUST[1], 0.65], [0.8, DUST[1], 0.3]]),
+    id: 'dust', sub: true, lifetime: [0.7, 0.85], size: [0.22, 0.3], maxParticles: 6, bursts: [{ time: 0, count: 5 }],
+    speed: [1.0, 1.4], shape: { type: 'sphere', radius: 0.15 }, velocity: [0, 0.25, 0], gravity: 0.4, rotation: [0, 360],
+    colorOverLifetime: bandsAt([[0, DUST[0], 0.85], [0.35, DUST[1], 0.65], [0.6, DUST[1], 0.4], [0.8, DUST[1], 0.2]]),
     sizeOverLifetime: [[0, 0.4], [0.25, 1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
@@ -105,13 +139,23 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.5], [0.15, 1.1], [1, 0.3]],
     render: { mode: 'stretched', stretch: 0.16, texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
-  // Loop: updraft streaks slide up past the body, pale then slate, thinning out (emitted through the seam).
+  // Loop: updraft streaks slide up past the body. An unseen seed particle fires two streak bands at its birth point with
+  // fixed speed, size and life (a deep blue outline under a white-to-sky core), so the bands stay one stroke.
   em({
-    id: 'streaks', phase: 'loop', loop: true, lifetime: [0.4, 0.5], size: [0.05, 0.06], maxParticles: 8, rate: 9,
-    bursts: [{ time: 0, count: 4 }], speed: [0.05, 0.15], shape: { type: 'sphere', radius: 0.42 }, velocity: [0, 1.9, 0],
-    colorOverLifetime: bandsAt([[0, S[4], 1], [0.4, S[3], 1], [0.75, S[2], 0.7]]),
-    sizeOverLifetime: [[0, 0.3], [0.2, 1], [1, 0.2]],
-    render: { mode: 'stretched', stretch: 0.13, texture: 'disc', blend: 'alpha', intensity: 1 },
+    id: 'streak_seeds', phase: 'loop', loop: true, lifetime: 0.1, size: 0.01, maxParticles: 4, rate: 9,
+    bursts: [{ time: 0, count: 4 }], shape: { type: 'sphere', radius: 0.42 },
+    subEmitters: [{ trigger: 'birth', emitter: 'streaks_back' }, { trigger: 'birth', emitter: 'streaks' }],
+    colorOverLifetime: flatC(S[2], 0), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'streaks_back', sub: true, lifetime: 0.45, size: STREAK_BACK, maxParticles: 8, velocity: [0, STREAK_V, 0],
+    colorOverLifetime: bandsAt([[0, S[1], 1], [0.55, S[1], 0.8], [0.8, S[1], 0.4]]),
+    render: { mode: 'stretched', stretch: stretchFor(STREAK_BACK), texture: 'disc', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'streaks', sub: true, lifetime: 0.45, size: STREAK_CORE, maxParticles: 8, velocity: [0, STREAK_V, 0],
+    colorOverLifetime: bandsAt([[0, S[4], 1], [0.35, S[3], 1], [0.55, S[2], 0.8], [0.8, S[2], 0.4]]),
+    render: { mode: 'stretched', stretch: stretchFor(STREAK_CORE), texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
   // Loop: a few small sparks drift up from below the feet.
   em({
@@ -136,6 +180,7 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'neutral',
   elements: { neutral: { gradients: {} } },
+  materials,
   emitters,
   rigView: 'elevated',
 });

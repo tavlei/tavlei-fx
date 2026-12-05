@@ -33,9 +33,9 @@ const END = 2.6;
 /** Body centre is the source; the feet are 1 m below it. */
 const FEET = -0.95;
 /** Levels of tiles from the feet up; the relay wave climbs one level per STEP and repeats every WAVE (divides the loop). */
-const LEVELS = 6;
-const LEVEL_DY = 0.25;
-const STEP = 0.12;
+const LEVELS = 4;
+const LEVEL_DY = 0.38;
+const STEP = 0.18;
 const WAVE = 0.9;
 const TILE_LIFE = 1.0;
 const CARRY = 0.05;
@@ -52,8 +52,8 @@ const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 
 type TileSet = { name: string; rot: [number, number, number]; size: number };
 /** Two tile sets with their own facing, so neighbouring levels do not line up like a honeycomb. */
 const SETS: TileSet[] = [
-  { name: 'a', rot: [78, 0, 8], size: 0.36 },
-  { name: 'b', rot: [98, 30, -10], size: 0.3 },
+  { name: 'a', rot: [78, 0, 8], size: 0.56 },
+  { name: 'b', rot: [98, 30, -10], size: 0.48 },
 ];
 
 const tileBands = (s: TileSet): Emitter[] => {
@@ -74,22 +74,22 @@ const build = (p: Palette): Emitter[] => [
   // levels a crack or a glint).
   ...Array.from({ length: LEVELS }, (_, k): Emitter => {
     const s = SETS[k % 2]!;
-    const extra = [k % 2 === 1 ? 'crack' : null, k === 2 || k === 5 ? 'glint' : null].filter((e): e is string => !!e);
+    const extra = [k === 2 ? 'crack' : null, k === 1 || k === 3 ? 'glint' : null].filter((e): e is string => !!e);
     const t0 = k * STEP;
     return em({
       id: `level_${k}`, phase: 'loop', loop: true, lifetime: CARRY, size: 0.01, maxParticles: 12,
-      bursts: [{ time: +t0.toFixed(3), count: 6 }, { time: +(t0 + WAVE).toFixed(3), count: 6 }],
-      shape: { type: 'circle', radius: 0.001 }, speed: [5, 12 - k * 0.8],
+      bursts: [{ time: +t0.toFixed(3), count: 3 }, { time: +(t0 + WAVE).toFixed(3), count: 3 }],
+      shape: { type: 'circle', radius: 0.001 }, speed: [4, 10 - k],
       velocity: carry([0, FEET + 0.08 + k * LEVEL_DY, 0], CARRY), colorOverLifetime: hidden(STONE[0]),
       subEmitters: [...['ol', 'body', 'top'].map((b) => `tile_${s.name}_${b}`), ...extra].map((e) => ({ trigger: 'death' as const, emitter: e })),
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     });
   }),
   ...SETS.flatMap(tileBands),
-  // Cracks: short dark strokes snap open on the stone, a little off the tile centre, two per site at random angles (a
-  // jagged V), and hold. Stretched along a slow drift that only sets their direction.
+  // Cracks: on one level only, short dark strokes snap open on the stone, a little off the tile centre, two per site at
+  // random angles (a jagged V), and hold. Stretched along a slow drift that only sets their direction.
   em({
-    id: 'crack', sub: true, lifetime: [0.6, 0.75], size: 0.045, speed: 0.12, maxParticles: 48, bursts: [{ time: 0, count: 2 }],
+    id: 'crack', sub: true, lifetime: [0.6, 0.75], size: 0.065, speed: 0.12, maxParticles: 12, bursts: [{ time: 0, count: 2 }],
     shape: { type: 'circle', radius: 0.03 },
     colorOverLifetime: bandsAt([[0, STONE[0], 0], [0.15, STONE[0], 1]]),
     sizeOverLifetime: [[0, 0], [0.15, 0], [0.2, 1.3], [0.28, 1], [0.9, 1], [1, 0]],
@@ -141,9 +141,9 @@ const build = (p: Palette): Emitter[] => [
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, material: 'dust', order: -1 },
   }),
   em({
-    id: 'proc_ring', sub: true, lifetime: 0.3, size: 1.8, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.5, STONE[2], 0.85], [0.8, STONE[1], 0.5]]),
-    sizeOverLifetime: [[0, 1.3], [0.35, 0.85], [1, 0.8]],
+    id: 'proc_ring', sub: true, lifetime: 0.6, size: 1.8, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.15, p[3], 1], [0.4, STONE[2], 0.7], [0.7, STONE[1], 0.35]]),
+    sizeOverLifetime: [[0, 1.3], [0.2, 0.85], [1, 0.95]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 1 },
   }),
   em({

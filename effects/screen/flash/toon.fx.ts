@@ -1,15 +1,17 @@
-// screen/flash, toon (neutral; basic): a hit flash that fills the whole view for an instant and breaks up in hard bands.
+// screen/flash, toon (neutral; basic): a hit flash that fills the whole view for an instant and breaks up in hard bands of cool blue slate.
 // Anticipation: a small near-white glint pops at the source. Impact: the whole view pops to a banded flash (a near-white
 // core, a twelve-ray light burst with a slate outline band reaching past every edge, over a cool grey field), with a
 // small scale overshoot; it is the brightest frame. Dissipation: the flash opens from the middle: a light ring with a slate outline
-// races out, stepping down to grey, and pushes the grey field out past the edges (a clean reveal, no muddy fade); a
-// few clean star sparks twinkle and go last. In a game the same layers sit on a camera-facing plane at the source.
+// races out, stepping down, and pushes the field out past the edges; the rings keep growing past the corners as they thin
+// (no cut); outlined star sparks twinkle and go last. In a game the same layers sit on a camera-facing plane at the source.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
+import { carry } from '../../../spec/src/bands';
 
-/** taxonomy/element.yaml neutral ramp, dark to light (cool slate). */
-const N = ['#26262b', '#6b6b73', '#a8a8b0', '#dcdce0', '#fafafc'] as const;
+/** Cool blue slate (the neutral element's own accent hue), dark to light: outline, mid, body, light, core. */
+const N = ['#3c4658', '#3c4658', '#a2abbb', '#dde2ea', '#fafcff'] as const;
+const MID = '#727c8f';
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -44,7 +46,16 @@ const em = (o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'colorOverLi
 /** The pop overshoots a little and settles. */
 const POP: Curve = [[0, 0.8], [0.35, 1.06], [1, 1]];
 /** The opening: fast out, then slow (the hole reaches past the edges at the end). */
-const OPEN: Curve = [[0, 1], [0.2, 2.0], [0.6, 3.7], [1, 5.2]];
+const OPEN: Curve = [[0, 1], [0.2, 2.0], [0.55, 3.8], [1, 7.5]];
+
+/** Spark spots (m from the source, in the view plane); the source sits low in the view, so most are above it. */
+const SPOTS: [number, number][] = [
+  [-1.8, 0.4], [-1.2, 1.7], [-0.6, 0.9], [0.3, 2.3], [0.9, 1.2], [1.6, 0.3], [1.9, 1.9], [-1.9, 2.6], [0.4, 0.5],
+  [-0.4, -0.5], [1.1, -0.6], [-1.3, -0.4],
+];
+const CARRY = 0.05;
+const SPARK_LIFE = 0.34;
+const TWINKLE: Curve = [[0, 0.3], [0.12, 1.25], [0.3, 1], [0.7, 0.9], [1, 0.2]];
 
 const emitters: Emitter[] = [
   // ---- Impact: the banded full-view pop, back to front.
@@ -80,22 +91,22 @@ const emitters: Emitter[] = [
   // ---- Dissipation: the flash opens from the middle (all three share one opening curve, so the bands stay nested).
   em({
     // The field behind the ring: its hole is pushed out past the edges (a clean reveal), a little lighter at the end.
-    id: 'veil', phase: 'impact', lifetime: 0.32, size: 1, rotation3d: STAND, textureSheet: FLAT,
+    id: 'veil', phase: 'impact', lifetime: 0.42, size: 1, rotation3d: STAND, textureSheet: FLAT,
     bursts: [{ time: POP_LIFE - 0.01, count: 1 }],
-    colorOverLifetime: bandsAt([[0, N[2], 1], [0.45, N[2], 0.75], [0.7, N[2], 0.45], [0.85, N[2], 0.2]]),
+    colorOverLifetime: bandsAt([[0, N[2], 1], [0.35, N[2], 0.75], [0.5, N[2], 0.45], [0.62, N[2], 0.2]]),
     sizeOverLifetime: OPEN, render: ring(1.05, 14),
   }),
   em({
-    id: 'wave_outline', phase: 'impact', lifetime: 0.32, size: 1, rotation3d: STAND, textureSheet: FLAT,
+    id: 'wave_outline', phase: 'impact', lifetime: 0.42, size: 1, rotation3d: STAND, textureSheet: FLAT,
     bursts: [{ time: POP_LIFE - 0.01, count: 1 }],
-    colorOverLifetime: bandsAt([[0, N[1], 1], [0.65, N[1], 0.6], [0.85, N[1], 0.3]]),
+    colorOverLifetime: bandsAt([[0, N[1], 1], [0.5, N[1], 0.75], [0.65, MID, 0.5], [0.8, MID, 0.25]]),
     sizeOverLifetime: OPEN, render: ring(0.62, 0.74),
   }),
   em({
     // The light wavefront: light, then grey, carried out past the edges with the field.
-    id: 'wave', phase: 'impact', lifetime: 0.32, size: 1, rotation3d: STAND, textureSheet: FLAT,
+    id: 'wave', phase: 'impact', lifetime: 0.42, size: 1, rotation3d: STAND, textureSheet: FLAT,
     bursts: [{ time: POP_LIFE - 0.01, count: 1 }],
-    colorOverLifetime: bandsAt([[0, N[3], 1], [0.3, N[2], 1], [0.8, N[2], 0.6]]),
+    colorOverLifetime: bandsAt([[0, N[3], 1], [0.3, N[2], 1], [0.55, N[2], 0.7], [0.75, N[2], 0.4]]),
     sizeOverLifetime: OPEN, render: ring(0.74, 1.05),
   }),
   // ---- Anticipation: a small glint at the source, gone as the pop lands.
@@ -109,13 +120,23 @@ const emitters: Emitter[] = [
     colorOverLifetime: bandsAt([[0, N[1], 1]]), sizeOverLifetime: [[0, 0.3], [0.6, 1.1], [1, 1.3]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
   }),
-  // ---- Sparks: clean four-point stars scattered over the view; they twinkle out last.
+  // ---- Sparks: clean four-point stars with a slate outline, at fixed spots over the view (two waves); they twinkle
+  // out last. Each spot is an unseen carrier that fires the outline star and the light star on the same point.
+  ...SPOTS.map(([x, y], k): Emitter => em({
+    id: `spark_carrier${k}`, phase: 'dissipation', space: 'world', lifetime: CARRY, size: 0.05, velocity: carry([x, y, 0], CARRY),
+    bursts: [{ time: k % 2 ? 0.07 : 0, count: 1 }], colorOverLifetime: bandsAt([[0, N[2], 0]]),
+    subEmitters: [{ trigger: 'death', emitter: 'spark_ol' }, { trigger: 'death', emitter: 'spark' }],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  })),
   em({
-    id: 'sparks', phase: 'dissipation', maxParticles: 16, lifetime: [0.26, 0.42], size: [0.16, 0.26], rotation: [-20, 20],
-    bursts: [{ time: 0, count: 9 }, { time: 0.08, count: 6 }], shape: { type: 'sphere', radius: 3.2 }, speed: [0.2, 0.5],
-    colorOverLifetime: bandsAt([[0, N[4], 1], [0.3, N[3], 1], [0.65, N[2], 1], [0.85, N[2], 0.5]]),
-    sizeOverLifetime: [[0, 0.3], [0.12, 1.25], [0.3, 1], [0.7, 0.9], [1, 0.2]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
+    id: 'spark_ol', sub: true, space: 'world', maxParticles: SPOTS.length, lifetime: SPARK_LIFE, size: 0.36, rotation: 0,
+    colorOverLifetime: bandsAt([[0, N[0], 1], [0.7, N[0], 0.75], [0.85, N[0], 0.4]]), sizeOverLifetime: TWINKLE,
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 5 },
+  }),
+  em({
+    id: 'spark', sub: true, space: 'world', maxParticles: SPOTS.length, lifetime: SPARK_LIFE, size: 0.25, rotation: 0,
+    colorOverLifetime: bandsAt([[0, N[4], 1], [0.3, N[3], 1], [0.6, N[2], 1], [0.85, N[2], 0.4]]), sizeOverLifetime: TWINKLE,
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 6 },
   }),
 ];
 
