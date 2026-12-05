@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T13:04:16.932Z",
+  "critic": "opus",
+  "fxHash": "149c9c90b9ea38711d9172d9a52f472e6f58fa09a89411b919e53dfea9ebd16f",
+  "key": {
+    "id": "smoke_cloud/dust",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/dust",
+    "fixes": [
+      {
+        "change": "keep the light inner-band puffs parented to/inside their dark outer puffs during breakup; in frames 8-10 the tan lobes drift free of the brown band and read as a second, unbanded sprite set",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "add a real scale overshoot in frames 2-3 then settle, instead of a steady growth to a peak at frame 7; spread the dissipation into frames 11-12 instead of dying by frame 10",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      },
+      {
+        "change": "raise spark/debris count and size so a secondary layer still reads after frame 4; consider a low ground dust ring",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Lobed two-band puffs with hard edges read clearly as a dust cloud on both backgrounds for both elements (frames 3-7), but growth is a steady swell to frame 7 with no overshoot-and-settle, and the effect is empty in frames 11-12. During breakup the tan core puffs separate from the brown outer band and a vertical gap splits the core (frames 7-10), which looks like two unrelated layers. Sparks are tiny and vanish after frame 4; in neutral on the light sheet the pale core in frames 1-2 has weak contrast against the background.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

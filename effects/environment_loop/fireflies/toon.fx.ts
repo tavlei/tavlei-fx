@@ -1,9 +1,9 @@
 // environment_loop/fireflies, toon (nature; idle): a small swarm of fireflies hanging in the air. Each firefly is one
-// soft-circle sprite cut into hard bands by a ramp (black-green rim, dark green, pale green, cream core), so it reads as a lit
-// bug on dark and light backgrounds alike. They blink on with a scale pop, wander on slow noise and blink off; a few
-// flat leaf crescents drift down through the swarm, and a flickering light sits under it. Every
-// loop layer is a steady stream of short lives, so the loop has no seam. Numbers are art, tuned by eye on the factory
-// renders; none is a target.
+// soft-circle sprite cut into hard bands by a ramp (black-green rim, dark green, pale green, cream core), so it reads
+// as a lit bug on dark and light backgrounds alike. They snap on with a scale pop, wander on slow noise and blink on and
+// off on their own beats; a flickering light sits under the swarm. The full swarm is there from the first frame, and
+// every loop layer is a steady stream of short lives, so the loop has no seam. Numbers are art, tuned by eye on the
+// factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -31,16 +31,21 @@ const flicker: [number, number][] = [
 const gradients: Record<string, Gradient> = {
   wake: bandsAt([[0, '#ffffff', 1]]),
   flies: bandsAt([[0, '#ffffff', 1]]),
-  leaves: bandsAt([[0, N[2], 0.95], [0.7, N[1], 0.8]]),
 };
 
-/** Blink: off, pop on bigger than rest, settle, hold, blink off. */
-const BLINK: [number, number][] = [[0, 0], [0.08, 1.35], [0.16, 1], [0.8, 1], [0.88, 1.2], [1, 0]];
+/** Blink: snap on with a scale pop, hold, snap off, stay dark, snap on again, hold, snap off. Lives differ, so every fly
+ * blinks on its own beat. */
+const BLINK: [number, number][] = [
+  [0, 0], [0.04, 2.0], [0.1, 1], [0.44, 1], [0.47, 0], [0.52, 0], [0.55, 2.0], [0.64, 1], [0.92, 1], [0.95, 0], [1, 0],
+];
 
-const fly = (id: string, phase: 'intro' | 'loop', loop: boolean, rate: number, bursts: Emitter['bursts']): Emitter => ({
-  id, phase, anchor: 'source', loop, maxParticles: 32,
-  lifetime: [1.4, 2.2], speed: [0.05, 0.2], size: [0.24, 0.3], rate, bursts,
-  shape: { type: 'sphere', radius: 0.65 }, space: 'world', velocity: [0, 0.08, 0],
+const fly = (
+  id: string, phase: 'intro' | 'loop', loop: boolean, rate: number, bursts: Emitter['bursts'],
+  lifetime: Emitter['lifetime'] = [1.4, 2.2],
+): Emitter => ({
+  id, phase, anchor: 'source', loop, maxParticles: 40,
+  lifetime, speed: [0.05, 0.2], size: [0.4, 0.5], rate, bursts,
+  shape: { type: 'sphere', radius: 0.7 }, space: 'world', velocity: [0, 0.08, 0],
   noise: { strength: 0.5, frequency: 0.7, scrollSpeed: 0.3, octaves: 1 },
   colorOverLifetime: [],
   sizeOverLifetime: BLINK,
@@ -48,19 +53,10 @@ const fly = (id: string, phase: 'intro' | 'loop', loop: boolean, rate: number, b
 });
 
 const emitters: Emitter[] = [
-  {
-    // Leaves: a few flat crescents tumbling down through the swarm, fading out low.
-    id: 'leaves', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6,
-    lifetime: [2.2, 2.6], speed: [0.05, 0.15], size: [0.12, 0.16], rate: 1.4, bursts: [{ time: 0, count: 2 }],
-    shape: { type: 'sphere', radius: 0.8 }, space: 'world', velocity: [0.1, -0.35, 0], rotation: [0, 360],
-    noise: { strength: 0.4, frequency: 0.9, scrollSpeed: 0.4, octaves: 1 },
-    colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0], [0.1, 1], [0.85, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
-  },
-  // The swarm wakes up in the intro (a few blink on at once), then a steady stream keeps ~12 alive.
-  fly('wake', 'intro', false, 0, [{ time: 0.05, count: 5 }, { time: 0.25, count: 4 }]),
-  fly('flies', 'loop', true, 13, []),
+  // The whole swarm is there from the first frame: one intro burst with spread-out lives hands over to the steady
+  // stream as it builds up, so the count stays about level (no empty start, no loop jump).
+  fly('wake', 'intro', false, 0, [{ time: 0, count: 28 }], [0.6, 2.4]),
+  fly('flies', 'loop', true, 16, []),
 ];
 
 export default defineEffect({
@@ -80,7 +76,7 @@ export default defineEffect({
   materials: {
     // One firefly: the soft circle's alpha cut into three hard bands, dark rim outside, cream core inside.
     firefly: {
-      nodes: [{ node: 'ramp', input: 'alpha', gradient: bandsAt([[0, N[0], 1], [0.22, N[1], 1], [0.5, N[3], 1], [0.78, N[4], 1]]) }],
+      nodes: [{ node: 'ramp', input: 'alpha', gradient: bandsAt([[0, N[0], 1], [0.35, N[2], 1], [0.6, N[3], 1], [0.82, N[4], 1]]) }],
     },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: gradients[e.id]! })),

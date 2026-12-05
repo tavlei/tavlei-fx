@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:45:59.207Z",
+  "critic": "opus",
+  "fxHash": "c191092097f4c3149cab85a1820614d32b30c3002962143e6a937b1f6405b8d1",
+  "key": {
+    "id": "smoke_cloud/steam",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/steam",
+    "fixes": [
+      {
+        "change": "make the steam expand and spread as it rises (size over life increasing, wider lateral spread) and lift it higher, instead of a compact column that shrinks from frame 4 and crumbles into dots by frame 10",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "shift the ramp toward pale/white with blue only as the shadow band, and move the darkest blue band to the bottom/shadow side instead of the top rim of every puff (frames 4-8)",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "add a few thin toon wisps or small detached rising puffs that outlive the main column for 2-3 frames, so dissipation reads as steam thinning out",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Frames 1-4 show a clean toon pop (small puff, white flash core, ring, droplets), but the result reads as a dense saturated blue water puff rather than steam. From frame 4 the column only shrinks and breaks into dots (8-10) without spreading or thinning, the darkest blue band sits on the top rim of the puffs (4-7), and the ring in frame 2 has a feathered edge. It is also small on screen (about 2.6% coverage at peak, frame 1-2), so it reads weakly on both backgrounds.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

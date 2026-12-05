@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:52:48.538Z",
+  "critic": "opus",
+  "fxHash": "6a44e13fdbec8d3087ec7956c63fdc37af7168fa7923c93f94e8facd7c37e96e",
+  "key": {
+    "id": "smoke_cloud/dust",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/dust",
+    "fixes": [
+      {
+        "change": "replace the soft feathered ring edge with a hard alpha-clipped band (2 stepped values); its ends blur out in frames 1-2 on both sheets",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "remove the stray grey hexagon particle in the cloud centre (frame 7 light sheet, small grey dot in frame 8 on both sheets) and the orange speck in frame 6; tint or cull that layer so nothing off-palette shows",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "randomise puff directions and add a slight upward drift so the cloud does not split into a symmetric four-arm X along the diagonals (frames 7-9)",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Frames 1-6 read clearly as a toon dust burst with lobed two-band puffs (tan over dark brown), a near-white core and sparks on frame 1, and a staggered death (ring gone by 3, sparks by 4, puffs shrink out by 10), on both dark and light sheets. The ground ring in frames 1-2 has soft feathered edges, which breaks the toon hard-edge rule, and an off-palette grey particle shows in frame 7 (light) and frame 8. From frames 7-9 the puffs fly apart into a symmetric diagonal X, which looks mechanical rather than like settling dust; frames 11-12 are empty.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

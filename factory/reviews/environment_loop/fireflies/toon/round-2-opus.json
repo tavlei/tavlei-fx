@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:59:54.882Z",
+  "critic": "opus",
+  "fxHash": "0d124db2b09d74a04ac662922d6bec1a86ded0d3983eb820e3274d9fd6e26227",
+  "key": {
+    "id": "environment_loop/fireflies",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/fireflies",
+    "fixes": [
+      {
+        "change": "add a per-firefly blink: stepped on/off alpha and size pulse with random phase so only ~1/3 are lit in any frame; today every orb shows the same size and brightness in frames 1-12",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "cut the count by about half and widen the spawn volume so they drift as separate dots, not a 30-orb clump (frames 1, 3, 5, 9); shrink the saturated outer green band to about half its radius so the warm core dominates",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "remove the soft dark grey halo on the light background (light frames 1, 4, 8, 9) or make it a hard-stepped band; keep spawn distribution even so frame 12 (sparse) cuts into frame 1 (dense clump) without a visible density jump",
+        "criterion": "technical",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Each orb is cleanly banded (pale core, mid green, dark green rim) and reads on dark in frames 1-12, but 25-35 orbs clump into one bubbly mass (frames 1, 3, 5, 9) that reads as spores or bubbles more than fireflies, with no visible blink or pulse in any frame. On the light sheet every cluster sits in a soft smudgy grey halo (frames 1, 4, 8, 9) that breaks the toon hard-edge rule and muddies the silhouette. Frame 12 is sparse and spread while frame 1 is a dense clump, so the loop cut shows a density jump.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded (n/a, no smoke)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present (blink/pulse per firefly)",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits (ambient loop not out-shining gameplay)",
+        "ok": false
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

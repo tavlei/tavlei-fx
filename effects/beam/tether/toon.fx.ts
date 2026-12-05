@@ -1,12 +1,12 @@
 // beam/tether, toon (arcane, dark, nature; damage): a sustained tether from source to target. The caster's hand
 // charges with a banded orb (anticipation), the tether shoots across and snaps on with a hit pop at the target
 // (release, impact), then holds: a banded beam of hard discs streaming from source to target (dark outline, saturated
-// body, light core, each a dense stream so it reads as one solid tapered band), a thin wobbling strand twisting around
-// it, small stars riding along it, a flare at the source and a repeating hit at the target (a ring and a star pop
-// every 0.3 s, small sparks). At the end the beam thins out from the source and the hit fades. Alpha-blended flat
-// bands with a dark outline throughout, so it reads on dark and light backgrounds; the only additive layer is a low
-// glow at the hit. One look, recoloured per element. Numbers are art, tuned by eye on the factory renders; none is a
-// target.
+// body, light core, each a dense stream so it reads as one solid band), fat banded knots pumping down it, a thin
+// wobbling strand twisting around it, small stars riding along it, a flare at the source and a repeating hit at the
+// target (a ring and a star pop every 0.3 s, small sparks). At the end the beam thins out from the source and the hit
+// fades. Alpha-blended flat bands with a dark outline throughout, so it reads on dark and light backgrounds; no
+// additive layers and no light. One look, recoloured per element. Numbers are art, tuned by eye on the factory
+// renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -33,19 +33,22 @@ const REACH = 2 / SPEED;
 const gradients = (p: Palette): Record<string, Gradient> => ({
   charge_back: bandsAt([[0, p[0], 1]]),
   charge: bandsAt([[0, p[3], 1], [0.6, p[4], 1]]),
+  shot_back: bandsAt([[0, p[0], 1]]),
   shot: bandsAt([[0, p[4], 1]]),
-  hit_ring_back: bandsAt([[0, p[0], 0.9], [0.6, p[0], 0.5]]),
-  hit_ring: bandsAt([[0, p[3], 1], [0.6, p[2], 0.7]]),
-  hit_glow: [{ t: 0, color: p[2], a: 0 }, { t: 0.3, color: p[2], a: 0.25 }, { t: 0.7, color: p[2], a: 0.25 }, { t: 1, color: p[2], a: 0 }],
+  bulge_back: bandsAt([[0, p[0], 1]]),
+  bulge: bandsAt([[0, p[2], 1]]),
+  bulge_hi: bandsAt([[0, p[3], 1]]),
+  hit_ring: bandsAt([[0, p[3], 1], [0.6, p[2], 1]]),
   outline: bandsAt([[0, p[0], 1]]),
+  outline_out: bandsAt([[0, p[0], 1]]),
+  body_out: bandsAt([[0, p[2], 1]]),
   body: bandsAt([[0, p[2], 1]]),
   core: bandsAt([[0, p[4], 1]]),
   strand: bandsAt([[0, p[3], 1]]),
   riders: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   flare_back: bandsAt([[0, p[0], 1]]),
   flare: bandsAt([[0, p[3], 1], [0.5, p[4], 1]]),
-  pulse_back: bandsAt([[0, p[0], 0.9], [0.6, p[0], 0.5]]),
-  pulse: bandsAt([[0, p[3], 1], [0.6, p[2], 0.7]]),
+  pulse: bandsAt([[0, p[3], 1], [0.6, p[2], 1]]),
   pop_back: bandsAt([[0, p[0], 1]]),
   pop: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]),
   sparks: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
@@ -58,6 +61,12 @@ const stream = (id: string, size: Emitter['size'], rate: number, order: number, 
   shape: { type: 'point' }, space: 'local', velocity: [SPEED, 0, 0], colorOverLifetime: [],
   render: { mode: 'stretched', stretch: 0.03, texture: 'disc', blend: 'alpha', intensity: 1, order },
   ...o,
+});
+
+/** A fat knot travelling down the beam at a quarter of its speed, so it moves one way from frame to frame. */
+const bulge = (id: string, size: number, order: number): Emitter => stream(id, size, 1.5, order, {
+  lifetime: REACH * 4, velocity: [SPEED / 4, 0, 0], maxParticles: 4,
+  render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order },
 });
 
 /** A blob at one end that is renewed steadily so it never blinks (constant colour and size). */
@@ -82,19 +91,18 @@ const emitters: Emitter[] = [
   }),
   // Release: a bright head shoots across and lands on the target.
   {
-    id: 'shot', phase: 'release', anchor: 'source', aim: true, loop: false, maxParticles: 1,
-    lifetime: REACH, speed: 0, size: 0.28, rate: 0, bursts: [{ time: 0, count: 1 }],
+    id: 'shot_back', phase: 'release', anchor: 'source', aim: true, loop: false, maxParticles: 1,
+    lifetime: REACH, speed: 0, size: 0.6, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local', velocity: [SPEED, 0, 0], colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1, order: 4 },
+    render: { mode: 'stretched', stretch: 0.09, texture: 'streak', blend: 'alpha', intensity: 1, order: 4 },
+  },
+  {
+    id: 'shot', phase: 'release', anchor: 'source', aim: true, loop: false, maxParticles: 1,
+    lifetime: REACH, speed: 0, size: 0.44, rate: 0, bursts: [{ time: 0, count: 1 }],
+    shape: { type: 'point' }, space: 'local', velocity: [SPEED, 0, 0], colorOverLifetime: [],
+    render: { mode: 'stretched', stretch: 0.08, texture: 'streak', blend: 'alpha', intensity: 1, order: 5 },
   },
   // Impact: the hit snaps on: a ring and a glow at the target.
-  {
-    id: 'hit_ring_back', phase: 'impact', anchor: 'target', loop: false, maxParticles: 1,
-    lifetime: 0.3, speed: 0, size: 1.2, rate: 0, bursts: [{ time: 0, count: 1 }],
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.2], [0.4, 1], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 1 },
-  },
   {
     id: 'hit_ring', phase: 'impact', anchor: 'target', loop: false, maxParticles: 1,
     lifetime: 0.3, speed: 0, size: 1.1, rate: 0, bursts: [{ time: 0, count: 1 }],
@@ -102,19 +110,20 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.2], [0.4, 1], [1, 1.1]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 2 },
   },
-  {
-    id: 'hit_glow', phase: 'hold', anchor: 'target', loop: true, maxParticles: 4,
-    lifetime: 0.6, speed: 0, size: 1.1, rate: 2.5, bursts: [{ time: 0, count: 1 }],
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
-  },
   // Hold: the beam itself, outline under body under core.
   stream('outline', 0.42, 90, 0),
   stream('body', 0.3, 90, 1),
   stream('core', 0.12, 90, 2),
+  // Bulges: fat banded knots travelling down the beam a few times a second, so the held beam visibly pumps.
+  bulge('bulge_back', 0.62, 0),
+  bulge('bulge', 0.5, 1),
+  bulge('bulge_hi', 0.26, 2),
+  // Release: the beam thins to a thread and runs out into the target.
+  stream('outline_out', 0.2, 90, 0, { phase: 'dissipation' }),
+  stream('body_out', 0.12, 90, 1, { phase: 'dissipation' }),
   // A thin strand wobbling around the beam (noise sideways), and small stars riding along it.
   stream('strand', 0.06, 70, 3, { noise: { strength: 0.22, frequency: 2.5, scrollSpeed: 3, octaves: 1 } }),
-  stream('riders', [0.11, 0.15], 9, 3, {
+  stream('riders', [0.11, 0.15], 4, 3, {
     lifetime: REACH * 2, velocity: [SPEED / 2, 0, 0], shape: { type: 'sphere', radius: 0.06 }, rotation: [0, 360],
     sizeOverLifetime: [[0, 0.4], [0.15, 1.1], [0.3, 1], [1, 0.8]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
@@ -122,13 +131,6 @@ const emitters: Emitter[] = [
   // Source flare and the repeating hit at the target.
   steady('flare_back', 'source', 0.4, 'disc', 3),
   steady('flare', 'source', 0.28, 'disc', 4),
-  {
-    id: 'pulse_back', phase: 'hold', anchor: 'target', loop: true, maxParticles: 3,
-    lifetime: 0.3, speed: 0, size: 0.95, rate: 3.33, bursts: [{ time: 0, count: 1 }],
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.2], [0.4, 0.9], [1, 1.05]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 1 },
-  },
   {
     id: 'pulse', phase: 'hold', anchor: 'target', loop: true, maxParticles: 3,
     lifetime: 0.3, speed: 0, size: 0.86, rate: 3.33, bursts: [{ time: 0, count: 1 }],
@@ -154,22 +156,17 @@ export default defineEffect({
   id: 'beam/tether',
   style: 'toon',
   taxonomy: { role: 'beam', attach: ['from_to'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
-  duration: 2.2,
+  duration: 2.3,
   seed: 1,
   phases: [
     { name: 'anticipation', start: 0, end: 0.25 },
     { name: 'release', start: 0.25, end: 0.25 + REACH },
-    { name: 'impact', start: 0.25 + REACH, end: 0.6 },
-    { name: 'hold', start: 0.6, end: 1.9 },
-    { name: 'dissipation', start: 1.9, end: 2.2 },
+    { name: 'impact', start: 0.25 + REACH, end: 0.55 },
+    { name: 'hold', start: 0.55, end: 1.9 },
+    { name: 'dissipation', start: 1.9, end: 2.3 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'arcane',
   elements: ELEMENTS,
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! })),
-  lights: [
-    { id: 'hit', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 3], [1, 2]], range: 3 },
-    { id: 'hold', anchor: 'target', phase: 'hold', color: 'element', intensity: [[0, 2], [0.5, 2.4], [1, 2]], range: 3 },
-    { id: 'fade', anchor: 'target', phase: 'dissipation', color: 'element', intensity: [[0, 2], [1, 0]], range: 3 },
-  ],
 });

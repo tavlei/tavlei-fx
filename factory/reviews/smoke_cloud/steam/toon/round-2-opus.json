@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:34:22.911Z",
+  "critic": "opus",
+  "fxHash": "06ee8bf1501369f1c53e8645b42b52858874c59fec421c659e1138786cd019c3",
+  "key": {
+    "id": "smoke_cloud/steam",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/steam",
+    "fixes": [
+      {
+        "change": "lower the near-white top band to a light blue-grey and add a dark outline band; the white puff mass merges with the light background and only the blue rim carries the silhouette (light frames 3-6, coverage 2.07% light vs 3.55% dark)",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "keep upward velocity and stretch puffs vertically through dissipation so the column rises and drifts like steam; now it stops rising after frame 4 and bursts outward into a donut of puffs (frames 6-8), then is gone by frame 11",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      },
+      {
+        "change": "replace the soft blurred ring falloff with a hard-stepped edge; it reads as a smooth gradient halo (frames 1-2)",
+        "criterion": "technical",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6,
+    "notes": "Frames 1-4 pop and rise as a lobed puff with clear blue bands, but the large near-white mass is pure-white-like everywhere, not just on a flash, and nearly vanishes on the light sheet (frames 3-6). From frame 6 the cloud breaks into a ring of scattered puffs (frames 7-9) that reads as a burst rather than steam, and the droplet streaks are 1-2 px slivers that read as noise (frames 3-4). The ground ring has a soft gradient edge (frames 1-2).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
