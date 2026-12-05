@@ -5,7 +5,8 @@
 // once and fall back, and fainter wide rings linger (residue). The ground marks drop hidden from the volume in a blink
 // and show once they land (no sub emitters: a drop killed by collision does not fire a death sub emitter on the web).
 // Rendered from the elevated rig view so the ripples read as rings. Small and soft, so it never hides gameplay (idle). Intro: the rain starts. Loop: steady rates whose count per loop period is a whole number, random
-// start positions, every drop alike, so the loop has no seam. Outro: nothing new falls; the last ripples fade.
+// start positions, every drop alike, so the loop has no seam. Outro: the rain keeps falling at the same rate (no gap at
+// the stop); the drops and ripples in flight finish after it.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -40,10 +41,12 @@ const HIDE = 0.12;
 const STREAK = (stretch: number) =>
   ({ mode: 'stretched' as const, stretch, texture: 'streak' as const, blend: 'alpha' as const, intensity: 1 });
 
-/** A loop layer and its intro copy (same look, emitted only in the intro). */
+/** A loop layer, its intro copy (same look, emitted only in the intro) and its outro copy: the rain keeps falling at
+ * the loop rate through the outro, so the stop has no gap or thinning; it ends only when the effect is gone. */
 const both = (e: Emitter, introBurst: number): Emitter[] => [
   { ...e, id: `${e.id}_in`, phase: 'intro', bursts: [{ time: 0, count: introBurst }] },
   { ...e, phase: 'loop' },
+  { ...e, id: `${e.id}_out`, phase: 'outro', loop: false },
 ];
 
 const far = (W: Palette): Emitter => ({
@@ -73,13 +76,13 @@ const layers = (W: Palette): Emitter[] => [
     // Ground: a wide, faint ripple that lingers (residue), and a crisp ripple ring that opens fast.
     ...both(ground('ripple_linger', {
       size: [0.26, 0.3], lifetime: [1.1, 1.2], rate: 20,
-      colorOverLifetime: bandsAt([[0, W[2], 0.5], [0.55, W[1], 0.4]]),
+      colorOverLifetime: bandsAt([[0, W[2], 0.9], [0.55, W[2], 0.65]]),
       sizeOverLifetime: hidden([[0, 0.25], [1, 1]]),
       render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
     }), 6),
     ...both(ground('ripple', {
       size: [0.15, 0.18], lifetime: [0.4, 0.46], rate: 22,
-      colorOverLifetime: bandsAt([[0, W[2], 0.9], [0.5, W[1], 0.6]]),
+      colorOverLifetime: bandsAt([[0, W[3], 1], [0.2, W[2], 1]]),
       sizeOverLifetime: hidden([[0, 0.15], [0.3, 0.8], [1, 1.1]]),
       render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
     }), 6),

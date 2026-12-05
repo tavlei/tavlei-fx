@@ -18,6 +18,13 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
+/** `bandsAt`, but the last band's alpha ramps to 0 by t = 1: a short fade-out instead of a one-frame cut. */
+function bandsFade(stops: [t: number, color: string, a: number][]): Gradient {
+  const g = bandsAt(stops);
+  g[g.length - 1] = { ...g[g.length - 1]!, a: 0 };
+  return g;
+}
+
 function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & Partial<Emitter>): Emitter {
   return {
     anchor: 'target', loop: false, maxParticles: 1, speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }],
@@ -37,13 +44,14 @@ const look = (p: Palette): Record<string, Gradient> => ({
   foam: bandsAt([[0, p[4], 0.8], [0.3, p[3], 0.6], [0.65, p[3], 0.35], [0.85, p[3], 0.15]]),
   crown_back: bandsAt([[0, p[2], 0.95], [0.5, p[2], 0.7]]),
   crown: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
-  drops: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.75, p[3], 0.6]]),
+  drops: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.55, p[2], 0.9], [0.8, p[2], 0.6]]),
   stroke_back: bandsAt([[0, p[2], 0.95], [0.45, p[2], 0.7], [0.75, p[2], 0.3]]),
   stroke: bandsAt([[0, p[4], 1], [0.3, p[3], 0.95], [0.65, p[3], 0.5]]),
-  bubbles: bandsAt([[0, p[3], 1], [0.55, p[2], 0.85], [0.88, p[3], 0.6]]),
+  bubbles: bandsAt([[0, p[3], 1], [0.4, p[2], 0.9], [0.8, p[2], 0.6]]),
 });
 function wakeLook(p: Palette): Gradient {
-  return bandsAt([[0, p[4], 0.95], [0.2, p[3], 0.85], [0.5, p[3], 0.5], [0.75, p[3], 0.25]]);
+  // Mid blue in the outro so it still reads on a light ground; fades out over the last ~3 frames.
+  return bandsFade([[0, p[4], 0.95], [0.15, p[3], 0.9], [0.35, p[2], 0.7], [0.55, p[2], 0.6]]);
 }
 
 /** Slap time (s). */
@@ -52,7 +60,7 @@ const S = 0.12;
 const build = (p: Palette): Emitter[] => {
   const g = look(p);
   const wake = (id: string, delay: number, k: number): Emitter => em({
-    id, phase: 'impact', lifetime: 0.7 * k, size: k, textureSheet: FLAT, bursts: [{ time: delay, count: 1 }],
+    id, phase: 'impact', lifetime: 0.8 * k, size: k, textureSheet: FLAT, bursts: [{ time: delay, count: 1 }],
     colorOverLifetime: g[id]!, sizeOverLifetime: [[0, 0.35], [0.15, 1], [1, 1.8]],
     render: { mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner: 0.45, outer: 0.5, segments: 48 }, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, order: -1 },
   });

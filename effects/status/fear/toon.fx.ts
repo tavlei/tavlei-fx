@@ -1,8 +1,9 @@
 // status/fear, toon (dark; basic): a terrified unit. Intro (scream): sound-wave crescents fly out to both sides,
 // white first, sharp scream streaks burst out and two big trembling brackets snap in around the body. Loop: the
 // brackets ")(" shake round the body (short jittered copies, so every frame they sit a little off: the shiver), small
-// purple wisps curl up past them and short tremble lines pop out around the head. Outro: one last smaller wave pair
-// and the wisps flee outward and fade. Basic tier: small, muted bands; no smoke blobs, no dark fills.
+// purple wisps curl up past them, faint sweat drops slip down between them and short tremble lines pop out around the
+// head. Outro: the brackets and wisps keep going (no gap at the stop), one last smaller wave pair and the wisps flee.
+// Basic tier: small, muted bands; no smoke blobs, no dark fills.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -50,7 +51,7 @@ type Side = { key: 'l' | 'r'; yaw: number };
 const SIDES: Side[] = [{ key: 'l', yaw: 180 }, { key: 'r', yaw: 0 }];
 
 /** Shiver: short copies of a bracket arc, each a little off in place and angle, so the bracket trembles. */
-const shiver = (s: Side, phase: 'intro' | 'loop', size: number, colour: Gradient, rate: number): Emitter => em({
+const shiver = (s: Side, phase: 'intro' | 'loop' | 'outro', size: number, colour: Gradient, rate: number): Emitter => em({
   id: `shiver_${phase}_${s.key}`, phase, loop: phase === 'loop', lifetime: 0.12, size, rate, maxParticles: 4,
   bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.07 }, space: 'local',
   rotation3d: [90, [s.yaw - 7, s.yaw + 7], 0], colorOverLifetime: colour, ...arc(0.62, 0.12, 95),
@@ -64,18 +65,33 @@ const waves = (s: Side, phase: 'proc' | 'outro', times: number[], grow: number, 
   sizeOverLifetime: [[0, 0.9], [1, grow]], ...arc(0.7, 0.09, 80),
 });
 
-const emitters: Emitter[] = [
-  // Wisps: small purple crescents curl up round the body, jittered by fast noise (the shiver in the air).
-  em({
-    id: 'wisps', phase: 'loop', loop: true, lifetime: [0.6, 0.75], size: [0.2, 0.27], rate: 7, maxParticles: 8,
+/** Wisps: small purple crescents curl up round the body, jittered by fast noise (the shiver in the air). */
+const wisps = (phase: 'loop' | 'outro'): Emitter => em({
+    id: phase === 'loop' ? 'wisps' : 'wisps_out', phase, loop: phase === 'loop', lifetime: [0.6, 0.75], size: [0.2, 0.27], rate: 7, maxParticles: 8,
     shape: { type: 'sphere', radius: 0.55 }, velocity: [0, 0.55, 0], rotation: [0, 360], speed: [0.1, 0.2],
     noise: { strength: 0.5, frequency: 3, scrollSpeed: 2, octaves: 1 },
     colorOverLifetime: bandsAt([[0, HI, 1], [0.3, BODY, 1], [0.7, BODY, 0.6]]),
     sizeOverLifetime: [[0, 0.3], [0.15, 1.15], [0.35, 1], [1, 0.4]], render: crescent,
-  }),
-  // Brackets: big and light in the scream, smaller and purple in the loop.
+});
+/** Sweat: faint pale drops slip down between the brackets (a low-alpha secondary for the hold). */
+const sweat = (phase: 'loop' | 'outro'): Emitter => em({
+  id: phase === 'loop' ? 'sweat' : 'sweat_out', phase, loop: phase === 'loop', lifetime: [0.4, 0.5], size: [0.07, 0.09], rate: 8,
+  maxParticles: 6, shape: { type: 'sphere', radius: 0.4 }, velocity: [0, -0.9, 0], speed: [0.05, 0.15],
+  colorOverLifetime: bandsAt([[0, HI, 0.6], [0.5, BODY, 0.45]]),
+  sizeOverLifetime: [[0, 0.4], [0.2, 1], [1, 0.6]],
+  render: { mode: 'stretched', stretch: 0.12, texture: 'streak', blend: 'alpha', intensity: 1 },
+});
+
+const emitters: Emitter[] = [
+  wisps('loop'),
+  sweat('loop'),
+  // Brackets: big and light in the scream, smaller and purple in the loop; they keep shaking through the outro (no
+  // gap at the stop) while the last waves and the fleeing wisps play.
   ...SIDES.map((s) => shiver(s, 'intro', 1.6, bandsAt([[0, CORE, 1]]), 16)),
   ...SIDES.map((s) => shiver(s, 'loop', 1.3, flat(BODY), 14)),
+  ...SIDES.map((s) => shiver(s, 'outro', 1.3, flat(BODY), 14)),
+  wisps('outro'),
+  sweat('outro'),
   // Tremble lines: short strokes pop out round the head and are gone.
   em({
     id: 'tremble', phase: 'loop', loop: true, lifetime: [0.16, 0.2], size: [0.07, 0.08], rate: 10, maxParticles: 4, speed: [0.9, 1.1],

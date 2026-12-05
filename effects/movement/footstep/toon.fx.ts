@@ -18,6 +18,13 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
+/** `bandsAt`, but the last band's alpha ramps to 0 by t = 1: a short fade-out instead of a one-frame cut. */
+function bandsFade(stops: [t: number, color: string, a: number][]): Gradient {
+  const g = bandsAt(stops);
+  g[g.length - 1] = { ...g[g.length - 1]!, a: 0 };
+  return g;
+}
+
 function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & Partial<Emitter>): Emitter {
   return {
     anchor: 'target', loop: false, maxParticles: 1, speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }],
@@ -36,21 +43,21 @@ const sprite = (texture: 'disc' | 'puff' | 'star' | 'flash') => ({ mode: 'billbo
 const look = (p: Palette, wet = false): Record<string, Gradient> => ({
   // Residue: the heel scuff (earth) / push ripple (water), mid value, outlasts everything.
   scuff: wet
-    ? bandsAt([[0, p[4], 0.85], [0.18, p[3], 0.7], [0.45, p[3], 0.45], [0.75, p[2], 0.2]])
-    : bandsAt([[0, p[3], 0.85], [0.18, p[2], 0.6], [0.45, p[2], 0.35], [0.75, p[2], 0.15]]),
+    ? bandsFade([[0, p[4], 0.85], [0.18, p[3], 0.7], [0.4, p[3], 0.45], [0.6, p[2], 0.3]])
+    : bandsFade([[0, p[3], 0.85], [0.18, p[2], 0.6], [0.45, p[2], 0.4]]),
   // Core: the toe press, the one near-white beat.
   press: bandsAt([[0, p[4], 1], [0.45, p[3], 0.9]]),
   // Body: kicked puffs, a darker under-band first so they read on a light ground too.
   kick_back: wet
     ? bandsAt([[0, p[3], 0.85], [0.4, p[3], 0.6], [0.7, p[2], 0.3]])
-    : bandsAt([[0, p[2], 0.9], [0.45, p[2], 0.6], [0.75, p[1], 0.3]]),
+    : bandsAt([[0, p[2], 0.9], [0.45, p[2], 0.6], [0.7, p[2], 0.38], [0.86, p[2], 0.18]]),
   kick: wet
     ? bandsAt([[0, p[4], 1], [0.35, p[4], 0.9], [0.65, p[3], 0.6]])
     : bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.55, p[2], 0.8]]),
   // Secondary: grit / droplets flung back.
   grit: wet
     ? bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.8, p[2], 0.8]])
-    : bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.8, p[1], 0.8]]),
+    : bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.8, p[2], 0.55]]),
 });
 
 const build = (p: Palette): Emitter[] => {
@@ -58,7 +65,7 @@ const build = (p: Palette): Emitter[] => {
   return [
     em({
       // Flat crescent behind the foot, opening forward: the heel scuff (earth) / push ripple (water).
-      id: 'scuff', phase: 'impact', lifetime: 0.66, size: 1, textureSheet: FLAT, rotation3d: [0, 180, 0],
+      id: 'scuff', phase: 'impact', lifetime: 0.56, size: 1, textureSheet: FLAT, rotation3d: [0, 180, 0],
       colorOverLifetime: g.scuff!, sizeOverLifetime: [[0, 0.45], [0.12, 1.12], [0.3, 1], [1, 1.12]],
       render: arc(0.5, 0.15, 115, -1),
     }),

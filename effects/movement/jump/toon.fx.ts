@@ -17,6 +17,13 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
+/** `bandsAt`, but the last band's alpha ramps to 0 by t = 1: a short fade-out instead of a one-frame cut. */
+function bandsFade(stops: [t: number, color: string, a: number][]): Gradient {
+  const g = bandsAt(stops);
+  g[g.length - 1] = { ...g[g.length - 1]!, a: 0 };
+  return g;
+}
+
 function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & Partial<Emitter>): Emitter {
   return {
     anchor: 'target', loop: false, maxParticles: 1, speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }],
@@ -32,7 +39,8 @@ const mesh = (m: { procedural: 'crescent'; radius: number; width: number; arc: n
 const sprite = (texture: 'disc' | 'puff' | 'crescent' | 'streak') => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1 });
 
 const look = (p: Palette): Record<string, Gradient> => ({
-  gust: bandsAt([[0, p[1], 0.55], [0.24, p[3], 0.9], [0.4, p[2], 0.85], [0.65, p[1], 0.5]]),
+  // Telegraph in the light teal (reads on dark and light ground), hot at release, then fades out over ~3-4 frames.
+  gust: bandsFade([[0, p[2], 0.95], [0.21, p[3], 0.95], [0.36, p[2], 0.95], [0.48, p[1], 0.9]]),
   lift_back: bandsAt([[0, p[1], 0.9], [0.5, p[1], 0.6]]),
   lift: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.8]]),
   swirl_back: bandsAt([[0, p[1], 1], [0.55, p[1], 0.7], [0.8, p[1], 0.3]]),
@@ -54,8 +62,8 @@ const build = (p: Palette): Emitter[] => {
   return [
     em({
       // Anticipation then release: a thin ground ring pulls in under the feet (crouch), then kicks out as a gust.
-      id: 'gust', phase: 'anticipation', lifetime: R + 0.32, size: 1, textureSheet: FLAT, colorOverLifetime: g.gust!,
-      sizeOverLifetime: [[0, 1.4], [0.24, 0.55], [0.36, 0.95], [1, 1.5]],
+      id: 'gust', phase: 'anticipation', lifetime: R + 0.36, size: 1, textureSheet: FLAT, colorOverLifetime: g.gust!,
+      sizeOverLifetime: [[0, 1.4], [0.22, 0.55], [0.33, 0.95], [0.6, 1.3], [1, 1.4]],
       render: mesh({ procedural: 'ring', inner: 0.4, outer: 0.46, segments: 48 }, -1),
     }),
     // Three swirls at three heights, wider at the top: a small updraft funnel around the legs.

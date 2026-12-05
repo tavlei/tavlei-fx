@@ -1,7 +1,7 @@
 // movement/slide, toon, earth: a ground slide, played at the feet (attach to the unit; the body moves along +X). The
 // heel plants (a flat crescent of dirt flicks up in front), then while it slides two flat scrape grooves stream back
 // from the heels and part into a V on the ground, lobed dust rolls back off the contact point, short cream friction
-// glints flick off the heel and a few chips hop; at the stop a low dirt bank piles up in front and the grooves drift
+// glints flick off the heel and a few chips hop; at the stop the last dust rolls into the wake head and the grooves drift
 // away last. Basic tier: low, small, pale; never over the body. Numbers are art, tuned by eye on the factory renders;
 // none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -33,17 +33,18 @@ const arc = (radius: number, width: number, deg: number) => ({
 });
 const puff = { mode: 'billboard' as const, texture: 'puff' as const, blend: 'alpha' as const, intensity: 1 };
 
-const groove = (p: Palette): Gradient => bandsAt([[0, p[2], 0.85], [0.4, p[1], 0.65], [0.75, p[1], 0.3]]);
+const groove = (p: Palette): Gradient => bandsAt([[0, p[2], 0.85], [0.4, p[2], 0.6], [0.75, p[2], 0.3]]);
 const look = (p: Palette): Record<string, Gradient> => ({
   plant: bandsAt([[0, p[4], 0.95], [0.25, p[3], 0.85], [0.55, p[2], 0.55], [0.8, p[2], 0.25]]),
   groove_l: groove(p),
   groove_r: groove(p),
-  wave_back: bandsAt([[0, p[2], 0.9], [0.45, p[2], 0.6], [0.75, p[1], 0.3]]),
+  // Outros stay warm tan (no dark-brown band): on a light ground a dark low-alpha band reads as grey dirt.
+  wave_back: bandsAt([[0, p[2], 0.9], [0.5, p[2], 0.65], [0.78, p[2], 0.35]]),
   wave: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.55, p[2], 0.8]]),
   glints: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-  chips: bandsAt([[0, p[2], 1], [0.5, p[1], 1], [0.85, p[1], 0.5]]),
-  bank_back: bandsAt([[0, p[2], 0.9], [0.45, p[2], 0.6], [0.75, p[1], 0.3]]),
-  bank: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.6, p[2], 0.75]]),
+  chips: bandsAt([[0, p[2], 1], [0.6, p[2], 0.8], [0.85, p[2], 0.45]]),
+  bank_back: bandsAt([[0, p[2], 0.9], [0.5, p[2], 0.6], [0.78, p[2], 0.3]]),
+  bank: bandsAt([[0, p[3], 1], [0.4, p[2], 0.85], [0.7, p[2], 0.5]]),
 });
 
 const build = (p: Palette): Emitter[] => {
@@ -63,14 +64,14 @@ const build = (p: Palette): Emitter[] => {
     })),
     em({
       // Body: the wake, lobed dust that rolls back off the contact point and widens into a wedge.
-      id: 'wave_back', phase: 'travel', loop: true, lifetime: [0.36, 0.44], size: [0.2, 0.26], maxParticles: 20,
-      rate: 26, bursts: [{ time: 0, count: 2 }], space: 'world', speed: [0.6, 1.1],
+      id: 'wave_back', phase: 'travel', loop: true, lifetime: [0.36, 0.44], size: [0.24, 0.3], maxParticles: 12,
+      rate: 14, bursts: [{ time: 0, count: 2 }], space: 'world', speed: [0.6, 1.1],
       velocity: [-1.7, 0.35, 0], gravity: 1, rotation: [0, 360], colorOverLifetime: g.wave_back!,
       sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.7, 1.1], [1, 0]], render: puff,
     }),
     em({
-      id: 'wave', phase: 'travel', loop: true, lifetime: [0.3, 0.36], size: [0.14, 0.19], maxParticles: 20,
-      rate: 26, bursts: [{ time: 0, count: 2 }], space: 'world', speed: [0.6, 1.1],
+      id: 'wave', phase: 'travel', loop: true, lifetime: [0.3, 0.36], size: [0.17, 0.22], maxParticles: 12,
+      rate: 14, bursts: [{ time: 0, count: 2 }], space: 'world', speed: [0.6, 1.1],
       velocity: [-1.7, 0.4, 0], gravity: 1, rotation: [0, 360], colorOverLifetime: g.wave!,
       sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.7, 1.05], [1, 0]], render: puff,
     }),
@@ -82,24 +83,24 @@ const build = (p: Palette): Emitter[] => {
     }),
     em({
       // Secondary: a few chips hop back and drop.
-      id: 'chips', phase: 'travel', loop: true, lifetime: [0.35, 0.45], size: [0.045, 0.065], maxParticles: 8, rate: 10,
+      id: 'chips', phase: 'travel', loop: true, lifetime: [0.35, 0.45], size: [0.045, 0.065], maxParticles: 4, rate: 5,
       bursts: [], space: 'world', speed: [0.4, 0.8], velocity: [-1.4, 1.8, 0],
       gravity: 9, rotation: [0, 360], collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0.3 },
       colorOverLifetime: g.chips!, sizeOverLifetime: [[0, 1], [0.8, 0.9], [1, 0]],
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     }),
     em({
-      // Stop: a low dirt bank piles up in front of the feet.
+      // Stop: the last dust rolls back into the wake head (no separate cloud ahead of the slide).
       id: 'bank_back', phase: 'impact', lifetime: [0.42, 0.55], size: [0.26, 0.34], maxParticles: 6,
-      bursts: [{ time: 0, count: 5 }], space: 'world', speed: [0.3, 0.5],
-      velocity: [0.6, 0.4, 0], gravity: 1, rotation: [0, 360], colorOverLifetime: g.bank_back!,
-      sizeOverLifetime: [[0, 0.3], [0.2, 1.15], [0.5, 1], [1, 0]], render: puff,
+      bursts: [{ time: 0, count: 4 }], space: 'world', speed: [0.2, 0.4],
+      velocity: [-1.1, 0.35, 0], gravity: 1, rotation: [0, 360], colorOverLifetime: g.bank_back!,
+      sizeOverLifetime: [[0, 0.5], [0.2, 1], [0.6, 0.9], [1, 0]], render: puff,
     }),
     em({
       id: 'bank', phase: 'impact', lifetime: [0.36, 0.48], size: [0.19, 0.25], maxParticles: 6,
-      bursts: [{ time: 0, count: 5 }], space: 'world', speed: [0.3, 0.5],
-      velocity: [0.65, 0.45, 0], gravity: 1, rotation: [0, 360], colorOverLifetime: g.bank!,
-      sizeOverLifetime: [[0, 0.3], [0.2, 1.15], [0.5, 1], [1, 0]], render: puff,
+      bursts: [{ time: 0, count: 4 }], space: 'world', speed: [0.2, 0.4],
+      velocity: [-1.1, 0.4, 0], gravity: 1, rotation: [0, 360], colorOverLifetime: g.bank!,
+      sizeOverLifetime: [[0, 0.5], [0.2, 1], [0.6, 0.9], [1, 0]], render: puff,
     }),
   ];
 };

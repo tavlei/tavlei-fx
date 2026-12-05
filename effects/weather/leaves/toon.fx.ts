@@ -1,8 +1,9 @@
 // weather/leaves, toon (nature; idle): leaves blowing across the whole view on a light breeze, the mood of a windy
-// wood. Oval leaves (stretched `disc`, long along the heading) ride the wind to the right and down; the breeze noise
-// swings their heading, so each leaf turns and flutters as it goes. Two flat greens: dark leaves read on light ground,
-// light leaves on dark ground. Behind them a far layer of smaller, fainter leaves drifts slower (depth); a few curled
-// leaves (crescents) tumble with a flip pulse; tiny cream spores drift up through it all, the only near-white accent.
+// wood. A few pointed leaves (textures/toon/leaf.png: a leaf mask lit above the midrib and shaded below, two flat
+// bands) ride one steady wind to the right and down, tip first; a mild breeze swings their heading, so each leaf
+// sways as it goes but all drift the same way. Two greens: mid leaves read on light ground, light leaves on dark
+// ground. Behind them a sparse far layer of smaller, fainter leaves drifts slower (depth); a couple of curled leaves
+// (crescents) tumble with a flip pulse; rare cream spores drift up through it all, the only near-white accent.
 // Small and soft, so it never hides gameplay (idle). Spread evenly over a flat sheet facing the view (circle shape).
 // Intro: the breeze starts. Loop: rates whose count per loop period is a whole number, every particle alike in colour
 // and size curve, random start positions, so the loop has no seam. Outro: nothing new blows in; the last leaves drift out.
@@ -26,9 +27,9 @@ const LOOP_END = 4.6;
 const END = 5.2;
 /** The sheet: a flat circle facing the view, round the placement point; leaves start a little left of where they end. */
 const VOLUME = { type: 'circle' as const, radius: 1.25 };
-const WIND: [number, number, number] = [0.22, -0.16, 0];
+const WIND: [number, number, number] = [0.3, -0.18, 0];
 /** The breeze: strong, slow noise, so the heading (and the stretched leaf) swings. */
-const GUST = { strength: 0.6, frequency: 0.7, scrollSpeed: 0.6, octaves: 1 as const };
+const GUST = { strength: 0.1, frequency: 0.6, scrollSpeed: 0.5, octaves: 1 as const };
 /** Scale pop in, hold, shrink away (no pop out). */
 const LIFE: [number, number][] = [[0, 0], [0.07, 1.25], [0.16, 1], [0.86, 1], [1, 0]];
 /** A curled leaf flipping: the size pulses as it turns edge-on and back. */
@@ -37,7 +38,7 @@ const FLIP: [number, number][] = [[0, 0], [0.07, 1.2], [0.15, 1], [0.3, 0.45], [
 /** A drifting layer; the loop copy and an intro copy (same look, emitted only in the intro). */
 const drift = (id: string, o: Partial<Emitter> & Pick<Emitter, 'size' | 'colorOverLifetime' | 'render'>, rate: number, max: number): Emitter[] => {
   const base = {
-    anchor: 'source' as const, loop: true, maxParticles: max, lifetime: [2.0, 2.4] as [number, number], speed: 0,
+    anchor: 'source' as const, loop: true, maxParticles: max, lifetime: [2.2, 2.6] as [number, number], speed: 0,
     shape: VOLUME, space: 'world' as const, velocity: WIND, noise: GUST, sizeOverLifetime: LIFE, bursts: [], ...o,
   };
   return [
@@ -46,9 +47,9 @@ const drift = (id: string, o: Partial<Emitter> & Pick<Emitter, 'size' | 'colorOv
   ];
 };
 
-/** A leaf: a flat oval along its heading; it stretches when the gust speeds it up and goes round when it stalls
+/** A leaf: the 2-band leaf mask along its heading, tip first; it stretches a little when the gust speeds it up
  * (squash and stretch from the breeze). */
-const LEAF = { mode: 'stretched' as const, stretch: 0.45, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 };
+const LEAF = { mode: 'stretched' as const, stretch: 0.3, texture: { file: 'textures/toon/leaf.png' }, blend: 'alpha' as const, intensity: 1 };
 
 export default defineEffect({
   id: 'weather/leaves',
@@ -68,27 +69,27 @@ export default defineEffect({
   emitters: [
     // Far layer: smaller, fainter, slower leaves behind the rest (depth).
     ...drift('far', {
-      size: [0.05, 0.06], velocity: [0.14, -0.1, 0], noise: { ...GUST, strength: 0.4 },
-      colorOverLifetime: bandsAt([[0, N[2], 0.4]]), render: LEAF,
-    }, 24, 64),
-    // Near leaves in two flat greens, each with a darker or lighter twin band late in life (the leaf turning).
+      size: [0.1, 0.12], velocity: [0.2, -0.12, 0], noise: { ...GUST, strength: 0.06 },
+      colorOverLifetime: bandsAt([[0, N[2], 0.35]]), render: LEAF,
+    }, 10, 40),
+    // Near leaves in two greens, each turning a step warmer or darker late in life (the leaf turning over).
     ...drift('leaves_dark', {
-      size: [0.1, 0.12], colorOverLifetime: bandsAt([[0, N[1], 0.9], [0.55, N[2], 0.9]]), render: LEAF,
-    }, 8, 24),
+      size: [0.17, 0.2], colorOverLifetime: bandsAt([[0, N[2], 0.95], [0.6, N[1], 0.95]]), render: LEAF,
+    }, 4, 16),
     ...drift('leaves', {
-      size: [0.095, 0.115], colorOverLifetime: bandsAt([[0, N[3], 0.85], [0.55, N[2], 0.85]]), render: LEAF,
-    }, 8, 24),
+      size: [0.16, 0.19], colorOverLifetime: bandsAt([[0, N[3], 0.95], [0.6, N[2], 0.95]]), render: LEAF,
+    }, 4, 16),
     // Curled leaves: crescents that flip (size pulse) as they tumble.
     ...drift('curls', {
       size: [0.13, 0.16], rotation: [0, 360], sizeOverLifetime: FLIP,
       colorOverLifetime: bandsAt([[0, N[2], 0.85], [0.5, N[1], 0.85]]),
       render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
-    }, 5, 16),
+    }, 2, 8),
     // Spores: tiny cream dots rising slowly through the leaves, the brightest value, rare.
     ...drift('spores', {
       size: [0.07, 0.08], velocity: [0.12, 0.1, 0], noise: { strength: 0.15, frequency: 1.2, scrollSpeed: 0.4, octaves: 1 },
       colorOverLifetime: bandsAt([[0, N[4], 0.9], [0.6, N[3], 0.8]]),
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-    }, 5, 16),
+    }, 2, 8),
   ],
 });

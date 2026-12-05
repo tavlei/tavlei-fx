@@ -1,9 +1,10 @@
-// status/curse, toon (dark; basic): a cursed unit. A rune floats above the head: a flat purple wheel (dark outline,
-// purple band) with a six-spoke lilac rune and a pale eye in the middle. Intro: a bolt flies up out of the body and the
-// rune stamps in white, pops past full size and settles, a hard ring snaps out and a puff of smoke rolls off the body.
-// Loop: the rune breathes, a thin ring drops off it twice per period, muted purple lobed smoke rises off the body
-// toward it and small lilac motes drift down from it onto the unit. Outro (doom): the rune swells white and pops into a
-// big six-ray burst, a ring and lobed puffs that drift away. Basic tier: small, muted bands.
+// status/curse, toon (dark; basic): a cursed unit. A rune floats above the head: one thin open purple wheel (no
+// fill) round a six-spoke lilac rune and a pale eye in the middle. Intro: a bolt flies up out of the body and the
+// rune's spokes stamp in white, pops past full size and settles, a hard ring snaps out and a puff of smoke rolls off the body.
+// Loop: the rune breathes, a thin ring ripples out from it twice per period, greyed purple lobed smoke (less saturated than
+// the rune) rises off the body toward it and small lilac motes drift down from it onto the unit. Outro (doom): the rune
+// swells a little and pops into a six-ray burst no bigger than itself, a small ring and lobed puffs that drift away; the
+// hold stays the main read, the pop never out-shines it. Basic tier: small, muted bands.
 //
 // The rune sits above the head: a launcher particle shot straight up stops at its apex (gravity) and dies there; its
 // death spawns the rune parts (sub emitters) that hold still at that point. One held copy per loop period (seamless).
@@ -33,7 +34,8 @@ const INK = D[1];
 const BODY = mute(D[2], 0.2);
 const HI = mute(D[3], 0.15);
 const CORE = D[4];
-const SMOKE = [mute(D[2], 0.3), mute('#6a2e94', 0.15)] as const;
+/** Smoke sits well below the rune in saturation (outros and smoke lower than the primary): greyed purples. */
+const SMOKE = [mute(D[2], 0.62), mute('#5a3a72', 0.6)] as const;
 
 const INTRO = 0.4;
 const LOOP_END = 2.4;
@@ -62,10 +64,10 @@ const sub = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' |
 });
 
 type RunePart = { key: string; texture: 'ring_hard' | 'flash' | 'disc'; size: number; base: string; rotation?: number };
-/** The rune: outline wheel under a purple wheel, an outlined six-spoke rune (long spokes vertical), a pale eye. */
+/** The rune: one thin open purple wheel (no outline band, so the inside stays open, never a coin or plate), an
+ * outlined six-spoke rune (long spokes vertical), a pale eye. */
 const RUNE: RunePart[] = [
-  { key: 'wheel_ink', texture: 'ring_hard', size: 0.84, base: INK },
-  { key: 'wheel', texture: 'ring_hard', size: 0.75, base: BODY },
+  { key: 'wheel', texture: 'ring_hard', size: 0.82, base: BODY },
   { key: 'spokes_ink', texture: 'flash', size: 0.64, base: INK, rotation: 90 },
   { key: 'spokes', texture: 'flash', size: 0.55, base: HI, rotation: 90 },
   { key: 'eye', texture: 'disc', size: 0.15, base: CORE },
@@ -80,13 +82,14 @@ const runeIds = (prefix: string) => RUNE.map((r) => `${prefix}_${r.key}`);
 /** Stamp: the rune is white for the first frames (outline stays), pops past full size and settles. */
 const STAMP: Curve = [[0, 0.3], [0.14, 1.55], [0.34, 0.88], [0.55, 1.04], [0.75, 1], [1, 1]];
 const stampColour = (base: string, key: string): Gradient =>
-  key.endsWith('_ink') ? flat(base) : bandsAt([[0, CORE, 1], [0.3, key === 'eye' ? CORE : HI, 1], [0.45, base, 1]]);
+  key.endsWith('_ink') ? flat(base) : key.endsWith('wheel') ? flat(base)
+    : bandsAt([[0, CORE, 1], [0.3, key === 'eye' ? CORE : HI, 1], [0.45, base, 1]]);
 /** Breath: two slow swells per loop period. */
 const BREATH: Curve = [[0, 1], [0.25, 1.06], [0.5, 1], [0.75, 1.06], [1, 1]];
 /** Doom: the rune swells and turns white, then is gone (the burst takes over). */
-const SWELL: Curve = [[0, 1], [0.5, 1.15], [1, 1.35]];
+const SWELL: Curve = [[0, 1], [0.5, 1.06], [1, 1.12]];
 const swellColour = (base: string, key: string): Gradient =>
-  key.endsWith('_ink') ? flat(base) : bandsAt([[0, base, 1], [0.4, HI, 1], [0.7, CORE, 1]]);
+  key.endsWith('_ink') ? flat(base) : bandsAt([[0, base, 1], [0.5, HI, 1]]);
 
 const emitters: Emitter[] = [
   // Smoke: muted purple lobed puffs rise off the body toward the rune, swell and thin out (alpha, two flat bands).
@@ -116,8 +119,8 @@ const emitters: Emitter[] = [
   // Intro stamp.
   sub({
     id: 'stamp_ring', lifetime: 0.34, size: 1.7, maxParticles: 1,
-    colorOverLifetime: bandsAt([[0, CORE, 1], [0.3, HI, 0.9], [0.6, BODY, 0.6]]),
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.9], [1, 1.05]],
+    colorOverLifetime: bandsAt([[0, HI, 0.9], [0.3, BODY, 0.75], [0.6, BODY, 0.5]]),
+    sizeOverLifetime: [[0, 0.75], [0.35, 0.95], [1, 1.05]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   ...runeSet('stamp', INTRO + OVERLAP, STAMP, stampColour),
@@ -131,8 +134,8 @@ const emitters: Emitter[] = [
   // Loop: the held rune and its pulse ring.
   sub({
     id: 'pulse', lifetime: 0.5, size: 1.1, maxParticles: 2,
-    colorOverLifetime: bandsAt([[0, HI, 0.9], [0.45, BODY, 0.6], [0.75, BODY, 0.3]]),
-    sizeOverLifetime: [[0, 0.55], [1, 1]],
+    colorOverLifetime: bandsAt([[0, BODY, 0.75], [0.45, BODY, 0.5], [0.75, BODY, 0.25]]),
+    sizeOverLifetime: [[0, 0.78], [1, 1.3]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   ...runeSet('rune', P + OVERLAP, BREATH, (base) => flat(base)),
@@ -154,20 +157,20 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   sub({
-    id: 'doom_ring', lifetime: 0.42, size: 2, maxParticles: 1, bursts: [{ time: 0.07, count: 1 }],
-    colorOverLifetime: bandsAt([[0, CORE, 1], [0.2, HI, 0.9], [0.4, BODY, 0.75], [0.75, BODY, 0.35]]),
+    id: 'doom_ring', lifetime: 0.32, size: 1.25, maxParticles: 1, bursts: [{ time: 0.07, count: 1 }],
+    colorOverLifetime: bandsAt([[0, HI, 0.85], [0.3, BODY, 0.6], [0.65, BODY, 0.3]]),
     sizeOverLifetime: [[0, 0.35], [0.3, 0.9], [1, 1.05]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   sub({
-    id: 'doom_burst_ink', lifetime: 0.24, size: 1.75, maxParticles: 1, bursts: [{ time: 0.07, count: 1 }], rotation: 90,
+    id: 'doom_burst_ink', lifetime: 0.2, size: 1.0, maxParticles: 1, bursts: [{ time: 0.07, count: 1 }], rotation: 90,
     colorOverLifetime: bandsAt([[0, BODY, 1], [0.45, INK, 1], [0.75, INK, 0.6]]),
     sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [1, 0.9]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   }),
   sub({
-    id: 'doom_burst', lifetime: 0.24, size: 1.5, maxParticles: 1, bursts: [{ time: 0.07, count: 1 }], rotation: 90,
-    colorOverLifetime: bandsAt([[0, CORE, 1], [0.45, HI, 1], [0.75, BODY, 0.8]]),
+    id: 'doom_burst', lifetime: 0.2, size: 0.85, maxParticles: 1, bursts: [{ time: 0.07, count: 1 }], rotation: 90,
+    colorOverLifetime: bandsAt([[0, CORE, 1], [0.2, HI, 1], [0.5, BODY, 0.75]]),
     sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [1, 0.9]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   }),
