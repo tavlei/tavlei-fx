@@ -15,3 +15,7 @@
 | 576x320, 65 frames, `--resident` | 11-14 | 12.6 GiB | 6.45 (arcane up, ice down 7.35 to 5.5) |
 
   Used for the batch of 14 prompts x 4 seeds (56 clips, about 12 min): 16 usable, 22 maybe, 18 reject.
+
+## Wan 2.2 A14B, CFG 3.5 high-noise expert, `--framing` (12 clips, 4 prompts x 3 seeds)
+arcane_burst 3 usable, fire_explosion 3 usable, magic_circle 3 usable, toon_fire_burst 3 maybe. Under the 40G cap clips took
+250-630 s (first 3, compile + swapping); the rest about 410 s. Atlases: 16 Lite + 9 Wan in `C:/tavlei-gen/atlases/`.
