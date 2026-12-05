@@ -22,6 +22,10 @@ namespace Tavlei.Fx.Testbed.Tests
         [TestCase("explosion/magic", "stylized_realistic")]
         [TestCase("smoke_cloud/puff", "realistic")]
         [TestCase("environment_loop/brazier", "toon")]
+        [TestCase("impact/shatter", "realistic")]
+        [TestCase("sky_strike/lightning_strike", "stylized_realistic")]
+        [TestCase("explosion/burst", "toon")]
+        [TestCase("smoke_cloud/bomb", "realistic")]
         public void Builds_with_its_flipbook_atlas(string id, string style)
         {
             var asset = Resources.Load<TextAsset>(ResourcePaths.Effect(id, style));
