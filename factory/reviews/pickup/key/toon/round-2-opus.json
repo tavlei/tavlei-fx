@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:48:45.831Z",
+  "critic": "opus",
+  "fxHash": "9f55494edfdf325554ed4a200368e6028c5daa07726fb772f216a5f5c61ff4bc",
+  "key": {
+    "id": "pickup/key",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/key",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The grey drips and dark streak are gone, and an orbiting crescent ring now keeps the hold alive with a second twinkle pop (4-12, 8). Value is the weak point: grey, white and warm crescents of similar weight compete around a small star (5-12), and a grey teardrop flare sticks up from the star (3). The star pop (1), crisp outlined toon shapes and the small warm glint accent read well on both sheets (1-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

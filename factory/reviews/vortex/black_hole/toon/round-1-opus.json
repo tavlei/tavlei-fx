@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:32:21.571Z",
+  "critic": "opus",
+  "fxHash": "7e0eace32cfada664b0c446dfed83e1acc1e2f1cd00ef6b88096ecac37345b14",
+  "key": {
+    "id": "vortex/black_hole",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/black_hole",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Strong toon black hole: dark disc with white-hot lensing ring and banded accretion disc (2-11), inward streak spawn (1), collapse (11) and a lower-value ring with puffs at the end (12). The hold barely changes between frames (3-10) apart from the rotating crescent, so motion is modest. Void element and the light sheet both read (2-11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
