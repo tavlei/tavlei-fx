@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:40:49.167Z",
+  "critic": "opus",
+  "fxHash": "2d9e0f8f2f36821a460224cf1e33b9f92cd05fa352d7da1f742e1a4cd2ed101f",
+  "key": {
+    "id": "ground_slam/spikes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/spikes",
+    "fixes": [
+      {
+        "change": "a ground slam needs a dust kick: replace the 2-3 small dark puffs at the base (frames 3-5) with 4-6 larger lobed, flat-banded alpha dust puffs that push outward along the ground and outlive the spikes to ~frame 8; add a few low-poly debris chunks thrown up on frame 3",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "the ring is still ~40% opaque in frame 5 and gone in frame 6: fade it to 0 across frames 5-6 (or expand it out of frame) so it does not pop",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "on the light background the near-white top band of the spikes (ice, lightning, earth; frames 3-6) merges with the bg: add a 1-2 px dark outline to the spike mesh like the frame-2 flash star has, or drop the top band's value a step",
+        "criterion": "readability",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.8,
+    "notes": "Strong beat: small telegraph (1), outlined star flash (2), spike crown overshoots at 3 and settles 4-7, retracts 8-9, decal lingers to 12 with layers dying in order. Secondary layers are thin for a slam: only a few dark puffs at the base in frames 3-5 and no debris, and the ring pops from visible in frame 5 to gone in frame 6. Worst element is ice/lightning on the light sheet, where the white spike tips in frames 3-6 almost vanish (the frame-2 flash keeps its outline, the spikes have none).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
