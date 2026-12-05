@@ -23,6 +23,7 @@ export async function run(args: string[]): Promise<number> {
     const r = recordReview(json, key, 'opus', { root, rules });
     const step = nextStep(loadReviews(root, key), rules);
     job.rounds = r.round;
+    job.filterRejects = 0; // a new Opus round: the filter retries start again
     job.state = step === 'pass' ? 'passed' : step === 'escalate' ? 'escalated' : step === 'author-fix' ? 'briefed' : 'critic';
     writeRecord(mPath, m);
     process.stdout.write(`${variant} round ${r.round}: ${step}\n`);

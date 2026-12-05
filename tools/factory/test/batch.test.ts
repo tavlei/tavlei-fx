@@ -200,7 +200,7 @@ describe('runBatch', () => {
     expect(res2.actions.join('\n')).toMatch(/a\/one\/toon: critic: round 2/);
   });
 
-  it('a Jev reject sends the job back to the author with the round counted', async () => {
+  it('a Jev reject sends the job back to the author and uses no Opus round', async () => {
     const root = batchRepo('authored');
     const res = await runBatch('b001-toon', {
       root, exec: renderStub(root), log, filter: 'jev',
@@ -216,9 +216,9 @@ describe('runBatch', () => {
     });
     const j = res.manifest.jobs[0]!;
     expect(j.state).toBe('briefed');
-    expect(j.rounds).toBe(1);
+    expect(j.rounds).toBe(0);
     expect(existsSync(join(root, 'out/factory/b001-toon/critic/a/one/toon/round-1.md'))).toBe(false);
-    expect(res.actions.join('\n')).toMatch(/a\/one\/toon: fix: critic round 1/);
+    expect(res.actions.join('\n')).toMatch(/a\/one\/toon: fix: critic round 1 \(jev\)/);
   });
 });
 
@@ -269,5 +269,26 @@ describe('runBatch: stale jobs', () => {
     await runBatch('b001-toon', opts(root));
     expect(calls.some((c) => c.args.includes('render:all'))).toBe(false);
     expect(critiqued).toBe(0);
+  });
+});
+
+describe('runBatch gate message', () => {
+  it('one escalated cell is listed for the owner and the batch goes on (no whole-batch escalate message)', async () => {
+    const root = batchRepo();
+    const mPath = join(root, 'factory/batches/b001-toon.yaml');
+    const m = readRecord(mPath, BatchManifest);
+    m.jobs[0]!.state = 'escalated';
+    m.jobs[0]!.rounds = 3;
+    writeRecord(mPath, m);
+    const res = await runBatch('b001-toon', { root, exec: renderStub(root), log, filter: 'off', templateRoot: repoRoot() });
+    const text = res.actions.join('\n');
+    expect(text).toMatch(/escalated cells.*a\/one\/toon/);
+    expect(text).not.toMatch(/batch gate/);
+    // negative control: two escalated cells below the pass threshold do raise the batch gate
+    const m2 = readRecord(mPath, BatchManifest);
+    m2.jobs[1]!.state = 'escalated';
+    writeRecord(mPath, m2);
+    const res2 = await runBatch('b001-toon', { root, exec: renderStub(root), log, filter: 'off', templateRoot: repoRoot() });
+    expect(res2.actions.join('\n')).toMatch(/batch gate/);
   });
 });
