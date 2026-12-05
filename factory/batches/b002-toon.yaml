@@ -75,7 +75,7 @@ jobs:
       style: toon
     renderedHash: 39e4fef729bc8a6569715b005ee048550b3fd8cdc1698db6efe327bede213db0
     rounds: 3
-    state: critic
+    state: passed
   - cells:
       - sky_strike/lightning_strike:lightning:toon:damage
     checks:
@@ -234,7 +234,7 @@ jobs:
       style: toon
     renderedHash: f8ccef5dad2d54212003b3b87ed992b45240956a4d8c4fb3bf960775f7248c50
     rounds: 3
-    state: critic
+    state: escalated
   - cells:
       - status/stun:neutral:toon:basic
     checks:
