@@ -49,13 +49,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.956, coverageRatio 0.978, histDistance 0.004
+      - detail: gridIou 0.982, coverageRatio 0.993, histDistance 0.008
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_10.png: coverage 21.61% on light vs 23.47% on dark (need >=
+      - detail: "peak frame_10.png: coverage 26.45% on light vs 27.85% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -63,9 +63,9 @@ jobs:
     key:
       id: screen/speed_lines
       style: toon
-    renderedHash: 75b229e23a926ce1aa7049e3f2dda7fa90559da812368d3185b62eb6645c6477
+    renderedHash: 61da58bcd68bc81a7932ac64ae03d7137bfe559a88ff2f92957a1bdfd5ef84dc
     rounds: 0
-    state: briefed
+    state: critic
   - cells:
       - screen/transition:neutral:toon:basic
     checks:
@@ -81,23 +81,23 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.000
+      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.001
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_04.png: coverage 99.95% on light vs 100.00% on dark (need >=
-          0.5 x, guess)"
+      - detail: "peak frame_04.png: coverage 100.00% on light vs 100.00% on dark (need
+          >= 0.5 x, guess)"
         name: silhouette
         status: pass
     filterRejects: 1
     key:
       id: screen/transition
       style: toon
-    renderedHash: 42dd5a248577f96921f3f4f44ac0298537f614856fe450f5d2235c2812824473
+    renderedHash: 8dab352be6d1c49cd36ea0952dd8db14cfaa13981451458d58145cfa9c8a0660
     rounds: 0
-    state: briefed
+    state: critic
   - cells:
       - status/blind:dark:toon:basic
     checks:
@@ -144,13 +144,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.879, coverageRatio 0.966, histDistance 0.020
+      - detail: gridIou 0.889, coverageRatio 0.992, histDistance 0.016
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 5.35% on light vs 6.92% on dark (need >=
+      - detail: "peak frame_02.png: coverage 6.51% on light vs 7.04% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -158,9 +158,9 @@ jobs:
     key:
       id: status/airborne
       style: toon
-    renderedHash: dd903e024886dbb98ec526f730f0aa1751b70ea29a9b8294628d71e54304b631
+    renderedHash: 6f80a2945aeda420f7fdf89ff61681816a2aeed306cb84b38f2595fd590f1ce3
     rounds: 0
-    state: briefed
+    state: critic
   - cells:
       - celebration/confetti:neutral:toon:damage
     checks:
@@ -182,7 +182,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 1.24% on light vs 2.24% on dark (need >=
+      - detail: "peak frame_08.png: coverage 2.27% on light vs 2.27% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -190,9 +190,9 @@ jobs:
     key:
       id: celebration/confetti
       style: toon
-    renderedHash: f65dc7d3a5f55e2a4d47510386537e544c4937821939c209679ddacd922af0fe
+    renderedHash: d6e329ebbc1a5f601e03a5ac3ed4c2fba0b305639bba7b84e642840efd3ccf8e
     rounds: 0
-    state: briefed
+    state: critic
   - cells:
       - celebration/fireworks:neutral:toon:damage
     checks:
@@ -214,7 +214,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 3.99% on light vs 4.91% on dark (need >=
+      - detail: "peak frame_06.png: coverage 4.16% on light vs 5.01% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -222,9 +222,9 @@ jobs:
     key:
       id: celebration/fireworks
       style: toon
-    renderedHash: a03a5e888e170673eb7767b94b09c7acd5266d9eb9a124a32dad08cfac7fa386
+    renderedHash: c18cbdaf1110ecb541699a9472f770126330c6d65a6cc5d6ec74042580238341
     rounds: 0
-    state: briefed
+    state: critic
   - cells:
       - status/confusion:arcane:toon:basic
     checks:

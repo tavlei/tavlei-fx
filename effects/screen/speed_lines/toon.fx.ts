@@ -1,8 +1,8 @@
 // screen/speed_lines, toon (neutral; basic): manga speed lines for a dash or sprint. Long tapered lines reach in from
-// every edge of the view toward a clear centre, each a cool slate stroke with a darker outline band and a near-white
-// core along its thick outer end. A line pops in (one near-white frame, a width overshoot), creeps in a little and
+// every edge of the view toward a clear centre, each an ice-blue stroke with a steel-blue outline band and a white
+// core along its thick outer end. A line pops in (one near-white frame, a width overshoot), shoots in fast and
 // thins away; the lines fire one after another on fixed slots, so the frame keeps flickering and the loop is
-// exact. Intro: half the lines rush in at once behind a ring closing in from the edges. stop(): the lines thin away
+// exact. Intro: every line slams in, in three quick waves, behind a ring closing in from the edges. stop(): the lines thin away
 // and one ring opens past the edges. In a game the same layers sit on a camera-facing plane.
 // Each line is born where an unseen carrier, sent from the centre of the view, dies (spec/src/bands.ts `carry`): its
 // pointed head sits inside the view and its round tail outside (a stretched `streak` along a slow inward drift).
@@ -11,8 +11,8 @@ import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 import { carry } from '../../../spec/src/bands';
 
-/** taxonomy/element.yaml neutral ramp, dark to light (cool slate). */
-const N = ['#26262b', '#6b6b73', '#a8a8b0', '#dcdce0', '#fafafc'] as const;
+/** Cool sky ramp (the neutral element's own accent hue): deep navy outline, steel blue, ice body, white core. */
+const N = ['#1c2a55', '#34508a', '#a9d4f2', '#e3f3ff', '#ffffff'] as const;
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -22,21 +22,21 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
-const INTRO = 0.12;
+const INTRO = 0.2;
 const LOOP_END = 1.32;
 const END = 1.6;
 const P = LOOP_END - INTRO;
 
 /** The view at the effect plane is about 2.19 m from the centre to an edge and 3.1 m to a corner: tails end outside. */
-const OUTER = 3.7;
+const OUTER = 4.4;
 /** Carrier flight (two simulation steps). */
 const CARRY = 0.05;
 /** Inward drift of a line (m/s): its tip creeps toward the centre while it lives. */
-const DRIFT = 0.5;
-const LIFE = 0.42;
+const DRIFT = 2.2;
+const LIFE = 0.32;
 
 /** Line tips (distance from the centre of the view): three lengths. */
-const TIPS = [1.05, 1.35, 1.65] as const;
+const TIPS = [1.45, 1.75, 2.05] as const;
 const SLOTS = 30;
 const slot = (k: number) => {
   const jitter = [0, 3, -2, 2, -3, 1, -1, 3, -3, 1, -1, 2, -2, 2, -3, 3, -2, 1, -3, 1, -1, 3, 0, -2, 2, -1, 3, -3, 1, -2][k]!;
@@ -53,9 +53,9 @@ const slot = (k: number) => {
  * core starts further out (it runs along the thick outer part only).
  */
 const BANDS = [
-  { id: 'ol', size: 0.7, lead: 0.08, order: 0, color: bandsAt([[0, N[1], 1], [0.75, N[1], 0.5]]) },
-  { id: 'body', size: 0.5, lead: 0, order: 1, color: bandsAt([[0, N[4], 1], [0.14, N[2], 1], [0.75, N[2], 0.5]]) },
-  { id: 'core', size: 0.22, lead: -0.6, order: 2, color: bandsAt([[0, N[4], 1], [0.5, N[3], 1], [0.75, N[3], 0.5]]) },
+  { id: 'ol', size: 0.88, lead: 0.08, order: 0, color: bandsAt([[0, N[1], 1], [0.75, N[1], 0.5]]) },
+  { id: 'body', size: 0.64, lead: 0, order: 1, color: bandsAt([[0, N[4], 1], [0.14, N[2], 1], [0.75, N[2], 0.5]]) },
+  { id: 'core', size: 0.28, lead: -0.6, order: 2, color: bandsAt([[0, N[4], 1], [0.5, N[3], 1], [0.75, N[3], 0.5]]) },
 ] as const;
 /** Width pop: overshoot on the first frames, hold, thin away. */
 const POP: [number, number][] = [[0, 0.6], [0.1, 1.2], [0.25, 1], [0.75, 1], [1, 0.55]];
@@ -109,12 +109,25 @@ const emitters: Emitter[] = [
     colorOverLifetime: bandsAt([[0, N[2], 1], [0.35, N[1], 0.75], [0.7, N[1], 0.35]]),
     sizeOverLifetime: [[0, 0.95], [0.4, 1.12], [1, 1.35]], render: ring(2.0, 2.25),
   },
-  // Intro rush: every other slot at once (a little staggered).
-  ...Array.from({ length: SLOTS / 2 }, (_, i) => line(2 * i + 1, 'intro', [(i % 3) * 0.02], 'rush')).flat(),
-  // Loop: every slot fires twice a period, half a period apart.
+  // Navy outline bands on the rings' inner edge (so they read on a light view too).
+  {
+    id: 'rush_ring_ol', phase: 'intro', ...still, loop: false, maxParticles: 1, lifetime: 0.3, size: 1,
+    bursts: [{ time: 0, count: 1 }], rotation3d: [[90, 90], [0, 0], [0, 0]],
+    colorOverLifetime: bandsAt([[0, N[0], 1], [0.35, N[0], 0.8], [0.65, N[0], 0.4]]),
+    sizeOverLifetime: [[0, 1.35], [0.35, 1.0], [1, 1.12]], render: { ...ring(2.07, 2.15), order: 1 },
+  },
+  {
+    id: 'out_ring_ol', phase: 'outro', ...still, loop: false, maxParticles: 1, lifetime: 0.26, size: 1,
+    bursts: [{ time: 0.02, count: 1 }], rotation3d: [[90, 90], [0, 0], [0, 0]],
+    colorOverLifetime: bandsAt([[0, N[0], 1], [0.35, N[0], 0.75], [0.7, N[0], 0.35]]),
+    sizeOverLifetime: [[0, 0.95], [0.4, 1.12], [1, 1.35]], render: { ...ring(1.92, 2.0), order: 1 },
+  },
+  // Intro rush: every slot slams in, in three quick waves.
+  ...Array.from({ length: SLOTS }, (_, k) => line(k, 'intro', [(k % 3) * 0.035], 'rush')).flat(),
+  // Loop: every slot fires three times a period, a third of a period apart.
   ...Array.from({ length: SLOTS }, (_, k) => {
-    const t0 = (slot(k).t * P) / 2;
-    return line(k, 'loop', [t0, t0 + P / 2], 'line');
+    const t0 = (slot(k).t * P) / 3;
+    return line(k, 'loop', [t0, t0 + P / 3, t0 + (2 * P) / 3], 'line');
   }).flat(),
 ];
 
