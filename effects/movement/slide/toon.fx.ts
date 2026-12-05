@@ -12,6 +12,19 @@ type Palette = readonly [string, string, string, string, string];
 const EARTH: Palette = ['#2a1c10', '#6b4a26', '#b0803c', '#dcc07a', '#f7ecc8'];
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle life. */
+/** Low saturation for the trailing dust: mixes a colour `k` of the way toward its own grey (luma). */
+function mute(hex: string, k: number): string {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const g = 0.299 * c[0]! + 0.587 * c[1]! + 0.114 * c[2]!;
+  return '#' + c.map((v) => Math.round(v + (g - v) * k).toString(16).padStart(2, '0')).join('');
+}
+
+/** Mixes two colours, `k` of the way from `a` to `b`. */
+function mix(a: string, b: string, k: number): string {
+  const ch = (h: string, i: number) => parseInt(h.slice(i, i + 2), 16);
+  return '#' + [1, 3, 5].map((i) => Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * k).toString(16).padStart(2, '0')).join('');
+}
+
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   return stops.flatMap(([t, color, a], i) => [
     { t, color, a },
@@ -33,19 +46,29 @@ const arc = (radius: number, width: number, deg: number) => ({
 });
 const puff = { mode: 'billboard' as const, texture: 'puff' as const, blend: 'alpha' as const, intensity: 1 };
 
+/** Near-white warm cream: the hottest value, only at the contact point. */
+const HOT = '#fffbea';
 const groove = (p: Palette): Gradient => bandsAt([[0, p[2], 0.85], [0.4, p[2], 0.6], [0.75, p[2], 0.3]]);
-const look = (p: Palette): Record<string, Gradient> => ({
-  plant: bandsAt([[0, p[4], 0.95], [0.25, p[3], 0.85], [0.55, p[2], 0.55], [0.8, p[2], 0.25]]),
-  groove_l: groove(p),
-  groove_r: groove(p),
-  // Outros stay warm tan (no dark-brown band): on a light ground a dark low-alpha band reads as grey dirt.
-  wave_back: bandsAt([[0, p[2], 0.9], [0.5, p[2], 0.65], [0.78, p[2], 0.35]]),
-  wave: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.55, p[2], 0.8]]),
-  glints: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-  chips: bandsAt([[0, p[2], 1], [0.6, p[2], 0.8], [0.85, p[2], 0.45]]),
-  bank_back: bandsAt([[0, p[2], 0.9], [0.5, p[2], 0.6], [0.78, p[2], 0.3]]),
-  bank: bandsAt([[0, p[3], 1], [0.4, p[2], 0.85], [0.7, p[2], 0.5]]),
-});
+const look = (p: Palette): Record<string, Gradient> => {
+  // Dust is a muted tan, below the streaks in saturation and below the contact point in value, so the wedge reads
+  // front (hot cream tip) to back (pale dust). Outros stay warm (no dark band): on a light ground it reads as grey dirt.
+  const dust = mute(mix(p[2], p[3], 0.3), 0.3);
+  const dustHi = mute(p[3], 0.3);
+  return {
+    plant: bandsAt([[0, p[4], 0.95], [0.25, p[3], 0.85], [0.55, p[2], 0.55], [0.8, p[2], 0.25]]),
+    groove_l: groove(p),
+    groove_r: groove(p),
+    // Core: the hot contact point at the leading tip, the brightest value of the slide.
+    contact: bandsAt([[0, HOT, 1], [0.5, p[4], 1]]),
+    contact_rim: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+    wave_back: bandsAt([[0, dust, 0.85], [0.5, dust, 0.6], [0.78, dust, 0.32]]),
+    wave: bandsAt([[0, dustHi, 0.95], [0.3, dust, 0.85], [0.6, dust, 0.6]]),
+    glints: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+    chips: bandsAt([[0, p[2], 1], [0.6, p[2], 0.8], [0.85, p[2], 0.45]]),
+    bank_back: bandsAt([[0, dust, 0.85], [0.5, dust, 0.55], [0.78, dust, 0.28]]),
+    bank: bandsAt([[0, dustHi, 0.95], [0.4, dust, 0.8], [0.7, dust, 0.45]]),
+  };
+};
 
 const build = (p: Palette): Emitter[] => {
   const g = look(p);
@@ -75,6 +98,12 @@ const build = (p: Palette): Emitter[] => {
       velocity: [-1.7, 0.4, 0], gravity: 1, rotation: [0, 360], colorOverLifetime: g.wave!,
       sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.7, 1.05], [1, 0]], render: puff,
     }),
+    ...([['contact_rim', 0.15, 1], ['contact', 0.085, 2]] as const).map(([id, size, order]) => em({
+      // Core: the hot contact point where the heel scrapes the ground, a cream rim round a near-white centre, flickering.
+      id, phase: 'travel', loop: true, lifetime: 0.1, size: [size * 0.85, size], rate: 24, maxParticles: 4,
+      bursts: [{ time: 0, count: 1 }], colorOverLifetime: g[id]!, sizeOverLifetime: [[0, 1.25], [0.3, 1], [1, 0.85]],
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order },
+    })),
     em({
       // Core: friction glints flicking back off the heel.
       id: 'glints', phase: 'travel', loop: true, lifetime: [0.08, 0.12], size: [0.04, 0.055], maxParticles: 10,

@@ -56,6 +56,18 @@ const shiver = (s: Side, phase: 'intro' | 'loop' | 'outro', size: number, colour
   bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.07 }, space: 'local',
   rotation3d: [90, [s.yaw - 7, s.yaw + 7], 0], colorOverLifetime: colour, ...arc(0.62, 0.12, 95),
 });
+/** The bracket's lighter inner edge: the same arc in pale lilac, a little smaller and drawn first (under the bracket),
+ * so only a thin pale lining shows on the body side: a 2-tone bracket. In the outro it comes back once the last wave
+ * pair has left the brackets (the waves are the pale inner arcs until then; every mesh emitter is its own batch). */
+const EDGE_BACK = 0.32;
+const edge = (s: Side, phase: 'loop' | 'outro'): Emitter => em({
+  id: `edge_${phase}_${s.key}`, phase, loop: phase === 'loop', lifetime: 0.12, size: 1.2, maxParticles: 4,
+  ...(phase === 'loop'
+    ? { rate: 14, bursts: [{ time: 0, count: 1 }] }
+    : { rate: 0, bursts: Array.from({ length: 4 }, (_, i) => ({ time: EDGE_BACK + i / 14, count: 1 })) }),
+  shape: { type: 'sphere', radius: 0.03 }, space: 'local',
+  rotation3d: [90, [s.yaw - 4, s.yaw + 4], 0], colorOverLifetime: flat(HI), ...arc(0.62, 0.12, 95),
+});
 
 /** Scream waves: thin arcs on both sides spreading out from the body, staggered: ((( ))). */
 const waves = (s: Side, phase: 'proc' | 'outro', times: number[], grow: number, first: string): Emitter => em({
@@ -75,21 +87,36 @@ const wisps = (phase: 'loop' | 'outro'): Emitter => em({
 });
 /** Sweat: faint pale drops slip down between the brackets (a low-alpha secondary for the hold). */
 const sweat = (phase: 'loop' | 'outro'): Emitter => em({
-  id: phase === 'loop' ? 'sweat' : 'sweat_out', phase, loop: phase === 'loop', lifetime: [0.4, 0.5], size: [0.07, 0.09], rate: 8,
-  maxParticles: 6, shape: { type: 'sphere', radius: 0.4 }, velocity: [0, -0.9, 0], speed: [0.05, 0.15],
-  colorOverLifetime: bandsAt([[0, HI, 0.6], [0.5, BODY, 0.45]]),
-  sizeOverLifetime: [[0, 0.4], [0.2, 1], [1, 0.6]],
-  render: { mode: 'stretched', stretch: 0.12, texture: 'streak', blend: 'alpha', intensity: 1 },
+  id: phase === 'loop' ? 'sweat' : 'sweat_out', phase, loop: phase === 'loop', lifetime: [0.4, 0.5], size: [0.1, 0.13], rate: 9,
+  maxParticles: 6, shape: { type: 'sphere', radius: 0.35 }, velocity: [0, -1.1, 0], speed: [0.05, 0.15],
+  colorOverLifetime: bandsAt([[0, CORE, 0.9], [0.3, HI, 0.8], [0.7, HI, 0.45]]),
+  sizeOverLifetime: [[0, 0.4], [0.2, 1], [1, 0.7]],
+  render: { mode: 'stretched', stretch: 0.17, texture: 'streak', blend: 'alpha', intensity: 1 },
+});
+/** Haze: big faint muted curls drifting up inside the brackets, the low-alpha layer of the hold. */
+const HAZE = mute(D[2], 0.15);
+const haze = (phase: 'loop' | 'outro'): Emitter => em({
+  id: phase === 'loop' ? 'haze' : 'haze_out', phase, loop: phase === 'loop', lifetime: [0.8, 1], size: [0.42, 0.52], rate: 3.5,
+  maxParticles: 4, bursts: phase === 'loop' ? [{ time: 0, count: 2 }] : [], shape: { type: 'sphere', radius: 0.35 },
+  velocity: [0, 0.35, 0], rotation: [0, 360], speed: [0.05, 0.1],
+  noise: { strength: 0.25, frequency: 2, scrollSpeed: 1, octaves: 1 },
+  colorOverLifetime: bandsAt([[0, HAZE, 0.26], [0.6, HAZE, 0.15]]),
+  sizeOverLifetime: [[0, 0.5], [0.25, 1], [1, 1.15]],
+  render: crescent,
 });
 
 const emitters: Emitter[] = [
+  haze('loop'),
   wisps('loop'),
   sweat('loop'),
   // Brackets: big and light in the scream, smaller and purple in the loop; they keep shaking through the outro (no
   // gap at the stop) while the last waves and the fleeing wisps play.
   ...SIDES.map((s) => shiver(s, 'intro', 1.6, bandsAt([[0, CORE, 1]]), 16)),
+  ...SIDES.map((s) => edge(s, 'loop')),
+  ...SIDES.map((s) => edge(s, 'outro')),
   ...SIDES.map((s) => shiver(s, 'loop', 1.3, flat(BODY), 14)),
   ...SIDES.map((s) => shiver(s, 'outro', 1.3, flat(BODY), 14)),
+  haze('outro'),
   wisps('outro'),
   sweat('outro'),
   // Tremble lines: short strokes pop out round the head and are gone.
@@ -98,7 +125,7 @@ const emitters: Emitter[] = [
     shape: { type: 'sphere', radius: 0.75 },
     colorOverLifetime: bandsAt([[0, HI, 1], [0.55, BODY, 1]]),
     sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 0.6]],
-    render: { mode: 'stretched', stretch: 0.2, texture: 'streak', blend: 'alpha', intensity: 1 },
+    render: { mode: 'stretched', stretch: 0.17, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
   // Scream (proc = the start flare): waves to both sides and sharp streaks.
   ...SIDES.map((s) => waves(s, 'proc', [0, 0.08, 0.16], 2.1, CORE)),
