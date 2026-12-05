@@ -91,6 +91,17 @@ export function textureSize(name: ProceduralTexture): number {
 /** True for the hard-edged masks: they carry a mip chain (`proceduralMips`) so small particles do not alias. */
 export const isHardMask = (name: ProceduralTexture): boolean => isHard(name);
 
+/** Anisotropic filtering level of the hard masks. A horizontal sprite seen at a grazing angle (the rig's side camera, ~5
+ * degrees above the ground) is minified ~10x more along one axis than the other; isotropic trilinear picks the mip of
+ * the steeper axis and blurred a hard ground ring's edge across. 16 (the common GPU maximum) is a GUESS by Claude, not
+ * set by the owner. Soft textures have no mips: anisotropy would change nothing, they keep 1. */
+export const HARD_MASK_ANISOTROPY = 16;
+
+/** Anisotropic filtering level an engine sets on a procedural texture: the same in every runtime. */
+export function textureAnisotropy(name: ProceduralTexture): number {
+  return isHard(name) ? HARD_MASK_ANISOTROPY : 1;
+}
+
 /**
  * Mip chain of a hard mask, level 0 = `size`, down to 1 px. Each level is the mask supersampled at that size (exact
  * coverage), not a box filter of the level above, so every engine uploads the same bytes for every level.
