@@ -6,9 +6,9 @@ using UnityEngine;
 
 namespace Tavlei.Fx.Testbed.Tests
 {
-    /// <summary>Spawn radius of sphere and circle emitters (Core ShapeRadius): three.quarks draws radius * u, so the
-    /// mean distance from the centre is half the radius; Unity's own shape module spawns uniform in volume / area. A quarks
-    /// point emitter scales speed by cbrt(u).</summary>
+    /// <summary>Spawn radius of sphere and circle emitters: uniform in volume / area (FXIR shape), Unity's own shape module
+    /// as is (the web moves quarks' radius * u onto the same distribution, runtimes/web/src/modules/shapes.ts). A quarks
+    /// point emitter scales speed by cbrt(u) (Core ShapeRadius.PointSpeed).</summary>
     public class SpawnRadiusTests
     {
         const int N = 1000;
@@ -44,11 +44,11 @@ namespace Tavlei.Fx.Testbed.Tests
             return sum / n;
         }
 
-        [TestCase("sphere", "world")]
-        [TestCase("sphere", "local")]
-        [TestCase("circle", "world")]
-        [TestCase("circle", "local")]
-        public void Spawn_radius_is_uniform_like_quarks(string shape, string space)
+        [TestCase("sphere", "world", 0.75f)]
+        [TestCase("sphere", "local", 0.75f)]
+        [TestCase("circle", "world", 2f / 3f)]
+        [TestCase("circle", "local", 2f / 3f)]
+        public void Spawn_radius_is_uniform_in_volume_and_area(string shape, string space, float mean)
         {
             var target = new Vector3(2f, 0.5f, -1f);
             var h = FxPlayer.Play(Burst(shape, space), target, target);
@@ -56,8 +56,8 @@ namespace Tavlei.Fx.Testbed.Tests
             {
                 h.Step(OrbFixture.Dt);
                 var ps = h.GameObject.transform.Find("core").GetComponent<ParticleSystem>();
-                // quarks: E[r] = 0.5 R (sphere and circle); Unity's own: 0.75 R (sphere), 0.67 R (circle)
-                Assert.AreEqual(0.5f, MeanRadius(ps), 0.03f, shape + " " + space);
+                // uniform: E[r] = 0.75 R (sphere), 0.67 R (circle); radius * u (quarks' own) would give 0.5 R
+                Assert.AreEqual(mean, MeanRadius(ps), 0.03f, shape + " " + space);
             }
             finally { Object.DestroyImmediate(h.GameObject); }
         }
@@ -86,7 +86,7 @@ namespace Tavlei.Fx.Testbed.Tests
         [TestCase("circle", 2f / 3f)]
         public void Unity_shape_module_alone_spawns_uniform_in_volume_and_area(string shape, float mean)
         {
-            // the premise of ShapeRadius.Remap: if Unity changes its sampling, this fails first
+            // the premise of keeping Unity's shape module as is: if Unity changes its sampling, this fails first
             var go = FxBuilder.Build(Burst(shape, "local"), null);
             try
             {

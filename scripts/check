@@ -24,7 +24,7 @@ tests() {
 }
 
 node_checks() {
-  echo "== npm ci"; npm ci --silent
+  if node scripts/linked-install.cjs; then echo "== npm ci skipped: node_modules links outside this checkout"; else echo "== npm ci"; npm ci --silent; fi
   echo "== typecheck"; npm run --silent typecheck
   echo "== npm test"; npm test --silent
   echo "== fx:check"; npm run --silent fx:check

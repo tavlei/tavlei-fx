@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T16:41:32.845Z",
+  "critic": "opus",
+  "fxHash": "68e51e0976b16c7766dc0f3f38e61be764ddd5b9bbc4df8ae79133fbabc9d784",
+  "key": {
+    "id": "movement/swim",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/swim",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 pop is fixed: the ripple ring now fades over frames 9-11 and is gone by 12. Crescent wave, white foam peak (frame 3), ring, droplets and bubbles stagger well (frames 2-8); the light-bg outro (frames 9-11) is still very faint.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -25,6 +25,8 @@ namespace Tavlei.Fx
         readonly Modules.LifeValues[] lifeValues;
         // Particle draw order as three.quarks keeps it (Core DrawOrder); null where Unity's order draws the same.
         readonly Modules.ParticleDrawOrder[] drawOrder;
+        // Death sub emitters fired for every particle that ends (Modules.DeathTriggers); null without death sub emitters.
+        readonly Modules.DeathTriggers[] deaths;
         readonly Light[] lights;
         readonly Renderer[] renderers;
         readonly List<(string kind, Action<FxEvent> cb)> listeners = new List<(string, Action<FxEvent>)>();
@@ -58,12 +60,14 @@ namespace Tavlei.Fx
             lastSpawnAt = new Vector3?[n];
             lifeValues = new Modules.LifeValues[n];
             drawOrder = new Modules.ParticleDrawOrder[n];
+            deaths = new Modules.DeathTriggers[n];
             for (var i = 0; i < n; i++)
             {
                 systems[i] = byName[fx.Emitters[i].Id];
                 withChildren[i] = Modules.SubEmitters.HasSubs(fx.Emitters[i]);
                 lifeValues[i] = Modules.LifeValues.TakeOver(systems[i], fx.Emitters[i]);
                 drawOrder[i] = Modules.ParticleDrawOrder.For(systems[i], fx.Emitters[i]);
+                deaths[i] = Modules.DeathTriggers.For(systems[i], fx.Emitters[i]);
                 if (!fx.Emitters[i].Sub)
                 {
                     emission[i] = new Emission(fx.Emitters[i], systems[i].main.duration);
@@ -161,14 +165,17 @@ namespace Tavlei.Fx
                         emission[i].Restart();
                         lastSpawnAt[i] = null; // the path of this phase starts here
                         Spawn(i, emission[i].Step(step, Free(ps)));
+                        deaths[i]?.Before();
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                     case EmitterAction.EmissionOff:
                         // phase over: no new particles, live ones finish their lifetime
+                        deaths[i]?.Before();
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                     case EmitterAction.Simulate:
                         if (emission[i] != null && play.Emitting(i)) Spawn(i, emission[i].Step(step, Free(ps)));
+                        deaths[i]?.Before();
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                 }
@@ -176,6 +183,8 @@ namespace Tavlei.Fx
             for (var i = 0; i < systems.Length; i++)
                 if (fx.Emitters[i].Collision != null) particles = Modules.Collision.KeepAboveGround(systems[i], fx.Emitters[i], particles);
             for (var i = 0; i < systems.Length; i++) particles = lifeValues[i].Apply(step, particles);
+            for (var i = 0; i < systems.Length; i++)
+                if (deaths[i] != null) particles = deaths[i].After(particles);
             for (var i = 0; i < systems.Length; i++)
                 if (drawOrder[i] != null) particles = drawOrder[i].Apply(particles);
             var events = play.Advance(step);
@@ -198,7 +207,7 @@ namespace Tavlei.Fx
             if (count <= 0) return;
             var before = ps.particleCount;
             ps.Emit(count);
-            particles = Modules.SpawnRadius.Apply(ps, fx.Emitters[i].Shape, before, particles); // the spawn radius quarks draws
+            particles = Modules.SpawnRadius.Apply(ps, fx.Emitters[i].Shape, before, particles); // the point speed quarks draws
             var n = Math.Min(emission[i].LastRate, ps.particleCount - before);
             if (n < 2 || prev == null || ps.main.simulationSpace != ParticleSystemSimulationSpace.World) return;
             var back = prev.Value - at;
