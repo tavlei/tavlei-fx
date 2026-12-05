@@ -47,8 +47,44 @@ export function grabFrame(clip: string, t: number | 'last' | 'first', env: Recor
 type L = string[];
 const SCALE = (q: string, levels: L) => ({ type: 'score', instructions: q, criteria: levels });
 
-/** Questions for a clip. Image 1 = contact sheet of 12 frames, image 2 = first frame, image 3 = last frame. */
-export function clipQuestions(prompt?: string): Record<string, unknown> {
+export type ClipSet = 'clip-v1' | 'clip-v2';
+export const DEFAULT_CLIP_SET: ClipSet = 'clip-v2';
+
+/**
+ * Questions for a clip. Image 1 = contact sheet of 12 frames, image 2 = first frame, image 3 = last frame.
+ * `clip-v1` is the first set; `clip-v2` (default) applies the critic tuning lessons: one dimension per score
+ * (readability no longer mixes the shape with the loop), yes/no flags with explicit true/false criteria for the
+ * background and isolation, and a loop flag that asks about size, position and brightness instead of "the same".
+ */
+export function clipQuestions(prompt?: string, set: ClipSet = DEFAULT_CLIP_SET): Record<string, unknown> {
+  const q = clipQuestionsV1(prompt);
+  if (set === 'clip-v1') return q;
+  q.score_readability = SCALE('How clearly does the shape of the effect read in the frames of image 1, as a game player would see it?', [
+    'No readable shape in any frame; it looks like noise, smoke everywhere or a static smear',
+    'The shape is hard to make out in most frames: a soft blob or a cloud without an outline',
+    'The shape reads at its strongest frame but is blurry or lost in several other frames',
+    'A clear shape with a defined outline in nearly every frame',
+    'A bold, crisp shape in every frame, with a bright compact core and a clear outline',
+  ]);
+  q.has_scene_background = {
+    type: 'noul',
+    instructions: 'Outside the effect, does any frame of image 1 show a background that is not black: a floor, ground, sky, horizon, wall, fabric, room or landscape?',
+    criteria: { true: 'A surface, a horizon line, a texture or a lit room is visible behind or below the effect in at least one frame.', false: 'Everything outside the effect is black or near-black in every frame, apart from the glow of the effect itself.' },
+  };
+  q.has_person_or_character = {
+    type: 'noul',
+    instructions: 'Does any frame show a person, a character, an animal, a hand or a face?',
+    criteria: { true: 'A human or animal body part or a character is visible in at least one frame.', false: 'Only the effect (fire, smoke, light, sparks) is visible.' },
+  };
+  q.loops_seamlessly = {
+    type: 'noul',
+    instructions: 'Do the first frame (image 2) and the last frame (image 3) show the effect at about the same size, position and brightness, so that jumping from the last frame back to the first would not be noticed?',
+    criteria: { true: 'Both frames show the effect at a similar size, place and brightness; small changes of detail inside a flame do not matter.', false: 'One of the two frames is empty, much smaller, much brighter or in another place.' },
+  };
+  return q;
+}
+
+function clipQuestionsV1(prompt?: string): Record<string, unknown> {
   const q: Record<string, unknown> = {
     score_isolation: SCALE('How cleanly is the effect isolated on a black background in the frames of image 1?', [
       'A full scene or environment with ground, sky or objects; the effect is a small part of it',
@@ -94,6 +130,8 @@ export type ClipJudgement = {
   v: 1;
   clip: string;
   model: string;
+  /** Question set (absent in sidecars written before clip-v2: clip-v1). */
+  questions?: ClipSet;
   at: string;
   /** Jev takes images, not video: the clip is judged from keyframes. */
   input: { kind: 'keyframes'; frames: number; times: number[]; width: number; height: number; duration: number; images: string[] };
@@ -117,18 +155,18 @@ export function clipVerdict(scores: Record<string, number>, noul: Record<string,
   return mean >= 7 ? 'usable' : 'maybe';
 }
 
-export type JudgeOpts = { env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: string; prompt?: string };
+export type JudgeOpts = { env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: string; prompt?: string; questions?: ClipSet };
 
 type Answer = { type: string; score?: number; probabilities?: Record<string, number>; noul?: number };
 
-export function mapClipAnswers(clipName: string, res: { answers?: Record<string, Answer>; usage?: { input_tokens?: number; output_tokens?: number; cost?: number } }, input: ClipJudgement['input'], cfg: JevCfg, latencyMs: number, at: string, prompt?: string): ClipJudgement {
+export function mapClipAnswers(clipName: string, res: { answers?: Record<string, Answer>; usage?: { input_tokens?: number; output_tokens?: number; cost?: number } }, input: ClipJudgement['input'], cfg: JevCfg, latencyMs: number, at: string, prompt?: string, set: ClipSet = DEFAULT_CLIP_SET): ClipJudgement {
   const answers = res.answers;
   if (!answers) throw new Error('response has no "answers"');
   const scores: Record<string, number> = {};
   const positions: Record<string, number> = {};
   const probabilities: Record<string, Record<string, number>> = {};
   const noul: Record<string, number> = {};
-  for (const id of Object.keys(clipQuestions(prompt))) {
+  for (const id of Object.keys(clipQuestions(prompt, set))) {
     const a = answers[id];
     if (id.startsWith('score_')) {
       if (!a || a.type !== 'score' || typeof a.score !== 'number' || a.score < 0 || a.score > 4) throw new Error(`answer ${id} is missing or outside the five levels`);
@@ -141,13 +179,14 @@ export function mapClipAnswers(clipName: string, res: { answers?: Record<string,
       noul[id] = a.noul;
     }
   }
-  const vals = Object.values(scores);
-  // mean on a 1-10 scale (the five levels doubled) so it reads like the critic means
+  // mean on a 1-10 scale (the five levels doubled) so it reads like the critic means; clip-v2 uses the
+  // probability-weighted positions, clip-v1 the rounded levels
+  const vals = set === 'clip-v1' ? Object.values(scores) : Object.values(positions);
   const mean = Math.round((vals.reduce((x, y) => x + y, 0) / vals.length) * 2 * 10) / 10;
   void cfg;
   const u = res.usage;
   return {
-    v: 1, clip: clipName, model: cfg.model, at, input, scores, positions, probabilities, noul, mean,
+    v: 1, clip: clipName, model: cfg.model, questions: set, at, input, scores, positions, probabilities, noul, mean,
     verdict: clipVerdict(scores, noul, mean), verdictRule: { status: 'guess', text: VERDICT_RULE },
     usage: { inputTokens: u?.input_tokens ?? 0, outputTokens: u?.output_tokens ?? 0, costUsd: typeof u?.cost === 'number' ? u.cost : null },
     latencyMs,
@@ -189,7 +228,8 @@ export async function judgeClip(clip: string, cfg: JevCfg, opts: JudgeOpts = {})
   } catch (e) {
     return empty(`clip input: ${(e as Error).message}`);
   }
-  const body = JSON.stringify({ model: cfg.model, state, questions: clipQuestions(opts.prompt) });
+  const set = opts.questions ?? DEFAULT_CLIP_SET;
+  const body = JSON.stringify({ model: cfg.model, state, questions: clipQuestions(opts.prompt, set) });
   const doFetch = opts.fetchImpl ?? fetch;
   let lastErr = '';
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -204,7 +244,7 @@ export async function judgeClip(clip: string, cfg: JevCfg, opts: JudgeOpts = {})
         return empty(lastErr, input);
       }
       try {
-        return mapClipAnswers(name, JSON.parse(text), input, cfg, Date.now() - t0, at, opts.prompt);
+        return mapClipAnswers(name, JSON.parse(text), input, cfg, Date.now() - t0, at, opts.prompt, set);
       } catch (e) {
         return empty(`Jev answer not usable: ${(e as Error).message}`, input);
       }

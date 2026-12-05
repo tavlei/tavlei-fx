@@ -711,11 +711,11 @@
           "t": 1
         }
       ],
-      "gravity": 6,
+      "gravity": 4,
       "id": "impact_sparks",
       "lifetime": [
-        0.3,
-        0.55
+        0.22,
+        0.38
       ],
       "loop": false,
       "maxParticles": 60,
@@ -749,8 +749,8 @@
       ],
       "space": "world",
       "speed": [
-        2.5,
-        5
+        1.4,
+        2.6
       ]
     },
     {

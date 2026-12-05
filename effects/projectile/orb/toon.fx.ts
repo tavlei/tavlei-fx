@@ -61,11 +61,13 @@ const emitters: Emitter[] = [
   },
   {
     id: 'impact_sparks', phase: 'impact', anchor: 'target', loop: false, maxParticles: 60,
-    lifetime: [0.3, 0.55], speed: [2.5, 5], size: [0.05, 0.09], rate: 0, bursts: [{ time: 0, count: 40 }],
+    // Short burst (toon impact sparks are short): the farthest spark stays within about 1 world unit of the target,
+    // inside the room the rig leaves beside `to` (spec/render-rig.json fromToAbout).
+    lifetime: [0.22, 0.38], speed: [1.4, 2.6], size: [0.05, 0.09], rate: 0, bursts: [{ time: 0, count: 40 }],
     shape: { type: 'cone', angle: 50, radius: 0.05 }, space: 'world',
     colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [1, 0.3]],
-    gravity: 6,
+    gravity: 4,
     render: { mode: 'stretched', stretch: 0.12, texture: 'soft_circle', blend: 'additive', intensity: 1 },
   },
   {
