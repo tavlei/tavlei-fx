@@ -1,0 +1,32 @@
+{
+  "name": "wan_arcane_burst_s42",
+  "fps": 12.642,
+  "frames": 64,
+  "cols": 8,
+  "rows": 8,
+  "cell": 256,
+  "loop": false,
+  "alpha": "straight; colour un-premultiplied from emission-over-black",
+  "source": {
+    "file": "frames",
+    "fps": 16.0,
+    "range": [
+      0,
+      81
+    ],
+    "crop": [
+      480,
+      0.5,
+      0.5
+    ],
+    "black": 0.06,
+    "alpha_gamma": 1.0,
+    "crossfade": 0,
+    "edge_fade": null
+  },
+  "stats": {
+    "border_luma_p99_max": 252.85,
+    "border_luma_p99_median": 237.12,
+    "frames_with_dirty_border": 73
+  }
+}
