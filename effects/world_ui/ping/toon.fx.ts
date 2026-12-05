@@ -32,7 +32,7 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const bandsOf = (p: Palette) =>
   p === NEUTRAL
     ? { ink: p[0], shade: p[1], body: p[2], hi: p[2], core: p[4] }
-    : { ink: p[1], shade: mute(p[2], 0.15), body: mute(p[3], 0.05), hi: p[3], core: p[4] };
+    : { ink: p[1], shade: mute(p[2], 0.15), body: '#f9d66d', hi: p[3], core: p[4] }; // holy body: a real gold band between p[2] and p[3] (#fce99c was indistinguishable from hi)
 
 function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render' | 'colorOverLifetime'> & Partial<Emitter>): Emitter {
   return { anchor: 'source', loop: false, maxParticles: 2, speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', ...o };

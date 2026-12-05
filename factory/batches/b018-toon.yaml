@@ -318,7 +318,7 @@ jobs:
     key:
       id: world_ui/ping
       style: toon
-    renderedHash: b274634522042e0b275e7afae25000baecf97a09f9400f6526ce70e6f5498922
+    renderedHash: 3eea34c439b23e752474f49a30990073c33c7be42e463d1e0ab5ed8a95b16424
     rounds: 0
     state: critic
 localFilter: on

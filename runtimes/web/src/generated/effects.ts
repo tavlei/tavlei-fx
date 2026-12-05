@@ -439744,22 +439744,22 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 1,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.4
             },
             {
               "a": 1,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.7
             },
             {
               "a": 0.5,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.7
             },
             {
               "a": 0.5,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 1
             }
           ],
@@ -439808,12 +439808,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 1,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.45
             },
             {
               "a": 1,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 1
             }
           ],
@@ -439830,22 +439830,22 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.85,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.6
             },
             {
               "a": 0.85,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.82
             },
             {
               "a": 0.45,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.82
             },
             {
               "a": 0.45,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 1
             }
           ],
@@ -439894,22 +439894,22 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.45
             },
             {
               "a": 0.8,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.75
             },
             {
               "a": 0.4,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.75
             },
             {
               "a": 0.4,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 1
             }
           ],
@@ -439958,12 +439958,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 1,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.5
             },
             {
               "a": 1,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.8
             },
             {
@@ -439990,12 +439990,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 1,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 0.3
             },
             {
               "a": 1,
-              "color": "#fce99c",
+              "color": "#f9d66d",
               "t": 1
             }
           ],
@@ -440364,12 +440364,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 1,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.45
           },
           {
             "a": 1,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 1
           }
         ],
@@ -440500,22 +440500,22 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 1,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.4
           },
           {
             "a": 1,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.7
           },
           {
             "a": 0.5,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.7
           },
           {
             "a": 0.5,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 1
           }
         ],
@@ -440671,22 +440671,22 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.45
           },
           {
             "a": 0.8,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.75
           },
           {
             "a": 0.4,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.75
           },
           {
             "a": 0.4,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 1
           }
         ],
@@ -440840,22 +440840,22 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.85,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.6
           },
           {
             "a": 0.85,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.82
           },
           {
             "a": 0.45,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.82
           },
           {
             "a": 0.45,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 1
           }
         ],
@@ -440923,12 +440923,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 1,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.5
           },
           {
             "a": 1,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.8
           },
           {
@@ -441084,12 +441084,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 1,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#fce99c",
+            "color": "#f9d66d",
             "t": 1
           }
         ],
