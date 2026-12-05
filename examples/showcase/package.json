@@ -1,0 +1,19 @@
+{
+  "name": "tavlei-fx-showcase",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "A small arena that plays every tavlei-fx effect with the public API: play, loop, status, onHit, camera shake. Installs the package from a local checkout (the repo is private until launch).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "tavlei-fx": "file:../../runtimes/web",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.1"
+  }
+}
