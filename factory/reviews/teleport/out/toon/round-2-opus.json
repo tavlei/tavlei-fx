@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:37:53.215Z",
+  "critic": "opus",
+  "fxHash": "93d22bf47a6dc8c58e775c93089e5d2099bc4496a125162e2b9c1f5a248dd2a6",
+  "key": {
+    "id": "teleport/out",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "teleport/out",
+    "fixes": [
+      {
+        "change": "the star flash lands at frame 6, after the beam already peaked in frames 3-4, so there are two climaxes and anticipation+impact is ~half the clip: move the flash to the beam's launch (frame 3-4) or shorten the ring-shrink/beam phase so the hit is within the first third",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      },
+      {
+        "change": "beam tips are feathered and frame 4 has a soft dark halo around the beam (smear on light bg): hard-clip the beam mask and drop the blurred outline",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "dark element: dark purple puffs in frames 9-12 vanish on the dark bg; give them a lighter mid band or outline",
+        "criterion": "readability",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Ring shrinks (1-2), beam shoots up (3-5), star flash (6), ring re-expands with star burst (7-8), ring and sparks fade (9-12), readable on light bg with outlines. The flash in frame 6 arrives after the beam peak in 3-4, so the hit reads late and the timing feels two-beat. Beam tips in frames 3-5 and the halo in frame 4 are soft blurs, against toon hard edges.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
