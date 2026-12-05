@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:40:46.007Z",
+  "critic": "opus",
+  "fxHash": "2525d78cd5c7806054bc9f844613aa6241ac549d6bac3c636358d28e07baa812",
+  "key": {
+    "id": "ground_slam/crack",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/crack",
+    "fixes": [
+      {
+        "change": "the lit crack is swapped for a wider, blobbier dull decal between frames 10 and 11, and the pale-tube crack of frames 3-4 is swapped for the dark-fissure crack in frame 5: use one crack geometry throughout and crossfade colour/alpha over 2-3 frames instead of switching layers",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "on the dark sheet the fissure core is near-black, so the crack reads as hollow outlined tubes/roots (frames 5-10); fill the fissure with the element's bright core band (hot crack) and keep the rim the darker band, and give the crack lip a hard dark edge so the pale frame-3 lines do not wash out on the light sheet (ice, lightning)",
+        "criterion": "readability",
+        "layer": "decal"
+      },
+      {
+        "change": "the frame-3 ring is the brightest, widest thing on screen and sits over the crack; drop its value/opacity a band below the crack, and lift the smoke puffs a value step on the dark sheet (frames 5-7 they are almost invisible)",
+        "criterion": "value_colour",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "Good beat order: dim telegraph ring (1), outlined flash star (2), crack burst with ring (3), dust and sparks (4-7), crack holding (8-10). Two visible layer swaps hurt it: pale tubes become dark fissures between frames 4 and 5, and the lit crack pops to a differently shaped dull decal between frames 10 and 11; crack edges are wobbly and slightly soft in frames 5-10. Worst elements are ice and lightning: on the light sheet the frame-3 crack and ring are pale enough to nearly vanish, and on every dark sheet the crack reads as outlined noodles rather than a fissure (frames 5-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

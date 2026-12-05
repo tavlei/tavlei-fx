@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:40:42.716Z",
+  "critic": "opus",
+  "fxHash": "11eb1dd79d372b9e9280a395ea199f8168ae4c809a36a5326e1e5d3b3c8ce894",
+  "key": {
+    "id": "nova/pulse",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "nova/pulse",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clean toon read: anticipation dot (1-2), one-frame cream flash with scale pop (3), banded ground ring with outline (4-9), lobed alpha puffs and a star decal that outlives everything (10-11), empty end (12); light sheet keeps the silhouette at 3-8. Worst element is dark: on frames 1-11 it is the same mid-purple as arcane with no darker value identity, and holy's olive-brown puffs (7-9) read muddy; lightning has no element-specific shape either. Minor: the ring barely travels outward after frame 5 (5-9 same radius), the centre puff clump at 6-7 merges into one blob, and a soft grey halo hugs the ring on the light sheet (7-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

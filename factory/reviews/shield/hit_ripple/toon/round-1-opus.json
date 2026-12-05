@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:04:28.570Z",
+  "critic": "opus",
+  "fxHash": "22628801b3c2eb1b66306c7507830af696dbf5c75f9950dafa6cf6db209dfeaf",
+  "key": {
+    "id": "shield/hit_ripple",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/hit_ripple",
+    "fixes": [
+      {
+        "change": "fade or stepped-dissolve the dim shell over frames 9-10 instead of cutting it from visible to gone between frame 9 and 10, and remove the soft ground smudge under the bubble in frames 1-3",
+        "criterion": "technical",
+        "layer": "fresnel_rim"
+      },
+      {
+        "change": "spawn the impact star and ripple at the attacker-facing (left) surface of the bubble, not dead centre (frames 1-2), and make the ripple one fat bright ring that travels across the shell; the current nested centre rings (3-4) read as a target/button, not a hit on a dome",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "hard-step the rim to 2 bands: frames 4 and 6-7 show soft-edged gradients and 5+ stacked bands (pink, violet, blue, navy)",
+        "criterion": "style_fidelity",
+        "layer": "fresnel_rim"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "Frames 1-2 put the white impact star in the centre of an opaque disc while sparks fly off the left side (3-7), so the contact point and ripple origin disagree and the shield reads as a flat button. The rim goes soft and multi-banded in frames 4 and 6-7, and the dim shell is still fully drawn at frame 9 then pops off at frame 10. Tech is about equal to arcane; light sheet reads, though frames 8-9 turn grey.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

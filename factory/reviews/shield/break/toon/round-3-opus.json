@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:06:53.504Z",
+  "critic": "opus",
+  "fxHash": "d3383f8e4c295784fefc3ae392ede24035e3d26228685aa6d40c21f59c32c245",
+  "key": {
+    "id": "shield/break",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/break",
+    "fixes": [
+      {
+        "change": "Make the bubble interior mostly transparent (low-alpha inner band) so frames 1-3 read as a 2-band fresnel shell, not an opaque flat disc/coin.",
+        "criterion": "style_fidelity",
+        "layer": "fresnel_rim"
+      },
+      {
+        "change": "Add a thin fast break ripple ring at the burst on frame 4 that dies by frame 6, before the shards, so the break has a secondary layer besides shards.",
+        "criterion": "layering_richness",
+        "layer": "ring"
+      },
+      {
+        "change": "Replace the symmetric 6-point star inside the bubble (frames 2-3) with jagged, asymmetric crack lines running to the rim so it reads as cracking, not a compass emblem.",
+        "criterion": "readability",
+        "layer": "crack"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Anticipation (frames 1-3 bubble with growing crack), a clear burst on frame 4 and a staggered shard fall with magenta-to-violet cooling over frames 5-11 read as a break, with a clean empty frame 12 and good light-bg outline (light frames 1-4). But the bubble in frames 1-3 is an opaque flat disc and the symmetric star in frames 2-3 reads as an emblem rather than cracks, and there is no break ring or flash layer beside the shards (frames 4-6). Ice matches arcane in quality (dark/light frames 1-11).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
