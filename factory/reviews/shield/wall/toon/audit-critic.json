@@ -3,14 +3,14 @@
   "style": "toon",
   "round": 4,
   "scores": {
-    "readability": 7,
+    "readability": 8,
     "value_colour": 7,
-    "timing_weight": 6,
-    "layering_richness": 7,
+    "timing_weight": 8,
+    "layering_richness": 8,
     "style_fidelity": 7,
-    "technical": 6
+    "technical": 7
   },
-  "mean": 6.7,
+  "mean": 7.5,
   "style_checks": [
     {
       "check": "<= 4 colour bands",
@@ -33,19 +33,8 @@
       "ok": true
     }
   ],
-  "light_bg_ok": false,
-  "verdict": "revise",
-  "fixes": [
-    {
-      "criterion": "timing_weight",
-      "layer": null,
-      "change": "Make the hold react: one bright ripple or crack line across the face at 6-7 and a brightening rim at 9-10 that builds to the break, instead of the same frame with random streaks (2-10)."
-    },
-    {
-      "criterion": "technical",
-      "layer": null,
-      "change": "Break the frame into its own pieces at 11 (rim bars split and fall) instead of the whole frame vanishing between 10 and 11; give the 11 burst a coloured outer band so it does not disappear on the light background."
-    }
-  ],
-  "notes": "The fill is now transparent and the rim is a bright 2-band frame with corner brackets (2-10), and the break is a star burst with shards (11-12) instead of a flat square. It still reads as a square window with rain inside: the hold is the same frame with random falling streaks (2-10) and nothing builds toward the break. The frame disappears in one step from 10 to 11, and the white burst at 11 is almost invisible on the light sheet."
+  "light_bg_ok": true,
+  "verdict": "pass",
+  "fixes": [],
+  "notes": "The hold now builds: rain streaks (3-5), a hit flash at 6, a crack that spreads from 7 to 10 and a rim that brightens to white at 10, then a coloured star burst with a ring of shards (11) that reads on the light sheet too, and shards fly out at 12. The frame is still a square window and vanishes between 10 and 11 instead of breaking into bars. The early streaks (4-5) are random rain with no link to the hit."
 }

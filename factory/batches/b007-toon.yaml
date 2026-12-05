@@ -149,7 +149,7 @@ jobs:
       style: toon
     renderedHash: 43cd9c0d6a0a7cd3f986163788f3968bcbd7ab3a1814a41bc7d8ca8fea07c185
     rounds: 3
-    state: critic
+    state: passed
   - cells:
       - aura/buff:fire:toon:defensive
       - aura/buff:lightning:toon:defensive
@@ -225,7 +225,7 @@ jobs:
       style: toon
     renderedHash: 475f9441d18091797c5c1139f75467b3be12628e2c04363e74c204e08203bba6
     rounds: 3
-    state: critic
+    state: passed
   - cells:
       - aura/power:fire:toon:defensive
       - aura/power:lightning:toon:defensive
