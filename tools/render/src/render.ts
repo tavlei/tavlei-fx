@@ -39,6 +39,10 @@ export type RenderOptions = {
   assetRoot?: string;
   /** Rig view (view.ts): overrides the effect's `rigView`; default side. */
   view?: string;
+  /** Scene background colour (default the rig's `background`); the light pass of the checks uses `lightBackground`. */
+  background?: string;
+  /** Also return `seam`: two frames one loop period apart (loop/compound only). */
+  seam?: boolean;
 };
 
 /** events.json entry: a clock event and the step it came out of (0 for the start events). */
@@ -49,7 +53,13 @@ export type RunOutput = {
   events: EventOut[];
   counts: { frames: { particles: number; systems: number }[] };
   metrics: Metrics;
+  seam?: Buffer[];
 };
+
+/** spec/render-rig.json. */
+export function loadRig(): { lightBackground: string } & Record<string, unknown> {
+  return JSON.parse(readFileSync(rigPath, 'utf8'));
+}
 
 export type Runner = { run(opts: RenderOptions): Promise<RunOutput>; close(): Promise<void> };
 
@@ -87,12 +97,12 @@ export async function createRunner(): Promise<Runner> {
         await page.goto('about:blank');
         await page.addScriptTag({ content: code });
         const res = (await page.evaluate(
-          ([f, r, e, s, k, v]) => (window as unknown as { renderRun: (...a: unknown[]) => Promise<unknown> }).renderRun(f, r, e, s, k, v),
-          [fx, rig, element, opts.seed, opts.renderer ?? 'webgl', view] as const,
-        )) as Omit<RunOutput, 'frames'> & { frames: string[] };
+          ([f, r, e, s, k, v, b, m]) => (window as unknown as { renderRun: (...a: unknown[]) => Promise<unknown> }).renderRun(f, r, e, s, k, v, b, m),
+          [fx, rig, element, opts.seed, opts.renderer ?? 'webgl', view, opts.background, opts.seam ?? false] as const,
+        )) as Omit<RunOutput, 'frames' | 'seam'> & { frames: string[]; seam?: string[] };
         if (errors.length) throw new Error(errors.join('\n'));
         const frames = res.frames.map((u) => Buffer.from(u.slice(u.indexOf(',') + 1), 'base64'));
-        return { ...res, frames };
+        return { ...res, frames, seam: res.seam?.map((u) => Buffer.from(u.slice(u.indexOf(',') + 1), 'base64')) };
       } finally {
         await page.close();
       }
