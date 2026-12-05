@@ -156,7 +156,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 3.03% on light vs 3.19% on dark (need >=
+      - detail: "peak frame_04.png: coverage 2.63% on light vs 2.82% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -164,7 +164,7 @@ jobs:
     key:
       id: weapon_trail/enchant
       style: toon
-    renderedHash: 396aad052456b1f3d3f05a9edd4334de9919aa1c707735cd3645dfdd6098ad20
+    renderedHash: cbbde607f6be16c2609159844a9da2911be8e42dc1c197dd8b3ea345ca9a97b3
     rounds: 3
     state: critic
   - cells:
@@ -191,7 +191,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 1.82% on light vs 3.38% on dark (need >=
+      - detail: "peak frame_07.png: coverage 1.93% on light vs 3.67% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -199,7 +199,7 @@ jobs:
     key:
       id: weapon_trail/glow
       style: toon
-    renderedHash: 4eeb8e9dac34e016d54f30d8684b1cbbf0737e5494fc43cc869733be48d3f760
+    renderedHash: e545eaf5442439d32e1d905973d6001e80a806c9e08af89b31ea84293d4b32cb
     rounds: 3
     state: critic
   - cells:
@@ -226,7 +226,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 3.06% on light vs 3.15% on dark (need >=
+      - detail: "peak frame_07.png: coverage 2.72% on light vs 2.98% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -234,9 +234,9 @@ jobs:
     key:
       id: weapon_trail/ribbon
       style: toon
-    renderedHash: 526c5dee4816faa4f41eb20452f33f754d6254c96b9b38d15e4362049e353d94
+    renderedHash: 84ce4f31ac2a1a5df8eb1b8b45113c74d723717f9cc88d7d6bfe502334e0c42e
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - cast/channel:fire:toon:basic
       - cast/channel:lightning:toon:basic
@@ -262,13 +262,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.755, coverageRatio 0.990, histDistance 0.029
+      - detail: gridIou 0.703, coverageRatio 0.974, histDistance 0.026
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 9.62% on light vs 10.42% on dark (need >=
+      - detail: "peak frame_10.png: coverage 6.33% on light vs 10.40% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -276,9 +276,9 @@ jobs:
     key:
       id: cast/channel
       style: toon
-    renderedHash: 343323364eb3781214e7f15e77cf8784a8edbdfcc0b6c1868101181e1db8b22b
+    renderedHash: 3272a4569d78e1655f9c30c625795ed4c63541e0d16c512b4993076d9b61d690
     rounds: 3
-    state: escalated
+    state: critic
   - cells:
       - cast/charge:fire:toon:basic
       - cast/charge:lightning:toon:basic

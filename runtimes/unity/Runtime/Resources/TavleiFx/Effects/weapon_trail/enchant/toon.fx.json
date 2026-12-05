@@ -184,19 +184,19 @@
         ],
         "swoosh": [
           {
-            "a": 1,
-            "color": "#ffb23a",
+            "a": 0,
+            "color": "#ee5a14",
             "t": 0
           },
           {
-            "a": 1,
-            "color": "#ffb23a",
-            "t": 0.3
+            "a": 0,
+            "color": "#ee5a14",
+            "t": 0.13
           },
           {
             "a": 1,
             "color": "#ee5a14",
-            "t": 0.3
+            "t": 0.13
           },
           {
             "a": 1,
@@ -206,9 +206,19 @@
         ],
         "swoosh_back": [
           {
-            "a": 1,
+            "a": 0,
             "color": "#a3200c",
             "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#a3200c",
+            "t": 0.13
+          },
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 0.13
           },
           {
             "a": 1,
@@ -218,19 +228,19 @@
         ],
         "swoosh_hot": [
           {
-            "a": 1,
-            "color": "#fff2c8",
+            "a": 0,
+            "color": "#ffb23a",
             "t": 0
           },
           {
-            "a": 1,
-            "color": "#fff2c8",
-            "t": 0.4
+            "a": 0,
+            "color": "#ffb23a",
+            "t": 0.18
           },
           {
             "a": 1,
             "color": "#ffb23a",
-            "t": 0.4
+            "t": 0.18
           },
           {
             "a": 1,
@@ -422,19 +432,19 @@
         ],
         "swoosh": [
           {
-            "a": 1,
-            "color": "#b5ebf7",
+            "a": 0,
+            "color": "#5ec4e6",
             "t": 0
           },
           {
-            "a": 1,
-            "color": "#b5ebf7",
-            "t": 0.3
+            "a": 0,
+            "color": "#5ec4e6",
+            "t": 0.13
           },
           {
             "a": 1,
             "color": "#5ec4e6",
-            "t": 0.3
+            "t": 0.13
           },
           {
             "a": 1,
@@ -444,9 +454,19 @@
         ],
         "swoosh_back": [
           {
-            "a": 1,
+            "a": 0,
             "color": "#2a6f9c",
             "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#2a6f9c",
+            "t": 0.13
+          },
+          {
+            "a": 1,
+            "color": "#2a6f9c",
+            "t": 0.13
           },
           {
             "a": 1,
@@ -456,19 +476,19 @@
         ],
         "swoosh_hot": [
           {
-            "a": 1,
-            "color": "#f2fcff",
+            "a": 0,
+            "color": "#b5ebf7",
             "t": 0
           },
           {
-            "a": 1,
-            "color": "#f2fcff",
-            "t": 0.4
+            "a": 0,
+            "color": "#b5ebf7",
+            "t": 0.18
           },
           {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.4
+            "t": 0.18
           },
           {
             "a": 1,
@@ -660,19 +680,19 @@
         ],
         "swoosh": [
           {
-            "a": 1,
-            "color": "#cfe0ff",
+            "a": 0,
+            "color": "#8fa8ff",
             "t": 0
           },
           {
-            "a": 1,
-            "color": "#cfe0ff",
-            "t": 0.3
+            "a": 0,
+            "color": "#8fa8ff",
+            "t": 0.13
           },
           {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.3
+            "t": 0.13
           },
           {
             "a": 1,
@@ -682,9 +702,19 @@
         ],
         "swoosh_back": [
           {
-            "a": 1,
+            "a": 0,
             "color": "#5148c8",
             "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#5148c8",
+            "t": 0.13
+          },
+          {
+            "a": 1,
+            "color": "#5148c8",
+            "t": 0.13
           },
           {
             "a": 1,
@@ -694,19 +724,19 @@
         ],
         "swoosh_hot": [
           {
-            "a": 1,
-            "color": "#fbfcff",
+            "a": 0,
+            "color": "#cfe0ff",
             "t": 0
           },
           {
-            "a": 1,
-            "color": "#fbfcff",
-            "t": 0.4
+            "a": 0,
+            "color": "#cfe0ff",
+            "t": 0.18
           },
           {
             "a": 1,
             "color": "#cfe0ff",
-            "t": 0.4
+            "t": 0.18
           },
           {
             "a": 1,
@@ -898,19 +928,19 @@
         ],
         "swoosh": [
           {
-            "a": 1,
-            "color": "#f2c98a",
+            "a": 0,
+            "color": "#c88a4a",
             "t": 0
           },
           {
-            "a": 1,
-            "color": "#f2c98a",
-            "t": 0.3
+            "a": 0,
+            "color": "#c88a4a",
+            "t": 0.13
           },
           {
             "a": 1,
             "color": "#c88a4a",
-            "t": 0.3
+            "t": 0.13
           },
           {
             "a": 1,
@@ -920,9 +950,19 @@
         ],
         "swoosh_back": [
           {
-            "a": 1,
+            "a": 0,
             "color": "#6e5a4a",
             "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#6e5a4a",
+            "t": 0.13
+          },
+          {
+            "a": 1,
+            "color": "#6e5a4a",
+            "t": 0.13
           },
           {
             "a": 1,
@@ -932,19 +972,19 @@
         ],
         "swoosh_hot": [
           {
-            "a": 1,
-            "color": "#fff4e0",
+            "a": 0,
+            "color": "#f2c98a",
             "t": 0
           },
           {
-            "a": 1,
-            "color": "#fff4e0",
-            "t": 0.4
+            "a": 0,
+            "color": "#f2c98a",
+            "t": 0.18
           },
           {
             "a": 1,
             "color": "#f2c98a",
-            "t": 0.4
+            "t": 0.18
           },
           {
             "a": 1,
@@ -1084,9 +1124,19 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 1,
+          "a": 0,
           "color": "#a3200c",
           "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#a3200c",
+          "t": 0.13
+        },
+        {
+          "a": 1,
+          "color": "#a3200c",
+          "t": 0.13
         },
         {
           "a": 1,
@@ -1095,11 +1145,11 @@
         }
       ],
       "id": "swoosh_back",
-      "lifetime": 0.24,
-      "loop": true,
-      "maxParticles": 100,
+      "lifetime": 0.68,
+      "loop": false,
+      "maxParticles": 1,
       "phase": "travel",
-      "rate": 400,
+      "rate": 0,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1110,23 +1160,43 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.4,
-      "sizeOverLifetime": [
-        [
-          0,
-          1
+      "size": 0.42,
+      "space": "local",
+      "speed": 0,
+      "trail": {
+        "colorOverTrail": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
         ],
-        [
-          0.6,
-          0.8
-        ],
-        [
-          1,
-          0
+        "lifetime": 0.411764705882353,
+        "minVertexDistance": 0,
+        "width": [
+          [
+            0,
+            0.12
+          ],
+          [
+            0.22,
+            1
+          ],
+          [
+            0.6,
+            0.62
+          ],
+          [
+            1,
+            0.05
+          ]
         ]
-      ],
-      "space": "world",
-      "speed": 0
+      }
     },
     {
       "anchor": "projectile",
@@ -1138,19 +1208,19 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 1,
-          "color": "#ffb23a",
+          "a": 0,
+          "color": "#ee5a14",
           "t": 0
         },
         {
-          "a": 1,
-          "color": "#ffb23a",
-          "t": 0.3
+          "a": 0,
+          "color": "#ee5a14",
+          "t": 0.13
         },
         {
           "a": 1,
           "color": "#ee5a14",
-          "t": 0.3
+          "t": 0.13
         },
         {
           "a": 1,
@@ -1159,11 +1229,11 @@
         }
       ],
       "id": "swoosh",
-      "lifetime": 0.22,
-      "loop": true,
-      "maxParticles": 92,
+      "lifetime": 0.68,
+      "loop": false,
+      "maxParticles": 1,
       "phase": "travel",
-      "rate": 400,
+      "rate": 0,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1174,23 +1244,43 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
-      "sizeOverLifetime": [
-        [
-          0,
-          1
+      "size": 0.32,
+      "space": "local",
+      "speed": 0,
+      "trail": {
+        "colorOverTrail": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
         ],
-        [
-          0.6,
-          0.8
-        ],
-        [
-          1,
-          0
+        "lifetime": 0.411764705882353,
+        "minVertexDistance": 0,
+        "width": [
+          [
+            0,
+            0.12
+          ],
+          [
+            0.22,
+            1
+          ],
+          [
+            0.6,
+            0.62
+          ],
+          [
+            1,
+            0.05
+          ]
         ]
-      ],
-      "space": "world",
-      "speed": 0
+      }
     },
     {
       "anchor": "projectile",
@@ -1202,19 +1292,19 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 1,
-          "color": "#fff2c8",
+          "a": 0,
+          "color": "#ffb23a",
           "t": 0
         },
         {
-          "a": 1,
-          "color": "#fff2c8",
-          "t": 0.4
+          "a": 0,
+          "color": "#ffb23a",
+          "t": 0.18
         },
         {
           "a": 1,
           "color": "#ffb23a",
-          "t": 0.4
+          "t": 0.18
         },
         {
           "a": 1,
@@ -1223,11 +1313,11 @@
         }
       ],
       "id": "swoosh_hot",
-      "lifetime": 0.14,
-      "loop": true,
-      "maxParticles": 61,
+      "lifetime": 0.56,
+      "loop": false,
+      "maxParticles": 1,
       "phase": "travel",
-      "rate": 400,
+      "rate": 0,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1238,23 +1328,43 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.14,
-      "sizeOverLifetime": [
-        [
-          0,
-          1
+      "size": 0.15,
+      "space": "local",
+      "speed": 0,
+      "trail": {
+        "colorOverTrail": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
         ],
-        [
-          0.6,
-          0.8
-        ],
-        [
-          1,
-          0
+        "lifetime": 0.2857142857142857,
+        "minVertexDistance": 0,
+        "width": [
+          [
+            0,
+            0.12
+          ],
+          [
+            0.22,
+            1
+          ],
+          [
+            0.6,
+            0.62
+          ],
+          [
+            1,
+            0.05
+          ]
         ]
-      ],
-      "space": "world",
-      "speed": 0
+      }
     },
     {
       "aim": true,

@@ -1,9 +1,9 @@
 // cast/channel, toon: a precast loop at the caster's hands while a spell is channelled. Intro: a banded core pops in
 // with a scale overshoot and a ring snaps out. Loop: energy streams in (streaks, brightening as they near the hands, fly inward from all around),
-// hard crescent arcs sweep in onto the hands at random angles, and the core (dark outline, saturated mid band, near-white heart)
+// partly see-through crescent arcs sweep in onto the hands at random angles, and the core (dark outline, saturated mid band, near-white heart)
 // pulses at the centre with a few crackle stars; no light and no soft glow, the flat bands carry it. Outro: the core
-// swells and pops into a star flash, the hand-off to the delivery effect. One look recoloured per element from its taxonomy ramp; dark inverts the value order (a black heart
-// edged in lilac). Basic tier: small, few layers. Numbers are art, tuned by eye on the factory renders; none is a target.
+// swells and pops into a star flash, the hand-off to the delivery effect. One look recoloured per element from its taxonomy ramp; dark keeps the value order (a pale heart
+// edged in mid-violet). Basic tier: small, few layers. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -36,14 +36,17 @@ const LOOP_END = 1.85;
 const END = 2.45;
 /** Loop period 1.6 s: every looping layer repeats a whole number of times in it, so the seam does not show. */
 
-const look = (p: Palette, invert = false): Record<string, Gradient> => {
-  const ink = invert ? p[3] : p[0];
-  const hot = invert ? p[0] : p[4];
-  const warm = invert ? p[1] : p[3];
+/** `dark` keeps the normal value order (a pale heart) but edges the core in mid-violet instead of its near-black low
+ * band, which read as dirt and a black tile on a light background. */
+const look = (p: Palette, dark = false): Record<string, Gradient> => {
+  const ink = dark ? p[1] : p[0];
+  const hot = p[4];
+  const warm = p[3];
   return {
     // The arc backing is the element's low mid band, not near-black: it edges the arc without reading as a stain.
-    rings_back: bandsAt([[0, p[1], 0], [0.12, p[1], 0.9], [0.8, p[1], 0.9], [0.92, p[1], 0]]),
-    rings: bandsAt([[0, p[2], 0], [0.12, p[2], 1], [0.55, warm, 1], [0.92, warm, 0]]),
+    // Arcs are partly see-through, so the two in flight do not fill a solid disc during the hold.
+    rings_back: bandsAt([[0, p[1], 0], [0.12, p[1], 0.35], [0.8, p[1], 0.35], [0.92, p[1], 0]]),
+    rings: bandsAt([[0, p[2], 0], [0.12, p[2], 0.7], [0.55, warm, 0.7], [0.92, warm, 0]]),
     streaks: bandsAt([[0, p[2], 0], [0.15, p[2], 1], [0.55, warm, 1], [0.8, hot, 1]]),
     core_back: bandsAt([[0, ink, 1]]),
     core: bandsAt([[0, p[2], 1]]),
@@ -80,12 +83,12 @@ const emitters: Emitter[] = [
   // Closing arcs: crescents at random angles sweep in from wide onto the hands (gathering), a dark outline arc under
   // each; two in flight at a time, so the centre never reads as a bullseye.
   em({
-    id: 'rings_back', phase: 'loop', loop: true, lifetime: 0.4, size: 1.9, rate: 5, bursts: [{ time: 0, count: 1 }],
+    id: 'rings_back', phase: 'loop', loop: true, lifetime: 0.4, size: 1.62, rate: 5, bursts: [{ time: 0, count: 1 }],
     rotation: [0, 360], sizeOverLifetime: [[0, 1], [1, 0.35]],
     render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'rings', phase: 'loop', loop: true, lifetime: 0.4, size: 1.78, rate: 5, bursts: [{ time: 0, count: 1 }],
+    id: 'rings', phase: 'loop', loop: true, lifetime: 0.4, size: 1.52, rate: 5, bursts: [{ time: 0, count: 1 }],
     rotation: [0, 360], sizeOverLifetime: [[0, 1], [1, 0.35]],
     render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
   }),

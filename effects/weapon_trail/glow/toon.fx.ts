@@ -1,12 +1,12 @@
-// weapon_trail/glow, toon: a weapon edge that leaves a crisp blade of light in the air. The tip rides the rig's arc from
-// `from` to `to` and lays a crescent of nested hard bands, with no dark outline: a thin near-white core line, a light
-// band, a solid element band and a mid-value edge. Every band is a stream of flat discs in world space that is born thin,
-// swells and thins away, so the light blade is pointed at the tip and at the tail and the core line is shortest: the
-// hottest value sits right behind the edge. At the top of the swing a four-point glint flashes on the tip for one
-// frame; small star sparkles shed off the edge hang after the blade has peeled away, and a star pops where the swing
-// ends. All edges are hard (no soft glow): "glow" is the value order, not blur. Unlike weapon_trail/ribbon (a solid
-// outlined smear) it reads as light. Fire, physical, lightning, ice from their taxonomy ramps. Basic tier. Numbers are
-// art, tuned by eye on the factory renders; none is a target.
+// weapon_trail/glow, toon: a charged weapon edge that leaves a crisp blade of light in the air. The tip rides the rig's
+// arc from `from` to `to` and draws nested ribbons (FXIR trail) with no dark outline: a thin near-white core line, a
+// light band, a solid element band and a mid-value edge, each pointed at the head and thinning to the tail; the core is
+// shortest, so the hottest value sits right behind the edge. Jagged six-ray forks crackle off the blade and hang a
+// moment where they were shed, with a burst of bigger forks at the top of the swing; small star sparkles hang after the
+// blade has peeled away, and a star pops where the swing ends. All edges are hard (no soft glow): "glow" is the value
+// order, not blur. Thinner and longer than weapon_trail/ribbon (a solid outlined smear), it reads as light. Fire,
+// physical, lightning, ice from their taxonomy ramps. Basic tier. Numbers are art, tuned by eye on the factory renders;
+// none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -43,24 +43,32 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [], ...o,
   };
 }
-type Tex = 'disc' | 'star' | 'ring_hard';
+type Tex = 'disc' | 'star' | 'ring_hard' | 'flash';
 const sprite = (texture: Tex, order = 0) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, order });
-/** A blade band: a dense stream of discs dropped in world space by the moving tip. Each is born thin, swells to full
- * width a third into its life and thins to nothing, so the band is a crescent pointed at both ends. Bands are opaque:
- * overlapping translucent discs would show as beads. */
-const band = (id: string, size: number, life: number, order: number, rate = 260): Emitter =>
-  em({
-    id, phase: 'travel', loop: true, lifetime: life, size, rate, maxParticles: Math.ceil(rate * life) + 4, bursts: [{ time: 0, count: 1 }],
-    space: 'world', sizeOverLifetime: [[0, 0.05], [0.32, 1], [1, 0]], render: sprite('disc', order),
+/** Swing time: the tip rides the arc for the whole travel phase. */
+const SWING = PHASES[1].end - PHASES[1].start;
+/** A trail band: one particle rides the tip and draws a real ribbon (FXIR `trail`) of `len` seconds behind it, so the
+ * band is one continuous strip with hard edges, not a stack of stamped discs (those were spaced one simulation step
+ * apart, ~0.1 units at swing speed, and showed as bead chains wherever they were small). The width curve runs head (0)
+ * to tail (1): pointed head, full width a quarter back, thinning to the tail. After the swing the tip stops, the
+ * ribbon keeps recording the same point and peels away from its tail; the particle dies as the ribbon is gone. */
+const band = (id: string, size: number, len: number, order: number): Emitter => {
+  const life = SWING + len;
+  return em({
+    id, phase: 'travel', lifetime: life, size,
+    trail: { lifetime: len / life, width: [[0, 0.12], [0.22, 1], [0.6, 0.62], [1, 0.05]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0 },
+    render: sprite('disc', order),
   });
+};
 
 const look = (p: Palette): Record<string, Gradient> => ({
   ready: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
-  edge: bandsAt([[0, p[1], 1]]),
-  body: bandsAt([[0, p[2], 1]]),
-  light: bandsAt([[0, p[3], 1]]),
-  core: bandsAt([[0, p[4], 1]]),
-  glint: bandsAt([[0, p[4], 1]]),
+  // Bands stay hidden for their first ~0.09 s: a ribbon of a few records folds into a bow tie.
+  edge: bandsAt([[0, p[1], 0], [0.13, p[1], 1]]),
+  body: bandsAt([[0, p[2], 0], [0.13, p[2], 1]]),
+  light: bandsAt([[0, p[3], 0], [0.16, p[3], 1]]),
+  core: bandsAt([[0, p[4], 0], [0.18, p[4], 1]]),
+  forks: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.5, p[2], 1]]),
   sparkles: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.8]]),
   end_back: bandsAt([[0, p[2], 1]]),
   end: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
@@ -70,12 +78,18 @@ const emitters: Emitter[] = [
   // Anticipation: a light ring tightens on the tip.
   em({ id: 'ready', phase: 'anticipation', lifetime: 0.1, size: 0.7, sizeOverLifetime: [[0, 1], [1, 0.3]], render: sprite('ring_hard') }),
   // The light blade: edge, element band, light band, core line; each inner band shorter, so the hot core leads.
-  band('edge', 0.58, 0.3, 0),
-  band('body', 0.48, 0.28, 1),
-  band('light', 0.3, 0.22, 2),
-  band('core', 0.15, 0.16, 3, 320),
-  // One-frame glint on the tip at the top of the swing.
-  em({ id: 'glint', phase: 'travel', lifetime: 0.05, size: 0.95, bursts: [{ time: 0.19, count: 1 }], sizeOverLifetime: [[0, 0.7], [0.4, 1.15], [1, 0.4]], render: sprite('star', 5) }),
+  // Thinner and longer than weapon_trail/ribbon's smear: a blade of light, not a solid swipe.
+  band('edge', 0.52, 0.36, 0),
+  band('body', 0.36, 0.36, 1),
+  band('light', 0.22, 0.26, 2),
+  band('core', 0.1, 0.16, 3),
+  // Charged edge: jagged six-ray forks crackle off the blade and hang a moment where they were shed (so the edge reads
+  // as arcing energy), with a burst of bigger forks at the top of the swing.
+  em({
+    id: 'forks', phase: 'travel', loop: true, lifetime: [0.12, 0.2], size: [0.55, 0.8], rate: 36, maxParticles: 14,
+    bursts: [{ time: 0.19, count: 3 }], shape: { type: 'sphere', radius: 0.28 }, space: 'world', rotation: [0, 360],
+    sizeOverLifetime: [[0, 0.6], [0.25, 1.1], [1, 0.3]], render: sprite('flash', 5),
+  }),
   // Sparkles: shed off the edge, drift a little and hang after the blade has peeled away.
   em({
     id: 'sparkles', phase: 'travel', loop: true, lifetime: [0.3, 0.45], size: [0.12, 0.17], speed: [0.3, 0.6], rate: 26, maxParticles: 16,
