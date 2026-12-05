@@ -359,5 +359,34 @@ namespace Tavlei.Fx.Testbed.Tests
             }
             finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
         }
+
+        [Test]
+        public void Coin_loop_respawns_after_the_burst_pair_dies()
+        {
+            // pickup/coin rim (loop, life 0.8, cap 3, burst 2 at 0, rate 2.5), stepped 1/60 as the rig does. three.quarks
+            // (runtimes/web): 2 live at step 0, 3 until step 46, 1 at 47, 0 at 48, then the rate particle
+            // of step 49 alone until step 72, 2 from step 73. Unity kept 0 from step 49 to 71 (coin f06-f08 drew nothing):
+            // its float step (1f/60f) made rate emission spawn at step 48, where the cap of 3 dropped it (Core StepTime).
+            // Steps 47-48 are left out: Unity's float lifetime ends the burst pair one step later than quarks (not fixed).
+            var fx = FxirParser.Parse(File.ReadAllText(Effect("pickup/coin")));
+            var h = FxPlayer.Play(fx, Vector3.zero, Vector3.zero, "neutral");
+            try
+            {
+                var got = new System.Collections.Generic.List<string>();
+                var want = new System.Collections.Generic.List<string>();
+                for (var s = 0; s < 76; s++)
+                {
+                    h.Step(1f / 60f);
+                    if (s == 47 || s == 48) continue;
+                    var counts = new[] { "outline", "rim", "face" }
+                        .Select(id => h.GameObject.transform.Find(id).GetComponent<ParticleSystem>().particleCount);
+                    got.Add(s + ":" + string.Join("/", counts));
+                    var n = s == 0 ? 2 : s <= 46 ? 3 : s <= 72 ? 1 : 2;
+                    want.Add(s + ":" + n + "/" + n + "/" + n);
+                }
+                Assert.IsTrue(want.SequenceEqual(got), "first difference: want " + want.Zip(got, (w, g) => w + " got " + g).FirstOrDefault(p => p.Split(" got ")[0] != p.Split(" got ")[1]) + "; all: " + string.Join(" ", got));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
+        }
     }
 }

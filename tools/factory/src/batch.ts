@@ -29,18 +29,22 @@ const fwd = (p: string) => p.replace(/\\/g, '/');
 const lastLines = (s: string, n = 3) => s.trim().split(/\r?\n/).filter((l) => /error|fail|cannot|not /i.test(l)).slice(-n).join(' | ') || s.trim().split(/\r?\n/).slice(-1)[0] || '';
 
 /** Next free batch id `b<NNN>-<style>`: past manifests in factory/batches/ and open claims both count. */
-export function nextBatchId(repo: string, style: string): string {
+export function nextBatchId(repo: string, style: string, name?: string): string {
   const names = [
     ...(existsSync(join(repo, 'factory/batches')) ? readdirSync(join(repo, 'factory/batches')) : []),
     ...Object.keys(readClaims(repo).batches),
   ];
   const top = names.reduce((m, f) => Math.max(m, Number(/^b(\d+)-/.exec(f)?.[1] ?? 0)), 0);
-  return `b${String(top + 1).padStart(3, '0')}-${style}`;
+  if (name !== undefined && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name))
+    throw new Error(`batch name "${name}" is not a slug. What to do: use lowercase letters, digits and single dashes, e.g. --name hits.`);
+  return `b${String(top + 1).padStart(3, '0')}-${style}${name ? `-${name}` : ''}`;
 }
 
 export type NewBatchOpts = {
   style: string;
   size?: number;
+  /** Optional slug: batch id b<NNN>-<style>-<name>. */
+  name?: string;
   repo?: string;
   cells?: CatalogCell[];
   exec?: Exec;
@@ -59,7 +63,7 @@ export function newBatch(opts: NewBatchOpts): BatchManifest {
   const size = opts.size ?? loadRules(repoRoot()).batchSize; // batchSize is a guess (rules.json)
   const jobs = nextJobs(size, { style: opts.style, repo, cells: opts.cells });
   if (!jobs.length) throw new Error(`no todo jobs for style "${opts.style}". What to do: check the queue with npm run factory -- queue --style ${opts.style}.`);
-  const batch = nextBatchId(repo, opts.style);
+  const batch = nextBatchId(repo, opts.style, opts.name);
   const branch = `fx/${batch}`;
   const main = mainCheckout(repo);
   const wt = join(main, '.claude', 'worktrees', `fx-${batch}`);
@@ -142,7 +146,15 @@ export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<
   const web = engineRoot(out, 'web');
   const rerun = engineRoot(out, 'web-rerun');
   const hasSrc = (j: BatchJob) => existsSync(join(root, variantPath(j.key).replace(/\.fx\.json$/, '.fx.ts')));
-  const work = m.jobs.filter((j) => (j.state === 'briefed' || j.state === 'authored') && hasSrc(j));
+  // A job is stale when its effect changed since its last render (or, for old manifests, since its last real review).
+  const isStale = (j: BatchJob): boolean => {
+    if (j.state === 'skipped' || !hasSrc(j)) return false;
+    const fxPath = join(root, variantPath(j.key));
+    if (!existsSync(fxPath)) return false;
+    const last = j.renderedHash ?? loadReviews(root, j.key).filter((r) => !('error' in r.result)).pop()?.fxHash;
+    return !!last && last !== fxHash(fxPath);
+  };
+  const work = m.jobs.filter((j) => ((j.state === 'briefed' || j.state === 'authored') && hasSrc(j)) || isStale(j));
 
   if (work.length) {
     const b = exec('npm', ['run', 'fx:build'], { cwd: root });
@@ -160,6 +172,7 @@ export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<
       if (last && last.fxHash === fxHash(fxPath)) continue;
     }
     j.state = 'authored';
+    j.renderedHash = fxHash(fxPath);
     if (!existsSync(fxPath)) {
       j.note = `fix: fx:build wrote no ${variantPath(j.key)}`;
       continue;

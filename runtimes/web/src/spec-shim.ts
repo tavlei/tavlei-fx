@@ -5,7 +5,7 @@ export type {
 } from '../../../spec/src/fxir';
 export { hitTime, phaseAt } from '../../../spec/src/semantics/timeline';
 export { anchorPosition, type Vec3 } from '../../../spec/src/semantics/motion';
-export { proceduralTexture } from '../../../spec/src/semantics/textures';
+export { proceduralTexture, proceduralMips, textureSize, isHardMask } from '../../../spec/src/semantics/textures';
 export {
   startClock, advanceClock, requestStop, triggerProc, phaseActive, applyStatus, type FxEvent, type ClockState,
 } from '../../../spec/src/semantics/clock';

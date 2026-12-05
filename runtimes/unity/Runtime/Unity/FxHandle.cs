@@ -139,6 +139,8 @@ namespace Tavlei.Fx
 
         public void Step(float dt)
         {
+            // the clock, emission and over-life values count the step as the web does: 1/60, not 1f/60f widened
+            var step = StepTime.Exact(dt);
             if (Steps == 0) Dispatch(play.StartEvents);
             var at = targets.Read();
             lastAt = at;
@@ -153,7 +155,7 @@ namespace Tavlei.Fx
                         // restart: clears and reseeds (randomSeed); emission time starts over (bursts at phase start)
                         ps.Simulate(0f, withChildren[i], true, false);
                         emission[i].Restart();
-                        Spawn(ps, emission[i].Step(dt));
+                        Spawn(ps, emission[i].Step(step));
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                     case EmitterAction.EmissionOff:
@@ -161,17 +163,17 @@ namespace Tavlei.Fx
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                     case EmitterAction.Simulate:
-                        if (emission[i] != null && play.Emitting(i)) Spawn(ps, emission[i].Step(dt));
+                        if (emission[i] != null && play.Emitting(i)) Spawn(ps, emission[i].Step(step));
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                 }
             }
             for (var i = 0; i < systems.Length; i++)
                 if (fx.Emitters[i].Collision != null) particles = Modules.Collision.KeepAboveGround(systems[i], fx.Emitters[i], particles);
-            for (var i = 0; i < systems.Length; i++) particles = lifeValues[i].Apply(dt, particles);
+            for (var i = 0; i < systems.Length; i++) particles = lifeValues[i].Apply(step, particles);
             for (var i = 0; i < systems.Length; i++)
                 if (drawOrder[i] != null) particles = drawOrder[i].Apply(particles);
-            var events = play.Advance(dt);
+            var events = play.Advance(step);
             Steps++;
             foreach (var r in renderers) FxMaterials.SetTime(r, (float)play.Time); // noise / distortion scroll
             UpdateLights(at);
