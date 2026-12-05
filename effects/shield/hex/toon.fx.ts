@@ -1,9 +1,10 @@
 // shield/hex, toon: a hexagonal energy panel standing around a unit (defensive intensity). Flat cel layers facing the
-// camera: a dark outline hexagon under a bright rim, a faint fill band, an inner panel line and a small core hexagon;
+// camera: a dark outline hexagon under a bright rim, two inner rim bands stepping down toward an open face (fresnel-like,
+// no opaque fill), a faint inner panel line; once per loop a ripple hex runs out and the rim flares (an absorbed hit);
 // single honeycomb cells light up, pop and go out all over the panel while it holds (random cells, so the loop has no
 // seam to show). It snaps in with an overshoot, flares a cluster of cells and a ripple at the hit (proc) and shatters
 // into falling hex chips in the outro. One look, recoloured per element from its taxonomy ramp. Defensive tier: muted
-// bands, a low fill so the unit stays visible. Numbers are art, tuned by eye on the factory renders; none is a target.
+// bands, an open face so the unit stays visible. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -43,8 +44,6 @@ const P = LOOP_END - INTRO;
 
 const colours = (p: Palette) => ({
   ink: p[0],
-  fill: mute(p[1], 0.3),
-  shade: mute(p[1], 0.3),
   rim: mute(p[3], 0.25),
   hi: p[4],
   mid: mute(p[2], 0.25),
@@ -103,14 +102,17 @@ const hex = (inner: number, outer: number, turn = 0) => ({
  * edge to edge (no texture seam, no round edge). */
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 const hexFlat = (inner: number, outer: number) => ({ ...hex(inner, outer), textureSheet: FLAT });
+/** Additive flat band: light added to the scene (a glow band on a dark ground, nothing on a light one). */
+const hexGlow = (inner: number, outer: number) => ({ ...hexFlat(inner, outer), render: { ...hex(inner, outer).render, blend: 'additive' as const } });
 
-// Back to front: glow, inner panel lines, outline, rim.
+// Back to front: face tint, fresnel-like inner bands, outline, rim. The face is open: an additive tint (no dark fill,
+// so it never reads as a plate and adds nothing on a light background) and two inner bands that step down in alpha
+// toward the centre, so the panel is bright at the edge and clear in the middle. The outer band is the mid colour at 0.6 alpha (it also reads on a light ground); the inner one is a faint additive glow.
 const PIECES: PieceDef[] = [
-  { id: 'glow', colour: (c) => flat(c.glow, 0.1), delay: 0.04, em: { size: D(RH * 1.1), ...sprite('soft_circle', 'additive') } },
-  // Fill: a flat hexagon under the outline band.
-  { id: 'fill', colour: (c) => flat(c.fill, 0.34), delay: 0.02, em: { size: 1, ...hexFlat(0, RH * 0.9) } },
-  { id: 'panel', colour: (c) => flat(c.mid), delay: 0.1, em: { size: 1, ...hexFlat(RH * 0.6, RH * 0.645) } },
-  { id: 'core', colour: (c) => flat(c.shade, 0.6), delay: 0.14, em: { size: 1, ...hex(RH * 0.26, RH * 0.32) } },
+  { id: 'face', colour: (c) => flat(c.glow, 0.005), delay: 0.02, em: { size: 1, ...hexFlat(0, RH * 0.9), render: { ...hexFlat(0, RH * 0.9).render, blend: 'additive' } } },
+  { id: 'band_in', colour: (c) => flat(c.glow, 0.03), delay: 0.06, em: { size: 1, ...hexGlow(RH * 0.68, RH * 0.8) } },
+  { id: 'band_out', colour: (c) => flat(c.mid, 0.6), delay: 0.03, em: { size: 1, ...hexFlat(RH * 0.8, RH * 0.9) } },
+  { id: 'panel', colour: (c) => flat(c.mid, 0.55), delay: 0.1, em: { size: 1, ...hexFlat(RH * 0.4, RH * 0.425) } },
   { id: 'outline', colour: (c) => flat(c.ink), delay: 0, em: { size: 1, ...hex(RH * 0.9, RH * 1.06) } },
   { id: 'outline2', colour: (c) => flat(c.ink), delay: 0, em: { size: 1, ...hex(RH * 0.9, RH * 1.06, 180) } },
   { id: 'rim', colour: (c) => flat(c.rim), delay: 0, em: { size: 1, ...hex(RH * 0.925, RH * 1.0) } },
@@ -125,6 +127,18 @@ const extras: Emitter[] = [
     id: 'cells', phase: 'loop', anchor: 'source', loop: true, maxParticles: 12, lifetime: [0.3, 0.4], speed: 0, size: [0.9, 1.2],
     rate: 14, bursts: [], shape: { type: 'circle', radius: RH * 0.72 }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.2, 1.15], [0.4, 1], [1, 0.85]], ...cell(),
+  },
+  // Hold reaction: once per loop period a ripple hex runs from the centre out to the rim (an absorbed hit), and the
+  // rim answers with a short bright band when it arrives.
+  {
+    id: 'ripple', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: 0.42, speed: 0, size: 1, rate: 0,
+    bursts: [{ time: P * 0.45, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.12], [0.6, 0.8], [1, 0.97]], ...hex(RH * 0.86, RH * 0.95),
+  },
+  {
+    id: 'rim_flare', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: 0.16, speed: 0, size: 1, rate: 0,
+    bursts: [{ time: P * 0.45 + 0.38, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1.0], [0.4, 1.03], [1, 1]], ...hex(RH * 0.9, RH * 1.03),
   },
   // Proc (hit): a cluster of cells flares at the hit, the rim flashes, a ring runs out.
   {
@@ -166,6 +180,8 @@ const look = (p: Palette): Record<string, Gradient> => {
   const c = colours(p);
   const out: Record<string, Gradient> = {};
   for (const d of PIECES) for (const id of [`${d.id}_in`, d.id, `${d.id}_out`]) out[id] = d.colour(c);
+  out.ripple = bandsAt([[0, c.hi, 0.9], [0.4, c.rim, 0.8], [0.8, c.mid, 0.5]]);
+  out.rim_flare = bandsAt([[0, c.hi, 1], [0.5, c.rim, 0.8]]);
   out.cells = bandsAt([[0, c.hi, 1], [0.25, c.rim, 1], [0.6, c.mid, 0.8]]);
   out.hit_cells = bandsAt([[0, c.hi, 1], [0.3, c.rim, 1], [0.7, c.mid, 0.8]]);
   out.hit_ripple = bandsAt([[0, c.hi, 1], [0.4, c.rim, 0.9], [0.75, c.mid, 0.6]]);

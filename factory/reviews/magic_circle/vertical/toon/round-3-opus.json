@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:48:53.033Z",
+  "critic": "opus",
+  "fxHash": "82e9230da163d1d4d690e8e400e97b4885f629921b231c49d16373b25d308f99",
+  "key": {
+    "id": "magic_circle/vertical",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/vertical",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The disc interior is now clear on the dark sheet so the hexagram lines carry the shape, the star turns through the hold (5-10) and the dark element has a lighter rim (2-10). On the light sheet the hexagram lines are pale-on-pale and nearly vanish (2-10), so it reads as a plain ring there (readability 7, value 7). Timing 7 / layering 7 / technical 7: open at 1-2 and turn in the hold are good, but the end is a collapse to a white square core (11) and a few tiny sparks (12), a weak burst; crescents, stars and hard bands are clearly toon (style 8).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

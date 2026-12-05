@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:48:51.196Z",
+  "critic": "opus",
+  "fxHash": "342443c1e1cbb44e8730312cd2e2e970e072f0f6136f23d0a5a0a33d98fd3ac8",
+  "key": {
+    "id": "aura/buff",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/buff",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Triangles are now 4-point stars with a scale pop (1-2) and the base is a thin band, not a plate, on both backgrounds (2-10); the dark element now has a bright violet rim (2-10). Value 7: base ring and stars share one value, no clear brightest point; timing 7: rising rings repeat at 4, 6, 8, 10 with little variation, then shrink at 11 and thin sparks at 12. Layering 7 / style 7 / technical 7: base ring, rising ring, stars and ground glow, no wisp layer; the fat base ring still reads a little like a gold ring (2-10); the base snaps small at 11.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
