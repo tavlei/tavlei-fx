@@ -20,6 +20,10 @@ Look: flat colour bands, hard edges, few hues, cartoon timing. Reads like a cel 
 - Flipbooks only for smoke puffs and fire licks, 4x4 or 6x6, 6-12 frames, played at 12 fps "on twos" for snap [S: stepped animation; J for count].
 - No soft photographic noise on edges; edge softness only on glow layers.
 - Optional outline: dark band 1-2 px equivalent around the core and smoke; never around sparks [J].
+- Build an outline as concentric bands, not as the same particle with a bigger size: a stretched band keeps its head at
+  its particle and a procedural cone or dome starts at its base, so a bigger copy grows to one side only, and an unseen
+  carrier fires one step short of `offset / life`. Use `spec/src/bands.ts` (`carry`, `capsule`), give every visible
+  part its own shell, and check it with `spec/test/toon-outlines.test.ts` (docs/reports/2026-12-06-outline-offset).
 
 ## Layer recipes (anatomy ids)
 | Role | Primary | Secondary |

@@ -32,7 +32,8 @@ const BACK = 14; // degrees the crouching launch ghost leans back
 const HEAD = { procedural: 'dome' as const, radius: 0.14, segments: 16 };
 const CAPE = { procedural: 'cone' as const, radiusBottom: 0.08, radiusTop: 0.25, height: 0.36, segments: 16 };
 const ROBE = { procedural: 'cone' as const, radiusBottom: 0.05, radiusTop: 0.2, height: 0.98, segments: 16 };
-/** Outline shells: the same parts about 0.035 m fatter, drawn first in the darkest band (a 2-3 px toon outline). */
+/** Outline shells: the same parts about 0.035 m fatter, drawn first in the darkest band (a 2-3 px toon outline). Every
+ * visible part needs its own shell: without the cape's, the shoulders stuck out past the outline on one side. */
 const HEAD_OUT = { procedural: 'dome' as const, radius: 0.18, segments: 16 };
 const CAPE_OUT = { procedural: 'cone' as const, radiusBottom: 0.11, radiusTop: 0.29, height: 0.39, segments: 16 };
 const ROBE_OUT = { procedural: 'cone' as const, radiusBottom: 0.08, radiusTop: 0.24, height: 1.02, segments: 16 };
@@ -113,6 +114,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   // Travel: the ghost chain (robe first, cape and head over it).
   ghost('robe_out', ROBE_OUT, 180 - LEAN, { colorOverLifetime: outlineBands(p) }, 'front'),
+  ghost('cape_out', CAPE_OUT, 180 - LEAN, { colorOverLifetime: outlineBands(p) }, 'front'),
   ghost('head_out', HEAD_OUT, -LEAN, { colorOverLifetime: outlineBands(p) }, 'front'),
   ghost('robe', ROBE, 180 - LEAN, { colorOverLifetime: ghostBands(p) }),
   ghost('cape', CAPE, 180 - LEAN, { colorOverLifetime: ghostBands(p) }),
@@ -120,7 +122,7 @@ const build = (p: Palette): Emitter[] => [
   ...([['robe_in', ROBE_IN, 180 - LEAN], ['head_in', HEAD_IN, -LEAN]] as const).map(([id, mesh, rot]) =>
     ghost(id, mesh, rot, { colorOverLifetime: coreBands(p), render: { mode: 'mesh', mesh, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', material: 'ghost', order: 1 } })),
   // Arrival: the body lands upright in the brightest flash of the effect, then cools and breaks up like the chain.
-  ...([['land_robe_out', ROBE_OUT, 180 - 6], ['land_head_out', HEAD_OUT, -6]] as const).map(([id, mesh, rot]) =>
+  ...([['land_robe_out', ROBE_OUT, 180 - 6], ['land_cape_out', CAPE_OUT, 180 - 6], ['land_head_out', HEAD_OUT, -6]] as const).map(([id, mesh, rot]) =>
     ghost(id, mesh, rot, {
       phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], lifetime: 0.42, maxParticles: 1,
       colorOverLifetime: bandsAt([[0, p[0], 1], [0.3, p[0], 0.75], [0.6, p[0], 0.4]]),
