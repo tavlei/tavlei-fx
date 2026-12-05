@@ -67,8 +67,8 @@ jobs:
       id: splash/splatter
       style: toon
     renderedHash: 8eb001338c360b049e0fa14a7a81317e8ca8b1cba9aa74700e6a49f9e8602297
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - splash/ripple:water:toon:basic
     checks:
@@ -99,8 +99,8 @@ jobs:
       id: splash/ripple
       style: toon
     renderedHash: 03f10484b9fb8921fc537835b5735cebd33505fe8ffff13ac73998f919489237
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - screen/frost_edge:ice:toon:basic
     checks:
@@ -131,8 +131,8 @@ jobs:
       id: screen/frost_edge
       style: toon
     renderedHash: 93490cd4995901c2d59121460d362b5b9345a6fa3a088b00a0ee54eed13ef64c
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - status/bleed:blood:toon:basic
     checks:
@@ -163,8 +163,8 @@ jobs:
       id: status/bleed
       style: toon
     renderedHash: 1e5c85dc625e88e0d099245d1e47e441087ca28b63a194c18e27d78a90e316a4
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - status/invisible:neutral:toon:basic
     checks:
@@ -259,8 +259,8 @@ jobs:
       id: status/bless
       style: toon
     renderedHash: 38c5caec38db0bf6b4052a58485c34ec9cd0f7720f43f67655a86818c592ec83
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - world_ui/highlight:holy:toon:idle
       - world_ui/highlight:neutral:toon:idle
