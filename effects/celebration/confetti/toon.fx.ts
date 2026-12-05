@@ -1,10 +1,10 @@
 // celebration/confetti, toon (neutral; damage tier): a party popper going off at the ground. Anticipation: a cream bulb
 // swells at the mouth. Pop: a gold four-point flash over a dark amber backing star, a few gold spark streaks and a pale
-// puff, and a fountain of flat paper bursts up: square cards in cyan and magenta with a yellow accent, and a few curled
-// paper strips, tumbled to random 3D angles. At the top of its throw each piece hands over to a falling twin (a sub
+// puff, and a fountain of flat paper bursts up: square cards in cyan and magenta with a yellow accent, tumbled to random
+// 3D angles, and long outlined paper ribbons that drop behind them. At the top of its throw each piece hands over to a falling twin (a sub
 // emitter on its death) that falls, sways on noise and flips (its size snaps thin and back, out of step, and it shows its
 // darker back band as it turns), then fades out before the end. Paper has no drag in FXIR, so the slow fall is that
-// hand-over, not physics. Numbers are art, tuned by eye on the
+// hand-over; then gravity pulls the cloud down. Numbers are art, tuned by eye on the
 // factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -35,6 +35,7 @@ const END = 2.0;
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 
 type V3R = [number, number];
+type V3 = [number, number, number];
 const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
   anchor: 'source', loop: false, maxParticles: 2, speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', ...o,
 });
@@ -43,8 +44,6 @@ const sprite = (texture: 'disc' | 'star' | 'puff' | 'streak', mode: 'billboard' 
 const meshRender = (mesh: NonNullable<Emitter['render']['mesh']>) =>
   ({ mode: 'mesh' as const, mesh, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const });
 const QUAD = { procedural: 'quad' as const };
-/** A curled paper strip: a thin arc; its outline is the same arc, wider, so it shows on both edges. */
-const curl = (width: number) => ({ procedural: 'crescent' as const, radius: 0.5, width, arc: 210, segments: 24 });
 
 /** Flip: the piece snaps thin and back (a card turning over), twice per life at its own pace. */
 const FLIPS: [number, number][][] = [
@@ -54,7 +53,7 @@ const FLIPS: [number, number][][] = [
 ];
 const RISE: [number, number][] = [[0, 0.3], [0.12, 1.25], [0.3, 1], [0.6, 0.35], [0.8, 1], [1, 1]];
 
-type Piece = { id: string; hue: Hue; count: number; size: number; flip: number; turn: number; strip?: boolean };
+type Piece = { id: string; hue: Hue; count: number; size: number; flip: number; turn: number };
 
 /** A paper group: rising pieces thrown up by the pop; each death fires a falling twin that sinks, sways on noise and
  * flips. Two-tone paper: the face hue, and the darker back band once as the piece turns over (`turn`, staggered per
@@ -65,18 +64,18 @@ function paper(p: Piece): Emitter[] {
   return [
     em({
       id: `${p.id}_fall`, sub: true, lifetime: [0.95, 1.05], size: p.size, maxParticles: p.count + 2, ...look,
-      speed: [0.15, 0.45], shape: { type: 'sphere', radius: 0.03 }, velocity: [0, -1.25, 0], gravity: 0.6,
-      noise: { strength: 0.42, frequency: 1.7, scrollSpeed: 0.6, octaves: 1 },
+      speed: [0.15, 0.45], shape: { type: 'sphere', radius: 0.03 }, velocity: [0, -0.5, 0], gravity: 2.2,
+      noise: { strength: 0.3, frequency: 1.7, scrollSpeed: 0.6, octaves: 1 },
       colorOverLifetime: bandsAt([[0, face, 1], [p.turn, back, 1], [p.turn + 0.14, face, 1], [0.76, face, 0.4]]),
       sizeOverLifetime: FLIPS[p.flip]!,
-      render: meshRender(p.strip ? curl(0.22) : QUAD),
+      render: meshRender(QUAD),
     }),
     em({
-      id: p.id, phase: 'impact', lifetime: [0.42, 0.58], size: p.size, maxParticles: p.count + 2, bursts: [{ time: 0, count: p.count }], ...look,
+      id: p.id, phase: 'impact', lifetime: [0.46, 0.55], size: p.size, maxParticles: p.count + 2, bursts: [{ time: 0, count: p.count }], ...look,
       speed: [0.7, 1.9], shape: { type: 'sphere', radius: 0.06 }, velocity: [0, 5.6, 0], gravity: 9.5,
       subEmitters: [{ trigger: 'death', emitter: `${p.id}_fall` }],
       colorOverLifetime: bandsAt([[0, face, 1], [0.6, back, 1], [0.8, face, 1]]), sizeOverLifetime: RISE,
-      render: meshRender(p.strip ? curl(0.22) : QUAD),
+      render: meshRender(QUAD),
     }),
   ];
 }
@@ -89,11 +88,36 @@ const PIECES: Piece[] = [
   { id: 'cyan_b', hue: 'cyan', count: 9, size: CARD * 0.85, flip: 2, turn: 0.42 },
   { id: 'magenta_b', hue: 'magenta', count: 9, size: CARD * 0.85, flip: 0, turn: 0.24 },
   { id: 'yellow_a', hue: 'yellow', count: 9, size: CARD * 0.9, flip: 1, turn: 0.36 },
-  { id: 'strip_cyan', hue: 'cyan', count: 4, size: 0.2, flip: 2, turn: 0.5, strip: true },
-  { id: 'strip_magenta', hue: 'magenta', count: 4, size: 0.2, flip: 1, turn: 0.12, strip: true },
 ];
 
-// Draw order is emitter order (one order): bulb, puff, paper, sparks, flash on top.
+/** A long paper ribbon: a thin arc of a big circle (nearly straight, pointed ends). Its outline is the same arc, wider.
+ * Both bands are sub emitters fired at one seed's death with fixed size, tilt, drift and life (no noise, no random), so
+ * they stay one stroke as the ribbon drops under gravity. */
+const RIBBON = (width: number) => ({ procedural: 'crescent' as const, radius: 1, width, arc: 30, segments: 16 });
+type Ribbon = { id: string; hue: Hue; count: number; yaw: number; tip: number; drift: number; life: number };
+const RIBBON_SIZE = 0.8;
+function ribbon(r: Ribbon): Emitter[] {
+  const [face, back] = HUES[r.hue];
+  const fall = { lifetime: r.life, size: RIBBON_SIZE, maxParticles: r.count + 1, rotation3d: [90 + r.tip, r.yaw, 0] as V3,
+    velocity: [r.drift, -0.3, 0] as V3, gravity: 1.9 };
+  const fade = (c: string) => bandsAt([[0, c, 1], [0.7, c, 0.75], [0.86, c, 0.35]]);
+  return [
+    em({ id: `${r.id}_seed`, phase: 'impact', lifetime: [0.44, 0.53], size: 0.01, maxParticles: r.count + 1,
+      bursts: [{ time: 0.02, count: r.count }], speed: [0.6, 1.6], shape: { type: 'sphere', radius: 0.06 }, velocity: [0, 5.4, 0], gravity: 9.5,
+      subEmitters: [{ trigger: 'death', emitter: `${r.id}_back` }, { trigger: 'death', emitter: r.id }],
+      colorOverLifetime: [{ t: 0, color: face, a: 0 }, { t: 1, color: face, a: 0 }], render: meshRender(QUAD) }),
+    em({ id: `${r.id}_back`, sub: true, ...fall, colorOverLifetime: fade(back), render: meshRender(RIBBON(0.17)) }),
+    em({ id: r.id, sub: true, ...fall, colorOverLifetime: fade(face), render: meshRender(RIBBON(0.09)) }),
+  ];
+}
+const RIBBONS: Ribbon[] = [
+  { id: 'ribbon_cyan', hue: 'cyan', count: 3, yaw: 60, tip: 15, drift: 0.25, life: 1.0 },
+  { id: 'ribbon_magenta', hue: 'magenta', count: 3, yaw: 125, tip: -20, drift: -0.22, life: 1.05 },
+  { id: 'ribbon_yellow', hue: 'yellow', count: 2, yaw: 15, tip: 25, drift: 0.12, life: 0.95 },
+  { id: 'ribbon_cyan2', hue: 'cyan', count: 2, yaw: 160, tip: -10, drift: -0.15, life: 1.02 },
+];
+
+// Draw order is emitter order (one order): bulb, puff, ribbons behind the flakes, sparks, flash on top.
 const emitters: Emitter[] = [
   // Anticipation: a cream bulb swells at the popper mouth, then bursts with the pop.
   em({
@@ -110,6 +134,7 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.4], [0.2, 1], [1, 1.25]],
     render: sprite('puff'),
   }),
+  ...RIBBONS.flatMap(ribbon),
   ...PIECES.flatMap(paper),
   // Pop sparks: short gold streaks shot up with the paper, gone before the paper turns.
   em({

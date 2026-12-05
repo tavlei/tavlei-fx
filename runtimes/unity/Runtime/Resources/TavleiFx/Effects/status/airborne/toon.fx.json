@@ -115,13 +115,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.7,
-          "color": "#1e7ec0",
+          "a": 0.8,
+          "color": "#0e3a66",
           "t": 0
         },
         {
-          "a": 0.7,
-          "color": "#1e7ec0",
+          "a": 0.8,
+          "color": "#0e3a66",
           "t": 1
         }
       ],
@@ -175,12 +175,12 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.6,
+          "a": 0.8,
           "color": "#4cc4f0",
           "t": 0
         },
         {
-          "a": 0.6,
+          "a": 0.8,
           "color": "#4cc4f0",
           "t": 1
         }
@@ -196,6 +196,66 @@
         "cull": "none",
         "intensity": 1,
         "material": "funnel_fill",
+        "mesh": {
+          "height": 0.9,
+          "procedural": "cone",
+          "radiusBottom": 0.426,
+          "radiusTop": 0.166,
+          "segments": 32
+        },
+        "mode": "mesh",
+        "texture": "disc"
+      },
+      "rotation3d": [
+        180,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 1,
+        "fps": 0.0001,
+        "mode": "fps",
+        "rows": 15,
+        "startFrame": 7
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9,
+          "color": "#f2fcff",
+          "t": 0
+        },
+        {
+          "a": 0.9,
+          "color": "#f2fcff",
+          "t": 1
+        }
+      ],
+      "id": "funnel_core",
+      "lifetime": 0.1,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 20,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "material": "funnel_core",
         "mesh": {
           "height": 0.9,
           "procedural": "cone",
@@ -1227,6 +1287,36 @@
   "fxir": "1.0",
   "id": "status/airborne",
   "materials": {
+    "funnel_core": {
+      "nodes": [
+        {
+          "node": "distortion",
+          "scale": 1.5,
+          "scroll": [
+            0,
+            0
+          ],
+          "strength": 0.06
+        },
+        {
+          "node": "noise",
+          "octaves": 1,
+          "scale": 5,
+          "scroll": [
+            0,
+            0.5
+          ],
+          "seed": 7
+        },
+        {
+          "edge": 0,
+          "edgeColor": "#000000",
+          "from": 0.77,
+          "node": "dissolve",
+          "to": 0.77
+        }
+      ]
+    },
     "funnel_fill": {
       "nodes": [
         {
@@ -1241,19 +1331,19 @@
         {
           "node": "noise",
           "octaves": 1,
-          "scale": 3,
+          "scale": 5,
           "scroll": [
             0,
-            0
+            0.5
           ],
           "seed": 7
         },
         {
           "edge": 0,
           "edgeColor": "#000000",
-          "from": 0.64,
+          "from": 0.61,
           "node": "dissolve",
-          "to": 0.64
+          "to": 0.61
         }
       ]
     },
@@ -1271,19 +1361,19 @@
         {
           "node": "noise",
           "octaves": 1,
-          "scale": 3,
+          "scale": 5,
           "scroll": [
             0,
-            0
+            0.5
           ],
           "seed": 7
         },
         {
           "edge": 0,
           "edgeColor": "#000000",
-          "from": 0.58,
+          "from": 0.55,
           "node": "dissolve",
-          "to": 0.58
+          "to": 0.55
         }
       ]
     }

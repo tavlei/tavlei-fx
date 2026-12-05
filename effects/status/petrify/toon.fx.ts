@@ -1,5 +1,5 @@
 // status/petrify, toon, earth: a unit turning to stone. Loop: a crust of flat grey stone tiles (hexagonal facets: dark
-// outline facet, warm grey body, pale top facet) covers the body from the feet up. The tiles are laid level by level
+// brown outline, warm ochre rim, grey stone face) covers the body from the feet up. The tiles are laid level by level
 // from the feet to the chest on a beat, and each level is relaid one beat later than the one under it, so a wave of
 // fresh tiles popping in creeps up the body over and over (on the first pass the crust grows from the feet; after the
 // loop the tiles go level by level from the feet up as the crust crumbles). Dark crack
@@ -17,6 +17,8 @@ const EARTH: Palette = ['#2a1c10', '#6b4a26', '#b0803c', '#dcc07a', '#f7ecc8'];
 /** Stone: warm slate grey with hard bands (outline, shadow, body, top facet, glint). */
 const STONE = ['#4a4540', '#77716a', '#a7a198', '#d2cdc3', '#faf8f2'] as const;
 /** Low-saturation earth dust. */
+/** Warm bands of the crust tiles: dark brown outline, ochre rim (the warm middle band), its light first band on the pop. */
+const ROCK = ['#4b3b2c', '#a88a62', '#d9ccb2'] as const;
 const DUST = ['#e3d6b6', '#c9b48e', '#a89574'] as const;
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle life. */
@@ -63,9 +65,9 @@ const tileBands = (s: TileSet): Emitter[] => {
     render: { mode: 'mesh', mesh: HEX, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order },
   });
   return [
-    tile('ol', 1, bandsAt([[0, STONE[0], 1]]), 0),
-    tile('body', 0.84, bandsAt([[0, STONE[3], 1], [0.1, STONE[2], 1]]), 0),
-    tile('top', 0.46, bandsAt([[0, STONE[4], 1], [0.06, STONE[3], 1]]), 0),
+    tile('ol', 1, bandsAt([[0, ROCK[0], 1]]), 0),
+    tile('rim', 0.86, bandsAt([[0, ROCK[2], 1], [0.1, ROCK[1], 1]]), 0),
+    tile('body', 0.7, bandsAt([[0, STONE[3], 1], [0.1, STONE[2], 1]]), 0),
   ];
 };
 
@@ -81,7 +83,7 @@ const build = (p: Palette): Emitter[] => [
       bursts: [{ time: +t0.toFixed(3), count: 3 }, { time: +(t0 + WAVE).toFixed(3), count: 3 }],
       shape: { type: 'circle', radius: 0.001 }, speed: [4, 10 - k],
       velocity: carry([0, FEET + 0.08 + k * LEVEL_DY, 0], CARRY), colorOverLifetime: hidden(STONE[0]),
-      subEmitters: [...['ol', 'body', 'top'].map((b) => `tile_${s.name}_${b}`), ...extra].map((e) => ({ trigger: 'death' as const, emitter: e })),
+      subEmitters: [...['ol', 'rim', 'body'].map((b) => `tile_${s.name}_${b}`), ...extra].map((e) => ({ trigger: 'death' as const, emitter: e })),
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     });
   }),
@@ -142,7 +144,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'proc_ring', sub: true, lifetime: 0.6, size: 1.8, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.15, p[3], 1], [0.4, STONE[2], 0.7], [0.7, STONE[1], 0.35]]),
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.15, p[3], 0.9], [0.4, p[3], 0.6], [0.7, p[2], 0.3]]),
     sizeOverLifetime: [[0, 1.3], [0.2, 0.85], [1, 0.95]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 1 },
   }),
@@ -163,30 +165,30 @@ const build = (p: Palette): Emitter[] => [
     bursts: [{ time: 0, count: 6 }], shape: { type: 'cone', angle: 35, radius: 0.2 }, gravity: 9, rotation: [0, 360],
     textureSheet: SOLID, rotation3d: [[60, 120], [0, 360], [-30, 30]],
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0 },
-    colorOverLifetime: bandsAt([[0, STONE[3], 1], [0.5, STONE[2], 1]]),
+    colorOverLifetime: bandsAt([[0, ROCK[2], 1], [0.5, ROCK[1], 1]]),
     sizeOverLifetime: [[0, 1], [0.8, 1], [1, 0]],
     render: { mode: 'mesh', mesh: HEX, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 1 },
   }),
-  // ---- Outro: the crust crumbles. Outlined tiles drop and bounce, dust rolls out at the feet.
+  // ---- Outro: the crust crumbles in two waves (one per rendered step). Outlined tiles drop and bounce, dust rolls out.
   ...(['ol', 'body'] as const).map((band): Emitter => em({
-    id: `crumble_${band}`, sub: true, lifetime: [0.6, 0.7], size: band === 'ol' ? 0.24 : 0.19, maxParticles: 24,
+    id: `crumble_${band}`, sub: true, lifetime: [0.4, 0.45], size: band === 'ol' ? 0.24 : 0.19, maxParticles: 24,
     bursts: [{ time: 0, count: 1 }], gravity: 10, velocity: [0, 0.6, 0],
     textureSheet: SOLID, rotation3d: [84, 12, 4],
     collision: { plane: 'ground', bounce: 0.25, dampen: 0.5, lifetimeLoss: 0 },
-    colorOverLifetime: bandsAt(band === 'ol' ? [[0, STONE[0], 1], [0.7, STONE[0], 0.7]] : [[0, STONE[2], 1], [0.7, STONE[1], 0.7]]),
+    colorOverLifetime: bandsAt(band === 'ol' ? [[0, ROCK[0], 1], [0.7, ROCK[0], 0.7]] : [[0, ROCK[1], 1], [0.7, STONE[1], 0.7]]),
     sizeOverLifetime: [[0, 1], [0.8, 0.9], [1, 0]],
     render: { mode: 'mesh', mesh: HEX, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 1 },
   })),
   em({
     id: 'crumble_carrier', phase: 'outro', lifetime: CARRY, size: 0.01, maxParticles: 16,
-    bursts: [{ time: 0, count: 7 }, { time: 0.08, count: 6 }], shape: { type: 'sphere', radius: 0.001 }, speed: [2, 9],
+    bursts: [{ time: 0.25, count: 6 }, { time: 0.45, count: 6 }], shape: { type: 'sphere', radius: 0.001 }, speed: [2, 9],
     velocity: carry([0, -0.4, 0], CARRY), colorOverLifetime: hidden(STONE[0]),
     subEmitters: ['crumble_ol', 'crumble_body'].map((e) => ({ trigger: 'death' as const, emitter: e })),
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'crumble_dust', phase: 'outro', lifetime: [0.6, 0.75], size: [0.34, 0.42], speed: [0.6, 1], maxParticles: 8,
-    bursts: [{ time: 0.06, count: 6 }], shape: { type: 'sphere', radius: 0.4 }, rotation: [0, 360], velocity: [0, -0.3, 0],
+    id: 'crumble_dust', phase: 'outro', lifetime: [0.45, 0.55], size: [0.34, 0.42], speed: [0.6, 1], maxParticles: 8,
+    bursts: [{ time: 0.3, count: 3 }, { time: 0.48, count: 3 }], shape: { type: 'sphere', radius: 0.4 }, rotation: [0, 360], velocity: [0, -0.3, 0],
     colorOverLifetime: bandsAt([[0, DUST[0], 0.9], [0.4, DUST[1], 0.75], [0.75, DUST[1], 0.45]]),
     sizeOverLifetime: [[0, 0.4], [0.2, 1], [1, 1.25]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, material: 'dust', order: -1 },

@@ -56,14 +56,17 @@ const STREAK_BACK = 0.085;
 const STREAK_CORE = 0.045;
 const stretchFor = (w: number) => (STREAK_LEN + 2 * STREAK_REACH - w) / STREAK_V;
 
+/** Noise scroll along the strands (uv per second): the noise tiles every 1 uv, so 0.5 moves it exactly one tile per
+ * 2 s loop period and the loop has no seam; the strands rise. */
+const SCROLL = 0.5;
 /** Wind funnel: a tapered cone from the shadow up round the unit, cut by noise into upright wind strands. One noise field;
- * a lower threshold is a wider strand, so the deep blue outline band shows round the sky band. */
-const CUTS = { outline: 0.58, fill: 0.64 } as const;
+ * a lower threshold is a wider strand: a dark blue outline band round a sky band round a near-white core. */
+const CUTS = { outline: 0.55, fill: 0.61, core: 0.77 } as const;
 type Band = keyof typeof CUTS;
 const materials: Record<string, MaterialStack> = Object.fromEntries(
   (Object.keys(CUTS) as Band[]).map((b) => [`funnel_${b}`, { nodes: [
     { node: 'distortion', strength: 0.06, scale: 1.5, scroll: [0, 0] },
-    { node: 'noise', scale: 3, scroll: [0, 0], octaves: 1, seed: 7 },
+    { node: 'noise', scale: 5, scroll: [0, SCROLL], octaves: 1, seed: 7 },
     { node: 'dissolve', from: CUTS[b], to: CUTS[b], edge: 0, edgeColor: '#000000' },
   ] }]),
 );
@@ -91,8 +94,9 @@ const emitters: Emitter[] = [
     colorOverLifetime: flatC(SHADOW, 0.5), sizeOverLifetime: BREATH, render: flat('disc'),
   }),
   // Loop: the wind funnel, held identical copies (20 per second, each 0.1 s): no seam.
-  funnel('funnel_outline', 'outline', 0.012, S[1], 0.7),
-  funnel('funnel', 'fill', 0, S[2], 0.6),
+  funnel('funnel_outline', 'outline', 0.012, S[0], 0.8),
+  funnel('funnel', 'fill', 0.006, S[2], 0.8),
+  funnel('funnel_core', 'core', 0, S[4], 0.9),
   // Proc: the launch shadow, wide at take-off, shrinking under the loop shadow as the unit leaves the ground.
   carrier('launch_carrier', GROUND, ['launch_shadow', 'dust_ring_back', 'dust_ring', 'dust'], { phase: 'proc' }),
   em({
