@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import {
   ApplyForce,
   Bezier,
-  CircleEmitter,
   ColorOverLife,
   ConeEmitter,
   ConstantColor,
@@ -12,7 +11,6 @@ import {
   PointEmitter,
   RenderMode,
   SizeOverLife,
-  SphereEmitter,
   Vector3 as QVector3,
   Vector4 as QVector4,
   type Behavior,
@@ -29,6 +27,7 @@ import { noiseBehavior } from './modules/noise';
 import { collisionBehavior } from './modules/collision';
 import { applyTrail } from './modules/trail';
 import { applyMesh } from './modules/mesh';
+import { AreaCircleEmitter, VolumeSphereEmitter } from './modules/shapes';
 
 export { toValue };
 
@@ -81,11 +80,11 @@ function toShape(em: Emitter): EmitterShape {
     case 'point':
       return new PointEmitter();
     case 'sphere':
-      return new SphereEmitter({ radius: s.radius });
+      return new VolumeSphereEmitter({ radius: s.radius });
     case 'cone':
       return new ConeEmitter({ radius: s.radius, angle: s.angle * DEG });
     case 'circle':
-      return new CircleEmitter({ radius: s.radius });
+      return new AreaCircleEmitter({ radius: s.radius });
   }
 }
 

@@ -296,6 +296,8 @@ export type Motion =
   | { kind: 'straight' }
   | { kind: 'arc'; height: number }
   | { kind: 'homing'; height?: number };
+/** Spawn shape at the anchor: `sphere` spawns uniform in its volume, `circle` uniform in its area (the XY disc), `cone`
+ * uniform over its base disc, velocity radial (cone: within `angle`). */
 export type Shape =
   | { type: 'point' }
   | { type: 'sphere'; radius: number }
