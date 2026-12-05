@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:39:13.152Z",
+  "critic": "opus",
+  "fxHash": "4bf8643a8390058b8c3bcec78497c97c29ab92f68f5c6b360ab3ab8f60612b59",
+  "key": {
+    "id": "status/shock",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/shock",
+    "fixes": [
+      {
+        "change": "the hold is one small cluster of 2-4 bolts (frames 2-11) plus a few gold dots; add a banded body tint or fresnel rim flicker (the status-overlay primary) so the target itself reads shocked",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "give the bolts sharp tapered tips instead of rounded teardrop ends (frames 3-9); now they read as blue petals as much as lightning",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Glow is gone and the zigzag bolts now hold on the light background (frames 2-11), with a clear star flash in frame 1 and a burst gap at frame 7. The effect is still thin: one small cluster of round-ended strokes per frame and gold specks, with no tint or rim on the target, so it reads small for a status overlay (frames 3-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -66,17 +66,20 @@ namespace Tavlei.Fx.Testbed.Tests
         }
 
         [Test]
-        public void Emitters_draw_in_emitter_order()
+        public void Emitters_draw_in_web_batch_order()
         {
+            // the web draws batches in the order of their first emitter: flare_sparks (spark, additive) joins no earlier
+            // batch, inner and core join earlier ones (spec drawSequence; runtimes/web/test/layer-order.test.ts checks
+            // every library effect against quarks)
             var fx = FxirParser.Parse(File.ReadAllText(Effect("status/burn")));
+            var want = new[] { "glow", "smoke", "outro_smoke", "flare_ring", "licks", "flare", "inner", "core", "flare_sparks", "embers" };
             var h = FxPlayer.Play(fx, Vector3.up, Vector3.up, "fire");
             try
             {
-                for (var i = 0; i < fx.Emitters.Count; i++)
-                {
-                    var r = h.GameObject.transform.Find(fx.Emitters[i].Id).GetComponent<ParticleSystemRenderer>();
-                    Assert.AreEqual(i, r.sortingOrder, fx.Emitters[i].Id);
-                }
+                var got = fx.Emitters
+                    .Select(e => (e.Id, order: h.GameObject.transform.Find(e.Id).GetComponent<ParticleSystemRenderer>().sortingOrder))
+                    .OrderBy(x => x.order).Select(x => x.Id).ToArray();
+                Assert.AreEqual(want, got);
             }
             finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
         }
@@ -366,16 +369,16 @@ namespace Tavlei.Fx.Testbed.Tests
         }
 
         [Test]
-        public void Textures_sample_without_anisotropic_filtering_as_on_the_web()
+        public void Hard_masks_sample_anisotropically_as_on_the_web()
         {
-            // A flat ring seen at a grazing angle (rune, "ring_hard", horizontal, size 2, frame 3). The web samples with
-            // anisotropy 1 (three.js default): of the pixels above 10% brightness, 42.3% are partial (10-90%). The
-            // testbed's Ultra quality forced anisotropic filtering on, which drew the ring crisp (parity run 7: rune
-            // rings of spawn/dissolve_in frame 0 and explosion/magic).
+            // A flat ring seen at a grazing angle (rune, "ring_hard", horizontal, size 2, frame 3). Both engines sample hard
+            // masks at the spec's anisotropy (textureAnisotropy, 16): on the web 21.3% of the pixels above 10% brightness
+            // are partial (10-90%); at anisotropy 1 it was 42.1% (the blurred ring, runtime-fixes-1). Per-texture
+            // anisotropy in the testbed (parity run 7), so FxTextures' anisoLevel is what draws.
             var (px, _) = RuneFrame("horizontal", "ring_hard");
             int bg = px[0], peak = px.Max();
             var lit = px.Select(v => (v - bg) / (double)(peak - bg)).Where(v => v > 0.1).ToList();
-            Assert.AreEqual(0.423, lit.Count(v => v < 0.9) / (double)lit.Count, 0.04, "partial share of the ring's pixels");
+            Assert.AreEqual(0.213, lit.Count(v => v < 0.9) / (double)lit.Count, 0.04, "partial share of the ring's pixels");
         }
 
         [Test]
@@ -478,8 +481,9 @@ namespace Tavlei.Fx.Testbed.Tests
         public void Coin_loop_respawns_after_the_burst_pair_dies()
         {
             // pickup/coin rim (loop, life 0.8, cap 3, burst 2 at 0, rate 2.5), stepped 1/60 as the rig does. three.quarks
-            // (runtimes/web): 2 live at step 0, 3 until step 46, 1 at 47, 0 at 48, then the rate particle
-            // of step 49 alone until step 72, 2 from step 73. Unity kept 0 from step 49 to 71 (coin f06-f08 drew nothing):
+            // (runtimes/web): 2 live at step 0, 3 until step 46, then 1 at 47-48 (the rate particle the cap dropped at step
+            // 46 is owed and spawns at 47), 2 from step 49 to 72, 3 from step 73 (runtime-fixes-1; before the owed rule:
+            // 0 at 48, 1 from 49 to 72, 2 from 73). Unity kept 0 from step 49 to 71 (coin f06-f08 drew nothing):
             // its float step (1f/60f) made rate emission spawn at step 48, where the cap of 3 dropped it (Core StepTime).
             // Steps 47-48: Unity's float lifetime ended the particles of steps 0-1 a step later than quarks (Core Lifespan).
             var fx = FxirParser.Parse(File.ReadAllText(Effect("pickup/coin")));
@@ -494,7 +498,7 @@ namespace Tavlei.Fx.Testbed.Tests
                     var counts = new[] { "outline", "rim", "face" }
                         .Select(id => h.GameObject.transform.Find(id).GetComponent<ParticleSystem>().particleCount);
                     got.Add(s + ":" + string.Join("/", counts));
-                    var n = s == 0 ? 2 : s <= 46 ? 3 : s == 47 ? 1 : s == 48 ? 0 : s <= 72 ? 1 : 2;
+                    var n = s == 0 ? 2 : s <= 46 ? 3 : s <= 48 ? 1 : s <= 72 ? 2 : 3;
                     want.Add(s + ":" + n + "/" + n + "/" + n);
                 }
                 Assert.IsTrue(want.SequenceEqual(got), "first difference: want " + want.Zip(got, (w, g) => w + " got " + g).FirstOrDefault(p => p.Split(" got ")[0] != p.Split(" got ")[1]) + "; all: " + string.Join(" ", got));

@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:03:05.301Z",
+  "critic": "opus",
+  "fxHash": "34f638aa5420966c690700db044cefc789b8ea1df94f944e5f0a71a31139f39c",
+  "key": {
+    "id": "pickup/chest_open",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/chest_open",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "All six are 7, each for its own reason: readability 7 because the outlined fan reads on both backgrounds at the peak (frames 2-3) but the linger stars are faint on light (frames 7-12); value 7 because the frame-3 ring now fades to pale gold instead of brown and the peak has a white inner ring (frame 2); timing 7 because burst (2-3), halo (4-6) and rising stars (7-12) are staged but the linger is thin. Layering 7 (rays, two rings, halo, sparks, decal, nothing missing but nothing rich), style 7 (hard bands and outlines; only a small soft glow under the base in frames 2, 4, 5), technical 7 (no pops or clipping; the base disc is static for all 12 frames).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

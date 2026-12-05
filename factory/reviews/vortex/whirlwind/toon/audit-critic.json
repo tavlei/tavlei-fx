@@ -1,0 +1,59 @@
+{
+  "effect_id": "vortex/whirlwind",
+  "style": "toon",
+  "round": 4,
+  "scores": {
+    "readability": 7,
+    "value_colour": 6,
+    "timing_weight": 7,
+    "layering_richness": 7,
+    "style_fidelity": 7,
+    "technical": 6
+  },
+  "mean": 6.7,
+  "style_checks": [
+    {
+      "check": "<= 4 colour bands",
+      "ok": true
+    },
+    {
+      "check": "hard edges",
+      "ok": true
+    },
+    {
+      "check": "smoke is alpha and flat-banded",
+      "ok": true
+    },
+    {
+      "check": "no smooth gradient cores",
+      "ok": true
+    },
+    {
+      "check": "scale pop present",
+      "ok": true
+    },
+    {
+      "check": "intensity tier fits gameplay impact",
+      "ok": true
+    },
+    {
+      "check": "desaturate audit: primary still brightest",
+      "ok": true
+    }
+  ],
+  "light_bg_ok": true,
+  "verdict": "escalate",
+  "fixes": [
+    {
+      "criterion": "technical",
+      "layer": "body",
+      "change": "Remove the mid-body seam where the two cone sections meet: the bands break and offset at mid height (f2, f5-f8)."
+    },
+    {
+      "criterion": "value_colour",
+      "layer": "debris puffs",
+      "change": "Lighten the dark-red debris puffs (heavy blots on light bg f4-f10) and give the cream band more width so the brightest value reads."
+    }
+  ],
+  "notes": "Now see-through hard-edged helical bands that read as a fire tornado (f2-f10) with a clean break-up outro (f11-f12). But the bands break and shift at mid height where two sections meet (f2, f5-f8), the dark-red debris puffs are heavy blots on light bg (f4-f10 light), and the cone is rigid with no sway."
+}
