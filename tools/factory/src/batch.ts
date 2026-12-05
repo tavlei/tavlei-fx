@@ -226,7 +226,8 @@ export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<
   }
   const actions = nextActions(root, m, briefs.map((b) => ({ key: b.key, round: b.round, path: b.path })));
   const gate = batchGate(m, rules);
-  if (gate.stop) actions.push(`batch gate: ${gate.passed}/${gate.finished} passed, below the ${rules.batchPassMin} guess. What to do: npm run factory -- escalate ${batch} (the owner decides, O3).`);
+  if (gate.escalated.length) actions.push(`escalated cells (owner decides; the batch goes on, only these cells pause): ${gate.escalated.map(kstr).join(', ')}. What to do: npm run factory -- escalate ${batch}.`);
+  if (gate.stop) actions.push(`batch gate: ${gate.passed}/${gate.finished} passed, below the ${rules.batchPassMin} guess. What to do: tell the owner (O3); the escalated cells are listed above.`);
   for (const l of filterLines) log(l);
   return { manifest: m, actions };
 }

@@ -68,8 +68,8 @@ export function loadReviews(root: string, k: VariantKey): Review[] {
 const failed = (r: Review): boolean => !('error' in r.result);
 
 /**
- * Next step for one variant. A round = local filter then, if it passes, the Opus critic. A local reject ends the round
- * and counts. An `error` review is not a round and never a pass. With no review yet the answer is `opus`: when the
+ * Next step for one variant. A round = local filter then, if it passes, the Opus critic. A filter (local, Jev) reject before the
+ * final round ends the round and counts; in the final round the job still goes to the Opus critic. An `error` review is not a round and never a pass. With no review yet the answer is `opus`: when the
  * manifest says localFilter "on", the caller runs the local filter first (T7), and a local error also falls to `opus`.
  */
 export function nextStep(reviews: Review[], rules: Pick<Rules, 'maxRounds' | 'critic'>): 'author-fix' | 'opus' | 'pass' | 'escalate' {
@@ -85,8 +85,10 @@ export function nextStep(reviews: Review[], rules: Pick<Rules, 'maxRounds' | 'cr
   }
   // First filters (local VLM, Jev) only decide revise or hand-off, by the filter rule written into their verdict. Any
   // revise ends the round; a filter pass never passes a variant, only the Opus critic does.
+  // Orchestrator ruling (Claude, 06.12): only an Opus critic decides. A filter reject before the final round sends the job back to
+  // the author; in the final round it still goes to the Opus critic, and only an Opus failure there escalates.
   const revise = inRound.some((r) => (r.result as CriticResult).verdict !== 'pass');
-  return revise ? (out(true) as 'author-fix' | 'escalate') : 'opus';
+  return revise && top < rules.maxRounds ? 'author-fix' : 'opus';
 }
 
 /** The round the next critic brief is for: same round after a local pass, else one more than the last real review. */
@@ -97,13 +99,17 @@ export function nextRound(reviews: Review[], rules: Pick<Rules, 'maxRounds' | 'c
   return nextStep(reviews, rules) === 'opus' ? top : top + 1;
 }
 
-export type Gate = { passRate: number; stop: boolean; finished: number; passed: number };
-/** Pass rate over jobs that finished their rounds (passed or escalated). Threshold is a guess (spec s.10). */
+export type Gate = { passRate: number; stop: boolean; finished: number; passed: number; escalated: VariantKey[] };
+/**
+ * Pass rate over jobs that finished their rounds (passed or escalated). Threshold is a guess (spec s.10). One escalated
+ * cell pauses only itself (it is listed for the owner): the batch gate stops only when two or more cells escalated.
+ */
 export function batchGate(m: BatchManifest, rules: Pick<Rules, 'batchPassMin'>): Gate {
   const passed = m.jobs.filter((j) => j.state === 'passed').length;
   const finished = passed + m.jobs.filter((j) => j.state === 'escalated').length;
   const passRate = finished === 0 ? 0 : passed / finished;
-  return { passRate, stop: finished > 0 && passRate < rules.batchPassMin, finished, passed };
+  const escalated = m.jobs.filter((j) => j.state === 'escalated').map((j) => j.key);
+  return { passRate, stop: finished > 0 && passRate < rules.batchPassMin && escalated.length > 1, finished, passed, escalated };
 }
 
 type RecordOpts = { root?: string; rules?: Rules; model?: string; now?: string };

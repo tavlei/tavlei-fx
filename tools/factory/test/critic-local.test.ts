@@ -121,7 +121,7 @@ describe('factory critic-local <batch> --backend', () => {
     expect(existsSync(path)).toBe(true);
   });
 
-  it('a revise sends the job back to the author; three revises escalate; an error review changes nothing', async () => {
+  it('a revise sends the job back to the author; three revises hand the last one to Opus; an error review changes nothing', async () => {
     const f = batchRoot();
     const mp = join(f.root, 'factory/batches/b1.yaml');
     const bad = jevAnswer(1); // rubric 2 everywhere
@@ -138,7 +138,7 @@ describe('factory critic-local <batch> --backend', () => {
       m = readRecord(mp, BatchManifest);
       expect(m.jobs[0]!.rounds).toBe(round);
     }
-    expect(m.jobs[0]!.state).toBe('escalated');
+    expect(m.jobs[0]).toMatchObject({ state: 'critic', rounds: 3 }); // a final-round filter reject goes to the Opus critic, never to escalation
     // fresh batch: an unreachable server leaves the job in critic with an error record
     const g = batchRoot();
     const dead = (i: any) => jevCritique(i, { ...cfg, endpoint: 'http://127.0.0.1:1/x' }, { root: g.root, env: g.env, retryDelayMs: 1 });

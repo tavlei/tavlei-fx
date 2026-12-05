@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -19,7 +19,27 @@ describe('nextStep', () => {
   it('local reject counts as a round', () => {
     const rs = [review(1, 'local', BAD), review(2, 'local', BAD), review(3, 'local', BAD)];
     expect(nextStep(rs.slice(0, 1), R)).toBe('author-fix');
-    expect(nextStep(rs, R)).toBe('escalate');
+    expect(nextStep(rs.slice(0, 2), R)).toBe('author-fix');
+  });
+  it('Jev reject in final round yields an Opus brief, not escalation', () => {
+    const jev = (round: 1 | 2 | 3) => ({ ...review(round, 'local', BAD), critic: 'jev' as const });
+    const rs = [jev(1), jev(2), jev(3)];
+    expect(nextStep(rs, R)).toBe('opus');
+    // the local filter is a filter too
+    expect(nextStep([review(1, 'local', BAD), review(2, 'local', BAD), review(3, 'local', BAD)], R)).toBe('opus');
+    const root = mkdtempSync(join(tmpdir(), 'fx-jev3-'));
+    const m: BatchManifest = { v: 1, batch: 'b1', style: 'toon', created: 'x', branch: 'b1', localFilter: 'on', jobs: [{ key, cells: [], state: 'critic', rounds: 3 }] };
+    for (const r of rs) writeRecord(join(root, `factory/reviews/projectile/fireball/toon/round-${r.round}-jev.json`), r);
+    expect(planCriticBriefs(root, m, R, repoRoot()).map((p) => p.round)).toEqual([3]);
+    // negative control: a round-1 Jev reject goes back to the author and gets no Opus brief
+    for (const r of [2, 3]) rmSync(join(root, `factory/reviews/projectile/fireball/toon/round-${r}-jev.json`));
+    expect(nextStep([jev(1)], R)).toBe('author-fix');
+  });
+  it('Opus fail in final round escalates, also after a Jev reject in the same round', () => {
+    const jev3 = { ...review(3, 'local', BAD), critic: 'jev' as const };
+    const prior = [review(1, 'opus', BAD), review(2, 'opus', BAD)];
+    expect(nextStep([...prior, jev3, review(3, 'opus', BAD)], R)).toBe('escalate');
+    expect(nextStep([...prior, jev3, review(3, 'opus', GOOD)], R)).toBe('pass'); // negative control
   });
   it('local pass hands to opus; opus pass passes', () => {
     expect(nextStep([review(1, 'local', GOOD)], R)).toBe('opus');
@@ -48,6 +68,13 @@ describe('batchGate', () => {
   it('5 of 10 pass -> go on; unfinished jobs are not counted', () => {
     expect(batchGate(manifest([...Array(5).fill('passed'), ...Array(5).fill('escalated')]), R).stop).toBe(false);
     expect(batchGate(manifest(['passed', 'critic', 'critic', 'critic']), R)).toMatchObject({ passRate: 1, stop: false });
+  });
+  it('gate with one escalated cell does not stop the batch and lists the cell', () => {
+    const one = batchGate(manifest(['escalated', ...Array(2).fill('passed').slice(0, 0)]), R);
+    expect(one.stop).toBe(false); // 0 of 1 passed is below 0.5, but one cell pauses only itself
+    expect(one.escalated).toEqual([{ id: 'projectile/e0', style: 'toon' }]);
+    // negative control: two escalated cells below the threshold still stop the batch
+    expect(batchGate(manifest(['escalated', 'escalated', 'passed']), R)).toMatchObject({ stop: true });
   });
   it('reads the threshold from the rules it is given', () => {
     const m = manifest([...Array(4).fill('passed'), ...Array(6).fill('escalated')]);

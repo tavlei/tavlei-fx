@@ -271,3 +271,24 @@ describe('runBatch: stale jobs', () => {
     expect(critiqued).toBe(0);
   });
 });
+
+describe('runBatch gate message', () => {
+  it('one escalated cell is listed for the owner and the batch goes on (no whole-batch escalate message)', async () => {
+    const root = batchRepo();
+    const mPath = join(root, 'factory/batches/b001-toon.yaml');
+    const m = readRecord(mPath, BatchManifest);
+    m.jobs[0]!.state = 'escalated';
+    m.jobs[0]!.rounds = 3;
+    writeRecord(mPath, m);
+    const res = await runBatch('b001-toon', { root, exec: renderStub(root), log, filter: 'off', templateRoot: repoRoot() });
+    const text = res.actions.join('\n');
+    expect(text).toMatch(/escalated cells.*a\/one\/toon/);
+    expect(text).not.toMatch(/batch gate/);
+    // negative control: two escalated cells below the pass threshold do raise the batch gate
+    const m2 = readRecord(mPath, BatchManifest);
+    m2.jobs[1]!.state = 'escalated';
+    writeRecord(mPath, m2);
+    const res2 = await runBatch('b001-toon', { root, exec: renderStub(root), log, filter: 'off', templateRoot: repoRoot() });
+    expect(res2.actions.join('\n')).toMatch(/batch gate/);
+  });
+});

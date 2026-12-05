@@ -75,6 +75,12 @@ candidates `docs/research/2026-12-04-open-models-for-vfx.md` s.3.
 5. **Claims live in a gitignored file in the main checkout** (`out/factory/claims.json`), written only by
    `factory batch new` run by the orchestrator. The committed record of a batch is its manifest in the batch PR.
 6. **Commands load by file name** (`tools/factory/src/commands/<name>.ts`), so tasks adding commands share no file.
+7. **Jev filters, Opus decides** (Claude, 06.12; orchestrator ruling). Only an Opus critic pass makes a variant reviewed,
+   and only an Opus failure in the final round (`maxRounds`, 3) escalates it. Jev and the local critic are filters: before
+   the last round a reject sends the job back to the author; in the final round a filtered-out job still gets an Opus
+   brief and goes to the Opus critic. One escalated cell pauses only itself: the batch gate lists escalated cells for
+   the owner and keeps the batch going (the whole-batch stop needs two or more escalated cells below the pass
+   threshold). `factory reopen <batch> [<variant> ...]` re-opens jobs the old rule escalated on a filter reject alone.
 
 ## Review Focus
 1. **Two batches claim the same variant** (two `batch new` calls before either PR merges) → the second call skips the
