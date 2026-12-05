@@ -30,6 +30,11 @@ const EDGE_ARC = 64;
 /** Rim points where carriers fire the contact debris. */
 const RIM = 8;
 const CARRY = 0.03;
+/** Dust per rim hit: [puffs, size scale, outward drift (m/s)]. Uneven on purpose, so the dust is torn clumps that drift
+ * apart, not a ring of placed blobs; 0 = no dust at that hit. */
+const DUST: [count: number, scale: number, drift: number][] = [
+  [0, 1, 0], [2, 1.25, 0.25], [1, 0.7, 0.1], [0, 1, 0], [3, 1, 0.35], [0, 1, 0], [1, 1.5, 0.15], [2, 0.8, 0.3],
+];
 
 const DEG = Math.PI / 180;
 const sa = Math.sin(TILT * DEG), ca = Math.cos(TILT * DEG);
@@ -92,7 +97,7 @@ const steps: Emitter[] = Array.from({ length: STEPS }, (_, i) => {
   const t = r2(SWEEP_T * f);
   const out: Emitter[] = [{
     ...base, id: `edge_${i}`, ...once(t), lifetime: 0.06, rotation3d: at(phi, EDGE_ARC),
-    render: { mode: 'mesh', mesh: crescent(0.36, EDGE_ARC, R - 0.02), texture: 'streak', blend: 'additive', intensity: 1.5, material: 'edge_erode' },
+    render: { mode: 'mesh', mesh: crescent(0.36, EDGE_ARC, R - 0.02), texture: 'streak', blend: 'additive', intensity: 2, material: 'edge_erode' },
   }];
   if (i % 2 === 0) out.unshift({
     ...base, id: `body_${i}`, ...once(t), lifetime: 0.1, rotation3d: at(phi, EDGE_ARC + 10),
@@ -110,7 +115,7 @@ const wakes: Emitter[] = Array.from({ length: WAKES }, (_, i) => {
   return {
     ...base, id: `wake_${i}`, ...once(r2(Math.max(0, SWEEP_T * f - 0.04))), lifetime: 0.2, rotation3d: at(phi, WAKE_ARC),
     sizeOverLifetime: [[0, 1], [1, 1.04]],
-    render: { mode: 'mesh', mesh: crescent(0.45, WAKE_ARC, R + 0.1), texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'wake_erode' },
+    render: { mode: 'mesh', mesh: crescent(0.6, WAKE_ARC, R + 0.14), texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'wake_erode' },
   } as Emitter;
 });
 
@@ -120,14 +125,15 @@ const rimHits: Emitter[] = Array.from({ length: RIM }, (_, k) => {
   const phi = PHI0 + SWEEP * 0.92 * frac;
   const tPass = SWEEP_T * 0.92 * frac;
   const p = rim(phi), tg = tan(phi);
-  const n = 6 + Math.round(8 * frac); // the turn builds: more sparks as it goes
+  const n = 3 + Math.round(4 * frac);
+  const [dn, ds, dd] = DUST[k]!; // the turn builds: more sparks as it goes
   const sub = { sub: true, anchor: 'target' as const, aim: true, loop: false, rate: 0, space: 'world' as const, colorOverLifetime: [] };
   return [
     {
       id: `carrier_${k}`, phase: 'impact', anchor: 'target', aim: true, ...once(r2(Math.max(0, tPass - CARRY))),
       lifetime: CARRY, size: 0.01, shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
       velocity: v3(p.map((x) => (x * R) / CARRY)),
-      subEmitters: [...['sparks', 'chips', 'puff', 'flame', 'arcs'].map((s) => `${s}_${k}`), ...(k === RIM - 1 ? ['flash'] : [])]
+      subEmitters: [...['sparks', 'chips', ...(dn ? ['puff'] : []), 'flame', 'arcs'].map((s) => `${s}_${k}`), ...(k === RIM - 1 ? ['flash'] : [])]
         .map((emitter) => ({ trigger: 'death' as const, emitter })),
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0 },
     },
@@ -140,7 +146,7 @@ const rimHits: Emitter[] = Array.from({ length: RIM }, (_, k) => {
       render: { mode: 'stretched', stretch: 0.045, texture: 'spark', blend: 'additive', intensity: 2.4 },
     },
     {
-      ...sub, id: `chips_${k}`, maxParticles: 4, bursts: [{ time: 0, count: 3 }],
+      ...sub, id: `chips_${k}`, maxParticles: 3, bursts: [{ time: 0, count: 2 }],
       lifetime: [0.45, 0.65], speed: [0.3, 0.9], size: [0.02, 0.035],
       shape: { type: 'sphere', radius: 0.06 }, velocity: v3([tg[0] * 0.7 + p[0] * 0.3 - 0.5, 1.4, tg[2] * 0.7 + p[2] * 0.3]), gravity: 9.8,
       collision: { plane: 'ground', bounce: 0.2, dampen: 0.7, lifetimeLoss: 0 },
@@ -148,15 +154,15 @@ const rimHits: Emitter[] = Array.from({ length: RIM }, (_, k) => {
     },
     {
       // dust / smoke / frost mist kicked off the rim: drifts, grows, outlives the swing
-      ...sub, id: `puff_${k}`, maxParticles: 3, bursts: [{ time: 0, count: 2 }],
-      lifetime: [0.8, 1.05], speed: [0.05, 0.2], size: [0.18, 0.3], rotation: [0, 360],
-      shape: { type: 'sphere', radius: 0.12 }, velocity: v3([tg[0] * 0.3 - 0.15, 0.18, tg[2] * 0.3]),
+      ...sub, id: `puff_${k}`, maxParticles: dn + 1, bursts: [{ time: 0.02 * (k % 3), count: dn }],
+      lifetime: [0.7, 1.1], speed: [0.05, 0.25], size: [r2(0.12 * ds), r2(0.28 * ds)], rotation: [0, 360],
+      shape: { type: 'sphere', radius: 0.18 }, velocity: v3([tg[0] * 0.3 + p[0] * dd - 0.15, 0.12 + dd * 0.4, tg[2] * 0.3 + p[2] * dd]),
       sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 1.7]],
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
     },
     {
       // fire: flame licks torn off the edge, streaming along the sweep (velocity-stretched), cooling as they go
-      ...sub, id: `flame_${k}`, maxParticles: 4, bursts: [{ time: 0, count: 3 }],
+      ...sub, id: `flame_${k}`, maxParticles: 3, bursts: [{ time: 0, count: 2 }],
       lifetime: [0.16, 0.26], speed: [0.1, 0.4], size: [0.07, 0.11], shape: { type: 'sphere', radius: 0.06 },
       velocity: v3([tg[0] * 2.4, 0.35, tg[2] * 2.4]),
       sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 0.7]],
@@ -164,12 +170,12 @@ const rimHits: Emitter[] = Array.from({ length: RIM }, (_, k) => {
     },
     {
       // lightning: short crackling discharges jumping off the edge along the sweep (thin zaps, no star shapes)
-      ...sub, id: `arcs_${k}`, maxParticles: 4, bursts: [{ time: 0, count: 3 }],
+      ...sub, id: `arcs_${k}`, maxParticles: 3, bursts: [{ time: 0, count: 2 }],
       lifetime: [0.04, 0.08], speed: [1.5, 3], size: [0.012, 0.02], shape: { type: 'sphere', radius: 0.04 },
       velocity: v3([tg[0] * 3, 0.3, tg[2] * 3]),
       render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.2 },
     },
-  ] as Emitter[];
+  ].filter((e) => dn || e.id !== `puff_${k}`) as Emitter[];
 }).flat();
 
 const emitters: Emitter[] = [

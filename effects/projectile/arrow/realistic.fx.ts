@@ -46,7 +46,8 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     needles: only(el, ['ice'], g([[0, p[4], 1], [0.5, p[3], 0.9], [1, p[2], 0]])),
     hit_flash: g([[0, p[4], 1], [0.5, p[4], 0.85], [0.8, p[3], 0.4], [1, p[2], 0]]),
     hit_smoke: g([[0, ice ? p[2] : smoke, 0], [0.06, ice ? p[2] : smoke, fire ? 0.95 : 0.95], [0.3, smoke, 0.8], [1, smoke, 0]]),
-    hit_burst: only(el, ['fire'], g([[0, p[4], 1], [0.2, p[3], 0.95], [0.5, p[2], 0.75], [0.8, p[1], 0.4], [1, '#3a2a24', 0]])),
+    // Desaturated blackbody: white-yellow to a dull orange, then straight to grey-brown soot (no saturated red).
+    hit_burst: only(el, ['fire'], g([[0, p[4], 1], [0.25, p[3], 0.9], [0.5, '#b07a4a', 0.6], [0.75, '#5a4a40', 0.35], [1, '#3a3430', 0]])),
     hit_sparks: fire
       ? g([[0, p[4], 1], [0.4, p[3], 1], [1, p[2], 0]])
       : ice
@@ -111,7 +112,7 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
   },
   ribbon('streak', 0.08, 0.22, 0, 'alpha'),
-  ribbon('streak_core', 0.03, 0.14, 0, 'additive'),
+  ribbon('streak_core', 0.025, 0.1, 0, 'additive'),
   {
     // Shaft: a slim dark stick behind the tip, aimed along the flight.
     id: 'shaft', phase: 'travel', ...ride, size: 0.045, velocity: [1, 0, 0], colorOverLifetime: [],
@@ -119,13 +120,13 @@ const emitters: Emitter[] = [
   },
   {
     // Head: a short tapered steel point at the front of the shaft (alpha, so it reads as a solid tip, not a light).
-    id: 'head', phase: 'travel', ...ride, size: 0.07, velocity: [1, 0, 0], colorOverLifetime: [],
+    id: 'head', phase: 'travel', ...ride, size: 0.08, velocity: [1, 0, 0], colorOverLifetime: [],
     render: { mode: 'stretched', stretch: 0.11, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
     // Tip: a thin element-hot edge along the head.
-    id: 'tip', phase: 'travel', ...ride, size: 0.025, velocity: [1, 0, 0], colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: 0.1, texture: 'streak', blend: 'additive', intensity: 1.3, order: 2 },
+    id: 'tip', phase: 'travel', ...ride, size: 0.04, velocity: [1, 0, 0], colorOverLifetime: [],
+    render: { mode: 'stretched', stretch: 0.1, texture: 'streak', blend: 'additive', intensity: 1.8, order: 2 },
   },
   {
     // Release: a pale air streak snapping forward off the hand.
@@ -166,7 +167,7 @@ const emitters: Emitter[] = [
   {
     // Fire: a small flame burst where the arrow strikes, burning out into the smoke.
     id: 'hit_burst', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 5,
-    lifetime: [0.3, 0.42], speed: [0.4, 0.9], size: [0.4, 0.55], bursts: [{ time: 0, count: 4 }], rotation: [0, 360],
+    lifetime: [0.16, 0.24], speed: [0.4, 0.9], size: [0.4, 0.55], bursts: [{ time: 0, count: 4 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.06 }, space: 'world', velocity: [-0.6, 0.6, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.5], [0.25, 1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },

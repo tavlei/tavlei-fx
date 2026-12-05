@@ -174,13 +174,20 @@ const layers: Layer[] = [
     sizeOverLifetime: [[0, 0.6], [0.3, 1.2], [1, 2]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_soft' },
   },
+  ...([[1.5, 0.05], [-0.9, 0.08]] as const).map(([vx, t], i): Layer => ({
+    // dust rolling outward along the ground with the crack: low, wide, spreading
+    id: `roll_${i}`, look: 'kick', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
+    bursts: [{ time: t, count: 4 }, { time: t + 0.06, count: 3 }], lifetime: [0.6, 0.9], speed: [0.1, 0.3], size: [0.14, 0.26], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.1 }, space: 'world', colorOverLifetime: [], velocity: [vx, 0.12, 0], sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 1.8]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_soft' },
+  })),
   {
-    // rock chunks kicked up along the crack in three waves, tumbling down and settling
+    // rock chunks thrown up and forward at about 45 degrees, arcing down, bouncing once and gone, tumbling down and settling
     id: 'rocks', look: 'rocks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
-    bursts: [{ time: 0, count: 8 }, { time: 0.07, count: 4 }, { time: 0.12, count: 4 }], lifetime: [0.8, 1.2], speed: [1.0, 2.2],
-    size: [0.08, 0.15], rotation3d: [[0, 180], [0, 180], [0, 180]],
-    shape: { type: 'cone', angle: 35, radius: 0.15 }, space: 'world', colorOverLifetime: [], velocity: [1.2, 1.5, 0], gravity: 9.8,
-    collision: { plane: 'ground', bounce: 0.25, dampen: 0.6, lifetimeLoss: 0 },
+    bursts: [{ time: 0, count: 8 }, { time: 0.07, count: 4 }, { time: 0.12, count: 4 }], lifetime: [0.6, 0.9], speed: [0.2, 0.7],
+    size: [0.07, 0.13], rotation3d: [[0, 180], [0, 180], [0, 180]],
+    shape: { type: 'sphere', radius: 0.12 }, space: 'world', colorOverLifetime: [], velocity: [1.7, 2.6, 0], gravity: 9.8,
+    collision: { plane: 'ground', bounce: 0.35, dampen: 0.5, lifetimeLoss: 0.5 },
     render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {

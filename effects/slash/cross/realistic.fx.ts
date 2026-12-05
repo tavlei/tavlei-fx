@@ -21,7 +21,7 @@ const PAL: Record<El, Pal> = {
   physical: { hot: '#fff6e4', light: '#f6dcb0', mid: '#e0a868', low: '#a86a38', dark: ['#3a3530', '#4a423a'], air: '#8a847c', spark: ['#fff6dc', '#ffc860', '#e0661c', '#7a1e08'], smoke: ['#8c7e70', '#665c50'], scar: ['#ffd8a0', '#e07a30', '#7a2a10'] },
   fire: { hot: '#fff2c8', light: '#ffb23a', mid: '#ee5a14', low: '#a3200c', dark: ['#3a0a08', '#5a1a0c'], air: '#8a6a58', spark: ['#fff2c8', '#ffb23a', '#ee5a14', '#a3200c'], smoke: ['#6a5c54', '#4a403a'], scar: ['#ffb23a', '#ee5a14', '#a3200c'] },
   lightning: { hot: '#fbfcff', light: '#cfe0ff', mid: '#8fa8ff', low: '#5148c8', dark: ['#1e1a44', '#2a2660'], air: '#7a809a', spark: ['#fbfcff', '#cfe0ff', '#8fa8ff', '#5148c8'], smoke: ['#767a8c', '#565a6c'], scar: ['#cfe0ff', '#8fa8ff', '#5148c8'] },
-  ice: { hot: '#f2fcff', light: '#b5ebf7', mid: '#5ec4e6', low: '#2a6f9c', dark: ['#0c2438', '#1a3a52'], air: '#8ab0c4', spark: ['#f2fcff', '#b5ebf7', '#5ec4e6', '#2a6f9c'], smoke: ['#90a8b4', '#70889a'], scar: ['#f2fcff', '#b5ebf7', '#5ec4e6'] },
+  ice: { hot: '#f2fcff', light: '#b5ebf7', mid: '#5ec4e6', low: '#2a6f9c', dark: ['#0c2438', '#1a3a52'], air: '#8ab0c4', spark: ['#f2fcff', '#b5ebf7', '#5ec4e6', '#2a6f9c'], smoke: ['#6a8494', '#4e6878'], scar: ['#f2fcff', '#b5ebf7', '#5ec4e6'] },
 };
 
 const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
@@ -46,8 +46,8 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   clip: () => white([0, 0], [0.06, 1], [0.6, 0.8], [1, 0]),
   blackbody: () => g([0, '#fff6e0', 1], [0.25, '#ffd27a', 0.85], [0.55, '#e8742a', 0.45], [1, '#7a2a14', 0]),
   embers: () => g([0, '#fff2c8', 1], [0.3, '#ffb23a', 1], [0.7, '#ee5a14', 0.8], [1, '#a3200c', 0]),
-  shards: () => g([0, '#f2fcff', 0.95], [0.6, '#b5ebf7', 0.9], [1, '#5ec4e6', 0]),
-  mist: () => g([0, '#a8c4d0', 0], [0.2, '#8cacbc', 0.12], [1, '#7896a6', 0]),
+  shards: () => g([0, '#b5ebf7', 0.95], [0.5, '#5ec4e6', 0.9], [1, '#2a6f9c', 0]),
+  mist: () => g([0, '#a8c4d0', 0], [0.2, '#7c9cac', 0.08], [1, '#6a8898', 0]),
   chips: () => g([0, '#8a7866', 1], [0.85, '#6a5c4e', 1], [1, '#6a5c4e', 0]),
 };
 
@@ -72,23 +72,26 @@ function cut(s: Cut): Layer[] {
   // the halves are not mirror images: each bends a few degrees off the line (a slight curve through the target) and
   // they differ in length and width, so the X is never ruler-symmetric
   const HALF: [sign: number, bend: number, len: number, width: number][] = [[1, s.bend, 1.08, 1.1], [-1, s.bend, 0.88, 0.85]];
-  const pair = (base: Omit<Layer, 'id' | 'velocity'> & { id: string }, speed: number, len: number): Layer[] =>
-    HALF.map(([sign, bend, kl, kw]) => {
-      const size = (base.size as number) * kw;
+  // tapered: a thick short piece near the crossing under a thin long piece that bends further out to the tip, so the
+  // stroke narrows toward its ends and curves gently instead of running ruler-straight
+  const PIECES: [suffix: string, len: number, width: number, bend: number][] = [['', 1, 0.7, 1], ['t', 0.7, 1, 0.25]];
+  const pair = (base: Omit<Layer, 'id' | 'velocity'> & { id: string }, speed: number, len: number, taper = false): Layer[] =>
+    HALF.flatMap(([sign, bend, kl, kw]) => (taper ? PIECES : [['', 1, 1, 1] as const]).map(([sfx, pl, pw, pb]) => {
+      const size = (base.size as number) * kw * pw;
       const r = base.render as Layer['render'];
-      return { ...base, id: `${base.id}_${sign > 0 ? 'a' : 'b'}`, size, velocity: mul(dir(s.deg + bend), sign * speed),
-        render: { ...r, stretch: stretchFor(len * kl, size, speed) } } as Layer;
-    });
+      return { ...base, id: `${base.id}_${sign > 0 ? 'a' : 'b'}${sfx}`, size, velocity: mul(dir(s.deg + bend * pb), sign * speed),
+        render: { ...r, stretch: stretchFor(len * kl * pl, size, speed) } } as Layer;
+    }));
   const half = s.len / 2;
   const common = { phase: 'impact' as const, anchor: 'target' as const, shape: { type: 'point' as const }, space: 'world' as const, colorOverLifetime: [] };
-  const sprite = (id: string, look: string, t: number, life: number, size: number, len: number, tex: 'spark' | 'soft_circle', blend: 'additive' | 'alpha', intensity: number, material?: string, speed = DRIFT): Layer[] =>
+  const sprite = (id: string, look: string, t: number, life: number, size: number, len: number, tex: 'spark' | 'soft_circle', blend: 'additive' | 'alpha', intensity: number, material?: string, speed = DRIFT, taper = false): Layer[] =>
     pair({ ...common, id, look, ...once(t), lifetime: life, size,
-      render: { mode: 'stretched', stretch: 0, texture: tex, blend, intensity, ...(material ? { material } : {}) } } as Layer, speed, len);
+      render: { mode: 'stretched', stretch: 0, texture: tex, blend, intensity, ...(material ? { material } : {}) } } as Layer, speed, len, taper);
   return [
     ...sprite(`smear_${s.k}`, 'smear', s.t + 0.01, s.life + 0.12, s.width * 3.2, half * 1.05, 'soft_circle', 'alpha', 1, 'smear'),
-    ...sprite(`body_${s.k}`, 'body', s.t, s.life * 1.7, s.width * 2.6, half, 'soft_circle', 'alpha', 1, 'body_erode'),
+    ...sprite(`body_${s.k}`, 'body', s.t, s.life * 1.7, s.width * 2.6, half, 'soft_circle', 'alpha', 1, 'body_erode', DRIFT, true),
     ...sprite(`glow_${s.k}`, 'glow', s.t, s.life * 0.7, s.width * 1.8, half * 1.0, 'spark', 'additive', 1.2 * s.power),
-    ...sprite(`core_${s.k}`, 'core', s.t, s.life, s.width, half, 'spark', 'additive', 2 * s.power, 'blade_erode'),
+    ...sprite(`core_${s.k}`, 'core', s.t, s.life, s.width, half, 'spark', 'additive', 2 * s.power, 'blade_erode', DRIFT, true),
     // the blade zipping out to both tips: fast, one or two frames
     ...sprite(`lead_${s.k}`, 'lead', s.t - 0.035, 0.05, s.width * 0.9, half * 0.7, 'spark', 'additive', 1.6 * s.power, undefined, half / 0.05),
     // the cooling scar left along the cut
@@ -123,8 +126,8 @@ const layers: Layer[] = [
     shape: { type: 'sphere', radius: 0.28 }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.85], [0.3, 1.1], [1, 1.9]],
     velocity: [0.05, 0.18, 0.05], render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
   },
-  ...cut({ k: 'a', t: TA, deg: -38, bend: 4, len: 2.2, width: 0.11, life: 0.26, power: 0.9, sparks: 10 }),
-  ...cut({ k: 'b', t: TB, deg: 44, bend: -5, len: 2.4, width: 0.13, life: 0.28, power: 1.05, sparks: 12 }),
+  ...cut({ k: 'a', t: TA, deg: -38, bend: 7, len: 2.2, width: 0.11, life: 0.26, power: 0.9, sparks: 10 }),
+  ...cut({ k: 'b', t: TB, deg: 44, bend: -8, len: 2.4, width: 0.13, life: 0.28, power: 1.05, sparks: 12 }),
   {
     // where the cuts cross: a white-hot flare, 2-3 frames, the brightest moment
     id: 'flare', look: 'flare', phase: 'impact', anchor: 'target', ...once(TB + 0.005), lifetime: 0.1, size: 0.45,
@@ -182,10 +185,10 @@ const layers: Layer[] = [
   },
   {
     id: 'chips', look: 'chips', only: 'physical', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 9,
-    bursts: [{ time: TB + 0.01, count: 8 }], lifetime: [0.7, 1.0], speed: [1.5, 3], size: [0.04, 0.07], rotation3d: [[0, 180], [0, 180], [0, 180]],
+    bursts: [{ time: TB + 0.01, count: 8 }], lifetime: [0.4, 0.6], speed: [1.2, 2.4], size: [0.025, 0.04],
     shape: { type: 'sphere', radius: 0.1 }, space: 'world', colorOverLifetime: [], gravity: 9.8,
-    collision: { plane: 'ground', bounce: 0.25, dampen: 0.5, lifetimeLoss: 0 },
-    render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'puff', blend: 'alpha', intensity: 1 },
+    collision: { plane: 'ground', bounce: 0.2, dampen: 0.5, lifetimeLoss: 0.9 },
+    render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
 ];
 

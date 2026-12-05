@@ -60,20 +60,22 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     licks: only(el, ['fire', 'poison'], el === 'fire'
       ? g([[0, p[3], 0], [0.03, p[3], 0.9], [0.97, p[3], 0.9], [1, p[3], 0]])
       : g([[0, p[3], 0], [0.03, p[2], 0.7], [0.97, p[2], 0.7], [1, p[2], 0]])),
-    core: g([[0, p[4], 0], [0.03, p[4], hot ? 1 : 0.8], [0.97, p[4], hot ? 1 : 0.8], [1, p[4], 0]]),
-    glow: g([[0, p[3], 0], [0.03, p[3], hot ? 0.35 : 0.14], [0.97, p[3], hot ? 0.3 : 0.14], [1, p[3], 0]]),
+    core: g([[0, p[3], 0], [0.03, p[3], hot ? 0.9 : 0.6], [0.97, p[3], hot ? 0.9 : 0.6], [1, p[3], 0]]),
+    glow: g([[0, p[3], 0], [0.03, p[3], hot ? 0.16 : 0.08], [0.97, p[3], hot ? 0.16 : 0.08], [1, p[3], 0]]),
     streak: g([[0, p[2], 0.85], [0.9, p[2], 0.85], [1, p[2], 0]]),
     streak_core: g([[0, p[4], 0.9], [0.92, p[4], 0.9], [1, p[4], 0]]),
     contact_flash: g([[0, p[4], 0], [0.08, p[4], 0], [0.15, p[3], hot ? 0.9 : 0.5], [1, p[2], 0]]),
     // Spray off the ground: hot sparks (fire, lightning) or alpha drops and shards (ice, poison, water).
-    spray_hot: only(el, ['fire', 'lightning'], g([[0, p[4], 0], [0.1, p[4], 0], [0.15, p[4], 1], [0.6, p[3], 1], [1, p[2], 0]])),
-    spray_drops: only(el, ['ice', 'poison', 'water'], g([[0, p[3], 0], [0.1, p[3], 0], [0.15, p[3], 1], [0.6, p[2], 1], [1, p[2], 0]])),
+    spray_hot: only(el, ['fire', 'lightning'], g([[0, p[4], 1], [0.5, p[3], 1], [1, p[2], 0]])),
+    spray_drops: only(el, ['ice', 'poison', 'water'], g([[0, p[3], 1], [0.5, p[2], 1], [1, p[2], 0]])),
+    contact_probe: g([[0, p[2], 0], [1, p[2], 0]]),
+    hit_probe: g([[0, p[2], 0], [1, p[2], 0]]),
     // Hot elements flash hard; the wet and frozen ones only glint (their spray carries the hit).
     hit_flash: hot
       ? g([[0, p[4], 0], [0.05, p[4], 0], [0.08, p[4], 1], [0.5, p[3], 0.7], [1, p[2], 0]])
       : g([[0, p[4], 0], [0.05, p[4], 0], [0.08, p[4], 0.9], [0.4, p[3], 0.35], [0.7, p[2], 0], [1, p[2], 0]]),
-    hit_hot: only(el, ['fire', 'lightning'], g([[0, p[4], 0], [0.04, p[4], 0], [0.06, p[4], 1], [0.4, p[3], 1], [1, p[2], 0]])),
-    hit_drops: only(el, ['ice', 'poison', 'water'], g([[0, p[3], 0], [0.04, p[3], 0], [0.06, p[3], 1], [0.5, p[2], 1], [1, p[1], 0]])),
+    hit_hot: only(el, ['fire', 'lightning'], g([[0, p[4], 1], [0.4, p[3], 1], [1, p[2], 0]])),
+    hit_drops: only(el, ['ice', 'poison', 'water'], g([[0, p[3], 1], [0.5, p[2], 1], [1, p[1], 0]])),
   };
 };
 
@@ -99,6 +101,14 @@ const atHit = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial
   phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: count,
   bursts: [{ time: 0, count }], shape: { type: 'point' }, space: 'world',
   velocity: [0, -57, 0], collision: { plane: 'ground', bounce, dampen, lifetimeLoss: 0 }, colorOverLifetime: [], ...o,
+});
+
+/** A spray: a sub emitter thrown off the ground where a probe lands; each bit falls back and dies where it lands, so
+ * nothing hangs in the air or lies about. */
+const spray = (o: Pick<Emitter, 'id' | 'lifetime' | 'speed' | 'size' | 'velocity' | 'render'> & Partial<Emitter>, count: number): Emitter => ({
+  sub: true, anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count }], maxParticles: 4 * count,
+  shape: { type: 'sphere', radius: 0.04 }, space: 'world', gravity: 9.8,
+  collision: { plane: 'ground', bounce: 0.2, dampen: 0.5, lifetimeLoss: 0.8 }, colorOverLifetime: [], ...o,
 });
 
 // Draw order: marks under everything (-2); puffs (-1); ball and ribbons; flashes and sparks on top (1).
@@ -134,54 +144,62 @@ const emitters: Emitter[] = [
   ball({
     id: 'streak_core', size: 0.04,
     trail: { lifetime: 0.15, width: [[0, 1], [1, 0.8]], colorOverTrail: g([[0, '#ffffff', 1], [1, '#ffffff', 0]]), minVertexDistance: 0 },
-    render: { mode: 'billboard', texture: 'streak', blend: 'additive', intensity: 1.6 },
+    render: { mode: 'billboard', texture: 'streak', blend: 'additive', intensity: 0.9 },
   }),
-  ball({ id: 'body', size: 0.44, render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 } }),
+  ball({ id: 'body', size: 0.32, render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 } }),
   ball({
     // Shade: the lower rim of the liquid and frosted balls, a touch darker so they read as round.
-    id: 'shade', size: 0.3, render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+    id: 'shade', size: 0.22, render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   }),
   ball({
     // Licks: flame (fire) or gas (poison) puffs wrapped round the ball, riding it.
-    id: 'licks', size: [0.26, 0.34], maxParticles: 3, bursts: [{ time: 0, count: 3 }], rotation: [0, 360],
+    id: 'licks', size: [0.2, 0.26], maxParticles: 3, bursts: [{ time: 0, count: 3 }], rotation: [0, 360],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
   }),
-  ball({ id: 'glow', size: 0.32, render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: 1 } }),
-  ball({ id: 'core', size: 0.1, render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.4, order: 1 } }),
+  ball({ id: 'glow', size: 0.22, render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: 1 } }),
+  ball({ id: 'core', size: 0.08, render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: 1 } }),
   contact({
     // A quick glow on the ground at each contact.
     id: 'contact_flash', lifetime: 0.2, size: 0.5,
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.4, order: 1 },
   }),
   contact({
+    // Probe: an unseen point driven to the ground at each contact; where it lands it throws the contact spray.
+    id: 'contact_probe', lifetime: 0.5, size: 0.01, collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 },
+    subEmitters: [{ trigger: 'death', emitter: 'spray_hot' }, { trigger: 'death', emitter: 'spray_drops' }],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+  }),
+  spray({
     // Embers (fire) / crackle sparks (lightning) thrown up off the ground at each contact.
-    id: 'spray_hot', lifetime: [0.3, 0.5], speed: [0.8, 1.5], size: [0.02, 0.03], gravity: 9.8,
-    shape: { type: 'point' },
+    id: 'spray_hot', lifetime: [0.5, 0.7], speed: [0.8, 1.6], size: [0.02, 0.03], velocity: [0, 1.6, 0],
     render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.2, order: 1 },
-  }, 8, 0.05, 0),
-  contact({
+  }, 8),
+  spray({
     // Shards (ice) / drops (poison, water) splashed up off the ground at each contact.
-    id: 'spray_drops', lifetime: [0.35, 0.55], speed: [0.8, 1.4], size: [0.03, 0.045], gravity: 9.8,
-    shape: { type: 'point' },
+    id: 'spray_drops', lifetime: [0.5, 0.7], speed: [0.8, 1.4], size: [0.03, 0.045], velocity: [0, 1.5, 0],
     render: { mode: 'stretched', stretch: 0.04, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
-  }, 8, 0.05, 0),
+  }, 8),
   atHit({
     // Hit flash on the ground at the last contact: the brightest moment of the effect.
-    id: 'hit_flash', lifetime: 0.26, size: 0.45, rotation: [0, 360], sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.8, material: 'cloud', order: 1 },
+    id: 'hit_flash', lifetime: 0.3, size: 0.45, rotation: [0, 360], sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 1.1]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 3, material: 'cloud', order: 1 },
   }),
   atHit({
-    // Hit spray, hot: sparks thrown up off the contact, falling and settling.
-    id: 'hit_hot', lifetime: [0.45, 0.8], speed: [0.9, 1.6], size: [0.02, 0.035], gravity: 9.8,
-    shape: { type: 'point' },
+    // Probe: an unseen point driven to the ground at the hit; where it lands it throws the hit spray.
+    id: 'hit_probe', lifetime: 0.5, size: 0.01, collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 },
+    subEmitters: [{ trigger: 'death', emitter: 'hit_hot' }, { trigger: 'death', emitter: 'hit_drops' }],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+  }),
+  spray({
+    // Hit spray, hot: sparks thrown up and out off the contact, falling back.
+    id: 'hit_hot', lifetime: [0.6, 0.9], speed: [1.1, 1.9], size: [0.02, 0.035], velocity: [0, 2.4, 0],
     render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.4, order: 1 },
-  }, 24, 0.065, 0),
-  atHit({
-    // Hit spray, wet / frozen: drops and shards thrown up off the contact, falling and settling.
-    id: 'hit_drops', lifetime: [0.5, 0.85], speed: [0.9, 1.5], size: [0.035, 0.05], gravity: 9.8,
-    shape: { type: 'point' },
+  }, 24),
+  spray({
+    // Hit spray, wet / frozen: drops and shards thrown up and out off the contact, falling back.
+    id: 'hit_drops', lifetime: [0.6, 0.9], speed: [1.0, 1.7], size: [0.035, 0.05], velocity: [0, 2.2, 0],
     render: { mode: 'stretched', stretch: 0.04, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
-  }, 18, 0.055, 0),
+  }, 18),
 ];
 
 export default defineEffect({

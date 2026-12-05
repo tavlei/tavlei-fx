@@ -122,14 +122,14 @@
         ],
         "flash": [
           {
-            "a": 1,
-            "color": "#ffffff",
+            "a": 0.85,
+            "color": "#fffaf2",
             "t": 0
           },
           {
-            "a": 0.9,
-            "color": "#fff8ec",
-            "t": 0.6
+            "a": 0.7,
+            "color": "#fff0d8",
+            "t": 0.5
           },
           {
             "a": 0,
@@ -2256,14 +2256,14 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 1,
-          "color": "#ffffff",
+          "a": 0.85,
+          "color": "#fffaf2",
           "t": 0
         },
         {
-          "a": 0.9,
-          "color": "#fff8ec",
-          "t": 0.6
+          "a": 0.7,
+          "color": "#fff0d8",
+          "t": 0.5
         },
         {
           "a": 0,
@@ -2278,18 +2278,19 @@
       "rate": 0,
       "render": {
         "blend": "additive",
-        "intensity": 2.4,
-        "mode": "billboard",
+        "intensity": 1.8,
+        "mode": "stretched",
+        "stretch": 6,
         "texture": "soft_circle"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.42,
+      "size": 0.2,
       "sizeOverLifetime": [
         [
           0,
-          0.7
+          0.8
         ],
         [
           0.3,
@@ -2297,12 +2298,17 @@
         ],
         [
           1,
-          0.8
+          0.9
         ]
       ],
       "space": "world",
       "speed": 0,
-      "sub": true
+      "sub": true,
+      "velocity": [
+        -0.093,
+        -0.076,
+        0
+      ]
     }
   ],
   "feel": {

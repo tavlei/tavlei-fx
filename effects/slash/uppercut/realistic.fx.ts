@@ -72,6 +72,7 @@ function look(el: string, p: Palette): Record<string, Gradient> {
     // the leading edge is near-white whatever the element: the brightest thing in the frame while the blade passes
     edge: g([0, '#ffffff', 1], [0.35, p[4], 0.95], [0.7, p[3], 0.55], [1, p[2], 0]),
     body: g([0, body[el]!, 0.55], [0.4, body[el]!, 0.4], [1, body[el]!, 0]),
+    echo: g([0, wake[el]!, wa * 0.4], [0.4, wake[el]!, wa * 0.25], [1, wake[el]!, 0]),
     wake: g([0, wake[el]!, wa], [0.25, wake[el]!, wa * 0.65], [0.75, wake[el]!, wa * 0.25], [1, wake[el]!, 0]),
     carrier: off,
     sparks: g([0, '#fffaf0', sk], [0.2, sparkMid[el]!, sk], [0.65, sparkEnd[el]!, sk * 0.85], [1, sparkEnd[el]!, 0]),
@@ -86,7 +87,8 @@ const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, lo
 const keyOf = (id: string) => id.replace(/(_\d+)+$/, '');
 
 const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0, size: 1 });
-const crescent = (width: number, arc: number, radius = R) => ({ procedural: 'crescent' as const, radius, width, arc, segments: 40 });
+/** Hard-masked crescents get dense segments: the mask edge runs across the strip, and coarse quads drew it sawtoothed. */
+const crescent = (width: number, arc: number, radius = R, segments = 40) => ({ procedural: 'crescent' as const, radius, width, arc, segments });
 /** Euler (deg) that puts a crescent of `arc` deg with its head (u = 1) at azimuth phi on the tilted plane. */
 const at = (phi: number, arc: number): [number, number, number] => [TILT, r2(arc / 2 - phi), 0];
 
@@ -104,23 +106,22 @@ const steps: Emitter[] = Array.from({ length: STEPS }, (_, i) => {
   }];
   if (i % 2 === 0) out.unshift({
     ...base, id: `body_${i}`, ...once(t), lifetime: 0.1, rotation3d: at(phi, EDGE_ARC + 10),
-    render: { mode: 'mesh', mesh: crescent(0.26, EDGE_ARC + 10), texture: 'streak', blend: 'alpha', intensity: 1, cull: 'none' },
+    render: { mode: 'mesh', mesh: crescent(0.26, EDGE_ARC + 10, R, 120), texture: 'streak', blend: 'alpha', intensity: 1, material: 'wake_fade', cull: 'none' },
   });
   return out;
 }).flat();
-/** The air wake: an open tapered streak (head on the edge, tail thinning to a point; a hard `streak` mask, unlike the
- * soft wake of slash/spin) laid behind the edge as it passes, each fading over ~0.3 s, so frame to frame the cut stays one continuous path. */
-const WAKES = 3;
-const WAKE_ARC = 120;
-/** Each wake's head sits on the edge when it is laid; its tail never reaches back past the start of the swing. */
-const wakes: Emitter[] = Array.from({ length: WAKES }, (_, i) => {
-  const f = (i + 1) / WAKES;
+/** The air wake: one dominant open tapered streak (head on the edge, tail thinning to a point; a hard `streak` mask, unlike
+ * the soft wake of slash/spin) laid as the edge tops out, plus one faint echo laid mid-swing; both erode smoothly. */
+const WAKE_ARC = 150;
+/** [id, swing fraction it is laid at, lifetime (s)]; its tail never reaches back past the start of the swing. */
+const WAKE_AT: [id: string, f: number, life: number][] = [['echo', 0.55, 0.2], ['wake', 1, 0.32]];
+const wakes: Emitter[] = WAKE_AT.map(([id, f, life]) => {
   const head = phiAt(f) - 4;
   const arc = Math.max(30, Math.min(WAKE_ARC, head - PHI0 + 6));
   return {
-    ...base, id: `wake_${i}`, ...once(r2(Math.max(0, SWEEP_T * f - 0.03))), lifetime: 0.22, rotation3d: at(head, arc),
+    ...base, id, ...once(r2(Math.max(0, SWEEP_T * f - 0.03))), lifetime: life, rotation3d: at(head, arc),
     sizeOverLifetime: [[0, 1], [1, 1.04]],
-    render: { mode: 'mesh', mesh: crescent(0.5, r2(arc), R + 0.2), texture: 'streak', blend: 'alpha', intensity: 1, cull: 'none' },
+    render: { mode: 'mesh', mesh: crescent(0.5, r2(arc), R + 0.2, 160), texture: 'streak', blend: 'alpha', intensity: 1, material: 'wake_fade', cull: 'none' },
   } as Emitter;
 });
 
@@ -144,14 +145,14 @@ const rimHits: Emitter[] = Array.from({ length: RIM }, (_, k) => {
       // sparks thrown up along the blade's path, arcing over and falling, skipping on the ground
       ...sub, id: `sparks_${k}`, maxParticles: n + 2, bursts: [{ time: 0, count: n }],
       lifetime: [0.35, 0.7], speed: [0.6, 1.6], size: [0.018, 0.03], shape: { type: 'sphere', radius: 0.05 },
-      velocity: v3([tg[0] * 2.0 + p[0] * 0.5 + 1.15, tg[1] * 2.0 + 1.6, tg[2] * 2.0]), gravity: 9.8,
+      velocity: v3([tg[0] * 2.0 + p[0] * 0.5 + 1.3, tg[1] * 2.0 + 1.6, tg[2] * 2.0]), gravity: 9.8,
       collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.8 },
       render: { mode: 'stretched', stretch: 0.045, texture: 'spark', blend: 'additive', intensity: 2.4 },
     },
     {
       ...sub, id: `chips_${k}`, maxParticles: 4, bursts: [{ time: 0, count: 3 }],
       lifetime: [0.7, 1.0], speed: [0.3, 0.9], size: [0.015, 0.028],
-      shape: { type: 'sphere', radius: 0.06 }, velocity: v3([tg[0] * 1.2 + 0.85, tg[1] * 1.2 + 1.8, tg[2] * 1.2]), gravity: 9.8,
+      shape: { type: 'sphere', radius: 0.06 }, velocity: v3([tg[0] * 1.2 + 1.0, tg[1] * 1.2 + 1.8, tg[2] * 1.2]), gravity: 9.8,
       collision: { plane: 'ground', bounce: 0.2, dampen: 0.7, lifetimeLoss: 0 },
       render: { mode: 'stretched', stretch: 0.025, texture: 'disc', blend: 'alpha', intensity: 1 },
     },
@@ -220,6 +221,8 @@ export default defineEffect({
   materials: {
     // the hot edge erodes from its thin tail toward the head as it dies
     edge_erode: { nodes: [{ node: 'noise', scale: 2, scroll: [0, 0], octaves: 1, seed: 11 }, { node: 'dissolve', from: 0, to: 0.9, edge: 0.04, edgeColor: '#ffffff' }] },
+    // the wake erodes smoothly: low-frequency noise, soft dissolve edge, no crackle
+    wake_fade: { nodes: [{ node: 'noise', scale: 1.2, scroll: [0, 0], octaves: 1, seed: 7 }, { node: 'dissolve', from: 0, to: 0.7, edge: 0.2, edgeColor: '#ffffff' }] },
     dust_breakup: {
       nodes: [
         { node: 'distortion', strength: 0.35, scale: 1.5, scroll: [0.02, 0.06] },

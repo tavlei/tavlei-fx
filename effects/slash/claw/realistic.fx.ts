@@ -1,7 +1,7 @@
 // slash/claw, realistic: four torn rakes slashed down a diagonal across the target, very fast. Each rake is a gouge: a
 // dark, ragged body (warped streak, eroded by noise as it heals) with a thin hot edge inside it that flashes for two
 // frames. The rakes are uneven (gaps, lengths, a slight splay) and land over a frame and a bit, the last one late; the
-// bite is one near-white contact flash. Torn flecks and sparks spray along the swipe and fall under gravity, and dust
+// bite is one soft near-white flash along the first rake. Torn flecks and sparks spray along the swipe and fall under gravity, and dust
 // smears out of each gash as a thin wisp that drifts and breaks up. Physical only. The dark gouges carry the read on a
 // light background, the hot edges on a dark one. Numbers are art, tuned by eye on the rig sheets; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -29,6 +29,8 @@ const CARRY = 0.034;
 const DRIFT = 0.12;
 
 const DEG = Math.PI / 180;
+/** The first rake's direction: the contact flash lies along it. */
+const FLASH_DIR = [Math.cos((ANGLE + RAKES[0]![4]) * DEG), Math.sin((ANGLE + RAKES[0]![4]) * DEG)] as const;
 const d = [Math.cos(ANGLE * DEG), Math.sin(ANGLE * DEG)] as const;
 const n = [-d[1], d[0]] as const;
 const r2 = (x: number) => Math.round(x * 1000) / 1000;
@@ -42,7 +44,7 @@ const gradients: Record<string, Gradient> = {
   // the hot edge inside the gouge: two frames of white-hot, then gone
   edge: g([0, P[4], 1], [0.4, P[3], 0.8], [1, P[2], 0]),
   // the contact: one frame of near-white, brighter than any rake
-  flash: g([0, '#ffffff', 1], [0.6, '#fff8ec', 0.9], [1, P[3], 0]),
+  flash: g([0, '#fffaf2', 0.85], [0.5, '#fff0d8', 0.7], [1, P[3], 0]),
   sparks: g([0, '#fff6dc', 1], [0.25, '#ffc860', 1], [0.7, '#d8641c', 0.8], [1, '#7a1e08', 0]),
   flecks: g([0, '#5a4434', 1], [0.85, '#4a3a2e', 1], [1, '#4a3a2e', 0]),
   wisp: g([0, '#8c7e70', 0], [0.1, '#7a6c5e', 0.28], [0.5, '#665c50', 0.16], [1, '#5a524a', 0]),
@@ -117,11 +119,12 @@ const emitters: Emitter[] = [
   },
   ...rakes,
   {
-    // a near-white contact flash where the claws bite (fired with the first rake to land), one frame
-    id: 'flash', sub: true, anchor: 'target', aim: true, ...once(0), lifetime: 0.09, size: 0.42,
+    // the contact: a soft near-white flash lying along the first rake to land (fired with it), one frame
+    id: 'flash', sub: true, anchor: 'target', aim: true, ...once(0), lifetime: 0.09, size: 0.2,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.8]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.4 },
+    velocity: [r2(FLASH_DIR[0] * DRIFT), r2(FLASH_DIR[1] * DRIFT), 0],
+    sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.9]],
+    render: { mode: 'stretched', stretch: r2((RAKES[0]![2] * 0.9) / DRIFT), texture: 'soft_circle', blend: 'additive', intensity: 1.8 },
   },
 ];
 

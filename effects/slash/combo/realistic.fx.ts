@@ -282,11 +282,11 @@ export default defineEffect({
         { node: 'dissolve', from: 0, to: 0.95, edge: 0.08, edgeColor: '#fff4e4' },
       ],
     },
-    // the dark body breaks up from its ends as it fades: broad noise, no fine teeth
+    // the dark body thins out as it fades: a broad, very soft noise dissolve (wide edge, no hard chunks)
     body_erode: {
       nodes: [
-        { node: 'noise', scale: 1.8, scroll: [0, 0], octaves: 3, seed: 4 },
-        { node: 'dissolve', from: 0, to: 0.8, edge: 0.12, edgeColor: '#2a2420' },
+        { node: 'noise', scale: 1.2, scroll: [0, 0], octaves: 2, seed: 4 },
+        { node: 'dissolve', from: 0, to: 0.55, edge: 0.4, edgeColor: '#4a423a' },
       ],
     },
     // ragged motion smear: warped uvs rag the clean crescent outline; noise eats it as it fades

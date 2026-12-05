@@ -10676,8 +10676,8 @@
       "nodes": [
         {
           "node": "noise",
-          "octaves": 3,
-          "scale": 1.8,
+          "octaves": 2,
+          "scale": 1.2,
           "scroll": [
             0,
             0
@@ -10685,11 +10685,11 @@
           "seed": 4
         },
         {
-          "edge": 0.12,
-          "edgeColor": "#2a2420",
+          "edge": 0.4,
+          "edgeColor": "#4a423a",
           "from": 0,
           "node": "dissolve",
-          "to": 0.8
+          "to": 0.55
         }
       ]
     },
