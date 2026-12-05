@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:39:15.401Z",
+  "critic": "opus",
+  "fxHash": "5a683af4c76555f850ea402220838f06dd8b148eb683d3e8160323dd333bed34",
+  "key": {
+    "id": "pickup/heart",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/heart",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The ring is now a clean light gold (frame 2) with no muddy outro, and the hold gains small white sparks, gold curls and a slight size pulse (frames 6-12) around a heart that reads on both backgrounds. Value, timing, layering, style and technical sit at 7 because each is sound but modest: the hold sparks are tiny and do not rise (frames 6-12), the rays vanish on light (frames 3-12), and nothing breaks toon rules.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

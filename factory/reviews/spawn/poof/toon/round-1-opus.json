@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:40:29.177Z",
+  "critic": "opus",
+  "fxHash": "b435be72d8eb954a2df50b227f8e3b05d45af0e1191fb0ae7aa7abc1e4056c96",
+  "key": {
+    "id": "spawn/poof",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "spawn/poof",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Classic cartoon poof: converging dots (f1-f2), a puff with an expanding ring (f3-f6), lobed puffs breaking apart (f7-f9) and dispersing to nothing (f10-f12), ring dying before the smoke. All mid greys with no bright beat at the pop (f3-f4), so value contrast is low; the puff opens into a donut with a hole (f7-f8).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

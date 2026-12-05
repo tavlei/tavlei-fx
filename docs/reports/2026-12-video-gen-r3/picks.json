@@ -1,0 +1,21 @@
+{
+ "dark_smoke_puff": "a",
+ "dark_smoke_column_loop": "a",
+ "steam_jet": "a",
+ "steam_puff": "a",
+ "toon_smoke_puff": "b",
+ "dust_burst": "a",
+ "debris_burst": "a",
+ "rock_debris_ring": "c",
+ "sand_burst": "a",
+ "fire_torch_loop": "a",
+ "candle_flame_loop": "a",
+ "campfire_loop": "a",
+ "toon_fire_loop": "a",
+ "snow_puff": "a",
+ "leaves_gust": "a",
+ "electric_arc_loop": "a",
+ "toon_electric_loop": "c",
+ "shockwave_ring": "a",
+ "magic_rune_loop": "a"
+}

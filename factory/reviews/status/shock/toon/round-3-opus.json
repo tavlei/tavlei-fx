@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:03:03.940Z",
+  "critic": "opus",
+  "fxHash": "8b4d25f09b7a898ac44bd77ee9174086709655e6305c6a4c061b3ee7a855097a",
+  "key": {
+    "id": "status/shock",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/shock",
+    "fixes": [
+      {
+        "change": "the new rim is a hairline dark-blue oval shown in only frames 1, 3, 4 and 6 and nearly invisible on light; make it a thick 2-band banded body tint/rim that flickers through the whole hold (frames 2-11)",
+        "criterion": "layering_richness",
+        "layer": "fresnel_rim"
+      },
+      {
+        "change": "the sharpened bolts now read as holly leaves (frames 3-11); use long thin 3-4 segment zigzags with a white core band instead of wide jagged lozenges",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Bolts now have sharp tips and a rim oval was added (frames 1, 3, 4, 6), and both backgrounds read. The hold is still one small cluster of 2-4 leaf-like jagged shapes per frame with an empty frame 7, and the hairline rim is too thin and dark to read as the target being shocked, so richness stays at 6 after three rounds.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

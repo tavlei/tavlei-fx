@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:39:14.276Z",
+  "critic": "opus",
+  "fxHash": "e1c85724fdf20f891531f80ddc05d3afdbc4f7a4f4df3a8f7a74c213a6e88f70",
+  "key": {
+    "id": "pickup/chest_open",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/chest_open",
+    "fixes": [
+      {
+        "change": "the outer ring in frame 3 still goes brown-tan on the light bg; keep it gold and fade by opacity only",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "frames 7-12 are still a flat disc with 2-3 hairline rays, invisible on the light bg; carry the sparkle halo from frames 4-6 through frame 9-10, or add rising coins/stars",
+        "criterion": "timing_weight",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "The outlined ray fan now reads on the light background at the peak (frames 2-3) and a sparkle halo was added (frames 4-6). The frame-3 ring still turns brown-tan on light, and frames 7-12 remain a flat disc with hairline rays that nearly vanish on the light background.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:34:54.067Z",
+  "critic": "opus",
+  "fxHash": "955ecb83a67a8909b5bdfe8124eaa7c32a9fa0c5e3f8b8730cc578082f09d18f",
+  "key": {
+    "id": "status/weaken",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/weaken",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "All-7 reasons: R fixed, the red mark is now a jagged crack branching from the top edge (f4-f10), though small and a little twig-like; V red crack and outline are the focal accent over the grey frame (f2-f10); T onset burst (f2-f3), red outline pulses (f5, f7, f10) and shard break-up (f11-f12), but the hold is otherwise static; L frame, crack, falling drops, shards; S hard bands throughout, soft pink burst spikes behind at f2 and f7; Tc clean end into shards (f11-f12), no pops.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

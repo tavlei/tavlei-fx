@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:15:34.621Z",
+  "critic": "opus",
+  "fxHash": "0156574338850fd50e2b082b63b5cc9a205f1d69e7d8681bc2f5bdcc481f1974",
+  "key": {
+    "id": "status/shield",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/shield",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Fixed: transparent interior with a bright cyan rim band reads as an energy barrier on both backgrounds (f2-f9, readability 8), with a hit ripple (f4), rim pulse (f5) and a white-flash shatter into hex shards (f10-f12). Still 7 elsewhere: a grey outer outline band keeps a UI-frame feel (f2-f9) and dulls the rim; the hold f6-f9 is static apart from small motes; the grey shards (f11) are as strong as the cyan ones.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
