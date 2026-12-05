@@ -24,13 +24,17 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
-const look = (p: Palette): Record<string, Gradient> => ({
+const look = (p: Palette, grey = false): Record<string, Gradient> => ({
   charge_outline: bandsAt([[0, p[0], 1]]),
   charge: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   crackle: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   glow: bandsAt([[0, p[2], 0.25]]),
   jag_outline: bandsAt([[0, p[0], 1]]),
-  jag: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+  jag: bandsAt([[0, p[2], 1]]),
+  core_outline: bandsAt([[0, p[0], 1]]),
+  // The grey ramp has no saturated mid band: its orb body takes the dark-mid stop so it keeps value on light.
+  core: bandsAt([[0, grey ? p[1] : p[2], 1]]),
+  core_hot: bandsAt([[0, p[4], 1]]),
   tail_outline: bandsAt([[0, p[0], 1], [0.6, p[0], 0.8]]),
   tail: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.5, p[2], 1], [0.78, p[1], 1]]),
   sparks_trail: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
@@ -42,7 +46,7 @@ const look = (p: Palette): Record<string, Gradient> => ({
   sparks: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
 });
 
-const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p)]));
+const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k === 'neutral')]));
 const BASE = ELEMENTS.lightning!;
 const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
 
@@ -64,6 +68,19 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
+    // Lightning crackle around the head: thin six-ray jagged bursts, re-rolled every ~frame, small and under the orb (drawn before it).
+    id: 'jag_outline', phase: 'travel', anchor: 'projectile', loop: true, rate: 18, bursts: [], maxParticles: 6,
+    lifetime: 0.07, speed: 0, size: 1.7, rotation: [0, 180], shape: { type: 'sphere', radius: 0.12 }, space: 'world',
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1.1], [1, 0.8]],
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
+  },
+  {
+    id: 'jag', phase: 'travel', anchor: 'projectile', loop: true, rate: 18, bursts: [], maxParticles: 6,
+    lifetime: 0.07, speed: 0, size: 1.4, rotation: [0, 180], shape: { type: 'sphere', radius: 0.12 }, space: 'world',
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1.1], [1, 0.8]],
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
+  },
+  {
     // Tail, outline band: a stream of discs left behind the head, shrinking to nothing (a stepped, tapered trail).
     id: 'tail_outline', phase: 'travel', anchor: 'projectile', loop: true, rate: 110, bursts: [], maxParticles: 60,
     lifetime: 0.34, speed: 0, size: 0.6, shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
@@ -77,17 +94,20 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
-    // Lightning crackle around the head: six-ray jagged bursts, re-rolled every ~frame, dark outline under cream.
-    id: 'jag_outline', phase: 'travel', anchor: 'projectile', loop: true, rate: 28, bursts: [], maxParticles: 8,
-    lifetime: 0.07, speed: 0, size: 1.5, rotation: [0, 180], shape: { type: 'sphere', radius: 0.12 }, space: 'world',
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1.1], [1, 0.8]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
+    // The orb: a hard-ramp disc riding the head (dark outline, saturated body, near-white hot spot), the brightest solid shape in flight.
+    id: 'core_outline', phase: 'travel', anchor: 'projectile', loop: true, rate: 60, bursts: [], maxParticles: 8,
+    lifetime: 0.06, speed: 0, size: 0.78, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'jag', phase: 'travel', anchor: 'projectile', loop: true, rate: 28, bursts: [], maxParticles: 8,
-    lifetime: 0.07, speed: 0, size: 1.2, rotation: [0, 180], shape: { type: 'sphere', radius: 0.12 }, space: 'world',
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1.1], [1, 0.8]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
+    id: 'core', phase: 'travel', anchor: 'projectile', loop: true, rate: 60, bursts: [], maxParticles: 8,
+    lifetime: 0.06, speed: 0, size: 0.6, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  },
+  {
+    id: 'core_hot', phase: 'travel', anchor: 'projectile', loop: true, rate: 60, bursts: [], maxParticles: 8,
+    lifetime: 0.06, speed: 0, size: 0.3, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     // Charge at the hand: outline disc then a cream disc, both pop past full size and collapse as the bolt leaves.

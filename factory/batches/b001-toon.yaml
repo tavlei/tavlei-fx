@@ -188,15 +188,16 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 13.36% on light vs 14.33% on dark (need >=
+      - detail: "peak frame_04.png: coverage 9.91% on light vs 12.34% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: slash/arc
       style: toon
-    rounds: 2
-    state: briefed
+    renderedHash: 99d787ff78ae04a30ffd5ec9b7cbad82ecf423ecc7f88e8e5453310f3f48f1aa
+    rounds: 3
+    state: critic
   - cells:
       - projectile/bolt:lightning:toon:damage
       - projectile/bolt:arcane:toon:damage
@@ -220,15 +221,16 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 2.47% on light vs 4.80% on dark (need >=
+      - detail: "peak frame_06.png: coverage 3.71% on light vs 4.96% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: projectile/bolt
       style: toon
-    rounds: 2
-    state: briefed
+    renderedHash: 2d90a62daa0d8f1513e1140daedbbcbb5b81fd37801057a749dbf9b67d635b17
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/magic:arcane:toon:basic
       - muzzle/magic:fire:toon:basic
@@ -253,15 +255,16 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 6.53% on light vs 6.58% on dark (need >=
+      - detail: "peak frame_07.png: coverage 7.56% on light vs 7.94% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: muzzle/magic
       style: toon
-    rounds: 2
-    state: briefed
+    renderedHash: 7753315a3d95b10a00095fc2b4181dd6d6cac2214b9dc8dac510f25d2c52d29d
+    rounds: 3
+    state: escalated
   - cells:
       - death/dissolve_out:fire:toon:basic
       - death/dissolve_out:arcane:toon:basic

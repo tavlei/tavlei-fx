@@ -27,14 +27,16 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 
 const look = (p: Palette): Record<string, Gradient> => ({
   glow: [{ t: 0, color: p[2], a: 0.35 }, { t: 1, color: p[1], a: 0 }],
-  puffs: bandsAt([[0, p[2], 0.7], [0.4, p[1], 0.6], [0.8, p[1], 0.3]]),
-  ring_outline: bandsAt([[0, p[0], 1], [0.5, p[0], 0.6]]),
-  ring: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 0.8]]),
-  lances_outline: bandsAt([[0, p[0], 1]]),
+  puffs: bandsAt([[0, p[3], 0.75], [0.4, p[2], 0.6], [0.8, p[2], 0.3]]),
+  ring_outline: bandsAt([[0, p[1], 1], [0.4, p[1], 0.9], [0.65, p[1], 0.75], [0.85, p[1], 0.5]]),
+  ring: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.65, p[2], 0.8], [0.85, p[2], 0.5]]),
+  lances_outline: bandsAt([[0, p[1], 1]]),
   lances: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 1]]),
   flash_outline: bandsAt([[0, p[0], 1]]),
   flash: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
-  core_outline: bandsAt([[0, p[0], 1]]),
+  cone_outline: bandsAt([[0, p[0], 1]]),
+  cone: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
+  core_outline: bandsAt([[0, p[1], 1]]),
   core: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   sparkles: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
 });
@@ -67,16 +69,16 @@ const emitters: Emitter[] = [
     // A hard ring blown forward off the hand, facing the camera (a flat one on the firing line is edge-on), with an
     // outline ring under it.
     id: 'ring_outline', phase: 'impact', ...at, ...once(0.01),
-    lifetime: 0.22, size: 1.5, velocity: [2.2, 0, 0],
+    lifetime: 0.3, size: 1.5, velocity: [2.2, 0, 0],
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.3, 0.9], [1, 1.2]],
+    sizeOverLifetime: [[0, 0.3], [0.25, 0.8], [1, 1.5]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'ring', phase: 'impact', ...at, ...once(0.01),
-    lifetime: 0.22, size: 1.35, velocity: [2.2, 0, 0],
+    lifetime: 0.3, size: 1.35, velocity: [2.2, 0, 0],
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.3, 0.9], [1, 1.2]],
+    sizeOverLifetime: [[0, 0.3], [0.25, 0.8], [1, 1.5]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
@@ -95,15 +97,29 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.06, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
+    // Forward flame cone: a teardrop along the firing line (round head leads, tail points back at the hand), outlined,
+    // pops forward and is gone in ~3 frames. This is the muzzle's direction.
+    id: 'cone_outline', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.14, size: 2.45, speed: 0, velocity: [1.2, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.5], [0.25, 1.1], [1, 0.4]],
+    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1 },
+  },
+  {
+    id: 'cone', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.14, size: 2.3, speed: 0, velocity: [1.2, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.5], [0.25, 1.1], [1, 0.4]],
+    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1 },
+  },
+  {
     // Flash burst: six rays (the long pair on the firing line), outlined, pops past full size and is gone in ~2 frames.
     id: 'flash_outline', phase: 'impact', ...at, ...once(),
-    lifetime: 0.1, size: 1.9, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.08, size: 1.1, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.25, 1.2], [1, 0.3]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'flash', phase: 'impact', ...at, ...once(),
-    lifetime: 0.1, size: 1.5, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.08, size: 0.85, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.25, 1.2], [1, 0.3]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   },

@@ -35,12 +35,11 @@ const look = (p: Palette, invert = false): Record<string, Gradient> => {
   const hot = invert ? p[0] : p[4];
   const warm = invert ? p[1] : p[3];
   return {
-    windup_outline: bandsAt([[0, ink, 0.9]]),
-    windup: bandsAt([[0, p[2], 0.9]]),
+    windup: bandsAt([[0, ink, 0.8]]),
     puffs: bandsAt([[0, p[2], 0.75], [0.4, p[1], 0.6], [0.8, p[1], 0.3]]),
     outline: bandsAt([[0, ink, 1]]),
     body: bandsAt([[0, p[2], 1], [0.55, p[1], 1]]),
-    edge: bandsAt([[0, hot, 1], [0.35, warm, 1]]),
+    lead: bandsAt([[0, hot, 1]]),
     ring_outline: bandsAt([[0, ink, 1], [0.5, ink, 0.6]]),
     ring: bandsAt([[0, warm, 1], [0.5, p[2], 0.85]]),
     flash_outline: bandsAt([[0, ink, 1]]),
@@ -52,46 +51,39 @@ const look = (p: Palette, invert = false): Record<string, Gradient> => {
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k === 'dark')]));
 const BASE = ELEMENTS.physical!;
 
-/** Swing radius: a little short of |to - from| (2.8 on the rig), so the whole crescent is in front of the attacker and
- * its apex lands just before the target, under the contact flash. */
-const REACH = 2.6;
-/** Degrees the swing plane is stood up from the ground plane (90 = facing the camera); less reads as a sweep. */
+const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
+
+/** Rig: from/to are 2 units apart (spec/render-rig.json), so the apex lands at ~1.9, just short of the target. */
+const REACH = 1.9;
 const LEAN = 84;
-/** Degrees of arc the blade covers at contact, ending just past the target. */
-const ARC = 100;
-/** Swing plane (Euler XYZ, degrees) at contact, and further up the swing for the wind-up. */
-const TILT: [number, number, number] = [LEAN, 0, 0];
-const WINDUP: [number, number, number] = [LEAN, 45, 0];
-/** The wind-up runs on a tighter radius so it stays in the rig frame. */
-const WINDUP_R = 2.2;
-
-const arcMesh = (width: number, arc: number, radius = REACH) => ({ procedural: 'crescent' as const, radius, width, arc, segments: 56 });
-const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0, size: 1 });
-
-/** The swing is three overlapping crescent segments, each yawed further along the arc and born a few frames after the
- * last, so the blade is drawn across the target from the wind-up side (clean hard edges, no noise dissolve). */
-const SEGS = [
-  { yaw: 22, at: 0 },
-  { yaw: 0, at: 0.035 },
-  { yaw: -22, at: 0.07 },
-];
+/** The blade is ONE long thin arc (a single crescent mesh), redrawn at STEPS yaw angles a frame apart, each copy living
+ * about two frames: cel animation of one stroke sweeping across the target, not several shapes. */
+const STEPS = 4;
+const STEP_DT = 0.045;
+const YAW_FROM = 28;
+const YAW_TO = -28;
+const SEG_ARC = 120;
+const yawAt = (i: number) => YAW_FROM + (YAW_TO - YAW_FROM) * (i / (STEPS - 1));
+const arcMesh = (width: number, arc: number, radius = REACH) => ({ procedural: 'crescent' as const, radius, width, arc, segments: 96 });
 const BLADE_PARTS = [
-  { id: 'outline', width: 0.95, arc: 72, radius: REACH, life: 0.4 },
-  { id: 'body', width: 0.8, arc: 68, radius: REACH - 0.05, life: 0.37 },
-  { id: 'edge', width: 0.3, arc: 60, radius: REACH - 0.08, life: 0.26 },
+  { id: 'outline', width: 0.66, arc: SEG_ARC + 8, radius: REACH + 0.03, life: 0.13 },
+  { id: 'body', width: 0.52, arc: SEG_ARC, radius: REACH, life: 0.12 },
+  { id: 'lead', width: 0.2, arc: SEG_ARC - 14, radius: REACH - 0.04, life: 0.06 },
 ];
-const blade = (i: number, seg: { yaw: number; at: number }): Emitter[] =>
+const blade = (i: number): Emitter[] =>
   BLADE_PARTS.map((q) => ({
-    id: `${q.id}_${i}`, phase: 'impact' as const, anchor: 'source' as const, aim: true, ...once(seg.at),
-    lifetime: q.life, rotation3d: [LEAN, seg.yaw, 0] as [number, number, number],
+    id: `${q.id}_${i}`, phase: 'impact' as const, anchor: 'source' as const, aim: true, ...once(i * STEP_DT),
+    lifetime: q.life, size: 1, rotation3d: [LEAN, yawAt(i), 0] as [number, number, number],
     shape: { type: 'point' as const }, space: 'local' as const, colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.9], [0.1, 1.04], [0.45, 1], [1, 0]] as [number, number][],
+    sizeOverLifetime: [[0, 0.95], [0.2, 1.03], [1, 1]] as [number, number][],
     render: { mode: 'mesh' as const, mesh: arcMesh(q.width, q.arc, q.radius), texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 },
   }));
-/** Gradients per segment: `outline` -> `outline_0`, `outline_1`, ... */
+const SWING_FROM = -28;
+const SIZE = 5;
+/** Gradients per step: `outline` -> `outline_0`, `outline_1`, ... */
 const fan = (g: Record<string, Gradient>): Record<string, Gradient> => ({
   ...Object.fromEntries(Object.entries(g).filter(([k]) => !BLADE_PARTS.some((q) => q.id === k))),
-  ...Object.fromEntries(SEGS.flatMap((_, i) => BLADE_PARTS.map((q) => [`${q.id}_${i}`, g[q.id]!]))),
+  ...Object.fromEntries(Array.from({ length: STEPS }, (_, i) => BLADE_PARTS.map((q) => [`${q.id}_${i}`, g[q.id]!])).flat()),
 });
 
 // Draw order: emitters that share a texture and blend share a batch, and batches draw in the order of their first
@@ -106,44 +98,38 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
-    // Wind-up: a thin dark-outlined crescent higher up the arc, coming down, head first.
-    id: 'windup_outline', phase: 'anticipation', anchor: 'source', aim: true, ...once(),
-    lifetime: 0.1, rotation3d: [WINDUP[0], WINDUP[1], WINDUP[2]],
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [1, 1.1]],
-    render: { mode: 'mesh', mesh: arcMesh(0.5, 38, WINDUP_R), texture: 'disc', blend: 'alpha', intensity: 1 },
+    // Wind-up: a small dark crescent raised on the wind-up side, one beat before the swing.
+    id: 'windup', phase: 'anticipation', anchor: 'source', aim: true, ...once(0.02),
+    lifetime: 0.08, size: 1, rotation3d: [LEAN, YAW_FROM + 22, 0],
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [1, 1.05]],
+    render: { mode: 'mesh', mesh: arcMesh(0.26, 110, REACH), texture: 'disc', blend: 'alpha', intensity: 1 },
   },
-  {
-    id: 'windup', phase: 'anticipation', anchor: 'source', aim: true, ...once(),
-    lifetime: 0.1, rotation3d: [WINDUP[0], WINDUP[1], WINDUP[2]],
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [1, 1.1]],
-    render: { mode: 'mesh', mesh: arcMesh(0.36, 36, WINDUP_R - 0.04), texture: 'disc', blend: 'alpha', intensity: 1 },
-  },
-  ...SEGS.flatMap((seg, i) => blade(i, seg)),
+  ...Array.from({ length: STEPS }, (_, i) => blade(i)).flat(),
   {
     // Contact ring, outline band behind: snaps out at the target.
-    id: 'ring_outline', phase: 'impact', anchor: 'target', aim: true, ...once(0.08),
-    lifetime: 0.2, size: 1.3,
+    id: 'ring_outline', phase: 'impact', anchor: 'target', aim: true, ...once(0.11),
+    lifetime: 0.1, size: 1.3,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.15]],
+    sizeOverLifetime: [[0, 0.4], [0.5, 1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'ring', phase: 'impact', anchor: 'target', aim: true, ...once(0.08),
-    lifetime: 0.2, size: 1.2,
+    id: 'ring', phase: 'impact', anchor: 'target', aim: true, ...once(0.11),
+    lifetime: 0.1, size: 1.2,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.15]],
+    sizeOverLifetime: [[0, 0.4], [0.5, 1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     // Contact flash: a banded four-point star with an outline, pops past full size, ~3 frames.
-    id: 'flash_outline', phase: 'impact', anchor: 'target', aim: true, ...once(0.07),
+    id: 'flash_outline', phase: 'impact', anchor: 'target', aim: true, ...once(0.1),
     lifetime: 0.12, size: 1.35, rotation: 20,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.2, 1.25], [0.55, 1], [1, 0.15]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'flash', phase: 'impact', anchor: 'target', aim: true, ...once(0.07),
+    id: 'flash', phase: 'impact', anchor: 'target', aim: true, ...once(0.1),
     lifetime: 0.12, size: 1.15, rotation: 20,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.2, 1.25], [0.55, 1], [1, 0.15]],
@@ -152,7 +138,7 @@ const emitters: Emitter[] = [
   {
     // Sparks thrown off the contact along the swing, falling and skipping off the ground.
     id: 'sparks', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 14,
-    lifetime: [0.25, 0.4], speed: [1.6, 3], size: [0.05, 0.07], bursts: [{ time: 0.07, count: 10 }],
+    lifetime: [0.25, 0.4], speed: [1.6, 3], size: [0.05, 0.07], bursts: [{ time: 0.11, count: 10 }],
     shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [-1.3, 1.2, 0], gravity: 9,
     collision: { plane: 'ground', bounce: 0.4, dampen: 0.4, lifetimeLoss: 0.4 },
     colorOverLifetime: [],
