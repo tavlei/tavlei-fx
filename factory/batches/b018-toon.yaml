@@ -195,8 +195,8 @@ jobs:
       id: status/invisible
       style: toon
     renderedHash: f45218fdd8735f1327238291328bc96cfe8892ddddd4a05f40e7bdafb47fb927
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - weather/fog:neutral:toon:idle
     checks:
@@ -222,13 +222,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 0
     key:
       id: weather/fog
       style: toon
     renderedHash: 90b87ca9b48d8df7619e3195b5805cc56e4f0d8cce5ca41b4952c98735d2b49c
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - status/bless:holy:toon:basic
     checks:
