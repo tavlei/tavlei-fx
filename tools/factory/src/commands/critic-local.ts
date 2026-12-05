@@ -1,9 +1,9 @@
 // `factory critic-local <batch> [--backend jev|local]`: first-filter critic over every job in state `critic`.
 // Writes factory/reviews/<id>/<style>/round-<n>-<backend>.json so the filters and the Opus critic never collide.
-// A filter pass only hands the job to the Opus critic; a revise ends the round (and may escalate at round 3).
+// A filter pass only hands the job to the Opus critic; a revise sends the job back to the author and uses no round.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { criticPaths, loadReviews, nextRound, nextStep } from '../critic';
+import { criticPaths, filterCapped, loadReviews, nextRound, nextStep } from '../critic';
 import type { CritiqueInput } from '../critic-common';
 import { jevCritique, loadJevCfg } from '../critic-jev';
 import { QUESTION_SETS } from '../jev-question-sets';
@@ -32,20 +32,22 @@ export async function filterBatch(root: string, batch: string, backend: 'jev' | 
   let done = 0;
   for (const job of m.jobs) {
     if (job.state !== 'critic') continue;
+    if (filterCapped(job, rules)) continue; // filter retries used up for this Opus round: straight to Opus
     const rs = loadReviews(root, job.key);
     // A job in state `critic` has had its author fix after a revise: `author-fix` means a new round, `opus` the same round.
-    const step0 = nextStep(rs, rules);
+    const step0 = nextStep(rs, rules, filterCapped(job, rules));
     const fxPath = join(root, variantPath(job.key));
     const cur = existsSync(fxPath) ? fxHash(fxPath) : '';
     const real = rs.filter((r) => !('error' in r.result));
-    const top = real.reduce((mx, r) => Math.max(mx, r.round), 0);
+    // rounds are Opus rounds only (Claude, 06.12): filter reviews never use one up
+    const top = real.filter((r) => r.critic === 'opus').reduce((mx, r) => Math.max(mx, r.round), 0);
     // the effect changed after the decisive reviews: they judged an older effect
-    const topStale = !!cur && top > 0 && real.filter((r) => r.round === top).every((r) => r.fxHash !== cur);
+    const topStale = !!cur && top > 0 && real.filter((r) => r.critic === 'opus' && r.round === top).every((r) => r.fxHash !== cur);
     let round: number;
     if (step0 === 'pass' || step0 === 'escalate') {
       if (step0 === 'escalate' || !topStale || top >= rules.maxRounds) continue;
       round = top + 1; // an old pass does not cover the changed effect: judge it again in a new round
-    } else round = nextRound(rs, rules);
+    } else round = nextRound(rs);
     if (round > rules.maxRounds) continue;
     const out = filterReviewPath(job.key, round, backend);
     // never overwrite a real review of the current effect; an earlier error review or a stale one is redone
@@ -53,9 +55,11 @@ export async function filterBatch(root: string, batch: string, backend: 'jev' | 
       const old = readRecord(join(root, out), Review);
       if (!('error' in old.result) && !(cur && old.fxHash !== cur)) continue;
     }
-    const p = criticPaths(batch, job.key, root);
-    // every rendered element is judged; the worst one (an error, else a revise, else the lowest mean) is the record
-    const targets = p.elements?.length ? p.elements : [{ ...p, element: undefined as string | undefined }];
+    const p = criticPaths(batch, job.key, root, job.cells);
+    // every gating (catalog-cell) element is judged; the worst one (an error, else a revise, else the lowest mean) is the
+    // record. Information-only elements (the auto-added neutral render) are never judged here.
+    const all = p.elements?.length ? p.elements : [{ ...p, element: undefined as string | undefined, info: undefined as boolean | undefined }];
+    const targets = all.filter((t) => !t.info).length ? all.filter((t) => !t.info) : all;
     const reviews: { element?: string; review: Review }[] = [];
     for (const t of targets) {
       const cp = join(root, t.checkJson);
@@ -78,8 +82,9 @@ export async function filterBatch(root: string, batch: string, backend: 'jev' | 
       lines.push(`${job.key.id}/${job.key.style} round ${round}: error: ${review.result.error}`);
       continue; // an error is not a round: the job stays in `critic`
     }
-    const step = nextStep(loadReviews(root, job.key), rules);
-    job.rounds = round;
+    if (review.result.verdict !== 'pass') job.filterRejects = (job.filterRejects ?? 0) + 1;
+    const step = nextStep(loadReviews(root, job.key), rules, filterCapped(job, rules));
+    job.rounds = Math.max(job.rounds, round - 1); // Opus rounds done so far, never the filter attempts
     if (step === 'author-fix') job.state = 'briefed';
     else if (step === 'escalate') job.state = 'escalated';
     lines.push(`${job.key.id}/${job.key.style} round ${round} ${backend}: ${step === 'opus' ? 'handed to the Opus critic' : step}`);

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { ColorOverLife, ConstantValue, IntervalValue, RenderMode, SizeOverLife } from 'three.quarks';
 import type { Emitter, Fxir } from '@tavlei-fx/spec';
 import { toColorOverLife, toQuarksConfig, toSizeOverLife } from '../src/quarks-map';
+import edgeVector from '../../../spec/test-vectors/gradient-edge.json';
 import { getTextures } from '../src/textures';
 import vector from '../../../spec/test-vectors/semantics-effect.json';
 
@@ -100,6 +101,17 @@ describe('toColorOverLife', () => {
     expect(g.genColor([], new THREE.Vector4(), 0.75).z).toBeCloseTo(1);
     expect(g.genColor([], new THREE.Vector4(), 0.75).w).toBeCloseTo(0.5);
   });
+  // spec/test-vectors/gradient-edge.json: from the edge on (and a rounding below it) the later key's colour.
+  for (const c of edgeVector.cases)
+    it(`gradient-edge vector: ${c.name}`, () => {
+      const g = toColorOverLife(c.keys).color as unknown as { genColor(m: number[], c: THREE.Vector4, t: number): THREE.Vector4 };
+      for (const s of c.samples) {
+        const k = c.keys[s.want]!;
+        const want = new THREE.Color(k.color);
+        const got = g.genColor([], new THREE.Vector4(), s.t);
+        expect([got.x, got.y, got.z, got.w].map((v) => +v.toFixed(3)), `t=${s.t}`).toEqual([want.r, want.g, want.b, k.a].map((v) => +v.toFixed(3)));
+      }
+    });
 });
 
 describe('toSizeOverLife', () => {
