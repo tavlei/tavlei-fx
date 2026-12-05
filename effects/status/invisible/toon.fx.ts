@@ -64,15 +64,16 @@ const emitters: Emitter[] = [
   rim('rim_outline', 'loop', 1.62, flat(N[0]), undefined, LOOP_END + 0.02, true),
   rim('rim_mid', 'loop', 1.56, flat(N[1]), undefined, LOOP_END + 0.02, true),
   rim('rim', 'loop', 1.5, flat(N[2]), undefined, LOOP_END + 0.02, true),
-  rim('shimmer', 'loop', 1.5, flat(N[4]), 'shimmer', LOOP_END + 0.02, true),
-  rim('rim_inner', 'loop', 1.4, flat(N[1]), undefined, LOOP_END + 0.02, true),
-  rim('rim_inner_outline', 'loop', 1.32, flat(N[0]), undefined, LOOP_END + 0.02, true),
+  rim('rim_inner', 'loop', 1.45, flat(N[2]), undefined, LOOP_END + 0.02, true),
+  rim('rim_inner_outline', 'loop', 1.42, flat(N[1]), undefined, LOOP_END + 0.02, true),
+  rim('shimmer_arc', 'loop', 1.47, flat(N[3]), 'shimmer_arc', LOOP_END + 0.02, true),
+  rim('shimmer', 'loop', 1.47, flat(N[4]), 'shimmer', LOOP_END + 0.02, true),
   // Outro: the rim breaks apart in hard chunks over a few frames and is gone (the effect ends on nothing).
   rim('rim_out_outline', 'outro', 1.62, flat(N[0]), 'fade_late', 0.46),
   rim('rim_out_mid', 'outro', 1.56, flat(N[1]), 'fade', 0.42),
   rim('rim_out', 'outro', 1.5, bandsAt([[0, N[2], 1], [0.5, N[1], 1]]), 'fade', 0.42),
-  rim('rim_out_inner', 'outro', 1.4, flat(N[1]), 'fade', 0.42),
-  rim('rim_out_inner_outline', 'outro', 1.32, flat(N[0]), 'fade_late', 0.46),
+  rim('rim_out_inner', 'outro', 1.45, flat(N[2]), 'fade', 0.42),
+  rim('rim_out_inner_outline', 'outro', 1.42, flat(N[1]), 'fade_late', 0.46),
   {
     // Loop: star glints pop on the contour: a white flick, then light, mid and outline slate.
     id: 'glints', phase: 'loop', anchor: 'source', loop: true, rate: 5, bursts: [], maxParticles: 5,
@@ -93,7 +94,9 @@ const emitters: Emitter[] = [
 
 /** Same noise for every copy of a body; only the dissolve threshold differs. Hard cut (edge 0): toon chunks. */
 const vanishNoise = { node: 'noise' as const, scale: 1.2, scroll: [0, 0] as [number, number], octaves: 1 as const, seed: 7 };
-const ghostNoise = { node: 'noise' as const, scale: 1.6, scroll: [0, -0.5] as [number, number], octaves: 1 as const, seed: 11 };
+const ghostNoise = { node: 'noise' as const, scale: 1.6, scroll: [0, -1.1] as [number, number], octaves: 1 as const, seed: 11 };
+/** A broader bright arc that travels up the rim faster than the fine shimmer. */
+const arcNoise = { node: 'noise' as const, scale: 0.5, scroll: [0, -1.8] as [number, number], octaves: 1 as const, seed: 23 };
 const cut = (noise: typeof vanishNoise, from: number, to: number) => ({ nodes: [noise, { node: 'dissolve' as const, from, to, edge: 0, edgeColor: '#000000' }] });
 
 export default defineEffect({
@@ -115,7 +118,8 @@ export default defineEffect({
     vanish: cut(vanishNoise, 0.3, 1),
     vanish_mid: cut(vanishNoise, 0.1, 0.95),
     vanish_late: cut(vanishNoise, 0, 0.9),
-    shimmer: cut(ghostNoise, 0.72, 0.72),
+    shimmer: cut(ghostNoise, 0.78, 0.78),
+    shimmer_arc: cut(arcNoise, 0.66, 0.66),
     fade: cut(vanishNoise, 0, 1),
     fade_late: cut(vanishNoise, 0, 0.92),
   },

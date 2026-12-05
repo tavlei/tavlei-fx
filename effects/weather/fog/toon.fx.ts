@@ -1,11 +1,11 @@
-// weather/fog, toon (neutral; idle): fog over the whole view, a mood loop that keeps the middle of the playfield
-// clear. Five long strips at fixed heights (two above the eye line, three below) run past both frame edges: each is a
-// crescent with a lobed `puff` edge lying behind the source, tilted up or down, so from the camera it reads as a flat
-// layer, thick in the middle and curving gently toward the view at its ends. Each strip is banded hard: a thin dark
-// outline, the mid-slate body and, on the high strips, a light crest along the top; back strips are fainter. Strips
-// slide sideways at their own speeds and swell gently on their own beats; small near-white dew glints pop among them
-// (the brightest, rarest value). No dark shapes inside the fog. Intro: a tiny prewarm (each strip is there at once) so
-// the first frame matches the last. Outro: after the last preview frame the strips go.
+// weather/fog, toon (neutral; idle): fog over the whole view, a calm mood loop that keeps the middle of the
+// playfield clear. Five long strips at fixed heights run past both frame edges: each is a crescent with a lobed `puff`
+// edge lying behind the source, tilted up or down, so from the camera it reads as a flat layer, thick in the middle and
+// curving gently toward the view at its ends. Value range from low to high: the three low strips are mid slate in a
+// dark outline band, the two high strips light slate in the same outline, and a few thin near-white wisps drift over
+// them as the focus (the brightest value). No dark shapes inside the fog. Timing: everything slow and continuous: the
+// strips slide at their own speeds and swell gently, the wisps fade in and out in alpha steps over about 3 s; nothing
+// pops. Intro: a tiny prewarm so the first frame matches the last. Outro: after the last preview frame.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
@@ -46,34 +46,44 @@ const crescent = (id: string, o: { tilt: number; radius: number; width: number; 
   ];
 };
 
-/** A fog strip in hard bands: a thin dark outline (a hair wider all round), the mid body, and (on the high strips) a
- * light crest along the top. `a` scales the strip's alpha (back strips fainter). Each strip slides at its
- * own speed and swells on its own beat (a small scale change only: a crescent scales round the source). */
-const strip = (id: string, o: { tilt: number; radius: number; width: number; drift: number; a: number; swell: Curve }): Emitter[] => [
-  ...crescent(`${id}_outline`, { ...o, radius: o.radius + 0.06, width: o.width + 0.14, color: N[0], a: 0.75 * o.a }),
-  ...crescent(`${id}_body`, { ...o, color: N[1], a: 0.7 * o.a }),
-  // The light crest rides the far edge, the strip's top on screen, only on strips that tilt up (above the eye line);
-  // the low strips tilt down and show their mid body under the outline.
-  ...(o.tilt > 0 ? crescent(`${id}_crest`, { ...o, width: o.width * 0.38, color: N[3], a: 0.85 * o.a }) : []),
+/** A fog strip in hard bands: a thin dark outline (a hair wider all round) round the body. `body` is mid slate for
+ * the low strips, light slate for the high ones; `a` scales the strip's alpha (back strips fainter). Each strip slides
+ * slowly at its own speed and swells on its own beat (a small scale change only: a crescent scales round the source). */
+const strip = (id: string, o: { tilt: number; radius: number; width: number; drift: number; a: number; body: string; swell: Curve }): Emitter[] => [
+  ...crescent(`${id}_outline`, { ...o, radius: o.radius + 0.14, width: o.width + 0.34, color: N[0], a: 0.85 * o.a }),
+  ...crescent(`${id}_body`, { ...o, color: o.body, a: 0.75 * o.a }),
 ];
-const SWELL_A: Curve = [[0, 1], [0.25, 1.025], [0.5, 1], [0.75, 1.025], [1, 1]];
-const SWELL_B: Curve = [[0, 1.02], [0.33, 1], [0.66, 1.02], [1, 1.02]];
+const SWELL_A: Curve = [[0, 1], [0.25, 1.02], [0.5, 1], [0.75, 1.02], [1, 1]];
+const SWELL_B: Curve = [[0, 1.015], [0.33, 1], [0.66, 1.015], [1, 1.015]];
 
-// Draw order (one order, back to front): the far strips (fainter) first, then the near ones, then the dew glints.
+/** Wisps: short thin near-white crescents drifting across the strips, the focus and the brightest value. Each fades
+ * in and out in alpha steps over a long life (no pop); a random spin round y places it left or right, a random tilt
+ * puts it on a high or low strip. The intro copy prewarms them (already at full alpha, lifetimes spread), so the first
+ * frame matches the last. */
+const WISP_LIFE: [number, number] = [2.8, 3.4];
+const wisps = (id: string, tilt: [number, number], drift: number): Emitter[] => {
+  const base = {
+    anchor: 'source' as const, space: 'world' as const, shape: { type: 'point' as const }, speed: 0, size: 1,
+    rotation3d: [tilt, [72, 108], [0, 0]] as Rot, velocity: [drift, 0, 0] as [number, number, number],
+    render: { mode: 'mesh' as const, mesh: { procedural: 'crescent' as const, radius: 5.0, width: 0.9, arc: 40, segments: 32 }, texture: 'puff' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order: 1 },
+  };
+  return [
+    { ...base, id: `${id}_in`, phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0, count: 2 }], maxParticles: 2,
+      lifetime: [WISP_LIFE[0] * 0.45, WISP_LIFE[1]], colorOverLifetime: bandsAt([[0, N[4], 0.9], [0.62, N[4], 0.45], [0.84, N[4], 0.2], [0.94, N[4], 0]]) },
+    { ...base, id, phase: 'loop', loop: true, rate: 0.7, bursts: [], maxParticles: 4, lifetime: WISP_LIFE,
+      colorOverLifetime: bandsAt([[0, N[4], 0.2], [0.18, N[4], 0.5], [0.34, N[4], 0.9], [0.72, N[4], 0.4]]) },
+  ];
+};
+
+// Draw order (one order, back to front): the far strips (fainter) first, then the near ones, then the wisps.
 const emitters: Emitter[] = [
-  ...strip('top', { tilt: 30, radius: 5.6, width: 2.6, drift: -0.05, a: 0.6, swell: SWELL_B }),
-  ...strip('high', { tilt: 16, radius: 5.0, width: 2.3, drift: 0.09, a: 0.7, swell: SWELL_A }),
-  ...strip('lower', { tilt: -13, radius: 5.2, width: 2.3, drift: -0.12, a: 0.8, swell: SWELL_B }),
-  ...strip('low', { tilt: -25, radius: 4.8, width: 2.3, drift: 0.08, a: 0.85, swell: SWELL_A }),
-  ...strip('ground', { tilt: -38, radius: 4.4, width: 2.2, drift: -0.15, a: 0.9, swell: SWELL_B }),
-  {
-    // Dew glints: small near-white stars that pop on the strips, the brightest and rarest value.
-    id: 'glints', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 4, bursts: [{ time: 0, count: 2 }], maxParticles: 5,
-    lifetime: [0.5, 0.6], speed: 0, size: [0.12, 0.16], shape: { type: 'circle', radius: 2.2 }, rotation: [-15, 15],
-    sizeOverLifetime: [[0, 0.3], [0.15, 1.3], [0.3, 1], [0.8, 1], [1, 0]],
-    colorOverLifetime: bandsAt([[0, N[4], 1], [0.45, N[3], 1], [0.8, N[2], 1]]),
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
-  },
+  ...strip('top', { tilt: 30, radius: 5.6, width: 2.6, drift: -0.03, a: 0.65, body: N[3], swell: SWELL_B }),
+  ...strip('high', { tilt: 16, radius: 5.0, width: 2.3, drift: 0.05, a: 0.75, body: N[3], swell: SWELL_A }),
+  ...strip('lower', { tilt: -13, radius: 5.2, width: 2.3, drift: -0.06, a: 0.8, body: N[1], swell: SWELL_B }),
+  ...strip('low', { tilt: -25, radius: 4.8, width: 2.3, drift: 0.04, a: 0.85, body: N[1], swell: SWELL_A }),
+  ...strip('ground', { tilt: -38, radius: 4.4, width: 2.2, drift: -0.07, a: 0.9, body: N[1], swell: SWELL_B }),
+  ...wisps('wisps_high', [14, 30], 0.06),
+  ...wisps('wisps_low', [-36, -12], -0.05),
 ];
 
 export default defineEffect({

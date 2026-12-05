@@ -180,13 +180,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.967, coverageRatio 0.992, histDistance 0.024
+      - detail: gridIou 0.979, coverageRatio 0.989, histDistance 0.081
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_00.png: coverage 4.10% on light vs 4.28% on dark (need >=
+      - detail: "peak frame_00.png: coverage 3.96% on light vs 4.18% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -194,9 +194,9 @@ jobs:
     key:
       id: status/invisible
       style: toon
-    renderedHash: 745d2837780a5701293bf6ba4789e0a1bed78384cc2b512d142d47383e90e938
+    renderedHash: f45218fdd8735f1327238291328bc96cfe8892ddddd4a05f40e7bdafb47fb927
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - weather/fog:neutral:toon:idle
     checks:
@@ -212,13 +212,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.997, coverageRatio 0.999, histDistance 0.001
+      - detail: gridIou 0.960, coverageRatio 0.989, histDistance 0.023
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_00.png: coverage 29.51% on light vs 29.29% on dark (need >=
+      - detail: "peak frame_04.png: coverage 29.75% on light vs 30.73% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -226,9 +226,9 @@ jobs:
     key:
       id: weather/fog
       style: toon
-    renderedHash: 036f03d0877a0984a368faf92812badfd180860f6e26b7c6cb9a3f988666151f
+    renderedHash: 90b87ca9b48d8df7619e3195b5805cc56e4f0d8cce5ca41b4952c98735d2b49c
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - status/bless:holy:toon:basic
     checks:

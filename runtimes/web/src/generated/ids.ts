@@ -168,3 +168,4 @@ export const effectStyles: Readonly<Record<EffectId, readonly Style[]>> = {
   'zone/trap': ['realistic', 'toon'],
   'zone/wall': ['toon'],
 };
+// edited
