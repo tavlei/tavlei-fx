@@ -1,0 +1,322 @@
+v: 1
+batch: b019-toon
+branch: fx/b019-toon
+created: 2026-12-05T17:45:11.823Z
+jobs:
+  - cells:
+      - world_ui/quest_marker:holy:toon:idle
+      - world_ui/quest_marker:neutral:toon:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.956, coverageRatio 0.994, histDistance 0.017
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_01.png: coverage 1.98% on light vs 2.08% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: world_ui/quest_marker
+      style: toon
+    renderedHash: 5ec014f5c242cf085eee94aa2c966a18601a5b2d23c0fa8a0aa84a3f569920f5
+    rounds: 0
+    state: critic
+  - cells:
+      - world_ui/selection_ring:holy:toon:idle
+      - world_ui/selection_ring:neutral:toon:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.992, coverageRatio 0.999, histDistance 0.003
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 6.96% on light vs 7.00% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: world_ui/selection_ring
+      style: toon
+    renderedHash: efa6fead34c132ddd83bea8fa71da4616d7e4cec86ee9a039268c5f475f58e6a
+    rounds: 0
+    state: critic
+  - cells:
+      - world_ui/waypoint:holy:toon:idle
+      - world_ui/waypoint:neutral:toon:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.994, coverageRatio 1.000, histDistance 0.004
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_07.png: coverage 7.55% on light vs 7.56% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: world_ui/waypoint
+      style: toon
+    renderedHash: 883f6465ad5b4890ebc49f71bdcdc3702197d15fcb23fd0074c364813d71f523
+    rounds: 0
+    state: critic
+  - cells:
+      - status/silence:arcane:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (compound)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.956, coverageRatio 0.988, histDistance 0.025
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_01.png: coverage 3.91% on light vs 4.33% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: status/silence
+      style: toon
+    renderedHash: a653402ffb2baceb98a3b32d4d78870a56232d6b65f49cff1da2045c28de89c8
+    rounds: 0
+    state: critic
+  - cells:
+      - telegraph/cone:neutral:toon:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_09.png: coverage 9.26% on light vs 8.87% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: telegraph/cone
+      style: toon
+    renderedHash: 51f1c90fca759ece8f358da7b80048e120c27e19aadfa58f2583766a7c6ad130
+    rounds: 0
+    state: critic
+  - cells:
+      - telegraph/line:neutral:toon:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the mobile budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_03.png: coverage 8.93% on light vs 8.24% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: telegraph/line
+      style: toon
+    renderedHash: b6d73b9f4fc68eafc3bb857a86c568a12c7e3f17897baaf028dc8164ac18b18b
+    rounds: 0
+    state: critic
+  - cells:
+      - telegraph/track_marker:neutral:toon:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_08.png: coverage 5.57% on light vs 5.00% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: telegraph/track_marker
+      style: toon
+    renderedHash: 20923a3a80e8ea4d06a656abfcb722619a9b9dfd07522ce2057af761d6686469
+    rounds: 0
+    state: critic
+  - cells:
+      - status/madness:fire:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (compound)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.842, coverageRatio 0.952, histDistance 0.100
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_01.png: coverage 5.30% on light vs 5.77% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: status/madness
+      style: toon
+    renderedHash: b89ae9c5b23a75117bf7a0ef370d6e37de6c41bf1b227fb6a9bcc9164f041b56
+    rounds: 0
+    state: critic
+  - cells:
+      - world_ui/damage_number:neutral:toon:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.987, coverageRatio 0.987, histDistance 0.010
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 5.18% on light vs 8.66% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    filterRejects: 1
+    key:
+      id: world_ui/damage_number
+      style: toon
+    renderedHash: f5a4acce08c4ed8f47af2eeac662f5405196e524f348861d48f61c22321d1ad0
+    rounds: 0
+    state: critic
+  - cells:
+      - screen/vignette:blood:toon:basic
+      - screen/vignette:neutral:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.998, coverageRatio 0.998, histDistance 0.001
+        name: seam
+        status: pass
+      - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
+        name: bounds
+        status: n/a
+      - detail: "peak frame_09.png: coverage 59.74% on light vs 33.29% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: screen/vignette
+      style: toon
+    renderedHash: da6efa7e5661b155cb1522bdc4f007025b73d924a44febf92f3bebefcb858d36
+    rounds: 0
+    state: critic
+localFilter: on
+style: toon
