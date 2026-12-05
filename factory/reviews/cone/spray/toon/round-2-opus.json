@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T13:28:09.405Z",
+  "critic": "opus",
+  "fxHash": "6dc78d5e934cc4c0bae548c645da78e3722b910eaaf94fbe5f9cb67fe220e4bb",
+  "key": {
+    "id": "cone/spray",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/spray",
+    "fixes": [
+      {
+        "change": "Make the spray bigger and symmetric about its axis: the fan is small and weighted downward (f4-f10), so the cone silhouette is still unclear.",
+        "criterion": "readability",
+        "layer": "drops"
+      },
+      {
+        "change": "Keep drops inside the frame: the bounds check fails (frame_04, a pixel 1 px from the edge; stray drops at the right edge f5, f9, f11).",
+        "criterion": "technical",
+        "layer": "drops"
+      },
+      {
+        "change": "Cut the dark-red drop share and add a lighter band near the nozzle; dark-red shards are about a third of the fan on both backgrounds (f5-f10).",
+        "criterion": "value_colour",
+        "layer": "drops"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Hard-edged teardrop shards now (f3-f10), no near-black, but the fan is still small, lopsided downward and ragged with no clean cone edge (f5-f10). f1 is a flower flash larger than the f2 start. The bounds check fails (frame_04).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

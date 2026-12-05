@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:07:43.427Z",
+  "critic": "opus",
+  "fxHash": "b69674a867f82f62be54956e553009ebc987f899464b0b984af8657333a8ddb9",
+  "key": {
+    "id": "zone/surface",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/surface",
+    "fixes": [
+      {
+        "change": "Bring back a ground layer, but as a faint hot scorch or ember glow under the flames, not a brown plate: now the tongues stand on nothing inside thin rings (f2-f11) and it reads less as burning ground.",
+        "criterion": "layering_richness",
+        "layer": "stain"
+      },
+      {
+        "change": "Give the tongues some lean and lick shapes; they are rigid identical cones (f3-f10).",
+        "criterion": "style_fidelity",
+        "layer": "flame tongues"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Flames now dominate with mixed sizes, embers and grey wisps, the rings are dim, and the outro dies down to smoke (f11-f12); passes on light bg. But with the stain removed there is no ground layer: the tongues stand on empty ground inside two thin rings (f2-f11), and they are rigid identical cones (f3-f10).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

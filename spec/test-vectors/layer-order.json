@@ -1,5 +1,5 @@
 {
- "about": "Draw order of layers (emitters) set by render.order, an integer -10..10, absent = 0. Layers draw in ascending order (higher on top, alpha blending: later ones over earlier ones); equal orders keep the behaviour without the field (emitter order, and on the web emitters that share texture, blend and material still merge into one batch). A different order always splits a batch. Per case: emitters (id, texture, blend, order when set) and 'sequence', the ids bottom to top. Checked by spec/test/layer-order.test.ts (drawSequence), against quarks batches in runtimes/web/test/layer-order.test.ts, against Core LayerOrder in runtimes/unity/Tests~/Core.Tests/LayerOrderTests.cs and against built ParticleSystemRenderers in runtimes/unity-testbed/Assets/Tests/EditMode/LayerOrderTests.cs.",
+ "about": "Draw order of layers (emitters) set by render.order, an integer -10..10, absent = 0. Layers draw in ascending order (higher on top, alpha blending: later ones over earlier ones). Within one order the web draws batches: emitters with the same texture, blend, render mode (absent = billboard), material and flipbook tiles merge into one batch (semantics/render.ts batchKey), batches draw in the order of their first emitter and the emitters of a batch together, in emitter order. A different order always splits a batch. Per case: emitters (id, texture, blend, mode and order when set) and 'sequence', the ids bottom to top. Checked by spec/test/layer-order.test.ts (drawSequence), against quarks batches in runtimes/web/test/layer-order.test.ts, against Core LayerOrder in runtimes/unity/Tests~/Core.Tests/LayerOrderTests.cs and against built ParticleSystemRenderers in runtimes/unity-testbed/Assets/Tests/EditMode/LayerOrderTests.cs.",
  "cases": [
   {
    "name": "no order keeps emitter order",
@@ -43,6 +43,45 @@
     { "id": "d", "texture": "star", "blend": "alpha", "order": 3 }
    ],
    "sequence": ["a", "c", "b", "d"]
+  },
+  {
+   "name": "a later emitter that shares a batch draws with the first one",
+   "emitters": [
+    { "id": "smoke", "texture": "puff", "blend": "alpha" },
+    { "id": "ring", "texture": "ring_hard", "blend": "alpha" },
+    { "id": "dome", "texture": "puff", "blend": "alpha" }
+   ],
+   "sequence": ["smoke", "dome", "ring"]
+  },
+  {
+   "name": "a horizontal sprite is its own batch (explosion/magic: rune, smoke, ring, dome)",
+   "emitters": [
+    { "id": "rune", "texture": "ring_hard", "blend": "alpha", "mode": "horizontal" },
+    { "id": "smoke", "texture": "puff", "blend": "alpha" },
+    { "id": "ring", "texture": "ring_hard", "blend": "alpha" },
+    { "id": "dome", "texture": "puff", "blend": "alpha" }
+   ],
+   "sequence": ["rune", "smoke", "dome", "ring"]
+  },
+  {
+   "name": "another blend is another batch",
+   "emitters": [
+    { "id": "a", "texture": "puff", "blend": "alpha" },
+    { "id": "b", "texture": "ring", "blend": "alpha" },
+    { "id": "c", "texture": "puff", "blend": "additive" }
+   ],
+   "sequence": ["a", "b", "c"]
+  },
+  {
+   "name": "another order splits a shared batch",
+   "emitters": [
+    { "id": "a", "texture": "puff", "blend": "alpha" },
+    { "id": "b", "texture": "ring", "blend": "alpha" },
+    { "id": "c", "texture": "puff", "blend": "alpha", "order": 0 },
+    { "id": "d", "texture": "puff", "blend": "alpha", "order": 1 },
+    { "id": "e", "texture": "ring", "blend": "alpha", "order": 1 }
+   ],
+   "sequence": ["a", "c", "b", "d", "e"]
   }
  ]
 }

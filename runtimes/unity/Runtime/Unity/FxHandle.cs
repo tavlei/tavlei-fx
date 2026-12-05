@@ -198,6 +198,7 @@ namespace Tavlei.Fx
             if (count <= 0) return;
             var before = ps.particleCount;
             ps.Emit(count);
+            particles = Modules.SpawnRadius.Apply(ps, fx.Emitters[i].Shape, before, particles); // the spawn radius quarks draws
             var n = Math.Min(emission[i].LastRate, ps.particleCount - before);
             if (n < 2 || prev == null || ps.main.simulationSpace != ParticleSystemSimulationSpace.World) return;
             var back = prev.Value - at;

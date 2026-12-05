@@ -1,0 +1,38 @@
+{
+  "asset": "portal_swirl_violet_s633.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Photorealistic magical energy effect: a flat circular vortex of swirling violet and magenta light, spiral arms around a bright small core, sparkling particles. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The spiral arms turn steadily around the core. The motion repeats steadily at constant size, the last second looks like the first. Soft glow, distinct particles. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+    "seed": 633,
+    "steps": 10,
+    "guidance": 1.0,
+    "resolution": [
+      576,
+      320
+    ],
+    "num_frames": 65,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/raw/k6_r2/portal_swirl_violet_loop_s633/clip.mp4 --out C:/tavlei-gen/atlases/v3/k6lite/portal_swirl_violet_loop_s633 --meta C:/tavlei-gen/raw/k6_r2/portal_swirl_violet_loop_s633/meta.json --name kandinsky6-lite_portal_swirl_violet_loop_s633 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --start 2 --end 55 --loop --crossfade 8",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "portal_swirl_violet_loop_s633.png",
+    "sha256": "292c39faaf3e80d79f1b23cc1bbdc103eeafd96d8aa8427a2fff1f560b00678c"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py portal_swirl_violet_loop_s633.png textures/flipbooks/k6lite/portal_swirl_violet_s633.png --cols 8 --rows 8 --cell 128 --rgb-bits 6",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 28.981,
+    "loop": true,
+    "alpha": "straight"
+  }
+}
