@@ -1,0 +1,175 @@
+// Jev critic backend (stage 2 T7): TypeSafe's Jev on OpenRouter, Decisions API (POST /api/alpha/decisions).
+// One `score` question per rubric criterion, `noul` questions for the style checks; the style guide and the effect brief
+// go in `state` with the dark and light sheets as image parts. Jev is a first filter: its pass hands to Opus.
+//
+// The API key is read at run time from the file named by env OPENROUTER_KEY_FILE. It is never printed, logged,
+// stored in a record or put in a URL; every error text goes through redact().
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { CRITERIA, errorReview, filterVerdict, mean1, redact, readJson, worstFixes, configPath, type CritiqueInput } from './critic-common';
+import { prepareImage, type ImageLimits } from './image';
+import { buildQuestions, LIGHT_BG_QUESTION, styleChecks } from './jev-questions';
+import type { CriticResult, CriticScores, Review, ReviewDetail } from './records';
+import { fxHash, repoRoot, variantPath } from './repo';
+
+export type JevCfg = {
+  endpoint: string;
+  model: string;
+  keyFileEnv: string;
+  timeoutMs: number;
+  image: ImageLimits;
+  filter: { status: string; rejectBelowMean: number };
+  noulYesAt: { status: string; value: number };
+};
+
+/** Default key location when env OPENROUTER_KEY_FILE is not set (the studio's secrets folder, outside every repo). */
+export const DEFAULT_KEY_FILE = 'C:/tavlei-gen/secrets/openrouter.key';
+
+export type JevOpts = {
+  root?: string;
+  env?: Record<string, string | undefined>;
+  now?: string;
+  fetchImpl?: typeof fetch;
+  retryDelayMs?: number;
+  /** Test hook: skip the .fx.json read and stamp this hash. */
+  fxHashOverride?: string;
+};
+
+export const loadJevCfg = (root: string = repoRoot()): JevCfg => readJson<JevCfg>(configPath(root, 'critic-jev.json'));
+
+/** Read the key. Throws a config error (not a review error) that names the env var and never contains key text. */
+export function readJevKey(cfg: Pick<JevCfg, 'keyFileEnv'>, env: Record<string, string | undefined> = process.env): string {
+  const path = env[cfg.keyFileEnv] || DEFAULT_KEY_FILE;
+  if (!existsSync(path)) {
+    throw new Error(`Jev critic: key file not found (env ${cfg.keyFileEnv}, default ${DEFAULT_KEY_FILE}). What to do: put the OpenRouter key, one line, in that file, or set ${cfg.keyFileEnv} to the file that holds it.`);
+  }
+  const key = readFileSync(path, 'utf8').trim().split(/\r?\n/)[0]?.trim() ?? '';
+  if (!key) throw new Error(`Jev critic: the key file named by env ${cfg.keyFileEnv} is empty. What to do: put the OpenRouter key on its first line.`);
+  return key;
+}
+
+const img = (dataUrl: string) => ({ type: 'image_url', image_url: { url: dataUrl } });
+
+/** The `state` array: instructions, effect brief, style guide, checks, then the two labelled sheets. */
+export function buildState(input: CritiqueInput, styleGuide: string, dark: string, light: string): unknown[] {
+  const brief = [
+    `Effect brief: id "${input.key.id}", style "${input.key.style}"${input.checks ? `, element "${input.checks.element}"` : ''}, critic round ${input.round}.`,
+    'The effect is a real-time game visual effect (particles, meshes, light). Judge only what the frames show.',
+  ].join(' ');
+  const checks = input.checks
+    ? `Automated check results: ${input.checks.results.map((r) => `${r.name} ${r.status} (${r.detail})`).join('; ')}.`
+    : 'No automated check results are attached.';
+  return [
+    'You judge one game visual effect from two contact sheets. Each sheet is a grid of 12 frames in time order: 4 columns by 3 rows, numbered 1 to 12 left to right, top to bottom.',
+    brief,
+    `Style guide for the style "${input.key.style}":\n${styleGuide}`,
+    checks,
+    'Image 1: the effect on the dark background (#101014):',
+    img(dark),
+    'Image 2: the same effect on a light background (readability check):',
+    img(light),
+  ];
+}
+
+type ScoreAnswer = { type: 'score'; score: number; probabilities: Record<string, number>; confidence?: number };
+type NoulAnswer = { type: 'noul'; noul: number };
+type DecisionsResponse = { answers?: Record<string, ScoreAnswer | NoulAnswer>; usage?: { input_tokens?: number; output_tokens?: number; cost?: number } };
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Map a Decisions response to a Review; throws a plain Error on a malformed answer (caller turns it into an error review). */
+export function mapAnswers(input: CritiqueInput, res: DecisionsResponse, cfg: JevCfg, base: Pick<Review, 'fxHash' | 'at' | 'model'>, latencyMs: number): Review {
+  const answers = res.answers;
+  if (!answers) throw new Error('response has no "answers"');
+  const scores = {} as CriticScores;
+  const detail: ReviewDetail = { scoreProbabilities: {}, scorePositions: {}, scoreConfidence: {}, noul: {} };
+  for (const c of CRITERIA) {
+    const a = answers[`score_${c}`];
+    if (!a || a.type !== 'score' || typeof a.score !== 'number' || !Number.isFinite(a.score)) throw new Error(`answer score_${c} is missing or not a score`);
+    if (a.score < 0 || a.score > 9) throw new Error(`answer score_${c} is ${a.score}, outside the ten levels`);
+    const pos = a.score + 1; // level index 0..9 -> rubric 1..10
+    scores[c] = Math.min(10, Math.max(1, Math.round(pos)));
+    detail.scorePositions![c] = Math.round(pos * 1000) / 1000;
+    detail.scoreProbabilities![c] = Object.fromEntries(Object.entries(a.probabilities ?? {}).map(([k, v]) => [String(Number(k) + 1), v]));
+    if (typeof a.confidence === 'number') detail.scoreConfidence![c] = a.confidence;
+  }
+  const checks = [...styleChecks(input.key.style).map((c) => c.id), LIGHT_BG_QUESTION.id].map((id) => {
+    const a = answers[`check_${id}`];
+    if (!a || a.type !== 'noul' || typeof a.noul !== 'number' || a.noul < 0 || a.noul > 1) throw new Error(`answer check_${id} is missing or not a probability`);
+    detail.noul![id] = a.noul;
+    return { id, ok: a.noul >= cfg.noulYesAt.value };
+  });
+  const lightOk = checks.pop()!.ok;
+  const verdict = filterVerdict(scores, cfg);
+  const result: CriticResult = {
+    effect_id: input.key.id,
+    style: input.key.style,
+    round: input.round,
+    scores,
+    mean: mean1(scores),
+    style_checks: checks.map((c) => ({ check: c.id, ok: c.ok })),
+    light_bg_ok: lightOk,
+    verdict,
+    fixes: verdict === 'revise' ? worstFixes(scores, 'Jev') : [],
+    notes: verdict === 'pass'
+      ? 'Jev first filter: handed to the Opus critic. Jev gives probabilities, no text; see detail.'
+      : 'Jev first filter: rejected by the filter rule (low mean or a criterion of 3 or less). Jev gives probabilities, no text; see detail.',
+  };
+  const u = res.usage;
+  detail.usage = { inputTokens: u?.input_tokens ?? 0, outputTokens: u?.output_tokens ?? 0, costUsd: typeof u?.cost === 'number' ? u.cost : null };
+  detail.latencyMs = latencyMs;
+  return { v: 1, key: input.key, round: input.round, critic: 'jev', result, detail, ...base };
+}
+
+/**
+ * One Jev critique. Config errors (key file missing or empty) throw. Everything else that goes wrong (HTTP error, bad
+ * answer, network) is an `error` review, never a pass. Costs and probabilities are kept in `detail`.
+ */
+export async function jevCritique(input: CritiqueInput, cfg: JevCfg, opts: JevOpts = {}): Promise<Review> {
+  const root = opts.root ?? repoRoot();
+  const env = opts.env ?? process.env;
+  const key = readJevKey(cfg, env);
+  const at = opts.now ?? new Date().toISOString();
+  const hash = opts.fxHashOverride ?? (existsSync(join(root, variantPath(input.key))) ? fxHash(join(root, variantPath(input.key))) : '');
+  if (!hash) throw new Error(`${variantPath(input.key)} does not exist. What to do: check the id and style.`);
+  const fail = (m: string) => errorReview(input, 'jev', cfg.model, m, hash, at, [key]);
+  let state: unknown[];
+  try {
+    const guidePath = join(root, `docs/style/${input.key.style}.md`);
+    const guide = readFileSync(guidePath, 'utf8');
+    state = buildState(input, guide, prepareImage(input.darkSheet, cfg.image).dataUrl, prepareImage(input.lightSheet, cfg.image).dataUrl);
+  } catch (e) {
+    return fail(`jev input: ${(e as Error).message}`);
+  }
+  const body = JSON.stringify({ model: cfg.model, state, questions: buildQuestions(input.key.style) });
+  const doFetch = opts.fetchImpl ?? fetch;
+  let lastErr = '';
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await sleep(opts.retryDelayMs ?? 3000);
+    const t0 = Date.now();
+    try {
+      const resp = await doFetch(cfg.endpoint, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body,
+        signal: AbortSignal.timeout(cfg.timeoutMs),
+      });
+      const text = await resp.text();
+      if (!resp.ok) {
+        lastErr = `Jev HTTP ${resp.status}: ${text.slice(0, 300)}`;
+        if (resp.status === 429 || resp.status >= 500) continue;
+        return fail(lastErr);
+      }
+      try {
+        return mapAnswers(input, JSON.parse(text) as DecisionsResponse, cfg, { fxHash: hash, at, model: cfg.model }, Date.now() - t0);
+      } catch (e) {
+        return fail(`Jev answer not usable: ${(e as Error).message}`);
+      }
+    } catch (e) {
+      lastErr = `Jev request failed: ${(e as Error).message}${(e as { cause?: { code?: string } }).cause?.code ? ` (${(e as { cause: { code: string } }).cause.code})` : ''}`;
+    }
+  }
+  return fail(`${lastErr}. What to do: check the network and the OpenRouter status, then run the critic again`);
+}
+
+export { redact };
