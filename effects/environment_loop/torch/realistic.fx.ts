@@ -61,7 +61,7 @@ export default defineEffect({
     {
       // The generated flame: a copy every clip length, living two, triangle fade.
       id: 'flame', phase: 'loop', anchor: 'source', loop: true, maxParticles: 3,
-      lifetime: 2 * CLIP, speed: 0, size: 1.6, rate: 1 / CLIP, bursts: [{ time: 0, count: 1 }],
+      lifetime: 2 * CLIP, speed: 0, size: 1.6, rate: 1 / CLIP, bursts: [],
       shape: { type: 'point' }, space: 'local',
       colorOverLifetime: white([[0, 0], [0.5, 1], [1, 0]]),
       textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS },

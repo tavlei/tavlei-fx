@@ -42299,12 +42299,7 @@ export const effects: Record<string, unknown> = {
       },
       {
         "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
+        "bursts": [],
         "colorOverLifetime": [
           {
             "a": 0,
@@ -47805,12 +47800,7 @@ export const effects: Record<string, unknown> = {
       },
       {
         "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
+        "bursts": [],
         "colorOverLifetime": [
           {
             "a": 0,
@@ -89243,12 +89233,7 @@ export const effects: Record<string, unknown> = {
       },
       {
         "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
+        "bursts": [],
         "colorOverLifetime": [
           {
             "a": 0,
@@ -138060,12 +138045,7 @@ export const effects: Record<string, unknown> = {
       },
       {
         "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
+        "bursts": [],
         "colorOverLifetime": [
           {
             "a": 0,
@@ -160510,12 +160490,7 @@ export const effects: Record<string, unknown> = {
       },
       {
         "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
+        "bursts": [],
         "colorOverLifetime": [
           {
             "a": 0,
@@ -166009,12 +165984,7 @@ export const effects: Record<string, unknown> = {
       },
       {
         "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
+        "bursts": [],
         "colorOverLifetime": [
           {
             "a": 0,
@@ -294447,12 +294417,7 @@ export const effects: Record<string, unknown> = {
       },
       {
         "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
+        "bursts": [],
         "colorOverLifetime": [
           {
             "a": 0,

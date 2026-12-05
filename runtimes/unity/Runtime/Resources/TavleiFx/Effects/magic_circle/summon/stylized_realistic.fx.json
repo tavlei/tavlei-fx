@@ -108,12 +108,7 @@
     },
     {
       "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
+      "bursts": [],
       "colorOverLifetime": [
         {
           "a": 0,

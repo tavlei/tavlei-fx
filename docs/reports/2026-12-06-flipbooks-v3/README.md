@@ -31,7 +31,9 @@ ice one-shots are recut shorter (`--end 62` / `--end 60`, `--tail-fade 0.4`) to 
 
 Loops with no restart: a copy of the clip starts every clip length (64 / fps) and lives two, with a triangle alpha
 fade. The two live copies then show the same frame and (additive) their alphas sum to 1, so no restart or cross-fade
-shows. Glowing loops sit on an alpha-blended dark backing disc so they still read on a light background.
+shows. These emitters use rate only, no burst at 0: the runtime spawns the first rate particle one step in, so a
+burst at 0 would put two copies on top of each other for the first two clip lengths.
+Glowing loops sit on an alpha-blended dark backing disc so they still read on a light background.
 
 Renders: `new_effects_web.jpg` (frames 2, 5, 8 on dark, frame 5 on the light background).
 
