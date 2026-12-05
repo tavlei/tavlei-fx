@@ -3,6 +3,7 @@ import { createReadStream, existsSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSbsHandler, sbsOptionsFromEnv } from './src/sbs-server';
+import { createPickHandler, pickOptionsFromEnv } from './src/pick-server';
 import { listEffects, servable, sourceRoot, worktreeNames, worktreesBase } from './src/listing';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -20,6 +21,12 @@ function galleryApi(): Plugin {
       server.middlewares.use((req, res, next) => {
         if (/^\/sbs\/?(\?.*)?$/.test(req.url ?? '')) req.url = '/sbs.html';
         sbs(req, res, next);
+      });
+      // The human pick page: /pick, its API under /api/pick (verdicts go to picks/<PICK_BATCH>.yaml, picker from PICKER).
+      const pick = createPickHandler(pickOptionsFromEnv(root));
+      server.middlewares.use((req, res, next) => {
+        if (/^\/pick\/?(\?.*)?$/.test(req.url ?? '')) req.url = '/pick.html';
+        pick(req, res, next);
       });
       server.middlewares.use((req, res, next) => {
         const url = new URL(req.url ?? '/', 'http://x');

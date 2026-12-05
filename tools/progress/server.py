@@ -106,8 +106,17 @@ def _entry_role(entry):
     return key.split("/")[0] if "/" in key else None
 
 
+def _is_yes(entry):
+    """A pick counts only with verdict yes. Plain strings (old files, no verdict) still count; dicts without a verdict too."""
+    if isinstance(entry, dict) and "verdict" in entry:
+        v = entry["verdict"]
+        # PyYAML is YAML 1.1: an unquoted yes/no is read as a bool.
+        return v is True or str(v).lower() == "yes"
+    return True
+
+
 def count_picks(root):
-    """Return {role: n} from picks/*.yaml; entries without a role count under None."""
+    """Return {role: n} from picks/*.yaml, counting verdict yes only; entries without a role count under None."""
     counts = {}
     d = Path(root) / "picks"
     if not d.is_dir():
@@ -122,6 +131,8 @@ def count_picks(root):
         if not isinstance(data, list):
             continue
         for e in data:
+            if not _is_yes(e):
+                continue
             r = _entry_role(e)
             counts[r] = counts.get(r, 0) + 1
     return counts
