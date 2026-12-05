@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T13:28:24.823Z",
+  "critic": "opus",
+  "fxHash": "ef8477c5174a03143ae1c2862445349423fdbbc845c8aad9ec99b642fa559024",
+  "key": {
+    "id": "zone/trap",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/trap",
+    "fixes": [
+      {
+        "change": "Remove the dark-brown interior fill on dark bg (f3-f12): it still reads as a plate; on light bg it vanishes and leaves grey shadow rims (f3-f10 light).",
+        "criterion": "value_colour",
+        "layer": "disc fill"
+      },
+      {
+        "change": "Make the tooth snap visible: f5-f6 and f9-f10 are identical with the teeth at rest at the rim; snap them inward with a scale pop on the beat.",
+        "criterion": "timing_weight",
+        "layer": "teeth"
+      },
+      {
+        "change": "Pass budget and silhouette: 22 draw calls > 16, and light coverage 10% vs 22% on dark (peak frame_02).",
+        "criterion": "technical",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Inward teeth on the rim now read as a trap (f3-f10) and the glyph flashes with a squeeze ring (f3, f7). But the interior is still a dark-brown disc on dark bg (f3-f12), the hold repeats the same frame (f5-f6, f9-f10), and f11 teeth float off the rim before f12 leaves an empty disc. Budget and silhouette checks fail.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
