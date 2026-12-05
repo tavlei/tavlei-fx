@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>tavlei-fx: видео-флипбуки в 3D</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #111318; color: #e6e8ee; font: 14px system-ui, sans-serif; overflow: hidden; }
+      #bar { position: fixed; top: 0; left: 0; right: 0; display: flex; gap: 12px; align-items: center; padding: 8px 14px; background: #15181fcc; z-index: 2; flex-wrap: wrap; }
+      #bar h1 { font-size: 15px; margin: 0 8px 0 0; font-weight: 600; }
+      #bar a { color: #6ea8ff; }
+      #bar label { display: flex; gap: 6px; align-items: center; }
+      #bar button, #bar select { background: #232834; color: #e6e8ee; border: 1px solid #333a49; border-radius: 6px; padding: 4px 10px; }
+      #labels { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+      .lbl { position: absolute; transform: translate(-50%, 0); font-size: 12px; text-align: center; white-space: nowrap; text-shadow: 0 1px 3px #000; }
+      .lbl b { display: block; font-weight: 600; }
+      .lbl span { color: #9aa3b5; }
+      #note { position: fixed; bottom: 8px; left: 14px; color: #8a93a6; font-size: 12px; z-index: 2; }
+    </style>
+  </head>
+  <body>
+    <div id="bar">
+      <h1>Видео-флипбуки в 3D</h1>
+      <label>Модель <select id="model"><option value="">все</option></select></label>
+      <label>Вид <select id="mode"><option value="sprite">один спрайт</option><option value="burst">облако частиц</option></select></label>
+      <label>Фон <select id="bg"><option value="dark">тёмный</option><option value="light">светлый</option></select></label>
+      <label>Скорость <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      <button id="replay">Повтор</button>
+      <a href="/">← Эффекты</a>
+      <a href="/sbs">Сравнение видео</a>
+    </div>
+    <div id="labels"></div>
+    <div id="note">Мышь: вращать, колесо: приблизить. Атласы сделаны из клипов Wan 2.2 и Kandinsky 6 Lite; каждый кадр клипа — кадр флипбука на частице, которая смотрит в камеру.</div>
+    <script type="module" src="/src/flipbooks-page.ts"></script>
+  </body>
+</html>

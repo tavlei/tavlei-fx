@@ -1,0 +1,32 @@
+{
+  "name": "wan_fire_explosion_s12",
+  "fps": 12.642,
+  "frames": 64,
+  "cols": 8,
+  "rows": 8,
+  "cell": 256,
+  "loop": false,
+  "alpha": "straight; colour un-premultiplied from emission-over-black",
+  "source": {
+    "file": "frames",
+    "fps": 16.0,
+    "range": [
+      0,
+      81
+    ],
+    "crop": [
+      480,
+      0.5,
+      0.5
+    ],
+    "black": 0.1,
+    "alpha_gamma": 1.0,
+    "crossfade": 0,
+    "edge_fade": 0.85
+  },
+  "stats": {
+    "border_luma_p99_max": 246.41,
+    "border_luma_p99_median": 183.68,
+    "frames_with_dirty_border": 81
+  }
+}

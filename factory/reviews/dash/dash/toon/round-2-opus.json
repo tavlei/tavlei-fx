@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:23:52.484Z",
+  "critic": "opus",
+  "fxHash": "d5669b0679a8f1ca6a76167446d1e6222293163468cea0670fd2eb8715bb62d7",
+  "key": {
+    "id": "dash/dash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "dash/dash",
+    "fixes": [
+      {
+        "change": "Make the moving body read: one larger lead crescent (about 2x) with the streak trail behind it instead of 3-4 small stacked crescents (frames 4-7).",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Remove the soft dark outer halo around the arrival ring (frames 9-11) and fade it out over frames 10-11 so it is not still at full size in frame 11 and gone in frame 12.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Keep the arrival ring smaller and thinner than the dash body (now it is the biggest shape, frames 9-11) so the dash, not the landing ring, carries the effect.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The dash reads as a small cluster of overlapping crescents sliding right in frames 3-7, which is tiny next to the arrival ring that dominates frames 8-11 in every element. The arrival ring arrives abruptly at the right edge in frame 8, grows into a thick band with a soft darker outer halo in frames 9-11 (clearest on fire and lightning, dark sheet) and is still large in frame 11 before only puffs remain in frame 12. Wind, fire and lightning read equally; neutral is the dimmest on the dark sheet (frames 9-11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

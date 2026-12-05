@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:24:34.907Z",
+  "critic": "opus",
+  "fxHash": "e9926dac0e10a04c326f30806f400e3dbd138a0e195503fc56f0588036d0b172",
+  "key": {
+    "id": "level_up/ring",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "level_up/ring",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Holy and arcane read the same way: a ground ring contracts in frames 1-2, hard rings with outlines rise one after another with vertical streaks in frames 3-6, and star sparkles drift over a fading ground disc in frames 7-12. The rings stay readable on the light sheet thanks to the thin dark outline (frames 3-5), but the linger (frames 7-10) is mostly a flat dull disc (brown in holy, dark purple in arcane) that is nearly invisible on the light sheet. The second ring fades into a translucent grey band in frame 6 (light sheet), a minor artefact.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:42:34.588Z",
+  "critic": "opus",
+  "fxHash": "57b2de822b1a78cf85bfb101f96a4afe8072c1b7e9f102454369aee81c72c782",
+  "key": {
+    "id": "level_up/ring",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "level_up/ring",
+    "fixes": [
+      {
+        "change": "Remove the huge opaque black dome behind the effect in every frame (frames 1-12, on the light sheet too); the ground layer must be alpha-blended and limited to the disc under the hero.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Fade the ground disc out over frames 9-11 instead of dropping it from visible in frame 11 to nothing in frame 12.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "Drop the soft dark halos around the rising rings (frames 6-7) and stack fewer rings at once (frames 4-5 show 3-4 overlapping rings); keep each ring a hard 2-band shape.",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "The level-up idea reads in holy and arcane: a ground ring in frame 1 contracts in frame 2, then gold rings rise with vertical streak sparks in frames 3-7, leaving a ground disc and star sparkles in frames 8-12. A large opaque black dome covers the lower part of every frame (1-12), including the light sheet, which is a hard technical fault. The rings in frames 4-5 pile into a cluttered stack with soft halos in frames 6-7, and the ground disc is still visible in frame 11 and gone in frame 12.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 3,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
