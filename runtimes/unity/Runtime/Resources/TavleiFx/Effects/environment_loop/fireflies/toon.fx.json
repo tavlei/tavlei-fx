@@ -1,0 +1,415 @@
+{
+  "defaultElement": "nature",
+  "duration": 5.1,
+  "elements": {
+    "nature": {
+      "gradients": {
+        "flies": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "wake": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ]
+      }
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 28,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wake",
+      "lifetime": [
+        0.6,
+        2.4
+      ],
+      "loop": false,
+      "maxParticles": 40,
+      "noise": {
+        "frequency": 0.7,
+        "octaves": 1,
+        "scrollSpeed": 0.3,
+        "strength": 0.5
+      },
+      "phase": "intro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "firefly",
+        "mode": "billboard",
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.7,
+        "type": "sphere"
+      },
+      "size": [
+        0.4,
+        0.5
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.04,
+          2
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          0.44,
+          1
+        ],
+        [
+          0.47,
+          0
+        ],
+        [
+          0.52,
+          0
+        ],
+        [
+          0.55,
+          2
+        ],
+        [
+          0.64,
+          1
+        ],
+        [
+          0.92,
+          1
+        ],
+        [
+          0.95,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0.05,
+        0.2
+      ],
+      "velocity": [
+        0,
+        0.08,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "flies",
+      "lifetime": [
+        1.4,
+        2.2
+      ],
+      "loop": true,
+      "maxParticles": 40,
+      "noise": {
+        "frequency": 0.7,
+        "octaves": 1,
+        "scrollSpeed": 0.3,
+        "strength": 0.5
+      },
+      "phase": "loop",
+      "rate": 16,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "firefly",
+        "mode": "billboard",
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.7,
+        "type": "sphere"
+      },
+      "size": [
+        0.4,
+        0.5
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.04,
+          2
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          0.44,
+          1
+        ],
+        [
+          0.47,
+          0
+        ],
+        [
+          0.52,
+          0
+        ],
+        [
+          0.55,
+          2
+        ],
+        [
+          0.64,
+          1
+        ],
+        [
+          0.92,
+          1
+        ],
+        [
+          0.95,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0.05,
+        0.2
+      ],
+      "velocity": [
+        0,
+        0.08,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "environment_loop/fireflies",
+  "lights": [
+    {
+      "anchor": "source",
+      "color": "element",
+      "id": "wake",
+      "intensity": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "phase": "intro",
+      "range": 3
+    },
+    {
+      "anchor": "source",
+      "color": "element",
+      "id": "flicker",
+      "intensity": [
+        [
+          0,
+          1
+        ],
+        [
+          0.1,
+          0.8
+        ],
+        [
+          0.2,
+          1.1
+        ],
+        [
+          0.32,
+          0.85
+        ],
+        [
+          0.45,
+          1.05
+        ],
+        [
+          0.55,
+          0.75
+        ],
+        [
+          0.68,
+          1.1
+        ],
+        [
+          0.8,
+          0.9
+        ],
+        [
+          0.9,
+          1.05
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "phase": "loop",
+      "range": 3
+    },
+    {
+      "anchor": "source",
+      "color": "element",
+      "id": "fade",
+      "intensity": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "phase": "outro",
+      "range": 3
+    }
+  ],
+  "materials": {
+    "firefly": {
+      "nodes": [
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#0c2810",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c2810",
+              "t": 0.35
+            },
+            {
+              "a": 1,
+              "color": "#5ab83a",
+              "t": 0.35
+            },
+            {
+              "a": 1,
+              "color": "#5ab83a",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 0.82
+            },
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0.82
+            },
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 1
+            }
+          ],
+          "input": "alpha",
+          "node": "ramp"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.5,
+      "name": "intro",
+      "start": 0
+    },
+    {
+      "end": 4.5,
+      "name": "loop",
+      "start": 0.5
+    },
+    {
+      "end": 5.1,
+      "name": "outro",
+      "start": 4.5
+    }
+  ],
+  "seed": 1,
+  "style": "toon",
+  "taxonomy": {
+    "attach": [
+      "point"
+    ],
+    "intensity": "idle",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "environment_loop"
+  }
+}
