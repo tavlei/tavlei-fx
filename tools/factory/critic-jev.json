@@ -1,0 +1,10 @@
+{
+  "endpoint": "https://openrouter.ai/api/alpha/decisions",
+  "model": "typesafe/jev-1.14",
+  "keyFileEnv": "OPENROUTER_KEY_FILE",
+  "timeoutMs": 120000,
+  "image": { "maxSide": 1568, "minSide": 256, "maxPixels": 2458624, "source": "OpenRouter Multimodal Decisions guide, Jev section (2026-11-25)" },
+  "filter": { "status": "guess", "rejectBelowMean": 5 },
+  "noulYesAt": { "status": "guess", "value": 0.5 },
+  "note": "The Jev filter only rejects or hands to Opus; a Jev pass never makes a variant reviewed. Numbers marked guess are guesses."
+}
