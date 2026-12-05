@@ -1,0 +1,352 @@
+[
+ {
+  "id": "water_splash",
+  "seeds": [
+   401,
+   402,
+   403,
+   404
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single splash of clear water, translucent blue-white droplets and thin sheets of water. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small crown of water rises from one point, then it breaks outward into separate flying droplets, finally the droplets fall, thin out and disappear completely into the black. Sharp glittering droplets with dark gaps between them, soft white rim light. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "water_droplet_crown",
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a milk-crown shaped ring of clear water leaping up from a single point, tiny droplets on its tips. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a thin ring wall of water rises, then the rim breaks into separate round droplets, finally everything thins out and disappears completely into the black. Glass-like transparent water, bright white highlights, dark gaps between the droplets. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "sparks_shower",
+  "seeds": [
+   421,
+   422,
+   423,
+   424
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a shower of small glowing orange-yellow sparks with thin curved trails. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a compact group of sparks leaves the centre, then they fan out in a wide arc and fall, finally the sparks cool to dull red and disappear completely into the black. Tiny sharp sparks, each a bright point with a short trail, dark gaps between them. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "dust_burst",
+  "seeds": [
+   431,
+   432,
+   433,
+   434
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single burst of pale brown dust, rolling grainy clouds. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small dense puff leaves the centre, then it spreads into rolling grainy clouds with dark gaps between the curls, finally the dust thins out and disappears completely into the black. Fine grain, soft top light, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "debris_burst",
+  "seeds": [
+   441,
+   442,
+   443,
+   444
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a burst of small dark grey rock fragments and chips thrown outward from one point. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First the fragments leave the centre in all directions, then they tumble outward with a little dust, finally they fall away and fade completely into the black. Hard-edged separate chunks, lit from above, a few fine dust specks. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "rock_debris_ring",
+  "seeds": [
+   451,
+   452,
+   453,
+   454
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a flat ring of stone chunks and gravel kicked up from the ground plane, seen from slightly above. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small ring of chunks lifts, then it expands outward and upward, finally the chunks fall and disappear completely into the black. Separate angular chunks with dark gaps, grey and brown, no ground surface visible. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "holy_light_burst",
+  "seeds": [
+   461,
+   462,
+   463,
+   464
+  ],
+  "prompt": "Photorealistic glowing light effect: a burst of warm golden-white radiant light with soft rays and drifting golden motes. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small bright golden core forms, then soft rays unfold outward with floating motes, finally the rays and motes thin out and disappear completely into the black. Soft glow, distinct golden particles, gentle rays, no hard flashes. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "dark_smoke_puff",
+  "seeds": [
+   471,
+   472,
+   473,
+   474
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single puff of thick dark grey and black smoke made of many distinct rolling curls with lighter edges. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small dense puff leaves the centre, then it unfolds into slow turbulent curls, finally it thins into wisps and disappears completely into the black. Soft top light that picks out the curls, fine wispy edges, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "hit_flash_spark",
+  "seeds": [
+   481,
+   482,
+   483,
+   484
+  ],
+  "prompt": "Photorealistic high-speed impact footage: a compact starburst of white-yellow sparks and thin streaks from a hard hit, with a few glowing embers. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small bright point ignites, then thin streaks and sparks fan out radially, finally the streaks shorten, cool to orange and disappear completely into the black. Sharp thin streaks, separate bright particles, dark empty centre once the sparks leave it. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "hit_impact_ring",
+  "seeds": [
+   491,
+   492,
+   493,
+   494
+  ],
+  "prompt": "Photorealistic high-speed impact footage: a thin circular shock ring of pale dust and light, flat and expanding. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a tiny bright point appears, then a thin ring expands outward from it, finally the ring thins out and disappears completely into the black. Delicate fine ring, faint grey-white, a few tiny particles on it. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "snow_puff",
+  "seeds": [
+   501,
+   502,
+   503,
+   504
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single puff of fine white powder snow, soft airy clouds of tiny flakes. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small puff leaves the centre, then it billows into soft curls of glittering snow, finally the flakes drift apart and disappear completely into the black. Tiny distinct flakes with dark gaps, soft cool light, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "leaves_gust",
+  "seeds": [
+   511,
+   512,
+   513,
+   514
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a gust of about thirty green and golden autumn leaves whirled up by wind from one point. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First the leaves lift from the centre, then they swirl outward in a loose spiral, finally they drift away and disappear completely into the black. Separate leaves, each clearly shaped, soft warm light, dark gaps between them. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "sand_burst",
+  "seeds": [
+   521,
+   522,
+   523,
+   524
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a burst of golden sand, fine grains thrown outward in a fan. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small spurt of sand leaves the centre, then the grains spread into a wide glittering fan, finally the grains fall, thin out and disappear completely into the black. Tiny sharp golden grains, soft sidelight, dark gaps between the sprays. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "steam_jet",
+  "seeds": [
+   531,
+   532,
+   533,
+   534
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a jet of white steam shooting upward from one point and spreading into rolling clouds. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a thin jet shoots up, then it widens into soft rolling clouds, finally the steam thins out and disappears completely into the black. Soft white curls with dark gaps, fine wispy edges, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "steam_puff",
+  "seeds": [
+   541,
+   542,
+   543,
+   544
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single soft puff of white steam in rounded curls. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small puff leaves the centre, then it rises and unfolds in slow curls, finally it thins into wisps and disappears completely into the black. Delicate translucent curls, soft light, fine wispy edges. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "water_swirl_loop",
+  "seeds": [
+   551,
+   552,
+   553,
+   554
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a floating sphere of clear blue water swirling around itself with a few small droplets orbiting it. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The water turns steadily and the droplets circle it. The motion repeats steadily at constant size, the last second looks like the first. Glass-like transparent water, bright white highlights. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "electric_arc_loop",
+  "seeds": [
+   561,
+   562,
+   563,
+   564
+  ],
+  "prompt": "Photorealistic high-speed footage of an electric discharge: a thin jagged blue-white arc of electricity between two points in the middle of the frame, with small branching tendrils and tiny sparks. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The arc crackles continuously and the tendrils jump and re-branch. The motion repeats steadily at constant size, the last second looks like the first. Thin sharp lines, fine sparks. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "plasma_ball_loop",
+  "seeds": [
+   571,
+   572,
+   573,
+   574
+  ],
+  "prompt": "Photorealistic glowing plasma effect: a floating ball of violet and blue plasma with thin writhing filaments reaching outward from a bright core. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The filaments writhe and rotate steadily around the core. The motion repeats steadily at constant size, the last second looks like the first. Soft glow, thin filaments, small bright sparks. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "poison_bubble_loop",
+  "seeds": [
+   581,
+   582,
+   583,
+   584
+  ],
+  "prompt": "Photorealistic glossy liquid footage: a cluster of green toxic bubbles rising and popping, glowing sickly green with bright rim highlights. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. New bubbles form at the bottom, rise and pop, and are replaced steadily. The motion repeats steadily at constant size, the last second looks like the first. Translucent glossy bubbles with dark gaps, tiny green droplets. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "acid_bubble_loop",
+  "seeds": [
+   591,
+   592,
+   593,
+   594
+  ],
+  "prompt": "Photorealistic glossy liquid footage: a cluster of bright yellow-green acid bubbles with thin rising vapour wisps, glowing. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. Bubbles form, swell and pop steadily while wisps curl upward. The motion repeats steadily at constant size, the last second looks like the first. Glossy translucent bubbles, thin faint vapour, dark gaps. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "lava_bubble_loop",
+  "seeds": [
+   601,
+   602,
+   603,
+   604
+  ],
+  "prompt": "Photorealistic molten footage: a floating blob of glowing orange lava with bubbles swelling on its surface and bursting, dark crust fragments, a few embers rising. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. Bubbles swell and burst steadily while embers drift upward. The motion repeats steadily at constant size, the last second looks like the first. Bright orange glow, dark red edges, sharp embers. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "holy_light_rays_loop",
+  "seeds": [
+   611,
+   612,
+   613,
+   614
+  ],
+  "prompt": "Photorealistic glowing light effect: a soft golden-white halo of slowly turning rays with small drifting golden motes. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The rays turn slowly and the motes float steadily. The motion repeats steadily at constant size, the last second looks like the first. Soft glow, distinct golden particles, no hard flashes. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "portal_swirl_loop",
+  "seeds": [
+   621,
+   622,
+   623,
+   624
+  ],
+  "prompt": "Photorealistic magical energy effect: a flat circular portal of swirling cyan and white light, a bright spiral with a dark empty centre and a few small sparks. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The spiral turns steadily around the centre. The motion repeats steadily at constant size, the last second looks like the first. Soft glow, thin bright spiral arms. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "portal_swirl_violet_loop",
+  "seeds": [
+   631,
+   632,
+   633,
+   634
+  ],
+  "prompt": "Photorealistic magical energy effect: a flat circular vortex of swirling violet and magenta light, spiral arms around a bright small core, sparkling particles. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The spiral arms turn steadily around the core. The motion repeats steadily at constant size, the last second looks like the first. Soft glow, distinct particles. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "fire_torch_loop",
+  "seeds": [
+   641,
+   642,
+   643,
+   644
+  ],
+  "prompt": "Photorealistic high-speed footage: a single free-floating flame like a torch flame: yellow-white at the base, orange tongues above, dark red tips, no fuel, only fire. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The flame flickers and sways at constant height, thin tongues detach and vanish. The motion repeats steadily at constant size, the last second looks like the first. Fine glowing embers, sharp turbulent edges. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "candle_flame_loop",
+  "seeds": [
+   651,
+   652,
+   653,
+   654
+  ],
+  "prompt": "Photorealistic macro footage: a single small candle flame, teardrop shaped, bright yellow-white core, orange edge, a blue base, floating alone. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The flame flickers gently and sways a little. The motion repeats steadily at constant size, the last second looks like the first. Soft warm glow, thin wisp of smoke at the very tip. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "campfire_loop",
+  "seeds": [
+   661,
+   662,
+   663,
+   664
+  ],
+  "prompt": "Photorealistic high-speed footage: a broad low spreading cluster of flames, orange and yellow tongues with glowing embers rising, only fire floating free. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The flames lick upward and flicker, embers rise and fade. The motion repeats steadily at constant size, the last second looks like the first. Turbulent sharp tongues, bright embers. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "dark_smoke_column_loop",
+  "seeds": [
+   671,
+   672,
+   673,
+   674
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin column of dark grey smoke rising straight up from one point and curling into slow wisps. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The smoke rises steadily and its top fades into the black before the edge. The motion repeats steadily at constant size, the last second looks like the first. Soft top light, fine wispy edges. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "toon_fire_loop",
+  "seeds": [
+   681,
+   682,
+   683,
+   684
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a single bold flame with three flat colour bands, pale yellow core, orange middle, dark red outer edge, drawn with hard outlines. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The flame pulses and sways, a few small round flat sparks rise. The motion repeats steadily at constant size, the last second looks like the first. Clean shapes, no gradients inside the bands. One continuous locked-off shot, the camera does not move. The background is pure solid black, a flat featureless void."
+ },
+ {
+  "id": "toon_smoke_puff",
+  "seeds": [
+   691,
+   692,
+   693,
+   694
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a single round puff of smoke drawn as a few bold white-grey cloud shapes with hard outlines and flat shading. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small cloud pops out, then it grows into overlapping rounded lumps, finally the lumps shrink and vanish completely into the black. Clean shapes, flat colour bands. One continuous locked-off shot, the camera does not move. The background is pure solid black, a flat featureless void."
+ },
+ {
+  "id": "toon_magic_loop",
+  "seeds": [
+   701,
+   702,
+   703,
+   704
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a floating magic orb of flat cyan and white colour bands with a ring of small star-shaped sparkles circling it. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The sparkles circle steadily and the orb pulses a little. The motion repeats steadily at constant size, the last second looks like the first. Hard outlines, clean shapes. One continuous locked-off shot, the camera does not move. The background is pure solid black, a flat featureless void."
+ },
+ {
+  "id": "toon_water_splash",
+  "seeds": [
+   711,
+   712,
+   713,
+   714
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a splash of water drawn as a bold blue crown shape with round white droplets, hard outlines and flat colour bands. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a crown shape pops up, then round droplets fly outward, finally the shapes shrink and vanish completely into the black. Clean shapes, flat colour bands, simple highlights. One continuous locked-off shot, the camera does not move. The background is pure solid black, a flat featureless void."
+ },
+ {
+  "id": "toon_sparks_burst",
+  "seeds": [
+   721,
+   722,
+   723,
+   724
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a burst of yellow and orange star-shaped sparks and short speed lines, flat colour. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small round pop appears, then the star sparks and lines fly outward, finally they shrink and vanish completely into the black. Clean shapes, hard outlines. One continuous locked-off shot, the camera does not move. The background is pure solid black, a flat featureless void."
+ },
+ {
+  "id": "toon_electric_loop",
+  "seeds": [
+   731,
+   732,
+   733,
+   734
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a zigzag lightning arc in flat yellow and white colour bands with hard outlines, small round spark dots. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The zigzag jumps between a few fixed shapes in a steady loop. The motion repeats steadily at constant size, the last second looks like the first. Clean shapes, no gradients. One continuous locked-off shot, the camera does not move. The background is pure solid black, a flat featureless void."
+ },
+ {
+  "id": "toon_portal_loop",
+  "seeds": [
+   741,
+   742,
+   743,
+   744
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a flat circular portal of purple and pink swirl bands with a dark centre and small star sparkles. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The swirl bands turn steadily around the centre. The motion repeats steadily at constant size, the last second looks like the first. Hard outlines, clean shapes. One continuous locked-off shot, the camera does not move. The background is pure solid black, a flat featureless void."
+ }
+]
