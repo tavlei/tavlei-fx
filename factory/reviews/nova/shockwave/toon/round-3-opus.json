@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:06:47.431Z",
+  "critic": "opus",
+  "fxHash": "72f3e41345dac1a796fc5493e892b934e8326d7c999f61c4db2cff0c58bb20d5",
+  "key": {
+    "id": "nova/shockwave",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "nova/shockwave",
+    "fixes": [
+      {
+        "change": "Start the ring at frame 4 at or above the anticipation radius (it now shrinks from 1 to 4), expand it fast-in/slow-out to max by ~7, then step its value and alpha down over 8-10 instead of vanishing at full opacity between 9 and 10.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "Shrink the frame-3 flash disc to about the ring's start radius and lay it on the ground plane; the camera-facing sun sticker is larger than the whole wave and pops back to a small ring at 4.",
+        "criterion": "technical",
+        "layer": "flash"
+      },
+      {
+        "change": "Scatter fewer, smaller puffs along the ring front, moving outward with it, at lower opacity; the S-shaped chain of brown puffs inside the ring (6-10) clutters the centre and is as dark/bright as the ring in 8-9.",
+        "criterion": "readability",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "The wave does not read as a shockwave: the anticipation ring (1) is larger than the post-impact ring (4), the flash (3) is an oversized screen-facing disc, and the ring expands only modestly (5-9) before popping off at full opacity (9 to 10). The smoke forms an odd squiggle chain inside the ring (6-10) instead of following the front, and the outro smoke competes with the ring in value (8-9). On the light bg the frame-2 ring nearly disappears in holy, ice and lightning (2), which are the worst elements.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

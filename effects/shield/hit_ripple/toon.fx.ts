@@ -38,48 +38,66 @@ const ringSize = (r: number) => (2 * r) / 0.9;
 
 // shield/hit_ripple, toon: a hit lands on a unit's bubble shield. It plays from the attacker (source) to the shielded
 // unit (target); the deflect layers are aimed back toward the attacker. Impact: the bubble shows itself for a moment (a
-// faint fill, a dark outline ring and a light rim), a two-frame star flash marks the hit, and three ripple rings run
-// out from the hit to the rim, one after another, each darker. Deflected sparks fly back toward the attacker. The
-// bubble fades by alpha. Defensive tier: low saturation (muted ramp), medium size. Side rig view.
+// faint fill, a dark outline ring and a light rim) and flinches; the attacker-facing limb flashes and a two-frame star
+// marks the hit there; one fat ripple ring crosses the shell to the far limb. Deflected sparks fly back toward the
+// attacker. The bubble steps out in alpha bands. No light (it smudged the ground). Defensive tier: low saturation (muted ramp), medium size. Side rig view.
 const build = (p: Palette): Emitter[] => [
+  // The bubble: flat two-band shell (dark outline ring + one rim band, a faint flat fill). It flinches on the hit and
+  // steps out over the last frames (alpha bands), never a cut.
   em({
-    id: 'fill', phase: 'impact', lifetime: 0.5, size: ringSize(R) * 0.95,
-    colorOverLifetime: bandsAt([[0, p[2], 0.4], [0.2, p[2], 0.28], [0.55, p[1], 0.18], [0.8, p[1], 0.07]]),
-    sizeOverLifetime: [[0, 1.04], [0.15, 0.98], [0.3, 1], [1, 1]],
+    id: 'fill', phase: 'impact', lifetime: 0.6, size: ringSize(R) * 0.95,
+    colorOverLifetime: bandsAt([[0, p[2], 0.4], [0.3, p[2], 0.26], [0.65, p[2], 0.16], [0.85, p[2], 0.07]]),
+    sizeOverLifetime: [[0, 1.06], [0.08, 0.97], [0.18, 1], [1, 1]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'rim_back', phase: 'impact', lifetime: 0.5, size: ringSize(R) * 1.08,
-    colorOverLifetime: bandsAt([[0, p[0], 0.8], [0.5, p[0], 0.55], [0.8, p[0], 0.2]]),
-    sizeOverLifetime: [[0, 1.04], [0.15, 0.98], [0.3, 1], [1, 1]],
+    id: 'rim_back', phase: 'impact', lifetime: 0.6, size: ringSize(R) * 1.08,
+    colorOverLifetime: bandsAt([[0, p[0], 0.85], [0.3, p[0], 0.7], [0.65, p[0], 0.45], [0.85, p[0], 0.2]]),
+    sizeOverLifetime: [[0, 1.06], [0.08, 0.97], [0.18, 1], [1, 1]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'rim', phase: 'impact', lifetime: 0.5, size: ringSize(R),
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.15, p[2], 1], [0.5, p[2], 0.75], [0.8, p[1], 0.3]]),
-    sizeOverLifetime: [[0, 1.04], [0.15, 0.98], [0.3, 1], [1, 1]],
+    id: 'rim', phase: 'impact', lifetime: 0.6, size: ringSize(R),
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.12, p[2], 1], [0.65, p[2], 0.6], [0.85, p[2], 0.25]]),
+    sizeOverLifetime: [[0, 1.06], [0.08, 0.97], [0.18, 1], [1, 1]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
-  // Ripples run out from the hit (the bubble's centre on screen) to the rim.
+  // The hit lands on the attacker-facing side: a bright arc lights the near limb of the shell (crescent mesh centred
+  // on local -X, aimed), and the impact star sits on that limb (a stretched sprite: head at the bubble's centre, the
+  // quad trails toward the attacker, so the star is drawn over the near surface).
   em({
-    id: 'ripple', phase: 'impact', lifetime: 0.32, size: ringSize(R) * 0.98, maxParticles: 4,
-    bursts: [{ time: 0, count: 1 }, { time: 0.08, count: 1 }, { time: 0.16, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.3, p[2], 0.95], [0.6, p[1], 0.7], [0.85, p[1], 0.3]]),
-    sizeOverLifetime: [[0, 0.1], [0.4, 0.75], [1, 1]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 1 },
+    id: 'limb', phase: 'impact', lifetime: 0.2, size: 1, aim: true, rotation3d: [90, 180, 0],
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 0.8]]),
+    sizeOverLifetime: [[0, 1.08], [0.15, 1], [1, 1]],
+    render: {
+      mode: 'mesh', mesh: { procedural: 'crescent', radius: R * 1.02, width: R * 0.3, arc: 120, segments: 32 },
+      texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 2,
+    },
   }),
   em({
-    id: 'flash', phase: 'impact', lifetime: 0.12, size: 1.1, rotation: [0, 30], aim: true,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 0.9], [0.8, p[2], 0.5]]),
-    sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.9]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
+    id: 'flash', phase: 'impact', lifetime: 0.12, size: 0.85, rotation: [0, 0], aim: true, space: 'local', velocity: [0.45, 0, 0],
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+    sizeOverLifetime: [[0, 1.1], [0.5, 1], [1, 0.9]],
+    render: { mode: 'stretched', stretch: 1, texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
+  }),
+  // The ripple: one fat bright ring on the shell, seen nearly edge-on (a tall ellipse), crossing from the middle of the
+  // dome to the far limb and closing as it goes (its height follows the sphere).
+  em({
+    id: 'ripple', phase: 'impact', lifetime: 0.3, size: 1, aim: true, space: 'local', velocity: [(0.68 * R) / 0.3, 0, 0],
+    rotation3d: [0, 18, -90], bursts: [{ time: 0.04, count: 1 }],
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.6, p[2], 1]]),
+    sizeOverLifetime: [[0, 1], [0.4, 0.95], [0.6, 0.88], [0.8, 0.77], [0.81, 0.45], [1, 0.4]],
+    render: {
+      mode: 'mesh', mesh: { procedural: 'ring', inner: R * 0.8, outer: R, segments: 48 },
+      texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 1,
+    },
   }),
   // Deflected sparks: local space, aimed, so the drift sends them back toward the attacker (local -X).
   em({
-    id: 'sparks', phase: 'impact', lifetime: [0.25, 0.4], size: [0.09, 0.13], speed: [1.5, 2.5], maxParticles: 24, aim: true,
-    bursts: [{ time: 0, count: 16 }], shape: { type: 'sphere', radius: 0.15 }, space: 'local', velocity: [-2.2, 0.6, 0], gravity: 4,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.6]]),
-    sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0.1]],
+    id: 'sparks', phase: 'impact', lifetime: [0.2, 0.32], size: [0.09, 0.13], speed: [1.5, 2.5], maxParticles: 24, aim: true,
+    bursts: [{ time: 0, count: 14 }], shape: { type: 'sphere', radius: 0.12 }, space: 'local', velocity: [-2.6, 0.5, 0], gravity: 4,
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
+    sizeOverLifetime: [[0, 1], [0.6, 1], [0.61, 0.5], [1, 0.5]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
   }),
 ];
@@ -103,5 +121,4 @@ export default defineEffect({
   defaultElement: 'arcane',
   elements: Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, { gradients: grads(tier(p)) }])),
   emitters: build(tier(RAMPS.arcane!)),
-  lights: [{ id: 'hit_light', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 2], [1, 0.2]], range: 3 }],
 });

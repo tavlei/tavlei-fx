@@ -35,6 +35,10 @@ const R = 1.4;
 const ringSize = (r: number) => (2 * r) / 0.9;
 /** Spike mesh: a five-sided cone along +Y from the ground, 1 m tall at size 1. */
 const SPIKE = { procedural: 'cone' as const, radiusBottom: 0.16, radiusTop: 0, height: 1, segments: 5 };
+/** Thinner centre spikes, so the centre cluster reads as separate blades, not one column. */
+const SPIKE_THIN = { procedural: 'cone' as const, radiusBottom: 0.11, radiusTop: 0, height: 1, segments: 5 };
+/** Two-band value strip along the cone (v up): white tip, a grey base band (linear luma 0.5) ~2 ramp stops darker. */
+const BAND = { file: 'textures/toon/spike_band.png' };
 /** Greys of linear luma k/4: with the `spike` material (ramp on luma, element gradient) grey k picks ramp stop k. */
 const G = ['#000000', '#898989', '#bcbcbc', '#e1e1e1', '#ffffff'] as const;
 
@@ -45,28 +49,35 @@ const G = ['#000000', '#898989', '#bcbcbc', '#e1e1e1', '#ffffff'] as const;
 const build = (p: Palette): Emitter[] => [
   // Ground decal: a dark spiky crack star, under everything.
   em({
-    id: 'decal', phase: 'anticipation', lifetime: 1.55, size: ringSize(R) * 0.95, rotation: [0, 60],
-    colorOverLifetime: bandsAt([[0, p[0], 0.75], [0.6, p[0], 0.5], [0.85, p[0], 0.2]]),
+    id: 'decal', phase: 'anticipation', lifetime: 1.45, size: ringSize(R) * 0.95, rotation: [0, 60],
+    colorOverLifetime: bandsAt([[0, p[1], 0.7], [0.55, p[1], 0.45], [0.75, p[1], 0.25], [0.85, p[1], 0.1]]),
     sizeOverLifetime: [[0, 0.3], [0.1, 1.05], [0.18, 1], [1, 1]],
     render: { mode: 'horizontal', texture: 'flash', blend: 'alpha', intensity: 1, order: -1 },
   }),
   em({
     id: 'fill', phase: 'anticipation', lifetime: 0.4, size: ringSize(R) * 1.1,
-    colorOverLifetime: bandsAt([[0, p[1], 0.35], [0.5, p[1], 0.25], [0.8, p[1], 0.1]]),
+    colorOverLifetime: bandsAt([[0, p[1], 0.35], [0.45, p[1], 0.15], [0.75, p[1], 0.07]]),
     sizeOverLifetime: [[0, 1.1], [0.35, 1], [1, 1]],
     render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1, order: -1 },
   }),
-  // Edge: dark back ring and a bright ring on top; snaps in, pops on impact, fades by alpha.
+  // Telegraph: a dim, thin-valued ring snaps in (mid-dark band, so the spikes stay the brightest thing).
   em({
-    id: 'edge_back', phase: 'anticipation', lifetime: 0.9, size: ringSize(R) * 1.04,
-    colorOverLifetime: bandsAt([[0, p[0], 0.9], [0.55, p[0], 0.6], [0.8, p[0], 0.25]]),
-    sizeOverLifetime: [[0, 1.2], [0.15, 0.97], [0.22, 1.06], [0.32, 1], [1, 1]],
+    id: 'tele', phase: 'anticipation', lifetime: 0.19, size: ringSize(R),
+    colorOverLifetime: bandsAt([[0, p[1], 0.8]]),
+    sizeOverLifetime: [[0, 1.2], [0.3, 0.97], [0.5, 1], [1, 1]],
+    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+  }),
+  // Edge: dark back ring and a bright ring on top; pop on impact, then step out in alpha over frames 7-9.
+  em({
+    id: 'edge_back', phase: 'impact', lifetime: 1.0, size: ringSize(R) * 1.04,
+    colorOverLifetime: bandsAt([[0, p[0], 0.9], [0.25, p[0], 0.6], [0.55, p[0], 0.3], [0.78, p[0], 0.12]]),
+    sizeOverLifetime: [[0, 1.15], [0.08, 0.97], [0.15, 1.04], [0.25, 1], [1, 1]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'edge', phase: 'anticipation', lifetime: 0.9, size: ringSize(R),
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.3, p[3], 1], [0.55, p[2], 0.7], [0.8, p[1], 0.3]]),
-    sizeOverLifetime: [[0, 1.2], [0.15, 0.97], [0.22, 1.06], [0.32, 1], [1, 1]],
+    id: 'edge', phase: 'impact', lifetime: 1.0, size: ringSize(R),
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.25, p[1], 0.6], [0.55, p[1], 0.3], [0.78, p[1], 0.12]]),
+    sizeOverLifetime: [[0, 1.15], [0.08, 0.97], [0.15, 1.04], [0.25, 1], [1, 1]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   // Impact flash at the centre (two frames).
@@ -86,26 +97,28 @@ const build = (p: Palette): Emitter[] => [
     rotation3d: [[-15, 15], [0, 360], [-15, 15]],
     bursts: [{ time: 0, count: 12 }, { time: 0.06, count: 10 }], shape: { type: 'sphere', radius: R }, space: 'world',
     gravity: 200, collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 },
-    colorOverLifetime: bandsAt([[0, G[4], 1], [0.2, G[3], 1], [0.4, G[2], 1], [0.72, G[1], 1]]),
-    sizeOverLifetime: [[0, 0], [0.12, 0], [0.18, 1.25], [0.24, 0.92], [0.3, 1], [0.72, 0.95], [1, 0]],
-    render: { mode: 'mesh', mesh: SPIKE, texture: 'disc', blend: 'alpha', intensity: 1, material: 'spike' },
+    colorOverLifetime: bandsAt([[0, G[4], 1], [0.3, G[3], 1], [0.55, G[2], 1], [0.8, G[1], 1]]),
+    sizeOverLifetime: [[0, 0], [0.11, 0], [0.15, 1.3], [0.3, 1.25], [0.4, 1], [0.72, 0.95], [1, 0]],
+    render: { mode: 'mesh', mesh: SPIKE, texture: BAND, blend: 'alpha', intensity: 1, material: 'spike' },
   }),
-  // Dust at the spikes' feet: flat dark puffs on the ground (dropped the same way), alpha, over the spike bases.
+  // Dust at the spikes' feet: flat puffs dropped to the ground that slide outward around the bases (low dampen), a
+  // lighter mid band at low alpha, drawn under the spikes so they read as dust, not stains.
   em({
-    id: 'dust', phase: 'impact', lifetime: [0.5, 0.65], size: [0.38, 0.5], maxParticles: 16, rotation: [0, 360],
-    bursts: [{ time: 0.02, count: 8 }], shape: { type: 'sphere', radius: R * 0.9 }, space: 'world',
+    id: 'dust', phase: 'impact', lifetime: [0.5, 0.6], size: [0.4, 0.5], speed: [1.8, 2.6], maxParticles: 16, rotation: [0, 360],
+    bursts: [{ time: 0.02, count: 8 }], shape: { type: 'sphere', radius: R * 0.5 }, space: 'world',
+    gravity: 200, collision: { plane: 'ground', bounce: 0, dampen: 0.04, lifetimeLoss: 0 },
+    colorOverLifetime: bandsAt([[0, p[3], 0.5], [0.45, p[3], 0.3], [0.75, p[3], 0.12]]),
+    sizeOverLifetime: [[0, 0], [0.1, 0], [0.25, 1], [1, 1.3]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
+  }),
+  em({
+    id: 'spikes_core', phase: 'impact', lifetime: [1.0, 1.1], size: [1.35, 1.65], maxParticles: 6,
+    rotation3d: [[-20, 20], [0, 360], [-20, 20]],
+    bursts: [{ time: 0, count: 3 }], shape: { type: 'sphere', radius: 0.8 }, space: 'world',
     gravity: 200, collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 },
-    colorOverLifetime: bandsAt([[0, p[1], 0.95], [0.45, p[0], 0.8], [0.8, p[0], 0.35]]),
-    sizeOverLifetime: [[0, 0], [0.12, 0], [0.3, 1], [1, 1.25]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
-  }),
-  em({
-    id: 'spikes_core', phase: 'impact', lifetime: [1.0, 1.1], size: [1.5, 1.8], maxParticles: 6,
-    rotation3d: [[-15, 15], [0, 360], [-15, 15]],
-    bursts: [{ time: 0, count: 3 }], shape: { type: 'point' }, space: 'world',
-    colorOverLifetime: bandsAt([[0, G[4], 1], [0.07, G[3], 1], [0.3, G[2], 1], [0.72, G[1], 1]]),
-    sizeOverLifetime: [[0, 0], [0.05, 1.3], [0.12, 0.9], [0.19, 1], [0.72, 0.95], [1, 0]],
-    render: { mode: 'mesh', mesh: SPIKE, texture: 'disc', blend: 'alpha', intensity: 1, material: 'spike' },
+    colorOverLifetime: bandsAt([[0, G[4], 1], [0.3, G[3], 1], [0.55, G[2], 1], [0.8, G[1], 1]]),
+    sizeOverLifetime: [[0, 0], [0.08, 0], [0.13, 1.3], [0.28, 1.25], [0.38, 1], [0.72, 0.95], [1, 0]],
+    render: { mode: 'mesh', mesh: SPIKE_THIN, texture: BAND, blend: 'alpha', intensity: 1, material: 'spike' },
   }),
   // Chips thrown up by the spikes.
   em({

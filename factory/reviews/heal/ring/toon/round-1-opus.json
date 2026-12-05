@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:04:31.009Z",
+  "critic": "opus",
+  "fxHash": "4f509f8531569276765de44b3ae96dd1e65951547e03db58891062419f30a3fb",
+  "key": {
+    "id": "heal/ring",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "heal/ring",
+    "fixes": [
+      {
+        "change": "make the ground disc fill mostly transparent (or a thin inner band) instead of an opaque muddy mid-tone; in holy it reads brown/mustard (frames 2-9) and turns grey on light bg (7-9), so raise the core toward warm near-white and keep the dark value only on the outer band",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "fade the ground disc with a stepped dissolve over frames 9-10 instead of a soft blurred edge that then vanishes between frame 9 and 10 while the rings are still up",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "keep the fading rings hard-edged with stepped alpha; the disc outline goes soft/blurred in frames 7-9 on both backgrounds",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Scale-pop ground disc (1-2) then a stack of rising rings with star sparkles (3-8) reads clearly as a heal, and layers die in order (rings outlive the disc, 10-11). The opaque disc fill is a dull mud tone in holy (2-9) and greys out on the light sheet (7-9) with a soft edge, then drops out abruptly at frame 10. Arcane and nature are equal to holy; holy is the weakest in value.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

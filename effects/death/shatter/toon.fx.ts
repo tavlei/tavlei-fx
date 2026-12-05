@@ -37,50 +37,82 @@ const H = 1.1;
 const standing = { mode: 'stretched' as const, stretch: 0.01 };
 const DOWN: [number, number, number] = [0, -0.01, 0];
 
+/** Shard mesh: a three-sided pyramid (angular ice chip), 1 m long at size 1. */
+const SHARD = { procedural: 'cone' as const, radiusBottom: 0.45, radiusTop: 0, height: 1, segments: 3 };
+/** Greys of linear luma k/4: with the `shard` material (ramp on luma, element gradient) grey k picks ramp stop k. */
+const G = ['#000000', '#898989', '#bcbcbc', '#e1e1e1', '#ffffff'] as const;
+
 // death/shatter, toon: a small thing freezes and shatters. Anticipation: its silhouette is frosted over (a pale disc
-// with a dark outline ring), squashes and swells. Impact: a two-frame star flash and the shell is gone; faceted shards
-// and slivers burst up and out, fall, bounce once and wink out; a low mist puff sits on the ground and thins. Basic tier:
-// small, low saturation, simple shapes. Leaves nothing behind. Side rig view.
+// with a concentric dark outline ring), squashes and swells. Impact: a one-frame star flash on a dark backing star and
+// the shell is gone and a hard ring bursts out; angular ice shards of varied size (a few big) and slivers burst up and out, fall with gravity,
+// bounce and shrink out in steps; a low mist of flat opaque puffs sits on the ground and steps down in size. Basic
+// tier: small, low saturation, simple shapes. Leaves nothing behind. Side rig view.
 const build = (p: Palette): Emitter[] => [
   em({
-    id: 'frost_back', phase: 'anticipation', lifetime: 0.2, size: H * 1.1, velocity: DOWN, speed: 0,
-    colorOverLifetime: bandsAt([[0, p[0], 0.6], [0.4, p[0], 0.9]]),
-    sizeOverLifetime: [[0, 0.9], [0.5, 1], [0.75, 0.94], [1, 1.04]],
-    render: { ...standing, texture: 'disc', blend: 'alpha', intensity: 1 },
-  }),
-  em({
     id: 'frost', phase: 'anticipation', lifetime: 0.2, size: H, velocity: DOWN, speed: 0,
-    colorOverLifetime: bandsAt([[0, p[1], 0.85], [0.4, p[2], 0.95]]),
+    colorOverLifetime: bandsAt([[0, p[1], 0.9], [0.4, p[2], 1]]),
     sizeOverLifetime: [[0, 0.9], [0.5, 1], [0.75, 0.94], [1, 1.04]],
     render: { ...standing, texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'flash', phase: 'impact', lifetime: 0.12, size: H * 1.3, velocity: DOWN, speed: 0,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 0.85], [0.8, p[2], 0.4]]),
-    sizeOverLifetime: [[0, 0.8], [0.4, 1.05], [1, 1]],
+    id: 'frost_line', phase: 'anticipation', lifetime: 0.2, size: H, velocity: DOWN, speed: 0,
+    colorOverLifetime: bandsAt([[0, p[0], 0.9], [0.4, p[0], 1]]),
+    sizeOverLifetime: [[0, 0.9], [0.5, 1], [0.75, 0.94], [1, 1.04]],
+    render: { ...standing, texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 1 },
+  }),
+  em({
+    id: 'flash_back', phase: 'impact', lifetime: 0.08, size: H * 1.45, velocity: DOWN, speed: 0,
+    colorOverLifetime: bandsAt([[0, p[0], 1]]),
+    sizeOverLifetime: [[0, 0.9], [1, 1]],
     render: { ...standing, texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
   }),
   em({
-    id: 'mist', phase: 'impact', lifetime: [0.5, 0.65], size: [0.35, 0.45], speed: [0.3, 0.6], maxParticles: 8, rotation: [0, 360],
-    bursts: [{ time: 0.02, count: 5 }], shape: { type: 'sphere', radius: 0.2 }, space: 'world', velocity: [0, 0.35, 0],
-    colorOverLifetime: bandsAt([[0, p[2], 0.5], [0.4, p[1], 0.35], [0.75, p[1], 0.12]]),
-    sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 1.3]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+    id: 'flash', phase: 'impact', lifetime: 0.08, size: H * 1.25, velocity: DOWN, speed: 0,
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.6, p[3], 1]]),
+    sizeOverLifetime: [[0, 0.9], [1, 1]],
+    render: { ...standing, texture: 'flash', blend: 'alpha', intensity: 1, order: 2 },
+  }),
+  // Mist: flat opaque puffs (overlaps do not stack darker), one fill per band, stepping down in size to nothing.
+  em({
+    id: 'mist', phase: 'impact', lifetime: [0.68, 0.74], size: [0.38, 0.46], speed: [0.4, 0.7], maxParticles: 8, rotation: [0, 360],
+    bursts: [{ time: 0.02, count: 4 }], shape: { type: 'circle', radius: 0.35 }, space: 'world', velocity: [0, 0.2, 0],
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.45, p[1], 1]]),
+    sizeOverLifetime: [[0, 0.7], [0.15, 1.1], [0.6, 1.15], [0.61, 0.8], [0.8, 0.8], [0.81, 0.45], [1, 0.45]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
+  }),
+  // Shards: angular three-sided ice chips, varied sizes with a few big ones, flung up and out, falling with gravity,
+  // bouncing on the ground and shrinking out in steps.
+  em({
+    id: 'shards', phase: 'impact', lifetime: [0.6, 0.72], size: [0.22, 0.4], speed: [3.4, 4.2], maxParticles: 10,
+    rotation3d: [[0, 360], [0, 360], [0, 360]],
+    bursts: [{ time: 0, count: 6 }], shape: { type: 'sphere', radius: 0.5 }, space: 'world', velocity: [0, 2.6, 0], gravity: 14,
+    collision: { plane: 'ground', bounce: 0.25, dampen: 0.85, lifetimeLoss: 0 },
+    colorOverLifetime: bandsAt([[0, G[2], 1], [0.45, G[1], 1], [0.75, G[1], 0.6]]),
+    sizeOverLifetime: [[0, 1.2], [0.15, 1.35], [0.25, 1], [0.7, 1], [0.71, 0.6], [0.85, 0.6], [0.86, 0.3], [1, 0.3]],
+    render: { mode: 'mesh', mesh: SHARD, texture: 'disc', blend: 'alpha', intensity: 1, material: 'shard', cull: 'none' },
   }),
   em({
-    id: 'shards', phase: 'impact', lifetime: [0.55, 0.75], size: [0.15, 0.22], speed: [1, 2], maxParticles: 20, rotation: [0, 360],
-    bursts: [{ time: 0, count: 12 }], shape: { type: 'sphere', radius: 0.25 }, space: 'world', velocity: [0, 3.4, 0], gravity: 9,
-    collision: { plane: 'ground', bounce: 0.35, dampen: 0.3, lifetimeLoss: 0.3 },
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.55, p[2], 1], [0.85, p[2], 0.4]]),
-    sizeOverLifetime: [[0, 1.2], [0.15, 1], [0.8, 0.85], [1, 0]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    id: 'chips', phase: 'impact', lifetime: [0.45, 0.6], size: [0.09, 0.16], speed: [3.6, 4.6], maxParticles: 16,
+    rotation3d: [[0, 360], [0, 360], [0, 360]],
+    bursts: [{ time: 0, count: 10 }], shape: { type: 'sphere', radius: 0.45 }, space: 'world', velocity: [0, 2.6, 0], gravity: 14,
+    collision: { plane: 'ground', bounce: 0.25, dampen: 0.85, lifetimeLoss: 0 },
+    colorOverLifetime: bandsAt([[0, G[2], 1], [0.35, G[1], 1], [0.7, G[1], 0.6]]),
+    sizeOverLifetime: [[0, 1.2], [0.1, 1], [0.65, 1], [0.66, 0.5], [1, 0.5]],
+    render: { mode: 'mesh', mesh: SHARD, texture: 'disc', blend: 'alpha', intensity: 1, material: 'shard', cull: 'none' },
   }),
   em({
-    id: 'slivers', phase: 'impact', lifetime: [0.35, 0.5], size: [0.08, 0.11], speed: [2, 3.2], maxParticles: 12,
-    bursts: [{ time: 0, count: 8 }], shape: { type: 'sphere', radius: 0.25 }, space: 'world', velocity: [0, 2, 0], gravity: 9,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.5]]),
-    sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]],
+    id: 'slivers', phase: 'impact', lifetime: [0.2, 0.3], size: [0.08, 0.11], speed: [3, 4], maxParticles: 12,
+    bursts: [{ time: 0, count: 8 }], shape: { type: 'sphere', radius: 0.45 }, space: 'world', velocity: [0, 2, 0], gravity: 9,
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.35, p[2], 1]]),
+    sizeOverLifetime: [[0, 1], [0.6, 1], [0.61, 0.5], [1, 0.5]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1 },
+  }),
+  // Break ring: a hard ring bursts out from the orb's full size on the shatter frame, steps down in value and is gone.
+  em({
+    id: 'break_ring', phase: 'impact', lifetime: 0.22, size: H * 1.45, velocity: DOWN, speed: 0,
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.75, p[1], 0.85]]),
+    sizeOverLifetime: [[0, 0.5], [0.35, 1], [0.75, 1.2], [0.76, 1.3], [1, 1.35]],
+    render: { ...standing, texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 0 },
   }),
 ];
 
@@ -102,5 +134,6 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'ice',
   elements: Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, { gradients: grads(tier(p)) }])),
+  materials: { shard: { nodes: [{ node: 'ramp', input: 'luma', gradient: 'element' }] } },
   emitters: build(tier(RAMPS.ice!)),
 });

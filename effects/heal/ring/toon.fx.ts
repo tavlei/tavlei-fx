@@ -40,36 +40,53 @@ const ringSize = (r: number) => (2 * r) / 0.9;
 // rings rise up the body one after another, each shrinking as it climbs, and star motes float up. Defensive tier: low
 // saturation (the element ramp muted toward grey), soft value steps, no white-hot flash. Elevated rig view.
 const build = (p: Palette): Emitter[] => [
+  // Ground: a light disc flashes for the snap only; then the floor shows through, with one thin light inner band (no
+  // muddy fill); the dark value lives only on the outer backing ring. The rings step down in value, then shrink a step
+  // and are gone (no alpha blur).
   em({
-    id: 'pool', phase: 'impact', lifetime: 1.05, size: ringSize(R) * 0.95,
-    colorOverLifetime: bandsAt([[0, p[2], 0.45], [0.6, p[1], 0.35], [0.85, p[1], 0.15]]),
-    sizeOverLifetime: [[0, 0.3], [0.12, 1.08], [0.22, 1], [1, 1]],
+    id: 'pool', phase: 'impact', lifetime: 0.2, size: ringSize(R) * 0.95,
+    colorOverLifetime: bandsAt([[0, p[4], 0.45], [0.5, p[3], 0.25]]),
+    sizeOverLifetime: [[0, 0.3], [0.6, 1.08], [1, 1]],
     render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1, order: -1 },
   }),
   em({
-    id: 'ring_back', phase: 'impact', lifetime: 1.05, size: ringSize(R) * 1.05,
-    colorOverLifetime: bandsAt([[0, p[0], 0.75], [0.6, p[0], 0.5], [0.85, p[0], 0.2]]),
-    sizeOverLifetime: [[0, 0.3], [0.12, 1.08], [0.22, 1], [1, 1]],
+    id: 'inner', phase: 'impact', lifetime: 1.32, size: ringSize(R) * 0.6,
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.1, p[2], 1], [0.79, p[1], 0.9], [0.88, p[1], 0.6]]),
+    sizeOverLifetime: [[0, 0.3], [0.1, 1.12], [0.2, 1], [0.79, 1], [0.8, 0.9], [0.88, 0.9], [0.89, 0.78], [1, 0.78]],
+    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
+  }),
+  em({
+    id: 'ring_back', phase: 'impact', lifetime: 1.32, size: ringSize(R) * 1.05,
+    colorOverLifetime: bandsAt([[0, p[0], 0.7], [0.79, p[0], 0.5], [0.88, p[0], 0.25]]),
+    sizeOverLifetime: [[0, 0.3], [0.1, 1.08], [0.2, 1], [0.79, 1], [0.8, 0.92], [0.88, 0.92], [0.89, 0.82], [1, 0.82]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'ring', phase: 'impact', lifetime: 1.05, size: ringSize(R),
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.15, p[2], 1], [0.6, p[2], 0.8], [0.85, p[1], 0.35]]),
-    sizeOverLifetime: [[0, 0.3], [0.12, 1.08], [0.22, 1], [1, 1]],
+    id: 'ring', phase: 'impact', lifetime: 1.32, size: ringSize(R),
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.1, p[2], 1], [0.79, p[1], 0.9], [0.88, p[1], 0.6]]),
+    sizeOverLifetime: [[0, 0.3], [0.1, 1.08], [0.2, 1], [0.79, 1], [0.8, 0.92], [0.88, 0.92], [0.89, 0.82], [1, 0.82]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   // Rising rings: flat rings that climb the body and shrink as they go.
+  // Each rising ring has a dark backing ring (outline) under it, so it reads on light ground.
   em({
-    id: 'rise', phase: 'hold', lifetime: 0.7, size: ringSize(R) * 0.95, maxParticles: 4, velocity: [0, 2.2, 0], space: 'world',
-    bursts: [{ time: 0, count: 1 }, { time: 0.16, count: 1 }, { time: 0.32, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.6, p[2], 0.75], [0.85, p[1], 0.35]]),
-    sizeOverLifetime: [[0, 0.7], [0.15, 1.02], [1, 0.45]],
-    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    id: 'rise_back', phase: 'hold', lifetime: 0.48, size: ringSize(R) * 1.04, maxParticles: 4, velocity: [0, 3, 0], space: 'world',
+    bursts: [{ time: 0, count: 1 }, { time: 0.25, count: 1 }, { time: 0.5, count: 1 }],
+    colorOverLifetime: bandsAt([[0, p[0], 0.5], [0.78, p[0], 0.35]]),
+    sizeOverLifetime: [[0, 0.7], [0.12, 1.08], [0.24, 1], [0.78, 0.62], [0.79, 0.48], [1, 0.4]],
+    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 0 },
+  }),
+  em({
+    id: 'rise', phase: 'hold', lifetime: 0.48, size: ringSize(R) * 0.97, maxParticles: 4, velocity: [0, 3, 0], space: 'world',
+    bursts: [{ time: 0, count: 1 }, { time: 0.25, count: 1 }, { time: 0.5, count: 1 }],
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.78, p[1], 1]]),
+    sizeOverLifetime: [[0, 0.7], [0.12, 1.08], [0.24, 1], [0.78, 0.62], [0.79, 0.48], [1, 0.4]],
+    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 1 },
   }),
   em({
     id: 'motes', phase: 'hold', lifetime: [0.6, 0.9], size: [0.14, 0.2], speed: [0.3, 0.8], maxParticles: 24, rotation: [0, 360],
     bursts: [{ time: 0, count: 8 }, { time: 0.15, count: 6 }, { time: 0.3, count: 6 }], shape: { type: 'sphere', radius: 0.5 }, space: 'world', velocity: [0, 1.5, 0],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.6]]),
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[2], 0.6]]),
     sizeOverLifetime: [[0, 0], [0.15, 1.25], [0.3, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
@@ -95,5 +112,4 @@ export default defineEffect({
   elements: Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, { gradients: grads(tier(p)) }])),
   emitters: build(tier(RAMPS.holy!)),
   rigView: 'elevated',
-  lights: [{ id: 'heal_light', anchor: 'target', phase: 'hold', color: 'element', intensity: [[0, 1.2], [1, 0]], range: 3 }],
 });

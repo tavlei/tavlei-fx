@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:06:54.994Z",
+  "critic": "opus",
+  "fxHash": "ec96dc82a9fe66fd05f4e916adbf0d9f8c6d99328a3643200cc8ca1a5ff6702b",
+  "key": {
+    "id": "heal/ring",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "heal/ring",
+    "fixes": [
+      {
+        "change": "Give the rings a 2-3 band hard-stop ramp (near-white-warm inner edge, saturated mid, darker outer) and drop value/saturation on the trailing rising rings, so the ground ring is the brightest instead of every ring sitting at one flat mid value.",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "Stagger ring deaths and start fading the upper rings from frame 7, so the stack does not hold at full value through frames 3-10 and then drop out in frames 10-11.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "Reduce the number of overlapping thick rings in frames 5-9 (thinner, fewer, wider spacing) so the rising heal reads as distinct pulses rather than a cluttered coil.",
+        "criterion": "layering_richness",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Flash (frame 1), ground disc pop (frame 2) and rising rings with star sparks (frames 3-10) read as a heal, and all three elements read on light bg. But every ring is the same flat mid value with no bright band (frames 3-10, worst in holy and arcane), the stack holds at full strength until a quick fade in frames 10-11, and frames 5-9 stack 4-5 thick rings into a cluttered coil. The light-bg outline around the rings is a blurred grey halo rather than a hard band (light frames 3-11).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

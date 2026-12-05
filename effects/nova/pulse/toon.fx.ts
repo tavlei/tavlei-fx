@@ -28,69 +28,103 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
 }
 
 /** Pulse reach (m): ring_hard's outer edge sits at 0.9 of the half size. */
-const R = 1.6;
+const R = 1.5;
 const ringSize = (r: number) => (2 * r) / 0.9;
 
-// nova/pulse, toon: energy pulses out of the caster in three quick rings. Anticipation: a bright core shrinks in (the
-// charge). Impact: a two-frame star flash, a fat ring pops out fast (fast-in, slow-out) with a dark backing ring, a
-// sphere-shell ring bursts on screen, streak sparks fly out. Two more rings follow, each smaller and darker. A dark
-// scorch disc stays under it and fades last. Elevated rig view.
-const build = (p: Palette): Emitter[] => [
-  em({
-    id: 'scorch', phase: 'impact', lifetime: 0.85, size: ringSize(R) * 0.75, rotation: [0, 360],
-    colorOverLifetime: bandsAt([[0, p[0], 0.7], [0.5, p[0], 0.45], [0.8, p[0], 0.18]]),
-    sizeOverLifetime: [[0, 0.3], [0.12, 1], [1, 1]],
-    render: { mode: 'horizontal', texture: 'flash', blend: 'alpha', intensity: 1, order: -1 },
-  }),
-  // Anticipation: the charge core pulls in.
-  em({
-    id: 'charge', phase: 'anticipation', lifetime: 0.2, size: 1.3,
-    colorOverLifetime: bandsAt([[0, p[1], 0.8], [0.4, p[2], 1], [0.75, p[3], 1]]),
-    sizeOverLifetime: [[0, 1], [0.8, 0.35], [1, 0.5]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
-  }),
-  // Rings: dark backing ring under each bright ring, three pulses.
-  em({
-    id: 'ring_back', phase: 'impact', lifetime: 0.5, size: ringSize(R) * 1.04, maxParticles: 4,
-    bursts: [{ time: 0, count: 1 }, { time: 0.14, count: 1 }, { time: 0.28, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[0], 0.9], [0.5, p[0], 0.6], [0.8, p[0], 0.25]]),
-    sizeOverLifetime: [[0, 0.1], [0.3, 0.8], [0.6, 0.95], [1, 1]],
-    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
-  }),
-  em({
-    id: 'ring', phase: 'impact', lifetime: 0.5, size: ringSize(R), maxParticles: 4,
-    bursts: [{ time: 0, count: 1 }, { time: 0.14, count: 1 }, { time: 0.28, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.15, p[3], 1], [0.45, p[2], 0.85], [0.75, p[1], 0.4]]),
-    sizeOverLifetime: [[0, 0.1], [0.3, 0.8], [0.6, 0.95], [1, 1]],
-    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
-  }),
-  // Shell: one camera-facing ring that bursts out, reads as the pulse sphere.
-  em({
-    id: 'shell', phase: 'impact', lifetime: 0.3, size: 2.6,
-    colorOverLifetime: bandsAt([[0, p[3], 0.9], [0.35, p[2], 0.6], [0.7, p[1], 0.25]]),
-    sizeOverLifetime: [[0, 0.15], [0.4, 0.85], [1, 1]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
-  }),
-  em({
-    id: 'core', phase: 'impact', lifetime: 0.3, size: 0.9,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.6]]),
-    sizeOverLifetime: [[0, 0.6], [0.2, 1.25], [0.4, 1], [1, 0.3]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
-  }),
-  em({
-    id: 'flash', phase: 'impact', lifetime: 0.12, size: 2, rotation: [0, 30],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 0.9], [0.8, p[2], 0.5]]),
-    sizeOverLifetime: [[0, 0.4], [0.3, 1.1], [1, 0.9]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
-  }),
-  em({
-    id: 'sparks', phase: 'impact', lifetime: [0.25, 0.4], size: [0.09, 0.13], speed: [4.5, 6.5], maxParticles: 24,
-    bursts: [{ time: 0, count: 24 }], shape: { type: 'sphere', radius: 0.2 }, space: 'world', velocity: [0, 0.8, 0],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.7]]),
-    sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0.1]],
-    render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1 },
-  }),
-];
+/** Mixes a colour `k` of the way toward its own grey (luma): dust keeps the hue but sits below the rings. */
+function grey(hex: string, k: number): string {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const g = 0.299 * c[0]! + 0.587 * c[1]! + 0.114 * c[2]!;
+  return '#' + c.map((v) => Math.round(v + (g - v) * k).toString(16).padStart(2, '0')).join('');
+}
+
+/** Scales a colour's value by `f` (0..1). */
+function shade(hex: string, f: number): string {
+  return '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, '0')).join('');
+}
+
+// nova/pulse, toon: energy pulses out of the caster in three quick rings that lie flat on the ground. Anticipation: a
+// charge core shrinks in. Impact: a one-frame flash (banded disc with a darker rim and a six-ray star), the biggest
+// shape of the effect; a fat ring pops out past its reach and settles back (overshoot) over a dark backing ring; two
+// more rings follow, each later. Streak sparks fly out; ground dust slides out to the ring edge and outlives the
+// rings. A mid-value scorch star under it fades last in steps. Elevated rig view.
+const build = (p: Palette): Emitter[] => {
+  const dust = [grey(p[2], 0.45), shade(grey(p[2], 0.5), 0.7)] as const;
+  const pop: [number, number][] = [[0, 0.1], [0.24, 1.12], [0.42, 0.95], [1, 1]];
+  return [
+    em({
+      id: 'scorch', phase: 'impact', lifetime: 0.82, size: ringSize(R) * 0.62, rotation: [0, 360],
+      colorOverLifetime: bandsAt([[0, p[1], 0.75], [0.45, p[1], 0.5], [0.75, p[1], 0.28]]),
+      sizeOverLifetime: [[0, 0.1], [0.15, 0.95], [0.3, 1], [1, 1]],
+      render: { mode: 'horizontal', texture: 'flash', blend: 'alpha', intensity: 1, order: -1 },
+    }),
+    // Anticipation: the charge core pulls in.
+    em({
+      id: 'charge', phase: 'anticipation', lifetime: 0.2, size: 1.1,
+      colorOverLifetime: bandsAt([[0, p[1], 0.9], [0.4, p[2], 1], [0.75, p[3], 1]]),
+      sizeOverLifetime: [[0, 1], [0.8, 0.35], [1, 0.45]],
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    }),
+    // Rings: dark backing ring under each bright ring, three pulses; each overshoots its reach, then settles.
+    em({
+      id: 'ring_back', phase: 'impact', lifetime: 0.5, size: ringSize(R) * 1.04, maxParticles: 4,
+      bursts: [{ time: 0, count: 1 }, { time: 0.14, count: 1 }, { time: 0.28, count: 1 }],
+      colorOverLifetime: bandsAt([[0, p[0], 0.9], [0.5, p[0], 0.6], [0.8, p[0], 0.25]]),
+      sizeOverLifetime: pop,
+      render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    }),
+    em({
+      id: 'ring', phase: 'impact', lifetime: 0.5, size: ringSize(R), maxParticles: 4,
+      bursts: [{ time: 0, count: 1 }, { time: 0.14, count: 1 }, { time: 0.28, count: 1 }],
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.1, p[3], 1], [0.32, p[2], 1], [0.72, p[2], 0.5]]),
+      sizeOverLifetime: pop,
+      render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    }),
+    // Ground dust: lobed puffs thrown out flat; they land at once and slide out to the ring edge (collision keeps
+    // their horizontal speed), hidden until they sit, then shrink out in steps.
+    em({
+      id: 'dust', phase: 'impact', lifetime: [0.5, 0.6], size: [0.42, 0.56], speed: [5.6, 6.4], maxParticles: 16, rotation: [0, 360],
+      bursts: [{ time: 0.05, count: 12 }], shape: { type: 'sphere', radius: 0.3 }, space: 'world', gravity: 200,
+      collision: { plane: 'ground', bounce: 0, dampen: 0.06, lifetimeLoss: 0 },
+      colorOverLifetime: bandsAt([[0, dust[0], 1], [0.5, dust[1], 1], [0.82, dust[1], 0.55]]),
+      sizeOverLifetime: [[0, 0], [0.22, 0], [0.34, 1], [0.7, 1.15], [0.85, 0.8], [1, 0.4]],
+      render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+    }),
+    em({
+      id: 'core', phase: 'impact', lifetime: 0.26, size: 0.8,
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.7]]),
+      sizeOverLifetime: [[0, 1], [0.4, 0.8], [1, 0.3]],
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+    }),
+    // Flash: one frame, the biggest shape of the effect. A darker rim disc, a light disc, a six-ray star on top.
+    em({
+      id: 'flash_rim', phase: 'impact', lifetime: 0.1, size: 2.7,
+      colorOverLifetime: bandsAt([[0, p[2], 1], [0.7, p[1], 0.8]]),
+      sizeOverLifetime: [[0, 0.85], [0.3, 1.1], [1, 0.9]],
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+    }),
+    em({
+      id: 'flash_disc', phase: 'impact', lifetime: 0.1, size: 2.2,
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+      sizeOverLifetime: [[0, 0.85], [0.3, 1.1], [1, 0.8]],
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 2 },
+    }),
+    em({
+      id: 'flash', phase: 'impact', lifetime: 0.1, size: 3.6, rotation: [0, 30],
+      colorOverLifetime: bandsAt([[0, p[3], 1], [0.6, p[2], 0.9]]),
+      sizeOverLifetime: [[0, 0.85], [0.3, 1.1], [1, 0.9]],
+      render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
+    }),
+    em({
+      id: 'sparks', phase: 'impact', lifetime: [0.25, 0.4], size: [0.09, 0.13], speed: [4.5, 6.5], maxParticles: 24,
+      bursts: [{ time: 0, count: 24 }], shape: { type: 'sphere', radius: 0.2 }, space: 'world', velocity: [0, 0.8, 0],
+      collision: { plane: 'ground', bounce: 0.2, dampen: 0.6, lifetimeLoss: 0.5 },
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.7]]),
+      sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0.1]],
+      render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1 },
+    }),
+  ];
+};
 
 const grads = (p: Palette) => Object.fromEntries(build(p).map((e) => [e.id, e.colorOverLifetime])) as Record<string, Gradient>;
 

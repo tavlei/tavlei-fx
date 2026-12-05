@@ -24,40 +24,38 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [], ...o,
   };
 }
-
 // ground_slam/crack, toon: a fist or weapon slams the ground and splits it. Anticipation: a dust ring sucks in to the
-// point of contact. Impact: a two-frame star flash, a short shock ring, a dark crack star tears open with a glowing
-// fissure star inside it (same rotation, smaller, so the glow sits in the cracks), a second smaller crack pair crosses
-// it, rocks hop out and dust puffs sit on the ground. Hold: the fissures glow and cool down band by band (white-hot,
-// light, mid, dark); embers rise out of them. Dissipation: the glow goes out first, the dark cracks fade last.
-// Elevated rig view.
+// point of contact. Impact: a two-frame star flash (dark-backed), a short shock ring (a band below the crack), and the
+// ground tears open: jagged branching fissures out of a small broken core. One crack shape throughout, three aligned
+// decals: a hard dark lip, a mid rim band and a hot bright fissure inside it, so the crack reads as a lit split on any
+// background. Rocks hop out and dust puffs sit on the ground. Hold: the crack cools one ramp stop at a time; embers rise
+// out of it. Dissipation: lip, rim and fissure step down in alpha together. Elevated rig view.
 const ROT_A = 12;
-const ROT_B = 41;
+/** Crack masks (tools/textures/crack.py --three): same paths; dark lip outline, rim band, wide hot fissure. Three
+ * same-size, same-rotation decals line up. */
+const CRACK_LIP = { file: 'textures/toon/crack_lip.png' };
+const CRACK_RIM = { file: 'textures/toon/crack_hot_rim.png' };
+const CRACK_CORE = { file: 'textures/toon/crack_hot_core.png' };
+const CRACK_SIZE = 3.1;
+const crackPop: [number, number][] = [[0, 0.15], [0.06, 1.08], [0.12, 1], [1, 1]];
 const build = (p: Palette): Emitter[] => [
-  // Cracks: dark tear (outline) and the glowing fissure inside it; two crossing pairs.
   em({
-    id: 'crack', phase: 'impact', lifetime: 1.3, size: 3.1, rotation: ROT_A,
-    colorOverLifetime: bandsAt([[0, p[0], 1], [0.6, p[0], 0.75], [0.85, p[0], 0.3]]),
-    sizeOverLifetime: [[0, 0.15], [0.06, 1.06], [0.12, 1], [1, 1]],
-    render: { mode: 'horizontal', texture: 'flash', blend: 'alpha', intensity: 1, order: -1 },
+    id: 'lip', phase: 'impact', lifetime: 1.3, size: CRACK_SIZE, rotation: ROT_A,
+    colorOverLifetime: bandsAt([[0, p[0], 1], [0.7, p[0], 0.7], [0.86, p[0], 0.4]]),
+    sizeOverLifetime: crackPop,
+    render: { mode: 'horizontal', texture: CRACK_LIP, blend: 'alpha', intensity: 1, order: -1 },
   }),
   em({
-    id: 'crack_b', phase: 'impact', lifetime: 1.25, size: 2.2, rotation: ROT_B,
-    colorOverLifetime: bandsAt([[0, p[0], 1], [0.6, p[0], 0.75], [0.85, p[0], 0.3]]),
-    sizeOverLifetime: [[0, 0.1], [0.08, 1.06], [0.14, 1], [1, 1]],
-    render: { mode: 'horizontal', texture: 'flash', blend: 'alpha', intensity: 1, order: -1 },
+    id: 'crack', phase: 'impact', lifetime: 1.3, size: CRACK_SIZE, rotation: ROT_A,
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.7, p[2], 0.7], [0.86, p[1], 0.4]]),
+    sizeOverLifetime: crackPop,
+    render: { mode: 'horizontal', texture: CRACK_RIM, blend: 'alpha', intensity: 1, order: -1 },
   }),
   em({
-    id: 'fissure', phase: 'impact', lifetime: 1.05, size: 2.3, rotation: ROT_A,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.1, p[3], 1], [0.4, p[2], 1], [0.7, p[1], 0.7]]),
-    sizeOverLifetime: [[0, 0.15], [0.07, 1.06], [0.13, 1], [1, 0.97]],
-    render: { mode: 'horizontal', texture: 'flash', blend: 'alpha', intensity: 1 },
-  }),
-  em({
-    id: 'fissure_b', phase: 'impact', lifetime: 1, size: 1.6, rotation: ROT_B,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.1, p[3], 1], [0.4, p[2], 1], [0.7, p[1], 0.7]]),
-    sizeOverLifetime: [[0, 0.1], [0.09, 1.06], [0.15, 1], [1, 0.97]],
-    render: { mode: 'horizontal', texture: 'flash', blend: 'alpha', intensity: 1 },
+    id: 'fissure', phase: 'impact', lifetime: 1.3, size: CRACK_SIZE, rotation: ROT_A,
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.7, p[3], 0.7], [0.86, p[2], 0.4]]),
+    sizeOverLifetime: crackPop,
+    render: { mode: 'horizontal', texture: CRACK_CORE, blend: 'alpha', intensity: 1, order: -1 },
   }),
   // Anticipation: a dark dust ring pulled in to the contact point.
   em({
@@ -68,16 +66,16 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'ring', phase: 'impact', lifetime: 0.3, size: 2.6,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.25, p[3], 0.9], [0.6, p[2], 0.5]]),
+    colorOverLifetime: bandsAt([[0, p[3], 0.8], [0.25, p[2], 0.6], [0.55, p[1], 0.4], [0.8, p[1], 0.2]]),
     sizeOverLifetime: [[0, 0.15], [0.35, 0.85], [1, 1]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
-  // Dust on the ground around the contact: dropped at once (strong gravity + collision), flat dark puffs.
+  // Dust on the ground around the contact: dropped at once (strong gravity + collision), flat mid-value puffs.
   em({
     id: 'dust', phase: 'impact', lifetime: [0.55, 0.75], size: [0.45, 0.6], maxParticles: 12, rotation: [0, 360],
     bursts: [{ time: 0.02, count: 8 }], shape: { type: 'sphere', radius: 0.9 }, space: 'world',
     gravity: 200, collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 },
-    colorOverLifetime: bandsAt([[0, p[1], 0.9], [0.45, p[0], 0.75], [0.8, p[0], 0.3]]),
+    colorOverLifetime: bandsAt([[0, p[2], 0.85], [0.45, p[1], 0.75], [0.8, p[1], 0.35]]),
     sizeOverLifetime: [[0, 0], [0.2, 0], [0.32, 1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
@@ -97,7 +95,13 @@ const build = (p: Palette): Emitter[] => [
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'flash', phase: 'impact', lifetime: 0.12, size: 1.8, rotation: [0, 30],
+    id: 'flash_back', phase: 'impact', lifetime: 0.12, size: 2.15, rotation: 15,
+    colorOverLifetime: bandsAt([[0, p[1], 1], [0.5, p[1], 0.9], [0.8, p[0], 0.5]]),
+    sizeOverLifetime: [[0, 0.4], [0.3, 1.1], [1, 0.9]],
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
+  }),
+  em({
+    id: 'flash', phase: 'impact', lifetime: 0.12, size: 1.8, rotation: 15,
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 0.9], [0.8, p[2], 0.5]]),
     sizeOverLifetime: [[0, 0.4], [0.3, 1.1], [1, 0.9]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },

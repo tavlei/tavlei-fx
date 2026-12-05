@@ -35,29 +35,33 @@ const muted = (p: Palette, k: number): Palette => p.map((c) => mute(c, k)) as un
  * 0.9 of the half size. */
 const R = 0.85;
 const ringSize = (r: number) => (2 * r) / 0.9;
+/** Shard mesh: a three-sided pyramid (angular chip), 1 m long at size 1. */
+const SHARD = { procedural: 'cone' as const, radiusBottom: 0.42, radiusTop: 0, height: 1, segments: 3 };
+/** Greys of linear luma k/4: with the `shard` material (ramp on luma, element gradient) grey k picks ramp stop k. */
+const G = ['#000000', '#898989', '#bcbcbc', '#e1e1e1', '#ffffff'] as const;
 
 // shield/break, toon: a unit's bubble shield shatters. It plays from the breaker (source) to the shielded unit
 // (target); the crack flash is aimed at the breaker. Anticipation: the bubble shows (faint fill, dark outline ring,
-// light rim), squashes under the blow and a star of cracks flashes across it. Impact: the rim pops outward and is gone,
-// curved shell fragments and slivers burst out, tumble and fall, a ring drops to the ground. Dissipation: a few
-// motes drift down and wink out. Defensive tier: low saturation (muted ramp), medium size. Side rig view.
+// light rim), squashes under the blow and a star of cracks flashes across it. Impact: the rim is gone and the crack star
+// bursts open for 1-2 frames; angular shell shards of varied size and slivers burst out radially, fall, land and shrink out in steps.
+// Dissipation: a few motes drift down and wink out. No light (it smudged the ground). Defensive tier: low saturation (muted ramp), medium size. Side rig view.
 const build = (p: Palette): Emitter[] => [
   em({
     id: 'fill', phase: 'anticipation', lifetime: 0.24, size: ringSize(R) * 0.95,
-    colorOverLifetime: bandsAt([[0, p[2], 0.4], [0.5, p[2], 0.5], [0.8, p[1], 0.35]]),
-    sizeOverLifetime: [[0, 1], [0.4, 0.92], [0.75, 1.04], [1, 1.06]],
+    colorOverLifetime: bandsAt([[0, p[2], 0.6], [0.5, p[2], 0.65], [0.8, p[1], 0.55]]),
+    sizeOverLifetime: [[0, 1], [0.4, 1], [0.41, 0.93], [0.7, 0.93], [0.71, 0.86], [1, 0.86]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'rim_back', phase: 'anticipation', lifetime: 0.24, size: ringSize(R) * 1.08,
     colorOverLifetime: bandsAt([[0, p[0], 0.8], [0.6, p[0], 0.9]]),
-    sizeOverLifetime: [[0, 1], [0.4, 0.92], [0.75, 1.04], [1, 1.06]],
+    sizeOverLifetime: [[0, 1], [0.4, 1], [0.41, 0.93], [0.7, 0.93], [0.71, 0.86], [1, 0.86]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'rim', phase: 'anticipation', lifetime: 0.24, size: ringSize(R),
     colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
-    sizeOverLifetime: [[0, 1], [0.4, 0.92], [0.75, 1.04], [1, 1.06]],
+    sizeOverLifetime: [[0, 1], [0.4, 1], [0.41, 0.93], [0.7, 0.93], [0.71, 0.86], [1, 0.86]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
@@ -67,27 +71,45 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.04]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
   }),
-  // Impact: the rim pops outward and fades.
+  // Impact: the rim is gone; the crack star bursts open past the shell in one or two frames (light burst on a dark
+  // backing burst, so it reads on light ground too).
   em({
-    id: 'pop', phase: 'impact', lifetime: 0.2, size: ringSize(R),
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.35, p[2], 0.85], [0.7, p[1], 0.4]]),
-    sizeOverLifetime: [[0, 1.04], [1, 1.16]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
-  }),
-  // Shell fragments: curved crescents from the bubble's surface, tumbling out and falling.
-  em({
-    id: 'fragments', phase: 'impact', lifetime: [0.55, 0.75], size: [0.28, 0.4], speed: [1, 1.7], maxParticles: 20, rotation: [0, 360],
-    bursts: [{ time: 0, count: 14 }], shape: { type: 'sphere', radius: R * 0.6 }, space: 'world', velocity: [0, 0.8, 0], gravity: 5,
-    collision: { plane: 'ground', bounce: 0.2, dampen: 0.5, lifetimeLoss: 0.4 },
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.15, p[2], 1], [0.5, p[2], 0.9], [0.8, p[1], 0.4]]),
-    sizeOverLifetime: [[0, 1.15], [0.15, 1], [0.8, 0.8], [1, 0]],
-    render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
+    id: 'burst_back', phase: 'impact', lifetime: 0.1, size: ringSize(R) * 1.15, rotation: [0, 60], aim: true,
+    colorOverLifetime: bandsAt([[0, p[0], 0.95], [0.6, p[0], 0.6]]),
+    sizeOverLifetime: [[0, 0.9], [0.5, 1.1], [1, 1.15]],
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'slivers', phase: 'impact', lifetime: [0.3, 0.45], size: [0.07, 0.1], speed: [1.2, 2], maxParticles: 16,
+    id: 'burst', phase: 'impact', lifetime: 0.1, size: ringSize(R), rotation: [0, 60], aim: true,
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.7, p[2], 0.85]]),
+    sizeOverLifetime: [[0, 0.9], [0.5, 1.1], [1, 1.15]],
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
+  }),
+  // Shell shards: angular three-sided chips cut from the shell, varied sizes, bursting out from its surface, then
+  // falling, landing and shrinking out in steps.
+  em({
+    id: 'shards', phase: 'impact', lifetime: [0.62, 0.78], size: [0.26, 0.46], speed: [2.2, 2.8], maxParticles: 12,
+    rotation3d: [[0, 360], [0, 360], [0, 360]],
+    bursts: [{ time: 0, count: 8 }], shape: { type: 'sphere', radius: R * 0.6 }, space: 'world', velocity: [-1.5, 1.2, 0], gravity: 11,
+    collision: { plane: 'ground', bounce: 0.25, dampen: 0.6, lifetimeLoss: 0 },
+    colorOverLifetime: bandsAt([[0, G[3], 1], [0.1, G[2], 1], [0.45, G[1], 1], [0.75, G[1], 0.6]]),
+    sizeOverLifetime: [[0, 1.25], [0.08, 1], [0.7, 1], [0.71, 0.65], [0.84, 0.65], [0.85, 0.3], [1, 0.3]],
+    render: { mode: 'mesh', mesh: SHARD, texture: 'disc', blend: 'alpha', intensity: 1, material: 'shard', cull: 'none' },
+  }),
+  em({
+    id: 'chips', phase: 'impact', lifetime: [0.5, 0.65], size: [0.12, 0.2], speed: [2.2, 2.8], maxParticles: 16,
+    rotation3d: [[0, 360], [0, 360], [0, 360]],
+    bursts: [{ time: 0, count: 10 }], shape: { type: 'sphere', radius: R * 0.6 }, space: 'world', velocity: [-1.5, 1.0, 0], gravity: 11,
+    collision: { plane: 'ground', bounce: 0.25, dampen: 0.6, lifetimeLoss: 0 },
+    colorOverLifetime: bandsAt([[0, G[2], 1], [0.4, G[1], 1], [0.7, G[1], 0.6]]),
+    sizeOverLifetime: [[0, 1.2], [0.1, 1], [0.65, 1], [0.66, 0.5], [1, 0.5]],
+    render: { mode: 'mesh', mesh: SHARD, texture: 'disc', blend: 'alpha', intensity: 1, material: 'shard', cull: 'none' },
+  }),
+  em({
+    id: 'slivers', phase: 'impact', lifetime: [0.18, 0.26], size: [0.07, 0.1], speed: [2.2, 3], maxParticles: 16,
     bursts: [{ time: 0, count: 10 }], shape: { type: 'sphere', radius: R * 0.85 }, space: 'world', gravity: 4,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.5]]),
-    sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]],
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
+    sizeOverLifetime: [[0, 1], [0.6, 1], [0.61, 0.5], [1, 0.5]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
   em({
@@ -118,5 +140,5 @@ export default defineEffect({
   defaultElement: 'arcane',
   elements: Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, { gradients: grads(tier(p)) }])),
   emitters: build(tier(RAMPS.arcane!)),
-  lights: [{ id: 'break_light', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 2.2], [1, 0]], range: 3 }],
+  materials: { shard: { nodes: [{ node: 'ramp', input: 'luma', gradient: 'element' }] } },
 });
