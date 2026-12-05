@@ -28,11 +28,12 @@ const FIRE: Palette = ['#3a0a08', '#a3200c', '#ee5a14', '#ffb23a', '#fff2c8'];
 const ICE: Palette = ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'];
 
 /** Fall: thrown up at V0 and pulled back by G, it lands on the target at t = 2 * V0 / G = 1 s; the first half is hidden. */
-const V0 = 20;
-const G = 40;
+const V0 = 8;
+const G = 16;
 const FALL = 1;
 /** Colour keys of a falling layer: hidden while rising (first half), visible while falling. */
-const fall = (c: string, c2: string): Gradient => bandsAt([[0, c, 0], [0.5, c, 1], [0.85, c2, 1]]);
+const fall = (c: string, c2: string): Gradient => bandsAt([[0, c, 0], [0.35, c, 1], [0.85, c2, 1]]);
+const fall5 = (c: string, c2: string): Gradient => bandsAt([[0, c, 0], [0.38, c, 1], [0.85, c2, 1]]);
 const ballistic = { space: 'world' as const, velocity: [0, V0, 0] as [number, number, number], gravity: G, speed: 0 };
 
 const build = (p: Palette): Emitter[] => [
@@ -63,46 +64,46 @@ const build = (p: Palette): Emitter[] => [
   }),
   // Meteor body: outline, rock, hot band, core (puffs, so the silhouette is lobed).
   em({
-    id: 'tail', phase: 'telegraph', lifetime: FALL, size: 0.9, ...ballistic, bursts: [{ time: 0.1, count: 1 }],
-    colorOverLifetime: fall(p[1], p[0]),
-    sizeOverLifetime: [[0, 0], [0.5, 0], [0.55, 1], [1, 1]],
-    render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1 },
+    id: 'tail', phase: 'telegraph', lifetime: FALL, size: 1, ...ballistic, bursts: [{ time: 0.1, count: 1 }],
+    colorOverLifetime: fall5(p[2], p[1]),
+    sizeOverLifetime: [[0, 0], [0.38, 0], [0.43, 1], [1, 1]],
+    render: { mode: 'stretched', stretch: 0.08, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'tongues', phase: 'telegraph', lifetime: FALL, size: [0.3, 0.45], ...ballistic, maxParticles: 12, bursts: [{ time: 0.1, count: 8 }],
+    id: 'tongues', phase: 'telegraph', lifetime: FALL, size: [0.5, 0.7], ...ballistic, maxParticles: 12, bursts: [{ time: 0.1, count: 8 }],
     shape: { type: 'sphere', radius: 0.45 },
-    colorOverLifetime: fall(p[2], p[1]),
-    sizeOverLifetime: [[0, 0], [0.5, 0], [0.56, 1], [1, 0.7]],
+    colorOverLifetime: fall5(p[3], p[2]),
+    sizeOverLifetime: [[0, 0], [0.38, 0], [0.43, 1], [1, 0.7]],
     render: { mode: 'stretched', stretch: 0.045, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'body_back', phase: 'telegraph', lifetime: FALL, size: 1.9, ...ballistic, bursts: [{ time: 0.1, count: 1 }], rotation: [0, 360],
+    id: 'body_back', phase: 'telegraph', lifetime: FALL, size: 2.1, ...ballistic, bursts: [{ time: 0.1, count: 1 }], rotation: [0, 360],
     colorOverLifetime: fall(p[0], p[0]),
-    sizeOverLifetime: [[0, 0], [0.5, 0], [0.56, 1], [1, 1]],
+    sizeOverLifetime: [[0, 0], [0.35, 0], [0.4, 1], [1, 1]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'body', phase: 'telegraph', lifetime: FALL, size: 1.5, ...ballistic, bursts: [{ time: 0.1, count: 1 }], rotation: [0, 360],
-    colorOverLifetime: fall(p[1], p[1]),
-    sizeOverLifetime: [[0, 0], [0.5, 0], [0.56, 1], [1, 1]],
+    id: 'body', phase: 'telegraph', lifetime: FALL, size: 1.9, ...ballistic, bursts: [{ time: 0.1, count: 1 }], rotation: [0, 360],
+    colorOverLifetime: fall(p[2], p[2]),
+    sizeOverLifetime: [[0, 0], [0.35, 0], [0.4, 1], [1, 1]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'body_hot', phase: 'telegraph', lifetime: FALL, size: 1, ...ballistic, bursts: [{ time: 0.1, count: 1 }], rotation: [0, 360],
+    id: 'body_hot', phase: 'telegraph', lifetime: FALL, size: 1.3, ...ballistic, bursts: [{ time: 0.1, count: 1 }], rotation: [0, 360],
     colorOverLifetime: fall(p[2], p[3]),
-    sizeOverLifetime: [[0, 0], [0.5, 0], [0.56, 1], [1, 1]],
+    sizeOverLifetime: [[0, 0], [0.35, 0], [0.4, 1], [1, 1]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'body_core', phase: 'telegraph', lifetime: FALL, size: 0.55, ...ballistic, bursts: [{ time: 0.1, count: 1 }], rotation: [0, 360],
+    id: 'body_core', phase: 'telegraph', lifetime: FALL, size: 0.75, ...ballistic, bursts: [{ time: 0.1, count: 1 }], rotation: [0, 360],
     colorOverLifetime: fall(p[3], p[4]),
-    sizeOverLifetime: [[0, 0], [0.5, 0], [0.56, 1], [1, 1]],
+    sizeOverLifetime: [[0, 0], [0.35, 0], [0.4, 1], [1, 1]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   // Impact.
   em({
     id: 'scorch', phase: 'impact', lifetime: 1.4, size: 3.2,
-    colorOverLifetime: bandsAt([[0, p[0], 0], [0.06, p[0], 0.6], [0.7, p[0], 0.4]]),
+    colorOverLifetime: bandsAt([[0, p[0], 0], [0.06, p[0], 0.4], [0.45, p[0], 0.22], [0.75, p[0], 0.07]]),
     sizeOverLifetime: [[0, 0.3], [0.1, 1], [1, 1]],
     render: { mode: 'horizontal', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
@@ -113,9 +114,9 @@ const build = (p: Palette): Emitter[] => [
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'smoke', phase: 'impact', lifetime: [1.2, 1.5], size: [1.1, 1.5], maxParticles: 12, speed: [0.2, 0.5], rotation: [0, 360],
-    bursts: [{ time: 0.06, count: 8 }], shape: { type: 'sphere', radius: 0.6 }, space: 'world', velocity: [0, 1.1, 0],
-    colorOverLifetime: bandsAt([[0, p[0], 0.85], [0.5, p[1], 0.55], [0.8, p[1], 0.22]]),
+    id: 'smoke', phase: 'impact', lifetime: [1.2, 1.5], size: [1.5, 1.9], maxParticles: 8, speed: [0.2, 0.5], rotation: [0, 360],
+    bursts: [{ time: 0.06, count: 5 }], shape: { type: 'sphere', radius: 0.6 }, space: 'world', velocity: [0, 1.1, 0],
+    colorOverLifetime: bandsAt([[0, p[0], 0.85], [0.55, p[1], 0.5], [0.85, p[1], 0.2]]),
     sizeOverLifetime: [[0, 0], [0.2, 0.5], [0.4, 0.9], [1, 1.35]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),

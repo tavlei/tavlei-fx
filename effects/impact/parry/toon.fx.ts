@@ -27,9 +27,9 @@ const blade = (id: string, vx: number, vy: number, p: Palette, back: boolean): E
   em({
     id, phase: 'impact', lifetime: back ? 0.26 : 0.2, size: back ? 0.4 : 0.26, velocity: [vx, vy, 0],
     colorOverLifetime: back
-      ? bandsAt([[0, p[1], 1], [0.5, p[0], 0.75], [0.85, p[0], 0.3]])
-      : bandsAt([[0, p[3], 1], [0.6, p[2], 0.95], [0.85, p[2], 0.5]]),
-    sizeOverLifetime: [[0, 0.15], [0.2, 1.1], [0.55, 1], [1, 0.6]],
+      ? bandsAt([[0, p[0], 1], [0.6, p[0], 1], [0.9, p[1], 0.9]])
+      : bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
+    sizeOverLifetime: [[0, 0.15], [0.2, 1.1], [0.55, 1], [0.85, 0.7], [1, 0.1]],
     render: { mode: 'stretched', stretch: back ? 11 : 10, texture: 'streak', blend: 'alpha', intensity: 1 },
   });
 
@@ -56,16 +56,39 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0.1]],
     render: { mode: 'stretched', stretch: 0.08, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
+  // Outro: staggered glints, an afterglow disc and a few small puffs outlive the cross.
+  em({
+    id: 'glints', phase: 'dissipation', lifetime: [0.16, 0.24], size: [0.12, 0.2], maxParticles: 12,
+    bursts: [{ time: 0.02, count: 3 }, { time: 0.1, count: 3 }, { time: 0.18, count: 3 }],
+    shape: { type: 'sphere', radius: 0.35 }, space: 'world', speed: [0.2, 0.6],
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.6]]),
+    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 0]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'afterglow', phase: 'dissipation', lifetime: 0.3, size: 0.6,
+    colorOverLifetime: bandsAt([[0, p[3], 0.4], [0.5, p[2], 0.2], [0.8, p[2], 0.08]]),
+    sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 0.8]],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'puffs', phase: 'dissipation', lifetime: [0.35, 0.5], size: [0.2, 0.3], maxParticles: 6,
+    bursts: [{ time: 0.04, count: 2 }, { time: 0.14, count: 2 }, { time: 0.24, count: 2 }],
+    shape: { type: 'sphere', radius: 0.25 }, space: 'world', speed: [0.2, 0.5], rotation: [0, 360], velocity: [0, 0.5, 0],
+    colorOverLifetime: bandsAt([[0, p[2], 0.7], [0.5, p[1], 0.5], [0.8, p[1], 0.2]]),
+    sizeOverLifetime: [[0, 0.4], [0.5, 1], [1, 1.2]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+  }),
   em({
     id: 'core_back', phase: 'impact', lifetime: 0.22, size: 0.62,
-    colorOverLifetime: bandsAt([[0, p[2], 1], [0.6, p[1], 0.8], [0.85, p[1], 0.3]]),
-    sizeOverLifetime: [[0, 0.4], [0.2, 1.2], [0.6, 1], [1, 0.5]],
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.7, p[2], 1]]),
+    sizeOverLifetime: [[0, 0.4], [0.2, 1.2], [0.6, 1], [1, 0.1]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'core', phase: 'impact', lifetime: 0.16, size: 0.42,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.6, p[3], 1], [0.85, p[3], 0.4]]),
-    sizeOverLifetime: [[0, 0.4], [0.2, 1.25], [0.6, 1], [1, 0.3]],
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.7, p[2], 1]]),
+    sizeOverLifetime: [[0, 0.4], [0.2, 1.25], [0.6, 1], [1, 0.1]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
 ];

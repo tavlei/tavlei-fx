@@ -31,10 +31,23 @@ const LIGHTNING: Palette = ['#1e1a44', '#5148c8', '#8fa8ff', '#cfe0ff', '#fbfcff
 const build = (p: Palette): Emitter[] => [
   // Anticipation at the start point.
   em({
+    id: 'wind_up_back', phase: 'anticipation', anchor: 'source', lifetime: 0.2, size: 1.7,
+    colorOverLifetime: bandsAt([[0, p[0], 0], [0.25, p[0], 0.9], [0.8, p[1], 0.9]]),
+    sizeOverLifetime: [[0, 1], [0.8, 0.3], [1, 0.2]],
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+  }),
+  em({
     id: 'wind_up', phase: 'anticipation', anchor: 'source', lifetime: 0.2, size: 1.5,
     colorOverLifetime: bandsAt([[0, p[2], 0], [0.25, p[3], 0.9], [0.8, p[4], 1]]),
     sizeOverLifetime: [[0, 1], [0.8, 0.3], [1, 0.2]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'motes_back', phase: 'anticipation', anchor: 'source', lifetime: [0.14, 0.18], size: [0.11, 0.15], maxParticles: 10,
+    bursts: [{ time: 0, count: 8 }], shape: { type: 'sphere', radius: 0.7 }, space: 'world', speed: -3.5,
+    colorOverLifetime: bandsAt([[0, p[0], 0.9], [0.85, p[1], 0.6]]),
+    sizeOverLifetime: [[0, 0.6], [1, 1]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'motes', phase: 'anticipation', anchor: 'source', lifetime: [0.14, 0.18], size: [0.06, 0.09], maxParticles: 10,
@@ -62,9 +75,16 @@ const build = (p: Palette): Emitter[] => [
   em({
     id: 'streaks', phase: 'travel', anchor: 'projectile', aim: true, loop: true, lifetime: [0.18, 0.24], size: [0.06, 0.09], maxParticles: 24, rate: 55,
     bursts: [{ time: 0, count: 3 }], shape: { type: 'sphere', radius: 0.3 }, space: 'local', velocity: [1, 0, 0],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 0.9], [0.8, p[2], 0.4]]),
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[3], 0.9], [0.8, p[2], 0.5]]),
     sizeOverLifetime: [[0, 1], [1, 0.3]],
     render: { mode: 'stretched', stretch: 0.8, texture: 'streak', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'arcs_back', phase: 'travel', anchor: 'projectile', aim: true, loop: true, lifetime: [0.2, 0.26], size: [0.5, 0.65], maxParticles: 8, rate: 12,
+    bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.4 }, space: 'world',
+    colorOverLifetime: bandsAt([[0, p[1], 0.95], [0.5, p[0], 0.7], [0.8, p[0], 0.25]]),
+    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.5]],
+    render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'arcs', phase: 'travel', anchor: 'projectile', aim: true, loop: true, lifetime: [0.2, 0.26], size: [0.4, 0.55], maxParticles: 8, rate: 12,
@@ -73,22 +93,28 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.5]],
     render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
   }),
-  // Head: a small bright disc with a dark backing leads the dash.
+  // Head: no ball. A tight aimed bundle of banded streaks (dark outline, mid, light core) leads the dash.
   em({
-    id: 'head_back', phase: 'travel', anchor: 'projectile', loop: true, lifetime: 0.08, size: 0.5, maxParticles: 8, rate: 50,
-    bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[1], 1], [0.6, p[0], 0.7]]),
-    sizeOverLifetime: [[0, 1], [1, 0.8]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    id: 'head_back', phase: 'travel', anchor: 'projectile', aim: true, loop: true, lifetime: 0.1, size: [0.2, 0.26], maxParticles: 16, rate: 80,
+    bursts: [{ time: 0, count: 2 }], shape: { type: 'sphere', radius: 0.12 }, space: 'local', velocity: [1.5, 0, 0],
+    colorOverLifetime: bandsAt([[0, p[0], 1], [0.6, p[1], 0.8]]),
+    sizeOverLifetime: [[0, 1], [1, 0.4]],
+    render: { mode: 'stretched', stretch: 0.7, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'head', phase: 'travel', anchor: 'projectile', loop: true, lifetime: 0.08, size: 0.34, maxParticles: 8, rate: 50,
-    bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.6, p[3], 1]]),
-    sizeOverLifetime: [[0, 1], [1, 0.8]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    id: 'head', phase: 'travel', anchor: 'projectile', aim: true, loop: true, lifetime: 0.1, size: [0.1, 0.14], maxParticles: 16, rate: 80,
+    bursts: [{ time: 0, count: 2 }], shape: { type: 'sphere', radius: 0.1 }, space: 'local', velocity: [1.5, 0, 0],
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.5, p[2], 0.9]]),
+    sizeOverLifetime: [[0, 1], [1, 0.4]],
+    render: { mode: 'stretched', stretch: 0.7, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
   // Arrival.
+  em({
+    id: 'land_ring_back', phase: 'impact', anchor: 'target', lifetime: 0.34, size: 1.8,
+    colorOverLifetime: bandsAt([[0, p[0], 1], [0.5, p[1], 0.85], [0.8, p[1], 0.4]]),
+    sizeOverLifetime: [[0, 0.2], [0.3, 0.8], [1, 1.1]],
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+  }),
   em({
     id: 'land_ring', phase: 'impact', anchor: 'target', lifetime: 0.34, size: 1.6,
     colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 0.9], [0.75, p[1], 0.5]]),
@@ -96,8 +122,14 @@ const build = (p: Palette): Emitter[] => [
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
+    id: 'land_star_back', phase: 'impact', anchor: 'target', lifetime: 0.16, size: 0.8,
+    colorOverLifetime: bandsAt([[0, p[0], 1], [0.7, p[1], 0.7]]),
+    sizeOverLifetime: [[0, 0.4], [0.25, 1.25], [1, 0.4]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+  }),
+  em({
     id: 'land_star', phase: 'impact', anchor: 'target', lifetime: 0.16, size: 0.6,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.6, p[3], 0.9], [0.85, p[3], 0.4]]),
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 0.8]]),
     sizeOverLifetime: [[0, 0.4], [0.25, 1.25], [1, 0.4]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),

@@ -25,16 +25,16 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 34.24% on light vs 34.48% on dark (need >=
+      - detail: "peak frame_02.png: coverage 32.24% on light vs 42.83% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: sky_strike/meteor
       style: toon
-    renderedHash: 1dc72e7f21e3fe3cdbdc565c20b475aad5fca90c5998a5bfd739e956051dbab0
-    rounds: 1
-    state: briefed
+    renderedHash: 6f1e084423af9383644a61d0638e8bec4eac35f35c36c85f248695183019360f
+    rounds: 2
+    state: critic
   - cells:
       - dash/dash:wind:toon:basic
       - dash/dash:fire:toon:basic
@@ -59,16 +59,16 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_10.png: coverage 4.34% on light vs 4.68% on dark (need >=
+      - detail: "peak frame_10.png: coverage 6.84% on light vs 7.24% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: dash/dash
       style: toon
-    renderedHash: 2879bd6cc47897191137055738ccd86ce2c073f2b828d99ad3536a58faf6bc37
-    rounds: 1
-    state: briefed
+    renderedHash: 89e6f5aabdcbfc92db76c6b08f86ddd28e14e9d89e5416343ac552c8cda873f4
+    rounds: 3
+    state: critic
   - cells:
       - movement/land:earth:toon:basic
     checks:
@@ -101,7 +101,7 @@ jobs:
     rounds: 3
     state: escalated
   - cells:
-      - telegraph/circle:neutral:toon:idle
+      - telegraph/circle:fire:toon:idle
     checks:
       - detail: valid FXIR
         name: schema
@@ -121,15 +121,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_10.png: coverage 66.94% on light vs 31.84% on dark (need >=
+      - detail: "peak frame_10.png: coverage 31.97% on light vs 32.23% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: telegraph/circle
       style: toon
-    renderedHash: 2b5081b36c3ec9a20af6a4b6849ea75936f4d785a5b53ee8e4be657b04c263b3
-    rounds: 1
+    renderedHash: 3bf1ed446b49b2c3a299d37b17b0d51d6997697f7668a00fd8e741d5896ef4b7
+    rounds: 2
     state: briefed
   - cells:
       - level_up/ring:holy:toon:damage
@@ -279,16 +279,16 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 5.72% on light vs 6.18% on dark (need >=
+      - detail: "peak frame_04.png: coverage 6.33% on light vs 6.29% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: impact/parry
       style: toon
-    renderedHash: 0c451f80eb5b035f66ed1a3c4e22a4cea1849194cf92f16e4e8bb59e6092b7d3
-    rounds: 2
-    state: briefed
+    renderedHash: 9759bc1a0bb2312875a2c84d8d383284a8f67e4c575b38e8977628e197675dc2
+    rounds: 3
+    state: critic
   - cells:
       - explosion/barrel:fire:toon:damage
     checks:
@@ -310,15 +310,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 22.21% on light vs 22.60% on dark (need >=
+      - detail: "peak frame_03.png: coverage 20.25% on light vs 20.73% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: explosion/barrel
       style: toon
-    renderedHash: 01f8150d5a0bf7c5185244ac1218f89a6009d1e713a217180e997b8f8fb08f79
-    rounds: 1
+    renderedHash: da6c167890f5033ca0c9941139594678b9b215a68decd7d0c552514e35609ae5
+    rounds: 2
     state: briefed
 localFilter: on
 style: toon
