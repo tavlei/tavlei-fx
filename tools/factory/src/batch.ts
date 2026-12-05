@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from 'node:path';
 import { renderAuthorBrief } from './brief';
 import { runChecks } from './checks';
-import { batchGate, loadReviews, planCriticBriefs } from './critic';
+import { batchGate, filterCapped, loadReviews, nextStep, planCriticBriefs } from './critic';
 import type { CritiqueInput } from './critic-common';
 import { authorBriefPath, batchRoot, defaultElement, engineRoot } from './layout';
 import { claim, mainCheckout, nextJobs, pruneClaims, readClaims, type CatalogCell } from './queue';
@@ -166,10 +166,11 @@ export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<
   }
   for (const j of work) {
     const fxPath = join(root, variantPath(j.key));
-    if (j.rounds > 0 && existsSync(fxPath)) {
-      // Sent back by a critic: wait until the author has changed the effect (a new round needs a new effect hash).
-      const last = loadReviews(root, j.key).filter((r) => r.round === j.rounds && !('error' in r.result)).pop();
-      if (last && last.fxHash === fxHash(fxPath)) continue;
+    if (existsSync(fxPath)) {
+      // Sent back by a critic or a filter: wait until the author has changed the effect (a new review needs a new effect hash).
+      const all = loadReviews(root, j.key);
+      const last = all.filter((r) => !('error' in r.result)).pop();
+      if (last && last.fxHash === fxHash(fxPath) && nextStep(all, loadRules(root), filterCapped(j, loadRules(root))) === 'author-fix') continue;
     }
     j.state = 'authored';
     j.renderedHash = fxHash(fxPath);
@@ -250,10 +251,10 @@ export function nextActions(root: string, m: BatchManifest, briefs: { key: { id:
     const b = briefs.find((x) => kstr(x.key) === k);
     switch (j.state) {
       case 'briefed': {
-        if (j.rounds > 0) {
-          const last = loadReviews(root, j.key).filter((r) => r.round === j.rounds && !('error' in r.result)).pop();
+        if (j.rounds > 0 || loadReviews(root, j.key).some((r) => !('error' in r.result))) {
+          const last = loadReviews(root, j.key).filter((r) => !('error' in r.result)).pop();
           const fixes = last && !('error' in last.result) ? last.result.fixes.map((f) => f.change).join('; ') : '';
-          return `${k}: fix: critic round ${j.rounds} (${last?.critic ?? '?'}): ${fixes || 'see factory/reviews'}`;
+          return `${k}: fix: critic round ${last?.round ?? j.rounds} (${last?.critic ?? '?'}): ${fixes || 'see factory/reviews'}`;
         }
         return `${k}: author: write ${variantPath(j.key).replace(/\.fx\.json$/, '.fx.ts')} (brief ${authorBriefPath(m.batch, j.key)})`;
       }

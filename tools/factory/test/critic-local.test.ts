@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { filterBatch } from '../src/commands/critic-local';
@@ -121,7 +121,7 @@ describe('factory critic-local <batch> --backend', () => {
     expect(existsSync(path)).toBe(true);
   });
 
-  it('a revise sends the job back to the author; three revises hand the last one to Opus; an error review changes nothing', async () => {
+  it('a revise sends the job back to the author; the retry cap hands it to Opus; an error review changes nothing', async () => {
     const f = batchRoot();
     const mp = join(f.root, 'factory/batches/b1.yaml');
     const bad = jevAnswer(1); // rubric 2 everywhere
@@ -130,15 +130,19 @@ describe('factory critic-local <batch> --backend', () => {
     const crit = (i: any) => jevCritique(i, cfg, { root: f.root, env: f.env });
     await filterBatch(f.root, 'b1', 'jev', crit);
     let m = readRecord(mp, BatchManifest);
-    expect(m.jobs[0]).toMatchObject({ state: 'briefed', rounds: 1 });
-    for (const round of [2, 3]) {
-      m.jobs[0]!.state = 'critic';
-      writeRecord(mp, m);
-      await filterBatch(f.root, 'b1', 'jev', crit);
-      m = readRecord(mp, BatchManifest);
-      expect(m.jobs[0]!.rounds).toBe(round);
-    }
-    expect(m.jobs[0]).toMatchObject({ state: 'critic', rounds: 3 }); // a final-round filter reject goes to the Opus critic, never to escalation
+    expect(m.jobs[0]).toMatchObject({ state: 'briefed', rounds: 0, filterRejects: 1 }); // a filter reject uses no Opus round
+    // the retry cap (guess 5): the 5th reject hands the job to Opus instead of back to the author
+    m.jobs[0]!.state = 'critic';
+    m.jobs[0]!.filterRejects = 4;
+    writeRecord(mp, m);
+    rmSync(join(f.root, 'factory/reviews/projectile/fireball/toon/round-1-jev.json'));
+    await filterBatch(f.root, 'b1', 'jev', crit);
+    m = readRecord(mp, BatchManifest);
+    expect(m.jobs[0]).toMatchObject({ state: 'critic', rounds: 0, filterRejects: 5 }); // never escalated by a filter
+    const calls = s.seen.length;
+    rmSync(join(f.root, 'factory/reviews/projectile/fireball/toon/round-1-jev.json'));
+    await filterBatch(f.root, 'b1', 'jev', crit);
+    expect(s.seen.length).toBe(calls); // capped: no more filtering this round
     // fresh batch: an unreachable server leaves the job in critic with an error record
     const g = batchRoot();
     const dead = (i: any) => jevCritique(i, { ...cfg, endpoint: 'http://127.0.0.1:1/x' }, { root: g.root, env: g.env, retryDelayMs: 1 });
@@ -181,5 +185,34 @@ describe('factory critic-local <batch> --backend', () => {
     expect(calls).toBe(1);
     const r = readRecord(join(f.root, 'factory/reviews/projectile/fireball/toon/round-1-jev.json'), Review);
     expect((r.result as { notes: string }).notes).not.toMatch(/Judged/);
+  });
+});
+
+describe('only catalog-cell elements gate a job', () => {
+  it('isInfoElement: neutral is informational unless it is a catalog cell', async () => {
+    const { isInfoElement } = await import('../src/critic');
+    expect(isInfoElement('neutral', ['a/b:fire:toon:basic'])).toBe(true);
+    expect(isInfoElement('fire', ['a/b:fire:toon:basic'])).toBe(false);
+    expect(isInfoElement('neutral', ['a/b:neutral:toon:basic', 'a/b:fire:toon:basic'])).toBe(false); // negative control
+    expect(isInfoElement('neutral', [])).toBe(false);
+  });
+  it('the filter never judges the info element; the Opus brief marks it information only', async () => {
+    const { renderCriticBrief } = await import('../src/critic');
+    const f = fixture();
+    for (const el of ['fire', 'neutral']) {
+      const d = join(f.root, `out/factory/b1/web/${key.id}/${key.style}/${el}`);
+      mkdirSync(join(d, 'light'), { recursive: true });
+      png(join(d, 'sheet.png'), 300, 300);
+      png(join(d, 'light/sheet.png'), 300, 300);
+    }
+    const mp = join(f.root, 'factory/batches/b1.yaml');
+    writeRecord(mp, { v: 1, batch: 'b1', style: 'toon', created: 'x', branch: 'b1', localFilter: 'on', jobs: [{ key, cells: [`${key.id}:fire:toon:basic`], state: 'critic', rounds: 0 }] });
+    writeRecord(join(f.root, 'tools/factory/rules.json'), JSON.parse(readFileSync(join(repoRoot(), 'tools/factory/rules.json'), 'utf8')));
+    const seen: (string | undefined)[] = [];
+    await filterBatch(f.root, 'b1', 'jev', async (i) => { seen.push(i.element); return { v: 1, key: i.key, fxHash: 'h', round: i.round, critic: 'jev', model: 'm', at: 'n', result: result(1, GOOD) } as never; });
+    expect(seen).toEqual(['fire']);
+    const p = criticPaths('b1', key, f.root, [`${key.id}:fire:toon:basic`]);
+    expect(renderCriticBrief(key, 1, p, repoRoot()).split(String.fromCharCode(10)).find((l) => l.startsWith('- neutral'))).toContain('information only');
+    expect(renderCriticBrief(key, 1, criticPaths('b1', key, f.root, [`${key.id}:neutral:toon:basic`]), repoRoot())).not.toMatch(/information only/);
   });
 });

@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { batchGate, nextStep, planCriticBriefs, recordReview, renderCriticBrief, criticPaths } from '../src/critic';
+import { batchGate, nextRound, nextStep, planCriticBriefs, recordReview, renderCriticBrief, criticPaths } from '../src/critic';
 import { BatchManifest, readRecord, writeRecord } from '../src/records';
 import { repoRoot } from '../src/repo';
 import { BAD, GOOD, key, result, review } from './helpers';
@@ -16,24 +16,29 @@ describe('nextStep', () => {
     expect(nextStep(rs, R)).toBe('author-fix');
     expect(nextStep([...rs, review(3, 'opus', BAD)], R)).toBe('escalate');
   });
-  it('local reject counts as a round', () => {
-    const rs = [review(1, 'local', BAD), review(2, 'local', BAD), review(3, 'local', BAD)];
-    expect(nextStep(rs.slice(0, 1), R)).toBe('author-fix');
-    expect(nextStep(rs.slice(0, 2), R)).toBe('author-fix');
+  it('local reject sends the job back and uses no round', () => {
+    const rs = [review(1, 'local', BAD)];
+    expect(nextStep(rs, R)).toBe('author-fix');
   });
-  it('Jev reject in final round yields an Opus brief, not escalation', () => {
+  it('Jev reject in final round yields an Opus brief, not escalation (after the retry cap), and never escalates', () => {
     const jev = (round: 1 | 2 | 3) => ({ ...review(round, 'local', BAD), critic: 'jev' as const });
-    const rs = [jev(1), jev(2), jev(3)];
-    expect(nextStep(rs, R)).toBe('opus');
-    // the local filter is a filter too
-    expect(nextStep([review(1, 'local', BAD), review(2, 'local', BAD), review(3, 'local', BAD)], R)).toBe('opus');
+    const opusPrior = [review(1, 'opus', BAD), review(2, 'opus', BAD)];
+    // final Opus round (3): a Jev reject goes back to the author and uses no round
+    expect(nextStep([...opusPrior, jev(3)], R)).toBe('author-fix');
+    // filter retries used up: the job goes to Opus
+    expect(nextStep([...opusPrior, jev(3)], R, true)).toBe('opus');
     const root = mkdtempSync(join(tmpdir(), 'fx-jev3-'));
-    const m: BatchManifest = { v: 1, batch: 'b1', style: 'toon', created: 'x', branch: 'b1', localFilter: 'on', jobs: [{ key, cells: [], state: 'critic', rounds: 3 }] };
-    for (const r of rs) writeRecord(join(root, `factory/reviews/projectile/fireball/toon/round-${r.round}-jev.json`), r);
+    const m: BatchManifest = { v: 1, batch: 'b1', style: 'toon', created: 'x', branch: 'b1', localFilter: 'on', jobs: [{ key, cells: [], state: 'critic', rounds: 2, filterRejects: 5 }] };
+    for (const r of [...opusPrior, jev(3)]) writeRecord(join(root, `factory/reviews/projectile/fireball/toon/round-${r.round}-${r.critic}.json`), r);
     expect(planCriticBriefs(root, m, R, repoRoot()).map((p) => p.round)).toEqual([3]);
-    // negative control: a round-1 Jev reject goes back to the author and gets no Opus brief
-    for (const r of [2, 3]) rmSync(join(root, `factory/reviews/projectile/fireball/toon/round-${r}-jev.json`));
-    expect(nextStep([jev(1)], R)).toBe('author-fix');
+    // negative control: below the cap the same job gets no Opus brief... (the effect file is missing here, so it counts as changed: brief)
+    expect(nextStep([jev(1), jev(1), jev(1)], R)).toBe('author-fix'); // filter rejects never add up to a round or an escalation
+  });
+  it('filter rejects do not use Opus rounds: three Jev rejects then an Opus fail is still Opus round 1', () => {
+    const jev = { ...review(1, 'local', BAD), critic: 'jev' as const };
+    expect(nextRound([jev, { ...jev, at: 'later' }], R)).toBe(1);
+    expect(nextRound([jev, review(1, 'opus', BAD)], R)).toBe(2);
+    expect(nextStep([jev, review(1, 'opus', BAD)], R)).toBe('author-fix');
   });
   it('Opus fail in final round escalates, also after a Jev reject in the same round', () => {
     const jev3 = { ...review(3, 'local', BAD), critic: 'jev' as const };
@@ -123,12 +128,14 @@ describe('recordReview', () => {
 });
 
 describe('planCriticBriefs after an author fix', () => {
-  it('a job back in state critic after a round-1 revise gets a round-2 brief (a Jev or local revise too)', () => {
+  it('a job back in state critic after a round-1 Opus revise gets a round-2 brief; a Jev revise does not use a round (round 1)', () => {
     const root = mkdtempSync(join(tmpdir(), 'fx-t7-'));
     const m: BatchManifest = { v: 1, batch: 'b1', style: 'toon', created: 'x', branch: 'b1', localFilter: 'off',
       jobs: [{ key, cells: [], state: 'critic', rounds: 1 }] };
-    writeRecord(join(root, 'factory/reviews/projectile/fireball/toon/round-1-jev.json'), { ...review(1, 'local', BAD), critic: 'jev' });
+    writeRecord(join(root, 'factory/reviews/projectile/fireball/toon/round-1-opus.json'), review(1, 'opus', BAD));
     expect(planCriticBriefs(root, m, R, repoRoot()).map((p) => p.round)).toEqual([2]);
+    writeRecord(join(root, 'factory/reviews/projectile/fireball/toon/round-2-jev.json'), { ...review(2, 'local', BAD), critic: 'jev' });
+    expect(planCriticBriefs(root, m, R, repoRoot()).map((p) => p.round)).toEqual([2]); // effect file unknown here: counts as changed
   });
 });
 

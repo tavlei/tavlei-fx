@@ -200,7 +200,7 @@ describe('runBatch', () => {
     expect(res2.actions.join('\n')).toMatch(/a\/one\/toon: critic: round 2/);
   });
 
-  it('a Jev reject sends the job back to the author with the round counted', async () => {
+  it('a Jev reject sends the job back to the author and uses no Opus round', async () => {
     const root = batchRepo('authored');
     const res = await runBatch('b001-toon', {
       root, exec: renderStub(root), log, filter: 'jev',
@@ -216,9 +216,9 @@ describe('runBatch', () => {
     });
     const j = res.manifest.jobs[0]!;
     expect(j.state).toBe('briefed');
-    expect(j.rounds).toBe(1);
+    expect(j.rounds).toBe(0);
     expect(existsSync(join(root, 'out/factory/b001-toon/critic/a/one/toon/round-1.md'))).toBe(false);
-    expect(res.actions.join('\n')).toMatch(/a\/one\/toon: fix: critic round 1/);
+    expect(res.actions.join('\n')).toMatch(/a\/one\/toon: fix: critic round 1 \(jev\)/);
   });
 });
 

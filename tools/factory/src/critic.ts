@@ -7,7 +7,7 @@ import type { Rules, VariantKey } from './records';
 import { batchRoot, defaultElement, renderDir } from './layout';
 import { fxHash, repoRoot, variantPath } from './repo';
 
-export type ElementPaths = CriticPaths & { element: string };
+export type ElementPaths = CriticPaths & { element: string; /** Rendered for information only: its verdicts never gate the job. */ info?: boolean };
 export type CriticPaths = { darkSheet: string; lightSheet: string; gif: string; checkJson: string; /** Every rendered element, default first (only when criticPaths could list the render dir). */ elements?: ElementPaths[] };
 
 /** Element render dirs of a variant (those with a sheet.png), the default element first. */
@@ -19,13 +19,23 @@ export function renderedElements(batch: string, k: VariantKey, root: string = re
   return [...names.filter((n) => n === first), ...names.filter((n) => n !== first)];
 }
 
+/**
+ * Only elements that are catalog cells of the job gate it (Claude, 06.12). The auto-added `neutral` render is for
+ * information only unless `neutral` is itself a catalog cell. Cell keys are `<id>:<element>:<style>:<intensity>`;
+ * with no cells known every element gates.
+ */
+export function isInfoElement(element: string, cells?: string[]): boolean {
+  return !!cells?.length && element === 'neutral' && !cells.some((c) => c.split(':')[1] === 'neutral');
+}
+
 /** The renders a critic looks at: the batch layout of T6 (src/layout.ts), defaultElement dir, repo-relative. */
-export function criticPaths(batch: string, k: VariantKey, root: string = repoRoot()): CriticPaths {
+export function criticPaths(batch: string, k: VariantKey, root: string = repoRoot(), cells?: string[]): CriticPaths {
   const at = (element: string) => {
     const d = renderDir(batchRoot(batch), 'web', k, element);
-    return { element, darkSheet: `${d}/sheet.png`, lightSheet: `${d}/light/sheet.png`, gif: `${d}/anim.gif`, checkJson: `${d}/check.json` };
+    return { element, ...(isInfoElement(element, cells) ? { info: true } : {}), darkSheet: `${d}/sheet.png`, lightSheet: `${d}/light/sheet.png`, gif: `${d}/anim.gif`, checkJson: `${d}/check.json` };
   };
   const { element: _e, ...main } = at(defaultElement(k, root));
+  delete (main as { info?: boolean }).info;
   const elements = renderedElements(batch, k, root).map(at);
   return elements.length ? { ...main, elements } : main;
 }
@@ -40,7 +50,7 @@ export const criticBriefPath = (batch: string, k: VariantKey, round: number): st
 export function elementList(paths: CriticPaths): string {
   const els = paths.elements ?? [];
   if (els.length < 2) return '(one element: the files above)';
-  return els.map((e, i) => `- ${e.element}${i === 0 ? ' (default, the files above)' : ''}: dark \`${e.darkSheet}\`, light \`${e.lightSheet}\`, gif \`${e.gif}\`, checks \`${e.checkJson}\``).join('\n');
+  return els.map((e, i) => `- ${e.element}${i === 0 ? ' (default, the files above)' : ''}${e.info ? ' (information only: do not score it, it must not affect the verdict)' : ''}: dark \`${e.darkSheet}\`, light \`${e.lightSheet}\`, gif \`${e.gif}\`, checks \`${e.checkJson}\``).join('\n');
 }
 
 export function renderCriticBrief(k: VariantKey, round: number, paths: CriticPaths, root: string = repoRoot(), maxRounds = 3): string {
@@ -68,36 +78,35 @@ export function loadReviews(root: string, k: VariantKey): Review[] {
 const failed = (r: Review): boolean => !('error' in r.result);
 
 /**
- * Next step for one variant. A round = local filter then, if it passes, the Opus critic. A filter (local, Jev) reject before the
- * final round ends the round and counts; in the final round the job still goes to the Opus critic. An `error` review is not a round and never a pass. With no review yet the answer is `opus`: when the
- * manifest says localFilter "on", the caller runs the local filter first (T7), and a local error also falls to `opus`.
+ * Next step for one variant. Only Opus critic reviews are rounds (Claude, 06.12): the round limit counts them alone.
+ * Jev and local reviews are filters for the coming Opus round (their round number is topOpus+1): a reject sends the
+ * job back to the author without using a round, a pass hands it to Opus. After `filterCapped` rejects (rules
+ * filterRetryMax, a guess) the job goes to Opus anyway. Only an Opus failure in the final round escalates. An `error`
+ * review is not a review. With no review yet the answer is `opus`.
  */
-export function nextStep(reviews: Review[], rules: Pick<Rules, 'maxRounds' | 'critic'>): 'author-fix' | 'opus' | 'pass' | 'escalate' {
+export function nextStep(reviews: Review[], rules: Pick<Rules, 'maxRounds' | 'critic'>, filterCapped = false): 'author-fix' | 'opus' | 'pass' | 'escalate' {
   const real = reviews.filter(failed);
-  const top = real.reduce((m, r) => Math.max(m, r.round), 0);
-  if (!top) return 'opus';
-  const inRound = real.filter((r) => r.round === top);
-  const opus = inRound.find((r) => r.critic === 'opus');
-  const out = (revise: boolean) => (!revise ? null : top >= rules.maxRounds ? 'escalate' : 'author-fix');
-  if (opus) {
-    const res = opus.result as CriticResult;
-    return criticPasses(res, rules) && res.verdict === 'pass' ? 'pass' : (out(true) as 'author-fix' | 'escalate');
+  const opus = real.filter((r) => r.critic === 'opus');
+  const top = opus.reduce((m, r) => Math.max(m, r.round), 0);
+  const filters = real.filter((r) => r.critic !== 'opus' && r.round === top + 1);
+  if (filters.length) {
+    const revise = filters.some((r) => (r.result as CriticResult).verdict !== 'pass');
+    return revise && !filterCapped ? 'author-fix' : 'opus';
   }
-  // First filters (local VLM, Jev) only decide revise or hand-off, by the filter rule written into their verdict. Any
-  // revise ends the round; a filter pass never passes a variant, only the Opus critic does.
-  // Orchestrator ruling (Claude, 06.12): only an Opus critic decides. A filter reject before the final round sends the job back to
-  // the author; in the final round it still goes to the Opus critic, and only an Opus failure there escalates.
-  const revise = inRound.some((r) => (r.result as CriticResult).verdict !== 'pass');
-  return revise && top < rules.maxRounds ? 'author-fix' : 'opus';
+  const last = opus.find((r) => r.round === top);
+  if (!last) return 'opus';
+  const res = last.result as CriticResult;
+  if (criticPasses(res, rules) && res.verdict === 'pass') return 'pass';
+  return top >= rules.maxRounds ? 'escalate' : 'author-fix';
 }
 
-/** The round the next critic brief is for: same round after a local pass, else one more than the last real review. */
-export function nextRound(reviews: Review[], rules: Pick<Rules, 'maxRounds' | 'critic'>): number {
-  const real = reviews.filter(failed);
-  const top = real.reduce((m, r) => Math.max(m, r.round), 0);
-  if (!top) return 1;
-  return nextStep(reviews, rules) === 'opus' ? top : top + 1;
+/** The Opus round the next critic brief is for: one more than the last real Opus review. */
+export function nextRound(reviews: Review[], _rules?: Pick<Rules, 'maxRounds' | 'critic'>): number {
+  return reviews.filter((r) => failed(r) && r.critic === 'opus').reduce((m, r) => Math.max(m, r.round), 0) + 1;
 }
+
+/** True once a job used up its filter retries for this Opus round (rules.filterRetryMax, a guess). */
+export const filterCapped = (job: { filterRejects?: number }, rules: Pick<Rules, 'filterRetryMax'>): boolean => (job.filterRejects ?? 0) >= (rules.filterRetryMax ?? 5);
 
 export type Gate = { passRate: number; stop: boolean; finished: number; passed: number; escalated: VariantKey[] };
 /**
@@ -152,6 +161,15 @@ export function recordReview(jsonPath: string, k: VariantKey, critic: 'opus', op
   return review;
 }
 
+/** A filter review of the coming round rejected the effect as it is now. A missing effect file counts as not current. */
+function filterRejectsCurrent(root: string, j: { key: VariantKey }, rs: Review[]): boolean {
+  const fx = join(root, variantPath(j.key));
+  if (!existsSync(fx)) return false;
+  const cur = fxHash(fx);
+  const top = nextRound(rs);
+  return rs.some((r) => failed(r) && r.critic !== 'opus' && r.round === top && r.fxHash === cur && (r.result as CriticResult).verdict !== 'pass');
+}
+
 export type BriefPlan = { key: VariantKey; round: number; path: string; text: string };
 
 /** One brief per job in state `critic` whose next step is `opus`. Never a brief beyond maxRounds. */
@@ -161,13 +179,15 @@ export function planCriticBriefs(root: string, m: BatchManifest, rules: Rules, t
     if (j.state !== 'critic') continue;
     const rs = loadReviews(root, j.key);
     // State `critic` = the author has fixed after a revise (`author-fix`: next round) or the filter handed over (`opus`).
-    const step = nextStep(rs, rules);
+    const step = nextStep(rs, rules, filterCapped(j, rules));
     if (step === 'pass' || step === 'escalate') continue;
+    // a filter reject of the current effect sends the job back to the author: no Opus brief
+    if (step === 'author-fix' && filterRejectsCurrent(root, j, rs)) continue;
     const round = nextRound(rs, rules);
     if (round > rules.maxRounds) continue;
     out.push({
       key: j.key, round, path: criticBriefPath(m.batch, j.key, round),
-      text: renderCriticBrief(j.key, round, criticPaths(m.batch, j.key, root), templateRoot, rules.maxRounds),
+      text: renderCriticBrief(j.key, round, criticPaths(m.batch, j.key, root, j.cells), templateRoot, rules.maxRounds),
     });
   }
   return out;
