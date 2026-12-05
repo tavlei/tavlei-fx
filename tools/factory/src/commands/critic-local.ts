@@ -30,7 +30,7 @@ export async function filterBatch(root: string, batch: string, backend: 'jev' | 
     const out = filterReviewPath(job.key, round, backend);
     // never overwrite a real review; an earlier error review is retried
     if (existsSync(join(root, out)) && !('error' in readRecord(join(root, out), Review).result)) continue;
-    const p = criticPaths(batch, job.key);
+    const p = criticPaths(batch, job.key, root);
     const checksPath = join(root, p.checkJson);
     const review = await critique({
       key: job.key,

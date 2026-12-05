@@ -17,7 +17,7 @@ export async function run(args: string[]): Promise<number> {
   const m = readRecord(join(root, `factory/batches/${batch}.yaml`), BatchManifest);
   const out: string[] = [];
   for (const j of m.jobs.filter((x) => x.state === 'escalated')) {
-    const e = escalation('effect', { key: j.key, reviews: loadReviews(root, j.key), paths: criticPaths(batch, j.key) });
+    const e = escalation('effect', { key: j.key, reviews: loadReviews(root, j.key), paths: criticPaths(batch, j.key, root) });
     out.push(writeEscalation(root, `${batch}-${j.key.id.replace(/\//g, '-')}-${j.key.style}`, e));
   }
   const gate = batchGate(m, rules);
