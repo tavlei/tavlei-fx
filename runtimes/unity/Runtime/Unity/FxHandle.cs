@@ -59,7 +59,7 @@ namespace Tavlei.Fx
             {
                 systems[i] = byName[fx.Emitters[i].Id];
                 withChildren[i] = Modules.SubEmitters.HasSubs(fx.Emitters[i]);
-                lifeValues[i] = Modules.LifeValues.TakeOver(systems[i]);
+                lifeValues[i] = Modules.LifeValues.TakeOver(systems[i], fx.Emitters[i]);
                 drawOrder[i] = Modules.ParticleDrawOrder.For(systems[i], fx.Emitters[i]);
                 if (!fx.Emitters[i].Sub)
                 {

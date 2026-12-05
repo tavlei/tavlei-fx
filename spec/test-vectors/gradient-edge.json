@@ -1,0 +1,49 @@
+{
+  "about": "Colour over lifetime at a hard band edge (two keys at one t). three.quarks (the web reference, runtimes/web/src/quarks-map.ts) draws the later key's colour from the edge on: at the edge itself and at a fraction a rounding below it, which is where a step-aligned particle lands (pickup/coin pop, life 0.2: after 7 steps of 1/60 quarks evaluates at 0.49999999999999994). Unity drew the earlier colour there (pop at frame 1: colorDelta 85.8). 'want' is the key whose colour (and alpha) the sample shows. Checked against quarks in runtimes/web/test/quarks-map.test.ts and against Unity's gradient in runtimes/unity-testbed/Assets/Tests/EditMode/ParityTests.cs.",
+  "cases": [
+    {
+      "name": "pickup/coin pop: edge at 0.5",
+      "keys": [
+        { "t": 0, "color": "#dcdce0", "a": 1 },
+        { "t": 0.5, "color": "#dcdce0", "a": 1 },
+        { "t": 0.5, "color": "#a8a8b0", "a": 1 },
+        { "t": 1, "color": "#a8a8b0", "a": 1 }
+      ],
+      "samples": [
+        { "t": 0.25, "want": 0 },
+        { "t": 0.49, "want": 1 },
+        { "t": 0.49999999999999994, "want": 2 },
+        { "t": 0.5, "want": 2 },
+        { "t": 0.51, "want": 2 }
+      ]
+    },
+    {
+      "name": "pickup/coin glint: edge at 0.6",
+      "keys": [
+        { "t": 0, "color": "#fafafc", "a": 1 },
+        { "t": 0.6, "color": "#fafafc", "a": 1 },
+        { "t": 0.6, "color": "#dcdce0", "a": 1 },
+        { "t": 1, "color": "#dcdce0", "a": 1 }
+      ],
+      "samples": [
+        { "t": 0.59, "want": 1 },
+        { "t": 0.6, "want": 2 },
+        { "t": 0.61, "want": 2 }
+      ]
+    },
+    {
+      "name": "alpha edge at 0.25",
+      "keys": [
+        { "t": 0, "color": "#ff0000", "a": 1 },
+        { "t": 0.25, "color": "#ff0000", "a": 1 },
+        { "t": 0.25, "color": "#0000ff", "a": 0.5 },
+        { "t": 1, "color": "#0000ff", "a": 0.5 }
+      ],
+      "samples": [
+        { "t": 0.2, "want": 0 },
+        { "t": 0.25, "want": 2 },
+        { "t": 0.3, "want": 2 }
+      ]
+    }
+  ]
+}
