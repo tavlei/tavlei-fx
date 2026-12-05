@@ -7,7 +7,7 @@ import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** taxonomy/element.yaml ramp of neutral, dark to light. */
-const P = ['#26262b', '#6b6b73', '#a8a8b0', '#dcdce0', '#fafafc'] as const;
+const P = ['#14161e', '#2c3a52', '#4f6a94', '#a6bcd8', '#f2f6fc'] as const;
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
