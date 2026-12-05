@@ -34,7 +34,8 @@ const look = (p: Palette): Record<string, Gradient> => ({
   lances: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 1]]),
   flash_outline: bandsAt([[0, p[0], 1]]),
   flash: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
-  core: bandsAt([[0, '#ffffff', 1], [0.5, p[4], 1]]),
+  core_outline: bandsAt([[0, p[0], 1]]),
+  core: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   sparkles: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
 });
 
@@ -63,31 +64,32 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
-    // A flat ring blown forward off the hand, seen side-on (normal along the firing line), with an outline ring.
+    // A hard ring blown forward off the hand, facing the camera (a flat one on the firing line is edge-on), with an
+    // outline ring under it.
     id: 'ring_outline', phase: 'impact', ...at, ...once(0.01),
-    lifetime: 0.22, size: 1, rotation3d: [0, 0, 90], velocity: [2.2, 0, 0],
+    lifetime: 0.22, size: 1.5, velocity: [2.2, 0, 0],
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.3, 0.9], [1, 1.2]],
-    render: { mode: 'mesh', mesh: { procedural: 'ring', inner: 0.34, outer: 0.5, segments: 40 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'ring', phase: 'impact', ...at, ...once(0.01),
-    lifetime: 0.22, size: 1, rotation3d: [0, 0, 90], velocity: [2.2, 0, 0],
+    lifetime: 0.22, size: 1.35, velocity: [2.2, 0, 0],
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.3, 0.9], [1, 1.2]],
-    render: { mode: 'mesh', mesh: { procedural: 'ring', inner: 0.37, outer: 0.47, segments: 40 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     // Petals: a fan of hard discs shot forward, stretched by speed into flame petals, with outline petals under them.
     id: 'lances_outline', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.12, 0.16], speed: [1.2, 2], size: [0.34, 0.4], bursts: [{ time: 0, count: 5 }],
+    lifetime: [0.18, 0.24], speed: [1.2, 2], size: [0.52, 0.6], bursts: [{ time: 0, count: 5 }],
     shape: { type: 'sphere', radius: 0.05 }, space: 'local', velocity: [4.5, 0, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.15], [0.3, 1], [1, 0.2]],
     render: { mode: 'stretched', stretch: 0.07, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'lances', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.12, 0.16], speed: [1.2, 2], size: [0.24, 0.3], bursts: [{ time: 0, count: 5 }],
+    lifetime: [0.18, 0.24], speed: [1.2, 2], size: [0.38, 0.46], bursts: [{ time: 0, count: 5 }],
     shape: { type: 'sphere', radius: 0.05 }, space: 'local', velocity: [4.5, 0, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.15], [0.3, 1], [1, 0.2]],
     render: { mode: 'stretched', stretch: 0.06, texture: 'disc', blend: 'alpha', intensity: 1 },
@@ -95,27 +97,33 @@ const emitters: Emitter[] = [
   {
     // Flash burst: six rays (the long pair on the firing line), outlined, pops past full size and is gone in ~2 frames.
     id: 'flash_outline', phase: 'impact', ...at, ...once(),
-    lifetime: 0.1, size: 1.5, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.1, size: 1.9, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.25, 1.2], [1, 0.3]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'flash', phase: 'impact', ...at, ...once(),
-    lifetime: 0.1, size: 1.18, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.1, size: 1.5, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.25, 1.2], [1, 0.3]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   },
   {
-    // Hot core at the hand: pure white only on the first frame.
+    id: 'core_outline', phase: 'impact', ...at, ...once(),
+    lifetime: 0.12, size: 0.7, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1.2], [0.5, 0.95], [1, 0]],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  },
+  {
+    // Hot core at the hand: cream, outlined so it holds on light.
     id: 'core', phase: 'impact', ...at, ...once(),
-    lifetime: 0.1, size: 0.42, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.12, size: 0.5, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 1.2], [0.5, 0.9], [1, 0]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     // Sparkles sprayed forward in a cone, popping, drifting and shrinking away.
     id: 'sparkles', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.22, 0.34], speed: [0.6, 1.2], size: [0.24, 0.34], bursts: [{ time: 0.01, count: 6 }], rotation: [-25, 25],
+    lifetime: [0.22, 0.34], speed: [0.6, 1.2], size: [0.34, 0.46], bursts: [{ time: 0.01, count: 6 }], rotation: [-25, 25],
     shape: { type: 'sphere', radius: 0.1 }, space: 'local', velocity: [2.4, 0.3, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.15, 1.2], [0.45, 0.9], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
@@ -129,8 +137,8 @@ export default defineEffect({
   duration: 0.5,
   seed: 1,
   phases: [
-    { name: 'impact', start: 0, end: 0.1 },
-    { name: 'dissipation', start: 0.1, end: 0.5 },
+    { name: 'impact', start: 0, end: 0.12 },
+    { name: 'dissipation', start: 0.12, end: 0.5 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'arcane',

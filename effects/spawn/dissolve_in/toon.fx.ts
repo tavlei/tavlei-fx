@@ -25,9 +25,14 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
+/** Last band steps down, then fades to nothing at the end of life (no pop-off). */
+const fadeOut = (g: Gradient): Gradient => [...g.slice(0, -1), { ...g[g.length - 1]!, a: 0 }];
+
 const look = ({ p, body }: { p: Palette; body: string }): Record<string, Gradient> => ({
-  rune: bandsAt([[0, p[2], 0.95], [0.7, p[1], 0.8], [0.88, p[1], 0.4]]),
-  rune_star: bandsAt([[0, p[1], 0.9], [0.7, p[0], 0.7], [0.88, p[0], 0.35]]),
+  rune: fadeOut(bandsAt([[0, p[2], 0.95], [0.7, p[1], 0.8], [0.8, p[1], 0.55], [0.9, p[1], 0.3]])),
+  rune_star: fadeOut(bandsAt([[0, p[1], 0.9], [0.7, p[0], 0.7], [0.8, p[0], 0.5], [0.9, p[0], 0.25]])),
+  whole_outline: fadeOut(bandsAt([[0, p[0], 1], [0.6, p[0], 0.7]])),
+  whole: fadeOut(bandsAt([[0, p[2], 1], [0.2, p[1], 1], [0.6, p[1], 0.7]])),
   glow: [{ t: 0, color: p[2], a: 0 }, { t: 0.5, color: p[2], a: 0.2 }, { t: 1, color: p[2], a: 0.3 }],
   outline: bandsAt([[0, p[0], 1]]),
   rim: bandsAt([[0, p[2], 1], [0.5, p[3], 1]]),
@@ -80,18 +85,23 @@ const emitters: Emitter[] = [
   { id: 'outline', phase: 'impact', anchor: 'source', colorOverLifetime: [], ...capsule(0.84, 'build_early') } as Emitter,
   { id: 'rim', phase: 'impact', anchor: 'source', colorOverLifetime: [], ...capsule(0.8, 'build_mid') } as Emitter,
   { id: 'body', phase: 'impact', anchor: 'source', colorOverLifetime: [], ...capsule(0.76, 'build') } as Emitter,
+  // The finished unit holds through the pop and fades out over the tail (stand-in only; no dissolve noise).
+  { id: 'whole_outline', phase: 'dissipation', anchor: 'source', colorOverLifetime: [], ...capsule(0.84, 'x'), lifetime: 0.47,
+    render: { mode: 'stretched', stretch: 105, texture: 'disc', blend: 'alpha', intensity: 1 } } as Emitter,
+  { id: 'whole', phase: 'dissipation', anchor: 'source', colorOverLifetime: [], ...capsule(0.76, 'x'), lifetime: 0.47,
+    render: { mode: 'stretched', stretch: 105, texture: 'disc', blend: 'alpha', intensity: 1 } } as Emitter,
   {
     // The pop when the unit is whole: a hard ring at body height snapping out.
     id: 'ring_outline', phase: 'dissipation', anchor: 'source', ...pop,
-    lifetime: 0.22, size: 1.95, velocity: [0, 4.5, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.22, size: 1.95, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.4], [0.35, 0.95], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'ring', phase: 'dissipation', anchor: 'source', ...pop,
-    lifetime: 0.22, size: 1.82, velocity: [0, 4.5, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.22, size: 1.82, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.4], [0.35, 0.95], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     // Anticipation: sparkle motes rush in from a wide sphere (negative speed = inward) while the rune opens.

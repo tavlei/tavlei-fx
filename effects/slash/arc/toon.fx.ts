@@ -67,8 +67,32 @@ const WINDUP_R = 2.2;
 
 const arcMesh = (width: number, arc: number, radius = REACH) => ({ procedural: 'crescent' as const, radius, width, arc, segments: 56 });
 const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0, size: 1 });
-/** The contact blade: held still ~3 frames, then a slight drift outward as it dissolves. */
-const hold: [number, number][] = [[0, 0.97], [0.15, 1], [1, 1.02]];
+
+/** The swing is three overlapping crescent segments, each yawed further along the arc and born a few frames after the
+ * last, so the blade is drawn across the target from the wind-up side (clean hard edges, no noise dissolve). */
+const SEGS = [
+  { yaw: 22, at: 0 },
+  { yaw: 0, at: 0.035 },
+  { yaw: -22, at: 0.07 },
+];
+const BLADE_PARTS = [
+  { id: 'outline', width: 0.95, arc: 72, radius: REACH, life: 0.4 },
+  { id: 'body', width: 0.8, arc: 68, radius: REACH - 0.05, life: 0.37 },
+  { id: 'edge', width: 0.3, arc: 60, radius: REACH - 0.08, life: 0.26 },
+];
+const blade = (i: number, seg: { yaw: number; at: number }): Emitter[] =>
+  BLADE_PARTS.map((q) => ({
+    id: `${q.id}_${i}`, phase: 'impact' as const, anchor: 'source' as const, aim: true, ...once(seg.at),
+    lifetime: q.life, rotation3d: [LEAN, seg.yaw, 0] as [number, number, number],
+    shape: { type: 'point' as const }, space: 'local' as const, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.9], [0.1, 1.04], [0.45, 1], [1, 0]] as [number, number][],
+    render: { mode: 'mesh' as const, mesh: arcMesh(q.width, q.arc, q.radius), texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 },
+  }));
+/** Gradients per segment: `outline` -> `outline_0`, `outline_1`, ... */
+const fan = (g: Record<string, Gradient>): Record<string, Gradient> => ({
+  ...Object.fromEntries(Object.entries(g).filter(([k]) => !BLADE_PARTS.some((q) => q.id === k))),
+  ...Object.fromEntries(SEGS.flatMap((_, i) => BLADE_PARTS.map((q) => [`${q.id}_${i}`, g[q.id]!]))),
+});
 
 // Draw order: emitters that share a texture and blend share a batch, and batches draw in the order of their first
 // emitter: puffs (puff), blade bands (disc-masked crescent meshes, outline → body → edge), rings, flash stars, sparks.
@@ -76,7 +100,7 @@ const emitters: Emitter[] = [
   {
     // Puffs: a few small lobed puffs left hanging along the end of the cut, the last layer to go.
     id: 'puffs', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.5, 0.62], speed: [0.3, 0.6], size: [0.34, 0.46], bursts: [{ time: 0.04, count: 4 }], rotation: [0, 360],
+    lifetime: [0.5, 0.62], speed: [0.3, 0.6], size: [0.34, 0.46], bursts: [{ time: 0.1, count: 4 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [-0.7, 0.5, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.2, 1], [1, 0.6]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
@@ -85,46 +109,26 @@ const emitters: Emitter[] = [
     // Wind-up: a thin dark-outlined crescent higher up the arc, coming down, head first.
     id: 'windup_outline', phase: 'anticipation', anchor: 'source', aim: true, ...once(),
     lifetime: 0.1, rotation3d: [WINDUP[0], WINDUP[1], WINDUP[2]],
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [1, 1.1]],
     render: { mode: 'mesh', mesh: arcMesh(0.5, 38, WINDUP_R), texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'windup', phase: 'anticipation', anchor: 'source', aim: true, ...once(),
     lifetime: 0.1, rotation3d: [WINDUP[0], WINDUP[1], WINDUP[2]],
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [1, 1.1]],
     render: { mode: 'mesh', mesh: arcMesh(0.36, 36, WINDUP_R - 0.04), texture: 'disc', blend: 'alpha', intensity: 1 },
   },
-  {
-    // The blade smear at contact, outline band: the widest, darkest crescent.
-    id: 'outline', phase: 'impact', anchor: 'source', aim: true, ...once(),
-    lifetime: 0.46, rotation3d: [TILT[0], TILT[1], TILT[2]],
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: hold,
-    render: { mode: 'mesh', mesh: arcMesh(0.95, ARC + 4), texture: 'disc', blend: 'alpha', intensity: 1, material: 'cut' },
-  },
-  {
-    // Mid band: the element's saturated colour.
-    id: 'body', phase: 'impact', anchor: 'source', aim: true, ...once(),
-    lifetime: 0.43, rotation3d: [TILT[0], TILT[1], TILT[2]],
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: hold,
-    render: { mode: 'mesh', mesh: arcMesh(0.8, ARC, REACH - 0.05), texture: 'disc', blend: 'alpha', intensity: 1, material: 'cut' },
-  },
-  {
-    // Leading edge: a thin near-white band on the outside of the arc, the brightest value; erodes first.
-    id: 'edge', phase: 'impact', anchor: 'source', aim: true, ...once(),
-    lifetime: 0.3, rotation3d: [TILT[0], TILT[1], TILT[2]],
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: hold,
-    render: { mode: 'mesh', mesh: arcMesh(0.3, ARC - 6, REACH - 0.08), texture: 'disc', blend: 'alpha', intensity: 1, material: 'cut' },
-  },
+  ...SEGS.flatMap((seg, i) => blade(i, seg)),
   {
     // Contact ring, outline band behind: snaps out at the target.
-    id: 'ring_outline', phase: 'impact', anchor: 'target', aim: true, ...once(0.01),
+    id: 'ring_outline', phase: 'impact', anchor: 'target', aim: true, ...once(0.08),
     lifetime: 0.2, size: 1.3,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.15]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'ring', phase: 'impact', anchor: 'target', aim: true, ...once(0.01),
+    id: 'ring', phase: 'impact', anchor: 'target', aim: true, ...once(0.08),
     lifetime: 0.2, size: 1.2,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.15]],
@@ -132,14 +136,14 @@ const emitters: Emitter[] = [
   },
   {
     // Contact flash: a banded four-point star with an outline, pops past full size, ~3 frames.
-    id: 'flash_outline', phase: 'impact', anchor: 'target', aim: true, ...once(),
+    id: 'flash_outline', phase: 'impact', anchor: 'target', aim: true, ...once(0.07),
     lifetime: 0.12, size: 1.35, rotation: 20,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.2, 1.25], [0.55, 1], [1, 0.15]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'flash', phase: 'impact', anchor: 'target', aim: true, ...once(),
+    id: 'flash', phase: 'impact', anchor: 'target', aim: true, ...once(0.07),
     lifetime: 0.12, size: 1.15, rotation: 20,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.2, 1.25], [0.55, 1], [1, 0.15]],
@@ -148,7 +152,7 @@ const emitters: Emitter[] = [
   {
     // Sparks thrown off the contact along the swing, falling and skipping off the ground.
     id: 'sparks', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 14,
-    lifetime: [0.25, 0.4], speed: [1.6, 3], size: [0.05, 0.07], bursts: [{ time: 0, count: 10 }],
+    lifetime: [0.25, 0.4], speed: [1.6, 3], size: [0.05, 0.07], bursts: [{ time: 0.07, count: 10 }],
     shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [-1.3, 1.2, 0], gravity: 9,
     collision: { plane: 'ground', bounce: 0.4, dampen: 0.4, lifetimeLoss: 0.4 },
     colorOverLifetime: [],
@@ -170,16 +174,7 @@ export default defineEffect({
   ],
   motion: { kind: 'none' },
   defaultElement: 'physical',
-  elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, g]) => [k, { gradients: g }])),
-  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! })),
-  materials: {
-    // Stepped break-up from the tail: a hard noise threshold rising over the blade's life (no soft edge, toon).
-    cut: {
-      nodes: [
-        { node: 'noise', scale: 1.2, scroll: [0, 0], octaves: 1, seed: 5 },
-        { node: 'dissolve', from: 0, to: 0.85, edge: 0, edgeColor: '#000000' },
-      ],
-    },
-  },
+  elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, g]) => [k, { gradients: fan(g) }])),
+  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: fan(BASE)[e.id]! })),
   feel: { shake: [{ phase: 'impact', amplitude: 0.03, frequency: 25, seconds: 0.1 }], hitstop: { seconds: 0.05 } },
 });

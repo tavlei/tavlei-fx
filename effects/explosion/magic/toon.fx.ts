@@ -39,10 +39,10 @@ const look = ({ p, smoke }: { p: Palette; smoke: readonly [string, string] }, in
     ring: bandsAt([[0, warm, 1], [0.4, p[2], 1], [0.75, p[1], 0.8]]),
     echo: bandsAt([[0, p[2], 0.9], [0.5, p[1], 0.6]]),
     streaks: bandsAt([[0, hot, 1], [0.3, warm, 1], [0.65, p[2], 1]]),
-    dome_rim: bandsAt([[0, ink, 1], [0.6, p[1], 1]]),
-    dome: bandsAt([[0, p[2], 1], [0.6, p[1], 1]]),
-    dome_core: bandsAt([[0, hot, 1], [0.5, warm, 1]]),
-    flash: bandsAt([[0, invert ? p[0] : '#ffffff', 1], [0.4, hot, 1]]),
+    dome_rim: bandsAt([[0, ink, 1], [0.85, p[1], 0.9]]),
+    dome: bandsAt([[0, p[2], 1], [0.85, p[1], 0.85]]),
+    dome_core: bandsAt([[0, hot, 1], [0.6, warm, 1], [0.85, warm, 0.7]]),
+    flash: bandsAt([[0, invert ? p[0] : p[4], 1], [0.4, hot, 1]]),
     sparkles: bandsAt([[0, hot, 1], [0.3, warm, 1], [0.7, p[2], 1]]),
   };
 };
@@ -73,10 +73,10 @@ const emitters: Emitter[] = [
   {
     // Low glow over the blast: additive, smaller than the dome.
     id: 'glow', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 0.3, size: 2.2, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.3, size: 1.5, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [], velocity: [0, 1, 0],
     sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.9]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.6 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.35 },
   },
   {
     // Smoke: lobed flat-banded puffs born inside the dome, rolling up out of it; the last layer to go.
@@ -124,24 +124,24 @@ const emitters: Emitter[] = [
     // Energy dome in three flat bands: dark rim, saturated mid, hot core. Each pops past full size; the core collapses
     // first, then the mid, so the dome hollows out from the inside.
     id: 'dome_rim', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 0.27, size: 2.05, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.5, size: 2.3, bursts: [{ time: 0, count: 1 }], rotation: 12,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.15, 1.15], [0.4, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    sizeOverLifetime: [[0, 0.4], [0.12, 1.15], [0.35, 1.05], [0.7, 0.95], [1, 0.5]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'dome', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 0.25, size: 1.85, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.45, size: 2.0, bursts: [{ time: 0, count: 1 }], rotation: -8,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.15, 1.15], [0.4, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    sizeOverLifetime: [[0, 0.4], [0.12, 1.15], [0.35, 1.05], [0.7, 0.9], [1, 0.4]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'dome_core', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 0.18, size: 1.2, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.36, size: 1.2, bursts: [{ time: 0, count: 1 }], rotation: 25,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.2, 1.15], [1, 0]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    sizeOverLifetime: [[0, 0.4], [0.15, 1.15], [0.6, 0.9], [1, 0.2]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
     // Star flash on top: one or two frames of pure white (pure black for dark), then gone.

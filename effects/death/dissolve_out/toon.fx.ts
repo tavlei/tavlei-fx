@@ -27,7 +27,6 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 
 const look = ({ p, body, smoke }: { p: Palette; body: string; smoke: string }): Record<string, Gradient> => ({
-  glow: [{ t: 0, color: p[2], a: 0.3 }, { t: 0.5, color: p[2], a: 0.15 }, { t: 1, color: p[1], a: 0 }],
   puffs: bandsAt([[0, smoke, 0.8], [0.5, smoke, 0.55], [0.8, smoke, 0.3]]),
   outline: bandsAt([[0, p[0], 1]]),
   rim: bandsAt([[0, p[4], 1], [0.12, p[3], 1], [0.6, p[2], 1]]),
@@ -50,15 +49,8 @@ const capsule = (size: number, life: number, material: string): Partial<Emitter>
 });
 
 // Draw order: emitters that share a texture and blend share a batch, and batches draw in the order of their first
-// emitter: glow, puffs, capsule bands (outline → rim → body), ring, embers.
+// emitter: puffs, capsule bands (outline → rim → body), ring, embers.
 const emitters: Emitter[] = [
-  {
-    // Low glow on the dissolving body: additive and smaller than it.
-    id: 'glow', phase: 'impact', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 1,
-    lifetime: LIFE, speed: 0, size: 1.6, velocity: [0, 0.6, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 1], [1, 0.6]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.6 },
-  },
   {
     // Flat puffs that rise off the body as it goes, and outlive it.
     id: 'puffs', phase: 'linger', anchor: 'source', loop: true, rate: 9, bursts: [{ time: 0, count: 2 }], maxParticles: 10,
@@ -75,15 +67,15 @@ const emitters: Emitter[] = [
   {
     // A thin hard ring on the hit that starts the death: the first layer gone.
     id: 'ring_outline', phase: 'impact', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 1,
-    lifetime: 0.22, speed: 0, size: 1.9, velocity: [0, 3, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.22, speed: 0, size: 1.7, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.4], [0.35, 0.95], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'ring', phase: 'impact', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 1,
-    lifetime: 0.22, speed: 0, size: 1.78, velocity: [0, 3, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.22, speed: 0, size: 1.58, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.4], [0.35, 0.95], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     // Embers / sparkles lifting off the body all through the dissolve.

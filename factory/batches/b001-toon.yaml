@@ -152,15 +152,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 13.77% on light vs 15.57% on dark (need >=
+      - detail: "peak frame_02.png: coverage 12.75% on light vs 16.84% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: explosion/magic
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - slash/arc:physical:toon:basic
       - slash/arc:fire:toon:damage
@@ -188,15 +188,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 8.49% on light vs 9.47% on dark (need >=
+      - detail: "peak frame_04.png: coverage 13.36% on light vs 14.33% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: slash/arc
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - projectile/bolt:lightning:toon:damage
       - projectile/bolt:arcane:toon:damage
@@ -220,15 +220,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 3.16% on light vs 3.84% on dark (need >=
+      - detail: "peak frame_06.png: coverage 2.47% on light vs 4.80% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: projectile/bolt
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - muzzle/magic:arcane:toon:basic
       - muzzle/magic:fire:toon:basic
@@ -253,15 +253,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 1.70% on light vs 2.48% on dark (need >=
+      - detail: "peak frame_05.png: coverage 6.53% on light vs 6.58% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: muzzle/magic
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - death/dissolve_out:fire:toon:basic
       - death/dissolve_out:arcane:toon:basic
@@ -285,15 +285,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 9.75% on light vs 11.41% on dark (need >=
+      - detail: "peak frame_01.png: coverage 6.15% on light vs 6.05% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: death/dissolve_out
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - spawn/dissolve_in:arcane:toon:basic
     checks:
@@ -315,14 +315,14 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_09.png: coverage 8.65% on light vs 9.13% on dark (need >=
+      - detail: "peak frame_07.png: coverage 6.65% on light vs 8.19% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: spawn/dissolve_in
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
 localFilter: on
 style: toon
