@@ -43,6 +43,10 @@ export type RenderOptions = {
   background?: string;
   /** Also return `seam`: two frames one loop period apart (loop/compound only). */
   seam?: boolean;
+  /** Preview video: one frame per 1/fps over the whole effect (loops: two cycles) instead of the 12 rig frames. */
+  video?: { fps: number };
+  /** Frame size [w, h] (default the rig's 512x512). */
+  size?: [number, number];
 };
 
 /** events.json entry: a clock event and the step it came out of (0 for the start events). */
@@ -97,8 +101,8 @@ export async function createRunner(): Promise<Runner> {
         await page.goto('about:blank');
         await page.addScriptTag({ content: code });
         const res = (await page.evaluate(
-          ([f, r, e, s, k, v, b, m]) => (window as unknown as { renderRun: (...a: unknown[]) => Promise<unknown> }).renderRun(f, r, e, s, k, v, b, m),
-          [fx, rig, element, opts.seed, opts.renderer ?? 'webgl', view, opts.background, opts.seam ?? false] as const,
+          ([f, r, e, s, k, v, b, m, vd]) => (window as unknown as { renderRun: (...a: unknown[]) => Promise<unknown> }).renderRun(f, r, e, s, k, v, b, m, vd),
+          [fx, opts.size ? { ...rig, size: opts.size } : rig, element, opts.seed, opts.renderer ?? 'webgl', view, opts.background, opts.seam ?? false, opts.video] as const,
         )) as Omit<RunOutput, 'frames' | 'seam'> & { frames: string[]; seam?: string[] };
         if (errors.length) throw new Error(errors.join('\n'));
         const frames = res.frames.map((u) => Buffer.from(u.slice(u.indexOf(',') + 1), 'base64'));
