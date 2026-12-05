@@ -33,12 +33,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 5
     key:
       id: magic_circle/ground
       style: toon
     renderedHash: 4eda279e2c8a529d4347b058a5cb2b917e0d1e1e994554f5e55db7a1ada423ba
-    rounds: 3
-    state: escalated
+    rounds: 2
+    state: critic
   - cells:
       - magic_circle/summon:holy:toon:damage
       - magic_circle/summon:fire:toon:defensive
@@ -101,12 +102,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 5
     key:
       id: sky_strike/lightning_strike
       style: toon
     renderedHash: 2ed9316bdde1806d9926a0b7b3c040329eceaf4d7c7cceb005a3cf3e8275700c
-    rounds: 3
-    state: escalated
+    rounds: 2
+    state: critic
   - cells:
       - chain/lightning:lightning:toon:damage
       - chain/lightning:arcane:toon:damage
@@ -134,12 +136,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 5
     key:
       id: chain/lightning
       style: toon
     renderedHash: 607544fedb9f0f7dd2c3804f9646507e4a349bc97caf5126c91011106a5ed226
-    rounds: 3
-    state: escalated
+    rounds: 2
+    state: critic
   - cells:
       - heal/burst:holy:toon:defensive
       - heal/burst:arcane:toon:defensive
@@ -167,12 +170,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 5
     key:
       id: heal/burst
       style: toon
     renderedHash: 3c43fdf185f80739cffa7d255092acd15e6d049e1584950949dbe9d914c65116
-    rounds: 3
-    state: escalated
+    rounds: 2
+    state: critic
   - cells:
       - status/poison:poison:toon:basic
     checks:
@@ -198,12 +202,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 5
     key:
       id: status/poison
       style: toon
     renderedHash: 1c12ba0ae6349795e079aa5245fed15a6d8bc8beca6414db74c80c0a33d8b069
-    rounds: 3
-    state: escalated
+    rounds: 2
+    state: critic
   - cells:
       - status/chill:ice:toon:basic
     checks:
@@ -229,12 +234,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 5
     key:
       id: status/chill
       style: toon
     renderedHash: f8ccef5dad2d54212003b3b87ed992b45240956a4d8c4fb3bf960775f7248c50
-    rounds: 3
-    state: escalated
+    rounds: 2
+    state: critic
   - cells:
       - status/stun:neutral:toon:basic
     checks:
@@ -260,12 +266,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 1
     key:
       id: status/stun
       style: toon
     renderedHash: aba2e1b57e458b622acea3a2bc74a0e7b5433b3d7f28a8777db3171e5cfc06bf
     rounds: 3
-    state: critic
+    state: briefed
   - cells:
       - status/freeze:ice:toon:basic
     checks:
@@ -321,11 +328,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 5
     key:
       id: smoke_cloud/puff
       style: toon
     renderedHash: 8af4339b8f73c2f8e4139e15b9df7c2f5769abbd590bef9718ee3fd7c3ca778f
-    rounds: 3
-    state: escalated
+    rounds: 2
+    state: critic
 localFilter: on
 style: toon
