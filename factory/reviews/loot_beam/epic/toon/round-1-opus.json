@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:32:14.484Z",
+  "critic": "opus",
+  "fxHash": "1cb52a231dafeb62356e287f0cd5eada6157c3544d9f4d8465843bf52d0517ed",
+  "key": {
+    "id": "loot_beam/epic",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "loot_beam/epic",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Purple tier adds crescent side wings and rising halo rings (2-11) over the banded beam, a clear step above uncommon. Value order is right, white core with two hard purple bands (4-11); hold motion comes from halos climbing the beam (6-10). Minor: the bottom crescent arc under the rings is thin and nearly lost (5-11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

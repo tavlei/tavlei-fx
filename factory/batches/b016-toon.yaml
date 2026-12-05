@@ -29,12 +29,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: level_up/pillar
       style: toon
     renderedHash: e14ed703f9fe9bd82c9a8974b15d3111c1ba46bdd3f7c787ecd7abd307b6d9b2
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - pickup/key:neutral:toon:idle
     checks:
@@ -60,13 +61,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: pickup/key
       style: toon
     renderedHash: c79f0bae9ebd413bbe97e94900a5b56954acc019b2bcd2d5608aa35c09c047a6
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - loot_beam/common:neutral:toon:idle
     checks:
@@ -92,13 +93,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: loot_beam/common
       style: toon
     renderedHash: 2a1dc23067d8ce04b6f9075c755ee75cec03251f8fa051b3a39ed9003ae35f1b
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - loot_beam/epic:neutral:toon:idle
     checks:
@@ -124,12 +125,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: loot_beam/epic
       style: toon
     renderedHash: 1cb52a231dafeb62356e287f0cd5eada6157c3544d9f4d8465843bf52d0517ed
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - loot_beam/legendary:neutral:toon:idle
     checks:
@@ -155,12 +157,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: loot_beam/legendary
       style: toon
     renderedHash: 710712f3e6f66638d1c323b94fbf55755585618dcaa00874172ad24c31f87835
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - loot_beam/uncommon:neutral:toon:idle
     checks:
@@ -186,12 +189,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: loot_beam/uncommon
       style: toon
     renderedHash: ecee30195c0f6b828f3c194fb13b001b6172aa8fc675cc43b8d3f654ba0b3186
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - sky_strike/orbital_beam:holy:toon:ultimate
       - sky_strike/orbital_beam:tech:toon:ultimate
@@ -218,12 +222,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: sky_strike/orbital_beam
       style: toon
     renderedHash: b1c7717dae30e55001955156f19271918e3e65cc83c0b456a2d8afca36f52107
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - vortex/black_hole:dark:toon:damage
       - vortex/black_hole:void:toon:damage
@@ -250,12 +255,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: vortex/black_hole
       style: toon
     renderedHash: 7e0eace32cfada664b0c446dfed83e1acc1e2f1cd00ef6b88096ecac37345b14
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - vortex/whirlpool:water:toon:damage
     checks:
@@ -281,12 +287,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: vortex/whirlpool
       style: toon
     renderedHash: 9763dff758909e4ed8566fce104d2f1fbf82e202192288518ae81481c4dde17d
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - dash/speed_lines:wind:toon:basic
     checks:
@@ -312,11 +319,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: dash/speed_lines
       style: toon
     renderedHash: a4d79c309c43a86cd632747d0a925a23acb69632d0e892380c055c7bfb912371
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:32:23.309Z",
+  "critic": "opus",
+  "fxHash": "9763dff758909e4ed8566fce104d2f1fbf82e202192288518ae81481c4dde17d",
+  "key": {
+    "id": "vortex/whirlpool",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/whirlpool",
+    "fixes": [
+      {
+        "change": "The spiral bands carry a speckled, dithered noise edge (3-11); threshold the noise with a hard step so each band has one clean edge.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "The disc is an opaque navy plate (3-11, very visible on the light sheet); open the centre to a darker, partly transparent funnel and keep the lightest value on the foam rim, not across the whole disc.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "The exit ring (12) is a broken arc open at the bottom; close it or fade it evenly.",
+        "criterion": "technical",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Spawn (1-2), wide wave rings (3-11) and drain-out with a splash (11-12) read as a whirlpool. The spiral bands have a speckled noise edge (3-11) against the toon hard-edge rule, and the disc is an opaque navy plate that reads as a tile on the light sheet (3-11). The exit ring is an open arc (12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
