@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:06:00.541Z",
+  "critic": "opus",
+  "fxHash": "6f80a2945aeda420f7fdf89ff61681816a2aeed306cb84b38f2595fd590f1ce3",
+  "key": {
+    "id": "status/airborne",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/airborne",
+    "fixes": [
+      {
+        "change": "The big launch ring and its smoke puffs (frames 2-3) vanish in one frame at 4: fade the ring over 2-3 frames and let the puffs thin out instead of cutting.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "The loop (frames 4-12) is a small ring over a grey shadow disc, which reads as a badge: add a clear body (rising wind crescents or a cone of swept lines) and thicken the white streaks with a blue outline so they survive the light background.",
+        "criterion": "readability",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6,
+    "notes": "Launch burst in frames 1-3 is strong, but the large ring and smoke in frame 3 are gone at frame 4. The loop in 4-12 is a lone ring over a shadow disc with thin white streaks that nearly disappear on the light sheet (frames 5-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
