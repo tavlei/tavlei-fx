@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { proceduralTexture, type ProceduralTexture, type TextureRef } from '@tavlei-fx/spec';
+import { isHardMask, proceduralMips, proceduralTexture, textureSize, type ProceduralTexture, type TextureRef } from '@tavlei-fx/spec';
 
 export type TextureName = ProceduralTexture;
 /** Procedural textures by name. Each is built on first access (three's Texture draws Math.random for its uuid, so an
@@ -10,7 +10,6 @@ export const TEXTURE_NAMES: readonly TextureName[] = [
   'soft_circle', 'ring', 'spark', 'noise', 'disc', 'ring_hard', 'star', 'puff', 'streak', 'crescent', 'flash',
 ];
 
-const SIZE = 64;
 const cache = new Map<TextureName, THREE.DataTexture>();
 const files = new Map<string, THREE.Texture>();
 const pending: Promise<void>[] = [];
@@ -20,24 +19,36 @@ export async function texturesReady(): Promise<void> {
   await Promise.all(pending);
 }
 
-function build(name: TextureName): THREE.DataTexture {
-  const alpha = proceduralTexture(name, SIZE);
-  const rgba = new Uint8Array(SIZE * SIZE * 4);
-  // Alpha rows are y down (row 0 = top of the image); WebGL uploads row 0 at v = 0, so rows go in bottom first:
-  // v = 1 is the top, as for file textures (TextureLoader flips) and the Unity runtime.
+/** White RGB, alpha from the mask. Alpha rows are y down (row 0 = top of the image); WebGL uploads row 0 at v = 0, so
+ * rows go in bottom first: v = 1 is the top, as for file textures (TextureLoader flips) and the Unity runtime. */
+function rgbaOf(alpha: Uint8Array, size: number): Uint8Array {
+  const rgba = new Uint8Array(size * size * 4);
   for (let i = 0; i < alpha.length; i++) {
-    const o = ((SIZE - 1 - Math.floor(i / SIZE)) * SIZE + (i % SIZE)) * 4;
+    const o = ((size - 1 - Math.floor(i / size)) * size + (i % size)) * 4;
     rgba[o] = 255;
     rgba[o + 1] = 255;
     rgba[o + 2] = 255;
     rgba[o + 3] = alpha[i]!;
   }
-  const tex = new THREE.DataTexture(rgba, SIZE, SIZE, THREE.RGBAFormat);
+  return rgba;
+}
+
+/** Soft textures: 64 px, bilinear, no mipmaps. Hard masks: 512 px, trilinear over the spec's own mip chain (the same
+ * bytes in every engine; spec/src/semantics/textures.ts `proceduralMips`). */
+function build(name: TextureName): THREE.DataTexture {
+  const size = textureSize(name);
+  const tex = new THREE.DataTexture(rgbaOf(proceduralTexture(name, size), size), size, size, THREE.RGBAFormat);
   tex.colorSpace = THREE.NoColorSpace;
   tex.flipY = false;
   tex.generateMipmaps = false;
-  tex.minFilter = THREE.LinearFilter;
   tex.magFilter = THREE.LinearFilter;
+  if (isHardMask(name)) {
+    tex.mipmaps = proceduralMips(name, size).map((a) => {
+      const s = Math.round(Math.sqrt(a.length));
+      return { data: rgbaOf(a, s), width: s, height: s } as unknown as ImageData;
+    });
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+  } else tex.minFilter = THREE.LinearFilter;
   if (name === 'noise') tex.wrapS = tex.wrapT = THREE.RepeatWrapping; // period = texture size (semantics/textures.ts)
   tex.needsUpdate = true;
   return tex;
