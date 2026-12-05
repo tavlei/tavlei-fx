@@ -32,14 +32,14 @@ const build = (p: Palette): Emitter[] => [
   // Scorch decal: flat on the ground, fades slowly.
   em({
     id: 'scorch', phase: 'impact', lifetime: 1.7, size: 2.6, rotation: [0, 0],
-    colorOverLifetime: bandsAt([[0, p[0], 0], [0.08, p[0], 0.45], [0.45, p[0], 0.25], [0.75, p[0], 0.08]]),
+    colorOverLifetime: bandsAt([[0, p[0], 0], [0.08, p[0], 0.45], [0.45, p[0], 0.3], [0.75, p[0], 0.12]]),
     sizeOverLifetime: [[0, 0.3], [0.1, 1], [1, 1]],
     render: { mode: 'horizontal', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
   // Anticipation.
   em({
     id: 'fuse', phase: 'anticipation', lifetime: 0.25, size: 0.8, rotation: [0, 360],
-    colorOverLifetime: bandsAt([[0, p[1], 0.8], [0.4, p[2], 0.9], [0.8, p[3], 1]]),
+    colorOverLifetime: bandsAt([[0, p[0], 0.9], [0.4, p[1], 1], [0.8, p[2], 1]]),
     sizeOverLifetime: [[0, 0.3], [0.5, 0.9], [0.7, 0.6], [1, 1.1]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
@@ -52,22 +52,22 @@ const build = (p: Palette): Emitter[] => [
   }),
   // Smoke: dark red, alpha, hue kept; starts hidden inside the fireball.
   em({
-    id: 'smoke', phase: 'impact', lifetime: [1.1, 1.4], size: [1.3, 1.7], maxParticles: 8, speed: [0.2, 0.5], rotation: [0, 360],
-    bursts: [{ time: 0.06, count: 5 }], shape: { type: 'sphere', radius: 0.6 }, space: 'world', velocity: [0, 1.1, 0],
-    colorOverLifetime: bandsAt([[0, SMOKE[0], 0.85], [0.5, SMOKE[1], 0.6], [0.8, SMOKE[1], 0.25]]),
+    id: 'smoke', phase: 'impact', lifetime: [1.1, 1.4], size: [1.3, 1.7], maxParticles: 4, speed: [0.2, 0.5], rotation: [0, 360],
+    bursts: [{ time: 0.06, count: 3 }], shape: { type: 'sphere', radius: 0.6 }, space: 'world', velocity: [0, 1.1, 0],
+    colorOverLifetime: bandsAt([[0, SMOKE[0], 1], [0.55, SMOKE[1], 1], [0.85, SMOKE[1], 0.5]]),
     sizeOverLifetime: [[0, 0], [0.2, 0.5], [0.4, 0.9], [1, 1.35]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'smoke_tail', phase: 'hold', lifetime: [0.9, 1.1], size: [1, 1.3], maxParticles: 4, speed: [0.1, 0.3], rotation: [0, 360],
-    bursts: [{ time: 0.05, count: 2 }, { time: 0.25, count: 2 }], shape: { type: 'sphere', radius: 0.5 }, space: 'world', velocity: [0, 1.3, 0],
-    colorOverLifetime: bandsAt([[0, SMOKE[1], 0.55], [0.5, SMOKE[0], 0.4], [0.8, SMOKE[0], 0.16]]),
+    bursts: [{ time: 0.05, count: 1 }, { time: 0.25, count: 1 }], shape: { type: 'sphere', radius: 0.5 }, space: 'world', velocity: [0, 1.3, 0],
+    colorOverLifetime: bandsAt([[0, SMOKE[1], 1], [0.5, SMOKE[0], 0.9], [0.85, SMOKE[0], 0.4]]),
     sizeOverLifetime: [[0, 0.3], [0.3, 0.9], [1, 1.35]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'ring', phase: 'impact', lifetime: 0.4, size: 4,
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 0.75], [0.75, p[1], 0.35]]),
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[1], 0.9], [0.75, p[1], 0.5]]),
     sizeOverLifetime: [[0, 0.1], [0.25, 0.75], [1, 1]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
@@ -100,7 +100,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'flash_back', phase: 'impact', lifetime: 0.14, size: 3.6,
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.5, p[2], 0.7], [0.85, p[1], 0.3]]),
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.5, p[1], 0.8], [0.85, p[1], 0.3]]),
     sizeOverLifetime: [[0, 0.4], [0.3, 1.1], [1, 0.8]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   }),

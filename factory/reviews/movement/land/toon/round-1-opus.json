@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:42:33.660Z",
+  "critic": "opus",
+  "fxHash": "a7ad6d4be500585b72636fca603d92178661504ab3b3352b8f0cd4b4913b65d8",
+  "key": {
+    "id": "movement/land",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/land",
+    "fixes": [
+      {
+        "change": "Remove the huge opaque black dome that covers the lower two thirds of every frame (frames 1-12, 67% coverage on the light sheet); whichever layer draws it (ground decal or shadow) must be alpha-blended and hitbox-sized.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Fix the dust puffs cut off by straight horizontal edges on the right side (frames 3-8); they read as clipped sprite quads.",
+        "criterion": "technical",
+        "layer": "dust"
+      },
+      {
+        "change": "Make the landing read: brighter, larger dust puffs with a scale pop and a short ground ring at impact (frames 1-3); now the dust is small dull brown on near-black.",
+        "criterion": "readability",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 3.8,
+    "notes": "Every frame (1-12) on both sheets is dominated by a large opaque black dome that hides the background, so the light-background check fails outright. The landing itself is a small dull-brown dust patch in frames 1-2 that spreads into a thin ring with lobed puffs in frames 3-9, with no flash or scale pop, and several puffs on the right are clipped by straight edges in frames 3-8. Nothing is left by frame 10, so dissipation is fine, but the hit has no weight.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 4,
+      "readability": 3,
+      "style_fidelity": 5,
+      "technical": 2,
+      "timing_weight": 5,
+      "value_colour": 4
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

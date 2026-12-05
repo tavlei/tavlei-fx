@@ -4,7 +4,7 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 type Palette = readonly [string, string, string, string, string];
 /** taxonomy/element.yaml ramps, dark to light. */
 /** Neutral ramp, darker in the mid bands than taxonomy/element.yaml so the telegraph keeps its shape on light backgrounds. */
-const NEUTRAL: Palette = ['#1c1c20', '#44444c', '#6a6a74', '#b4b4be', '#f0f0f4'];
+const NEUTRAL: Palette = ['#10141c', '#26364c', '#3f6a96', '#8fb4d8', '#e6f0fa'];
 /** Warning ramp (fire), dark to light: the telegraph reads as a hazard in its element colour. */
 const FIRE: Palette = ['#3a0a08', '#a3200c', '#ee5a14', '#ffb23a', '#fff2c8'];
 
@@ -34,7 +34,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'fill', phase: 'telegraph', lifetime: 1.7, size: 3,
-    colorOverLifetime: bandsAt([[0, p[2], 0.45], [0.5, p[2], 0.5], [0.85, p[1], 0.6], [0.95, p[1], 0.6]]),
+    colorOverLifetime: bandsAt([[0, p[2], 0.55], [0.5, p[2], 0.65], [0.85, p[1], 0.8], [0.95, p[1], 0.8]]),
     sizeOverLifetime: [[0, 0], [0.12, 0.1], [0.94, 1], [1, 1]],
     render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
@@ -46,7 +46,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'edge', phase: 'telegraph', lifetime: 1.7, size: 3.1,
-    colorOverLifetime: bandsAt([[0, p[3], 0], [0.06, p[3], 1], [0.82, p[4], 1], [0.95, p[4], 0.6]]),
+    colorOverLifetime: bandsAt([[0, p[3], 0], [0.06, p[3], 1], [0.82, p[3], 1], [0.95, p[2], 0.7]]),
     sizeOverLifetime: [[0, 0.9], [0.08, 1], [1, 1]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
@@ -73,7 +73,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'resolve', phase: 'dissipation', lifetime: 0.3, size: 3,
-    colorOverLifetime: bandsAt([[0, p[2], 0.55], [0.4, p[2], 0.3], [0.8, p[2], 0.12]]),
+    colorOverLifetime: bandsAt([[0, p[2], 0.7], [0.4, p[2], 0.4], [0.8, p[1], 0.2]]),
     sizeOverLifetime: [[0, 1], [1, 1.05]],
     render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),

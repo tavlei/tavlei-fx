@@ -29,6 +29,7 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: sky_strike/meteor
       style: toon
@@ -59,17 +60,17 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_10.png: coverage 6.84% on light vs 7.24% on dark (need >=
+      - detail: "peak frame_10.png: coverage 11.84% on light vs 12.16% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 3
     key:
       id: dash/dash
       style: toon
-    renderedHash: 89e6f5aabdcbfc92db76c6b08f86ddd28e14e9d89e5416343ac552c8cda873f4
+    renderedHash: d5669b0679a8f1ca6a76167446d1e6222293163468cea0670fd2eb8715bb62d7
     rounds: 3
-    state: briefed
+    state: critic
   - cells:
       - movement/land:earth:toon:basic
     checks:
@@ -95,13 +96,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: movement/land
       style: toon
     renderedHash: a7ad6d4be500585b72636fca603d92178661504ab3b3352b8f0cd4b4913b65d8
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - telegraph/circle:neutral:toon:idle
     checks:
@@ -130,9 +131,9 @@ jobs:
     key:
       id: telegraph/circle
       style: toon
-    renderedHash: 3bf1ed446b49b2c3a299d37b17b0d51d6997697f7668a00fd8e741d5896ef4b7
+    renderedHash: 66414f2004e18aa0ceb68e6567397cb9a7b44b406702e8c26494886c7d939b76
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - level_up/ring:holy:toon:damage
       - level_up/ring:arcane:toon:damage
@@ -159,13 +160,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: level_up/ring
       style: toon
     renderedHash: 57b2de822b1a78cf85bfb101f96a4afe8072c1b7e9f102454369aee81c72c782
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/block:physical:toon:basic
     checks:
@@ -191,13 +192,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: impact/block
       style: toon
     renderedHash: dd11fe6e07cbd0ddf2a2cd0e1d2a09d5b96a2ca81496e1b9730a221e2951f94e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/blunt:physical:toon:basic
       - impact/blunt:neutral:toon:basic
@@ -224,13 +225,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: impact/blunt
       style: toon
     renderedHash: 350f6f4d50f235c05a9b9874aa951cde40a2f7c08876ef3623b8603bdb203f37
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/flash:physical:toon:basic
       - impact/flash:neutral:toon:basic
@@ -288,12 +289,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/parry
       style: toon
     renderedHash: 542d97e4a2a4a39c658abd5f5f6711fed11573596eeac50a596efeeea332e251
     rounds: 3
-    state: critic
+    state: escalated
   - cells:
       - explosion/barrel:fire:toon:damage
     checks:
@@ -315,15 +317,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 20.25% on light vs 20.73% on dark (need >=
+      - detail: "peak frame_03.png: coverage 20.60% on light vs 20.78% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: explosion/barrel
       style: toon
-    renderedHash: da6c167890f5033ca0c9941139594678b9b215a68decd7d0c552514e35609ae5
+    renderedHash: e388e3c6b5d0b1f2f4b2d5955a1bb54cdb97403a06a11e683ea6da3a0d437d16
     rounds: 2
-    state: briefed
+    state: critic
 localFilter: on
 style: toon
