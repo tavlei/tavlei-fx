@@ -1,3 +1,4 @@
+import re
 import copy
 import subprocess
 import sys
@@ -68,3 +69,9 @@ def test_negative_control_unknown_element(cells, tax):
     bad["element"] = "unobtainium"
     errs = bc.validate_cells([bad], tax)
     assert any("unknown element" in e for e in errs)
+
+
+def test_brief_grammar_has_no_in_play_it_noun(cells):
+    bad = [c["key"] for c in cells if re.search(r"In play it an? ", c["brief"])]
+    assert bad == []
+    assert any("In play, a " in c["brief"] or "In play, an " in c["brief"] for c in cells)

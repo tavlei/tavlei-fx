@@ -146,7 +146,15 @@ export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<
   const web = engineRoot(out, 'web');
   const rerun = engineRoot(out, 'web-rerun');
   const hasSrc = (j: BatchJob) => existsSync(join(root, variantPath(j.key).replace(/\.fx\.json$/, '.fx.ts')));
-  const work = m.jobs.filter((j) => (j.state === 'briefed' || j.state === 'authored') && hasSrc(j));
+  // A job is stale when its effect changed since its last render (or, for old manifests, since its last real review).
+  const isStale = (j: BatchJob): boolean => {
+    if (j.state === 'skipped' || !hasSrc(j)) return false;
+    const fxPath = join(root, variantPath(j.key));
+    if (!existsSync(fxPath)) return false;
+    const last = j.renderedHash ?? loadReviews(root, j.key).filter((r) => !('error' in r.result)).pop()?.fxHash;
+    return !!last && last !== fxHash(fxPath);
+  };
+  const work = m.jobs.filter((j) => ((j.state === 'briefed' || j.state === 'authored') && hasSrc(j)) || isStale(j));
 
   if (work.length) {
     const b = exec('npm', ['run', 'fx:build'], { cwd: root });
@@ -164,6 +172,7 @@ export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<
       if (last && last.fxHash === fxHash(fxPath)) continue;
     }
     j.state = 'authored';
+    j.renderedHash = fxHash(fxPath);
     if (!existsSync(fxPath)) {
       j.note = `fix: fx:build wrote no ${variantPath(j.key)}`;
       continue;

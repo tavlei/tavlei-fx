@@ -9,7 +9,7 @@ import { jevCritique, loadJevCfg } from '../critic-jev';
 import { QUESTION_SETS } from '../jev-question-sets';
 import { localCritique, loadLocalCfg } from '../critic-local';
 import { BatchManifest, readRecord, Review, writeRecord, type CheckReport, type Rules } from '../records';
-import { filterReviewPath, repoRoot } from '../repo';
+import { filterReviewPath, fxHash, repoRoot, variantPath } from '../repo';
 
 const badness = (r: Review): number => ('error' in r.result ? 1e9 : (r.result.verdict === 'pass' ? 0 : 1000) - r.result.mean);
 
@@ -35,12 +35,24 @@ export async function filterBatch(root: string, batch: string, backend: 'jev' | 
     const rs = loadReviews(root, job.key);
     // A job in state `critic` has had its author fix after a revise: `author-fix` means a new round, `opus` the same round.
     const step0 = nextStep(rs, rules);
-    if (step0 === 'pass' || step0 === 'escalate') continue;
-    const round = nextRound(rs, rules);
+    const fxPath = join(root, variantPath(job.key));
+    const cur = existsSync(fxPath) ? fxHash(fxPath) : '';
+    const real = rs.filter((r) => !('error' in r.result));
+    const top = real.reduce((mx, r) => Math.max(mx, r.round), 0);
+    // the effect changed after the decisive reviews: they judged an older effect
+    const topStale = !!cur && top > 0 && real.filter((r) => r.round === top).every((r) => r.fxHash !== cur);
+    let round: number;
+    if (step0 === 'pass' || step0 === 'escalate') {
+      if (step0 === 'escalate' || !topStale || top >= rules.maxRounds) continue;
+      round = top + 1; // an old pass does not cover the changed effect: judge it again in a new round
+    } else round = nextRound(rs, rules);
     if (round > rules.maxRounds) continue;
     const out = filterReviewPath(job.key, round, backend);
-    // never overwrite a real review; an earlier error review is retried
-    if (existsSync(join(root, out)) && !('error' in readRecord(join(root, out), Review).result)) continue;
+    // never overwrite a real review of the current effect; an earlier error review or a stale one is redone
+    if (existsSync(join(root, out))) {
+      const old = readRecord(join(root, out), Review);
+      if (!('error' in old.result) && !(cur && old.fxHash !== cur)) continue;
+    }
     const p = criticPaths(batch, job.key, root);
     // every rendered element is judged; the worst one (an error, else a revise, else the lowest mean) is the record
     const targets = p.elements?.length ? p.elements : [{ ...p, element: undefined as string | undefined }];

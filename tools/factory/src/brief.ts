@@ -68,9 +68,6 @@ export function closestEffect(id: string, style: string, root: string, tools: st
 /** root: where shipped effects are listed; tools: where the template, taxonomy and budgets are read (both default to this repo). */
 export type BriefCtx = { batch: string; worktree: string; style: string; branch?: string; root?: string; tools?: string };
 
-/** The catalog says "In play it a thing leaves ..." for roles whose read starts with a noun (generated text, build_catalog.py READS). */
-export const fixGrammar = (t: string): string => t.replace(/In play it (an? )/g, 'In play, $1');
-
 export function renderAuthorBrief(job: Job, ctx: BriefCtx): string {
   const root = ctx.root ?? repoRoot();
   const tools = ctx.tools ?? repoRoot();
@@ -92,7 +89,7 @@ export function renderAuthorBrief(job: Job, ctx: BriefCtx): string {
     })
     .join('\n');
   const cells = job.cells
-    .map((c) => `### ${c.key}\n\n${fixGrammar(String(c.brief ?? '(no brief in catalog.yaml)').trim())}`)
+    .map((c) => `### ${c.key}\n\n${String(c.brief ?? '(no brief in catalog.yaml)').trim()}`)
     .join('\n\n');
   const closest = closestEffect(job.key.id, ctx.style, root, tools);
   const out = batchRoot(ctx.batch);

@@ -48,17 +48,6 @@ describe('renderAuthorBrief', () => {
   });
 });
 
-describe('grammar', () => {
-  it('"In play it a thing leaves" becomes "In play, a thing leaves"; normal reads are untouched', () => {
-    const c = { ...cell('physical', 'x'), id: 'death/poof', key: 'death/poof:physical:toon:basic', brief: 'In play it a thing leaves the world; it clears.\nIn play it tells the player the hit landed.\n' };
-    const j = jobsFromCatalog([c])[0]!;
-    const t = renderAuthorBrief(j, { batch: 'b', worktree: 'w', style: 'toon', root: tmp });
-    expect(t).toContain('In play, a thing leaves the world');
-    expect(t).not.toContain('In play it a thing');
-    expect(t).toContain('In play it tells the player');
-  });
-});
-
 describe('closestEffect', () => {
   it('prefers same role and style, then same role, then same style', () => {
     put('effects/impact/ring/realistic.fx.ts');
