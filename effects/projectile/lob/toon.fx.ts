@@ -1,9 +1,11 @@
 // projectile/lob, toon: a heavy blob lobbed on a high arc from `from` to `to` (damage intensity). Anticipation: the
 // blob swells at the hand, an outlined puff that pops past full size. Travel: an outlined lobed blob (puff mask,
 // outline under a saturated body and a hot spot) with a trail of flat
-// banded puffs left hanging on the arc and drops flicked off it. Impact: it splats: an outlined star flash, a ring of
-// lobed puffs flung out and sagging, drops thrown up and falling, a hard ring. Linger: puffs drifting off. One look,
-// recoloured per element (fire: dark smoke and embers; poison: gas and drips; water: foam and droplets).
+// banded puffs left hanging on the arc (cooling to a dull smoke tone toward the tail) and drops flicked off it. Impact
+// (its own: a splat, no star and no ring): a fat lobed fireball pops past full size in two bands round a near-white
+// core, lobed puffs are flung out sideways and sag, a fountain of drops is thrown up and falls, and a few hot gobs
+// fly out low and drop. Linger: dull puffs drifting off. One look, recoloured per element (fire: grey-brown smoke and
+// embers; poison: grey-green gas and drips; water: grey-blue foam and droplets).
 // Light-background read: every shape is alpha-blended with the element's darkest stop as its outline band; the only
 // additive layer is a small glow on the blob. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -17,6 +19,13 @@ const RAMPS: Record<string, Palette> = {
   water: ['#08224a', '#1650b0', '#2f8fe6', '#8ed0f7', '#eefaff'],
 };
 
+/** Dull smoke tone per element, light to dark: where the trail and linger puffs cool to (low saturation). */
+const DULL: Record<string, readonly [string, string]> = {
+  fire: ['#857a72', '#4e4642'],
+  poison: ['#8a9478', '#4d5644'],
+  water: ['#9fb0bc', '#566874'],
+};
+
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   return stops.flatMap(([t, color, a], i) => [
@@ -26,18 +35,17 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 
 const look = (p: Palette, el: string): Record<string, Gradient> => {
-  const fire = el === 'fire';
-  // Fire leaves dark smoke; poison gas and water foam stay in the light half of the ramp.
-  const smoke = fire
-    ? bandsAt([[0, p[2], 0.9], [0.25, p[1], 0.8], [0.6, p[0], 0.6]])
-    : bandsAt([[0, p[3], 0.9], [0.35, p[2], 0.8], [0.7, p[1], 0.55]]);
+  const d = DULL[el]!;
   return {
     glow: bandsAt([[0, p[2], 0.22]]),
-    trail: smoke,
-    linger: fire
-      ? bandsAt([[0, p[2], 0.6], [0.4, p[1], 0.45], [0.75, p[1], 0.2]])
-      : bandsAt([[0, p[3], 0.6], [0.4, p[2], 0.45], [0.75, p[2], 0.2]]),
+    // Trail puffs: element colour only while fresh, then the dull smoke tone, thinning.
+    trail: bandsAt([[0, p[2], 0.9], [0.2, p[1], 0.8], [0.45, d[0], 0.65], [0.75, d[1], 0.4]]),
+    linger: bandsAt([[0, d[0], 0.6], [0.45, d[1], 0.45], [0.8, d[1], 0.2]]),
     splat: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.65, p[1], 1]]),
+    gobs: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
+    burst_outline: bandsAt([[0, p[0], 1]]),
+    burst: bandsAt([[0, p[3], 1], [0.45, p[2], 1]]),
+    burst_hot: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
     blob_outline: bandsAt([[0, p[0], 1]]),
     blob: bandsAt([[0, p[2], 1]]),
     swell_outline: bandsAt([[0, p[0], 1]]),
@@ -45,10 +53,6 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     drops: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
     splash_drops: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
     blob_hot: bandsAt([[0, p[4], 1]]),
-    flash_outline: bandsAt([[0, p[0], 1]]),
-    flash: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]),
-    ring_outline: bandsAt([[0, p[0], 1], [0.5, p[0], 0.6]]),
-    ring: bandsAt([[0, p[3], 1], [0.45, p[2], 0.9]]),
   };
 };
 
@@ -60,7 +64,7 @@ const head = { phase: 'travel' as const, anchor: 'projectile' as const, loop: tr
   maxParticles: 4, lifetime: 0.05, speed: 0, shape: { type: 'point' as const }, space: 'local' as const, colorOverLifetime: [] };
 
 // Draw order: batches draw in the order of their first emitter: soft glow, puffs (trail, linger, splat, blob,
-// swell), discs (drops, hot spot), stars, ring.
+// swell), discs (drops, hot spot); order 1: the impact fireball puffs, then the gobs over them.
 const emitters: Emitter[] = [
   {
     id: 'glow', ...head, size: 1.0,
@@ -133,30 +137,31 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
-    // Impact flash: a banded star with an outline, pops past full size, ~3 frames.
-    id: 'flash_outline', phase: 'impact', anchor: 'target', ...once(),
-    lifetime: 0.12, size: 1.5, rotation: 10, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.8], [0.2, 1.25], [0.55, 1], [1, 0.15]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    // Impact: a fat lobed fireball (outline, body, near-white core) popping past full size, then shrinking away.
+    id: 'burst_outline', phase: 'impact', anchor: 'target', ...once(),
+    lifetime: 0.22, size: 1.75, rotation: 25, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [0.45, 1], [1, 0.25]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
-    id: 'flash', phase: 'impact', anchor: 'target', ...once(),
-    lifetime: 0.12, size: 1.16, rotation: 10, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.8], [0.2, 1.25], [0.55, 1], [1, 0.15]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    id: 'burst', phase: 'impact', anchor: 'target', ...once(),
+    lifetime: 0.22, size: 1.5, rotation: 25, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [0.45, 1], [1, 0.25]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
-    // Hard ring with its outline, snapping out behind the flash.
-    id: 'ring_outline', phase: 'impact', anchor: 'target', ...once(0.01),
-    lifetime: 0.2, size: 1.5, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.12]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    id: 'burst_hot', phase: 'impact', anchor: 'target', ...once(),
+    lifetime: 0.15, size: 0.85, rotation: 70, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.6, 0.9], [1, 0.1]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
-    id: 'ring', phase: 'impact', anchor: 'target', ...once(0.01),
-    lifetime: 0.2, size: 1.4, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.12]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    // Hot gobs flung out low on both sides, dropping fast (no outline: sparks).
+    id: 'gobs', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
+    lifetime: [0.26, 0.34], speed: [2.6, 3.6], size: [0.1, 0.14], bursts: [{ time: 0.02, count: 7 }],
+    shape: { type: 'circle', radius: 0.15 }, space: 'world', velocity: [0, 1.4, 0], gravity: 12, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0]],
+    render: { mode: 'stretched', stretch: 0.03, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   },
 ];
 

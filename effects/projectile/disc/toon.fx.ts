@@ -1,8 +1,10 @@
-// projectile/disc, toon: a spinning blade disc thrown from `from` to `to` (damage intensity). Anticipation: the disc
-// spins up at the hand: a thick ring snaps in onto it. Travel: an outlined round blade with a dark hub over a
-// four-point star re-rolled at a new angle every frame (a shuriken that reads as spinning), a short banded wake behind it
-// and crescent slivers shed into the air. Impact: a crescent slash under an X-turned star flash (both outlined), a hard ring and short
-// sparks. Linger: a few flat puffs. One look, recoloured per element; each element also switches on its own flavour
+// projectile/disc, toon: a spinning saw disc thrown flat from `from` to `to` (damage intensity). Anticipation: the
+// disc spins up at the hand: a thick ring snaps in onto it. Travel: a flat saw blade tilted toward the camera (so it
+// reads as a disc, an ellipse, not a ball): a notched rim of saw teeth re-rolled at a new angle every frame (spin),
+// an outlined body with sweep marks, the hot value in the centre and dark only on the rim; a short tapered two-band
+// ribbon wake behind it and crescent slivers shed into the air. Impact (its own: a cut, no ring): a crescent slash
+// under an X-turned star flash (both outlined), a fan of spinning blade chips flung back and short sparks. Linger: a
+// few flat puffs. One look, recoloured per element; each element also switches on its own flavour
 // layer (fire embers, lightning jags, arcane and holy sparkles, ice shards, dark smoke, poison bubbles, water drops),
 // zero alpha for the others.
 // Light-background read: every shape is alpha-blended with the element's darkest stop as its outline band; the only
@@ -38,20 +40,22 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
   const lit = el === 'lightning'; // lightning's top stops are near-white: shift its bright layers down a stop so they read on light
   return {
     glow: bandsAt([[0, p[2], 0.22]]),
-    puffs: bandsAt([[0, p[2], 0.75], [0.45, p[1], 0.6], [0.8, p[1], 0.3]]),
+    puffs: bandsAt([[0, p[1], 0.6], [0.45, p[0], 0.45], [0.8, p[0], 0.25]]),
     fl_smoke: only(el, ['fire', 'dark', 'poison'], dark
       ? bandsAt([[0, p[1], 0.85], [0.45, p[0], 0.7], [0.8, p[0], 0.35]])
       : bandsAt([[0, p[3], 0.85], [0.4, p[2], 0.75], [0.75, p[1], 0.4]])),
     wake_outline: bandsAt([[0, p[0], 1]]),
-    wake: bandsAt([[0, p[2], 1], [0.5, p[1], 1]]),
+    wake: bandsAt([[0, p[2], 1]]),
     fl_drops: only(el, ['water', 'poison'], bandsAt([[0, p[3], 1], [0.5, p[2], 1]])),
     fl_shards: only(el, ['ice'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
     sparks: lit ? bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.65, p[1], 1]]) : bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
-    // Dark inverts the blade: a near-black body inside a light rim.
+    // Dark inverts the blade: a near-black body inside light teeth and rim.
+    teeth: bandsAt([[0, dark ? p[3] : p[2], 1]]),
     blade_outline: bandsAt([[0, dark ? p[3] : p[0], 1]]),
     blade: bandsAt([[0, dark ? p[0] : p[2], 1]]),
-    hub: bandsAt([[0, dark ? p[2] : p[1], 1]]),
-    spin: bandsAt([[0, dark ? p[3] : p[1], 1]]),
+    sweep: bandsAt([[0, dark ? p[1] : p[3], 1]]),
+    hub: bandsAt([[0, dark ? p[2] : p[4], 1]]),
+    chips: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
     slivers: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 1]]),
     cut_outline: bandsAt([[0, p[0], 1]]),
     cut: lit ? bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.6, p[1], 1]]) : bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
@@ -59,8 +63,6 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     cut2: lit ? bandsAt([[0, p[3], 1], [0.25, p[2], 1]]) : bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
     fl_jag: only(el, ['lightning'], bandsAt([[0, p[2], 1], [0.5, p[1], 1]])),
     fl_stars: only(el, ['arcane', 'holy', 'lightning'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
-    ring_outline: bandsAt([[0, p[0], 1], [0.5, p[0], 0.6]]),
-    ring: bandsAt([[0, p[3], 1], [0.45, p[2], 0.9]]),
     spinup_outline: bandsAt([[0, p[0], 1]]),
     spinup: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
   };
@@ -69,12 +71,23 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k)]));
 const BASE = ELEMENTS.fire!;
 const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
+const TRAVEL = 0.4;
+/** The blade lies flat and is tilted 60 degrees toward the camera: a quad mesh turned about X (an ellipse half as tall
+ * as wide), spun to a new angle about its own normal every frame (Euler XYZ applies Z first). */
+const flat = (spin: boolean) => ({ rotation3d: [-60, 0, spin ? [0, 360] : 0] as [number | [number, number], number, number | [number, number]] });
+/** Wake ribbon: one particle riding the head for the flight; fat at the disc, a point at the tail. */
+const ribbon = { phase: 'travel' as const, anchor: 'projectile' as const, loop: false, rate: 0,
+  bursts: [{ time: 0, count: 1 }], maxParticles: 1, lifetime: TRAVEL - 0.05, speed: 0,
+  shape: { type: 'point' as const }, space: 'local' as const, colorOverLifetime: [] };
+const tail = (lifetime: number) => ({ lifetime, width: [[0, 1], [0.4, 0.65], [1, 0.05]] as [number, number][],
+  colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0 });
 /** Riding the head, re-spawned every frame; aimed, so local +X points at `to`. */
 const head = { phase: 'travel' as const, anchor: 'projectile' as const, aim: true, loop: true, rate: 60, bursts: [],
   maxParticles: 4, lifetime: 0.03, speed: 0, shape: { type: 'point' as const }, space: 'local' as const, colorOverLifetime: [] };
 
-// Draw order: batches draw in the order of their first emitter: soft glow, puffs, stretched discs (wake, drops,
-// shards, sparks), round discs (blade, hub), crescents (spin edges, slivers, cut), flash jags, stars, rings.
+// Draw order: batches draw in the order of their first emitter: soft glow, puffs, wake ribbons, stretched discs (drops,
+// shards, sparks), crescents (slivers, cut, chips), flash jags, stars, spin-up rings; then the flat blade meshes by
+// order 1-5 (teeth, rim, body, sweep, hub) over all of them.
 const emitters: Emitter[] = [
   {
     id: 'glow', ...head, size: 0.95,
@@ -97,13 +110,13 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
-    // Wake: a capsule behind the disc (re-spawned every frame with a slow forward drift; its stretch is its length).
-    id: 'wake_outline', ...head, size: 0.36, velocity: [1, 0, 0],
-    render: { mode: 'stretched', stretch: 0.75, texture: 'disc', blend: 'alpha', intensity: 1 },
+    // Wake: a short tapered ribbon (outline under body) behind the disc.
+    id: 'wake_outline', ...ribbon, size: 0.34, trail: tail(0.8),
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'wake', ...head, size: 0.26, velocity: [1, 0, 0],
-    render: { mode: 'stretched', stretch: 0.7, texture: 'disc', blend: 'alpha', intensity: 1 },
+    id: 'wake', ...ribbon, size: 0.24, trail: tail(0.74),
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     // Flavour, water / poison: drops flicked off the disc, falling.
@@ -128,24 +141,26 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
-    // The blade body: outline disc, saturated body, dark hub, drawn over the spinning star (order 1).
-    id: 'blade_outline', ...head, size: 0.6,
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+    // The saw: notched teeth (a six-ray mask) spun to a new angle every frame, out past the rim.
+    id: 'teeth', ...head, size: 1.0, ...flat(true),
+    render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'flash', blend: 'alpha', intensity: 1, cull: 'none', order: 1 },
   },
   {
-    id: 'blade', ...head, size: 0.48,
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+    // The body over the teeth: outline rim, saturated body, sweep marks spun with the blade, hot centre.
+    id: 'blade_outline', ...head, size: 0.66, ...flat(false),
+    render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 2 },
   },
   {
-    id: 'hub', ...head, size: 0.2,
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+    id: 'blade', ...head, size: 0.54, ...flat(false),
+    render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 3 },
   },
-
   {
-    // Spinning edge: a four-point star in the dark-mid band at a new angle every frame, its tips out past the body:
-    // a shuriken that reads as spinning (one layer: an outline copy would roll its own angle).
-    id: 'spin', ...head, size: 1.05, rotation: [0, 360],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    id: 'sweep', ...head, size: 0.44, ...flat(true),
+    render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'crescent', blend: 'alpha', intensity: 1, cull: 'none', order: 4 },
+  },
+  {
+    id: 'hub', ...head, size: 0.2, ...flat(false),
+    render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 5 },
   },
   {
     // Crescent slivers thrown off the spinning edge, hanging and shrinking in the air behind it.
@@ -199,17 +214,12 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
-    // Hard ring with its outline, snapping out behind the cut.
-    id: 'ring_outline', phase: 'impact', anchor: 'target', ...once(0.01),
-    lifetime: 0.18, size: 1.3, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.12]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
-  },
-  {
-    id: 'ring', phase: 'impact', anchor: 'target', ...once(0.01),
-    lifetime: 0.18, size: 1.2, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.12]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    // Blade chips: small crescents flung back and up off the cut, spinning (a new angle each), falling.
+    id: 'chips', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 7,
+    lifetime: [0.24, 0.32], speed: [1.6, 2.6], size: [0.2, 0.28], bursts: [{ time: 0.01, count: 6 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [-1.2, 1.6, 0], gravity: 8, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.6], [0.25, 1.1], [1, 0.2]],
+    render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
   },
   {
     // Spin-up at the hand: a thick ring snaps in onto the hand as the blade forms.
@@ -234,8 +244,8 @@ export default defineEffect({
   seed: 1,
   phases: [
     { name: 'anticipation', start: 0, end: 0.14 },
-    { name: 'travel', start: 0.14, end: 0.54 },
-    { name: 'impact', start: 0.54, end: 0.7 },
+    { name: 'travel', start: 0.14, end: 0.14 + TRAVEL },
+    { name: 'impact', start: 0.14 + TRAVEL, end: 0.7 },
     { name: 'linger', start: 0.7, end: 1.0 },
   ],
   motion: { kind: 'straight' },

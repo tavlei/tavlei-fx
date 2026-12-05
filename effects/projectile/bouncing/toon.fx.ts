@@ -1,8 +1,9 @@
 // projectile/bouncing, toon: a hard-ramp ball that skips from `from` to `to` in three equal hops (damage intensity).
 // Anticipation: the ball pops at the hand. Travel: the ball rides the flight line in parabolic hops (a local-space
-// particle per hop thrown up and pulled back by gravity); each landing pops a small star and kicks two flat
-// puffs, and a fan of shrinking lagging copies trails the ball. Impact: an outlined star flash, a hard ring, short sparks.
-// Linger: a few flat puffs. One look, recoloured per element from its taxonomy ramp; each element also switches on its
+// particle per hop thrown up and pulled back by gravity); each landing pops a small squash ring and kicks flat
+// puffs, and a tapered wake trails the ball: seven close lagging copies that merge into one ribbon, thin and dark at
+// the back, fat and light at the ball (three bands). Impact (the only b006 projectile that keeps the classic hit):
+// an outlined star flash, a hard ring burst, short sparks. Linger: a few dull puffs. One look, recoloured per element from its taxonomy ramp; each element also switches on its
 // own flavour layer (fire embers, lightning jags, arcane and holy sparkles, ice shards, dark smoke, poison bubbles,
 // water drops): the other elements keep that layer at zero alpha.
 // Light-background read: every shape is alpha-blended with the element's darkest stop as its outline band; the only
@@ -33,26 +34,29 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 /** A flavour layer: shown only for the listed elements, zero alpha for the rest. */
 const only = (el: string, els: string[], g: Gradient): Gradient => (els.includes(el) ? g : g.map((k) => ({ ...k, a: 0 })));
 
+/** Tail copies: [backward speed m/s, size], back to front. */
+const GHOSTS: [number, number][] = [
+  [7.2, 0.14], [6.2, 0.2], [5.2, 0.26], [4.2, 0.31], [3.2, 0.36], [2.2, 0.41], [1.2, 0.45],
+];
+
 const look = (p: Palette, el: string): Record<string, Gradient> => {
   const dark = el === 'dark';
   return {
     glow: bandsAt([[0, p[2], 0.22]]),
-    puffs: bandsAt([[0, p[2], 0.75], [0.45, p[1], 0.6], [0.8, p[1], 0.3]]),
+    puffs: bandsAt([[0, p[1], 0.6], [0.45, p[0], 0.45], [0.8, p[0], 0.25]]),
     land_puffs: bandsAt([[0, p[3], 0.8], [0.5, p[2], 0.55]]),
     fl_smoke: only(el, ['fire', 'dark', 'poison'], dark
       ? bandsAt([[0, p[1], 0.85], [0.45, p[0], 0.7], [0.8, p[0], 0.35]])
       : bandsAt([[0, p[3], 0.85], [0.4, p[2], 0.75], [0.75, p[1], 0.4]])),
-    tail_0: bandsAt([[0, p[1], 0.9]]),
-    tail_1: bandsAt([[0, p[1], 1]]),
-    tail_2: bandsAt([[0, dark ? p[1] : p[2], 1]]),
-    tail_3: bandsAt([[0, dark ? p[2] : p[3], 1]]),
+    ...Object.fromEntries(GHOSTS.map((_, i) => [`tail_${i}`,
+      bandsAt([[0, i < 2 ? p[1] : i < 5 || dark ? p[2] : p[3], 1]])])),
     fl_drops: only(el, ['water', 'poison'], bandsAt([[0, p[3], 1], [0.5, p[2], 1]])),
     // Dark inverts the ball: a near-black body inside a light rim.
     ball_outline: bandsAt([[0, dark ? p[3] : p[0], 1]]),
     ball: bandsAt([[0, dark ? p[0] : p[2], 1]]),
     ball_hot: bandsAt([[0, dark ? p[2] : p[4], 1]]),
-    land_outline: bandsAt([[0, p[0], 1]]),
-    land: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
+    land_outline: bandsAt([[0, p[0], 1], [0.5, p[0], 0.7]]),
+    land: bandsAt([[0, p[3], 1], [0.5, p[2], 0.9]]),
     fl_jag: only(el, ['lightning'], bandsAt([[0, p[2], 1], [0.5, p[1], 1]])),
     fl_stars: only(el, ['arcane', 'holy', 'lightning'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
     fl_shards: only(el, ['ice'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
@@ -78,8 +82,6 @@ const hops = { loop: false, rate: 0, maxParticles: 2, bursts: [0, HOP, 2 * HOP].
 const hop = { lifetime: HOP, speed: 0, velocity: [0, (G * HOP) / 2, 0] as [number, number, number], gravity: G };
 const landings = [HOP, 2 * HOP].map((time) => ({ time, count: 1 }));
 /** Squash on the hop: small at take-off and landing, full at the apex. */
-/** Tail copies: [backward speed m/s, size], back to front. */
-const GHOSTS: [number, number][] = [[4.2, 0.2], [3.2, 0.3], [2.2, 0.4], [1.2, 0.5]];
 const squash: [number, number][] = [[0, 0.82], [0.2, 1.05], [0.5, 1], [0.8, 1.05], [1, 0.82]];
 
 // Draw order: batches draw in the order of their first emitter: soft glow, puffs, tail discs, crescents, flash
@@ -115,8 +117,8 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   ...GHOSTS.map(([u, size], i): Emitter => ({
-    // Tail: lagging copies of the ball thrown on the same hop but slower forward (local -X), so they trail it along
-    // its arc and shrink and darken towards the back (outline copy first, then the banded one).
+    // Tail: close lagging copies of the ball thrown on the same hop but slower forward (local -X); they overlap into
+    // one tapered wake that shrinks and darkens towards the back.
     id: `tail_${i}`, phase: 'travel', anchor: 'projectile', aim: true, ...hops, ...hop,
     velocity: [-u, (G * HOP) / 2, 0], size, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: squash,
@@ -159,17 +161,17 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
-    // Landing stamp: a small outlined four-point star pops where the ball touches down, two frames.
+    // Landing pop: a small outlined ring snaps out where the ball touches down (the ball squashes there), two frames.
     id: 'land_outline', phase: 'travel', anchor: 'projectile', loop: false, rate: 0, maxParticles: 2, speed: 0,
-    bursts: landings, lifetime: 0.1, size: 0.9, rotation: 45, shape: { type: 'point' }, space: 'world',
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1.15], [1, 0.3]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    bursts: landings, lifetime: 0.12, size: 0.8, shape: { type: 'point' }, space: 'world',
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.35, 1], [1, 1.2]],
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'land', phase: 'travel', anchor: 'projectile', loop: false, rate: 0, maxParticles: 2, speed: 0,
-    bursts: landings, lifetime: 0.1, size: 0.68, rotation: 45, shape: { type: 'point' }, space: 'world',
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1.15], [1, 0.3]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    bursts: landings, lifetime: 0.12, size: 0.74, shape: { type: 'point' }, space: 'world',
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.35, 1], [1, 1.2]],
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     // Flavour, lightning: thin six-ray jags crackling round the ball, re-rolled every frame.

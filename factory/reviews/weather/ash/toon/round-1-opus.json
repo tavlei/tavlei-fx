@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:21:14.368Z",
+  "critic": "opus",
+  "fxHash": "33d3d4adae44f19bceae7ea85650580152ec69add85490539e381529dfd869d9",
+  "key": {
+    "id": "weather/ash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/ash",
+    "fixes": [
+      {
+        "change": "the flakes form a dense round ball around the centre (frames 1-12), so it reads as a confetti burst, not falling weather; spread the emitter into a wide flat box above the area and give the flakes a clear downward and sideways drift with some flutter",
+        "criterion": "readability",
+        "layer": "particles"
+      },
+      {
+        "change": "the near-white ash flakes are as bright as the embers (frames 1-2, 9-10); drop the ash to 2 mid/dark grey bands so the orange embers are the only bright accents, and use fewer, larger ember dots",
+        "criterion": "value_colour",
+        "layer": "particles"
+      },
+      {
+        "change": "add a sparse back layer of larger, slower, low-opacity flat-banded ash puffs, and vary flake size with depth so the volume has foreground and background",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "Every frame (1-12) shows the same evenly dense spherical clump of small dots and crescents centred in frame, with no visible fall direction or spread over an area. The pale ash flakes compete with the orange embers for top value on dark (frames 1-2, 9-10). On the light background the pale flakes vanish and only the dark specks read (frames 1-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:48:49.481Z",
+  "critic": "opus",
+  "fxHash": "0d7c5b0dfb803504cb7cf593c89a24a380db274b7fe1743d39975625d357a53a",
+  "key": {
+    "id": "shield/hex",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/hex",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The face is now see-through with a bright 2-band rim and dark outline, so the hex reads as a shield on both backgrounds (2-10), and the shatter into hex outlines is kept (11-12). The hold is nearly the same frame nine times (2-10): only small hex outlines drift, and the hit ripple at 7 is a faint inner ring, so timing stays 6. Value 7 / layering 7 / style 7 / technical 7: rim brightest and hard-banded (2-10) but the white shatter at 11 almost vanishes on the light sheet; rim, inner hex, drifting cells and shards are all there but thin; no pop issues apart from the 10-11 swap.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

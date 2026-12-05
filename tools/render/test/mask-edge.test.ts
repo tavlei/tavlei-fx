@@ -30,7 +30,7 @@ function idealDisc(cx: number, cy: number, r: number): PNG {
   return p;
 }
 
-const fx = (texture: string) => ({
+const fx = (texture: string, mode = 'billboard') => ({
   fxir: '1.0', id: 'test/mask_edge', style: 'toon',
   taxonomy: { role: 'impact', attach: ['world'], lifecycle: 'one_shot', intensity: 'medium', perf: 'light' },
   duration: 1, seed: 1, phases: [{ name: 'impact', start: 0, end: 1 }], motion: { kind: 'none' },
@@ -39,7 +39,7 @@ const fx = (texture: string) => ({
     id: 'ring', phase: 'impact', anchor: 'source', loop: false, maxParticles: 1, lifetime: 10, speed: 0, size: 2.9,
     rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
     colorOverLifetime: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }],
-    render: { mode: 'billboard', texture, blend: 'alpha', intensity: 1 },
+    render: { mode, texture, blend: 'alpha', intensity: 1 },
   }],
 });
 
@@ -95,4 +95,39 @@ describe('toon mask edges', () => {
     const w = await measure('ring');
     expect(w.mean).toBeGreaterThan(4 * HARD_EDGE_PX);
   }, 240_000);
+
+  // A horizontal (ground) ring seen by the side camera (~5 degrees above the ground): the quad is minified ~10x more
+  // across than along, so its left and right ends are where a mip picked for the steep axis blurs the edge.
+  const measureGround = async (texture: string) => {
+    const path = join(tmp, `${texture}-ground.fx.json`);
+    writeFileSync(path, JSON.stringify(fx(texture, 'horizontal')));
+    const p = PNG.sync.read((await runner.run({ fxPath: path, seed: 1 })).frames[6]!);
+    const b = box(p);
+    expect(b.x1 - b.x0).toBeGreaterThan(300); // wide on screen
+    expect((b.y1 - b.y0) / (b.x1 - b.x0)).toBeLessThan(0.35); // seen at a grazing angle
+    // rays along the long axis: the edge there is the one the steep axis minifies
+    return edgeWidth(p, (b.x0 + b.x1 + 1) / 2, (b.y0 + b.y1 + 1) / 2, (b.x1 - b.x0 + 1) / 2, [-1, 0, 1, 179, 180, 181]);
+  };
+
+  it(`ring_hard on the ground at a grazing angle: end edge ramp <= ${HARD_EDGE_PX} px (guess)`, async () => {
+    const w = await measureGround('ring_hard');
+    expect(w.rays).toBe(6);
+    expect(w.max).toBeLessThanOrEqual(HARD_EDGE_PX);
+  }, 240_000);
+
+  it('negative control: the soft ring on the ground measures wide', async () => {
+    const w = await measureGround('ring');
+    expect(w.mean).toBeGreaterThan(2 * HARD_EDGE_PX);
+  }, 240_000);
 });
+
+/** Bounding box of the lit pixels. */
+function box(p: PNG): { x0: number; x1: number; y0: number; y1: number } {
+  let x0 = p.width, x1 = 0, y0 = p.height, y1 = 0;
+  for (let y = 0; y < p.height; y++)
+    for (let x = 0; x < p.width; x++) {
+      const i = (y * p.width + x) * 4;
+      if (p.data[i]! > 128) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    }
+  return { x0, x1, y0, y1 };
+}

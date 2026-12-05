@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:48:54.568Z",
+  "critic": "opus",
+  "fxHash": "fb19f9b8ad5b89f4485be20aeb626b4be8706bc7e194e254bea7c40fa06eb50b",
+  "key": {
+    "id": "death/ash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/ash",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Burn holes are now real cut-outs: the light background shows through them at 1-2, no black spots. The silhouette at 1-2 is still a plain oval egg (audit fix 2 not done), and the hole edges at 1 are cream, not a glowing orange edge. Burn, char, crumble, ash puffs and ground smudge die in order (3-12) and remain the best part.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
