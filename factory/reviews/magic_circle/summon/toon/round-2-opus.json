@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:27:52.090Z",
+  "critic": "opus",
+  "fxHash": "853e42870bb615567d3e40fbe3697335214f755e52c70df913eb4d5815082769",
+  "key": {
+    "id": "magic_circle/summon",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/summon",
+    "fixes": [
+      {
+        "change": "replace the frame-3 grey smudged halo around the disc (dark sheet frame 3) with a clean, hard-edged ring that shrinks or dissolves in steps",
+        "criterion": "technical",
+        "layer": "flash"
+      },
+      {
+        "change": "the frame-2 white flash ring is feathered (light sheet frames 2-3 show a soft glow band); clip it to a flat band",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "harden the feathered outer rim of the disc (light sheet frames 4-11)",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Strong read: white star core is the brightest point (frames 2-10), rising rings and sparks give clear secondary motion (frames 4-10), and the fade-out shrinks cleanly (frames 11-12). The weak spot is the onset: frame 2 is a soft feathered white halo and frame 3 turns into a dirty grey blurred band around the disc, which reads as a rendering smudge rather than a toon flash. The disc rim is also feathered on the light sheet in frames 4-11.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
