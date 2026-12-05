@@ -65,8 +65,8 @@ jobs:
       id: weather/storm
       style: toon
     renderedHash: f10fd6e5e977f5d43b55969950532e4b6d8bca828cac34a2601d9df0fd11add8
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - pickup/chest_open:holy:toon:basic
     checks:
@@ -157,13 +157,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: dash/afterimage
       style: toon
     renderedHash: dd4e0bee51bc804b0ae53ae9ab2a9d03d8b11a6bec9295102fea9057a94b8114
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - status/charm:arcane:toon:basic
     checks:

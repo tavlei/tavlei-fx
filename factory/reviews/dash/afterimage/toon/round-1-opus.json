@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:14:05.627Z",
+  "critic": "opus",
+  "fxHash": "dd4e0bee51bc804b0ae53ae9ab2a9d03d8b11a6bec9295102fea9057a94b8114",
+  "key": {
+    "id": "dash/afterimage",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "dash/afterimage",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "A 4-ghost chain grows from frame 3 to 7 with a clear value ramp (oldest dark violet, newest pink with a white core), a start flash (frame 2) and an end burst (frame 7), then a stepped shredding dissolve (frames 8-11) while the dust lingers last (frame 12). The ghost silhouette reads more like an arrow with a cap than a body (frames 1-6), and on the light background the dark outline is offset to one side (frames 3-7). The neutral element is not worse: its greys keep the same old-dark/new-light order and stay readable on both backgrounds (frames 4-9).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
