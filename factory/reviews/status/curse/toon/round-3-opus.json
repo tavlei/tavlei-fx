@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T17:44:43.441Z",
+  "critic": "opus",
+  "fxHash": "2ac892071dad5b98a4f9b79a5467023c0548f5fc532771d80ce570d9f54c32d0",
+  "key": {
+    "id": "status/curse",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/curse",
+    "fixes": [
+      {
+        "change": "Add the status-overlay secondary the recipe asks for (small rising sparks or a banded tint around the target): frames 2-12 are only the ring+star emblem and the puffs below it, which still read as a badge.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Separate the smoke value from the emblem: the puffs are the same mid-purple as the ring in frames 5-10.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Round-2 faults are fixed: the emblem stays in frame 12, the smoke stays purple on light, and the flashes in frames 1 and 11 are softened to ring pulses. Richness is still thin, a single emblem plus puffs (frames 2-12) that reads as a badge rather than a curse aura.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

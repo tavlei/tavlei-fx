@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:15:29.746Z",
+  "critic": "opus",
+  "fxHash": "745d2837780a5701293bf6ba4789e0a1bed78384cc2b512d142d47383e90e938",
+  "key": {
+    "id": "status/invisible",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/invisible",
+    "fixes": [
+      {
+        "change": "lighten or thin the dark navy inner band of the rim; on the light sheet (f3-f10) it reads as a heavy black O-ring",
+        "criterion": "value_colour",
+        "layer": "rim"
+      },
+      {
+        "change": "add a moving banded highlight along the rim or a few vertical shimmer streaks during f3-f10; now the hold is one static oval with a single glint",
+        "criterion": "layering_richness",
+        "layer": "shimmer"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Big step up: the body is now transparent with a thin rim, the stepped dissolve at f10-f11 is clear, and it ends empty at f12 with no pop. On the light sheet the rim's dark inner band turns it into a black O-ring (f3-f10), and the hold has little going on beyond one glint per frame.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

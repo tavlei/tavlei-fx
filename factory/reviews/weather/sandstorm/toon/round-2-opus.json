@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T16:41:42.250Z",
+  "critic": "opus",
+  "fxHash": "4b635f9befb27da24c820529a22538b59d18b65ae179df02e2146621985ed6fa",
+  "key": {
+    "id": "weather/sandstorm",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/sandstorm",
+    "fixes": [
+      {
+        "change": "Give the storm a direction: add fast horizontal sand streaks/grit across the frame and offset the dust sheets in depth; frames 1-12 are a stacked pile of flat lozenges that drift little.",
+        "criterion": "readability",
+        "layer": "streaks"
+      },
+      {
+        "change": "Add a sparse foreground layer (sand grains or small tumbling crescents at varying scale) so it reads as weather, not a static cloud bank (frames 5-12).",
+        "criterion": "layering_richness",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Better: larger, warm, banded dust sheets, and the dark dirt dots are gone; it reads on light (frames 1-12). It still looks like a stacked cloud bank with no strong wind direction or motion between frames 5-12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

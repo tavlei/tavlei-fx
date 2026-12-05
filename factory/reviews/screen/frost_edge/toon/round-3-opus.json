@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:15:24.628Z",
+  "critic": "opus",
+  "fxHash": "7d0b908c9853f051d9980863facb1d816e516e5efe2ad43cbdc1b877a5763a6d",
+  "key": {
+    "id": "screen/frost_edge",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/frost_edge",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Reads as a full-view effect: frost fills all four edges and corners (f1-f12), the straight-edged dark corner triangles are gone, and the spikes now hold their places instead of boiling. The border barely moves through the loop apart from the drifting motes (f1-f12), so timing stays at 6; the light sheet reads the same as the dark one.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
