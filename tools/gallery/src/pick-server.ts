@@ -7,7 +7,11 @@ import { applyVerdict, isFile, pickCandidates } from './pick-core';
 
 export interface PickOptions {
   repo: string;
-  /** Render root: `<outRoot>/web/<id>/<style>/<element>/{sheet.png,anim.gif}`, `<outRoot>/unity/...`. */
+  /**
+   * Render root in the factory layout (tools/factory/src/layout.ts): `<outRoot>/web/<id>/<style>/<element>/{sheet.png,anim.gif}`,
+   * `<outRoot>/unity/...`. Default out/factory/parity (the parity lane renders both engines there); a batch root
+   * out/factory/<batch> works too (web only).
+   */
   outRoot: string;
   /** Batch name = `picks/<batch>.yaml`. */
   batch: string;
@@ -16,7 +20,7 @@ export interface PickOptions {
 }
 
 export function pickOptionsFromEnv(repo: string, env: NodeJS.ProcessEnv = process.env): PickOptions {
-  return { repo, outRoot: env.PICK_OUT_ROOT ? resolve(env.PICK_OUT_ROOT) : join(repo, 'out', 'factory', 'picks'), batch: env.PICK_BATCH || 'manual', picker: env.PICKER || '' };
+  return { repo, outRoot: env.PICK_OUT_ROOT ? resolve(env.PICK_OUT_ROOT) : join(repo, 'out', 'factory', 'parity'), batch: env.PICK_BATCH || 'manual', picker: env.PICKER || '' };
 }
 
 const MIME: Record<string, string> = { '.png': 'image/png', '.gif': 'image/gif' };

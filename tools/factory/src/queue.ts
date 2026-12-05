@@ -99,7 +99,7 @@ function latestReviewPasses(key: VariantKey, repo: string, hash: string): boolea
   const dir = join(repo, dirname(reviewPath(key, 1)));
   let best: Review | undefined;
   for (const f of listDir(dir)) {
-    const m = /^round-(\d+)\.json$/.exec(f);
+    const m = /^round-(\d+)(-opus)?\.json$/.exec(f); // T8 writes round-<n>-opus.json; filters (-jev, -local) never count
     if (!m) continue;
     const r = readRecord(join(dir, f), Review);
     if (r.fxHash !== hash) continue; // stale: the effect changed after this review

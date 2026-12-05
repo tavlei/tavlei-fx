@@ -3,9 +3,9 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import { applyVerdict, pickCandidates } from '../src/pick-core';
-import { createPickHandler } from '../src/pick-server';
+import { createPickHandler, pickOptionsFromEnv } from '../src/pick-server';
 import { fxHash } from '../../factory/src/repo';
 import { writeRecord, type PickFile } from '../../factory/src/records';
 
@@ -21,13 +21,13 @@ function effect(id: string, style: string, body = '{}'): string {
   writeFileSync(fxPath(id, style), body);
   return fxHash(fxPath(id, style));
 }
-function review(id: string, style: string, hash: string, verdict: 'pass' | 'revise' = 'pass', round = 1): void {
-  writeRecord(join(repo, 'factory', 'reviews', id, style, `round-${round}.json`), {
+function review(id: string, style: string, hash: string, verdict: 'pass' | 'revise' = 'pass', round = 1, critic: 'opus' | 'jev' | 'local' = 'opus', file = `round-${round}-${critic}.json`): void {
+  writeRecord(join(repo, 'factory', 'reviews', id, style, file), {
     v: 1,
     key: { id, style },
     fxHash: hash,
     round,
-    critic: 'opus',
+    critic,
     model: 'test',
     at: '2026-12-05T00:00:00Z',
     result: {
@@ -95,6 +95,28 @@ describe('candidates', () => {
     expect(cand!.unitySheet).toBeNull();
     expect(cand!.webSheet).toBe('web/impact/spark/toon/basic/sheet.png');
     expect(cand!.scores.readability).toBe(8);
+  });
+});
+
+describe('Opus-only ruling and the T6 layout', () => {
+  it('a Jev or local pass never makes a candidate; an Opus pass (round-<n>-opus.json or legacy round-<n>.json) does', () => {
+    const a = effect('impact/spark', 'toon', '{"a":1}');
+    const b = effect('impact/boom', 'toon', '{"b":1}');
+    review('impact/spark', 'toon', a, 'pass', 1, 'jev');
+    review('impact/boom', 'toon', b, 'pass', 1, 'local', 'round-1.json');
+    expect(pickCandidates(repo, out)).toEqual([]);
+    review('impact/spark', 'toon', a, 'pass', 1, 'opus');
+    review('impact/boom', 'toon', b, 'pass', 2, 'opus', 'round-2.json');
+    expect(pickCandidates(repo, out).map((c) => c.key.id)).toEqual(['impact/boom', 'impact/spark']);
+  });
+  it('a later Opus revise hides an earlier Opus pass', () => {
+    const a = effect('impact/spark', 'toon', '{"a":1}');
+    review('impact/spark', 'toon', a, 'pass', 1, 'opus');
+    review('impact/spark', 'toon', a, 'revise', 2, 'opus');
+    expect(pickCandidates(repo, out)).toEqual([]);
+  });
+  it('default root is the parity lane root (out/factory/parity: web/ and unity/)', () => {
+    expect(pickOptionsFromEnv('R', {}).outRoot.split(sep).join('/')).toBe('R/out/factory/parity');
   });
 });
 

@@ -124,6 +124,14 @@ describe('variantStatus', () => {
     expect(st()).toBe('authored');
   });
 
+  it('T8 file names: round-1-opus.json pass -> reviewed; round-1-jev.json pass alone -> authored', () => {
+    put('effects/impact/spark/toon.fx.json', '{"a":1}');
+    writeRecord(join(repo, 'factory/reviews/impact/spark/toon/round-1-jev.json'), { ...review(hash(), 'pass', 8), critic: 'jev' });
+    expect(st()).toBe('authored');
+    writeRecord(join(repo, 'factory/reviews/impact/spark/toon/round-1-opus.json'), review(hash(), 'pass', 8));
+    expect(st()).toBe('reviewed');
+  });
+
   it('a failing review keeps the variant authored', () => {
     put('effects/impact/spark/toon.fx.json', '{"a":1}');
     writeRecord(join(repo, 'factory/reviews/impact/spark/toon/round-1.json'), review(hash(), 'revise', 5));
