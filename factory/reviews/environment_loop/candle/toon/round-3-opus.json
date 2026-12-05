@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:29:50.239Z",
+  "critic": "opus",
+  "fxHash": "0c3d1aae1c433ffb140b090d352e9e4022840482e11561859a041074e143c16c",
+  "key": {
+    "id": "environment_loop/candle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/candle",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "A clean hard-banded teardrop (dark red tip, orange, amber, cream core) reads on both backgrounds from the ignite pop in frame 1 through a steady flicker in frames 3-10 and a gutter into a small smoke wisp in frames 11-12. Layering is thin: the soft orange glow around the flame is barely visible (frames 3-10), there are no sparks, and smoke appears only as single dots in frames 4, 5 and 10 before the outro. The dark-red tips are slightly smeared rather than cut clean in frames 3-9, most visible on the light sheet.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
