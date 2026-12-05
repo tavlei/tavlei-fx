@@ -19,16 +19,17 @@ type Look = {
   bloom: number;
 };
 const PHYSICAL: Look = {
-  ramp: ['#2a2420', '#6e5a4a', '#c88a4a', '#f2c98a', '#fff4e0'],
-  smoke: ['#8a847e', '#aca69e', '#cac4bc'],
+  // a real hue: white-hot core, amber body, rust edge; warm brown smoke
+  ramp: ['#3a1a0c', '#7a3416', '#cc6a26', '#f6b25a', '#fff6e4'],
+  smoke: ['#5e4636', '#86685a', '#ae9480'],
   hot: ['#fff4e0', '#f6c27a', '#c8682a'],
   bloom: 1,
 };
 const NEUTRAL: Look = {
-  // cool slate, not grey: blue-white core, slate-blue body, slate smoke
-  ramp: ['#2a3442', '#5a6e84', '#8fa3b8', '#dce8f4', '#f4f9ff'],
-  smoke: ['#5e7084', '#8094a8', '#a2b4c6'],
-  hot: ['#f4f9ff', '#a8c0d8', '#6a829c'],
+  // a definite cool blue: blue-white core, steel-blue body, dark blue edge; blue-grey smoke
+  ramp: ['#14223a', '#2e5080', '#5a8cc8', '#a8ccf4', '#f0f8ff'],
+  smoke: ['#2e4466', '#4e6a94', '#7e9cc4'],
+  hot: ['#f0f8ff', '#a8ccf4', '#4a7cbc'],
   bloom: 0.35,
 };
 const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_s21.png' } as const;

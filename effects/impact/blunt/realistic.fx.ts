@@ -21,18 +21,19 @@ type Look = {
   clean: number;
 };
 const PHYSICAL: Look = {
-  ramp: ['#2a2420', '#6e5a4a', '#c88a4a', '#f2c98a', '#fff4e0'],
-  dust: ['#5a524c', '#867e76', '#aea69c', '#d2cac0'],
+  // a real hue: white-hot core, amber pop, rust-brown dust (a clear value range, dark rust to pale sand)
+  ramp: ['#2e1a10', '#6e3c20', '#c4702e', '#f4b866', '#fff4e0'],
+  dust: ['#4a2e20', '#7a4e34', '#a87a56', '#d4b088'],
   hot: ['#fff4e0', '#f6c27a', '#d0702c', '#8a3a14'],
-  chunk: '#3a2e26',
+  chunk: '#2a1810',
   clean: 0,
 };
 const NEUTRAL: Look = {
-  // cool slate, not grey: blue-white core and sparks, slate-blue body, slate dust with darker slate edges
-  ramp: ['#2a3442', '#5a6e84', '#8fa3b8', '#dce8f4', '#f4f9ff'],
-  dust: ['#3e4a5a', '#62768a', '#8a9cb0', '#b6c6d6'],
-  hot: ['#f4f9ff', '#c8dcf0', '#86a0bc', '#4e6278'],
-  chunk: '#2c3846',
+  // a definite cool blue: blue-white core and sparks, steel-blue body, blue dust with dark blue edges
+  ramp: ['#14223a', '#2e5080', '#5a8cc8', '#a8ccf4', '#f0f8ff'],
+  dust: ['#1e3254', '#3a5c8c', '#6a90c4', '#a4c2e8'],
+  hot: ['#f0f8ff', '#b4d4f8', '#5a8cc8', '#2e5080'],
+  chunk: '#142038',
   clean: 1,
 };
 const PUFF_A = { file: 'textures/flipbooks/k6lite/smoke_puff_s21.png' } as const;
@@ -72,14 +73,14 @@ const build = ({ ramp: P, dust: D, hot: H, chunk: CHUNK, clean: C }: Look): Emit
       lifetime: 1.0 + 0.04 * i, size: 0.75 + 0.05 * i, rotation: -30 + 15 * i, bursts: [{ time: 0.03, count: 1 }],
       velocity: [Math.cos(a) * v, 0.08, Math.sin(a) * v * 0.6], gravity: 0.1,
       sizeOverLifetime: [[0, 0.35], [0.3, 0.85], [1, 1.2]],
-    }, [[0, 0.45], [0.3, 0.4], [0.7, 0.2], [1, 0]], g([0, D[1], 1], [0.3, D[1], 0.95], [0.7, D[0], 0.6], [1, D[0], 0]));
+    }, [[0, 0.3], [0.3, 0.25], [0.7, 0.12], [1, 0]], g([0, D[2], 1], [0.3, D[1], 0.95], [0.7, D[1], 0.6], [1, D[0], 0]));
   }),
   // Puff: the main body, a low dome of dust thrown up by the blow, slowing as it billows; its body is lit warm by
   // the hit for its first moment.
   ...dusty('puff', PUFF_A, {
     lifetime: 1.2, size: 1.35, rotation: 8, bursts: [{ time: 0, count: 1 }], velocity: [0.05, 0.22, 0], gravity: 0.15,
     sizeOverLifetime: [[0, 0.3], [0.2, 0.8], [1, 1.15]],
-  }, [[0, 0.55], [0.12, 0.5], [0.5, 0.35], [0.8, 0.18], [1, 0]], g([0, P[2], 0.7], [0.12, D[2], 1], [0.5, D[1], 0.9], [0.8, D[0], 0.5], [1, D[0], 0])),
+  }, [[0, 0.35], [0.12, 0.3], [0.5, 0.2], [0.8, 0.1], [1, 0]], g([0, P[2], 0.7], [0.12, D[2], 1], [0.5, D[2], 0.85], [0.8, D[1], 0.5], [1, D[1], 0])),
   {
     // Grit: a fine spray of dirt thrown up out of the puff, falling back fast.
     id: 'grit', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,

@@ -15,6 +15,10 @@ const SHEATH = '#a8784a';
 const NEUTRAL_BACK = '#5c5c64';
 /** Wake: a darker warm grey, so the thin air wake reads as faint smoke on both light and dark ground. */
 const WAKE_GREY = '#3e3934';
+/** Impact smoke: a darker warm grey-brown, below the fading streak in value. */
+const SMOKE = '#4a4139';
+/** Neutral impact smoke: the same value in plain grey. */
+const NEUTRAL_SMOKE = '#444347';
 const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_s22.png' } as const;
 
 const START = 0.03;
@@ -53,18 +57,18 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2, order: 2 },
   },
   {
-    // Shade: the smoke's darker body under the flipbook (same launch), so it reads on light ground.
+    // Shade: the puff's soft grey-brown body under the flipbook (same launch); plain soft sprite, no line texture.
     id: 'puff_shade', phase: 'impact', anchor: 'target', ...once, space: 'world',
-    lifetime: 0.6, size: 0.6, velocity: [0.15, 0.35, 0],
-    colorOverLifetime: [{ t: 0, color: '#ffffff', a: 1 }, { t: 0.5, color: '#ffffff', a: 0.75 }, { t: 1, color: '#ffffff', a: 0 }],
+    lifetime: 0.6, size: 0.75, velocity: [0.15, 0.35, 0],
+    colorOverLifetime: [{ t: 0, color: SMOKE, a: 0 }, { t: 0.12, color: SMOKE, a: 0.85 }, { t: 0.5, color: SMOKE, a: 0.65 }, { t: 1, color: SMOKE, a: 0 }],
     sizeOverLifetime: [[0, 0.4], [0.4, 0.9], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'smoke_shade' },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
     // Puff: a small grey puff knocked off where it glances, drifting up.
     id: 'puff', phase: 'impact', anchor: 'target', ...once, space: 'world',
     lifetime: 0.6, size: 0.45, velocity: [0.15, 0.35, 0],
-    colorOverLifetime: [{ t: 0, color: '#ffffff', a: 0.16 }, { t: 0.5, color: '#ffffff', a: 0.08 }, { t: 1, color: '#ffffff', a: 0 }],
+    colorOverLifetime: [{ t: 0, color: '#ffffff', a: 0.1 }, { t: 0.5, color: '#ffffff', a: 0.05 }, { t: 1, color: '#ffffff', a: 0 }],
     sizeOverLifetime: [[0, 0.4], [0.4, 0.9], [1, 1.1]],
     textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
     render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
@@ -100,6 +104,14 @@ const emitters: Emitter[] = [
     shape: { type: 'sphere', radius: 0.02 }, space: 'local', velocity: [-2.2, 1.8, 0], gravity: 9.8,
     colorOverLifetime: [{ t: 0, color: P[4], a: 1 }, { t: 0.5, color: P[3], a: 1 }, { t: 1, color: P[2], a: 0 }],
     render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.4, order: 2 },
+  },
+  {
+    // Jet: a short directional spray of hot streaks off the contact, thrown back and up, gone in a few frames.
+    id: 'jet', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 14,
+    lifetime: [0.08, 0.18], speed: [0.8, 2.4], size: [0.012, 0.02], bursts: [{ time: 0, count: 12 }],
+    shape: { type: 'sphere', radius: 0.01 }, space: 'world', velocity: [-2.6, 1.4, 0], gravity: 6,
+    colorOverLifetime: [{ t: 0, color: P[4], a: 1 }, { t: 0.4, color: P[3], a: 1 }, { t: 1, color: P[2], a: 0 }],
+    render: { mode: 'stretched', stretch: 0.04, texture: 'spark', blend: 'additive', intensity: 2.6, order: 2 },
   },
   {
     // Pop backing: a warm smudge (alpha) under the pop, so the glance reads on light ground too.
@@ -139,26 +151,16 @@ export default defineEffect({
     neutral: { gradients: {
       sheath: fadeKeys(NEUTRAL_BACK, 1),
       head_back: [{ t: 0, color: NEUTRAL_BACK, a: 0.9 }, { t: 1, color: NEUTRAL_BACK, a: 0.9 }],
+      puff_shade: [{ t: 0, color: NEUTRAL_SMOKE, a: 0 }, { t: 0.12, color: NEUTRAL_SMOKE, a: 0.85 }, { t: 0.5, color: NEUTRAL_SMOKE, a: 0.65 }, { t: 1, color: NEUTRAL_SMOKE, a: 0 }],
       pop_back: [{ t: 0, color: NEUTRAL_BACK, a: 0.9 }, { t: 0.5, color: NEUTRAL_BACK, a: 0.5 }, { t: 1, color: NEUTRAL_BACK, a: 0 }],
     } },
   },
   emitters,
   materials: {
-    // smoke body under a flipbook: warped soft sprite, noise-shaded warm greys (the flipbook on top adds the lit detail)
-    smoke_shade: {
-      nodes: [
-        { node: 'distortion', strength: 0.3, scale: 1.4, scroll: [0.02, 0.05] },
-        { node: 'noise', scale: 1.6, scroll: [0, 0.04], octaves: 3, seed: 9 },
-        { node: 'ramp', input: 'mask', gradient: [
-          { t: 0, color: '#2e2a26', a: 1 }, { t: 0.5, color: '#46403a', a: 1 }, { t: 1, color: '#625a52', a: 1 },
-        ] },
-        { node: 'soft', distance: 0.4 },
-      ],
-    },
     // recolor: its own element keeps the clip's colour; any other element maps the clip's brightness onto its ramp.
     clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }, { node: 'soft', distance: 0.3 }] },
   },
   lights: [
-    { id: 'hit', anchor: 'target', phase: 'impact', color: '#f2dcc0', intensity: [[0, 1.2], [1, 0]], range: 1.2 },
+    { id: 'hit', anchor: 'target', phase: 'impact', color: '#f2dcc0', intensity: [[0, 1.6], [0.25, 0.3], [1, 0]], range: 1.2 },
   ],
 });

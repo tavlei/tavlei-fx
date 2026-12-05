@@ -24,7 +24,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_09.png: coverage 0.20% on light vs 0.36% on dark (need >=
+      - detail: "peak frame_08.png: coverage 0.33% on light vs 0.35% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -32,9 +32,9 @@ jobs:
     key:
       id: projectile/tracer
       style: realistic
-    renderedHash: 8f218798b21f991062e5fe9ba7651b1ac04d3de64cce5f055415f24dd6bd61e1
+    renderedHash: fe2e40eefedcda6827f0967fd3814de110b6a3ee27a9f74085249d6c18c9ded3
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - muzzle/gun:physical:realistic:basic
     checks:
@@ -56,7 +56,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 0.89% on light vs 1.61% on dark (need >=
+      - detail: "peak frame_06.png: coverage 0.70% on light vs 1.22% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -64,9 +64,9 @@ jobs:
     key:
       id: muzzle/gun
       style: realistic
-    renderedHash: fb6389ddee92f96cd711af6f2b0a6191309c95339a7dbe92b38274abc6ff9c93
+    renderedHash: 3b5c4267798723d33d19ed1341c5814ca38df2fd6663230fc16b6fb3acc2f3ef
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - impact_surface/bullet:physical:realistic:basic
     checks:
@@ -88,7 +88,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 1.40% on light vs 2.35% on dark (need >=
+      - detail: "peak frame_05.png: coverage 1.24% on light vs 1.96% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -96,9 +96,9 @@ jobs:
     key:
       id: impact_surface/bullet
       style: realistic
-    renderedHash: 1d24b11228bf10f290f72967bc7e35aa9ef2cfe9e7492bc54e06bb1a2e533632
+    renderedHash: d2edaeb11d0016d404f6819d6d8dcb1bff35a438de6e3fc053f6fd901e026264
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - weather/rain:water:realistic:idle
     checks:
@@ -120,15 +120,15 @@ jobs:
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_06.png: coverage 1.13% on light vs 1.87% on dark (need >=
+      - detail: "peak frame_08.png: coverage 2.19% on light vs 3.36% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 3
     key:
       id: weather/rain
       style: realistic
-    renderedHash: 0f76adb94d70b36060cc32a005cecba3da3d4820ea29696a2ac53f611bef3fc4
+    renderedHash: 96eb8c83686d7f479a682ee421703f35782647f50daab345fbfc00e685fc7970
     rounds: 0
     state: briefed
   - cells:
@@ -152,7 +152,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 2.51% on light vs 3.84% on dark (need >=
+      - detail: "peak frame_06.png: coverage 2.12% on light vs 2.87% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -160,9 +160,9 @@ jobs:
     key:
       id: impact/block
       style: realistic
-    renderedHash: c9f48d3c661885eb1208785b24b137a1941376dd6009cc5ba3cc3c9e2bd357ad
+    renderedHash: f27a34ae31490ba94a184865e24a5ddb655b63a93bdbce2b476894050e368466
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - impact/blunt:physical:realistic:basic
       - impact/blunt:neutral:realistic:basic
@@ -185,7 +185,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 4.00% on light vs 6.93% on dark (need >=
+      - detail: "peak frame_07.png: coverage 4.08% on light vs 7.20% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -193,9 +193,9 @@ jobs:
     key:
       id: impact/blunt
       style: realistic
-    renderedHash: dcd9bb22a573360540be4a2b9347e227f2307f62dabe0916cc6ea8ca2ef91ba8
+    renderedHash: 05205fc7623435b2ad65634d17c793db40b835335d3d49eefeb6844765ee5887
     rounds: 0
-    state: briefed
+    state: critic
   - cells:
       - impact/flash:physical:realistic:basic
       - impact/flash:neutral:realistic:basic
@@ -218,7 +218,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 1.61% on light vs 2.96% on dark (need >=
+      - detail: "peak frame_02.png: coverage 1.67% on light vs 3.01% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -226,9 +226,9 @@ jobs:
     key:
       id: impact/flash
       style: realistic
-    renderedHash: 31463f6c46260a1ec3a71d1aeda5a66dbd30cf037f6b976e76c1535628fecbd6
+    renderedHash: 6fd36ecef11b804865916a7100425d58fdd051ada08ed409e596b5386ff71cd6
     rounds: 0
-    state: briefed
+    state: critic
   - cells:
       - impact/parry:physical:realistic:basic
     checks:
@@ -250,7 +250,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_00.png: coverage 0.69% on light vs 1.09% on dark (need >=
+      - detail: "peak frame_02.png: coverage 0.43% on light vs 0.73% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -258,9 +258,9 @@ jobs:
     key:
       id: impact/parry
       style: realistic
-    renderedHash: 6a88f7dc87affa4fbae7825fb16a555741fb68688f8792769b5cdee563bfda76
+    renderedHash: b32f1e80cd4e8cef40734769c837dfab9e6af51fc99bca9f797612f38d0f8a59
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - explosion/barrel:fire:realistic:damage
     checks:
@@ -282,7 +282,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_08.png: coverage 12.32% on light vs 19.88% on dark (need >=
+      - detail: "peak frame_09.png: coverage 19.28% on light vs 28.99% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -290,9 +290,9 @@ jobs:
     key:
       id: explosion/barrel
       style: realistic
-    renderedHash: 58b92f738f6ffad0a7a74d0318dd63b5e7548bedd4bc24caeb409fdfc8259969
+    renderedHash: 5b6976178abd50bf3b0030920ddb0ceae9f80d790fe3d347475fdd7a96a28417
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - explosion/nuke:fire:realistic:ultimate
     checks:
@@ -314,7 +314,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 13.01% on light vs 25.77% on dark (need >=
+      - detail: "peak frame_06.png: coverage 23.60% on light vs 29.63% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -322,8 +322,8 @@ jobs:
     key:
       id: explosion/nuke
       style: realistic
-    renderedHash: 830ad5ffdf433f41da56eb41a55a63f177f8e7fc2ca54f4a6ccfb05be2bc169e
+    renderedHash: daacce10840303566f427f8058380d35204cb1aaa95eafee4f8bdc19c0cc4004
     rounds: 1
-    state: briefed
+    state: critic
 localFilter: on
 style: realistic

@@ -33,6 +33,28 @@
             "t": 1
           }
         ],
+        "puff_shade": [
+          {
+            "a": 0,
+            "color": "#444347",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#444347",
+            "t": 0.12
+          },
+          {
+            "a": 0.65,
+            "color": "#444347",
+            "t": 0.5
+          },
+          {
+            "a": 0,
+            "color": "#444347",
+            "t": 1
+          }
+        ],
         "sheath": [
           {
             "a": 0,
@@ -196,18 +218,23 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 1,
-          "color": "#ffffff",
+          "a": 0,
+          "color": "#4a4139",
           "t": 0
         },
         {
-          "a": 0.75,
-          "color": "#ffffff",
+          "a": 0.85,
+          "color": "#4a4139",
+          "t": 0.12
+        },
+        {
+          "a": 0.65,
+          "color": "#4a4139",
           "t": 0.5
         },
         {
           "a": 0,
-          "color": "#ffffff",
+          "color": "#4a4139",
           "t": 1
         }
       ],
@@ -220,14 +247,13 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "smoke_shade",
         "mode": "billboard",
         "texture": "soft_circle"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.6,
+      "size": 0.75,
       "sizeOverLifetime": [
         [
           0,
@@ -260,12 +286,12 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.16,
+          "a": 0.1,
           "color": "#ffffff",
           "t": 0
         },
         {
-          "a": 0.08,
+          "a": 0.05,
           "color": "#ffffff",
           "t": 0.5
         },
@@ -704,6 +730,68 @@
       "anchor": "target",
       "bursts": [
         {
+          "count": 12,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4e0",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f2c98a",
+          "t": 0.4
+        },
+        {
+          "a": 0,
+          "color": "#c88a4a",
+          "t": 1
+        }
+      ],
+      "gravity": 6,
+      "id": "jet",
+      "lifetime": [
+        0.08,
+        0.18
+      ],
+      "loop": false,
+      "maxParticles": 14,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 2.6,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.04,
+        "texture": "spark"
+      },
+      "shape": {
+        "radius": 0.01,
+        "type": "sphere"
+      },
+      "size": [
+        0.012,
+        0.02
+      ],
+      "space": "world",
+      "speed": [
+        0.8,
+        2.4
+      ],
+      "velocity": [
+        -2.6,
+        1.4,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
           "count": 1,
           "time": 0
         }
@@ -829,7 +917,11 @@
       "intensity": [
         [
           0,
-          1.2
+          1.6
+        ],
+        [
+          0.25,
+          0.3
         ],
         [
           1,
@@ -850,54 +942,6 @@
         },
         {
           "distance": 0.3,
-          "node": "soft"
-        }
-      ]
-    },
-    "smoke_shade": {
-      "nodes": [
-        {
-          "node": "distortion",
-          "scale": 1.4,
-          "scroll": [
-            0.02,
-            0.05
-          ],
-          "strength": 0.3
-        },
-        {
-          "node": "noise",
-          "octaves": 3,
-          "scale": 1.6,
-          "scroll": [
-            0,
-            0.04
-          ],
-          "seed": 9
-        },
-        {
-          "gradient": [
-            {
-              "a": 1,
-              "color": "#2e2a26",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#46403a",
-              "t": 0.5
-            },
-            {
-              "a": 1,
-              "color": "#625a52",
-              "t": 1
-            }
-          ],
-          "input": "mask",
-          "node": "ramp"
-        },
-        {
-          "distance": 0.4,
           "node": "soft"
         }
       ]

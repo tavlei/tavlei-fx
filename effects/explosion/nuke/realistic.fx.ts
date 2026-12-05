@@ -16,13 +16,15 @@ const BLAST = { file: 'textures/flipbooks/k6lite/fire_explosion_s13.png' } as co
 const PUFF_A = { file: 'textures/flipbooks/k6lite/smoke_puff_s21.png' } as const;
 const PUFF_B = { file: 'textures/flipbooks/k6lite/smoke_puff_s22.png' } as const;
 /** Rise of the cloud: start speed up and the slowing (m/s, m/s^2). Fire, cap and stem share it, so they stack. */
+/** The puff atlases' late cells are cut flat at the cell edge (hard straight lines once rotated): frames 0-6 only. */
+const UNCUT = 0.4;
 const RISE = 1.02;
 const SLOW = 0.28;
 
 /** Smoke lit from the fire below at first, cooling to warm grey, fading by alpha. */
 const smoke = (hot: number, a = 0.9): Gradient => [
-  { t: 0, color: '#b07a58', a: 0 }, { t: 0.06, color: '#b07a58', a }, { t: hot, color: '#6e6864', a: a * 0.95 },
-  { t: 0.75, color: '#6e6864', a: a * 0.7 }, { t: 1, color: '#6e6864', a: 0 },
+  { t: 0, color: '#8a6048', a: 0 }, { t: 0.06, color: '#8a6048', a }, { t: hot, color: '#56504c', a: a * 0.95 },
+  { t: 0.75, color: '#56504c', a: a * 0.7 }, { t: 1, color: '#56504c', a: 0 },
 ];
 
 /** Size range scaled. */
@@ -34,11 +36,11 @@ const withShade = (list: Emitter[]): Emitter[] => list.flatMap((e) => {
   if (!e.textureSheet || e.colorOverLifetime.every((k) => k.color.toLowerCase() === '#ffffff')) return [e];
   const { textureSheet: _sheet, ...rest } = e;
   const shade: Emitter = {
-    ...rest, id: `${e.id}_shade`, size: scaleSize(e.size, 1),
-    colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, a: Math.min(1, k.a * 0.9) })),
+    ...rest, id: `${e.id}_shade`, size: scaleSize(e.size, 1.1),
+    colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, a: Math.min(1, k.a) })),
     render: { ...e.render, texture: 'soft_circle', material: 'shade', order: 1 },
   };
-  return [{ ...e, colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, color: '#ffffff' })) }, shade];
+  return [{ ...e, colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, color: '#ffffff', a: k.a * 0.35 })) }, shade];
 });
 
 const emitters: Emitter[] = withShade([
@@ -54,11 +56,11 @@ const emitters: Emitter[] = withShade([
   {
     // Ground flash: the ground lit white-hot far around the blast.
     id: 'ground_flash', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 1.1, size: 3.8, bursts: [{ time: 0, count: 1 }],
+    lifetime: 1.1, size: 2.8, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'world',
     colorOverLifetime: [{ t: 0, color: F[4], a: 1 }, { t: 0.3, color: F[3], a: 0.6 }, { t: 1, color: F[2], a: 0 }],
     sizeOverLifetime: [[0, 0.5], [0.2, 1], [1, 1.05]],
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.3, order: -1 },
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 0.9, order: -1 },
   },
   {
     // Anticipation: a point of light swelling on the ground before the burst.
@@ -69,56 +71,74 @@ const emitters: Emitter[] = withShade([
     sizeOverLifetime: [[0, 0.2], [1, 1]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2 },
   },
-  // Base surge: dust rolling out low along the ground to both sides, slow and heavy.
-  ...([['surge_l', -1], ['surge_r', 1]] as const).map(([id, sx]): Emitter => ({
-    id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 6,
-    lifetime: [2.2, 2.7], speed: [0.05, 0.15], size: [0.8, 1.0], bursts: [{ time: 0.08, count: 5 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.35 }, space: 'world', velocity: [0.45 * sx, 0.04, 0],
-    colorOverLifetime: [{ t: 0, color: '#a08068', a: 0 }, { t: 0.1, color: '#a08068', a: 0.6 }, { t: 0.6, color: '#8a7c72', a: 0.4 }, { t: 1, color: '#8a807a', a: 0 }],
-    sizeOverLifetime: [[0, 0.5], [1, 1.3]],
-    textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: PUFF_A, blend: 'alpha', intensity: 1, material: 'smoke' },
-  })),
+  // Base surge: dust rolling out low along the ground to both sides, slow and heavy. Smoke clips here are single
+  // particles with fixed numbers (point shape, set speed, size and life), so each shade twin sits exactly on its clip.
+  ...([-1, 1] as const).flatMap((sx) => ([[0.3, -0.12, 0.08, 0.95], [0.48, 0.1, 0.12, 0.85], [0.62, -0.02, 0.16, 0.8]] as const)
+    .map(([vx, vz, time, size], i): Emitter => ({
+      id: `surge_${sx < 0 ? 'l' : 'r'}${i}`, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 1,
+      lifetime: 2.5 - i * 0.15, speed: 0, size, bursts: [{ time, count: 1 }], rotation: [0, 360],
+      shape: { type: 'point' }, space: 'world', velocity: [vx * sx, 0.04, vz],
+      colorOverLifetime: [{ t: 0, color: '#a08068', a: 0 }, { t: 0.1, color: '#a08068', a: 0.6 }, { t: 0.6, color: '#8a7c72', a: 0.4 }, { t: 1, color: '#8a807a', a: 0 }],
+      sizeOverLifetime: [[0, 0.5], [1, 1.3]],
+      textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime', cycles: UNCUT },
+      render: { mode: 'billboard', texture: PUFF_A, blend: 'alpha', intensity: 1, material: 'smoke' },
+    }))),
   // Stem: smoke fed from the ground through the hold and linger, rising slower than the head, so it stacks into a
-  // column that stays joined to the ground under the cap.
+  // column that stays joined to the ground under the cap. The linger feed lives shorter, so the column fades out by
+  // the end instead of leaving a last puff.
   ...(['hold', 'linger'] as const).map((phase): Emitter => ({
     id: `stem_${phase}`, phase, anchor: 'target', loop: true, maxParticles: 24,
-    lifetime: [2.3, 2.6], speed: 0, size: [0.65, 0.75], rate: 10, bursts: [], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 0.72, 0], gravity: 0.06,
+    lifetime: phase === 'hold' ? 2.45 : 1.3, speed: 0, size: 0.7, rate: 10, bursts: [], rotation: [0, 360],
+    shape: { type: 'point' }, space: 'world', velocity: [0, 0.72, 0], gravity: 0.06,
     colorOverLifetime: [
-      { t: 0, color: '#8a7466', a: 0 }, { t: 0.12, color: '#8a7466', a: 0.7 }, { t: 0.4, color: '#827c78', a: 0.65 },
-      { t: 0.8, color: '#827c78', a: 0.45 }, { t: 1, color: '#827c78', a: 0 },
+      { t: 0, color: '#6a5a50', a: 0 }, { t: 0.12, color: '#6a5a50', a: 0.7 }, { t: 0.4, color: '#5e5854', a: 0.65 },
+      { t: 0.8, color: '#5e5854', a: 0.45 }, { t: 1, color: '#5e5854', a: 0 },
     ],
     sizeOverLifetime: [[0, 1], [0.3, 1.1], [1, 1.35]],
-    textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime' },
+    textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime', cycles: UNCUT },
     render: { mode: 'billboard', texture: PUFF_B, blend: 'alpha', intensity: 1, material: 'smoke' },
   })),
-  // Cap: big smoke clips rising on the head's path; the side ones drift out, so the head spreads wide and flat.
-  ...([['cap', 0, 3], ['cap_l', -0.4, 3], ['cap_r', 0.4, 3]] as const).map(([id, vx, n]): Emitter => ({
-    id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: n,
-    lifetime: [5, 5.4], speed: [0.05, 0.15], size: vx === 0 ? [1.4, 1.6] : [1.3, 1.45], bursts: [{ time: vx === 0 ? 0.25 : 0.4, count: n }],
-    rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [vx, RISE, 0], gravity: SLOW,
+  // Cap: big smoke clips rising on the head's path, fanned out symmetrically about the stem, so the head spreads wide
+  // and flat and stays centred. [vx, vz, rise, size, time]
+  ...([
+    [0, 0, 1.06, 2.0, 0.25], [-0.22, 0.05, 1.02, 1.8, 0.3], [0.22, -0.05, 1.02, 1.8, 0.32], [-0.42, -0.04, 0.94, 1.65, 0.4],
+    [0.42, 0.04, 0.94, 1.65, 0.42], [-0.16, -0.1, 0.86, 1.6, 0.5], [0.16, 0.1, 0.86, 1.6, 0.52],
+  ] as const).map(([vx, vz, rise, size, time], i): Emitter => ({
+    id: `cap${i}`, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 1,
+    lifetime: 5.2 - (i % 3) * 0.1, speed: 0, size, bursts: [{ time, count: 1 }],
+    rotation: [0, 360], shape: { type: 'point' }, space: 'world', velocity: [vx, rise, vz], gravity: SLOW,
     colorOverLifetime: smoke(0.35),
     sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.3]],
-    textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime' },
+    textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime', cycles: UNCUT },
     render: { mode: 'billboard', texture: PUFF_A, blend: 'alpha', intensity: 1, material: 'smoke' },
   })),
-  ...([['cap_fire_l', -0.4, 0.1, 1.6], ['cap_fire_r', 0.45, 0.16, 1.45]] as const).map(([id, vx, time, size]): Emitter => ({
+  ...([['cap_fire_l', -0.42, 0.1, 1.5], ['cap_fire_r', 0.42, 0.14, 1.5]] as const).map(([id, vx, time, size]): Emitter => ({
     // Cap fire: smaller fireballs riding up to either side of the main one, so the head is broad.
     id, phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
     lifetime: 4.3, size, bursts: [{ time, count: 1 }], rotation: vx < 0 ? 120 : 300,
     shape: { type: 'point' }, space: 'world', velocity: [vx, RISE + 0.35, 0], gravity: SLOW * 2.2,
-    colorOverLifetime: white([[0, 1], [0.18, 1], [0.31, 0]]),
+    colorOverLifetime: white([[0, 0], [0.12, 0.25], [0.17, 1], [0.55, 1], [0.8, 0]]),
     sizeOverLifetime: [[0, 0.7], [0.14, 1], [0.47, 1.15], [1, 1.15]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime' },
     render: { mode: 'billboard', texture: BLAST, blend: 'alpha', intensity: 1, material: 'clip', order: 2 },
   })),
   {
+    // Burst cluster: short clips from a small ball, past the atlas's round first frames within ~0.3 s, so the early
+    // fireball is a ragged cluster, not a disc, while the long clips below are still held down.
+    id: 'burst', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
+    lifetime: [1.1, 1.4], speed: [0.2, 0.4], size: [1.0, 1.3], bursts: [{ time: 0, count: 4 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.35 }, space: 'world', velocity: [0, RISE + 0.3, 0], gravity: SLOW * 2.2,
+    colorOverLifetime: white([[0, 0.35], [0.12, 0.6], [0.18, 1], [0.55, 1], [0.85, 0]]),
+    sizeOverLifetime: [[0, 0.6], [0.2, 1], [1, 1.2]],
+    textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime' },
+    render: { mode: 'billboard', texture: BLAST, blend: 'alpha', intensity: 1, material: 'clip', order: 2 },
+  },
+  {
     // The main fireball: the generated clip, large, climbing and slowing into the head of the cloud.
     id: 'fireball', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
     lifetime: 5.1, size: 2.3, bursts: [{ time: 0, count: 1 }], velocity: [0, RISE + 0.45, 0], gravity: SLOW * 2.2,
     shape: { type: 'point' }, space: 'world',
-    colorOverLifetime: white([[0, 1], [0.165, 1], [0.28, 0]]),
+    colorOverLifetime: white([[0, 0], [0.13, 0.1], [0.18, 1], [0.5, 1], [0.72, 0]]),
     sizeOverLifetime: [[0, 0.75], [0.12, 1], [0.47, 1.1], [1, 1.1]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime' },
     render: { mode: 'billboard', texture: BLAST, blend: 'alpha', intensity: 1.1, material: 'clip', order: 2 },

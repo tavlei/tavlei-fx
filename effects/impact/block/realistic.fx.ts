@@ -30,23 +30,23 @@ const fan = (id: string, dir: -1 | 1, count: number, time: number, up: number): 
 /** One shove of dust pushed out along the ground to one side: the untinted flipbook (the atlas carries its colour)
  * over a ragged soft body in the warm dust colour that moves with it, slightly larger, so the dust has a darker
  * warm mass under its pale billows and reads on a light ground too. */
-const shove = (id: string, dir: -1 | 1, size: number, time: number, rise: number): Emitter[] => {
+const shove = (id: string, dir: -1 | 1, speed: number, size: number, time: number, rise: number): Emitter[] => {
   const motion = {
     phase: 'impact' as const, anchor: 'target' as const, loop: false, rate: 0, maxParticles: 1,
     lifetime: 1.0, speed: 0, bursts: [{ time, count: 1 }], rotation: dir < 0 ? 15 : -25,
-    shape: { type: 'point' as const }, space: 'world' as const, velocity: [dir * 0.8, rise, 0] as [number, number, number], gravity: 0.3,
+    shape: { type: 'point' as const }, space: 'world' as const, velocity: [dir * speed, rise, 0] as [number, number, number], gravity: 0.3,
     sizeOverLifetime: [[0, 0.4], [0.3, 0.85], [1, 1.2]] as [number, number][],
   };
   return [
     {
       ...motion, id: `${id}_body`, size: size * 1.7,
-      colorOverLifetime: [{ t: 0, color: DUST[1], a: 1 }, { t: 0.3, color: DUST[0], a: 1 }, { t: 0.75, color: DUST[0], a: 0.7 }, { t: 1, color: DUST[0], a: 0 }],
+      colorOverLifetime: [{ t: 0, color: DUST[1], a: 0.95 }, { t: 0.3, color: DUST[0], a: 0.9 }, { t: 0.55, color: DUST[0], a: 0.6 }, { t: 1, color: DUST[0], a: 0 }],
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
     },
     {
       ...motion, id, size,
       // pale billows at half strength over the darker body: the body shows through as the dust's shadowed mass
-      colorOverLifetime: [{ t: 0, color: '#ffffff', a: 0.5 }, { t: 0.3, color: '#ffffff', a: 0.45 }, { t: 0.7, color: '#ffffff', a: 0.25 }, { t: 1, color: '#ffffff', a: 0 }],
+      colorOverLifetime: [{ t: 0, color: '#ffffff', a: 0.35 }, { t: 0.3, color: '#ffffff', a: 0.2 }, { t: 0.55, color: '#ffffff', a: 0.05 }, { t: 1, color: '#ffffff', a: 0 }],
       textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
       render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
     },
@@ -69,12 +69,13 @@ const emitters: Emitter[] = [
     id: 'haze', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 2,
     lifetime: [1.0, 1.2], speed: [0.05, 0.1], size: [0.9, 1.1], bursts: [{ time: 0.1, count: 2 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [-0.1, 0.18, 0],
-    colorOverLifetime: [{ t: 0, color: DUST[2], a: 0 }, { t: 0.25, color: DUST[2], a: 0.16 }, { t: 0.65, color: DUST[1], a: 0.1 }, { t: 1, color: DUST[1], a: 0 }],
+    colorOverLifetime: [{ t: 0, color: DUST[1], a: 0 }, { t: 0.25, color: DUST[1], a: 0.16 }, { t: 0.65, color: DUST[0], a: 0.1 }, { t: 1, color: DUST[0], a: 0 }],
     sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.25]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
   },
-  ...shove('shove_left', -1, 0.85, 0.02, 0.3),
-  ...shove('shove_right', 1, 0.6, 0.05, 0.42),
+  // one uneven cloud: a big shove off to the left and a small late lump rising beside it, not a mirrored pair
+  ...shove('shove_left', -1, 0.7, 1.0, 0.02, 0.3),
+  ...shove('shove_right', 1, 0.3, 0.5, 0.06, 0.5),
   {
     // Grit: a few chips knocked off the guard, skittering sideways low over the ground.
     id: 'grit', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
@@ -93,8 +94,8 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.3 },
   },
   // Edge: a flat hot smear along the face of the guard, the plane the sparks skate on; wide, never round.
-  edge('edge_l', -1, 0.62),
-  edge('edge_r', 1, 0.5),
+  edge('edge_l', -1, 0.32),
+  edge('edge_r', 1, 0.24),
   fan('sparks_left', -1, 18, 0, 1.2),
   fan('sparks_right', 1, 12, 0.02, 2.0),
   {

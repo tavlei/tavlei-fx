@@ -18,11 +18,13 @@ const DROP = '#3e5266';
 const PALE = '#667e94';
 /** Darker blue-grey body of the mid streaks: carries the rain on a light ground under the paler near highlights. */
 const BODY = '#2c3e52';
+/** Gust streaks and spray: a lighter cool grey, so the wave reads over the steady rain. */
+const GUSTC = '#3a5066';
 
 const INTRO = 0.6;
 /** Gust: start within the loop period (s) and its bursts `[offset s, count]`, swelling then dying away. */
-const GUST_AT = 1.0;
-const GUST: [number, number][] = [[0, 12], [0.2, 26], [0.4, 40], [0.6, 48], [0.8, 44], [1.0, 32], [1.2, 18], [1.4, 8]];
+const GUST_AT = 2.3;
+const GUST: [number, number][] = [[0, 30], [0.2, 64], [0.4, 100], [0.6, 120], [0.8, 110], [1.0, 80], [1.2, 45], [1.4, 20]];
 const LOOP_END = 4.6;
 const END = 5.2;
 /** Fall with a little wind to the right (m/s). */
@@ -61,20 +63,14 @@ const ground = (id: string, o: Partial<Emitter> & Pick<Emitter, 'size' | 'lifeti
 });
 
 const emitters: Emitter[] = [
-  // Residue: wide, faint ripples that spread slowly and linger after the crisp ones.
-  ...both(ground('ripple_linger', {
-    size: [0.36, 0.42], lifetime: [1.1, 1.2], rate: 20,
-    colorOverLifetime: [{ t: 0, color: DROP, a: 0 }, { t: HIDE, color: DROP, a: 0 }, { t: HIDE + 0.1, color: DROP, a: 0.3 }, { t: 1, color: DROP, a: 0 }],
-    sizeOverLifetime: hidden([[0, 0.3], [1, 1]]),
-    render: { mode: 'horizontal', texture: 'ring', blend: 'alpha', intensity: 1, material: 'ripple' },
-  }), 20),
-  // Ripples: soft rings that open where rain lands and fade fast.
-  ...both(ground('ripple', {
-    size: [0.2, 0.26], lifetime: [0.55, 0.65], rate: 30,
-    colorOverLifetime: [{ t: 0, color: DROP, a: 0 }, { t: HIDE, color: DROP, a: 0 }, { t: HIDE + 0.06, color: PALE, a: 0.6 }, { t: 0.6, color: DROP, a: 0.3 }, { t: 1, color: DROP, a: 0 }],
-    sizeOverLifetime: hidden([[0, 0.2], [0.4, 0.8], [1, 1.1]]),
-    render: { mode: 'horizontal', texture: 'ring', blend: 'alpha', intensity: 1, material: 'ripple' },
-  }), 16),
+  // Splashes: where rain lands, a soft wet fleck flares on the ground and fades fast (no rings: small rings read as
+  // dotted circles at this scale).
+  ...both(ground('splash', {
+    size: [0.09, 0.12], lifetime: [0.4, 0.46], rate: 40,
+    colorOverLifetime: [{ t: 0, color: PALE, a: 0 }, { t: HIDE, color: PALE, a: 0 }, { t: HIDE + 0.05, color: PALE, a: 0.55 }, { t: 0.6, color: DROP, a: 0.2 }, { t: 1, color: DROP, a: 0 }],
+    sizeOverLifetime: hidden([[0, 0.35], [0.5, 0.9], [1, 1.1]]),
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+  }), 18),
   // Far sheet: faint short streaks across the whole frame, behind the action.
   ...both(rain('far', {
     rate: 320, maxParticles: 340, size: [0.022, 0.026], shape: { type: 'circle', radius: 3.6 },
@@ -94,17 +90,17 @@ const emitters: Emitter[] = [
   // Bursts in a loop phase repeat every period (quarks burst cycle), so the loop stays seamless.
   ...GUST.map(([dt, n], i): Emitter => ({
     ...rain(`gust_${i}`, {
-      rate: 0, maxParticles: n + 4, size: [0.03, 0.036], shape: { type: i % 2 ? 'sphere' : 'circle', radius: 3.3 } as Emitter['shape'],
-      colorOverLifetime: fadeLine(BODY, 0.65), stretch: 0.095,
+      rate: 0, maxParticles: n + 4, size: [0.034, 0.04], shape: { type: i % 2 ? 'sphere' : 'circle', radius: 3.3 } as Emitter['shape'],
+      colorOverLifetime: fadeLine(GUSTC, 0.75), stretch: 0.11,
     }),
-    phase: 'loop', velocity: [2.4, -7.2, 0], bursts: [{ time: GUST_AT + dt, count: n }],
+    phase: 'loop', velocity: [3.8, -7, 0], bursts: [{ time: GUST_AT + dt, count: n }],
   })),
-  // Gust splashes: the ground answers the gust with a flurry of fresh ripples.
-  ...GUST.filter((_, i) => i % 2 === 0).map(([dt, n], i): Emitter => ground(`gust_ripple_${i}`, {
-    phase: 'loop', size: [0.22, 0.3], lifetime: [0.55, 0.65], rate: 0, maxParticles: 30, bursts: [{ time: GUST_AT + dt + 0.25, count: Math.round(n / 3) }],
-    colorOverLifetime: [{ t: 0, color: DROP, a: 0 }, { t: HIDE, color: DROP, a: 0 }, { t: HIDE + 0.06, color: PALE, a: 0.7 }, { t: 0.6, color: DROP, a: 0.35 }, { t: 1, color: DROP, a: 0 }],
-    sizeOverLifetime: hidden([[0, 0.2], [0.4, 0.8], [1, 1.1]]),
-    render: { mode: 'horizontal', texture: 'ring', blend: 'alpha', intensity: 1, material: 'ripple' },
+  // Gust splashes: the ground answers the gust with a flurry of fresh flecks.
+  ...GUST.filter((_, i) => i % 2 === 0).map(([dt, n], i): Emitter => ground(`gust_splash_${i}`, {
+    phase: 'loop', size: [0.1, 0.13], lifetime: [0.4, 0.46], rate: 0, maxParticles: 50, bursts: [{ time: GUST_AT + dt + 0.25, count: Math.round(n / 3) }],
+    colorOverLifetime: [{ t: 0, color: PALE, a: 0 }, { t: HIDE, color: PALE, a: 0 }, { t: HIDE + 0.05, color: PALE, a: 0.6 }, { t: 0.6, color: DROP, a: 0.25 }, { t: 1, color: DROP, a: 0 }],
+    sizeOverLifetime: hidden([[0, 0.35], [0.5, 0.9], [1, 1.1]]),
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   })),
   // Droplets that land with the ripples, hop up once and fall back.
   ...both(ground('hop', {

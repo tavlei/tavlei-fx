@@ -15,10 +15,12 @@ const once = { loop: false, rate: 0, speed: 0 } as const;
 const BLAST = { file: 'textures/flipbooks/k6lite/fire_explosion_s13.png' } as const;
 const PUFF_A = { file: 'textures/flipbooks/k6lite/smoke_puff_s21.png' } as const;
 const PUFF_B = { file: 'textures/flipbooks/k6lite/smoke_puff_s22.png' } as const;
+/** The puff atlases' late cells are cut flat at the cell edge (hard X/A lines once rotated): play frames 0-6 only. */
+const UNCUT = 0.4;
 /** Smoke: desaturated warm grey, darker as it thickens, fading by alpha. */
 const SMOKE: Gradient = [
-  { t: 0, color: '#7a6658', a: 0 }, { t: 0.1, color: '#7a6658', a: 0.95 }, { t: 0.45, color: '#6e6660', a: 0.8 }, { t: 0.8, color: '#6e6660', a: 0.4 },
-  { t: 1, color: '#77726e', a: 0 },
+  { t: 0, color: '#5e4e44', a: 0 }, { t: 0.1, color: '#5e4e44', a: 0.95 }, { t: 0.45, color: '#544e4a', a: 0.8 }, { t: 0.8, color: '#544e4a', a: 0.4 },
+  { t: 1, color: '#5a5552', a: 0 },
 ];
 
 /** Size range scaled. */
@@ -30,11 +32,11 @@ const withShade = (list: Emitter[]): Emitter[] => list.flatMap((e) => {
   if (!e.textureSheet || e.colorOverLifetime.every((k) => k.color.toLowerCase() === '#ffffff')) return [e];
   const { textureSheet: _sheet, ...rest } = e;
   const shade: Emitter = {
-    ...rest, id: `${e.id}_shade`, size: scaleSize(e.size, 1),
+    ...rest, id: `${e.id}_shade`, size: scaleSize(e.size, 1.1),
     colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, a: Math.min(1, k.a * 0.9 * (1 + 2 * k.t)) })),
     render: { ...e.render, texture: 'soft_circle', material: 'shade', order: 1 },
   };
-  return [{ ...e, colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, color: '#ffffff' })) }, shade];
+  return [{ ...e, colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, color: '#ffffff', a: k.a * 0.45 })) }, shade];
 });
 
 const emitters: Emitter[] = withShade([
@@ -68,20 +70,20 @@ const emitters: Emitter[] = withShade([
   {
     // Smoke: grey-brown clips that rise slowly from the blast and outlive the fire by seconds.
     id: 'smoke', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
-    lifetime: [2.9, 3.1], speed: 0, size: [2.1, 2.3], bursts: [{ time: 0.2, count: 1 }], rotation: [35, 55],
-    shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0, 0.7, 0],
+    lifetime: [2.9, 3.1], speed: [0.05, 0.15], size: [1.9, 2.2], bursts: [{ time: 0.2, count: 3 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0, 0.55, 0],
     colorOverLifetime: SMOKE,
     sizeOverLifetime: [[0, 0.6], [0.4, 1.05], [1, 1.35]],
-    textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime' },
+    textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime', cycles: UNCUT },
     render: { mode: 'billboard', texture: PUFF_A, blend: 'alpha', intensity: 1, material: 'smoke' },
   },
   {
     id: 'smoke_b', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 3,
-    lifetime: [2.6, 2.8], speed: 0, size: [1.8, 2.0], bursts: [{ time: 0.3, count: 1 }], rotation: [-55, -35],
-    shape: { type: 'sphere', radius: 0.4 }, space: 'world', velocity: [0, 0.5, 0],
+    lifetime: [2.6, 2.8], speed: [0.05, 0.15], size: [1.7, 1.9], bursts: [{ time: 0.3, count: 3 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.4 }, space: 'world', velocity: [0, 0.4, 0],
     colorOverLifetime: SMOKE,
     sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.3]],
-    textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime' },
+    textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime', cycles: UNCUT },
     render: { mode: 'billboard', texture: PUFF_B, blend: 'alpha', intensity: 1, material: 'smoke' },
   },
   {
@@ -91,7 +93,7 @@ const emitters: Emitter[] = withShade([
     shape: { type: 'cone', angle: 86, radius: 0.3 }, space: 'world', velocity: [0, 0.1, 0],
     colorOverLifetime: [{ t: 0, color: '#a08068', a: 0 }, { t: 0.12, color: '#a08068', a: 0.5 }, { t: 1, color: '#8a807a', a: 0 }],
     sizeOverLifetime: [[0, 0.5], [1, 1.25]],
-    textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime' },
+    textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime', cycles: UNCUT },
     render: { mode: 'billboard', texture: PUFF_B, blend: 'alpha', intensity: 1, material: 'smoke' },
   },
   ...([['flank_l', -1], ['flank_r', 1]] as const).map(([id, sx]): Emitter => ({
@@ -99,7 +101,7 @@ const emitters: Emitter[] = withShade([
     id, phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
     lifetime: sx < 0 ? 1.9 : 1.7, size: sx < 0 ? 1.5 : 1.3, bursts: [{ time: sx < 0 ? 0.02 : 0.05, count: 1 }],
     rotation: sx < 0 ? 40 : 200, velocity: [1.7 * sx, 0.25, 0], shape: { type: 'point' }, space: 'world',
-    colorOverLifetime: white([[0, 1], [0.2, 1], [0.34, 0]]),
+    colorOverLifetime: white([[0, 0.55], [0.12, 1], [0.3, 1], [0.6, 0]]),
     sizeOverLifetime: [[0, 0.7], [0.15, 1], [0.5, 1.15], [1, 1.15]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime' },
     render: { mode: 'billboard', texture: BLAST, blend: 'alpha', intensity: 1, material: 'clip', order: 2 },
@@ -109,7 +111,7 @@ const emitters: Emitter[] = withShade([
     id: 'fireball', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
     lifetime: 2.4, size: 2.5, bursts: [{ time: 0, count: 1 }], velocity: [0, 0.55, 0],
     shape: { type: 'point' }, space: 'world',
-    colorOverLifetime: white([[0, 1], [0.2, 1], [0.34, 0]]),
+    colorOverLifetime: white([[0, 0.55], [0.12, 1], [0.3, 1], [0.6, 0]]),
     sizeOverLifetime: [[0, 0.8], [0.15, 1], [0.5, 1.1], [1, 1.1]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime' },
     render: { mode: 'billboard', texture: BLAST, blend: 'alpha', intensity: 1, material: 'clip', order: 2 },
