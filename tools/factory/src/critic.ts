@@ -7,12 +7,27 @@ import type { Rules, VariantKey } from './records';
 import { batchRoot, defaultElement, renderDir } from './layout';
 import { fxHash, repoRoot, variantPath } from './repo';
 
-export type CriticPaths = { darkSheet: string; lightSheet: string; gif: string; checkJson: string };
+export type ElementPaths = CriticPaths & { element: string };
+export type CriticPaths = { darkSheet: string; lightSheet: string; gif: string; checkJson: string; /** Every rendered element, default first (only when criticPaths could list the render dir). */ elements?: ElementPaths[] };
+
+/** Element render dirs of a variant (those with a sheet.png), the default element first. */
+export function renderedElements(batch: string, k: VariantKey, root: string = repoRoot()): string[] {
+  const base = join(root, renderDir(batchRoot(batch), 'web', k, '.'));
+  if (!existsSync(base)) return [];
+  const first = defaultElement(k, root);
+  const names = readdirSync(base, { withFileTypes: true }).filter((e) => e.isDirectory() && existsSync(join(base, e.name, 'sheet.png'))).map((e) => e.name).sort();
+  return [...names.filter((n) => n === first), ...names.filter((n) => n !== first)];
+}
 
 /** The renders a critic looks at: the batch layout of T6 (src/layout.ts), defaultElement dir, repo-relative. */
 export function criticPaths(batch: string, k: VariantKey, root: string = repoRoot()): CriticPaths {
-  const d = renderDir(batchRoot(batch), 'web', k, defaultElement(k, root));
-  return { darkSheet: `${d}/sheet.png`, lightSheet: `${d}/light/sheet.png`, gif: `${d}/anim.gif`, checkJson: `${d}/check.json` };
+  const at = (element: string) => {
+    const d = renderDir(batchRoot(batch), 'web', k, element);
+    return { element, darkSheet: `${d}/sheet.png`, lightSheet: `${d}/light/sheet.png`, gif: `${d}/anim.gif`, checkJson: `${d}/check.json` };
+  };
+  const { element: _e, ...main } = at(defaultElement(k, root));
+  const elements = renderedElements(batch, k, root).map(at);
+  return elements.length ? { ...main, elements } : main;
 }
 
 const reviewDir = (k: VariantKey) => `factory/reviews/${k.id}/${k.style}`;
@@ -20,6 +35,13 @@ const reviewDir = (k: VariantKey) => `factory/reviews/${k.id}/${k.style}`;
 export const opusReviewPath = (k: VariantKey, round: number): string => `${reviewDir(k)}/round-${round}-opus.json`;
 export const criticBriefPath = (batch: string, k: VariantKey, round: number): string =>
   `out/factory/${batch}/critic/${k.id}/${k.style}/round-${round}.md`;
+
+/** One line per rendered element; the critic must look at every one, not only the default. */
+export function elementList(paths: CriticPaths): string {
+  const els = paths.elements ?? [];
+  if (els.length < 2) return '(one element: the files above)';
+  return els.map((e, i) => `- ${e.element}${i === 0 ? ' (default, the files above)' : ''}: dark \`${e.darkSheet}\`, light \`${e.lightSheet}\`, gif \`${e.gif}\`, checks \`${e.checkJson}\``).join('\n');
+}
 
 export function renderCriticBrief(k: VariantKey, round: number, paths: CriticPaths, root: string = repoRoot(), maxRounds = 3): string {
   const tpl = readFileSync(join(root, 'tools/factory/templates/critic-brief.md'), 'utf8');
@@ -29,6 +51,7 @@ export function renderCriticBrief(k: VariantKey, round: number, paths: CriticPat
     effect_id: k.id, style: k.style, round: String(round), max_rounds: String(maxRounds),
     dark_sheet: paths.darkSheet, light_sheet: paths.lightSheet, gif: paths.gif, check_json: paths.checkJson,
     rubric, style_guide: guide,
+    elements: elementList(paths),
   };
   return tpl.replace(/\{\{(\w+)\}\}/g, (_, n: string) => vars[n] ?? `{{${n}}}`);
 }

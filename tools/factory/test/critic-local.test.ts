@@ -6,7 +6,7 @@ import { jevCritique, loadJevCfg } from '../src/critic-jev';
 import { loadLocalCfg, localCritique, type LocalCfg } from '../src/critic-local';
 import { BatchManifest, Review, readRecord, writeRecord } from '../src/records';
 import { repoRoot } from '../src/repo';
-import { criticPaths } from '../src/critic';
+import { criticPaths, renderCriticBrief } from '../src/critic';
 import { fakeServer, fixture, png } from './critic-backends-helpers';
 import { key, result, GOOD, BAD } from './helpers';
 
@@ -146,5 +146,40 @@ describe('factory critic-local <batch> --backend', () => {
     expect(out.join('\n')).toMatch(/error/);
     expect(readRecord(join(g.root, 'factory/batches/b1.yaml'), BatchManifest).jobs[0]!.state).toBe('critic');
     void BAD;
+  });
+  it('judges every element of the variant, records the worst one, and the brief lists them all', async () => {
+    const f = batchRoot();
+    const p = criticPaths('b1', key, f.root);
+    for (const sheet of [p.darkSheet, p.lightSheet]) {
+      const fire = sheet.replace('/neutral/', '/fire/');
+      mkdirSync(dirname(join(f.root, fire)), { recursive: true });
+      png(join(f.root, fire), 300, 300);
+    }
+    const seenElements: (string | undefined)[] = [];
+    const crit = async (i: any) => {
+      seenElements.push(i.element);
+      const s = await serve(() => [200, jevAnswer(i.element === 'fire' ? 2 : 7)]);
+      const cfg = { ...loadJevCfg(repoRoot()), endpoint: `${s.url}/api/alpha/decisions`, questionSet: 'rubric-v1' };
+      return jevCritique(i, cfg, { root: f.root, env: f.env });
+    };
+    await filterBatch(f.root, 'b1', 'jev', crit);
+    expect(seenElements.sort()).toEqual(['fire', 'neutral']);
+    const r = readRecord(join(f.root, 'factory/reviews/projectile/fireball/toon/round-1-jev.json'), Review);
+    expect(r.result).toMatchObject({ verdict: 'revise' }); // the fire element is bad, neutral is good
+    expect((r.result as { notes: string }).notes).toMatch(/Judged 2 elements.*worst, fire/);
+    const brief = renderCriticBrief(key, 1, criticPaths('b1', key, f.root), repoRoot());
+    expect(brief).toContain('/fire/sheet.png');
+    expect(brief).toContain('/neutral/sheet.png');
+  });
+
+  it('negative control: one element -> one critique call and no "Judged" note', async () => {
+    const f = batchRoot();
+    let calls = 0;
+    const s = await serve(() => [200, jevAnswer(7)]);
+    const cfg = { ...loadJevCfg(repoRoot()), endpoint: `${s.url}/api/alpha/decisions`, questionSet: 'rubric-v1' };
+    await filterBatch(f.root, 'b1', 'jev', (i) => { calls++; return jevCritique(i, cfg, { root: f.root, env: f.env }); });
+    expect(calls).toBe(1);
+    const r = readRecord(join(f.root, 'factory/reviews/projectile/fireball/toon/round-1-jev.json'), Review);
+    expect((r.result as { notes: string }).notes).not.toMatch(/Judged/);
   });
 });

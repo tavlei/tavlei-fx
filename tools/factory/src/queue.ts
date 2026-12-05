@@ -30,7 +30,12 @@ export function jobsFromCatalog(cells: CatalogCell[]): Job[] {
     const k = `${c.id}/${c.style}`;
     let j = by.get(k);
     if (!j) by.set(k, (j = { key: { id: c.id, style: c.style }, cells: [], rank, needs: [] }));
-    j.cells.push(c);
+    // Intensity is the cell's brief, not a second variant: one cell per element. The catalog lists a core cell and a
+    // generated one for the same element when their intensities differ (slash/arc physical basic + damage); keep the core one.
+    const dup = j.cells.findIndex((x) => x.element === c.element);
+    if (dup >= 0) {
+      if (c.core === true && j.cells[dup]!.core !== true) j.cells[dup] = c;
+    } else j.cells.push(c);
     j.rank = Math.min(j.rank, rank);
     for (const n of c.needs ?? []) if (!j.needs.includes(n)) j.needs.push(n);
   });

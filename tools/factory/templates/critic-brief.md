@@ -10,6 +10,13 @@ You are a fresh critic. You have no author context and must not ask for any: do 
 - Preview animation: `{{gif}}`
 - Automatic check results (budget, phases, seam, bounds, silhouette; `n/a` means the check does not apply): `{{check_json}}`
 
+## Every element of this variant
+
+The effect is rendered once per element (tint or override). Look at each one; the first is the default. If an
+element is clearly worse than the default, score the worst one and name it in `notes`.
+
+{{elements}}
+
 ## Rules
 
 - Score with the rubric below and the style guide `docs/style/{{style}}.md` (both embedded here). Do not invent criteria.

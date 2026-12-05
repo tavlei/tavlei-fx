@@ -135,6 +135,7 @@ export function mapAnswers(input: CritiqueInput, res: DecisionsResponse, cfg: Je
   // dark-only sets have no light question: the defect flag stands in when present, else unknown counts as not ok
   if (lightOk === null) lightOk = typeof detail.noul!.defect_light_vanishes === 'number' ? detail.noul!.defect_light_vanishes < cfg.noulYesAt.value : false;
   const exact = combineScores(set, style, values, detail.noul!);
+  detail.scoreFinal = Object.fromEntries(CRITERIA.map((c) => [c, Math.round(exact[c] * 1000) / 1000]));
   const scores = Object.fromEntries(CRITERIA.map((c) => [c, Math.min(10, Math.max(1, Math.round(exact[c])))])) as CriticScores;
   const verdict = jevFilterVerdict(exact, filterFor(cfg, set.id), gateHits(set, style, detail.noul!));
   const result: CriticResult = {

@@ -54,6 +54,17 @@ describe('newBatch', () => {
     expect(nextBatchId(repo, 'toon')).toBe('b006-toon'); // the claim of b005 counts before its PR merges
   });
 
+  it('--name adds a slug to the batch id; ids without a name stay valid and still count', () => {
+    writeRecord(join(repo, 'factory/batches/b002-toon.yaml'), { v: 1 });
+    expect(nextBatchId(repo, 'toon', 'hits')).toBe('b003-toon-hits');
+    expect(nextBatchId(repo, 'toon')).toBe('b003-toon');
+    const m = newBatch({ style: 'toon', name: 'hits', size: 1, repo, cells, exec: stubExec(), log, install: false });
+    expect(m.batch).toBe('b003-toon-hits');
+    expect(m.branch).toBe('fx/b003-toon-hits');
+    expect(nextBatchId(repo, 'toon')).toBe('b004-toon'); // a named claim counts toward the number
+    expect(() => nextBatchId(repo, 'toon', 'Bad Name')).toThrow(/not a slug/); // negative control
+  });
+
   it('worktree path and branch are printed, git called with -C', () => {
     const m = newBatch({ style: 'toon', size: 1, repo, cells, exec: stubExec(), log, install: false });
     const wt = join(repo, '.claude', 'worktrees', `fx-${m.batch}`);
