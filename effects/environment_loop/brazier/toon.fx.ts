@@ -35,7 +35,8 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'fire',
   elements: { fire: { gradients: {} } },
-  materials: { clip: { nodes: [{ node: 'flipbook', blend: true }] } },
+  // recolor: its own element keeps the clip's colour; any other element maps the clip's brightness onto its ramp.
+  materials: { clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }] } },
   emitters: [
     {
       // Warm glow behind the flame: soft, low alpha, a little wider than the flame.

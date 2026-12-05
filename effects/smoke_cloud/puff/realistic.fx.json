@@ -198,7 +198,8 @@
       "nodes": [
         {
           "blend": true,
-          "node": "flipbook"
+          "node": "flipbook",
+          "recolor": true
         }
       ]
     }

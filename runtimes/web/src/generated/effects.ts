@@ -7144,7 +7144,8 @@ export const effects: Record<string, unknown> = {
         "nodes": [
           {
             "blend": true,
-            "node": "flipbook"
+            "node": "flipbook",
+            "recolor": true
           }
         ]
       }
@@ -10271,7 +10272,8 @@ export const effects: Record<string, unknown> = {
         "nodes": [
           {
             "blend": true,
-            "node": "flipbook"
+            "node": "flipbook",
+            "recolor": true
           }
         ]
       }
@@ -12765,7 +12767,8 @@ export const effects: Record<string, unknown> = {
         "nodes": [
           {
             "blend": true,
-            "node": "flipbook"
+            "node": "flipbook",
+            "recolor": true
           }
         ]
       }
@@ -95757,7 +95760,8 @@ export const effects: Record<string, unknown> = {
         "nodes": [
           {
             "blend": true,
-            "node": "flipbook"
+            "node": "flipbook",
+            "recolor": true
           }
         ]
       }
