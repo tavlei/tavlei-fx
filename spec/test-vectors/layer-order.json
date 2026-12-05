@@ -1,0 +1,48 @@
+{
+ "about": "Draw order of layers (emitters) set by render.order, an integer -10..10, absent = 0. Layers draw in ascending order (higher on top, alpha blending: later ones over earlier ones); equal orders keep the behaviour without the field (emitter order, and on the web emitters that share texture, blend and material still merge into one batch). A different order always splits a batch. Per case: emitters (id, texture, blend, order when set) and 'sequence', the ids bottom to top. Checked by spec/test/layer-order.test.ts (drawSequence), against quarks batches in runtimes/web/test/layer-order.test.ts, against Core LayerOrder in runtimes/unity/Tests~/Core.Tests/LayerOrderTests.cs and against built ParticleSystemRenderers in runtimes/unity-testbed/Assets/Tests/EditMode/LayerOrderTests.cs.",
+ "cases": [
+  {
+   "name": "no order keeps emitter order",
+   "emitters": [
+    { "id": "glow", "texture": "soft_circle", "blend": "additive" },
+    { "id": "core", "texture": "spark", "blend": "alpha" }
+   ],
+   "sequence": ["glow", "core"]
+  },
+  {
+   "name": "a ground decal listed last goes under the fireball",
+   "emitters": [
+    { "id": "fireball", "texture": "puff", "blend": "alpha" },
+    { "id": "decal", "texture": "ring", "blend": "alpha", "order": -1 }
+   ],
+   "sequence": ["decal", "fireball"]
+  },
+  {
+   "name": "a higher order lifts a layer over later ones",
+   "emitters": [
+    { "id": "core", "texture": "spark", "blend": "alpha", "order": 2 },
+    { "id": "smoke", "texture": "puff", "blend": "alpha" },
+    { "id": "embers", "texture": "soft_circle", "blend": "additive", "order": 1 }
+   ],
+   "sequence": ["smoke", "embers", "core"]
+  },
+  {
+   "name": "different orders split a shared texture and blend",
+   "emitters": [
+    { "id": "top", "texture": "soft_circle", "blend": "alpha", "order": 1 },
+    { "id": "bottom", "texture": "soft_circle", "blend": "alpha" }
+   ],
+   "sequence": ["bottom", "top"]
+  },
+  {
+   "name": "equal orders keep emitter order",
+   "emitters": [
+    { "id": "a", "texture": "ring", "blend": "alpha", "order": -2 },
+    { "id": "b", "texture": "spark", "blend": "additive", "order": 3 },
+    { "id": "c", "texture": "puff", "blend": "alpha", "order": -2 },
+    { "id": "d", "texture": "star", "blend": "alpha", "order": 3 }
+   ],
+   "sequence": ["a", "c", "b", "d"]
+  }
+ ]
+}
