@@ -13,16 +13,16 @@ from PIL import Image
 
 COLS = ROWS = 8
 CELL = 256
-K = 3  # stripes around the funnel (a whole number, so u wraps)
-M = 1.0  # stripe turns over the upper cone's height
+K = 2  # stripe starts around the funnel (a whole number, so u wraps)
+M = 3.5  # stripe periods over the upper cone's height: low, wide-wrapping bands, not a candy twist
 LOWER = 1.05 / 1.35  # lower cone height / upper cone height (effects/vortex/whirlwind/toon.fx.ts)
-SHEETS = {"wide": (0.0, 0.42), "thin": (0.62, 0.12)}  # name: (phase offset, duty)
+SHEETS = {"wide": (0.0, 0.46), "thin": (0.6, 0.1)}  # name: (phase offset, duty)
 OUT = Path(__file__).resolve().parents[3] / "textures" / "procedural"
 
 
 def sheet(offset: float, duty: float, down: bool) -> Image.Image:
     # Edge coverage: phase distance to the stripe edge in pixels (one phase unit spans CELL / K px around), clamped.
-    px = CELL / K
+    px = CELL / max(K, M)
     img = Image.new("RGBA", (COLS * CELL, ROWS * CELL), (255, 255, 255, 0))
     alpha = bytearray(COLS * CELL * ROWS * CELL)
     w = COLS * CELL

@@ -1,10 +1,9 @@
 // zone/mine, toon (fire, ice, dark, holy, nature, poison, water): an armed mine on the ground. Intro: the mine pops up
 // past full size and the trigger ring snaps out to its radius; loop: a small domed charge on a dark foot sits in the
-// middle of a see-through trigger area: a faint tint over the ground, six thin spokes, a thin hazard ring with dashes
-// inside it; a pale fuse spike stands on the dome. Twice per cycle the charge blinks (a four-point light over the dome), a sonar ping runs out from the
-// mine to the edge and the hazard ring kicks outward and fades, so the hold always moves. Outro: the mine sinks away and
-// the whole marker fades out in steps. Defensive tier: muted, small. No opaque fills: the area is a light tint and
-// lines, so the ground shows through on both backgrounds. Elevated rig view. Numbers are art, tuned by eye on the
+// middle of a see-through trigger area (no fill): six faint spokes, an outlined hazard ring with four dashes inside it;
+// a pale fuse spike stands on the dome and spits small sparks. Twice per cycle the charge blinks (a four-point light over the dome), a sonar ping runs out from the
+// mine to the edge (one is always running) and the hazard ring kicks outward and fades, so the hold always moves. Outro: the mine sinks away and
+// the whole marker fades out in steps. Defensive tier: muted, small. No fills: the area is lines only, so the ground shows through on both backgrounds. Elevated rig view. Numbers are art, tuned by eye on the
 // renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -37,7 +36,7 @@ const END = LOOP_END + OUT;
 /** Trigger radius (m). */
 const R = 1.3;
 /** Hazard dashes inside the ring. */
-const DASHES = 8;
+const DASHES = 4;
 /** One particle per loop cycle, living a few frames into the next (same size at both ends: no seam). */
 const cycle = { loop: true, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 2, speed: 0, lifetime: PERIOD + 0.05 };
 /** Two events per cycle, at its start and half-way. */
@@ -50,21 +49,20 @@ const fadeOut = (color: string, a: number): Gradient => bandsAt([[0, color, a], 
 
 const look = (p: Palette): Record<string, Gradient> => {
   const g: Record<string, Gradient> = {
-    tint: bandsAt([[0, p[2], 0.035]]),
-    spokes: bandsAt([[0, p[2], 0.3]]),
-    ring_ink: bandsAt([[0, p[0], 0.7]]),
+    spokes: bandsAt([[0, p[2], 0.22]]),
+    ring_ink: bandsAt([[0, p[1], 1]]),
     ring: bandsAt([[0, p[2], 1]]),
     kick: bandsAt([[0, p[3], 0.9], [0.35, p[2], 0.6], [0.7, p[2], 0.3]]),
     ping: bandsAt([[0, p[3], 0.9], [0.5, p[2], 0.7], [0.8, p[2], 0.4]]),
-    foot: bandsAt([[0, p[0], 0.85]]),
+    foot: bandsAt([[0, p[1], 1]]),
+    sparks: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
     dome: bandsAt([[0, p[2], 1]]),
     cap: bandsAt([[0, p[3], 1]]),
     blink_back: bandsAt([[0, p[1], 1]]),
     blink: bandsAt([[0, p[4], 1], [0.72, p[3], 1]]),
     arm: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
     pop: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
-    out_tint: fadeOut(p[2], 0.035),
-    out_spokes: fadeOut(p[2], 0.3),
+    out_spokes: fadeOut(p[2], 0.22),
     out_ring: fadeOut(p[2], 1),
     out_dome: bandsAt([[0, p[2], 1]]),
     out_dashes: fadeOut(p[3], 1),
@@ -84,14 +82,13 @@ const mesh = (m: NonNullable<Emitter['render']['mesh']>, yaw = 0) => ({
   render: { mode: 'mesh' as const, mesh: m, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 },
 });
 const ring = (inner: number, outer: number) => mesh({ procedural: 'ring', inner, outer, segments: 72 });
-const dash = (i: number) => mesh({ procedural: 'crescent', radius: R * 0.9, width: 0.1, arc: 26, segments: 8 }, (360 / DASHES) * i + 22.5);
+const dash = (i: number) => mesh({ procedural: 'crescent', radius: R * 0.9, width: 0.1, arc: 44, segments: 10 }, (360 / DASHES) * i + 45);
 const flat = (texture: 'disc' | 'flash') => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1 });
 const dome = { procedural: 'dome' as const, radius: 0.3, segments: 24 };
 
-// Draw order (one order, emitter order): area tint, spokes, hazard ring and dashes, kicks and pings, then the mine from
+// Draw order (one order, emitter order): spokes, hazard ring and dashes, kicks and pings, then the mine from
 // its foot up, the blink on top.
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
-  { id: 'tint', phase: 'loop', ...at, ...cycle, sizeOverLifetime: still, ...ring(0, R) },
   { id: 'spokes', phase: 'loop', ...at, ...cycle, size: R * 2, rotation: 30, sizeOverLifetime: still, render: flat('flash') },
   { id: 'ring_ink', phase: 'loop', ...at, ...cycle, sizeOverLifetime: still, ...ring(R - 0.1, R + 0.04) },
   { id: 'ring', phase: 'loop', ...at, ...cycle, sizeOverLifetime: still, ...ring(R - 0.07, R) },
@@ -103,7 +100,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   },
   {
     // Sonar ping: a thin ring running from the mine out to the trigger ring on each blink.
-    id: 'ping', phase: 'loop', ...at, ...twice, lifetime: 0.5, sizeOverLifetime: [[0, 0.22], [0.65, 0.86], [1, 1]],
+    id: 'ping', phase: 'loop', ...at, ...twice, lifetime: PERIOD / 2, sizeOverLifetime: [[0, 0.22], [0.5, 0.8], [1, 1]],
     ...ring(R - 0.05, R),
   },
   // The mine: a dark foot, a dome and a cap, swelling on each blink.
@@ -124,6 +121,13 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     sizeOverLifetime: [[0, 0], [0.17, 0], [0.22, 1.2], [0.4, 1], [0.75, 0.85], [1, 0]], render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
+    // Fuse sparks: small stars spitting up off the fuse tip and falling back, between the blinks too.
+    id: 'sparks', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 9, bursts: [], maxParticles: 6,
+    lifetime: [0.4, 0.5], speed: [0.5, 0.9], size: [0.1, 0.14], rotation: [-30, 30], shape: { type: 'sphere', radius: 0.04 },
+    velocity: [0, 2.6, 0], gravity: 7, sizeOverLifetime: [[0, 0.4], [0.2, 1.1], [0.6, 1], [1, 0]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+  },
+  {
     // Intro: the trigger ring snaps out from the mine to its radius, and the mine pops up past full size.
     id: 'arm', phase: 'intro', ...at, ...once(), lifetime: INTRO + 0.03,
     sizeOverLifetime: [[0, 0.1], [0.6, 1.06], [0.85, 0.98], [1, 1]], ...ring(R - 0.07, R),
@@ -133,7 +137,6 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     sizeOverLifetime: [[0, 0.2], [0.4, 1.35], [0.7, 0.92], [1, 1]], ...mesh(dome),
   },
   // Outro: the marker fades out in steps while the mine sinks away (the loop layers end a few frames into the outro).
-  { id: 'out_tint', phase: 'outro', ...at, ...once(), lifetime: OUT, sizeOverLifetime: still, ...ring(0, R) },
   { id: 'out_spokes', phase: 'outro', ...at, ...once(), lifetime: OUT, size: R * 2, rotation: 30, sizeOverLifetime: still, render: flat('flash') },
   { id: 'out_ring', phase: 'outro', ...at, ...once(), lifetime: OUT, sizeOverLifetime: [[0, 1], [1, 1.04]], ...ring(R - 0.07, R) },
   { id: 'out_dashes', phase: 'outro', ...at, ...once(), lifetime: OUT * 0.7, sizeOverLifetime: [[0, 1], [1, 0.9]], ...ring(R * 0.9 - 0.035, R * 0.9) },

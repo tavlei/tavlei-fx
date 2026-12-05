@@ -4,6 +4,30 @@
   "elements": {
     "fire": {
       "gradients": {
+        "back_streak_down": [
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 1
+          }
+        ],
+        "back_streak_up": [
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 1
+          }
+        ],
         "debris": [
           {
             "a": 1,
@@ -256,6 +280,30 @@
     },
     "wind": {
       "gradients": {
+        "back_streak_down": [
+          {
+            "a": 1,
+            "color": "#cdf1ee",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#cdf1ee",
+            "t": 1
+          }
+        ],
+        "back_streak_up": [
+          {
+            "a": 1,
+            "color": "#cdf1ee",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#cdf1ee",
+            "t": 1
+          }
+        ],
         "debris": [
           {
             "a": 1,
@@ -622,7 +670,7 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
-        "cull": "none",
+        "cull": "front",
         "intensity": 1,
         "mesh": {
           "height": 1.35,
@@ -632,12 +680,14 @@
           "segments": 40
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/procedural/whirl_wide_up.png"
+        }
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.96,
+      "size": 1,
       "sizeOverLifetime": [
         [
           0,
@@ -652,10 +702,10 @@
       "speed": 0,
       "textureSheet": {
         "cols": 8,
-        "fps": 0.001,
+        "fps": 32,
         "mode": "fps",
         "rows": 8,
-        "startFrame": 27
+        "startFrame": 0
       }
     },
     {
@@ -686,7 +736,7 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
-        "cull": "none",
+        "cull": "front",
         "intensity": 1,
         "mesh": {
           "height": 1.05,
@@ -696,7 +746,9 @@
           "segments": 40
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/procedural/whirl_wide_down.png"
+        }
       },
       "rotation3d": [
         180,
@@ -706,7 +758,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.96,
+      "size": 1,
       "sizeOverLifetime": [
         [
           0,
@@ -721,10 +773,147 @@
       "speed": 0,
       "textureSheet": {
         "cols": 8,
-        "fps": 0.001,
+        "fps": 32,
         "mode": "fps",
         "rows": 8,
-        "startFrame": 27
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#cdf1ee",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#cdf1ee",
+          "t": 1
+        }
+      ],
+      "id": "back_streak_up",
+      "lifetime": 2.05,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "front",
+        "intensity": 1,
+        "mesh": {
+          "height": 1.35,
+          "procedural": "cone",
+          "radiusBottom": 0.5,
+          "radiusTop": 1,
+          "segments": 40
+        },
+        "mode": "mesh",
+        "texture": {
+          "file": "textures/procedural/whirl_thin_up.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.985,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 32,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#cdf1ee",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#cdf1ee",
+          "t": 1
+        }
+      ],
+      "id": "back_streak_down",
+      "lifetime": 2.05,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "front",
+        "intensity": 1,
+        "mesh": {
+          "height": 1.05,
+          "procedural": "cone",
+          "radiusBottom": 0.5,
+          "radiusTop": 0.16,
+          "segments": 40
+        },
+        "mode": "mesh",
+        "texture": {
+          "file": "textures/procedural/whirl_thin_down.png"
+        }
+      },
+      "rotation3d": [
+        180,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.985,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 32,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": 0
       }
     },
     {
@@ -755,8 +944,8 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
-        "material": "blend",
         "mesh": {
           "height": 1.35,
           "procedural": "cone",
@@ -821,8 +1010,8 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
-        "material": "blend",
         "mesh": {
           "height": 1.05,
           "procedural": "cone",
@@ -892,8 +1081,8 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
-        "material": "blend",
         "mesh": {
           "height": 1.35,
           "procedural": "cone",
@@ -909,7 +1098,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.02,
+      "size": 1.015,
       "sizeOverLifetime": [
         [
           0,
@@ -958,8 +1147,8 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
-        "material": "blend",
         "mesh": {
           "height": 1.05,
           "procedural": "cone",
@@ -980,7 +1169,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.02,
+      "size": 1.015,
       "sizeOverLifetime": [
         [
           0,
@@ -1183,7 +1372,7 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
-        "cull": "none",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
           "height": 1.35,
@@ -1193,7 +1382,9 @@
           "segments": 40
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/procedural/whirl_wide_up.png"
+        }
       },
       "shape": {
         "type": "point"
@@ -1221,10 +1412,10 @@
       "speed": 0,
       "textureSheet": {
         "cols": 8,
-        "fps": 0.001,
+        "fps": 32,
         "mode": "fps",
         "rows": 8,
-        "startFrame": 27
+        "startFrame": 0
       }
     },
     {
@@ -1265,7 +1456,7 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
-        "cull": "none",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
           "height": 1.05,
@@ -1275,7 +1466,9 @@
           "segments": 40
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/procedural/whirl_wide_down.png"
+        }
       },
       "rotation3d": [
         180,
@@ -1308,10 +1501,10 @@
       "speed": 0,
       "textureSheet": {
         "cols": 8,
-        "fps": 0.001,
+        "fps": 32,
         "mode": "fps",
         "rows": 8,
-        "startFrame": 27
+        "startFrame": 0
       }
     },
     {
@@ -1352,8 +1545,8 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
-        "material": "blend",
         "mesh": {
           "height": 1.35,
           "procedural": "cone",
@@ -1432,8 +1625,8 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
-        "material": "blend",
         "mesh": {
           "height": 1.05,
           "procedural": "cone",
@@ -1564,16 +1757,6 @@
   ],
   "fxir": "1.0",
   "id": "vortex/whirlwind",
-  "materials": {
-    "blend": {
-      "nodes": [
-        {
-          "blend": true,
-          "node": "flipbook"
-        }
-      ]
-    }
-  },
   "motion": {
     "kind": "none"
   },

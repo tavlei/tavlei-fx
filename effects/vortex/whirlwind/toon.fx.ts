@@ -1,13 +1,12 @@
 // vortex/whirlwind, toon (fire, wind): a spinning funnel that holds its place. Intro: the funnel twists up past full
-// size and settles; loop: a funnel (narrow at the ground, wide at the top) with a solid dark body under two sets of
-// helical stripes (wide mid-tone bands and thin pale streaks) that turn around it once per loop cycle, so the spin
-// reads and the loop has no seam; a lobed dust skirt at its foot, flat rings sweeping up it and debris stars drifting
-// up around it; outro: the funnel shrinks into its axis and lets off a few greyed puffs. Numbers are art, tuned by eye
-// on the factory renders; none is a target.
-// Full-alpha base: a mesh samples its texture over the whole uv square, so the body is one 1/8 x 1/8 cell from the
-// middle of `disc` (a textureSheet frame held still), which lies fully inside the disc.
+// size and settles; loop: a see-through funnel (narrow at the ground, wide at the top) built only of hard-edged wind
+// bands: low bands that wrap round and climb it, mid-tone with a thin pale streak each on the near wall and a darker
+// tone on the inside of the far wall, seen through the gaps, so the two walls turn against each other and the spin
+// reads; the bands turn once per loop cycle (no seam) and run on across the waist. A lobed dust skirt at its foot,
+// flat rings sweeping up it and debris stars drifting up around it; outro: the funnel shrinks into its axis and lets
+// off a few greyed puffs. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
-import type { Emitter, Gradient, MaterialStack } from '../../../spec/src/fxir';
+import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 type Palette = readonly [string, string, string, string, string];
 /** taxonomy/element.yaml ramps, dark to light. */
@@ -32,7 +31,6 @@ const END = LOOP_END + 0.5;
  * mesh, so each stripe is a helix; 64 frames per loop cycle turn it once per cycle with no seam. `down` sheets suit the
  * flipped lower cone, so the helices run on across the joint. */
 const STRIPES = (w: 'wide' | 'thin', down: boolean) => ({ file: `textures/procedural/whirl_${w}_${down ? 'down' : 'up'}.png` });
-const materials: Record<string, MaterialStack> = { blend: { nodes: [{ node: 'flipbook', blend: true }] } };
 
 const look = (p: Palette): Record<string, Gradient> => ({
   skirt: bandsAt([[0, p[2], 1], [0.55, p[1], 1]]),
@@ -42,6 +40,8 @@ const look = (p: Palette): Record<string, Gradient> => ({
   mid_down: bandsAt([[0, p[2], 1]]),
   streak_up: bandsAt([[0, p[4], 1]]),
   streak_down: bandsAt([[0, p[4], 1]]),
+  back_streak_up: bandsAt([[0, p[3], 1]]),
+  back_streak_down: bandsAt([[0, p[3], 1]]),
   rings: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
   debris: bandsAt([[0, p[3], 1], [0.6, p[2], 1]]),
   puffs: bandsAt([[0, p[2], 1], [0.6, mix(p[1], GREY), 1]]),
@@ -65,8 +65,6 @@ const BASE = ELEMENTS.wind!;
 const JOINT = 0.5;
 const upper = { procedural: 'cone' as const, radiusBottom: JOINT, radiusTop: 1, height: 1.35, segments: 40 };
 const lower = { procedural: 'cone' as const, radiusBottom: JOINT, radiusTop: 0.16, height: 1.05, segments: 40 };
-/** A full-alpha base cell (frame 27 of 8 x 8 over `disc`), held for the particle's life. */
-const solid = { cols: 8, rows: 8, mode: 'fps' as const, fps: 0.001, startFrame: 27 };
 /** The stripe sheets play 64 frames per loop cycle. */
 const turning = { cols: 8, rows: 8, mode: 'fps' as const, fps: 64 / PERIOD, startFrame: 0 };
 /** Funnel layers: one particle per loop cycle (plus a few frames of overlap), size 1 so mesh metres are kept. */
@@ -75,13 +73,14 @@ const cycle = {
   bursts: [{ time: 0, count: 1 }], maxParticles: 2, speed: 0, lifetime: PERIOD + 0.05, size: 1,
 };
 const still: [number, number][] = [[0, 1], [1, 1]];
-/** Meshes write depth, so the solid body is the innermost cone and the stripe layers sit just outside it. */
-const funnel = (id: string, kind: 'solid' | 'wide' | 'thin', scale: number, down: boolean): Omit<Emitter, 'colorOverLifetime'> => ({
-  id, phase: 'loop', ...cycle, size: scale, sizeOverLifetime: still, textureSheet: kind === 'solid' ? solid : turning,
+/** Funnel layers are see-through bands (no body): `side` 'far' draws only the inside of the far wall (front faces
+ * culled), in a darker band, seen through the gaps of the near wall's bands. Hard frame steps (no frame blend). */
+const funnel = (id: string, kind: 'wide' | 'thin', scale: number, down: boolean, side: 'near' | 'far' = 'near'): Omit<Emitter, 'colorOverLifetime'> => ({
+  id, phase: 'loop', ...cycle, size: scale, sizeOverLifetime: still, textureSheet: turning,
   ...(down ? { rotation3d: [180, 0, 0] as [number, number, number] } : {}),
   render: {
-    mode: 'mesh', mesh: down ? lower : upper, texture: kind === 'solid' ? 'disc' : STRIPES(kind, down), blend: 'alpha',
-    intensity: 1, ...(kind === 'solid' ? { cull: 'none' as const } : { material: 'blend' }),
+    mode: 'mesh', mesh: down ? lower : upper, texture: STRIPES(kind, down), blend: 'alpha', intensity: 1,
+    cull: side === 'far' ? 'front' : 'back',
   },
 });
 
@@ -95,12 +94,14 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.7, 1.05], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
-  funnel('shell_up', 'solid', 0.96, false),
-  funnel('shell_down', 'solid', 0.96, true),
+  funnel('shell_up', 'wide', 1, false, 'far'),
+  funnel('shell_down', 'wide', 1, true, 'far'),
+  funnel('back_streak_up', 'thin', 0.985, false, 'far'),
+  funnel('back_streak_down', 'thin', 0.985, true, 'far'),
   funnel('mid_up', 'wide', 1, false),
   funnel('mid_down', 'wide', 1, true),
-  funnel('streak_up', 'thin', 1.02, false),
-  funnel('streak_down', 'thin', 1.02, true),
+  funnel('streak_up', 'thin', 1.015, false),
+  funnel('streak_down', 'thin', 1.015, true),
   {
     // Flat rings sweeping up the funnel, widening with it.
     id: 'rings', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 3 / PERIOD * 2, bursts: [],
@@ -118,7 +119,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   },
   // Intro: the funnel twists up out of the ground past full size and settles into the loop funnel.
   ...(['twist_up', 'twist_down'] as const).map((id) => ({
-    ...funnel(id, 'solid', 1, id === 'twist_down'), phase: 'intro' as const, loop: false, maxParticles: 1, lifetime: INTRO + 0.03,
+    ...funnel(id, 'wide', 1, id === 'twist_down'), phase: 'intro' as const, loop: false, maxParticles: 1, lifetime: INTRO + 0.03,
     sizeOverLifetime: [[0, 0.1], [0.6, 1.12], [0.85, 0.97], [1, 1]] as [number, number][],
   })),
   // Outro: the funnel tears into scraps of its middle band and shrinks into its axis.
@@ -150,6 +151,5 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'wind',
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, g]) => [k, { gradients: g }])),
-  materials,
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! }) as Emitter),
 });

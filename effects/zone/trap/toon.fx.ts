@@ -1,11 +1,10 @@
 // zone/trap, toon (fire, ice, dark, holy, nature, poison, water): a set trap on the ground, like an open bear trap.
-// Intro: the trap's ring snaps open past full size and its teeth spring out; loop: a ring of eight inward-pointing teeth
-// (each outlined in the dark band) around a see-through middle: a faint tint and a thin six-ray trigger glyph over the
-// ground. Twice per cycle the trap twitches: the teeth snap inward and back, a ring tightens from the edge into the
-// glyph and the glyph flashes, while small stars pop on it, so the hold never stands still. Outro: the jaws snap shut:
-// the teeth close into the centre and the ring and tint fade out in steps. Defensive tier: muted. No opaque fills, so
-// the ground shows through on both backgrounds. Elevated rig view. Numbers are art, tuned by eye on the renders; none
-// is a target.
+// Intro: the trap's ring snaps open past full size and its teeth spring out; loop: an outlined rim with eight
+// inward-pointing teeth around an open middle (no fill: the ground shows through) with a thin six-ray trigger glyph.
+// Twice per cycle the trap bites: the teeth snap in to two thirds of the radius and flash pale, hold a moment and
+// spring back, a ring tightens from the edge into the glyph and the glyph flashes, while small stars pop on it.
+// Outro: the jaws snap shut: the teeth close into the centre and the rim fades out in steps. Defensive tier: muted.
+// Elevated rig view. Numbers are art, tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -45,27 +44,26 @@ const cycle = { loop: true, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticl
 /** Two events per cycle, at its start and half-way. */
 const twice = { loop: true, rate: 0, bursts: [{ time: 0, count: 1 }, { time: PERIOD / 2, count: 1 }], maxParticles: 2, speed: 0 };
 const still: [number, number][] = [[0, 1], [1, 1]];
-/** Teeth snap inward twice per cycle (fast in, slower back), ends equal. */
-const SNAP: [number, number][] = [[0, 1], [0.04, 0.88], [0.12, 1.02], [0.2, 1], [0.5, 1], [0.54, 0.88], [0.62, 1.02], [0.7, 1], [1, 1]];
+/** Teeth snap inward twice per cycle (a fast bite to two thirds of the radius, a short hold, a spring back), ends equal. */
+const SNAP: [number, number][] = [
+  [0, 1], [0.05, 0.66], [0.17, 0.72], [0.27, 1.04], [0.35, 1], [0.5, 1], [0.55, 0.66], [0.67, 0.72], [0.77, 1.04], [0.85, 1], [1, 1],
+];
 /** Outro: a layer fades in steps over this alpha ladder. */
 const fadeOut = (color: string, a: number): Gradient => bandsAt([[0, color, a], [0.35, color, a * 0.55], [0.65, color, a * 0.25]]);
 
 const look = (p: Palette): Record<string, Gradient> => {
   const g: Record<string, Gradient> = {
-    tint: bandsAt([[0, p[2], 0.035]]),
     glyph: bandsAt([[0, p[2], 0.55]]),
     glyph_flash: bandsAt([[0, p[3], 1], [0.4, p[3], 0.6], [0.7, p[2], 0.3]]),
-    rim_ink: bandsAt([[0, p[0], 0.75]]),
+    rim_ink: bandsAt([[0, p[1], 1]]),
     rim: bandsAt([[0, p[2], 1]]),
     squeeze: bandsAt([[0, p[3], 1], [0.5, p[2], 0.8], [0.8, p[2], 0.5]]),
     stars: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
     snap_open: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
-    out_tint: fadeOut(p[2], 0.035),
     out_rim: fadeOut(p[2], 1),
   };
   for (let i = 0; i < TEETH; i++) {
-    g[`tooth_ink_${i}`] = bandsAt([[0, p[0], 0.9]]);
-    g[`tooth_${i}`] = bandsAt([[0, p[2], 1]]);
+    g[`tooth_${i}`] = [0, 0.08, 0.24, 0.5, 0.58, 0.74, 1].map((t, k) => ({ t, color: k % 3 === 1 ? p[3] : p[2], a: 1 }));
     g[`shut_${i}`] = bandsAt([[0, p[3], 1], [0.5, p[2], 1]]);
   }
   return g;
@@ -86,17 +84,15 @@ const toothMesh = (grow: number, i: number) =>
   mesh({ procedural: 'crescent', radius: R - 0.02 + grow, width: TOOTH_LEN + 2 * grow, arc: TOOTH_ARC + 60 * grow, segments: 4 }, (360 / TEETH) * i);
 const flat = (texture: 'flash') => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1 });
 
-// Draw order (one order, emitter order): tint, glyph, rim, teeth (ink under each), the tightening ring, glyph flash,
+// Draw order (one order, emitter order): glyph, rim, teeth, the tightening ring, glyph flash,
 // stars on top.
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
-  { id: 'tint', phase: 'loop', ...at, ...cycle, sizeOverLifetime: still, ...ring(0, R) },
   { id: 'glyph', phase: 'loop', ...at, ...cycle, size: 1.5, rotation: 30, sizeOverLifetime: SNAP, render: flat('flash') },
-  { id: 'rim_ink', phase: 'loop', ...at, ...cycle, sizeOverLifetime: still, ...ring(R - 0.12, R + 0.05) },
+  { id: 'rim_ink', phase: 'loop', ...at, ...cycle, sizeOverLifetime: still, ...ring(R - 0.1, R + 0.03) },
   { id: 'rim', phase: 'loop', ...at, ...cycle, sizeOverLifetime: still, ...ring(R - 0.08, R) },
-  ...Array.from({ length: TEETH }, (_, i) => [
-    { id: `tooth_ink_${i}`, phase: 'loop' as const, ...at, ...cycle, sizeOverLifetime: SNAP, ...toothMesh(0.035, i) },
-    { id: `tooth_${i}`, phase: 'loop' as const, ...at, ...cycle, sizeOverLifetime: SNAP, ...toothMesh(0, i) },
-  ]).flat(),
+  ...Array.from({ length: TEETH }, (_, i) => ({
+    id: `tooth_${i}`, phase: 'loop' as const, ...at, ...cycle, sizeOverLifetime: SNAP, ...toothMesh(0, i),
+  })),
   {
     // A ring tightening from the rim into the glyph twice per cycle: the trap is live.
     id: 'squeeze', phase: 'loop', ...at, ...twice, lifetime: 0.45, sizeOverLifetime: [[0, 0.95], [0.7, 0.35], [1, 0.22]],
@@ -118,8 +114,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     id: 'snap_open', phase: 'intro', ...at, ...once(), lifetime: INTRO + 0.03,
     sizeOverLifetime: [[0, 0.15], [0.55, 1.1], [0.8, 0.97], [1, 1]], ...ring(R - 0.08, R),
   },
-  // Outro: the jaws snap shut (every tooth closes into the centre), the rim and tint fade out in steps.
-  { id: 'out_tint', phase: 'outro', ...at, ...once(), lifetime: OUT, sizeOverLifetime: still, ...ring(0, R) },
+  // Outro: the jaws snap shut (every tooth closes into the centre), the rim fades out in steps.
   { id: 'out_rim', phase: 'outro', ...at, ...once(), lifetime: OUT, sizeOverLifetime: [[0, 1], [1, 0.97]], ...ring(R - 0.08, R) },
   ...Array.from({ length: TEETH }, (_, i) => ({
     id: `shut_${i}`, phase: 'outro' as const, ...at, ...once(), lifetime: 0.26,

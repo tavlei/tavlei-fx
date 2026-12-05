@@ -1,12 +1,12 @@
 // cast/precast, toon (11 elements): energy gathering at the hand while the caster channels. Intro: the charge orb pops
 // in past full size and settles; loop: a banded orb (outline, saturated band, pale core, an inner band throbbing against
-// it) throbs twice per cycle while thin outlined rings tighten into it in a steady stream (three always in flight,
-// speeding up and brightening as they close in), tapered motes streak inward and small stars pop around it; outro: the
-// orb snaps shut into the brightest moment, a six-ray flash with a white core, an outlined ring rushing outward and hot
-// streaks thrown out on all sides. Basic tier: small, plain. The orb is one particle per loop cycle (its life overlaps
-// the next by a few frames with the same size, so the loop has no seam); rings and motes are steady streams. One alpha
-// layer set per band, so it holds on the light background; the only additive layer is a small low glow. Numbers are
-// art, tuned by eye on the factory renders; none is a target.
+// it), the brightest thing in frame, throbs twice per cycle while thin, dim outlined rings tighten into it in a steady
+// stream (three always in flight), tapered motes streak inward and small stars pop around it; outro: the orb swells up
+// white-hot, then snaps shut into the brightest moment, a six-ray flash with a white core, an outlined ring rushing
+// outward and hot streaks thrown out on all sides. Basic tier: small, plain. The orb is one particle per loop cycle
+// (its life overlaps the next by a few frames with the same size, so the loop has no seam); rings and motes are steady
+// streams. One alpha layer set per band, so it holds on the light background; the only additive layer is a small low
+// glow. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -37,7 +37,9 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const INTRO = 0.25;
 const PERIOD = 1.6;
 const LOOP_END = INTRO + PERIOD;
-const END = LOOP_END + 0.55;
+/** The outro first swells the orb for SWELL seconds, then releases. */
+const SWELL = 0.2;
+const END = LOOP_END + SWELL + 0.55;
 /** Orb life: one loop cycle plus a few frames of overlap with the next orb (same size at both ends). */
 const ORB_LIFE = PERIOD + 0.05;
 /** Rings per cycle; each lives three spacings. */
@@ -50,20 +52,20 @@ const COUNTER: [number, number][] = [[0, 1], [0.12, 0.9], [0.25, 1.08], [0.5, 1]
 
 const look = (p: Palette): Record<string, Gradient> => ({
   glow: [{ t: 0, color: p[2], a: 0.3 }, { t: 1, color: p[2], a: 0.3 }],
-  ring_back: [{ t: 0, color: p[1], a: 0 }, { t: 0.12, color: p[1], a: 1 }, { t: 1, color: p[1], a: 1 }],
-  ring: [
-    { t: 0, color: p[2], a: 0 }, { t: 0.12, color: p[2], a: 1 }, { t: 0.55, color: p[2], a: 1 },
-    { t: 0.55, color: p[3], a: 1 }, { t: 0.85, color: p[3], a: 1 }, { t: 0.85, color: p[4], a: 1 }, { t: 1, color: p[4], a: 1 },
-  ],
+  ring_back: [{ t: 0, color: p[1], a: 0 }, { t: 0.15, color: p[1], a: 0.7 }, { t: 1, color: p[1], a: 0.7 }],
+  ring: [{ t: 0, color: p[2], a: 0 }, { t: 0.15, color: p[2], a: 0.8 }, { t: 0.7, color: p[2], a: 0.8 }, { t: 1, color: p[3], a: 0.9 }],
   motes: bandsAt([[0, p[2], 1], [0.4, p[3], 1], [0.75, p[4], 1]]),
-  orb_back: bandsAt([[0, p[0], 1]]),
+  orb_back: bandsAt([[0, p[1], 1]]),
+  swell_back: bandsAt([[0, p[1], 1]]),
+  swell: bandsAt([[0, p[3], 1]]),
+  swell_core: bandsAt([[0, '#ffffff', 1]]),
   orb: bandsAt([[0, p[2], 1]]),
   orb_inner: bandsAt([[0, p[3], 1]]),
   orb_core: bandsAt([[0, p[4], 1]]),
   stars: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]),
   pop_back: bandsAt([[0, p[0], 1]]),
   pop: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.7, p[2], 1]]),
-  release_back: bandsAt([[0, p[2], 1], [0.55, p[1], 1], [0.8, p[1], 0.45]]),
+  release_back: bandsAt([[0, p[2], 1], [0.4, p[1], 0.6], [0.7, p[1], 0.25]]),
   release: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.55, p[2], 1], [0.8, p[2], 0.45]]),
   flash_back: bandsAt([[0, p[2], 1], [0.6, p[1], 1]]),
   flash: bandsAt([[0, p[4], 1], [0.6, p[3], 1]]),
@@ -101,7 +103,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     bursts: Array.from({ length: RINGS }, (_, k) => ({ time: (k * PERIOD) / RINGS, count: 1 })),
     lifetime: RING_LIFE, size: 0.95, textureSheet: SOLID, rotation3d: STAND,
     sizeOverLifetime: [[0, 1], [0.4, 0.8], [0.75, 0.45], [1, 0.22]] as [number, number][],
-    render: id === 'ring' ? thinRing(0.9, 0.98) : thinRing(0.86, 1.02),
+    render: id === 'ring' ? thinRing(0.93, 0.975) : thinRing(0.91, 0.995),
   })),
   {
     // Motes: tapered streaks rushing inward from a sphere (negative speed = inward), head leading.
@@ -113,22 +115,22 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
     // The orb: dark outline disc, saturated band, pale core; throbs twice per cycle.
     id: 'orb_back', phase: 'loop', ...at, ...cycle,
-    size: 0.6, sizeOverLifetime: THROB,
+    size: 0.74, sizeOverLifetime: THROB,
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'orb', phase: 'loop', ...at, ...cycle,
-    size: 0.5, sizeOverLifetime: THROB,
+    size: 0.64, sizeOverLifetime: THROB,
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'orb_inner', phase: 'loop', ...at, ...cycle,
-    size: 0.4, sizeOverLifetime: COUNTER,
+    size: 0.52, sizeOverLifetime: COUNTER,
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'orb_core', phase: 'loop', ...at, ...cycle,
-    size: 0.28, sizeOverLifetime: THROB,
+    size: 0.38, sizeOverLifetime: THROB,
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
@@ -151,22 +153,28 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     sizeOverLifetime: [[0, 0.2], [0.45, 1.35], [0.75, 0.6], [1, 0.63]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
-  // Outro: the orb snaps shut into a release pop, the brightest moment: a six-ray flash with a white core, an outlined
+  // Outro: the orb swells up white-hot for SWELL seconds (the charge peaks)...
+  ...([['swell_back', 0.74], ['swell', 0.64], ['swell_core', 0.42]] as const).map(([id, size]) => ({
+    id, phase: 'outro' as const, ...at, ...once(0), lifetime: SWELL + 0.03, size,
+    sizeOverLifetime: [[0, 1], [0.7, 1.4], [0.88, 1.5], [1, 0.3]] as [number, number][],
+    render: { mode: 'billboard' as const, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 },
+  })),
+  // ...then snaps shut into a release pop, the brightest moment: a six-ray flash with a white core, an outlined
   // ring rushing outward and hot streaks thrown out on all sides; they fade out over the last frames.
   ...(['release_back', 'release'] as const).map((id) => ({
-    id, phase: 'outro' as const, ...at, ...once(0.06),
+    id, phase: 'outro' as const, ...at, ...once(SWELL + 0.04),
     lifetime: 0.4, size: 1.1, textureSheet: SOLID, rotation3d: STAND,
     sizeOverLifetime: [[0, 0.2], [0.3, 0.75], [1, 1.1]] as [number, number][],
-    render: id === 'release' ? thinRing(0.86, 0.97) : thinRing(0.82, 1.01),
+    render: id === 'release' ? thinRing(0.87, 0.97) : thinRing(0.85, 0.99),
   })),
   {
-    id: 'burst', phase: 'outro', anchor: 'source', space: 'local', loop: false, rate: 0, bursts: [{ time: 0.06, count: 12 }],
+    id: 'burst', phase: 'outro', anchor: 'source', space: 'local', loop: false, rate: 0, bursts: [{ time: SWELL + 0.04, count: 12 }],
     maxParticles: 12, lifetime: [0.52, 0.6], speed: [2.2, 2.7], size: [0.42, 0.5], shape: { type: 'sphere', radius: 0.15 },
     sizeOverLifetime: [[0, 1], [0.7, 0.85], [1, 0]],
     render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1 },
   },
   ...(['flash_back', 'flash', 'flash_core'] as const).map((id) => ({
-    id, phase: 'outro' as const, ...at, ...once(0.02),
+    id, phase: 'outro' as const, ...at, ...once(SWELL),
     lifetime: 0.3, size: id === 'flash_back' ? 1.7 : id === 'flash' ? 1.45 : 0.7,
     sizeOverLifetime: [[0, 0.4], [0.2, 1.1], [0.55, 0.8], [1, 0]] as [number, number][],
     render: {

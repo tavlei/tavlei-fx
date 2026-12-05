@@ -28,13 +28,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.962, coverageRatio 0.981, histDistance 0.025
+      - detail: gridIou 0.909, coverageRatio 0.950, histDistance 0.025
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 9.93% on light vs 10.45% on dark (need >=
+      - detail: "peak frame_11.png: coverage 7.25% on light vs 7.57% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -42,9 +42,9 @@ jobs:
     key:
       id: cast/precast
       style: toon
-    renderedHash: 1d51dfd09ec55ee258eab6bed5c25e0efd08ae5a5fc5e8bc32042ae3d2d98bc7
+    renderedHash: 0aa01935a59ce47bf8328e6e69019380071004bd68b2a7486cff1c4e89d98357
     rounds: 3
-    state: escalated
+    state: critic
   - cells:
       - cone/breath:fire:toon:damage
       - cone/breath:ice:toon:damage
@@ -100,13 +100,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.872, coverageRatio 0.962, histDistance 0.072
+      - detail: gridIou 0.867, coverageRatio 0.930, histDistance 0.050
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 6.49% on light vs 6.74% on dark (need >=
+      - detail: "peak frame_09.png: coverage 7.03% on light vs 7.32% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -114,9 +114,9 @@ jobs:
     key:
       id: cone/flamethrower
       style: toon
-    renderedHash: 64a78f658f5e865418ead3ebafafe83acebc9056185c9af657f5b6cfec2087db
+    renderedHash: ca75f033f42f20e92937815b047545d3caf10b9593d0055729b01e4b9525d51c
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - cone/spray:fire:toon:damage
       - cone/spray:ice:toon:damage
@@ -136,24 +136,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.834, coverageRatio 0.954, histDistance 0.034
+      - detail: gridIou 0.652, coverageRatio 0.892, histDistance 0.093
         name: seam
         status: pass
-      - detail: "fire: frame_04.png: drawn pixel at (510, 255), 1 px from the edge
-          (margin 2 px, guess). What to do: shrink the effect or its spread;
-          ice: frame_04.png: drawn pixel at (510, 255), 1 px from the edge
-          (margin 2 px, guess). What to do: shrink the effect or its spread;
-          neutral: frame_04.png: drawn pixel at (510, 256), 1 px from the edge
-          (margin 2 px, guess). What to do: shrink the effect or its spread;
-          poison: frame_04.png: drawn pixel at (510, 255), 1 px from the edge
-          (margin 2 px, guess). What to do: shrink the effect or its spread;
-          water: frame_04.png: drawn pixel at (510, 255), 1 px from the edge
-          (margin 2 px, guess). What to do: shrink the effect or its spread;
-          wind: frame_04.png: drawn pixel at (510, 255), 1 px from the edge
-          (margin 2 px, guess). What to do: shrink the effect or its spread"
+      - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
-        status: fail
-      - detail: "peak frame_05.png: coverage 3.55% on light vs 3.98% on dark (need >=
+        status: pass
+      - detail: "peak frame_08.png: coverage 4.88% on light vs 5.36% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -161,10 +150,9 @@ jobs:
     key:
       id: cone/spray
       style: toon
-    note: "fix: bounds"
-    renderedHash: 6dc78d5e934cc4c0bae548c645da78e3722b910eaaf94fbe5f9cb67fe220e4bb
+    renderedHash: 3ac47e9a4191b89cdf02711b6c6bdb7e4355e451a99d568a34061686fdcee269
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - sky_strike/barrage:fire:toon:ultimate
       - sky_strike/barrage:arcane:toon:ultimate
@@ -185,17 +173,10 @@ jobs:
       - detail: one_shot has no loop seam
         name: seam
         status: n/a
-      - detail: "fire: frame_01.png: drawn pixel at (201, 510), 1 px from the edge
-          (margin 2 px, guess). What to do: shrink the effect or its spread;
-          arcane: frame_01.png: drawn pixel at (201, 510), 1 px from the edge
-          (margin 2 px, guess). What to do: shrink the effect or its spread;
-          ice: frame_01.png: drawn pixel at (201, 510), 1 px from the edge
-          (margin 2 px, guess). What to do: shrink the effect or its spread;
-          neutral: frame_01.png: drawn pixel at (201, 510), 1 px from the edge
-          (margin 2 px, guess). What to do: shrink the effect or its spread"
+      - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
-        status: fail
-      - detail: "peak frame_05.png: coverage 16.33% on light vs 17.48% on dark (need >=
+        status: pass
+      - detail: "peak frame_05.png: coverage 14.70% on light vs 15.51% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -203,10 +184,9 @@ jobs:
     key:
       id: sky_strike/barrage
       style: toon
-    note: "fix: bounds"
-    renderedHash: 39aa65cf535665b10cffc8aa96efc9903057615f2cfadb397664aff20b3d19fb
+    renderedHash: 2ee3b8a075658a82ab978b341656e934f29f1837e02a45aeb5660c7d96644e1d
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - vortex/whirlwind:fire:toon:damage
       - vortex/whirlwind:wind:toon:damage
@@ -223,13 +203,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.969, coverageRatio 0.985, histDistance 0.012
+      - detail: gridIou 0.956, coverageRatio 0.997, histDistance 0.041
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_09.png: coverage 14.46% on light vs 16.71% on dark (need >=
+      - detail: "peak frame_03.png: coverage 12.49% on light vs 15.68% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -237,9 +217,9 @@ jobs:
     key:
       id: vortex/whirlwind
       style: toon
-    renderedHash: f86fca5eff6d83ccd63616e1edef869de8aa23e70d749d6174b5b93db348e7bc
+    renderedHash: e58c7f66db374068242ccccd29f9f487c5264ccc193fc071469ca2f70a2e56f2
     rounds: 3
-    state: escalated
+    state: critic
   - cells:
       - zone/mine:fire:toon:defensive
       - zone/mine:ice:toon:defensive
@@ -252,28 +232,22 @@ jobs:
       - detail: valid FXIR
         name: schema
         status: pass
-      - detail: "fire: over the pc budget (guess): drawCalls 18 > 16; dark: over the pc
-          budget (guess): drawCalls 18 > 16; holy: over the pc budget (guess):
-          drawCalls 18 > 16; ice: over the pc budget (guess): drawCalls 18 > 16;
-          nature: over the pc budget (guess): drawCalls 18 > 16; neutral: over
-          the pc budget (guess): drawCalls 18 > 16; poison: over the pc budget
-          (guess): drawCalls 18 > 16; water: over the pc budget (guess):
-          drawCalls 18 > 16"
+      - detail: within the pc budget (guess)
         name: budget
-        status: fail
+        status: pass
       - detail: all phases entered; hit n/a (loop)
         name: phases
         status: pass
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.000
+      - detail: gridIou 0.998, coverageRatio 0.999, histDistance 0.004
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 10.02% on light vs 19.86% on dark (need >=
+      - detail: "peak frame_03.png: coverage 8.84% on light vs 10.42% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -281,10 +255,9 @@ jobs:
     key:
       id: zone/mine
       style: toon
-    note: "fix: budget"
-    renderedHash: 2620d832735b4700fec215b45e42c6c528f4cb0e90b60828239c49dd2bd01760
+    renderedHash: d03397e440c2cc28d040e3b6a844d3c70be706610391ee9e8df70a2449e0b30e
     rounds: 3
-    state: escalated
+    state: critic
   - cells:
       - zone/puddle:fire:toon:defensive
       - zone/puddle:ice:toon:defensive
@@ -344,33 +317,23 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.970, coverageRatio 0.988, histDistance 0.036
+      - detail: gridIou 0.544, coverageRatio 0.921, histDistance 0.087
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "fire: peak frame_08.png: coverage 6.12% on light vs 20.74% on dark
-          (need >= 0.5 x, guess); dark: peak frame_08.png: coverage 5.69% on
-          light vs 11.94% on dark (need >= 0.5 x, guess); holy: peak
-          frame_08.png: coverage 5.70% on light vs 20.82% on dark (need >= 0.5
-          x, guess); ice: peak frame_08.png: coverage 5.62% on light vs 20.63%
-          on dark (need >= 0.5 x, guess); nature: peak frame_08.png: coverage
-          5.78% on light vs 17.30% on dark (need >= 0.5 x, guess); neutral: peak
-          frame_08.png: coverage 5.51% on light vs 11.71% on dark (need >= 0.5
-          x, guess); poison: peak frame_08.png: coverage 5.76% on light vs
-          17.58% on dark (need >= 0.5 x, guess); water: peak frame_08.png:
-          coverage 5.69% on light vs 20.76% on dark (need >= 0.5 x, guess)"
+      - detail: "peak frame_03.png: coverage 10.25% on light vs 11.13% on dark (need >=
+          0.5 x, guess)"
         name: silhouette
-        status: fail
+        status: pass
     filterRejects: 0
     key:
       id: zone/surface
       style: toon
-    note: "fix: silhouette"
-    renderedHash: 08edc2932df2f2d83dfd6e0c9d826c42969e2460902988b507052467b24d3b89
+    renderedHash: b69674a867f82f62be54956e553009ebc987f899464b0b984af8657333a8ddb9
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - zone/trap:fire:toon:defensive
       - zone/trap:ice:toon:defensive
@@ -383,43 +346,31 @@ jobs:
       - detail: valid FXIR
         name: schema
         status: pass
-      - detail: "fire: over the pc budget (guess): drawCalls 22 > 16; dark: over the pc
-          budget (guess): drawCalls 22 > 16; holy: over the pc budget (guess):
-          drawCalls 22 > 16; ice: over the pc budget (guess): drawCalls 22 > 16;
-          nature: over the pc budget (guess): drawCalls 22 > 16; neutral: over
-          the pc budget (guess): drawCalls 22 > 16; poison: over the pc budget
-          (guess): drawCalls 22 > 16; water: over the pc budget (guess):
-          drawCalls 22 > 16"
+      - detail: within the pc budget (guess)
         name: budget
-        status: fail
+        status: pass
       - detail: all phases entered; hit n/a (loop)
         name: phases
         status: pass
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.003
+      - detail: gridIou 0.986, coverageRatio 1.000, histDistance 0.001
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "fire: peak frame_02.png: coverage 10.00% on light vs 22.48% on dark
-          (need >= 0.5 x, guess); holy: peak frame_02.png: coverage 9.89% on
-          light vs 22.48% on dark (need >= 0.5 x, guess); ice: peak
-          frame_02.png: coverage 9.82% on light vs 22.48% on dark (need >= 0.5
-          x, guess); poison: peak frame_10.png: coverage 3.45% on light vs
-          20.93% on dark (need >= 0.5 x, guess); water: peak frame_02.png:
-          coverage 9.89% on light vs 22.48% on dark (need >= 0.5 x, guess)"
+      - detail: "peak frame_06.png: coverage 7.61% on light vs 7.83% on dark (need >=
+          0.5 x, guess)"
         name: silhouette
-        status: fail
+        status: pass
     filterRejects: 0
     key:
       id: zone/trap
       style: toon
-    note: "fix: budget, silhouette"
-    renderedHash: ef8477c5174a03143ae1c2862445349423fdbbc845c8aad9ec99b642fa559024
+    renderedHash: f676054beea0276bf593c94263f004d6c21fa2a2960266f4beff2cd39e729995
     rounds: 2
-    state: briefed
+    state: critic
 localFilter: on
 style: toon
