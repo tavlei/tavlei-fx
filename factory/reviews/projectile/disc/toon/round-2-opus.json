@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:33:09.510Z",
+  "critic": "opus",
+  "fxHash": "f4fdf9e15081aa9971566cdf696e93e9f97f8da2c1b0fbde81e3c4a121465ba5",
+  "key": {
+    "id": "projectile/disc",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/disc",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Projectile is now a flat ellipse with notched rim and a hot white centre (f3-f7, fire) with a tapered trail, and the f8 contact is the hottest value; the dark element keeps a dark centre (f3-f7) but that suits the element. It still reads more like a spiked eye or lens than a spinning saw (f3-f7), and the f8 four-point star inside a thick ring looks like a cushion sticker. Crescent debris (f9-f10) and low-value smoke (f11-f12) give a distinct impact.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

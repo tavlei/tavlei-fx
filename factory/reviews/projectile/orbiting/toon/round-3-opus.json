@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:33:10.895Z",
+  "critic": "opus",
+  "fxHash": "5eea7d00abff32cafa4b18dee3b89d9108aa5f14519fbd2c15ad3fa98dec480e",
+  "key": {
+    "id": "projectile/orbiting",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/orbiting",
+    "fixes": [
+      {
+        "change": "Satellites vanish in f4 and f6 and reappear in f3/f5/f7, a popping flicker in stills; tilt the orbit plane or add a third satellite so at least two are visible every frame",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Replace the large translucent ochre half-disc behind the core (f3-f7) with a thin bright curved orbit trail; it reads as a muddy brown crescent on dark and a pale pink patch on light bg",
+        "criterion": "value_colour",
+        "layer": null
+      },
+      {
+        "change": "Keep the new star+radial-spark impact (f8-f10); it no longer repeats the shared template",
+        "criterion": "style_fidelity",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Thick target ring is gone and the impact is now its own star with radial sparks (f8-f10), so two audit faults are fixed. But the satellites appear only on f3, f5 and f7 and are missing on f4 and f6, which reads as popping, and the new semi-transparent ochre crescent behind the core (f3-f7) is muddy brown on dark and a soft pink smear on light. Round 3: still below the pass rule.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:37:55.628Z",
+  "critic": "opus",
+  "fxHash": "9c94bcdbeac5db376e1c350e573a366122e1614bbef21b750e6eca4c40eabb69",
+  "key": {
+    "id": "status/root",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/root",
+    "fixes": [
+      {
+        "change": "the roots are straight blades meeting in a neat cone, reading as a green tent (frames 3-10): bend and twist the blades, vary height and lean outward-then-inward, add 2-3 low roots coiling around the base so it reads as roots gripping a target",
+        "criterion": "layering_richness",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "frames 3-10 are an identical frozen pose and the grow in frame 2 has no overshoot: add a 2-frame overshoot on the burst-out, then a slow squeeze/tighten wobble or stepped sway during the hold, and more frequent rising leaf/wisp sparks as linger",
+        "criterion": "timing_weight",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "the shock ring in frame 2 is a wide soft translucent gradient and the ground decal is a soft grey/brown disc that is nearly invisible on dark and fades softly on light (frames 2, 11-12): make both hard-edged 2-band shapes and dissolve them with a stepped mask",
+        "criterion": "technical",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "The telegraph ring (frame 1) and burst (frame 2) read, and the green blades are hard-banded with outlines on both sheets (frames 3-10). But the shape reads as a tidy cone rather than grabbing roots, and the hold is a frozen pose with only a few tiny sparks (frames 3-10). The frame 2 shock ring and the ground decal are soft gradients, the decal almost invisible on dark (frames 2-12), and the roots just dissolve at the end (frames 11-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

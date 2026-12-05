@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:19:56.754Z",
+  "critic": "opus",
+  "fxHash": "3ccc3ef0591303a05daf30d9f260a431de5ef9a619b48e77194688884a5a45c6",
+  "key": {
+    "id": "beam/tether",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/tether",
+    "fixes": [
+      {
+        "change": "replace the wide soft smooth-gradient haze under the beam (frames 4-12, offset below the beam and wider than it) with 2-3 flat-banded alpha puffs at the target end, or remove it",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "give the held beam life: add a stepped wobble/pulse in width or a band scroll along the tether during the hold (frames 5-11 are near-identical, reads as a rigid laser, not a tether)",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "raise value/add the dark outline on the travelling streak in frames 2-3; on the light sheet it is almost invisible",
+        "criterion": "readability",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Beam body, dark outline and target ring read well on both sheets in frames 5-11, but a soft smooth haze sits under the beam in frames 4-12 and breaks the toon flat-band rule. The hold (frames 5-11) is static apart from the target star, so it reads as a straight laser rather than a tether, and the frame 2-3 streak nearly vanishes on the light sheet. Elements dark and nature match arcane; none is clearly worse.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

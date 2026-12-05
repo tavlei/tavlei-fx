@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:21:11.410Z",
+  "critic": "opus",
+  "fxHash": "f4396e71656299a2033d25f9ba96096739d63645fa8ced969e6c3d55a98cca08",
+  "key": {
+    "id": "zone/wall",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/wall",
+    "fixes": [
+      {
+        "change": "the flat ground disc exists only in frame 2 and pops off by frame 3; fade it out over 3-4 stepped frames or drop it, and keep wall height/coverage steady in the loop (frame 12 collapses to a thin broken ring while frames 1 and 11 are full)",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "replace the smooth radial gradient on the inner floor disc (frames 2-12) with 2-3 hard-stop bands, and lower its centre value so the wall band stays the brightest element",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "the inner translucent ring turns into a grey-mauve smear on the light bg (frames 5-12, all elements); make it opaque banded or drop it, and give the wall's top edge taller flame-lick/spike silhouettes so it reads as a wall rather than a low bracelet band",
+        "criterion": "readability",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "The wall reads as a low banded bracelet ring with camouflage-like blotches rather than a barrier wall (frames 3-11, all elements; holy reads as a gold ring), and the inner floor disc is a smooth radial gradient (frames 2-12). A big flat ground disc pops in only in frame 2, and the wall shrinks to a thin broken ring in frame 12 against the full wall in frames 1 and 11. On the light background the inner ring becomes a muddy grey translucent band (frames 5-12), worst on ice/water/nature.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

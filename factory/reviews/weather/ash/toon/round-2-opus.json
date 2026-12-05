@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:37:50.875Z",
+  "critic": "opus",
+  "fxHash": "b9a9f7957e47b9dd044f49c07d5404e9b54c9feba16fa00d7dbc2d6aedaabc52",
+  "key": {
+    "id": "weather/ash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/ash",
+    "fixes": [
+      {
+        "change": "the ash fills a round ball-shaped swarm with no visible fall (frames 1-12 all the same centred blob): spawn from a wide flat box above the frame, give a clear downward + slight sideways drift and longer lifetimes so flakes read as falling streams across the frame",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "the big ash puffs are near-black on dark (invisible, frames 1-12) and flat light grey on the light sheet, while the dot flakes swap from light grey (dark sheet) to near-black (light sheet): pick one mid-value ash grey with a darker outline band that reads on both backgrounds, and cut the puff count",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "embers are tiny round dots that blink white/orange/red at random (frames 1 vs 2 vs 4): make fewer, larger ember teardrops with a 2-band hot core that cool orange->red over their life instead of popping colours",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.3,
+    "notes": "Every frame (1-12) shows the same centred round cloud of uniform dots with no fall direction, so it reads as a static swarm rather than ash weather. Ash puffs vanish on the dark sheet and the flake values invert between dark and light sheets (frames 1-4 both sheets), so there is no stable value hierarchy; embers blink colour frame to frame (frames 1, 2, 4). Shapes are hard-edged but generic dots, with no flake or teardrop shape language.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
