@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:56:27.101Z",
+  "critic": "opus",
+  "fxHash": "31805f1a1963878b5c6d43bbe740de8c86c9000041635337059cd925e8d45fe9",
+  "key": {
+    "id": "status/fear",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/fear",
+    "fixes": [
+      {
+        "change": "Keep the bracket crescents through the loop end: they vanish in frame 12 and pop back, breaking the loop.",
+        "criterion": "technical",
+        "layer": "brackets"
+      },
+      {
+        "change": "Add a secondary (low-alpha wisps or sweat-drop sparks) between the brackets: frames 3-10 are two brackets and a few tiny crescents.",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Clean bracket crescents with a white flash in frames 1-2 and 11 read as a fear tremor, also on light. The middle hold (frames 3-10) is thin, and the brackets disappear in frame 12 while the crescents remain, a visible loop pop.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

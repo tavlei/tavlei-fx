@@ -164,7 +164,9 @@ describe('stage 0 look through the uber path', () => {
   // moved it (the orb's spark change plays at impact); the old hash matches the frame rendered from d82d71d.
   // Re-taken for the spawn spread (runtime-fixes-1): the orb's world-space trail now lays each step's rate particles
   // along its path; with spreadSpawns off this frame still hashes 090a310bâ€¦ (the pre-change value).
-  const BEFORE = '1e40c9b313773bc805772ec44e2b3f1a644bc5a7a3d84aedb76ee5e82b8a5eef';
+  // Re-taken for shape distribution (web-subemitters): the orb's sphere emitters now spawn uniform in volume (shapes.ts);
+  // with the old quarks SphereEmitter this frame still hashes 1e40c9b3… (the pre-change value).
+  const BEFORE = 'a2f0d889e1175a79d5a7df31965e9fbf569539918b4bebb13d964c15b17cba69';
   it('no-material emitter renders the same bytes as before this task (orb, frame 6, WebGLRenderer)', async () => {
     const fxPath = resolve(__dirname, '../../../effects/projectile/orb/toon.fx.json');
     const frames = await renderFrames({ fxPath, element: 'fire', seed: 1 });

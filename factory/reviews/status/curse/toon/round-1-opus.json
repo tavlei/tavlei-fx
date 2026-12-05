@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:56:25.420Z",
+  "critic": "opus",
+  "fxHash": "6dd5f0398b8a31916447dfdba5c13136fb34fae9d3f5eff2b741e37b6f35bca1",
+  "key": {
+    "id": "status/curse",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/curse",
+    "fixes": [
+      {
+        "change": "Drop the opaque disc fill: the ring+star reads as a purple coin/badge in frames 3-10 and a white plate in frame 1 (audit fault: opaque fills in discs read as plates).",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Move or soften the big white star flash and outer ring of frames 11-12: a full flash at loop end on a status overlay out-shines the hold.",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      },
+      {
+        "change": "Lower smoke saturation below the badge: puffs are as saturated as the primary in frames 5-10.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Reads as a badge/coin, not a curse aura: opaque disc with star in frames 3-10, white plate in frame 1, giant white star flash in frame 11 and an outer ring in 12. Smoke puffs are as saturated as the primary (frames 5-10), the audit's outro fault; light sheet shows tiles.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
