@@ -77,33 +77,58 @@ const layers: Layer[] = [
     col: (p) => bandsAt([[0, p[1], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
-    // Collect: dark star backing and a near-white star pop for a few frames.
-    ...at, id: 'flash_dark', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.14, size: 0.95, rate: 0, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.5], [0.35, 1.2], [1, 0.6]],
-    col: (p) => bandsAt([[0, p[0], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    // Gather: dark-backed sparks fly in from a wide circle to the item, then vanish into the pop.
+    ...at, id: 'gather_dark', phase: 'proc', loop: false, maxParticles: 8, lifetime: 0.17, speed: -6.2, size: 0.34, rate: 0, bursts: [{ time: 0, count: 8 }],
+    shape: { type: 'circle', radius: 1.1 }, space: 'local', rotation: [-15, 15],
+    sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]],
+    col: (p) => bandsAt([[0, p[0], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 0 },
   },
   {
-    ...at, id: 'flash', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.12, size: 0.5, rate: 0, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.5], [0.35, 1.2], [1, 0.6]],
-    col: (p) => bandsAt([[0, p[3], 1], [0.6, p[2], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    ...at, id: 'gather', phase: 'proc', loop: false, maxParticles: 8, lifetime: 0.17, speed: -6.2, size: 0.22, rate: 0, bursts: [{ time: 0, count: 8 }],
+    shape: { type: 'circle', radius: 1.1 }, space: 'local', rotation: [-15, 15],
+    sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]],
+    col: (p) => bandsAt([[0, p[4], 1], [0.6, p[3], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
-    // Collect: a ring snaps out; dark outline behind a light band.
-    ...at, id: 'ring_dark', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.3, size: 1.5, rate: 0, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.25], [0.4, 1.1], [1, 1]],
-    col: (p) => bandsAt([[0, p[0], 1], [0.5, p[1], 0.85], [0.8, p[1], 0.5]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    // Pop at 0.2 s: dark star backing, a near-white star, a thick snapping ring (dark outline, light band).
+    ...at, id: 'flash_dark', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.2, size: 1.5, rate: 0, bursts: [{ time: 0.2, count: 1 }],
+    sizeOverLifetime: [[0, 0.5], [0.3, 1.25], [1, 0.5]],
+    col: (p) => bandsAt([[0, p[0], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 0 },
   },
   {
-    ...at, id: 'ring', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.3, size: 1.36, rate: 0, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.25], [0.4, 1.1], [1, 1]],
-    col: (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 0.9], [0.75, p[1], 0.7]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    ...at, id: 'ring_dark', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.34, size: 1.5, rate: 0, bursts: [{ time: 0.2, count: 1 }],
+    sizeOverLifetime: [[0, 0.2], [0.35, 1.05], [1, 1.2]],
+    col: (p) => bandsAt([[0, p[0], 1], [0.6, p[1], 0.8]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 0 },
   },
   {
-    // Collect: stars fly out in a mid band that reads on both backgrounds, slow, shrink away.
-    ...at, id: 'stars', phase: 'proc', loop: false, maxParticles: 12, lifetime: [0.5, 0.6], speed: [2.0, 2.8], size: [0.3, 0.4], rate: 0, bursts: [{ time: 0.03, count: 7 }],
-    shape: { type: 'circle', radius: 0.3 }, space: 'world', rotation: [-15, 15], velocity: [0, 0.5, 0],
-    sizeOverLifetime: [[0, 0.4], [0.12, 1.2], [0.5, 1], [0.85, 0.5], [1, 0]],
-    col: (p) => bandsAt([[0, p[1], 1], [0.7, p[2], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    ...at, id: 'ring', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.34, size: 1.34, rate: 0, bursts: [{ time: 0.2, count: 1 }],
+    sizeOverLifetime: [[0, 0.2], [0.35, 1.05], [1, 1.2]],
+    col: (p) => bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.8]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 1 },
+  },
+  {
+    ...at, id: 'flash', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.2, size: 0.95, rate: 0, bursts: [{ time: 0.2, count: 1 }],
+    sizeOverLifetime: [[0, 0.5], [0.3, 1.25], [1, 0.5]],
+    col: (p) => bandsAt([[0, p[4], 1], [0.5, p[3], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+  },
+  {
+    // Burst sparks: dark-backed stars fly out and shrink to nothing (a steady shrink, no blinking).
+    ...at, id: 'stars_dark', phase: 'proc', loop: false, maxParticles: 8, lifetime: [0.45, 0.55], speed: [2.2, 3.0], size: [0.46, 0.56], rate: 0, bursts: [{ time: 0.2, count: 7 }],
+    shape: { type: 'circle', radius: 0.2 }, space: 'world', rotation: [-15, 15], velocity: [0, 0.5, 0],
+    sizeOverLifetime: [[0, 0.4], [0.12, 1.2], [0.5, 1], [1, 0]],
+    col: (p) => bandsAt([[0, p[0], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 0 },
+  },
+  {
+    ...at, id: 'stars', phase: 'proc', loop: false, maxParticles: 8, lifetime: [0.45, 0.55], speed: [2.2, 3.0], size: [0.3, 0.38], rate: 0, bursts: [{ time: 0.2, count: 7 }],
+    shape: { type: 'circle', radius: 0.2 }, space: 'world', rotation: [-15, 15], velocity: [0, 0.5, 0],
+    sizeOverLifetime: [[0, 0.4], [0.12, 1.2], [0.5, 1], [1, 0]],
+    col: (p) => bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+  },
+  {
+    // Sparkling tail: small light stars drift up slowly and shrink away after the pop.
+    ...at, id: 'tail', phase: 'proc', loop: false, maxParticles: 12, lifetime: [0.45, 0.7], speed: [0.2, 0.9], size: [0.15, 0.22], rate: 0, bursts: [{ time: 0.26, count: 10 }],
+    shape: { type: 'sphere', radius: 0.7 }, space: 'world', velocity: [0, 0.9, 0], rotation: [-10, 10],
+    sizeOverLifetime: [[0, 0.2], [0.2, 1], [1, 0]],
+    col: (p) => bandsAt([[0, p[4], 1], [0.5, p[3], 1], [0.8, p[2], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
   },
 ].map((l) => ({ ...l, loop: l.loop })) as Layer[];
 // Light star of the glint sits on the dark backing; defined after so it draws on top.
@@ -122,7 +147,7 @@ export default defineEffect({
   seed: 1,
   phases: [
     { name: 'loop', start: 0, end: LOOP_END },
-    { name: 'proc', start: 0, end: 0.7 },
+    { name: 'proc', start: 0, end: 0.9 },
   ],
   motion: { kind: 'none' },
   ...assemble(layers, 'neutral'),

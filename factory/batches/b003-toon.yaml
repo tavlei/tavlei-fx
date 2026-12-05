@@ -124,23 +124,23 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.689, coverageRatio 0.690, histDistance 0.164
+      - detail: gridIou 0.672, coverageRatio 0.672, histDistance 0.158
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 5.53% on light vs 5.99% on dark (need >=
+      - detail: "peak frame_03.png: coverage 4.15% on light vs 6.85% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 0
+    filterRejects: 5
     key:
       id: pickup/collect_burst
       style: toon
-    renderedHash: e18ffb040b920be9354bf14c8b53f2ed00f2e716a97c323b9b53d37344cadde9
+    renderedHash: f12c321a4493055b5ea12a0cb31f2de2804aed17325e324335c29dfe6ea2f9da
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - loot_beam/rare:neutral:toon:idle
     checks:
@@ -156,23 +156,23 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.978, coverageRatio 0.984, histDistance 0.012
+      - detail: gridIou 0.959, coverageRatio 0.962, histDistance 0.006
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 44.00% on light vs 5.50% on dark (need >=
+      - detail: "peak frame_05.png: coverage 43.94% on light vs 7.40% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 0
+    filterRejects: 5
     key:
       id: loot_beam/rare
       style: toon
-    renderedHash: 1459c6ea570b3ba374cd78768e2295c35365fc5feef706a33293839418224495
+    renderedHash: 70c583de53e0c5379cbf489bf8f3a85c01a799dc8afe692f47078ef9de576fbd
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - ground_slam/slam:earth:toon:damage
       - ground_slam/slam:fire:toon:damage
