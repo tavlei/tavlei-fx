@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:12:57.816Z",
+  "critic": "opus",
+  "fxHash": "9361b9d5467e41ec254cf021fe48e35b1f7973b18cc1da5fa09795fe8c4d3388",
+  "key": {
+    "id": "slash/ground",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/ground",
+    "fixes": [
+      {
+        "change": "The debris chunks sit almost still below the contact (frames 5-8); throw them up at ~45 deg so they arc and settle.",
+        "criterion": "timing_weight",
+        "layer": "debris"
+      },
+      {
+        "change": "Spread the dust outward along the ground at contact (frames 3-5); the crack is still two thin straight lines.",
+        "criterion": "style_fidelity",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The anticipation now runs along the strike path (frames 1-2), dust rises at contact (frames 4-6), and the cartoon flame is gone. The debris chunks hang almost still under the contact in frames 5-8 instead of arcing. The ground crack is two thin straight lines with no outward dust spread.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

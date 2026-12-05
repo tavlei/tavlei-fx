@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:13:03.832Z",
+  "critic": "opus",
+  "fxHash": "ec050d7eb19fe4e38eae7b21bcab83a8ed974c0b995a64322c47b88e922e2d81",
+  "key": {
+    "id": "projectile/bouncing",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/bouncing",
+    "fixes": [
+      {
+        "change": "A strip of tiny sparks hangs still in mid-air above the final burst (frames 8-11); give them velocity and gravity, or remove them.",
+        "criterion": "technical",
+        "layer": "sparks"
+      },
+      {
+        "change": "The projectile is still a soft glowing orb of constant brightness (frames 1-7); use an ember/tracer core so the final burst (frame 8) is clearly the brightest.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "The teleport is gone: the ball arcs from frame 1 with decaying bounces, and the final burst now lands on the ground (frame 8). A strip of tiny sparks hangs motionless in mid-air above the burst through frames 8-11. The ball is still a soft orb as bright as the final burst.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
