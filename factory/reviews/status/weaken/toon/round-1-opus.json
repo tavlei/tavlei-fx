@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:40:32.925Z",
+  "critic": "opus",
+  "fxHash": "c8cae31e4dc2897a988097c6c92a3b991d86bf6a46590b09e71b57d311b02d71",
+  "key": {
+    "id": "status/weaken",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/weaken",
+    "fixes": [
+      {
+        "change": "Make the red crack the focal value: thicken it and give it a light-red core band; the grey frame dominates and the crack is a thin dim line (f4-f10).",
+        "criterion": "value_colour",
+        "layer": "crack"
+      },
+      {
+        "change": "Animate the hold: pulse the crack or sink the triangle a few px per loop; f4-f10 are the same frame plus falling drops.",
+        "criterion": "timing_weight",
+        "layer": "drops"
+      },
+      {
+        "change": "Fade the triangle out with a stepped dissolve rather than a bare outline frame (f11) then nothing (f12); the soft pink glow spikes behind (f5-f10 light) are a smooth gradient.",
+        "criterion": "technical",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "A downward triangle with a red crack and falling red drops reads as a debuff (f2-f10), with a clean shard pop at onset (f2-f3). The hold barely changes (f4-f10), the crack is thin against the dominant grey frame, and the end is an outline-only frame (f11) then empty (f12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

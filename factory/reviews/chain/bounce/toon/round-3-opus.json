@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:34:51.302Z",
+  "critic": "opus",
+  "fxHash": "1f78b2e9fee6bb235b914c4b09a1ee85f2c8c8d3a6f8fd6292bc8b0527453ba8",
+  "key": {
+    "id": "chain/bounce",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "chain/bounce",
+    "fixes": [
+      {
+        "change": "Join the wedge segments into one continuous bolt with a white core band that stays visible on the light bg; now the segments are separate fins wide at one end (f5-f8) and turn into thin violet outlines on light (f8-f11 light).",
+        "criterion": "readability",
+        "layer": "bolt"
+      },
+      {
+        "change": "Keep the bolt connected until its last frames: it breaks into scattered fragments from f8, so the chain stops reading as one arc during most of the outro (f8-f11).",
+        "criterion": "readability",
+        "layer": "bolt"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.8,
+    "notes": "Sharp tips, node stars (f4-f6), forks and a big end star (f7) now read as electric, and the blunt stubs and ground smudge are gone (f9-f12). But the bolt is a row of separate wedge fins (f5-f8), and on the light bg the white core vanishes so it becomes thin violet outlines (f8-f11 light), worse than round 2: role clear at peak, muddy on light, so readability is 6.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
