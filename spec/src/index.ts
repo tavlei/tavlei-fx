@@ -16,7 +16,7 @@ export { spawnSpread } from './semantics/emission';
 export {
   proceduralTexture, proceduralMips, textureSize, textureAnisotropy, isHardMask, HARD_TEXTURE_SIZE, HARD_MASK_ANISOTROPY, SOFT_TEXTURE_SIZE, valueNoise, ihash,
 } from './semantics/textures';
-export { stretchedLength, quadSide, blendPixel, drawSequence, srgbToLinear, linearToSrgb } from './semantics/render';
+export { stretchedLength, quadSide, blendPixel, drawSequence, batchKey, srgbToLinear, linearToSrgb } from './semantics/render';
 export { defineEffect } from './dsl';
 export { buildEffects, checkEffects, buildAll, checkAll, checkPublished, stringifyFxir } from './build';
 
@@ -25,3 +25,4 @@ export { buildCatalogJson } from './search/catalog-json';
 export { loadPalettes, rampFor, tintGradient, tintMaterials, tintsEmitterGradient, type ElementRamp } from './palettes';
 export { suggestIds, notFound, defaultStyle, STYLE_ORDER } from './suggest';
 export { publish, publishWebAssets, WEB_ASSETS } from './publish';
+export type { DrawLayer } from './semantics/render';
