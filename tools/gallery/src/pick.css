@@ -1,0 +1,21 @@
+/* Pick page: reuses the palette and controls of sbs.css. */
+#counter { color: var(--dim); }
+#title { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+#title small { color: var(--dim); font-weight: 400; margin-left: 10px; }
+.sheets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sheets img { width: 100%; background: #000; border-radius: 10px; display: block; min-height: 80px; }
+#unity-none { background: var(--card); border: 1px dashed var(--line); border-radius: 10px; color: var(--dim); display: grid; place-items: center; min-height: 140px; }
+.info { display: grid; grid-template-columns: 220px 1fr; gap: 14px; margin: 12px 0; align-items: start; }
+.info img { width: 100%; background: #000; border-radius: 10px; }
+#scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.score { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.score b { display: block; font-size: 20px; }
+.score span { color: var(--dim); font-size: 13px; }
+#notes { color: var(--dim); margin-bottom: 10px; white-space: pre-wrap; }
+.votes { grid-template-columns: repeat(3, 1fr); }
+.votes button:first-child { background: rgba(70, 209, 154, .14); border-color: var(--green); }
+.votes button:nth-child(2) { background: rgba(255, 77, 94, .14); border-color: var(--red); }
+.votes button:nth-child(3) { background: rgba(77, 155, 255, .14); border-color: var(--blue); }
+#note { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font: inherit; }
+#error { color: var(--red); margin-top: 8px; }
+[hidden] { display: none !important; }

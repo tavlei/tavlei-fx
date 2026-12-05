@@ -304,7 +304,6 @@ def make_cell(tax: dict, role: str, variant: str, element: str, style: str, inte
         "rank": 0,
         "chain": chains_of(tax, role, variant),
         "brief": make_brief(tax, role, variant, element, style, intensity),
-        "status": "todo",
     }
     if core:
         cell["core"] = True
@@ -366,7 +365,7 @@ HEADER = """\
 # Order: core-set cells first (core-set.md order), then demand desc, role, element, style. rank is the position.
 # demand is a ranking weight (guess where marked), not a target. The size of this file is NOT a launch target:
 # launch with the most needed cells, ranked by demand. Owner decides the cut and the style ratio.
-# status: todo | claimed | authored | reviewed | published (the factory moves cells forward; the builder starts at todo).
+# No status here: a cell's status is derived from effects/, factory/ and picks/ (npm run factory -- status <id>).
 """
 
 
