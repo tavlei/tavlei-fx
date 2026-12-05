@@ -69,6 +69,20 @@ def test_category_progress_counts_files_and_picks(tmp_path):
     assert g["a"]["made"] == 1 and g["a"]["picked"] == 1 and g["b"]["picked"] == 1
 
 
+def test_count_picks_ignores_no_and_rework(tmp_path):
+    root = make_root(tmp_path)
+    (root / "picks").mkdir()
+    rows = [
+        "v: 1", "batch: b", "picker: p", "picks:",
+        "  - {effect: impact/spark, style: toon, fxHash: a, verdict: yes, at: t}",
+        "  - {effect: impact/boom, style: toon, fxHash: b, verdict: no, at: t}",
+        "  - {effect: shield/dome, style: toon, fxHash: c, verdict: rework, note: slow, at: t}",
+        "  - {effect: shield/wall, style: toon, fxHash: d, verdict: yes, at: t}",
+    ]
+    (root / "picks" / "b.yaml").write_text(chr(10).join(rows) + chr(10))
+    assert server.count_picks(root) == {"impact": 1, "shield": 1}
+
+
 def test_real_repo_has_groups():
     g = server.category_progress(server.ROOT)
     assert len(g) == 10 and sum(x["target"] for x in g) >= 50
