@@ -58,6 +58,9 @@ namespace Tavlei.Fx
             foreach (var f in plan.Floats) m.SetFloat(f.Key, f.Value);
             foreach (var v in plan.Vectors) m.SetVector(v.Key, new Vector4(v.Value[0], v.Value[1], v.Value[2], v.Value[3]));
             if (plan.Ramp != null) m.SetTexture("_TfxRampTex", Ramp(plan.Ramp));
+            // refraction draws in one of two passes (FxRefraction); every other material only in URP's
+            if (plan.Keywords.Contains(RefractionKeyword)) FxRefraction.Track(m);
+            else m.SetShaderPassEnabled(FxRefraction.PassTag, false);
             Cache[key] = m;
             return m;
         }
