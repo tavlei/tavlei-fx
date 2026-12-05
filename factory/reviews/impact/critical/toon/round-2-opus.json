@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:39:36.779Z",
+  "critic": "opus",
+  "fxHash": "f37b114cc135dfa1db1c6844507f4c29493a8dda5923dd388c6c45a6ec13935c",
+  "key": {
+    "id": "impact/critical",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/critical",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear outlined star burst with a strong scale pop in frames 1-2, a fat ring in frames 3-5 and gold star sparks that linger and shrink through frames 6-11, all readable on the light sheet. Value control is the weak point: the large mid-grey star body (frame 2) and the pale grey ring (frames 3-5) out-mass the small white core and the gold accent, so desaturated the ring is the brightest shape in frames 4-5. The ring drops from a visible dark band in frame 7 to nothing in frame 8, a small pop.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

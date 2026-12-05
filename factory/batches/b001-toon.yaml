@@ -94,12 +94,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: impact/critical
       style: toon
     renderedHash: f37b114cc135dfa1db1c6844507f4c29493a8dda5923dd388c6c45a6ec13935c
-    rounds: 1
+    rounds: 2
     state: critic
   - cells:
       - explosion/small:fire:toon:damage
@@ -227,13 +227,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: projectile/bolt
       style: toon
     renderedHash: df242904b3b3373cd73c756a4343faeadd974fbf84e81e4c98ac645160c9907d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/magic:arcane:toon:basic
       - muzzle/magic:fire:toon:basic
@@ -262,13 +262,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: muzzle/magic
       style: toon
     renderedHash: 7753315a3d95b10a00095fc2b4181dd6d6cac2214b9dc8dac510f25d2c52d29d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - death/dissolve_out:fire:toon:basic
       - death/dissolve_out:arcane:toon:basic
