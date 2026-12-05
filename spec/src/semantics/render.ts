@@ -13,6 +13,16 @@ export function stretchedLength(size: number, speed: number, stretch: number): n
   return size + speed * stretch;
 }
 
+/**
+ * Side of the quad a `billboard` or `horizontal` sprite draws, in metres: `size` (a horizontal sprite lies flat on
+ * the ground, facing up, and is as wide as a billboard of the same size). three.quarks draws both this way. Unity's
+ * HorizontalBillboard quad is narrower (runtimes/unity RenderSemantics.UnityStartSizeScale makes up for it).
+ */
+export function quadSide(mode: 'billboard' | 'horizontal', size: number): number {
+  if (mode !== 'billboard' && mode !== 'horizontal') throw new Error(`quadSide: unknown mode ${mode as string}`);
+  return size;
+}
+
 const hexBytes = (hex: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
 
 /** sRGB transfer (IEC 61966-2-1), channel 0..1. */
@@ -39,4 +49,17 @@ export function blendPixel(
     const o = blend === 'additive' ? dl + sl * alpha : dl * (1 - alpha) + sl * alpha;
     return Math.round(linearToSrgb(Math.min(1, Math.max(0, o))) * 255);
   }) as [number, number, number];
+}
+
+/**
+ * Layer draw order: emitter ids bottom to top. Layers draw in ascending `render.order` (absent = 0; later = on top);
+ * equal orders keep emitter order (a stable sort). On the web an order is the batch `renderOrder` (times 2, so a
+ * refraction batch draws right after its own order with +1) and a different order never shares a batch; in Unity
+ * it is `sortingOrder = order * 1000 + emitter index`.
+ */
+export function drawSequence(emitters: readonly { id: string; render: { order?: number } }[]): string[] {
+  return emitters
+    .map((e, i) => ({ id: e.id, order: e.render.order ?? 0, i }))
+    .sort((a, b) => a.order - b.order || a.i - b.i)
+    .map((e) => e.id);
 }

@@ -10,8 +10,9 @@ namespace Tavlei.Fx
         /// <summary>Unity gradients hold at most 8 colour and 8 alpha keys.</summary>
         public const int MaxGradientKeys = 8;
 
-        public static ParticleSystem.MinMaxCurve Curve(FxRange r) =>
-            r.Min == r.Max ? new ParticleSystem.MinMaxCurve((float)r.Min) : new ParticleSystem.MinMaxCurve((float)r.Min, (float)r.Max);
+        public static ParticleSystem.MinMaxCurve Curve(FxRange r, double scale = 1) =>
+            r.Min == r.Max ? new ParticleSystem.MinMaxCurve((float)(r.Min * scale))
+                : new ParticleSystem.MinMaxCurve((float)(r.Min * scale), (float)(r.Max * scale));
 
         /// <summary>Degrees range to a radians curve, multiplied by <paramref name="sign"/> (axis mirroring).</summary>
         public static ParticleSystem.MinMaxCurve Radians(FxRange r, int sign)
@@ -44,17 +45,21 @@ namespace Tavlei.Fx
 
         /// <summary>Hard band edges (two keys at one time, as FXIR writes them) are drawn wrong by the particle renderer: it
         /// blends towards the next key across the whole band (burn ring in parity batch 1). Key times as Unity keeps them
-        /// (16-bit), each strictly after the one before: a repeated time moves the later key <see cref="EdgeStep"/> on
-        /// (at t = 1 the earlier key moves back instead).</summary>
+        /// (16-bit), each strictly after the one before. At a repeated time the later key stays at the edge (rounded down
+        /// to a 16-bit time) and the earlier key moves <see cref="EdgeStep"/> back, as the web map does (quarks-map EDGE):
+        /// from the edge on the later colour shows. A particle whose life fraction lands on the edge (pickup/coin pop at
+        /// 0.5) showed the earlier colour when the later key moved on instead (spec/test-vectors/gradient-edge.json).
+        /// An edge at t = 0 moves the later key on.</summary>
         public static float[] KeyTimes(FxGradient g)
         {
             var t = new float[g.Keys.Count];
-            for (var i = 0; i < t.Length; i++)
+            for (var i = 0; i < t.Length; i++) t[i] = Mathf.Clamp01(g.Keys[i].T);
+            for (var i = t.Length - 1; i > 0; i--)
             {
-                t[i] = Mathf.Clamp01(g.Keys[i].T);
-                if (i == 0 || t[i] > t[i - 1] + EdgeStep / 2) continue;
-                if (t[i - 1] + EdgeStep <= 1f) t[i] = t[i - 1] + EdgeStep;
-                else { t[i] = 1f; t[i - 1] = 1f - EdgeStep; }
+                if (t[i] > t[i - 1] + EdgeStep / 2) continue;
+                var at = Mathf.Floor(t[i] * 65535f) / 65535f;
+                if (at >= EdgeStep) { t[i] = at; t[i - 1] = at - EdgeStep; }
+                else { t[i - 1] = 0f; t[i] = EdgeStep; }
             }
             return t;
         }

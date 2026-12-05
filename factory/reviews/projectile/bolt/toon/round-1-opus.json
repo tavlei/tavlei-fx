@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:10:17.169Z",
+  "critic": "opus",
+  "fxHash": "86cd1c2c97945704b36553d5e6bfe75fc0e71939293932edc1c07df23c00afd4",
+  "key": {
+    "id": "projectile/bolt",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/bolt",
+    "fixes": [
+      {
+        "change": "Lightning element is not visible: add jagged zigzag shapes (crackle arcs around the core or a zigzag trail) instead of a smooth pale teardrop (frames 3-7).",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Lengthen the trail and give it 3 hard bands; now it is a short dotted tail (frames 5-7).",
+        "criterion": "style_fidelity",
+        "layer": "trail"
+      },
+      {
+        "change": "Sharpen the impact star edges (soft/blurred in frame 8) and the ring fringe (blurred on light in frame 9).",
+        "criterion": "technical",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Spawn pop (frames 1-3), travel (4-7), hit star (8), ring and sparks (9-10) and fading puffs (11-12) are all present and readable on both sheets thanks to the dark outline. But it reads as a pale blue comet or water drop, not lightning (frames 3-7), and the impact star and ring edges are soft (frames 8-9).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,182 @@
+{
+ "set": "visual-facts-1024",
+ "variant": "projectile_orb_toon_fire",
+ "run": 2,
+ "latencyMs": 634,
+ "response": {
+  "model": "typesafe/jev-1.14-20261014",
+  "answers": {
+   "score_readability": {
+    "type": "score",
+    "score": 1.58,
+    "legend": {
+     "0": "The effect is hard to find: a faint smudge or a few specks in most frames, and it is invisible on the light-background image.",
+     "1": "The effect is a soft glowing blob or haze without a clear outline, or it is tiny and dim; on the light-background image it almost disappears.",
+     "2": "At its strongest moment the effect has a clear shape, but in other frames it is blurry or washed out, or large parts of it fade away on the light-background image.",
+     "3": "The effect has a clear shape with a defined outline in most frames on the dark image, and its main shape stays visible on the light-background image, although a part fades there.",
+     "4": "A bold, crisp silhouette in every frame on both images; the brightest part is compact and any glow around it is small."
+    },
+    "probabilities": {
+     "0": 0.02,
+     "1": 0.43,
+     "2": 0.51,
+     "3": 0.04,
+     "4": 0
+    },
+    "confidence": 0.57
+   },
+   "score_value_colour": {
+    "type": "score",
+    "score": 2.16,
+    "legend": {
+     "0": "The whole effect is one flat white or grey mass with no colour, or many clashing colours; there is no brightness order.",
+     "1": "The main body is a flat white or pale-grey mass with no coloured middle band, or the smoke and fading parts are as bright as the main part.",
+     "2": "There is a bright core and some colour, but one part is too bright or too saturated, two colours compete, or a white or grey part looks out of place.",
+     "3": "Clear brightness order: a bright core, a saturated coloured middle band and darker outer parts, in one or two colours that suit the effect; fading parts are dimmer.",
+     "4": "Excellent control: the brightest point is exactly where the effect hits or is strongest, colours are few and harmonious, and every fading part is clearly dimmer and less saturated."
+    },
+    "probabilities": {
+     "0": 0.01,
+     "1": 0.26,
+     "2": 0.38,
+     "3": 0.27,
+     "4": 0.08
+    },
+    "confidence": 0.41
+   },
+   "score_timing_weight": {
+    "type": "score",
+    "score": 2.53,
+    "legend": {
+     "0": "The frames look almost the same from start to end, or the effect appears and vanishes at once; there is no build-up, peak or fade.",
+     "1": "There is a peak, but no build-up before it or no fade after it, and all parts appear and disappear together.",
+     "2": "Build-up, peak and fade are all there, but one phase is too long or too short, or the peak lacks punch.",
+     "3": "A quick build-up, a strong peak early in the sequence, and a longer fade in which different parts disappear at different times.",
+     "4": "Perfectly staged: a short anticipation, a punchy impact with weight, and a long, layered fade where the bright parts go first and smoke or embers last."
+    },
+    "probabilities": {
+     "0": 0.02,
+     "1": 0.08,
+     "2": 0.5,
+     "3": 0.17,
+     "4": 0.23
+    },
+    "confidence": 0.38
+   },
+   "score_layering_richness": {
+    "type": "score",
+    "score": 2.69,
+    "legend": {
+     "0": "A single shape or blob and nothing else.",
+     "1": "Two parts at most, for example a core and a faint glow; it looks flat and sparse.",
+     "2": "A main shape plus some secondary parts, but one part that the effect needs is missing, or the secondary parts are tiny or faint.",
+     "3": "A main shape plus several clear secondary parts (for example sparks, smoke, a ring or light) that appear and fade at different times.",
+     "4": "Many well-chosen parts, staggered in time, nothing redundant; it looks rich without clutter."
+    },
+    "probabilities": {
+     "0": 0,
+     "1": 0.04,
+     "2": 0.29,
+     "3": 0.6,
+     "4": 0.07
+    },
+    "confidence": 0.63
+   },
+   "score_style_fidelity": {
+    "type": "score",
+    "score": 0.45,
+    "legend": {
+     "0": "It looks like a soft, realistic or glowing effect: blurred blobs, smooth gradients and haze, with no flat colour bands or hard edges.",
+     "1": "The main body (core, beam, rim or flame) is a fuzzy glowing blob or a smooth gradient; only small parts have hard edges.",
+     "2": "Mixed: several parts are flat colour bands with hard edges, but one main part is soft, blurred or a smooth white or grey gradient.",
+     "3": "Mostly flat colour bands with hard edges and bold simple shapes, like a cartoon; one small part is soft or blurred, such as a ring, a glow or a streak.",
+     "4": "A pure cel-animation look: every part is made of flat colour bands with hard edges and bold, simple shapes in a few colours."
+    },
+    "probabilities": {
+     "0": 0.64,
+     "1": 0.3,
+     "2": 0.05,
+     "3": 0.01,
+     "4": 0
+    },
+    "confidence": 0.64
+   },
+   "score_technical": {
+    "type": "score",
+    "score": 2.04,
+    "legend": {
+     "0": "Serious visual bugs in several frames: the effect is cut off by the frame edge, parts appear in unrelated places, or there are hard blocky patches.",
+     "1": "Two or more visible problems, for example the effect leaves the frame, a part pops in or out abruptly, or a part appears detached from the rest.",
+     "2": "One visible problem, for example a sudden pop between two frames, a part touching or crossing the frame edge, a noisy striped patch, or tiny square particles.",
+     "3": "Clean frames: the effect stays inside the frame, parts appear and fade smoothly; only a tiny flaw.",
+     "4": "Spotless: every part stays in frame, appears and fades smoothly, with clean edges and no stray pixels."
+    },
+    "probabilities": {
+     "0": 0.06,
+     "1": 0.35,
+     "2": 0.23,
+     "3": 0.23,
+     "4": 0.13
+    },
+    "confidence": 0.05
+   },
+   "check_toon_bands": {
+    "type": "noul",
+    "noul": 0.34
+   },
+   "check_toon_hard_edges": {
+    "type": "noul",
+    "noul": 0.11
+   },
+   "check_toon_smoke_flat": {
+    "type": "noul",
+    "noul": 0.1
+   },
+   "check_toon_no_gradient_core": {
+    "type": "noul",
+    "noul": 0.27
+   },
+   "check_toon_scale_pop": {
+    "type": "noul",
+    "noul": 0.32
+   },
+   "check_all_primary_brightest": {
+    "type": "noul",
+    "noul": 0.6
+   },
+   "check_light_bg_ok": {
+    "type": "noul",
+    "noul": 0.64
+   },
+   "defect_light_vanishes": {
+    "type": "noul",
+    "noul": 0.64
+   },
+   "defect_frame_edge": {
+    "type": "noul",
+    "noul": 0.31
+   },
+   "defect_white_mass": {
+    "type": "noul",
+    "noul": 0.5
+   },
+   "defect_soft_blob": {
+    "type": "noul",
+    "noul": 0.9
+   }
+  },
+  "usage": {
+   "input_tokens": 6451,
+   "output_tokens": 325,
+   "cost": 0.000270942,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000270942,
+    "upstream_inference_prompt_cost": 0.000270942,
+    "upstream_inference_completions_cost": 0
+   }
+  },
+  "id": "gen-dec-1796432169-4f8gf2FEoELkxG4xgG5h",
+  "provider": "TypeSafe"
+ }
+}

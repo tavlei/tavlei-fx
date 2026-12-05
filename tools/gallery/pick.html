@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tavlei-fx: выбор эффектов</title>
+    <link rel="stylesheet" href="/src/sbs.css" />
+    <link rel="stylesheet" href="/src/pick.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Выбор эффектов</h1>
+      <span id="counter"></span>
+      <a href="/">Эффекты</a>
+      <span id="status"></span>
+    </header>
+    <main>
+      <div id="empty" hidden>Нечего выбирать: нет эффектов, прошедших критика и ещё без вердикта.</div>
+      <div id="stage" hidden>
+        <div id="title"></div>
+        <div class="sheets">
+          <figure><img id="web" alt="web" /><figcaption>Web</figcaption></figure>
+          <figure><img id="unity" alt="Unity" /><div id="unity-none" hidden>Unity: ещё не снят</div><figcaption id="unity-cap">Unity</figcaption></figure>
+        </div>
+        <div class="info">
+          <img id="gif" alt="" />
+          <div id="scores"></div>
+        </div>
+        <div id="notes"></div>
+        <div class="votes">
+          <button data-v="yes"><kbd>Y</kbd> Да, берём</button>
+          <button data-v="no"><kbd>N</kbd> Нет</button>
+          <button data-v="rework"><kbd>R</kbd> Переделать</button>
+        </div>
+        <input id="note" maxlength="1000" placeholder="Заметка (обязательна для «Переделать»)" />
+        <div id="error" hidden></div>
+      </div>
+    </main>
+    <script type="module" src="/src/pick-page.ts"></script>
+  </body>
+</html>

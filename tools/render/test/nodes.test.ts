@@ -160,7 +160,9 @@ describe('soft without a depth texture', () => {
 
 describe('stage 0 look through the uber path', () => {
   // sha256 of frame 6 of the stage 0 orb (fire, seed 1, WebGLRenderer), rendered on main before this task (37c72c9).
-  const BEFORE = '4be7636a5e19b5f7ce911044139038dd1b5cefc24c0167379ec5b7b8e19078fb';
+  // Re-taken for the rig from/to change (+-1.4 -> +-1, branch orb-coin-quality): frame 6 is travel, so only the rig
+  // moved it (the orb's spark change plays at impact); the old hash matches the frame rendered from d82d71d.
+  const BEFORE = '090a310b51daf01c5eb736dc6a94e8c62b2d04af881eeb831a090af5aec5abf7';
   it('no-material emitter renders the same bytes as before this task (orb, frame 6, WebGLRenderer)', async () => {
     const fxPath = resolve(__dirname, '../../../effects/projectile/orb/toon.fx.json');
     const frames = await renderFrames({ fxPath, element: 'fire', seed: 1 });

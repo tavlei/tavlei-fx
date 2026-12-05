@@ -17,6 +17,12 @@ namespace Tavlei.Fx
         Playback play;
         readonly ParticleSystem[] systems;
         readonly bool[] withChildren;
+        // Spawning as three.quarks counts it (Core Emission); Unity's emission module stays off while a handle drives.
+        readonly Emission[] emission;
+        // Colour / size over lifetime one step late, as three.quarks evaluates them (Core OverLife).
+        readonly Modules.LifeValues[] lifeValues;
+        // Particle draw order as three.quarks keeps it (Core DrawOrder); null where Unity's order draws the same.
+        readonly Modules.ParticleDrawOrder[] drawOrder;
         readonly Light[] lights;
         readonly Renderer[] renderers;
         readonly List<(string kind, Action<FxEvent> cb)> listeners = new List<(string, Action<FxEvent>)>();
@@ -46,10 +52,20 @@ namespace Tavlei.Fx
             withChildren = new bool[n];
             var byName = new Dictionary<string, ParticleSystem>();
             foreach (var ps in root.GetComponentsInChildren<ParticleSystem>(true)) byName[ps.name] = ps;
+            emission = new Emission[n];
+            lifeValues = new Modules.LifeValues[n];
+            drawOrder = new Modules.ParticleDrawOrder[n];
             for (var i = 0; i < n; i++)
             {
                 systems[i] = byName[fx.Emitters[i].Id];
                 withChildren[i] = Modules.SubEmitters.HasSubs(fx.Emitters[i]);
+                lifeValues[i] = Modules.LifeValues.TakeOver(systems[i], fx.Emitters[i]);
+                drawOrder[i] = Modules.ParticleDrawOrder.For(systems[i], fx.Emitters[i]);
+                if (!fx.Emitters[i].Sub)
+                {
+                    emission[i] = new Emission(fx.Emitters[i], systems[i].main.duration);
+                    SetEmission(systems[i], false);
+                }
             }
             renderers = root.GetComponentsInChildren<ParticleSystemRenderer>(true);
             lights = new Light[fx.Lights.Count];
@@ -65,10 +81,10 @@ namespace Tavlei.Fx
             play = new Playback(fx);
             Steps = 0;
             targets = new Targets(fx, () => from.D(), () => to.D());
-            foreach (var ps in systems)
+            for (var i = 0; i < systems.Length; i++)
             {
-                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-                SetEmission(ps, true);
+                systems[i].Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                if (emission[i] != null) emission[i] = new Emission(fx.Emitters[i], systems[i].main.duration);
             }
             lastAt = targets.Read();
             PlaceAnchors(lastAt);
@@ -123,6 +139,8 @@ namespace Tavlei.Fx
 
         public void Step(float dt)
         {
+            // the clock, emission and over-life values count the step as the web does: 1/60, not 1f/60f widened
+            var step = StepTime.Exact(dt);
             if (Steps == 0) Dispatch(play.StartEvents);
             var at = targets.Read();
             lastAt = at;
@@ -134,24 +152,38 @@ namespace Tavlei.Fx
                 switch (actions[i])
                 {
                     case EmitterAction.Restart:
-                        SetEmission(ps, true);
-                        // restart: clears, reseeds (randomSeed) and emits from emission time 0 (bursts at phase start)
-                        ps.Simulate(dt, withChildren[i], true, false);
+                        // restart: clears and reseeds (randomSeed); emission time starts over (bursts at phase start)
+                        ps.Simulate(0f, withChildren[i], true, false);
+                        emission[i].Restart();
+                        Spawn(ps, emission[i].Step(step));
+                        ps.Simulate(dt, withChildren[i], false, false);
                         break;
                     case EmitterAction.EmissionOff:
-                        SetEmission(ps, false); // phase over: no new particles, live ones finish their lifetime
+                        // phase over: no new particles, live ones finish their lifetime
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                     case EmitterAction.Simulate:
+                        if (emission[i] != null && play.Emitting(i)) Spawn(ps, emission[i].Step(step));
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                 }
             }
-            var events = play.Advance(dt);
+            for (var i = 0; i < systems.Length; i++)
+                if (fx.Emitters[i].Collision != null) particles = Modules.Collision.KeepAboveGround(systems[i], fx.Emitters[i], particles);
+            for (var i = 0; i < systems.Length; i++) particles = lifeValues[i].Apply(step, particles);
+            for (var i = 0; i < systems.Length; i++)
+                if (drawOrder[i] != null) particles = drawOrder[i].Apply(particles);
+            var events = play.Advance(step);
             Steps++;
             foreach (var r in renderers) FxMaterials.SetTime(r, (float)play.Time); // noise / distortion scroll
             UpdateLights(at);
             Dispatch(events);
+        }
+
+        /// <summary>New particles at the start of the step, before the system advances (they age dt in it, as on the web).</summary>
+        static void Spawn(ParticleSystem ps, int count)
+        {
+            if (count > 0) ps.Emit(count);
         }
 
         static void SetEmission(ParticleSystem ps, bool on)

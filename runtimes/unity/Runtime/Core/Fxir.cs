@@ -75,6 +75,7 @@ namespace Tavlei.Fx.Core
         public double Intensity;
         public string Material; // key into FxirEffect.Materials, null when absent
         public string Cull = "back"; // mesh mode: none | back | front (faces not drawn); absent = back
+        public int Order;      // layer draw order -10..10, absent = 0: higher on top (LayerOrder)
     }
 
     /// <summary>Procedural texture name (soft_circle | ring | spark | noise | disc | ring_hard | star | puff | streak | crescent | flash) or a repo-relative file.</summary>

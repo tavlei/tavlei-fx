@@ -47,7 +47,8 @@ export type ParticleInputs = {
   screenUv: Node;
 };
 /** `beforeDraw` runs before each batch of the material draws (WebGLRenderer, `onBeforeRender`): e.g. copy the scene.
- * `drawLast`: the batch draws after the other transparent batches (renderOrder 1), so it sees them (refraction). */
+ * `drawLast`: the batch draws after the other transparent batches of its layer order (renderOrder 2 * order + 1), so it
+ * sees them (refraction). */
 export type GlslHook = {
   vertexExtra: string; fragment: string; uniforms: Record<string, unknown>; beforeDraw?: (r: THREE.WebGLRenderer) => void;
   drawLast?: boolean;
@@ -304,7 +305,7 @@ function patchNodeBatchMaterial(m: THREE.Material, renderMode: number): void {
 // ---- batches ------------------------------------------------------------------------------------------------
 
 type Batch = THREE.Mesh & {
-  settings: { material: THREE.Material; uTileCount: number; vTileCount: number; renderMode: number };
+  settings: { material: THREE.Material; uTileCount: number; vTileCount: number; renderMode: number; renderOrder: number };
   geometry: THREE.InstancedBufferGeometry;
   maxParticles: number;
   getVisibleSystems(): { particleNum: number; particles: { age: number; life: number }[] }[];
@@ -360,7 +361,7 @@ export function hookBatches(r: BaseBatchedRenderer): void {
           ? 'a GLSL particle material is drawn by WebGPURenderer; use particleNodeMaterial (pick by rendererKind)'
           : 'a TSL particle material is drawn by WebGLRenderer; use particleShaderMaterial (pick by rendererKind)',
       );
-    if (hook.drawLast) b.renderOrder = 1;
+    if (hook.drawLast) b.renderOrder = b.settings.renderOrder + 1; // after the other batches of its layer order
     if (!(b as unknown as Record<string, unknown>)[HOOKED]) {
       const update = b.update.bind(b);
       b.update = () => {

@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { applyStatus, notFound, shakeOffset, type FxEvent, type Fxir, type PhaseName, type Shake, type Vec3 } from '@tavlei-fx/spec';
 import { playFx, type FxInstance, type Target } from './effect';
 import { Pool } from './pool';
+import { FxBatch } from './batch';
 import { defaultRegistry, type FxRegistry } from './registry';
 import { rendererKind, type FxRenderer } from './renderer';
 import type { EffectId, Element, Style } from './generated/ids';
@@ -85,6 +86,8 @@ class FxImpl implements Fx {
   private kind: 'glsl' | 'tsl';
   private registry: FxRegistry;
   private style: string | undefined;
+  /** One set of particle batches for every play (made at the first play, so an unused `createFx` draws no uuid). */
+  private batch: FxBatch | null = null;
 
   constructor(private o: FxOptions) {
     this.kind = rendererKind(o.renderer);
@@ -182,9 +185,13 @@ class FxImpl implements Fx {
     if (!fx) throw new Error(notFound('style', style, this.registry.styles(id)));
     const element = refElement ?? o.element ?? fx.defaultElement;
     const key = `${id}/${style}/${element}`;
+    if (!this.batch) {
+      this.batch = new FxBatch(this.kind);
+      this.o.scene.add(this.batch.object);
+    }
     let inst = this.pool.take(key);
     if (inst) inst.reset(from, to);
-    else inst = playFx(fx, { element, from, to, seed: o.seed, kind: this.kind });
+    else inst = playFx(fx, { element, from, to, seed: o.seed, batch: this.batch });
     this.o.scene.add(inst.object);
     const live = new Live(inst, key, id, element);
     this.wire(live, fx, o.seed ?? fx.seed);
@@ -233,6 +240,7 @@ class FxImpl implements Fx {
       live.inst.step(dt);
       if (live.inst.done) this.finish(live, false);
     }
+    this.batch?.flush(); // once per frame, after every play stepped
     this.applyShake(dt);
   }
 
@@ -273,6 +281,8 @@ class FxImpl implements Fx {
     this.shakes = [];
     for (const live of [...this.lives]) this.finish(live, true);
     for (const inst of this.pool.drain()) inst.dispose();
+    this.batch?.object.removeFromParent();
+    this.batch = null;
     this.statuses.clear();
     this.disposed = true;
   }

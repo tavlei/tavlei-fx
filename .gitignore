@@ -26,3 +26,6 @@ site/dist/
 runtimes/web/dist/
 examples/vite/node_modules/
 examples/vite/dist/
+examples/showcase/node_modules/
+examples/showcase/dist/
+examples/showcase/package-lock.json

@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "clip": "clip.mp4",
+ "model": "typesafe/jev-1.14",
+ "questions": "clip-v1",
+ "at": "2026-12-05T01:02:45.674Z",
+ "input": {
+  "kind": "keyframes",
+  "frames": 12,
+  "times": [
+   0.211,
+   0.633,
+   1.055,
+   1.477,
+   1.898,
+   2.32,
+   2.742,
+   3.164,
+   3.586,
+   4.008,
+   4.43,
+   4.852
+  ],
+  "width": 832,
+  "height": 480,
+  "duration": 5.0625,
+  "images": [
+   "contact sheet of 12 frames",
+   "first frame",
+   "last frame"
+  ]
+ },
+ "scores": {
+  "isolation": 2,
+  "vfx_usefulness": 2,
+  "readability": 4,
+  "artefact_free": 1
+ },
+ "positions": {
+  "isolation": 1.54,
+  "vfx_usefulness": 2.26,
+  "readability": 3.72,
+  "artefact_free": 1.37
+ },
+ "probabilities": {
+  "isolation": {
+   "1": 0.54,
+   "2": 0.42,
+   "3": 0.02,
+   "4": 0,
+   "5": 0.02
+  },
+  "vfx_usefulness": {
+   "1": 0.1,
+   "2": 0.63,
+   "3": 0.21,
+   "4": 0.05,
+   "5": 0.01
+  },
+  "readability": {
+   "1": 0,
+   "2": 0.07,
+   "3": 0.18,
+   "4": 0.7,
+   "5": 0.05
+  },
+  "artefact_free": {
+   "1": 0.69,
+   "2": 0.26,
+   "3": 0.04,
+   "4": 0.01,
+   "5": 0
+  }
+ },
+ "noul": {
+  "has_person_or_character": 0.05,
+  "has_text_or_logo": 0.1,
+  "has_scene_background": 0.98,
+  "cut_off_by_frame": 0.8,
+  "camera_moves": 0.54,
+  "one_shot_ends_empty": 0.01,
+  "loops_seamlessly": 0.01,
+  "matches_prompt": 0.01
+ },
+ "mean": 4.5,
+ "verdict": "reject",
+ "verdictRule": {
+  "status": "guess",
+  "text": "guess: reject if mean < 5, isolation <= 2, a person/character, text/logo or scene background is likely (noul >= 0.5); usable if mean >= 7 and no flag; else maybe"
+ },
+ "usage": {
+  "inputTokens": 6438,
+  "outputTokens": 222,
+  "costUsd": 0.000270396
+ },
+ "latencyMs": 1206
+}

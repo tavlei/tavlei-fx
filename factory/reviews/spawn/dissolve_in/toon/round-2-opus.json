@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:23:57.280Z",
+  "critic": "opus",
+  "fxHash": "0fcdcf4f004582f961843f55fdb58e27791cf24492c6b9ed69c5614a81729e1d",
+  "key": {
+    "id": "spawn/dissolve_in",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "spawn/dissolve_in",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Strong read: sparks and summoning circle anticipate (1-2), the body assembles through a stepped dissolve with bright rims (3-7), a flash star and sparkle burst mark arrival (8-9), then the stand-in settles and fades (10-12). Remaining issues: the body hue jumps blue-violet -> magenta -> violet over frames 7-9 and the flash star has blurred edges (8); on the light sheet the fading body has a soft grey halo (11-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
