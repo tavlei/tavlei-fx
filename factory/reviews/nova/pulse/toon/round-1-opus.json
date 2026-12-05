@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:04:18.476Z",
+  "critic": "opus",
+  "fxHash": "b6934ad05a77c60c008fea42954442f7126fc403fd2c37c9d77235f38379bea7",
+  "key": {
+    "id": "nova/pulse",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "nova/pulse",
+    "fixes": [
+      {
+        "change": "remove or lay flat the second tilted/upright hoop in frames 4-5 that crosses the ground ring like a gyroscope; keep one flat expanding ground ring and trim the stray star-burst spike poking out of the ring at lower-left in frame 4",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "make the impact flash the biggest shape of the effect (frame 3 flash is smaller than the frame-1 anticipation disc) and overshoot the ring scale on frames 4-5 before it settles, so the hit has a pop",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      },
+      {
+        "change": "add a short ground dust/puff layer (alpha, 2-band) at the ring edge in frames 6-9 so the nova reads as hitting the floor, not floating rings",
+        "criterion": "layering_richness",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Clear anticipation disc (1-2), flash (3) and expanding ground ring (6-9) with a star decal lingering to 11, but frames 4-5 stack a tilted upright hoop over the flat ring and the frame-3 flash is smaller than the frame-1 charge disc, so the impact lacks weight. No dust or smoke layer at all (6-9). Worst element is dark: its star decal is invisible on the dark sheet in frames 6-11 and its palette is near-identical to arcane; holy is low-contrast on the light sheet in frames 5-8.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

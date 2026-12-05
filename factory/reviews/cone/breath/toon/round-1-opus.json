@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:19:17.245Z",
+  "critic": "opus",
+  "fxHash": "5391b74786cc88cb164216cb069f27d3c52d9078e1c580a9e1b9e637a95eabda",
+  "key": {
+    "id": "cone/breath",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/breath",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear cone of breath in all 5 elements: a pale banded puff pops in frame 1, the plume grows forward with a hot pale core at the mouth and darker outer lobes (frames 3-10), and it breaks into dark smoke bits that shrink away in frame 12. Value steps read on both backgrounds. Weak spot: the plume is a compact blob that barely reads as a widening cone (frames 5-9).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

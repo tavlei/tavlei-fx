@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:40:55.914Z",
+  "critic": "opus",
+  "fxHash": "29ecd7370125c89822abdffb0405134a25c0baa2e91cda565a05e71d02559985",
+  "key": {
+    "id": "death/shatter",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/shatter",
+    "fixes": [
+      {
+        "change": "darken the first-generation shards and the puff core from near-white to the mid band (or add a dark 1-2 px outline) so frames 3-4 hold on the light bg; there the shard cluster under the star and the whole frame-4 burst nearly disappear",
+        "criterion": "readability",
+        "layer": "debris"
+      },
+      {
+        "change": "make the shatter moment bigger: frame 4 cluster is much smaller than the frame 3 flash and the frame 5 spread, so the break reads as a shrink-then-grow; launch shards from full orb size with more outward speed on frames 3-5",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "ramp shard value/saturation down over life; the large shards in frames 8-10 are still the full saturated cyan/orange of the burst while the puffs already went dark",
+        "criterion": "value_colour",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 7,
+    "notes": "Good toon arc: orb charges 1-2, star flash with shards at 3, shards and lobed alpha puffs spread 5-7, puffs darken 8-10 and all is gone by 12; crystal matches ice. On light bg the pale shards and puff in frames 3-4 almost vanish and the frame-4 burst is smaller than frames 3 and 5, weakening the break. Shards hold full saturation to frame 10 while the smoke dims, so the outro is uneven.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

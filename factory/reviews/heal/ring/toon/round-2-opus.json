@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:40:54.100Z",
+  "critic": "opus",
+  "fxHash": "8d224c9aab19aab6585348884ee1d9ebf9f61601248e49b6b245b0add5a08d94",
+  "key": {
+    "id": "heal/ring",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "heal/ring",
+    "fixes": [
+      {
+        "change": "drop the rising rings from near-white to the saturated mid band after their first 1-2 frames; frames 3-6 show 2-3 large near-white rings at once, so white is no longer reserved for the flash and the holy element reads as pale cream with little gold",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "fade or shrink the ground disc over frames 10-11 instead of holding it at strong value in frame 10 and removing it in frame 11 (visible pop)",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "thin the dark outline/halo on the rings for the light bg (frames 3-9 show heavy grey bands that make the stack read as grey hoops) and cut overlap to 3 rings max in frames 5-7 so the rising stack stays legible",
+        "criterion": "readability",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clear heal read: ground disc pops out 1-2, a stack of rings rises with star sparkles 3-9 and thins to one ring at 11; arcane and nature match holy. Rings stay near-white over large areas in frames 3-6, and the ground disc goes from full strength in 10 to gone in 11. On light bg the outlines become thick grey halos in 3-9 and the 4-5 overlapping rings in 5-7 get cluttered.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "pure white only on the flash",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:40:52.428Z",
+  "critic": "opus",
+  "fxHash": "5f39b660e9591387edc0fbe8d678305994e7e1cd13965fac9cf7a3593e67e388",
+  "key": {
+    "id": "shield/hit_ripple",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/hit_ripple",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Reads instantly: white star impact on the attacker side at 1-2, a fat ripple ring sweeps across the bubble 2-6 with short streak sparks, then the bubble steps down in value 8-10 and is clean by 11; tech matches arcane. The ripple ring in 2-3 carries a slight soft inner gradient and the sparks in 3-4 are thin soft streaks, minor toon breaks. The idle bubble hold in 7-10 is long with nothing new happening, and on light bg its inner disc washes out by 9-10.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer; not required for shield)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
