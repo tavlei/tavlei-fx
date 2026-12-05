@@ -90,15 +90,17 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 10.13% on light vs 8.20% on dark (need >=
+      - detail: "peak frame_02.png: coverage 9.93% on light vs 7.65% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 5
     key:
       id: impact/critical
       style: toon
-    rounds: 3
-    state: escalated
+    renderedHash: f37b114cc135dfa1db1c6844507f4c29493a8dda5923dd388c6c45a6ec13935c
+    rounds: 1
+    state: critic
   - cells:
       - explosion/small:fire:toon:damage
       - explosion/small:physical:toon:damage
@@ -225,12 +227,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 5
     key:
       id: projectile/bolt
       style: toon
-    renderedHash: 2d90a62daa0d8f1513e1140daedbbcbb5b81fd37801057a749dbf9b67d635b17
-    rounds: 3
-    state: escalated
+    renderedHash: df242904b3b3373cd73c756a4343faeadd974fbf84e81e4c98ac645160c9907d
+    rounds: 2
+    state: critic
   - cells:
       - muzzle/magic:arcane:toon:basic
       - muzzle/magic:fire:toon:basic
@@ -259,12 +262,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 5
     key:
       id: muzzle/magic
       style: toon
     renderedHash: 7753315a3d95b10a00095fc2b4181dd6d6cac2214b9dc8dac510f25d2c52d29d
-    rounds: 3
-    state: escalated
+    rounds: 2
+    state: critic
   - cells:
       - death/dissolve_out:fire:toon:basic
       - death/dissolve_out:arcane:toon:basic

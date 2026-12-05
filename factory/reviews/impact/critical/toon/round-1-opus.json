@@ -30,7 +30,7 @@
     "light_bg_ok": true,
     "mean": 6.5,
     "notes": "Strong scale pop in the star flash (frames 1-2), a ring with streak sparks (3-5) and gold stars that drift and die last (6-11) give a readable crit beat. But the grey star has smeared, blurry edges (frames 1-2), the grey ring reads as a tyre (frames 3-4) and is dimmer than the gold sparks (4-6), so the contact point is not the value peak.",
-    "round": 3,
+    "round": 1,
     "scores": {
       "layering_richness": 7,
       "readability": 7,
@@ -72,5 +72,5 @@
     ],
     "verdict": "escalate"
   },
-  "round": 3
+  "round": 1
 }
