@@ -23,12 +23,12 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
 // impact/blunt, toon: a heavy thud. A squashed cream burst (star) pops over a wide cream disc, a thick ring shoves out,
 // dust puffs roll out along the ground and four dark chunks tumble away. Heavier and slower than impact/flash.
 const build = (p: Palette): Emitter[] => [
-  // Dust rolling outwards: alpha puffs, hue kept, they outlast the ring.
+  // Dust rolling outwards: opaque flat-banded puffs that shrink out, hue kept, they outlast the ring.
   em({
     id: 'dust', phase: 'impact', lifetime: [0.5, 0.65], size: [0.5, 0.62], maxParticles: 12,
     bursts: [{ time: 0.02, count: 9 }], shape: { type: 'circle', radius: 0.3 }, space: 'world', speed: [0.9, 1.5], rotation: [0, 360], gravity: 0.5,
-    colorOverLifetime: bandsAt([[0, p[1], 0.85], [0.45, p[1], 0.65], [0.75, p[0], 0.3]]),
-    sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.3]],
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.35, p[1], 1]]), // opaque flat bands; puffs shrink out
+    sizeOverLifetime: [[0, 0.4], [0.3, 1], [0.7, 1.05], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
@@ -39,7 +39,7 @@ const build = (p: Palette): Emitter[] => [
   }),
   em({
     id: 'ring', phase: 'impact', lifetime: 0.28, size: 2.2,
-    colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[2], 0.9], [0.75, p[1], 0.5]]),
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[2], 0.85], [0.7, p[1], 0.4]]),
     sizeOverLifetime: [[0, 0.2], [0.25, 0.8], [1, 1.05]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
@@ -51,21 +51,29 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0.2]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
+  // Short chunky impact sparks: near-white, thrown out radially, gone by frame 4.
   em({
-    id: 'burst_back', phase: 'impact', lifetime: 0.24, size: 1.55,
-    colorOverLifetime: bandsAt([[0, p[1], 1], [0.55, p[0], 0.8], [0.85, p[0], 0.35]]),
-    sizeOverLifetime: [[0, 0.3], [0.2, 1.2], [0.55, 1], [1, 0.8]],
+    id: 'sparks', phase: 'impact', lifetime: [0.16, 0.24], size: [0.12, 0.16], speed: [3, 4.2], maxParticles: 12,
+    bursts: [{ time: 0, count: 9 }], shape: { type: 'circle', radius: 0.1 }, space: 'world', gravity: 4,
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.7]]),
+    sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0.2]],
+    render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'burst_back', phase: 'impact', lifetime: 0.17, size: 1.55,
+    colorOverLifetime: bandsAt([[0, p[0], 1], [0.55, p[1], 0.8], [0.85, p[1], 0.3]]),
+    sizeOverLifetime: [[0, 0.3], [0.15, 1.45], [0.5, 1.05], [1, 0.6]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'burst', phase: 'impact', lifetime: 0.2, size: 1.2,
-    colorOverLifetime: bandsAt([[0, p[2], 1], [0.55, p[2], 1], [0.82, p[2], 0.55]]),
-    sizeOverLifetime: [[0, 0.3], [0.2, 1.3], [0.55, 1], [1, 0.6]],
+    id: 'burst', phase: 'impact', lifetime: 0.15, size: 1.2,
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.8]]),
+    sizeOverLifetime: [[0, 0.3], [0.15, 1.5], [0.5, 1.05], [1, 0.5]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'core', phase: 'impact', lifetime: 0.16, size: 0.5,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.6, p[3], 1], [0.85, p[3], 0.4]]),
+    id: 'core', phase: 'impact', lifetime: 0.12, size: 0.7,
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.6, p[4], 1], [0.85, p[3], 0.5]]),
     sizeOverLifetime: [[0, 0.5], [0.2, 1.2], [0.6, 1], [1, 0.4]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),

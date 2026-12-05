@@ -21,34 +21,34 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
   };
 }
 const EARTH: Palette = ['#2a1c10', '#6b4a26', '#b0803c', '#dcc07a', '#f7ecc8'];
-// movement/land, toon, earth: a landing. Four layers on the ground: a flat dust ring that rolls out (alpha puffs,
-// hue kept), a thin crack ring flat on the floor, a short cream flash disc under the feet and a few rock chunks that hop.
+// movement/land, toon, earth: a landing. Four layers on the ground: a flat dust ring that rolls out (opaque puffs that
+// shrink out), a thin crack ring flat on the floor, a short cream flash disc under the feet and a few rock chunks that hop.
 // Subtle by design: small, low saturation, gone in a second. Rendered from the elevated rig view.
 
 
 const build = (p: Palette): Emitter[] => [
   em({
     id: 'crack', phase: 'impact', lifetime: 0.7, size: 1.9,
-    colorOverLifetime: bandsAt([[0, p[1], 0.75], [0.5, p[0], 0.6], [0.8, p[0], 0.25]]),
-    sizeOverLifetime: [[0, 0.15], [0.2, 0.75], [1, 1]],
+    colorOverLifetime: bandsAt([[0, p[3], 0.9], [0.25, p[2], 0.75], [0.55, p[1], 0.5], [0.8, p[1], 0.2]]),
+    sizeOverLifetime: [[0, 0.2], [0.12, 0.85], [0.3, 0.95], [1, 1.05]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'flash', phase: 'impact', lifetime: 0.14, size: 0.8,
-    colorOverLifetime: bandsAt([[0, p[2], 0.9], [0.5, p[2], 0.75], [0.85, p[1], 0.35]]),
-    sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [1, 0.8]],
+    id: 'flash', phase: 'impact', lifetime: 0.2, size: 0.75,
+    colorOverLifetime: bandsAt([[0, p[4], 0.95], [0.35, p[3], 0.85], [0.7, p[2], 0.5]]),
+    sizeOverLifetime: [[0, 0.4], [0.25, 1.35], [1, 0.9]],
     render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'dust', phase: 'impact', lifetime: [0.5, 0.7], size: [0.3, 0.4], maxParticles: 16,
-    bursts: [{ time: 0, count: 12 }], shape: { type: 'cone', angle: 80, radius: 0.25 }, space: 'world', speed: [0.9, 1.5], rotation: [0, 360], velocity: [0, 0.15, 0],
-    colorOverLifetime: bandsAt([[0, p[2], 0.85], [0.4, p[1], 0.7], [0.75, p[0], 0.35]]),
-    sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.3]],
+    id: 'dust', phase: 'impact', lifetime: [0.5, 0.7], size: [0.4, 0.52], maxParticles: 16,
+    bursts: [{ time: 0, count: 12 }], shape: { type: 'cone', angle: 80, radius: 0.25 }, space: 'world', speed: [0.9, 1.4], rotation: [0, 360], velocity: [0, 0.2, 0],
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[1], 1]]),
+    sizeOverLifetime: [[0, 0.15], [0.2, 1.2], [0.4, 1], [0.7, 0.9], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, material: 'soft' },
   }),
   em({
-    id: 'chunks', phase: 'impact', lifetime: [0.4, 0.55], size: [0.07, 0.11], speed: [2.4, 3.6], maxParticles: 8,
-    bursts: [{ time: 0, count: 6 }], shape: { type: 'cone', angle: 45, radius: 0.1 }, space: 'world', gravity: 10,
+    id: 'chunks', phase: 'impact', lifetime: [0.4, 0.55], size: [0.08, 0.12], speed: [1.6, 2.2], maxParticles: 8,
+    bursts: [{ time: 0, count: 6 }], shape: { type: 'cone', angle: 30, radius: 0.15 }, space: 'world', gravity: 9, collision: { plane: 'ground', bounce: 0.25, dampen: 0.7, lifetimeLoss: 0.2 },
     colorOverLifetime: bandsAt([[0, p[2], 1], [0.5, p[1], 1], [0.85, p[1], 0.5]]),
     sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0.3]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },

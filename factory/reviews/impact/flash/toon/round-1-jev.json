@@ -9,7 +9,7 @@
   },
   "model": "typesafe/jev-1.14",
   "result": {
-    "error": "jev input: C:\\Users\\User\\python_projects\\CommuneGames\\tavlei-fx\\.claude\\worktrees\\fx-b004-toon\\out\\factory\\b004-toon\\web\\impact\\flash\\toon\\physical\\sheet.png: cannot read as PNG (ENOENT: no such file or directory, open 'C:\\Users\\User\\python_projects\\CommuneGames\\tavlei-fx\\.claude\\worktrees\\fx-b004-toon\\out\\factory\\b004-toon\\web\\impact\\flash\\toon\\physical\\sheet.png'). What to do: render the contact sheet again."
+    "error": "jev input: out/factory/b004-toon/web/impact/flash/toon/physical/sheet.png: cannot read as PNG (ENOENT: no such file or directory, open 'out/factory/b004-toon/web/impact/flash/toon/physical/sheet.png'). What to do: render the contact sheet again."
   },
   "round": 1
 }

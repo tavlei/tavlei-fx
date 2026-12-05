@@ -102,46 +102,40 @@ const build = (p: Palette): Emitter[] => [
   }),
   // Impact.
   em({
-    id: 'scorch', phase: 'impact', lifetime: 1.4, size: 3.2,
-    colorOverLifetime: bandsAt([[0, p[0], 0], [0.06, p[0], 0.4], [0.45, p[0], 0.22], [0.75, p[0], 0.07]]),
-    sizeOverLifetime: [[0, 0.3], [0.1, 1], [1, 1]],
-    render: { mode: 'horizontal', texture: 'star', blend: 'alpha', intensity: 1 },
-  }),
-  em({
     id: 'ring', phase: 'impact', lifetime: 0.4, size: 4.2,
     colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 0.75], [0.75, p[1], 0.35]]),
     sizeOverLifetime: [[0, 0.1], [0.25, 0.75], [1, 1]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'smoke', phase: 'impact', lifetime: [1.2, 1.5], size: [1.5, 1.9], maxParticles: 8, speed: [0.2, 0.5], rotation: [0, 360],
+    id: 'smoke', phase: 'impact', lifetime: [0.95, 1.15], size: [1.5, 1.9], maxParticles: 8, speed: [0.2, 0.5], rotation: [0, 360],
     bursts: [{ time: 0.06, count: 5 }], shape: { type: 'sphere', radius: 0.6 }, space: 'world', velocity: [0, 1.1, 0],
-    colorOverLifetime: bandsAt([[0, p[0], 0.85], [0.55, p[1], 0.5], [0.85, p[1], 0.2]]),
-    sizeOverLifetime: [[0, 0], [0.2, 0.5], [0.4, 0.9], [1, 1.35]],
+    colorOverLifetime: bandsAt([[0, p[1], 1], [0.6, p[0], 1]]), // opaque flat bands; the puff shrinks out instead of fading
+    sizeOverLifetime: [[0, 0], [0.2, 0.6], [0.45, 1], [0.7, 1.1], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'fire_outer', phase: 'impact', lifetime: 0.85, size: 3.5, rotation: [0, 360], velocity: [0, 0.5, 0], space: 'world',
-    colorOverLifetime: bandsAt([[0, p[1], 1], [0.7, p[1], 0.8], [0.9, p[1], 0.3]]),
-    sizeOverLifetime: [[0, 0.3], [0.12, 1.2], [0.3, 1], [0.7, 0.75], [1, 0.45]],
+    id: 'fire_outer', phase: 'impact', lifetime: 0.85, size: 3.25, rotation: [0, 360], velocity: [0, 0.5, 0], space: 'world',
+    colorOverLifetime: bandsAt([[0, p[1], 1]]),
+    sizeOverLifetime: [[0, 0.3], [0.12, 1.2], [0.3, 1], [0.7, 0.75], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'fire_mid', phase: 'impact', lifetime: 0.65, size: 2.7, rotation: [0, 360], velocity: [0, 1, 0], space: 'world',
-    colorOverLifetime: bandsAt([[0, p[2], 1], [0.7, p[2], 0.8], [0.9, p[2], 0.3]]),
-    sizeOverLifetime: [[0, 0.3], [0.12, 1.2], [0.3, 1], [0.7, 0.6], [1, 0.3]],
+    colorOverLifetime: bandsAt([[0, p[2], 1]]),
+    sizeOverLifetime: [[0, 0.3], [0.12, 1.2], [0.3, 1], [0.7, 0.6], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'fire_inner', phase: 'impact', lifetime: 0.45, size: 1.7, rotation: [0, 360], velocity: [0, 1.6, 0], space: 'world',
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.7, p[3], 0.8], [0.9, p[3], 0.3]]),
-    sizeOverLifetime: [[0, 0.3], [0.12, 1.2], [0.3, 1], [0.7, 0.5], [1, 0.2]],
+    colorOverLifetime: bandsAt([[0, p[3], 1]]),
+    sizeOverLifetime: [[0, 0.3], [0.12, 1.2], [0.3, 1], [0.7, 0.5], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'fire_core', phase: 'impact', lifetime: 0.26, size: 1, rotation: [0, 360], velocity: [0, 2, 0], space: 'world',
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.7, p[4], 0.8], [0.9, p[4], 0.3]]),
-    sizeOverLifetime: [[0, 0.4], [0.15, 1.2], [0.5, 0.9], [1, 0.2]],
+    colorOverLifetime: bandsAt([[0, p[4], 1]]),
+    sizeOverLifetime: [[0, 0.4], [0.15, 1.2], [0.5, 0.9], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
@@ -166,7 +160,7 @@ const build = (p: Palette): Emitter[] => [
   em({
     id: 'chunks', phase: 'impact', lifetime: [0.5, 0.65], size: [0.14, 0.24], speed: [2.5, 4.5], maxParticles: 12,
     bursts: [{ time: 0, count: 8 }], shape: { type: 'cone', angle: 55, radius: 0.15 }, space: 'world', gravity: 6, velocity: [0, 1.5, 0], collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0.2 },
-    colorOverLifetime: bandsAt([[0, p[1], 1], [0.5, p[0], 1], [0.85, p[0], 0.5]]),
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.8, p[1], 0.8]]),
     sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0.3]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),

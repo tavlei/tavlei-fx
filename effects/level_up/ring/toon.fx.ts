@@ -43,8 +43,8 @@ const build = (p: Palette): Emitter[] => [
   }),
   // Linger glow on the ground: banded, low alpha, dies last.
   em({
-    id: 'glow', phase: 'impact', lifetime: 1.6, size: 2.0,
-    colorOverLifetime: bandsAt([[0, p[3], 0.3], [0.3, p[2], 0.2], [0.7, p[1], 0.1]]),
+    id: 'glow', phase: 'impact', lifetime: 1.4, size: 2.0,
+    colorOverLifetime: bandsAt([[0, p[3], 0.3], [0.3, p[2], 0.2], [0.6, p[1], 0.12], [0.85, p[1], 0.05]]),
     sizeOverLifetime: [[0, 0.3], [0.15, 1], [1, 1.05]],
     render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
@@ -54,17 +54,18 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 0.2], [0.25, 1.1], [1, 0.9]],
     render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
-  // Three rings rise one after another and fade by alpha.
+  // Three hard rings rise one after another, spaced so at most two overlap, and fade by alpha.
+  // A thin dark outline under each ring (hard, same fade as the ring) keeps the rings readable on light ground.
   em({
-    id: 'rings_back', phase: 'impact', lifetime: 0.7, size: 2.1, maxParticles: 6,
-    bursts: [{ time: 0, count: 1 }, { time: 0.1, count: 1 }, { time: 0.2, count: 1 }], space: 'world', velocity: [0, 2.2, 0],
-    colorOverLifetime: bandsAt([[0, p[1], 0.9], [0.5, p[0], 0.6], [0.8, p[0], 0.25]]),
+    id: 'rings_back', phase: 'impact', lifetime: 0.6, size: 2.06, maxParticles: 6,
+    bursts: [{ time: 0, count: 1 }, { time: 0.16, count: 1 }, { time: 0.32, count: 1 }], space: 'world', velocity: [0, 2.6, 0],
+    colorOverLifetime: bandsAt([[0, p[0], 1], [0.4, p[0], 0.9], [0.7, p[0], 0.4]]),
     sizeOverLifetime: [[0, 0.6], [0.2, 1.1], [1, 0.9]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'rings', phase: 'impact', lifetime: 0.7, size: 1.95, maxParticles: 6,
-    bursts: [{ time: 0, count: 1 }, { time: 0.1, count: 1 }, { time: 0.2, count: 1 }], space: 'world', velocity: [0, 2.2, 0],
+    id: 'rings', phase: 'impact', lifetime: 0.6, size: 1.95, maxParticles: 6,
+    bursts: [{ time: 0, count: 1 }, { time: 0.16, count: 1 }, { time: 0.32, count: 1 }], space: 'world', velocity: [0, 2.6, 0],
     colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[2], 1], [0.7, p[1], 0.5]]),
     sizeOverLifetime: [[0, 0.6], [0.2, 1.1], [1, 0.9]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
@@ -72,7 +73,7 @@ const build = (p: Palette): Emitter[] => [
   // Light beams around the unit.
   em({
     id: 'beams', phase: 'impact', lifetime: [0.55, 0.8], size: [0.08, 0.13], speed: 0, maxParticles: 40,
-    bursts: [{ time: 0, count: 14 }, { time: 0.12, count: 10 }], shape: { type: 'sphere', radius: 0.55 }, space: 'world', velocity: [0, 4.5, 0],
+    bursts: [{ time: 0, count: 14 }, { time: 0.12, count: 10 }], shape: { type: 'sphere', radius: 0.55 }, space: 'world', velocity: [0, 3.6, 0],
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.6]]),
     sizeOverLifetime: [[0, 0.5], [0.15, 1], [1, 0.3]],
     render: { mode: 'stretched', stretch: 0.04, texture: 'streak', blend: 'alpha', intensity: 1 },
