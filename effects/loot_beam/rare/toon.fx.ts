@@ -1,8 +1,8 @@
-// loot_beam/rare, toon: a light pillar over a dropped item. Intro: the column shoots up with a scale pop. Loop: a
-// three-band column (dark sleeve with an alpha outline, mid body with hard noise streaks scrolling up, a thin near-white
-// core), rings of stars rising along it, and base glints. Outro: it narrows and drops. The column is alpha-blended so it
-// reads on a light background; neutral palette (the rarity tint comes from the element). Numbers are art, tuned by eye
-// on the render sheets.
+// loot_beam/rare, toon: a light pillar over a dropped item. Intro: the column shoots up thin and fat, with a ring pop
+// at the base. Loop: a banded column made of dense streams of hard discs that rise and taper (dark outline, dark
+// sleeve, mid body, a thin light core), stars rising along it and a glint at the base. Outro: it narrows and fades.
+// Flat alpha discs only, so it reads on a light background and has no shaded gradient; neutral palette (the rarity
+// tint comes from the element). Numbers are art, tuned by eye on the render sheets.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -47,45 +47,53 @@ function assemble(layers: Layer[], def: string) {
   };
 }
 
-const H = 2.0; // column height (m): the mesh grows up from the point (y = 1), so the top stays inside the frame
 const INTRO = 0.3;
 const LOOP_END = 2.3;
 const END = 2.8;
+const at = { anchor: 'source' as const, shape: { type: 'point' as const }, space: 'world' as const, speed: 0 };
 
-const mesh = (r: number) => ({ procedural: 'cone' as const, radiusBottom: r, radiusTop: r * 0.8, height: H, segments: 24 });
-const at = { anchor: 'source' as const, shape: { type: 'point' as const }, space: 'local' as const, speed: 0 };
-
-/** The column's four meshes for one phase; `s` is the size-over-life curve, `life` the particle life. */
-function column(phase: 'intro' | 'loop' | 'outro', life: number, s: [number, number][]): Layer[] {
-  const loop = phase === 'loop';
-  const base = { ...at, phase, loop, maxParticles: 4, lifetime: life, size: 1, rate: loop ? 2 : 0, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: s };
-  const m = (id: string, r: number, material: string, blend: 'alpha' | 'additive', col: (p: P) => Gradient): Layer => ({
-    ...base, id: `${id}_${phase}`, col, render: { mode: 'mesh', mesh: mesh(r), texture: 'noise', blend, intensity: 1, material, cull: 'none' },
+/** One stream of discs: `w` is the disc width (m), `k` scales the column in the intro and outro. */
+function column(phase: 'intro' | 'loop' | 'outro', k: number): Layer[] {
+  const stream = (id: string, w: number, rate: number, col: (p: P) => Gradient): Layer => ({
+    ...at, id: `${id}_${phase}`, phase, loop: true, maxParticles: 80, lifetime: 0.6, size: w * k, rate, bursts: [{ time: 0, count: 10 }],
+    velocity: [0, 3.2, 0], sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0.45]],
+    col, render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   });
   return [
-    m('outline', 0.46, 'solid', 'alpha', (p) => bandsAt([[0, p[0], 0.55]])),
-    m('sleeve', 0.4, 'streaks_lo', 'alpha', (p) => bandsAt([[0, p[1], 0.9]])),
-    m('body', 0.28, 'streaks_mid', 'alpha', (p) => bandsAt([[0, p[3], 0.95]])),
-    m('core', 0.12, 'solid', 'alpha', (p) => bandsAt([[0, p[4], 1]])),
+    stream('outline', 0.62, 110, (p) => bandsAt([[0, p[0], 0.9]])),
+    stream('sleeve', 0.5, 100, (p) => bandsAt([[0, p[1], 1]])),
+    stream('body', 0.34, 90, (p) => bandsAt([[0, p[2], 1]])),
+    stream('core', 0.14, 70, (p) => bandsAt([[0, p[3], 1]])),
   ];
 }
 
 const layers: Layer[] = [
-  ...column('intro', 0.34, [[0, 0.1], [0.5, 1.25], [1, 1]]),
-  ...column('loop', 1, [[0, 1], [1, 1]]),
-  ...column('outro', 0.5, [[0, 1], [1, 0.05]]),
+  ...column('intro', 0.7),
+  ...column('loop', 1),
+  ...column('outro', 0.5),
   {
     // Rising stars along the column.
-    ...at, id: 'rising', phase: 'loop', loop: true, maxParticles: 24, lifetime: [0.9, 1.2], size: [0.14, 0.22], rate: 14, bursts: [{ time: 0, count: 5 }],
-    shape: { type: 'sphere', radius: 0.32 }, space: 'world', velocity: [0, 1.3, 0], rotation: [-10, 10],
+    ...at, id: 'rising', phase: 'loop', loop: true, maxParticles: 24, lifetime: [0.7, 1.0], size: [0.14, 0.22], rate: 14, bursts: [{ time: 0, count: 5 }],
+    shape: { type: 'sphere', radius: 0.3 }, velocity: [0, 1.6, 0], rotation: [-10, 10],
     sizeOverLifetime: [[0, 0], [0.2, 1.2], [0.7, 1], [1, 0]],
     col: (p) => bandsAt([[0, p[4], 1], [0.5, p[3], 1], [0.8, p[2], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
-    // Base glint: a star pops at the item.
-    ...at, id: 'base', phase: 'loop', loop: true, maxParticles: 4, lifetime: 0.7, size: 0.42, rate: 1.5, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.9], [0.5, 1.05], [1, 0.9]],
-    col: (p) => bandsAt([[0, p[4], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    // Base glint at the item: a dark star backing and a light star, popping on a steady beat.
+    ...at, id: 'base_dark', phase: 'loop', loop: true, maxParticles: 4, lifetime: 0.7, size: 0.55, rate: 1.5, bursts: [{ time: 0, count: 1 }], space: 'local',
+    sizeOverLifetime: [[0, 0.7], [0.3, 1.15], [1, 0.8]],
+    col: (p) => bandsAt([[0, p[0], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+  },
+  {
+    ...at, id: 'base', phase: 'loop', loop: true, maxParticles: 4, lifetime: 0.7, size: 0.4, rate: 1.5, bursts: [{ time: 0, count: 1 }], space: 'local',
+    sizeOverLifetime: [[0, 0.7], [0.3, 1.15], [1, 0.8]],
+    col: (p) => bandsAt([[0, p[3], 1], [0.5, p[2], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+  },
+  {
+    // Opening ring pop at the base.
+    ...at, id: 'pop', phase: 'intro', loop: false, maxParticles: 1, lifetime: 0.28, size: 1.0, rate: 0, bursts: [{ time: 0, count: 1 }], space: 'local',
+    sizeOverLifetime: [[0, 0.3], [0.5, 1.2], [1, 1.4]],
+    col: (p) => bandsAt([[0, p[3], 1], [0.5, p[2], 0.8]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
 ];
 
@@ -101,23 +109,6 @@ export default defineEffect({
     { name: 'outro', start: LOOP_END, end: END },
   ],
   motion: { kind: 'none' },
-  materials: {
-    // Hard-edged noise streaks running up the column (threshold, no soft edge); the scroll covers a whole number of
-    // noise cells per loop period (2 s) so the loop seams.
-    solid: { nodes: [] },
-    streaks_lo: {
-      nodes: [
-        { node: 'noise', scale: 1, scroll: [0, 0.5], octaves: 1, seed: 4 },
-        { node: 'dissolve', from: 0.25, to: 0.25, edge: 0, edgeColor: '#ffffff' },
-      ],
-    },
-    streaks_mid: {
-      nodes: [
-        { node: 'noise', scale: 1, scroll: [0, 1], octaves: 1, seed: 9 },
-        { node: 'dissolve', from: 0.4, to: 0.4, edge: 0, edgeColor: '#ffffff' },
-      ],
-    },
-  },
   ...assemble(layers, 'neutral'),
   lights: [
     { id: 'steady', anchor: 'source', phase: 'loop', color: 'element', intensity: [[0, 2], [0.5, 2.4], [1, 2]], range: 3 },

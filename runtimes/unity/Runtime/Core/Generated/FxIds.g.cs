@@ -50,7 +50,7 @@ namespace Tavlei.Fx
         }
         public static class Splash
         {
-            public const string Splash = "splash/splash";
+            public const string SplashId = "splash/splash";
         }
         public static class Status
         {

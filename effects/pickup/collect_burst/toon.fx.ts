@@ -60,7 +60,7 @@ const layers: Layer[] = [
   {
     ...at, id: 'pulse', phase: 'loop', loop: true, maxParticles: 4, lifetime: 0.8, size: 0.68, rate: 1.25, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.9], [0.5, 1.06], [1, 0.9]],
-    col: (p) => bandsAt([[0, p[3], 1]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    col: (p) => bandsAt([[0, p[2], 1]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     // Motes: tiny dots drifting up.
@@ -78,23 +78,23 @@ const layers: Layer[] = [
   },
   {
     // Collect: dark star backing and a near-white star pop for a few frames.
-    ...at, id: 'flash_dark', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.14, size: 1.3, rate: 0, bursts: [{ time: 0, count: 1 }],
+    ...at, id: 'flash_dark', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.14, size: 0.95, rate: 0, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.5], [0.35, 1.2], [1, 0.6]],
     col: (p) => bandsAt([[0, p[0], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
-    ...at, id: 'flash', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.12, size: 0.6, rate: 0, bursts: [{ time: 0, count: 1 }],
+    ...at, id: 'flash', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.12, size: 0.5, rate: 0, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.5], [0.35, 1.2], [1, 0.6]],
     col: (p) => bandsAt([[0, p[3], 1], [0.6, p[2], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
     // Collect: a ring snaps out; dark outline behind a light band.
-    ...at, id: 'ring_dark', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.3, size: 1.85, rate: 0, bursts: [{ time: 0, count: 1 }],
+    ...at, id: 'ring_dark', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.3, size: 1.5, rate: 0, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.25], [0.4, 1.1], [1, 1]],
     col: (p) => bandsAt([[0, p[0], 1], [0.5, p[1], 0.85], [0.8, p[1], 0.5]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
-    ...at, id: 'ring', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.3, size: 1.7, rate: 0, bursts: [{ time: 0, count: 1 }],
+    ...at, id: 'ring', phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.3, size: 1.36, rate: 0, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.25], [0.4, 1.1], [1, 1]],
     col: (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 0.9], [0.75, p[1], 0.7]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
@@ -111,7 +111,7 @@ layers.splice(4, 0, {
   ...at, id: 'glint', phase: 'loop', loop: true, maxParticles: 4, lifetime: 0.46, size: 0.4, rate: 1.5, bursts: [{ time: 0.15, count: 1 }],
   rotation: [0, 0],
   sizeOverLifetime: [[0, 0], [0.18, 1.25], [0.35, 1], [1, 0]],
-  col: (p) => bandsAt([[0, p[4], 1], [0.5, p[3], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+  col: (p) => bandsAt([[0, p[3], 1], [0.5, p[2], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
 });
 
 export default defineEffect({

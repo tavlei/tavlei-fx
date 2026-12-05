@@ -33,6 +33,13 @@ describe('publish', () => {
     expect(readFileSync(join(out, 'runtimes/web/src/generated/ids.ts'), 'utf8')).toMatch(/export type EffectId = [^;]*'projectile\/orb'[^;]*;/);
     expect(readFileSync(join(out, 'runtimes/unity/Runtime/Core/Generated/FxIds.g.cs'), 'utf8')).toContain('Orb = "projectile/orb"');
   });
+  it('C# ids: a variant named like its role gets an Id suffix (a member cannot share its class name)', () => {
+    const out = temp('pub-cs-clash');
+    publish(effects, out);
+    const cs = readFileSync(join(out, 'runtimes/unity/Runtime/Core/Generated/FxIds.g.cs'), 'utf8');
+    expect(cs).toContain('SplashId = "splash/splash"');
+    expect(cs).not.toMatch(/string Splash = /);
+  });
   it('publishes every style of an id to Effects/<role>/<variant>/<style>.fx.json, and lists them per id', () => {
     const src = temp('pub-styles-src');
     const toon = JSON.parse(readFileSync(join(effects, 'projectile/orb/toon.fx.json'), 'utf8'));

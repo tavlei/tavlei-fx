@@ -1,7 +1,7 @@
 // weather/snow, toon: snowfall over the whole view. Intro: the first flakes drift in; loop: bold hard flakes in two
 // sizes (four-point stars and discs) fall in a slow sway, a few shards glint; outro: the fall thins out. Flakes keep a
 // saturated blue mid value so they read on a light background (white flakes vanish there), while the near-white
-// sparkles stay small. Idle intensity: sparse, small, low opacity, so it never hides gameplay. Numbers are art, tuned
+// sparkles stay small. Idle intensity: small, low opacity, so it never hides gameplay. Numbers are art, tuned
 // by eye on the render sheets.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -50,7 +50,7 @@ function assemble(layers: Layer[], def: string) {
 const INTRO = 0.4;
 const LOOP_END = 2.4;
 const END = 2.9;
-const at = { anchor: 'source' as const, shape: { type: 'sphere' as const, radius: 1.7 }, space: 'world' as const, speed: 0 };
+const at = { anchor: 'source' as const, shape: { type: 'sphere' as const, radius: 1.9 }, space: 'world' as const, speed: 0 };
 type Ph = 'intro' | 'loop' | 'outro';
 
 function fall(phase: Ph, k: number): Layer[] {
@@ -58,12 +58,12 @@ function fall(phase: Ph, k: number): Layer[] {
   const common = { ...at, phase, loop, collision: { plane: 'ground' as const, bounce: 0, dampen: 1, lifetimeLoss: 1 }, velocity: [0.15, -0.9, 0] as [number, number, number], noise: { strength: 0.35, frequency: 0.8, scrollSpeed: 0.5, octaves: 1 as const } };
   return [
     {
-      ...common, id: `flakes_${phase}`, maxParticles: 120, lifetime: [1.3, 1.6], size: [0.12, 0.2], rate: loop ? 40 : 0, bursts: loop ? [{ time: 0, count: 30 }] : [{ time: 0, count: Math.round(10 * k) }],
+      ...common, id: `flakes_${phase}`, maxParticles: 260, lifetime: [1.3, 1.6], size: [0.14, 0.24], rate: loop ? 70 : 0, bursts: loop ? [{ time: 0, count: 50 }] : [{ time: 0, count: Math.round(10 * k) }],
       rotation: [0, 90], sizeOverLifetime: [[0, 0], [0.12, 1], [0.85, 1], [1, 0]],
       col: (p) => bandsAt([[0, p[1], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
     },
     {
-      ...common, id: `dots_${phase}`, maxParticles: 120, lifetime: [1.2, 1.5], size: [0.06, 0.1], rate: loop ? 50 : 0, bursts: loop ? [{ time: 0, count: 40 }] : [{ time: 0, count: Math.round(12 * k) }],
+      ...common, id: `dots_${phase}`, maxParticles: 260, lifetime: [1.2, 1.5], size: [0.07, 0.12], rate: loop ? 90 : 0, bursts: loop ? [{ time: 0, count: 70 }] : [{ time: 0, count: Math.round(12 * k) }],
       sizeOverLifetime: [[0, 0], [0.12, 1], [0.85, 1], [1, 0]],
       col: (p) => bandsAt([[0, p[2], 1]]), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     },
@@ -71,13 +71,6 @@ function fall(phase: Ph, k: number): Layer[] {
 }
 
 const layers: Layer[] = [
-  {
-    // Frost mist: big flat puffs that hang in the air, low alpha; they give the loop a steady base.
-    ...at, id: 'mist', phase: 'loop', loop: true, maxParticles: 24, lifetime: 1.6, size: [0.5, 0.8], rate: 12, bursts: [{ time: 0, count: 8 }],
-    shape: { type: 'sphere', radius: 1.6 }, rotation: [0, 360], velocity: [0.1, 0, 0],
-    sizeOverLifetime: [[0, 0.6], [0.3, 1], [0.7, 1], [1, 0.6]],
-    col: (p) => bandsAt([[0, p[3], 0.0], [0.15, p[2], 0.2], [0.85, p[2], 0.2]]), render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  },
   ...fall('intro', 0.6),
   ...fall('loop', 1),
   ...fall('outro', 0.5),
