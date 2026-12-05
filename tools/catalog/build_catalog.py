@@ -282,7 +282,9 @@ def make_brief(tax: dict, role: str, variant: str, element: str, style: str, int
         l1 = f"Status {variant} ({s['kind']}), {element}: {s['overlay']}; start or end flare: {s['proc']}."
     else:
         l1 = f"{r['name']}, variant {variant}, {element}: {_cap(r['description'].rstrip('.'))}. Element look: {e['flavor']}."
-    l2 = f"In play it {READS[role]} Intensity {intensity}: {it['size']} size, {it['saturation']} saturation, {it['silhouette']} silhouette."
+    reads = READS[role]
+    lead = "In play, " if re.match(r"an? ", reads) else "In play it "  # noun phrase vs verb phrase
+    l2 = f"{lead}{reads} Intensity {intensity}: {it['size']} size, {it['saturation']} saturation, {it['silhouette']} silhouette."
     t = st.get("traits", {})
     if t:
         l3 = f"Style {style}: shape {t['shape']}; shading {t['shading']}; motion {t['motion']}."
@@ -304,7 +306,6 @@ def make_cell(tax: dict, role: str, variant: str, element: str, style: str, inte
         "rank": 0,
         "chain": chains_of(tax, role, variant),
         "brief": make_brief(tax, role, variant, element, style, intensity),
-        "status": "todo",
     }
     if core:
         cell["core"] = True
@@ -366,7 +367,7 @@ HEADER = """\
 # Order: core-set cells first (core-set.md order), then demand desc, role, element, style. rank is the position.
 # demand is a ranking weight (guess where marked), not a target. The size of this file is NOT a launch target:
 # launch with the most needed cells, ranked by demand. Owner decides the cut and the style ratio.
-# status: todo | claimed | authored | reviewed | published (the factory moves cells forward; the builder starts at todo).
+# No status here: a cell's status is derived from effects/, factory/ and picks/ (npm run factory -- status <id>).
 """
 
 

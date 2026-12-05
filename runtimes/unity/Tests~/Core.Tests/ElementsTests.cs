@@ -26,6 +26,10 @@ namespace Tavlei.Fx.Core.Tests
             var fx = OrbMin();
             Assert.DoesNotContain("poison", fx.Elements.Keys);
             var emitter = fx.Emitters[0];
+            // a coloured gradient (the fixture's is white, which keeps its value and stays white)
+            emitter.ColorOverLifetime = new FxGradient();
+            emitter.ColorOverLifetime.Keys.Add(new FxGradientKey { T = 0, R = 0.93f, G = 0.35f, B = 0.08f, A = 1 });
+            emitter.ColorOverLifetime.Keys.Add(new FxGradientKey { T = 1, R = 0.64f, G = 0.13f, B = 0.05f, A = 0 });
             var g = Elements.GradientOrTint(fx, emitter.Id, "poison");
             var expected = Tint.Apply(emitter.ColorOverLifetime, Palettes.Ramps["poison"].Ramp);
             Assert.Equal(expected.Keys.Count, g.Keys.Count);

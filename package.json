@@ -13,13 +13,14 @@
     "tools/meshes",
     "tools/cli",
     "tools/gallery",
+    "tools/factory",
     "skills",
     "site"
   ],
   "scripts": {
     "test": "npm run test --workspaces --if-present && npm run test:examples",
     "test:examples": "vitest run --dir examples/vite",
-    "typecheck": "tsc -b spec compiler runtimes/web tools/render tools/parity tools/budget tools/meshes tools/cli tools/gallery skills site",
+    "typecheck": "tsc -b spec compiler runtimes/web tools/render tools/parity tools/budget tools/meshes tools/cli tools/gallery tools/factory skills site",
     "parity": "npm run parity -w @tavlei-fx/parity --",
     "fx:build": "tsx spec/bin/fx-build.ts effects",
     "fx:check": "tsx spec/bin/fx-build.ts --check effects && tsx compiler/bin/gen-shaders.ts --check && tsx compiler/bin/gen-glsl.ts --check",
@@ -28,13 +29,15 @@
     "render": "npm run render -w @tavlei-fx/render --",
     "render:all": "npm run render:all -w @tavlei-fx/render --",
     "render:list": "npm run --silent render:list -w @tavlei-fx/render --",
+    "bench:web": "npm run bench -w @tavlei-fx/render --",
     "parity:batch": "npm run parity:batch -w @tavlei-fx/parity --",
     "parity:calibrate": "npm run parity:calibrate -w @tavlei-fx/parity --",
     "budget": "npm run budget -w @tavlei-fx/budget --",
     "sheet": "npm run sheet -w @tavlei-fx/render --",
     "shaders:gen": "tsx compiler/bin/gen-shaders.ts && tsx compiler/bin/gen-glsl.ts",
     "site:build": "npm run build -w @tavlei-fx/site",
-    "gallery": "npm run dev -w @tavlei-fx/gallery --"
+    "gallery": "npm run dev -w @tavlei-fx/gallery --",
+    "factory": "tsx tools/factory/src/cli.ts"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

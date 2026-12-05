@@ -35,17 +35,38 @@ export function loadMeshFile(file: string): Promise<MeshData> {
   return p;
 }
 
-/** Geometry for a mesh ref: procedural now; a file → a quad now, `onFile(geometry)` once fetched. */
-export function meshGeometry(ref: MeshRef, onFile?: (g: THREE.BufferGeometry) => void): THREE.BufferGeometry {
-  if ('procedural' in ref) return meshFromData(proceduralMesh(ref));
-  if (onFile && typeof fetch === 'function') loadMeshFile(ref.file).then((d) => onFile(meshFromData(d)), (e) => console.error(String(e)));
-  return meshFromData(proceduralMesh({ procedural: 'quad' }));
+const shared = new Map<string, THREE.BufferGeometry>();
+/**
+ * The first geometry built for `key` (emitter id + mesh ref). Every call still builds its own (three draws a random
+ * uuid per geometry, and pinned renders depend on the number of draws) and then takes the shared one: quarks batches
+ * systems only when their geometry is the same object, so the same emitter of many plays draws in one batch. The
+ * emitter id is in the key so that the emitters of one play keep their own batches, as before sharing (equal meshes
+ * of two emitters in one batch would change the draw order of a single play).
+ */
+function canonical(key: string, g: THREE.BufferGeometry): THREE.BufferGeometry {
+  const first = shared.get(key);
+  if (first) {
+    g.dispose();
+    return first;
+  }
+  shared.set(key, g);
+  return g;
+}
+
+/** Geometry for a mesh ref: procedural now; a file → a quad now, `onFile(geometry)` once fetched. With `emitter`, the
+ * same emitter and ref give the same geometry object (shared batches across plays). */
+export function meshGeometry(ref: MeshRef, onFile?: (g: THREE.BufferGeometry) => void, emitter?: string): THREE.BufferGeometry {
+  const one = (key: string, g: THREE.BufferGeometry) => (emitter === undefined ? g : canonical(JSON.stringify([emitter, key]), g));
+  if ('procedural' in ref) return one(JSON.stringify(ref), meshFromData(proceduralMesh(ref)));
+  if (onFile && typeof fetch === 'function')
+    loadMeshFile(ref.file).then((d) => onFile(one(`file:${ref.file}`, meshFromData(d))), (e) => console.error(String(e)));
+  return one('quad', meshFromData(proceduralMesh({ procedural: 'quad' })));
 }
 
 export function applyMesh(params: QuarksSystemParams, em: Emitter, onFile?: (g: THREE.BufferGeometry) => void): void {
   if (em.render.mode !== 'mesh' || !em.render.mesh) return;
   params.renderMode = RenderMode.Mesh;
-  params.instancingGeometry = meshGeometry(em.render.mesh, onFile);
+  params.instancingGeometry = meshGeometry(em.render.mesh, onFile, em.id);
   const r = em.rotation3d;
   if (r) params.startRotation = new EulerGenerator(toValue(r[0], DEG), toValue(r[1], DEG), toValue(r[2], DEG), 'XYZ');
 }

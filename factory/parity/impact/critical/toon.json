@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:21:55.167Z",
+  "engines": {
+    "unity": "fail",
+    "web": "pass"
+  },
+  "failures": [
+    "neutral: frame_05.png: iou 0.153 < 0.5",
+    "neutral: frame_05.png: centroidPx 36.1 > 16",
+    "neutral: frame_06.png: iou 0.108 < 0.5",
+    "neutral: frame_06.png: centroidPx 21.6 > 16",
+    "neutral: frame_07.png: iou 0.077 < 0.5"
+  ],
+  "fxHash": "f37b114cc135dfa1db1c6844507f4c29493a8dda5923dd388c6c45a6ec13935c",
+  "key": {
+    "id": "impact/critical",
+    "style": "toon"
+  },
+  "thresholds": "210d3524c74633256591726a131269c9e9326e41"
+}

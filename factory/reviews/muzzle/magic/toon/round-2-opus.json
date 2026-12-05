@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:23:54.629Z",
+  "critic": "opus",
+  "fxHash": "400e12fdbc312dbd4b12be1548ba2db67a69e6641ee26b042c7399881a89cd57",
+  "key": {
+    "id": "muzzle/magic",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/magic",
+    "fixes": [
+      {
+        "change": "give the flash a forward-pointing cone/teardrop shape along the shot axis (frames 1-4) instead of a radially symmetric star; a muzzle needs a clear direction",
+        "criterion": "readability",
+        "layer": "flash"
+      },
+      {
+        "change": "expand the ring over frames 3-6 and stagger its death; it holds the same size for four frames and vanishes together with the inner blobs between 6 and 7",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "raise the value of the dark navy blobs inside the ring (frames 3-6); on the light sheet they read as black ink stains and muddy the core",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "The effect reads as a radial ring burst, not a muzzle flash: the star (1-2) and ring (3-6) are symmetric with no forward direction. The ring keeps one size for frames 3-6, then ring and inner blobs vanish at once (6->7), leaving only a small puff for half the duration (7-12). On the light sheet the inner navy blobs look like black stains and the ring gets a grey soft halo (5-6).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

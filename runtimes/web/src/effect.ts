@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { BatchedRenderer, ParticleSystem, type BaseBatchedRenderer } from 'three.quarks';
+import { ParticleSystem } from 'three.quarks';
 import {
   anchorPosition,
   notFound,
@@ -17,13 +17,12 @@ import {
   type Vec3,
 } from '@tavlei-fx/spec';
 import { toQuarksConfig } from './quarks-map';
-import { patchBatches } from './quarks-patch';
-import { WebGPUBatchedRenderer } from 'three.quarks/webgpu';
-import { hookBatches } from './material-hook';
+import { FxBatch, type Lane } from './batch';
 import { setMaterialTime } from './material';
 import { getTextures, touchTextures } from './textures';
 import { ClockDriver } from './clock-driver';
 import { subDuration, wireSubEmitters } from './modules/sub-emitters';
+import { capParticles } from './modules/max-particles';
 import { createLights, updateLights, type FxLight } from './modules/lights';
 import { palettes as defaultPalettes } from './generated/palettes';
 
@@ -34,7 +33,9 @@ export type Target = Vec3 | THREE.Object3D;
  * `element`: a key of `fx.elements`, else any taxonomy element (tint fallback onto its ramp); default
  * `fx.defaultElement`. `palettes`: element ramps (default: the generated taxonomy palettes). `kind`: material path of
  * the renderer that draws the effect ('glsl' = classic WebGLRenderer, default; 'tsl' = WebGPURenderer); pick it with
- * `rendererKind(renderer)`.
+ * `rendererKind(renderer)`. `batch`: draw in a shared `FxBatch` (many plays, one set of batches; its `kind` wins);
+ * the caller adds `batch.object` to the scene and calls `batch.flush()` once per frame after stepping. Without it the
+ * play owns its batches (inside `object`) and fills them in `step`.
  */
 export type PlayOptions = {
   element?: string;
@@ -43,6 +44,7 @@ export type PlayOptions = {
   seed?: number;
   palettes?: Record<string, ElementRamp>;
   kind?: 'glsl' | 'tsl';
+  batch?: FxBatch;
 };
 
 export interface FxInstance {
@@ -83,7 +85,7 @@ export function playFx(fx: Fxir, opts: PlayOptions): FxInstance {
   const ramp = rampOrNull(pal, element, fx.style);
   // tint fallback (an element the effect does not define): authored material ramps follow the element too
   const materials = !fx.elements[element] && ramp ? tintMaterials(fx.materials, ramp) : fx.materials;
-  return new Instance(fx, gradientsFor(fx, element, pal), ramp, materials, opts, opts.kind ?? 'glsl');
+  return new Instance(fx, gradientsFor(fx, element, pal), ramp, materials, opts, opts.batch?.kind ?? opts.kind ?? 'glsl');
 }
 
 /** Emitter id → gradient. An element of the effect uses its overrides; any other taxonomy element tints every emitter's
@@ -129,7 +131,10 @@ class Instance implements FxInstance {
   private moving: boolean;
   private listeners = new Map<FxEvent['kind'], ((e: FxEvent) => void)[]>();
   private anchors = {} as Record<(typeof ANCHORS)[number], THREE.Object3D>;
-  private renderer: BaseBatchedRenderer;
+  /** The batches this play draws in: its own, or a shared one (`PlayOptions.batch`). */
+  private batch: FxBatch;
+  private own: boolean;
+  private lane: Lane;
   private from: TargetReader;
   private to: TargetReader;
   private fxLights: FxLight[];
@@ -148,14 +153,16 @@ class Instance implements FxInstance {
     private kind: 'glsl' | 'tsl',
   ) {
     // Creation order matters for determinism: three draws Math.random for every uuid (stage 0 sheets are pinned).
-    // WebGPU batches in linear colour: the same FXIR render semantics as the patched GLSL shaders (quarks-patch.ts)
-    this.renderer = kind === 'tsl' ? new WebGPUBatchedRenderer({ colorSpaceMode: 'linear' }) : new BatchedRenderer();
+    // (a shared batch was made by the caller before this play: the same draw order as an own one made here)
+    this.own = !opts.batch;
+    this.batch = opts.batch ?? new FxBatch(kind);
     this.clock = new ClockDriver(fx);
     this.moving = fx.motion.kind !== 'none';
     this.from = new TargetReader(opts.from, !this.moving);
     this.to = new TargetReader(opts.to, fx.motion.kind === 'homing' || !this.moving);
     this.object.name = `fx:${fx.id}`;
-    this.object.add(this.renderer);
+    if (this.own) this.object.add(this.batch.object);
+    this.lane = this.batch.lane(this.object);
     for (const a of ANCHORS) {
       const o = new THREE.Object3D();
       o.name = `anchor:${a}`;
@@ -177,20 +184,16 @@ class Instance implements FxInstance {
       params.duration = em.sub ? subDuration(em) : phase ? Math.max(phase.end - phase.start, 1e-6) : fx.duration;
       params.onlyUsedByOther = true; // emits only inside its phase window (sub emitters: only through the parent)
       const sys = new ParticleSystem(params);
+      capParticles(sys, em.maxParticles);
       this.anchors[em.anchor].add(sys.emitter);
-      this.renderer.addSystem(sys);
+      this.lane.addSystem(sys);
       this.systems.push(sys);
       this.entered.push(false);
     });
     wireSubEmitters(fx, this.systems);
     this.fxLights = createLights(fx, this.anchors, ramp);
     this.aim();
-    this.patch();
-  }
-
-  private patch(): void {
-    if (this.kind === 'glsl') patchBatches(this.renderer as BatchedRenderer);
-    hookBatches(this.renderer);
+    this.batch.patch();
   }
 
   get time(): number {
@@ -246,6 +249,7 @@ class Instance implements FxInstance {
 
   dispose(): void {
     for (const sys of this.systems) sys.dispose();
+    this.batch.release(this.lane);
     this.object.removeFromParent();
   }
 
@@ -293,8 +297,9 @@ class Instance implements FxInstance {
     this.restart.clear();
     // quarks removes systems that are not in a Scene, so particles only advance once the object is added to one
     if (inScene(this.object)) {
-      this.renderer.update(dt);
-      this.patch(); // quarks may rebuild batches when systems re-register
+      this.lane.attach();
+      this.lane.update(dt);
+      if (this.own) this.batch.flush(); // a shared batch is flushed once per frame by its owner
     }
     const events = this.clock.advance(dt);
     for (const sys of this.systems) setMaterialTime(sys.material, this.clock.elapsed); // drawn after this step

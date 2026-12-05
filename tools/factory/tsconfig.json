@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "outDir": "../../out/tsc/factory",
+    "types": ["node"],
+    "lib": ["ES2022", "DOM"],
+    "resolveJsonModule": true
+  },
+  "include": ["src", "test", "rules.json", "../parity/src", "../budget/src", "../render/src", "../../runtimes/web/src", "../../compiler/test-vectors/nodes.json"],
+  "references": [{ "path": "../../compiler" }, { "path": "../../spec" }]
+}

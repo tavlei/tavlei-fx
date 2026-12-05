@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:30:58.360Z",
+  "critic": "opus",
+  "fxHash": "480a01f37ae5206f14333a4f0c17e442d0d103c80a7ea57e5f58e95adc23e5f5",
+  "key": {
+    "id": "dash/dash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "dash/dash",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "All four elements now read as a dash: a wind-up ring in frame 2, one large leading crescent with banded speed streaks and a dust trail moving right in frames 3-7, an arrival star in frame 8 and a small ring that fades over frames 9-10. The crescent is the brightest, clearest shape and holds its outline on the light sheet (frames 4-7); the arrival ring stays smaller than the body. Weak spots: the anticipation motes in frame 1 are barely visible, the crescent turns translucent as it fades in frame 7 (light sheet), and the arrival dust puffs are still on screen in frame 12.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

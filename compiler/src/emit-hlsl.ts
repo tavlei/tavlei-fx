@@ -24,7 +24,8 @@ export function hlslExpr(e: Expr, names: Map<Expr, string> = new Map(), top = tr
     case 'param':
       return e.type === 'vec2' ? `${e.name}.xy` : e.name;
     case 'sample': {
-      if (e.tex === 'scene') return `float4(SampleSceneColor(${r(e.uv)}), 1.0)`; // URP _CameraOpaqueTexture
+      // the scene behind: _TfxSceneColor (copied after the other transparents) or URP's _CameraOpaqueTexture
+      if (e.tex === 'scene') return `float4(tfxSceneColor(${r(e.uv)}, afterTransparents), 1.0)`;
       const t = e.tex === 'base' ? BASE_TEX : RAMP_TEX;
       return `SAMPLE_TEXTURE2D(${t}, sampler${t}, ${r(e.uv)})`;
     }
@@ -99,6 +100,27 @@ float tfxValueNoise(float2 uv, float octaves, float seed)
     return sum / norm;
 }`;
 
+/** One pass over the shared HLSLINCLUDE program; after = refraction samples _TfxSceneColor. */
+function pass(name: string, lightMode: string, after: boolean): string {
+  return `        Pass
+        {
+            Name "${name}"
+            Tags { "LightMode" = "${lightMode}" }
+            Blend [_SrcBlend] [_DstBlend]
+            ZWrite Off
+            Cull [_TfxCull]
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+${NODE_ORDER.map((n) => `            #pragma shader_feature_local ${NODES[n].keyword}`).join('\n')}
+
+            half4 Frag(Varyings IN) : SV_Target { return TfxFrag(IN, ${after}); }
+            ENDHLSL
+        }`;
+}
+
 const ind = (s: string, pad: string) => s.split('\n').map((l) => (l ? pad + l : l)).join('\n');
 
 /** Every node parameter in NODE_ORDER; vec2 and vec4 parameters are float4 properties. */
@@ -118,9 +140,12 @@ export function emitHlsl(): string {
     '[Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst blend", Float) = 1',
     // FXIR render.cull (mesh emitters; the builder sets it). Default Off: billboards draw whatever their winding.
     '[Enum(UnityEngine.Rendering.CullMode)] _TfxCull ("Cull", Float) = 0',
+    // FXIR render.intensity (the builder sets it). Unity keeps particle colours as Color32, which clamps at 1, so the
+    // multiplier rides on the material instead of the vertex colour (the web multiplies the vertex colour).
+    '_TfxColorScale ("Colour scale (render.intensity)", Float) = 1',
     ...params.map((p) => (p.vec ? `${p.name} ("${p.name}", Vector) = (0, 0, 0, 0)` : `${p.name} ("${p.name}", Float) = 0`)),
   ];
-  const cbuffer = [`float ${TIME_PARAM};`, 'float _SrcBlend;', 'float _DstBlend;', 'float _TfxCull;',
+  const cbuffer = [`float ${TIME_PARAM};`, 'float _SrcBlend;', 'float _DstBlend;', 'float _TfxCull;', 'float _TfxColorScale;',
     ...params.map((p) => `${p.vec ? 'float4' : 'float'} ${p.name};`)];
   const inputLines: Record<keyof typeof INPUTS, string> = {
     uv: 'IN.uvs.xy',
@@ -153,73 +178,76 @@ ${props.map((p) => `        ${p}`).join('\n')}
     SubShader
     {
         Tags { "RenderType" = "Transparent" "Queue" = "Transparent" "RenderPipeline" = "UniversalPipeline" "IgnoreProjector" = "True" "PreviewType" = "Plane" }
-        Pass
+
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
+
+        TEXTURE2D(${BASE_TEX}); SAMPLER(sampler${BASE_TEX});
+        TEXTURE2D(${RAMP_TEX}); SAMPLER(sampler${RAMP_TEX});
+        // The scene behind for refraction, copied after the other transparents by the TavleiFxRefraction pass
+        // (Tavlei.Fx.Urp FxRefractionPass). Without that pass refraction falls back to URP's opaque texture.
+        TEXTURE2D_X(_TfxSceneColor);
+
+        CBUFFER_START(UnityPerMaterial)
+${cbuffer.map((l) => `            ${l}`).join('\n')}
+        CBUFFER_END
+
+        struct Attributes
         {
-            Name "TavleiFxParticle"
-            Tags { "LightMode" = "UniversalForward" }
-            Blend [_SrcBlend] [_DstBlend]
-            ZWrite Off
-            Cull [_TfxCull]
+            float4 positionOS : POSITION;
+            float3 normalOS : NORMAL;
+            float4 color : COLOR;
+            float4 uvs : TEXCOORD0;
+            float2 blendAge : TEXCOORD1;
+        };
 
-            HLSLPROGRAM
-            #pragma target 3.5
-            #pragma vertex Vert
-            #pragma fragment Frag
-${NODE_ORDER.map((n) => `            #pragma shader_feature_local ${NODES[n].keyword}`).join('\n')}
+        struct Varyings
+        {
+            float4 positionCS : SV_POSITION;
+            float4 color : COLOR;
+            float4 uvs : TEXCOORD0;
+            float2 blendAge : TEXCOORD1;
+            float3 normalWS : TEXCOORD2;
+            float3 viewWS : TEXCOORD3;
+            float4 screenPos : TEXCOORD4;
+        };
 
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
-
-            TEXTURE2D(${BASE_TEX}); SAMPLER(sampler${BASE_TEX});
-            TEXTURE2D(${RAMP_TEX}); SAMPLER(sampler${RAMP_TEX});
-
-            CBUFFER_START(UnityPerMaterial)
-${cbuffer.map((l) => `                ${l}`).join('\n')}
-            CBUFFER_END
-
-            struct Attributes
-            {
-                float4 positionOS : POSITION;
-                float3 normalOS : NORMAL;
-                float4 color : COLOR;
-                float4 uvs : TEXCOORD0;
-                float2 blendAge : TEXCOORD1;
-            };
-
-            struct Varyings
-            {
-                float4 positionCS : SV_POSITION;
-                float4 color : COLOR;
-                float4 uvs : TEXCOORD0;
-                float2 blendAge : TEXCOORD1;
-                float3 normalWS : TEXCOORD2;
-                float3 viewWS : TEXCOORD3;
-                float4 screenPos : TEXCOORD4;
-            };
-
-            Varyings Vert(Attributes IN)
-            {
-                Varyings o;
-                VertexPositionInputs p = GetVertexPositionInputs(IN.positionOS.xyz);
-                o.positionCS = p.positionCS;
-                o.color = IN.color;
-                o.uvs = IN.uvs;
-                o.blendAge = IN.blendAge;
-                o.normalWS = TransformObjectToWorldNormal(IN.normalOS);
-                o.viewWS = GetWorldSpaceViewDir(p.positionWS);
-                o.screenPos = ComputeScreenPos(p.positionCS);
-                return o;
-            }
-
-${ind(HASH, '            ')}
-
-            half4 Frag(Varyings IN) : SV_Target
-            {
-${ind(frag, '                ')}
-            }
-            ENDHLSL
+        Varyings Vert(Attributes IN)
+        {
+            Varyings o;
+            VertexPositionInputs p = GetVertexPositionInputs(IN.positionOS.xyz);
+            o.positionCS = p.positionCS;
+            o.color = float4(IN.color.rgb * _TfxColorScale, IN.color.a);
+            o.uvs = IN.uvs;
+            o.blendAge = IN.blendAge;
+            o.normalWS = TransformObjectToWorldNormal(IN.normalOS);
+            o.viewWS = GetWorldSpaceViewDir(p.positionWS);
+            o.screenPos = ComputeScreenPos(p.positionCS);
+            return o;
         }
+
+${ind(HASH, '        ')}
+
+        float3 tfxSceneColor(float2 uv, bool afterTransparents)
+        {
+            if (afterTransparents) return SAMPLE_TEXTURE2D_X(_TfxSceneColor, sampler_LinearClamp, UnityStereoTransformScreenSpaceTex(uv)).rgb;
+            return SampleSceneColor(uv);
+        }
+
+        half4 TfxFrag(Varyings IN, bool afterTransparents)
+        {
+${ind(frag, '            ')}
+        }
+        ENDHLSL
+
+        // Every material draws here, in URP's transparent pass. A refraction material turns this pass off while the
+        // TavleiFxRefraction pass is installed (FxRefraction), so it draws once, after the other transparents.
+${pass('TavleiFxParticle', 'UniversalForward', false)}
+
+        // Refraction after transparents: drawn by FxRefractionPass after it copies the camera colour into _TfxSceneColor.
+${pass('TavleiFxRefraction', 'TavleiFxRefraction', true)}
     }
 }
 `;

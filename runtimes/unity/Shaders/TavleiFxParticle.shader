@@ -12,6 +12,7 @@ Shader "Tavlei/FX/Particle"
         [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src blend", Float) = 5
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst blend", Float) = 1
         [Enum(UnityEngine.Rendering.CullMode)] _TfxCull ("Cull", Float) = 0
+        _TfxColorScale ("Colour scale (render.intensity)", Float) = 1
         _TfxFlipbookBlend ("_TfxFlipbookBlend", Float) = 0
         _TfxDistortionStrength ("_TfxDistortionStrength", Float) = 0
         _TfxDistortionScale ("_TfxDistortionScale", Float) = 0
@@ -37,6 +38,239 @@ Shader "Tavlei/FX/Particle"
     SubShader
     {
         Tags { "RenderType" = "Transparent" "Queue" = "Transparent" "RenderPipeline" = "UniversalPipeline" "IgnoreProjector" = "True" "PreviewType" = "Plane" }
+
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
+
+        TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
+        TEXTURE2D(_TfxRampTex); SAMPLER(sampler_TfxRampTex);
+        // The scene behind for refraction, copied after the other transparents by the TavleiFxRefraction pass
+        // (Tavlei.Fx.Urp FxRefractionPass). Without that pass refraction falls back to URP's opaque texture.
+        TEXTURE2D_X(_TfxSceneColor);
+
+        CBUFFER_START(UnityPerMaterial)
+            float _TfxTime;
+            float _SrcBlend;
+            float _DstBlend;
+            float _TfxCull;
+            float _TfxColorScale;
+            float _TfxFlipbookBlend;
+            float _TfxDistortionStrength;
+            float _TfxDistortionScale;
+            float4 _TfxDistortionScroll;
+            float _TfxNoiseScale;
+            float4 _TfxNoiseScroll;
+            float _TfxNoiseOctaves;
+            float _TfxNoiseSeed;
+            float4 _TfxRampInput;
+            float _TfxDissolveFrom;
+            float _TfxDissolveTo;
+            float _TfxDissolveEdge;
+            float4 _TfxDissolveEdgeColor;
+            float _TfxFresnelPower;
+            float _TfxFresnelBias;
+            float _TfxSoftDistance;
+            float _TfxEmissiveIntensity;
+            float _TfxRefractionStrength;
+            float _TfxRefractionScale;
+            float4 _TfxRefractionScroll;
+            float4 _TfxRefractionSource;
+        CBUFFER_END
+
+        struct Attributes
+        {
+            float4 positionOS : POSITION;
+            float3 normalOS : NORMAL;
+            float4 color : COLOR;
+            float4 uvs : TEXCOORD0;
+            float2 blendAge : TEXCOORD1;
+        };
+
+        struct Varyings
+        {
+            float4 positionCS : SV_POSITION;
+            float4 color : COLOR;
+            float4 uvs : TEXCOORD0;
+            float2 blendAge : TEXCOORD1;
+            float3 normalWS : TEXCOORD2;
+            float3 viewWS : TEXCOORD3;
+            float4 screenPos : TEXCOORD4;
+        };
+
+        Varyings Vert(Attributes IN)
+        {
+            Varyings o;
+            VertexPositionInputs p = GetVertexPositionInputs(IN.positionOS.xyz);
+            o.positionCS = p.positionCS;
+            o.color = float4(IN.color.rgb * _TfxColorScale, IN.color.a);
+            o.uvs = IN.uvs;
+            o.blendAge = IN.blendAge;
+            o.normalWS = TransformObjectToWorldNormal(IN.normalOS);
+            o.viewWS = GetWorldSpaceViewDir(p.positionWS);
+            o.screenPos = ComputeScreenPos(p.positionCS);
+            return o;
+        }
+
+        // T5 integer hash (32-bit unsigned) and tileable value noise, period 8 cells; fbm up to 4 octaves.
+        uint tfxHash(uint x, uint y, uint s)
+        {
+            uint h = x * 374761393u + y * 668265263u + s * 2246822519u;
+            h = (h ^ (h >> 13)) * 1274126177u;
+            return h ^ (h >> 16);
+        }
+        float tfxLattice(float2 cell, uint s)
+        {
+            float2 w = cell - 8.0 * floor(cell / 8.0);
+            return float(tfxHash((uint)w.x, (uint)w.y, s)) * (1.0 / 4294967296.0);
+        }
+        float tfxValueNoise1(float2 p, uint s)
+        {
+            float2 i = floor(p);
+            float2 f = p - i;
+            float2 w = f * f * (3.0 - 2.0 * f);
+            float a = lerp(tfxLattice(i, s), tfxLattice(i + float2(1.0, 0.0), s), w.x);
+            float b = lerp(tfxLattice(i + float2(0.0, 1.0), s), tfxLattice(i + float2(1.0, 1.0), s), w.x);
+            return lerp(a, b, w.y);
+        }
+        float tfxValueNoise(float2 uv, float octaves, float seed)
+        {
+            uint s = (uint)max(seed, 0.0);
+            float sum = 0.0;
+            float norm = 0.0;
+            [unroll] for (int k = 0; k < 4; k++)
+            {
+                float w = (k == 0 ? 1.0 : step(k + 0.5, octaves)) * exp2(-k);
+                sum += w * tfxValueNoise1(uv * (8.0 * exp2(k)), s + (uint)k);
+                norm += w;
+            }
+            return sum / norm;
+        }
+
+        float3 tfxSceneColor(float2 uv, bool afterTransparents)
+        {
+            if (afterTransparents) return SAMPLE_TEXTURE2D_X(_TfxSceneColor, sampler_LinearClamp, UnityStereoTransformScreenSpaceTex(uv)).rgb;
+            return SampleSceneColor(uv);
+        }
+
+        half4 TfxFrag(Varyings IN, bool afterTransparents)
+        {
+            float2 i_uv = IN.uvs.xy;
+            float2 i_uv2 = IN.uvs.zw;
+            float i_frameBlend = IN.blendAge.x;
+            float4 i_color = IN.color;
+            float i_age = IN.blendAge.y;
+            float i_ndotv = abs(dot(normalize(IN.normalWS), normalize(IN.viewWS)));
+            float i_depthFade = LinearEyeDepth(SampleSceneDepth(IN.screenPos.xy / IN.screenPos.w), _ZBufferParams) - IN.screenPos.w;
+            float i_time = _TfxTime;
+            float2 i_screenUv = IN.screenPos.xy / IN.screenPos.w;
+            float2 uv = i_uv;
+            float2 uv2 = i_uv2;
+            float3 rgb = i_color.rgb;
+            float alpha = i_color.a;
+            float mask = 1.0;
+            // flipbook: no state change of its own
+            // distortion
+            #if defined(_TFX_DISTORTION)
+            {
+                float2 t0 = ((uv * _TfxDistortionScale) + (i_time * _TfxDistortionScroll.xy));
+                float t1 = tfxValueNoise(t0, 1.0, 0.0);
+                float t2 = tfxValueNoise(t0, 1.0, 1.0);
+                float2 t3 = ((float2(t1, t2) - 0.5) * _TfxDistortionStrength);
+                float2 n_uv = (uv + t3);
+                float2 n_uv2 = (uv2 + t3);
+                uv = n_uv;
+                uv2 = n_uv2;
+            }
+            #endif
+            // base_flipbook
+            #if defined(_TFX_FLIPBOOK)
+            {
+                float4 t0 = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv);
+                float4 t1 = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv2);
+                float4 t2 = lerp(t0, t1, (i_frameBlend * _TfxFlipbookBlend));
+                float3 n_rgb = (rgb * t2.rgb);
+                float n_alpha = (alpha * t2.a);
+                rgb = n_rgb;
+                alpha = n_alpha;
+            }
+            #endif
+            // base
+            #if !defined(_TFX_FLIPBOOK)
+            {
+                float4 t0 = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv);
+                float3 n_rgb = (rgb * t0.rgb);
+                float n_alpha = (alpha * t0.a);
+                rgb = n_rgb;
+                alpha = n_alpha;
+            }
+            #endif
+            // noise
+            #if defined(_TFX_NOISE)
+            {
+                float t0 = tfxValueNoise(((uv * _TfxNoiseScale) + (i_time * _TfxNoiseScroll.xy)), _TfxNoiseOctaves, _TfxNoiseSeed);
+                float n_mask = t0;
+                mask = n_mask;
+            }
+            #endif
+            // ramp
+            #if defined(_TFX_RAMP)
+            {
+                float4 t0 = SAMPLE_TEXTURE2D(_TfxRampTex, sampler_TfxRampTex, float2(dot(float3(mask, alpha, dot(rgb, float3(0.2126, 0.7152, 0.0722))), _TfxRampInput.xyz), 0.5));
+                float3 n_rgb = t0.rgb;
+                rgb = n_rgb;
+            }
+            #endif
+            // dissolve
+            #if defined(_TFX_DISSOLVE)
+            {
+                float t0 = lerp(_TfxDissolveFrom, _TfxDissolveTo, i_age);
+                float3 n_rgb = lerp(rgb, _TfxDissolveEdgeColor.rgb, (1.0 - smoothstep(t0, (t0 + max(_TfxDissolveEdge, 0.00001)), mask)));
+                float n_alpha = (alpha * step(t0, mask));
+                rgb = n_rgb;
+                alpha = n_alpha;
+            }
+            #endif
+            // fresnel
+            #if defined(_TFX_FRESNEL)
+            {
+                float n_alpha = (alpha * (_TfxFresnelBias + ((1.0 - _TfxFresnelBias) * pow(saturate((1.0 - i_ndotv)), _TfxFresnelPower))));
+                alpha = n_alpha;
+            }
+            #endif
+            // soft
+            #if defined(_TFX_SOFT)
+            {
+                float n_alpha = (alpha * saturate((i_depthFade / _TfxSoftDistance)));
+                alpha = n_alpha;
+            }
+            #endif
+            // emissive
+            #if defined(_TFX_EMISSIVE)
+            {
+                float3 n_rgb = (rgb * _TfxEmissiveIntensity);
+                rgb = n_rgb;
+            }
+            #endif
+            // refraction
+            #if defined(_TFX_REFRACTION)
+            {
+                float2 t0 = ((uv * _TfxRefractionScale) + (i_time * _TfxRefractionScroll.xy));
+                float t1 = tfxValueNoise(t0, 1.0, 2.0);
+                float t2 = tfxValueNoise(t0, 1.0, 3.0);
+                float4 t3 = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv);
+                float4 t4 = float4(tfxSceneColor((i_screenUv + ((((((float2(t1, t2) - 0.5) * 2.0) * _TfxRefractionSource.x) + (((uv - 0.5) * 2.0) * _TfxRefractionSource.y)) + (((t3.xy * 2.0) - 1.0) * _TfxRefractionSource.z)) * (_TfxRefractionStrength * alpha))), afterTransparents), 1.0);
+                float3 n_rgb = (t4.rgb * rgb);
+                rgb = n_rgb;
+            }
+            #endif
+            return half4(rgb, alpha);
+        }
+        ENDHLSL
+
+        // Every material draws here, in URP's transparent pass. A refraction material turns this pass off while the
+        // TavleiFxRefraction pass is installed (FxRefraction), so it draws once, after the other transparents.
         Pass
         {
             Name "TavleiFxParticle"
@@ -59,223 +293,34 @@ Shader "Tavlei/FX/Particle"
             #pragma shader_feature_local _TFX_EMISSIVE
             #pragma shader_feature_local _TFX_REFRACTION
 
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
+            half4 Frag(Varyings IN) : SV_Target { return TfxFrag(IN, false); }
+            ENDHLSL
+        }
 
-            TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
-            TEXTURE2D(_TfxRampTex); SAMPLER(sampler_TfxRampTex);
+        // Refraction after transparents: drawn by FxRefractionPass after it copies the camera colour into _TfxSceneColor.
+        Pass
+        {
+            Name "TavleiFxRefraction"
+            Tags { "LightMode" = "TavleiFxRefraction" }
+            Blend [_SrcBlend] [_DstBlend]
+            ZWrite Off
+            Cull [_TfxCull]
 
-            CBUFFER_START(UnityPerMaterial)
-                float _TfxTime;
-                float _SrcBlend;
-                float _DstBlend;
-                float _TfxCull;
-                float _TfxFlipbookBlend;
-                float _TfxDistortionStrength;
-                float _TfxDistortionScale;
-                float4 _TfxDistortionScroll;
-                float _TfxNoiseScale;
-                float4 _TfxNoiseScroll;
-                float _TfxNoiseOctaves;
-                float _TfxNoiseSeed;
-                float4 _TfxRampInput;
-                float _TfxDissolveFrom;
-                float _TfxDissolveTo;
-                float _TfxDissolveEdge;
-                float4 _TfxDissolveEdgeColor;
-                float _TfxFresnelPower;
-                float _TfxFresnelBias;
-                float _TfxSoftDistance;
-                float _TfxEmissiveIntensity;
-                float _TfxRefractionStrength;
-                float _TfxRefractionScale;
-                float4 _TfxRefractionScroll;
-                float4 _TfxRefractionSource;
-            CBUFFER_END
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma shader_feature_local _TFX_FLIPBOOK
+            #pragma shader_feature_local _TFX_DISTORTION
+            #pragma shader_feature_local _TFX_NOISE
+            #pragma shader_feature_local _TFX_RAMP
+            #pragma shader_feature_local _TFX_DISSOLVE
+            #pragma shader_feature_local _TFX_FRESNEL
+            #pragma shader_feature_local _TFX_SOFT
+            #pragma shader_feature_local _TFX_EMISSIVE
+            #pragma shader_feature_local _TFX_REFRACTION
 
-            struct Attributes
-            {
-                float4 positionOS : POSITION;
-                float3 normalOS : NORMAL;
-                float4 color : COLOR;
-                float4 uvs : TEXCOORD0;
-                float2 blendAge : TEXCOORD1;
-            };
-
-            struct Varyings
-            {
-                float4 positionCS : SV_POSITION;
-                float4 color : COLOR;
-                float4 uvs : TEXCOORD0;
-                float2 blendAge : TEXCOORD1;
-                float3 normalWS : TEXCOORD2;
-                float3 viewWS : TEXCOORD3;
-                float4 screenPos : TEXCOORD4;
-            };
-
-            Varyings Vert(Attributes IN)
-            {
-                Varyings o;
-                VertexPositionInputs p = GetVertexPositionInputs(IN.positionOS.xyz);
-                o.positionCS = p.positionCS;
-                o.color = IN.color;
-                o.uvs = IN.uvs;
-                o.blendAge = IN.blendAge;
-                o.normalWS = TransformObjectToWorldNormal(IN.normalOS);
-                o.viewWS = GetWorldSpaceViewDir(p.positionWS);
-                o.screenPos = ComputeScreenPos(p.positionCS);
-                return o;
-            }
-
-            // T5 integer hash (32-bit unsigned) and tileable value noise, period 8 cells; fbm up to 4 octaves.
-            uint tfxHash(uint x, uint y, uint s)
-            {
-                uint h = x * 374761393u + y * 668265263u + s * 2246822519u;
-                h = (h ^ (h >> 13)) * 1274126177u;
-                return h ^ (h >> 16);
-            }
-            float tfxLattice(float2 cell, uint s)
-            {
-                float2 w = cell - 8.0 * floor(cell / 8.0);
-                return float(tfxHash((uint)w.x, (uint)w.y, s)) * (1.0 / 4294967296.0);
-            }
-            float tfxValueNoise1(float2 p, uint s)
-            {
-                float2 i = floor(p);
-                float2 f = p - i;
-                float2 w = f * f * (3.0 - 2.0 * f);
-                float a = lerp(tfxLattice(i, s), tfxLattice(i + float2(1.0, 0.0), s), w.x);
-                float b = lerp(tfxLattice(i + float2(0.0, 1.0), s), tfxLattice(i + float2(1.0, 1.0), s), w.x);
-                return lerp(a, b, w.y);
-            }
-            float tfxValueNoise(float2 uv, float octaves, float seed)
-            {
-                uint s = (uint)max(seed, 0.0);
-                float sum = 0.0;
-                float norm = 0.0;
-                [unroll] for (int k = 0; k < 4; k++)
-                {
-                    float w = (k == 0 ? 1.0 : step(k + 0.5, octaves)) * exp2(-k);
-                    sum += w * tfxValueNoise1(uv * (8.0 * exp2(k)), s + (uint)k);
-                    norm += w;
-                }
-                return sum / norm;
-            }
-
-            half4 Frag(Varyings IN) : SV_Target
-            {
-                float2 i_uv = IN.uvs.xy;
-                float2 i_uv2 = IN.uvs.zw;
-                float i_frameBlend = IN.blendAge.x;
-                float4 i_color = IN.color;
-                float i_age = IN.blendAge.y;
-                float i_ndotv = abs(dot(normalize(IN.normalWS), normalize(IN.viewWS)));
-                float i_depthFade = LinearEyeDepth(SampleSceneDepth(IN.screenPos.xy / IN.screenPos.w), _ZBufferParams) - IN.screenPos.w;
-                float i_time = _TfxTime;
-                float2 i_screenUv = IN.screenPos.xy / IN.screenPos.w;
-                float2 uv = i_uv;
-                float2 uv2 = i_uv2;
-                float3 rgb = i_color.rgb;
-                float alpha = i_color.a;
-                float mask = 1.0;
-                // flipbook: no state change of its own
-                // distortion
-                #if defined(_TFX_DISTORTION)
-                {
-                    float2 t0 = ((uv * _TfxDistortionScale) + (i_time * _TfxDistortionScroll.xy));
-                    float t1 = tfxValueNoise(t0, 1.0, 0.0);
-                    float t2 = tfxValueNoise(t0, 1.0, 1.0);
-                    float2 t3 = ((float2(t1, t2) - 0.5) * _TfxDistortionStrength);
-                    float2 n_uv = (uv + t3);
-                    float2 n_uv2 = (uv2 + t3);
-                    uv = n_uv;
-                    uv2 = n_uv2;
-                }
-                #endif
-                // base_flipbook
-                #if defined(_TFX_FLIPBOOK)
-                {
-                    float4 t0 = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv);
-                    float4 t1 = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv2);
-                    float4 t2 = lerp(t0, t1, (i_frameBlend * _TfxFlipbookBlend));
-                    float3 n_rgb = (rgb * t2.rgb);
-                    float n_alpha = (alpha * t2.a);
-                    rgb = n_rgb;
-                    alpha = n_alpha;
-                }
-                #endif
-                // base
-                #if !defined(_TFX_FLIPBOOK)
-                {
-                    float4 t0 = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv);
-                    float3 n_rgb = (rgb * t0.rgb);
-                    float n_alpha = (alpha * t0.a);
-                    rgb = n_rgb;
-                    alpha = n_alpha;
-                }
-                #endif
-                // noise
-                #if defined(_TFX_NOISE)
-                {
-                    float t0 = tfxValueNoise(((uv * _TfxNoiseScale) + (i_time * _TfxNoiseScroll.xy)), _TfxNoiseOctaves, _TfxNoiseSeed);
-                    float n_mask = t0;
-                    mask = n_mask;
-                }
-                #endif
-                // ramp
-                #if defined(_TFX_RAMP)
-                {
-                    float4 t0 = SAMPLE_TEXTURE2D(_TfxRampTex, sampler_TfxRampTex, float2(dot(float3(mask, alpha, dot(rgb, float3(0.2126, 0.7152, 0.0722))), _TfxRampInput.xyz), 0.5));
-                    float3 n_rgb = t0.rgb;
-                    rgb = n_rgb;
-                }
-                #endif
-                // dissolve
-                #if defined(_TFX_DISSOLVE)
-                {
-                    float t0 = lerp(_TfxDissolveFrom, _TfxDissolveTo, i_age);
-                    float3 n_rgb = lerp(rgb, _TfxDissolveEdgeColor.rgb, (1.0 - smoothstep(t0, (t0 + max(_TfxDissolveEdge, 0.00001)), mask)));
-                    float n_alpha = (alpha * step(t0, mask));
-                    rgb = n_rgb;
-                    alpha = n_alpha;
-                }
-                #endif
-                // fresnel
-                #if defined(_TFX_FRESNEL)
-                {
-                    float n_alpha = (alpha * (_TfxFresnelBias + ((1.0 - _TfxFresnelBias) * pow(saturate((1.0 - i_ndotv)), _TfxFresnelPower))));
-                    alpha = n_alpha;
-                }
-                #endif
-                // soft
-                #if defined(_TFX_SOFT)
-                {
-                    float n_alpha = (alpha * saturate((i_depthFade / _TfxSoftDistance)));
-                    alpha = n_alpha;
-                }
-                #endif
-                // emissive
-                #if defined(_TFX_EMISSIVE)
-                {
-                    float3 n_rgb = (rgb * _TfxEmissiveIntensity);
-                    rgb = n_rgb;
-                }
-                #endif
-                // refraction
-                #if defined(_TFX_REFRACTION)
-                {
-                    float2 t0 = ((uv * _TfxRefractionScale) + (i_time * _TfxRefractionScroll.xy));
-                    float t1 = tfxValueNoise(t0, 1.0, 2.0);
-                    float t2 = tfxValueNoise(t0, 1.0, 3.0);
-                    float4 t3 = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv);
-                    float4 t4 = float4(SampleSceneColor((i_screenUv + ((((((float2(t1, t2) - 0.5) * 2.0) * _TfxRefractionSource.x) + (((uv - 0.5) * 2.0) * _TfxRefractionSource.y)) + (((t3.xy * 2.0) - 1.0) * _TfxRefractionSource.z)) * (_TfxRefractionStrength * alpha)))), 1.0);
-                    float3 n_rgb = (t4.rgb * rgb);
-                    rgb = n_rgb;
-                }
-                #endif
-                return half4(rgb, alpha);
-            }
+            half4 Frag(Varyings IN) : SV_Target { return TfxFrag(IN, true); }
             ENDHLSL
         }
     }

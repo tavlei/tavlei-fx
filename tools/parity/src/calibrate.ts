@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { batchCompare } from "./batch";
-import type { FrameMetrics } from "./compare";
+import type { AggregateMetrics, FrameMetrics } from "./compare";
 
 export type Quantiles = { min: number; p10: number; p50: number; p90: number; max: number };
 
@@ -17,10 +17,19 @@ export function quantiles(values: number[]): Quantiles | null {
 }
 
 /** Per-metric quantiles over every frame of every variant (what the thresholds should be tuned against). */
-export function calibrate(webRoot: string, unityRoot: string): Record<keyof FrameMetrics, Quantiles | null> {
-  const frames = batchCompare(webRoot, unityRoot).flatMap((r) => r.frames);
-  const q = (k: keyof FrameMetrics) => quantiles(frames.map((m) => m[k]));
-  return { iou: q("iou"), colorDelta: q("colorDelta"), centroidPx: q("centroidPx") };
+export function calibrate(
+  webRoot: string,
+  unityRoot: string,
+): Record<"iou" | "colorDelta" | "centroidPx" | keyof AggregateMetrics, Quantiles | null> {
+  const rows = batchCompare(webRoot, unityRoot);
+  const frames = rows.flatMap((r) => r.frames);
+  const aggs = rows.flatMap((r) => r.aggregates);
+  const q = (k: "iou" | "colorDelta" | "centroidPx") => quantiles(frames.map((m: FrameMetrics) => m[k]));
+  const a = (k: keyof AggregateMetrics) => quantiles(aggs.map((m) => m[k]));
+  return {
+    iou: q("iou"), colorDelta: q("colorDelta"), centroidPx: q("centroidPx"),
+    gridIou: a("gridIou"), coverageRatio: a("coverageRatio"), histDistance: a("histDistance"),
+  };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -31,7 +40,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const base = process.env.INIT_CWD ?? process.cwd();
   const res = calibrate(resolve(base, dirs[0]!), resolve(base, dirs[1]!));
-  console.log("metric        min      p10      p50      p90      max   (all frames, all variants; thresholds are guesses)");
+  console.log("metric        min      p10      p50      p90      max   (all frames, all variants; thresholds are guesses; gridIou, coverageRatio, histDistance are informational)");
   for (const [k, q] of Object.entries(res))
     console.log(
       q

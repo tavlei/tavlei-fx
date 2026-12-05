@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T00:37:34.341Z",
+  "critic": "opus",
+  "fxHash": "ced2617edf4fee2c91afc523b5fd68be715e175f7ff73c1176b6766cadc772c7",
+  "key": {
+    "id": "projectile/orb",
+    "style": "toon"
+  },
+  "model": "claude-opus-5-5",
+  "result": {
+    "effect_id": "projectile/orb",
+    "fixes": [
+      {
+        "change": "hard-stop ramp with a hard alpha edge; the core is a soft white blob (3-7)",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "smoke must stay darker than the core; in neutral it is light grey (10)",
+        "criterion": "value_colour",
+        "layer": "linger_smoke"
+      },
+      {
+        "change": "keep the impact inside the frame (8-10)",
+        "criterion": "technical",
+        "layer": "impact_sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 4.5,
+    "notes": "White soft blob core with no bands (frames 3-7) and light-grey smoke as bright as the core (10). Impact sits at the right edge (8-10). Invisible on the light sheet.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 3,
+      "technical": 4,
+      "timing_weight": 6,
+      "value_colour": 4
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

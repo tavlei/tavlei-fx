@@ -1,0 +1,28 @@
+{
+  "fxir": "1.0",
+  "id": "impact/layer_order",
+  "style": "toon",
+  "taxonomy": { "role": "impact", "attach": ["world"], "lifecycle": "one_shot", "intensity": "medium", "perf": "light" },
+  "duration": 1,
+  "seed": 1,
+  "phases": [{ "name": "impact", "start": 0, "end": 1 }],
+  "motion": { "kind": "none" },
+  "defaultElement": "fire",
+  "elements": { "fire": { "gradients": {} } },
+  "emitters": [
+    {
+      "id": "front", "phase": "impact", "anchor": "source", "loop": false, "maxParticles": 1,
+      "lifetime": [0.95, 0.95], "speed": 0, "size": [1, 1], "rate": 0, "bursts": [{ "time": 0, "count": 1 }],
+      "shape": { "type": "point" }, "space": "world",
+      "colorOverLifetime": [{ "t": 0, "color": "#ff8800", "a": 1 }, { "t": 1, "color": "#ff8800", "a": 1 }],
+      "render": { "mode": "billboard", "texture": "disc", "blend": "alpha", "intensity": 1 }
+    },
+    {
+      "id": "back", "phase": "impact", "anchor": "source", "loop": false, "maxParticles": 1,
+      "lifetime": [0.95, 0.95], "speed": 0, "size": [1.6, 1.6], "rate": 0, "bursts": [{ "time": 0, "count": 1 }],
+      "shape": { "type": "point" }, "space": "world",
+      "colorOverLifetime": [{ "t": 0, "color": "#2266ff", "a": 1 }, { "t": 1, "color": "#2266ff", "a": 1 }],
+      "render": { "mode": "billboard", "texture": "disc", "blend": "alpha", "intensity": 1, "order": -1 }
+    }
+  ]
+}

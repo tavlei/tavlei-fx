@@ -1,16 +1,22 @@
 {
   "size": [512, 512],
   "background": "#101014",
+  "lightBackground": "#e8e8ec",
+  "lightBackgroundAbout": "Background of the light pass (render:all --checks writes light/): a GUESS by Claude (a near-white grey), not set by the owner. Used by the factory silhouette check; never tune an effect toward it.",
+  "seamFrames": "loop.start + 0.5 * period and the same + one period (period = loop.end - loop.start; the loop runs without stop; seam/a.png, seam/b.png, loop and compound only)",
   "fovDegrees": 40,
   "camera": { "position": [0, 1.5, 6], "lookAt": [0, 1, 0] },
   "views": {
     "about": "Camera per view (FXIR rigView, or --view on the render commands). side = camera (about 5 degrees above the effect plane, the default; reference frames use it). elevated: same distance to lookAt, 35 degrees above the plane (35 is a guess by Claude, not set by the owner), for ground rings and decals.",
     "elevated": { "position": [0, 4.45, 4.93], "lookAt": [0, 1, 0] }
   },
-  "from": [-1.4, 1, 0],
-  "to": [1.4, 1, 0],
+  "from": [-1, 1, 0],
+  "to": [1, 1, 0],
+  "fromToAbout": "x = +-1 (was +-1.4, which put from and to 92 px from the frame edge: impact flashes and sparks of projectile/orb, slash/arc and beam/pillar left the frame). Keeps from and to at least 128 px (a quarter frame, guess by Claude) inside the frame in every view (tools/render/test/framing.test.ts).",
   "frames": 12,
   "point": [0, 1, 0],
+  "singleAnchor": [0, 0, 0],
+  "singleAnchorAbout": "решение Claude: a one-shot whose emitters all sit on source or all on target (no projectile, no aim; tools/render/src/view.ts isSingleAnchor) plays centred on the ground plane (from = to = singleAnchor), not at from/to (x = +-1.4, y = 1: near the frame edge, ground effects floating). One-shots that span from to (projectile, beam, slash) keep from/to.",
   "ground": { "y": 0, "radius": 4, "color": "#3a3a40", "whenLit": true },
   "frameTime": "duration * (i + 0.5) / frames",
   "stepSeconds": "1/60"

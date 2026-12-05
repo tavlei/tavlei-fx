@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:23:52.411Z",
+  "critic": "opus",
+  "fxHash": "fe4cac7ccc4a4dc4ce258bc5c1c5be67415d6caa9ca7f06c060885d04a0f8fde",
+  "key": {
+    "id": "slash/arc",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/arc",
+    "fixes": [
+      {
+        "change": "remove the serrated/sawtooth dark outline on the crescent edges (frames 3-6); use a clean stepped alpha edge with a smooth 1-2 px outline",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "keep the crescent as one continuous swept arc anchored around a fixed pivot instead of a leaf that drifts from the top-right corner to centre (frames 1-6); make it thinner and longer so it reads as a slash, not a bat/leaf shape",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "replace the soft blurred impact ring (frame 6) with a hard-edged thin ring, and shorten it to 1-2 frames",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "The swoosh reads more as a drifting leaf/bat silhouette than one swept arc: it starts as a small leaf (1-2), slides across the cell and splits into two crescents (4-6) before breaking into dark shards (7-9). Crescent edges carry a jagged sawtooth outline (3-6) and the impact ring is a soft blurred disc (6), breaking toon hard edges. Dust puffs and fading shards give a decent long tail (8-12) and light-background contrast holds (5-7).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

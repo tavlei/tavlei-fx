@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:23:55.872Z",
+  "critic": "opus",
+  "fxHash": "ecb573408d015cae56ef64f4a8b3d5875391c5570b5ef466729f2ad3361d280e",
+  "key": {
+    "id": "death/dissolve_out",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/dissolve_out",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear death read: white hit flash on the body (1), ground ring (2), stepped burn-through with orange hard ember edges eating the body (2-9), flat grey puffs and embers outliving it (8-12). Remaining issues: the flash body and ground ring have soft blurred rims with a grey halo on the light sheet (1-2), and a little smoke is still visible at the last frame (12). The flat brown body reads a bit like a cookie disc in the hold frames (2-4).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

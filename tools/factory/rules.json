@@ -1,0 +1,28 @@
+{
+  "status": "guess",
+  "maxRounds": 3,
+  "maxRoundsSource": "spec s.10 (owner)",
+  "batchPassMin": 0.5,
+  "batchSize": 10,
+  "critic": {
+    "minEach": 6,
+    "minReadabilityTechnical": 7,
+    "minMean": 7
+  },
+  "note": "Everything except maxRounds is a guess (docs/style/critic-rubric.md, spec s.10). A guess that misfires is reported, not obeyed.",
+  "checks": {
+    "status": "guess",
+    "seam": {
+      "gridIouMin": 0.5,
+      "coverageRatioMin": 0.5,
+      "histDistanceMax": 0.5,
+      "note": "guess: started from the parity aggregate test thresholds, no calibrated value exists"
+    },
+    "boundsMarginPx": 2,
+    "silhouetteLightRatio": 0.5,
+    "nonBackgroundDelta": 25,
+    "note": "All guesses (Claude), not set by the owner. nonBackgroundDelta mirrors the parity mask margin (25). A guess that fails a picked reference effect is a calibration note, not an effect bug."
+  },
+  "filterRetryMax": 5,
+  "filterRetryMaxSource": "guess (Claude, 06.12): Jev/local rejects per Opus round before the job goes to Opus anyway"
+}

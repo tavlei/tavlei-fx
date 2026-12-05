@@ -87,6 +87,23 @@ describe('playFx', () => {
     expect((early as unknown as { systems: { particleNum: number }[] }).systems[0]!.particleNum).toBe(0);
   });
 
+  it('never holds more live particles than maxParticles (spawns past it are dropped, as Unity does)', () => {
+    // vector core: 30/s, life 0.3-0.5 s, ~15 live; a cap of 4 must hold at every step (it was ignored: up to ~15)
+    const capped = structuredClone(fx);
+    capped.emitters[0]!.maxParticles = 4;
+    capped.emitters[0]!.bursts = [{ time: 0, count: 6 }];
+    const scene = new THREE.Scene();
+    const inst = playFx(capped, { from, to });
+    scene.add(inst.object);
+    const sys = (inst as unknown as { systems: { particleNum: number }[] }).systems[0]!;
+    let peak = 0;
+    for (let i = 0; i < 120; i++) {
+      inst.step(DT);
+      peak = Math.max(peak, sys.particleNum);
+    }
+    expect(peak).toBe(4);
+  });
+
   it('stop() ends loop particles within the outro (shared stop rule), keeping their normalised age', () => {
     const loopFx = structuredClone(loopMin) as unknown as Fxir;
     loopFx.emitters[0]!.lifetime = [3, 4]; // longer than the outro (0.7 s): without the rule they outlive the effect
