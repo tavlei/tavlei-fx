@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:25:29.301Z",
+  "critic": "opus",
+  "fxHash": "822b1733904cc08a74bd862d1fdc9a0ffbf0112d6feb95712d15509081f41cb8",
+  "key": {
+    "id": "projectile/bouncing",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/bouncing",
+    "fixes": [
+      {
+        "change": "Frame 1 shows the ball far up-left, then frame 2 it is mid-frame at the floor: a teleport. Start the ball on its arc.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "The final burst (frame 8) is a small red splat in mid-air, dimmer than the flying ball; make the last hit the brightest frame with sparks and dust from the contact.",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      },
+      {
+        "change": "Replace the soft glowing orb with a physical core (ember/tracer) and drop the star sprite in the lightning tint and the neon green in poison.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.2,
+    "notes": "The ball jumps from the upper-left in frame 1 to the floor in frame 2. It is a soft glowing orb of constant brightness through frames 1-7, so the final burst in frame 8, a small saturated red splat in mid-air, is not the peak. Lightning tint uses a star sprite (frames 1-8), and poison tint is neon green.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 4,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

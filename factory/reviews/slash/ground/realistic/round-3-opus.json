@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:47:07.383Z",
+  "critic": "opus",
+  "fxHash": "cb458fd9f05446175b3f62c644a99c206e00bf888e5c869959187a1a646dccec",
+  "key": {
+    "id": "slash/ground",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/ground",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Debris now arcs up from the contact (frames 3-5), and the dust spreads along the ground (frames 5-8), lingering to frame 11. Each 7 is reasoned: the role reads at the peak on both sheets, the value order is right with the hit brightest, the phases are proportioned with a slow fade, the recipe layers are present and staggered, it is plainly realistic in palette and motion, and there are no pops or clipping; none reaches 9.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

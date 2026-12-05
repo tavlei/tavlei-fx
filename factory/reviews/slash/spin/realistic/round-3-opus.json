@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:47:04.712Z",
+  "critic": "opus",
+  "fxHash": "f4bbcae2a2f532c8f20821b407942d4b801df5f7827e82147e76ce7aa0dedd60",
+  "key": {
+    "id": "slash/spin",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/spin",
+    "fixes": [
+      {
+        "change": "The swing streak is still small and scattered among sparks and debris in frames 3-4; make one continuous swept streak the dominant shape.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The puff ring is thinner now (frames 5-9), and the technical faults are gone. The swing streak in frames 2-4 stays small and broken up by sparks and debris, so the spin does not read as one sweep. The peak at frame 3 is only a little brighter than the rest.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

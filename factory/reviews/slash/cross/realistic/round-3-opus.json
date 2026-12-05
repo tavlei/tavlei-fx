@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:47:06.499Z",
+  "critic": "opus",
+  "fxHash": "2affd68e541b3dcff68948d4788e157bbb5ff067a6a15edbc083cbc0f8b787b9",
+  "key": {
+    "id": "slash/cross",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/cross",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The strokes now taper and are doubled (frames 2-5), the debris dots are replaced by falling spark streaks (frames 4-7), and the peak is at frame 4. Each 7 is reasoned: the role reads at the peak on both sheets, the value order is right with the hit brightest, the phases are proportioned with a slow fade, the recipe layers are present and staggered, it is plainly realistic in palette and motion, and there are no pops or clipping; none reaches 9.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

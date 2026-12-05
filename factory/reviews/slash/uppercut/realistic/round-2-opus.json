@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:12:58.801Z",
+  "critic": "opus",
+  "fxHash": "93990628555fa0ace2543b4d0a5db8cd1d337caebf4b3b167dc5c3c07695dfea",
+  "key": {
+    "id": "slash/uppercut",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/uppercut",
+    "fixes": [
+      {
+        "change": "The rising streak has a serrated sawtooth edge at frame 4 (clear on the light sheet); erode it with smooth noise.",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Several thin overlapping streaks (frames 3-5) blur the swing; merge them into one dominant tapered streak with one faint echo.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The crackled disc is gone and the swing path is now continuous (frames 1-5); fire and lightning sprites are gone. At frame 4 the main streak has a serrated sawtooth edge on the light sheet. Several thin overlapping streaks (frames 3-5) make the swing read as scratchy.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
