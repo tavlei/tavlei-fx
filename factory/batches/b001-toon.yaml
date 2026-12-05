@@ -160,7 +160,7 @@ jobs:
       id: explosion/magic
       style: toon
     rounds: 2
-    state: critic
+    state: passed
   - cells:
       - slash/arc:physical:toon:basic
       - slash/arc:fire:toon:damage
@@ -196,7 +196,7 @@ jobs:
       id: slash/arc
       style: toon
     rounds: 2
-    state: critic
+    state: briefed
   - cells:
       - projectile/bolt:lightning:toon:damage
       - projectile/bolt:arcane:toon:damage
@@ -228,7 +228,7 @@ jobs:
       id: projectile/bolt
       style: toon
     rounds: 2
-    state: critic
+    state: briefed
   - cells:
       - muzzle/magic:arcane:toon:basic
       - muzzle/magic:fire:toon:basic
@@ -261,7 +261,7 @@ jobs:
       id: muzzle/magic
       style: toon
     rounds: 2
-    state: critic
+    state: briefed
   - cells:
       - death/dissolve_out:fire:toon:basic
       - death/dissolve_out:arcane:toon:basic
@@ -293,7 +293,7 @@ jobs:
       id: death/dissolve_out
       style: toon
     rounds: 2
-    state: critic
+    state: passed
   - cells:
       - spawn/dissolve_in:arcane:toon:basic
     checks:
@@ -323,6 +323,6 @@ jobs:
       id: spawn/dissolve_in
       style: toon
     rounds: 2
-    state: critic
+    state: passed
 localFilter: on
 style: toon
