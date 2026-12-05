@@ -19,7 +19,7 @@ namespace Tavlei.Fx
             ["lava"] = (new[] { "#1c0d0a", "#6a1a0a", "#d4380d", "#ff9a3c", "#ffe9b8" }, null),
             ["lightning"] = (new[] { "#1e1a44", "#5148c8", "#8fa8ff", "#cfe0ff", "#fbfcff" }, null),
             ["nature"] = (new[] { "#0c2810", "#2a6a22", "#5ab83a", "#b4e68a", "#f0ffd8" }, null),
-            ["neutral"] = (new[] { "#26262b", "#6b6b73", "#a8a8b0", "#dcdce0", "#fafafc" }, null),
+            ["neutral"] = (new[] { "#0b0b0f", "#34343c", "#74747e", "#c8c8d0", "#ffffff" }, null),
             ["physical"] = (new[] { "#2a2420", "#6e5a4a", "#c88a4a", "#f2c98a", "#fff4e0" }, null),
             ["poison"] = (new[] { "#142408", "#3f7a14", "#8cd41f", "#d2f060", "#fafde0" }, null),
             ["sound"] = (new[] { "#22222e", "#5a5a78", "#9a9ac0", "#d0d0ec", "#f8f8ff" }, null),

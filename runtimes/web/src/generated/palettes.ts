@@ -118,11 +118,11 @@ export const palettes: Record<string, ElementRamp> = {
   },
   "neutral": {
     "ramp": [
-      "#26262b",
-      "#6b6b73",
-      "#a8a8b0",
-      "#dcdce0",
-      "#fafafc"
+      "#0b0b0f",
+      "#34343c",
+      "#74747e",
+      "#c8c8d0",
+      "#ffffff"
     ]
   },
   "physical": {
