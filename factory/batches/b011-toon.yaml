@@ -28,7 +28,7 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.973, coverageRatio 0.998, histDistance 0.018
+      - detail: gridIou 0.881, coverageRatio 0.979, histDistance 0.038
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
@@ -38,12 +38,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: cast/precast
       style: toon
-    renderedHash: ef8289326258d26937a0653be4bfe77c6f08a5b697c87716951dbcb448093af8
-    rounds: 0
-    state: critic
+    renderedHash: 38beb5148120a572433d1c8457809746febca40a66ecf29779cb8c3745a35aa2
+    rounds: 2
+    state: passed
   - cells:
       - cone/breath:fire:toon:damage
       - cone/breath:ice:toon:damage
@@ -73,12 +74,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: cone/breath
       style: toon
     renderedHash: 5391b74786cc88cb164216cb069f27d3c52d9078e1c580a9e1b9e637a95eabda
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - cone/flamethrower:fire:toon:damage
       - cone/flamethrower:ice:toon:damage
@@ -108,12 +110,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: cone/flamethrower
       style: toon
     renderedHash: 16e86cd6236f09a61f330831c49864c80befc61bbf605a3836b4af251cd45074
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - cone/spray:fire:toon:damage
       - cone/spray:ice:toon:damage
@@ -143,12 +146,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: cone/spray
       style: toon
     renderedHash: d5aed8f53a5bb566cd2094abe5e5eecfbcd2b5f541038bdc55f472ce80df10aa
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - sky_strike/barrage:fire:toon:ultimate
       - sky_strike/barrage:arcane:toon:ultimate
@@ -176,12 +180,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: sky_strike/barrage
       style: toon
     renderedHash: 5b887ed8dc6791406b2bd099ac66c828010d9de7bc2ea2900bd5dccca5db530c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - vortex/whirlwind:fire:toon:damage
       - vortex/whirlwind:wind:toon:damage
@@ -198,22 +203,23 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.919, coverageRatio 0.999, histDistance 0.027
+      - detail: gridIou 0.955, coverageRatio 0.968, histDistance 0.025
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 18.88% on light vs 18.89% on dark (need >=
+      - detail: "peak frame_03.png: coverage 17.94% on light vs 17.97% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: vortex/whirlwind
       style: toon
-    renderedHash: 00fc132d86104fa8ebc4ba7816d30a0e039591fedbf2f9ffdb1228e670eba3ff
-    rounds: 0
-    state: critic
+    renderedHash: c6971d9e4809e39fa3b9b3a443815fcf390f52cde0b867561506865160798166
+    rounds: 2
+    state: passed
   - cells:
       - zone/mine:fire:toon:defensive
       - zone/mine:ice:toon:defensive
@@ -241,16 +247,17 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 9.47% on light vs 14.64% on dark (need >=
+      - detail: "peak frame_06.png: coverage 11.34% on light vs 14.64% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: zone/mine
       style: toon
-    renderedHash: 8dcd9eac94b157705d6692e4fa377db8235bb936e9214e3eafa88e17771411cd
-    rounds: 0
-    state: critic
+    renderedHash: 1a0e80527144e42969dee8780b3423bd6a1f97135b137732df9c49acdafbd700
+    rounds: 2
+    state: passed
   - cells:
       - zone/puddle:fire:toon:defensive
       - zone/puddle:ice:toon:defensive
@@ -282,12 +289,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: zone/puddle
       style: toon
     renderedHash: b295de27fbaee59d1d73847c5babdec7eb5b6af7510a3b732650d9739402acf7
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - zone/surface:fire:toon:defensive
       - zone/surface:ice:toon:defensive
@@ -319,12 +327,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: zone/surface
       style: toon
     renderedHash: 8a5fbacca3b4a09c46ef28aba8f9dbfab7d98ac3280e71ae24bb6af976571aec
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - zone/trap:fire:toon:defensive
       - zone/trap:ice:toon:defensive
@@ -356,11 +365,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: zone/trap
       style: toon
     renderedHash: 7b79bfdb08fb73110cd4d8fad2af0f07007f2e9e75c48b59264917f6c80e09c0
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
 localFilter: on
 style: toon

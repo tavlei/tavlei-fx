@@ -41,8 +41,8 @@ const band = (thr: number, seed: number, speed = 1, scale = 4): MaterialStack =>
   ],
 });
 const materials: Record<string, MaterialStack> = {
-  shell: band(0.4, 3, 1, 3),
-  mid: band(0.52, 7, 2),
+  shell: band(0.55, 3, 1, 3),
+  mid: band(0.6, 7, 2),
   streak: band(0.66, 11, 2, 5),
 };
 
@@ -55,12 +55,12 @@ const look = (p: Palette): Record<string, Gradient> => ({
   streak_up: bandsAt([[0, p[3], 1]]),
   streak_down: bandsAt([[0, p[3], 1]]),
   rings: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
-  debris: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
+  debris: bandsAt([[0, p[2], 1], [0.6, p[1], 1]]),
   puffs: bandsAt([[0, p[1], 1], [0.6, p[0], 1]]),
   twist_up: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
   twist_down: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
-  sink_up: bandsAt([[0, p[2], 1], [0.5, p[1], 1]]),
-  sink_down: bandsAt([[0, p[2], 1], [0.5, p[1], 1]]),
+  sink_up: bandsAt([[0, p[2], 1], [0.45, p[1], 1]]),
+  sink_down: bandsAt([[0, p[2], 1], [0.45, p[1], 1]]),
 });
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p)]));
@@ -110,9 +110,9 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   },
   {
     // Debris stars (embers, leaves by tint) drifting up around the funnel.
-    id: 'debris', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 8, bursts: [], maxParticles: 8,
-    lifetime: [0.6, 0.8], speed: [0.3, 0.6], size: [0.12, 0.16], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.9 }, velocity: [0, 1.4, 0],
+    id: 'debris', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 16, bursts: [], maxParticles: 16,
+    lifetime: [0.6, 0.8], speed: [0.3, 0.6], size: [0.15, 0.2], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 1.2 }, velocity: [0, 1.4, 0],
     sizeOverLifetime: [[0, 0.2], [0.15, 1.2], [0.4, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
@@ -121,10 +121,10 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     ...funnel(id, 'mid', 1, id === 'twist_down'), phase: 'intro' as const, loop: false, maxParticles: 1, lifetime: INTRO + 0.03,
     sizeOverLifetime: [[0, 0.1], [0.6, 1.12], [0.85, 0.97], [1, 1]] as [number, number][],
   })),
-  // Outro: the funnel shrinks into its axis.
+  // Outro: the funnel tears into scraps of its middle band and shrinks into its axis.
   ...(['sink_up', 'sink_down'] as const).map((id) => ({
-    ...funnel(id, 'shell', 1.06, id === 'sink_down'), phase: 'outro' as const, loop: false, maxParticles: 1, lifetime: 0.3,
-    sizeOverLifetime: [[0, 1], [0.3, 0.85], [1, 0]] as [number, number][],
+    ...funnel(id, 'streak', 1.06, id === 'sink_down'), phase: 'outro' as const, loop: false, maxParticles: 1, lifetime: 0.4,
+    sizeOverLifetime: [[0, 1], [0.4, 0.7], [1, 0.12]] as [number, number][],
   })),
   {
     // Outro: a few dark puffs where the funnel was.

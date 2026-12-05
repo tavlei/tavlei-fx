@@ -47,7 +47,8 @@ const look = (p: Palette): Record<string, Gradient> => ({
   edge_back: bandsAt([[0, p[0], 0.85]]),
   edge: bandsAt([[0, p[2], 0.9]]),
   ping: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[2], 0.55]]),
-  spikes: bandsAt([[0, p[1], 1]]),
+  spikes_back: bandsAt([[0, p[0], 1]]),
+  spikes: bandsAt([[0, p[2], 1]]),
   body_back: bandsAt([[0, p[0], 1]]),
   body: bandsAt([[0, p[2], 1]]),
   cap: bandsAt([[0, p[3], 1]]),
@@ -79,18 +80,19 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   },
   {
     // The mine: dark six-ray spikes, a lobed body with a dark rim, a cap; swells a little on each ping.
-    id: 'spikes', phase: 'loop', ...at, ...cycle, size: 1.35, rotation: 15, sizeOverLifetime: THROB, render: flat('flash'),
+    id: 'spikes_back', phase: 'loop', ...at, ...cycle, size: 2.35, rotation: 15, sizeOverLifetime: THROB, render: flat('flash'),
   },
-  { id: 'body_back', phase: 'loop', ...at, ...cycle, size: 0.82, sizeOverLifetime: THROB, render: flat('puff') },
-  { id: 'body', phase: 'loop', ...at, ...cycle, size: 0.7, sizeOverLifetime: THROB, render: flat('puff') },
-  { id: 'cap', phase: 'loop', ...at, ...cycle, size: 0.36, sizeOverLifetime: THROB, render: flat('disc') },
+  { id: 'spikes', phase: 'loop', ...at, ...cycle, size: 2.05, rotation: 15, sizeOverLifetime: THROB, render: flat('flash') },
+  { id: 'body_back', phase: 'loop', ...at, ...cycle, size: 1.5, sizeOverLifetime: THROB, render: flat('puff') },
+  { id: 'body', phase: 'loop', ...at, ...cycle, size: 1.3, sizeOverLifetime: THROB, render: flat('puff') },
+  { id: 'cap', phase: 'loop', ...at, ...cycle, size: 0.62, sizeOverLifetime: THROB, render: flat('disc') },
   {
     // Blink: a four-point light standing over the mine, on for each ping (outlined so it holds on white).
-    id: 'blink_back', phase: 'loop', ...at, ...cycle, size: 0.5, sizeOverLifetime: BLINK,
+    id: 'blink_back', phase: 'loop', ...at, ...cycle, size: 1.0, sizeOverLifetime: BLINK,
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'blink', phase: 'loop', ...at, ...cycle, size: 0.36, sizeOverLifetime: BLINK,
+    id: 'blink', phase: 'loop', ...at, ...cycle, size: 0.74, sizeOverLifetime: BLINK,
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
@@ -103,7 +105,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     sizeOverLifetime: [[0, 0.1], [0.6, 1.06], [0.85, 0.98], [1, 1]], render: flat('ring_hard'),
   },
   {
-    id: 'pop', phase: 'intro', ...at, ...once(), lifetime: INTRO + 0.03, size: 0.82,
+    id: 'pop', phase: 'intro', ...at, ...once(), lifetime: INTRO + 0.03, size: 1.5,
     sizeOverLifetime: [[0, 0.2], [0.4, 1.35], [0.7, 0.92], [1, 1]], render: flat('puff'),
   },
   {

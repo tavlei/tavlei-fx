@@ -223,12 +223,24 @@
         "spikes": [
           {
             "a": 1,
-            "color": "#4a1a6a",
+            "color": "#8a3fc4",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#4a1a6a",
+            "color": "#8a3fc4",
+            "t": 1
+          }
+        ],
+        "spikes_back": [
+          {
+            "a": 1,
+            "color": "#14081c",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#14081c",
             "t": 1
           }
         ]
@@ -455,12 +467,24 @@
         "spikes": [
           {
             "a": 1,
-            "color": "#a3200c",
+            "color": "#ee5a14",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#a3200c",
+            "color": "#ee5a14",
+            "t": 1
+          }
+        ],
+        "spikes_back": [
+          {
+            "a": 1,
+            "color": "#3a0a08",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#3a0a08",
             "t": 1
           }
         ]
@@ -687,12 +711,24 @@
         "spikes": [
           {
             "a": 1,
-            "color": "#b8801a",
+            "color": "#f5c342",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#b8801a",
+            "color": "#f5c342",
+            "t": 1
+          }
+        ],
+        "spikes_back": [
+          {
+            "a": 1,
+            "color": "#3a2606",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#3a2606",
             "t": 1
           }
         ]
@@ -919,12 +955,24 @@
         "spikes": [
           {
             "a": 1,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
+            "t": 1
+          }
+        ],
+        "spikes_back": [
+          {
+            "a": 1,
+            "color": "#0c2438",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c2438",
             "t": 1
           }
         ]
@@ -1151,12 +1199,24 @@
         "spikes": [
           {
             "a": 1,
-            "color": "#2a6a22",
+            "color": "#5ab83a",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#2a6a22",
+            "color": "#5ab83a",
+            "t": 1
+          }
+        ],
+        "spikes_back": [
+          {
+            "a": 1,
+            "color": "#0c2810",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c2810",
             "t": 1
           }
         ]
@@ -1383,12 +1443,24 @@
         "spikes": [
           {
             "a": 1,
-            "color": "#3f7a14",
+            "color": "#8cd41f",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#3f7a14",
+            "color": "#8cd41f",
+            "t": 1
+          }
+        ],
+        "spikes_back": [
+          {
+            "a": 1,
+            "color": "#142408",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#142408",
             "t": 1
           }
         ]
@@ -1615,12 +1687,24 @@
         "spikes": [
           {
             "a": 1,
-            "color": "#1650b0",
+            "color": "#2f8fe6",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1650b0",
+            "color": "#2f8fe6",
+            "t": 1
+          }
+        ],
+        "spikes_back": [
+          {
+            "a": 1,
+            "color": "#08224a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#08224a",
             "t": 1
           }
         ]
@@ -1863,12 +1947,82 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#a3200c",
+          "color": "#3a0a08",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#a3200c",
+          "color": "#3a0a08",
+          "t": 1
+        }
+      ],
+      "id": "spikes_back",
+      "lifetime": 1.6500000000000001,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "flash"
+      },
+      "rotation": 15,
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.35,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.06,
+          1.12
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          0.56,
+          1.12
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ee5a14",
           "t": 1
         }
       ],
@@ -1888,7 +2042,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.35,
+      "size": 2.05,
       "sizeOverLifetime": [
         [
           0,
@@ -1957,7 +2111,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.82,
+      "size": 1.5,
       "sizeOverLifetime": [
         [
           0,
@@ -2026,7 +2180,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.7,
+      "size": 1.3,
       "sizeOverLifetime": [
         [
           0,
@@ -2095,7 +2249,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.36,
+      "size": 0.62,
       "sizeOverLifetime": [
         [
           0,
@@ -2164,7 +2318,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.5,
+      "size": 1,
       "sizeOverLifetime": [
         [
           0,
@@ -2241,7 +2395,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.36,
+      "size": 0.74,
       "sizeOverLifetime": [
         [
           0,
@@ -2452,7 +2606,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.82,
+      "size": 1.5,
       "sizeOverLifetime": [
         [
           0,

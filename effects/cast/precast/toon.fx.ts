@@ -1,10 +1,11 @@
 // cast/precast, toon (11 elements): energy gathering at the hand while the caster channels. Intro: the charge orb pops
-// in past full size and settles; loop: a banded orb (dark outline, saturated band, pale core) throbs twice per cycle while
-// outlined rings contract into it, tapered motes streak inward from all sides and small stars pop around it; outro: the
-// orb snaps shut and a ring and a four-point flash pop outward, handing over to the release. Basic tier: small, plain.
-// The orb is one particle per loop cycle (its life overlaps the next by a few frames with the same size, so the loop has
-// no seam); rings and motes are steady streams. One alpha layer set per band, so it holds on the light background; the
-// only additive layer is a small low glow. Numbers are art, tuned by eye on the factory renders; none is a target.
+// in past full size and settles; loop: a banded orb (dark outline, saturated band, pale core, an inner band throbbing
+// against it) throbs twice per cycle while outlined rings contract into it, tapered motes streak inward from all sides
+// and small stars pop around it; outro: the orb snaps shut and a ring and a four-point flash pop outward, handing over
+// to the release. Basic tier: small, plain. The orb is one particle per loop cycle (its life overlaps the next by a few
+// frames with the same size, so the loop has no seam); rings and motes are steady streams. One alpha layer set per
+// band, so it holds on the light background; the only additive layer is a small low glow. Numbers are art, tuned by eye
+// on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -40,14 +41,17 @@ const END = LOOP_END + 0.45;
 const ORB_LIFE = PERIOD + 0.05;
 /** Two throbs per cycle; the curve's ends match, so the hand-over between orbs is invisible. */
 const THROB: [number, number][] = [[0, 1], [0.12, 1.14], [0.25, 0.96], [0.5, 1], [0.62, 1.14], [0.75, 0.96], [0.97, 1], [1, 1]];
+/** The inner band throbs against the orb (shrinks while the orb swells), so the orb is not a flat bullseye. */
+const COUNTER: [number, number][] = [[0, 1], [0.12, 0.9], [0.25, 1.08], [0.5, 1], [0.62, 0.9], [0.75, 1.08], [0.97, 1], [1, 1]];
 
 const look = (p: Palette): Record<string, Gradient> => ({
   glow: [{ t: 0, color: p[2], a: 0.3 }, { t: 1, color: p[2], a: 0.3 }],
   ring_back: bandsAt([[0, p[0], 0.9]]),
   ring: bandsAt([[0, p[2], 1], [0.55, p[3], 1]]),
-  motes: bandsAt([[0, p[2], 1], [0.5, p[3], 1]]),
+  motes: bandsAt([[0, p[1], 1], [0.35, p[2], 1], [0.7, p[3], 1]]),
   orb_back: bandsAt([[0, p[0], 1]]),
   orb: bandsAt([[0, p[2], 1]]),
+  orb_inner: bandsAt([[0, p[3], 1]]),
   orb_core: bandsAt([[0, p[4], 1]]),
   stars: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]),
   pop_back: bandsAt([[0, p[0], 1]]),
@@ -88,10 +92,10 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   },
   {
     // Motes: tapered streaks rushing inward from a sphere (negative speed = inward), head leading.
-    id: 'motes', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 28, bursts: [], maxParticles: 16,
-    lifetime: [0.3, 0.34], speed: -2.4, size: [0.17, 0.21], shape: { type: 'sphere', radius: 0.85 },
+    id: 'motes', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 16, bursts: [], maxParticles: 10,
+    lifetime: [0.3, 0.34], speed: -2.4, size: [0.38, 0.42], shape: { type: 'sphere', radius: 0.85 },
     sizeOverLifetime: [[0, 0.3], [0.25, 1], [0.85, 1], [1, 0.2]],
-    render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1 },
+    render: { mode: 'stretched', stretch: 0.08, texture: 'streak', blend: 'alpha', intensity: 1 },
   },
   {
     // The orb: dark outline disc, saturated band, pale core; throbs twice per cycle.
@@ -102,6 +106,11 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
     id: 'orb', phase: 'loop', ...at, ...cycle,
     size: 0.5, sizeOverLifetime: THROB,
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  },
+  {
+    id: 'orb_inner', phase: 'loop', ...at, ...cycle,
+    size: 0.4, sizeOverLifetime: COUNTER,
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
@@ -119,14 +128,14 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
     // Intro: the orb pops in past full size and settles (scale pop), outlined.
     id: 'pop_back', phase: 'intro', ...at, ...once(),
-    lifetime: INTRO + 0.03, size: 0.6,
-    sizeOverLifetime: [[0, 0.2], [0.45, 1.35], [0.75, 0.95], [1, 1]],
+    lifetime: INTRO + 0.03, size: 0.95,
+    sizeOverLifetime: [[0, 0.2], [0.45, 1.35], [0.75, 0.6], [1, 0.63]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'pop', phase: 'intro', ...at, ...once(),
-    lifetime: INTRO + 0.03, size: 0.5,
-    sizeOverLifetime: [[0, 0.2], [0.45, 1.35], [0.75, 0.95], [1, 1]],
+    lifetime: INTRO + 0.03, size: 0.8,
+    sizeOverLifetime: [[0, 0.2], [0.45, 1.35], [0.75, 0.6], [1, 0.63]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
