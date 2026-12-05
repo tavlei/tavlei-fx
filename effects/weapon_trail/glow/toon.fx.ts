@@ -1,9 +1,12 @@
-// weapon_trail/glow, toon: a glowing weapon edge leaving a light-streak in the air. The tip rides the rig's arc from
-// `from` to `to`; it leaves a bright flat line (light band, then the mid colour toward the tail) inside a wide translucent halo band
-// in the element's mid colour, all flat discs in world space that taper to the tail. A soft glow (the only soft layer,
-// low alpha) rides the tip, and small four-point sparkles shed off the line and hang a moment after it has gone, so the
-// glow lingers longer and reads lighter than weapon_trail/ribbon's solid smear. Fire, physical, lightning, ice from their
-// taxonomy ramps. Basic tier. Numbers are art, tuned by eye on the factory renders; none is a target.
+// weapon_trail/glow, toon: a weapon edge that leaves a crisp blade of light in the air. The tip rides the rig's arc from
+// `from` to `to` and lays a crescent of nested hard bands, with no dark outline: a thin near-white core line, a light
+// band, a solid element band and a mid-value edge. Every band is a stream of flat discs in world space that is born thin,
+// swells and thins away, so the light blade is pointed at the tip and at the tail and the core line is shortest: the
+// hottest value sits right behind the edge. At the top of the swing a four-point glint flashes on the tip for one
+// frame; small star sparkles shed off the edge hang after the blade has peeled away, and a star pops where the swing
+// ends. All edges are hard (no soft glow): "glow" is the value order, not blur. Unlike weapon_trail/ribbon (a solid
+// outlined smear) it reads as light. Fire, physical, lightning, ice from their taxonomy ramps. Basic tier. Numbers are
+// art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -40,42 +43,48 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [], ...o,
   };
 }
-type Tex = 'disc' | 'star' | 'ring_hard' | 'soft_circle' | 'streak';
-const sprite = (texture: Tex, order = 0, blend: 'alpha' | 'additive' = 'alpha') => ({ mode: 'billboard' as const, texture, blend, intensity: 1, order });
-/** A trail band: a dense stream of discs dropped in world space by the moving tip; each shrinks to nothing, so the
- * band tapers from the tip to its tail, and colour bands over life become bands along the trail's length. */
-const band = (id: string, size: number, life: number, order: number, rate = 240): Emitter =>
+type Tex = 'disc' | 'star' | 'ring_hard';
+const sprite = (texture: Tex, order = 0) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, order });
+/** A blade band: a dense stream of discs dropped in world space by the moving tip. Each is born thin, swells to full
+ * width a third into its life and thins to nothing, so the band is a crescent pointed at both ends. Bands are opaque:
+ * overlapping translucent discs would show as beads. */
+const band = (id: string, size: number, life: number, order: number, rate = 260): Emitter =>
   em({
     id, phase: 'travel', loop: true, lifetime: life, size, rate, maxParticles: Math.ceil(rate * life) + 4, bursts: [{ time: 0, count: 1 }],
-    space: 'world', sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0]], render: sprite('disc', order),
+    space: 'world', sizeOverLifetime: [[0, 0.05], [0.32, 1], [1, 0]], render: sprite('disc', order),
   });
 
 const look = (p: Palette): Record<string, Gradient> => ({
-  ready: bandsAt([[0, p[3], 1], [0.5, p[2], 0.8]]),
-  halo_edge: bandsAt([[0, p[1], 0.5], [0.5, p[1], 0.3]]),
-  halo: bandsAt([[0, p[2], 0.3], [0.5, p[2], 0.18]]),
-  line: bandsAt([[0, p[3], 1], [0.6, p[2], 1]]),
-  bloom: bandsAt([[0, p[3], 0.35]]),
-  sparkles: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.75, p[2], 0.8]]),
+  ready: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
+  edge: bandsAt([[0, p[1], 1]]),
+  body: bandsAt([[0, p[2], 1]]),
+  light: bandsAt([[0, p[3], 1]]),
+  core: bandsAt([[0, p[4], 1]]),
+  glint: bandsAt([[0, p[4], 1]]),
+  sparkles: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.8]]),
+  end_back: bandsAt([[0, p[2], 1]]),
   end: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
 });
 
 const emitters: Emitter[] = [
+  // Anticipation: a light ring tightens on the tip.
   em({ id: 'ready', phase: 'anticipation', lifetime: 0.1, size: 0.7, sizeOverLifetime: [[0, 1], [1, 0.3]], render: sprite('ring_hard') }),
-  // Halo: wide, translucent, with a thin darker rim band so the line keeps its edge on light ground.
-  band('halo_edge', 0.66, 0.24, 0, 300),
-  band('halo', 0.56, 0.24, 1, 300),
-  // The bright line inside it.
-  band('line', 0.24, 0.26, 2, 320),
-  // Soft bloom on the tip.
-  em({ id: 'bloom', phase: 'travel', loop: true, lifetime: 0.06, size: 1, rate: 20, maxParticles: 2, render: sprite('soft_circle', 4, 'additive') }),
-  // Sparkles: shed off the line, drift a little and hang after the trail is gone.
+  // The light blade: edge, element band, light band, core line; each inner band shorter, so the hot core leads.
+  band('edge', 0.58, 0.3, 0),
+  band('body', 0.48, 0.28, 1),
+  band('light', 0.3, 0.22, 2),
+  band('core', 0.15, 0.16, 3, 320),
+  // One-frame glint on the tip at the top of the swing.
+  em({ id: 'glint', phase: 'travel', lifetime: 0.05, size: 0.95, bursts: [{ time: 0.19, count: 1 }], sizeOverLifetime: [[0, 0.7], [0.4, 1.15], [1, 0.4]], render: sprite('star', 5) }),
+  // Sparkles: shed off the edge, drift a little and hang after the blade has peeled away.
   em({
-    id: 'sparkles', phase: 'travel', loop: true, lifetime: [0.35, 0.5], size: [0.14, 0.2], speed: [0.2, 0.5], rate: 40, maxParticles: 24,
-    bursts: [], shape: { type: 'sphere', radius: 0.15 }, space: 'world', rotation: [0, 45],
-    sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.6, 0.9], [1, 0]], render: sprite('star', 3),
+    id: 'sparkles', phase: 'travel', loop: true, lifetime: [0.3, 0.45], size: [0.12, 0.17], speed: [0.3, 0.6], rate: 26, maxParticles: 16,
+    bursts: [], shape: { type: 'sphere', radius: 0.22 }, space: 'world', rotation: [0, 45],
+    sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.6, 0.9], [1, 0]], render: sprite('star', 4),
   }),
-  em({ id: 'end', phase: 'impact', lifetime: 0.1, size: 0.55, rotation: 45, sizeOverLifetime: [[0, 0.4], [0.3, 1.2], [1, 0.3]], render: sprite('star', 4) }),
+  // End of the swing: a star pops where the tip stops.
+  em({ id: 'end_back', phase: 'impact', lifetime: 0.13, size: 0.86, sizeOverLifetime: [[0, 0.4], [0.3, 1.2], [1, 0.3]], render: sprite('star', 5) }),
+  em({ id: 'end', phase: 'impact', lifetime: 0.12, size: 0.66, sizeOverLifetime: [[0, 0.4], [0.3, 1.2], [1, 0.3]], render: sprite('star', 6) }),
 ];
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p)]));
