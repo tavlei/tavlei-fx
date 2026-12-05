@@ -310,13 +310,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.999, coverageRatio 1.000, histDistance 0.001
+      - detail: gridIou 0.998, coverageRatio 0.998, histDistance 0.004
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_09.png: coverage 60.76% on light vs 60.98% on dark (need >=
+      - detail: "peak frame_02.png: coverage 60.46% on light vs 60.68% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -324,8 +324,8 @@ jobs:
     key:
       id: screen/vignette
       style: toon
-    renderedHash: ed405c8426527f5c17fa375707967913b9ee61287b63c43bad683aad32888b4e
+    renderedHash: e9713874537213849ad968ee1c0377c6dbd8e76b485ee6efd0b318dfed23850f
     rounds: 2
-    state: briefed
+    state: critic
 localFilter: on
 style: toon
