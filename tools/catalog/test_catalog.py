@@ -48,7 +48,7 @@ def test_realistic_flipbook_marked(cells):
 
 def test_cell_fields(cells):
     for c in cells:
-        assert c["status"] == "todo" and c["demand_source"] and c["brief"]
+        assert "status" not in c and c["demand_source"] and c["brief"]
         assert 2 <= len(c["brief"].splitlines()) <= 3
 
 

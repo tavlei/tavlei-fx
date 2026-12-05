@@ -45,9 +45,14 @@ export class Lane {
     this.addSystem(s);
   }
 
-  /** Steps every system (as quarks' own `update`, without the batch buffers: `FxBatch.flush` fills those). */
+  /**
+   * Steps every system once, in quarks' own order (without the batch buffers: `FxBatch.flush` fills those). A system
+   * re-registers itself on its first update (`updateSystem`: out of the set, back in at the end); iterating the live set
+   * would visit it again, so a new system advanced twice in its first step (quarks' own `BatchedRenderer.update` does
+   * that with its Map). The snapshot keeps one update per step; the re-registered order holds from the next step.
+   */
   update(dt: number): void {
-    this.order.forEach((s) => (s as unknown as Owned).update(dt));
+    for (const s of [...this.order]) (s as unknown as Owned).update(dt);
   }
 
   get isAttached(): boolean {

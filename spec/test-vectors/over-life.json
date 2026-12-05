@@ -1,0 +1,130 @@
+{
+  "about": "Life fraction three.quarks (the web reference) evaluates colour and size over lifetime at, per step, for one particle born by a burst at time 0 with a fixed lifetime. quarks runs its behaviours with the age before the step adds dt, so a particle drawn at age a shows its values at (a - dt) / life: one step late. 'age' is the particle's age after the step (what the frame draws), 'fraction' the value the colour and size are evaluated at. The particle dies at the step where its age reaches its life. Checked against quarks in runtimes/web/test/over-life.test.ts and against Core OverLife in runtimes/unity/Tests~/Core.Tests/OverLifeTests.cs.",
+  "cases": [
+    {
+      "name": "dt 1/16, life 0.5",
+      "life": 0.5,
+      "dt": 0.0625,
+      "steps": [
+        {
+          "age": 0.0625,
+          "fraction": 0.0
+        },
+        {
+          "age": 0.125,
+          "fraction": 0.125
+        },
+        {
+          "age": 0.1875,
+          "fraction": 0.25
+        },
+        {
+          "age": 0.25,
+          "fraction": 0.375
+        },
+        {
+          "age": 0.3125,
+          "fraction": 0.5
+        },
+        {
+          "age": 0.375,
+          "fraction": 0.625
+        },
+        {
+          "age": 0.4375,
+          "fraction": 0.75
+        }
+      ]
+    },
+    {
+      "name": "dt 1/32, life 0.3 (not a multiple of dt)",
+      "life": 0.3,
+      "dt": 0.03125,
+      "steps": [
+        {
+          "age": 0.03125,
+          "fraction": 0.0
+        },
+        {
+          "age": 0.0625,
+          "fraction": 0.1041666667
+        },
+        {
+          "age": 0.09375,
+          "fraction": 0.2083333333
+        },
+        {
+          "age": 0.125,
+          "fraction": 0.3125
+        },
+        {
+          "age": 0.15625,
+          "fraction": 0.4166666667
+        },
+        {
+          "age": 0.1875,
+          "fraction": 0.5208333333
+        },
+        {
+          "age": 0.21875,
+          "fraction": 0.625
+        },
+        {
+          "age": 0.25,
+          "fraction": 0.7291666667
+        },
+        {
+          "age": 0.28125,
+          "fraction": 0.8333333333
+        }
+      ]
+    },
+    {
+      "name": "dt 0.1 (quarks' step cap), life 1.05",
+      "life": 1.05,
+      "dt": 0.1,
+      "steps": [
+        {
+          "age": 0.1,
+          "fraction": 0.0
+        },
+        {
+          "age": 0.2,
+          "fraction": 0.0952380952
+        },
+        {
+          "age": 0.3,
+          "fraction": 0.1904761905
+        },
+        {
+          "age": 0.4,
+          "fraction": 0.2857142857
+        },
+        {
+          "age": 0.5,
+          "fraction": 0.380952381
+        },
+        {
+          "age": 0.6,
+          "fraction": 0.4761904762
+        },
+        {
+          "age": 0.7,
+          "fraction": 0.5714285714
+        },
+        {
+          "age": 0.8,
+          "fraction": 0.6666666667
+        },
+        {
+          "age": 0.9,
+          "fraction": 0.7619047619
+        },
+        {
+          "age": 1.0,
+          "fraction": 0.8571428571
+        }
+      ]
+    }
+  ]
+}
