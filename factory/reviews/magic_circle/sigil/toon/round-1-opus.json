@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:06:34.799Z",
+  "critic": "opus",
+  "fxHash": "fe391ee5ec051d1d8008c858bedbb2be89b9b3cafa84fb731e81f8c7684e49ac",
+  "key": {
+    "id": "magic_circle/sigil",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/sigil",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Ground sigil draws in from a small ring in frame 1 to the full outlined double ring with a star and spokes in frames 2-3, holds with drifting motes in frames 4-10 and shrinks out through a darker ring in frames 11-12. Clear silhouette and hard edges; the light-sheet fill is pale but the dark outline keeps the read.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
