@@ -74,7 +74,10 @@ export function touchTextures(refs: readonly TextureRef[]): void {
 
 /** URL of a published asset: `{ file }` paths are repo-relative and published under `runtimes/web/assets/`. */
 export function assetUrl(file: string): string {
-  return new URL(`../assets/${file}`, import.meta.url).href;
+  // Base through a variable: Vite rewrites `new URL(`../assets/${x}`, import.meta.url)` into a one-level glob, which
+  // turns nested paths (textures/flipbooks/<model>/<name>.png) into "undefined" (tools/gallery/test/asset-url.test.ts).
+  const base = import.meta.url;
+  return new URL(`../assets/${file}`, base).href;
 }
 
 /** A `{ file }` texture (sRGB colour), loaded once per path. Without a DOM (Node tests) it stays an empty Texture

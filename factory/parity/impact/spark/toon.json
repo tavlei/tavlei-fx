@@ -1,21 +1,15 @@
 {
   "v": 1,
-  "at": "2026-12-05T04:21:55.167Z",
+  "at": "2026-12-05T10:26:42.861Z",
   "engines": {
-    "unity": "fail",
+    "unity": "pass",
     "web": "pass"
   },
-  "failures": [
-    "neutral: frame_06.png: iou 0.000 < 0.5",
-    "neutral: frame_06.png: centroidPx 21.4 > 16",
-    "physical: frame_06.png: iou 0.035 < 0.5",
-    "physical: frame_06.png: colorDelta 116.0 > 40",
-    "physical: frame_07.png: unity drew nothing (coverage 0.18% < floor 0.2%) while web drew 0.21%"
-  ],
+  "failures": [],
   "fxHash": "d5f18d2ea6f9a3c0a49d284e3320154d7660ee0c219c01053145c0e24b75c605",
   "key": {
     "id": "impact/spark",
     "style": "toon"
   },
-  "thresholds": "210d3524c74633256591726a131269c9e9326e41"
+  "thresholds": "3b0dc37c398954c1a788aa87844a83dd634327d5"
 }
