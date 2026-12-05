@@ -66,8 +66,8 @@ jobs:
       id: pickup/key
       style: toon
     renderedHash: 9f55494edfdf325554ed4a200368e6028c5daa07726fb772f216a5f5c61ff4bc
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - loot_beam/common:neutral:toon:idle
     checks:
@@ -98,8 +98,8 @@ jobs:
       id: loot_beam/common
       style: toon
     renderedHash: eacb165a248cdb406d354f57d02f6bf7a8887ed4a99d53e08c79d2b1cb84783d
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - loot_beam/epic:neutral:toon:idle
     checks:
@@ -194,8 +194,8 @@ jobs:
       id: loot_beam/uncommon
       style: toon
     renderedHash: 1b18470974cce1adc8cce7aaf50031a78e743709a51fb95dd894a38b90a378aa
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - sky_strike/orbital_beam:holy:toon:ultimate
       - sky_strike/orbital_beam:tech:toon:ultimate
@@ -292,8 +292,8 @@ jobs:
       id: vortex/whirlpool
       style: toon
     renderedHash: 7e6e627a0148b2d163e7b93aee0cad09d4e4a47809ee87a9fc8fab3b1f6346a7
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - dash/speed_lines:wind:toon:basic
     checks:
@@ -324,7 +324,7 @@ jobs:
       id: dash/speed_lines
       style: toon
     renderedHash: b41bf2db57e3389acdfb0e4200fb06cca1b5737112d8f4edf3d7a8cbdf809736
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
 localFilter: on
 style: toon
