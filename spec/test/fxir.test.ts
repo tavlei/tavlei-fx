@@ -37,6 +37,23 @@ describe('FXIR v1 (orb fixture)', () => {
     expect(errorsOf(j).some((e) => e.startsWith('emitters[0].colorOverLifetime'))).toBe(true);
   });
 
+  it('9 gradient keys: the error names the engine limit and suggests a texture ramp', () => {
+    const j = load();
+    j.emitters[0].colorOverLifetime = Array.from({ length: 9 }, (_, i) => ({ t: i / 8, color: '#ffffff', a: 1 }));
+    const msg = errorsOf(j).find((e) => e.startsWith('emitters[0].colorOverLifetime'));
+    expect(msg).toContain('at most 8');
+    expect(msg).toContain('Unity');
+    expect(msg).toMatch(/8 colou?r keys and 8 alpha keys/);
+    expect(msg).toContain('texture ramp');
+    expect(msg).toContain('hard band');
+  });
+
+  it('8 gradient keys are still accepted', () => {
+    const j = load();
+    j.emitters[0].colorOverLifetime = Array.from({ length: 8 }, (_, i) => ({ t: i / 7, color: '#ffffff', a: 1 }));
+    expect(validateFxir(j).ok).toBe(true);
+  });
+
   it('rejects Range with min > max', () => {
     const j = load();
     j.emitters[0].lifetime = [0.9, 0.1];
