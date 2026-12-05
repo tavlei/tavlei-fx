@@ -1,9 +1,9 @@
-// aura/buff, toon: a buff on a unit (defensive intensity). Flat cel up-arrows (filled triangles) rise through the
+// aura/buff, toon: a buff on a unit (defensive intensity). Flat cel four-point stars pop big and rise through the
 // body and pop away above the head, thin halo rings leave a flat waist ring and climb past the head, star sparkles
 // twinkle upward, over a low body glow. It lands with a ring snap and a burst of arrows (intro), holds with one
 // particle per steady layer per loop period, halos on the period and steady random streams (the loop is seamless),
-// and ends with the waist ring shrinking away under a last puff of sparkles. One look, recoloured per element; dark
-// inverts the value order. Defensive tier: muted bands, low glow, the body stays visible. Rendered in the elevated rig view (flat rings). Numbers
+// and ends with the waist ring shrinking away under a last puff of sparkles. No filled floor disc: a thin inner band.
+// One look, recoloured per element; dark gets a light outline. Defensive tier: muted bands, low glow, the body stays visible. Rendered in the elevated rig view (flat rings). Numbers
 // are art, tuned by eye; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
@@ -43,13 +43,14 @@ const END = 3.0;
  * streams are steady, so frames one period apart match. */
 const P = LOOP_END - INTRO;
 
-/** Element colours. Dark: inverted glow (dark bodies, a light outline and rim). Defensive tier: muted mid bands. */
+/** Element colours. Dark: a light lilac outline and rim around purple bands, so it does not sink into a dark ground.
+ * Defensive tier: muted mid bands. */
 const colours = (p: Palette, invert: boolean) => ({
-  ink: invert ? mute(p[3], 0.2) : p[0],
-  shade: invert ? p[0] : mute(p[1], 0.3),
-  band: invert ? p[1] : mute(p[2], 0.3),
-  hi: invert ? mute(p[2], 0.15) : mute(p[3], 0.2),
-  core: invert ? p[3] : p[4],
+  ink: invert ? mute(p[3], 0.1) : p[0],
+  shade: invert ? p[1] : mute(p[1], 0.3),
+  band: invert ? p[2] : mute(p[2], 0.3),
+  hi: invert ? mute(p[3], 0.1) : mute(p[3], 0.2),
+  core: p[4],
   glow: p[2],
 });
 type Colours = ReturnType<typeof colours>;
@@ -99,27 +100,25 @@ const sprite = (texture: 'crescent' | 'star' | 'soft_circle' | 'disc', blend: 'a
 
 // Steady layers: a low body glow and a flat waist ring (outline band under a muted band).
 const PIECES: PieceDef[] = [
-  { id: 'glow', colour: (c) => flat(c.glow, 0.08), delay: 0.04, out: 0.36, em: { size: 2.0, ...sprite('soft_circle', 'additive') } },
-  // Floor: a translucent shade disc inside the waist ring, so the aura keeps a solid face on a light ground.
-  { id: 'floor', colour: (c) => flat(c.shade, 0.36), delay: 0, out: 0.3, em: { size: 1, ...ring(0, 0.62) } },
+  { id: 'glow', colour: (c) => flat(c.glow, 0.02), delay: 0.04, out: 0.36, em: { size: 2.0, ...sprite('soft_circle', 'additive') } },
+  // Inner band: a thin translucent band inside the waist ring (no filled disc: the ground and the unit's feet show).
+  { id: 'floor', colour: (c) => flat(c.band, 0.3), delay: 0, out: 0.3, em: { size: 1, ...ring(0.47, 0.58) } },
   { id: 'waist_ink', colour: (c) => flat(c.ink), delay: 0, out: 0.3, em: { size: 1, ...ring(0.6, 0.8) } },
   { id: 'waist', colour: (c) => flat(c.band), delay: 0, out: 0.3, em: { size: 1, ...ring(0.63, 0.77) } },
 ];
 
-/** Up-arrow: a flat filled triangle (3-segment ring mesh, no hole) stood up facing the camera, apex up, flat by FLAT. */
-const chevronMesh = {
-  textureSheet: FLAT, rotation3d: [90, 90, 0] as [number, number, number],
-  render: { mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner: 0, outer: 0.17, segments: 3 }, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 },
-};
+/** Rising buff star: a camera-facing four-point `star` sprite, upright, that pops big as it is born and settles while it
+ * climbs, so it reads as a buff from any rig view, not as a shard. */
+const chevronMesh = { render: { mode: 'billboard' as const, texture: 'star' as const, blend: 'alpha' as const, intensity: 1 } };
 const chevron = (id: string, size: [number, number], extra: Partial<Emitter> = {}): Emitter => ({
   id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 16, lifetime: [0.6, 0.7], speed: 0, size, rate: 7,
-  bursts: [], shape: { type: 'sphere', radius: 0.55 }, space: 'world', velocity: [0, 1.5, 0], colorOverLifetime: [],
-  sizeOverLifetime: [[0, 0.2], [0.15, 1.25], [0.3, 0.95], [0.75, 1], [1, 0]], ...chevronMesh, ...extra,
+  bursts: [], rotation: 0, shape: { type: 'sphere', radius: 0.55 }, space: 'world', velocity: [0, 1.5, 0], colorOverLifetime: [],
+  sizeOverLifetime: [[0, 0.2], [0.12, 1.45], [0.26, 0.92], [0.4, 1], [0.8, 1], [1, 0]], ...chevronMesh, ...extra,
 });
 
 const extras: Emitter[] = [
   // Up-arrows rise through the body and pop away above the head.
-  chevron('arrows', [0.9, 1.1]),
+  chevron('arrows', [0.26, 0.34]),
   {
     // Rising halos: a thin ring leaves the waist ring four times per loop period, climbs past the head and shrinks.
     id: 'beat', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4, lifetime: 0.7, speed: 0, size: 1, rate: 0,
@@ -138,7 +137,7 @@ const extras: Emitter[] = [
     bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.35, 1.3], [1, 1.55]], ...ring(0.66, 0.74),
   },
-  chevron('in_arrows', [1.1, 1.3], { phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0.04, count: 6 }], lifetime: [0.45, 0.55], velocity: [0, 2.6, 0] }),
+  chevron('in_arrows', [0.34, 0.42], { phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0.04, count: 6 }], lifetime: [0.45, 0.55], velocity: [0, 2.6, 0] }),
   {
     // Outro: a last puff of sparkles goes up as the halo shrinks away.
     id: 'out_sparkles', phase: 'outro', anchor: 'source', loop: false, maxParticles: 12, lifetime: [0.35, 0.5], speed: [0.3, 0.7],
@@ -149,7 +148,7 @@ const extras: Emitter[] = [
 
 const look = (p: Palette, invert: boolean): Record<string, Gradient> => {
   const c = colours(p, invert);
-  const arrows = bandsAt([[0, c.hi, 1], [0.15, c.band, 1], [0.55, c.shade, 1]]);
+  const arrows = bandsAt([[0, c.core, 1], [0.12, c.hi, 1], [0.5, c.band, 1]]);
   return {
     ...pieceLooks(PIECES, c),
     arrows,

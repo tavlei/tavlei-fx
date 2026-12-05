@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:07:37.556Z",
+  "critic": "opus",
+  "fxHash": "3ac47e9a4191b89cdf02711b6c6bdb7e4355e451a99d568a34061686fdcee269",
+  "key": {
+    "id": "cone/spray",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/spray",
+    "fixes": [
+      {
+        "change": "Add a secondary layer the role needs: a light mist or splash puffs at the reach and a few sparks, so the fan is not only one kind of shard (f4-f11).",
+        "criterion": "layering_richness",
+        "layer": "drops"
+      },
+      {
+        "change": "Lengthen the reach: the fan still covers about half the frame width (f5-f10).",
+        "criterion": "readability",
+        "layer": "drops"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The fan is now symmetric, in frame and lighter, with less dark red (f4-f11, both backgrounds). It is still one layer of similar shards around a small nozzle puff with no mist or splash at the reach (f5-f10), so it reads thin. f1 flash then the f2 start reads as a pop like breath.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

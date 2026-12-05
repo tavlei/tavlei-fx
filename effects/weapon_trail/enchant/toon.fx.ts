@@ -1,7 +1,7 @@
 // weapon_trail/enchant, toon: an element enchant riding a weapon swing. Anticipation: the element catches on the tip
-// with a scale pop. Travel: the tip rides the rig's arc from `from` to `to` wrapped in a banded element star, leaving a
-// thin dark-edged core line; element licks peel off the tip and rise (stretched tapered streaks in three bands, hot at birth,
-// darkening as they climb and shrink) and small star motes spit out around them, so the weapon looks charged rather
+// with a scale pop. Travel: the tip rides the rig's arc from `from` to `to` wrapped in a banded element star, leaving one
+// continuous tapered swoosh (three nested ribbons, FXIR trail); element licks peel off the tip and stream back against the swing
+// (stretched tapered streaks, hot at birth, cooling as they shrink; the tail licks die first) and small star motes spit out around them, so the weapon looks charged rather
 // than smeared. Impact: a small banded burst where the tip stops; the last licks rise and go out. Fire, physical,
 // lightning, ice from their taxonomy ramps. Basic tier. Numbers are art, tuned by eye on the factory renders; none is a
 // target.
@@ -43,21 +43,30 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
 }
 type Tex = 'disc' | 'star' | 'ring_hard' | 'soft_circle' | 'streak';
 const sprite = (texture: Tex, order = 0, blend: 'alpha' | 'additive' = 'alpha') => ({ mode: 'billboard' as const, texture, blend, intensity: 1, order });
-/** A trail band: a dense stream of discs dropped in world space by the moving tip; each shrinks to nothing, so the
- * band tapers from the tip to its tail, and colour bands over life become bands along the trail's length. */
-const band = (id: string, size: number, life: number, order: number, rate = 240): Emitter =>
-  em({
-    id, phase: 'travel', loop: true, lifetime: life, size, rate, maxParticles: Math.ceil(rate * life) + 4, bursts: [{ time: 0, count: 1 }],
-    space: 'world', sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0]], render: sprite('disc', order),
+/** Swing time: the tip rides the arc for the whole travel phase. */
+const SWING = PHASES[1].end - PHASES[1].start;
+/** A trail band: one particle rides the tip and draws a real ribbon (FXIR `trail`) of `len` seconds behind it, so the
+ * band is one continuous strip with hard edges, not a stack of stamped discs (those were spaced one simulation step
+ * apart, ~0.1 units at swing speed, and showed as bead chains wherever they were small). The width curve runs head (0)
+ * to tail (1): pointed head, full width a quarter back, thinning to the tail. After the swing the tip stops, the
+ * ribbon keeps recording the same point and peels away from its tail; the particle dies as the ribbon is gone. */
+const band = (id: string, size: number, len: number, order: number): Emitter => {
+  const life = SWING + len;
+  return em({
+    id, phase: 'travel', lifetime: life, size,
+    trail: { lifetime: len / life, width: [[0, 0.12], [0.22, 1], [0.6, 0.62], [1, 0.05]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0 },
+    render: sprite('disc', order),
   });
+};
 
 const look = (p: Palette): Record<string, Gradient> => ({
   catch_back: bandsAt([[0, p[0], 1]]),
   catch: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]),
-  line_back: bandsAt([[0, p[0], 1]]),
-  line: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
-  licks_back: bandsAt([[0, p[0], 1], [0.7, p[0], 0.8]]),
-  licks: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.5, p[2], 1], [0.8, p[1], 1]]),
+  // Bands stay hidden for their first ~0.09 s: a ribbon of a few records folds into a bow tie.
+  swoosh_back: bandsAt([[0, p[1], 0], [0.13, p[1], 1]]),
+  swoosh: bandsAt([[0, p[2], 0], [0.13, p[2], 1]]),
+  swoosh_hot: bandsAt([[0, p[3], 0], [0.18, p[3], 1]]),
+  licks: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.7, p[1], 1]]),
   motes: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
   ball_back: bandsAt([[0, p[0], 1]]),
   ball: bandsAt([[0, p[3], 1]]),
@@ -66,12 +75,15 @@ const look = (p: Palette): Record<string, Gradient> => ({
   burst: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]),
 });
 
-/** A lick: shed at the tip, rises; stretched along its rise so it reads as a flame tongue, wisp or crackle. */
+/** A lick: shed at the tip, drifting slowly forward-and-down (aimed: local +X is the swing direction), far slower than
+ * the tip, so it is left behind. A stretched streak reaches back from its velocity, so its fat head sits on the blade
+ * line and its thin tail rises back along the trail: a flame tongue, wisp or crackle peeling off. Licks shrink fast,
+ * so the ones near the tail go out before the ones at the tip. */
 const lick = (id: string, size: [number, number], order: number): Emitter =>
   em({
-    id, phase: 'travel', loop: true, lifetime: [0.26, 0.34], size, speed: [0.3, 0.6], rate: 36, maxParticles: 16, bursts: [],
-    shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 1.8, 0],
-    sizeOverLifetime: [[0, 0.6], [0.15, 1], [1, 0.1]], render: { mode: 'stretched' as const, stretch: 0.2, texture: 'streak' as const, blend: 'alpha' as const, intensity: 1, order },
+    id, phase: 'travel', loop: true, aim: true, lifetime: [0.2, 0.26], size, speed: [0.2, 0.4], rate: 40, maxParticles: 14, bursts: [],
+    shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [1.3, -0.85, 0],
+    sizeOverLifetime: [[0, 0.6], [0.12, 1], [0.55, 0.55], [1, 0]], render: { mode: 'stretched' as const, stretch: 0.2, texture: 'streak' as const, blend: 'alpha' as const, intensity: 1, order },
   });
 /** The element ball on the tip, three bands, re-born every frame so it rides the anchor. */
 const ball = (id: string, size: number, order: number): Emitter =>
@@ -80,10 +92,11 @@ const ball = (id: string, size: number, order: number): Emitter =>
 const emitters: Emitter[] = [
   em({ id: 'catch_back', phase: 'anticipation', lifetime: 0.1, size: 0.62, sizeOverLifetime: [[0, 0.2], [0.5, 1.25], [1, 1]], render: sprite('star', 0) }),
   em({ id: 'catch', phase: 'anticipation', lifetime: 0.1, size: 0.48, sizeOverLifetime: [[0, 0.2], [0.5, 1.25], [1, 1]], render: sprite('star', 1) }),
-  band('line_back', 0.22, 0.18, 0, 400),
-  band('line', 0.13, 0.16, 1, 400),
-  lick('licks_back', [0.42, 0.5], 0),
-  lick('licks', [0.31, 0.37], 1),
+  // One continuous tapered swoosh under the licks: three nested bands, light at the tip, ties the licks into one swing.
+  band('swoosh_back', 0.42, 0.28, 0),
+  band('swoosh', 0.32, 0.28, 1),
+  band('swoosh_hot', 0.15, 0.16, 1),
+  lick('licks', [0.34, 0.42], 2),
   em({
     id: 'motes', phase: 'travel', loop: true, lifetime: [0.25, 0.35], size: [0.1, 0.14], speed: [1, 1.6], rate: 30, maxParticles: 14, bursts: [],
     shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 0.8, 0], rotation: [0, 45],

@@ -1,0 +1,40 @@
+{
+  "effect_id": "weapon_trail/glow",
+  "style": "toon",
+  "round": 5,
+  "scores": {
+    "readability": 7,
+    "value_colour": 7,
+    "timing_weight": 7,
+    "layering_richness": 7,
+    "style_fidelity": 7,
+    "technical": 7
+  },
+  "mean": 7.0,
+  "style_checks": [
+    {
+      "check": "<= 4 colour bands",
+      "ok": true
+    },
+    {
+      "check": "hard edges",
+      "ok": true
+    },
+    {
+      "check": "smoke is alpha and flat-banded",
+      "ok": true
+    },
+    {
+      "check": "no smooth gradient cores",
+      "ok": true
+    },
+    {
+      "check": "scale pop present",
+      "ok": true
+    }
+  ],
+  "light_bg_ok": true,
+  "verdict": "pass",
+  "fixes": [],
+  "notes": "Every axis is 7 for a reason. R: crisp crescent at f5-f9, but the f3 starburst nearly vanishes on the light bg. V: white head, blue body, dark rim in order, but white stars are lost on light (f3-f6). T: f3 flash, fast sweep, tail tapers out f10-f12, but the ribbon lingers to f12. L: ribbon, starburst forks and sparks, but the forks read as clustered stars, not lightning arcs (f5-f8). S: flat bands and hard edges, but 3-4 overlapping stars clutter the head (f6-f8). Tc: no beads and a clean tail (f9-f12); the silhouette is still close to weapon_trail/ribbon."
+}
