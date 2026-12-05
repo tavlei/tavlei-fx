@@ -66,6 +66,10 @@ namespace Tavlei.Fx.Core.Tests
             else if (kind == "stretch")
                 Assert.InRange(Math.Abs(RenderSemantics.StretchedLength(c["size"].Value<double>(), c["speed"].Value<double>(),
                     c["stretch"].Value<double>()) - c["expected"].Value<double>()), 0, tol);
+            else if (kind == "spread")
+                Assert.Equal(c["expected"].Value<double>(), Emission.SpawnSpread(c["i"].Value<int>(), c["n"].Value<int>()));
+            else if (kind == "anisotropy")
+                Assert.Equal(c["expected"].Value<int>(), ProceduralTextures.Anisotropy(c["name"].Value<string>()));
             else if (kind == "quad")
                 Assert.InRange(Math.Abs(RenderSemantics.QuadSide(c["mode"].Value<string>(), c["size"].Value<double>()) -
                     c["expected"].Value<double>()), 0, tol);

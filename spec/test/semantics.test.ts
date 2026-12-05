@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { anchorPosition, blendPixel, hitTime, phaseAt, proceduralTexture, quadSide, stretchedLength, validateFxir, type Fxir } from '../src/index';
+import { anchorPosition, blendPixel, hitTime, phaseAt, proceduralTexture, quadSide, textureAnisotropy, spawnSpread, stretchedLength, validateFxir, type Fxir } from '../src/index';
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const vectors = JSON.parse(readFileSync(here('../test-vectors/semantics.json'), 'utf8'));
@@ -26,6 +26,8 @@ describe('shared semantics vectors', () => {
         expect(proceduralTexture(c.name, c.size)[c.y * c.size + c.x]).toBe(c.expected);
       else if (c.kind === 'stretch')
         expect(Math.abs(stretchedLength(c.size, c.speed, c.stretch) - c.expected)).toBeLessThanOrEqual(tol);
+      else if (c.kind === 'spread') expect(spawnSpread(c.i, c.n)).toBe(c.expected);
+      else if (c.kind === 'anisotropy') expect(textureAnisotropy(c.name)).toBe(c.expected);
       else if (c.kind === 'quad') expect(Math.abs(quadSide(c.mode, c.size) - c.expected)).toBeLessThanOrEqual(tol);
       else if (c.kind === 'blend')
         expect(blendPixel(c.blend, c.dst, c.src, c.intensity, c.alpha)).toEqual(c.expected);
