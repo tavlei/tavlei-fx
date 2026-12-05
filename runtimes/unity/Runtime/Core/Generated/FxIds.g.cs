@@ -28,6 +28,8 @@ namespace Tavlei.Fx
         }
         public static class Muzzle
         {
+            public const string Cannon = "muzzle/cannon";
+            public const string Gun = "muzzle/gun";
             public const string Magic = "muzzle/magic";
         }
         public static class Pickup
@@ -37,7 +39,14 @@ namespace Tavlei.Fx
         public static class Projectile
         {
             public const string Bolt = "projectile/bolt";
+            public const string Bouncing = "projectile/bouncing";
+            public const string Disc = "projectile/disc";
+            public const string Lance = "projectile/lance";
+            public const string Lob = "projectile/lob";
+            public const string Missile = "projectile/missile";
             public const string Orb = "projectile/orb";
+            public const string Orbiting = "projectile/orbiting";
+            public const string Tracer = "projectile/tracer";
         }
         public static class Shield
         {
@@ -55,8 +64,8 @@ namespace Tavlei.Fx
         {
             public const string Burn = "status/burn";
         }
-        public static readonly string[] All = { "beam/pillar", "death/dissolve_out", "environment_loop/torch", "explosion/magic", "explosion/small", "impact/critical", "impact/magic", "impact/spark", "muzzle/magic", "pickup/coin", "projectile/bolt", "projectile/orb", "shield/dome", "slash/arc", "spawn/dissolve_in", "status/burn" };
+        public static readonly string[] All = { "beam/pillar", "death/dissolve_out", "environment_loop/torch", "explosion/magic", "explosion/small", "impact/critical", "impact/magic", "impact/spark", "muzzle/cannon", "muzzle/gun", "muzzle/magic", "pickup/coin", "projectile/bolt", "projectile/bouncing", "projectile/disc", "projectile/lance", "projectile/lob", "projectile/missile", "projectile/orb", "projectile/orbiting", "projectile/tracer", "shield/dome", "slash/arc", "spawn/dissolve_in", "status/burn" };
         /// <summary>Every authored effect and style, "role/variant/style".</summary>
-        public static readonly string[] Keys = { "beam/pillar/toon", "death/dissolve_out/toon", "environment_loop/torch/toon", "explosion/magic/toon", "explosion/small/toon", "impact/critical/toon", "impact/magic/toon", "impact/spark/toon", "muzzle/magic/toon", "pickup/coin/toon", "projectile/bolt/toon", "projectile/orb/toon", "shield/dome/toon", "slash/arc/realistic", "slash/arc/toon", "spawn/dissolve_in/toon", "status/burn/toon" };
+        public static readonly string[] Keys = { "beam/pillar/toon", "death/dissolve_out/toon", "environment_loop/torch/toon", "explosion/magic/toon", "explosion/small/toon", "impact/critical/toon", "impact/magic/toon", "impact/spark/toon", "muzzle/cannon/toon", "muzzle/gun/toon", "muzzle/magic/toon", "pickup/coin/toon", "projectile/bolt/toon", "projectile/bouncing/toon", "projectile/disc/toon", "projectile/lance/toon", "projectile/lob/toon", "projectile/missile/toon", "projectile/orb/toon", "projectile/orbiting/toon", "projectile/tracer/toon", "shield/dome/toon", "slash/arc/realistic", "slash/arc/toon", "spawn/dissolve_in/toon", "status/burn/toon" };
     }
 }

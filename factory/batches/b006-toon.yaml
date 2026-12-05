@@ -1,0 +1,114 @@
+v: 1
+batch: b006-toon
+branch: fx/b006-toon
+created: 2026-12-05T04:14:18.380Z
+jobs:
+  - cells:
+      - projectile/bouncing:fire:toon:damage
+      - projectile/bouncing:lightning:toon:damage
+      - projectile/bouncing:arcane:toon:damage
+      - projectile/bouncing:ice:toon:damage
+      - projectile/bouncing:dark:toon:damage
+      - projectile/bouncing:holy:toon:damage
+      - projectile/bouncing:poison:toon:damage
+      - projectile/bouncing:water:toon:damage
+    key:
+      id: projectile/bouncing
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - projectile/disc:fire:toon:damage
+      - projectile/disc:lightning:toon:damage
+      - projectile/disc:arcane:toon:damage
+      - projectile/disc:ice:toon:damage
+      - projectile/disc:dark:toon:damage
+      - projectile/disc:holy:toon:damage
+      - projectile/disc:poison:toon:damage
+      - projectile/disc:water:toon:damage
+    key:
+      id: projectile/disc
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - projectile/lance:fire:toon:damage
+      - projectile/lance:lightning:toon:damage
+      - projectile/lance:arcane:toon:damage
+      - projectile/lance:ice:toon:damage
+      - projectile/lance:dark:toon:damage
+      - projectile/lance:holy:toon:damage
+      - projectile/lance:poison:toon:damage
+      - projectile/lance:water:toon:damage
+    key:
+      id: projectile/lance
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - projectile/lob:fire:toon:damage
+      - projectile/lob:poison:toon:damage
+      - projectile/lob:water:toon:damage
+    key:
+      id: projectile/lob
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - projectile/missile:fire:toon:damage
+      - projectile/missile:physical:toon:damage
+    key:
+      id: projectile/missile
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - projectile/orbiting:fire:toon:damage
+      - projectile/orbiting:lightning:toon:damage
+      - projectile/orbiting:arcane:toon:damage
+      - projectile/orbiting:ice:toon:damage
+      - projectile/orbiting:dark:toon:damage
+      - projectile/orbiting:holy:toon:damage
+      - projectile/orbiting:poison:toon:damage
+      - projectile/orbiting:water:toon:damage
+    key:
+      id: projectile/orbiting
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - projectile/tracer:physical:toon:damage
+    key:
+      id: projectile/tracer
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - muzzle/cannon:fire:toon:basic
+      - muzzle/cannon:physical:toon:basic
+    key:
+      id: muzzle/cannon
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - muzzle/gun:physical:toon:basic
+    key:
+      id: muzzle/gun
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - magic_circle/sigil:fire:toon:defensive
+      - magic_circle/sigil:arcane:toon:defensive
+      - magic_circle/sigil:ice:toon:defensive
+      - magic_circle/sigil:dark:toon:defensive
+      - magic_circle/sigil:holy:toon:defensive
+      - magic_circle/sigil:nature:toon:defensive
+    key:
+      id: magic_circle/sigil
+      style: toon
+    rounds: 0
+    state: briefed
+localFilter: on
+style: toon
