@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:20:37.031Z",
+  "critic": "opus",
+  "fxHash": "359e52f04f408f8b5c2a403d976dcb375ad925a9e8d66d268ba37fb3f3fd970d",
+  "key": {
+    "id": "explosion/nuke",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/nuke",
+    "fixes": [
+      {
+        "change": "the bright stem puff is still dense in frame 11 and gone in frame 12: fade it with the cap",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "frame 1 is a round soft disc with a flat flare: make it an irregular burst",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Cap is now more unified and smoke darker on dark (frames 5-11). Frame 1 is still a round disc and the bright stem puff of frame 11 is gone in frame 12, so technical stays below 7.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

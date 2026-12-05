@@ -33,8 +33,8 @@ jobs:
       id: projectile/tracer
       style: realistic
     renderedHash: b9645a930a93b6785a9c074fce4af67282c411274c002878ea0351932e38f7d7
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/gun:physical:realistic:basic
     checks:
@@ -65,8 +65,8 @@ jobs:
       id: muzzle/gun
       style: realistic
     renderedHash: 6f369f06ebebe6e8a856922ce468e31d09423332ba5a5919cf31c027ad6ef996
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - impact_surface/bullet:physical:realistic:basic
     checks:
@@ -97,8 +97,8 @@ jobs:
       id: impact_surface/bullet
       style: realistic
     renderedHash: 06e20696cd43b3a7195470c249d5c7245bcf88ed198256c0fa3cfbdda3908c21
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - weather/rain:water:realistic:idle
     checks:
@@ -161,8 +161,8 @@ jobs:
       id: impact/block
       style: realistic
     renderedHash: 325de6df4d7b7401dfc010390f883c78c9774af7b07e85eecc77d50f4ec374b8
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - impact/blunt:physical:realistic:basic
       - impact/blunt:neutral:realistic:basic
@@ -194,8 +194,8 @@ jobs:
       id: impact/blunt
       style: realistic
     renderedHash: 83ba27d24dad96110b9c7d92045803d24b388ac07a77abb6231f5e15b5b1f00f
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - impact/flash:physical:realistic:basic
       - impact/flash:neutral:realistic:basic
@@ -227,8 +227,8 @@ jobs:
       id: impact/flash
       style: realistic
     renderedHash: 7c8aacbb15142c4348d64490fc6b03c66282857c82df690f0117a85fd31c1ccf
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - impact/parry:physical:realistic:basic
     checks:
@@ -291,8 +291,8 @@ jobs:
       id: explosion/barrel
       style: realistic
     renderedHash: 0647cfb48423352a930a361f50232af35f59a0b11e420044a9a4cf71d2b6d6e6
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - explosion/nuke:fire:realistic:ultimate
     checks:
@@ -323,7 +323,7 @@ jobs:
       id: explosion/nuke
       style: realistic
     renderedHash: 359e52f04f408f8b5c2a403d976dcb375ad925a9e8d66d268ba37fb3f3fd970d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: realistic
