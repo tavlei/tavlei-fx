@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:19:37.813Z",
+  "critic": "opus",
+  "fxHash": "5b887ed8dc6791406b2bd099ac66c828010d9de7bc2ea2900bd5dccca5db530c",
+  "key": {
+    "id": "sky_strike/barrage",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/barrage",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Ultimate-tier barrage reads in arcane, fire and ice: the telegraph disc grows and fills (frames 1-4), a volley of banded bolts falls in staggered (frames 4-6), splash rings and sparkle stars land inside the mark (frames 5-7), then a dark smoke pile and scorch star linger and shrink out (frames 8-12). The light sheet keeps every phase readable with outlines on the mark. Weak spots: frame 1 is only a tiny dot, and the smoke pile in frames 9-10 is one lumpy mass rather than several impact puffs.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
