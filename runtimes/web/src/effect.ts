@@ -22,6 +22,7 @@ import { setMaterialTime } from './material';
 import { getTextures, touchTextures } from './textures';
 import { ClockDriver } from './clock-driver';
 import { subDuration, wireSubEmitters } from './modules/sub-emitters';
+import { capParticles } from './modules/max-particles';
 import { createLights, updateLights, type FxLight } from './modules/lights';
 import { palettes as defaultPalettes } from './generated/palettes';
 
@@ -183,6 +184,7 @@ class Instance implements FxInstance {
       params.duration = em.sub ? subDuration(em) : phase ? Math.max(phase.end - phase.start, 1e-6) : fx.duration;
       params.onlyUsedByOther = true; // emits only inside its phase window (sub emitters: only through the parent)
       const sys = new ParticleSystem(params);
+      capParticles(sys, em.maxParticles);
       this.anchors[em.anchor].add(sys.emitter);
       this.lane.addSystem(sys);
       this.systems.push(sys);
