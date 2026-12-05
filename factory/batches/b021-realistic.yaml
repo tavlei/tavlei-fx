@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/tracer
       style: realistic
     renderedHash: 8f218798b21f991062e5fe9ba7651b1ac04d3de64cce5f055415f24dd6bd61e1
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/gun:physical:realistic:basic
     checks:
@@ -59,13 +60,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: muzzle/gun
       style: realistic
     renderedHash: fb6389ddee92f96cd711af6f2b0a6191309c95339a7dbe92b38274abc6ff9c93
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact_surface/bullet:physical:realistic:basic
     checks:
@@ -91,12 +92,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact_surface/bullet
       style: realistic
     renderedHash: 1d24b11228bf10f290f72967bc7e35aa9ef2cfe9e7492bc54e06bb1a2e533632
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/rain:water:realistic:idle
     checks:
@@ -154,12 +156,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/block
       style: realistic
     renderedHash: c9f48d3c661885eb1208785b24b137a1941376dd6009cc5ba3cc3c9e2bd357ad
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/blunt:physical:realistic:basic
       - impact/blunt:neutral:realistic:basic
@@ -251,12 +254,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/parry
       style: realistic
     renderedHash: 6a88f7dc87affa4fbae7825fb16a555741fb68688f8792769b5cdee563bfda76
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - explosion/barrel:fire:realistic:damage
     checks:
@@ -282,12 +286,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/barrel
       style: realistic
     renderedHash: 58b92f738f6ffad0a7a74d0318dd63b5e7548bedd4bc24caeb409fdfc8259969
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - explosion/nuke:fire:realistic:ultimate
     checks:
@@ -313,11 +318,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/nuke
       style: realistic
     renderedHash: 830ad5ffdf433f41da56eb41a55a63f177f8e7fc2ca54f4a6ccfb05be2bc169e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: realistic

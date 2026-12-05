@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:17:20.861Z",
+  "critic": "opus",
+  "fxHash": "6a88f7dc87affa4fbae7825fb16a555741fb68688f8792769b5cdee563bfda76",
+  "key": {
+    "id": "impact/parry",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/parry",
+    "fixes": [
+      {
+        "change": "on light the sparks and puff nearly vanish after frame 3 (frames 4-8): give sparks a dark-orange alpha-blended body or thicker streaks so they read on light",
+        "criterion": "readability",
+        "layer": "sparks"
+      },
+      {
+        "change": "flash is a clean 4-point cross star (frame 1), which the realistic guide forbids: replace with an irregular hot glint plus a short streak along the blade axis",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "the puff is tiny and pale (frames 3-9): add a small grey-brown metal-dust wisp and a 1-2 frame light",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Directional spark jet is good (frames 2-5) and value is highest at contact (frame 1). The flash is a clean cross star (frame 1) and on light everything after frame 3 is near invisible (frames 4-9).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
