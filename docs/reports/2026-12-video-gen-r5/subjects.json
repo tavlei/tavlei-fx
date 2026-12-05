@@ -1,0 +1,98 @@
+{
+ "steam_jet": {
+  "group": "steam",
+  "stage": "sat"
+ },
+ "steam_puff": {
+  "group": "steam",
+  "stage": "sat"
+ },
+ "snow_puff": {
+  "group": "snow",
+  "stage": "sat"
+ },
+ "dark_smoke_puff": {
+  "group": "smoke",
+  "stage": "sat"
+ },
+ "dark_smoke_column_loop": {
+  "group": "smoke",
+  "stage": "sat"
+ },
+ "dust_burst": {
+  "group": "dust",
+  "stage": "sat"
+ },
+ "shockwave_ring_r5v1": {
+  "group": "shockwave_ring",
+  "stage": "ringleaves"
+ },
+ "shockwave_ring_r5v2": {
+  "group": "shockwave_ring",
+  "stage": "ringleaves"
+ },
+ "shockwave_ring_r5v3": {
+  "group": "shockwave_ring",
+  "stage": "ringleaves"
+ },
+ "shockwave_ring_r5v4": {
+  "group": "shockwave_ring",
+  "stage": "ringleaves"
+ },
+ "leaves_gust_r5v1": {
+  "group": "leaves",
+  "stage": "ringleaves"
+ },
+ "leaves_gust_r5v2": {
+  "group": "leaves",
+  "stage": "ringleaves"
+ },
+ "leaves_gust_r5v3": {
+  "group": "leaves",
+  "stage": "ringleaves"
+ },
+ "leaves_gust_r5v4": {
+  "group": "leaves",
+  "stage": "ringleaves"
+ },
+ "water_splash_burst": {
+  "group": "water",
+  "stage": "new",
+  "arm": "g25s"
+ },
+ "blood_burst": {
+  "group": "blood",
+  "stage": "new",
+  "arm": "g25s"
+ },
+ "poison_gas_puff": {
+  "group": "poison_gas",
+  "stage": "new",
+  "arm": "g25s"
+ },
+ "heal_sparkle_burst": {
+  "group": "heal_sparkles",
+  "stage": "new",
+  "arm": "g25s"
+ },
+ "void_tendrils_loop": {
+  "group": "void",
+  "stage": "new",
+  "arm": "g1"
+ },
+ "wind_gust_burst": {
+  "group": "wind",
+  "stage": "new",
+  "arm": "g25s"
+ },
+ "fireball_explosion_burst": {
+  "group": "fireball",
+  "stage": "new",
+  "arm": "g25s"
+ },
+ "magic_projectile_trail_loop": {
+  "group": "projectile",
+  "stage": "new",
+  "arm": "g1"
+ }
+}

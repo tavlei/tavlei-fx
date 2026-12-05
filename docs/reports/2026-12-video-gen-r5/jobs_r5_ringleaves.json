@@ -1,0 +1,82 @@
+[
+ {
+  "id": "shockwave_ring_r5v1",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic glowing energy shockwave: a thin bright ring expanding outward from one point, hollow dark centre. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a tiny bright point appears, then the thin bright ring expands outward, the ring gets thinner and fainter as it grows, finally it disappears completely into the black. A single crisp thin circular line of white-blue light, the inside of the ring stays completely dark. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "shockwave_ring_r5v2",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic high-speed footage, seen from directly above: a single thin circular ripple of white light spreading outward like a wave on still dark water, hollow dark centre. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The ripple starts as a small circle and expands steadily outward, the line gets thinner and dimmer as it grows, finally it fades completely into the black. One thin sharp bright circle, nothing inside it, nothing outside it. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "shockwave_ring_r5v3",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a thin bright white circle outline expanding outward, hollow dark centre, like a cartoon impact shockwave. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small white flash, then the thin circle outline grows outward fast, the line gets thinner as it grows and breaks into short dashes, finally the dashes vanish completely into the black. Clean thin white line, flat colour, the inside of the circle stays black. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "shockwave_ring_r5v4",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic glowing energy shockwave, seen at an angle from above: a flat thin bright ring of pale light lying on an invisible plane, expanding outward, hollow dark centre, drawn as an ellipse. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The ellipse-shaped ring expands outward from the centre, the ring gets thinner and fainter as it grows, faint sparks trail behind its edge, finally it disappears completely into the black. A thin bright band with a sharp outer edge and a soft inner edge, dark empty centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "leaves_gust_r5v1",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: about fifteen separate flat leaf shapes tumbling in a gust of wind, green and golden autumn leaves. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The leaves blow in from one side, tumble and flip over in the air as they cross the frame, finally they drift out and disappear completely into the black. Separate flat leaf shapes, each clearly outlined, dark gaps between them, soft warm side light. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "leaves_gust_r5v2",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: about twelve separate flat orange, yellow and green leaf shapes with dark outlines swirling in a gust of wind. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The leaves spin up from one point, tumble around each other in a loose swirl, finally they fly apart and vanish completely into the black. Flat colour leaf shapes, hard outlines, large dark gaps between the leaves. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "leaves_gust_r5v3",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: eight separate golden maple leaves lit from the side, each a flat leaf shape with a bright rim, tumbling slowly. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The leaves rise from one point, flutter and turn over and over, then fall and fade completely into the black. Each leaf clearly shaped and separate, dark gaps, no blur, no dust. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "leaves_gust_r5v4",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a loose spiral of separate flat green leaves carried by a whirlwind, each leaf tumbling on its own. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The leaves circle around an empty centre and climb upward, spinning and flipping, finally they spread out and disappear completely into the black. Separate flat leaf shapes, dark gaps between them, nothing in the centre of the spiral. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ }
+]
