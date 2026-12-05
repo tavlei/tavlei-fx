@@ -1,0 +1,10 @@
+{
+  "asset": "spike_band.png",
+  "made_by": "tavlei-fx",
+  "licence": "CC0-1.0",
+  "tool": "Python 3 (zlib, struct)",
+  "generator": "procedural script (no AI model)",
+  "script": "tools/textures/spike_band.py",
+  "args": ["--base", "0.42", "--luma", "0.5"],
+  "created": "2026-12-05T00:00:00+0300"
+}

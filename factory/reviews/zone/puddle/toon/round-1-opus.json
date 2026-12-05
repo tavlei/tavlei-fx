@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:20:29.733Z",
+  "critic": "opus",
+  "fxHash": "b295de27fbaee59d1d73847c5babdec7eb5b6af7510a3b732650d9739402acf7",
+  "key": {
+    "id": "zone/puddle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/puddle",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Reads at once as a puddle in all 7 elements: a flat blob splats in at frame 1 and settles into a scalloped pool with a dark rim, mid band and pale crescent shine (frames 2-10), ripple rings and bubbles pop on top, and it drains to a small blob by frame 12. The dark rim keeps the pool readable on the light sheet. Weak spot: the idle frames 3-10 are nearly identical; the ripples and bubbles are thin lines that barely register at gameplay distance.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
