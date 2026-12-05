@@ -1,11 +1,12 @@
 // shield/wall, toon: an energy barrier standing in front of a unit (defensive intensity). Rebuilt from scratch after the
-// 2026-12-06 audit (the old pane read as a picture frame). A cel panel facing the camera with an open face: a dark
-// outline band under a bright rim, two inner bands that step down toward a clear middle (fresnel-like), bright studs on
-// the four corners, and an energy curtain: tapered streaks run up the pane all the time (random, so the loop has no
-// seam). Twice per loop a band sweeps up the curtain. It snaps in corners first, frame next, with an overshoot; a hit
-// (proc) flares a six-ray flash, a hard ring and sparks; in the outro the frame swells, cracks with a ray flash and
-// breaks into tumbling triangle shards and falling streaks. One look, recoloured per element from its taxonomy ramp.
-// Defensive tier: muted bands. Numbers are art, tuned by eye on the factory renders; none is a target.
+// 2026-12-06 audit, then reworked on its critic notes. A cel panel facing the camera with an open face: a dark outline
+// band under a bright rim, a mid band and a faint inner glow that step toward a clear middle (fresnel-like), bright
+// studs on the corners, a sparse curtain of rising streaks and one scan sweep per loop (seamless). It snaps in corners
+// first with an overshoot; a hit (proc) flares a six-ray flash, a hard ring and sparks. The outro is the break, built
+// up: the face cracks (a jagged crack, a flash and a ripple), the crack spreads in steps, the rim heats up band by band
+// and shudders, then a ray flash with a coloured outer band, and the frame splits into bars that fly out and fall,
+// with triangle shards and falling streaks. One look, recoloured per element from its taxonomy ramp. Defensive tier:
+// muted bands. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -34,11 +35,15 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const flat = (c: string, a = 1): Gradient => bandsAt([[0, c, a]]);
 
 const INTRO = 0.4;
-const LOOP_END = 2.4;
+const LOOP_END = 1.3;
 const END = 3.0;
 /** Loop period (s): every loop layer repeats exactly once per period, so frames one period apart match. */
 const P = LOOP_END - INTRO;
-const OUT_LIFE = 0.2;
+/** The outro is the break: the face cracks at its start, the crack spreads, the rim heats up, and at BREAK (s into the
+ * outro) the frame splits into falling bars. The frame layers live until BREAK. */
+const OUT_LIFE = 1.22;
+const BREAK = OUT_LIFE;
+const HEAT = 0.55;
 
 const colours = (p: Palette) => ({
   ink: p[0],
@@ -59,7 +64,7 @@ const one = { anchor: 'source', speed: 0, rate: 0, shape: { type: 'point' }, spa
 /** Breath: two slow swells per loop period. */
 const BREATH: Curve = [[0, 1], [0.25, 1.02], [0.5, 1], [0.75, 1.02], [1, 1]];
 /** Outro: the frame swells before it cracks and is gone at the end of the particle. */
-const SWELL: Curve = [[0, 1], [0.6, 1.06], [1, 1.1]];
+const SWELL: Curve = [[0, 1], [0.86, 1], [0.94, 1.04], [1, 1.07]];
 
 /** One frame layer as three emitters: snaps in (intro), one particle per loop period (loop), swells and goes (outro). */
 function piece(d: PieceDef): Emitter[] {
@@ -106,6 +111,22 @@ const PIECES: PieceDef[] = [
   ...[45, 135, 225, 315].map((turn, i): PieceDef => ({ id: `stud${i}`, colour: (c) => flat(c.hi), delay: 0, em: { size: 1, ...stud(turn) } })),
 ];
 
+/** The crack spreads in held steps (it jumps, as ice cracks). */
+const CRACK: Curve = [[0, 0.35], [0.12, 0.35], [0.13, 0.68], [0.36, 0.68], [0.37, 0.88], [0.66, 0.88], [0.67, 1], [1, 1]];
+/** Frame bars: eight short straight-ish pieces of the frame (crescent meshes on the frame line) fly out and fall. */
+const BARS: Emitter[] = Array.from({ length: 8 }, (_, i): Emitter => {
+  const turn = i * 45 + 22.5;
+  const a = (turn * Math.PI) / 180;
+  return {
+    id: `bar${i}`, phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: [0.4, 0.48], speed: 0, size: 1, rate: 0,
+    bursts: [{ time: BREAK - 0.02, count: 1 }], shape: { type: 'point' }, space: 'world', gravity: 12,
+    velocity: [Number((0.75 * Math.cos(a)).toFixed(3)), Number((0.6 * Math.sin(a) + 0.8).toFixed(3)), 0],
+    rotation3d: [[84, 96], [turn - 6, turn + 6], [0, 0]], colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0]],
+    textureSheet: FLAT,
+    render: { mode: 'mesh', mesh: { procedural: 'crescent', radius: O * 0.82, width: 0.09, arc: 34, segments: 6 }, texture: 'disc', blend: 'alpha', intensity: 1 },
+  };
+});
+
 /** Curtain streak: a tapered `streak` stretched along its upward run (head on top). */
 const streak = { render: { mode: 'stretched' as const, stretch: 0.28, texture: 'streak' as const, blend: 'alpha' as const, intensity: 1 } };
 
@@ -113,19 +134,19 @@ const extras: Emitter[] = [
   {
     // Energy curtain: tapered streaks run up the pane, all the time (steady random stream: seamless loop).
     id: 'curtain', phase: 'loop', anchor: 'source', loop: true, maxParticles: 24, lifetime: [0.24, 0.34], speed: 0, size: [0.14, 0.18],
-    rate: 34, bursts: [], shape: { type: 'sphere', radius: IN * 0.8 }, space: 'local', velocity: [0, 0.8, 0],
+    rate: 14, bursts: [], shape: { type: 'sphere', radius: IN * 0.8 }, space: 'local', velocity: [0, 0.8, 0],
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.2, 1], [0.75, 1], [1, 0]], ...streak,
   },
   {
-    // Sweep: twice per loop period a row of bright streaks crosses the pane from bottom to top (a scan band).
+    // Sweep: once per loop period a row of bright streaks crosses the pane from bottom to top (a scan band).
     id: 'sweep', phase: 'loop', anchor: 'source', loop: true, maxParticles: 28, lifetime: 0.36, speed: 0, size: 0.09, rate: 0,
-    bursts: [0, 1].map((k) => ({ time: 0.3 + (k * P) / 2, count: 13 })), shape: { type: 'circle', radius: IN * 0.95 }, space: 'local',
+    bursts: [{ time: 0.42, count: 13 }], shape: { type: 'circle', radius: IN * 0.95 }, space: 'local',
     velocity: [0, 2.4, 0], gravity: -0.1, colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 1], [1, 0]], ...streak,
   },
   {
     // Sweep start: a burst moving down from the centre, so the band begins at the foot of the pane.
     id: 'sweep_low', phase: 'loop', anchor: 'source', loop: true, maxParticles: 28, lifetime: 0.3, speed: 0, size: 0.09, rate: 0,
-    bursts: [0, 1].map((k) => ({ time: 0.12 + (k * P) / 2, count: 13 })), shape: { type: 'circle', radius: IN * 0.95 }, space: 'local',
+    bursts: [{ time: 0.24, count: 13 }], shape: { type: 'circle', radius: IN * 0.95 }, space: 'local',
     velocity: [0, -2.4, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 1], [1, 0]], ...streak,
   },
   // Proc (hit): a six-ray flash, a hard ring running out, sparks, and the rim flares.
@@ -149,12 +170,51 @@ const extras: Emitter[] = [
     bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 1.05], [0.35, 0.98], [1, 1]], ...square(O * 0.88, O * 1.02),
   },
-  // Outro: the frame swells, cracks with a ray flash and breaks into tumbling triangle shards; curtain streaks fall.
+  // Outro, build: the face cracks (a jagged crack from the centre, a flash and a ripple), the crack spreads in steps,
+  // then the rim heats up band by band until the break.
   {
-    id: 'break_flash', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: 0.2, speed: 0, size: 2.0, rate: 0,
-    bursts: [{ time: OUT_LIFE - 0.03, count: 1 }], rotation: 15, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    id: 'crack_rim', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: BREAK, speed: 0, size: 1.9, rate: 0,
+    bursts: [{ time: 0, count: 1 }], rotation: 10, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: CRACK, render: { mode: 'billboard', texture: { file: 'textures/toon/crack_rim.png' }, blend: 'alpha', intensity: 1 },
+  },
+  {
+    id: 'crack_core', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: BREAK, speed: 0, size: 1.9, rate: 0,
+    bursts: [{ time: 0, count: 1 }], rotation: 10, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: CRACK, render: { mode: 'billboard', texture: { file: 'textures/toon/crack_core.png' }, blend: 'alpha', intensity: 1 },
+  },
+  {
+    id: 'crack_flash', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: 0.14, speed: 0, size: 0.7, rate: 0,
+    bursts: [{ time: 0, count: 1 }], rotation: 0, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 0.3]], ...sprite('star'),
+  },
+  {
+    id: 'crack_ripple', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: 0.42, speed: 0, size: 1, rate: 0,
+    bursts: [{ time: 0.02, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.15], [0.6, 0.8], [1, 0.95]], ...square(O * 0.84, O * 0.93),
+  },
+  {
+    id: 'heat_rim', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: BREAK - HEAT, speed: 0, size: 1, rate: 0,
+    bursts: [{ time: HEAT, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [0.86, 1], [0.94, 1.04], [1, 1.07]], ...square(O * 0.9, O * 1.0),
+  },
+  {
+    id: 'heat_glow', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: BREAK - HEAT, speed: 0, size: 1, rate: 0,
+    bursts: [{ time: HEAT, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [0.86, 1], [0.94, 1.04], [1, 1.07]], ...glowSquare(O * 0.78, O * 0.9),
+  },
+  // Break: a ray flash with a coloured outer band (reads on a light ground too); the frame splits into bars that fly
+  // out and fall, with tumbling triangle shards and falling streaks.
+  {
+    id: 'break_band', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: 0.22, speed: 0, size: 2.6, rate: 0,
+    bursts: [{ time: BREAK - 0.03, count: 1 }], rotation: 15, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.6], [0.3, 1.15], [1, 0.2]], ...sprite('flash'),
   },
+  {
+    id: 'break_flash', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: 0.2, speed: 0, size: 2.0, rate: 0,
+    bursts: [{ time: BREAK - 0.03, count: 1 }], rotation: 15, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.6], [0.3, 1.15], [1, 0.2]], ...sprite('flash'),
+  },
+  ...BARS,
   {
     id: 'shards', phase: 'outro', anchor: 'source', loop: false, maxParticles: 24, lifetime: [0.36, 0.46], speed: [0.9, 1.7],
     size: [1, 1.5], rate: 0, bursts: [{ time: OUT_LIFE - 0.02, count: 20 }], rotation3d: [[60, 120], [0, 360], [0, 40]],
@@ -182,6 +242,14 @@ const look = (p: Palette): Record<string, Gradient> => {
   out.hit_sparks = bandsAt([[0, c.hi, 1], [0.45, c.rim, 1], [0.8, c.mid, 1]]);
   out.hit_rim = bandsAt([[0, c.hi, 1], [0.5, c.rim, 1]]);
   out.break_flash = bandsAt([[0, c.hi, 1], [0.45, c.rim, 0.9], [0.8, c.mid, 0.6]]);
+  out.break_band = bandsAt([[0, c.mid, 1], [0.5, c.mid, 0.8]]);
+  out.crack_rim = flat(c.mid);
+  out.crack_core = bandsAt([[0, c.hi, 1], [0.55, c.hi, 1], [0.56, c.rim, 1]]);
+  out.crack_flash = bandsAt([[0, c.hi, 1], [0.5, c.rim, 1]]);
+  out.crack_ripple = bandsAt([[0, c.hi, 1], [0.4, c.rim, 0.9], [0.75, c.mid, 0.6]]);
+  out.heat_rim = bandsAt([[0, c.rim, 0.6], [0.35, c.rim, 1], [0.65, c.hi, 1]]);
+  out.heat_glow = bandsAt([[0, c.glow, 0.04], [0.35, c.glow, 0.08], [0.65, c.glow, 0.14]]);
+  for (let i = 0; i < 8; i++) out[`bar${i}`] = bandsAt([[0, c.hi, 1], [0.2, c.rim, 1], [0.6, c.mid, 1]]);
   out.shards = bandsAt([[0, c.hi, 1], [0.15, c.rim, 1], [0.55, c.mid, 1]]);
   out.fall = bandsAt([[0, c.rim, 0.9], [0.5, c.mid, 0.6]]);
   return out;

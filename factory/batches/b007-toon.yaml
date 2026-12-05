@@ -133,13 +133,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.934, coverageRatio 0.992, histDistance 0.009
+      - detail: gridIou 0.940, coverageRatio 0.947, histDistance 0.021
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 6.09% on light vs 10.99% on dark (need >=
+      - detail: "peak frame_06.png: coverage 7.84% on light vs 12.44% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -147,7 +147,7 @@ jobs:
     key:
       id: shield/wall
       style: toon
-    renderedHash: f4f5da9321fe2afdb3ba7d42b656d1a7bc5eab912e83bd788793566fac9315da
+    renderedHash: 43cd9c0d6a0a7cd3f986163788f3968bcbd7ab3a1814a41bc7d8ca8fea07c185
     rounds: 3
     state: critic
   - cells:
@@ -209,13 +209,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.674, coverageRatio 0.940, histDistance 0.092
+      - detail: gridIou 0.943, coverageRatio 0.970, histDistance 0.019
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_00.png: coverage 4.26% on light vs 4.45% on dark (need >=
+      - detail: "peak frame_08.png: coverage 6.11% on light vs 6.29% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -223,9 +223,9 @@ jobs:
     key:
       id: aura/flame
       style: toon
-    renderedHash: 0503f4e1273d5da2c8830f0519712c738bd985e62e0fd0de409082e1ec477456
+    renderedHash: 475f9441d18091797c5c1139f75467b3be12628e2c04363e74c204e08203bba6
     rounds: 3
-    state: escalated
+    state: critic
   - cells:
       - aura/power:fire:toon:defensive
       - aura/power:lightning:toon:defensive
