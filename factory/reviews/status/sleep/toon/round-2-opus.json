@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:39:16.541Z",
+  "critic": "opus",
+  "fxHash": "34d2cfb1dda605d506259bb58f16e5e9c4491201698caa04344ffe4f312476ff",
+  "key": {
+    "id": "status/sleep",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/sleep",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Puffs now have an outline and two flat bands and the frame-1 glow is gone; crescents stay violet in every frame (3-11). Remaining weak spots: a few small puffs go grey-lavender in frames 9-10 and the hold is sparse, but it reads as sleep at once on both backgrounds.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

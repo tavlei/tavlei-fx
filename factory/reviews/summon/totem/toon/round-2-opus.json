@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:39:18.768Z",
+  "critic": "opus",
+  "fxHash": "1678f0d819541261da6de4266bb06f5ca0f601f38257c02bbdc7da9f32a0b50e",
+  "key": {
+    "id": "summon/totem",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "summon/totem",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "The stack now dissolves stone by stone from the top with white/pink bursts (frames 9-12), and the ground ring is a thin hard ellipse. A slight grey soft edge remains under the ground ellipse on the light background (frames 11-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

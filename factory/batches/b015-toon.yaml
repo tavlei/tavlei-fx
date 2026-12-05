@@ -33,8 +33,8 @@ jobs:
       id: status/shock
       style: toon
     renderedHash: 4bf8643a8390058b8c3bcec78497c97c29ab92f68f5c6b360ab3ab8f60612b59
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - weather/storm:lightning:toon:idle
     checks:
@@ -97,8 +97,8 @@ jobs:
       id: pickup/chest_open
       style: toon
     renderedHash: e1c85724fdf20f891531f80ddc05d3afdbc4f7a4f4df3a8f7a74c213a6e88f70
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - pickup/heart:holy:toon:idle
     checks:
@@ -129,8 +129,8 @@ jobs:
       id: pickup/heart
       style: toon
     renderedHash: 5a683af4c76555f850ea402220838f06dd8b148eb683d3e8160323dd333bed34
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - dash/afterimage:arcane:toon:basic
       - dash/afterimage:neutral:toon:basic
@@ -226,8 +226,8 @@ jobs:
       id: status/sleep
       style: toon
     renderedHash: 34d2cfb1dda605d506259bb58f16e5e9c4491201698caa04344ffe4f312476ff
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - summon/drop:arcane:toon:damage
       - summon/drop:dark:toon:damage
@@ -296,8 +296,8 @@ jobs:
       id: summon/rise
       style: toon
     renderedHash: 5286de528dd4abbaf179943935665832944840212563f9514b9bab8f93c27bda
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - summon/totem:arcane:toon:damage
       - summon/totem:dark:toon:damage
@@ -331,7 +331,7 @@ jobs:
       id: summon/totem
       style: toon
     renderedHash: 1678f0d819541261da6de4266bb06f5ca0f601f38257c02bbdc7da9f32a0b50e
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
 localFilter: on
 style: toon
