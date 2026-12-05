@@ -1,0 +1,38 @@
+{
+  "asset": "fire_torch_a_s702.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Photorealistic volumetric simulation, high-speed footage: a single free-floating flame like a torch flame: yellow-white at the base, orange tongues above, dark red tips, no fuel, only fire. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The flame flickers and sways at constant height, thin tongues detach and vanish. The motion repeats steadily at constant size, the last second looks like the first. Fine glowing embers, sharp turbulent edges. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+    "seed": 702,
+    "steps": 10,
+    "guidance": 1.0,
+    "resolution": [
+      576,
+      320
+    ],
+    "num_frames": 65,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/clips/kandinsky6-lite/fire_torch_loop_a_s702.mp4 --out C:/tavlei-gen/atlases/v4/k6lite/fire_torch_loop_a_s702 --meta C:/tavlei-gen/raw/k6_r3/fire_torch_loop_a_s702/meta.json --name kandinsky6-lite_fire_torch_loop_a_s702 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --start 2 --end 55 --loop --crossfade 8",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "fire_torch_loop_a_s702.png",
+    "sha256": "81374fe22542ac05f48a346964f000a635dbd9df7d6465fa5336ab50c97de8e0"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py fire_torch_loop_a_s702.png textures/flipbooks/k6lite/fire_torch_a_s702.png --cols 8 --rows 8 --cell 128 --rgb-bits 5",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 28.981,
+    "loop": true,
+    "alpha": "straight"
+  }
+}
