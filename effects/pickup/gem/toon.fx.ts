@@ -1,7 +1,7 @@
 // pickup/gem, toon: marks a gem to collect and confirms the collection. Loop (idle): a small faceted gem (an
 // octahedron of two four-sided pyramids, edge on to the camera) in flat bands: a dark outline gem behind, a light crown
-// over a saturated pavilion, and white facet strokes along the front edge and the girdle. It bobs in a small hop every
-// 0.8 s; a four-point glint pops and slides up across the crown on the same beat, small star sparkles pop around it between beats
+// over a saturated pavilion, and white facet strokes along the front edge and the girdle. It bobs in a hop every
+// 0.8 s over a still, breathing two-band ring halo; a four-point glint pops and slides up across the crown on the same beat, small star sparkles pop around it between beats
 // (the arcane sparkle field). Proc (collect): the gem scale-pops and is
 // gone in its own shape, a six-ray flash, thin facet glints shoot out and the gem bursts into angular facet shards
 // that tumble out and fall.
@@ -29,7 +29,7 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const LOOP_END = 1.6;
 const BEAT = 0.8; // one hop and one glint per beat
 /** The hop: up at HOP m/s under HOP_G gravity lands back where it started after exactly one beat. */
-const HOP = 0.4;
+const HOP = 1.1;
 const HOP_G = (2 * HOP) / BEAT;
 
 /** Girdle radius and the heights of the crown (up) and the pavilion (down), m. */
@@ -47,6 +47,17 @@ const gemPart = (o: Pick<Emitter, 'id' | 'colorOverLifetime' | 'render'> & Parti
 });
 
 const build = (p: Palette): Emitter[] => [
+  // Halo: two low-alpha hard rings (two bands) behind the gem that stay put while the gem hops (so the hop reads
+  // against them) and breathe on the beat: widest when the gem lands, tightest at the top of the hop. First in the
+  // list, so their batch draws before the gem meshes. One copy per beat (bursts, so a
+  // low-alpha copy never doubles up), hand-over at rest size.
+  ...([['halo_outer', 1.22, p[1], 0.34], ['halo_inner', 1.0, p[2], 0.24]] as const).map(([id, size, c, a]): Emitter => ({
+    id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 3, lifetime: BEAT + 0.02, speed: 0, size, rate: 0,
+    bursts: [{ time: 0, count: 1 }, { time: BEAT, count: 1 }], shape: { type: 'point' }, space: 'local',
+    colorOverLifetime: bandsAt([[0, c, a]]),
+    sizeOverLifetime: [[0, 1], [0.5, 0.84], [1, 1]],
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
+  })),
   // Outline: the same gem a rim larger in the darkest band, behind the body.
   gemPart({
     id: 'outline_crown', rotation3d: UP, colorOverLifetime: bandsAt([[0, p[1], 1]]),

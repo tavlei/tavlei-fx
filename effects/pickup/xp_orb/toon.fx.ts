@@ -2,7 +2,7 @@
 // where the gem is faceted and crisp. The shape is a solid banded mass (dark outline band, a wide saturated body, a
 // light band, a small near-white core) that swells gently on the 0.8 s beat, so it reads on a light ground too; a
 // small, low glow breathes just past the outline (two copies crossfade half a beat apart, so it never pops) and stays
-// secondary; arcane crescent swirls that flick around it at random angles, and small
+// secondary; one arcane crescent spins steadily around it in toon steps, and small
 // motes that float up off it. Proc (collect): the orb swells and is sucked in, a hard ring snaps inward (an implode,
 // not the coin's burst), and its motes streak straight up toward the player. Numbers are art, tuned by
 // eye on the renders; none is a target.
@@ -24,7 +24,10 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const LOOP_END = 1.6;
 const BEAT = 0.8;
 /** The body swells on the beat and is back to its rest size at birth and death, so a copy hands over unseen. */
-const BREATH: [number, number][] = [[0, 1], [0.12, 1.1], [0.3, 1.02], [0.6, 0.96], [1, 1]];
+/** The swirl turns once per loop in this many stepped angles. */
+const SWIRL_STEPS = 12;
+const SWIRL_STEP = LOOP_END / SWIRL_STEPS;
+const BREATH:[number, number][] = [[0, 1], [0.12, 1.1], [0.3, 1.02], [0.6, 0.96], [1, 1]];
 
 /** One band of the orb body: one copy per beat (a hair of overlap at rest size), opaque, so the hand-over is invisible. */
 const band = (id: string, size: number, color: string, texture: 'disc' | 'ring_hard' = 'disc', order = 0): Emitter => ({
@@ -48,16 +51,16 @@ const build = (p: Palette): Emitter[] => [
   band('body', 0.46, p[2]),
   band('light', 0.3, p[3]),
   band('core', 0.14, p[4]),
-  // Swirls: arcane crescents flick around the orb at random angles behind it (arcs peek out past its edge), pop and
-  // step down.
-  {
-    id: 'swirls', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4,
-    lifetime: [0.24, 0.32], speed: 0, size: [0.68, 0.74], rate: 5, bursts: [{ time: 0.2, count: 1 }],
-    shape: { type: 'point' }, space: 'local', rotation: [0, 360],
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.7, p[1], 1]]),
-    sizeOverLifetime: [[0, 0.7], [0.25, 1.05], [1, 1.15]],
+  // Swirl: one arcane crescent behind the orb (its arc peeks out past the edge) spins clockwise, one turn per loop, in
+  // toon steps: one copy per step at the next angle, each held two steps, the older half a faded ghost of the same hue.
+  // One emitter per step (fixed angle, one burst per loop), all on one material so they share a batch.
+  ...Array.from({ length: SWIRL_STEPS }, (_, k): Emitter => ({
+    id: `swirl_${k}`, phase: 'loop', anchor: 'source', loop: true, maxParticles: 2,
+    lifetime: SWIRL_STEP * 2, speed: 0, size: 0.72, rate: 0, bursts: [{ time: k * SWIRL_STEP, count: 1 }],
+    shape: { type: 'point' }, space: 'local', rotation: -k * (360 / SWIRL_STEPS),
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.5, p[2], 0.4]]),
     render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1, order: -1 },
-  },
+  })),
   // Motes: small dots float up off the orb and step down in value.
   {
     id: 'motes', phase: 'loop', anchor: 'source', loop: true, maxParticles: 10,

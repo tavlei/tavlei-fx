@@ -1,8 +1,10 @@
 // status/weaken, toon, neutral: an armour-down debuff on a unit. Proc (start): an intact triangular shield mark pops in on
 // the chest and breaks: a white flash of its face, and flat triangular shards drop off it and tumble to the ground.
-// Loop: the mark stays, cracked and askew (mid-grey frame under a light band, two red crack lines across it), red
-// down-pointing triangles slide down past the body (the stat-down arrows), and a faint jagged red-grey tint flickers
-// behind. Outro: the cracked mark drops and fades. Basic tier: small, low saturation. Light-background read:
+// Loop: the mark stays, cracked and askew (mid-grey frame under a light band, a thick red crack with a light-red core
+// across it, the brightest thing in the hold), red down-pointing triangles slide down past the body (the stat-down
+// arrows), and twice a second the crack throbs: a red triangle outline sags out of the mark and drops away (the weight
+// pulling it down) while a flat red jagged tint snaps behind. Outro: a stepped dissolve: the crack goes out, the outer
+// frame breaks off in shards, then the inner band, until the last chips fall. Basic tier: small, low saturation. Light-background read:
 // alpha-blended flat bands, a mid-grey frame band and mid-value reds (no near-black, no additive layer).
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -23,6 +25,8 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 
 /** One inner cell of a 4 x 4 sheet over `disc` lies inside the disc, so a mesh draws one flat colour edge to edge. */
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
+/** Light-red crack core band. */
+const CORE = '#f6b2a6';
 /** Mark circumradius (m). */
 const M = 0.5;
 /** Stand a flat 3-segment ring up facing the camera with one corner pointing down (`tilt` degrees askew). */
@@ -50,30 +54,46 @@ const em = (o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'colorOverLi
 const flatMesh = { textureSheet: FLAT };
 const loopLayer = { phase: 'loop' as const, loop: true, lifetime: LIFE, rate: 1 / PERIOD, bursts: [] };
 /** Crack arm: a thin hard capsule from the middle of the mark out towards `angle` degrees (a disc stretched along a
- * tiny drift the other way: the quad trails its drift, length = size + drift x stretch). Three arms of different
- * length and angle make a jagged crack. */
-const crack = (id: string, angle: number, length: number, o: Partial<Emitter>): Emitter => {
-  const w = 0.04, k = 0.01, rad = ((angle + 180) * Math.PI) / 180;
+ * tiny drift the other way: the quad trails its drift, length = size + drift x stretch). Two near-opposite arms (one
+ * crooked line across the mark) and a short branch make a jagged crack. */
+const crack = (id: string, angle: number, length: number, o: Partial<Emitter>, w = 0.07, order = 1): Emitter => {
+  const k = 0.01, rad = ((angle + 180) * Math.PI) / 180;
   return em({
     id, lifetime: LIFE, size: w, velocity: [k * Math.cos(rad), k * Math.sin(rad), 0], colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: (length - w) / k, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 }, ...o,
+    render: { mode: 'stretched', stretch: (length - w) / k, texture: 'disc', blend: 'alpha', intensity: 1, order }, ...o,
   });
 };
+/** The crack's light core: a thinner capsule over the same arm, a little shorter. */
+const crackCore = (id: string, angle: number, length: number, o: Partial<Emitter>): Emitter =>
+  crack(id, angle, length * 0.9, o, 0.03, 2);
+/** Pulse period of the throbbing crack (s). */
+const THROB = 0.5;
 /** Crack arms [angle, length] from the middle of the mark. */
-const ARMS: [number, number][] = [[80, 0.33], [192, 0.24], [-62, 0.12]];
+const ARMS: [number, number][] = [[78, 0.42], [232, 0.38], [-22, 0.17]];
 
 const emitters: Emitter[] = [
   // Loop: jagged tint and arrows behind, the cracked mark (frame, light band, crack arms) on top (order 1).
   em({
-    // Jagged tint: a faint red-grey burst shape behind the body, a new random turn every few frames (flicker).
-    id: 'tint', phase: 'loop', loop: true, lifetime: 0.22, size: [0.95, 1.1], rate: 6, maxParticles: 3, rotation: [0, 360],
-    bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: [{ t: 0, color: RED[0], a: 0 }, { t: 0.2, color: RED[0], a: 0.12 }, { t: 0.8, color: RED[0], a: 0.12 }, { t: 1, color: RED[0], a: 0 }],
+    // Jagged tint: a flat red burst shape behind the mark that snaps in on each throb (one hard band, no fade), at a
+    // new random turn each time.
+    id: 'tint', phase: 'loop', loop: true, lifetime: 0.14, size: [1.0, 1.15], rate: 1 / THROB, maxParticles: 2,
+    rotation: [0, 360], bursts: [{ time: 0, count: 1 }],
+    colorOverLifetime: bandsAt([[0, RED[1], 0.32], [0.55, RED[1], 0.18]]),
+    sizeOverLifetime: [[0, 0.85], [0.3, 1.05], [1, 1]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   }),
   em({ id: 'mark_back', ...loopLayer, ...flatMesh, size: 1, rotation3d: down(TILT), colorOverLifetime: steady(P[1]), render: { ...tri(0.5, 1), order: 1 } }),
   em({ id: 'mark', ...loopLayer, ...flatMesh, size: 1, rotation3d: down(TILT), colorOverLifetime: steady(P[2]), render: { ...tri(0.62, 0.86), order: 1 } }),
   ...ARMS.map(([angle, length], i) => crack(`crack_${i}`, angle, length, { ...loopLayer, colorOverLifetime: steady(RED[1]) })),
+  ...ARMS.map(([angle, length], i) => crackCore(`crack_core_${i}`, angle, length, { ...loopLayer, colorOverLifetime: steady(CORE) })),
+  em({
+    // Throb: a red triangle outline ripples out of the mark as it grows, in flat stepped bands.
+    id: 'throb', phase: 'loop', loop: true, lifetime: 0.36, size: 1, rate: 1 / THROB, maxParticles: 2,
+    bursts: [{ time: 0, count: 1 }], rotation3d: down(TILT), ...flatMesh,
+    colorOverLifetime: bandsAt([[0, RED[0], 0.95], [0.4, RED[1], 0.7], [0.75, RED[2], 0.4]]),
+    sizeOverLifetime: [[0, 0.98], [0.25, 1.12], [1, 1.28]],
+    render: { ...tri(0.9, 1.02), order: 0 },
+  }),
   em({
     // Stat-down arrows: red triangles, corner down, pop in and slide down past the body, shrinking away.
     id: 'arrows', phase: 'loop', loop: true, lifetime: [0.5, 0.6], size: [0.26, 0.32], rate: 6, maxParticles: 8,
@@ -120,21 +140,31 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 1.2], [0.2, 1], [1, 0.5]],
     render: tri(0, 1, 0.5),
   }),
-  // Outro: the cracked mark drops and fades.
+  // Outro, a stepped dissolve: the crack goes out first, then the outer frame breaks off in shards, then the inner
+  // band, then the last chips fall. Each step is a hard cut on a frame plus a burst of falling pieces.
+  ...ARMS.map(([angle, length], i) => crack(`drop_crack_${i}`, angle, length, {
+    phase: 'outro', lifetime: 0.1, colorOverLifetime: bandsAt([[0, RED[0], 1], [0.5, RED[1], 1]]),
+  })),
   em({
-    id: 'drop_back', phase: 'outro', lifetime: 0.45, size: 1, rotation3d: down(TILT), ...flatMesh, velocity: [0, -0.3, 0], gravity: 3,
-    colorOverLifetime: bandsAt([[0, P[1], 1], [0.5, P[1], 0.6], [0.8, P[1], 0.3]]), sizeOverLifetime: [[0, 1], [1, 0.8]],
-    render: tri(0.5, 1),
+    id: 'drop_back', phase: 'outro', lifetime: 0.17, size: 1, rotation3d: down(TILT), ...flatMesh, velocity: [0, -0.4, 0],
+    colorOverLifetime: bandsAt([[0, P[1], 1]]), render: tri(0.5, 1),
   }),
   em({
-    id: 'drop', phase: 'outro', lifetime: 0.45, size: 1, rotation3d: down(TILT), ...flatMesh, velocity: [0, -0.3, 0], gravity: 3,
-    colorOverLifetime: bandsAt([[0, P[2], 1], [0.5, P[2], 0.6], [0.8, P[2], 0.3]]), sizeOverLifetime: [[0, 1], [1, 0.8]],
+    id: 'drop', phase: 'outro', lifetime: 0.26, size: 1, rotation3d: down(TILT), ...flatMesh, velocity: [0, -0.4, 0], gravity: 2,
+    colorOverLifetime: bandsAt([[0, P[2], 1], [0.5, P[1], 1]]),
+    sizeOverLifetime: [[0, 1], [0.49, 1], [0.5, 0.78], [1, 0.72]],
     render: tri(0.62, 0.86),
   }),
-  // The crack goes out first, before the frame falls.
-  ...ARMS.map(([angle, length], i) => crack(`drop_crack_${i}`, angle, length, {
-    phase: 'outro', lifetime: 0.16, colorOverLifetime: bandsAt([[0, RED[1], 1], [0.5, RED[1], 0.5]]),
-  })),
+  em({
+    // The pieces: grey shards break off at each step (frame, band, last chips) and tumble down.
+    id: 'crumble', phase: 'outro', lifetime: [0.3, 0.38], size: [0.12, 0.2], speed: [0.2, 0.7], maxParticles: 28,
+    bursts: [{ time: 0.1, count: 8 }, { time: 0.17, count: 8 }, { time: 0.25, count: 8 }],
+    shape: { type: 'sphere', radius: M * 0.6 }, space: 'world', gravity: 6, velocity: [0, -0.2, 0],
+    rotation3d: [[0, 360], [0, 360], [0, 360]], ...flatMesh,
+    colorOverLifetime: bandsAt([[0, P[3], 1], [0.25, P[2], 1], [0.7, P[1], 1], [0.9, P[1], 0.5]]),
+    sizeOverLifetime: [[0, 1.2], [0.2, 1], [1, 0.4]],
+    render: tri(0, 1, 0.5),
+  }),
 ];
 
 export default defineEffect({

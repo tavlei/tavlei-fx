@@ -1,15 +1,15 @@
 // chain/bounce, toon: one link of a chain bolt, played once per hop (from = the last target, to = the next one).
-// Anticipation: a small banded spark ball charges on the last target. Travel: a jagged sawtooth bolt in three flat
-// bands (dark sleeve, saturated mid, near-white core) snaps across in 0.2 s, drawn tooth by tooth from the source to
-// the target, so the hop reads as one jump; little star sparkles crackle off its head. Impact: a star flash on a dark
-// backing star, a hard ring and short sparks on the target, and a bolt stub that kicks up and on toward the next
-// target (the bounce). Dissipation: the bolt drains into the target (pieces die from the source end, the sleeve first,
-// the core last) and a few sparks crackle on. Numbers are art, tuned by eye on the factory renders; none is a target.
+// Anticipation: a small banded spark ball charges on the last target. Travel: a jagged bolt in two flat bands (a
+// saturated sleeve that darkens, a near-white core) snaps across in 0.2 s, stroke by stroke from the source: it kinks
+// to both sides of the from-to line at uneven heights and leans (three tooth shapes in an irregular order), a hard
+// star pops at each kink vertex as the head passes and thin forks split off there. Impact: a star flash on a dark
+// backing star and short sparks on the target, and a bolt stub that kicks up toward the next target (the bounce).
+// Dissipation: the bolt drains into the target (pieces die from the source end, sleeve and core together, so the core
+// keeps its outline on a light background) and a few sparks crackle on. Numbers are art, tuned by eye; none is a target.
 //
-// Draw calls: the bolt is flat-shaded tube meshes, and each mesh emitter is one draw call. So every tooth has the same
-// shape (a steep rise from a line vertex, a long fall back from the next one) and a band is two emitters (all rises,
-// all falls) that the projectile drops on the from-to line as it passes (the bounce stub is one more rise). Everything
-// else is billboards and stretched sparks sharing a few batches (one order, one texture each).
+// Draw calls: the bolt is flat-shaded tube meshes (square ends), and each mesh emitter is one draw call. Every stroke
+// of one emitter has one angle and length: a band is one rise and one fall emitter per tooth shape (2 x 3 x 2 = 12),
+// dropped on the from-to line by the projectile. Everything else is billboards and stretched sprites in two batches.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -34,19 +34,27 @@ const T1 = T0 + TRAVEL + 0.0025; // a hair past step 12, so the bursts at the ta
 const IMPACT_END = T1 + 0.14;
 const DURATION = 0.78;
 
-/** Teeth of the zigzag: vertices on the from-to line every GAP_STEPS render steps of travel (the source end, three inner
- * ones, the target end). */
-const TEETH = 4;
-const GAP_STEPS = 12 / TEETH;
-const GAP = SPAN / TEETH;
-/** Each tooth: a steep rise (forward from a line vertex) and a long shallow fall (back from the next vertex), meeting
- * at the apex H above the line, RISE_X along it: a slanted sawtooth, the hard N strokes of a drawn lightning bolt. */
-const H = 0.28;
-const RISE_X = 0.16;
+/** The bolt: a jagged polyline that touches the from-to line at irregular vertices (render steps of travel) and kinks
+ * out to one apex per tooth, alternating sides with uneven heights and leans. Three tooth shapes in an irregular
+ * order (A B C A B), so the bolt has no repeating rhythm. Each tooth: a rise (from its first vertex to the apex) and a
+ * fall (from its second vertex back to the apex). Gaps are in render steps (12 steps = SPAN). */
+type Tooth = { gap: number; h: number; apex: number };
+const SHAPES: Record<'A' | 'B' | 'C', Tooth> = {
+  A: { gap: 3, h: 0.34, apex: 0.22 }, // tall, leaning back: a steep stroke up, a long one down
+  B: { gap: 2, h: -0.2, apex: 0.72 }, // below, leaning forward: a long shallow stroke down, a steep one back
+  C: { gap: 2, h: 0.13, apex: 0.45 }, // a short kink
+};
+const ORDER: (keyof typeof SHAPES)[] = ['A', 'B', 'C', 'A', 'B'];
+const STEP_M = SPAN / 12;
+/** Line vertices in render steps of travel: 0, 3, 5, 7, 10, 12. */
+const VERTS = ORDER.reduce<number[]>((v, k) => [...v, v[v.length - 1]! + SHAPES[k].gap], [0]);
 const deg = (y: number, x: number) => (Math.atan2(y, x) * 180) / Math.PI;
-const RISE = { deg: deg(H, RISE_X), len: Math.hypot(H, RISE_X) };
-const FALL = { deg: 180 - deg(H, GAP - RISE_X), len: Math.hypot(H, GAP - RISE_X) };
+const piece = (dx: number, dy: number) => ({ deg: deg(dy, dx), len: Math.hypot(dx, dy) });
+const rise = (t: Tooth) => piece(t.gap * STEP_M * t.apex, t.h);
+const fall = (t: Tooth) => piece(-t.gap * STEP_M * (1 - t.apex), t.h);
 
+/** One inner cell of a 4 x 4 sheet over `disc` lies inside the disc: a tube draws one flat colour with square ends. */
+const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 /** A tube mesh `len` long along its +Y from its pivot. */
 const tube = (radius: number, len: number) => ({ procedural: 'cone' as const, radiusBottom: radius, radiusTop: radius, height: len, segments: 12 });
 /** rotation3d that lays the tube's +Y at `deg` in the XY plane (from +X, counter-clockwise) and turns the middle of the
@@ -57,36 +65,55 @@ function lay(deg: number): [number, number, number] {
   return [-90, 180 - d, 90];
 }
 
-/** Bursts on the projectile as it passes line vertices `from..to` (vertex k at GAP_STEPS * k render steps of travel;
- * spawned half a step early, so the particle takes the projectile position at the vertex). */
-const passes = (from: number, to: number) =>
-  Array.from({ length: to - from + 1 }, (_, i) => ({ time: Math.max(0, (GAP_STEPS * (from + i) - 0.5) * STEP), count: 1 }));
+/** Bursts on the projectile at line vertices (spawned half a step early, so the particle takes the projectile position
+ * at the vertex). */
+const at = (steps: number[]) => steps.map((k) => ({ time: Math.max(0, (k - 0.5) * STEP), count: 1 }));
 
 type Band = { id: string; r: number; order: number; life: number; color: (p: Palette) => Gradient };
 const BANDS: Band[] = [
-  // Sleeve: the dark outline band, so the bolt reads on a light background; dies first.
-  { id: 'sleeve', r: 0.09, order: 0, life: 0.32, color: (p) => bandsAt([[0, p[2], 1], [0.12, p[1], 1]]) },
-  // Mid: the saturated body.
-  { id: 'mid', r: 0.054, order: 1, life: 0.38, color: (p) => bandsAt([[0, p[4], 1], [0.12, p[2], 1], [0.42, p[3], 1], [0.52, p[2], 1]]) },
-  // Core: near white with an on-twos flicker; dies last, as a thread.
-  { id: 'core', r: 0.024, order: 2, life: 0.44, color: (p) => bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.5, p[4], 1], [0.8, p[3], 1]]) },
+  // Sleeve: a saturated stroke that darkens (the outline band, so the bolt and its white core read on a light
+  // background); it dies with the core, piece by piece from the source end.
+  { id: 'sleeve', r: 0.08, order: 0, life: 0.44, color: (p) => bandsAt([[0, p[2], 1], [0.35, p[1], 1]]) },
+  // Core: near white with an on-twos flicker; drains to a thread from the source end.
+  { id: 'core', r: 0.03, order: 1, life: 0.44, color: (p) => bandsAt([[0, '#ffffff', 1], [0.3, p[4], 1], [0.45, p[3], 1], [0.58, p[4], 1]]) },
 ];
 
-/** The bolt: per band one emitter of rises (from vertices 0..TEETH) and one of falls (back from vertices 1..TEETH),
- * the last rise kicking up from the target: the bounce stub, the first stroke of the next hop,
- * all spawned on the line by the projectile. Every piece of one emitter has the same angle and length, so a band is
- * two draw calls, not one per piece. Pieces are overlong by most of a radius, so the rounded ends close the corners. */
+/** Per band and tooth shape: one emitter of rises and one of falls, spawned on the line by the projectile. Every piece
+ * of one emitter has the same angle and length, so a band costs one draw call per shape and stroke, not per piece.
+ * Pieces are overlong by most of a radius, so the rounded ends close the corners. The A rise fires once more at the
+ * target: the bounce stub, the first stroke of the next hop. */
 const bolt = (p: Palette): Emitter[] =>
   BANDS.flatMap((b) =>
-    ([['rise', RISE, 0, TEETH], ['fall', FALL, 1, TEETH]] as const).map(([kind, pc, from, to]): Emitter => ({
-      id: `${b.id}_${kind}`, phase: 'travel', anchor: 'projectile', aim: true, loop: false, maxParticles: TEETH + 1,
-      lifetime: b.life, speed: 0, size: 1, rate: 0, bursts: passes(from, to), rotation3d: lay(pc.deg),
-      shape: { type: 'point' }, space: 'world',
-      colorOverLifetime: b.color(p),
-      sizeOverLifetime: [[0, 1.2], [0.08, 1], [1, 1]],
-      render: { mode: 'mesh', mesh: tube(b.r, (pc.len + b.r * 0.9) / 0.9), texture: 'disc', blend: 'alpha', intensity: 1, order: b.order },
-    })),
+    (Object.keys(SHAPES) as (keyof typeof SHAPES)[]).flatMap((k) => {
+      const t = SHAPES[k];
+      const idx = ORDER.flatMap((o, i) => (o === k ? [i] : []));
+      const strokes = [
+        ['rise', rise(t), [...idx.map((i) => VERTS[i]!), ...(k === 'A' ? [VERTS[VERTS.length - 1]!] : [])]],
+        ['fall', fall(t), idx.map((i) => VERTS[i + 1]!)],
+      ] as const;
+      return strokes.map(([kind, pc, steps]): Emitter => ({
+        id: `${b.id}_${k.toLowerCase()}_${kind}`, phase: 'travel', anchor: 'projectile', aim: true, loop: false,
+        maxParticles: steps.length, lifetime: b.life, speed: 0, size: 1, rate: 0, bursts: at(steps), rotation3d: lay(pc.deg),
+        shape: { type: 'point' }, space: 'world',
+        colorOverLifetime: b.color(p),
+        sizeOverLifetime: [[0, 1.2], [0.08, 1], [1, 1]], textureSheet: FLAT,
+        render: { mode: 'mesh', mesh: tube(b.r, pc.len + 0.06), texture: 'disc', blend: 'alpha', intensity: 1, order: b.order },
+      }));
+    }),
   );
+
+/** Forks: short thin slivers off the inner vertices in random directions. Stretched sprites at a crawl (the length
+ * is `size + speed * stretch`, the drift over a life is under 2 cm), so they batch with the sparks: no draw call of
+ * their own (a mesh emitter's random rotation3d is one draw per emitter, not per particle). */
+const forks = (p: Palette): Emitter => ({
+  id: 'forks', phase: 'travel', anchor: 'projectile', loop: false, maxParticles: 12,
+  lifetime: [0.2, 0.3], speed: [0.05, 0.09], size: [0.026, 0.036], rate: 0,
+  bursts: VERTS.slice(1, -1).map((k) => ({ time: (k - 0.5) * STEP, count: 3 })),
+  shape: { type: 'sphere', radius: 0.01 }, space: 'world',
+  colorOverLifetime: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.55, p[2], 1]]),
+  sizeOverLifetime: [[0, 0.6], [0.1, 1.15], [0.3, 1], [1, 0.7]],
+  render: { mode: 'stretched', stretch: 5, texture: 'disc', blend: 'alpha', intensity: 1, order: 3 },
+});
 
 const flare = (o: Pick<Emitter, 'id' | 'phase' | 'anchor' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
   loop: false, maxParticles: 4, speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', ...o,
@@ -114,13 +141,14 @@ const build = (p: Palette): Emitter[] => [
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
   }),
   ...bolt(p),
-  // Crackle: tiny stars that pop off the bolt's head as it runs.
+  forks(p),
+  // Node stars: a small hard star pops at each kink vertex as the head passes (the bolt hitting its way across).
   flare({
-    id: 'crackle', phase: 'travel', anchor: 'projectile', lifetime: [0.12, 0.2], size: [0.07, 0.11], speed: [0.6, 1.4], rate: 70,
-    loop: true, maxParticles: 24, bursts: [], shape: { type: 'sphere', radius: 0.12 }, rotation: [-15, 15],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.45, p[3], 1], [0.75, p[2], 1]]),
-    sizeOverLifetime: [[0, 0.3], [0.2, 1.2], [0.5, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
+    id: 'nodes', phase: 'travel', anchor: 'projectile', lifetime: 0.12, size: [0.3, 0.42], rotation: [-20, 20], maxParticles: 6,
+    bursts: VERTS.slice(1, -1).map((k) => ({ time: (k - 0.5) * STEP, count: 1 })),
+    colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
+    sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [1, 0.3]],
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
   }),
   // Impact on the target: a dark backing star, a white star pop, a hard ring, short sparks.
   flare({
@@ -136,13 +164,7 @@ const build = (p: Palette): Emitter[] => [
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
   }),
   flare({
-    id: 'hit_ring', phase: 'impact', anchor: 'target', lifetime: 0.12, size: 0.6, bursts: [{ time: 0.01, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 1]]),
-    sizeOverLifetime: [[0, 0.3], [0.4, 1], [1, 1.15]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 3 },
-  }),
-  flare({
-    id: 'sparks', phase: 'impact', anchor: 'target', lifetime: [0.16, 0.26], size: [0.05, 0.07], speed: [2.5, 4.2], maxParticles: 12,
+    id: 'sparks', phase: 'impact', anchor: 'target', lifetime: [0.16, 0.26], size: [0.05, 0.07], speed: [2.5, 4.2], maxParticles: 8,
     bursts: [{ time: 0, count: 9 }], shape: { type: 'sphere', radius: 0.05 }, gravity: 5,
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
     sizeOverLifetime: [[0, 1], [1, 0.3]],
@@ -163,7 +185,7 @@ const build = (p: Palette): Emitter[] => [
     loop: true, maxParticles: 6, bursts: [], shape: { type: 'sphere', radius: 0.16 }, rotation: [-15, 15],
     colorOverLifetime: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
     sizeOverLifetime: [[0, 0.3], [0.25, 1.1], [1, 0]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
   }),
 ];
 
