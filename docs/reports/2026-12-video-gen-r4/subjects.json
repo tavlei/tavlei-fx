@@ -1,0 +1,74 @@
+{
+ "steam_jet": {
+  "group": "steam",
+  "stage": "cfg"
+ },
+ "steam_puff": {
+  "group": "steam",
+  "stage": "cfg"
+ },
+ "snow_puff": {
+  "group": "snow_leaves",
+  "stage": "cfg"
+ },
+ "leaves_gust": {
+  "group": "snow_leaves",
+  "stage": "cfg"
+ },
+ "shockwave_ring": {
+  "group": "shockwave_ring",
+  "stage": "cfg"
+ },
+ "dark_smoke_puff": {
+  "group": "smoke",
+  "stage": "cfg"
+ },
+ "dark_smoke_column_loop": {
+  "group": "smoke",
+  "stage": "cfg"
+ },
+ "electric_arc_loop": {
+  "group": "electric",
+  "stage": "mass"
+ },
+ "magic_rune_loop": {
+  "group": "rune_loops",
+  "stage": "mass"
+ },
+ "fire_torch_loop": {
+  "group": "fire_loops",
+  "stage": "mass"
+ },
+ "candle_flame_loop": {
+  "group": "fire_loops",
+  "stage": "mass"
+ },
+ "toon_fire_loop": {
+  "group": "fire_loops",
+  "stage": "mass"
+ },
+ "campfire_loop": {
+  "group": "fire_loops",
+  "stage": "mass"
+ },
+ "heal_sparkles_loop": {
+  "group": "heal_sparkles",
+  "stage": "new"
+ },
+ "portal_swirl_loop": {
+  "group": "portal",
+  "stage": "new"
+ },
+ "ice_shards_burst": {
+  "group": "ice_shards",
+  "stage": "new"
+ },
+ "poison_bubbles_loop": {
+  "group": "poison_bubbles",
+  "stage": "new"
+ },
+ "holy_rays_loop": {
+  "group": "holy_rays",
+  "stage": "new"
+ }
+}
