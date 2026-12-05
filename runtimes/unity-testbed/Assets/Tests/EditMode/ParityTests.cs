@@ -304,5 +304,60 @@ namespace Tavlei.Fx.Testbed.Tests
             var turn = HeadDirection(StreakFrame(30)) - HeadDirection(StreakFrame(0));
             Assert.AreEqual(30, turn, 3, "screen turn of rotation 30");
         }
+
+        [Test]
+        public void A_particle_dying_on_a_step_with_size_over_life_does_not_throw()
+        {
+            // burn with fixed lifetimes (the middle of each range; e.g. flare_ring 0.36 s and size over life): a particle
+            // reaches zero lifetime left exactly on a step. Writing it back (SetParticles) kills it, so custom data written after it was one entry too
+            // long and threw.
+            var fx = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Effect("status/burn")));
+            foreach (Newtonsoft.Json.Linq.JObject em in (Newtonsoft.Json.Linq.JArray)fx["emitters"])
+                if (em["lifetime"] is Newtonsoft.Json.Linq.JArray r) em["lifetime"] = ((double)r[0] + (double)r[1]) / 2;
+            var h = FxPlayer.Play(FxirParser.Parse(fx.ToString()), Vector3.zero, Vector3.zero, "fire");
+            try
+            {
+                for (var i = 0; i < 90; i++) h.Step(1f / 60f);
+                Assert.Greater(h.GameObject.transform.Find("licks").GetComponent<ParticleSystem>().particleCount, 0);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
+        }
+
+        [Test]
+        public void Alpha_particles_keep_the_quarks_buffer_order()
+        {
+            // burn licks (alpha, 130/s, random lifetimes): the order a system keeps its particles in is the order it draws
+            // them in. quarks swaps a dead particle with its last one (spec/test-vectors/draw-order.json); Unity's own
+            // kill order differs (measured: first difference at step 8 of a 1/30 s burst + rate run). Particles are told
+            // apart by their random seed; after every step the array must be the Core DrawOrder replay.
+            var fx = FxirParser.Parse(File.ReadAllText(Effect("status/burn")));
+            var h = FxPlayer.Play(fx, Vector3.zero, Vector3.zero, "fire");
+            try
+            {
+                var ps = h.GameObject.transform.Find("licks").GetComponent<ParticleSystem>();
+                var buf = new ParticleSystem.Particle[ps.main.maxParticles];
+                var model = new Tavlei.Fx.Core.DrawOrder();
+                var idOf = new System.Collections.Generic.Dictionary<uint, int>();
+                for (var s = 0; s < 90; s++)
+                {
+                    h.Step(1f / 60f);
+                    var n = ps.GetParticles(buf);
+                    var fresh = buf.Take(n).Where(p => !idOf.ContainsKey(p.randomSeed)).ToList();
+                    var born = new System.Collections.Generic.HashSet<int>(model.Spawn(fresh.Count));
+                    var present = new System.Collections.Generic.HashSet<int>(buf.Take(n).Where(p => idOf.ContainsKey(p.randomSeed)).Select(p => idOf[p.randomSeed]));
+                    model.Kill(id => !born.Contains(id) && !present.Contains(id));
+                    // particles born in one step are alike (same age): a newborn slot of the model takes the array's newborn
+                    Assert.AreEqual(model.Ids.Count, n, "licks count after step " + (s + 1));
+                    for (var i = 0; i < n; i++)
+                    {
+                        var id = model.Ids[i];
+                        if (born.Contains(id) && !idOf.ContainsKey(buf[i].randomSeed)) idOf[buf[i].randomSeed] = id;
+                        Assert.IsTrue(idOf.TryGetValue(buf[i].randomSeed, out var got) && got == id,
+                            "licks order after step " + (s + 1) + " at " + i + ": want " + string.Join(",", model.Ids));
+                    }
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
+        }
     }
 }

@@ -89,8 +89,9 @@ describe('factory critic-local <batch> --backend', () => {
     const m: BatchManifest = { v: 1, batch: 'b1', style: 'toon', created: 'x', branch: 'b1', localFilter: 'on', jobs: [{ key, cells: [], state: 'critic', rounds: 0 }] };
     writeRecord(join(f.root, 'factory/batches/b1.yaml'), m);
     writeRecord(join(f.root, 'tools/factory/rules.json'), JSON.parse(readFileSync(join(repoRoot(), 'tools/factory/rules.json'), 'utf8')));
-    const p = criticPaths('b1', key);
+    const p = criticPaths('b1', key, f.root);
     mkdirSync(dirname(join(f.root, p.darkSheet)), { recursive: true });
+    mkdirSync(dirname(join(f.root, p.lightSheet)), { recursive: true });
     png(join(f.root, p.darkSheet), 300, 300);
     png(join(f.root, p.lightSheet), 300, 300);
     return f;

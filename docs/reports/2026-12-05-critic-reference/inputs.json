@@ -1,0 +1,327 @@
+{
+ "note": "Stage 1 effects on main (every style and element the render set lists, incl. the neutral tint fallback), round 1, with the Opus reference verdict per variant. Paths are repo-relative. Sheets are palette-reduced copies of the WebGL --checks renders.",
+ "items": [
+  {
+   "effect_id": "beam/pillar",
+   "style": "toon",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/beam_pillar_toon_holy.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/beam_pillar_toon_holy.light.png",
+   "meta": "role=beam element=holy",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 6.2,
+    "scores": {
+     "readability": 6,
+     "value_colour": 6,
+     "timing_weight": 7,
+     "layering_richness": 7,
+     "style_fidelity": 6,
+     "technical": 5
+    },
+    "light_bg_ok": false,
+    "record": "docs/reports/2026-12-05-critic-reference/beam_pillar_toon_holy.opus.json"
+   }
+  },
+  {
+   "effect_id": "beam/pillar",
+   "style": "toon",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/beam_pillar_toon_neutral.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/beam_pillar_toon_neutral.light.png",
+   "meta": "role=beam element=neutral",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 5.3,
+    "scores": {
+     "readability": 5,
+     "value_colour": 4,
+     "timing_weight": 7,
+     "layering_richness": 6,
+     "style_fidelity": 5,
+     "technical": 5
+    },
+    "light_bg_ok": false,
+    "record": "docs/reports/2026-12-05-critic-reference/beam_pillar_toon_neutral.opus.json"
+   }
+  },
+  {
+   "effect_id": "environment_loop/torch",
+   "style": "toon",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/environment_loop_torch_toon_fire.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/environment_loop_torch_toon_fire.light.png",
+   "meta": "role=environment_loop element=fire",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 6.8,
+    "scores": {
+     "readability": 8,
+     "value_colour": 7,
+     "timing_weight": 6,
+     "layering_richness": 6,
+     "style_fidelity": 7,
+     "technical": 7
+    },
+    "light_bg_ok": true,
+    "record": "docs/reports/2026-12-05-critic-reference/environment_loop_torch_toon_fire.opus.json"
+   }
+  },
+  {
+   "effect_id": "environment_loop/torch",
+   "style": "toon",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/environment_loop_torch_toon_neutral.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/environment_loop_torch_toon_neutral.light.png",
+   "meta": "role=environment_loop element=neutral",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 4.3,
+    "scores": {
+     "readability": 5,
+     "value_colour": 3,
+     "timing_weight": 6,
+     "layering_richness": 4,
+     "style_fidelity": 3,
+     "technical": 5
+    },
+    "light_bg_ok": false,
+    "record": "docs/reports/2026-12-05-critic-reference/environment_loop_torch_toon_neutral.opus.json"
+   }
+  },
+  {
+   "effect_id": "pickup/coin",
+   "style": "toon",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/pickup_coin_toon_neutral.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/pickup_coin_toon_neutral.light.png",
+   "meta": "role=pickup element=neutral",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 4.8,
+    "scores": {
+     "readability": 3,
+     "value_colour": 4,
+     "timing_weight": 6,
+     "layering_richness": 4,
+     "style_fidelity": 6,
+     "technical": 6
+    },
+    "light_bg_ok": false,
+    "record": "docs/reports/2026-12-05-critic-reference/pickup_coin_toon_neutral.opus.json"
+   }
+  },
+  {
+   "effect_id": "projectile/orb",
+   "style": "toon",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/projectile_orb_toon_fire.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/projectile_orb_toon_fire.light.png",
+   "meta": "role=projectile element=fire",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 4.8,
+    "scores": {
+     "readability": 5,
+     "value_colour": 6,
+     "timing_weight": 6,
+     "layering_richness": 5,
+     "style_fidelity": 3,
+     "technical": 4
+    },
+    "light_bg_ok": false,
+    "record": "docs/reports/2026-12-05-critic-reference/projectile_orb_toon_fire.opus.json"
+   }
+  },
+  {
+   "effect_id": "projectile/orb",
+   "style": "toon",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/projectile_orb_toon_ice.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/projectile_orb_toon_ice.light.png",
+   "meta": "role=projectile element=ice",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 4.8,
+    "scores": {
+     "readability": 5,
+     "value_colour": 6,
+     "timing_weight": 6,
+     "layering_richness": 5,
+     "style_fidelity": 3,
+     "technical": 4
+    },
+    "light_bg_ok": false,
+    "record": "docs/reports/2026-12-05-critic-reference/projectile_orb_toon_ice.opus.json"
+   }
+  },
+  {
+   "effect_id": "projectile/orb",
+   "style": "toon",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/projectile_orb_toon_neutral.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/projectile_orb_toon_neutral.light.png",
+   "meta": "role=projectile element=neutral",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 4.5,
+    "scores": {
+     "readability": 5,
+     "value_colour": 4,
+     "timing_weight": 6,
+     "layering_richness": 5,
+     "style_fidelity": 3,
+     "technical": 4
+    },
+    "light_bg_ok": false,
+    "record": "docs/reports/2026-12-05-critic-reference/projectile_orb_toon_neutral.opus.json"
+   }
+  },
+  {
+   "effect_id": "shield/dome",
+   "style": "toon",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/shield_dome_toon_arcane.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/shield_dome_toon_arcane.light.png",
+   "meta": "role=shield element=arcane",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 6.5,
+    "scores": {
+     "readability": 7,
+     "value_colour": 6,
+     "timing_weight": 7,
+     "layering_richness": 7,
+     "style_fidelity": 6,
+     "technical": 6
+    },
+    "light_bg_ok": false,
+    "record": "docs/reports/2026-12-05-critic-reference/shield_dome_toon_arcane.opus.json"
+   }
+  },
+  {
+   "effect_id": "shield/dome",
+   "style": "toon",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/shield_dome_toon_neutral.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/shield_dome_toon_neutral.light.png",
+   "meta": "role=shield element=neutral",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 5.5,
+    "scores": {
+     "readability": 6,
+     "value_colour": 4,
+     "timing_weight": 7,
+     "layering_richness": 6,
+     "style_fidelity": 5,
+     "technical": 5
+    },
+    "light_bg_ok": false,
+    "record": "docs/reports/2026-12-05-critic-reference/shield_dome_toon_neutral.opus.json"
+   }
+  },
+  {
+   "effect_id": "slash/arc",
+   "style": "realistic",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/slash_arc_realistic_physical.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/slash_arc_realistic_physical.light.png",
+   "meta": "role=slash element=physical",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 6.8,
+    "scores": {
+     "readability": 7,
+     "value_colour": 7,
+     "timing_weight": 8,
+     "layering_richness": 6,
+     "style_fidelity": 6,
+     "technical": 7
+    },
+    "light_bg_ok": true,
+    "record": "docs/reports/2026-12-05-critic-reference/slash_arc_realistic_physical.opus.json"
+   }
+  },
+  {
+   "effect_id": "slash/arc",
+   "style": "realistic",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/slash_arc_realistic_neutral.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/slash_arc_realistic_neutral.light.png",
+   "meta": "role=slash element=neutral",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 6.7,
+    "scores": {
+     "readability": 7,
+     "value_colour": 6,
+     "timing_weight": 8,
+     "layering_richness": 6,
+     "style_fidelity": 6,
+     "technical": 7
+    },
+    "light_bg_ok": true,
+    "record": "docs/reports/2026-12-05-critic-reference/slash_arc_realistic_neutral.opus.json"
+   }
+  },
+  {
+   "effect_id": "status/burn",
+   "style": "toon",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/status_burn_toon_fire.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/status_burn_toon_fire.light.png",
+   "meta": "role=status element=fire",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 6.7,
+    "scores": {
+     "readability": 7,
+     "value_colour": 7,
+     "timing_weight": 7,
+     "layering_richness": 6,
+     "style_fidelity": 6,
+     "technical": 7
+    },
+    "light_bg_ok": true,
+    "record": "docs/reports/2026-12-05-critic-reference/status_burn_toon_fire.opus.json"
+   }
+  },
+  {
+   "effect_id": "status/burn",
+   "style": "toon",
+   "round": 1,
+   "dark_sheet": "docs/reports/2026-12-05-critic-reference/sheets/status_burn_toon_neutral.dark.png",
+   "light_sheet": "docs/reports/2026-12-05-critic-reference/sheets/status_burn_toon_neutral.light.png",
+   "meta": "role=status element=neutral",
+   "reference_verdict": {
+    "critic": "opus",
+    "verdict": "revise",
+    "mean": 4.7,
+    "scores": {
+     "readability": 4,
+     "value_colour": 3,
+     "timing_weight": 7,
+     "layering_richness": 5,
+     "style_fidelity": 3,
+     "technical": 6
+    },
+    "light_bg_ok": false,
+    "record": "docs/reports/2026-12-05-critic-reference/status_burn_toon_neutral.opus.json"
+   }
+  }
+ ]
+}

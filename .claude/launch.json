@@ -1,6 +1,26 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "gallery", "runtimeExecutable": "npm", "runtimeArgs": ["run", "gallery"], "port": 4800 }
+    {
+      "name": "gallery",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "gallery"
+      ],
+      "port": 4800
+    },
+    {
+      "name": "showcase",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "examples/showcase",
+        "--port",
+        "4810",
+        "--strictPort"
+      ],
+      "port": 4810
+    }
   ]
 }

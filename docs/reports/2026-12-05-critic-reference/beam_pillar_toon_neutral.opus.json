@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-05T00:37:34.341Z",
+  "critic": "opus",
+  "fxHash": "a598389ceb4fdb68a76bf8001a93b866b6239a145c872000beb058f42db9f546",
+  "key": {
+    "id": "beam/pillar",
+    "style": "toon"
+  },
+  "model": "claude-opus-5-5",
+  "result": {
+    "effect_id": "beam/pillar",
+    "fixes": [
+      {
+        "change": "in the neutral fallback keep a value gap between core, pillar and sleeve; now all bands are similar greys (5-10)",
+        "criterion": "value_colour",
+        "layer": "pillar"
+      },
+      {
+        "change": "keep a dark outline band so the beam reads on the light sheet (3-11)",
+        "criterion": "readability",
+        "layer": "outline"
+      },
+      {
+        "change": "spawn the anticipation at the landing point, not far left (1-2)",
+        "criterion": "technical",
+        "layer": "charge_motes"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.3,
+    "notes": "Grey bands make the pillar read as a chrome pipe, not light (frames 5-10). Above the floor the beam disappears on the light sheet (3-11). Same detached anticipation as holy in frames 1-2.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 4
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-05T00:37:34.341Z",
+  "critic": "opus",
+  "fxHash": "158de6462258a8200c99f359dd452df99bb9380f9bfb40ea3165d1c7f23464df",
+  "key": {
+    "id": "shield/dome",
+    "style": "toon"
+  },
+  "model": "claude-opus-5-5",
+  "result": {
+    "effect_id": "shield/dome",
+    "fixes": [
+      {
+        "change": "replace the full-sphere horizontal stripe noise with a ripple ring spreading from the hit point (1, 10-11)",
+        "criterion": "style_fidelity",
+        "layer": "hit_shell"
+      },
+      {
+        "change": "make the hit read brighter than the idle rim; the hit in 10 is no brighter than the hold in 3-9",
+        "criterion": "value_colour",
+        "layer": "hit_flash"
+      },
+      {
+        "change": "keep the upper rim visible on light backgrounds; it fades to pale pink above the floor line (3-10)",
+        "criterion": "readability",
+        "layer": "outline"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Hold frames 3-9 read well: a stepped fresnel rim with drifting motes. Spawn (1) and hit (10-11) fill the whole sphere with busy horizontal stripes that read as camouflage rather than an energy ripple. The upper rim washes out on the light sheet (3-10); break shards in 11-12 are a good exit.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
