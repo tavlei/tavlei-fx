@@ -21,22 +21,55 @@ export function shippedEffects(root: string): string[] {
   return out;
 }
 
-/** Closest shipped effect: same role and style, then same role, then same style. Never the job's own file. */
-export function closestEffect(id: string, style: string, root: string): string | null {
-  const role = id.split('/')[0];
+type RoleDef = { id: string; group?: string; anatomy?: string[] };
+function roleDefs(tools: string): Map<string, RoleDef> {
+  try {
+    const doc = parseYaml(readFileSync(join(tools, 'taxonomy/role.yaml'), 'utf8')) as { values?: RoleDef[] };
+    return new Map((doc.values ?? []).map((r) => [r.id, r]));
+  } catch {
+    return new Map();
+  }
+}
+
+/**
+ * Closest shipped effect, by score: same role and style first, then same role, then same style; inside those the
+ * role's group (taxonomy/role.yaml), shared anatomy layers and a same variant name break ties. Never the job's own
+ * file. Ties keep path order. (Before: the first path in sort order, so every brief named beam/pillar.)
+ * root: where shipped effects are listed; tools: where taxonomy/ is read.
+ */
+export function closestEffect(id: string, style: string, root: string, tools: string = repoRoot()): string | null {
+  const [role, variant] = id.split('/');
   const own = `effects/${id}/${style}.fx.ts`;
-  const all = shippedEffects(root).filter((p) => p !== own);
-  const parts = (p: string) => p.split('/'); // effects, role, variant, style.fx.ts
-  return (
-    all.find((p) => parts(p)[1] === role && parts(p)[3] === `${style}.fx.ts`) ??
-    all.find((p) => parts(p)[1] === role) ??
-    all.find((p) => parts(p)[3] === `${style}.fx.ts`) ??
-    null
-  );
+  const defs = roleDefs(tools);
+  const me = defs.get(role!);
+  const score = (p: string): number => {
+    const [, r, v, f] = p.split('/');
+    const other = defs.get(r!);
+    let s = 0;
+    if (r === role) s += 1000;
+    if (f === `${style}.fx.ts`) s += 500;
+    if (me?.group && other?.group === me.group) s += 100;
+    s += 10 * (me?.anatomy ?? []).filter((a) => (other?.anatomy ?? []).includes(a)).length;
+    if (v === variant) s += 5;
+    return s;
+  };
+  let best: string | null = null;
+  let bestScore = -1;
+  for (const p of shippedEffects(root)) {
+    if (p === own) continue;
+    const [, r, , f] = p.split('/');
+    if (r !== role && f !== `${style}.fx.ts`) continue; // nothing in common: not "closest"
+    const sc = score(p);
+    if (sc > bestScore) [best, bestScore] = [p, sc];
+  }
+  return best;
 }
 
 /** root: where shipped effects are listed; tools: where the template, taxonomy and budgets are read (both default to this repo). */
 export type BriefCtx = { batch: string; worktree: string; style: string; branch?: string; root?: string; tools?: string };
+
+/** The catalog says "In play it a thing leaves ..." for roles whose read starts with a noun (generated text, build_catalog.py READS). */
+export const fixGrammar = (t: string): string => t.replace(/In play it (an? )/g, 'In play, $1');
 
 export function renderAuthorBrief(job: Job, ctx: BriefCtx): string {
   const root = ctx.root ?? repoRoot();
@@ -59,9 +92,9 @@ export function renderAuthorBrief(job: Job, ctx: BriefCtx): string {
     })
     .join('\n');
   const cells = job.cells
-    .map((c) => `### ${c.key}\n\n${String(c.brief ?? '(no brief in catalog.yaml)').trim()}`)
+    .map((c) => `### ${c.key}\n\n${fixGrammar(String(c.brief ?? '(no brief in catalog.yaml)').trim())}`)
     .join('\n\n');
-  const closest = closestEffect(job.key.id, ctx.style, root);
+  const closest = closestEffect(job.key.id, ctx.style, root, tools);
   const out = batchRoot(ctx.batch);
   const vars: Record<string, string> = {
     effect_id: job.key.id,
