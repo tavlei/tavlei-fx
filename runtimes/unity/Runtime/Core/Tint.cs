@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 
 namespace Tavlei.Fx.Core
 {
@@ -25,32 +26,28 @@ namespace Tavlei.Fx.Core
         private static float Byte(double linear) =>
             (float)(Math.Floor(Math.Min(1, Math.Max(0, RenderSemantics.LinearToSrgb(linear))) * 255 + 0.5) / 255.0); // JS Math.round: half up
 
-        /// <summary>Recolours a gradient by luminance onto a 5-stop sRGB ramp (tint fallback). Alpha and t are unchanged.
+        /// <summary>Recolours a gradient onto a 5-stop sRGB ramp (tint fallback) keeping each key's value: the key keeps its
+        /// linear luminance and takes the colour of that luminance on the ramp extended with black below and white above
+        /// (linear-light segments), so bands and value order stay as authored. Alpha and t are unchanged.
         /// Same as tintGradient in spec/src/palettes.ts.</summary>
         public static FxGradient Apply(FxGradient g, IReadOnlyList<string> ramp)
         {
             if (ramp.Count != 5) throw new FxirException("ramp", "expected 5 \"#rrggbb\" stops, got " + ramp.Count);
-            var lins = new double[5][];
-            for (var i = 0; i < 5; i++) lins[i] = ToLin(ramp[i]);
-            var ls = new double[g.Keys.Count];
-            double lo = double.PositiveInfinity, hi = double.NegativeInfinity;
-            for (var i = 0; i < ls.Length; i++)
-            {
-                var k = g.Keys[i];
-                ls[i] = Lum(ToLin(k.R, k.G, k.B));
-                lo = Math.Min(lo, ls[i]);
-                hi = Math.Max(hi, ls[i]);
-            }
+            var list = new List<double[]> { new double[] { 0, 0, 0 } };
+            for (var i = 0; i < 5; i++) list.Add(ToLin(ramp[i]));
+            list.Add(new double[] { 1, 1, 1 });
+            var stops = list.OrderBy(Lum).ToArray(); // stable, as Array.prototype.sort
+            var ls = stops.Select(Lum).ToArray();
             var o = new FxGradient();
-            for (var i = 0; i < ls.Length; i++)
+            foreach (var k in g.Keys)
             {
-                var u = hi - lo < 1e-6 ? 1 : (ls[i] - lo) / (hi - lo);
-                var p = 4 * u;
-                var j = Math.Min(3, (int)Math.Floor(p));
-                var f = p - j;
-                var a = lins[j];
-                var b = lins[j + 1];
-                var key = g.Keys[i];
+                var l = Lum(ToLin(k.R, k.G, k.B));
+                var j = 0;
+                while (j < stops.Length - 2 && l > ls[j + 1]) j++;
+                var a = stops[j];
+                var b = stops[j + 1];
+                var f = ls[j + 1] - ls[j] < 1e-9 ? 1 : Math.Min(1, Math.Max(0, (l - ls[j]) / (ls[j + 1] - ls[j])));
+                var key = k;
                 key.R = Byte(a[0] + (b[0] - a[0]) * f);
                 key.G = Byte(a[1] + (b[1] - a[1]) * f);
                 key.B = Byte(a[2] + (b[2] - a[2]) * f);

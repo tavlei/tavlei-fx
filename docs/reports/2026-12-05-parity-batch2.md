@@ -127,3 +127,61 @@ Not verified as random (no per-emitter probe yet):
 - shield arcane f11 (centroid 16.4 -> 27.3 px): sparse frame (break shards and dissolve streaks). Neutral, with the
   same random draws, passes at 6.6 px, so the arcane colours put more of the fragments under the mask threshold.
 - burn neutral f03 (colorDelta 40.5 -> 45.8).
+
+# Batch 4 (the unverified list of batch 3)
+
+Run: `render:list` -> `render:all --engine web` -> `scripts/check unity-render` (one batchmode launch, silent) ->
+`parity:batch`. "Before" = main (5af3cb5; the batch 3 "after" renders, no runtime change since). Thresholds unchanged
+(guesses; T22). Probes: copies of an effect with emitters removed, recoloured or de-randomised, rendered on both engines
+(web: the same runner as `render:all`; Unity: the same batch list) and compared with the parity metrics.
+
+4/14 -> 4/14 pass. Changed: burn neutral f03 (colorDelta 45.8 -> 2.1) and f10 (iou 0.468 -> 0.508) now pass; burn
+neutral fails on f11 only (random, as before). The web now caps particles (fix 1), so torch fire (glow 6.5 > 6, flame 51
+> 48, inner 36 > 32) and burn fire draw different random frames: torch fire f11 iou 0.386 -> 0.477, centroid 17.6 -> 19.4
+px; burn fire f11 iou 0.425 -> 0.408. Both were already on the random list (smoke puffs, flame licks).
+
+## Targets
+
+1. **shield arcane f11 (centroid 16.4 -> 27.3 px): random only.** Probe without `break_shards` (16 shards, random sphere
+   points, speeds, spins, lifetimes): f11 iou 0.955, colorDelta 0.5, centroid 0.5 px (f10 centroid 1.1). Why it got
+   worse in batch 3: the web frame did not change; in Unity 166 of the 172 mask pixels that changed (before -> after)
+   lie outside the shard-free remainder. Batch 3 fix 1 (size over life one step late) changed the dying shards' sizes,
+   and with 0.3% coverage which random shards clear the mask moves the centroid.
+2. **slash neutral f02-f03 (centroid 24.8, 38.9 px): deterministic, refraction.** Deterministic emitters only
+   (`flash`, `sparks`, `chips`, `dust` removed): still f02 centroid 16.9 px, f03 coverage 0.47% vs 0.16%. Each
+   deterministic emitter alone matches. Without `air` and `haze` (the refraction emitters): f02 0.7 px, f03 0.3 px, and
+   the full slash without them passes f02-f04 (1.5 / 6.7 / 3.0 px). Cause: Unity's refraction reads URP's opaque
+   texture (taken before transparents), so `air` (alpha 0.6-0.9 over the blade) overwrites the blade and smears behind it
+   with the bent background. The web copies the frame after the other transparent batches (`drawLast`), so it bends the
+   blade (spec: "bends the scene behind the particle"). Not fixed here: Unity needs a colour copy after transparents and
+   a later draw of the refraction materials (a URP renderer feature users add, plus a shader pass tag). Proposed card.
+3. **burn neutral f03 (colorDelta 45.8): deterministic, maxParticles.** Burn with its random draws removed (ranges at
+   their middle, point shapes, no noise, no embers / flare_sparks): every frame matches (iou >= 0.95) except f03 (iou
+   0.766, colorDelta 24.7). The difference is the `glow` halo: glow emits 3 at 0 and 7/s with life 0.5 s, but caps at
+   `maxParticles` 6. At 0.45 s 6 are alive: Unity drops the spawn, quarks has no cap and adds a 7th, still alive at f03
+   (0.7 s). Fixed on the web (fix 1).
+4. **beam holy f00 (centroid 18.1 px): random only.** Probe without `charge_motes`: f00 iou 0.994, colorDelta 0.2,
+   centroid 1.4 px; f01 2.4 px. Recorded for T22.
+
+## Root causes fixed
+
+1. **maxParticles ignored on the web.** quarks grows its buffers and never caps, so the reference drew more particles
+   than the effect declares; Unity's ParticleSystem caps and drops the rest of an emit. `runtimes/web/src/modules/
+   max-particles.ts` drops spawns past the cap (rate, bursts and sub emitters all spawn through quarks' `spawn`), before
+   the step ages and kills, as Unity's `Emit` before `Simulate`. Test: `effect.test.ts` cap 4 (was 16 live).
+2. **Particle draw order (Unity adapter, Core).** quarks keeps a system's particles in buffer order and removes a dead
+   one by swapping in its last one; that order is the draw order. Unity's own kill order differs (first difference at
+   step 8 of a burst + rate run). Core `DrawOrder` replays quarks, pinned by `spec/test-vectors/draw-order.json`
+   (checked against quarks in `draw-order.test.ts`, against Core in `DrawOrderTests`); `Modules/ParticleDrawOrder`
+   rewrites every alpha system with more than one particle in that order after each step (id in custom data 2).
+   Small effect on the frames so far (burn f04-f10 pixels).
+3. **SetParticles before SetCustomParticleData threw (Unity adapter).** With a particle at exactly zero lifetime left,
+   `SetParticles` kills it and the custom data list written after it is one too long (`IndexOutOfRangeException`; found
+   with fixed lifetimes in the burn probe). LifeValues and the draw order now write custom data first.
+
+## Left (for T22 and cards)
+
+- Random only (proved here): shield arcane f11 (shards), beam holy f00 (motes), plus the batch 3 list.
+- Slash refraction in Unity (target 2): proposed card.
+- Slash f01 contact light: the ground lit by `contact_light` covers 2.63% on the web, 1.93% in Unity (probe with one
+  emitter, identical across emitters). It passes today (12.9 px); not looked at further.

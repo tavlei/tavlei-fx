@@ -1,0 +1,329 @@
+{
+ "about": "Order three.quarks (the web reference) keeps its particles in, which is the order a batch draws them in (alpha blending: later ones on top). A step spawns new particles at the end of the buffer, ages every particle, then scans the buffer from the front: a dead particle (age >= life) swaps with the last live one and is checked again. One system: a burst, rate emission and random lifetimes (Math.random seeded with mulberry32(seed)). Ids count spawned particles from 1 in spawn order. Per step: 'born' (spawned in it), 'died' (ids gone after it), 'order' (ids in buffer order after it). Checked against quarks in runtimes/web/test/draw-order.test.ts and against Core DrawOrder in runtimes/unity/Tests~/Core.Tests/DrawOrderTests.cs.",
+ "case": {
+  "seed": 7,
+  "dt": 0.03333333333333333,
+  "steps": 24,
+  "rate": 20,
+  "burst": 6,
+  "lifetime": [
+   0.1,
+   0.4
+  ]
+ },
+ "steps": [
+  {
+   "born": 6,
+   "died": [],
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "born": 1,
+   "died": [],
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "born": 1,
+   "died": [],
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "born": 0,
+   "died": [
+    5
+   ],
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    6,
+    7
+   ]
+  },
+  {
+   "born": 1,
+   "died": [],
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "born": 1,
+   "died": [],
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  {
+   "born": 0,
+   "died": [
+    8
+   ],
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "born": 1,
+   "died": [
+    2,
+    6,
+    7
+   ],
+   "order": [
+    1,
+    11,
+    3,
+    4,
+    10,
+    9
+   ]
+  },
+  {
+   "born": 1,
+   "died": [
+    3
+   ],
+   "order": [
+    1,
+    11,
+    12,
+    4,
+    10,
+    9
+   ]
+  },
+  {
+   "born": 0,
+   "died": [
+    10
+   ],
+   "order": [
+    1,
+    11,
+    12,
+    4,
+    9
+   ]
+  },
+  {
+   "born": 1,
+   "died": [
+    1,
+    4
+   ],
+   "order": [
+    13,
+    11,
+    12,
+    9
+   ]
+  },
+  {
+   "born": 1,
+   "died": [],
+   "order": [
+    13,
+    11,
+    12,
+    9,
+    14
+   ]
+  },
+  {
+   "born": 0,
+   "died": [],
+   "order": [
+    13,
+    11,
+    12,
+    9,
+    14
+   ]
+  },
+  {
+   "born": 1,
+   "died": [],
+   "order": [
+    13,
+    11,
+    12,
+    9,
+    14,
+    15
+   ]
+  },
+  {
+   "born": 1,
+   "died": [],
+   "order": [
+    13,
+    11,
+    12,
+    9,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "born": 0,
+   "died": [
+    9
+   ],
+   "order": [
+    13,
+    11,
+    12,
+    16,
+    14,
+    15
+   ]
+  },
+  {
+   "born": 1,
+   "died": [],
+   "order": [
+    13,
+    11,
+    12,
+    16,
+    14,
+    15,
+    17
+   ]
+  },
+  {
+   "born": 1,
+   "died": [
+    13,
+    11,
+    14
+   ],
+   "order": [
+    18,
+    17,
+    12,
+    16,
+    15
+   ]
+  },
+  {
+   "born": 0,
+   "died": [
+    12,
+    15
+   ],
+   "order": [
+    18,
+    17,
+    16
+   ]
+  },
+  {
+   "born": 1,
+   "died": [],
+   "order": [
+    18,
+    17,
+    16,
+    19
+   ]
+  },
+  {
+   "born": 1,
+   "died": [],
+   "order": [
+    18,
+    17,
+    16,
+    19,
+    20
+   ]
+  },
+  {
+   "born": 0,
+   "died": [],
+   "order": [
+    18,
+    17,
+    16,
+    19,
+    20
+   ]
+  },
+  {
+   "born": 1,
+   "died": [
+    16
+   ],
+   "order": [
+    18,
+    17,
+    21,
+    19,
+    20
+   ]
+  },
+  {
+   "born": 1,
+   "died": [],
+   "order": [
+    18,
+    17,
+    21,
+    19,
+    20,
+    22
+   ]
+  }
+ ]
+}

@@ -37,20 +37,24 @@ const lum = (c: [number, number, number]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0
 const toHex = (c: number[]) =>
   '#' + c.map((x) => Math.round(Math.min(1, Math.max(0, linearToSrgb(x))) * 255).toString(16).padStart(2, '0')).join('');
 
-/** Recolours a gradient by luminance onto a 5-stop ramp (tint fallback). Alpha and `t` are unchanged. */
+/**
+ * Recolours a gradient onto a 5-stop ramp (tint fallback) keeping each key's value. Every key keeps its linear luminance
+ * L; the colour is the point of luminance L on the ramp extended with black below and white above (linear-light
+ * segments, so luminance is linear along each one): hue and saturation come from the ramp at that value. Bands, value
+ * order (core > glow > smoke) and hard stops stay as authored. Alpha and `t` are unchanged.
+ */
 export function tintGradient(g: Gradient, ramp: string[]): Gradient {
-  const lins = ramp.map(toLin);
-  const ls = g.map((k) => lum(toLin(k.color)));
-  const lo = Math.min(...ls);
-  const hi = Math.max(...ls);
-  return g.map((k, i) => {
-    const u = hi - lo < 1e-6 ? 1 : (ls[i]! - lo) / (hi - lo);
-    const p = 4 * u;
-    const j = Math.min(3, Math.floor(p));
-    const f = p - j;
-    const a = lins[j]!;
-    const b = lins[j + 1]!;
-    return { ...k, color: toHex([0, 1, 2].map((c) => a[c]! + (b[c]! - a[c]!) * f)) };
+  const stops = [[0, 0, 0] as [number, number, number], ...ramp.map(toLin), [1, 1, 1] as [number, number, number]]
+    .map((c) => ({ c, l: lum(c) }))
+    .sort((a, b) => a.l - b.l);
+  return g.map((k) => {
+    const l = lum(toLin(k.color));
+    let j = 0;
+    while (j < stops.length - 2 && l > stops[j + 1]!.l) j++;
+    const a = stops[j]!;
+    const b = stops[j + 1]!;
+    const f = b.l - a.l < 1e-9 ? 1 : Math.min(1, Math.max(0, (l - a.l) / (b.l - a.l)));
+    return { ...k, color: toHex([0, 1, 2].map((c) => a.c[c]! + (b.c[c]! - a.c[c]!) * f)) };
   });
 }
 
