@@ -1,0 +1,29 @@
+# tavlei-fx showcase
+
+A small arena that plays every effect in the library through the public API. The README GIFs are recorded from it.
+
+```bash
+# in the repo root
+npm ci && npm run build -w tavlei-fx
+# here
+npm i && npm run dev
+```
+
+| Key | Action | Call |
+|---|---|---|
+| 1 | Fireball, sets the enemy on fire on hit | `fx.play('projectile/orb:fire', { from, to }).onHit(() => fx.status(enemy, 'status/burn', { seconds: 3 }))` |
+| 2 | Frost orb | `fx.play('projectile/orb:ice', { from, to })` |
+| 3 | Holy beam | `fx.play('beam/pillar:holy', { from, to })` |
+| 4 | Sword slash | `fx.play('slash/arc', { from, to })` |
+| 5 | Shield on/off | `const shield = fx.loop('shield/dome:arcane', at)` … `shield.stop()` |
+| 6 | Coin pickup | `fx.play('pickup/coin', { at })` |
+| 7 | Torches on/off | `fx.loop('environment_loop/torch:fire', at)` |
+| A | Autoplay | |
+
+URL options:
+- `?renderer=webgpu` draws with `WebGPURenderer` (WebGL2 backend where WebGPU is missing).
+- `?capture=<action,...>&w=640&h=360&cam=x,y,z,lookX,lookY,lookZ` hides the UI and steps time only through
+  `window.__step(dt)`, for recordings. [`record-gifs.mjs`](record-gifs.mjs) uses it to write `docs/media/*.gif`.
+
+The whole game-side integration is in [`main.ts`](main.ts): `createFx`, the calls above, and `fx.update(dt)` once per
+frame.

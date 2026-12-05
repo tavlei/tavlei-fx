@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T00:37:34.341Z",
+  "critic": "opus",
+  "fxHash": "67d3cbac17317b7b33418d20304aeba19c9a1e08dc363ef87fca11f208efd780",
+  "key": {
+    "id": "pickup/coin",
+    "style": "toon"
+  },
+  "model": "claude-opus-5-5",
+  "result": {
+    "effect_id": "pickup/coin",
+    "fixes": [
+      {
+        "change": "give the coin body a high-value metallic band ramp with a dark outline; it is a small dim grey disc (frames 5-12)",
+        "criterion": "readability",
+        "layer": "coin"
+      },
+      {
+        "change": "add a glint sweep or rim highlight on the idle coin so the loop has a focal point",
+        "criterion": "layering_richness",
+        "layer": "glint"
+      },
+      {
+        "change": "hard alpha edge on the collect ring; it is fuzzy in frame 2",
+        "criterion": "technical",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 4.8,
+    "notes": "After the burst (frames 1-2) the coin is a small dim grey disc with tiny sparkles that does not read as a coin (5-12). The ring in frame 2 has a soft fuzzy edge. On the light sheet the effect is nearly invisible after frame 2.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 4,
+      "readability": 3,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 4
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
