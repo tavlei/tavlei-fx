@@ -1,7 +1,7 @@
 // impact/critical, toon: a critical hit (damage intensity). Bigger and harder than impact/spark: a six-ray flash burst
 // with a charcoal outline pops past full size, comic speed lines shoot out radially, a fat ring snaps out with a thinner
 // echo ring after it, heavy sparks fall and bounce, and a few four-point stars hang in the dissipation. Hit-stop and a
-// short shake sell the weight. Neutral is white on charcoal: value contrast carries it, not hue.
+// short shake sell the weight. Neutral is mid greys banded on charcoal with white only in the small core; a warm gold accent on the secondary layers.
 // Light-background read: every primary shape is alpha-blended with a darker outline band behind it; the only additive
 // layer is a small low glow. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -10,6 +10,10 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 type Palette = readonly [string, string, string, string, string];
 /** taxonomy/element.yaml ramp of neutral, dark to light. */
 const NEUTRAL: Palette = ['#26262b', '#6b6b73', '#a8a8b0', '#dcdce0', '#fafafc'];
+/** The one accent (toon.md: one dominant plus one accent, on secondary layers only): the taxonomy holy ramp's warm gold,
+ * the usual "critical" signal. Speed lines, sparks and twinkles carry it; flash, core and rings stay neutral. A choice,
+ * not a target. */
+const GOLD: Palette = ['#3a2606', '#b8801a', '#f5c342', '#fde998', '#fffbea'];
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -19,21 +23,21 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
-const look = (p: Palette): Record<string, Gradient> => ({
-  glow: [{ t: 0, color: p[3], a: 0.4 }, { t: 1, color: p[2], a: 0 }],
-  echo: bandsAt([[0, p[3], 0.85], [0.5, p[2], 0.6]]),
-  ring_outline: bandsAt([[0, p[0], 1], [0.55, p[0], 0.6]]),
-  ring_inline: bandsAt([[0, p[0], 1], [0.55, p[0], 0.6]]),
-  ring: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 0.85]]),
-  lines: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+const look = (p: Palette, g: Palette): Record<string, Gradient> => ({
+  glow: [{ t: 0, color: p[2], a: 0.3 }, { t: 1, color: p[1], a: 0 }],
+  echo: bandsAt([[0, p[1], 0.9], [0.5, p[0], 0.7]]),
+  ring_outline: bandsAt([[0, p[0], 1], [0.55, p[0], 0.7]]),
+  ring_inline: bandsAt([[0, p[0], 1], [0.55, p[0], 0.7]]),
+  ring: bandsAt([[0, p[3], 1], [0.25, p[2], 1], [0.6, p[1], 1]]),
+  lines: bandsAt([[0, g[3], 1], [0.45, g[2], 1]]),
   flash_outline: bandsAt([[0, p[0], 1]]),
-  flash: bandsAt([[0, p[4], 1], [0.55, p[3], 1]]),
-  core: bandsAt([[0, '#ffffff', 1], [0.4, p[4], 1]]),
-  sparks: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
-  twinkles: bandsAt([[0, p[4], 1], [0.5, p[3], 1], [0.8, p[2], 0.8]]),
+  flash: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 1]]),
+  core: bandsAt([[0, '#ffffff', 1], [0.35, p[2], 1]]),
+  sparks: bandsAt([[0, g[4], 1], [0.35, g[2], 1], [0.7, g[1], 1]]),
+  twinkles: bandsAt([[0, g[3], 1], [0.3, g[2], 1], [0.7, g[1], 1]]),
 });
 
-const BASE = look(NEUTRAL);
+const BASE = look(NEUTRAL, GOLD);
 const once = { loop: false, rate: 0, speed: 0 } as const;
 
 const emitters: Emitter[] = [
@@ -88,7 +92,7 @@ const emitters: Emitter[] = [
   {
     // Six-ray flash burst with a charcoal outline behind it: pops past full size, the brightest shape for ~3 frames.
     id: 'flash_outline', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 0.12, size: 2.75, bursts: [{ time: 0, count: 1 }], rotation: 14,
+    lifetime: 0.12, size: 2.95, bursts: [{ time: 0, count: 1 }], rotation: 14,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.2, 1.25], [0.55, 1], [1, 0.2]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
@@ -103,7 +107,7 @@ const emitters: Emitter[] = [
   {
     // Hot core: pure white only on these first frames (the flash beat), then near white.
     id: 'core', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 0.14, size: 0.7, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.14, size: 0.5, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 1.25], [0.5, 0.9], [1, 0]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
