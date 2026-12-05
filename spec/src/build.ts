@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkTaxonomyRefs, loadTaxonomy } from './taxonomy';
-import { publish } from './publish';
+import { publish, WEB_ASSETS } from './publish';
 import type { Fxir } from './fxir';
 import { validateFxir } from './validate';
 
@@ -163,6 +163,7 @@ export function checkPublished(builtDir: string, publishedRoot: string = repoRoo
     const stale: string[] = [];
     for (const w of publish(builtDir, tmp, assetRoot).written) {
       const rel = relative(tmp, w).split(sep).join('/');
+      if (rel.startsWith(`${WEB_ASSETS}/`)) continue; // build output, gitignored
       let current: Buffer | undefined;
       try {
         current = readFileSync(join(publishedRoot, rel));

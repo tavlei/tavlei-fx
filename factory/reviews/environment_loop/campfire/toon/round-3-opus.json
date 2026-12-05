@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:29:48.525Z",
+  "critic": "opus",
+  "fxHash": "e3970d3245ec571013254149762065840e5b4192c47de3377154d73f3b87f4d4",
+  "key": {
+    "id": "environment_loop/campfire",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/campfire",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.8,
+    "notes": "A clear banded flame (dark red, orange, amber, cream core) over crossed logs reads on both backgrounds in frames 2-10, with an ignite pop in frame 1 and a burn-down to smoke and bare logs in frames 11-12. Lobed alpha smoke (frames 5-12) and star sparks (frames 2-11) are staggered and sparse. The dark-red outer tongues have slightly soft, smeared tips in frames 4 and 9, and the inner lick strokes in frame 10 look busy, a small break from clean cel edges.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 8,
+      "timing_weight": 8,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

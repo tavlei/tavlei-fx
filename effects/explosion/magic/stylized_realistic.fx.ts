@@ -73,7 +73,8 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'arcane',
   elements: { arcane: { gradients: {} } },
-  materials: { clip: { nodes: [{ node: 'flipbook', blend: true }] } },
+  // recolor: its own element keeps the clip's colour; any other element maps the clip's brightness onto its ramp.
+  materials: { clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }] } },
   emitters,
   lights: [{ id: 'burst', anchor: 'target', phase: 'impact', color: '#c04adc', intensity: [[0, 7], [0.5, 4], [1, 1]], range: 7 }],
   feel: { shake: [{ phase: 'impact', amplitude: 0.05, frequency: 24, seconds: 0.2 }] },

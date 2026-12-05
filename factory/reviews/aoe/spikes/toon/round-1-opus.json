@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:04:16.722Z",
+  "critic": "opus",
+  "fxHash": "9a2732b8266fa43f3089bfcc021cd37df584d10f23a231e2018d3aaa5bc8fac5",
+  "key": {
+    "id": "aoe/spikes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/spikes",
+    "fixes": [
+      {
+        "change": "drop the telegraph ring's value and opacity (and fill-disc opacity) as soon as spikes start at frame 3, so the ring no longer matches the spike tips in brightness in frames 3-4; keep it a thin dark rim afterwards",
+        "criterion": "readability",
+        "layer": "anticipation"
+      },
+      {
+        "change": "give each spike a 2-band hard ramp (light tip/core band over a darker saturated base) instead of one flat fill, and spread/thin the central cluster so it stops merging into one column blob in frames 5-7",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "add a scale pop to the spikes: overshoot height ~1.2-1.3x at frames 3-4, then settle by frame 5 (currently they rise to full size and hold static through frame 7)",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The bright telegraph ring in frames 1-4 is as light and as large as the spikes, so the highest value is not on the spikes, and in frames 5-7 the centre spikes merge into one flat single-colour column with no internal band and no overshoot. Timing is sound (anticipation 1-2, eruption 3-4, staggered die-off 8-9, decal linger 10-12) and the light sheet reads well. Worst element is dark: smoke in frames 5-6 and the decal in frames 10-12 nearly vanish on the dark background.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier / primary brightest when desaturated",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
