@@ -27,6 +27,8 @@ export type Rig = {
   singleAnchor?: [number, number, number];
   /** Lit ground disc, drawn only when the effect has lights (and `whenLit` is not false). */
   ground?: { y: number; radius: number; color: string; whenLit?: boolean };
+  /** Background of the light pass (a guess, see spec/render-rig.json). */
+  lightBackground?: string;
 };
 
 function mulberry32(seed: number): () => number {
@@ -53,6 +55,8 @@ export type RunResult = {
   events: EventOut[];
   counts: { frames: { particles: number; systems: number }[] };
   metrics: Metrics;
+  /** Two frames one loop period apart (loop/compound with a loop phase, only when asked). */
+  seam?: string[];
 };
 
 const DEFAULT_GROUND = { y: 0, radius: 4, color: '#3a3a40', whenLit: true };
@@ -103,7 +107,7 @@ type Stage = {
 };
 
 /** Renderer, scene, camera, the effect instance and the ground disc: everything before the first step. */
-async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer, view: RigView): Promise<Stage> {
+async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer, view: RigView, background?: string): Promise<Stage> {
   THREE.ColorManagement.enabled = true;
   const [w, h] = rig.size;
   const canvas = document.createElement('canvas');
@@ -111,7 +115,7 @@ async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: Ha
   canvas.height = h;
   const scene = new THREE.Scene();
   // Scene background, not setClearColor: three converts a clear colour for the target bound when it is set (the canvas).
-  scene.background = new THREE.Color(rig.background);
+  scene.background = new THREE.Color(background ?? rig.background);
   const camera = new THREE.PerspectiveCamera(rig.fovDegrees, w / h, 0.1, 100);
   const cam = cameraFor(rig, view);
   camera.position.fromArray(cam.position);
@@ -194,25 +198,25 @@ function counted(next: () => number): { next: () => number; n: () => number } {
  * setup). Frames render off-stream on both renderers (see `renderRun`). Parity then compares rendering, not two
  * different particle clouds.
  */
-async function seeded(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer, view: RigView): Promise<{ stage: Stage; offStream: () => number }> {
+async function seeded(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer, view: RigView, background?: string): Promise<{ stage: Stage; offStream: () => number }> {
   const offStream = mulberry32(seed ^ 0x5eed0ff);
   if (kind === 'webgl') {
     Math.random = mulberry32(seed); // whole simulation, instance creation included
-    return { stage: await setup(fx, rig, element, seed, kind, view), offStream };
+    return { stage: await setup(fx, rig, element, seed, kind, view, background), offStream };
   }
   const ref = counted(mulberry32(seed));
   Math.random = ref.next;
-  (await setup(fx, rig, element, seed, 'webgl', view)).dispose();
+  (await setup(fx, rig, element, seed, 'webgl', view, background)).dispose();
   Math.random = offStream;
-  const stage = await setup(fx, rig, element, seed, kind, view);
+  const stage = await setup(fx, rig, element, seed, kind, view, background);
   const sim = mulberry32(seed);
   for (let i = 0; i < ref.n(); i++) sim();
   Math.random = sim;
   return { stage, offStream };
 }
 
-async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl', view: RigView = 'side'): Promise<RunResult> {
-  const { stage, offStream } = await seeded(fx, rig, element, seed, kind, view);
+async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl', view: RigView = 'side', background?: string, seam = false): Promise<RunResult> {
+  const { stage, offStream } = await seeded(fx, rig, element, seed, kind, view, background);
   const { canvas, camera, inst, drawCalls, dispose } = stage;
   // Every frame renders off the simulation stream, on both renderers: a renderer may draw random numbers lazily on its
   // first frame (WebGLRenderer makes a uuid'd DFG LUT DataTexture for the lit ground's MeshStandardMaterial: 8 draws),
@@ -266,7 +270,40 @@ async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind
   while (!inst.done && steps < cap) step();
   dispose();
   const metrics = { peakParticles: Math.max(0, peak.particles), drawCalls: peak.drawCalls, overdraw: Number(peak.overdraw.toFixed(4)) };
-  return { frames, events, counts: { frames: counts }, metrics };
+  const out: RunResult = { frames, events, counts: { frames: counts }, metrics };
+  if (seam && fx.taxonomy.lifecycle !== 'one_shot' && loop) out.seam = await seamFrames(fx, rig, element, seed, kind, view, background, loop);
+  return out;
+}
+
+/**
+ * Loop seam: a second play that is never stopped; frames at loop.start + 0.5 * period and one period later, where
+ * period = loop.end - loop.start. The clock wraps at loop.end, so both frames sit at the same timeline position.
+ */
+async function seamFrames(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer, view: RigView, background: string | undefined, loop: { start: number; end: number }): Promise<string[]> {
+  const { stage, offStream } = await seeded(fx, rig, element, seed, kind, view, background);
+  const period = loop.end - loop.start;
+  const first = loop.start + 0.5 * period;
+  let steps = 0;
+  const out: string[] = [];
+  for (const t of [first, first + period]) {
+    const target = Math.floor(t / STEP + 1e-9);
+    while (steps < target) {
+      stage.inst.step(STEP);
+      stage.batch.flush();
+      steps++;
+    }
+    if (kind === 'webgpu') await new Promise<void>((done) => requestAnimationFrame(() => done()));
+    const sim = Math.random;
+    Math.random = offStream;
+    try {
+      stage.draw();
+    } finally {
+      Math.random = sim;
+    }
+    out.push(stage.canvas.toDataURL('image/png'));
+  }
+  stage.dispose();
+  return out;
 }
 
 (window as unknown as { renderRun: typeof renderRun }).renderRun = renderRun;
