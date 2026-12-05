@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:13:16.849Z",
+  "critic": "opus",
+  "fxHash": "ea453c51501dc1bbe68401dc59e93e2f04042aac7216a805866718e2b7701cab",
+  "key": {
+    "id": "shield/wall",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/wall",
+    "fixes": [
+      {
+        "change": "the pane vanishes in one frame and chips appear (10 to 11); add a break beat (a bright crack flash of the pane) before it shatters",
+        "criterion": "timing_weight",
+        "layer": "chips"
+      },
+      {
+        "change": "the idle pane barely changes (3-10); make the loop beat visible on the pane",
+        "criterion": "layering_richness",
+        "layer": "shimmer"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The square ripple now matches the pane (1-2) and the frame reads on both backgrounds (3-10); the edge steps are one-pixel rasterisation, not a mesh fault. The pane is static through the loop (3-10) and cuts straight to chips (10-11) with no break beat.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
