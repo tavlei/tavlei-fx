@@ -103,7 +103,8 @@ export function publish(rootDir: string, outRoot: string = repoRoot, assetRoot: 
   const cs = [`// ${HEADER}`, 'namespace Tavlei.Fx', '{', '    public static class FxIds', '    {'];
   for (const [role, vs] of byKey([...roles.entries()])) {
     cs.push(`        public static class ${pascal(role)}`, '        {');
-    for (const [v, id] of vs) cs.push(`            public const string ${v} = "${id}";`);
+    // C# forbids a member named like its enclosing class (dash/dash): suffix it.
+    for (const [v, id] of vs) cs.push(`            public const string ${v === pascal(role) ? `${v}Id` : v} = "${id}";`);
     cs.push('        }');
   }
   cs.push(`        public static readonly string[] All = { ${ids.map((i) => `"${i}"`).join(', ')} };`);

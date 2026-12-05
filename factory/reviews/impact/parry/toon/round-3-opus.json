@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:42:37.369Z",
+  "critic": "opus",
+  "fxHash": "542d97e4a2a4a39c658abd5f5f6711fed11573596eeac50a596efeeea332e251",
+  "key": {
+    "id": "impact/parry",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/parry",
+    "fixes": [
+      {
+        "change": "Fade or shrink the crossed blade streaks over frames 4-6; they are full strength in frame 5 and gone in frame 6, and their tips are soft dark smudges (frames 2-5, light sheet).",
+        "criterion": "technical",
+        "layer": "trail"
+      },
+      {
+        "change": "End the puffs by frame 11; they are still clearly visible in frame 12.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Keep a near-white flash at the crossing for frames 1-3; now the core is a flat tan disc by frame 3 and a translucent pale ghost in frames 5-7.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "The crossed-blade clash reads well: an X of streaks with a small white spark in frame 1, a core and rings in frames 2-4 and sparks with lobed puffs in frames 5-12. The blade streaks have soft dark smudged tips (frames 2-5, light sheet) and drop from full strength in frame 5 to nothing in frame 6, and the puffs are still visible in frame 12. Value is flat after frame 1: the core is the same tan as the ring in frames 2-4 and becomes a translucent ghost disc in frames 5-7.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

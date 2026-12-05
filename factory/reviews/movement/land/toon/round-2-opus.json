@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:24:12.631Z",
+  "critic": "opus",
+  "fxHash": "1df5af187556f38071731b40de8a5c10debcbf35c986c0239c0ed258b1f14e9d",
+  "key": {
+    "id": "movement/land",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/land",
+    "fixes": [
+      {
+        "change": "Keep the brightest value only at the centre: a smaller cream flash core (about half the ring diameter) over darker dust in frames 1-3, instead of the whole oval filled beige.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "Keep the rock chunks hopping near the ring edge and landing on it (frames 4-6) instead of dropping below the effect.",
+        "criterion": "layering_richness",
+        "layer": "chunks"
+      },
+      {
+        "change": "Make the dust puffs opaque flat bands that shrink out rather than translucent puffs that stack into many grey steps (frames 7-9, light sheet).",
+        "criterion": "style_fidelity",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "A clear small landing: a cream pop in frame 1, a ring with dust rolling out in frames 2-6 and a clean fade by frame 10. In frames 2-3 the flash disc, the dust and the ring merge into one flat filled beige oval, so there is no brighter contact point, and from frame 4 the dust and ring are the same mid tan. The few rock chunks drop below and away from the ring in frames 4-6 and read detached, and the translucent dust puffs stack into several grey value steps on the light sheet (frames 7-9).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

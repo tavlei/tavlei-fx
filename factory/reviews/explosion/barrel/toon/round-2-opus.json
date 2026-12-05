@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:24:56.591Z",
+  "critic": "opus",
+  "fxHash": "e388e3c6b5d0b1f2f4b2d5955a1bb54cdb97403a06a11e683ea6da3a0d437d16",
+  "key": {
+    "id": "explosion/barrel",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/barrel",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "A strong barrel blast: a small anticipation puff in frames 1-2, a lobed fireball with a white-warm core and an expanding ring in frames 3-4, then the fireball shrinks under dark lobed smoke that rises and fades through frames 5-10, with a spiky scorch decal last (frame 11). Silhouette and value order hold on the light sheet (frames 3-6). Minor: dark chunk dots sit on top of the fireball in frames 3-4, and the fading smoke puffs stack into several grey steps on the light sheet (frames 8-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

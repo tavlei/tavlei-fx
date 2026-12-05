@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:31:06.557Z",
+  "critic": "opus",
+  "fxHash": "a93dd5c483fc5fa03ee2b81ac20197971c67df70e4d639cb21fa20db28381692",
+  "key": {
+    "id": "movement/land",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/land",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "A small, readable landing: a cream pop at the feet in frame 1, a pale ring that rolls out with flat opaque dust puffs in frames 2-6, and the puffs shrink out while the ring darkens and the last chunks settle on it by frame 9, gone in frame 10. Value order is right for a basic tier (pale ring and pop first, darker dust later), and the light sheet keeps the ring and puffs readable (frames 2-9). Weak spots: the cream pop is covered by dust already in frame 2, so the bright contact point lasts one frame, and the dust is a single tan blob in frame 3.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
