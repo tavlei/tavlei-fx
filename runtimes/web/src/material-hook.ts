@@ -164,7 +164,8 @@ varying vec4 vTfxClip;`;
 function vertexTail(callVertex: boolean): string {
   return `
 #ifdef UV_TILE
-  vTfxUv2 = (makeTileTransform(ceil(uvTile)) * vec3(uv, 1.0)).xy;
+  // next frame wraps past the last tile to tile 0 (a looping sheet), as Unity's UV2; unwrapped it sampled off the atlas
+  vTfxUv2 = (makeTileTransform(mod(ceil(uvTile), tileCount.x * tileCount.y)) * vec3(uv, 1.0)).xy;
   vTfxFrameBlend = fract(uvTile);
 #else
   vTfxUv2 = vUv;
@@ -249,7 +250,8 @@ export function nodeInputs(settings: { uTileCount: number; vTileCount: number; r
   const mesh = settings.renderMode === RenderMode.Mesh;
   return {
     uv: tiled ? tileUV(uv(), floor(uvTile)) : uv(),
-    uv2: tiled ? tileUV(uv(), ceil(uvTile)) : uv(),
+    // the next frame wraps past the last tile to tile 0, as the GLSL path
+    uv2: tiled ? tileUV(uv(), ceil(uvTile).mod(float(settings.uTileCount * settings.vTileCount))) : uv(),
     frameBlend: tiled ? vertexStage(fract(uvTile)) : float(0),
     color: attribute('color', 'vec4'),
     age: vertexStage(attribute(AGE, 'float')),
