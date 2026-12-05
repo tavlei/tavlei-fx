@@ -36,3 +36,12 @@ export function listJobs(effectsDir: string, only?: string, seed = 1): Job[] {
   }
   return jobs;
 }
+
+/**
+ * Parity seed set: each job rendered with seeds 1..n into `<rel>/seed-<s>` (the layout `tools/parity` reads as one
+ * seeded variant). Random emitters draw different numbers in each engine, so parity compares the mean over seeds.
+ */
+export function withSeeds(jobs: Job[], n: number): Job[] {
+  if (!Number.isInteger(n) || n < 1) throw new Error(`seeds must be a positive integer, got ${n}`);
+  return jobs.flatMap((j) => Array.from({ length: n }, (_, i) => ({ ...j, seed: i + 1, rel: `${j.rel}/seed-${i + 1}` })));
+}
