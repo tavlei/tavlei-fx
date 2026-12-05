@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:21:17.231Z",
+  "critic": "opus",
+  "fxHash": "113fcf2e2e19e7608fff3069be5aa5a028157732f7503b1cecf5d8ae22b0cc27",
+  "key": {
+    "id": "teleport/out",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "teleport/out",
+    "fixes": [
+      {
+        "change": "Shapes swap with hard pops: the shrinking ring vanishes and a spindle appears (frame 4 to 5), then the thin spindle is replaced by the star (frame 6 to 7); overlap each hand-off by 1-2 frames (ring collapses into the spindle base, spindle flashes into the star) so the sequence reads as one continuous vanish.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Anticipation runs 6 of 12 frames before the star burst (frames 1-6); shorten the ring-shrink to ~2-3 frames and make the spindle wider/taller at frame 5-6 so the vanish beat lands by frame 4-5 and the outro (frames 9-12) has more room.",
+        "criterion": "timing_weight",
+        "layer": "anticipation"
+      },
+      {
+        "change": "The spindle (frames 5-6) hangs below the ring centre and is a hairline in frame 6; anchor it on the ground ring and keep it at least the frame-5 width until the star burst so the departure column reads at gameplay size.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The ring-shrink (frames 1-4), spindle (5-6), star burst (7-8) and ring outro (9-10) read as separate shapes swapped in single-frame pops rather than one vanish, and the spindle is a hairline at frame 6. Outro is well staged: the ring darkens (frame 10) and sparks/smoke linger (frames 11-12), with lightning's star near pure white (frame 7) and the dark element's smoke almost invisible on the dark sheet (frames 11-12). Light sheet reads for all elements, lightning's ring in frame 8 is the faintest.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

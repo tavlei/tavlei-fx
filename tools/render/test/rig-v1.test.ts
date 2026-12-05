@@ -85,7 +85,13 @@ describe('rig v1', () => {
 describe('render:all set and renderers', () => {
   it('lists default element, overrides and the neutral fallback for each authored variant', () => {
     const jobs = listJobs(resolve(__dirname, '../../../effects'), 'projectile/orb');
-    expect(jobs.map((j) => j.rel).sort()).toEqual(['projectile/orb/toon/fire', 'projectile/orb/toon/ice', 'projectile/orb/toon/neutral']);
+    expect(jobs.map((j) => j.rel).sort()).toEqual([
+      'projectile/orb/realistic/lightning',
+      'projectile/orb/realistic/neutral',
+      'projectile/orb/toon/fire',
+      'projectile/orb/toon/ice',
+      'projectile/orb/toon/neutral',
+    ]);
   });
 
   it('--seeds N expands each job to seeds 1..N in <rel>/seed-<s> (the parity seed set)', () => {

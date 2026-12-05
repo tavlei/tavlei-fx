@@ -1,0 +1,48 @@
+{
+  "effect_id": "zone/mine",
+  "style": "toon",
+  "round": 4,
+  "scores": {
+    "readability": 7,
+    "value_colour": 7,
+    "timing_weight": 7,
+    "layering_richness": 7,
+    "style_fidelity": 7,
+    "technical": 7
+  },
+  "mean": 7.0,
+  "style_checks": [
+    {
+      "check": "<= 4 colour bands",
+      "ok": true
+    },
+    {
+      "check": "hard edges",
+      "ok": true
+    },
+    {
+      "check": "smoke is alpha and flat-banded",
+      "ok": true
+    },
+    {
+      "check": "no smooth gradient cores",
+      "ok": true
+    },
+    {
+      "check": "scale pop present",
+      "ok": true
+    },
+    {
+      "check": "intensity tier fits gameplay impact",
+      "ok": true
+    },
+    {
+      "check": "desaturate audit: primary still brightest",
+      "ok": true
+    }
+  ],
+  "light_bg_ok": true,
+  "verdict": "pass",
+  "fixes": [],
+  "notes": "The inner plate is gone on dark bg and the grey rims are gone on light bg (f3-f10); the hold now has an inner ring pulse and sparks between blinks (f5, f9). 7 on all six, each for a reason: R7 clear armed mine but the star decal still reads as a badge; V7 blink star brightest but the brown star decal is dull on dark; T7 blink beats with small hold motion; L7 dome, rings, dashes, star, sparks; S7 flat bands, hard edges; Tc7 the fuse spike and dashes drop in one frame at f11."
+}
