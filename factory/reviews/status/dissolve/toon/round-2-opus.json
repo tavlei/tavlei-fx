@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:15:33.374Z",
+  "critic": "opus",
+  "fxHash": "0b92dee44072a47edd64cdceddb4eb85ce17bb3c8535c9135eaf0b6db1357cf4",
+  "key": {
+    "id": "status/dissolve",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/dissolve",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Fixed: flames now point up (f1-f8), the late cream burst is gone, the rings converge and collapse into a flare (f8-f9), go to dark-red flames and smoke (f10-f11) and clear at f12, with rings, flames and smoke dying in order (timing 8). Still 7 elsewhere: the flames are sharp triangle spikes, more crystal than lobed licks (f2-f7); the f10 dark-red flames over grey smoke look a bit muddy; and the rings vanish over one frame at f8-f9.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
