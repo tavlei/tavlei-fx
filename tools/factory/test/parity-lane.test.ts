@@ -12,9 +12,10 @@ afterEach(() => rmSync(repo, { recursive: true, force: true }));
 
 const put = (rel: string, text: string) => { mkdirSync(dirname(join(repo, rel)), { recursive: true }); writeFileSync(join(repo, rel), text); };
 const scores = { readability: 8, value_colour: 8, timing_weight: 8, layering_richness: 8, style_fidelity: 8, technical: 8 };
-function review(key: { id: string; style: string }, verdict: 'pass' | 'revise', hash: string, round: 1 | 2 | 3 = 1) {
-  writeRecord(join(repo, reviewPath(key, round)), {
-    v: 1, key, fxHash: hash, round, critic: 'opus', model: 'm', at: '2026-12-05T00:00:00Z',
+function review(key: { id: string; style: string }, verdict: 'pass' | 'revise', hash: string, round: 1 | 2 | 3 = 1, critic: 'opus' | 'local' = 'opus') {
+  const rel = critic === 'opus' ? reviewPath(key, round).replace('.json', '-opus.json') : reviewPath(key, round);
+  writeRecord(join(repo, rel), {
+    v: 1, key, fxHash: hash, round, critic, model: 'm', at: '2026-12-05T00:00:00Z',
     result: { effect_id: key.id, style: key.style, round, scores, mean: 8, style_checks: [], light_bg_ok: true, verdict, fixes: [], notes: '' },
   });
 }
@@ -26,6 +27,14 @@ const parity = (key: { id: string; style: string }, hash: string) =>
   writeRecord(join(repo, parityPath(key)), { v: 1, key, fxHash: hash, at: 'x', thresholds: 't', engines: { web: 'pass', unity: 'pass' }, failures: [] });
 
 describe('pendingParity', () => {
+  it('local or jev pass only -> not pending', () => {
+    const a = { id: 'beam/a', style: 'toon' };
+    const ha = variant(a, '{"a":1}');
+    review(a, 'pass', ha, 1, 'local');
+    expect(pendingParity(repo)).toEqual([]);
+    review(a, 'pass', ha, 2, 'opus');
+    expect(pendingParity(repo)).toEqual([a]);
+  });
   it('excludes variants with a current parity record and includes stale ones', () => {
     const a = { id: 'beam/a', style: 'toon' }, b = { id: 'beam/b', style: 'toon' }, c = { id: 'beam/c', style: 'toon' };
     const ha = variant(a, '{"a":1}'); const hb = variant(b, '{"b":1}'); const hc = variant(c, '{"c":1}');

@@ -34,10 +34,10 @@ export function pendingParity(repo: string = repoRoot()): VariantKey[] {
     const hash = fxHash(fxPath);
     const dir = join(repo, 'factory/reviews', key.id, key.style);
     const passed = readdirSync(dir)
-      .filter((f) => /^round-\d+\.json$/.test(f))
+      .filter((f) => /^round-\d+(-opus)?\.json$/.test(f))
       .some((f) => {
         const r = readRecord(join(dir, f), Review);
-        return r.fxHash === hash && !('error' in r.result) && r.result.verdict === 'pass';
+        return r.fxHash === hash && r.critic === 'opus' && !('error' in r.result) && r.result.verdict === 'pass';
       });
     if (!passed) continue;
     const pp = join(repo, parityPath(key));
