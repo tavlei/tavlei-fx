@@ -9,6 +9,7 @@
 // near-black stop). Numbers are art, tuned by eye on renders.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
+import { carry } from '../../../spec/src/bands';
 
 type Palette = readonly [string, string, string, string, string];
 type Look = { p: Palette; ol: string; mid: string; flavor: 'star' | 'wisp' | 'ray' | 'leaf' };
@@ -61,12 +62,14 @@ const segPop = (life: number): [number, number][] => [[0, 0.35], [0.04 / life, 1
  * carrier lands half a width to the right. */
 const sideways = { sub: true, space: 'world' as const, speed: 0, velocity: [0.01, 0, 0] as [number, number, number] };
 
-/** Thrown up (and `dx` sideways) from the ground, it dies at its apex after CARRY seconds; `subs` are born there. */
+/** Thrown up (and `dx` sideways) from the ground, it dies at its apex after CARRY seconds; `subs` are born there.
+ * `carry` aims the sideways part exactly: each band's carrier lands its own half width to the right, so the outline
+ * stays centred on the body (spec/src/bands.ts). */
 const carrier = (id: string, h: number, pop: number, subs: string[], p: Palette, dx = 0): Emitter => {
   const [phase, start] = pop >= T_DISS + CARRY ? ['dissipation', T_DISS] as const : pop >= T_HOLD + CARRY ? ['hold', T_HOLD] as const : ['impact', T_IMPACT] as const;
   return em({
     id, phase, lifetime: CARRY, size: 0.1, space: 'world', bursts: [{ time: pop - CARRY - start, count: 1 }],
-    velocity: [dx / CARRY, (2 * h) / CARRY, 0], gravity: (2 * h) / CARRY ** 2,
+    velocity: [carry([dx, 0, 0], CARRY)[0], (2 * h) / CARRY, 0], gravity: (2 * h) / CARRY ** 2,
     colorOverLifetime: hidden(p[2]),
     subEmitters: subs.map((s) => ({ trigger: 'death' as const, emitter: s })),
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
@@ -122,7 +125,7 @@ const build = ({ p, ol, mid, flavor }: Look): Emitter[] => {
     out.push(
       em({
         id: `${id}_carrier`, phase: 'anticipation', lifetime: CARRY, size: 0.1, space: 'world',
-        velocity: [w / 2 / CARRY, (2 * 0.05) / CARRY, 0], gravity: (2 * 0.05) / CARRY ** 2,
+        velocity: [carry([w / 2, 0, 0], CARRY)[0], (2 * 0.05) / CARRY, 0], gravity: (2 * 0.05) / CARRY ** 2,
         colorOverLifetime: hidden(p[2]),
         subEmitters: [{ trigger: 'death', emitter: id }],
         render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
