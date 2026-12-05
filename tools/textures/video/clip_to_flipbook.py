@@ -363,6 +363,8 @@ def main(argv: list[str] | None = None) -> int:
         "ai_generated": True,
         "date": dt.date.today().isoformat(),
     }
+    if meta.get("negative_prompt"):
+        prov["generator"]["negative_prompt"] = meta["negative_prompt"]
     a.out.with_suffix(".provenance.json").write_text(json.dumps(prov, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"atlas": str(png), "fps": out_fps, **stats}))
     return 0

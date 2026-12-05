@@ -4,7 +4,8 @@
       --out C:/tavlei-gen/atlases/kandinsky6-lite --gen kandinsky6-lite [--tool path/to/clip_to_flipbook.py] [--rm-frames]
 
 Per clip dir `<id>_s<seed>` (frames/, meta.json) with `<jev>/<id>_s<seed>.jev.json` verdict `usable` it writes
-`<out>/<id>_s<seed>.png|.json|.provenance.json`. Ids ending in `_loop` are cut as loops (crossfade). `--rm-frames`
+`<out>/<id>_s<seed>.png|.json|.provenance.json`. Ids with a `_loop` token (`fire_loop`, `fire_loop_a`) are cut as loops
+(crossfade). When the frames are gone, the gallery mp4 `<jev>/<id>_s<seed>.mp4` is the source. `--rm-frames`
 deletes the raw frames of every judged clip once handled (the mp4 stays). Skips atlases that already exist.
 Settings are starting points, not targets (see clip_to_flipbook.py).
 """
@@ -12,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -21,8 +23,18 @@ HERE = Path(__file__).resolve().parent
 SOFT = ["--key", "soft", "--black", "0.09", "--knee", "0.3", "--shade", "0.3", "--border-fade", "0.4", "--follow", "1.0", "--tail-fade", "0.5"]
 
 
-def args_for(d: Path, out: Path, gen: str, nf: int, loop: bool, tool: Path) -> list[str]:
-    a = ["uv", "run", "--python", "3.12", str(tool), str(d / "frames"), "--out", str(out), "--meta", str(d / "meta.json"), "--name", f"{gen}_{d.name}", *SOFT]
+def is_loop(clip: str) -> bool:
+    """`<id>_s<seed>`: a loop when the id has a `_loop` token (round 3 ids carry a variant suffix: `fire_loop_a`)."""
+    return re.search(r"_loop(_|$)", clip.rsplit("_s", 1)[0]) is not None
+
+
+def source_of(d: Path, gallery: Path) -> Path:
+    f = d / "frames"
+    return f if f.is_dir() and any(f.glob("*.png")) else gallery / f"{d.name}.mp4"
+
+
+def args_for(d: Path, out: Path, gen: str, nf: int, loop: bool, tool: Path, src: Path | None = None) -> list[str]:
+    a = ["uv", "run", "--python", "3.12", str(tool), str(src or d / "frames"), "--out", str(out), "--meta", str(d / "meta.json"), "--name", f"{gen}_{d.name}", *SOFT]
     if loop:
         a += ["--start", "2", "--end", str(nf - 10), "--loop", "--crossfade", "8"]
     else:
@@ -49,7 +61,11 @@ def main() -> int:
         target = a.out / d.name
         if verdict == "usable" and not target.with_suffix(".png").exists():
             meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
-            r = subprocess.run(args_for(d, target, a.gen, int(meta.get("num_frames", 65)), d.name.rsplit("_s", 1)[0].endswith("_loop"), a.tool),
+            src = source_of(d, a.jev)
+            if not src.exists():
+                print(d.name, "no frames and no mp4", flush=True)
+                continue
+            r = subprocess.run(args_for(d, target, a.gen, int(meta.get("num_frames", 65)), is_loop(d.name), a.tool, src),
                                capture_output=True, text=True)
             print(d.name, "ok" if r.returncode == 0 else r.stderr[-300:], flush=True)
             made += r.returncode == 0
