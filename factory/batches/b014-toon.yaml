@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: pickup/gem
       style: toon
     renderedHash: a880abaa51f9c814d1142f51df4fddbc25c7a946972de9833e1372781a9d4933
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - pickup/xp_orb:arcane:toon:idle
     checks:
@@ -59,12 +60,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: pickup/xp_orb
       style: toon
     renderedHash: 0d9a6d02d56d8e01c80f68a0d7944aad2cd3ad6ab999ee07b449edb5e2684595
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - line_wave/fissure:fire:toon:damage
       - line_wave/fissure:lightning:toon:damage
@@ -95,12 +97,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: line_wave/fissure
       style: toon
     renderedHash: 466ced9db31d8afffa7ff36ae5107a54ceb9ebd673c5b63b13d2933e13287146
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - line_wave/wall:fire:toon:damage
       - line_wave/wall:lightning:toon:damage
@@ -131,12 +134,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: line_wave/wall
       style: toon
     renderedHash: d6db312d8c0da688809cf36b8b6c744f1016271fcdd302374a613d7bc742a736
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - line_wave/wave:fire:toon:damage
       - line_wave/wave:lightning:toon:damage
@@ -167,12 +171,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: line_wave/wave
       style: toon
     renderedHash: baf9e682efeacfc6a6d899690b3b9b8e6ad652cb5971213bf2c863ce9dbc9498
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - status/dissolve:fire:toon:basic
     checks:
@@ -198,12 +203,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/dissolve
       style: toon
     renderedHash: 9c02c83703b41d3760eee35f2321c4279ce134b7913078823480824af84e399e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/shield:neutral:toon:basic
     checks:
@@ -229,13 +235,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 0
     key:
       id: status/shield
       style: toon
     renderedHash: 63a43b886e68e7f530559c7b3084ab3a5a8122c96b36efcba3242d1a38ae4844
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/weaken:neutral:toon:basic
     checks:
@@ -261,12 +267,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/weaken
       style: toon
     renderedHash: c8cae31e4dc2897a988097c6c92a3b991d86bf6a46590b09e71b57d311b02d71
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - spawn/poof:neutral:toon:basic
     checks:
@@ -292,13 +299,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 0
     key:
       id: spawn/poof
       style: toon
     renderedHash: b435be72d8eb954a2df50b227f8e3b05d45af0e1191fb0ae7aa7abc1e4056c96
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - chain/bounce:lightning:toon:damage
       - chain/bounce:arcane:toon:damage
@@ -325,11 +332,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: chain/bounce
       style: toon
     renderedHash: 535477b39131059a731b17378f09ec2d4fdb5a2ec1b28db8744bc4eaead7bf4c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon
