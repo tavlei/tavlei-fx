@@ -69,8 +69,8 @@ jobs:
       id: slash/combo
       style: realistic
     renderedHash: 1f5fb5f77427bba407d1c09f2a417e77b0909cbcb1a1d84a6ab7ca79247cc562
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - slash/cross:fire:realistic:damage
       - slash/cross:physical:realistic:damage
@@ -104,8 +104,8 @@ jobs:
       id: slash/cross
       style: realistic
     renderedHash: 2affd68e541b3dcff68948d4788e157bbb5ff067a6a15edbc083cbc0f8b787b9
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - slash/ground:fire:realistic:damage
       - slash/ground:physical:realistic:damage
@@ -139,8 +139,8 @@ jobs:
       id: slash/ground
       style: realistic
     renderedHash: cb458fd9f05446175b3f62c644a99c206e00bf888e5c869959187a1a646dccec
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - slash/spin:fire:realistic:damage
       - slash/spin:physical:realistic:damage
@@ -174,8 +174,8 @@ jobs:
       id: slash/spin
       style: realistic
     renderedHash: f4bbcae2a2f532c8f20821b407942d4b801df5f7827e82147e76ce7aa0dedd60
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - slash/uppercut:fire:realistic:damage
       - slash/uppercut:physical:realistic:damage
@@ -209,8 +209,8 @@ jobs:
       id: slash/uppercut
       style: realistic
     renderedHash: 5058968c5408861ade83b7a5b623892564c49bb7372026d9c7dacc20964be5bd
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - slash/claw:physical:realistic:damage
     checks:
@@ -241,8 +241,8 @@ jobs:
       id: slash/claw
       style: realistic
     renderedHash: 27b899afc67732d71c5de97094e0f29144a1a7ece0419fa19a5225bc1a0a4c5a
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - slash/thrust:physical:realistic:damage
       - slash/thrust:lightning:realistic:damage
@@ -308,8 +308,8 @@ jobs:
       id: projectile/arrow
       style: realistic
     renderedHash: b70e17a5be1259e94ae5a41203a7053c18e306bca2d5b7feea51f4c1494c0920
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - projectile/bouncing:fire:realistic:damage
       - projectile/bouncing:lightning:realistic:damage
@@ -344,7 +344,7 @@ jobs:
       id: projectile/bouncing
       style: realistic
     renderedHash: 7692bc9d40851de235f16d9bbebfe5cf4525869aba0d9c4e4f493e17900d2813
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: realistic

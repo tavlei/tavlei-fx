@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:47:05.602Z",
+  "critic": "opus",
+  "fxHash": "1f5fb5f77427bba407d1c09f2a417e77b0909cbcb1a1d84a6ab7ca79247cc562",
+  "key": {
+    "id": "slash/combo",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/combo",
+    "fixes": [
+      {
+        "change": "The third swing still dissolves into blocky rectangular chunks at frame 6 (clear on the light sheet); use a smooth noise dissolve.",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Three swings read with a peak at frame 5 and dust lingering to frame 12. At frame 6 the third blade still breaks into blocky rectangular chunks, visible on the light sheet. The other criteria are unchanged from round 2.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

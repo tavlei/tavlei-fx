@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:47:08.287Z",
+  "critic": "opus",
+  "fxHash": "5058968c5408861ade83b7a5b623892564c49bb7372026d9c7dacc20964be5bd",
+  "key": {
+    "id": "slash/uppercut",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/uppercut",
+    "fixes": [
+      {
+        "change": "At frames 3-4 the streak is still broken into jagged fragments with several overlapping thin arcs; use one smooth tapered streak.",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The swing path is continuous (frames 1-6), and the arc at frames 5-6 reads. At frames 3-4 the rising streak is broken into jagged fragments and several thin overlapping arcs, on both sheets. The peak at frame 4 is muddled by this clutter.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
