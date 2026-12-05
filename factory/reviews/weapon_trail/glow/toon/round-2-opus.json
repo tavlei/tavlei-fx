@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:20:39.100Z",
+  "critic": "opus",
+  "fxHash": "098b5cb8fe1b4c9cde124ab8141c1e59958d2ce6e40f7e2198efca6436f3f2c8",
+  "key": {
+    "id": "weapon_trail/glow",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/glow",
+    "fixes": [
+      {
+        "change": "Make the line one flat colour (no white birth band) so overlapping discs merge into a smooth bar; keep the white only on a tip highlight.",
+        "criterion": "technical",
+        "layer": "line"
+      },
+      {
+        "change": "Smooth the tail so it does not end in separate blobs (shorter life or a faster shrink at the end).",
+        "criterion": "technical",
+        "layer": "halo_edge"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The halo is lighter than round 1 and the trail follows the arc with sparkles lingering (frames 3-11). The bead artefact is still visible: the near-white line breaks into overlapping disc bumps at the tip and along the band (frames 3-4, 8) and the tail shows separate blobs (frames 10-11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

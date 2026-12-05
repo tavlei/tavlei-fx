@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:55:08.917Z",
+  "critic": "opus",
+  "fxHash": "f2a4624e00de296aea3d0b3e4297115ca6c3e011d4ded3d5c966d2e8ad28e117",
+  "key": {
+    "id": "aura/flame",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/flame",
+    "fixes": [
+      {
+        "change": "frame 2 is empty apart from a glow: the intro flare dies before the loop flames exist; keep flames burning across the intro-to-loop seam",
+        "criterion": "timing_weight",
+        "layer": "outer, mid, core"
+      },
+      {
+        "change": "the intro flare is a flat-bottomed block of tongues hanging in the air (1); start it from the base of the flames",
+        "criterion": "technical",
+        "layer": "flare"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Hard-edged cel flame teeth with a hot core read as fire on both backgrounds (3-10), but the effect drops to nearly nothing in frame 2 right after the intro flare (1), and the flare is a floating flat-bottomed block. Embers and dark puffs add a secondary layer (5-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 4,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
