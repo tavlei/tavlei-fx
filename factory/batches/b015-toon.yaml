@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/shock
       style: toon
     renderedHash: 27d3f40d55786368d9a379559363d3a2ae26eb70ee4b224ce08fa4881a0857db
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/storm:lightning:toon:idle
     checks:
@@ -59,12 +60,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weather/storm
       style: toon
     renderedHash: 0a895bd51f27e695b4f141ed8409fcfbefe58dd57e523b4c92a23bd0dd4c17d0
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - pickup/chest_open:holy:toon:basic
     checks:
@@ -90,12 +92,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: pickup/chest_open
       style: toon
     renderedHash: 70b3cb97a97f49842305e88a1aca3b76dfbf994253a12117db1d3bbb26b4e097
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - pickup/heart:holy:toon:idle
     checks:
@@ -121,12 +124,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: pickup/heart
       style: toon
     renderedHash: 7ea545a0772dd85f9795d345c32e2a1beb0cc324d5aab4de2c61ad465c7985ed
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - dash/afterimage:arcane:toon:basic
       - dash/afterimage:neutral:toon:basic
@@ -185,12 +189,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/charm
       style: toon
     renderedHash: da70dfd63662b2533ac7d5bb046618e41ec6ae4ad8979699041fba6af36b92c4
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - status/sleep:arcane:toon:basic
     checks:
@@ -216,12 +221,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/sleep
       style: toon
     renderedHash: f2fce0cbb4191d8a23436850a88dbc94b70d07b6cd0b3a3571489daef7022d92
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - summon/drop:arcane:toon:damage
       - summon/drop:dark:toon:damage
@@ -250,12 +256,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: summon/drop
       style: toon
     renderedHash: d38207435da446823b8f2bd131271bcfe2d9c1cfdd7abe31c5313f66c4756029
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - summon/rise:arcane:toon:damage
       - summon/rise:dark:toon:damage
@@ -284,12 +291,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: summon/rise
       style: toon
     renderedHash: 235d88a564e8aaf4094931e5686e8c1cb34acfdf2d0f08416a4a9b13b35c1158
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - summon/totem:arcane:toon:damage
       - summon/totem:dark:toon:damage
@@ -318,11 +326,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: summon/totem
       style: toon
     renderedHash: 1aa4a69470c42eb5b944180092ecb020275219ed69c3e1f379535915d09fdf3d
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon
