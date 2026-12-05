@@ -23,6 +23,12 @@ namespace Tavlei.Fx
         /// <summary>Opt-in hitstop: raised with the seconds an effect's impact asks the game to freeze for. The library never touches Time.timeScale.</summary>
         public static event Action<float> Hitstop;
 
+        /// <summary>Makes refraction bend the effects behind it as on the web: installs the URP pass that copies the colour
+        /// after transparents and draws refraction last. The package does this on load, so a call is only needed after
+        /// <see cref="FxRefraction.Uninstall"/>. Returns false (with a one-time warning) when it cannot: then refraction
+        /// samples URP's opaque texture.</summary>
+        public static bool EnsureRenderer() => FxRefraction.Ensure();
+
         internal static void RaiseHitstop(float seconds) => Hitstop?.Invoke(seconds);
         internal static string StyleOrNull => defaultStyle;
 
