@@ -7,9 +7,28 @@ namespace Tavlei.Fx
         {
             public const string Pillar = "beam/pillar";
         }
+        public static class Death
+        {
+            public const string DissolveOut = "death/dissolve_out";
+        }
         public static class EnvironmentLoop
         {
             public const string Torch = "environment_loop/torch";
+        }
+        public static class Explosion
+        {
+            public const string Magic = "explosion/magic";
+            public const string Small = "explosion/small";
+        }
+        public static class Impact
+        {
+            public const string Critical = "impact/critical";
+            public const string Magic = "impact/magic";
+            public const string Spark = "impact/spark";
+        }
+        public static class Muzzle
+        {
+            public const string Magic = "muzzle/magic";
         }
         public static class Pickup
         {
@@ -17,6 +36,7 @@ namespace Tavlei.Fx
         }
         public static class Projectile
         {
+            public const string Bolt = "projectile/bolt";
             public const string Orb = "projectile/orb";
         }
         public static class Shield
@@ -27,12 +47,16 @@ namespace Tavlei.Fx
         {
             public const string Arc = "slash/arc";
         }
+        public static class Spawn
+        {
+            public const string DissolveIn = "spawn/dissolve_in";
+        }
         public static class Status
         {
             public const string Burn = "status/burn";
         }
-        public static readonly string[] All = { "beam/pillar", "environment_loop/torch", "pickup/coin", "projectile/orb", "shield/dome", "slash/arc", "status/burn" };
+        public static readonly string[] All = { "beam/pillar", "death/dissolve_out", "environment_loop/torch", "explosion/magic", "explosion/small", "impact/critical", "impact/magic", "impact/spark", "muzzle/magic", "pickup/coin", "projectile/bolt", "projectile/orb", "shield/dome", "slash/arc", "spawn/dissolve_in", "status/burn" };
         /// <summary>Every authored effect and style, "role/variant/style".</summary>
-        public static readonly string[] Keys = { "beam/pillar/toon", "environment_loop/torch/toon", "pickup/coin/toon", "projectile/orb/toon", "shield/dome/toon", "slash/arc/realistic", "status/burn/toon" };
+        public static readonly string[] Keys = { "beam/pillar/toon", "death/dissolve_out/toon", "environment_loop/torch/toon", "explosion/magic/toon", "explosion/small/toon", "impact/critical/toon", "impact/magic/toon", "impact/spark/toon", "muzzle/magic/toon", "pickup/coin/toon", "projectile/bolt/toon", "projectile/orb/toon", "shield/dome/toon", "slash/arc/realistic", "slash/arc/toon", "spawn/dissolve_in/toon", "status/burn/toon" };
     }
 }

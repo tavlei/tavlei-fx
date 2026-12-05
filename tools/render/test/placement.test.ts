@@ -47,8 +47,16 @@ describe('one-shot placement (pure)', () => {
       const p = placementFor(fx, rig);
       if (fx.taxonomy.lifecycle === 'one_shot' && p.from[0] === 0) changed.push(dir.split(sep).join('/'));
     }
-    // none of the effects on main is a single-anchor one-shot (pillar, orb, arc span from to); nova/ring will be
-    expect(changed).toEqual([]);
+    // pillar, orb, arc span from to; the factory's single-anchor one-shots play centred on the ground
+    expect(changed.sort()).toEqual([
+      'death/dissolve_out/toon.fx.json',
+      'explosion/magic/toon.fx.json',
+      'explosion/small/toon.fx.json',
+      'impact/critical/toon.fx.json',
+      'impact/magic/toon.fx.json',
+      'impact/spark/toon.fx.json',
+      'spawn/dissolve_in/toon.fx.json',
+    ]);
   });
 });
 

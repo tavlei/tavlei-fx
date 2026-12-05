@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:10:13.053Z",
+  "critic": "opus",
+  "fxHash": "c52d05efb422eb5539e58c23500f53e91d7dca8493c1638153e16ab0b681ac95",
+  "key": {
+    "id": "impact/magic",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/magic",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Star flash with scale pop (frames 1-2), double ring plus sparkles (3-6) and violet puffs lingering to 12 read clearly as a magic hit. White sparkles vanish against the pink ring on the light sheet (frames 3-4), and the outer ring has a soft grey fringe on light (frames 4-6).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
