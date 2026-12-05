@@ -1,0 +1,458 @@
+[
+ {
+  "id": "dark_smoke_puff_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single puff of dark grey smoke built from many separate rolling curls, each curl with a lighter rim. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small dense puff leaves the centre, then it unfolds into slow turbulent curls with dark gaps between them, finally it thins into wisps and disappears completely into the black. Soft top light that picks out every curl, fine wispy edges, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "dark_smoke_puff_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: A puff of dark grey smoke made of distinct curls. It rolls outward in slow curls. It ends by thinning out into the black. Pure black background, static camera."
+ },
+ {
+  "id": "dark_smoke_puff_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: a compact cloud of dark grey smoke, thick curling tendrils with lit edges. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The cloud swells slowly from one point, tendrils curl and shear apart, the smoke thins away. Everything dies out to black before the end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "dark_smoke_column_loop_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin column of dark grey smoke rising straight up from one point, curling into separate slow wisps. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The smoke rises steadily and the wisps peel off to both sides and fade into the black before the top edge. The motion repeats steadily at constant size, the last second looks like the first. Soft top light, fine wispy edges, dark gaps between the wisps. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "dark_smoke_column_loop_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: A thin column of dark grey smoke rising from one point. Wisps curl and peel off as it rises. A seamless endless loop. Pure black background, static camera."
+ },
+ {
+  "id": "dark_smoke_column_loop_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: a narrow rising plume of dark grey smoke, ribbons of smoke twisting upward. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The plume rises at a constant speed, ribbons twist and fade out well inside the frame. A steady stream: the same shape and size throughout, no beginning and no end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "steam_jet_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a jet of pale grey-white steam shooting upward from one point, made of distinct rounded curls and tiny droplets. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a narrow jet shoots up, then it widens into separate rolling curls with dark gaps between them, finally the curls thin out and disappear completely into the black. Delicate translucent curls with a grey-blue tint, fine wispy edges, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "steam_jet_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: A jet of grey-white steam shooting up and curling. The jet rises, then spreads into rolling curls. It ends by thinning out into the black. Pure black background, static camera."
+ },
+ {
+  "id": "steam_jet_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: a rising hiss of vapour: thin grey-white jet opening into soft turbulent curls. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. A slender jet rises from one point, billows outward into soft curls and fades away. Everything dies out to black before the end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "steam_puff_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single puff of pale grey steam made of several separate rounded curls, translucent, with a faint blue tint. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small puff leaves the centre, then it rises and unfolds in slow curls with dark gaps between them, finally it thins into wisps and disappears completely into the black. Delicate translucent curls, soft side light, fine wispy edges, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "steam_puff_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: A puff of translucent grey steam in soft curls. It rises slowly and thins into wisps. It ends by thinning out into the black. Pure black background, static camera."
+ },
+ {
+  "id": "steam_puff_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: a light puff of thin grey vapour, translucent folds and curls. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The puff lifts off from one point, folds and curls drift apart and dissolve. Everything dies out to black before the end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "toon_smoke_puff_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a round puff of smoke drawn as a few bold white-grey cloud shapes with hard dark outlines and flat shading. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small cloud pops out, then it grows into overlapping rounded lumps, finally the lumps shrink and vanish completely into the black. Clean shapes, flat colour bands, nothing else in the frame. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "toon_smoke_puff_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Cartoon effect, flat colours: A cartoon smoke puff of three or four white cloud lumps with outlines. The lumps pop out and shrink away. It ends by thinning out into the black. Pure black background, static camera."
+ },
+ {
+  "id": "toon_smoke_puff_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Hand-drawn cartoon VFX element plate on a pure black background: a hand-drawn cartoon smoke cloud, white and light grey lumps with bold outlines. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The cloud pops out, puffs bigger in overlapping lumps, then each lump shrinks to nothing. Everything dies out to black before the end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "dust_burst_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a burst of pale brown dust made of fine grains and small grainy puffs, thrown outward from one point. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small dense puff leaves the centre, then it spreads outward into separate grainy clouds with dark gaps between them, finally the dust thins out and disappears completely into the black. Fine grain, soft top light, no bright core, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "dust_burst_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: Pale brown dust bursting outward in grainy puffs. It spreads and thins out. It ends by thinning out into the black. Pure black background, static camera."
+ },
+ {
+  "id": "dust_burst_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: an explosion of brown dust, grainy particles and small clouds flying outward. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. A sharp puff erupts from one point, grains spray outward in all directions, the dust settles and fades. Everything dies out to black before the end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "debris_burst_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: about forty small dark grey rock chunks, each a separate angular fragment, thrown outward from one point. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First the chunks leave the centre in all directions, then they tumble outward with a little fine dust, finally they fall away and fade completely into the black. Each chunk clearly shaped with sharp edges, lit from above, large dark gaps between the chunks. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "debris_burst_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: Dark grey rock chunks flying apart from one point. They tumble outward and fall away. It ends by thinning out into the black. Pure black background, static camera."
+ },
+ {
+  "id": "debris_burst_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: flying stone fragments: angular grey rocks of different sizes spinning outward with fine grit. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The fragments burst out from the centre and tumble, slow and sharp, then drop out of sight. Everything dies out to black before the end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "rock_debris_ring_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a flat ring of stone chunks and gravel kicked up around one point, seen from slightly above, each stone a separate angular piece. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small ring of chunks lifts, then it expands outward and upward, finally the chunks fall and disappear completely into the black. Separate angular stones, grey and brown, dark gaps between them, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "rock_debris_ring_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: A ring of grey stones and gravel lifting outward from a centre. The ring expands and the stones fall. It ends by thinning out into the black. Pure black background, static camera."
+ },
+ {
+  "id": "rock_debris_ring_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: gravel and rock chunks thrown up in an expanding ring around an empty centre. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. A ring of stones lifts around a hollow centre, widens and drops away. Everything dies out to black before the end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "sand_burst_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a spray of golden sand made of tiny sharp separate grains, thrown outward in a wide fan from one point. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small spurt leaves the centre, then the grains spread into a wide glittering fan, finally the grains fall, thin out and disappear completely into the black. Tiny sharp golden grains catching the light, dark gaps between the sprays. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "sand_burst_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: Golden sand grains spraying out in a fan. The fan widens and the grains fall. It ends by thinning out into the black. Pure black background, static camera."
+ },
+ {
+  "id": "sand_burst_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: a fan of fine golden grains flung outward, glittering individual specks. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. A spurt of sand shoots from one point, spreads into a glittering fan, and drains away. Everything dies out to black before the end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "fire_torch_loop_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single free-floating flame like a torch flame: yellow-white at the base, orange tongues above, dark red tips, no fuel, only fire. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The flame flickers and sways at constant height, thin tongues detach and vanish. The motion repeats steadily at constant size, the last second looks like the first. Fine glowing embers, sharp turbulent edges. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "fire_torch_loop_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: A single bright flame, yellow-white base, orange tongues, red tips, burning alone. The tongues flicker steadily. A seamless endless loop. Pure black background, static camera."
+ },
+ {
+  "id": "fire_torch_loop_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: one tall tongue of fire, yellow core and orange tips, drifting sparks. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The flame dances in place at constant height, edges licking and curling. A steady stream: the same shape and size throughout, no beginning and no end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "candle_flame_loop_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single small teardrop-shaped candle flame: bright yellow-white core, orange outer edge, blue base, floating alone. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The flame flickers gently and sways a little at constant size. The motion repeats steadily at constant size, the last second looks like the first. Soft warm glow, a thin wisp of smoke at the very tip. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "candle_flame_loop_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: A small teardrop candle flame, yellow-white with a blue base. It flickers softly. A seamless endless loop. Pure black background, static camera."
+ },
+ {
+  "id": "candle_flame_loop_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: a small steady teardrop flame glowing yellow, orange and blue at the root. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The flame trembles gently in place, glow pulsing slightly, same size throughout. A steady stream: the same shape and size throughout, no beginning and no end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "campfire_loop_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a broad low cluster of orange and yellow flame tongues with glowing embers rising, only fire floating free. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The flames lick upward and flicker, embers rise and fade, at constant height. The motion repeats steadily at constant size, the last second looks like the first. Turbulent sharp tongues, bright separate embers. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "campfire_loop_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: A low bed of orange flames with rising embers. The tongues lick upward and flicker. A seamless endless loop. Pure black background, static camera."
+ },
+ {
+  "id": "campfire_loop_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: a wide patch of roaring orange fire, many flame tongues and rising orange embers. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The fire roars in place, tongues rising and collapsing, embers climbing away. A steady stream: the same shape and size throughout, no beginning and no end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "toon_fire_loop_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a single bold flame with three flat colour bands, pale yellow core, orange middle, dark red outer edge, drawn with hard outlines. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The flame pulses and sways, a few small round flat sparks rise. The motion repeats steadily at constant size, the last second looks like the first. Clean shapes, no gradients inside the bands. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "toon_fire_loop_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Cartoon effect, flat colours: A cartoon flame in three flat colour bands with outlines. It pulses and sways, tiny sparks rise. A seamless endless loop. Pure black background, static camera."
+ },
+ {
+  "id": "toon_fire_loop_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Hand-drawn cartoon VFX element plate on a pure black background: a hand-drawn cartoon fire: bold flat yellow, orange and red flame shape with round sparks. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The flame bobs and flickers in place, sparks float up and pop. A steady stream: the same shape and size throughout, no beginning and no end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "snow_puff_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a puff of fine white powder snow made of tiny separate glittering flakes with soft airy curls. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small puff leaves the centre, then it billows into soft curls of glittering snow, finally the flakes drift apart and disappear completely into the black. Tiny distinct flakes with dark gaps, soft cool light, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "snow_puff_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: Powder snow puffing outward in tiny flakes. It billows and the flakes drift apart. It ends by thinning out into the black. Pure black background, static camera."
+ },
+ {
+  "id": "snow_puff_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: a cloud of powder snow kicked up, thousands of tiny sparkling flakes. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. A puff of snow bursts from one point, swirls softly and the flakes drift away. Everything dies out to black before the end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "leaves_gust_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: about thirty green and golden autumn leaves whirled up by wind from one point, each leaf a clearly shaped separate leaf. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First the leaves lift from the centre, then they swirl outward in a loose spiral, finally they drift away and disappear completely into the black. Each leaf shows its shape and veins, soft warm light, large dark gaps between the leaves. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "leaves_gust_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: Green and golden autumn leaves swirling up in a spiral. They lift, spiral outward and drift away. It ends by thinning out into the black. Pure black background, static camera."
+ },
+ {
+  "id": "leaves_gust_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: a flurry of maple and oak leaves spiralling upward and outward, green, gold and orange. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The leaves rise from one spot and spin outward in a slow spiral, then float out of view. Everything dies out to black before the end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "electric_arc_loop_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin jagged blue-white arc of electricity between two points in the middle of the frame, with small branching tendrils and tiny sparks. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The arc crackles continuously and the tendrils jump and re-branch. The motion repeats steadily at constant size, the last second looks like the first. Thin sharp lines, fine sparks. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "electric_arc_loop_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: A jagged blue-white electric arc with branches and tiny sparks. It crackles and re-branches. A seamless endless loop. Pure black background, static camera."
+ },
+ {
+  "id": "electric_arc_loop_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: a crackling blue-white lightning arc, forking branches and sparks. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The arc snaps between two fixed points, the forks jump to new shapes each moment. A steady stream: the same shape and size throughout, no beginning and no end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "toon_electric_loop_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a zigzag lightning arc in flat yellow and white colour bands with hard outlines, small round spark dots. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The zigzag jumps between a few fixed shapes in a steady loop. The motion repeats steadily at constant size, the last second looks like the first. Clean shapes, no gradients. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "toon_electric_loop_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Cartoon effect, flat colours: A cartoon yellow-white zigzag lightning bolt with round sparks. It flickers between a few shapes. A seamless endless loop. Pure black background, static camera."
+ },
+ {
+  "id": "toon_electric_loop_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Hand-drawn cartoon VFX element plate on a pure black background: a hand-drawn cartoon lightning zigzag, bold yellow with white core and dot sparks. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The bolt flicks between a few poses, sparks pop around it. A steady stream: the same shape and size throughout, no beginning and no end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "shockwave_ring_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin flat ring of pale brown dust and fine grit racing outward along the ground, seen from directly above, empty circle inside. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a tiny bright point appears at the centre, then a ring of dust expands outward from it with a ragged outer edge, finally the ring thins out and disappears completely into the black. Fine grainy ring with dark gaps, soft light, nothing inside the ring. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "shockwave_ring_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: Seen from above, a ring of brown dust expanding outward from a point. The ring widens and thins out. It ends by thinning out into the black. Pure black background, static camera."
+ },
+ {
+  "id": "shockwave_ring_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: a ground shockwave: a circular wave of dust rolling outward, hollow in the middle, top-down view. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. A ring of dust spreads from a point on the ground, widening, ragged and grainy, then fading. Everything dies out to black before the end. Locked-off camera, nothing else in the frame."
+ },
+ {
+  "id": "magic_rune_loop_a",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic glowing magical energy effect: a flat circular magic rune seal made of thin glowing cyan lines: concentric rings, geometric symbols and small tick marks, seen from directly above. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The glowing lines pulse softly and the outer ring turns slowly, sparks of light drift off the lines. The motion repeats steadily at constant size, the last second looks like the first. Thin sharp glowing lines, soft glow, distinct small sparks. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "magic_rune_loop_b",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Realistic: A glowing cyan magic circle with rings and symbols, seen from above. The rings turn slowly and pulse. A seamless endless loop. Pure black background, static camera."
+ },
+ {
+  "id": "magic_rune_loop_c",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Slow-motion VFX element plate on a pure black background: a glowing magic sigil: circular seal of cyan light lines and runes, top-down. Medium-wide shot, the effect fills the middle half of the frame with black margins around it. The seal glows and its rings rotate slowly in opposite directions, sparks drift upward. A steady stream: the same shape and size throughout, no beginning and no end. Locked-off camera, nothing else in the frame."
+ }
+]
