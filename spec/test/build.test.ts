@@ -31,7 +31,9 @@ const minimal = (role: string) => `export default {
 };
 `;
 
-describe('effect build', () => {
+// Timeout is a guess: measured 3-5 s per heavy test on an idle machine (orb build ~3 s, two-run stability ~5 s),
+// the default 5 s flaked under load from parallel agents. 60 s leaves ~12x headroom.
+describe('effect build', { timeout: 60_000 }, () => {
   it('builds the orb effect and output validates', () => {
     const out = tempDir('fxout-');
     const r = buildEffects(join(repo, 'effects'), out);
