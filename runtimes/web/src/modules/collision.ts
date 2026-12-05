@@ -64,6 +64,10 @@ export class GroundCollision implements Behavior {
       vel.y *= keep;
       vel.z *= keep;
       p.life *= 1 - this.c.lifetimeLoss;
+      // A contact that ends the life kills the particle at the end of this step (quarks removes it after aging it), not
+      // at once: a particle already dead (age >= life) is skipped by the behaviours after this one, so its death sub
+      // emitter (EmitSubParticleSystem, wired after collision) never fired. Unity fires Death for a collision kill.
+      if (p.life <= p.age) p.life = p.age + dt;
     }
     if (pos.y < 0) pos.y = 0;
     const inv = m ? invert(m) : null;

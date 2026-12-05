@@ -15,6 +15,17 @@ Look: flat colour bands, hard edges, few hues, cartoon timing. Reads like a cel 
 - Saturation 70-90% on primary layers, 30-50% on secondary and outros (J numbers). Outros are always lower value, saturation and opacity than the primary [S].
 - Element palettes (fire, ice, poison, heal...) replace the ramp hues only; keep band count and value order. Analogous colours; a complementary accent only on a secondary layer [S].
 
+## Alpha
+- Gradient `a` is coverage in linear light (spec/src/semantics/render.ts `blendPixel`), the same in Unity (Linear
+  colour space) and on the web. It does not read like an opacity slider in an sRGB paint program: a bright layer over a
+  dark scene looks much stronger than its `a`, a dark layer over a light scene much weaker. Hard-stop bands do not change
+  this; the band value is drawn exactly.
+- Bright tint over a dark scene: for a look of k (the share of the way from the background to the colour, judged on
+  screen) author `a` = sRGB-to-linear of k. k 0.1 -> `a` 0.01, 0.2 -> 0.033, 0.3 -> 0.073, 0.5 -> 0.21, 0.7 -> 0.45.
+  So a faint warm disc is `a` 0.02-0.04, not 0.1-0.2 (`a` 0.1 white over #101014 shows as about 0.3 of the way).
+- Dark layer (outline, smoke) over a light scene: the reverse, `a` = 1 - (1 - k)^2.4. k 0.3 -> 0.58, k 0.5 -> 0.81.
+- Pick `a` on the render, on both rig backgrounds; measurements in docs/reports/2026-12-06-web-alpha.md.
+
 ## Textures
 - Procedural first: noise + `step`/threshold, gradient ramp set to constant stops, radial masks, ring masks, star and crescent masks. Hard alpha edge (alpha clip or stepped dissolve) [S].
 - Flipbooks only for smoke puffs and fire licks, 4x4 or 6x6, 6-12 frames, played at 12 fps "on twos" for snap [S: stepped animation; J for count].

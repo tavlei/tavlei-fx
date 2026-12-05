@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T16:41:36.433Z",
+  "critic": "opus",
+  "fxHash": "7dbbd56d6964c93d9c125ea833074679f4b673800d6bd4a4b492f165b213f040",
+  "key": {
+    "id": "status/fear",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/fear",
+    "fixes": [
+      {
+        "change": "Add a real secondary layer inside the brackets (low-alpha wisps or sweat-drop sparks): the hold in frames 3-10 is still two brackets and a few small crescents.",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      },
+      {
+        "change": "Give the hold brackets a 2-band ramp (lighter inner edge) so frames 3-10 are not one flat mid-purple between the flashes in 1-2 and 11.",
+        "criterion": "value_colour",
+        "layer": "brackets"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Round-1 loop pop is fixed: brackets now stay through frame 12. The middle hold (frames 3-10) is still thin, two flat purple brackets and a few crescents, so richness is below the bar.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

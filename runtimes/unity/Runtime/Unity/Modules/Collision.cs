@@ -5,7 +5,8 @@ namespace Tavlei.Fx.Modules
 {
     /// <summary>FXIR <c>collision</c> (plane "ground") → Collision module in Planes mode against a hidden <c>tfx_ground</c>
     /// transform at world y = 0 (normal +Y). bounce scales the reflected velocity, dampen removes that fraction of speed,
-    /// lifetimeLoss removes that fraction of the start lifetime per contact (Unity's rule; the web side mirrors it).</summary>
+    /// lifetimeLoss removes that fraction of the start lifetime per contact (Unity's rule; the web side mirrors it). The
+    /// particle collides as a point, as on the web.</summary>
     internal static class Collision
     {
         public const string GroundName = "tfx_ground";
@@ -22,6 +23,9 @@ namespace Tavlei.Fx.Modules
             c.bounce = (float)src.Bounce;
             c.dampen = (float)src.Dampen;
             c.lifetimeLoss = (float)src.LifetimeLoss;
+            // the web tests the particle's centre against the plane (a point); Unity's default collides its size sphere, so
+            // particles stopped and died a radius above the ground (GroundDeathTests)
+            c.radiusScale = 0f;
         }
 
         /// <summary>After a step: a particle below the ground (born there, e.g. a death sub emitter under a dying parent) is put

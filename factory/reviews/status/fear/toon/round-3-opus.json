@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T17:44:42.058Z",
+  "critic": "opus",
+  "fxHash": "cf86f66b3089110816bf22f1864b747235f8a31a6eea45d4aa86d29d673651b7",
+  "key": {
+    "id": "status/fear",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/fear",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Exactly 7 on every criterion, for these reasons: readability, two-tone brackets frame the target on dark and light (frames 1-12); value, the white flash only in 1-2 and 11, then lighter inner edges on mid-purple; timing, flash, hold, re-pulse and a continuous loop through 12; layering, low-alpha crescent wisps and drip streaks now fill the hold (frames 3-10). Style: hard toon crescents. Technical: no pops. On light the wisps are faint lilac (frames 3-9), so neither style nor technical is 8.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
