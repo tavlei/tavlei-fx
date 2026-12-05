@@ -1,1 +1,14 @@
-{ "status": "guess", "iouMin": 0.5, "colorDeltaMax": 40, "centroidMaxPx": 16 }
+{
+  "status": "guess",
+  "iouMin": 0.5,
+  "colorDeltaMax": 40,
+  "centroidMaxPx": 16,
+  "seeded": {
+    "seeds": 16,
+    "judgeCoverage": 0.01,
+    "iouMargin": 0.08,
+    "areaMargin": 0.08,
+    "noiseScale": 0.5,
+    "centroidMarginPx": 8
+  }
+}
