@@ -10,6 +10,8 @@ export type CritiqueInput = {
   darkSheet: string;
   lightSheet: string;
   checks?: CheckReport;
+  /** Element override (fire, ice, ...) when there is no check report to name it. */
+  element?: string;
 };
 
 export type FilterCfg = { filter: { rejectBelowMean: number } };

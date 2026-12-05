@@ -6,9 +6,9 @@
 // stored in a record or put in a URL; every error text goes through redact().
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CRITERIA, errorReview, filterVerdict, mean1, redact, readJson, worstFixes, configPath, type CritiqueInput } from './critic-common';
+import { CRITERIA, errorReview, mean1, redact, readJson, worstFixes, configPath, type CritiqueInput } from './critic-common';
 import { prepareImage, type ImageLimits } from './image';
-import { buildQuestions, LIGHT_BG_QUESTION, styleChecks } from './jev-questions';
+import { buildSetQuestions, combineScores, DEFAULT_QUESTION_SET, levelValue, questionSet, styleFacts, type QuestionSet } from './jev-question-sets';
 import type { CriticResult, CriticScores, Review, ReviewDetail } from './records';
 import { fxHash, repoRoot, variantPath } from './repo';
 
@@ -20,7 +20,17 @@ export type JevCfg = {
   image: ImageLimits;
   filter: { status: string; rejectBelowMean: number };
   noulYesAt: { status: string; value: number };
+  /** Question set id (tools/factory/src/jev-question-sets.ts); default rubric-v1. */
+  questionSet?: string;
+  /** Filter rule per question set; falls back to `filter` (thresholds are guesses). */
+  filters?: Record<string, { status: string; rejectBelowMean: number; rejectAtOrBelow: number }>;
 };
+
+/** The filter thresholds for a set: its own entry in `filters`, else the old `filter` with the "any criterion <= 3" rule. */
+export function filterFor(cfg: JevCfg, setId: string): { rejectBelowMean: number; rejectAtOrBelow: number } {
+  const f = cfg.filters?.[setId];
+  return f ? { rejectBelowMean: f.rejectBelowMean, rejectAtOrBelow: f.rejectAtOrBelow } : { rejectBelowMean: cfg.filter.rejectBelowMean, rejectAtOrBelow: 3 };
+}
 
 /** Default key location when env OPENROUTER_KEY_FILE is not set (the studio's secrets folder, outside every repo). */
 export const DEFAULT_KEY_FILE = 'C:/tavlei-gen/secrets/openrouter.key';
@@ -33,6 +43,8 @@ export type JevOpts = {
   retryDelayMs?: number;
   /** Test hook: skip the .fx.json read and stamp this hash. */
   fxHashOverride?: string;
+  /** Question set id; overrides cfg.questionSet. */
+  questionSet?: string;
 };
 
 export const loadJevCfg = (root: string = repoRoot()): JevCfg => readJson<JevCfg>(configPath(root, 'critic-jev.json'));
@@ -50,60 +62,84 @@ export function readJevKey(cfg: Pick<JevCfg, 'keyFileEnv'>, env: Record<string, 
 
 const img = (dataUrl: string) => ({ type: 'image_url', image_url: { url: dataUrl } });
 
-/** The `state` array: instructions, effect brief, style guide, checks, then the two labelled sheets. */
-export function buildState(input: CritiqueInput, styleGuide: string, dark: string, light: string): unknown[] {
+/**
+ * The `state` array: instructions, effect brief, style guide (full or short facts), checks, then the labelled sheets.
+ * `light` is null when the set sends the dark sheet only.
+ */
+export function buildState(input: CritiqueInput, styleGuide: string, dark: string, light: string | null, guide: QuestionSet['guide'] = 'full'): unknown[] {
+  const element = input.checks?.element ?? input.element;
   const brief = [
-    `Effect brief: id "${input.key.id}", style "${input.key.style}"${input.checks ? `, element "${input.checks.element}"` : ''}, critic round ${input.round}.`,
+    `Effect brief: id "${input.key.id}", style "${input.key.style}"${element ? `, element "${element}"` : ''}, critic round ${input.round}.`,
     'The effect is a real-time game visual effect (particles, meshes, light). Judge only what the frames show.',
   ].join(' ');
   const checks = input.checks
     ? `Automated check results: ${input.checks.results.map((r) => `${r.name} ${r.status} (${r.detail})`).join('; ')}.`
     : 'No automated check results are attached.';
+  const guideText = guide === 'facts' ? `Style facts for the style "${input.key.style}":\n${styleGuide}` : `Style guide for the style "${input.key.style}":\n${styleGuide}`;
+  const sheets = light
+    ? ['Image 1: the effect on the dark background (#101014):', img(dark), 'Image 2: the same effect on a light background (readability check):', img(light)]
+    : ['Image: the effect on the dark background (#101014):', img(dark)];
   return [
-    'You judge one game visual effect from two contact sheets. Each sheet is a grid of 12 frames in time order: 4 columns by 3 rows, numbered 1 to 12 left to right, top to bottom.',
+    `You judge one game visual effect from ${light ? 'two contact sheets' : 'a contact sheet'}. Each sheet is a grid of 12 frames in time order: 4 columns by 3 rows, left to right, top to bottom.`,
     brief,
-    `Style guide for the style "${input.key.style}":\n${styleGuide}`,
-    checks,
-    'Image 1: the effect on the dark background (#101014):',
-    img(dark),
-    'Image 2: the same effect on a light background (readability check):',
-    img(light),
+    guideText,
+    ...(guide === 'facts' ? [] : [checks]),
+    ...sheets,
   ];
+}
+
+/** The request body of one critique (also used by the tuning harness, docs/research/jev-critic-probe/tune.mts). */
+export function buildRequest(input: CritiqueInput, cfg: JevCfg, set: QuestionSet, root: string): { model: string; state: unknown[]; questions: Record<string, unknown> } {
+  const guide = set.guide === 'facts' ? styleFacts(input.key.style) : readFileSync(join(root, `docs/style/${input.key.style}.md`), 'utf8');
+  const lim = { ...cfg.image, maxSide: Math.min(cfg.image.maxSide, set.maxSide) };
+  const dark = prepareImage(input.darkSheet, lim).dataUrl;
+  const light = set.images === 'dark' ? null : prepareImage(input.lightSheet, lim).dataUrl;
+  return { model: cfg.model, state: buildState(input, guide, dark, light, set.guide), questions: buildSetQuestions(set, input.key.style) };
 }
 
 type ScoreAnswer = { type: 'score'; score: number; probabilities: Record<string, number>; confidence?: number };
 type NoulAnswer = { type: 'noul'; noul: number };
-type DecisionsResponse = { answers?: Record<string, ScoreAnswer | NoulAnswer>; usage?: { input_tokens?: number; output_tokens?: number; cost?: number } };
+export type DecisionsResponse = { answers?: Record<string, ScoreAnswer | NoulAnswer>; usage?: { input_tokens?: number; output_tokens?: number; cost?: number } };
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Map a Decisions response to a Review; throws a plain Error on a malformed answer (caller turns it into an error review). */
-export function mapAnswers(input: CritiqueInput, res: DecisionsResponse, cfg: JevCfg, base: Pick<Review, 'fxHash' | 'at' | 'model'>, latencyMs: number): Review {
+export function mapAnswers(input: CritiqueInput, res: DecisionsResponse, cfg: JevCfg, base: Pick<Review, 'fxHash' | 'at' | 'model'>, latencyMs: number, set: QuestionSet = questionSet(cfg.questionSet ?? DEFAULT_QUESTION_SET)): Review {
   const answers = res.answers;
   if (!answers) throw new Error('response has no "answers"');
-  const scores = {} as CriticScores;
+  const style = input.key.style;
   const detail: ReviewDetail = { scoreProbabilities: {}, scorePositions: {}, scoreConfidence: {}, noul: {} };
-  for (const c of CRITERIA) {
-    const a = answers[`score_${c}`];
-    if (!a || a.type !== 'score' || typeof a.score !== 'number' || !Number.isFinite(a.score)) throw new Error(`answer score_${c} is missing or not a score`);
-    if (a.score < 0 || a.score > 9) throw new Error(`answer score_${c} is ${a.score}, outside the ten levels`);
-    const pos = a.score + 1; // level index 0..9 -> rubric 1..10
-    scores[c] = Math.min(10, Math.max(1, Math.round(pos)));
-    detail.scorePositions![c] = Math.round(pos * 1000) / 1000;
-    detail.scoreProbabilities![c] = Object.fromEntries(Object.entries(a.probabilities ?? {}).map(([k, v]) => [String(Number(k) + 1), v]));
-    if (typeof a.confidence === 'number') detail.scoreConfidence![c] = a.confidence;
+  const values: Record<string, number> = {};
+  for (const q of set.scores(style)) {
+    const a = answers[q.id];
+    const top = q.levels.length - 1;
+    if (!a || a.type !== 'score' || typeof a.score !== 'number' || !Number.isFinite(a.score)) throw new Error(`answer ${q.id} is missing or not a score`);
+    if (a.score < 0 || a.score > top) throw new Error(`answer ${q.id} is ${a.score}, outside the ${q.levels.length} levels`);
+    values[q.id] = levelValue(q, a, set.combine);
+    const name = q.id.replace(/^score_/, '');
+    detail.scorePositions![name] = Math.round(values[q.id]! * 1000) / 1000;
+    detail.scoreProbabilities![name] = Object.fromEntries(Object.entries(a.probabilities ?? {}).map(([k, v]) => [String(q.levels[Number(k)]?.value ?? k), v]));
+    if (typeof a.confidence === 'number') detail.scoreConfidence![name] = a.confidence;
   }
-  const checks = [...styleChecks(input.key.style).map((c) => c.id), LIGHT_BG_QUESTION.id].map((id) => {
-    const a = answers[`check_${id}`];
-    if (!a || a.type !== 'noul' || typeof a.noul !== 'number' || a.noul < 0 || a.noul > 1) throw new Error(`answer check_${id} is missing or not a probability`);
-    detail.noul![id] = a.noul;
-    return { id, ok: a.noul >= cfg.noulYesAt.value };
-  });
-  const lightOk = checks.pop()!.ok;
-  const verdict = filterVerdict(scores, cfg);
+  const flags = set.flags(style);
+  const checks: { id: string; ok: boolean }[] = [];
+  let lightOk: boolean | null = null;
+  for (const f of flags) {
+    const qid = f.kind === 'defect' ? f.id : `check_${f.id}`;
+    const a = answers[qid];
+    if (!a || a.type !== 'noul' || typeof a.noul !== 'number' || a.noul < 0 || a.noul > 1) throw new Error(`answer ${qid} is missing or not a probability`);
+    detail.noul![f.id] = a.noul;
+    if (f.kind === 'check') checks.push({ id: f.id, ok: a.noul >= cfg.noulYesAt.value });
+    if (f.kind === 'light') lightOk = a.noul >= cfg.noulYesAt.value;
+  }
+  // dark-only sets have no light question: the defect flag stands in when present, else unknown counts as not ok
+  if (lightOk === null) lightOk = typeof detail.noul!.defect_light_vanishes === 'number' ? detail.noul!.defect_light_vanishes < cfg.noulYesAt.value : false;
+  const exact = combineScores(set, style, values, detail.noul!);
+  const scores = Object.fromEntries(CRITERIA.map((c) => [c, Math.min(10, Math.max(1, Math.round(exact[c])))])) as CriticScores;
+  const verdict = jevFilterVerdict(exact, filterFor(cfg, set.id), gateHits(set, style, detail.noul!));
   const result: CriticResult = {
     effect_id: input.key.id,
-    style: input.key.style,
+    style,
     round: input.round,
     scores,
     mean: mean1(scores),
@@ -112,13 +148,28 @@ export function mapAnswers(input: CritiqueInput, res: DecisionsResponse, cfg: Je
     verdict,
     fixes: verdict === 'revise' ? worstFixes(scores, 'Jev') : [],
     notes: verdict === 'pass'
-      ? 'Jev first filter: handed to the Opus critic. Jev gives probabilities, no text; see detail.'
-      : 'Jev first filter: rejected by the filter rule (low mean or a criterion of 3 or less). Jev gives probabilities, no text; see detail.',
+      ? `Jev first filter (questions ${set.id}): handed to the Opus critic. Jev gives probabilities, no text; see detail.`
+      : `Jev first filter (questions ${set.id}): rejected by the filter rule (low mean or a criterion too low). Jev gives probabilities, no text; see detail.`,
   };
   const u = res.usage;
   detail.usage = { inputTokens: u?.input_tokens ?? 0, outputTokens: u?.output_tokens ?? 0, costUsd: typeof u?.cost === 'number' ? u.cost : null };
   detail.latencyMs = latencyMs;
   return { v: 1, key: input.key, round: input.round, critic: 'jev', result, detail, ...base };
+}
+
+/** Defect flags of the set whose p(yes) reached their gate. */
+export function gateHits(set: QuestionSet, style: string, noul: Record<string, number>): string[] {
+  return set.flags(style).filter((f) => f.kind === 'defect' && f.gate !== undefined && (noul[f.id] ?? 0) >= f.gate).map((f) => f.id);
+}
+
+/**
+ * Filter rule on the unrounded criteria: revise if the mean is below the cut, any criterion is at or below the floor,
+ * or a gated defect flag fired.
+ */
+export function jevFilterVerdict(exact: Record<string, number>, f: { rejectBelowMean: number; rejectAtOrBelow: number }, gates: string[] = []): 'pass' | 'revise' {
+  const v = Object.values(exact);
+  const m = v.reduce((a, b) => a + b, 0) / v.length;
+  return m < f.rejectBelowMean || v.some((x) => x <= f.rejectAtOrBelow) || gates.length > 0 ? 'revise' : 'pass';
 }
 
 /**
@@ -133,15 +184,13 @@ export async function jevCritique(input: CritiqueInput, cfg: JevCfg, opts: JevOp
   const hash = opts.fxHashOverride ?? (existsSync(join(root, variantPath(input.key))) ? fxHash(join(root, variantPath(input.key))) : '');
   if (!hash) throw new Error(`${variantPath(input.key)} does not exist. What to do: check the id and style.`);
   const fail = (m: string) => errorReview(input, 'jev', cfg.model, m, hash, at, [key]);
-  let state: unknown[];
+  const set = questionSet(opts.questionSet ?? cfg.questionSet ?? DEFAULT_QUESTION_SET);
+  let body: string;
   try {
-    const guidePath = join(root, `docs/style/${input.key.style}.md`);
-    const guide = readFileSync(guidePath, 'utf8');
-    state = buildState(input, guide, prepareImage(input.darkSheet, cfg.image).dataUrl, prepareImage(input.lightSheet, cfg.image).dataUrl);
+    body = JSON.stringify(buildRequest(input, cfg, set, root));
   } catch (e) {
     return fail(`jev input: ${(e as Error).message}`);
   }
-  const body = JSON.stringify({ model: cfg.model, state, questions: buildQuestions(input.key.style) });
   const doFetch = opts.fetchImpl ?? fetch;
   let lastErr = '';
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -161,7 +210,7 @@ export async function jevCritique(input: CritiqueInput, cfg: JevCfg, opts: JevOp
         return fail(lastErr);
       }
       try {
-        return mapAnswers(input, JSON.parse(text) as DecisionsResponse, cfg, { fxHash: hash, at, model: cfg.model }, Date.now() - t0);
+        return mapAnswers(input, JSON.parse(text) as DecisionsResponse, cfg, { fxHash: hash, at, model: cfg.model }, Date.now() - t0, set);
       } catch (e) {
         return fail(`Jev answer not usable: ${(e as Error).message}`);
       }
