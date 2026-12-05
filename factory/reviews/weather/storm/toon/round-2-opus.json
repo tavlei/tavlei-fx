@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:03:07.009Z",
+  "critic": "opus",
+  "fxHash": "898cfbd9425a22f636b26f276c8318d0e74f4b177740f236099f59fdeff8f702",
+  "key": {
+    "id": "weather/storm",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/storm",
+    "fixes": [
+      {
+        "change": "add a 1-frame full-area white/blue flash (or sky band) on each strike (frames 3, 7, 10); now only the bolt appears, so the strike has no weight",
+        "criterion": "layering_richness",
+        "layer": "flash"
+      },
+      {
+        "change": "the after-strike puffs are near-black navy on dark and grey smudges on light (frames 4, 8, 11); make them a lighter desaturated blue at low opacity",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "vary the bolt shape per strike and offset the outline evenly; the same clip-art zigzag repeats in frames 3, 7 and 10 and its navy outline sits offset to one side on light",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The bolt is now a thick outlined white zigzag with a ground star (frames 3, 7, 10), clearly above the rain, and the rain reads blue on the light background. But each strike is the same shape with no flash or anticipation, and the dark puffs after each hit (frames 4, 8, 11) read as dirt on both backgrounds.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
