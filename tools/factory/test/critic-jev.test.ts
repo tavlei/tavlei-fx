@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { afterEach, describe, expect, it } from 'vitest';
-import { filterVerdict } from '../src/critic-common';
-import { DEFAULT_KEY_FILE, jevCritique, loadJevCfg, readJevKey, type JevCfg } from '../src/critic-jev';
+import { CRITERIA, filterVerdict } from '../src/critic-common';
+import { DEFAULT_KEY_FILE, gateHits, jevCritique, jevFilterVerdict, loadJevCfg, readJevKey, type JevCfg } from '../src/critic-jev';
+import { buildSetQuestions, combineScores, DEFAULT_QUESTION_SET, levelValue, QUESTION_SETS, questionSet, type QuestionSet } from '../src/jev-question-sets';
 import { downscale, fitSize } from '../src/image';
 import { ANCHORS, buildQuestions, levels, styleChecks } from '../src/jev-questions';
 import { nextStep } from '../src/critic';
@@ -14,7 +15,8 @@ import rules from '../rules.json';
 
 const R = rules as never;
 const base = loadJevCfg(repoRoot());
-const cfgFor = (url: string): JevCfg => ({ ...base, endpoint: `${url}/api/alpha/decisions` });
+// the fake answers below follow the rubric-v1 question set (ten levels per criterion)
+const cfgFor = (url: string): JevCfg => ({ ...base, endpoint: `${url}/api/alpha/decisions`, questionSet: 'rubric-v1' });
 
 /** A Decisions answer: score levels are 0-based positions, noul values per id. */
 function answer(levelsByCriterion: number[], noul = 0.9, usage: object = { input_tokens: 1000, output_tokens: 0, cost: 0.0001 }) {
@@ -207,5 +209,96 @@ describe('image helpers', () => {
   });
   it('filterVerdict is exported for both backends', () => {
     expect(filterVerdict({ readability: 9, value_colour: 9, timing_weight: 9, layering_richness: 9, style_fidelity: 9, technical: 9 }, base)).toBe('pass');
+  });
+});
+
+describe('jev question sets (tuned default and the old rubric-v1)', () => {
+  const tuned = questionSet(DEFAULT_QUESTION_SET);
+  /** A Decisions answer for any set: every score at one level index, every noul at one value (or per id). */
+  function setAnswer(set: QuestionSet, style: string, level: number, noul: number | Record<string, number>) {
+    const answers: Record<string, unknown> = {};
+    for (const q of set.scores(style)) answers[q.id] = { type: 'score', score: level, probabilities: { [String(level)]: 1 }, confidence: 1 };
+    for (const [id, v] of Object.entries(buildSetQuestions(set, style))) if ((v as { type: string }).type === 'noul') answers[id] = { type: 'noul', noul: typeof noul === 'number' ? noul : noul[id] ?? 0.1 };
+    return { answers, usage: { input_tokens: 1, output_tokens: 0, cost: 0.0001 } };
+  }
+
+  it('the config default is the tuned set, and rubric-v1 stays selectable', () => {
+    expect(base.questionSet).toBe(DEFAULT_QUESTION_SET);
+    expect(DEFAULT_QUESTION_SET).not.toBe('rubric-v1');
+    expect(Object.keys(QUESTION_SETS)).toContain('rubric-v1');
+    expect(() => questionSet('nope')).toThrow(/What to do/);
+  });
+
+  it('builds concrete five-level score questions without numbers, defect flags with true/false criteria, and the sharper light pair', () => {
+    for (const style of ['toon', 'realistic', 'anime', 'sci_fi_holo']) {
+      const q = buildSetQuestions(tuned, style) as Record<string, any>;
+      const scores = Object.entries(q).filter(([, v]) => v.type === 'score');
+      expect(scores.map(([k]) => k).sort()).toEqual(CRITERIA.map((c) => `score_${c}`).sort());
+      for (const [, v] of scores) {
+        expect(v.criteria).toHaveLength(5);
+        expect(new Set(v.criteria).size).toBe(5);
+        for (const t of v.criteria) expect(t, 'Jev never sees level numbers; counts are a known weak spot').not.toMatch(/\d/);
+      }
+      expect(q.defect_white_mass.criteria).toHaveProperty('true');
+      expect(q.check_light_bg_ok.instructions).toMatch(/pale sky/);
+      expect(q.defect_light_vanishes.criteria).toHaveProperty('false');
+    }
+    // soft blob is a toon/anime defect only
+    expect(buildSetQuestions(tuned, 'toon')).toHaveProperty('defect_soft_blob');
+    expect(buildSetQuestions(tuned, 'realistic')).not.toHaveProperty('defect_soft_blob');
+    // rubric-v1 is unchanged: ten levels per criterion
+    const v1 = buildSetQuestions(questionSet('rubric-v1'), 'toon') as Record<string, any>;
+    expect(v1.score_readability.criteria).toHaveLength(10);
+    expect(v1).not.toHaveProperty('defect_white_mass');
+  });
+
+  it('expected value uses the level values; argmax takes the most likely level (negative control: they differ on a split answer)', () => {
+    const q = tuned.scores('toon')[0]!;
+    const split = { score: 2.5, probabilities: { '2': 0.6, '3': 0.4 } };
+    expect(levelValue(q, split, 'ev')).toBeCloseTo(0.6 * 6 + 0.4 * 7.5);
+    expect(levelValue(q, split, 'argmax')).toBe(6);
+  });
+
+  it('defect penalties lower their criterion, and a gated defect makes the filter revise although the mean is high', () => {
+    const vals = Object.fromEntries(tuned.scores('toon').map((q) => [q.id, 7.5]));
+    const clean = combineScores(tuned, 'toon', vals, { defect_white_mass: 0, defect_soft_blob: 0 });
+    const white = combineScores(tuned, 'toon', vals, { defect_white_mass: 1, defect_soft_blob: 0 });
+    expect(clean.value_colour).toBe(7.5);
+    expect(white.value_colour).toBeLessThan(clean.value_colour);
+    expect(white.readability).toBe(clean.readability);
+    const f = { rejectBelowMean: 5.7, rejectAtOrBelow: 3 };
+    expect(jevFilterVerdict(clean, f, gateHits(tuned, 'toon', { defect_white_mass: 0.2 }))).toBe('pass');
+    expect(jevFilterVerdict(clean, f, gateHits(tuned, 'toon', { defect_white_mass: 0.9 }))).toBe('revise');
+  });
+
+  it('sends the tuned request: style facts instead of the full guide, both sheets at most 1024 px; maps answers to six criteria', async () => {
+    const f = fixture([2051, 1538]);
+    const s = await serve(() => [200, setAnswer(tuned, 'toon', 3, 0.1)]);
+    const r = await jevCritique({ key, round: 1, darkSheet: f.darkSheet, lightSheet: f.lightSheet }, { ...base, endpoint: `${s.url}/api/alpha/decisions` }, { root: f.root, env: f.env });
+    const body = s.seen[0]!.body;
+    const state = JSON.stringify(body.state);
+    expect(state).toContain('Style facts');
+    expect(state).not.toContain('## Layer recipes'); // the full guide is not sent
+    const images = body.state.filter((p: any) => p?.type === 'image_url');
+    expect(images).toHaveLength(2);
+    const png = PNG.sync.read(Buffer.from(images[0].image_url.url.split(',')[1], 'base64'));
+    expect(Math.max(png.width, png.height)).toBeLessThanOrEqual(1024);
+    // level index 3 = rubric 7.5 everywhere, defects at 0.1 -> small penalties; light ok at 0.1 -> not ok
+    expect(r.result).toMatchObject({ verdict: 'pass', light_bg_ok: false });
+    expect((r.result as any).scores.timing_weight).toBe(8);
+    expect(r.detail?.noul?.defect_white_mass).toBe(0.1);
+    // the old set is still selectable per call
+    const s2 = await serve(() => [200, answer(GOOD_LV)]);
+    const r2 = await jevCritique({ key, round: 1, darkSheet: f.darkSheet, lightSheet: f.lightSheet }, { ...base, endpoint: `${s2.url}/api/alpha/decisions` }, { root: f.root, env: f.env, questionSet: 'rubric-v1' });
+    expect(s2.seen[0]!.body.questions.score_readability.criteria).toHaveLength(10);
+    expect(r2.result).toMatchObject({ verdict: 'pass', mean: 8 });
+  });
+
+  it('a dark-only set sends one image', async () => {
+    const f = fixture();
+    const set = questionSet('visual-facts-dark');
+    const s = await serve(() => [200, setAnswer(set, 'toon', 3, 0.1)]);
+    await jevCritique({ key, round: 1, darkSheet: f.darkSheet, lightSheet: f.lightSheet }, { ...base, endpoint: `${s.url}/api/alpha/decisions` }, { root: f.root, env: f.env, questionSet: set.id });
+    expect(s.seen[0]!.body.state.filter((p: any) => p?.type === 'image_url')).toHaveLength(1);
   });
 });

@@ -89,8 +89,9 @@ describe('factory critic-local <batch> --backend', () => {
     const m: BatchManifest = { v: 1, batch: 'b1', style: 'toon', created: 'x', branch: 'b1', localFilter: 'on', jobs: [{ key, cells: [], state: 'critic', rounds: 0 }] };
     writeRecord(join(f.root, 'factory/batches/b1.yaml'), m);
     writeRecord(join(f.root, 'tools/factory/rules.json'), JSON.parse(readFileSync(join(repoRoot(), 'tools/factory/rules.json'), 'utf8')));
-    const p = criticPaths('b1', key);
+    const p = criticPaths('b1', key, f.root);
     mkdirSync(dirname(join(f.root, p.darkSheet)), { recursive: true });
+    mkdirSync(dirname(join(f.root, p.lightSheet)), { recursive: true });
     png(join(f.root, p.darkSheet), 300, 300);
     png(join(f.root, p.lightSheet), 300, 300);
     return f;
@@ -104,7 +105,7 @@ describe('factory critic-local <batch> --backend', () => {
   it('writes round-1-jev.json, hands a pass to Opus (job stays in critic) and never overwrites', async () => {
     const f = batchRoot();
     const s = await serve(() => [200, jevAnswer(7)]);
-    const cfg = { ...loadJevCfg(repoRoot()), endpoint: `${s.url}/api/alpha/decisions` };
+    const cfg = { ...loadJevCfg(repoRoot()), endpoint: `${s.url}/api/alpha/decisions`, questionSet: 'rubric-v1' };
     const crit = (i: any) => jevCritique(i, cfg, { root: f.root, env: f.env });
     const lines = await filterBatch(f.root, 'b1', 'jev', crit);
     expect(lines.join('\n')).toMatch(/handed to the Opus critic/);
@@ -125,7 +126,7 @@ describe('factory critic-local <batch> --backend', () => {
     const mp = join(f.root, 'factory/batches/b1.yaml');
     const bad = jevAnswer(1); // rubric 2 everywhere
     const s = await serve(() => [200, bad]);
-    const cfg = { ...loadJevCfg(repoRoot()), endpoint: `${s.url}/api/alpha/decisions` };
+    const cfg = { ...loadJevCfg(repoRoot()), endpoint: `${s.url}/api/alpha/decisions`, questionSet: 'rubric-v1' };
     const crit = (i: any) => jevCritique(i, cfg, { root: f.root, env: f.env });
     await filterBatch(f.root, 'b1', 'jev', crit);
     let m = readRecord(mp, BatchManifest);

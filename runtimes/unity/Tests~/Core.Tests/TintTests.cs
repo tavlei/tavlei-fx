@@ -38,7 +38,7 @@ namespace Tavlei.Fx.Core.Tests
         public void TintVector(int index)
         {
             var c = Vectors["cases"][index];
-            var ramp = Vectors["ramp"].Select(x => x.Value<string>()).ToList();
+            var ramp = (c["ramp"] ?? Vectors["ramp"]).Select(x => x.Value<string>()).ToList();
             var got = Tint.Apply(Grad(c["gradient"]), ramp);
             var want = c["expect"].ToList();
             Assert.Equal(want.Count, got.Keys.Count);

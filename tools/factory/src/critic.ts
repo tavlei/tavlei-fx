@@ -4,14 +4,15 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BatchManifest, CriticResult, criticPasses, readRecord, Review, writeRecord } from './records';
 import type { Rules, VariantKey } from './records';
+import { batchRoot, defaultElement, renderDir } from './layout';
 import { fxHash, repoRoot, variantPath } from './repo';
 
 export type CriticPaths = { darkSheet: string; lightSheet: string; gif: string; checkJson: string };
 
-/** Where a batch keeps the renders a critic looks at (repo-relative, under gitignored out/). Path layout is a guess until T4/T6 fix it. */
-export function criticPaths(batch: string, k: VariantKey): CriticPaths {
-  const d = `out/factory/${batch}/${k.id}/${k.style}`;
-  return { darkSheet: `${d}/sheet-dark.png`, lightSheet: `${d}/sheet-light.png`, gif: `${d}/preview.gif`, checkJson: `${d}/checks.json` };
+/** The renders a critic looks at: the batch layout of T6 (src/layout.ts), defaultElement dir, repo-relative. */
+export function criticPaths(batch: string, k: VariantKey, root: string = repoRoot()): CriticPaths {
+  const d = renderDir(batchRoot(batch), 'web', k, defaultElement(k, root));
+  return { darkSheet: `${d}/sheet.png`, lightSheet: `${d}/light/sheet.png`, gif: `${d}/anim.gif`, checkJson: `${d}/check.json` };
 }
 
 const reviewDir = (k: VariantKey) => `factory/reviews/${k.id}/${k.style}`;
@@ -137,7 +138,7 @@ export function planCriticBriefs(root: string, m: BatchManifest, rules: Rules, t
     if (round > rules.maxRounds) continue;
     out.push({
       key: j.key, round, path: criticBriefPath(m.batch, j.key, round),
-      text: renderCriticBrief(j.key, round, criticPaths(m.batch, j.key), templateRoot, rules.maxRounds),
+      text: renderCriticBrief(j.key, round, criticPaths(m.batch, j.key, root), templateRoot, rules.maxRounds),
     });
   }
   return out;
