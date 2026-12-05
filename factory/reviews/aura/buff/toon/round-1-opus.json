@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:55:07.795Z",
+  "critic": "opus",
+  "fxHash": "37c18149f575617a590157a59c7b594e0e020da0df1227f4e98cfe31e170bf53",
+  "key": {
+    "id": "aura/buff",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/buff",
+    "fixes": [
+      {
+        "change": "the rising chevrons read as little domes or caps (2-10), not up-arrows; make them sharp, clearly pointed up-arrows",
+        "criterion": "readability",
+        "layer": "arrows"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Waist ring, rising halo rings and sparkles give a clear buff rhythm (3-10) and the light sheet holds. The rising up-arrows are rounded dome caps (2, 6-10), which weakens the 'buff' read.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
