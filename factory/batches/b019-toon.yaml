@@ -325,7 +325,7 @@ jobs:
       id: screen/vignette
       style: toon
     renderedHash: e9713874537213849ad968ee1c0377c6dbd8e76b485ee6efd0b318dfed23850f
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: toon
