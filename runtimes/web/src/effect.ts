@@ -23,6 +23,7 @@ import { getTextures, touchTextures } from './textures';
 import { ClockDriver } from './clock-driver';
 import { subDuration, wireSubEmitters } from './modules/sub-emitters';
 import { capParticles } from './modules/max-particles';
+import { spreadSpawns } from './modules/spawn-spread';
 import { createLights, updateLights, type FxLight } from './modules/lights';
 import { palettes as defaultPalettes } from './generated/palettes';
 
@@ -185,6 +186,7 @@ class Instance implements FxInstance {
       params.onlyUsedByOther = true; // emits only inside its phase window (sub emitters: only through the parent)
       const sys = new ParticleSystem(params);
       capParticles(sys, em.maxParticles);
+      spreadSpawns(sys);
       this.anchors[em.anchor].add(sys.emitter);
       this.lane.addSystem(sys);
       this.systems.push(sys);
@@ -290,6 +292,8 @@ class Instance implements FxInstance {
       if (active && (!this.entered[i] || this.restart.has(em.phase!))) {
         sys.emissionState.time = 0;
         sys.emissionState.burstIndex = 0;
+        // the path of this phase starts here (spawn-spread.ts): not back to where the emitter last emitted
+        (sys.emissionState as { previousWorldPos?: THREE.Vector3 }).previousWorldPos = undefined;
       }
       this.entered[i] = active;
       sys.onlyUsedByOther = !active;

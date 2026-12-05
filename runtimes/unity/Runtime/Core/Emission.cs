@@ -41,8 +41,19 @@ namespace Tavlei.Fx.Core
             burstIndex = 0;
         }
 
-        /// <summary>Particles to spawn at the start of a step of <paramref name="dt"/> seconds while the phase is active.</summary>
-        public int Step(double dt)
+        /// <summary>Where the i-th of the n rate particles of one step sits on the emitter's path over the step: the fraction of
+        /// the way back from its position now to its position at the previous step (0 = now). Same as spawnSpread in TS.</summary>
+        public static double SpawnSpread(int i, int n) => n > 1 ? (double)(n - 1 - i) / n : 0;
+
+        /// <summary>Rate particles of the last <see cref="Step"/> (they come first in its count, before the bursts).</summary>
+        public int LastRate { get; private set; }
+
+        /// <summary>Particles to spawn at the start of a step of <paramref name="dt"/> seconds while the phase is active.
+        /// <paramref name="free"/>: slots under the emitter's cap (maxParticles minus live particles). Rate particles past
+        /// it are dropped, but one stays owed and spawns at the first step a slot is free (the web's capParticles), so a
+        /// loop whose burst refills the cap at each wrap keeps its rate particle. Bursts past the cap are left to the
+        /// engine's cap (Unity's Emit drops them).</summary>
+        public int Step(double dt, int free = int.MaxValue)
         {
             if (time > duration)
             {
@@ -54,8 +65,11 @@ namespace Tavlei.Fx.Core
                 else ended = true;
             }
             var total = (int)Math.Ceiling(wait);
-            var n = Math.Max(0, total);
+            var rateN = Math.Max(0, total);
+            var n = Math.Min(rateN, Math.Max(0, free));
             wait -= total;
+            if (n < rateN) wait += 1; // owed: the dropped rate particle is not lost
+            LastRate = n;
             while (burstIndex < bursts.Count && bursts[burstIndex].Time <= time)
             {
                 n += bursts[burstIndex].Count;
