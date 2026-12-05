@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:57:39.908Z",
+  "critic": "opus",
+  "fxHash": "26673c0176fd8d9696787a5458f7b70fb398958264593ad9100c094c9b05ea71",
+  "key": {
+    "id": "impact_surface/footstep",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/footstep",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "A flat dust ring with lobed puffs rolling out (frames 1-4), puffs breaking up (frames 5-7) and a scuff that lingers (frames 8-12): soft and clearly a step. The pebbles are not visible in any frame, and the puffs spread in the screen plane rather than along the ground (frame 5).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

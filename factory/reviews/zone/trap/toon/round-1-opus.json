@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:20:37.064Z",
+  "critic": "opus",
+  "fxHash": "7b79bfdb08fb73110cd4d8fad2af0f07007f2e9e75c48b59264917f6c80e09c0",
+  "key": {
+    "id": "zone/trap",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/trap",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Reads as a spiked trap: a ring snaps open in frames 1-2, then a dark pit with a ring of teeth, a banded rim and a squeeze pulse that tightens twice per loop (frames 3-10), and it shuts to a small ring and is gone by frame 12. The dark pit gives strong value contrast on the light sheet. Weak spot: the teeth are low-contrast against the pit on the dark sheet, so the spikes mostly read as the outer points only.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

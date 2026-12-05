@@ -76,7 +76,8 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'fire',
   elements: { fire: { gradients: {} } },
-  materials: { clip: { nodes: [{ node: 'flipbook', blend: true }] } },
+  // recolor: its own element keeps the clip's colour; any other element maps the clip's brightness onto its ramp.
+  materials: { clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }] } },
   emitters,
   lights: [{ id: 'blast', anchor: 'target', phase: 'impact', color: '#ffb347', intensity: [[0, 9], [0.4, 6], [1, 2]], range: 9 }],
   feel: { shake: [{ phase: 'impact', amplitude: 0.09, frequency: 20, seconds: 0.35 }] },

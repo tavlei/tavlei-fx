@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:13:12.616Z",
+  "critic": "opus",
+  "fxHash": "0211ff8c85f486c24dee242ea0eacb7de4bad2305be51b15fabf544cfa1181eb",
+  "key": {
+    "id": "aura/buff",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/buff",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Sharp filled up-arrows now rise through the halo rings (2-10) and read as a buff on both backgrounds; the waist ring, climbing halos and sparkles keep a steady rhythm. The landing snap (1) and the shrink with a sparkle puff (11-12) work.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
