@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T13:15:04.780Z",
+  "critic": "opus",
+  "fxHash": "84ce4f31ac2a1a5df8eb1b8b45113c74d723717f9cc88d7d6bfe502334e0c42e",
+  "key": {
+    "id": "weapon_trail/ribbon",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/ribbon",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "No bead chains at birth or death; a crisp tapered crescent with an outline (f4-f11), and a white peak flash at f5 adds the missing accent. Remaining: the tip sparks are still 1-2 hair-thin lines (f7-f8), and the f4 head bulb looks like a leaf or fish.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

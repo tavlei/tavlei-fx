@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:51:25.394Z",
+  "critic": "opus",
+  "fxHash": "7006c2681de33682c0514f2a940a647472eb1575a688d8639c581718ace008ef",
+  "key": {
+    "id": "environment_loop/crystals",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/crystals",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The rebuild fixes all audit faults: no black blob, a clear 3-band spike cluster that reads on both backgrounds (f2-f11), and f1/f12 show the grown cluster, so the loop no longer grows and shrinks. Timing is 6 because motion is thin: the cluster is static and only the glint (f2, f9-f10), faint base rings and a few sparkles move. The soft ground light pool sits well below the crystal base (f2-f11), so the cluster looks slightly lifted off the ground.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
