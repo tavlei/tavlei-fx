@@ -10,7 +10,7 @@ values:
     description: No element. White or user tint; used for pure/true damage, UI and generic hits.
     palette: [white, light grey]
     palette_verified: estimate
-    ramp: ["#26262b", "#6b6b73", "#a8a8b0", "#dcdce0", "#fafafc"]
+    ramp: ["#0e1019", "#283656", "#5b7cb4", "#c4d6ee", "#fffaf0"]
     ramp_note: "judgment (03 gives no hex values for this element)"
     flavor: clean sparks and rings only
     synonyms:
