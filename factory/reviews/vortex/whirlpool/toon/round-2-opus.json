@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:48:47.183Z",
+  "critic": "opus",
+  "fxHash": "7e6e627a0148b2d163e7b93aee0cad09d4e4a47809ee87a9fc8fab3b1f6346a7",
+  "key": {
+    "id": "vortex/whirlpool",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/whirlpool",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "The spiral bands now have clean hard edges and the white foam rim is the brightest value (3-11); only faint specks remain along the dark separator lines. The disc is partly transparent now, but on the light sheet it turns a muddy grey-lavender (3-11), and the bubbles are soft round dots (3-11). Spawn (1-2), drain-out splash (11) and a closed exit ring (12) are clean.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
