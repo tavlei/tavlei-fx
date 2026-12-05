@@ -17,7 +17,9 @@ namespace Tavlei.Fx
         }
         public static class Beam
         {
+            public const string Laser = "beam/laser";
             public const string Pillar = "beam/pillar";
+            public const string Ray = "beam/ray";
         }
         public static class Cast
         {
@@ -46,16 +48,20 @@ namespace Tavlei.Fx
         }
         public static class EnvironmentLoop
         {
+            public const string Brazier = "environment_loop/brazier";
             public const string Campfire = "environment_loop/campfire";
+            public const string Candle = "environment_loop/candle";
             public const string Crystals = "environment_loop/crystals";
             public const string Torch = "environment_loop/torch";
         }
         public static class Explosion
         {
             public const string Barrel = "explosion/barrel";
+            public const string Implosion = "explosion/implosion";
             public const string Large = "explosion/large";
             public const string Magic = "explosion/magic";
             public const string Nuke = "explosion/nuke";
+            public const string Plasma = "explosion/plasma";
             public const string Small = "explosion/small";
         }
         public static class GroundSlam
@@ -155,6 +161,7 @@ namespace Tavlei.Fx
         public static class SmokeCloud
         {
             public const string Bomb = "smoke_cloud/bomb";
+            public const string Column = "smoke_cloud/column";
             public const string Puff = "smoke_cloud/puff";
         }
         public static class Spawn
@@ -166,6 +173,7 @@ namespace Tavlei.Fx
         public static class Status
         {
             public const string Burn = "status/burn";
+            public const string Haste = "status/haste";
             public const string Regen = "status/regen";
             public const string Root = "status/root";
         }
@@ -200,8 +208,8 @@ namespace Tavlei.Fx
             public const string Trap = "zone/trap";
             public const string Wall = "zone/wall";
         }
-        public static readonly string[] All = { "aoe/eruption", "aoe/spikes", "aura/buff", "aura/flame", "aura/power", "aura/ring", "beam/pillar", "cast/channel", "cast/charge", "cast/hand_flash", "cast/precast", "cone/breath", "cone/flamethrower", "cone/spray", "dash/dash", "dash/leap", "death/ash", "death/burn_away", "death/dissolve_out", "death/shatter", "environment_loop/campfire", "environment_loop/crystals", "environment_loop/torch", "explosion/barrel", "explosion/large", "explosion/magic", "explosion/nuke", "explosion/small", "ground_slam/crack", "ground_slam/quake", "ground_slam/spikes", "heal/bloom", "heal/ring", "impact/block", "impact/blunt", "impact/critical", "impact/flash", "impact/magic", "impact/parry", "impact/spark", "impact_surface/bullet", "impact_surface/footstep", "impact_surface/melee", "level_up/ring", "magic_circle/sigil", "magic_circle/vertical", "movement/land", "muzzle/cannon", "muzzle/gun", "muzzle/magic", "nova/pulse", "nova/shockwave", "pickup/coin", "projectile/arrow", "projectile/bolt", "projectile/bouncing", "projectile/disc", "projectile/lance", "projectile/lob", "projectile/missile", "projectile/orb", "projectile/orbiting", "projectile/tracer", "shield/break", "shield/bubble", "shield/dome", "shield/hex", "shield/hit_ripple", "shield/wall", "sky_strike/barrage", "sky_strike/lightning_strike", "sky_strike/meteor", "slash/arc", "slash/claw", "slash/combo", "slash/cross", "slash/ground", "slash/spin", "slash/thrust", "slash/uppercut", "smoke_cloud/bomb", "smoke_cloud/puff", "spawn/beam_in", "spawn/dissolve_in", "spawn/respawn", "status/burn", "status/regen", "status/root", "telegraph/circle", "teleport/in", "teleport/out", "vortex/whirlwind", "weapon_trail/enchant", "weapon_trail/glow", "weapon_trail/ribbon", "weather/ash", "zone/mine", "zone/puddle", "zone/surface", "zone/trap", "zone/wall" };
+        public static readonly string[] All = { "aoe/eruption", "aoe/spikes", "aura/buff", "aura/flame", "aura/power", "aura/ring", "beam/laser", "beam/pillar", "beam/ray", "cast/channel", "cast/charge", "cast/hand_flash", "cast/precast", "cone/breath", "cone/flamethrower", "cone/spray", "dash/dash", "dash/leap", "death/ash", "death/burn_away", "death/dissolve_out", "death/shatter", "environment_loop/brazier", "environment_loop/campfire", "environment_loop/candle", "environment_loop/crystals", "environment_loop/torch", "explosion/barrel", "explosion/implosion", "explosion/large", "explosion/magic", "explosion/nuke", "explosion/plasma", "explosion/small", "ground_slam/crack", "ground_slam/quake", "ground_slam/spikes", "heal/bloom", "heal/ring", "impact/block", "impact/blunt", "impact/critical", "impact/flash", "impact/magic", "impact/parry", "impact/spark", "impact_surface/bullet", "impact_surface/footstep", "impact_surface/melee", "level_up/ring", "magic_circle/sigil", "magic_circle/vertical", "movement/land", "muzzle/cannon", "muzzle/gun", "muzzle/magic", "nova/pulse", "nova/shockwave", "pickup/coin", "projectile/arrow", "projectile/bolt", "projectile/bouncing", "projectile/disc", "projectile/lance", "projectile/lob", "projectile/missile", "projectile/orb", "projectile/orbiting", "projectile/tracer", "shield/break", "shield/bubble", "shield/dome", "shield/hex", "shield/hit_ripple", "shield/wall", "sky_strike/barrage", "sky_strike/lightning_strike", "sky_strike/meteor", "slash/arc", "slash/claw", "slash/combo", "slash/cross", "slash/ground", "slash/spin", "slash/thrust", "slash/uppercut", "smoke_cloud/bomb", "smoke_cloud/column", "smoke_cloud/puff", "spawn/beam_in", "spawn/dissolve_in", "spawn/respawn", "status/burn", "status/haste", "status/regen", "status/root", "telegraph/circle", "teleport/in", "teleport/out", "vortex/whirlwind", "weapon_trail/enchant", "weapon_trail/glow", "weapon_trail/ribbon", "weather/ash", "zone/mine", "zone/puddle", "zone/surface", "zone/trap", "zone/wall" };
         /// <summary>Every authored effect and style, "role/variant/style".</summary>
-        public static readonly string[] Keys = { "aoe/eruption/realistic", "aoe/spikes/toon", "aura/buff/toon", "aura/flame/toon", "aura/power/toon", "aura/ring/toon", "beam/pillar/toon", "cast/channel/toon", "cast/charge/toon", "cast/hand_flash/toon", "cast/precast/toon", "cone/breath/toon", "cone/flamethrower/toon", "cone/spray/toon", "dash/dash/toon", "dash/leap/toon", "death/ash/toon", "death/burn_away/toon", "death/dissolve_out/toon", "death/shatter/toon", "environment_loop/campfire/stylized_realistic", "environment_loop/crystals/toon", "environment_loop/torch/toon", "explosion/barrel/toon", "explosion/large/realistic", "explosion/large/stylized_realistic", "explosion/large/toon", "explosion/magic/stylized_realistic", "explosion/magic/toon", "explosion/nuke/toon", "explosion/small/toon", "ground_slam/crack/toon", "ground_slam/quake/toon", "ground_slam/spikes/toon", "heal/bloom/toon", "heal/ring/toon", "impact/block/toon", "impact/blunt/toon", "impact/critical/toon", "impact/flash/toon", "impact/magic/toon", "impact/parry/toon", "impact/spark/toon", "impact_surface/bullet/toon", "impact_surface/footstep/toon", "impact_surface/melee/toon", "level_up/ring/toon", "magic_circle/sigil/toon", "magic_circle/vertical/toon", "movement/land/toon", "muzzle/cannon/toon", "muzzle/gun/toon", "muzzle/magic/toon", "nova/pulse/toon", "nova/shockwave/toon", "pickup/coin/toon", "projectile/arrow/toon", "projectile/bolt/toon", "projectile/bouncing/toon", "projectile/disc/toon", "projectile/lance/toon", "projectile/lob/toon", "projectile/missile/toon", "projectile/orb/toon", "projectile/orbiting/toon", "projectile/tracer/toon", "shield/break/toon", "shield/bubble/toon", "shield/dome/toon", "shield/hex/toon", "shield/hit_ripple/toon", "shield/wall/toon", "sky_strike/barrage/toon", "sky_strike/lightning_strike/realistic", "sky_strike/meteor/toon", "slash/arc/realistic", "slash/arc/toon", "slash/claw/toon", "slash/combo/toon", "slash/cross/toon", "slash/ground/toon", "slash/spin/toon", "slash/thrust/toon", "slash/uppercut/toon", "smoke_cloud/bomb/realistic", "smoke_cloud/puff/realistic", "spawn/beam_in/toon", "spawn/dissolve_in/toon", "spawn/respawn/toon", "status/burn/toon", "status/regen/toon", "status/root/toon", "telegraph/circle/toon", "teleport/in/toon", "teleport/out/toon", "vortex/whirlwind/toon", "weapon_trail/enchant/toon", "weapon_trail/glow/toon", "weapon_trail/ribbon/toon", "weather/ash/toon", "zone/mine/toon", "zone/puddle/toon", "zone/surface/toon", "zone/trap/toon", "zone/wall/toon" };
+        public static readonly string[] Keys = { "aoe/eruption/realistic", "aoe/eruption/toon", "aoe/spikes/toon", "aura/buff/toon", "aura/flame/toon", "aura/power/toon", "aura/ring/toon", "beam/laser/toon", "beam/pillar/toon", "beam/ray/toon", "cast/channel/toon", "cast/charge/toon", "cast/hand_flash/toon", "cast/precast/toon", "cone/breath/toon", "cone/flamethrower/toon", "cone/spray/toon", "dash/dash/toon", "dash/leap/toon", "death/ash/toon", "death/burn_away/toon", "death/dissolve_out/toon", "death/shatter/toon", "environment_loop/brazier/toon", "environment_loop/campfire/stylized_realistic", "environment_loop/campfire/toon", "environment_loop/candle/toon", "environment_loop/crystals/toon", "environment_loop/torch/toon", "explosion/barrel/toon", "explosion/implosion/toon", "explosion/large/realistic", "explosion/large/stylized_realistic", "explosion/large/toon", "explosion/magic/stylized_realistic", "explosion/magic/toon", "explosion/nuke/toon", "explosion/plasma/toon", "explosion/small/toon", "ground_slam/crack/toon", "ground_slam/quake/toon", "ground_slam/spikes/toon", "heal/bloom/toon", "heal/ring/toon", "impact/block/toon", "impact/blunt/toon", "impact/critical/toon", "impact/flash/toon", "impact/magic/toon", "impact/parry/toon", "impact/spark/toon", "impact_surface/bullet/toon", "impact_surface/footstep/toon", "impact_surface/melee/toon", "level_up/ring/toon", "magic_circle/sigil/toon", "magic_circle/vertical/toon", "movement/land/toon", "muzzle/cannon/toon", "muzzle/gun/toon", "muzzle/magic/toon", "nova/pulse/toon", "nova/shockwave/toon", "pickup/coin/toon", "projectile/arrow/toon", "projectile/bolt/toon", "projectile/bouncing/toon", "projectile/disc/toon", "projectile/lance/toon", "projectile/lob/toon", "projectile/missile/toon", "projectile/orb/toon", "projectile/orbiting/toon", "projectile/tracer/toon", "shield/break/toon", "shield/bubble/toon", "shield/dome/toon", "shield/hex/toon", "shield/hit_ripple/toon", "shield/wall/toon", "sky_strike/barrage/toon", "sky_strike/lightning_strike/realistic", "sky_strike/meteor/toon", "slash/arc/realistic", "slash/arc/toon", "slash/claw/toon", "slash/combo/toon", "slash/cross/toon", "slash/ground/toon", "slash/spin/toon", "slash/thrust/toon", "slash/uppercut/toon", "smoke_cloud/bomb/realistic", "smoke_cloud/column/toon", "smoke_cloud/puff/realistic", "spawn/beam_in/toon", "spawn/dissolve_in/toon", "spawn/respawn/toon", "status/burn/toon", "status/haste/toon", "status/regen/toon", "status/root/toon", "telegraph/circle/toon", "teleport/in/toon", "teleport/out/toon", "vortex/whirlwind/toon", "weapon_trail/enchant/toon", "weapon_trail/glow/toon", "weapon_trail/ribbon/toon", "weather/ash/toon", "zone/mine/toon", "zone/puddle/toon", "zone/surface/toon", "zone/trap/toon", "zone/wall/toon" };
     }
 }
