@@ -1,0 +1,38 @@
+{
+  "asset": "toon_magic_s703.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a floating magic orb of flat cyan and white colour bands with a ring of small star-shaped sparkles circling it. Seen from far away, it stays inside the middle quarter of a large empty frame, with wide black margins. The sparkles circle steadily and the orb pulses a little. The motion repeats steadily at constant size, the last second looks like the first. Hard outlines, clean shapes. One continuous locked-off shot, the camera does not move. The background is pure solid black, a flat featureless void.",
+    "seed": 703,
+    "steps": 10,
+    "guidance": 1.0,
+    "resolution": [
+      576,
+      320
+    ],
+    "num_frames": 65,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/raw/k6_r2/toon_magic_loop_s703/clip.mp4 --out C:/tavlei-gen/atlases/v3/k6lite/toon_magic_loop_s703 --meta C:/tavlei-gen/raw/k6_r2/toon_magic_loop_s703/meta.json --name kandinsky6-lite_toon_magic_loop_s703 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --start 2 --end 55 --loop --crossfade 8",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "toon_magic_loop_s703.png",
+    "sha256": "dabf0b3e6bea79b30d75f551c01a13577a04c6e7ea184a8a57ca092b26ecfc91"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py toon_magic_loop_s703.png textures/flipbooks/k6lite/toon_magic_s703.png --cols 8 --rows 8 --cell 128 --rgb-bits 6",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 28.981,
+    "loop": true,
+    "alpha": "straight"
+  }
+}

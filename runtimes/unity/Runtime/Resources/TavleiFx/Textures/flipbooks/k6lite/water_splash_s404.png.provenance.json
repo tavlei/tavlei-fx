@@ -1,0 +1,38 @@
+{
+  "asset": "water_splash_s404.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Photorealistic volumetric simulation, high-speed footage: a single splash of clear water, translucent blue-white droplets and thin sheets of water. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small crown of water rises from one point, then it breaks outward into separate flying droplets, finally the droplets fall, thin out and disappear completely into the black. Sharp glittering droplets with dark gaps between them, soft white rim light. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+    "seed": 404,
+    "steps": 10,
+    "guidance": 1.0,
+    "resolution": [
+      576,
+      320
+    ],
+    "num_frames": 65,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py raw\\k6_r2\\water_splash_s404\\frames --out atlases\\kandinsky6-lite\\water_splash_s404 --meta raw\\k6_r2\\water_splash_s404\\meta.json --name kandinsky6-lite_water_splash_s404 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --tail-fade 0.5 --start 0 --end 65",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "water_splash_s404.png",
+    "sha256": "729619a15418c9fceb22d9f8fc42894f5fe2064fbb24b29c731da31ac5b24adb"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py water_splash_s404.png textures/flipbooks/k6lite/water_splash_s404.png --cols 8 --rows 8 --cell 128 --rgb-bits 5",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 23.631,
+    "loop": false,
+    "alpha": "straight"
+  }
+}
