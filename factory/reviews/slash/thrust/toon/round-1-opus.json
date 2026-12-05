@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:36:29.111Z",
+  "critic": "opus",
+  "fxHash": "4a033169aadef566fdac9b4a47ad2279d4e7051e8f7bd2a7e949598a69238875",
+  "key": {
+    "id": "slash/thrust",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/thrust",
+    "fixes": [
+      {
+        "change": "Replace the thin needle (frames 4-6) with a fat forward lance/cone shape with a sharp tip and speed lines along the thrust axis; it must be the dominant shape, not the flash.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Frame 2 shows a dark crescent and frame 3 is empty: remove the crescent (wrong shape for a thrust) and the empty-frame flicker.",
+        "criterion": "technical",
+        "layer": "anticipation"
+      },
+      {
+        "change": "Shrink the frame 6 flash star so it does not dwarf the thrust.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "The thrust itself is a thin needle at frames 4-6 that is dwarfed by the flash star at frame 6. Frame 2 shows a crescent (a slash shape) and frame 3 is empty, a flicker.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

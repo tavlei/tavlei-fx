@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:51:20.380Z",
+  "critic": "opus",
+  "fxHash": "b4726723b90915ff787f9f2f47d0990998ed3bc4fec47cd8bf8801c36cf11b3b",
+  "key": {
+    "id": "death/burn_away",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/burn_away",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "Flat cel flame teeth catch at the feet (2), climb and eat the charring body (3-7), burn alone at full height (8-9), then sink into dark lobed smoke over a scorch mark (10-12); bands are hard and the read holds on the light sheet. The body is a bright plain egg in 1, and the ground ring in 2 has a slightly soft edge; minor.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

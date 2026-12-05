@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:04:51.007Z",
+  "critic": "opus",
+  "fxHash": "d746b0d7ae895269bb8d5091c353b07be6efa997e9207c6356c1c478c0aa25e6",
+  "key": {
+    "id": "slash/thrust",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/thrust",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "A fat banded lance with a hard pyramid tip drives along the aim line at frames 3-5 and lands a star flash at frame 5 and ring at frame 6, sparks frames 7-10. Frames 1-2 wind-up streak is faint and the side speed lines barely show, so layering is thin; no crescent remains.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

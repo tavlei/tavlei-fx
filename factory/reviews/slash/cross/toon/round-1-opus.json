@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:36:23.741Z",
+  "critic": "opus",
+  "fxHash": "2fe2619eb6d8d44decae2a29951f0c6f0f8ae49988097b8024207d77a3b80621",
+  "key": {
+    "id": "slash/cross",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/cross",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Two crossing crescents form a clear X at frames 4-8 with a flash at frame 6 and ring at frame 7; sparks and puffs dissipate frames 8-12. Frame 6 flash star is large relative to the blades but lasts one frame; lightning element reads as well as physical.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:55:04.583Z",
+  "critic": "opus",
+  "fxHash": "006440a26ef041c5e59c7567b148d087a49c9074d873ae8ffb74322f927811c4",
+  "key": {
+    "id": "magic_circle/vertical",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/vertical",
+    "fixes": [
+      {
+        "change": "the rune arcs and hexagram stand still for the whole loop (3-10); make the arc ring turn in stepped beats (on twos), seamless over the loop period",
+        "criterion": "timing_weight",
+        "layer": "arc0-arc2"
+      },
+      {
+        "change": "frame 1 shows a filled plate disc before any ring; pop the plate in after the outer ring so the circle draws itself",
+        "criterion": "timing_weight",
+        "layer": "plate"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clean, well layered sigil on both backgrounds (2-10), but the loop is static apart from a breath and a pulse ring (3-10), so it reads as a medallion more than a live magic circle. Frame 1 is a plain filled disc. The flash and burst outro (11-12) is good.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 5,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

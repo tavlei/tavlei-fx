@@ -182,7 +182,7 @@
     }
   ],
   "stack": {
-    "note": "tintMaterials (spec/src/palettes.ts; C# Tint.Stack) with the ramp above: authored ramp-node gradients are tinted like emitter gradients (hard bands stay hard); \"element\" gradients and other nodes are unchanged.",
+    "note": "tintMaterials (spec/src/palettes.ts; C# Tint.Stack) with the ramp above: authored ramp-node gradients are tinted like emitter gradients (hard bands stay hard); \"element\" gradients and other nodes are unchanged. A flipbook node with \"recolor\": true gets a ramp node (input luma, gradient \"element\") inserted in node order, so the clip's brightness picks the element's ramp; its emitter gradient is then not tinted (see selectors).",
     "materials": {
       "banded": {
         "nodes": [
@@ -234,6 +234,40 @@
             "node": "ramp",
             "input": "alpha",
             "gradient": "element"
+          }
+        ]
+      },
+      "recolors": {
+        "nodes": [
+          {
+            "node": "flipbook",
+            "blend": true,
+            "recolor": true
+          }
+        ]
+      },
+      "recolors_glow": {
+        "nodes": [
+          {
+            "node": "flipbook",
+            "blend": true,
+            "recolor": true
+          },
+          {
+            "node": "soft",
+            "distance": 0.3
+          },
+          {
+            "node": "emissive",
+            "intensity": 1.5
+          }
+        ]
+      },
+      "clip_colour": {
+        "nodes": [
+          {
+            "node": "flipbook",
+            "blend": true
           }
         ]
       }
@@ -291,6 +325,50 @@
             "gradient": "element"
           }
         ]
+      },
+      "recolors": {
+        "nodes": [
+          {
+            "node": "flipbook",
+            "blend": true,
+            "recolor": true
+          },
+          {
+            "node": "ramp",
+            "input": "luma",
+            "gradient": "element"
+          }
+        ]
+      },
+      "recolors_glow": {
+        "nodes": [
+          {
+            "node": "flipbook",
+            "blend": true,
+            "recolor": true
+          },
+          {
+            "node": "ramp",
+            "input": "luma",
+            "gradient": "element"
+          },
+          {
+            "node": "soft",
+            "distance": 0.3
+          },
+          {
+            "node": "emissive",
+            "intensity": 1.5
+          }
+        ]
+      },
+      "clip_colour": {
+        "nodes": [
+          {
+            "node": "flipbook",
+            "blend": true
+          }
+        ]
       }
     }
   },
@@ -334,6 +412,23 @@
             ]
           }
         ]
+      },
+      "recolors": {
+        "nodes": [
+          {
+            "node": "flipbook",
+            "blend": true,
+            "recolor": true
+          }
+        ]
+      },
+      "clip_colour": {
+        "nodes": [
+          {
+            "node": "flipbook",
+            "blend": true
+          }
+        ]
       }
     },
     "cases": [
@@ -355,6 +450,16 @@
       {
         "name": "no material is tinted",
         "material": null,
+        "tints": true
+      },
+      {
+        "name": "flipbook that recolours keeps its white gradient (the ramp carries the colour)",
+        "material": "recolors",
+        "tints": false
+      },
+      {
+        "name": "flipbook in clip colour is tinted",
+        "material": "clip_colour",
         "tints": true
       }
     ]

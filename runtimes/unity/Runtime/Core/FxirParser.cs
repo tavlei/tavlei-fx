@@ -176,7 +176,10 @@ namespace Tavlei.Fx.Core
             var o = new FxMaterialNode { Node = node };
             switch (node)
             {
-                case "flipbook": o.Blend = Bool(n, "blend", path); break;
+                case "flipbook":
+                    o.Blend = Bool(n, "blend", path);
+                    if (n["recolor"] != null) o.Recolor = Bool(n, "recolor", path);
+                    break;
                 case "distortion":
                     o.Strength = Num(n, "strength", path);
                     o.Scale = Num(n, "scale", path);

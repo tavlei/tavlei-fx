@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:36:28.015Z",
+  "critic": "opus",
+  "fxHash": "615eecf287c60a958f04afedc0c0890f45b4b953d9ecbaab792f6635229af3b2",
+  "key": {
+    "id": "slash/claw",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/claw",
+    "fixes": [
+      {
+        "change": "Frames 2-4 and 9 show a single big arc (arc recipe) at a different place than the rakes; make the whole swing three parallel rake marks from start to end, one position.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Stagger the three rakes by about one frame each so they read as fingers raking, then fade together after impact.",
+        "criterion": "timing_weight",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Peak frames 5-8 read as three parallel rakes, but frames 2-4 and 9 show one large single crescent in another place, which reads as a generic slash. The jump from the frame 4 arc to the frame 5 rakes is a pop.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
