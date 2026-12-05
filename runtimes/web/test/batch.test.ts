@@ -115,3 +115,21 @@ describe('shared batching', () => {
     expect(drawing(scene)).toBe((a as unknown as { systems: unknown[] }).systems.length);
   });
 });
+
+describe('lane update', () => {
+  it('steps each system once per step, its first included', () => {
+    // quarks re-registers a system with its renderer on its first update (neededToUpdateRender). A Set/Map forEach
+    // visits the re-added entry again, so the first step used to advance every system twice (coin ring 2 dt old).
+    const fx = structuredClone(beam) as unknown as Fxir;
+    const scene = new THREE.Scene();
+    const inst = playFx(fx, { from: [0, 0, 0], to: [2, 0, 0] });
+    scene.add(inst.object);
+    const systems = (inst as unknown as { systems: { particleNum: number; particles: { age: number }[] }[] }).systems;
+    for (let step = 1; step <= 3; step++) {
+      inst.step(DT);
+      const ages = systems.flatMap((s) => s.particles.slice(0, s.particleNum).map((p) => p.age));
+      expect(ages.length).toBeGreaterThan(0);
+      for (const a of ages) expect(a).toBeCloseTo(step * DT, 9);
+    }
+  });
+});
