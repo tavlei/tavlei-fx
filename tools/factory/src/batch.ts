@@ -11,7 +11,7 @@ import type { CritiqueInput } from './critic-common';
 import { authorBriefPath, batchRoot, defaultElement, engineRoot } from './layout';
 import { claim, mainCheckout, nextJobs, pruneClaims, readClaims, type CatalogCell } from './queue';
 import { BatchManifest, readRecord, writeRecord, type BatchJob, type CheckReport, type CheckResult, type Review, type Rules } from './records';
-import { repoRoot, variantPath } from './repo';
+import { fxHash, repoRoot, variantPath } from './repo';
 
 export type Exec = (cmd: string, args: string[], opts: { cwd: string }) => { code: number; out: string };
 
@@ -153,8 +153,13 @@ export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<
     }
   }
   for (const j of work) {
-    j.state = 'authored';
     const fxPath = join(root, variantPath(j.key));
+    if (j.rounds > 0 && existsSync(fxPath)) {
+      // Sent back by a critic: wait until the author has changed the effect (a new round needs a new effect hash).
+      const last = loadReviews(root, j.key).filter((r) => r.round === j.rounds && !('error' in r.result)).pop();
+      if (last && last.fxHash === fxHash(fxPath)) continue;
+    }
+    j.state = 'authored';
     if (!existsSync(fxPath)) {
       j.note = `fix: fx:build wrote no ${variantPath(j.key)}`;
       continue;

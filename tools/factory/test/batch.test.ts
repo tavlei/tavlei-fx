@@ -5,7 +5,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { nextBatchId, newBatch, runBatch, type Exec } from '../src/batch';
 import { readClaims, type CatalogCell } from '../src/queue';
 import { BatchManifest, readRecord, writeRecord, type CheckReport, type Review } from '../src/records';
-import { repoRoot } from '../src/repo';
+import { fxHash, repoRoot } from '../src/repo';
 
 const tmp = mkdtempSync(join(tmpdir(), 'factory-batch-'));
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
@@ -163,6 +163,30 @@ describe('runBatch', () => {
     expect(j.state).toBe('critic'); // a Jev pass never makes the variant passed
     expect(existsSync(join(root, 'out/factory/b001-toon/critic/a/one/toon/round-1.md'))).toBe(true);
     expect(res.actions.join('\n')).toMatch(/a\/one\/toon: critic: round 1/);
+  });
+
+  it('a job sent back by a critic is not re-checked or re-critiqued until the effect changes', async () => {
+    const root = batchRepo();
+    const mPath = join(root, 'factory/batches/b001-toon.yaml');
+    const m = readRecord(mPath, BatchManifest);
+    m.jobs[0]!.rounds = 1;
+    writeRecord(mPath, m);
+    const fx = join(root, 'effects/a/one/toon.fx.json');
+    const s = { readability: 5, value_colour: 7, timing_weight: 7, layering_richness: 7, style_fidelity: 7, technical: 7 };
+    writeRecord(join(root, 'factory/reviews/a/one/toon/round-1-opus.json'), {
+      v: 1, key, fxHash: fxHash(fx), round: 1, critic: 'opus', model: 'opus', at: 'now',
+      result: { effect_id: 'a/one', style: 'toon', round: 1, scores: s, mean: 6.7, style_checks: [], light_bg_ok: true, verdict: 'revise', fixes: [{ criterion: 'readability', layer: null, change: 'brighter core' }], notes: '' },
+    });
+    const opts = { root, exec: renderStub(root), log, filter: 'off' as const, check: (dir: string) => report(dir.split(/[\\/]/).pop()!, false), templateRoot: repoRoot() };
+    const res = await runBatch('b001-toon', opts);
+    expect(res.manifest.jobs[0]!.state).toBe('briefed');
+    expect(calls.some((c) => c.args.includes('render:all'))).toBe(false);
+    expect(res.actions.join('\n')).toMatch(/a\/one\/toon: fix: critic round 1 \(opus\): brighter core/);
+    // the author changes the effect: now it is checked and goes to round 2
+    writeFileSync(fx, JSON.stringify({ id: 'a/one', style: 'toon', defaultElement: 'fire', fixed: true }));
+    const res2 = await runBatch('b001-toon', opts);
+    expect(res2.manifest.jobs[0]!.state).toBe('critic');
+    expect(res2.actions.join('\n')).toMatch(/a\/one\/toon: critic: round 2/);
   });
 
   it('a Jev reject sends the job back to the author with the round counted', async () => {
