@@ -62,8 +62,9 @@ namespace Tavlei.Fx.Modules
                 }
                 buf[i].startSize = c.x * size.Evaluate(f);
             }
-            ps.SetParticles(buf, n);
+            // custom data first: SetParticles kills particles with no lifetime left, and a longer custom list throws
             if (size != null) ps.SetCustomParticleData(custom, ParticleSystemCustomData.Custom1);
+            ps.SetParticles(buf, n);
             return buf;
         }
     }
