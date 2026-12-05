@@ -92,9 +92,51 @@ namespace Tavlei.Fx.Core
         /// <summary>Supersamples per axis for the hard masks (alpha = covered samples / 16).</summary>
         private const int SS = 4;
 
-        /// <summary>Alpha bytes, row-major, y down. Same formula as spec/src/semantics/textures.ts.</summary>
-        public static byte[] Alpha(string name, int size)
+        /// <summary>Engine size (px) of the soft textures; same as SOFT_TEXTURE_SIZE in TS.</summary>
+        public const int SoftSize = 64;
+        /// <summary>Engine size (px) of the hard masks (crisp toon edges on big quads); same as HARD_TEXTURE_SIZE in TS.</summary>
+        public const int HardSize = 512;
+        /// <summary>Sizes from which hard masks take the corner shortcut; same as QUICK_COVERAGE_MIN_SIZE in TS.</summary>
+        public const int QuickCoverageMinSize = 256;
+
+        /// <summary>True for the hard-edged masks (they carry a mip chain, <see cref="Mips"/>).</summary>
+        public static bool IsHardMask(string name) => IsHard(name);
+
+        /// <summary>Engine texture size of a procedural texture: the same in every runtime.</summary>
+        public static int Size(string name) => IsHard(name) ? HardSize : SoftSize;
+
+        /// <summary>Mip chain of a mask, level 0 = size, down to 1 px; each level is the mask built at that size (as
+        /// proceduralMips in TS), so every engine uploads the same bytes.</summary>
+        public static byte[][] Mips(string name, int size)
         {
+            var levels = new System.Collections.Generic.List<byte[]>();
+            for (var s = size; s >= 1; s /= 2) levels.Add(Alpha(name, s));
+            return levels.ToArray();
+        }
+
+        /// <summary>Covered supersamples of a hard-mask texel; same rule as covered() in TS (corner shortcut when quick).</summary>
+        private static int Covered(string name, int x, int y, double c, bool quick)
+        {
+            if (quick)
+            {
+                var x0 = (x + 0.5 / SS - c) / c;
+                var x1 = (x + (SS - 0.5) / SS - c) / c;
+                var y0 = (y + 0.5 / SS - c) / c;
+                var y1 = (y + (SS - 0.5) / SS - c) / c;
+                var k = InsideHard(name, x0, y0);
+                if (InsideHard(name, x1, y0) == k && InsideHard(name, x0, y1) == k && InsideHard(name, x1, y1) == k) return k ? SS * SS : 0;
+            }
+            var n = 0;
+            for (var j = 0; j < SS; j++)
+                for (var i = 0; i < SS; i++)
+                    if (InsideHard(name, (x + (i + 0.5) / SS - c) / c, (y + (j + 0.5) / SS - c) / c)) n++;
+            return n;
+        }
+
+        /// <summary>Alpha bytes, row-major, y down. Same formula as spec/src/semantics/textures.ts.</summary>
+        public static byte[] Alpha(string name, int size, bool exact = false)
+        {
+            var quick = !exact && size >= QuickCoverageMinSize;
             if (name != "soft_circle" && name != "ring" && name != "spark" && name != "noise" && !IsHard(name))
                 throw new FxirException("texture", "unknown texture \"" + name + "\", expected soft_circle | ring | spark | noise | disc | ring_hard | star | puff | streak | crescent | flash");
             var o = new byte[size * size];
@@ -103,14 +145,7 @@ namespace Tavlei.Fx.Core
                 for (var x = 0; x < size; x++)
                 {
                     double a;
-                    if (IsHard(name))
-                    {
-                        var n = 0;
-                        for (var j = 0; j < SS; j++)
-                            for (var i = 0; i < SS; i++)
-                                if (InsideHard(name, (x + (i + 0.5) / SS - c) / c, (y + (j + 0.5) / SS - c) / c)) n++;
-                        a = (double)n / (SS * SS);
-                    }
+                    if (IsHard(name)) a = (double)Covered(name, x, y, c, quick) / (SS * SS);
                     else if (name == "noise") a = ValueNoise((double)x / size, (double)y / size);
                     else if (name == "spark")
                     {

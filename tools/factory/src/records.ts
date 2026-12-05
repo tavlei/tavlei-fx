@@ -111,6 +111,8 @@ export const BatchJob = z.object({
   rounds: z.number().int().min(0),
   checks: z.array(CheckResult).optional(),
   note: str.optional(),
+  /** fxHash of the effect when it was last rendered by `batch run`; a different current hash means the job is stale. */
+  renderedHash: str.optional(),
 });
 export type BatchJob = z.infer<typeof BatchJob>;
 

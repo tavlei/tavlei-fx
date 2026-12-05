@@ -3,9 +3,11 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   advanceClock, anchorPosition, applyStatus, mulberry32, phaseActive, proceduralMesh, proceduralTexture, requestStop,
-  shakeOffset, startClock, triggerProc, validateFxir, valueNoise,
+  shakeOffset, startClock, triggerProc, validateFxir, valueNoise, proceduralMips, textureSize, HARD_TEXTURE_SIZE,
+  SOFT_TEXTURE_SIZE,
   type ClockState, type Fxir, type FxEvent, type PhaseName, type StatusState,
 } from '../src/index';
+import { HARD_MASKS } from '../src/semantics/textures';
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const load = (f: string) => JSON.parse(readFileSync(here(`../test-vectors/${f}`), 'utf8'));
@@ -158,4 +160,36 @@ describe('mesh vectors', () => {
       expect(checked).toBeGreaterThan(0);
     }),
   );
+});
+
+describe('hard mask sizes and mips', () => {
+  it('hard masks are HARD_TEXTURE_SIZE with a full mip chain, soft ones SOFT_TEXTURE_SIZE', () => {
+    expect(textureSize('ring_hard')).toBe(HARD_TEXTURE_SIZE);
+    expect(textureSize('soft_circle')).toBe(SOFT_TEXTURE_SIZE);
+    const mips = proceduralMips('disc', 16);
+    expect(mips.map((m) => m.length)).toEqual([256, 64, 16, 4, 1]);
+    expect(mips[1]).toEqual(proceduralTexture('disc', 8));
+  });
+
+  // the corner shortcut is a speed-up only: at the size engines build it gives the same bytes as counting every sample
+  for (const name of HARD_MASKS)
+    it(`${name}: quick coverage equals exact coverage at ${HARD_TEXTURE_SIZE} px`, () => {
+      const quick = proceduralTexture(name, HARD_TEXTURE_SIZE);
+      const exact = proceduralTexture(name, HARD_TEXTURE_SIZE, true);
+      let diff = 0;
+      for (let i = 0; i < quick.length; i++) if (quick[i] !== exact[i]) diff++;
+      expect(diff).toBe(0);
+    });
+});
+
+describe('hard mask bytes (test-vectors/hard-masks.json, shared with Unity)', () => {
+  const hm = load('hard-masks.json');
+  const fnv = (bufs: Uint8Array[]) => {
+    let h = 0x811c9dc5;
+    for (const b of bufs) for (const x of b) h = Math.imul(h ^ x, 0x01000193) >>> 0;
+    return h.toString(16).padStart(8, '0');
+  };
+  it('engine size matches the vector', () => expect(hm.size).toBe(HARD_TEXTURE_SIZE));
+  for (const name of HARD_MASKS)
+    it(`${name}: mip chain hash`, () => expect(fnv(proceduralMips(name, hm.size))).toBe(hm.fnv1a[name]));
 });

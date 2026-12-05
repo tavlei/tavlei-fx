@@ -1,0 +1,13 @@
+{
+  "about": "FNV-1a 32 (hex) over every mip level (level 0 first, row-major, y down) of each hard mask at its engine size. Every runtime builds these bytes (spec/src/semantics/textures.ts proceduralMips; Unity ProceduralTextures.Mips).",
+  "size": 512,
+  "fnv1a": {
+    "disc": "768e59fa",
+    "ring_hard": "758cee3b",
+    "star": "e22d981f",
+    "puff": "61a5dc84",
+    "streak": "8f2f2f73",
+    "crescent": "e9e375a9",
+    "flash": "2f53a7b3"
+  }
+}
