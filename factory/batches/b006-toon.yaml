@@ -256,8 +256,8 @@ jobs:
       id: projectile/tracer
       style: toon
     renderedHash: 2639709d3b46106ac511d96f826ffcbd97616655da909bbdeb5c1502f848d8eb
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - muzzle/cannon:fire:toon:basic
       - muzzle/cannon:physical:toon:basic

@@ -3,14 +3,14 @@
   "style": "toon",
   "round": 4,
   "scores": {
-    "readability": 7,
+    "readability": 8,
     "value_colour": 7,
     "timing_weight": 7,
     "layering_richness": 7,
-    "style_fidelity": 6,
+    "style_fidelity": 7,
     "technical": 7
   },
-  "mean": 6.8,
+  "mean": 7.2,
   "style_checks": [
     {
       "check": "<= 4 colour bands",
@@ -34,18 +34,7 @@
     }
   ],
   "light_bg_ok": true,
-  "verdict": "revise",
-  "fixes": [
-    {
-      "criterion": "style_fidelity",
-      "layer": null,
-      "change": "Drop the f2 ring drawn around the star (reads as a ship's wheel/badge); keep only the f3 expanding ring, thinner, starting at the flash edge"
-    },
-    {
-      "criterion": "readability",
-      "layer": null,
-      "change": "Scale the f1-f3 flash and flame cone ~1.5x so a cannon out-weighs the gun muzzle; add a forward-pointing flame lobe, not a round disc, at the barrel"
-    }
-  ],
-  "notes": "Smoke is now grey and cools to dark grey f4-f11 with orange only at f3-f5, and 3-4 sparks fly out f4-f5, so the audit's saturated-smoke fault is gone. But f2 is a star inside a thick orange ring, which reads as a wheel or compass badge, and the flash/flame (f1-f3) is still small for a cannon. Light bg (f3) adds a grey halo on the ring but reads."
+  "verdict": "pass",
+  "fixes": [],
+  "notes": "The wheel ring is gone: f2 is now a bigger flash with a forward flame lobe and f3 a thin expanding ring with flame puffs, so the cannon now outweighs the gun. Smoke is grey and cools to dark grey (f4-f11); 7s on V/T/L/S/Tc because the f2 star is still pasted over a round blob, the f8-f11 smoke splits into odd twin columns, and the sparks (f4-f5) are thin. Light bg reads."
 }
