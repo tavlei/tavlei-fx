@@ -75,22 +75,65 @@ function insideHard(name: HardMask, px: number, py: number): boolean {
   return PUFF_LOBES.some(([cx, cy, r]) => (px - cx) * (px - cx) + (py - cy) * (py - cy) <= r * r);
 }
 
+/** Texture size (px) of the soft procedural textures (soft_circle, ring, spark, noise). */
+export const SOFT_TEXTURE_SIZE = 64;
+/** Texture size (px) of the hard masks: at 64 px a nova-sized ring (~300 px on the 512 px rig frame) magnified each texel
+ * ~5x, so bilinear sampling drew a 5-9 px blurred, stair-stepped edge. 256 keeps the 10-90 % ramp at the metric's floor
+ * for a ~340 px quad (256 left it ~30 % wider; tools/render/test/mask-edge.test.ts). 512 is a GUESS by Claude, not set
+ * by the owner. */
+export const HARD_TEXTURE_SIZE = 512;
+
+/** Engine texture size (px) of a procedural texture: the same in every runtime. */
+export function textureSize(name: ProceduralTexture): number {
+  return isHard(name) ? HARD_TEXTURE_SIZE : SOFT_TEXTURE_SIZE;
+}
+
+/** True for the hard-edged masks: they carry a mip chain (`proceduralMips`) so small particles do not alias. */
+export const isHardMask = (name: ProceduralTexture): boolean => isHard(name);
+
+/**
+ * Mip chain of a hard mask, level 0 = `size`, down to 1 px. Each level is the mask supersampled at that size (exact
+ * coverage), not a box filter of the level above, so every engine uploads the same bytes for every level.
+ */
+export function proceduralMips(name: ProceduralTexture, size: number): Uint8Array[] {
+  const out: Uint8Array[] = [];
+  for (let s = size; s >= 1; s = Math.floor(s / 2)) out.push(proceduralTexture(name, s));
+  return out;
+}
+
 /** Supersamples per axis for the hard masks: a 1 px anti-aliased edge (alpha = covered samples / 16). */
 const SS = 4;
 
-/** Alpha bytes, row-major, y down. */
-export function proceduralTexture(name: ProceduralTexture, size: number): Uint8Array {
+/** Covered supersamples of texel (x, y) of a hard mask, 0..SS². `quick`: when the four corner samples agree the texel is
+ * taken as all in or all out (no shape feature is narrower than a texel at the sizes it is used for; the spec test
+ * checks it equals the full count at HARD_TEXTURE_SIZE). Runtimes must use the same rule (Unity: ProceduralTextures.cs). */
+function covered(name: HardMask, x: number, y: number, c: number, quick: boolean): number {
+  if (quick) {
+    const x0 = (x + 0.5 / SS - c) / c;
+    const x1 = (x + (SS - 0.5) / SS - c) / c;
+    const y0 = (y + 0.5 / SS - c) / c;
+    const y1 = (y + (SS - 0.5) / SS - c) / c;
+    const k = insideHard(name, x0, y0);
+    if (insideHard(name, x1, y0) === k && insideHard(name, x0, y1) === k && insideHard(name, x1, y1) === k) return k ? SS * SS : 0;
+  }
+  let n = 0;
+  for (let j = 0; j < SS; j++)
+    for (let i = 0; i < SS; i++) if (insideHard(name, (x + (i + 0.5) / SS - c) / c, (y + (j + 0.5) / SS - c) / c)) n++;
+  return n;
+}
+
+/** Sizes from which hard masks take the corner shortcut (`covered`); smaller sizes (and the test vectors) count all. */
+export const QUICK_COVERAGE_MIN_SIZE = 256;
+
+/** Alpha bytes, row-major, y down. `exact` counts every supersample (tests). */
+export function proceduralTexture(name: ProceduralTexture, size: number, exact = false): Uint8Array {
+  const quick = !exact && size >= QUICK_COVERAGE_MIN_SIZE;
   const out = new Uint8Array(size * size);
   const c = size / 2;
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++) {
       let a: number;
-      if (isHard(name)) {
-        let n = 0;
-        for (let j = 0; j < SS; j++)
-          for (let i = 0; i < SS; i++) if (insideHard(name, (x + (i + 0.5) / SS - c) / c, (y + (j + 0.5) / SS - c) / c)) n++;
-        a = n / (SS * SS);
-      } else if (name === 'noise') a = valueNoise(x / size, y / size);
+      if (isHard(name)) a = covered(name, x, y, c, quick) / (SS * SS); else if (name === 'noise') a = valueNoise(x / size, y / size);
       else if (name === 'spark') a = clamp01(1 - Math.abs((x + 0.5 - c) / c)) * clamp01(1 - 4 * Math.abs((y + 0.5 - c) / c)) ** 2;
       else {
         const r = Math.hypot(x + 0.5 - c, y + 0.5 - c) / c;

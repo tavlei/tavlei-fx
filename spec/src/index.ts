@@ -12,7 +12,9 @@ export { stopFade, stopEmitters, stopParticle } from './semantics/stop';
 export { mulberry32, shakeOffset } from './semantics/shake';
 export { proceduralMesh, type MeshData } from './semantics/meshes';
 export { anchorPosition, type Vec3 } from './semantics/motion';
-export { proceduralTexture, valueNoise, ihash } from './semantics/textures';
+export {
+  proceduralTexture, proceduralMips, textureSize, isHardMask, HARD_TEXTURE_SIZE, SOFT_TEXTURE_SIZE, valueNoise, ihash,
+} from './semantics/textures';
 export { stretchedLength, blendPixel, srgbToLinear, linearToSrgb } from './semantics/render';
 export { defineEffect } from './dsl';
 export { buildEffects, checkEffects, buildAll, checkAll, checkPublished, stringifyFxir } from './build';
