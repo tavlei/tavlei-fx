@@ -36,41 +36,35 @@ function em(o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Em
   };
 }
 
-const ERUPT = 0.55; // impact phase start: the geyser erupts
+const ERUPT = 0.42; // impact phase start: the geyser erupts
 /** Rider: thrown up at V, slowed by G, it reaches the top (V^2 / 2G = 1.15 m) after V / G = 0.44 s and dies there. */
-const V = 5.2;
-const G = 11.75;
+const V = 8.2;
+const G = 29.3;
 const STAND_POP: [number, number][] = [[0, 0.4], [0.06, 1.3], [0.14, 0.9], [0.22, 1], [0.75, 1], [1, 0.6]];
-const stand = { sub: true, space: 'world' as const, lifetime: 0.62, speed: 0, velocity: [0, -0.01, 0] as [number, number, number] };
+const stand = { sub: true, space: 'world' as const, lifetime: 0.85, speed: 0, velocity: [0, -0.01, 0] as [number, number, number] };
 
 const build = ({ p, ol, mid, flavor }: Look): Emitter[] => [
   // ---- Anticipation: the sigil opens and charges in steps.
   em({
-    id: 'sig_back', phase: 'anticipation', lifetime: 1.35, size: 2.55,
+    id: 'sig_back', phase: 'anticipation', lifetime: 1.0, size: 2.55,
     colorOverLifetime: bandsAt([[0, ol, 0.9], [0.45, ol, 0.45], [0.7, ol, 0.2]]),
     sizeOverLifetime: [[0, 0.3], [0.05, 1.12], [0.1, 1], [1, 1]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'sig_fill', phase: 'anticipation', lifetime: 0.6, size: 2.2,
-    colorOverLifetime: bandsAt([[0, p[2], 0.16], [0.4, p[2], 0.28], [0.75, p[3], 0.42]]),
-    sizeOverLifetime: [[0, 0.3], [0.1, 1], [1, 1]],
-    render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
-  }),
-  em({
-    id: 'sig_glyph', phase: 'anticipation', lifetime: 0.95, size: 1.9, rotation: 0, bursts: [{ time: 0.05, count: 1 }],
+    id: 'sig_glyph', phase: 'anticipation', lifetime: 0.65, size: 1.9, rotation: 0, bursts: [{ time: 0.05, count: 1 }],
     colorOverLifetime: bandsAt([[0, p[1], 0.85], [0.37, p[3], 1], [0.58, p[2], 0.5], [0.8, p[2], 0.25]]),
     sizeOverLifetime: [[0, 0.2], [0.08, 1.15], [0.16, 1], [0.54, 1.05], [0.6, 1.2], [1, 1.25]],
     render: { mode: 'horizontal', texture: 'flash', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'sig_inner', phase: 'anticipation', lifetime: 0.85, size: 1.25, bursts: [{ time: 0.1, count: 1 }],
+    id: 'sig_inner', phase: 'anticipation', lifetime: 0.62, size: 1.25, bursts: [{ time: 0.1, count: 1 }],
     colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[4], 1], [0.56, p[3], 0.7], [0.8, p[2], 0.3]]),
     sizeOverLifetime: [[0, 0.2], [0.1, 1.15], [0.2, 1], [0.48, 0.9], [0.56, 1.35], [1, 1.6]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'sig_ring', phase: 'anticipation', lifetime: 1.35, size: 2.35,
+    id: 'sig_ring', phase: 'anticipation', lifetime: 1.0, size: 2.35,
     colorOverLifetime: bandsAt([[0, p[2], 1], [0.21, p[3], 1], [0.37, p[4], 1], [0.48, p[2], 0.45]]),
     sizeOverLifetime: [[0, 0.3], [0.05, 1.12], [0.1, 1], [1, 1]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },

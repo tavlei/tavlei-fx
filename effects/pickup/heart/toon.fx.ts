@@ -35,7 +35,7 @@ const RIM_ARC = 88;
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 
 /** Lub-dub: two scale pops early in each beat, then rest. */
-const BEAT_CURVE: [number, number][] = [[0, 1], [0.07, 1.16], [0.15, 0.98], [0.22, 1.09], [0.3, 1], [1, 1]];
+const BEAT_CURVE: [number, number][] = [[0, 0.94], [0.07, 1.16], [0.15, 0.98], [0.22, 1.09], [0.3, 1], [0.92, 1], [1, 0.94]];
 
 /** A flat petal mesh, tip on the particle, pointing up and turned `turn` degrees (+ = to the left on screen). */
 const petal = (arc: number, turn: number, blend: 'alpha' | 'additive' = 'alpha') => ({
@@ -61,7 +61,9 @@ const em = (o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'colorOverLi
 });
 
 /** One heart beat particle per beat (a little overlap at the hand-over, same size there, so no gap). */
-const beat = { loop: true, maxParticles: 3, lifetime: BEAT + 0.02, rate: 1.3, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: BEAT_CURVE };
+/** Bob: each beat the heart hops ~0.06 up and settles back on the spot by the next beat (launch + gravity). */
+const HOP = { space: 'world' as const, velocity: [0, 0.3, 0] as [number, number, number], gravity: 0.75 };
+const beat = { loop: true, maxParticles: 3, lifetime: BEAT + 0.02, rate: 1.3, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: BEAT_CURVE, ...HOP };
 
 const build = (p: Palette): Emitter[] => [
   // Rays: thin flat rays fan up from the heart's tip behind it, pop in at random angles and fade (holy light; the
@@ -90,6 +92,15 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 0], [0.15, 1.15], [0.3, 1], [0.8, 0.9], [1, 0]],
     render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
   }),
+  // Rising sparks: small stars float up from around the heart and step down in value as they go.
+  em({
+    id: 'sparks', phase: 'loop', loop: true, maxParticles: 6, lifetime: [0.6, 0.75], size: [0.07, 0.1], rate: 5,
+    bursts: [{ time: 0.1, count: 1 }], shape: { type: 'circle', radius: 0.22 }, space: 'world', velocity: [0, 0.85, 0],
+    rotation: [-15, 15],
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
+    sizeOverLifetime: [[0, 0], [0.15, 1.2], [0.35, 1], [1, 0]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+  }),
   // Twinkles: tiny stars that pop on and off around the heart between beats.
   em({
     id: 'twinkles', phase: 'loop', loop: true, maxParticles: 4, lifetime: [0.28, 0.36], size: [0.08, 0.11], rate: 2.5,
@@ -113,10 +124,10 @@ const build = (p: Palette): Emitter[] => [
   })),
   // Collect: a thin halo ring snaps out around the heart and thins away.
   em({
-    id: 'ring', phase: 'proc', lifetime: 0.34, size: 1.0, bursts: [{ time: 0.03, count: 1 }], space: 'world',
+    id: 'ring', phase: 'proc', lifetime: 0.28, size: 1.0, bursts: [{ time: 0.03, count: 1 }], space: 'world',
     velocity: [0, 0.6, 0],
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.2, p[2], 0.85], [0.55, p[2], 0.4]]),
-    sizeOverLifetime: [[0, 0.25], [0.35, 1.05], [1, 1.2]],
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.6, p[2], 1]]),
+    sizeOverLifetime: [[0, 0.25], [0.35, 1.05], [0.8, 1.15], [1, 0.9]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   // Collect: short gold rays burst out from the heart, stretched along their flight, stepping down in value.

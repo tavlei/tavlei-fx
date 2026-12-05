@@ -1,9 +1,14 @@
-// status/shock, toon, lightning: a shocked unit. Loop: short jagged arcs crawl over the body (thin stretched streaks with
-// very short lives, jerked around by high-frequency noise so each one zig-zags and twitches), on darker indigo backing
-// arcs so they read on light ground; pale yellow crackle sparks pop and blink; a low steady blue glow. Proc (the
-// shock starts or is re-applied): a zap burst: a one-frame white six-ray flash pops, bolts shoot out from the body and
-// yellow sparks scatter. Outro: one last small dim zap, a few sputtering arcs and a faint grey-blue haze. Basic tier: small,
-// low saturation. Numbers are art, tuned by eye on the factory renders; none is a target.
+// status/shock, toon, lightning: a shocked unit. Loop: thick zigzag bolts crackle over the body in beats with gaps
+// (a crackle, a pause, a double crackle...). Each bolt is three hard bands: a dark indigo outline, a blue mid band and a
+// near-white core, so it reads on light ground too. Pale yellow crackle stars blink on the beats. Proc (the shock starts
+// or is re-applied): a zap burst: an outlined six-ray flash pops white for a frame, a cluster of bolts cracks around the
+// body and yellow sparks scatter and fall. Outro: one last small dim zap, a last bolt and a light grey-blue haze.
+// Basic tier: small, low saturation. Numbers are art, tuned by eye on the factory renders; none is a target.
+//
+// How a bolt is drawn: a stretched streak reaches from the particle back against its velocity, so a 3-segment zigzag
+// P0-P1-P2-P3 is an invisible seed born at P1 that spawns (on birth) segment A (P1 back to P0) and B (P1 back to P2),
+// then flies to P2 in 1/20 s and spawns (on death) segment C (P2 back to P3): the bolt cracks out in two steps. Segments barely move (0.25 m/s),
+// their length is set by `stretch`; outline, mid and core share one path and differ only in width.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -25,40 +30,67 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const LOOP_END = 1.8;
 const END = 2.4;
 
-/** High-frequency jerk: arcs change direction several times in their short life (the zig-zag). */
-const jerk = { strength: 0.07, frequency: 12, scrollSpeed: 6, octaves: 2 as const };
-
 const em = (o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
   anchor: 'source', loop: false, maxParticles: 16, speed: 0, rate: 0, bursts: [], shape: { type: 'point' }, space: 'world', ...o,
 });
 
-/** One kinked arc: a stretched streak moving along `v` (no radial speed, so arcs keep their heading wherever they spawn
- * on the body) plus a sub streak born at its head moving along `kink`: the two meet at a sharp corner. */
-const arc = (id: string, v: [number, number, number], kink: [number, number, number], size: [number, number], rate: number,
-  colors: Gradient): Emitter[] => [
-  em({
-    id, phase: 'loop', loop: true, lifetime: [0.07, 0.1], size, rate, maxParticles: 6, velocity: v,
-    shape: { type: 'sphere', radius: 0.4 }, noise: jerk, subEmitters: [{ trigger: 'birth', emitter: `${id}_kink` }],
-    colorOverLifetime: colors, sizeOverLifetime: [[0, 0.6], [0.2, 1.2], [1, 0.75]],
-    render: { mode: 'stretched', stretch: 0.11, texture: 'streak', blend: 'alpha', intensity: 1 },
-  }),
-  em({
-    id: `${id}_kink`, sub: true, lifetime: [0.07, 0.1], size, maxParticles: 6, velocity: kink, bursts: [{ time: 0, count: 1 }],
-    noise: jerk, colorOverLifetime: colors, sizeOverLifetime: [[0, 0.6], [0.2, 1.2], [1, 0.75]],
-    render: { mode: 'stretched', stretch: 0.08, texture: 'streak', blend: 'alpha', intensity: 1 },
-  }),
-];
+type P2 = [number, number];
+/** Zigzag bolt shapes P0..P3 (metres, x right, y up): leaning right, its mirror, and a turned one. */
+const SHAPES: Record<string, [P2, P2, P2, P2]> = {
+  r: [[-0.3, 0.36], [0.2, 0.2], [-0.16, -0.1], [0.32, -0.32]],
+  l: [[0.3, 0.36], [-0.2, 0.2], [0.16, -0.1], [-0.32, -0.32]],
+  t: [[-0.36, -0.3], [-0.2, 0.2], [0.1, -0.16], [0.32, 0.32]],
+};
+const SEG_SPEED = 0.25;
+const SEED_LIFE = 0.05;
+const BOLT_LIFE = 0.12;
+/** Band widths (quad size; the streak's visible thickness is about a quarter of it). */
+const WIDTH = { o: 0.42, m: 0.28, c: 0.13 } as const;
+
+const sub = (a: P2, b: P2): P2 => [a[0] - b[0], a[1] - b[1]];
+const len = (v: P2) => Math.hypot(v[0], v[1]);
+
+/** The 9 segment sub emitters of one bolt shape (3 segments x outline / mid / core). */
+const segments = (shape: string, p: Palette): Emitter[] => {
+  const [p0, p1, p2, p3] = SHAPES[shape]!;
+  const segs: [string, P2][] = [['a', sub(p1, p0)], ['b', sub(p1, p2)], ['c', sub(p2, p3)]];
+  const bands = {
+    o: { order: 0, colors: bandsAt([[0, p[1], 1]]) },
+    m: { order: 1, colors: bandsAt([[0, p[2], 1]]) },
+    c: { order: 2, colors: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]) },
+  };
+  return segs.flatMap(([seg, d]) =>
+    (['o', 'm', 'c'] as const).map((band) => {
+      const l = len(d);
+      return em({
+        id: `bolt_${shape}_${seg}${band}`, sub: true, lifetime: seg === 'c' ? BOLT_LIFE : BOLT_LIFE + SEED_LIFE, size: WIDTH[band], maxParticles: 8,
+        velocity: [(d[0] / l) * SEG_SPEED, (d[1] / l) * SEG_SPEED, 0], bursts: [{ time: 0, count: 1 }],
+        colorOverLifetime: bands[band].colors,
+        render: { mode: 'stretched', stretch: +((l - WIDTH[band]) / SEG_SPEED).toFixed(3), texture: 'streak', blend: 'alpha',
+          intensity: 1, order: bands[band].order },
+      });
+    }),
+  );
+};
+
+/** An invisible seed that draws one bolt of `shape` per particle (see the header). */
+const seed = (id: string, shape: string, o: Partial<Emitter>): Emitter => {
+  const [, p1, p2] = SHAPES[shape]!;
+  const d = sub(p2, p1);
+  const birth = ['a', 'b'].flatMap((s) => ['o', 'm', 'c'].map((b) => ({ trigger: 'birth' as const, emitter: `bolt_${shape}_${s}${b}` })));
+  const death = ['o', 'm', 'c'].map((b) => ({ trigger: 'death' as const, emitter: `bolt_${shape}_c${b}` }));
+  return em({
+    id, lifetime: SEED_LIFE, size: 0.01, maxParticles: 8, velocity: [d[0] / SEED_LIFE, d[1] / SEED_LIFE, 0],
+    subEmitters: [...birth, ...death], colorOverLifetime: bandsAt([[0, '#ffffff', 0]]),
+    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1 },
+    ...o,
+  });
+};
+
+/** Crackle beats over one loop period (s): six crackles of three quick bolts (one per shape), short gaps between. */
+const beats = (times: number[]) => times.map((time) => ({ time, count: 1 }));
 
 const build = (p: Palette): Emitter[] => [
-  // Low steady blue glow on the body (the only soft layer). Additive, low alpha.
-  em({
-    id: 'glow', phase: 'loop', loop: true, lifetime: [0.3, 0.4], size: [0.85, 0.95], rate: 14, maxParticles: 8,
-    bursts: [{ time: 0, count: 3 }],
-    colorOverLifetime: [
-      { t: 0, color: p[2], a: 0 }, { t: 0.25, color: p[2], a: 0.07 }, { t: 0.75, color: p[2], a: 0.07 }, { t: 1, color: p[2], a: 0 },
-    ],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
-  }),
   // Outro: a faint grey-blue haze where the charge was.
   em({
     id: 'outro_haze', phase: 'outro', lifetime: [0.5, 0.6], size: [0.16, 0.2], speed: [0.2, 0.4], maxParticles: 4,
@@ -67,17 +99,21 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 0.4], [0.25, 1], [1, 1.25]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
-  // Backing arcs: wider indigo kinked arcs, so the crawl reads on a light background too.
-  ...arc('arcs_back', [-2.2, -1.2, 0.3], [-0.9, 2.3, 0], [0.13, 0.15], 40, bandsAt([[0, p[1], 1], [0.6, p[1], 0.75]])),
-  ...arc('arcs_back2', [2.0, -1.6, -0.3], [1.6, 1.8, 0], [0.13, 0.15], 36, bandsAt([[0, p[1], 1], [0.6, p[1], 0.75]])),
-  // Arcs: thin near-white kinked arcs (a streak plus a kink streak born at its head at another angle: a zig-zag
-  // chevron), at three headings so they never read as a starburst; they blink and cool to blue in a tenth of a second.
-  ...arc('arcs_r', [2.4, 1.3, 0.4], [1.1, -2.4, 0], [0.08, 0.09], 32, bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]])),
-  ...arc('arcs_l', [-2.4, 0.9, -0.4], [-0.7, -2.5, 0], [0.08, 0.09], 32, bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]])),
-  ...arc('arcs_u', [0.5, 2.6, 0], [-2.2, 1.0, 0], [0.08, 0.09], 24, bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]])),
-  // Crackle: small pale-yellow stars pop on the body and blink out.
+  // Bolts: the three zigzag shapes crack on the beats (each seed draws one outlined bolt per beat).
+  seed('beat_r', 'r', { phase: 'loop', loop: true, shape: { type: 'sphere', radius: 0.22 }, bursts: beats([0, 0.47, 0.6, 1.07, 1.3, 1.62]) }),
+  seed('beat_l', 'l', { phase: 'loop', loop: true, shape: { type: 'sphere', radius: 0.22 }, bursts: beats([0.06, 0.35, 0.72, 0.95, 1.36, 1.5]) }),
+  seed('beat_t', 't', { phase: 'loop', loop: true, shape: { type: 'sphere', radius: 0.22 }, bursts: beats([0.12, 0.41, 0.66, 1.01, 1.42, 1.56]) }),
+  // Proc: a cluster of bolts cracks round the body with the flash.
+  seed('zap_r', 'r', { phase: 'proc', shape: { type: 'sphere', radius: 0.3 }, bursts: [{ time: 0.02, count: 2 }] }),
+  seed('zap_l', 'l', { phase: 'proc', shape: { type: 'sphere', radius: 0.3 }, bursts: [{ time: 0.02, count: 2 }] }),
+  seed('zap_t', 't', { phase: 'proc', shape: { type: 'sphere', radius: 0.3 }, bursts: [{ time: 0.1, count: 1 }] }),
+  // Outro: one last bolt.
+  seed('outro_bolt', 'l', { phase: 'outro', shape: { type: 'sphere', radius: 0.15 }, bursts: [{ time: 0.12, count: 1 }] }),
+  ...['r', 'l', 't'].flatMap((shape) => segments(shape, p)),
+  // Crackle: small pale-yellow stars pop on the beats and blink out.
   em({
-    id: 'crackle', phase: 'loop', loop: true, lifetime: [0.1, 0.16], size: [0.12, 0.15], rate: 16, maxParticles: 4,
+    id: 'crackle', phase: 'loop', loop: true, lifetime: [0.2, 0.26], size: [0.12, 0.15], maxParticles: 6,
+    bursts: [0.02, 0.37, 0.62, 0.97, 1.32, 1.52].map((time) => ({ time, count: 2 })),
     rotation: [0, 360], shape: { type: 'sphere', radius: 0.35 },
     colorOverLifetime: bandsAt([[0, SPARK[0], 1], [0.4, SPARK[1], 1], [0.75, SPARK[2], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.25, 1.3], [1, 0.3]],
@@ -88,29 +124,14 @@ const build = (p: Palette): Emitter[] => [
     id: 'zap_flash_back', phase: 'proc', lifetime: 0.2, size: 1.7, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
     colorOverLifetime: bandsAt([[0, p[1], 1], [0.5, p[1], 0.8]]),
     sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [1, 0.5]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
   }),
   // ...and the white flash pops for a frame or two, then shrinks away blue.
   em({
     id: 'zap_flash', phase: 'proc', lifetime: 0.16, size: 1.15, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.8]]),
     sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [1, 0.5]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
-  }),
-  // Proc: bolts shoot out from the body, jerking as they go (backing + light core).
-  em({
-    id: 'zap_bolts_back', phase: 'proc', lifetime: [0.26, 0.32], size: [0.16, 0.2], speed: [2.6, 3.4], maxParticles: 10,
-    bursts: [{ time: 0.02, count: 8 }], shape: { type: 'sphere', radius: 0.15 }, noise: jerk,
-    colorOverLifetime: bandsAt([[0, p[1], 1], [0.65, p[1], 0.6]]),
-    sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [1, 0.4]],
-    render: { mode: 'stretched', stretch: 0.08, texture: 'streak', blend: 'alpha', intensity: 1 },
-  }),
-  em({
-    id: 'zap_bolts', phase: 'proc', lifetime: [0.24, 0.3], size: [0.11, 0.13], speed: [2.8, 3.6], maxParticles: 10,
-    bursts: [{ time: 0.02, count: 8 }], shape: { type: 'sphere', radius: 0.15 }, noise: jerk,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
-    sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [1, 0.4]],
-    render: { mode: 'stretched', stretch: 0.08, texture: 'streak', blend: 'alpha', intensity: 1 },
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
   }),
   // Proc: pale yellow sparks scatter and fall.
   em({
@@ -125,21 +146,13 @@ const build = (p: Palette): Emitter[] => [
     id: 'outro_zap_back', phase: 'outro', lifetime: 0.18, size: 0.85, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
     colorOverLifetime: bandsAt([[0, p[1], 0.9], [0.5, p[1], 0.6]]),
     sizeOverLifetime: [[0, 0.5], [0.2, 1.1], [1, 0.4]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
   }),
   em({
     id: 'outro_zap', phase: 'outro', lifetime: 0.15, size: 0.65, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
     colorOverLifetime: bandsAt([[0, p[3], 0.95], [0.5, p[2], 0.7]]),
     sizeOverLifetime: [[0, 0.5], [0.2, 1.1], [1, 0.4]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
-  }),
-  // Outro: the last sputtering arcs, thinner and bluer.
-  em({
-    id: 'outro_arcs', phase: 'outro', lifetime: [0.06, 0.09], size: [0.07, 0.08], speed: [2.2, 3], rate: 30, loop: false,
-    maxParticles: 6, shape: { type: 'sphere', radius: 0.28 }, noise: jerk, bursts: [{ time: 0, count: 3 }],
-    colorOverLifetime: bandsAt([[0, p[3], 0.9], [0.5, p[2], 0.8]]),
-    sizeOverLifetime: [[0, 0.6], [0.2, 1], [1, 0.6]],
-    render: { mode: 'stretched', stretch: 0.1, texture: 'streak', blend: 'alpha', intensity: 1 },
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
   }),
 ];
 

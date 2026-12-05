@@ -1,9 +1,9 @@
 // pickup/chest_open, toon, holy: a treasure chest opens. Loop (idle, the chest still shut): a thin slit of light leaks
-// along the lid crack and pulses, with a small glint and a few motes seeping up. Proc (the lid opens): the slit widens
-// (anticipation), flashes near-white, and a fan of flat golden rays bursts up from the opening with a scale pop, a flat
-// shock ring spreads across the lid plane, a halo rises out of the chest and hangs above it, sparkles fly up and slow,
-// and pale motes drift up last. Basic tier: small, low saturation. Numbers are art, tuned by eye on the factory renders;
-// none is a target.
+// along the lid crack and swells, and short faint rays peek out of it. Proc (the lid opens): the slit widens
+// (anticipation) and flashes, and a fan of flat rays bursts up from the opening with a scale pop: white inside an amber
+// outline, then gold as they retract. A flat shock ring spreads across the lid plane, a halo rises out of the chest and
+// hangs above it, sparkles fly up and slow, and a low additive afterglow lingers after the burst. Basic tier: small, low
+// saturation. Numbers are art, tuned by eye on the factory renders; none is a target.
 //
 // Rays and slit are flat meshes: a procedural crescent with radius ~0 and width 1 folds through its centre into a thin
 // petal whose base sits on the particle, so every ray starts at the opening. `FLAT` holds the inner cell of `disc` so a
@@ -25,8 +25,8 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
-const LOOP_END = 1.6;
-const PROC_END = 0.8;
+const LOOP_END = 2.4;
+const PROC_END = 1.15;
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 const RAY_ARC = 9;
 
@@ -62,25 +62,18 @@ const LONG = [-54, -27, 0, 27, 54];
 const SHORT = [-40, -13, 13, 40];
 
 const build = (p: Palette): Emitter[] => [
-  // Bloom: a low additive glow over the opening during the burst (the only soft layer).
-  em({
-    id: 'bloom', phase: 'proc', lifetime: 0.45, size: 1.4, bursts: [{ time: OPEN, count: 1 }],
-    colorOverLifetime: [{ t: 0, color: p[3], a: 0.25 }, { t: 0.4, color: p[3], a: 0.12 }, { t: 1, color: p[2], a: 0 }],
-    sizeOverLifetime: [[0, 0.6], [0.2, 1.05], [1, 1.15]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
-  }),
-  // Short rays between the long ones (random angles): pale gold, shorter lived (they die first).
-  em({
-    id: 'ray_short', phase: 'proc', maxParticles: 5, lifetime: [0.4, 0.46], size: [0.62, 0.78],
-    bursts: [{ time: OPEN + 0.02, count: 4 }],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.6, p[2], 0.8]]),
-    sizeOverLifetime: RAY_POP, ...petal(RAY_ARC, 0), rotation3d: [90, [-135, -45], 0],
-  }),
-  // Long rays: the fan's silhouette, mid gold stepping down to dark gold as they retract.
+  // Ray outlines: amber petals a little wider and longer behind the long rays, so the fan reads on light ground.
+  ...LONG.map((turn, i) => em({
+    id: `ray_o${i}`, phase: 'proc', lifetime: 0.6 - 0.04 * Math.abs(i - 2), size: (1.15 - 0.1 * Math.abs(i - 2)) * 1.06,
+    bursts: [{ time: OPEN, count: 1 }],
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.12, p[1], 1]]),
+    sizeOverLifetime: RAY_POP, ...petal(RAY_ARC + 8, turn),
+  })),
+  // Long rays: white inside the amber outline at the burst, then pale gold and gold as they retract.
   ...LONG.map((turn, i) => em({
     id: `ray_l${i}`, phase: 'proc', lifetime: 0.6 - 0.04 * Math.abs(i - 2), size: 1.15 - 0.1 * Math.abs(i - 2),
     bursts: [{ time: OPEN, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.12, p[2], 1], [0.62, p[1], 1]]),
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.26, p[3], 1], [0.46, p[2], 1]]),
     sizeOverLifetime: RAY_POP, ...petal(RAY_ARC, turn),
   })),
   // Anticipation: the lid crack widens, a flat slit of light, then it flashes near-white as the lid opens.
@@ -93,31 +86,32 @@ const build = (p: Palette): Emitter[] => [
   em({
     id: 'shock', phase: 'proc', lifetime: 0.4, size: 0.78, bursts: [{ time: OPEN, count: 1 }],
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.15, p[2], 1], [0.55, p[1], 0.75]]),
-    sizeOverLifetime: [[0, 0.2], [0.3, 0.9], [1, 1.1]], ...flatRing(16, 0.9),
+    sizeOverLifetime: [[0, 0.2], [0.3, 0.9], [1, 1.1]], ...flatRing(16, 0.84),
   }),
   // Halo: a gold ring rises out of the chest, slows and hangs above it, then fades (gravity bends the rise).
   em({
-    id: 'halo', phase: 'proc', lifetime: 0.6, size: 0.34, bursts: [{ time: OPEN + 0.04, count: 1 }],
-    velocity: [0, 3.2, 0], gravity: 7, space: 'world',
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.15, p[2], 1], [0.7, p[2], 0.65]]),
-    sizeOverLifetime: [[0, 0.3], [0.2, 1.15], [0.35, 1], [0.85, 1], [1, 0]], ...flatRing(22, 0.82),
+    id: 'halo', phase: 'proc', lifetime: 1.0, size: 0.34, bursts: [{ time: OPEN + 0.04, count: 1 }],
+    velocity: [0, 2.3, 0], gravity: 3.2, space: 'world',
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.12, p[2], 1], [0.5, p[2], 0.75], [0.8, p[3], 0.5]]),
+    sizeOverLifetime: [[0, 0.3], [0.12, 1.15], [0.22, 1], [0.85, 0.9], [1, 0]], ...flatRing(22, 0.82),
   }),
   // Sparkles: stars thrown up out of the opening; they slow and step down in value.
   em({
-    id: 'sparkles', phase: 'proc', maxParticles: 12, lifetime: [0.45, 0.6], size: [0.09, 0.14], speed: [0.5, 1.1],
-    bursts: [{ time: OPEN + 0.03, count: 9 }], shape: { type: 'cone', angle: 35, radius: 0.15 },
+    id: 'sparkles', phase: 'proc', maxParticles: 16, lifetime: [0.5, 0.75], size: [0.09, 0.14], speed: [0.5, 1.1],
+    bursts: [{ time: OPEN + 0.03, count: 9 }, { time: OPEN + 0.3, count: 5 }], shape: { type: 'cone', angle: 35, radius: 0.15 },
     space: 'world', velocity: [0, 1.6, 0], gravity: 1.4, rotation: [-15, 15],
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
     sizeOverLifetime: [[0, 0.3], [0.12, 1.25], [0.3, 1], [0.8, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
-  // Residue: pale motes drift up after the rays are gone, lower value and opacity.
+  // Bloom and linger: an additive glow over the opening, bright at the burst, then a low afterglow (lower value).
   em({
-    id: 'motes', phase: 'proc', maxParticles: 10, lifetime: [0.45, 0.55], size: [0.05, 0.07], rate: 0,
-    bursts: [{ time: OPEN + 0.12, count: 6 }], shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0, 0.55, 0],
-    colorOverLifetime: bandsAt([[0, p[3], 0.9], [0.5, p[2], 0.6]]),
-    sizeOverLifetime: [[0, 0], [0.15, 1], [0.8, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    id: 'afterglow', phase: 'proc', lifetime: 0.95, size: 1.1, bursts: [{ time: OPEN, count: 1 }],
+    colorOverLifetime: [
+      { t: 0, color: p[3], a: 0.12 }, { t: 0.25, color: p[2], a: 0.09 }, { t: 0.75, color: p[2], a: 0.06 }, { t: 1, color: p[2], a: 0 },
+    ],
+    sizeOverLifetime: [[0, 0.6], [0.15, 1.05], [1, 0.8]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
   }),
   // Idle: light leaks along the shut lid: a thin flat slit that swells on a slow beat.
   em({
@@ -128,27 +122,11 @@ const build = (p: Palette): Emitter[] => [
   }),
   // Idle: short faint rays peek out of the crack now and then (light pressing to get out).
   em({
-    id: 'peek', phase: 'loop', loop: true, maxParticles: 4, lifetime: [0.4, 0.5], size: [0.3, 0.42], rate: 3.75,
+    id: 'peek', phase: 'loop', loop: true, maxParticles: 7, lifetime: [0.45, 0.6], size: [0.34, 0.52], rate: 7.5,
     bursts: [{ time: 0, count: 1 }],
     colorOverLifetime: bandsAt([[0, p[3], 0.8], [0.5, p[2], 0.6]]),
     sizeOverLifetime: [[0, 0.2], [0.25, 1.1], [0.45, 1], [1, 0]],
     ...petal(RAY_ARC, 0), rotation3d: [90, [-130, -50], 0],
-  }),
-  // Idle: a small glint pops on the crack between swells.
-  em({
-    id: 'glint', phase: 'loop', loop: true, maxParticles: 2, lifetime: 0.3, size: 0.2, rate: 1.25,
-    bursts: [{ time: 0.45, count: 1 }], shape: { type: 'sphere', radius: 0.16 }, rotation: [-10, 10],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.6, p[3], 1]]),
-    sizeOverLifetime: [[0, 0], [0.2, 1.2], [0.4, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
-  }),
-  // Idle: a few motes seep up from the crack.
-  em({
-    id: 'seep', phase: 'loop', loop: true, maxParticles: 6, lifetime: [0.9, 1.2], size: [0.045, 0.065], rate: 5,
-    bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.2 }, space: 'world', velocity: [0, 0.4, 0],
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.55, p[2], 0.8]]),
-    sizeOverLifetime: [[0, 0], [0.15, 1], [0.8, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
 ];
 

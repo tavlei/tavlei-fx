@@ -490,38 +490,6 @@
             "t": 1
           }
         ],
-        "sig_fill": [
-          {
-            "a": 0.16,
-            "color": "#c04adc",
-            "t": 0
-          },
-          {
-            "a": 0.16,
-            "color": "#c04adc",
-            "t": 0.4
-          },
-          {
-            "a": 0.28,
-            "color": "#c04adc",
-            "t": 0.4
-          },
-          {
-            "a": 0.28,
-            "color": "#c04adc",
-            "t": 0.75
-          },
-          {
-            "a": 0.42,
-            "color": "#f09af0",
-            "t": 0.75
-          },
-          {
-            "a": 0.42,
-            "color": "#f09af0",
-            "t": 1
-          }
-        ],
         "sig_glyph": [
           {
             "a": 0.85,
@@ -1263,38 +1231,6 @@
           {
             "a": 0.2,
             "color": "#4a1a6a",
-            "t": 1
-          }
-        ],
-        "sig_fill": [
-          {
-            "a": 0.16,
-            "color": "#8a3fc4",
-            "t": 0
-          },
-          {
-            "a": 0.16,
-            "color": "#8a3fc4",
-            "t": 0.4
-          },
-          {
-            "a": 0.28,
-            "color": "#8a3fc4",
-            "t": 0.4
-          },
-          {
-            "a": 0.28,
-            "color": "#8a3fc4",
-            "t": 0.75
-          },
-          {
-            "a": 0.42,
-            "color": "#c79af0",
-            "t": 0.75
-          },
-          {
-            "a": 0.42,
-            "color": "#c79af0",
             "t": 1
           }
         ],
@@ -2042,38 +1978,6 @@
             "t": 1
           }
         ],
-        "sig_fill": [
-          {
-            "a": 0.16,
-            "color": "#f5c342",
-            "t": 0
-          },
-          {
-            "a": 0.16,
-            "color": "#f5c342",
-            "t": 0.4
-          },
-          {
-            "a": 0.28,
-            "color": "#f5c342",
-            "t": 0.4
-          },
-          {
-            "a": 0.28,
-            "color": "#f5c342",
-            "t": 0.75
-          },
-          {
-            "a": 0.42,
-            "color": "#fde998",
-            "t": 0.75
-          },
-          {
-            "a": 0.42,
-            "color": "#fde998",
-            "t": 1
-          }
-        ],
         "sig_glyph": [
           {
             "a": 0.85,
@@ -2818,38 +2722,6 @@
             "t": 1
           }
         ],
-        "sig_fill": [
-          {
-            "a": 0.16,
-            "color": "#5ab83a",
-            "t": 0
-          },
-          {
-            "a": 0.16,
-            "color": "#5ab83a",
-            "t": 0.4
-          },
-          {
-            "a": 0.28,
-            "color": "#5ab83a",
-            "t": 0.4
-          },
-          {
-            "a": 0.28,
-            "color": "#5ab83a",
-            "t": 0.75
-          },
-          {
-            "a": 0.42,
-            "color": "#b4e68a",
-            "t": 0.75
-          },
-          {
-            "a": 0.42,
-            "color": "#b4e68a",
-            "t": 1
-          }
-        ],
         "sig_glyph": [
           {
             "a": 0.85,
@@ -3149,7 +3021,7 @@
         }
       ],
       "id": "sig_back",
-      "lifetime": 1.35,
+      "lifetime": 1,
       "loop": false,
       "maxParticles": 4,
       "phase": "anticipation",
@@ -3172,79 +3044,6 @@
         [
           0.05,
           1.12
-        ],
-        [
-          0.1,
-          1
-        ],
-        [
-          1,
-          1
-        ]
-      ],
-      "space": "local",
-      "speed": 0
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0.16,
-          "color": "#c04adc",
-          "t": 0
-        },
-        {
-          "a": 0.16,
-          "color": "#c04adc",
-          "t": 0.4
-        },
-        {
-          "a": 0.28,
-          "color": "#c04adc",
-          "t": 0.4
-        },
-        {
-          "a": 0.28,
-          "color": "#c04adc",
-          "t": 0.75
-        },
-        {
-          "a": 0.42,
-          "color": "#f09af0",
-          "t": 0.75
-        },
-        {
-          "a": 0.42,
-          "color": "#f09af0",
-          "t": 1
-        }
-      ],
-      "id": "sig_fill",
-      "lifetime": 0.6,
-      "loop": false,
-      "maxParticles": 4,
-      "phase": "anticipation",
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "horizontal",
-        "texture": "disc"
-      },
-      "shape": {
-        "type": "point"
-      },
-      "size": 2.2,
-      "sizeOverLifetime": [
-        [
-          0,
-          0.3
         ],
         [
           0.1,
@@ -3309,7 +3108,7 @@
         }
       ],
       "id": "sig_glyph",
-      "lifetime": 0.95,
+      "lifetime": 0.65,
       "loop": false,
       "maxParticles": 4,
       "phase": "anticipation",
@@ -3405,7 +3204,7 @@
         }
       ],
       "id": "sig_inner",
-      "lifetime": 0.85,
+      "lifetime": 0.62,
       "loop": false,
       "maxParticles": 4,
       "phase": "anticipation",
@@ -3500,7 +3299,7 @@
         }
       ],
       "id": "sig_ring",
-      "lifetime": 1.35,
+      "lifetime": 1,
       "loop": false,
       "maxParticles": 4,
       "phase": "anticipation",
@@ -4359,9 +4158,9 @@
           "t": 1
         }
       ],
-      "gravity": 11.75,
+      "gravity": 29.3,
       "id": "rider_ol",
-      "lifetime": 0.44255319148936173,
+      "lifetime": 0.2798634812286689,
       "loop": false,
       "maxParticles": 4,
       "phase": "impact",
@@ -4382,7 +4181,7 @@
       "speed": 0,
       "velocity": [
         0,
-        5.2,
+        8.2,
         0
       ]
     },
@@ -4416,9 +4215,9 @@
           "t": 1
         }
       ],
-      "gravity": 11.75,
+      "gravity": 29.3,
       "id": "rider",
-      "lifetime": 0.44255319148936173,
+      "lifetime": 0.2798634812286689,
       "loop": false,
       "maxParticles": 4,
       "phase": "impact",
@@ -4477,7 +4276,7 @@
       ],
       "velocity": [
         0,
-        5.2,
+        8.2,
         0
       ]
     },
@@ -4511,9 +4310,9 @@
           "t": 1
         }
       ],
-      "gravity": 11.75,
+      "gravity": 29.3,
       "id": "rider_core",
-      "lifetime": 0.44255319148936173,
+      "lifetime": 0.2798634812286689,
       "loop": false,
       "maxParticles": 4,
       "phase": "impact",
@@ -4534,7 +4333,7 @@
       "speed": 0,
       "velocity": [
         0,
-        5.2,
+        8.2,
         0
       ]
     },
@@ -4569,7 +4368,7 @@
         }
       ],
       "id": "stand_ol",
-      "lifetime": 0.62,
+      "lifetime": 0.85,
       "loop": false,
       "maxParticles": 4,
       "rate": 0,
@@ -4671,7 +4470,7 @@
         }
       ],
       "id": "stand_body",
-      "lifetime": 0.62,
+      "lifetime": 0.85,
       "loop": false,
       "maxParticles": 4,
       "rate": 0,
@@ -4763,7 +4562,7 @@
         }
       ],
       "id": "stand_core",
-      "lifetime": 0.62,
+      "lifetime": 0.85,
       "loop": false,
       "maxParticles": 4,
       "rate": 0,
@@ -5300,19 +5099,19 @@
   },
   "phases": [
     {
-      "end": 0.55,
+      "end": 0.42,
       "name": "anticipation",
       "start": 0
     },
     {
-      "end": 0.91,
+      "end": 0.78,
       "name": "impact",
-      "start": 0.55
+      "start": 0.42
     },
     {
       "end": 1.42,
       "name": "hold",
-      "start": 0.91
+      "start": 0.78
     },
     {
       "end": 1.8,

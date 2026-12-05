@@ -39,7 +39,12 @@ function em(o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Em
 }
 
 const T_IMPACT = 0.15; // impact phase start (the stacking begins)
-const END = 1.84; // the bottom segment is gone here
+const END = 1.9; // the base ring is gone here
+/** Break-out times, top stone first: each stone holds full, swells and breaks into chunks (stepped, no fade). */
+const BREAK = [1.88, 1.72, 1.56, 1.4] as const;
+const CROWN_BREAK = 1.26;
+const T_HOLD = 1;
+const T_DISS = 1.45;
 const CARRY = 0.05; // carrier flight time: thrown up, it dies at its apex (height h) after CARRY seconds
 /** Segments bottom to top: centre height, band height (size), width, pop time, body band. */
 const SEGS = [
@@ -49,43 +54,46 @@ const SEGS = [
   { h: 1.62, size: 0.44, w: 0.62, pop: 0.71, band: 3 },
 ] as const;
 const CROWN = { h: 2.02, pop: 0.87 };
-const SEG_POP: [number, number][] = [[0, 0.35], [0.03, 1.3], [0.07, 0.9], [0.11, 1], [0.85, 1], [1, 0.7]];
+/** Pop in, hold, swell just before breaking out (keys in absolute seconds of a life, converted per stone). */
+const segPop = (life: number): [number, number][] => [[0, 0.35], [0.04 / life, 1.3], [0.09 / life, 0.9], [0.14 / life, 1], [1 - 0.06 / life, 1], [1, 1.18]];
 /** A segment is a disc stretched sideways along a tiny drift: a fat capsule wider than it is tall. */
 /** A segment band is a disc stretched along a tiny sideways drift: it trails to the left of its particle, so its
  * carrier lands half a width to the right. */
 const sideways = { sub: true, space: 'world' as const, speed: 0, velocity: [0.01, 0, 0] as [number, number, number] };
 
 /** Thrown up (and `dx` sideways) from the ground, it dies at its apex after CARRY seconds; `subs` are born there. */
-const carrier = (id: string, h: number, pop: number, subs: string[], p: Palette, dx = 0): Emitter =>
-  em({
-    id, phase: 'impact', lifetime: CARRY, size: 0.1, space: 'world', bursts: [{ time: pop - CARRY - T_IMPACT, count: 1 }],
+const carrier = (id: string, h: number, pop: number, subs: string[], p: Palette, dx = 0): Emitter => {
+  const [phase, start] = pop >= T_DISS + CARRY ? ['dissipation', T_DISS] as const : pop >= T_HOLD + CARRY ? ['hold', T_HOLD] as const : ['impact', T_IMPACT] as const;
+  return em({
+    id, phase, lifetime: CARRY, size: 0.1, space: 'world', bursts: [{ time: pop - CARRY - start, count: 1 }],
     velocity: [dx / CARRY, (2 * h) / CARRY, 0], gravity: (2 * h) / CARRY ** 2,
     colorOverLifetime: hidden(p[2]),
     subEmitters: subs.map((s) => ({ trigger: 'death' as const, emitter: s })),
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   });
+};
+
+/** The break-out burst of a stone: hard chunks thrown out and a few small puffs. */
+const breakBurst = (id: string, w: number, p: Palette, mid: string): Emitter[] => [
+  em({
+    id: `${id}_chunks`, sub: true, space: 'world', lifetime: [0.3, 0.42], size: [0.12, 0.2], speed: [1.6, 2.6], maxParticles: 24,
+    bursts: [{ time: 0, count: 8 }], shape: { type: 'sphere', radius: w / 3 }, velocity: [0, 1.2, 0], gravity: 8, rotation: [0, 360],
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.6, p[2], 1]]),
+    sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: `${id}_poof`, sub: true, space: 'world', lifetime: [0.26, 0.34], size: [0.32, 0.42], speed: [0.5, 0.9], maxParticles: 12,
+    bursts: [{ time: 0, count: 3 }], shape: { type: 'sphere', radius: w / 4 }, rotation: [0, 360],
+    colorOverLifetime: bandsAt([[0, p[3], 0.85], [0.4, mid, 0.55]]),
+    sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 0]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+  }),
+];
 
 const build = ({ p, ol, mid, flavor }: Look): Emitter[] => {
   const out: Emitter[] = [
     // ---- Anticipation: base ring, glyph, speed lines rushing up.
-    em({
-      id: 'base_back', phase: 'anticipation', lifetime: END - 0.1, size: 2.25,
-      colorOverLifetime: bandsAt([[0, ol, 0.9], [0.55, ol, 0.6], [0.8, ol, 0.3]]),
-      sizeOverLifetime: [[0, 0.3], [0.04, 1.12], [0.08, 1], [1, 1]],
-      render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
-    }),
-    em({
-      id: 'base_glyph', phase: 'anticipation', lifetime: END - 0.15, size: 1.7, rotation: 45, bursts: [{ time: 0.04, count: 1 }],
-      colorOverLifetime: bandsAt([[0, p[2], 0.8], [0.3, p[3], 0.85], [0.55, p[2], 0.55], [0.8, mid, 0.3]]),
-      sizeOverLifetime: [[0, 0.2], [0.05, 1.15], [0.1, 1], [1, 1]],
-      render: { mode: 'horizontal', texture: 'star', blend: 'alpha', intensity: 1 },
-    }),
-    em({
-      id: 'base_ring', phase: 'anticipation', lifetime: END - 0.1, size: 2.1,
-      colorOverLifetime: bandsAt([[0, p[2], 1], [0.12, p[3], 1], [0.55, p[2], 0.8], [0.8, mid, 0.45]]),
-      sizeOverLifetime: [[0, 0.3], [0.04, 1.12], [0.08, 1], [1, 1]],
-      render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
-    }),
     em({
       id: 'lines', phase: 'anticipation', lifetime: [0.25, 0.35], size: [0.14, 0.2], maxParticles: 16, speed: 0,
       bursts: [{ time: 0, count: 6 }, { time: 0.1, count: 6 }], shape: { type: 'circle', radius: 0.7 }, space: 'world',
@@ -104,9 +112,33 @@ const build = ({ p, ol, mid, flavor }: Look): Emitter[] => {
     }),
   ];
 
+  // Base: a flat hard-edged plinth on the ground (an outline band and a body band), seen edge-on from the side rig, so
+  // it stays crisp where a ground ring decal would blur. It snaps in with a squash pop and steps down at the end.
+  const plinth: [string, number, number, Gradient][] = [
+    ['base_ol', 0.22, 2.0, bandsAt([[0, ol, 1], [0.8, ol, 0.7]])],
+    ['base', 0.13, 1.88, bandsAt([[0, p[4], 1], [0.06, p[3], 1], [0.4, p[2], 1], [0.8, mid, 0.75]])],
+  ];
+  for (const [id, size, w, grad] of plinth) {
+    out.push(
+      em({
+        id: `${id}_carrier`, phase: 'anticipation', lifetime: CARRY, size: 0.1, space: 'world',
+        velocity: [w / 2 / CARRY, (2 * 0.05) / CARRY, 0], gravity: (2 * 0.05) / CARRY ** 2,
+        colorOverLifetime: hidden(p[2]),
+        subEmitters: [{ trigger: 'death', emitter: id }],
+        render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+      }),
+      em({
+        id, ...sideways, lifetime: 1.9, size,
+        colorOverLifetime: grad,
+        sizeOverLifetime: [[0, 0.3], [0.03, 1.4], [0.07, 0.9], [0.1, 1], [1, 1]],
+        render: { mode: 'stretched', stretch: (w - size) * 100, texture: 'disc', blend: 'alpha', intensity: 1, order: -1 },
+      }),
+    );
+  }
+
   // ---- Impact: four stacking pops. Each carrier spawns the segment's outline, body, highlight and halo ring.
   SEGS.forEach((s, k) => {
-    const life = END - 0.08 * k - s.pop;
+    const life = BREAK[k] - s.pop;
     const body = p[s.band];
     const ring = em({
       id: `seg${k}_ring`, sub: true, space: 'world', lifetime: 0.2, size: s.w + 0.45,
@@ -116,9 +148,9 @@ const build = ({ p, ol, mid, flavor }: Look): Emitter[] => {
     });
     // Band: [name, height (size), width, colour]. Width = size + stretch / 100 for a sideways drift of 0.01 m/s.
     const bands: [string, number, number, Gradient][] = [
-      ['ol', s.size + 0.11, s.w + 0.11, fadeOut(bandsAt([[0, ol, 1], [0.85, ol, 0.75]]))],
-      ['body', s.size, s.w, fadeOut(bandsAt([[0, p[4], 1], [0.06, p[3], 1], [0.14, body, 1], [0.85, p[2], 0.85]]))],
-      ['hi', s.size * 0.4, s.w * 0.62, fadeOut(bandsAt([[0, p[4], 1], [0.14, s.band === 2 ? p[3] : p[4], 1], [0.85, p[3], 0.8]]))],
+      ['ol', s.size + 0.11, s.w + 0.11, bandsAt([[0, ol, 1]])],
+      ['body', s.size, s.w, bandsAt([[0, p[4], 1], [0.04 / life, p[3], 1], [0.1 / life, body, 1], [1 - 0.06 / life, p[3], 1]])],
+      ['hi', s.size * 0.4, s.w * 0.62, bandsAt([[0, p[4], 1], [0.1 / life, s.band === 2 ? p[3] : p[4], 1], [1 - 0.06 / life, p[4], 1]])],
     ];
     for (const [name, size, w, grad] of bands) {
       const id = `seg${k}_${name}`;
@@ -127,35 +159,39 @@ const build = ({ p, ol, mid, flavor }: Look): Emitter[] => {
         em({
           id, ...sideways, lifetime: life, size,
           colorOverLifetime: grad,
-          sizeOverLifetime: SEG_POP,
+          sizeOverLifetime: segPop(life),
           render: { mode: 'stretched', stretch: (w - size) * 100, texture: 'disc', blend: 'alpha', intensity: 1, order: k },
         }),
       );
     }
     out.push(carrier(`seg${k}_ring_carrier`, s.h, s.pop, [ring.id], p), ring);
+    const brk = breakBurst(`seg${k}`, s.w, p, mid);
+    out.push(carrier(`seg${k}_break_carrier`, s.h, BREAK[k], brk.map((e) => e.id), p), ...brk);
   });
 
   // ---- The crown flare at the peak: star flash (brightest frame), spiky crown, halo; motes leave it during the hold.
   const crownIds = ['crown_back', 'crown', 'crown_core', 'crown_halo', 'crown_flash_back', 'crown_flash', 'motes_star', 'motes_wisp', 'motes_ray', 'motes_leaf'];
   out.push(carrier('crown_carrier', CROWN.h, CROWN.pop, crownIds, p));
-  const crownLife = END - 0.08 * 4 - CROWN.pop;
+  const crownLife = CROWN_BREAK - CROWN.pop;
+  const crownBrk = breakBurst('crown', 0.7, p, mid);
+  out.push(carrier('crown_break_carrier', CROWN.h, CROWN_BREAK, crownBrk.map((e) => e.id), p), ...crownBrk);
   out.push(
     em({
       id: 'crown_back', sub: true, space: 'world', lifetime: crownLife, size: 1.15, rotation: 0,
       colorOverLifetime: bandsAt([[0, ol, 1], [0.8, ol, 0.7]]),
-      sizeOverLifetime: [[0, 0.3], [0.05, 1.35], [0.12, 0.9], [0.18, 1], [0.9, 1], [1, 0]],
+      sizeOverLifetime: [[0, 0.3], [0.08, 1.35], [0.2, 0.9], [0.3, 1], [0.85, 1], [1, 1.18]],
       render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 4 },
     }),
     em({
       id: 'crown', sub: true, space: 'world', lifetime: crownLife, size: 0.98, rotation: 0,
       colorOverLifetime: bandsAt([[0, p[4], 1], [0.1, p[3], 1], [0.3, p[2], 1], [0.8, mid, 0.8]]),
-      sizeOverLifetime: [[0, 0.3], [0.05, 1.35], [0.12, 0.9], [0.18, 1], [0.9, 1], [1, 0]],
+      sizeOverLifetime: [[0, 0.3], [0.08, 1.35], [0.2, 0.9], [0.3, 1], [0.85, 1], [1, 1.18]],
       render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 4 },
     }),
     em({
       id: 'crown_core', sub: true, space: 'world', lifetime: crownLife, size: 0.36,
       colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.8, p[2], 0.8]]),
-      sizeOverLifetime: [[0, 0.3], [0.05, 1.35], [0.12, 0.9], [0.18, 1], [0.9, 1], [1, 0]],
+      sizeOverLifetime: [[0, 0.3], [0.08, 1.35], [0.2, 0.9], [0.3, 1], [0.85, 1], [1, 1.18]],
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 4 },
     }),
     em({
@@ -222,9 +258,9 @@ export default defineEffect({
   seed: 1,
   phases: [
     { name: 'anticipation', start: 0, end: T_IMPACT },
-    { name: 'impact', start: T_IMPACT, end: 1 },
-    { name: 'hold', start: 1, end: 1.55 },
-    { name: 'dissipation', start: 1.55, end: 2 },
+    { name: 'impact', start: T_IMPACT, end: T_HOLD },
+    { name: 'hold', start: T_HOLD, end: T_DISS },
+    { name: 'dissipation', start: T_DISS, end: 2 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'arcane',
