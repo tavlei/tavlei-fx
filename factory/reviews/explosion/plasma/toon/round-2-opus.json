@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:22:42.620Z",
+  "critic": "opus",
+  "fxHash": "21fc1fd74ec38a82d28b7ecf773bd783749592800efed87d9c991dd22bf2cdb6",
+  "key": {
+    "id": "explosion/plasma",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/plasma",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Clear anticipation orb (frames 1-2), a hard-banded white-cyan flash with fat rings at impact (frame 3), expanding blue ring and lobed core (frame 4), then flat navy smoke lingering and breaking up (frames 7-10) with the decal dying last (frame 11); reads on the light sheet too. Weak spots: the core and rings vanish at once between frames 4 and 5 and the cyan puff in frame 5 sits off-centre to the left, the smoke is a single flat band with no outline and grows bigger than the blast (frame 8, a heavy dark mass on the light sheet), and the saturated blue ring in frame 4 is nearly as strong as the core.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

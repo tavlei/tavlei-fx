@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:06:49.845Z",
+  "critic": "opus",
+  "fxHash": "9f1c4736f6353fb3a7bdf392fb324aa4e5f5c362d06115308831bfa6f727f95f",
+  "key": {
+    "id": "ground_slam/crack",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/crack",
+    "fixes": [
+      {
+        "change": "Redraw the crack as tapered, sharp-tipped jagged lines (dark gap band + one bright rim band) instead of fat round-ended tubes; it currently reads as roots or a starfish (3-12).",
+        "criterion": "readability",
+        "layer": "decal"
+      },
+      {
+        "change": "Grow the crack outward from the centre over frames 2-4 instead of appearing full-size in frame 3, and step its value/alpha down from frame 8 so it is near zero by 12 (still at ~50% in 11-12).",
+        "criterion": "timing_weight",
+        "layer": "decal"
+      },
+      {
+        "change": "Remove the soft glow halo around the crack and use a stepped alpha dissolve for the fade; frames 10-12 show blurred edges and an offset double outline on the light bg.",
+        "criterion": "technical",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Anticipation ring (1), star flash (2) and ring/smoke/sparks (3-6) are present, but the crack itself pops in full at 3, holds its near-white value as the brightest thing for frames 3-10 and never really ends (12). Its rounded tube branches with a soft halo (3-10) break the toon hard-edge rule and read as roots rather than a cracked ground, and on the light bg the fade (10-12) turns into a blurry ghosted smudge. All elements (earth, fire, ice, lightning) share the same faults; none is clearly worse.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

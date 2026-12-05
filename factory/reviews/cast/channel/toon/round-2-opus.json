@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:20:30.107Z",
+  "critic": "opus",
+  "fxHash": "5efd66c02ccff27b6f3643329a50cf8bc36eadd1b045f67dd4ff73887a30298e",
+  "key": {
+    "id": "cast/channel",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/channel",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Fixed from round 1: crescent arcs now sweep in at varied angles instead of a bullseye (frames 5-10), and the inflow streaks are big and dark-backed so the pull-in reads on both sheets (frames 3-10). The release now shows: a banded star in a ring (frame 11) and an expanding ring (frame 12). Intro frames 1-2 are a small plain dot, a slow start.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

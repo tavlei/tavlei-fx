@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:22:35.246Z",
+  "critic": "opus",
+  "fxHash": "b9dce86693535422f10619c9c790087648306cc9a3cf9a2da12b29d3df9cdcab",
+  "key": {
+    "id": "environment_loop/brazier",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/brazier",
+    "fixes": [
+      {
+        "change": "The stone bowl is missing in frame 1 and pops in at frame 2 while a cream blob floats with no base; show the bowl from frame 1 and put the ignition puff inside the bowl rim.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "In the outro (frame 11) the last flame licks become thin detached dark-red streaks hovering above the bowl; shrink them down into the bowl (scale toward the base) instead of leaving floating slivers.",
+        "criterion": "style_fidelity",
+        "layer": null
+      },
+      {
+        "change": "Frame 1 cream blob is the brightest, largest shape of the cycle; lower its value toward the core cream band and cut its size so the steady flame core (frames 4-8) stays the focus.",
+        "criterion": "value_colour",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Loop frames 4-9 read well: 4-band hard-edged flame (dark red, orange, light orange, cream core) in a bowl with lobed alpha smoke, also clear on the light sheet, and the intro pop (1) and outro (11-12) are present. The stone bowl is absent in frame 1 and pops in at frame 2 under a floating near-white blob that is the brightest, largest shape of the whole sheet. In frame 11 the dying flame leaves thin detached red streaks floating above the bowl.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

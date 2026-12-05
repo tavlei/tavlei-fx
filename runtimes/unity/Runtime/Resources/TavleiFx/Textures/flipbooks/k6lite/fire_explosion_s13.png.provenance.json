@@ -17,15 +17,15 @@
     "num_frames": 121,
     "hardware": "RTX 4090 24 GB, Windows 11"
   },
-  "post": "tools/textures/video/clip_to_flipbook.py probe-out/lite/fire_explosion_small_s13/frames --out probe-out/atlas2/lite_fire_explosion --meta probe-out/lite/fire_explosion_small_s13/meta.json --name lite_fire_explosion --start 14 --end 118 --black 0.10 --edge-fade 0.6",
+  "post": "tools/textures/video/clip_to_flipbook.py meta/lite_fire_explosion_small_s13.mp4 --out k6lite/fire_explosion_small_s13 --start 14 --end 118 --cols 8 --rows 8 --cell 256 --key soft --black 0.17 --knee 0.3 --shade 0.8 --border-fade 0.2 --tail-fade 0.12 --meta meta/fire_explosion_small_s13.json --name k6lite_fire_explosion_small_s13",
   "output_licence": "CC0-1.0",
   "ai_generated": true,
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "derived_from": {
-    "file": "lite_fire_explosion.png",
-    "sha256": "a507ce55be5d2b3142ee5181dbaaf2b37699125732fcd719a190dc8897557842"
+    "file": "fire_explosion_small_s13.png",
+    "sha256": "e77a14064bb6b096de9c9859ba6b61e00923178f059c375d101dbd4dd73be1fc"
   },
-  "library_post": "tools/textures/video/atlas_to_library.py lite_fire_explosion.png textures/flipbooks/k6lite/fire_explosion_s13.png --cols 8 --rows 8 --cell 128 --rgb-bits 6",
+  "library_post": "tools/textures/video/atlas_to_library.py fire_explosion_small_s13.png textures/flipbooks/k6lite/fire_explosion_s13.png --cols 8 --rows 8 --cell 128 --rgb-bits 6",
   "flipbook": {
     "cols": 8,
     "rows": 8,

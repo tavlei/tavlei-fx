@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:40:47.592Z",
+  "critic": "opus",
+  "fxHash": "a09eea03a03576ff1a21ffd31a893998e419093f77ea51dd5d8d0a49e4665fa9",
+  "key": {
+    "id": "ground_slam/quake",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/quake",
+    "fixes": [
+      {
+        "change": "replace the stack of 4-5 overlapping semi-transparent star spikes (frames 4-11) with one opaque, alpha-clipped crack/fissure decal in 2 flat bands, so overlaps stop creating extra in-between tones and the ground reads as cracked, not as a translucent starburst",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      },
+      {
+        "change": "separate values: outer ring lighter and warmer (near-white tan band at impact), decal clearly darker, smoke lower saturation and value; on earth all layers now sit in the same mid-brown (5-9) so nothing carries focus",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "cut clutter at frames 5-7: drop or delay the inner second ring and reduce the puffs inside the ring, so the outer ring, the debris arc and the crack read as separate shapes",
+        "criterion": "readability",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Timing is good: contracting telegraph ring (1-2), one-frame flash with scale pop (3), debris arcing up (4-7), smoke and decal outliving the ring (8-11), empty end (12). The decal is a pile of overlapping translucent spikes that makes many tonal steps and a soft layered look (4, 9-11, worst on the light sheet), and at 5-7 two rings, spikes, debris and puffs overlap into one muddle; on the light sheet the silhouette shrinks to about 16% vs 28% coverage and the fading ring turns into a washed band with a grey halo (7). Earth (5-9) is the weakest element because ring, decal, debris and smoke all share one brown value; fire, ice and lightning separate better but have the same decal and clutter problems.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

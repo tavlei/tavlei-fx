@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:40:41.062Z",
+  "critic": "opus",
+  "fxHash": "600c8323a5faa726a5ae5909f95370dd9876450682f981122099513bc18ce4bd",
+  "key": {
+    "id": "aoe/spikes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/spikes",
+    "fixes": [
+      {
+        "change": "the ring is still ~50% opaque in frame 7 and gone in frame 8: extend its fade so alpha reaches 0 gradually over frames 7-9 (or shrink/step it out), and fade the decal to 0 by frame 12 so the one-shot ends clean",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "lower the telegraph ring's value/saturation in frame 1 (it is as bright as the spike bodies at peak); keep the bright ring band for the impact frames",
+        "criterion": "value_colour",
+        "layer": "anticipation"
+      },
+      {
+        "change": "the puffs sit inside the spike cluster as dark blots (frames 4-5); push them outward/lower around the spike bases and give them a lighter, lower-opacity band so they read as dust, not stains",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear spike-burst silhouette with a good overshoot (frames 3-4 tall, settling in 5-7) and staggered death (spikes retract 8-11, decal lingers), same across all elements and readable on light bg. The ring pops from visible in frame 7 to gone in frame 8, and the decal is still on screen at frame 12; the frame-1 telegraph ring is as bright as the primary spikes. Smoke puffs read as dark spots on the spikes in frames 4-5 rather than as dust.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

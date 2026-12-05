@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:57:34.967Z",
+  "critic": "opus",
+  "fxHash": "fd0a3ef3591bd3911e95a7512ed992cc4c464cdf027507e5b8025211551e098b",
+  "key": {
+    "id": "cast/hand_flash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/hand_flash",
+    "fixes": [
+      {
+        "change": "Shorten the dissipation so the effect ends about 0.2 s after the sparks die; no near-empty frames.",
+        "criterion": "timing_weight",
+        "layer": null
+      },
+      {
+        "change": "Scale the star flash, ring and sparks up about 1.3x.",
+        "criterion": "readability",
+        "layer": "star"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Anticipation pinch (frames 1-2) and the outlined star pop with a ring (frames 3-6) read cleanly on both sheets. Frames 9-12 are almost empty: a tiny dark puff is all that is left for a third of the effect, so the beat feels long and thin. The effect is small in frame.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
