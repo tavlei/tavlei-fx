@@ -161,8 +161,8 @@ jobs:
       id: status/airborne
       style: toon
     renderedHash: a498cb1441453f516935dff386d8197a5cc2f0e2a9a569337d1a0ac119c59110
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - celebration/confetti:neutral:toon:damage
     checks:
@@ -193,8 +193,8 @@ jobs:
       id: celebration/confetti
       style: toon
     renderedHash: 4c7bb1cbcd3227c6b6363327bb7a3e5a94395149e845a3c4421bb27d001a0277
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - celebration/fireworks:neutral:toon:damage
     checks:
@@ -289,8 +289,8 @@ jobs:
       id: status/petrify
       style: toon
     renderedHash: f279f8048a4a3d76d2e74c9aa3b561e5ff462ca6443cb9b68f1ee0de20eba1ae
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - status/wet:water:toon:basic
     checks:
