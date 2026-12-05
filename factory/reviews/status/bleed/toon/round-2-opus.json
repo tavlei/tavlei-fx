@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T17:49:06.026Z",
+  "critic": "opus",
+  "fxHash": "1e5c85dc625e88e0d099245d1e47e441087ca28b63a194c18e27d78a90e316a4",
+  "key": {
+    "id": "status/bleed",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/bleed",
+    "fixes": [
+      {
+        "change": "fade the host rim out over 2-3 frames; it is full strength at f9 and gone at f10",
+        "criterion": "technical",
+        "layer": "rim"
+      },
+      {
+        "change": "fade the pool by alpha, not by desaturating; on the light sheet it still turns grey-mauve at f10-f12, the round 1 fault",
+        "criterion": "value_colour",
+        "layer": "pool"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The new red ring marks the host (f1-f9), and its thicker, brighter pulses at f3 and f8 give the bleed a tick beat. The ring vanishes in one step between f9 and f10, and the pool still goes grey on the light sheet (f10-f12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

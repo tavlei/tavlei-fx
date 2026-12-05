@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T17:09:10.886Z",
+  "critic": "opus",
+  "fxHash": "0835a9f2994fbac3f8b715f89ddaf7bdf43abee95e8cbf4cd2bbb485395fd112",
+  "key": {
+    "id": "status/bleed",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/bleed",
+    "fixes": [
+      {
+        "change": "add a banded red rim or tint on the host body for the status hold; now only drops and a ground pool show (f2-f12), nothing says it is on a creature",
+        "criterion": "layering_richness",
+        "layer": "tint/rim"
+      },
+      {
+        "change": "give each bleed tick a small burst (scale pop) at a regular beat; after the f1 burst the drips trickle without a clear tick",
+        "criterion": "timing_weight",
+        "layer": "tick bursts"
+      },
+      {
+        "change": "fade the pool by alpha instead of desaturating; on the light sheet it turns grey-mauve at f10-f12",
+        "criterion": "technical",
+        "layer": "pool"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "The f1 flash-burst and the dripping drops into a pool read as blood (f2-f10). As a status it lacks a host tint or rim and a tick rhythm, so it reads as one splash with leftovers; the pool goes dull maroon on dark (f11-f12) and grey on light (f10-f12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

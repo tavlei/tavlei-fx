@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:15:27.192Z",
+  "critic": "opus",
+  "fxHash": "d37d2fa07f906bdb952ea69710e6e0dfede462c2c0e787c3ed8f4279148c1c61",
+  "key": {
+    "id": "status/bleed",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/bleed",
+    "fixes": [
+      {
+        "change": "drop the grey-mauve under-band of the pool; on the light sheet the pool sits on a grey layer through f4-f10",
+        "criterion": "value_colour",
+        "layer": "pool"
+      },
+      {
+        "change": "fade the falling drops with the ring at the end; at f11-f12 they stay full red while the ring and pool are nearly gone",
+        "criterion": "value_colour",
+        "layer": "drops"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The rim now fades over f10-f12 and the pool fades by alpha to pale pink on light (f11-f12), which fixes both round 2 faults; the host ring with tick pulses (f3, f8) reads well. What still holds value back: a grey-mauve band under the pool on light (f4-f10), and drops that stay at full strength while everything around them fades (f11-f12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
