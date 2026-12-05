@@ -17,19 +17,22 @@ You author one effect style variant: `effects/{{effect_id}}/{{style}}.fx.ts`. It
 - Closest shipped effect to start from: {{closest}}
 - FXIR authoring rules: `skills/` and the shipped effects under `effects/`
 
-## Draw order (texture + blend batches)
+## Draw order (`render.order`, texture + blend batches)
 
-The web runtime (three.quarks) puts emitters with the same material class, texture, blend and render order into one
-batch, and a batch is one draw call. So the draw order you can control is:
+Layers draw in ascending `render.order`, an integer -10..10 (absent = 0). Higher draws on top, in both engines; equal
+orders keep emitter order. `spec/test-vectors/layer-order.json` pins it.
 
+- **Put a layer under or over the rest with `order`,** not with alpha: a ground decal or scorch under a fireball is
+  `"order": -1` on the decal; a hot core that must stay over its smoke is `"order": 1` on the core. Leave it out
+  everywhere else.
+- **Each order is its own batch on the web** (one more draw call each), even with the same texture and blend. Use as
+  few distinct orders as the look needs.
+- **Inside one order** the web runtime (three.quarks) puts emitters with the same material class, texture and blend into
+  one batch, a batch is one draw call, and batches draw in the order their first emitter appears in the FXIR. Unity
+  draws emitters in FXIR order. So keep the emitters of one order back to front.
 - **Within a batch:** particles draw in buffer order. New ones go at the end, so later particles sit on top (alpha
   blending). A dead particle swaps with the last live one, so the order is not strictly by age
   (`spec/test-vectors/draw-order.json`). Do not rely on a fixed stacking inside one emitter.
-- **Between batches:** each batch is a separate transparent object, sorted by render order, then by distance. To keep a
-  layer on top (a core over a glow), give it a different texture or blend so it is its own batch, and keep the
-  emitters in the FXIR in back-to-front order. Each extra texture+blend pair is one more draw call against the budget.
-- **One texture, one blend:** layers that share both merge into one batch and share its order. Merge on purpose to
-  save draw calls; split on purpose when one layer must sit over another.
 
 ## Element ramps (taxonomy/element.yaml, dark to light)
 

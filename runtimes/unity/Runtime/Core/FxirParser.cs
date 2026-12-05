@@ -414,6 +414,7 @@ namespace Tavlei.Fx.Core
                 Mesh = r["mesh"] != null ? ParseMesh(r["mesh"], rp + ".mesh") : null,
                 Material = r["material"] != null ? Str(r, "material", rp) : null,
                 Cull = r["cull"] != null ? Enum(r, "cull", rp, Culls) : "back",
+                Order = r["order"] != null ? LayerOrder.Parse(NumTok(r["order"], rp + ".order"), rp + ".order") : 0,
             };
             if (r["cull"] != null && em.Render.Mode != "mesh")
                 throw new FxirException(rp + ".cull", "render.cull works only with render.mode \"mesh\"; remove it from sprite emitters");
