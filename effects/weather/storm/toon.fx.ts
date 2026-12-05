@@ -1,5 +1,6 @@
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
+import { capsule, carry, type Vec3 } from '../../../spec/src/bands';
 
 type Palette = readonly [string, string, string, string, string];
 /** taxonomy/element.yaml ramp, dark to light. */
@@ -66,6 +67,11 @@ const BOLTS: [number, number][][] = [
 ];
 /** Where each strike lands, relative to the anchor (a little behind the action plane). */
 const STRIKE_AT: [number, number, number][] = [[-0.8, 0, -0.6], [0.7, 0, -0.6], [-0.1, 0, -0.6]];
+/** Joint `j` of strike `si`, relative to the anchor. */
+const joint = (si: number, j: number): Vec3 => {
+  const at = STRIKE_AT[si]!, [x, y] = BOLTS[si]![j]!;
+  return [at[0] + x, at[1] + y, at[2]];
+};
 const SPAWN = 0.05; // spawner flight time: an unseen point flies from the anchor to its joint and fires on death
 const BOLT_LIFE = 0.26;
 /** Bolt bands, outside in: [id suffix, width, draw order]. */
@@ -92,27 +98,30 @@ const storm = (p: Palette): Emitter[] => [
     colorOverLifetime: bandsAt([[0, p[2], 0.6], [0.6, p[1], 0.4]]),
     render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
-  // The bolt: per strike, unseen spawners fly to each joint and fire on death; at every joint the segment above it
-  // is born as three stretched hard capsules (dark outline, light body, white core) whose tails reach back up to the
-  // previous joint. Flash white, blink off and on, cool. The last joint is the ground hit.
-  ...STRIKE_AT.flatMap((at, si) => BOLTS[si]!.slice(1).map(([x, y], j) => em({
-    id: `strike${si}_j${j + 1}`, lifetime: SPAWN, size: 0.01, maxParticles: 1, bursts: [{ time: STRIKES[si]!, count: 1 }],
-    velocity: [(at[0] + x) / SPAWN, (at[1] + y) / SPAWN, at[2] / SPAWN], speed: 0,
+  // The bolt: per strike, unseen spawners fly to each joint (`carry`: they fire exactly there) and fire on death; at
+  // every joint the segment above it is born as three stretched hard bars (dark outline, light body, white core) that
+  // all span exactly the previous joint to this one, and a round cap of each band sits on every joint, top and ground
+  // included: the bands share one stroke, so the outline shows on every side. Flash white, blink off and on, cool.
+  // The last joint is the ground hit.
+  ...STRIKE_AT.flatMap((_at, si) => BOLTS[si]!.map((_, j) => em({
+    id: `strike${si}_j${j}`, lifetime: SPAWN, size: 0.01, maxParticles: 1, bursts: [{ time: STRIKES[si]!, count: 1 }],
+    velocity: carry(joint(si, j), SPAWN), speed: 0,
     subEmitters: [
-      ...BANDS.map(([band]) => ({ trigger: 'death' as const, emitter: `seg${si}_${j}_${band}` })),
-      ...(j === 1 ? [{ trigger: 'death' as const, emitter: 'sky_flash' }] : []),
-      ...(j === BOLTS[si]!.length - 2
+      ...(j > 0 ? BANDS.map(([band]) => ({ trigger: 'death' as const, emitter: `seg${si}_${j - 1}_${band}` })) : []),
+      ...(j === 2 ? [{ trigger: 'death' as const, emitter: 'sky_flash' }] : []),
+      ...(j === BOLTS[si]!.length - 1
         ? (['hit_flash', 'scorch', 'crackle', 'afterglow'] as const).map((e) => ({ trigger: 'death' as const, emitter: e }))
-        : BANDS.map(([band]) => ({ trigger: 'death' as const, emitter: `cap_${band}` }))),
+        : []),
+      ...BANDS.map(([band]) => ({ trigger: 'death' as const, emitter: `cap_${band}` })),
     ],
     colorOverLifetime: bandsAt([[0, p[2], 0]]),
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   }))),
   // Build-up: a moment before each strike the cloud where the bolt starts flickers faintly (an unseen spawner flies
   // to the top joint and fires the glow).
-  ...STRIKE_AT.map((at, si) => em({
+  ...STRIKE_AT.map((_at, si) => em({
     id: `pre${si}`, lifetime: SPAWN, size: 0.01, maxParticles: 1, bursts: [{ time: STRIKES[si]! - PRE, count: 1 }],
-    velocity: [(at[0] + BOLTS[si]![0]![0]) / SPAWN, (at[1] + BOLTS[si]![0]![1]) / SPAWN, at[2] / SPAWN], speed: 0,
+    velocity: carry(joint(si, 0), SPAWN), speed: 0,
     subEmitters: [{ trigger: 'death' as const, emitter: 'preglow' }],
     colorOverLifetime: bandsAt([[0, p[2], 0]]),
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
@@ -126,20 +135,20 @@ const storm = (p: Palette): Emitter[] => [
   }),
   // Joint caps: a round dot of each band at every inner joint, so the flat segments join into one unbroken line.
   ...BANDS.map(([band, width, order]) => em({
-    id: `cap_${band}`, sub: true, phase: undefined, loop: false, lifetime: BOLT_LIFE, size: width, maxParticles: 9,
+    id: `cap_${band}`, sub: true, phase: undefined, loop: false, lifetime: BOLT_LIFE, size: width, maxParticles: 15,
     bursts: [{ time: 0, count: 1 }], colorOverLifetime: bandGrad(p, band), sizeOverLifetime: SEG_SIZE,
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order },
   })),
-  ...BOLTS.flatMap((joints, si) => joints.slice(1).flatMap(([x, y], j) => {
-    const [px, py] = joints[j]!;
-    const dx = x - px, dy = y - py, len = Math.hypot(dx, dy);
-    return BANDS.map(([band, width, order]) => em({
+  ...BOLTS.flatMap((joints, si) => joints.slice(1).flatMap((_, j) => BANDS.map(([band, width, order]) => {
+    // Flush ends (reach 0): every band spans joint j to joint j + 1; the caps round the joints.
+    const bar = capsule(joint(si, j), joint(si, j + 1), width, { drift: SEG_SPEED, reach: 0 });
+    return em({
       id: `seg${si}_${j}_${band}`, sub: true, phase: undefined, loop: false, lifetime: BOLT_LIFE, size: width, maxParticles: 3,
-      bursts: [{ time: 0, count: 1 }], velocity: [(dx / len) * SEG_SPEED, (dy / len) * SEG_SPEED, 0], speed: 0,
+      bursts: [{ time: 0, count: 1 }], velocity: bar.velocity, speed: 0,
       colorOverLifetime: bandGrad(p, band), sizeOverLifetime: SEG_SIZE, textureSheet: FLAT,
-      render: { mode: 'stretched', stretch: (len - 2 * width) / SEG_SPEED, texture: 'disc', blend: 'alpha', intensity: 1, order },
-    }));
-  })),
+      render: { mode: 'stretched', stretch: bar.stretch, texture: 'disc', blend: 'alpha', intensity: 1, order },
+    });
+  }))),
   // Strike flash: one bright frame behind the bolt, the sky lights up around it.
   em({
     id: 'sky_flash', sub: true, phase: undefined, loop: false, lifetime: 0.2, size: 0.95, maxParticles: 3,

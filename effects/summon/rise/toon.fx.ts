@@ -7,6 +7,7 @@
 // outline colour (dark uses its purple, never the near-black stop). Numbers are art, tuned by eye on renders.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
+import { carried, carry } from '../../../spec/src/bands';
 
 type Palette = readonly [string, string, string, string, string];
 type Look = { p: Palette; ol: string; mid: string; flavor: 'star' | 'wisp' | 'ray' | 'leaf' };
@@ -42,6 +43,24 @@ const V = 8.2;
 const G = 29.3;
 const STAND_POP: [number, number][] = [[0, 0.4], [0.06, 1.3], [0.14, 0.9], [0.22, 1], [0.75, 1], [1, 0.6]];
 const stand = { sub: true, space: 'world' as const, lifetime: 0.85, speed: 0, velocity: [0, -0.01, 0] as [number, number, number] };
+/**
+ * Concentric bands (spec/src/bands.ts). A stretched band keeps its head at its particle, so bands born at one point
+ * share the head end and a wider outline shows only at the tail. Each band is therefore born at its own head: unseen
+ * carriers fly the offsets and fire the bands on death. Rider bands (one stretch, so one length rule): heads half a
+ * width difference apart. Stand bands (drifting down, head at the bottom): heads half a length difference apart.
+ */
+const LAUNCH = 0.05; // launch carrier life: the rider bands are born when it fires
+const RIDE = ERUPT + 0.02; // the rider leaves the sigil (the carriers start LAUNCH earlier, in the anticipation)
+const RIDER_STRETCH = 0.28;
+const RIDER: [band: string, size: number][] = [['ol', 0.78], ['', 0.64], ['core', 0.32]];
+const STANDS: [band: string, size: number, stretch: number][] = [['ol', 0.8, 82], ['body', 0.68, 78], ['core', 0.34, 58]];
+/** Where the rider dies (relative to the anchor): the stand-in grows up from here. */
+const APEX = carried([0, V, 0], V / G, G)[1];
+/** Stand band `b` head height: the body's head sits at the apex, the others centre on the body at full size. */
+const standHead = (size: number, stretch: number): number => {
+  const len = (sz: number, st: number) => sz + Math.abs(stand.velocity[1]) * st;
+  return APEX + (len(0.68, 78) - len(size, stretch)) / 2;
+};
 
 const build = ({ p, ol, mid, flavor }: Look): Emitter[] => [
   // ---- Anticipation: the sigil opens and charges in steps.
@@ -136,36 +155,30 @@ const build = ({ p, ol, mid, flavor }: Look): Emitter[] => [
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
   }),
   // The rider: a stretched capsule, long while fast, round at the top; dies at the apex and hands over to the stand-in.
-  em({
-    id: 'rider_ol', phase: 'impact', lifetime: V / G, size: 0.78, space: 'world', velocity: [0, V, 0], gravity: G,
-    bursts: [{ time: 0.02, count: 1 }],
-    colorOverLifetime: bandsAt([[0, ol, 1]]),
-    render: { mode: 'stretched', stretch: 0.3, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
-  }),
-  em({
-    id: 'rider', phase: 'impact', lifetime: V / G, size: 0.64, space: 'world', velocity: [0, V, 0], gravity: G,
-    bursts: [{ time: 0.02, count: 1 }],
+  ...RIDER.map(([band, size]) => em({
+    id: `launch${band ? `_${band}` : ''}`, phase: 'anticipation', lifetime: LAUNCH, size: 0.01, space: 'world', bursts: [{ time: RIDE - LAUNCH, count: 1 }],
+    velocity: carry([0, (size - 0.64) / 2, 0], LAUNCH), colorOverLifetime: hidden(p[2]),
+    subEmitters: [{ trigger: 'death', emitter: band ? `rider_${band}` : 'rider' }],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  })),
+  ...RIDER.map(([band, size]) => em({
+    id: band ? `rider_${band}` : 'rider', sub: true, lifetime: V / G, size, space: 'world', velocity: [0, V, 0], gravity: G,
+    colorOverLifetime: band === 'ol' ? bandsAt([[0, ol, 1]]) : band === 'core' ? bandsAt([[0, p[4], 1], [0.5, p[3], 1]]) : bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
+    render: { mode: 'stretched', stretch: RIDER_STRETCH, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+  })),
+  // ---- At the apex: carriers that land when the rider dies (launch + rider flight) fire the stand-in bands, each at
+  // its own head, and the peak flash and motes at the apex.
+  ...STANDS.map(([band, size, stretch]) => em({
+    id: `apex_${band}`, phase: 'anticipation', lifetime: LAUNCH + V / G, size: 0.01, space: 'world', bursts: [{ time: RIDE - LAUNCH, count: 1 }],
+    velocity: carry([0, standHead(size, stretch), 0], LAUNCH + V / G), colorOverLifetime: hidden(p[2]),
     subEmitters: [
-      { trigger: 'death', emitter: 'stand_ol' },
-      { trigger: 'death', emitter: 'stand_body' },
-      { trigger: 'death', emitter: 'stand_core' },
-      { trigger: 'death', emitter: 'peak_flash_back' },
-      { trigger: 'death', emitter: 'peak_flash' },
-      { trigger: 'death', emitter: 'motes_star' },
-      { trigger: 'death', emitter: 'motes_wisp' },
-      { trigger: 'death', emitter: 'motes_ray' },
-      { trigger: 'death', emitter: 'motes_leaf' },
+      { trigger: 'death' as const, emitter: `stand_${band}` },
+      ...(band === 'body'
+        ? ['peak_flash_back', 'peak_flash', 'motes_star', 'motes_wisp', 'motes_ray', 'motes_leaf'].map((e) => ({ trigger: 'death' as const, emitter: e }))
+        : []),
     ],
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
-    render: { mode: 'stretched', stretch: 0.28, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
-  }),
-  em({
-    id: 'rider_core', phase: 'impact', lifetime: V / G, size: 0.32, space: 'world', velocity: [0, V, 0], gravity: G,
-    bursts: [{ time: 0.02, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-    render: { mode: 'stretched', stretch: 0.24, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
-  }),
-  // ---- At the apex (sub emitters of the rider): the stand-in pops tall with the peak flash; motes leave it.
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  })),
   em({
     id: 'stand_ol', ...stand, size: 0.8,
     colorOverLifetime: fadeOut(bandsAt([[0, ol, 1], [0.75, ol, 0.7]])),
