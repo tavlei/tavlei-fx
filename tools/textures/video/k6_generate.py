@@ -158,6 +158,7 @@ def main() -> int:
     ap.add_argument("--fp8", action="store_true", help="fp8 weight storage (layerwise casting)")
     ap.add_argument("--attn", default="native", help="attention: native | sage1 (SageAttention 1.x triton) | sage | flash")
     ap.add_argument("--compile", action="store_true", help="torch.compile the repeated transformer blocks")
+    ap.add_argument("--resident", action="store_true", help="encode all prompts once, free the Qwen encoder, keep DiT + VAE on the GPU (no offload swaps)")
     ap.add_argument("--accel", default="", help="label recorded in sidecars")
     ap.add_argument("--gen-name", default=None, help="generator folder name under --gallery (default k6-<model>)")
     ap.add_argument("--gallery", type=Path, default=None, help="persistent clip gallery root, e.g. C:/tavlei-gen/clips")
@@ -174,6 +175,21 @@ def main() -> int:
         torch.cuda.set_per_process_memory_fraction(a.mem_fraction)
     t0 = time.time()
     pipe, repo = load(a.model, a.offload, not a.no_stream, a.blocks, a.fp8, a.attn, a.compile, a.quant)
+    embeds = {}
+    if a.resident:  # one Qwen pass per prompt, then Qwen leaves memory; guidance must be 1 (no negative branch)
+        import gc
+
+        for job in jobs:
+            with torch.no_grad():
+                pe, ppe, *_ = pipe.encode_prompt(job["prompt"], do_classifier_free_guidance=False, device=torch.device("cuda"))
+            embeds[job["id"]] = (pe.cpu(), ppe.cpu())
+        pipe.remove_all_hooks()
+        pipe.text_encoder = None
+        gc.collect()
+        torch.cuda.empty_cache()
+        for name in ("transformer", "vae", "text_encoder_2"):
+            getattr(pipe, name).to("cuda")
+        print(f"resident: {len(embeds)} prompts encoded, Qwen freed", flush=True)
     load_s = time.time() - t0
     rev = revision_of(repo)
     print(f"loaded {repo}@{rev} in {load_s:.0f}s", flush=True)
@@ -188,8 +204,10 @@ def main() -> int:
             torch.cuda.reset_peak_memory_stats()
             torch.cuda.synchronize()
             t = time.time()
+            pk = ({"prompt_embeds": embeds[job["id"]][0].cuda(), "pooled_prompt_embeds": embeds[job["id"]][1].cuda()}
+                  if a.resident else {"prompt": job["prompt"]})
             out = pipe(
-                prompt=job["prompt"],
+                **pk,
                 height=a.height,
                 width=a.width,
                 num_frames=a.frames,
@@ -226,7 +244,7 @@ def main() -> int:
                 "guidance": a.guidance,
                 "resolution": [a.width, a.height],
                 "num_frames": a.frames,
-                "offload": a.offload,
+                "offload": "resident" if a.resident else a.offload,
                 "seconds": round(secs, 1),
                 "peak_vram_reserved_gib": round(peak, 2),
                 "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04" if sys.platform.startswith("linux") else "RTX 4090 24 GB, Windows 11",
