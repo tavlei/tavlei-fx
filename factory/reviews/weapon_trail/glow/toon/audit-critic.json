@@ -1,0 +1,56 @@
+{
+  "effect_id": "weapon_trail/glow",
+  "style": "toon",
+  "round": 4,
+  "scores": {
+    "readability": 7,
+    "value_colour": 7,
+    "timing_weight": 7,
+    "layering_richness": 6,
+    "style_fidelity": 6,
+    "technical": 6
+  },
+  "mean": 6.5,
+  "style_checks": [
+    {
+      "check": "<= 4 colour bands",
+      "ok": true
+    },
+    {
+      "check": "hard edges",
+      "ok": true
+    },
+    {
+      "check": "smoke is alpha and flat-banded",
+      "ok": true
+    },
+    {
+      "check": "no smooth gradient cores",
+      "ok": true
+    },
+    {
+      "check": "scale pop present",
+      "ok": true
+    }
+  ],
+  "light_bg_ok": true,
+  "verdict": "escalate",
+  "fixes": [
+    {
+      "criterion": "technical",
+      "layer": null,
+      "change": "Trail: hide the disc stack; f3 and f10-f11 show chains of separate circles and f5-f8 show overlapping round disc outlines inside the body"
+    },
+    {
+      "criterion": "style_fidelity",
+      "layer": null,
+      "change": "Trail bands: replace the bubbly overlapping-disc interior with flat continuous bands; for lightning, add a jagged or forked edge so it reads as electric"
+    },
+    {
+      "criterion": "layering_richness",
+      "layer": null,
+      "change": "Differentiate from weapon_trail/ribbon: add a lightning-specific secondary layer (short arcs off the blade) instead of the same crescent plus star"
+    }
+  ],
+  "notes": "The sausage and the soft halo are gone: it is now a crisp tapered crescent with a white flash star at the peak (f5) and hard edges on both backgrounds (f4-f9). But the body is built from visible round discs: bead chains at f3 and f10-f11 and bubbly circle outlines inside f5-f8. It is now the same shape and timing as weapon_trail/ribbon in a blue tint (compare f4-f9), so it still does not justify itself as a separate effect."
+}

@@ -34,8 +34,8 @@ jobs:
       id: environment_loop/crystals
       style: toon
     renderedHash: 7006c2681de33682c0514f2a940a647472eb1575a688d8639c581718ace008ef
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - impact_surface/bullet:physical:toon:basic
     checks:
@@ -98,8 +98,8 @@ jobs:
       id: impact_surface/footstep
       style: toon
     renderedHash: 1213fb8cb9cb59c127ef425419ba511e7dcf3752233bfd4b3524288c44f73154
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - impact_surface/melee:physical:toon:basic
     checks:
@@ -235,8 +235,8 @@ jobs:
       id: weapon_trail/ribbon
       style: toon
     renderedHash: 526c5dee4816faa4f41eb20452f33f754d6254c96b9b38d15e4362049e353d94
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - cast/channel:fire:toon:basic
       - cast/channel:lightning:toon:basic
@@ -277,8 +277,8 @@ jobs:
       id: cast/channel
       style: toon
     renderedHash: 343323364eb3781214e7f15e77cf8784a8edbdfcc0b6c1868101181e1db8b22b
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - cast/charge:fire:toon:basic
       - cast/charge:lightning:toon:basic
@@ -361,7 +361,7 @@ jobs:
       id: cast/hand_flash
       style: toon
     renderedHash: f88285411fe08f19b5ebad7cc31739889e2486c623a4a28cf7cfbf214589a7ce
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
 localFilter: on
 style: toon
