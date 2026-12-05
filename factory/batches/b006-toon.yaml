@@ -215,7 +215,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 4.64% on light vs 4.84% on dark (need >=
+      - detail: "peak frame_04.png: coverage 3.49% on light vs 3.71% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -223,9 +223,9 @@ jobs:
     key:
       id: projectile/orbiting
       style: toon
-    renderedHash: 5eea7d00abff32cafa4b18dee3b89d9108aa5f14519fbd2c15ad3fa98dec480e
+    renderedHash: ea42c1ecad1b841af7172a8974ff81f832514a365db942f440b2bedfff453be7
     rounds: 3
-    state: escalated
+    state: critic
   - cells:
       - projectile/tracer:physical:toon:damage
     checks:
@@ -247,7 +247,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 0.70% on light vs 1.09% on dark (need >=
+      - detail: "peak frame_05.png: coverage 0.51% on light vs 0.94% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -255,9 +255,9 @@ jobs:
     key:
       id: projectile/tracer
       style: toon
-    renderedHash: 48cc304d3bc066cabfbc128bb277cbd76f94ec76519a0d0f69328e265603aac0
+    renderedHash: 2639709d3b46106ac511d96f826ffcbd97616655da909bbdeb5c1502f848d8eb
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - muzzle/cannon:fire:toon:basic
       - muzzle/cannon:physical:toon:basic
@@ -280,7 +280,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 4.60% on light vs 4.64% on dark (need >=
+      - detail: "peak frame_01.png: coverage 5.77% on light vs 5.69% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -288,7 +288,7 @@ jobs:
     key:
       id: muzzle/cannon
       style: toon
-    renderedHash: 1b5aee034f7c582089a20a0dca150dbe7c4f22e6a33e2ad535772aa701fed4eb
+    renderedHash: 742aabe965b494bd0622ab798d2e4c7bee02210905e50c04b133a42098cb1ba3
     rounds: 3
     state: critic
   - cells:

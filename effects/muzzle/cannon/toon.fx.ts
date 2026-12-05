@@ -1,7 +1,7 @@
 // muzzle/cannon, toon: the firing flash of a cannon at the barrel (basic intensity), pointing at `to`. A big six-ray
-// flash with a dark outline pops for ~2 frames (its long pair on the firing line) with a hard blast ring snapping out
-// round the barrel; a fat flame teardrop punches forward; sparks spray out of the barrel and fall; a ball of flat
-// banded smoke puffs is blown forward and rolls up and away last. The smoke is lit orange only for its first frames,
+// flash with a dark outline pops for ~2 frames (its long pair on the firing line) and is blown forward; a fat flame
+// teardrop and an outlined flame lobe punch forward; then a thin flat blast ring expands round the barrel; sparks
+// spray out of the barrel and fall; a ball of flat banded smoke puffs is blown forward and rolls up and away last. The smoke is lit orange only for its first frames,
 // then cools to a warm grey (low saturation and value, so the flash stays the hottest thing). One look, recoloured per
 // element (fire: orange flame; physical: warm white flash); the smoke grey is shared.
 // Light-background read: every shape is alpha with the ramp's darkest stop as the outline; the only additive layer is a
@@ -32,8 +32,9 @@ const look = (p: Palette, el: string): Record<string, Gradient> => ({
   // Lit from inside for the first frames (the flame's own colour), then warm grey, darkening and thinning.
   smoke: bandsAt([[0, el === 'fire' ? p[2] : p[3], 0.95], [0.14, SMOKE[2], 0.85], [0.42, SMOKE[1], 0.65],
     [0.75, SMOKE[0], 0.35]]),
-  blast_outline: bandsAt([[0, p[0], 1], [0.5, p[0], 0.7]]),
-  blast: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 0.85]]),
+  lobe_outline: bandsAt([[0, p[0], 1]]),
+  lobe: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
+  blast: bandsAt([[0, p[3], 1], [0.5, p[2], 0.8]]),
   cone_outline: bandsAt([[0, p[0], 1]]),
   cone: bandsAt([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[2], 1]]),
   sparks: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
@@ -43,12 +44,14 @@ const look = (p: Palette, el: string): Record<string, Gradient> => ({
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k)]));
 const BASE = ELEMENTS.fire!;
+/** Flat mesh texture: an inner cell of a 4 x 4 sheet over `disc` lies inside the disc, so a mesh draws one flat colour. */
+const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
 /** Every emitter is aimed: local +X points at `to`, so "forward" is +X. */
 const at = { anchor: 'source' as const, aim: true };
 
 // Draw order: batches draw in the order of their first emitter: glow, smoke puffs, teardrop cone, stretched sparks,
-// flash bursts, blast ring.
+// thin blast-ring mesh; order 1 the flame lobe; order 2 the flash bursts.
 const emitters: Emitter[] = [
   {
     // Low glow at the barrel: additive, one beat, about the flash's core size.
@@ -68,13 +71,13 @@ const emitters: Emitter[] = [
   {
     // Flame teardrop along the firing line (round head leads, tail points back at the barrel), outlined, ~3 frames.
     id: 'cone_outline', phase: 'impact', ...at, ...once(),
-    lifetime: 0.12, size: 1.75, velocity: [1.7, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.12, size: 2.6, velocity: [5, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.5], [0.25, 1.1], [1, 0.4]],
     render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'cone', phase: 'impact', ...at, ...once(),
-    lifetime: 0.12, size: 1.56, velocity: [1.7, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.12, size: 2.3, velocity: [5, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.5], [0.25, 1.1], [1, 0.4]],
     render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1 },
   },
@@ -89,28 +92,37 @@ const emitters: Emitter[] = [
   {
     // Flash burst: six rays (the long pair on the firing line), outlined, pops past full size and is gone in ~2 frames.
     id: 'flash_outline', phase: 'impact', ...at, ...once(),
-    lifetime: 0.08, size: 1.75, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.8], [0.25, 1.2], [1, 0.3]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
+    lifetime: 0.08, size: 2.25, velocity: [5, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.85], [0.25, 1.08], [1, 0.3]],
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 2 },
   },
   {
     id: 'flash', phase: 'impact', ...at, ...once(),
-    lifetime: 0.08, size: 1.42, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.8], [0.25, 1.2], [1, 0.3]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
+    lifetime: 0.08, size: 1.85, velocity: [5, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.85], [0.25, 1.08], [1, 0.3]],
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 2 },
   },
   {
-    // Blast ring: a hard ring snapping out round the barrel behind the flash, thinning as it grows (weight).
-    id: 'blast_outline', phase: 'impact', ...at, ...once(0.01),
-    lifetime: 0.11, size: 1.3, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.2]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    // Flame lobe: an outlined lobed puff of flame thrown forward off the cone tip, swelling and burning down.
+    id: 'lobe_outline', phase: 'impact', ...at, ...once(0.01),
+    lifetime: 0.13, size: 1.15, rotation: 20, velocity: [6, 0, 0], shape: { type: 'point' }, space: 'local',
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1.1], [1, 0.3]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
-    id: 'blast', phase: 'impact', ...at, ...once(0.01),
-    lifetime: 0.11, size: 1.22, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.2]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    id: 'lobe', phase: 'impact', ...at, ...once(0.01),
+    lifetime: 0.13, size: 0.98, rotation: 20, velocity: [6, 0, 0], shape: { type: 'point' }, space: 'local',
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1.1], [1, 0.3]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
+  },
+  {
+    // Blast ring: a thin flat ring (a ring mesh turned to face the camera, one flat colour) expanding round the
+    // barrel after the flash.
+    id: 'blast', phase: 'impact', ...at, ...once(0.055),
+    lifetime: 0.08, size: 1.6, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.5], [0.5, 1], [1, 1.2]], textureSheet: FLAT, rotation3d: [90, 0, 0],
+    render: { mode: 'mesh', mesh: { procedural: 'ring', inner: 0.44, outer: 0.5, segments: 48 }, texture: 'disc',
+      blend: 'alpha', intensity: 1, cull: 'none' },
   },
 ];
 

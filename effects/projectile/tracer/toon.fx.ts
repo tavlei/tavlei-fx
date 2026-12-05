@@ -1,6 +1,7 @@
 // projectile/tracer, toon: a bullet tracer from `from` to `to` (damage intensity, physical). Anticipation: a tiny
-// outlined muzzle pop. Travel: a hard tapered ribbon (three stacked trails: dark rim, amber body, near-white core, fat
-// at the head and thin at the tail, no soft halo) with a glint on the tip and a few hot metal flecks shed behind it.
+// outlined muzzle pop. Travel: a hard tapered blade riding the head (three stacked flat quads with the `streak` mask,
+// aimed at `to`: dark rim, amber body, near-white core; round head forward, straight taper to a point behind, crisp
+// edges, no halo), with a few hot metal flecks shed behind it.
 // Impact (a ricochet, not the shared star-ring-puff): a narrow spiky hit star, three long bright ricochet sparks
 // glancing back up off the surface, a spray of small chips falling, and a dull grey dust puff knocked back. Linger:
 // two grey dust puffs. Light-background read: every shape is alpha with the ramp's
@@ -32,7 +33,6 @@ const look = (p: Palette): Record<string, Gradient> => ({
   body: bandsAt([[0, p[3], 1]]),
   body_hot: bandsAt([[0, p[4], 1]]),
   shed: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
-  glint: bandsAt([[0, p[4], 1]]),
   pop_outline: bandsAt([[0, p[0], 1]]),
   pop: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   flash_outline: bandsAt([[0, p[0], 1]]),
@@ -45,19 +45,12 @@ const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, lo
 const BASE = ELEMENTS.physical!;
 const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
 const TRAVEL = 0.17;
-/** The tracer body: one particle riding the head for the whole flight, drawn as a ribbon of its last positions. */
-const ribbon = { phase: 'travel' as const, anchor: 'projectile' as const, loop: false, rate: 0, // dies just before the hit
-  bursts: [{ time: 0, count: 1 }], maxParticles: 1, lifetime: TRAVEL - 0.03, speed: 0,
-  shape: { type: 'point' as const }, space: 'local' as const, colorOverLifetime: [] };
-/** Ribbon length as a share of the flight; fat at the head, thin at the tail. */
-const tail = (lifetime: number) => ({ lifetime, width: [[0, 1], [0.5, 0.7], [1, 0.15]] as [number, number][],
-  colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0 });
-/** The tip glint: re-spawned every frame on the head. */
+/** Re-spawned every frame on the head; aimed, so local +X (the streak's round head) points at `to`. */
 const capsule = { phase: 'travel' as const, anchor: 'projectile' as const, aim: true, loop: true, rate: 60, bursts: [],
   maxParticles: 4, lifetime: 0.03, speed: 0, shape: { type: 'point' as const }, space: 'local' as const,
   colorOverLifetime: [] };
 
-// Draw order: batches draw in the order of their first emitter: dust puffs, ribbons, stretched discs, stars.
+// Draw order: batches draw in the order of their first emitter: dust puffs, streak meshes, stretched discs, stars.
 const emitters: Emitter[] = [
   {
     // Linger: two dust puffs drifting up where it hit.
@@ -76,17 +69,18 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
-    // The tracer: three stacked ribbons (rim, body, core), each a little shorter and thinner than the one under it.
-    id: 'body_outline', ...ribbon, size: 0.3, trail: tail(0.8),
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    // The tracer: three stacked hard tapered blades (flat quads with the `streak` mask, so no stretch blur): dark rim,
+    // amber body, near-white core, each a little smaller than the one under it.
+    id: 'body_outline', ...capsule, size: 1.15,
+    render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'streak', blend: 'alpha', intensity: 1, cull: 'none', order: 1 },
   },
   {
-    id: 'body', ...ribbon, size: 0.22, trail: tail(0.74),
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    id: 'body', ...capsule, size: 1.0,
+    render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'streak', blend: 'alpha', intensity: 1, cull: 'none', order: 2 },
   },
   {
-    id: 'body_hot', ...ribbon, size: 0.1, trail: tail(0.5),
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    id: 'body_hot', ...capsule, size: 0.7,
+    render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'streak', blend: 'alpha', intensity: 1, cull: 'none', order: 3 },
   },
   {
     // Hot metal flecks shed behind the head, falling a little.
@@ -94,11 +88,6 @@ const emitters: Emitter[] = [
     lifetime: [0.08, 0.12], speed: [0.3, 0.8], size: [0.03, 0.05], shape: { type: 'sphere', radius: 0.04 },
     space: 'world', gravity: 6, colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]],
     render: { mode: 'stretched', stretch: 0.04, texture: 'disc', blend: 'alpha', intensity: 1 },
-  },
-  {
-    // A four-point glint on the tip, so the head reads at a distance.
-    id: 'glint', ...capsule, size: 0.36, velocity: [0, 0, 0], rotation: [0, 20],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
 
   {

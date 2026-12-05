@@ -1,11 +1,11 @@
 // projectile/orbiting, toon: an orb with two satellites orbiting it, flying from `from` to `to` (damage intensity).
 // Seen from the side the orbit is a weave: each half orbit is a local-space particle thrown off the flight line and
 // pulled back onto it (one above, one below, swapping every ORBIT/2 s), so the pair crosses at the orb like a double
-// helix; each satellite drags two stretched tail copies along its strand and a crescent swoosh spins round the orb,
-// so the orbit reads in a single frame.
+// helix; each satellite drags a thin bright trail of six small copies lagging along its strand (stretched along it),
+// so the orbit reads in a single frame. The weave is wide enough that both satellites clear the orb on every frame.
 // Anticipation: an outlined orb pops at the hand with a ring snapping in. Travel: the hard-ramp orb (no ring round it),
-// a capsule wake behind it and the weaving satellites with their tails (the upper one in front of the orb, the lower
-// one behind it). Impact (its own: the orbit breaks, no star and no ring): the orb pops as a banded disc burst and the
+// a capsule wake behind it and the weaving satellites with their tails (both drawn over the orb, so they stay
+// visible where they cross it). Impact (its own: the orbit breaks, no star and no ring): the orb pops as a banded disc burst and the
 // satellites scatter outward as hot comets with curved ribbon tails, falling. Linger: a few dull puffs. One look, recoloured per element; each element
 // also switches on its own flavour layer (fire embers, lightning jags, arcane and holy sparkles, ice shards, dark smoke,
 // poison bubbles, water drops), zero alpha for the others.
@@ -37,6 +37,9 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 /** A flavour layer: shown only for the listed elements, zero alpha for the rest. */
 const only = (el: string, els: string[], g: Gradient): Gradient => (els.includes(el) ? g : g.map((k) => ({ ...k, a: 0 })));
 
+/** Orbit trail: thin copies of each satellite lagging behind it along its strand (m/s slower forward), near to far. */
+const LAGS = [0.6, 1.2, 1.8, 2.4, 3, 3.6];
+
 const look = (p: Palette, el: string): Record<string, Gradient> => {
   const dark = el === 'dark';
   const sat = bandsAt([[0, dark ? p[3] : p[3], 1]]);
@@ -51,9 +54,7 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     wake: bandsAt([[0, p[2], 1]]),
     fl_shards: only(el, ['ice'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
     sparks: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
-    swirl: bandsAt([[0, dark ? p[2] : p[3], 0.5]]),
-    lo_tail_0: bandsAt([[0, p[1], 1]]),
-    lo_tail_1: bandsAt([[0, p[2], 1]]),
+    ...Object.fromEntries(LAGS.map((_, i) => [`lo_tail_${i}`, bandsAt([[0, i < 2 ? p[3] : p[2], 1]])])),
     lo_outline: outline,
     lo: sat,
     fl_drops: only(el, ['water', 'poison'], bandsAt([[0, p[3], 1], [0.5, p[2], 1]])),
@@ -61,8 +62,7 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     orb_outline: bandsAt([[0, dark ? p[3] : p[0], 1]]),
     orb: bandsAt([[0, dark ? p[0] : p[2], 1]]),
     orb_hot: bandsAt([[0, dark ? p[2] : p[4], 1]]),
-    hi_tail_0: bandsAt([[0, p[2], 1]]),
-    hi_tail_1: bandsAt([[0, p[3], 1]]),
+    ...Object.fromEntries(LAGS.map((_, i) => [`hi_tail_${i}`, bandsAt([[0, i < 2 ? p[4] : p[3], 1]])])),
     hi_outline: outline,
     hi: bandsAt([[0, p[4], 1]]),
     fling: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
@@ -89,7 +89,7 @@ const head = { phase: 'travel' as const, anchor: 'projectile' as const, aim: tru
 // the flight line after HALF s, reaching G·HALF²/8 m off it.
 const TRAVEL = 0.5;
 const HALF = TRAVEL / 3;
-const G = 160;
+const G = 220;
 const V = (G * HALF) / 2;
 const halves = { aim: true, loop: false, rate: 0, maxParticles: 2, lifetime: HALF, speed: 0,
   bursts: [0, 1, 2].map((i) => ({ time: i * HALF, count: 1 })), shape: { type: 'point' as const },
@@ -103,7 +103,7 @@ const tail = (lifetime: number) => ({ lifetime, width: [[0, 1], [0.5, 0.6], [1, 
   colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0 });
 
 // Draw order: batches draw in the order of their first emitter: soft glow, puffs, stretched discs (wake, shards,
-// sparks, satellite tails), crescent swirl, round discs (lower satellite, orb, upper satellite, comet ribbons, hot
+// sparks, satellite orbit trails), round discs (lower satellite, orb, upper satellite, comet ribbons, hot
 // pop heart, charge), flash bursts (jags, pop), stars, snap rings.
 const emitters: Emitter[] = [
   {
@@ -150,18 +150,9 @@ const emitters: Emitter[] = [
     colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
-  // Swirl: a crescent swoosh round the orb at a new angle every frame (the orbit's motion read in one frame).
-  { id: 'swirl', ...head, size: 1.0, rotation: [0, 360],
-    render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 } },
-  // Lower satellite (behind the orb): tail copies lagging along its strand (stretched along it), then the satellite.
-  { id: 'lo_tail_0', ...sat(-1, 4), size: 0.13, sizeOverLifetime: swell,
-    render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 } },
-  { id: 'lo_tail_1', ...sat(-1, 2), size: 0.2, sizeOverLifetime: swell,
-    render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 } },
-  { id: 'lo_outline', ...sat(-1), size: 0.34, sizeOverLifetime: swell,
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
-  { id: 'lo', ...sat(-1), size: 0.25, sizeOverLifetime: swell,
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
+  // Lower satellite's thin orbit trail (behind the orb).
+  ...LAGS.map((lag, i): Emitter => ({ id: `lo_tail_${i}`, ...sat(-1, lag), size: 0.09 - 0.008 * i,
+    render: { mode: 'stretched', stretch: 0.012, texture: 'disc', blend: 'alpha', intensity: 1 } })),
   {
     // Flavour, water / poison: drops flicked off the orb, falling.
     id: 'fl_drops', phase: 'travel', anchor: 'projectile', loop: true, rate: 22, bursts: [], maxParticles: 8,
@@ -182,11 +173,14 @@ const emitters: Emitter[] = [
     id: 'orb_hot', ...head, size: 0.22,
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
-  // Upper satellite (in front of the orb): tail copies lagging along its strand, then the outlined satellite.
-  { id: 'hi_tail_0', ...sat(1, 4), size: 0.15, sizeOverLifetime: swell,
-    render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 } },
-  { id: 'hi_tail_1', ...sat(1, 2), size: 0.24, sizeOverLifetime: swell,
-    render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 } },
+  // Both satellites are drawn over the orb, so each stays visible as it crosses it: the lower one first.
+  { id: 'lo_outline', ...sat(-1), size: 0.34, sizeOverLifetime: swell,
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
+  { id: 'lo', ...sat(-1), size: 0.25, sizeOverLifetime: swell,
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
+  // Upper satellite: its thin orbit trail, then the outlined satellite.
+  ...LAGS.map((lag, i): Emitter => ({ id: `hi_tail_${i}`, ...sat(1, lag), size: 0.1 - 0.009 * i,
+    render: { mode: 'stretched', stretch: 0.012, texture: 'disc', blend: 'alpha', intensity: 1 } })),
   { id: 'hi_outline', ...sat(1), size: 0.4, sizeOverLifetime: swell,
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
   { id: 'hi', ...sat(1), size: 0.3, sizeOverLifetime: swell,
@@ -267,9 +261,9 @@ export default defineEffect({
   duration: 1.05,
   seed: 1,
   phases: [
-    { name: 'anticipation', start: 0, end: 0.12 },
-    { name: 'travel', start: 0.12, end: 0.12 + TRAVEL },
-    { name: 'impact', start: 0.12 + TRAVEL, end: 0.78 },
+    { name: 'anticipation', start: 0, end: 0.11 },
+    { name: 'travel', start: 0.11, end: 0.11 + TRAVEL },
+    { name: 'impact', start: 0.11 + TRAVEL, end: 0.78 },
     { name: 'linger', start: 0.78, end: 1.05 },
   ],
   motion: { kind: 'straight' },

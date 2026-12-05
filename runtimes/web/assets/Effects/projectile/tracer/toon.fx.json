@@ -138,18 +138,6 @@
             "t": 1
           }
         ],
-        "glint": [
-          {
-            "a": 1,
-            "color": "#fff4e0",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#fff4e0",
-            "t": 1
-          }
-        ],
         "hit_dust": [
           {
             "a": 0.85,
@@ -469,13 +457,9 @@
       ]
     },
     {
+      "aim": true,
       "anchor": "projectile",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
+      "bursts": [],
       "colorOverLifetime": [
         {
           "a": 1,
@@ -489,62 +473,33 @@
         }
       ],
       "id": "body_outline",
-      "lifetime": 0.14,
-      "loop": false,
-      "maxParticles": 1,
+      "lifetime": 0.03,
+      "loop": true,
+      "maxParticles": 4,
       "phase": "travel",
-      "rate": 0,
+      "rate": 60,
       "render": {
         "blend": "alpha",
+        "cull": "none",
         "intensity": 1,
-        "mode": "billboard",
-        "texture": "disc"
+        "mesh": {
+          "procedural": "quad"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 1.15,
       "space": "local",
-      "speed": 0,
-      "trail": {
-        "colorOverTrail": [
-          {
-            "a": 1,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "lifetime": 0.8,
-        "minVertexDistance": 0,
-        "width": [
-          [
-            0,
-            1
-          ],
-          [
-            0.5,
-            0.7
-          ],
-          [
-            1,
-            0.15
-          ]
-        ]
-      }
+      "speed": 0
     },
     {
+      "aim": true,
       "anchor": "projectile",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
+      "bursts": [],
       "colorOverLifetime": [
         {
           "a": 1,
@@ -558,62 +513,33 @@
         }
       ],
       "id": "body",
-      "lifetime": 0.14,
-      "loop": false,
-      "maxParticles": 1,
+      "lifetime": 0.03,
+      "loop": true,
+      "maxParticles": 4,
       "phase": "travel",
-      "rate": 0,
+      "rate": 60,
       "render": {
         "blend": "alpha",
+        "cull": "none",
         "intensity": 1,
-        "mode": "billboard",
-        "texture": "disc"
+        "mesh": {
+          "procedural": "quad"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.22,
+      "size": 1,
       "space": "local",
-      "speed": 0,
-      "trail": {
-        "colorOverTrail": [
-          {
-            "a": 1,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "lifetime": 0.74,
-        "minVertexDistance": 0,
-        "width": [
-          [
-            0,
-            1
-          ],
-          [
-            0.5,
-            0.7
-          ],
-          [
-            1,
-            0.15
-          ]
-        ]
-      }
+      "speed": 0
     },
     {
+      "aim": true,
       "anchor": "projectile",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
+      "bursts": [],
       "colorOverLifetime": [
         {
           "a": 1,
@@ -627,53 +553,28 @@
         }
       ],
       "id": "body_hot",
-      "lifetime": 0.14,
-      "loop": false,
-      "maxParticles": 1,
+      "lifetime": 0.03,
+      "loop": true,
+      "maxParticles": 4,
       "phase": "travel",
-      "rate": 0,
+      "rate": 60,
       "render": {
         "blend": "alpha",
+        "cull": "none",
         "intensity": 1,
-        "mode": "billboard",
-        "texture": "disc"
+        "mesh": {
+          "procedural": "quad"
+        },
+        "mode": "mesh",
+        "order": 3,
+        "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.1,
+      "size": 0.7,
       "space": "local",
-      "speed": 0,
-      "trail": {
-        "colorOverTrail": [
-          {
-            "a": 1,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "lifetime": 0.5,
-        "minVertexDistance": 0,
-        "width": [
-          [
-            0,
-            1
-          ],
-          [
-            0.5,
-            0.7
-          ],
-          [
-            1,
-            0.15
-          ]
-        ]
-      }
+      "speed": 0
     },
     {
       "anchor": "projectile",
@@ -753,50 +654,6 @@
       "speed": [
         0.3,
         0.8
-      ]
-    },
-    {
-      "aim": true,
-      "anchor": "projectile",
-      "bursts": [],
-      "colorOverLifetime": [
-        {
-          "a": 1,
-          "color": "#fff4e0",
-          "t": 0
-        },
-        {
-          "a": 1,
-          "color": "#fff4e0",
-          "t": 1
-        }
-      ],
-      "id": "glint",
-      "lifetime": 0.03,
-      "loop": true,
-      "maxParticles": 4,
-      "phase": "travel",
-      "rate": 60,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "billboard",
-        "texture": "star"
-      },
-      "rotation": [
-        0,
-        20
-      ],
-      "shape": {
-        "type": "point"
-      },
-      "size": 0.36,
-      "space": "local",
-      "speed": 0,
-      "velocity": [
-        0,
-        0,
-        0
       ]
     },
     {
