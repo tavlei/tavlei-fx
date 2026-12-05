@@ -153,7 +153,7 @@ jobs:
       style: toon
     renderedHash: 5786a7f024de4bce2df96c4ae9364fb1c7563b10362a5ea25f2d7866bf75927e
     rounds: 3
-    state: critic
+    state: passed
   - cells:
       - projectile/missile:fire:toon:damage
       - projectile/missile:physical:toon:damage
@@ -225,7 +225,7 @@ jobs:
       style: toon
     renderedHash: ea42c1ecad1b841af7172a8974ff81f832514a365db942f440b2bedfff453be7
     rounds: 3
-    state: critic
+    state: passed
   - cells:
       - projectile/tracer:physical:toon:damage
     checks:
@@ -290,7 +290,7 @@ jobs:
       style: toon
     renderedHash: 742aabe965b494bd0622ab798d2e4c7bee02210905e50c04b133a42098cb1ba3
     rounds: 3
-    state: critic
+    state: passed
   - cells:
       - muzzle/gun:physical:toon:basic
     checks:
