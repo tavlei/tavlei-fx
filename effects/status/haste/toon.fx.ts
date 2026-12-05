@@ -13,7 +13,7 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 type Palette = readonly [string, string, string, string, string];
 /** taxonomy/element.yaml ramp of wind, dark to light. */
 const WIND: Palette = ['#1a3a3c', '#4a8f94', '#8fd3d4', '#cdf1ee', '#f6fffd'];
-const DUST = ['#8a9c96', '#66787a'] as const;
+const DUST = ['#a9c9c4', '#7fa6a3'] as const;
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -38,15 +38,15 @@ const build = (p: Palette): Emitter[] => [
   em({
     id: 'swirl', phase: 'loop', loop: true, lifetime: [0.4, 0.5], size: [1.1, 1.3], rate: 6, maxParticles: 6, rotation: [0, 360],
     bursts: [{ time: 0, count: 2 }], ...toFeet,
-    colorOverLifetime: bandsAt([[0, p[2], 0.7], [0.55, p[1], 0.5], [0.85, p[1], 0.25]]),
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.55, p[1], 1], [0.85, p[1], 0.6]]),
     sizeOverLifetime: [[0, 0], [0.18, 0], [0.24, 0.8], [1, 1.15]],
     render: { mode: 'horizontal', texture: 'crescent', blend: 'alpha', intensity: 1 },
   }),
   // Body: flat crescent arcs of wind spiral up around the body (horizontal, so they wrap it), widening as they rise.
   em({
-    id: 'whips', phase: 'loop', loop: true, lifetime: [0.4, 0.5], size: [0.85, 1], rate: 9, maxParticles: 8, rotation: [0, 360],
+    id: 'whips', phase: 'loop', loop: true, lifetime: [0.4, 0.5], size: [0.85, 1], rate: 6, maxParticles: 6, rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.6 }, velocity: [0, 1.4, 0], bursts: [{ time: 0, count: 2 }],
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.22, p[2], 1], [0.55, p[1], 1], [0.85, p[0], 0.8]]),
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.25, p[2], 1], [0.6, p[1], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.2, 0.9], [1, 1.1]],
     render: { mode: 'horizontal', texture: 'crescent', blend: 'alpha', intensity: 1 },
   }),

@@ -302,6 +302,86 @@
       "colorOverLifetime": [
         {
           "a": 1,
+          "color": "#3a2c2c",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#3a2c2c",
+          "t": 1
+        }
+      ],
+      "id": "bowl_in",
+      "lifetime": 0.27,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "intro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -5,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.05,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#6a524a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#6a524a",
+          "t": 1
+        }
+      ],
+      "id": "bowl_lip_in",
+      "lifetime": 0.27,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "intro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -4,
+        "texture": "ring_hard"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.1,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
           "color": "#6a524a",
           "t": 0
         },
@@ -903,7 +983,7 @@
           "t": 1
         }
       ],
-      "gravity": -3,
+      "gravity": -1.5,
       "id": "dying",
       "lifetime": [
         0.24,
@@ -940,14 +1020,14 @@
         ],
         [
           1,
-          0.06
+          0.25
         ]
       ],
       "space": "world",
       "speed": 0,
       "velocity": [
         0,
-        0.7,
+        0.5,
         0
       ]
     },

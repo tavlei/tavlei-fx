@@ -42,7 +42,7 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: { fire: { gradients: {} } },
   materials: {
-    flame: { nodes: [{ node: 'soft', distance: 0.05 }] },
+    flame: { nodes: [{ node: 'soft', distance: 0.02 }] },
     smoke: { nodes: [{ node: 'soft', distance: 0.1 }] },
   },
   // Draw order is emitter order: halo and smoke behind, then the flame from the outer band in.
@@ -57,6 +57,15 @@ export default defineEffect({
       ],
       sizeOverLifetime: [[0, 0.9], [0.5, 1.05], [1, 0.95]],
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
+    },
+    {
+      // A rare wisp: a thin grey puff leaves the tip now and then (hidden inside the flame for the first half of life).
+      id: 'wisp', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4, lifetime: [0.9, 1], speed: 0,
+      size: [0.08, 0.1], rate: 1.5, bursts: [], shape: { type: 'point' }, space: 'world', velocity: [0, 0.8, 0], rotation: [0, 360],
+      noise: { strength: 0.12, frequency: 1.2, scrollSpeed: 0.6, octaves: 1 },
+      colorOverLifetime: bandsAt([[0, SMOKE[0], 1], [0.7, SMOKE[1], 1]]),
+      sizeOverLifetime: [[0, 0], [0.4, 0], [0.45, 0.8], [0.8, 1.3], [1, 0]],
+      render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, material: 'smoke' },
     },
     {
       // Snuffed: a thin trail of small grey puffs rising from the wick, hidden for the first frames.
@@ -94,11 +103,11 @@ export default defineEffect({
     {
       // Catch: a short cream-to-yellow burst on the wick that overshoots the loop flame, then hands over.
       id: 'ignite', phase: 'intro', anchor: 'source', loop: false, maxParticles: 12,
-      lifetime: [0.24, 0.28], speed: 0, size: [0.22, 0.25], rate: 0,
+      lifetime: [0.24, 0.28], speed: 0, size: [0.28, 0.31], rate: 0,
       bursts: [{ time: 0, count: 2 }, { time: 0.05, count: 2 }, { time: 0.1, count: 2 }, { time: 0.15, count: 2 }],
       shape: { type: 'point' }, space: 'world', velocity: [0, 0.7, 0], gravity: -2.8,
       colorOverLifetime: bandsAt([[0, F[4], 1], [0.15, F[3], 1], [0.55, F[2], 1]]),
-      sizeOverLifetime: [[0, 0.4], [0.15, 1.3], [0.4, 0.9], [1, 0.05]],
+      sizeOverLifetime: [[0, 0.5], [0.1, 1.45], [0.35, 0.9], [1, 0.05]],
       render: { mode: 'stretched', stretch: 0.12, texture: 'disc', blend: 'alpha', intensity: 1, material: 'flame' },
     },
     {
@@ -126,7 +135,7 @@ export default defineEffect({
       lifetime: [0.5, 0.54], speed: 0, size: [0.21, 0.22], rate: 80, bursts: [{ time: 0, count: 6 }],
       shape: { type: 'point' }, space: 'world', velocity: [0, 0.75, 0], gravity: -2.2,
       noise: { strength: 0.09, frequency: 0.9, scrollSpeed: 1.2, octaves: 1 },
-      colorOverLifetime: bandsAt([[0, F[2], 1], [0.8, F[1], 1]]),
+      colorOverLifetime: bandsAt([[0, F[2], 1], [0.84, F[1], 1]]),
       sizeOverLifetime: [[0, 0.7], [0.12, 1], [1, 0.22]],
       render: { mode: 'stretched', stretch: 0.16, texture: 'disc', blend: 'alpha', intensity: 1, material: 'flame' },
     },

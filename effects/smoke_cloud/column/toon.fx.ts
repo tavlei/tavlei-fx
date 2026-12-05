@@ -17,7 +17,8 @@ type Look = { p: Palette; base: string; front: readonly [string, string, string]
 const LOOKS: Record<'fire' | 'neutral', Look> = {
   // Fire: warm charcoal greys, the base lit by the embers (orange), embers in the ramp's light stops.
   fire: { p: FIRE, base: '#e2702e', front: ['#8a766e', '#625049', '#433638'], back: ['#3a2e2e', '#241c1e'], licks: 1 },
-  neutral: { p: NEUTRAL, base: NEUTRAL[3], front: [NEUTRAL[3], NEUTRAL[2], NEUTRAL[1]], back: [NEUTRAL[1], NEUTRAL[0]], licks: 0 },
+  // Neutral takes the mid and dark stops of the neutral ramp (smoke is never near-white).
+  neutral: { p: NEUTRAL, base: NEUTRAL[2], front: [NEUTRAL[2], NEUTRAL[1], NEUTRAL[1]], back: [NEUTRAL[0], NEUTRAL[0]], licks: 0 },
 };
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle life. */
@@ -80,9 +81,9 @@ const build = ({ p, base, front, back, licks }: Look): Emitter[] => [
   {
     id: 'lick_pop', phase: 'release', anchor: 'source', loop: false, maxParticles: 10, lifetime: [0.3, 0.38], speed: [0.3, 0.6],
     size: [0.3, 0.36], rate: 0, bursts: [{ time: 0, count: 7 }], shape: { type: 'sphere', radius: 0.2 }, space: 'world',
-    velocity: [0, 1.4, 0], gravity: -3,
-    colorOverLifetime: bandsAt([[0, p[4], licks], [0.2, p[3], licks], [0.5, p[2], licks], [0.8, p[1], licks]]),
-    sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.3, 1], [1, 0.1]],
+    velocity: [0, 0.7, 0], gravity: -1.5,
+    colorOverLifetime: bandsAt([[0, p[4], licks], [0.25, p[3], licks], [0.6, p[2], licks]]),
+    sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.3, 1], [1, 0.3]],
     render: { mode: 'stretched', stretch: 0.12, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   },
   // Fire only: low flame licks at the foot of the column, the brightest value of the effect (neutral hides them, a = 0).
@@ -90,8 +91,8 @@ const build = ({ p, base, front, back, licks }: Look): Emitter[] => [
     id: 'licks', phase: 'hold', anchor: 'source', loop: true, maxParticles: 24, lifetime: [0.3, 0.36], speed: 0,
     size: [0.24, 0.28], rate: 55, bursts: [{ time: 0, count: 4 }], shape: { type: 'sphere', radius: 0.16 }, space: 'world',
     velocity: [0, 1, 0], gravity: -3,
-    colorOverLifetime: bandsAt([[0, p[3], licks], [0.35, p[2], licks], [0.7, p[1], licks]]),
-    sizeOverLifetime: [[0, 0.7], [0.15, 1], [1, 0.08]],
+    colorOverLifetime: bandsAt([[0, p[3], licks], [0.4, p[2], licks]]),
+    sizeOverLifetime: [[0, 0.7], [0.15, 1], [1, 0.3]],
     render: { mode: 'stretched', stretch: 0.12, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   // Embers (fire) or motes (neutral): a few hard little sparks carried up the column.

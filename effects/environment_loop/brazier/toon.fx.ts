@@ -99,6 +99,9 @@ export default defineEffect({
     // Coal bed: three flat bands, dark red rim to a yellow heart.
     // The iron bowl: a dark rim ring around the coals, drawn under them; it stays through the outro.
     { ...bed('bowl', 1.05, '#3a2c2c', -5), lifetime: 2.75, maxParticles: 2 },
+    // The bowl is there from the first frame: an intro copy until the loop one takes over.
+    { ...bed('bowl_in', 1.05, '#3a2c2c', -5), phase: 'intro', loop: false, lifetime: INTRO + 0.02, maxParticles: 1 },
+    { ...bed('bowl_lip_in', 1.1, '#6a524a', -4), phase: 'intro', loop: false, lifetime: INTRO + 0.02, maxParticles: 1, render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -4 } },
     { ...bed('bowl_lip', 1.1, '#6a524a', -4), lifetime: 2.75, maxParticles: 2, render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -4 } },
     bed('bed_rim', 0.85, F[1], -3),
     bed('bed', 0.65, F[2], -2),
@@ -137,9 +140,9 @@ export default defineEffect({
       id: 'dying', phase: 'outro', anchor: 'source', loop: false, maxParticles: 40,
       lifetime: [0.24, 0.28], speed: 0, size: [0.24, 0.28], rate: 0,
       bursts: [{ time: 0, count: 10 }, { time: 0.06, count: 8 }, { time: 0.12, count: 6 }, { time: 0.18, count: 4 }],
-      shape: { type: 'sphere', radius: 0.28 }, space: 'world', velocity: [0, 0.7, 0], gravity: -3,
+      shape: { type: 'sphere', radius: 0.28 }, space: 'world', velocity: [0, 0.5, 0], gravity: -1.5,
       colorOverLifetime: bandsAt([[0, F[2], 1], [0.6, F[1], 1]]),
-      sizeOverLifetime: [[0, 0.8], [0.1, 1], [1, 0.06]],
+      sizeOverLifetime: [[0, 0.8], [0.1, 1], [1, 0.25]],
       render: { mode: 'stretched', stretch: 0.1, texture: 'disc', blend: 'alpha', intensity: 1, material: 'flame' },
     },
     {

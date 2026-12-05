@@ -46,7 +46,6 @@ export default defineEffect({
   materials: {
     flame: { nodes: [{ node: 'soft', distance: 0.15 }] },
     smoke: { nodes: [{ node: 'soft', distance: 0.3 }] },
-    ember: { nodes: [{ node: 'flipbook', blend: true }] },
   },
   // Draw order is emitter order: glow and smoke behind, the ember bed, then the flame from the outer band in.
   emitters: [
@@ -121,6 +120,21 @@ export default defineEffect({
       render: { mode: 'horizontal', texture: 'streak', blend: 'alpha', intensity: 1, order: -1 },
     },
     {
+      // Logs in the intro, so they are there from the first frame.
+      id: 'log_a_in', phase: 'intro', anchor: 'source', loop: false, maxParticles: 2,
+      lifetime: INTRO + 0.02, speed: 0, size: 1.35, rate: 0, bursts: [{ time: 0, count: 1 }],
+      shape: { type: 'point' }, space: 'local', rotation: [35, 35],
+      colorOverLifetime: bandsAt([[0, '#4a2c1e', 1]]),
+      render: { mode: 'horizontal', texture: 'streak', blend: 'alpha', intensity: 1, order: -1 },
+    },
+    {
+      id: 'log_b_in', phase: 'intro', anchor: 'source', loop: false, maxParticles: 2,
+      lifetime: INTRO + 0.02, speed: 0, size: 1.35, rate: 0, bursts: [{ time: 0, count: 1 }],
+      shape: { type: 'point' }, space: 'local', rotation: [-35, -35],
+      colorOverLifetime: bandsAt([[0, '#5a3624', 1]]),
+      render: { mode: 'horizontal', texture: 'streak', blend: 'alpha', intensity: 1, order: -1 },
+    },
+    {
       // Catch core: a cream heart inside the catch burst, so the pop reads in bands.
       id: 'ignite_core', phase: 'intro', anchor: 'source', loop: false, maxParticles: 12,
       lifetime: [0.24, 0.28], speed: 0, size: [0.28, 0.3], rate: 0,
@@ -181,15 +195,14 @@ export default defineEffect({
       render: { mode: 'stretched', stretch: 0.12, texture: 'disc', blend: 'alpha', intensity: 1, material: 'flame' },
     },
     {
-      // Embers: small, drifting high above the fire; they twinkle through the noise flipbook.
+      // Embers: small hard stars drifting high above the fire.
       id: 'embers', phase: 'loop', anchor: 'source', loop: true, maxParticles: 16,
-      lifetime: [0.9, 1.2], speed: [0.2, 0.5], size: [0.035, 0.05], rate: 7, bursts: [{ time: 0, count: 3 }],
+      lifetime: [0.7, 0.95], speed: [0.2, 0.5], size: [0.07, 0.09], rate: 7, bursts: [{ time: 0, count: 3 }],
       shape: { type: 'cone', angle: 25, radius: 0.2 }, space: 'world', velocity: [0, 1.4, 0],
       noise: { strength: 0.8, frequency: 2, scrollSpeed: 1, octaves: 1 },
-      textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: 12, startFrame: [0, 63] },
-      colorOverLifetime: bandsAt([[0, F[4], 1], [0.35, F[3], 1], [0.75, F[2], 0.8]]),
+      colorOverLifetime: bandsAt([[0, F[3], 1], [0.35, F[2], 1], [0.75, F[1], 1]]),
       sizeOverLifetime: [[0, 1], [0.8, 0.8], [1, 0]],
-      render: { mode: 'billboard', texture: 'noise', blend: 'additive', intensity: 3, material: 'ember' },
+      render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
     },
   ],
   lights: [
