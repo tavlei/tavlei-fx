@@ -155,7 +155,9 @@ export function clipVerdict(scores: Record<string, number>, noul: Record<string,
   return mean >= 7 ? 'usable' : 'maybe';
 }
 
-export type JudgeOpts = { env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: string; prompt?: string; questions?: ClipSet };
+export type JudgeOpts = { env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: string; prompt?: string; questions?: ClipSet;
+  /** Test seam: replaces the ffprobe/ffmpeg process spawns (default: the real ones). */
+  media?: { probe?: typeof probeClip; grab?: typeof grabFrame } };
 
 type Answer = { type: string; score?: number; probabilities?: Record<string, number>; noul?: number };
 
@@ -207,12 +209,14 @@ export async function judgeClip(clip: string, cfg: JevCfg, opts: JudgeOpts = {})
   let input: ClipJudgement['input'];
   let state: unknown[];
   try {
-    const p = probeClip(clip, env);
+    const probe = opts.media?.probe ?? probeClip;
+    const grab = opts.media?.grab ?? grabFrame;
+    const p = probe(clip, env);
     const times = frameTimes(p.duration);
-    const frames = times.map((t) => grabFrame(clip, t, env));
+    const frames = times.map((t) => grab(clip, t, env));
     const sheet = prepareImageBuffer(composeSheet(frames, 4), cfg.image);
-    const first = prepareImageBuffer(grabFrame(clip, 'first', env), cfg.image);
-    const last = prepareImageBuffer(grabFrame(clip, 'last', env), cfg.image);
+    const first = prepareImageBuffer(grab(clip, 'first', env), cfg.image);
+    const last = prepareImageBuffer(grab(clip, 'last', env), cfg.image);
     input = { kind: 'keyframes', frames: frames.length, times, width: p.width, height: p.height, duration: p.duration, images: ['contact sheet of 12 frames', 'first frame', 'last frame'] };
     const img = (u: string) => ({ type: 'image_url', image_url: { url: u } });
     state = [

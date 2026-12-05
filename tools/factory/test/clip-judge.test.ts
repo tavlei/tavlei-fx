@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { PNG } from 'pngjs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { clipQuestions, clipVerdict, frameTimes, judgeClip, sidecarPath, writeSidecar } from '../src/clip-judge';
 import { loadJevCfg } from '../src/critic-jev';
@@ -11,13 +12,6 @@ import { CANARY, fakeServer, fixture } from './critic-backends-helpers';
 const hasFfmpeg = (() => { try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); return true; } catch { return false; } })();
 const closers: (() => Promise<void>)[] = [];
 afterEach(async () => { while (closers.length) await closers.pop()!(); });
-
-function makeClip(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'fx-clip-'));
-  const clip = join(dir, 'c.mp4');
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=size=320x240:rate=10:duration=2', '-pix_fmt', 'yuv420p', clip], { stdio: 'ignore' });
-  return clip;
-}
 
 function reply(noul: Record<string, number>, level = 3) {
   const answers: Record<string, unknown> = {};
@@ -46,13 +40,16 @@ describe('clip judge', () => {
     expect(clipVerdict(scores, {}, 6)).toBe('maybe');
   });
 
-  it.skipIf(!hasFfmpeg)('sends 3 images (sheet, first, last), writes <clip>.jev.json beside the clip, no key anywhere', async () => {
+  it('sends 3 images (sheet, first, last), writes <clip>.jev.json beside the clip, no key anywhere', async () => {
     const f = fixture();
     const s = await fakeServer(() => [200, reply({})]);
     closers.push(s.close);
     const cfg = { ...loadJevCfg(repoRoot()), endpoint: `${s.url}/api/alpha/decisions` };
-    const clip = makeClip();
-    const j = await judgeClip(clip, cfg, { env: f.env });
+    // No ffmpeg/ffprobe spawns (16 of them were the slow part under load): the media layer is stubbed with a tiny PNG.
+    const clip = join(mkdtempSync(join(tmpdir(), 'fx-clip-')), 'c.mp4');
+    const png = PNG.sync.write(new PNG({ width: 8, height: 8 }));
+    const media = { probe: () => ({ duration: 2, width: 320, height: 240 }), grab: () => png };
+    const j = await judgeClip(clip, cfg, { env: f.env, media });
     expect(j.error).toBeUndefined();
     const imgs = s.seen[0]!.body.state.filter((p: any) => p?.type === 'image_url');
     expect(imgs).toHaveLength(3);
