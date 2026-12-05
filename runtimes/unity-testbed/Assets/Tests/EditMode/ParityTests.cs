@@ -44,11 +44,13 @@ namespace Tavlei.Fx.Testbed.Tests
         [Test]
         public void Rig_ground_is_lit_only_by_the_effect_lights()
         {
-            // torch frame 5, far edge of the ground disc: the web renders it near black (no ambient light in its scene).
-            // Unity's default skybox ambient lit it blue-grey (45, 54, 70).
+            // torch frame 5, far edge of the ground disc: the web leaves it at the rig background #101014 (the ground is an
+            // additive light receiver, no ambient light in its scene). Unity's default skybox ambient lit it blue-grey
+            // (45, 54, 70); an opaque ground rendered it black.
             var c = Pixel("environment_loop/torch", "fire", "ground", 5, 10, 500);
-            Assert.LessOrEqual(Math.Max(c.r, Math.Max(c.g, c.b)), 12, "ground far from the light: " + c);
-            Assert.LessOrEqual(c.b, c.r, "no blue ambient: " + c);
+            Assert.AreEqual(0x10, c.r, 3, "ground far from the light is the background: " + c);
+            Assert.AreEqual(0x10, c.g, 3, "ground far from the light is the background: " + c);
+            Assert.AreEqual(0x14, c.b, 3, "ground far from the light is the background: " + c);
         }
 
         [Test]

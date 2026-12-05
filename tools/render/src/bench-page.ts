@@ -7,6 +7,7 @@ import { createRenderer } from '../../../runtimes/web/src/renderer';
 import type { Fxir } from '@tavlei-fx/spec';
 import { cameraFor, type RigView } from './view';
 import type { Rig } from './harness';
+import { DEFAULT_GROUND, makeGround } from './ground';
 
 export type BenchResult = {
   backend: string;
@@ -45,9 +46,7 @@ async function bench(fx: Fxir, rig: Rig, element: string, view: RigView, plays: 
   camera.lookAt(new THREE.Vector3().fromArray(cam.lookAt));
   camera.updateMatrixWorld(true);
   if ((fx.lights ?? []).length > 0) {
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(4, 48), new THREE.MeshStandardMaterial({ color: '#3a3a40' }));
-    disc.rotation.x = -Math.PI / 2;
-    scene.add(disc);
+    scene.add(makeGround(rig.ground ?? DEFAULT_GROUND));
   }
   const oneShot = fx.taxonomy.lifecycle === 'one_shot';
   const pt = rig.point ?? [0, 1, 0];
