@@ -66,17 +66,20 @@ namespace Tavlei.Fx.Testbed.Tests
         }
 
         [Test]
-        public void Emitters_draw_in_emitter_order()
+        public void Emitters_draw_in_web_batch_order()
         {
+            // the web draws batches in the order of their first emitter: flare_sparks (spark, additive) joins no earlier
+            // batch, inner and core join earlier ones (spec drawSequence; runtimes/web/test/layer-order.test.ts checks
+            // every library effect against quarks)
             var fx = FxirParser.Parse(File.ReadAllText(Effect("status/burn")));
+            var want = new[] { "glow", "smoke", "outro_smoke", "flare_ring", "licks", "flare", "inner", "core", "flare_sparks", "embers" };
             var h = FxPlayer.Play(fx, Vector3.up, Vector3.up, "fire");
             try
             {
-                for (var i = 0; i < fx.Emitters.Count; i++)
-                {
-                    var r = h.GameObject.transform.Find(fx.Emitters[i].Id).GetComponent<ParticleSystemRenderer>();
-                    Assert.AreEqual(i, r.sortingOrder, fx.Emitters[i].Id);
-                }
+                var got = fx.Emitters
+                    .Select(e => (e.Id, order: h.GameObject.transform.Find(e.Id).GetComponent<ParticleSystemRenderer>().sortingOrder))
+                    .OrderBy(x => x.order).Select(x => x.Id).ToArray();
+                Assert.AreEqual(want, got);
             }
             finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
         }

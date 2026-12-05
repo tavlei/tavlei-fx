@@ -15,7 +15,7 @@ export { anchorPosition, type Vec3 } from './semantics/motion';
 export {
   proceduralTexture, proceduralMips, textureSize, isHardMask, HARD_TEXTURE_SIZE, SOFT_TEXTURE_SIZE, valueNoise, ihash,
 } from './semantics/textures';
-export { stretchedLength, quadSide, blendPixel, drawSequence, srgbToLinear, linearToSrgb } from './semantics/render';
+export { stretchedLength, quadSide, blendPixel, drawSequence, batchKey, srgbToLinear, linearToSrgb } from './semantics/render';
 export { defineEffect } from './dsl';
 export { buildEffects, checkEffects, buildAll, checkAll, checkPublished, stringifyFxir } from './build';
 
@@ -24,3 +24,4 @@ export { buildCatalogJson } from './search/catalog-json';
 export { loadPalettes, rampFor, tintGradient, tintMaterials, tintsEmitterGradient, type ElementRamp } from './palettes';
 export { suggestIds, notFound, defaultStyle, STYLE_ORDER } from './suggest';
 export { publish } from './publish';
+export type { DrawLayer } from './semantics/render';

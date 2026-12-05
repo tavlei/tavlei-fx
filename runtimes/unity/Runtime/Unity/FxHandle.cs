@@ -155,7 +155,7 @@ namespace Tavlei.Fx
                         // restart: clears and reseeds (randomSeed); emission time starts over (bursts at phase start)
                         ps.Simulate(0f, withChildren[i], true, false);
                         emission[i].Restart();
-                        Spawn(ps, emission[i].Step(step));
+                        Spawn(i, emission[i].Step(step));
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                     case EmitterAction.EmissionOff:
@@ -163,7 +163,7 @@ namespace Tavlei.Fx
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                     case EmitterAction.Simulate:
-                        if (emission[i] != null && play.Emitting(i)) Spawn(ps, emission[i].Step(step));
+                        if (emission[i] != null && play.Emitting(i)) Spawn(i, emission[i].Step(step));
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                 }
@@ -180,10 +180,15 @@ namespace Tavlei.Fx
             Dispatch(events);
         }
 
-        /// <summary>New particles at the start of the step, before the system advances (they age dt in it, as on the web).</summary>
-        static void Spawn(ParticleSystem ps, int count)
+        /// <summary>New particles at the start of the step, before the system advances (they age dt in it, as on the web),
+        /// at the spawn radius quarks draws (Modules.SpawnRadius).</summary>
+        void Spawn(int i, int count)
         {
-            if (count > 0) ps.Emit(count);
+            if (count <= 0) return;
+            var ps = systems[i];
+            var before = ps.particleCount;
+            ps.Emit(count);
+            particles = Modules.SpawnRadius.Apply(ps, fx.Emitters[i].Shape, before, particles);
         }
 
         static void SetEmission(ParticleSystem ps, bool on)
