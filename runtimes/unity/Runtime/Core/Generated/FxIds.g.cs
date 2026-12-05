@@ -7,6 +7,16 @@ namespace Tavlei.Fx
         {
             public const string Pillar = "beam/pillar";
         }
+        public static class Cast
+        {
+            public const string Precast = "cast/precast";
+        }
+        public static class Cone
+        {
+            public const string Breath = "cone/breath";
+            public const string Flamethrower = "cone/flamethrower";
+            public const string Spray = "cone/spray";
+        }
         public static class Dash
         {
             public const string DashId = "dash/dash";
@@ -62,6 +72,7 @@ namespace Tavlei.Fx
         }
         public static class SkyStrike
         {
+            public const string Barrage = "sky_strike/barrage";
             public const string Meteor = "sky_strike/meteor";
         }
         public static class Slash
@@ -80,8 +91,19 @@ namespace Tavlei.Fx
         {
             public const string Circle = "telegraph/circle";
         }
-        public static readonly string[] All = { "beam/pillar", "dash/dash", "death/dissolve_out", "environment_loop/torch", "explosion/barrel", "explosion/magic", "explosion/small", "impact/block", "impact/blunt", "impact/critical", "impact/flash", "impact/magic", "impact/parry", "impact/spark", "level_up/ring", "movement/land", "muzzle/magic", "pickup/coin", "projectile/bolt", "projectile/orb", "shield/dome", "sky_strike/meteor", "slash/arc", "spawn/dissolve_in", "status/burn", "telegraph/circle" };
+        public static class Vortex
+        {
+            public const string Whirlwind = "vortex/whirlwind";
+        }
+        public static class Zone
+        {
+            public const string Mine = "zone/mine";
+            public const string Puddle = "zone/puddle";
+            public const string Surface = "zone/surface";
+            public const string Trap = "zone/trap";
+        }
+        public static readonly string[] All = { "beam/pillar", "cast/precast", "cone/breath", "cone/flamethrower", "cone/spray", "dash/dash", "death/dissolve_out", "environment_loop/torch", "explosion/barrel", "explosion/magic", "explosion/small", "impact/block", "impact/blunt", "impact/critical", "impact/flash", "impact/magic", "impact/parry", "impact/spark", "level_up/ring", "movement/land", "muzzle/magic", "pickup/coin", "projectile/bolt", "projectile/orb", "shield/dome", "sky_strike/barrage", "sky_strike/meteor", "slash/arc", "spawn/dissolve_in", "status/burn", "telegraph/circle", "vortex/whirlwind", "zone/mine", "zone/puddle", "zone/surface", "zone/trap" };
         /// <summary>Every authored effect and style, "role/variant/style".</summary>
-        public static readonly string[] Keys = { "beam/pillar/toon", "dash/dash/toon", "death/dissolve_out/toon", "environment_loop/torch/toon", "explosion/barrel/toon", "explosion/magic/toon", "explosion/small/toon", "impact/block/toon", "impact/blunt/toon", "impact/critical/toon", "impact/flash/toon", "impact/magic/toon", "impact/parry/toon", "impact/spark/toon", "level_up/ring/toon", "movement/land/toon", "muzzle/magic/toon", "pickup/coin/toon", "projectile/bolt/toon", "projectile/orb/toon", "shield/dome/toon", "sky_strike/meteor/toon", "slash/arc/realistic", "slash/arc/toon", "spawn/dissolve_in/toon", "status/burn/toon", "telegraph/circle/toon" };
+        public static readonly string[] Keys = { "beam/pillar/toon", "cast/precast/toon", "cone/breath/toon", "cone/flamethrower/toon", "cone/spray/toon", "dash/dash/toon", "death/dissolve_out/toon", "environment_loop/torch/toon", "explosion/barrel/toon", "explosion/magic/toon", "explosion/small/toon", "impact/block/toon", "impact/blunt/toon", "impact/critical/toon", "impact/flash/toon", "impact/magic/toon", "impact/parry/toon", "impact/spark/toon", "level_up/ring/toon", "movement/land/toon", "muzzle/magic/toon", "pickup/coin/toon", "projectile/bolt/toon", "projectile/orb/toon", "shield/dome/toon", "sky_strike/barrage/toon", "sky_strike/meteor/toon", "slash/arc/realistic", "slash/arc/toon", "spawn/dissolve_in/toon", "status/burn/toon", "telegraph/circle/toon", "vortex/whirlwind/toon", "zone/mine/toon", "zone/puddle/toon", "zone/surface/toon", "zone/trap/toon" };
     }
 }

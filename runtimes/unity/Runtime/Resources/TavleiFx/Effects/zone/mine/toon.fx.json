@@ -1,0 +1,2581 @@
+{
+  "defaultElement": "fire",
+  "duration": 2.35,
+  "elements": {
+    "dark": {
+      "gradients": {
+        "area": [
+          {
+            "a": 0.14,
+            "color": "#4a1a6a",
+            "t": 0
+          },
+          {
+            "a": 0.14,
+            "color": "#4a1a6a",
+            "t": 1
+          }
+        ],
+        "arm": [
+          {
+            "a": 1,
+            "color": "#c79af0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#c79af0",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#8a3fc4",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#8a3fc4",
+            "t": 1
+          }
+        ],
+        "arm_back": [
+          {
+            "a": 0.9,
+            "color": "#14081c",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#14081c",
+            "t": 1
+          }
+        ],
+        "blink": [
+          {
+            "a": 1,
+            "color": "#f4e8ff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f4e8ff",
+            "t": 1
+          }
+        ],
+        "blink_back": [
+          {
+            "a": 1,
+            "color": "#4a1a6a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#4a1a6a",
+            "t": 1
+          }
+        ],
+        "body": [
+          {
+            "a": 1,
+            "color": "#8a3fc4",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#8a3fc4",
+            "t": 1
+          }
+        ],
+        "body_back": [
+          {
+            "a": 1,
+            "color": "#14081c",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#14081c",
+            "t": 1
+          }
+        ],
+        "cap": [
+          {
+            "a": 1,
+            "color": "#c79af0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#c79af0",
+            "t": 1
+          }
+        ],
+        "edge": [
+          {
+            "a": 0.9,
+            "color": "#8a3fc4",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#8a3fc4",
+            "t": 1
+          }
+        ],
+        "edge_back": [
+          {
+            "a": 0.85,
+            "color": "#14081c",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#14081c",
+            "t": 1
+          }
+        ],
+        "fade": [
+          {
+            "a": 0.9,
+            "color": "#8a3fc4",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#8a3fc4",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#4a1a6a",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#4a1a6a",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#4a1a6a",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#4a1a6a",
+            "t": 1
+          }
+        ],
+        "ping": [
+          {
+            "a": 1,
+            "color": "#c79af0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#c79af0",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#8a3fc4",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#8a3fc4",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#8a3fc4",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#8a3fc4",
+            "t": 1
+          }
+        ],
+        "pop": [
+          {
+            "a": 1,
+            "color": "#c79af0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#c79af0",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#8a3fc4",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#8a3fc4",
+            "t": 1
+          }
+        ],
+        "spikes": [
+          {
+            "a": 1,
+            "color": "#4a1a6a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#4a1a6a",
+            "t": 1
+          }
+        ]
+      }
+    },
+    "fire": {
+      "gradients": {
+        "area": [
+          {
+            "a": 0.14,
+            "color": "#a3200c",
+            "t": 0
+          },
+          {
+            "a": 0.14,
+            "color": "#a3200c",
+            "t": 1
+          }
+        ],
+        "arm": [
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 1
+          }
+        ],
+        "arm_back": [
+          {
+            "a": 0.9,
+            "color": "#3a0a08",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#3a0a08",
+            "t": 1
+          }
+        ],
+        "blink": [
+          {
+            "a": 1,
+            "color": "#fff2c8",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fff2c8",
+            "t": 1
+          }
+        ],
+        "blink_back": [
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 1
+          }
+        ],
+        "body": [
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 1
+          }
+        ],
+        "body_back": [
+          {
+            "a": 1,
+            "color": "#3a0a08",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#3a0a08",
+            "t": 1
+          }
+        ],
+        "cap": [
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 1
+          }
+        ],
+        "edge": [
+          {
+            "a": 0.9,
+            "color": "#ee5a14",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#ee5a14",
+            "t": 1
+          }
+        ],
+        "edge_back": [
+          {
+            "a": 0.85,
+            "color": "#3a0a08",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#3a0a08",
+            "t": 1
+          }
+        ],
+        "fade": [
+          {
+            "a": 0.9,
+            "color": "#ee5a14",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#ee5a14",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#a3200c",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#a3200c",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#a3200c",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#a3200c",
+            "t": 1
+          }
+        ],
+        "ping": [
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#ee5a14",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#ee5a14",
+            "t": 1
+          }
+        ],
+        "pop": [
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 1
+          }
+        ],
+        "spikes": [
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 1
+          }
+        ]
+      }
+    },
+    "holy": {
+      "gradients": {
+        "area": [
+          {
+            "a": 0.14,
+            "color": "#b8801a",
+            "t": 0
+          },
+          {
+            "a": 0.14,
+            "color": "#b8801a",
+            "t": 1
+          }
+        ],
+        "arm": [
+          {
+            "a": 1,
+            "color": "#fde998",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fde998",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#f5c342",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#f5c342",
+            "t": 1
+          }
+        ],
+        "arm_back": [
+          {
+            "a": 0.9,
+            "color": "#3a2606",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#3a2606",
+            "t": 1
+          }
+        ],
+        "blink": [
+          {
+            "a": 1,
+            "color": "#fffbea",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fffbea",
+            "t": 1
+          }
+        ],
+        "blink_back": [
+          {
+            "a": 1,
+            "color": "#b8801a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b8801a",
+            "t": 1
+          }
+        ],
+        "body": [
+          {
+            "a": 1,
+            "color": "#f5c342",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f5c342",
+            "t": 1
+          }
+        ],
+        "body_back": [
+          {
+            "a": 1,
+            "color": "#3a2606",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#3a2606",
+            "t": 1
+          }
+        ],
+        "cap": [
+          {
+            "a": 1,
+            "color": "#fde998",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fde998",
+            "t": 1
+          }
+        ],
+        "edge": [
+          {
+            "a": 0.9,
+            "color": "#f5c342",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#f5c342",
+            "t": 1
+          }
+        ],
+        "edge_back": [
+          {
+            "a": 0.85,
+            "color": "#3a2606",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#3a2606",
+            "t": 1
+          }
+        ],
+        "fade": [
+          {
+            "a": 0.9,
+            "color": "#f5c342",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#f5c342",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#b8801a",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#b8801a",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#b8801a",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#b8801a",
+            "t": 1
+          }
+        ],
+        "ping": [
+          {
+            "a": 1,
+            "color": "#fde998",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fde998",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#f5c342",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#f5c342",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#f5c342",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#f5c342",
+            "t": 1
+          }
+        ],
+        "pop": [
+          {
+            "a": 1,
+            "color": "#fde998",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fde998",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#f5c342",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#f5c342",
+            "t": 1
+          }
+        ],
+        "spikes": [
+          {
+            "a": 1,
+            "color": "#b8801a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b8801a",
+            "t": 1
+          }
+        ]
+      }
+    },
+    "ice": {
+      "gradients": {
+        "area": [
+          {
+            "a": 0.14,
+            "color": "#2a6f9c",
+            "t": 0
+          },
+          {
+            "a": 0.14,
+            "color": "#2a6f9c",
+            "t": 1
+          }
+        ],
+        "arm": [
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#5ec4e6",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#5ec4e6",
+            "t": 1
+          }
+        ],
+        "arm_back": [
+          {
+            "a": 0.9,
+            "color": "#0c2438",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#0c2438",
+            "t": 1
+          }
+        ],
+        "blink": [
+          {
+            "a": 1,
+            "color": "#f2fcff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f2fcff",
+            "t": 1
+          }
+        ],
+        "blink_back": [
+          {
+            "a": 1,
+            "color": "#2a6f9c",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#2a6f9c",
+            "t": 1
+          }
+        ],
+        "body": [
+          {
+            "a": 1,
+            "color": "#5ec4e6",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#5ec4e6",
+            "t": 1
+          }
+        ],
+        "body_back": [
+          {
+            "a": 1,
+            "color": "#0c2438",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c2438",
+            "t": 1
+          }
+        ],
+        "cap": [
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 1
+          }
+        ],
+        "edge": [
+          {
+            "a": 0.9,
+            "color": "#5ec4e6",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#5ec4e6",
+            "t": 1
+          }
+        ],
+        "edge_back": [
+          {
+            "a": 0.85,
+            "color": "#0c2438",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#0c2438",
+            "t": 1
+          }
+        ],
+        "fade": [
+          {
+            "a": 0.9,
+            "color": "#5ec4e6",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#5ec4e6",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#2a6f9c",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#2a6f9c",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#2a6f9c",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#2a6f9c",
+            "t": 1
+          }
+        ],
+        "ping": [
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#5ec4e6",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#5ec4e6",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#5ec4e6",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#5ec4e6",
+            "t": 1
+          }
+        ],
+        "pop": [
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#5ec4e6",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#5ec4e6",
+            "t": 1
+          }
+        ],
+        "spikes": [
+          {
+            "a": 1,
+            "color": "#2a6f9c",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#2a6f9c",
+            "t": 1
+          }
+        ]
+      }
+    },
+    "nature": {
+      "gradients": {
+        "area": [
+          {
+            "a": 0.14,
+            "color": "#2a6a22",
+            "t": 0
+          },
+          {
+            "a": 0.14,
+            "color": "#2a6a22",
+            "t": 1
+          }
+        ],
+        "arm": [
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#5ab83a",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#5ab83a",
+            "t": 1
+          }
+        ],
+        "arm_back": [
+          {
+            "a": 0.9,
+            "color": "#0c2810",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#0c2810",
+            "t": 1
+          }
+        ],
+        "blink": [
+          {
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 1
+          }
+        ],
+        "blink_back": [
+          {
+            "a": 1,
+            "color": "#2a6a22",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#2a6a22",
+            "t": 1
+          }
+        ],
+        "body": [
+          {
+            "a": 1,
+            "color": "#5ab83a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#5ab83a",
+            "t": 1
+          }
+        ],
+        "body_back": [
+          {
+            "a": 1,
+            "color": "#0c2810",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c2810",
+            "t": 1
+          }
+        ],
+        "cap": [
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 1
+          }
+        ],
+        "edge": [
+          {
+            "a": 0.9,
+            "color": "#5ab83a",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#5ab83a",
+            "t": 1
+          }
+        ],
+        "edge_back": [
+          {
+            "a": 0.85,
+            "color": "#0c2810",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#0c2810",
+            "t": 1
+          }
+        ],
+        "fade": [
+          {
+            "a": 0.9,
+            "color": "#5ab83a",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#5ab83a",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#2a6a22",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#2a6a22",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#2a6a22",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#2a6a22",
+            "t": 1
+          }
+        ],
+        "ping": [
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#5ab83a",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#5ab83a",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#5ab83a",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#5ab83a",
+            "t": 1
+          }
+        ],
+        "pop": [
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#5ab83a",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#5ab83a",
+            "t": 1
+          }
+        ],
+        "spikes": [
+          {
+            "a": 1,
+            "color": "#2a6a22",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#2a6a22",
+            "t": 1
+          }
+        ]
+      }
+    },
+    "poison": {
+      "gradients": {
+        "area": [
+          {
+            "a": 0.14,
+            "color": "#3f7a14",
+            "t": 0
+          },
+          {
+            "a": 0.14,
+            "color": "#3f7a14",
+            "t": 1
+          }
+        ],
+        "arm": [
+          {
+            "a": 1,
+            "color": "#d2f060",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d2f060",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#8cd41f",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#8cd41f",
+            "t": 1
+          }
+        ],
+        "arm_back": [
+          {
+            "a": 0.9,
+            "color": "#142408",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#142408",
+            "t": 1
+          }
+        ],
+        "blink": [
+          {
+            "a": 1,
+            "color": "#fafde0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fafde0",
+            "t": 1
+          }
+        ],
+        "blink_back": [
+          {
+            "a": 1,
+            "color": "#3f7a14",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#3f7a14",
+            "t": 1
+          }
+        ],
+        "body": [
+          {
+            "a": 1,
+            "color": "#8cd41f",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#8cd41f",
+            "t": 1
+          }
+        ],
+        "body_back": [
+          {
+            "a": 1,
+            "color": "#142408",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#142408",
+            "t": 1
+          }
+        ],
+        "cap": [
+          {
+            "a": 1,
+            "color": "#d2f060",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d2f060",
+            "t": 1
+          }
+        ],
+        "edge": [
+          {
+            "a": 0.9,
+            "color": "#8cd41f",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#8cd41f",
+            "t": 1
+          }
+        ],
+        "edge_back": [
+          {
+            "a": 0.85,
+            "color": "#142408",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#142408",
+            "t": 1
+          }
+        ],
+        "fade": [
+          {
+            "a": 0.9,
+            "color": "#8cd41f",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#8cd41f",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#3f7a14",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#3f7a14",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#3f7a14",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#3f7a14",
+            "t": 1
+          }
+        ],
+        "ping": [
+          {
+            "a": 1,
+            "color": "#d2f060",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d2f060",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#8cd41f",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#8cd41f",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#8cd41f",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#8cd41f",
+            "t": 1
+          }
+        ],
+        "pop": [
+          {
+            "a": 1,
+            "color": "#d2f060",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d2f060",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#8cd41f",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#8cd41f",
+            "t": 1
+          }
+        ],
+        "spikes": [
+          {
+            "a": 1,
+            "color": "#3f7a14",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#3f7a14",
+            "t": 1
+          }
+        ]
+      }
+    },
+    "water": {
+      "gradients": {
+        "area": [
+          {
+            "a": 0.14,
+            "color": "#1650b0",
+            "t": 0
+          },
+          {
+            "a": 0.14,
+            "color": "#1650b0",
+            "t": 1
+          }
+        ],
+        "arm": [
+          {
+            "a": 1,
+            "color": "#8ed0f7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#8ed0f7",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#2f8fe6",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#2f8fe6",
+            "t": 1
+          }
+        ],
+        "arm_back": [
+          {
+            "a": 0.9,
+            "color": "#08224a",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#08224a",
+            "t": 1
+          }
+        ],
+        "blink": [
+          {
+            "a": 1,
+            "color": "#eefaff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#eefaff",
+            "t": 1
+          }
+        ],
+        "blink_back": [
+          {
+            "a": 1,
+            "color": "#1650b0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1650b0",
+            "t": 1
+          }
+        ],
+        "body": [
+          {
+            "a": 1,
+            "color": "#2f8fe6",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#2f8fe6",
+            "t": 1
+          }
+        ],
+        "body_back": [
+          {
+            "a": 1,
+            "color": "#08224a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#08224a",
+            "t": 1
+          }
+        ],
+        "cap": [
+          {
+            "a": 1,
+            "color": "#8ed0f7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#8ed0f7",
+            "t": 1
+          }
+        ],
+        "edge": [
+          {
+            "a": 0.9,
+            "color": "#2f8fe6",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#2f8fe6",
+            "t": 1
+          }
+        ],
+        "edge_back": [
+          {
+            "a": 0.85,
+            "color": "#08224a",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#08224a",
+            "t": 1
+          }
+        ],
+        "fade": [
+          {
+            "a": 0.9,
+            "color": "#2f8fe6",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#2f8fe6",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#1650b0",
+            "t": 0.5
+          },
+          {
+            "a": 0.6,
+            "color": "#1650b0",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#1650b0",
+            "t": 0.8
+          },
+          {
+            "a": 0.3,
+            "color": "#1650b0",
+            "t": 1
+          }
+        ],
+        "ping": [
+          {
+            "a": 1,
+            "color": "#8ed0f7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#8ed0f7",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#2f8fe6",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#2f8fe6",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#2f8fe6",
+            "t": 0.75
+          },
+          {
+            "a": 0.55,
+            "color": "#2f8fe6",
+            "t": 1
+          }
+        ],
+        "pop": [
+          {
+            "a": 1,
+            "color": "#8ed0f7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#8ed0f7",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#2f8fe6",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#2f8fe6",
+            "t": 1
+          }
+        ],
+        "spikes": [
+          {
+            "a": 1,
+            "color": "#1650b0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1650b0",
+            "t": 1
+          }
+        ]
+      }
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.14,
+          "color": "#a3200c",
+          "t": 0
+        },
+        {
+          "a": 0.14,
+          "color": "#a3200c",
+          "t": 1
+        }
+      ],
+      "id": "area",
+      "lifetime": 1.6500000000000001,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.6,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.85,
+          "color": "#3a0a08",
+          "t": 0
+        },
+        {
+          "a": 0.85,
+          "color": "#3a0a08",
+          "t": 1
+        }
+      ],
+      "id": "edge_back",
+      "lifetime": 1.6500000000000001,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "ring_hard"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.72,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9,
+          "color": "#ee5a14",
+          "t": 0
+        },
+        {
+          "a": 0.9,
+          "color": "#ee5a14",
+          "t": 1
+        }
+      ],
+      "id": "edge",
+      "lifetime": 1.6500000000000001,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "ring_hard"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.6,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        },
+        {
+          "count": 1,
+          "time": 0.8
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffb23a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffb23a",
+          "t": 0.4
+        },
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 0.4
+        },
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 0.75
+        },
+        {
+          "a": 0.55,
+          "color": "#ee5a14",
+          "t": 0.75
+        },
+        {
+          "a": 0.55,
+          "color": "#ee5a14",
+          "t": 1
+        }
+      ],
+      "id": "ping",
+      "lifetime": 0.55,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "ring_hard"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.6,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.6,
+          0.85
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#a3200c",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#a3200c",
+          "t": 1
+        }
+      ],
+      "id": "spikes",
+      "lifetime": 1.6500000000000001,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "flash"
+      },
+      "rotation": 15,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.35,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.06,
+          1.12
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          0.56,
+          1.12
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#3a0a08",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#3a0a08",
+          "t": 1
+        }
+      ],
+      "id": "body_back",
+      "lifetime": 1.6500000000000001,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "puff"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.82,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.06,
+          1.12
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          0.56,
+          1.12
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 1
+        }
+      ],
+      "id": "body",
+      "lifetime": 1.6500000000000001,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "puff"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.7,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.06,
+          1.12
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          0.56,
+          1.12
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffb23a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffb23a",
+          "t": 1
+        }
+      ],
+      "id": "cap",
+      "lifetime": 1.6500000000000001,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.06,
+          1.12
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          0.56,
+          1.12
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#a3200c",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#a3200c",
+          "t": 1
+        }
+      ],
+      "id": "blink_back",
+      "lifetime": 1.6500000000000001,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "star"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.02,
+          1.2
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          0.2,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          0.52,
+          1.2
+        ],
+        [
+          0.6,
+          1
+        ],
+        [
+          0.7,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff2c8",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff2c8",
+          "t": 1
+        }
+      ],
+      "id": "blink",
+      "lifetime": 1.6500000000000001,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "star"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.02,
+          1.2
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          0.2,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          0.52,
+          1.2
+        ],
+        [
+          0.6,
+          1
+        ],
+        [
+          0.7,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9,
+          "color": "#3a0a08",
+          "t": 0
+        },
+        {
+          "a": 0.9,
+          "color": "#3a0a08",
+          "t": 1
+        }
+      ],
+      "id": "arm_back",
+      "lifetime": 0.32999999999999996,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "intro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "ring_hard"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.72,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.1
+        ],
+        [
+          0.6,
+          1.06
+        ],
+        [
+          0.85,
+          0.98
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffb23a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffb23a",
+          "t": 0.5
+        },
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 0.5
+        },
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 1
+        }
+      ],
+      "id": "arm",
+      "lifetime": 0.32999999999999996,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "intro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "ring_hard"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.6,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.1
+        ],
+        [
+          0.6,
+          1.06
+        ],
+        [
+          0.85,
+          0.98
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffb23a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffb23a",
+          "t": 0.5
+        },
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 0.5
+        },
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 1
+        }
+      ],
+      "id": "pop",
+      "lifetime": 0.32999999999999996,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "intro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "puff"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.82,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.4,
+          1.35
+        ],
+        [
+          0.7,
+          0.92
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9,
+          "color": "#ee5a14",
+          "t": 0
+        },
+        {
+          "a": 0.9,
+          "color": "#ee5a14",
+          "t": 0.5
+        },
+        {
+          "a": 0.6,
+          "color": "#a3200c",
+          "t": 0.5
+        },
+        {
+          "a": 0.6,
+          "color": "#a3200c",
+          "t": 0.8
+        },
+        {
+          "a": 0.3,
+          "color": "#a3200c",
+          "t": 0.8
+        },
+        {
+          "a": 0.3,
+          "color": "#a3200c",
+          "t": 1
+        }
+      ],
+      "id": "fade",
+      "lifetime": 0.44999999999999996,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "outro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "ring_hard"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.6,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1.04
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    }
+  ],
+  "fxir": "1.0",
+  "id": "zone/mine",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.3,
+      "name": "intro",
+      "start": 0
+    },
+    {
+      "end": 1.9000000000000001,
+      "name": "loop",
+      "start": 0.3
+    },
+    {
+      "end": 2.35,
+      "name": "outro",
+      "start": 1.9000000000000001
+    }
+  ],
+  "rigView": "elevated",
+  "seed": 1,
+  "style": "toon",
+  "taxonomy": {
+    "attach": [
+      "area"
+    ],
+    "intensity": "defensive",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "zone"
+  }
+}
