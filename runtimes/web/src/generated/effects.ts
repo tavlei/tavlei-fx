@@ -20635,12 +20635,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 1,
-            "color": "#26262b",
+            "color": "#6b6b73",
             "t": 0.501
           },
           {
             "a": 1,
-            "color": "#26262b",
+            "color": "#6b6b73",
             "t": 1
           }
         ],
@@ -20675,23 +20675,23 @@ export const effects: Record<string, unknown> = {
             0
           ],
           [
-            0.29,
+            0.24,
             0
           ],
           [
             0.34,
-            1.25
+            1.15
           ],
           [
             0.42,
             1
           ],
           [
-            0.58,
+            0.56,
             1
           ],
           [
-            0.64,
+            0.66,
             0
           ]
         ],
@@ -20734,12 +20734,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 1,
-            "color": "#fafafc",
+            "color": "#a8a8b0",
             "t": 0.501
           },
           {
             "a": 1,
-            "color": "#fafafc",
+            "color": "#a8a8b0",
             "t": 1
           }
         ],
@@ -20774,23 +20774,23 @@ export const effects: Record<string, unknown> = {
             0
           ],
           [
-            0.29,
+            0.24,
             0
           ],
           [
             0.34,
-            1.25
+            1.15
           ],
           [
             0.42,
             1
           ],
           [
-            0.58,
+            0.56,
             1
           ],
           [
-            0.64,
+            0.66,
             0
           ]
         ],
@@ -20833,12 +20833,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.7,
-            "color": "#26262b",
+            "color": "#6b6b73",
             "t": 0.6008
           },
           {
             "a": 0.7,
-            "color": "#26262b",
+            "color": "#6b6b73",
             "t": 1
           }
         ],
@@ -20936,17 +20936,17 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.4,
-            "color": "#26262b",
+            "color": "#6b6b73",
             "t": 0.7505
           },
           {
             "a": 0.4,
-            "color": "#26262b",
+            "color": "#6b6b73",
             "t": 1
           }
         ],
         "id": "proc_ring",
-        "lifetime": 0.36,
+        "lifetime": 0.34,
         "loop": false,
         "maxParticles": 1,
         "phase": "proc",
@@ -20960,7 +20960,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 1.7,
+        "size": 1.3,
         "sizeOverLifetime": [
           [
             0,
@@ -21009,17 +21009,17 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.7,
-            "color": "#26262b",
+            "color": "#6b6b73",
             "t": 0.6008
           },
           {
             "a": 0.7,
-            "color": "#26262b",
+            "color": "#6b6b73",
             "t": 1
           }
         ],
         "id": "proc_flash_dark",
-        "lifetime": 0.22,
+        "lifetime": 0.2,
         "loop": false,
         "maxParticles": 1,
         "phase": "proc",
@@ -21037,7 +21037,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 1.5,
+        "size": 0.95,
         "sizeOverLifetime": [
           [
             0,
@@ -21076,27 +21076,27 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 1,
-            "color": "#fafafc",
+            "color": "#a8a8b0",
             "t": 0.002
           },
           {
             "a": 1,
-            "color": "#fafafc",
+            "color": "#a8a8b0",
             "t": 0.6008
           },
           {
-            "a": 0.8,
-            "color": "#dcdce0",
+            "a": 0.7,
+            "color": "#a8a8b0",
             "t": 0.6008
           },
           {
-            "a": 0.8,
-            "color": "#dcdce0",
+            "a": 0.7,
+            "color": "#a8a8b0",
             "t": 1
           }
         ],
         "id": "proc_flash",
-        "lifetime": 0.18,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 1,
         "phase": "proc",
@@ -21110,7 +21110,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 1.2,
+        "size": 0.6,
         "sizeOverLifetime": [
           [
             0,
@@ -21149,22 +21149,22 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 1,
-            "color": "#fafafc",
+            "color": "#dcdce0",
             "t": 0.002
           },
           {
             "a": 1,
-            "color": "#fafafc",
-            "t": 0.501
-          },
-          {
-            "a": 1,
             "color": "#dcdce0",
             "t": 0.501
           },
           {
             "a": 1,
-            "color": "#dcdce0",
+            "color": "#a8a8b0",
+            "t": 0.501
+          },
+          {
+            "a": 1,
+            "color": "#a8a8b0",
             "t": 0.8004
           },
           {
