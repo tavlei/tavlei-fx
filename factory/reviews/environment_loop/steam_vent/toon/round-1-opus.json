@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:19:50.594Z",
+  "critic": "opus",
+  "fxHash": "4c2555755e1cd6e2caeaadfdb55c944146eb355adccfa7d9b7b259961572c4ea",
+  "key": {
+    "id": "environment_loop/steam_vent",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/steam_vent",
+    "fixes": [
+      {
+        "change": "prewarm / random start offsets: frame 1 shows one lone white puff floating above the vent with no column, and frame 12 shows the column detached from the vent base; keep a continuous column from vent to top in every frame",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "cut the ramp to 3 bands (white core, light blue, mid blue); drop the dark navy and grey-teal puffs (frames 3, 5, 9, 12) that add a 4th-5th tone and a competing hue",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "add a short hard-edged jet/burst at the vent mouth (frames 2-11 show only a thin blue disc) so the source reads, and make the rare droplets (3, 4, 11) visible",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Lobed hard-edged puffs with a white-hot base rising into blue read clearly as a toon steam column (2-11) and stay readable on the light sheet as alpha puffs. Frame 1 is a single isolated white puff with no column and frame 12 has the column lifted off the vent, so the loop pops. The ramp shows about five tones including dark navy and grey-teal puffs (3, 5, 9, 12), more than the 2-4 bands of the guide.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
