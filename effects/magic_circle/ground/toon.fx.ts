@@ -39,7 +39,7 @@ const layers: Layer[] = [
   { id: 'mid', tex: 'ring_hard', size: 2.2, color: m(1, 0.2), a: 1 },
   { id: 'star_a', tex: 'star', size: 2.3, rot: 0, color: m(3), a: 1 },
   { id: 'star_b', tex: 'star', size: 2.3, rot: 45, color: m(2), a: 1 },
-  { id: 'hub', tex: 'ring_hard', size: 0.7, color: m(4, 0.2), a: 1 },
+  { id: 'core', tex: 'disc', size: 1.1, color: m(4, 0.05), a: 1 },
 ];
 
 const flatRender = (tex: Layer['tex']) => ({ mode: 'horizontal' as const, texture: tex, blend: 'alpha' as const, intensity: 1 });
@@ -60,12 +60,21 @@ const emitters: Emitter[] = [
     shape: { type: 'point' }, space: 'local', colorOverLifetime: steady(l.color, l.a),
     render: flatRender(l.tex),
   })),
+  // Pulse: a bright ring steps out from the hub to the rim and goes (alpha only, colour stays light).
+  {
+    id: 'pulse', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4,
+    lifetime: 0.6, speed: 0, size: 2.6, rate: 1 / PERIOD, bursts: [],
+    shape: { type: 'point' }, space: 'local',
+    colorOverLifetime: [{ t: 0, color: m(4, 0.05), a: 1 }, { t: 0.5, color: m(4, 0.05), a: 1 }, { t: 1, color: m(4, 0.05), a: 0 }],
+    sizeOverLifetime: [[0, 0.3], [1, 1]],
+    render: flatRender('ring_hard'),
+  },
   // Rune glints: small star sparks rise off the glyph.
   {
     id: 'glints', phase: 'loop', anchor: 'source', loop: true, maxParticles: 16,
     lifetime: [0.6, 0.9], speed: 0, size: [0.12, 0.2], rate: 9, bursts: [],
     shape: { type: 'circle', radius: 1.2 }, space: 'world', velocity: [0, 0.9, 0], rotation: [-15, 15],
-    colorOverLifetime: [{ t: 0, color: m(4, 0.2), a: 0 }, { t: 0.15, color: m(4, 0.2), a: 1 }, { t: 0.6, color: m(3), a: 1 }, { t: 1, color: m(2), a: 0 }],
+    colorOverLifetime: [{ t: 0, color: m(4, 0.2), a: 0 }, { t: 0.15, color: m(4, 0.2), a: 1 }, { t: 0.6, color: m(3), a: 1 }, { t: 1, color: m(3), a: 0 }],
     sizeOverLifetime: [[0, 0.5], [0.2, 1.1], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },

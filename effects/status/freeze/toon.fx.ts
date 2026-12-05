@@ -26,21 +26,32 @@ const END = 2.4;
 const flat = (mode: 'billboard' | 'stretched' | 'horizontal', texture: 'disc' | 'ring_hard' | 'puff' | 'star' | 'streak' | 'soft_circle' | 'flash', blend: 'alpha' | 'additive' = 'alpha', stretch?: number) =>
   ({ mode, texture, blend, intensity: 1, ...(stretch ? { stretch } : {}), ...(texture === 'puff' ? { material: 'soft' } : {}) }) as Emitter['render'];
 
-const HALF = 0.95;
-const block = { procedural: 'cone' as const, radiusBottom: 0.52, radiusTop: 0.52, height: HALF, segments: 6 };
-const shell = { procedural: 'cone' as const, radiusBottom: 0.58, radiusTop: 0.58, height: HALF + 0.05, segments: 6 };
 /** Loop layers: short overlapping particles; a fully opaque new one fades in over the old one, which ends under it. */
 const PERIOD = 0.25;
 const LIFE = 0.3;
 const FADE = (LIFE - PERIOD) / LIFE;
 const steady = (color: string, a: number): Gradient => [{ t: 0, color, a: 0 }, { t: FADE, color, a }, { t: 1, color, a }];
-const meshR = (mesh: typeof block, material: string): Emitter['render'] => ({ mode: 'mesh', mesh, texture: 'noise', blend: 'alpha', intensity: 1, material });
-const halves = (e: Emitter): Emitter[] => [e, { ...e, id: `${e.id}_low`, rotation3d: [180, 0, 0] }];
-const loopMesh = (id: string, mesh: typeof block, material: string, size: number, color: string, a: number): Emitter[] => halves({
-  id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 3,
-  lifetime: LIFE, speed: 0, size, rate: 1 / PERIOD, bursts: [],
-  shape: { type: 'point' }, space: 'local', colorOverLifetime: steady(color, a),
-  render: meshR(mesh, material),
+/** The ice block is a tall four-point crystal in flat hard bands: dark outline, body, light facet, white glint. */
+const CRYSTAL: { id: string; size: number; color: string; a: number; rot: number }[] = [
+  { id: 'outline', size: 2.9, color: P[1], a: 1, rot: 0 },
+  { id: 'block', size: 2.5, color: P[2], a: 0.9, rot: 0 },
+  { id: 'facet', size: 1.7, color: P[3], a: 0.9, rot: 0 },
+  { id: 'glint', size: 0.9, color: P[4], a: 1, rot: 0 },
+];
+const crystal = (l: (typeof CRYSTAL)[number]): Emitter => ({
+  id: l.id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 3,
+  lifetime: LIFE, speed: 0, size: l.size, rotation: l.rot, rate: 1 / PERIOD, bursts: [],
+  shape: { type: 'point' }, space: 'local', colorOverLifetime: steady(l.color, l.a),
+  render: flat('billboard', 'star'),
+});
+const crystalOut = (l: (typeof CRYSTAL)[number]): Emitter => ({
+  // Outro: the crystal holds, cracks (swells a little) and fades over ~0.45 s while the shards fly.
+  id: `${l.id}_out`, phase: 'outro', anchor: 'source', loop: false, maxParticles: 1,
+  lifetime: 0.45, speed: 0, size: l.size, rotation: l.rot, rate: 0, bursts: [{ time: 0, count: 1 }],
+  shape: { type: 'point' }, space: 'local',
+  colorOverLifetime: [{ t: 0, color: l.color, a: l.a }, { t: 0.3, color: l.color, a: l.a * 0.8 }, { t: 1, color: l.color, a: 0 }],
+  sizeOverLifetime: [[0, 1], [0.3, 1.05], [1, 1.2]],
+  render: flat('billboard', 'star'),
 });
 
 const emitters: Emitter[] = [
@@ -52,8 +63,7 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 1.2]],
     render: flat('billboard', 'puff'),
   },
-  ...loopMesh('outline', shell, 'outline', 1, P[1], 1),
-  ...loopMesh('block', block, 'block', 1, P[2], 1),
+  ...CRYSTAL.map(crystal),
   { // Glints on the faces: light stars twinkle.
     id: 'glints', phase: 'loop', anchor: 'source', loop: true, maxParticles: 14,
     lifetime: [0.3, 0.45], speed: 0, size: [0.16, 0.26], rate: 12, bursts: [],
@@ -62,6 +72,7 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0], [0.25, 1.2], [0.6, 0.9], [1, 0]],
     render: flat('billboard', 'star'),
   },
+  ...CRYSTAL.map(crystalOut),
   { // Outro: the block shatters. Shards fly out, flat puffs rise, glints scatter.
     id: 'break_flash', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1,
     lifetime: 0.16, speed: 0, size: 1.6, rate: 0, bursts: [{ time: 0, count: 1 }],
@@ -74,7 +85,7 @@ const emitters: Emitter[] = [
     id: 'break_shards', phase: 'outro', anchor: 'source', loop: false, maxParticles: 24,
     lifetime: [0.4, 0.55], speed: [1.4, 2.6], size: [0.14, 0.22], rate: 0, bursts: [{ time: 0, count: 18 }],
     shape: { type: 'sphere', radius: 0.3 }, space: 'world', gravity: 5,
-    colorOverLifetime: bandsAt([[0, P[3], 1], [0.4, P[2], 1], [0.7, P[1], 1]]),
+    colorOverLifetime: bandsAt([[0, P[4], 1], [0.4, P[3], 1], [0.7, P[2], 1]]),
     sizeOverLifetime: [[0, 0.7], [0.15, 1.2], [1, 0.3]],
     render: flat('stretched', 'streak', 'alpha', 0.08),
   },
@@ -82,7 +93,7 @@ const emitters: Emitter[] = [
     id: 'break_puff', phase: 'outro', anchor: 'source', loop: false, maxParticles: 8,
     lifetime: [0.5, 0.6], speed: [0.3, 0.9], size: [0.5, 0.7], rate: 0, bursts: [{ time: 0.02, count: 6 }],
     shape: { type: 'sphere', radius: 0.35 }, space: 'world', rotation: [0, 360],
-    colorOverLifetime: fade(P[2], 0.8, 0.1, 0.35, P[1]),
+    colorOverLifetime: fade(P[3], 0.8, 0.1, 0.35, P[3]),
     sizeOverLifetime: [[0, 0.5], [0.2, 1.1], [1, 1.3]],
     render: flat('billboard', 'puff'),
   },
@@ -94,11 +105,19 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [1, 0]],
     render: flat('billboard', 'star'),
   },
+  { // Ring underlay: a slightly larger mid-value ring behind the pale one, so the onset reads on light ground.
+    id: 'proc_ring_back', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1,
+    lifetime: 0.36, speed: 0, size: 2.0, rate: 0, bursts: [{ time: 0, count: 1 }],
+    shape: { type: 'point' }, space: 'local',
+    colorOverLifetime: [{ t: 0, color: P[1], a: 1 }, { t: 0.4, color: P[1], a: 0.9 }, { t: 1, color: P[1], a: 0 }],
+    sizeOverLifetime: [[0, 0.3], [0.3, 1.1], [1, 1.2]],
+    render: flat('billboard', 'ring_hard'),
+  },
   { // Proc: freeze-in crackle. A hard ring, thin streaks cracking outward, a flash.
     id: 'proc_ring', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1,
     lifetime: 0.36, speed: 0, size: 1.8, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: bandsAt([[0, P[3], 1], [0.4, P[2], 0.7], [0.75, P[1], 0.35]]),
+    colorOverLifetime: [{ t: 0, color: P[3], a: 1 }, { t: 0.4, color: P[3], a: 1 }, { t: 0.4, color: P[2], a: 0.7 }, { t: 1, color: P[2], a: 0 }],
     sizeOverLifetime: [[0, 0.3], [0.3, 1.1], [1, 1.2]],
     render: flat('billboard', 'ring_hard'),
   },
@@ -134,20 +153,6 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'ice',
   elements: { ice: { gradients: {} } },
-  materials: { soft: { nodes: [{ node: 'soft', distance: 0.25 }] }, // Ice block: banded blue from noise, clear in the middle and solid toward the rim (fresnel).
-    block: {
-      nodes: [
-        { node: 'noise', scale: 1.2, scroll: [0, 0], octaves: 1, seed: 7 },
-        { node: 'ramp', input: 'mask', gradient: bandsAt([[0, P[2], 1], [0.4, P[3], 1], [0.75, P[4], 1]]) },
-        { node: 'fresnel', power: 1.1, bias: 0.55 },
-      ],
-    },
-    // Outline: a slightly larger dark shell, solid at the silhouette; keeps the block readable on light backgrounds.
-    outline: {
-      nodes: [
-        { node: 'noise', scale: 1, scroll: [0, 0], octaves: 1, seed: 3 },
-        { node: 'fresnel', power: 0.8, bias: 0.7 },
-      ],
-    } },
+  materials: { soft: { nodes: [{ node: 'soft', distance: 0.25 }] } },
   emitters,
 });

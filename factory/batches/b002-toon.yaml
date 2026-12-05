@@ -23,21 +23,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.998, coverageRatio 0.998, histDistance 0.003
+      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.003
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_09.png: coverage 21.29% on light vs 22.09% on dark (need >=
+      - detail: "peak frame_09.png: coverage 21.26% on light vs 22.07% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: magic_circle/ground
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - magic_circle/summon:holy:toon:damage
       - magic_circle/summon:fire:toon:defensive
@@ -59,21 +59,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.957, coverageRatio 0.992, histDistance 0.061
+      - detail: gridIou 0.948, coverageRatio 0.987, histDistance 0.051
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 19.16% on light vs 28.80% on dark (need >=
+      - detail: "peak frame_02.png: coverage 18.50% on light vs 29.27% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: magic_circle/summon
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - sky_strike/lightning_strike:lightning:toon:damage
     checks:
@@ -95,15 +95,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 9.14% on light vs 12.90% on dark (need >=
+      - detail: "peak frame_04.png: coverage 11.88% on light vs 15.26% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: sky_strike/lightning_strike
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - chain/lightning:lightning:toon:damage
       - chain/lightning:arcane:toon:damage
@@ -127,15 +127,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 3.81% on light vs 6.59% on dark (need >=
+      - detail: "peak frame_06.png: coverage 4.41% on light vs 7.06% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: chain/lightning
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - heal/burst:holy:toon:defensive
       - heal/burst:arcane:toon:defensive
@@ -159,15 +159,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 6.45% on light vs 11.96% on dark (need >=
+      - detail: "peak frame_04.png: coverage 10.19% on light vs 13.41% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: heal/burst
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - status/poison:poison:toon:basic
     checks:
@@ -183,21 +183,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.684, coverageRatio 0.880, histDistance 0.166
+      - detail: gridIou 0.704, coverageRatio 0.981, histDistance 0.363
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 10.13% on light vs 11.21% on dark (need >=
+      - detail: "peak frame_01.png: coverage 12.11% on light vs 14.05% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: status/poison
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - status/chill:ice:toon:basic
     checks:
@@ -213,21 +213,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.732, coverageRatio 0.888, histDistance 0.142
+      - detail: gridIou 0.706, coverageRatio 0.706, histDistance 0.268
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 9.01% on light vs 10.44% on dark (need >=
+      - detail: "peak frame_01.png: coverage 10.53% on light vs 13.80% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: status/chill
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - status/stun:neutral:toon:basic
     checks:
@@ -273,21 +273,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.077
+      - detail: gridIou 0.972, coverageRatio 0.991, histDistance 0.068
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 13.67% on light vs 16.03% on dark (need >=
+      - detail: "peak frame_01.png: coverage 15.07% on light vs 18.59% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: status/freeze
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
   - cells:
       - smoke_cloud/puff:neutral:toon:basic
     checks:
@@ -309,14 +309,14 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 17.65% on light vs 17.92% on dark (need >=
+      - detail: "peak frame_07.png: coverage 19.17% on light vs 21.03% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: smoke_cloud/puff
       style: toon
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: critic
 localFilter: on
 style: toon

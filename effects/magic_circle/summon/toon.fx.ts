@@ -42,7 +42,8 @@ const layers: Layer[] = [
   { id: 'star_a', tex: 'star', size: 2.3, rot: 0, color: m(3), a: 1 },
   { id: 'star_b', tex: 'star', size: 2.3, rot: 45, color: m(2), a: 1 },
   { id: 'star_c', tex: 'star', size: 1.3, rot: 22, color: m(4, 0.3), a: 1 },
-  { id: 'hub', tex: 'ring_hard', size: 0.7, color: m(4, 0.2), a: 1 },
+  { id: 'core', tex: 'disc', size: 1.1, color: m(4, 0.05), a: 1 },
+  { id: 'hub', tex: 'ring_hard', size: 0.7, color: m(1, 0.1), a: 1 },
 ];
 
 const flatRender = (tex: Layer['tex']) => ({ mode: 'horizontal' as const, texture: tex, blend: 'alpha' as const, intensity: 1 });
@@ -66,9 +67,9 @@ const emitters: Emitter[] = [
   // Rising slices: flat rings lift off the glyph, shrink a little and fade; each one is its own particle (no cross-fade).
   {
     id: 'rise', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6,
-    lifetime: 0.9, speed: 0, size: 2.0, rate: 3, bursts: [],
-    shape: { type: 'point' }, space: 'world', velocity: [0, 1.8, 0],
-    colorOverLifetime: [{ t: 0, color: m(3), a: 0 }, { t: 0.12, color: m(3), a: 1 }, { t: 0.55, color: m(2), a: 0.8 }, { t: 1, color: m(1), a: 0 }],
+    lifetime: 0.5, speed: 0, size: 2.0, rate: 3, bursts: [],
+    shape: { type: 'point' }, space: 'world', velocity: [0, 2.6, 0],
+    colorOverLifetime: [{ t: 0, color: m(3), a: 0 }, { t: 0.15, color: m(3), a: 1 }, { t: 0.55, color: m(3), a: 0.8 }, { t: 1, color: m(3), a: 0 }],
     sizeOverLifetime: [[0, 0.6], [0.2, 1], [1, 0.55]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
@@ -77,7 +78,7 @@ const emitters: Emitter[] = [
     id: 'shock', phase: 'intro', anchor: 'source', loop: false, maxParticles: 1,
     lifetime: 0.4, speed: 0, size: 3.4, rate: 0, bursts: [{ time: 0.1, count: 1 }],
     shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: [{ t: 0, color: m(4, 0.2), a: 1 }, { t: 0.5, color: m(3), a: 0.8 }, { t: 1, color: m(2), a: 0 }],
+    colorOverLifetime: [{ t: 0, color: m(4, 0.05), a: 1 }, { t: 0.5, color: m(4, 0.05), a: 0.9 }, { t: 1, color: m(4, 0.05), a: 0 }],
     sizeOverLifetime: [[0, 0.3], [0.35, 1], [1, 1.1]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
@@ -86,7 +87,7 @@ const emitters: Emitter[] = [
     id: 'glints', phase: 'loop', anchor: 'source', loop: true, maxParticles: 24,
     lifetime: [0.7, 1.1], speed: 0, size: [0.16, 0.26], rate: 14, bursts: [],
     shape: { type: 'circle', radius: 1.0 }, space: 'world', velocity: [0, 1.5, 0], rotation: [-15, 15],
-    colorOverLifetime: [{ t: 0, color: m(4, 0.2), a: 0 }, { t: 0.15, color: m(4, 0.2), a: 1 }, { t: 0.6, color: m(3), a: 1 }, { t: 1, color: m(2), a: 0 }],
+    colorOverLifetime: [{ t: 0, color: m(4, 0.2), a: 0 }, { t: 0.15, color: m(4, 0.2), a: 1 }, { t: 0.6, color: m(3), a: 1 }, { t: 1, color: m(3), a: 0 }],
     sizeOverLifetime: [[0, 0.5], [0.2, 1.1], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
