@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:36:26.959Z",
+  "critic": "opus",
+  "fxHash": "839b5b21a762119cf0c1d47181f80c50cb5436bf881c70ea3c872c78b98fcf52",
+  "key": {
+    "id": "slash/uppercut",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/uppercut",
+    "fixes": [
+      {
+        "change": "One rising crescent sweeping from low to high (bottom to top, slightly forward); remove the second crossing blade so frame 5 does not read as an X.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Keep sparks and puffs launched upward along the swing and higher than the hit point.",
+        "criterion": "timing_weight",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Frame 4 shows two near-vertical blades and frame 5 two crossing blades plus a flash, which reads as a cross slash, not an upward cut. The upward motion is only visible in the sparks at frames 7-8.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:36:22.674Z",
+  "critic": "opus",
+  "fxHash": "948c0beb4abd292faff92a56e698314166caceda0ddb1c858769725486eb8022",
+  "key": {
+    "id": "slash/combo",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/combo",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Three successive crescents from alternating sides read as a multi-hit combo at frames 3-8, with hit flashes at frames 5 and 7 and sparks frames 9-11. Darker afterimage crescents (frames 4, 7, 8) are flat and lower value as outros should be.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
