@@ -1,0 +1,51 @@
+{
+  "effect_id": "shield/wall",
+  "style": "toon",
+  "round": 4,
+  "scores": {
+    "readability": 7,
+    "value_colour": 7,
+    "timing_weight": 6,
+    "layering_richness": 7,
+    "style_fidelity": 7,
+    "technical": 6
+  },
+  "mean": 6.7,
+  "style_checks": [
+    {
+      "check": "<= 4 colour bands",
+      "ok": true
+    },
+    {
+      "check": "hard edges",
+      "ok": true
+    },
+    {
+      "check": "smoke is alpha and flat-banded",
+      "ok": true
+    },
+    {
+      "check": "no smooth gradient cores",
+      "ok": true
+    },
+    {
+      "check": "scale pop present",
+      "ok": true
+    }
+  ],
+  "light_bg_ok": false,
+  "verdict": "revise",
+  "fixes": [
+    {
+      "criterion": "timing_weight",
+      "layer": null,
+      "change": "Make the hold react: one bright ripple or crack line across the face at 6-7 and a brightening rim at 9-10 that builds to the break, instead of the same frame with random streaks (2-10)."
+    },
+    {
+      "criterion": "technical",
+      "layer": null,
+      "change": "Break the frame into its own pieces at 11 (rim bars split and fall) instead of the whole frame vanishing between 10 and 11; give the 11 burst a coloured outer band so it does not disappear on the light background."
+    }
+  ],
+  "notes": "The fill is now transparent and the rim is a bright 2-band frame with corner brackets (2-10), and the break is a star burst with shards (11-12) instead of a flat square. It still reads as a square window with rain inside: the hold is the same frame with random falling streaks (2-10) and nothing builds toward the break. The frame disappears in one step from 10 to 11, and the white burst at 11 is almost invisible on the light sheet."
+}

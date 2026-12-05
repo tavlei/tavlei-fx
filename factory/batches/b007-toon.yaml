@@ -38,8 +38,8 @@ jobs:
       id: magic_circle/vertical
       style: toon
     renderedHash: 82e9230da163d1d4d690e8e400e97b4885f629921b231c49d16373b25d308f99
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - shield/bubble:fire:toon:defensive
       - shield/bubble:lightning:toon:defensive
@@ -114,8 +114,8 @@ jobs:
       id: shield/hex
       style: toon
     renderedHash: 0d7c5b0dfb803504cb7cf593c89a24a380db274b7fe1743d39975625d357a53a
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - shield/wall:fire:toon:defensive
       - shield/wall:arcane:toon:defensive
@@ -186,8 +186,8 @@ jobs:
       id: aura/buff
       style: toon
     renderedHash: 342443c1e1cbb44e8730312cd2e2e970e072f0f6136f23d0a5a0a33d98fd3ac8
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - aura/flame:fire:toon:defensive
       - aura/flame:lightning:toon:defensive
@@ -224,8 +224,8 @@ jobs:
       id: aura/flame
       style: toon
     renderedHash: 0503f4e1273d5da2c8830f0519712c738bd985e62e0fd0de409082e1ec477456
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - aura/power:fire:toon:defensive
       - aura/power:lightning:toon:defensive
@@ -332,8 +332,8 @@ jobs:
       id: death/ash
       style: toon
     renderedHash: fb19f9b8ad5b89f4485be20aeb626b4be8706bc7e194e254bea7c40fa06eb50b
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - death/burn_away:fire:toon:basic
     checks:
