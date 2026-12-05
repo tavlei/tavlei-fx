@@ -48,3 +48,42 @@ export function placementFor(fx: PlacementFx, rig: PlacementRig): { from: Vec3; 
   }
   return { from: rig.from, to: rig.to };
 }
+
+type FramingRig = { size: [number, number]; fovDegrees: number; from: Vec3; to: Vec3 };
+
+/**
+ * Pixel position of a world point in a rig camera (vertical fov, square-pixel aspect, y down, up = +y), the same
+ * projection as the harness's THREE.PerspectiveCamera.
+ */
+export function projectPx(rig: Pick<FramingRig, 'size' | 'fovDegrees'>, cam: RigCamera, p: readonly number[]): { x: number; y: number } {
+  const sub = (a: readonly number[], b: readonly number[]) => [a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!];
+  const dot = (a: number[], b: number[]) => a[0]! * b[0]! + a[1]! * b[1]! + a[2]! * b[2]!;
+  const cross = (a: number[], b: number[]) => [a[1]! * b[2]! - a[2]! * b[1]!, a[2]! * b[0]! - a[0]! * b[2]!, a[0]! * b[1]! - a[1]! * b[0]!];
+  const norm = (a: number[]) => a.map((x) => x / Math.hypot(...a));
+  const f = norm(sub(cam.lookAt, cam.position));
+  const r = norm(cross(f, [0, 1, 0]));
+  const u = cross(r, f);
+  const d = sub(p, cam.position);
+  const [w, h] = rig.size;
+  const t = Math.tan((rig.fovDegrees * Math.PI) / 360) * dot(d, f);
+  return { x: ((dot(d, r) / (t * (w / h)) + 1) / 2) * w, y: ((1 - dot(d, u) / t) / 2) * h };
+}
+
+/**
+ * Least distance (px) from `from` and `to` to the left/right frame edge: room for the charge and the impact burst
+ * (about 1 world unit across at the rig distance). GUESS by Claude (a quarter of the 512 px frame), not set by the owner.
+ */
+export const FRAMING_MARGIN_PX = 128;
+
+/** Why a rig's from/to framing leaves too little room in a camera; empty means it is fine. */
+export function framingFaults(rig: FramingRig, cam: RigCamera, margin = FRAMING_MARGIN_PX): string[] {
+  const out: string[] = [];
+  for (const [name, p] of [['from', rig.from], ['to', rig.to]] as const) {
+    const { x } = projectPx(rig, cam, p);
+    const left = x;
+    const right = rig.size[0] - x;
+    if (left < margin) out.push(`${name} at x = ${x.toFixed(0)}: ${left.toFixed(0)} px from the left edge (margin ${margin}, guess)`);
+    if (right < margin) out.push(`${name} at x = ${x.toFixed(0)}: ${right.toFixed(0)} px from the right edge (margin ${margin}, guess)`);
+  }
+  return out;
+}
