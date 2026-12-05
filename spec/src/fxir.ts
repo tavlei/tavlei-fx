@@ -17,6 +17,8 @@ import {
 } from './primitives';
 
 export const FXIR_VERSION = '1.0' as const;
+/** `render.order` is an integer in -MAX_LAYER_ORDER..MAX_LAYER_ORDER. */
+export const MAX_LAYER_ORDER = 10;
 
 /** The 12 phases of `taxonomy/lifecycle.yaml`. */
 export const PHASE_NAMES = [
@@ -128,6 +130,7 @@ const Emitter = z.strictObject({
     intensity: nonNeg,
     material: z.string().min(1).optional(),
     cull: z.enum(['none', 'back', 'front']).optional(),
+    order: z.number().int().min(-MAX_LAYER_ORDER).max(MAX_LAYER_ORDER).optional(),
   }),
 });
 
@@ -369,6 +372,10 @@ export type Emitter = {
      * camera; procedural meshes face outward), so a dome shows its near side. 'none' draws both faces (fresnel uses
      * |n·v|, so back faces add a rim, not a fill); 'front' draws only the inside. */
     cull?: 'none' | 'back' | 'front';
+    /** Draw order of this layer, an integer -10..10; absent = 0. Layers draw in ascending order (higher on top); equal
+     * orders keep emitter order. A ground decal under a fireball: `order: -1` on the decal (semantics/render.ts
+     * `drawSequence`, spec/test-vectors/layer-order.json). */
+    order?: number;
   };
 };
 /** `intensity` is a curve over the phase, 0..1 time. */

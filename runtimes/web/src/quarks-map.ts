@@ -207,6 +207,9 @@ export function toQuarksConfig(em: Emitter, gradient: Gradient, textures: Textur
   // FXIR rotation is in degrees, quarks wants radians (stage 0 passed degrees; no stage 0 effect sets rotation).
   if (em.rotation !== undefined) params.startRotation = toValue(em.rotation, DEG);
   // FXIR length = size + speed * stretch; needs the vertex patch in quarks-patch.ts (quarks multiplies both by size).
+  // FXIR layer order (semantics/render.ts drawSequence): the batch renderOrder, times 2 so a refraction batch draws
+  // right after its own order (+1, material-hook.ts). quarks batches by renderOrder, so another order is another batch.
+  if (r.order) params.renderOrder = 2 * r.order;
   if (r.mode === 'stretched') params.rendererEmitterSettings = { speedFactor: r.stretch ?? 0, lengthFactor: 1 };
 
   // FXIR v1 modules (runtimes/web/src/modules)
