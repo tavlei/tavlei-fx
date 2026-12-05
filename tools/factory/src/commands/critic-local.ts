@@ -11,6 +11,16 @@ import { localCritique, loadLocalCfg } from '../critic-local';
 import { BatchManifest, readRecord, Review, writeRecord, type CheckReport, type Rules } from '../records';
 import { filterReviewPath, repoRoot } from '../repo';
 
+const badness = (r: Review): number => ('error' in r.result ? 1e9 : (r.result.verdict === 'pass' ? 0 : 1000) - r.result.mean);
+
+/** The worst of several element reviews (error first, then revise, then the lowest mean); its notes list every element's mean. */
+export function worstReview(rs: { element?: string; review: Review }[]): Review {
+  const worst = rs.reduce((a, b) => (badness(b.review) > badness(a.review) ? b : a));
+  if (rs.length < 2 || 'error' in worst.review.result) return worst.review;
+  const list = rs.map((x) => `${x.element}: ${'error' in x.review.result ? 'error' : `${x.review.result.mean} ${x.review.result.verdict}`}`).join(', ');
+  return { ...worst.review, result: { ...worst.review.result, notes: `Judged ${rs.length} elements (${list}); this is the worst, ${worst.element}. ${worst.review.result.notes}` } };
+}
+
 export type Critique = (input: CritiqueInput) => Promise<Review>;
 
 /** Filter every job of a batch in state `critic` with one backend; returns the report lines. */
@@ -32,14 +42,24 @@ export async function filterBatch(root: string, batch: string, backend: 'jev' | 
     // never overwrite a real review; an earlier error review is retried
     if (existsSync(join(root, out)) && !('error' in readRecord(join(root, out), Review).result)) continue;
     const p = criticPaths(batch, job.key, root);
-    const checksPath = join(root, p.checkJson);
-    const review = await critique({
-      key: job.key,
-      round: round as 1 | 2 | 3,
-      darkSheet: join(root, p.darkSheet),
-      lightSheet: join(root, p.lightSheet),
-      checks: existsSync(checksPath) ? (JSON.parse(readFileSync(checksPath, 'utf8')) as CheckReport) : undefined,
-    });
+    // every rendered element is judged; the worst one (an error, else a revise, else the lowest mean) is the record
+    const targets = p.elements?.length ? p.elements : [{ ...p, element: undefined as string | undefined }];
+    const reviews: { element?: string; review: Review }[] = [];
+    for (const t of targets) {
+      const cp = join(root, t.checkJson);
+      reviews.push({
+        element: t.element,
+        review: await critique({
+          key: job.key,
+          round: round as 1 | 2 | 3,
+          darkSheet: join(root, t.darkSheet),
+          lightSheet: join(root, t.lightSheet),
+          checks: existsSync(cp) ? (JSON.parse(readFileSync(cp, 'utf8')) as CheckReport) : undefined,
+          element: t.element,
+        }),
+      });
+    }
+    const review = worstReview(reviews);
     writeRecord(join(root, out), review);
     done++;
     if ('error' in review.result) {

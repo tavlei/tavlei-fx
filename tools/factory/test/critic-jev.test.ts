@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CRITERIA, filterVerdict } from '../src/critic-common';
-import { DEFAULT_KEY_FILE, gateHits, jevCritique, jevFilterVerdict, loadJevCfg, readJevKey, type JevCfg } from '../src/critic-jev';
+import { DEFAULT_KEY_FILE, gateHits, jevCritique, mapAnswers, jevFilterVerdict, loadJevCfg, readJevKey, type JevCfg } from '../src/critic-jev';
 import { buildSetQuestions, combineScores, DEFAULT_QUESTION_SET, levelValue, QUESTION_SETS, questionSet, type QuestionSet } from '../src/jev-question-sets';
 import { downscale, fitSize } from '../src/image';
 import { ANCHORS, buildQuestions, levels, styleChecks } from '../src/jev-questions';
@@ -300,5 +300,39 @@ describe('jev question sets (tuned default and the old rubric-v1)', () => {
     const s = await serve(() => [200, setAnswer(set, 'toon', 3, 0.1)]);
     await jevCritique({ key, round: 1, darkSheet: f.darkSheet, lightSheet: f.lightSheet }, { ...base, endpoint: `${s.url}/api/alpha/decisions` }, { root: f.root, env: f.env, questionSet: set.id });
     expect(s.seen[0]!.body.state.filter((p: any) => p?.type === 'image_url')).toHaveLength(1);
+  });
+});
+
+describe('score vs position (value_colour 2 while the position was 4.4)', () => {
+  const set = questionSet('visual-tuned');
+  const resp = (whiteMass: number) => {
+    const answers: Record<string, unknown> = {};
+    for (const q of set.scores('toon')) {
+      const want = q.id === 'score_value_colour' ? 4.4 : 7;
+      const i = Math.max(0, q.levels.findIndex((l, k) => k === q.levels.length - 1 || q.levels[k + 1]!.value > want));
+      const t = i === q.levels.length - 1 ? 0 : (want - q.levels[i]!.value) / (q.levels[i + 1]!.value - q.levels[i]!.value);
+      const pos = i + t;
+      const probabilities = t > 0 ? { [String(i)]: 1 - t, [String(i + 1)]: t } : { [String(i)]: 1 };
+      answers[q.id] = { type: 'score', score: pos, probabilities };
+    }
+    for (const f of set.flags('toon')) answers[f.kind === 'defect' ? f.id : `check_${f.id}`] = { type: 'noul', noul: f.id === 'defect_white_mass' ? whiteMass : f.kind === 'defect' ? 0 : 0.95 };
+    return { answers };
+  };
+  const run = (wm: number) => {
+    const cfg = { ...base, questionSet: set.id };
+    return mapAnswers({ key, round: 1, darkSheet: 'd', lightSheet: 'l' }, resp(wm) as never, cfg, { fxHash: 'h', at: 't', model: 'm' }, 1, set);
+  };
+
+  it('the record carries the position and the penalised value, and the score is the rounded penalised value', () => {
+    const r = run(0.85); // white mass penalty 3 * 0.85 = 2.55: 4.4 -> 1.85 -> 2
+    expect(r.detail?.scorePositions?.value_colour).toBeCloseTo(4.4);
+    expect(r.detail?.scoreFinal?.value_colour).toBeCloseTo(1.85, 2);
+    expect((r.result as { scores: Record<string, number> }).scores.value_colour).toBe(Math.round(r.detail!.scoreFinal!.value_colour!));
+  });
+
+  it('negative control: no defect, the final value equals the position', () => {
+    const r = run(0);
+    expect(r.detail?.scoreFinal?.value_colour).toBeCloseTo(r.detail!.scorePositions!.value_colour!, 3);
+    expect((r.result as { scores: Record<string, number> }).scores.value_colour).toBe(4);
   });
 });

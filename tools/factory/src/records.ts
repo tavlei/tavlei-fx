@@ -58,6 +58,8 @@ export const ReviewDetail = z.object({
   scoreProbabilities: z.record(z.string(), z.record(z.string(), z.number())).optional(),
   /** score question -> probability-weighted level (1-10, fractional). */
   scorePositions: z.record(z.string(), z.number()).optional(),
+  /** criterion -> the unrounded value after defect penalties; `result.scores` is this rounded (the positions above are before penalties). */
+  scoreFinal: z.record(z.string(), z.number()).optional(),
   /** score question -> confidence reported by the model. */
   scoreConfidence: z.record(z.string(), z.number()).optional(),
   /** noul question -> probability of yes. */
