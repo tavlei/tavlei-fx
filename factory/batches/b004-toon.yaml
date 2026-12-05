@@ -34,7 +34,7 @@ jobs:
       style: toon
     renderedHash: 1dc72e7f21e3fe3cdbdc565c20b475aad5fca90c5998a5bfd739e956051dbab0
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - dash/dash:wind:toon:basic
       - dash/dash:fire:toon:basic
@@ -67,8 +67,8 @@ jobs:
       id: dash/dash
       style: toon
     renderedHash: 2879bd6cc47897191137055738ccd86ce2c073f2b828d99ad3536a58faf6bc37
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - movement/land:earth:toon:basic
     checks:
@@ -129,8 +129,8 @@ jobs:
       id: telegraph/circle
       style: toon
     renderedHash: 2b5081b36c3ec9a20af6a4b6849ea75936f4d785a5b53ee8e4be657b04c263b3
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - level_up/ring:holy:toon:damage
       - level_up/ring:arcane:toon:damage
@@ -256,8 +256,8 @@ jobs:
       id: impact/flash
       style: toon
     renderedHash: 2b9bc3eec25f84c3c4bce244494c2e4b8812555612cf39db8d9026d7a5d42b1f
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - impact/parry:physical:toon:basic
     checks:
@@ -287,8 +287,8 @@ jobs:
       id: impact/parry
       style: toon
     renderedHash: 0c451f80eb5b035f66ed1a3c4e22a4cea1849194cf92f16e4e8bb59e6092b7d3
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - explosion/barrel:fire:toon:damage
     checks:
@@ -319,6 +319,6 @@ jobs:
       style: toon
     renderedHash: 01f8150d5a0bf7c5185244ac1218f89a6009d1e713a217180e997b8f8fb08f79
     rounds: 1
-    state: critic
+    state: briefed
 localFilter: on
 style: toon
