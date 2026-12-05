@@ -7,22 +7,22 @@
         "debris": [
           {
             "a": 1,
-            "color": "#ee5a14",
+            "color": "#ffb23a",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#ffb23a",
+            "t": 0.6
+          },
+          {
+            "a": 1,
             "color": "#ee5a14",
             "t": 0.6
           },
           {
             "a": 1,
-            "color": "#a3200c",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#a3200c",
+            "color": "#ee5a14",
             "t": 1
           }
         ],
@@ -53,22 +53,22 @@
         "puffs": [
           {
             "a": 1,
-            "color": "#a3200c",
+            "color": "#ee5a14",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#a3200c",
+            "color": "#ee5a14",
             "t": 0.6
           },
           {
             "a": 1,
-            "color": "#3a0a08",
+            "color": "#8f4b46",
             "t": 0.6
           },
           {
             "a": 1,
-            "color": "#3a0a08",
+            "color": "#8f4b46",
             "t": 1
           }
         ],
@@ -165,46 +165,46 @@
         "skirt": [
           {
             "a": 1,
-            "color": "#a3200c",
+            "color": "#ee5a14",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#ee5a14",
+            "t": 0.55
+          },
+          {
+            "a": 1,
             "color": "#a3200c",
-            "t": 0.6
+            "t": 0.55
           },
           {
             "a": 1,
-            "color": "#3a0a08",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#3a0a08",
+            "color": "#a3200c",
             "t": 1
           }
         ],
         "streak_down": [
           {
             "a": 1,
-            "color": "#ffb23a",
+            "color": "#fff2c8",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#ffb23a",
+            "color": "#fff2c8",
             "t": 1
           }
         ],
         "streak_up": [
           {
             "a": 1,
-            "color": "#ffb23a",
+            "color": "#fff2c8",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#ffb23a",
+            "color": "#fff2c8",
             "t": 1
           }
         ],
@@ -259,22 +259,22 @@
         "debris": [
           {
             "a": 1,
-            "color": "#8fd3d4",
+            "color": "#cdf1ee",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#cdf1ee",
+            "t": 0.6
+          },
+          {
+            "a": 1,
             "color": "#8fd3d4",
             "t": 0.6
           },
           {
             "a": 1,
-            "color": "#4a8f94",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#4a8f94",
+            "color": "#8fd3d4",
             "t": 1
           }
         ],
@@ -305,22 +305,22 @@
         "puffs": [
           {
             "a": 1,
-            "color": "#4a8f94",
+            "color": "#8fd3d4",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#4a8f94",
+            "color": "#8fd3d4",
             "t": 0.6
           },
           {
             "a": 1,
-            "color": "#1a3a3c",
+            "color": "#62838a",
             "t": 0.6
           },
           {
             "a": 1,
-            "color": "#1a3a3c",
+            "color": "#62838a",
             "t": 1
           }
         ],
@@ -417,46 +417,46 @@
         "skirt": [
           {
             "a": 1,
-            "color": "#4a8f94",
+            "color": "#8fd3d4",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#8fd3d4",
+            "t": 0.55
+          },
+          {
+            "a": 1,
             "color": "#4a8f94",
-            "t": 0.6
+            "t": 0.55
           },
           {
             "a": 1,
-            "color": "#1a3a3c",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#1a3a3c",
+            "color": "#4a8f94",
             "t": 1
           }
         ],
         "streak_down": [
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 1
           }
         ],
         "streak_up": [
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 1
           }
         ],
@@ -519,22 +519,22 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#4a8f94",
+          "color": "#8fd3d4",
           "t": 0
         },
         {
           "a": 1,
+          "color": "#8fd3d4",
+          "t": 0.55
+        },
+        {
+          "a": 1,
           "color": "#4a8f94",
-          "t": 0.6
+          "t": 0.55
         },
         {
           "a": 1,
-          "color": "#1a3a3c",
-          "t": 0.6
-        },
-        {
-          "a": 1,
-          "color": "#1a3a3c",
+          "color": "#4a8f94",
           "t": 1
         }
       ],
@@ -624,7 +624,6 @@
         "blend": "alpha",
         "cull": "none",
         "intensity": 1,
-        "material": "shell",
         "mesh": {
           "height": 1.35,
           "procedural": "cone",
@@ -638,7 +637,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.06,
+      "size": 0.96,
       "sizeOverLifetime": [
         [
           0,
@@ -689,7 +688,6 @@
         "blend": "alpha",
         "cull": "none",
         "intensity": 1,
-        "material": "shell",
         "mesh": {
           "height": 1.05,
           "procedural": "cone",
@@ -708,7 +706,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.06,
+      "size": 0.96,
       "sizeOverLifetime": [
         [
           0,
@@ -757,9 +755,8 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
-        "cull": "none",
         "intensity": 1,
-        "material": "mid",
+        "material": "blend",
         "mesh": {
           "height": 1.35,
           "procedural": "cone",
@@ -768,7 +765,9 @@
           "segments": 40
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/procedural/whirl_wide_up.png"
+        }
       },
       "shape": {
         "type": "point"
@@ -788,10 +787,10 @@
       "speed": 0,
       "textureSheet": {
         "cols": 8,
-        "fps": 0.001,
+        "fps": 32,
         "mode": "fps",
         "rows": 8,
-        "startFrame": 27
+        "startFrame": 0
       }
     },
     {
@@ -822,9 +821,8 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
-        "cull": "none",
         "intensity": 1,
-        "material": "mid",
+        "material": "blend",
         "mesh": {
           "height": 1.05,
           "procedural": "cone",
@@ -833,7 +831,9 @@
           "segments": 40
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/procedural/whirl_wide_down.png"
+        }
       },
       "rotation3d": [
         180,
@@ -858,10 +858,10 @@
       "speed": 0,
       "textureSheet": {
         "cols": 8,
-        "fps": 0.001,
+        "fps": 32,
         "mode": "fps",
         "rows": 8,
-        "startFrame": 27
+        "startFrame": 0
       }
     },
     {
@@ -875,12 +875,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#cdf1ee",
+          "color": "#f6fffd",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#cdf1ee",
+          "color": "#f6fffd",
           "t": 1
         }
       ],
@@ -892,9 +892,8 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
-        "cull": "none",
         "intensity": 1,
-        "material": "streak",
+        "material": "blend",
         "mesh": {
           "height": 1.35,
           "procedural": "cone",
@@ -903,12 +902,14 @@
           "segments": 40
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/procedural/whirl_thin_up.png"
+        }
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.94,
+      "size": 1.02,
       "sizeOverLifetime": [
         [
           0,
@@ -923,10 +924,10 @@
       "speed": 0,
       "textureSheet": {
         "cols": 8,
-        "fps": 0.001,
+        "fps": 32,
         "mode": "fps",
         "rows": 8,
-        "startFrame": 27
+        "startFrame": 0
       }
     },
     {
@@ -940,12 +941,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#cdf1ee",
+          "color": "#f6fffd",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#cdf1ee",
+          "color": "#f6fffd",
           "t": 1
         }
       ],
@@ -957,9 +958,8 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
-        "cull": "none",
         "intensity": 1,
-        "material": "streak",
+        "material": "blend",
         "mesh": {
           "height": 1.05,
           "procedural": "cone",
@@ -968,7 +968,9 @@
           "segments": 40
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/procedural/whirl_thin_down.png"
+        }
       },
       "rotation3d": [
         180,
@@ -978,7 +980,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.94,
+      "size": 1.02,
       "sizeOverLifetime": [
         [
           0,
@@ -993,10 +995,10 @@
       "speed": 0,
       "textureSheet": {
         "cols": 8,
-        "fps": 0.001,
+        "fps": 32,
         "mode": "fps",
         "rows": 8,
-        "startFrame": 27
+        "startFrame": 0
       }
     },
     {
@@ -1068,22 +1070,22 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#8fd3d4",
+          "color": "#cdf1ee",
           "t": 0
         },
         {
           "a": 1,
+          "color": "#cdf1ee",
+          "t": 0.6
+        },
+        {
+          "a": 1,
           "color": "#8fd3d4",
           "t": 0.6
         },
         {
           "a": 1,
-          "color": "#4a8f94",
-          "t": 0.6
-        },
-        {
-          "a": 1,
-          "color": "#4a8f94",
+          "color": "#8fd3d4",
           "t": 1
         }
       ],
@@ -1183,7 +1185,6 @@
         "blend": "alpha",
         "cull": "none",
         "intensity": 1,
-        "material": "mid",
         "mesh": {
           "height": 1.35,
           "procedural": "cone",
@@ -1266,7 +1267,6 @@
         "blend": "alpha",
         "cull": "none",
         "intensity": 1,
-        "material": "mid",
         "mesh": {
           "height": 1.05,
           "procedural": "cone",
@@ -1352,9 +1352,8 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
-        "cull": "none",
         "intensity": 1,
-        "material": "streak",
+        "material": "blend",
         "mesh": {
           "height": 1.35,
           "procedural": "cone",
@@ -1363,12 +1362,14 @@
           "segments": 40
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/procedural/whirl_wide_up.png"
+        }
       },
       "shape": {
         "type": "point"
       },
-      "size": 1.06,
+      "size": 1.04,
       "sizeOverLifetime": [
         [
           0,
@@ -1387,10 +1388,10 @@
       "speed": 0,
       "textureSheet": {
         "cols": 8,
-        "fps": 0.001,
+        "fps": 32,
         "mode": "fps",
         "rows": 8,
-        "startFrame": 27
+        "startFrame": 0
       }
     },
     {
@@ -1431,9 +1432,8 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
-        "cull": "none",
         "intensity": 1,
-        "material": "streak",
+        "material": "blend",
         "mesh": {
           "height": 1.05,
           "procedural": "cone",
@@ -1442,7 +1442,9 @@
           "segments": 40
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/procedural/whirl_wide_down.png"
+        }
       },
       "rotation3d": [
         180,
@@ -1452,7 +1454,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.06,
+      "size": 1.04,
       "sizeOverLifetime": [
         [
           0,
@@ -1471,10 +1473,10 @@
       "speed": 0,
       "textureSheet": {
         "cols": 8,
-        "fps": 0.001,
+        "fps": 32,
         "mode": "fps",
         "rows": 8,
-        "startFrame": 27
+        "startFrame": 0
       }
     },
     {
@@ -1488,22 +1490,22 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#4a8f94",
+          "color": "#8fd3d4",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#4a8f94",
+          "color": "#8fd3d4",
           "t": 0.6
         },
         {
           "a": 1,
-          "color": "#1a3a3c",
+          "color": "#62838a",
           "t": 0.6
         },
         {
           "a": 1,
-          "color": "#1a3a3c",
+          "color": "#62838a",
           "t": 1
         }
       ],
@@ -1563,66 +1565,11 @@
   "fxir": "1.0",
   "id": "vortex/whirlwind",
   "materials": {
-    "mid": {
+    "blend": {
       "nodes": [
         {
-          "node": "noise",
-          "octaves": 1,
-          "scale": 4,
-          "scroll": [
-            1,
-            0.5
-          ],
-          "seed": 7
-        },
-        {
-          "edge": 0,
-          "edgeColor": "#000000",
-          "from": 0.6,
-          "node": "dissolve",
-          "to": 0.6
-        }
-      ]
-    },
-    "shell": {
-      "nodes": [
-        {
-          "node": "noise",
-          "octaves": 1,
-          "scale": 3,
-          "scroll": [
-            0.5,
-            0.5
-          ],
-          "seed": 3
-        },
-        {
-          "edge": 0,
-          "edgeColor": "#000000",
-          "from": 0.55,
-          "node": "dissolve",
-          "to": 0.55
-        }
-      ]
-    },
-    "streak": {
-      "nodes": [
-        {
-          "node": "noise",
-          "octaves": 1,
-          "scale": 5,
-          "scroll": [
-            1,
-            0.5
-          ],
-          "seed": 11
-        },
-        {
-          "edge": 0,
-          "edgeColor": "#000000",
-          "from": 0.66,
-          "node": "dissolve",
-          "to": 0.66
+          "blend": true,
+          "node": "flipbook"
         }
       ]
     }
