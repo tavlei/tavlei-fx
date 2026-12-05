@@ -17,13 +17,13 @@
     "num_frames": 121,
     "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04"
   },
-  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/raw/lite_all/smoke_puff_small_s21/frames --out C:/tavlei-gen/atlases/kandinsky6-lite/smoke_puff_small_s21 --start 0 --end 121 --cell 256 --cols 8 --rows 8 --black 0.08 --edge-fade 0.85 --meta C:/tavlei-gen/raw/lite_all/smoke_puff_small_s21/meta.json --name k6lite_smoke_puff_small_s21",
+  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/raw/lite_all/smoke_puff_small_s21/frames --out k6lite/smoke_puff_small_s21 --start 2 --end 34 --cols 8 --rows 8 --cell 256 --key soft --black 0.07 --knee 0.35 --shade 0.5 --border-fade 0.4 --follow 1 --tail-fade 0.55 --meta C:/tavlei-gen/raw/lite_all/smoke_puff_small_s21/meta.json --name k6lite_smoke_puff_small_s21",
   "output_licence": "CC0-1.0",
   "ai_generated": true,
   "date": "2026-12-05",
   "derived_from": {
     "file": "smoke_puff_small_s21.png",
-    "sha256": "c4c5c655bde3c0720cb81c5586a3c407f4b749cece6359b5c946e0bf9bf298d5"
+    "sha256": "1db851681097983ea1efee8fafb2fa46062e474ddfbb8caeef13862c43038f8b"
   },
   "library_post": "tools/textures/video/atlas_to_library.py smoke_puff_small_s21.png textures/flipbooks/k6lite/smoke_puff_s21.png --cols 4 --rows 4 --cell 256 --rgb-bits 6",
   "flipbook": {
@@ -31,7 +31,7 @@
     "rows": 4,
     "frames": 16,
     "cell": 256,
-    "fps": 3.174,
+    "fps": 12.0,
     "loop": false,
     "alpha": "straight"
   }

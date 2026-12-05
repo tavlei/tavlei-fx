@@ -60,7 +60,7 @@ The repo is private until launch, so packages are not on npm or OpenUPM yet. Ins
 ### three.js (WebGLRenderer or WebGPURenderer)
 
 ```bash
-npm ci && npm run build -w tavlei-fx          # in this repo: builds runtimes/web
+npm ci && npm run build -w tavlei-fx          # in this repo: builds runtimes/web (code + assets)
 npm i three /path/to/tavlei-fx/runtimes/web   # in your game (after launch: npm i tavlei-fx)
 ```
 
