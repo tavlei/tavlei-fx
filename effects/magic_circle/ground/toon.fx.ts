@@ -29,12 +29,6 @@ const steady = (color: string, a: number): Gradient => [
 ];
 
 const p = ARCANE;
-/** The tint fallback (other elements) maps each gradient's own luma range onto the element ramp, so a one-colour layer
- * would turn the brightest stop. Two invisible anchor keys (darkest and lightest ramp stop, alpha 0) pin the range. */
-const anchor = (g: Gradient): Gradient => [
-  { t: 0, color: p[0], a: 0 }, { t: 0.001, color: p[4], a: 0 },
-  ...g.map((k) => ({ ...k, t: Math.round((0.002 + k.t * 0.998) * 1e4) / 1e4 })),
-];
 const m = (i: number, k = 0.3) => mute(p[i]!, k);
 
 type Layer = { id: string; tex: 'disc' | 'ring_hard' | 'star'; size: number; rot?: number; color: string; a: number };
@@ -102,5 +96,5 @@ export default defineEffect({
   defaultElement: 'arcane',
   elements: { arcane: { gradients: {} } },
   rigView: 'elevated',
-  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: anchor(e.colorOverLifetime) })),
+  emitters,
 });

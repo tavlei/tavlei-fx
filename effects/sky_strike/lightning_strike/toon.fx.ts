@@ -17,12 +17,6 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
     { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
   ]);
 }
-/** The tint fallback (other elements) maps each gradient's own luma range onto the element ramp, so a one-colour layer
- * would turn the brightest stop. Two invisible anchor keys (darkest and lightest ramp stop, alpha 0) pin the range. */
-const anchor = (g: Gradient): Gradient => [
-  { t: 0, color: L[0], a: 0 }, { t: 0.001, color: L[4], a: 0 },
-  ...g.map((k) => ({ ...k, t: Math.round((0.002 + k.t * 0.998) * 1e4) / 1e4 })),
-];
 
 /**
  * Bolt: a zigzag of flat streak blades, one emitter per station (an emitter spawns at the ground, so its blade is thrown
@@ -149,5 +143,5 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'lightning',
   elements: { lightning: { gradients: {} } },
-  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: anchor(e.colorOverLifetime) })),
+  emitters,
 });

@@ -25,12 +25,6 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
     { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
   ]);
 }
-/** The tint fallback (other elements) maps each gradient's own luma range onto the element ramp, so a one-colour layer
- * would turn the brightest stop. Two invisible anchor keys (darkest and lightest ramp stop, alpha 0) pin the range. */
-const anchor = (g: Gradient): Gradient => [
-  { t: 0, color: p[0], a: 0 }, { t: 0.001, color: p[4], a: 0 },
-  ...g.map((k) => ({ ...k, t: Math.round((0.002 + k.t * 0.998) * 1e4) / 1e4 })),
-];
 
 const emitters: Emitter[] = [
   {
@@ -58,7 +52,7 @@ const emitters: Emitter[] = [
     bursts: [{ time: 0.02, count: 5 }, { time: 0.15, count: 5 }, { time: 0.3, count: 5 }, { time: 0.45, count: 4 }],
     shape: { type: 'circle', radius: 0.5 }, space: 'world', velocity: [0, 1.5, 0],
     noise: { strength: 0.3, frequency: 1.2, scrollSpeed: 0.8, octaves: 1 },
-    colorOverLifetime: bandsAt([[0, m(1), 1], [0.7, m(1, 0.2), 0.7]]),
+    colorOverLifetime: bandsAt([[0, m(1), 1], [0.7, m(0, 0.1), 0.7]]),
     sizeOverLifetime: [[0, 0.2], [0.15, 1], [0.7, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
@@ -106,5 +100,5 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'holy',
   elements: { holy: { gradients: {} } },
-  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: anchor(e.colorOverLifetime) })),
+  emitters,
 });

@@ -2467,39 +2467,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#cfe0ff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#cfe0ff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#cfe0ff",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 0.8,
             "color": "#5148c8",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 0.8,
@@ -2550,29 +2540,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#5148c8",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#5148c8",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#5148c8",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.6,
             "color": "#1e1a44",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.6,
@@ -2623,29 +2603,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#5148c8",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#5148c8",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#5148c8",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.8,
             "color": "#5148c8",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.8,
@@ -2707,29 +2677,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#8fa8ff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#8fa8ff",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.8,
             "color": "#8fa8ff",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.8,
@@ -2791,29 +2751,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#fbfcff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#fbfcff",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.8,
             "color": "#fbfcff",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.8,
@@ -2870,39 +2820,29 @@ export const effects: Record<string, unknown> = {
         "bursts": [],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#cfe0ff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#cfe0ff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#cfe0ff",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 0.8,
             "color": "#5148c8",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 0.8,
@@ -2963,29 +2903,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#5148c8",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#5148c8",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#5148c8",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.7,
             "color": "#1e1a44",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.7,
@@ -3036,29 +2966,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#fbfcff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#fbfcff",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.9,
             "color": "#cfe0ff",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.9,
@@ -3109,39 +3029,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#cfe0ff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#cfe0ff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#cfe0ff",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0.8,
             "color": "#8fa8ff",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0.8,
             "color": "#8fa8ff",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.4,
             "color": "#5148c8",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.4,
@@ -3192,39 +3102,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#fbfcff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#fbfcff",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 1,
             "color": "#cfe0ff",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 1,
             "color": "#cfe0ff",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 1,
@@ -3294,29 +3194,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 0.9,
+            "color": "#8fa8ff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 0.9,
             "color": "#8fa8ff",
-            "t": 0.002
-          },
-          {
-            "a": 0.9,
-            "color": "#8fa8ff",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.7,
             "color": "#5148c8",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.7,
@@ -4273,28 +4163,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#3a2606",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fffbea",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#ab8135",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 0.35,
             "color": "#ab8135",
-            "t": 0.1517
+            "t": 0.15
           },
           {
             "a": 0.25,
             "color": "#ab8135",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0,
@@ -4349,39 +4229,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#3a2606",
+            "a": 1,
+            "color": "#e9c362",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fffbea",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#e9c362",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#e9c362",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0.8,
             "color": "#ab8135",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0.8,
             "color": "#ab8135",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.4,
             "color": "#ab8135",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.4,
@@ -4444,33 +4314,23 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#3a2606",
+            "a": 1,
+            "color": "#ab8135",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fffbea",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#ab8135",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#ab8135",
-            "t": 0.7006
+            "t": 0.7
           },
           {
             "a": 0.7,
-            "color": "#ae812f",
-            "t": 0.7006
+            "color": "#382609",
+            "t": 0.7
           },
           {
             "a": 0.7,
-            "color": "#ae812f",
+            "color": "#382609",
             "t": 1
           }
         ],
@@ -4551,29 +4411,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#3a2606",
+            "a": 1,
+            "color": "#e9c362",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fffbea",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#e9c362",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#e9c362",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 0.6,
             "color": "#ab8135",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 0.6,
@@ -4658,39 +4508,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#3a2606",
+            "a": 1,
+            "color": "#f7e8ab",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fffbea",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#f7e8ab",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#f7e8ab",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#e9c362",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#e9c362",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 0.8,
             "color": "#ab8135",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 0.8,
@@ -4765,29 +4605,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#3a2606",
+            "a": 0.8,
+            "color": "#e4c36f",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fffbea",
-            "t": 0.001
-          },
-          {
             "a": 0.8,
             "color": "#e4c36f",
-            "t": 0.002
-          },
-          {
-            "a": 0.8,
-            "color": "#e4c36f",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.5,
             "color": "#ae812f",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.5,
@@ -4890,23 +4720,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#4a4560",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#4a4560",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -4967,23 +4787,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#ac5ac0",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#ac5ac0",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -5044,23 +4854,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#6535b0",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#6535b0",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -5121,23 +4921,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#e1a5e1",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#e1a5e1",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -5198,23 +4988,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#ac5ac0",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#ac5ac0",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -5275,23 +5055,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#fdf3fd",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#fdf3fd",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -5347,23 +5117,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#4a4560",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#4a4560",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -5397,23 +5157,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#ac5ac0",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#ac5ac0",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -5447,23 +5197,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#6535b0",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#6535b0",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -5497,23 +5237,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#e1a5e1",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#e1a5e1",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -5547,23 +5277,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#ac5ac0",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#ac5ac0",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -5597,23 +5317,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#fdf3fd",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#fdf3fd",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -5647,28 +5357,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#fdf3fd",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#fdf3fd",
-            "t": 0.1517
+            "t": 0.15
           },
           {
             "a": 1,
             "color": "#e1a5e1",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0,
@@ -5735,24 +5435,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#4a4560",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#4a4560",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#4a4560",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -5804,24 +5494,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#ac5ac0",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#ac5ac0",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#ac5ac0",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -5873,24 +5553,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#6535b0",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#6535b0",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#6535b0",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -5942,24 +5612,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#e1a5e1",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#e1a5e1",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#e1a5e1",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -6011,24 +5671,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#ac5ac0",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#ac5ac0",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#ac5ac0",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -6080,24 +5730,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#fdf3fd",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fdf3fd",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#fdf3fd",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -6195,23 +5835,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#4a4560",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#4a4560",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -6272,23 +5902,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#ac5ac0",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#ac5ac0",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -6349,23 +5969,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#6535b0",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#6535b0",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -6426,23 +6036,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#e1a5e1",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#e1a5e1",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -6503,23 +6103,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#ac5ac0",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#ac5ac0",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -6580,23 +6170,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#fdf4fd",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#fdf4fd",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -6657,23 +6237,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#fdf3fd",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#fdf3fd",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 1,
@@ -6729,23 +6299,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#4a4560",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#4a4560",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -6779,23 +6339,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#ac5ac0",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#ac5ac0",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -6829,23 +6379,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#6535b0",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#6535b0",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -6879,23 +6419,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#e1a5e1",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#e1a5e1",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -6929,23 +6459,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#ac5ac0",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#ac5ac0",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -6979,23 +6499,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#fdf4fd",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#fdf4fd",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -7029,23 +6539,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#fdf3fd",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#fdf3fd",
-            "t": 0.2016
+            "t": 0.19999999999999996
           },
           {
             "a": 1,
@@ -7079,28 +6579,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#e1a5e1",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#e1a5e1",
-            "t": 0.1218
+            "t": 0.12
           },
           {
             "a": 0.8,
             "color": "#ac5ac0",
-            "t": 0.5509
+            "t": 0.55
           },
           {
             "a": 0,
@@ -7156,24 +6646,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fdf3fd",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 0.8,
             "color": "#e1a5e1",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 0,
@@ -7220,28 +6700,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1c1048",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#fdf3fd",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#fdf3fd",
-            "t": 0.1517
+            "t": 0.15
           },
           {
             "a": 1,
             "color": "#e1a5e1",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0,
@@ -7308,24 +6778,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#4a4560",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#4a4560",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#4a4560",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -7377,24 +6837,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#ac5ac0",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#ac5ac0",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#ac5ac0",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -7446,24 +6896,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#6535b0",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#6535b0",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#6535b0",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -7515,24 +6955,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#e1a5e1",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#e1a5e1",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#e1a5e1",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -7584,24 +7014,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#ac5ac0",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#ac5ac0",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#ac5ac0",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -7653,24 +7073,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#fdf4fd",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fdf4fd",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#fdf4fd",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -7722,24 +7132,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1c1048",
+            "a": 1,
+            "color": "#fdf3fd",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fff2ff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fdf3fd",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#fdf3fd",
-            "t": 0.4511
+            "t": 0.45
           },
           {
             "a": 0,
@@ -11954,28 +11354,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1e1a44",
+            "color": "#5148c8",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
+            "a": 0.55,
             "color": "#5148c8",
-            "t": 0.002
+            "t": 0.15
           },
           {
             "a": 0.55,
             "color": "#5148c8",
-            "t": 0.1517
-          },
-          {
-            "a": 0.55,
-            "color": "#5148c8",
-            "t": 0.8503
+            "t": 0.85
           },
           {
             "a": 0.2,
@@ -12030,29 +11420,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#8fa8ff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#8fa8ff",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 1,
             "color": "#cfe0ff",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 1,
@@ -12119,19 +11499,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#5148c8",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -12213,19 +11583,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#5148c8",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -12307,19 +11667,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#5148c8",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -12401,19 +11751,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#5148c8",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -12495,19 +11835,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#5148c8",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -12589,19 +11919,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#5148c8",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -12683,19 +12003,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#5148c8",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -12777,19 +12087,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#5148c8",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -12871,19 +12171,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -12965,19 +12255,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -13059,19 +12339,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -13153,19 +12423,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -13247,19 +12507,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -13341,19 +12591,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -13435,19 +12675,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -13529,19 +12759,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -13623,19 +12843,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -13717,19 +12927,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -13811,19 +13011,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -13905,19 +13095,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -13999,19 +13179,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -14093,19 +13263,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -14187,19 +13347,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -14281,19 +13431,9 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -14363,29 +13503,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#cfe0ff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#cfe0ff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#cfe0ff",
-            "t": 0.7006
+            "t": 0.7
           },
           {
             "a": 0.8,
             "color": "#8fa8ff",
-            "t": 0.7006
+            "t": 0.7
           },
           {
             "a": 0.8,
@@ -14447,29 +13577,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#5148c8",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#5148c8",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#5148c8",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.7,
             "color": "#1e1a44",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.7,
@@ -14525,29 +13645,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#fbfcff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#fbfcff",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.9,
             "color": "#cfe0ff",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.9,
@@ -14603,39 +13713,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#cfe0ff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#cfe0ff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#cfe0ff",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0.8,
             "color": "#8fa8ff",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0.8,
             "color": "#8fa8ff",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.45,
             "color": "#5148c8",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.45,
@@ -14686,39 +13786,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#1e1a44",
+            "a": 1,
+            "color": "#fbfcff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fbfcff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#fbfcff",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 1,
             "color": "#cfe0ff",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 1,
             "color": "#cfe0ff",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 1,
@@ -14785,24 +13875,14 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
+            "a": 0.8,
             "color": "#1e1a44",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
-            "a": 0.8,
-            "color": "#1e1a44",
-            "t": 0.002
-          },
-          {
             "a": 0.6,
             "color": "#1e1a44",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0,
@@ -14854,28 +13934,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fbfcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#5148c8",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 0.6,
             "color": "#5148c8",
-            "t": 0.2016
+            "t": 0.2
           },
           {
             "a": 0.5,
             "color": "#1e1a44",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0,
@@ -17745,28 +16815,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#0c2438",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#b5ebf7",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.1218
+            "t": 0.12
           },
           {
             "a": 0.8,
             "color": "#5ec4e6",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 0,
@@ -17823,28 +16883,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#0c2438",
+            "color": "#2a6f9c",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
+            "a": 0.6,
             "color": "#2a6f9c",
-            "t": 0.002
+            "t": 0.2
           },
           {
             "a": 0.6,
             "color": "#2a6f9c",
-            "t": 0.2016
-          },
-          {
-            "a": 0.6,
-            "color": "#2a6f9c",
-            "t": 0.5509
+            "t": 0.55
           },
           {
             "a": 0,
@@ -17914,28 +16964,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#0c2438",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#b5ebf7",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 0.85,
             "color": "#b5ebf7",
-            "t": 0.2016
+            "t": 0.2
           },
           {
             "a": 0.85,
             "color": "#5ec4e6",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 0,
@@ -18005,28 +17045,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#0c2438",
+            "color": "#5ec4e6",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
+            "a": 1,
             "color": "#5ec4e6",
-            "t": 0.002
+            "t": 0.12
           },
           {
             "a": 1,
             "color": "#5ec4e6",
-            "t": 0.1218
-          },
-          {
-            "a": 1,
-            "color": "#5ec4e6",
-            "t": 0.7006
+            "t": 0.7
           },
           {
             "a": 0,
@@ -18095,28 +17125,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#0c2438",
+            "color": "#2a6f9c",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
+            "a": 1,
             "color": "#2a6f9c",
-            "t": 0.002
+            "t": 0.12
           },
           {
             "a": 1,
             "color": "#2a6f9c",
-            "t": 0.1218
-          },
-          {
-            "a": 1,
-            "color": "#2a6f9c",
-            "t": 0.7006
+            "t": 0.7
           },
           {
             "a": 0,
@@ -18190,28 +17210,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#0c2438",
+            "color": "#2a6f9c",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
+            "a": 0.5,
             "color": "#2a6f9c",
-            "t": 0.002
+            "t": 0.1
           },
           {
             "a": 0.5,
             "color": "#2a6f9c",
-            "t": 0.1018
-          },
-          {
-            "a": 0.5,
-            "color": "#2a6f9c",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0,
@@ -18275,39 +17285,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#0c2438",
+            "a": 1,
+            "color": "#b5ebf7",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#b5ebf7",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0.7,
             "color": "#5ec4e6",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0.7,
             "color": "#5ec4e6",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.35,
             "color": "#2a6f9c",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.35,
@@ -18358,39 +17358,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#0c2438",
+            "a": 1,
+            "color": "#b5ebf7",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#b5ebf7",
-            "t": 0.3513
+            "t": 0.35
           },
           {
             "a": 0.9,
             "color": "#5ec4e6",
-            "t": 0.3513
+            "t": 0.35
           },
           {
             "a": 0.9,
             "color": "#5ec4e6",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.5,
             "color": "#2a6f9c",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.5,
@@ -18460,39 +17450,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#0c2438",
+            "a": 1,
+            "color": "#f2fcff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#f2fcff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#f2fcff",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 1,
             "color": "#5ec4e6",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 1,
@@ -18610,28 +17590,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#0c2438",
+            "color": "#5ec4e6",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
+            "a": 0.6,
             "color": "#5ec4e6",
-            "t": 0.002
+            "t": 0.2
           },
           {
             "a": 0.6,
             "color": "#5ec4e6",
-            "t": 0.2016
-          },
-          {
-            "a": 0.6,
-            "color": "#5ec4e6",
-            "t": 0.5509
+            "t": 0.55
           },
           {
             "a": 0,
@@ -18695,23 +17665,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#0c2438",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#2a6f9c",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#2a6f9c",
-            "t": 0.1683
+            "t": 0.16666666666666663
           },
           {
             "a": 1,
@@ -18752,23 +17712,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#0c2438",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#2a6f9c",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#2a6f9c",
-            "t": 0.1683
+            "t": 0.16666666666666663
           },
           {
             "a": 1,
@@ -18814,23 +17764,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#0c2438",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#5ec4e6",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#5ec4e6",
-            "t": 0.1683
+            "t": 0.16666666666666663
           },
           {
             "a": 1,
@@ -18871,23 +17811,13 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#0c2438",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#5ec4e6",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
             "color": "#5ec4e6",
-            "t": 0.1683
+            "t": 0.16666666666666663
           },
           {
             "a": 1,
@@ -18932,29 +17862,19 @@ export const effects: Record<string, unknown> = {
         "bursts": [],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#0c2438",
+            "a": 1,
+            "color": "#f2fcff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#f2fcff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#f2fcff",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
@@ -19020,29 +17940,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#0c2438",
+            "a": 1,
+            "color": "#f2fcff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#f2fcff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#f2fcff",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 0.9,
             "color": "#b5ebf7",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 0.9,
@@ -19093,39 +18003,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#0c2438",
+            "a": 1,
+            "color": "#b5ebf7",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#b5ebf7",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 1,
             "color": "#5ec4e6",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 1,
             "color": "#5ec4e6",
-            "t": 0.7006
+            "t": 0.7
           },
           {
             "a": 1,
             "color": "#2a6f9c",
-            "t": 0.7006
+            "t": 0.7
           },
           {
             "a": 1,
@@ -19189,28 +18089,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#0c2438",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
-            "a": 0,
             "color": "#5ec4e6",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 0.8,
             "color": "#5ec4e6",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 0.8,
             "color": "#2a6f9c",
-            "t": 0.3513
+            "t": 0.35
           },
           {
             "a": 0,
@@ -19276,39 +18166,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#0c2438",
+            "a": 1,
+            "color": "#f2fcff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#f2fcff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#f2fcff",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 1,
             "color": "#5ec4e6",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 1,
@@ -19374,39 +18254,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#0c2438",
+            "a": 1,
+            "color": "#b5ebf7",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#b5ebf7",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0.7,
             "color": "#5ec4e6",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0.7,
             "color": "#5ec4e6",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.35,
             "color": "#2a6f9c",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.35,
@@ -19457,39 +18327,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#0c2438",
+            "a": 1,
+            "color": "#f2fcff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#f2fcff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#f2fcff",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 1,
             "color": "#5ec4e6",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 1,
@@ -19551,29 +18411,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#0c2438",
+            "a": 1,
+            "color": "#f2fcff",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#f2fcff",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#f2fcff",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#f2fcff",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.8,
             "color": "#b5ebf7",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.8,
@@ -19753,28 +18603,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#142408",
+            "color": "#3f7a14",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafde0",
-            "t": 0.001
-          },
-          {
-            "a": 0,
+            "a": 0.6,
             "color": "#3f7a14",
-            "t": 0.002
+            "t": 0.2
           },
           {
             "a": 0.6,
             "color": "#3f7a14",
-            "t": 0.2016
-          },
-          {
-            "a": 0.6,
-            "color": "#3f7a14",
-            "t": 0.5509
+            "t": 0.55
           },
           {
             "a": 0,
@@ -19844,28 +18684,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#142408",
+            "color": "#8cd41f",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafde0",
-            "t": 0.001
-          },
-          {
-            "a": 0,
+            "a": 0.8,
             "color": "#8cd41f",
-            "t": 0.002
+            "t": 0.2
           },
           {
             "a": 0.8,
             "color": "#8cd41f",
-            "t": 0.2016
-          },
-          {
-            "a": 0.8,
-            "color": "#8cd41f",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 0,
@@ -19934,29 +18764,19 @@ export const effects: Record<string, unknown> = {
         "bursts": [],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#142408",
+            "a": 1,
+            "color": "#8cd41f",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafde0",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8cd41f",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#8cd41f",
-            "t": 0.7006
+            "t": 0.7
           },
           {
             "a": 1,
             "color": "#d2f060",
-            "t": 0.7006
+            "t": 0.7
           },
           {
             "a": 1,
@@ -20024,19 +18844,9 @@ export const effects: Record<string, unknown> = {
         "bursts": [],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#142408",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#fafde0",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#3f7a14",
-            "t": 0.002
+            "t": 0
           },
           {
             "a": 1,
@@ -20104,29 +18914,19 @@ export const effects: Record<string, unknown> = {
         "bursts": [],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#142408",
+            "a": 1,
+            "color": "#8cd41f",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafde0",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8cd41f",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#8cd41f",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 1,
             "color": "#3f7a14",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 1,
@@ -20192,28 +18992,18 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#142408",
+            "color": "#3f7a14",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafde0",
-            "t": 0.001
-          },
-          {
-            "a": 0,
-            "color": "#3f7a14",
-            "t": 0.002
-          },
-          {
             "a": 0.5,
             "color": "#3f7a14",
-            "t": 0.1018
+            "t": 0.1
           },
           {
             "a": 0.5,
             "color": "#142408",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0,
@@ -20277,39 +19067,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#142408",
+            "a": 1,
+            "color": "#d2f060",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafde0",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#d2f060",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#d2f060",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0.7,
             "color": "#8cd41f",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0.7,
             "color": "#8cd41f",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.35,
             "color": "#3f7a14",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.35,
@@ -20360,39 +19140,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#142408",
+            "a": 1,
+            "color": "#8cd41f",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafde0",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#8cd41f",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#8cd41f",
-            "t": 0.3513
+            "t": 0.35
           },
           {
             "a": 0.9,
             "color": "#3f7a14",
-            "t": 0.3513
+            "t": 0.35
           },
           {
             "a": 0.9,
             "color": "#3f7a14",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.5,
             "color": "#142408",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.5,
@@ -20462,39 +19232,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#142408",
+            "a": 1,
+            "color": "#fafde0",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafde0",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#fafde0",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#fafde0",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#d2f060",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#d2f060",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 1,
             "color": "#8cd41f",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 1,
@@ -20614,29 +19374,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#26262b",
+            "a": 1,
+            "color": "#6b6b73",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafafc",
-            "t": 0.001
+            "a": 1,
+            "color": "#6b6b73",
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#6b6b73",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#6b6b73",
-            "t": 0.501
-          },
-          {
-            "a": 1,
-            "color": "#6b6b73",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
@@ -20713,29 +19463,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#26262b",
+            "a": 1,
+            "color": "#dcdce0",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafafc",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#dcdce0",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#dcdce0",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#a8a8b0",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
@@ -20812,29 +19552,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#26262b",
+            "a": 1,
+            "color": "#6b6b73",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafafc",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#6b6b73",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#6b6b73",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.7,
             "color": "#6b6b73",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.7,
@@ -20905,39 +19635,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#26262b",
+            "a": 1,
+            "color": "#a8a8b0",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafafc",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#a8a8b0",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#a8a8b0",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0.8,
             "color": "#6b6b73",
-            "t": 0.4012
+            "t": 0.4
           },
           {
             "a": 0.8,
             "color": "#6b6b73",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.4,
             "color": "#6b6b73",
-            "t": 0.7505
+            "t": 0.75
           },
           {
             "a": 0.4,
@@ -20988,29 +19708,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#26262b",
+            "a": 1,
+            "color": "#6b6b73",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafafc",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#6b6b73",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#6b6b73",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.7,
             "color": "#6b6b73",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.7,
@@ -21065,29 +19775,19 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#26262b",
+            "a": 1,
+            "color": "#a8a8b0",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafafc",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#a8a8b0",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#a8a8b0",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.7,
             "color": "#a8a8b0",
-            "t": 0.6008
+            "t": 0.6
           },
           {
             "a": 0.7,
@@ -21138,39 +19838,29 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#26262b",
+            "a": 1,
+            "color": "#dcdce0",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#fafafc",
-            "t": 0.001
-          },
-          {
             "a": 1,
             "color": "#dcdce0",
-            "t": 0.002
-          },
-          {
-            "a": 1,
-            "color": "#dcdce0",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#a8a8b0",
-            "t": 0.501
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#a8a8b0",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 1,
             "color": "#6b6b73",
-            "t": 0.8004
+            "t": 0.8
           },
           {
             "a": 1,
