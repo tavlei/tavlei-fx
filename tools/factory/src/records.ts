@@ -58,6 +58,8 @@ export const ReviewDetail = z.object({
   scoreProbabilities: z.record(z.string(), z.record(z.string(), z.number())).optional(),
   /** score question -> probability-weighted level (1-10, fractional). */
   scorePositions: z.record(z.string(), z.number()).optional(),
+  /** criterion -> the unrounded value after defect penalties; `result.scores` is this rounded (the positions above are before penalties). */
+  scoreFinal: z.record(z.string(), z.number()).optional(),
   /** score question -> confidence reported by the model. */
   scoreConfidence: z.record(z.string(), z.number()).optional(),
   /** noul question -> probability of yes. */
@@ -109,6 +111,8 @@ export const BatchJob = z.object({
   rounds: z.number().int().min(0),
   checks: z.array(CheckResult).optional(),
   note: str.optional(),
+  /** fxHash of the effect when it was last rendered by `batch run`; a different current hash means the job is stale. */
+  renderedHash: str.optional(),
 });
 export type BatchJob = z.infer<typeof BatchJob>;
 

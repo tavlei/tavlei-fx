@@ -45,6 +45,18 @@ describe('jobsFromCatalog', () => {
     expect(jobsFromCatalog(cells)).toEqual(jobs);
   });
 
+  it('one cell per element: a core basic cell and a generated damage cell of the same element give one cell (core wins)', () => {
+    const gen = { ...cell('slash/arc', 'toon', 'physical', 76), intensity: 'damage', key: 'slash/arc:physical:toon:damage' };
+    const core = { ...cell('slash/arc', 'toon', 'physical', 9), core: true };
+    for (const cells of [[core, gen], [gen, core]]) {
+      const j = jobsFromCatalog(cells)[0]!;
+      expect(j.cells.map((c) => c.key)).toEqual([core.key]);
+      expect(j.rank).toBe(9);
+    }
+    // negative control: different elements stay separate
+    expect(jobsFromCatalog([core, { ...gen, element: 'fire', key: 'slash/arc:fire:toon:damage' }])[0]!.cells).toHaveLength(2);
+  });
+
   it('835 cells group into 307 jobs (today\'s catalog)', () => {
     const cells = loadCatalogCells(join(import.meta.dirname, '../../../catalog.yaml'));
     expect(cells).toHaveLength(835);

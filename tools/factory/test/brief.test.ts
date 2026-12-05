@@ -55,7 +55,31 @@ describe('closestEffect', () => {
     expect(closestEffect('impact/spark', 'toon', tmp)).toBe('effects/impact/ring/realistic.fx.ts');
     put('effects/impact/wave/toon.fx.ts');
     expect(closestEffect('impact/spark', 'toon', tmp)).toBe('effects/impact/wave/toon.fx.ts');
-    expect(closestEffect('status/burn', 'toon', tmp)).toBe('effects/impact/wave/toon.fx.ts');
+    expect(closestEffect('status/burn', 'toon', tmp)).toBe('effects/pickup/coin/toon.fx.ts'); // shares anatomy layers; not just the first path
     expect(closestEffect('status/burn', 'anime', tmp)).toBeNull();
+  });
+
+  it('picks the nearest by role group and anatomy, not the first path in sort order', () => {
+    const t = mkdtempSync(join(tmpdir(), 'factory-closest-'));
+    const mk = (rel: string) => { mkdirSync(dirname(join(t, rel)), { recursive: true }); writeFileSync(join(t, rel), ''); };
+    mk('effects/beam/pillar/toon.fx.ts'); // sorts first, but is far from a slash
+    mk('effects/impact/spark/toon.fx.ts');
+    mk('effects/weapon_trail/ribbon/toon.fx.ts'); // same group (melee) as slash
+    const near = closestEffect('slash/arc', 'toon', t);
+    expect(near).toBe('effects/weapon_trail/ribbon/toon.fx.ts');
+    // negative control: only beam/pillar shipped -> it is still the answer, because nothing else exists
+    const only = mkdtempSync(join(tmpdir(), 'factory-closest-'));
+    mkdirSync(join(only, 'effects/beam/pillar'), { recursive: true });
+    writeFileSync(join(only, 'effects/beam/pillar/toon.fx.ts'), '');
+    expect(closestEffect('slash/arc', 'toon', only)).toBe('effects/beam/pillar/toon.fx.ts');
+  });
+
+  it('a same-group effect beats an unrelated one of the same style', () => {
+    const t = mkdtempSync(join(tmpdir(), 'factory-closest-'));
+    for (const r of ['aoe/ring', 'beam/pillar', 'slash/sweep']) {
+      mkdirSync(join(t, 'effects', r), { recursive: true });
+      writeFileSync(join(t, 'effects', r, 'toon.fx.ts'), '');
+    }
+    expect(closestEffect('slash/arc', 'toon', t)).toBe('effects/slash/sweep/toon.fx.ts');
   });
 });

@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { nextBatchId, newBatch, runBatch, type Exec } from '../src/batch';
 import { readClaims, type CatalogCell } from '../src/queue';
-import { BatchManifest, readRecord, writeRecord, type CheckReport, type Review } from '../src/records';
+import { BatchManifest, Review, readRecord, writeRecord, type CheckReport } from '../src/records';
 import { fxHash, repoRoot } from '../src/repo';
 
 const tmp = mkdtempSync(join(tmpdir(), 'factory-batch-'));
@@ -52,6 +52,17 @@ describe('newBatch', () => {
     const m = newBatch({ style: 'toon', size: 1, repo, cells, exec: stubExec(), log, install: false });
     expect(m.batch).toBe('b005-toon');
     expect(nextBatchId(repo, 'toon')).toBe('b006-toon'); // the claim of b005 counts before its PR merges
+  });
+
+  it('--name adds a slug to the batch id; ids without a name stay valid and still count', () => {
+    writeRecord(join(repo, 'factory/batches/b002-toon.yaml'), { v: 1 });
+    expect(nextBatchId(repo, 'toon', 'hits')).toBe('b003-toon-hits');
+    expect(nextBatchId(repo, 'toon')).toBe('b003-toon');
+    const m = newBatch({ style: 'toon', name: 'hits', size: 1, repo, cells, exec: stubExec(), log, install: false });
+    expect(m.batch).toBe('b003-toon-hits');
+    expect(m.branch).toBe('fx/b003-toon-hits');
+    expect(nextBatchId(repo, 'toon')).toBe('b004-toon'); // a named claim counts toward the number
+    expect(() => nextBatchId(repo, 'toon', 'Bad Name')).toThrow(/not a slug/); // negative control
   });
 
   it('worktree path and branch are printed, git called with -C', () => {
@@ -208,5 +219,55 @@ describe('runBatch', () => {
     expect(j.rounds).toBe(1);
     expect(existsSync(join(root, 'out/factory/b001-toon/critic/a/one/toon/round-1.md'))).toBe(false);
     expect(res.actions.join('\n')).toMatch(/a\/one\/toon: fix: critic round 1/);
+  });
+});
+
+describe('runBatch: stale jobs', () => {
+  const s7 = { readability: 7, value_colour: 7, timing_weight: 7, layering_richness: 7, style_fidelity: 7, technical: 7 };
+  const jevReview = (fx: string, round: 1 | 2 | 3): Review => ({
+    v: 1, key, fxHash: fx, round, critic: 'jev', model: 'jev', at: 'now',
+    result: { effect_id: 'a/one', style: 'toon', round, scores: s7, mean: 7, style_checks: [], light_bg_ok: true, verdict: 'pass', fixes: [], notes: '' },
+  });
+  const setup = (renderedHash: string | undefined) => {
+    const root = batchRepo();
+    const mPath = join(root, 'factory/batches/b001-toon.yaml');
+    const m = readRecord(mPath, BatchManifest);
+    Object.assign(m.jobs[0]!, { state: 'critic', renderedHash });
+    writeRecord(mPath, m);
+    const cur = fxHash(join(root, 'effects/a/one/toon.fx.json'));
+    return { root, cur };
+  };
+  let critiqued: number;
+  const opts = (root: string) => ({
+    root, exec: renderStub(root), log, filter: 'jev' as const, templateRoot: repoRoot(),
+    check: (dir: string) => report(dir.split(/[\/]/).pop()!, false),
+    critique: async (i: { key: typeof key; round: 1 | 2 | 3 }) => (critiqued++, jevReview('h', i.round)),
+  });
+  beforeEach(() => { critiqued = 0; });
+
+  it('a job in state critic whose effect changed since its render is re-rendered and its stale Jev record redone', async () => {
+    const { root, cur } = setup('old-hash');
+    writeRecord(join(root, 'factory/reviews/a/one/toon/round-1-jev.json'), jevReview('old-hash', 1));
+    const res = await runBatch('b001-toon', opts(root));
+    expect(calls.filter((c) => c.args.includes('render:all'))).toHaveLength(2);
+    expect(res.manifest.jobs[0]!.renderedHash).toBe(cur);
+    expect(critiqued).toBe(1);
+    expect(readRecord(join(root, 'factory/reviews/a/one/toon/round-1-jev.json'), Review).fxHash).toBe('h');
+  });
+
+  it('stale is also found from the last review hash when the manifest has no renderedHash (old manifests)', async () => {
+    const { root } = setup(undefined);
+    writeRecord(join(root, 'factory/reviews/a/one/toon/round-1-jev.json'), jevReview('old-hash', 1));
+    await runBatch('b001-toon', opts(root));
+    expect(calls.some((c) => c.args.includes('render:all'))).toBe(true);
+    expect(critiqued).toBe(1);
+  });
+
+  it('negative control: an up-to-date job in state critic is neither re-rendered nor re-filtered', async () => {
+    const { root, cur } = setup(undefined);
+    writeRecord(join(root, 'factory/reviews/a/one/toon/round-1-jev.json'), jevReview(cur, 1));
+    await runBatch('b001-toon', opts(root));
+    expect(calls.some((c) => c.args.includes('render:all'))).toBe(false);
+    expect(critiqued).toBe(0);
   });
 });
