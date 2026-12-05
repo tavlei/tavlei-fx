@@ -134,13 +134,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: pickup/collect_burst
       style: toon
     renderedHash: f12c321a4493055b5ea12a0cb31f2de2804aed17325e324335c29dfe6ea2f9da
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - loot_beam/rare:neutral:toon:idle
     checks:
@@ -166,13 +166,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 5
+    filterRejects: 0
     key:
       id: loot_beam/rare
       style: toon
     renderedHash: 70c583de53e0c5379cbf489bf8f3a85c01a799dc8afe692f47078ef9de576fbd
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - ground_slam/slam:earth:toon:damage
       - ground_slam/slam:fire:toon:damage
