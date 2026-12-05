@@ -66,6 +66,9 @@ namespace Tavlei.Fx.Core.Tests
             else if (kind == "stretch")
                 Assert.InRange(Math.Abs(RenderSemantics.StretchedLength(c["size"].Value<double>(), c["speed"].Value<double>(),
                     c["stretch"].Value<double>()) - c["expected"].Value<double>()), 0, tol);
+            else if (kind == "quad")
+                Assert.InRange(Math.Abs(RenderSemantics.QuadSide(c["mode"].Value<string>(), c["size"].Value<double>()) -
+                    c["expected"].Value<double>()), 0, tol);
             else if (kind == "blend")
             {
                 var px = RenderSemantics.BlendPixel(c["blend"].Value<string>(), c["dst"].Value<string>(), c["src"].Value<string>(),
@@ -104,6 +107,21 @@ namespace Tavlei.Fx.Core.Tests
             // Shuriken stretched billboard: length = size * lengthScale + speed * velocityScale.
             var (lengthScale, velocityScale) = RenderSemantics.UnityStretchScales(stretch);
             Assert.InRange(Math.Abs(size * lengthScale + speed * velocityScale - RenderSemantics.StretchedLength(size, speed, stretch)), 0, 1e-9);
+        }
+
+        [Theory]
+        [InlineData("billboard", 1.6)]
+        [InlineData("horizontal", 2.4)]
+        [InlineData("stretched", 0.3)]
+        [InlineData("mesh", 0.5)]
+        public void UnityStartSizeScaleGivesTheFxirQuad(string mode, double size)
+        {
+            // Shuriken draws a billboard quad startSize across and a HorizontalBillboard quad startSize / sqrt(2) across
+            // (measured on the rig, parity run 7: ParityTests.Horizontal_sprite_is_as_wide_as_a_billboard).
+            var shuriken = mode == "horizontal" ? Math.Sqrt(0.5) : 1.0;
+            var drawn = size * RenderSemantics.UnityStartSizeScale(mode) * shuriken;
+            var want = mode == "billboard" || mode == "horizontal" ? RenderSemantics.QuadSide(mode, size) : size;
+            Assert.InRange(Math.Abs(drawn - want), 0, 1e-9);
         }
 
         [Fact]

@@ -75,7 +75,8 @@ namespace Tavlei.Fx
             main.loop = em.Loop;
             main.startLifetime = FxConvert.Curve(em.Lifetime);
             main.startSpeed = FxConvert.Curve(em.Speed);
-            main.startSize = FxConvert.Curve(em.Size);
+            // FXIR size is the quad's side in every mode; Shuriken's horizontal quad is narrower (RenderSemantics).
+            main.startSize = FxConvert.Curve(em.Size, RenderSemantics.UnityStartSizeScale(em.Render.Mode));
             // FXIR rotation is degrees, Unity's start rotation radians. quarks turns sprites counter-clockwise on screen
             // (its billboard vertex shader); Unity turns them clockwise, hence -1 (measured on the rig: ParityTests.Sprite_rotation_*).
             if (em.Rotation != null) main.startRotation = FxConvert.Radians(em.Rotation, -1);

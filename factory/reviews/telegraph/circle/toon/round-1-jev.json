@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:52:42.885Z",
+  "critic": "jev",
+  "fxHash": "2b5081b36c3ec9a20af6a4b6849ea75936f4d785a5b53ee8e4be657b04c263b3",
+  "key": {
+    "id": "telegraph/circle",
+    "style": "toon"
+  },
+  "model": "typesafe/jev-1.14",
+  "result": {
+    "error": "jev input: out/factory/b004-toon/web/telegraph/circle/toon/neutral/sheet.png: cannot read as PNG (ENOENT: no such file or directory, open 'out/factory/b004-toon/web/telegraph/circle/toon/neutral/sheet.png'). What to do: render the contact sheet again."
+  },
+  "round": 1
+}

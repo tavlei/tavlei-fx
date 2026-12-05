@@ -114,7 +114,7 @@ const emitters: Emitter[] = [
 export default defineEffect({
   id: 'magic_circle/sigil',
   style: 'toon',
-  taxonomy: { role: 'magic_circle', attach: ['ground'], lifecycle: 'one_shot', intensity: 'defensive', perf: 'pc' },
+  taxonomy: { role: 'magic_circle', attach: ['point'], lifecycle: 'one_shot', intensity: 'defensive', perf: 'pc' },
   duration: 1.6,
   seed: 1,
   phases: [
