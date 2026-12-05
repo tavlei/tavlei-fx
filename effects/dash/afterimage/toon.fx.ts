@@ -23,6 +23,8 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
 
 /** Flat mesh fill: one inner cell of a 4 x 4 sheet over `disc` lies fully inside the disc (see aura/buff). */
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
+/** Four ghosts dropped evenly along the travel (seconds into it): a countable chain, newest brightest. */
+const GHOSTS = [0.02, 0.12, 0.22, 0.32];
 const LEAN = 22; // degrees the ghost body leans into the dash
 const BACK = 14; // degrees the crouching launch ghost leans back
 /** Ghost body, all parts hang from the anchor: a dome head on top, a short cape cone widening to the shoulders, a robe flaring to
@@ -35,24 +37,28 @@ const HEAD_OUT = { procedural: 'dome' as const, radius: 0.18, segments: 16 };
 const CAPE_OUT = { procedural: 'cone' as const, radiusBottom: 0.11, radiusTop: 0.29, height: 0.39, segments: 16 };
 const ROBE_OUT = { procedural: 'cone' as const, radiusBottom: 0.08, radiusTop: 0.24, height: 1.02, segments: 16 };
 /** Light core: a thin inner robe drawn over the fill (through robe and cape), so every ghost reads dark rim, mid body, light core. */
-const ROBE_IN = { procedural: 'cone' as const, radiusBottom: 0.015, radiusTop: 0.08, height: 0.84, segments: 16 };
-type Mesh = typeof HEAD | typeof CAPE | typeof ROBE;
+const ROBE_IN = { procedural: 'cone' as const, radiusBottom: 0.012, radiusTop: 0.055, height: 0.84, segments: 16 };
+const HEAD_IN = { procedural: 'dome' as const, radius: 0.075, segments: 16 };
+type Mesh = typeof HEAD | typeof CAPE | typeof ROBE | typeof ROBE_IN;
 
 /** One ghost part: opaque world-space copies dropped along the path that cool down and break up (stepped dissolve). */
 /** `cull: 'front'` marks the outline shells: only their far faces draw, one draw order under the fill. */
 const ghost = (id: string, mesh: Mesh, rotZ: number, o: Partial<Emitter>, cull: 'none' | 'front' = 'none'): Emitter =>
   em({
-    id, phase: 'travel', loop: true, lifetime: 0.5, size: 1, maxParticles: 10, rate: 13, bursts: [{ time: 0, count: 1 }, { time: 0.35, count: 1 }],
+    id, phase: 'travel', loop: true, lifetime: 0.55, size: 1, maxParticles: 4, rate: 0, bursts: GHOSTS.map((time) => ({ time, count: 1 })),
     textureSheet: FLAT, rotation3d: [0, 0, rotZ],
     sizeOverLifetime: [[0, 1.15], [0.1, 1], [1, 0.9]],
     render: { mode: 'mesh', mesh, texture: 'disc', blend: 'alpha', intensity: 1, cull, material: 'ghost', ...(cull === 'front' ? { order: -1 } : {}) },
     ...o,
   });
 const outlineBands = (p: Palette) => bandsAt([[0, p[0], 0.95], [0.22, p[0], 0.75], [0.55, p[0], 0.4]]);
-const ghostBands = (p: Palette) =>
-  bandsAt([[0, p[3], 1], [0.04, p[2], 1], [0.3, p[2], 0.85], [0.55, p[1], 0.55]]);
+/** Each ghost steps down the element ramp as it ages, so the chain reads newest (light) to oldest (dark, faint). */
+/** Neutral has no hue, so its bodies stay one step darker (mid grey) and only the thin core is near-white: no white masses. */
+const ghostBands = (p: Palette) => p === NEUTRAL
+  ? bandsAt([[0, p[2], 1], [0.08, p[1], 1], [0.4, p[1], 0.75], [0.7, p[1], 0.45]])
+  : bandsAt([[0, p[3], 1], [0.05, p[2], 1], [0.3, p[1], 0.9], [0.6, p[1], 0.5]]);
 const coreBands = (p: Palette) =>
-  bandsAt([[0, p[4], 1], [0.3, p[4], 0.9], [0.55, p[3], 0.6]]);
+  bandsAt([[0, p[4], 1], [0.3, p[3], 0.9], [0.6, p[2], 0.5]]);
 
 // dash/afterimage, toon (arcane, neutral): a fast move from `from` to `to` that leaves a chain of fading ghost bodies.
 // Anticipation: the body crouches into a back-leaning ghost that charges dark to light, speed lines snap inward
@@ -67,7 +73,7 @@ const build = (p: Palette): Emitter[] => [
   ...([['launch_robe', ROBE, 180 + BACK], ['launch_cape', CAPE, 180 + BACK], ['launch_head', HEAD, BACK]] as const).map(([id, mesh, rot]) =>
     ghost(id, mesh, rot, {
       phase: 'anticipation', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], lifetime: 0.17, maxParticles: 1,
-      colorOverLifetime: bandsAt([[0, p[1], 0.9], [0.35, p[2], 1], [0.7, p[4], 1], [0.88, p[3], 0.6]]),
+      colorOverLifetime: bandsAt([[0, p[1], 0.9], [0.35, p[2], 1], [0.7, p[p === NEUTRAL ? 2 : 3], 1], [0.88, p[2], 0.6]]),
       sizeOverLifetime: [[0, 1], [0.6, 0.88], [0.75, 1.14], [1, 1.05]],
       render: { mode: 'mesh', mesh, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
     })),
@@ -107,15 +113,14 @@ const build = (p: Palette): Emitter[] => [
   }),
   // Travel: the ghost chain (robe first, cape and head over it).
   ghost('robe_out', ROBE_OUT, 180 - LEAN, { colorOverLifetime: outlineBands(p) }, 'front'),
-  ghost('cape_out', CAPE_OUT, 180 - LEAN, { colorOverLifetime: outlineBands(p) }, 'front'),
   ghost('head_out', HEAD_OUT, -LEAN, { colorOverLifetime: outlineBands(p) }, 'front'),
   ghost('robe', ROBE, 180 - LEAN, { colorOverLifetime: ghostBands(p) }),
   ghost('cape', CAPE, 180 - LEAN, { colorOverLifetime: ghostBands(p) }),
   ghost('head', HEAD, -LEAN, { colorOverLifetime: ghostBands(p) }),
-  ...([['robe_in', ROBE_IN, 180 - LEAN]] as const).map(([id, mesh, rot]) =>
+  ...([['robe_in', ROBE_IN, 180 - LEAN], ['head_in', HEAD_IN, -LEAN]] as const).map(([id, mesh, rot]) =>
     ghost(id, mesh, rot, { colorOverLifetime: coreBands(p), render: { mode: 'mesh', mesh, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', material: 'ghost', order: 1 } })),
   // Arrival: the body lands upright in the brightest flash of the effect, then cools and breaks up like the chain.
-  ...([['land_robe_out', ROBE_OUT, 180 - 6], ['land_cape_out', CAPE_OUT, 180 - 6], ['land_head_out', HEAD_OUT, -6]] as const).map(([id, mesh, rot]) =>
+  ...([['land_robe_out', ROBE_OUT, 180 - 6], ['land_head_out', HEAD_OUT, -6]] as const).map(([id, mesh, rot]) =>
     ghost(id, mesh, rot, {
       phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], lifetime: 0.42, maxParticles: 1,
       colorOverLifetime: bandsAt([[0, p[0], 1], [0.3, p[0], 0.75], [0.6, p[0], 0.4]]),
@@ -124,10 +129,10 @@ const build = (p: Palette): Emitter[] => [
   ...([['land_robe', ROBE, 180 - 6], ['land_cape', CAPE, 180 - 6], ['land_head', HEAD, -6]] as const).map(([id, mesh, rot]) =>
     ghost(id, mesh, rot, {
       phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], lifetime: 0.42, maxParticles: 1,
-      colorOverLifetime: bandsAt([[0, p[3], 1], [0.1, p[2], 1], [0.6, p[1], 0.55]]),
+      colorOverLifetime: bandsAt([[0, p[2], 1], [0.35, p[1], 0.9], [0.65, p[1], 0.5]]),
       sizeOverLifetime: [[0, 1.25], [0.1, 1], [1, 0.92]],
     })),
-  ...([['land_robe_in', ROBE_IN, 180 - 6]] as const).map(([id, mesh, rot]) =>
+  ...([['land_robe_in', ROBE_IN, 180 - 6], ['land_head_in', HEAD_IN, -6]] as const).map(([id, mesh, rot]) =>
     ghost(id, mesh, rot, {
       phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], lifetime: 0.42, maxParticles: 1,
       colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[4], 0.9], [0.6, p[3], 0.6]]),
