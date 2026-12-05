@@ -34,6 +34,8 @@ const ROBE = { procedural: 'cone' as const, radiusBottom: 0.05, radiusTop: 0.2, 
 const HEAD_OUT = { procedural: 'dome' as const, radius: 0.18, segments: 16 };
 const CAPE_OUT = { procedural: 'cone' as const, radiusBottom: 0.11, radiusTop: 0.29, height: 0.39, segments: 16 };
 const ROBE_OUT = { procedural: 'cone' as const, radiusBottom: 0.08, radiusTop: 0.24, height: 1.02, segments: 16 };
+/** Light core: a thin inner robe drawn over the fill (through robe and cape), so every ghost reads dark rim, mid body, light core. */
+const ROBE_IN = { procedural: 'cone' as const, radiusBottom: 0.015, radiusTop: 0.08, height: 0.84, segments: 16 };
 type Mesh = typeof HEAD | typeof CAPE | typeof ROBE;
 
 /** One ghost part: opaque world-space copies dropped along the path that cool down and break up (stepped dissolve). */
@@ -47,8 +49,10 @@ const ghost = (id: string, mesh: Mesh, rotZ: number, o: Partial<Emitter>, cull: 
     ...o,
   });
 const outlineBands = (p: Palette) => bandsAt([[0, p[0], 0.95], [0.22, p[0], 0.75], [0.55, p[0], 0.4]]);
-const ghostBands = (p: Palette, light: number) =>
-  bandsAt([[0, p[4], 1], [0.03, p[light], 1], [0.14, p[2], 0.85], [0.5, p[1], 0.5]]);
+const ghostBands = (p: Palette) =>
+  bandsAt([[0, p[3], 1], [0.04, p[2], 1], [0.3, p[2], 0.85], [0.55, p[1], 0.55]]);
+const coreBands = (p: Palette) =>
+  bandsAt([[0, p[4], 1], [0.3, p[4], 0.9], [0.55, p[3], 0.6]]);
 
 // dash/afterimage, toon (arcane, neutral): a fast move from `from` to `to` that leaves a chain of fading ghost bodies.
 // Anticipation: the body crouches into a back-leaning ghost that charges dark to light, speed lines snap inward
@@ -56,7 +60,7 @@ const ghostBands = (p: Palette, light: number) =>
 // ghost figures (dome head, sloped cape, flaring robe, dark outline shell behind) drop along the path every ~0.45 m,
 // each flashing light,
 // then stepping down the ramp and breaking apart (stepped dissolve), so the newest is brightest and the chain reads
-// the direction; thin speed streaks and twinkling sparkles ride with the body, dust puffs skid along the ground.
+// the direction; thin speed streaks ride with the body, dust puffs skid along the ground.
 // Arrival: an upright ghost lands in the brightest flash, a forward dust skid and short sparks. Basic tier: small, low saturation, simple silhouette.
 const build = (p: Palette): Emitter[] => [
   // Anticipation: the body crouches into a back-leaning ghost that charges from dark to a light flash, then launches.
@@ -105,9 +109,11 @@ const build = (p: Palette): Emitter[] => [
   ghost('robe_out', ROBE_OUT, 180 - LEAN, { colorOverLifetime: outlineBands(p) }, 'front'),
   ghost('cape_out', CAPE_OUT, 180 - LEAN, { colorOverLifetime: outlineBands(p) }, 'front'),
   ghost('head_out', HEAD_OUT, -LEAN, { colorOverLifetime: outlineBands(p) }, 'front'),
-  ghost('robe', ROBE, 180 - LEAN, { colorOverLifetime: ghostBands(p, 3) }),
-  ghost('cape', CAPE, 180 - LEAN, { colorOverLifetime: ghostBands(p, 3) }),
-  ghost('head', HEAD, -LEAN, { colorOverLifetime: ghostBands(p, 3) }),
+  ghost('robe', ROBE, 180 - LEAN, { colorOverLifetime: ghostBands(p) }),
+  ghost('cape', CAPE, 180 - LEAN, { colorOverLifetime: ghostBands(p) }),
+  ghost('head', HEAD, -LEAN, { colorOverLifetime: ghostBands(p) }),
+  ...([['robe_in', ROBE_IN, 180 - LEAN]] as const).map(([id, mesh, rot]) =>
+    ghost(id, mesh, rot, { colorOverLifetime: coreBands(p), render: { mode: 'mesh', mesh, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', material: 'ghost', order: 1 } })),
   // Arrival: the body lands upright in the brightest flash of the effect, then cools and breaks up like the chain.
   ...([['land_robe_out', ROBE_OUT, 180 - 6], ['land_cape_out', CAPE_OUT, 180 - 6], ['land_head_out', HEAD_OUT, -6]] as const).map(([id, mesh, rot]) =>
     ghost(id, mesh, rot, {
@@ -118,8 +124,15 @@ const build = (p: Palette): Emitter[] => [
   ...([['land_robe', ROBE, 180 - 6], ['land_cape', CAPE, 180 - 6], ['land_head', HEAD, -6]] as const).map(([id, mesh, rot]) =>
     ghost(id, mesh, rot, {
       phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], lifetime: 0.42, maxParticles: 1,
-      colorOverLifetime: bandsAt([[0, p[4], 1], [0.1, p[3], 1], [0.3, p[2], 0.9], [0.6, p[1], 0.55]]),
+      colorOverLifetime: bandsAt([[0, p[3], 1], [0.1, p[2], 1], [0.6, p[1], 0.55]]),
       sizeOverLifetime: [[0, 1.25], [0.1, 1], [1, 0.92]],
+    })),
+  ...([['land_robe_in', ROBE_IN, 180 - 6]] as const).map(([id, mesh, rot]) =>
+    ghost(id, mesh, rot, {
+      phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], lifetime: 0.42, maxParticles: 1,
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[4], 0.9], [0.6, p[3], 0.6]]),
+      sizeOverLifetime: [[0, 1.25], [0.1, 1], [1, 0.92]],
+      render: { mode: 'mesh', mesh, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', material: 'ghost', order: 1 },
     })),
   // Speed streaks with the body: tails trail behind it.
   em({
@@ -135,14 +148,6 @@ const build = (p: Palette): Emitter[] => [
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, p[2], 1], [0.65, p[1], 0.9]]),
     sizeOverLifetime: [[0, 1], [1, 0.4]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
-  }),
-  // Sparkles: small stars left in the chain, twinkle and drift up.
-  em({
-    id: 'sparkles', phase: 'travel', loop: true, lifetime: [0.35, 0.5], size: [0.07, 0.11], maxParticles: 16, rate: 22,
-    shape: { type: 'sphere', radius: 0.45 }, velocity: [0, 0.35, 0], rotation: [0, 360],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.25, p[3], 0.95], [0.5, p[4], 1], [0.7, p[2], 0.6]]),
-    sizeOverLifetime: [[0, 0.4], [0.15, 1.2], [0.3, 1], [1, 0.4]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
   }),
 ];
 

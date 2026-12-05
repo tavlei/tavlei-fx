@@ -1,5 +1,5 @@
 // status/shock, toon, lightning: a shocked unit. Loop: thick zigzag bolts crackle over the body in beats with gaps
-// (a crackle, a pause, a double crackle...). Each bolt is three hard bands: a dark indigo outline, a blue mid band and a
+// (a crackle, a pause, a double crackle...), and on each crackle thin electric rims flash round the whole body. Each bolt is three hard bands: a dark indigo outline, a blue mid band and a
 // near-white core, so it reads on light ground too. Pale yellow crackle stars blink on the beats. Proc (the shock starts
 // or is re-applied): a zap burst: an outlined six-ray flash pops white for a frame, a cluster of bolts cracks around the
 // body and yellow sparks scatter and fall. Outro: one last small dim zap, a last bolt and a light grey-blue haze.
@@ -35,17 +35,20 @@ const em = (o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'colorOverLi
 });
 
 type P2 = [number, number];
-/** Zigzag bolt shapes P0..P3 (metres, x right, y up): leaning right, its mirror, and a turned one. */
+/** Zigzag bolt shapes P0..P3 (metres, x right, y up): leaning right, its mirror, and a turned one. Point-symmetric, so
+ * a bolt seeded at P1 sits near the body centre. */
 const SHAPES: Record<string, [P2, P2, P2, P2]> = {
-  r: [[-0.3, 0.36], [0.2, 0.2], [-0.16, -0.1], [0.32, -0.32]],
-  l: [[0.3, 0.36], [-0.2, 0.2], [0.16, -0.1], [-0.32, -0.32]],
-  t: [[-0.36, -0.3], [-0.2, 0.2], [0.1, -0.16], [0.32, 0.32]],
+  r: [[-0.3, 0.3], [0.12, 0.08], [-0.12, -0.08], [0.3, -0.3]],
+  l: [[0.3, 0.3], [-0.12, 0.08], [0.12, -0.08], [-0.3, -0.3]],
+  t: [[-0.3, -0.3], [-0.08, 0.12], [0.08, -0.12], [0.3, 0.3]],
 };
 const SEG_SPEED = 0.25;
 const SEED_LIFE = 0.05;
 const BOLT_LIFE = 0.12;
 /** Band widths (quad size; the streak's visible thickness is about a quarter of it). */
-const WIDTH = { o: 0.42, m: 0.28, c: 0.13 } as const;
+const WIDTH = { o: 0.24, m: 0.16, c: 0.075 } as const;
+/** Segment texture: `star` stretched is a blade, thick in the middle with sharp points at both ends. */
+const SEG_TEX = 'star' as const;
 
 const sub = (a: P2, b: P2): P2 => [a[0] - b[0], a[1] - b[1]];
 const len = (v: P2) => Math.hypot(v[0], v[1]);
@@ -66,7 +69,7 @@ const segments = (shape: string, p: Palette): Emitter[] => {
         id: `bolt_${shape}_${seg}${band}`, sub: true, lifetime: seg === 'c' ? BOLT_LIFE : BOLT_LIFE + SEED_LIFE, size: WIDTH[band], maxParticles: 8,
         velocity: [(d[0] / l) * SEG_SPEED, (d[1] / l) * SEG_SPEED, 0], bursts: [{ time: 0, count: 1 }],
         colorOverLifetime: bands[band].colors,
-        render: { mode: 'stretched', stretch: +((l - WIDTH[band]) / SEG_SPEED).toFixed(3), texture: 'streak', blend: 'alpha',
+        render: { mode: 'stretched', stretch: +((l * 1.1 - WIDTH[band]) / SEG_SPEED).toFixed(3), texture: SEG_TEX, blend: 'alpha',
           intensity: 1, order: bands[band].order },
       });
     }),
@@ -82,15 +85,29 @@ const seed = (id: string, shape: string, o: Partial<Emitter>): Emitter => {
   return em({
     id, lifetime: SEED_LIFE, size: 0.01, maxParticles: 8, velocity: [d[0] / SEED_LIFE, d[1] / SEED_LIFE, 0],
     subEmitters: [...birth, ...death], colorOverLifetime: bandsAt([[0, '#ffffff', 0]]),
-    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1 },
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
     ...o,
   });
 };
 
 /** Crackle beats over one loop period (s): six crackles of three quick bolts (one per shape), short gaps between. */
 const beats = (times: number[]) => times.map((time) => ({ time, count: 1 }));
+/** Start of each crackle (the first bolt of each group of three). */
+const CRACKLES = [0, 0.35, 0.6, 0.95, 1.3, 1.5];
 
 const build = (p: Palette): Emitter[] => [
+  // Body rim flicker: on every crackle two thin electric rims flash round the whole body (upright ring meshes turned
+  // away from the camera, so they read as tall ovals hugging the body; each at its own turn), low alpha, two hard
+  // bands, gone before the next beat. FLAT holds one opaque cell of the noise sheet, so the ring is drawn flat.
+  em({
+    id: 'rim', phase: 'loop', loop: true, lifetime: [0.13, 0.18], size: [1.0, 1.12], maxParticles: 4,
+    rotation3d: [[80, 100], [0, 0], [35, 75]], bursts: CRACKLES.map((time) => ({ time, count: 2 })),
+    textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: 5 },
+    colorOverLifetime: bandsAt([[0, p[2], 0.6], [0.4, p[1], 0.5]]),
+    sizeOverLifetime: [[0, 0.92], [0.25, 1], [1, 1.03]],
+    render: { mode: 'mesh', mesh: { procedural: 'ring', inner: 0.445, outer: 0.5, segments: 48 }, texture: 'disc', blend: 'alpha',
+      intensity: 1 },
+  }),
   // Outro: a faint grey-blue haze where the charge was.
   em({
     id: 'outro_haze', phase: 'outro', lifetime: [0.5, 0.6], size: [0.16, 0.2], speed: [0.2, 0.4], maxParticles: 4,
@@ -100,9 +117,9 @@ const build = (p: Palette): Emitter[] => [
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   // Bolts: the three zigzag shapes crack on the beats (each seed draws one outlined bolt per beat).
-  seed('beat_r', 'r', { phase: 'loop', loop: true, shape: { type: 'sphere', radius: 0.22 }, bursts: beats([0, 0.47, 0.6, 1.07, 1.3, 1.62]) }),
-  seed('beat_l', 'l', { phase: 'loop', loop: true, shape: { type: 'sphere', radius: 0.22 }, bursts: beats([0.06, 0.35, 0.72, 0.95, 1.36, 1.5]) }),
-  seed('beat_t', 't', { phase: 'loop', loop: true, shape: { type: 'sphere', radius: 0.22 }, bursts: beats([0.12, 0.41, 0.66, 1.01, 1.42, 1.56]) }),
+  seed('beat_r', 'r', { phase: 'loop', loop: true, shape: { type: 'sphere', radius: 0.1 }, bursts: beats([0, 0.47, 0.6, 1.07, 1.3, 1.62]) }),
+  seed('beat_l', 'l', { phase: 'loop', loop: true, shape: { type: 'sphere', radius: 0.1 }, bursts: beats([0.06, 0.35, 0.72, 0.95, 1.36, 1.5]) }),
+  seed('beat_t', 't', { phase: 'loop', loop: true, shape: { type: 'sphere', radius: 0.1 }, bursts: beats([0.12, 0.41, 0.66, 1.01, 1.42, 1.56]) }),
   // Proc: a cluster of bolts cracks round the body with the flash.
   seed('zap_r', 'r', { phase: 'proc', shape: { type: 'sphere', radius: 0.3 }, bursts: [{ time: 0.02, count: 2 }] }),
   seed('zap_l', 'l', { phase: 'proc', shape: { type: 'sphere', radius: 0.3 }, bursts: [{ time: 0.02, count: 2 }] }),

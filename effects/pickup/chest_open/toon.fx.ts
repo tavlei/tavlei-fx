@@ -1,5 +1,5 @@
 // pickup/chest_open, toon, holy: a treasure chest opens. Loop (idle, the chest still shut): a thin slit of light leaks
-// along the lid crack and swells, and short faint rays peek out of it. Proc (the lid opens): the slit widens
+// along the lid crack and swells, and small gold stars rise out of it and twinkle away. Proc (the lid opens): the slit widens
 // (anticipation) and flashes, and a fan of flat rays bursts up from the opening with a scale pop: white inside an amber
 // outline, then gold as they retract. A flat shock ring spreads across the lid plane, a halo rises out of the chest and
 // hangs above it, sparkles fly up and slow, and a low additive afterglow lingers after the burst. Basic tier: small, low
@@ -85,7 +85,7 @@ const build = (p: Palette): Emitter[] => [
   // Shock ring: a thin flat ring spreads across the lid plane from the opening and thins away.
   em({
     id: 'shock', phase: 'proc', lifetime: 0.4, size: 0.78, bursts: [{ time: OPEN, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.15, p[2], 1], [0.55, p[1], 0.75]]),
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.15, p[2], 1], [0.45, p[2], 0.6], [0.75, p[2], 0.3]]),
     sizeOverLifetime: [[0, 0.2], [0.3, 0.9], [1, 1.1]], ...flatRing(16, 0.84),
   }),
   // Halo: a gold ring rises out of the chest, slows and hangs above it, then fades (gravity bends the rise).
@@ -120,13 +120,14 @@ const build = (p: Palette): Emitter[] => [
     colorOverLifetime: bandsAt([[0, p[3], 1]]),
     sizeOverLifetime: [[0, 0.85], [0.15, 1.1], [0.35, 0.95], [1, 0.85]], ...flatRing(2.5, 0),
   }),
-  // Idle: short faint rays peek out of the crack now and then (light pressing to get out).
+  // Idle: small gold stars rise slowly out of the crack and twinkle away (lower value than the burst sparkles).
   em({
-    id: 'peek', phase: 'loop', loop: true, maxParticles: 7, lifetime: [0.45, 0.6], size: [0.34, 0.52], rate: 7.5,
-    bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[3], 0.8], [0.5, p[2], 0.6]]),
-    sizeOverLifetime: [[0, 0.2], [0.25, 1.1], [0.45, 1], [1, 0]],
-    ...petal(RAY_ARC, 0), rotation3d: [90, [-130, -50], 0],
+    id: 'rise', phase: 'loop', loop: true, maxParticles: 10, lifetime: [0.9, 1.2], size: [0.08, 0.12], rate: 7.5,
+    bursts: [{ time: 0, count: 3 }], shape: { type: 'circle', radius: 0.28 }, space: 'world', velocity: [0, 0.75, 0],
+    rotation: [-15, 15],
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.45, p[2], 1], [0.8, p[2], 0.6]]),
+    sizeOverLifetime: [[0, 0], [0.12, 1.2], [0.3, 1], [0.7, 0.85], [1, 0]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
 ];
 
