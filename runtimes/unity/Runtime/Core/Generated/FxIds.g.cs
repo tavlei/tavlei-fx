@@ -3,6 +3,10 @@ namespace Tavlei.Fx
 {
     public static class FxIds
     {
+        public static class Aoe
+        {
+            public const string Circle = "aoe/circle";
+        }
         public static class Beam
         {
             public const string Pillar = "beam/pillar";
@@ -11,9 +15,26 @@ namespace Tavlei.Fx
         {
             public const string Torch = "environment_loop/torch";
         }
+        public static class GroundSlam
+        {
+            public const string Slam = "ground_slam/slam";
+        }
+        public static class LootBeam
+        {
+            public const string Rare = "loot_beam/rare";
+        }
+        public static class Nova
+        {
+            public const string Ring = "nova/ring";
+        }
         public static class Pickup
         {
             public const string Coin = "pickup/coin";
+            public const string CollectBurst = "pickup/collect_burst";
+        }
+        public static class Portal
+        {
+            public const string Vertical = "portal/vertical";
         }
         public static class Projectile
         {
@@ -27,12 +48,28 @@ namespace Tavlei.Fx
         {
             public const string Arc = "slash/arc";
         }
+        public static class Splash
+        {
+            public const string Splash = "splash/splash";
+        }
         public static class Status
         {
             public const string Burn = "status/burn";
         }
-        public static readonly string[] All = { "beam/pillar", "environment_loop/torch", "pickup/coin", "projectile/orb", "shield/dome", "slash/arc", "status/burn" };
+        public static class Teleport
+        {
+            public const string Blink = "teleport/blink";
+        }
+        public static class Vortex
+        {
+            public const string Tornado = "vortex/tornado";
+        }
+        public static class Weather
+        {
+            public const string Snow = "weather/snow";
+        }
+        public static readonly string[] All = { "aoe/circle", "beam/pillar", "environment_loop/torch", "ground_slam/slam", "loot_beam/rare", "nova/ring", "pickup/coin", "pickup/collect_burst", "portal/vertical", "projectile/orb", "shield/dome", "slash/arc", "splash/splash", "status/burn", "teleport/blink", "vortex/tornado", "weather/snow" };
         /// <summary>Every authored effect and style, "role/variant/style".</summary>
-        public static readonly string[] Keys = { "beam/pillar/toon", "environment_loop/torch/toon", "pickup/coin/toon", "projectile/orb/toon", "shield/dome/toon", "slash/arc/realistic", "status/burn/toon" };
+        public static readonly string[] Keys = { "aoe/circle/toon", "beam/pillar/toon", "environment_loop/torch/toon", "ground_slam/slam/toon", "loot_beam/rare/toon", "nova/ring/toon", "pickup/coin/toon", "pickup/collect_burst/toon", "portal/vertical/toon", "projectile/orb/toon", "shield/dome/toon", "slash/arc/realistic", "splash/splash/toon", "status/burn/toon", "teleport/blink/toon", "vortex/tornado/toon", "weather/snow/toon" };
     }
 }
