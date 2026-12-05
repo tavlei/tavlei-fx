@@ -1,17 +1,17 @@
-// weather/fog, toon (neutral; idle): fog over the whole view, a calm mood loop that keeps the middle of the
-// playfield clear. Five long strips at fixed heights run past both frame edges: each is a crescent with a lobed `puff`
-// edge lying behind the source, tilted up or down, so from the camera it reads as a flat layer, thick in the middle and
-// curving gently toward the view at its ends. Value range from low to high: the three low strips are mid slate in a
-// dark outline band, the two high strips light slate in the same outline, and a few thin near-white wisps drift over
-// them as the focus (the brightest value). No dark shapes inside the fog. Timing: everything slow and continuous: the
-// strips slide at their own speeds and swell gently, the wisps fade in and out in alpha steps over about 3 s; nothing
-// pops. Intro: a tiny prewarm so the first frame matches the last. Outro: after the last preview frame.
-// Numbers are art, tuned by eye on the factory renders; none is a target.
+// weather/fog, toon (neutral; idle): layered fog over the whole view, a calm mood loop that keeps the middle of the
+// playfield clear. Four banks at fixed heights and depths (far top, high, low, ground) drift sideways in one wind at
+// their own speeds: the far bank slowest, the ground bank nearest and fastest (parallax). Each bank is a row of lobed
+// `puff` chunks stretched along the wind, in three flat cool slate bands: a darker outline rim, a mid body and a thin
+// pale core (the brightest value), so the banks read as puffy cartoon fog with stepped edges, not bars. Chunks cycle
+// through a few sizes and heights, so the bank edges are lumpy. Lower banks are lighter, the far bank fainter; alpha
+// is low (linear light). Timing: everything slow and continuous, nothing pops. Intro: a prewarm places every chunk
+// where the loop would have it, so the first frame matches the steady loop. Loop: every bank moves a whole number of
+// chunk spacings per period, so the loop repeats exactly and the seam is invisible.
+// Placement: chunks sit where invisible carriers die (sub emitters on death; a carrier flies from the source to its
+// spot in about a quarter second, during the intro or off screen). Numbers are art, tuned by eye on the factory
+// renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
-import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
-
-/** Neutral as a faint cool slate (orchestrator ruling, b018 round 2), dark to light. */
-const N = ['#222a36', '#5f6b7d', '#828d9e', '#a6b0c0', '#f2f6fb'] as const;
+import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -21,70 +21,111 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
-const INTRO = 0.05;
-const LOOP_END = 5.0;
-const END = 5.2;
+const INTRO = 0.3;
+/** Loop period (s). Every bank moves a whole number of chunk spacings per period, so the loop repeats exactly. */
+const P = 8;
+const LOOP_END = INTRO + P;
+const END = LOOP_END + 0.2;
+/** Carrier flight: CARRY_STEPS steps of 1/60 s (the rig step). A carrier fires its subs at the step its age would pass
+ * its life, from where it stands before that step's move, so its life is half a step past the flight and its speed is
+ * set for exactly CARRY_STEPS moves. A longer flight keeps a frame-rate change small against the offset. */
+const STEP = 1 / 60;
+const CARRY_STEPS = 14;
+const CARRY = CARRY_STEPS * STEP;
+/** Source (rig `point`) and the camera, to size each bank to the view at its depth. */
+const SRC = [0, 1, 0] as const;
+const CAM_Z = 6;
+const HALF_FOV = Math.tan((20 * Math.PI) / 180);
 
-type Rot = [[number, number], [number, number], [number, number]];
-
-const P = LOOP_END - INTRO;
-
-/** One crescent of a strip: lying behind the source (arc centred on -z, y spin 90) at `radius`, tilted up or down by
- * `tilt` (fixed, so the strip's bands line up), seen from the camera as a long low strip whose ends curve toward the
- * view and run past both frame edges. `puff` over it gives lobed edges. Filled at once by the intro, then held by one
- * loop particle per period (a hair longer, so the hand-over is invisible); it slides sideways and swells gently. */
-const crescent = (id: string, o: { tilt: number; radius: number; width: number; drift: number; color: string; a: number; swell: Curve }): Emitter[] => {
-  const base = {
-    anchor: 'source' as const, space: 'world' as const, shape: { type: 'point' as const }, speed: 0, size: 1,
-    rotation3d: [[o.tilt, o.tilt], [90, 90], [0, 0]] as Rot, velocity: [o.drift, 0, 0] as [number, number, number],
-    sizeOverLifetime: o.swell, colorOverLifetime: bandsAt([[0, o.color, o.a]]),
-    render: { mode: 'mesh' as const, mesh: { procedural: 'crescent' as const, radius: o.radius, width: o.width, arc: 150, segments: 64 }, texture: 'puff' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const },
-  };
-  return [
-    { ...base, id: `${id}_in`, phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 1, lifetime: INTRO + 0.02 },
-    { ...base, id, phase: 'loop', loop: true, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 2, lifetime: P + 0.02 },
-  ];
+/** A bank: one row of chunks at height `y` and depth `z`. `travel`: metres it moves per period, with `m` chunks in that
+ * distance. Chunks cycle through the first `c` TYPES (c divides m), so the row's edge is lumpy and repeats only once
+ * per travel. A chunk is a `puff` stretched along the wind to `long` times its height. `rim`: a darker outline band;
+ * `body`: the chunk's colour (mid band); `core`: its inner band, lighter: thinner and a little shorter, so it sits
+ * inside the body. `a` / `rimA`: alpha (linear light). */
+type Bank = {
+  id: string; z: number; y: number; size: number; long: number; travel: number; m: number; c: number;
+  rim: string; rimA: number; body: string; core: string; a: number;
 };
+/** Rim height over the body's: the darker band shows above and below each chunk (a stretched quad keeps its head at
+ * the particle, so a taller copy grows evenly across the wind). */
+const RIM = 1.14;
 
-/** A fog strip in hard bands: a thin dark outline (a hair wider all round) round the body. `body` is mid slate for
- * the low strips, light slate for the high ones; `a` scales the strip's alpha (back strips fainter). Each strip slides
- * slowly at its own speed and swells on its own beat (a small scale change only: a crescent scales round the source). */
-const strip = (id: string, o: { tilt: number; radius: number; width: number; drift: number; a: number; body: string; swell: Curve }): Emitter[] => [
-  ...crescent(`${id}_outline`, { ...o, radius: o.radius + 0.14, width: o.width + 0.34, color: N[0], a: 0.85 * o.a }),
-  ...crescent(`${id}_body`, { ...o, color: o.body, a: 0.75 * o.a }),
+/** Chunk types as [height offset, size], both in units of the bank size: big low lumps and smaller higher ones. */
+const TYPES: [number, number][] = [[0, 1], [0.3, 0.72], [-0.06, 0.86], [0.22, 0.62], [0.05, 0.95], [0.34, 0.58]];
+
+/** Banks back to front. Far banks fainter and slower, lower banks lighter; one cool slate hue throughout. */
+const BANKS: Bank[] = [
+  { id: 'far', rim: '#7a89a4', rimA: 0.26, z: -5, y: 3.6, size: 0.8, long: 2.5, travel: 3.0, m: 3, c: 3, body: '#9dabc4', core: '#d3dbea', a: 0.3 },
+  { id: 'high', rim: '#6f809d', rimA: 0.38, z: -2.5, y: 2.2, size: 0.8, long: 2.4, travel: 3.6, m: 4, c: 4, body: '#97a7c2', core: '#d0d9e9', a: 0.4 },
+  { id: 'low', rim: '#7486a3', rimA: 0.42, z: -1, y: 0.2, size: 0.7, long: 2.4, travel: 4.8, m: 6, c: 3, body: '#a2b1ca', core: '#d8e0ee', a: 0.42 },
+  { id: 'ground', rim: '#7a8ca8', rimA: 0.44, z: 1.5, y: -0.25, size: 1.1, long: 2.4, travel: 6.0, m: 5, c: 5, body: '#aebcd2', core: '#e0e7f2', a: 0.44 },
 ];
-const SWELL_A: Curve = [[0, 1], [0.25, 1.02], [0.5, 1], [0.75, 1.02], [1, 1]];
-const SWELL_B: Curve = [[0, 1.015], [0.33, 1], [0.66, 1.015], [1, 1.015]];
 
-/** Wisps: short thin near-white crescents drifting across the strips, the focus and the brightest value. Each fades
- * in and out in alpha steps over a long life (no pop); a random spin round y places it left or right, a random tilt
- * puts it on a high or low strip. The intro copy prewarms them (already at full alpha, lifetimes spread), so the first
- * frame matches the last. */
-const WISP_LIFE: [number, number] = [2.8, 3.4];
-const wisps = (id: string, tilt: [number, number], drift: number): Emitter[] => {
-  const base = {
-    anchor: 'source' as const, space: 'world' as const, shape: { type: 'point' as const }, speed: 0, size: 1,
-    rotation3d: [tilt, [72, 108], [0, 0]] as Rot, velocity: [drift, 0, 0] as [number, number, number],
-    render: { mode: 'mesh' as const, mesh: { procedural: 'crescent' as const, radius: 5.0, width: 0.9, arc: 40, segments: 32 }, texture: 'puff' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order: 1 },
-  };
-  return [
-    { ...base, id: `${id}_in`, phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0, count: 2 }], maxParticles: 2,
-      lifetime: [WISP_LIFE[0] * 0.45, WISP_LIFE[1]], colorOverLifetime: bandsAt([[0, N[4], 0.9], [0.62, N[4], 0.45], [0.84, N[4], 0.2], [0.94, N[4], 0]]) },
-    { ...base, id, phase: 'loop', loop: true, rate: 0.7, bursts: [], maxParticles: 4, lifetime: WISP_LIFE,
-      colorOverLifetime: bandsAt([[0, N[4], 0.2], [0.18, N[4], 0.5], [0.34, N[4], 0.9], [0.72, N[4], 0.4]]) },
-  ];
-};
+const CHUNK_LIFE_MARGIN = 0.5;
 
-// Draw order (one order, back to front): the far strips (fainter) first, then the near ones, then the wisps.
-const emitters: Emitter[] = [
-  ...strip('top', { tilt: 30, radius: 5.6, width: 2.6, drift: -0.03, a: 0.65, body: N[3], swell: SWELL_B }),
-  ...strip('high', { tilt: 16, radius: 5.0, width: 2.3, drift: 0.05, a: 0.75, body: N[3], swell: SWELL_A }),
-  ...strip('lower', { tilt: -13, radius: 5.2, width: 2.3, drift: -0.06, a: 0.8, body: N[1], swell: SWELL_B }),
-  ...strip('low', { tilt: -25, radius: 4.8, width: 2.3, drift: 0.04, a: 0.85, body: N[1], swell: SWELL_A }),
-  ...strip('ground', { tilt: -38, radius: 4.4, width: 2.2, drift: -0.07, a: 0.9, body: N[1], swell: SWELL_B }),
-  ...wisps('wisps_high', [14, 30], 0.06),
-  ...wisps('wisps_low', [-36, -12], -0.05),
-];
+/** An invisible carrier: flies from the source to `to` in CARRY s and dies there, firing `subs`. */
+const carrier = (id: string, phase: 'intro' | 'loop', to: readonly [number, number, number], times: number[], subs: string[]): Emitter => ({
+  id, phase, anchor: 'source', loop: phase === 'loop', maxParticles: times.length, lifetime: CARRY + STEP / 2, speed: 0, size: 0.01,
+  rate: 0, bursts: times.map((time) => ({ time, count: 1 })), shape: { type: 'point' }, space: 'world',
+  velocity: [(to[0] - SRC[0]) / CARRY, (to[1] - SRC[1]) / CARRY, (to[2] - SRC[2]) / CARRY],
+  colorOverLifetime: bandsAt([[0, '#ffffff', 0]]),
+  subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })),
+  render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+});
+
+/** A drifting chunk (sub emitter): a `puff` that rides the wind for `life` s, stretched along it (its
+ * head at the particle, its tail behind): `length` metres long. */
+const chunk = (id: string, o: { size: number; length: number; v: number; life: number; color: string; a: number; max: number }): Emitter => ({
+  id, sub: true, anchor: 'source', loop: false, maxParticles: o.max, lifetime: o.life, speed: 0, size: o.size,
+  rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', velocity: [o.v, 0, 0],
+  colorOverLifetime: bandsAt([[0, o.color, o.a]]),
+  render: { mode: 'stretched', stretch: (o.length - o.size) / o.v, texture: 'puff', blend: 'alpha', intensity: 1 },
+});
+
+function bank(b: Bank): { carriers: Emitter[]; chunks: Emitter[] } {
+  const v = b.travel / P;
+  const half = (CAM_Z - b.z) * HALF_FOV; // half the view width at this depth
+  const d = b.travel / b.m; // chunk spacing
+  const T = P / b.m; // seconds between chunks
+  const xStart = -half; // a chunk's head: the rest of it trails to the left
+  const xEnd = half + b.size * b.long;
+  const life = (xEnd - xStart) / v + CHUNK_LIFE_MARGIN;
+  const n = Math.ceil((xEnd - xStart) / d);
+  const perType = Math.ceil((Math.ceil(life / T) + n + 2) / b.c) + 1;
+  const carriers: Emitter[] = [];
+  const rims: Emitter[] = [];
+  const bodies: Emitter[] = [];
+  const cores: Emitter[] = [];
+  const subs = TYPES.slice(0, b.c).map(([dy, s], t) => {
+    const size = b.size * s;
+    const rim = `${b.id}_${t}_rim`;
+    const body = `${b.id}_${t}_body`;
+    const core = `${b.id}_${t}_core`;
+    rims.push(chunk(rim, { size: size * RIM, length: size * b.long * 1.04, v, life, color: b.rim, a: b.rimA, max: perType }));
+    bodies.push(chunk(body, { size, length: size * b.long, v, life, color: b.body, a: b.a, max: perType }));
+    cores.push(chunk(core, { size: size * 0.5, length: size * b.long * 0.82, v, life, color: b.core, a: b.a, max: perType }));
+    return { y: b.y + dy * b.size, ids: [rim, body, core] };
+  });
+  // Loop: one carrier per type, firing on that type's slots of the period, all to the left edge.
+  subs.forEach((s, t) => {
+    const times = Array.from({ length: b.m / b.c }, (_, i) => (t + i * b.c) * T);
+    carriers.push(carrier(`${b.id}_${t}_go`, 'loop', [xStart, s.y, b.z], times, s.ids));
+  });
+  // Intro prewarm: chunk k sits where the loop chunk born k slots before the loop start would be, with its type.
+  for (let k = 1; k <= n; k++) {
+    const x = xStart + v * (k * T - INTRO);
+    if (x > xEnd) break;
+    const s = subs[(((-k) % b.c) + b.c) % b.c]!;
+    carriers.push(carrier(`${b.id}_p${k}`, 'intro', [x, s.y, b.z], [0], s.ids));
+  }
+  // Draw: every rim of the bank, then every body, then every core: three flat bands per bank.
+  return { carriers, chunks: [...rims, ...bodies, ...cores] };
+}
+
+const built = BANKS.map(bank);
+// Carriers first (a sub listed before its parents draws its fresh particles one frame in the start colour), then the
+// chunks back to front.
+const emitters: Emitter[] = [...built.flatMap((b) => b.carriers), ...built.flatMap((b) => b.chunks)];
 
 export default defineEffect({
   id: 'weather/fog',
