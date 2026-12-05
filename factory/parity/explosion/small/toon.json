@@ -1,24 +1,24 @@
 {
   "v": 1,
-  "at": "2026-12-05T03:51:46.985Z",
+  "at": "2026-12-05T04:21:55.167Z",
   "engines": {
     "unity": "fail",
     "web": "pass"
   },
   "failures": [
     "fire: frame_09.png: iou 0.089 < 0.5",
-    "fire: frame_09.png: centroidPx 44.4 > 16",
+    "fire: frame_09.png: centroidPx 44.5 > 16",
     "fire: frame_10.png: unity drew nothing (coverage 0.00% < floor 0.2%) while web drew 0.62%",
-    "neutral: frame_04.png: iou 0.382 < 0.5",
-    "neutral: frame_04.png: centroidPx 17.5 > 16",
+    "neutral: frame_04.png: iou 0.383 < 0.5",
+    "neutral: frame_04.png: centroidPx 17.8 > 16",
     "neutral: frame_09.png: iou 0.092 < 0.5",
     "neutral: frame_09.png: centroidPx 44.2 > 16",
     "neutral: frame_10.png: unity drew nothing (coverage 0.00% < floor 0.2%) while web drew 0.66%",
-    "physical: frame_04.png: iou 0.385 < 0.5",
-    "physical: frame_04.png: centroidPx 17.4 > 16",
+    "physical: frame_04.png: iou 0.386 < 0.5",
+    "physical: frame_04.png: centroidPx 17.7 > 16",
     "physical: frame_09.png: iou 0.298 < 0.5",
     "physical: frame_10.png: iou 0.005 < 0.5",
-    "physical: frame_10.png: centroidPx 39.5 > 16"
+    "physical: frame_10.png: centroidPx 39.6 > 16"
   ],
   "fxHash": "33789993c2cc0c6f66e5eb4f1c5c6f7920e273ffecb6b5de9479ee3caafeb671",
   "key": {

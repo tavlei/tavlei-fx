@@ -13,6 +13,16 @@ export function stretchedLength(size: number, speed: number, stretch: number): n
   return size + speed * stretch;
 }
 
+/**
+ * Side of the quad a `billboard` or `horizontal` sprite draws, in metres: `size` (a horizontal sprite lies flat on
+ * the ground, facing up, and is as wide as a billboard of the same size). three.quarks draws both this way. Unity's
+ * HorizontalBillboard quad is narrower (runtimes/unity RenderSemantics.UnityStartSizeScale makes up for it).
+ */
+export function quadSide(mode: 'billboard' | 'horizontal', size: number): number {
+  if (mode !== 'billboard' && mode !== 'horizontal') throw new Error(`quadSide: unknown mode ${mode as string}`);
+  return size;
+}
+
 const hexBytes = (hex: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
 
 /** sRGB transfer (IEC 61966-2-1), channel 0..1. */

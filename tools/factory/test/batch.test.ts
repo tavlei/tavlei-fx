@@ -263,6 +263,25 @@ describe('runBatch: stale jobs', () => {
     expect(critiqued).toBe(1);
   });
 
+  it('batch run rebuilds effects first: a .fx.ts edit (fx:build rewrites .fx.json) makes the job stale and re-rendered', async () => {
+    const { root, cur } = setup(undefined);
+    const mPath = join(root, 'factory/batches/b001-toon.yaml');
+    const m = readRecord(mPath, BatchManifest);
+    Object.assign(m.jobs[0]!, { renderedHash: cur }); // rendered from the current .fx.json
+    writeRecord(mPath, m);
+    writeRecord(join(root, 'factory/reviews/a/one/toon/round-1-jev.json'), jevReview(cur, 1));
+    const fxJson = join(root, 'effects/a/one/toon.fx.json');
+    const stub = renderStub(root);
+    const exec: Exec = (cmd, args, o) => {
+      if (args.includes('fx:build')) writeFileSync(fxJson, JSON.stringify({ id: 'a/one', style: 'toon', defaultElement: 'fire', edited: true }));
+      return stub(cmd, args, o);
+    };
+    const res = await runBatch('b001-toon', { ...opts(root), exec });
+    expect(calls.findIndex((c) => c.args.includes('fx:build'))).toBeLessThan(calls.findIndex((c) => c.args.includes('render:all')));
+    expect(res.manifest.jobs[0]!.renderedHash).toBe(fxHash(fxJson));
+    expect(res.manifest.jobs[0]!.renderedHash).not.toBe(cur);
+  });
+
   it('negative control: an up-to-date job in state critic is neither re-rendered nor re-filtered', async () => {
     const { root, cur } = setup(undefined);
     writeRecord(join(root, 'factory/reviews/a/one/toon/round-1-jev.json'), jevReview(cur, 1));
