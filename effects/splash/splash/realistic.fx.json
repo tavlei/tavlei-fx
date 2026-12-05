@@ -1,0 +1,239 @@
+{
+  "defaultElement": "water",
+  "duration": 1.8,
+  "elements": {
+    "water": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0.85
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 0.7142857142857143,
+      "id": "splash",
+      "lifetime": 1.4,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.1,
+        "material": "clip",
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/flipbooks/k6lite/water_splash_s404.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.4,
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.05
+        },
+        {
+          "count": 1,
+          "time": 0.3
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.8,
+          "color": "#eefaff",
+          "t": 0
+        },
+        {
+          "a": 0.4,
+          "color": "#8ed0f7",
+          "t": 0.5
+        },
+        {
+          "a": 0,
+          "color": "#2f8fe6",
+          "t": 1
+        }
+      ],
+      "id": "ripple",
+      "lifetime": 0.9,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "texture": "ring"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 34,
+          "time": 0.02
+        }
+      ],
+      "collision": {
+        "bounce": 0.2,
+        "dampen": 0.5,
+        "lifetimeLoss": 0.4,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#eefaff",
+          "t": 0
+        },
+        {
+          "a": 0.9,
+          "color": "#8ed0f7",
+          "t": 0.7
+        },
+        {
+          "a": 0,
+          "color": "#8ed0f7",
+          "t": 1
+        }
+      ],
+      "gravity": 9.8,
+      "id": "droplets",
+      "lifetime": [
+        0.7,
+        1.1
+      ],
+      "loop": false,
+      "maxParticles": 40,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.05,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "angle": 35,
+        "radius": 0.25,
+        "type": "cone"
+      },
+      "size": [
+        0.03,
+        0.06
+      ],
+      "space": "world",
+      "speed": [
+        2.5,
+        4.5
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "splash/splash",
+  "materials": {
+    "clip": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook",
+          "recolor": true
+        }
+      ]
+    }
+  },
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.2,
+      "name": "impact",
+      "start": 0
+    },
+    {
+      "end": 0.8,
+      "name": "hold",
+      "start": 0.2
+    },
+    {
+      "end": 1.4,
+      "name": "linger",
+      "start": 0.8
+    },
+    {
+      "end": 1.8,
+      "name": "dissipation",
+      "start": 1.4
+    }
+  ],
+  "seed": 1,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "point"
+    ],
+    "intensity": "basic",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "splash"
+  }
+}

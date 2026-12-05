@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:14:04.508Z",
+  "critic": "opus",
+  "fxHash": "f10fd6e5e977f5d43b55969950532e4b6d8bca828cac34a2601d9df0fd11add8",
+  "key": {
+    "id": "weather/storm",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/storm",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "All six are 7, each for its own reason: readability 7 because the thick outlined bolt with a ground star reads on both backgrounds (frames 3, 7, 10) while the rain alone is faint on light (frames 1, 5, 12); value 7 because the after-strike puffs are now a light blue (frames 4, 8, 11) and the bolt is the brightest mass; timing 7 because strike, impact star and puff die in sequence over 2 frames, though the strike has no build-up. Layering 7 (rain, bolt, mid-bolt flash star, ground star, cloud and puff, but the flash is a small star, not an area flash) and style 7 (three different bolt shapes now, hard bands; the navy outline still sits offset to one side on light, frames 3, 7, 10); technical 7 for that same offset outline as the one minor artefact, with no pops or clipping.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

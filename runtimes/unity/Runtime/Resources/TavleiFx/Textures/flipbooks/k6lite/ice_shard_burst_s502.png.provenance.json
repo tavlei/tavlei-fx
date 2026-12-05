@@ -1,0 +1,38 @@
+{
+  "asset": "ice_shard_burst_s502.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Photorealistic volumetric simulation, high-speed footage: a burst of long thin pale blue ice spikes and shards thrown outward from one point, transparent with bright white edges. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small cluster of crystals forms, then sharp spikes shoot outward, finally the spikes break into glittering dust and disappear completely into the black. Hard sharp edges, dark gaps between the spikes, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+    "seed": 502,
+    "steps": 10,
+    "guidance": 1.0,
+    "resolution": [
+      864,
+      480
+    ],
+    "num_frames": 121,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/raw/k6_r2_ice/ice_shard_burst_s502/clip.mp4 --out C:/tavlei-gen/atlases/v3/k6lite/ice_shard_burst_s502 --meta C:/tavlei-gen/raw/k6_r2_ice/ice_shard_burst_s502/meta.json --name kandinsky6-lite_ice_shard_burst_s502 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --tail-fade 0.4 --start 0 --end 60",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "ice_shard_burst_s502.png",
+    "sha256": "f0f517adc7f427cff53c345675ab9826ecd1f444a8a821e192fa8526eb7cf550"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py ice_shard_burst_s502.png textures/flipbooks/k6lite/ice_shard_burst_s502.png --cols 8 --rows 8 --cell 128 --rgb-bits 5",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 25.6,
+    "loop": false,
+    "alpha": "straight"
+  }
+}

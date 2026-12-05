@@ -1,0 +1,15 @@
+v: 1
+for:
+  - id: status/sleep
+    style: toon
+generator: null
+kind: sprite
+loop: false
+name: toon_zzz
+prompt: single bold cartoon letter Z, flat white fill with a thick soft-rounded
+  silhouette, slightly italic, hard clean edges, centred, transparent
+  background, alpha mask only, no outline, no gradient
+size:
+  - 256
+  - 256
+state: open

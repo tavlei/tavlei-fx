@@ -5,7 +5,8 @@ import { drawSequence, validateFxir } from '../src/index';
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const fixture = (name: string): any => JSON.parse(readFileSync(here(`./fixtures/${name}.json`), 'utf8'));
-const vector: { cases: { name: string; emitters: { id: string; order?: number }[]; sequence: string[] }[] } = JSON.parse(
+type Layer = { id: string; texture: string; blend: string; mode?: string; order?: number };
+const vector: { cases: { name: string; emitters: Layer[]; sequence: string[] }[] } = JSON.parse(
   readFileSync(here('../test-vectors/layer-order.json'), 'utf8'),
 );
 
@@ -27,7 +28,7 @@ describe('layer order (render.order)', () => {
 
   for (const c of vector.cases)
     it(`drawSequence: ${c.name}`, () => {
-      const emitters = c.emitters.map((e) => ({ id: e.id, render: { order: e.order } }));
+      const emitters = c.emitters.map((e) => ({ id: e.id, render: { order: e.order, texture: e.texture, blend: e.blend, mode: e.mode } }));
       expect(drawSequence(emitters)).toEqual(c.sequence);
     });
 });

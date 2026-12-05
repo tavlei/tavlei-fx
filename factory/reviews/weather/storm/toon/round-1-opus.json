@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:18:33.110Z",
+  "critic": "opus",
+  "fxHash": "0a895bd51f27e695b4f141ed8409fcfbefe58dd57e523b4c92a23bd0dd4c17d0",
+  "key": {
+    "id": "weather/storm",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/storm",
+    "fixes": [
+      {
+        "change": "make the bolt the hero: thick 3-band zigzag (white core, saturated blue band, dark outline) with a 1-2 frame full-white flash and a ground-hit star/ring where it lands (frames 3, 7, 10)",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "give the rain streaks one consistent mid value and a few brighter lead streaks; on the light bg they turn into grey dirt-like dashes (all frames)",
+        "criterion": "readability",
+        "layer": "rain"
+      },
+      {
+        "change": "raise bolt value above the rain; now the thin grey bolt (frames 3, 7, 10) is dimmer than the blue streaks",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5,
+    "notes": "The bolt in frames 3, 7 and 10 is a thin grey two-segment line with a tiny white burst, dimmer than the rain, and nearly invisible on the light background. Rain is a flat field of thin dashes with no clouds, splashes or flash, and density drops visibly in frame 12 against frame 1.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 4,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

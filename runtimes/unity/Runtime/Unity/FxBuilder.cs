@@ -37,14 +37,23 @@ namespace Tavlei.Fx
 
             var root = new GameObject("fx:" + fx.Id);
             var systems = new Dictionary<string, ParticleSystem>();
+            var sorting = SortingOrders(fx);
             for (var i = 0; i < fx.Emitters.Count; i++)
-                systems[fx.Emitters[i].Id] = BuildEmitter(fx, i, gradients[i], element, root.transform);
+                systems[fx.Emitters[i].Id] = BuildEmitter(fx, i, gradients[i], element, root.transform, sorting[i]);
             Modules.SubEmitters.Wire(fx, systems, root.transform);
             Modules.Lights.Build(fx, element, root.transform);
             return root;
         }
 
-        static ParticleSystem BuildEmitter(FxirEffect fx, int index, Gradient gradient, string element, Transform root)
+        /// <summary>Renderer sortingOrder per emitter: the web's batch draw order (Core <see cref="LayerOrder"/>).</summary>
+        internal static int[] SortingOrders(FxirEffect fx)
+        {
+            var layers = new List<(string batch, int order)>();
+            foreach (var em in fx.Emitters) layers.Add((LayerOrder.BatchKey(em), em.Render.Order));
+            return LayerOrder.SortingOrders(layers);
+        }
+
+        static ParticleSystem BuildEmitter(FxirEffect fx, int index, Gradient gradient, string element, Transform root, int sortingOrder)
         {
             var em = fx.Emitters[index];
             var path = "emitters[" + index + "]";
@@ -62,7 +71,7 @@ namespace Tavlei.Fx
             Modules.TextureSheet.Apply(ps, em, path);
             Modules.Noise.Apply(ps, em);
             Modules.Collision.Apply(ps, em, root);
-            ApplyRenderer(ps, fx, em, element, path, index);
+            ApplyRenderer(ps, fx, em, element, path, sortingOrder);
             return ps;
         }
 
@@ -136,15 +145,16 @@ namespace Tavlei.Fx
             }
         }
 
-        static void ApplyRenderer(ParticleSystem ps, FxirEffect fx, FxirEmitter em, string element, string path, int index)
+        static void ApplyRenderer(ParticleSystem ps, FxirEffect fx, FxirEmitter em, string element, string path, int sortingOrder)
         {
             var r = ps.GetComponent<ParticleSystemRenderer>();
             var material = MaterialFor(fx, em, element, path);
             r.sharedMaterial = material;
-            // Draw order is render.order, then emitter order (as the web batches; Core LayerOrder). Emitters overlap, so
-            // sorting by camera distance alone leaves the order to chance (burn: outer licks drawn over the inner flame
-            // in parity batch 1). Order 0 keeps sortingOrder = index.
-            r.sortingOrder = LayerOrder.SortingOrder(em.Render.Order, index);
+            // Draw order is render.order, then the web's batches in the order of their first emitter, emitter order inside
+            // a batch (Core LayerOrder). Emitters overlap, so sorting by camera distance alone leaves the order to chance
+            // (burn: outer licks drawn over the inner flame in parity batch 1); emitter order alone drew explosion/magic's
+            // rings under its dome, where the web draws the ring batch over the puff batch (parity 9).
+            r.sortingOrder = sortingOrder;
             r.shadowCastingMode = ShadowCastingMode.Off;
             r.receiveShadows = false;
             r.minParticleSize = 0f;
