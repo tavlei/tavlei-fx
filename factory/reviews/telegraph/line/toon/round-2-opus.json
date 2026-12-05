@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:07:51.868Z",
+  "critic": "opus",
+  "fxHash": "7af6b4be067fc55ba1847d9fc2d7e9ecd1bd712e2fcf9cec2cb5485c4988cdb3",
+  "key": {
+    "id": "telegraph/line",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/line",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Readability 7: the arrowhead and chevrons (frames 3-9) read as a directional danger line, not a loading bar. Value 7: dark body, light fill, near-white flash only at frame 9. Timing 7: grows in over frames 1-2, fills over 3-8, flashes at 9 and shrinks over 10-12. Layering 7: body, fill, chevrons, head, flash and residue. Style 7: flat bands. Technical 7: no one-frame vanish, but the head pops in big at frame 3 and the frame-10 fill splits into an ellipse and an offset bar.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:07:55.426Z",
+  "critic": "opus",
+  "fxHash": "360ab37e69897112f02731f3bb5747e2a9e95fa3e9fe5c5f1f5def3a9982346a",
+  "key": {
+    "id": "world_ui/quest_marker",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/quest_marker",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Frame 12 now matches the frame-1 pose, and the burst has moved to frame 7 with sparks at 8, so the seam is clean. A stepped two-disc halo grows over frames 2-4 and shrinks over 10-12, adding the missing layer.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

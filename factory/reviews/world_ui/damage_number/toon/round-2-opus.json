@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:07:54.189Z",
+  "critic": "opus",
+  "fxHash": "4805ca013432c23b9336761d34808511f1aecd95ed2db5ebbf9179e376881c1e",
+  "key": {
+    "id": "world_ui/damage_number",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/damage_number",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The 17 dims over frames 5-7 and the 74 now dims over frames 10-12, ending as dark broken segments at frame 12 instead of blinking out. Digits read on both sheets.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

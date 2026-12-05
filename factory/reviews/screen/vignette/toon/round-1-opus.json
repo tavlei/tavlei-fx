@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:39:10.024Z",
+  "critic": "opus",
+  "fxHash": "da6efa7e5661b155cb1522bdc4f007025b73d924a44febf92f3bebefcb858d36",
+  "key": {
+    "id": "screen/vignette",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/vignette",
+    "fixes": [
+      {
+        "change": "blobs and drips vanish between frames 10 and 11 and the ring between 11 and 12, then frame 1 returns at full strength: fade blobs over 3 frames and prewarm so frame 12 matches frame 1",
+        "criterion": "technical",
+        "layer": "drips"
+      },
+      {
+        "change": "stagger blob growth and drip fall so frames 3-10 are not near-identical holds; add a pulse peak",
+        "criterion": "timing_weight",
+        "layer": "blobs"
+      },
+      {
+        "change": "replace the hard inner circle edge (frames 2-11) with 2-3 stepped bands that reach the screen corners",
+        "criterion": "readability",
+        "layer": "edge"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "Frames 3-10 are a near-static hard red circle with blobs on its inner edge; blobs vanish at once between frames 10 and 11 and the ring fades to a ghost at frame 12 while frame 1 is full, so the loop jumps. The inner circle reads as a porthole, not a vignette; neutral is the same shape in slate.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
