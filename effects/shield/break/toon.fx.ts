@@ -1,0 +1,122 @@
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter, Gradient } from '../../../spec/src/fxir';
+
+type Palette = readonly [string, string, string, string, string];
+/** taxonomy/element.yaml ramps, dark to light. */
+const RAMPS: Record<string, Palette> = {
+  arcane: ['#1c1048', '#6a2ec8', '#c04adc', '#f09af0', '#fff2ff'],
+  ice: ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'],
+};
+
+/** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle life. */
+function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
+  return stops.flatMap(([t, color, a], i) => [
+    { t, color, a },
+    { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
+  ]);
+}
+
+function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & Partial<Emitter>): Emitter {
+  return {
+    anchor: 'target', loop: false, maxParticles: 16, speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }],
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], ...o,
+  };
+}
+
+/** Low-saturation tiers: mixes a colour `k` of the way toward its own grey (luma). */
+function mute(hex: string, k: number): string {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const g = 0.299 * c[0]! + 0.587 * c[1]! + 0.114 * c[2]!;
+  return '#' + c.map((v) => Math.round(v + (g - v) * k).toString(16).padStart(2, '0')).join('');
+}
+const muted = (p: Palette, k: number): Palette => p.map((c) => mute(c, k)) as unknown as Palette;
+
+/** Bubble radius (m) around the shielded unit (the effect's target, at chest height); ring_hard's outer edge sits at
+ * 0.9 of the half size. */
+const R = 0.85;
+const ringSize = (r: number) => (2 * r) / 0.9;
+
+// shield/break, toon: a unit's bubble shield shatters. It plays from the breaker (source) to the shielded unit
+// (target); the crack flash is aimed at the breaker. Anticipation: the bubble shows (faint fill, dark outline ring,
+// light rim), squashes under the blow and a star of cracks flashes across it. Impact: the rim pops outward and is gone,
+// curved shell fragments and slivers burst out, tumble and fall, a ring drops to the ground. Dissipation: a few
+// motes drift down and wink out. Defensive tier: low saturation (muted ramp), medium size. Side rig view.
+const build = (p: Palette): Emitter[] => [
+  em({
+    id: 'fill', phase: 'anticipation', lifetime: 0.24, size: ringSize(R) * 0.95,
+    colorOverLifetime: bandsAt([[0, p[2], 0.4], [0.5, p[2], 0.5], [0.8, p[1], 0.35]]),
+    sizeOverLifetime: [[0, 1], [0.4, 0.92], [0.75, 1.04], [1, 1.06]],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'rim_back', phase: 'anticipation', lifetime: 0.24, size: ringSize(R) * 1.08,
+    colorOverLifetime: bandsAt([[0, p[0], 0.8], [0.6, p[0], 0.9]]),
+    sizeOverLifetime: [[0, 1], [0.4, 0.92], [0.75, 1.04], [1, 1.06]],
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'rim', phase: 'anticipation', lifetime: 0.24, size: ringSize(R),
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
+    sizeOverLifetime: [[0, 1], [0.4, 0.92], [0.75, 1.04], [1, 1.06]],
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'cracks', phase: 'anticipation', lifetime: 0.14, size: ringSize(R) * 0.9, rotation: [0, 60], aim: true,
+    bursts: [{ time: 0.1, count: 1 }],
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
+    sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.04]],
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
+  }),
+  // Impact: the rim pops outward and fades.
+  em({
+    id: 'pop', phase: 'impact', lifetime: 0.2, size: ringSize(R),
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.35, p[2], 0.85], [0.7, p[1], 0.4]]),
+    sizeOverLifetime: [[0, 1.04], [1, 1.16]],
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+  }),
+  // Shell fragments: curved crescents from the bubble's surface, tumbling out and falling.
+  em({
+    id: 'fragments', phase: 'impact', lifetime: [0.55, 0.75], size: [0.28, 0.4], speed: [1, 1.7], maxParticles: 20, rotation: [0, 360],
+    bursts: [{ time: 0, count: 14 }], shape: { type: 'sphere', radius: R * 0.6 }, space: 'world', velocity: [0, 0.8, 0], gravity: 5,
+    collision: { plane: 'ground', bounce: 0.2, dampen: 0.5, lifetimeLoss: 0.4 },
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.15, p[2], 1], [0.5, p[2], 0.9], [0.8, p[1], 0.4]]),
+    sizeOverLifetime: [[0, 1.15], [0.15, 1], [0.8, 0.8], [1, 0]],
+    render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'slivers', phase: 'impact', lifetime: [0.3, 0.45], size: [0.07, 0.1], speed: [1.2, 2], maxParticles: 16,
+    bursts: [{ time: 0, count: 10 }], shape: { type: 'sphere', radius: R * 0.85 }, space: 'world', gravity: 4,
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.5]]),
+    sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]],
+    render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'motes', phase: 'dissipation', lifetime: [0.4, 0.6], size: [0.08, 0.12], speed: [0.1, 0.3], maxParticles: 12, rotation: [0, 360],
+    bursts: [{ time: 0, count: 8 }], shape: { type: 'sphere', radius: R }, space: 'world', velocity: [0, -0.5, 0],
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.5, p[2], 0.8], [0.8, p[2], 0.3]]),
+    sizeOverLifetime: [[0, 0], [0.2, 1.2], [0.4, 1], [1, 0]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+  }),
+];
+
+const grads = (p: Palette) => Object.fromEntries(build(p).map((e) => [e.id, e.colorOverLifetime])) as Record<string, Gradient>;
+/** Defensive tier: the element ramp muted 35 % toward grey. */
+const tier = (p: Palette): Palette => muted(p, 0.35);
+
+export default defineEffect({
+  id: 'shield/break',
+  style: 'toon',
+  taxonomy: { role: 'shield', attach: ['unit'], lifecycle: 'one_shot', intensity: 'defensive', perf: 'mobile' },
+  duration: 1.1,
+  seed: 1,
+  phases: [
+    { name: 'anticipation', start: 0, end: 0.24 },
+    { name: 'impact', start: 0.24, end: 0.4 },
+    { name: 'dissipation', start: 0.4, end: 1.1 },
+  ],
+  motion: { kind: 'none' },
+  defaultElement: 'arcane',
+  elements: Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, { gradients: grads(tier(p)) }])),
+  emitters: build(tier(RAMPS.arcane!)),
+  lights: [{ id: 'break_light', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 2.2], [1, 0]], range: 3 }],
+});
