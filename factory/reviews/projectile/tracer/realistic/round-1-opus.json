@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:17:16.928Z",
+  "critic": "opus",
+  "fxHash": "8f218798b21f991062e5fe9ba7651b1ac04d3de64cce5f055415f24dd6bd61e1",
+  "key": {
+    "id": "projectile/tracer",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/tracer",
+    "fixes": [
+      {
+        "change": "impact puff flipbook shows dark scribbled line-art on light (frames 7-11): use a softer smoke atlas or lower its alpha contrast and erode edges",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "impact puff reads near-white grey on dark (frames 8-10), brighter than the fading tracer: darken to mid grey-brown and add top-lit shading",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "impact has only 1-2 spark lines (frames 6-7): add a short directional spark jet of 8-15 stretched streaks and a 1-frame light",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "Tracer streak with smoke trail reads well (frames 2-6) and the start flash is a clean round dot (frame 1). The impact puff is a light grey blob on dark and a scribbled dark texture on light (frames 7-11). Sparks at contact are almost absent (frames 6-7).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

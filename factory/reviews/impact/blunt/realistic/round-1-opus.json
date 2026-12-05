@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:51:20.845Z",
+  "critic": "opus",
+  "fxHash": "05205fc7623435b2ad65634d17c793db40b835335d3d49eefeb6844765ee5887",
+  "key": {
+    "id": "impact/blunt",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/blunt",
+    "fixes": [
+      {
+        "change": "the near-white peach dust cloud peaks at frames 6-7, brighter and bigger than the hit (frame 1): darken to mid grey-brown, desaturate the peach, fade from frame 4",
+        "criterion": "value_colour",
+        "layer": "dust"
+      },
+      {
+        "change": "flash is a clean soft round disc (frame 1): replace with an irregular burst plus a short directional spark/dust kick",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "on light the dust is a pale pink blur (frames 5-10): add darker cores so it reads as dust",
+        "criterion": "readability",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "Frame 1 is a round soft glow, then a near-white peach cloud grows to peak in frames 6-7, so the brightest mass is long after the hit. On light the cloud is a pale pink blur (frames 5-10); debris dots barely fall (frames 2-8).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 4
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

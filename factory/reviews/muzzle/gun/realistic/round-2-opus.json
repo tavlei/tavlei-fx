@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:51:17.926Z",
+  "critic": "opus",
+  "fxHash": "3b5c4267798723d33d19ed1341c5814ca38df2fd6663230fc16b6fb3acc2f3ef",
+  "key": {
+    "id": "muzzle/gun",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/gun",
+    "fixes": [
+      {
+        "change": "smoke is still light grey on dark (frames 4-7) and reads as a formless dark oval smudge on light (frames 3-9): darken it on dark, give it a puffy edge on light so both match",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "on light the flash is still a white core with thin prongs and little body (frames 1-2): give the petals an opaque orange/yellow alpha body so the silhouette reads on light",
+        "criterion": "readability",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "Flash now lasts 2 frames and has a back-flame, better than round 1 (frames 1-2). Smoke is still light grey on dark (frames 4-7) and on light it is an oval blur with no shape (frames 3-9).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
