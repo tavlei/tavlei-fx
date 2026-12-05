@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:10:21.011Z",
+  "critic": "opus",
+  "fxHash": "f299877d08ff3163b07ba1b58b0c71a8ff7035508ba4a5e53b66f853ad1adbe4",
+  "key": {
+    "id": "spawn/dissolve_in",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "spawn/dissolve_in",
+    "fixes": [
+      {
+        "change": "The body vanishes entirely at the flash (frame 8) and never returns (frames 9-12); keep the body solid through and after the flash.",
+        "criterion": "technical",
+        "layer": "body"
+      },
+      {
+        "change": "The ground circle pops off between frames 10 and 11; fade or shrink it over 2-3 frames.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "The final ring stands face-on and is larger than the body (frames 9-10) with a blurred fringe on light (frame 10); lay it flat or make it a fast expanding ground ring.",
+        "criterion": "readability",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Telegraph circle and sparkles (frames 1-2) and the stepped assembly of the body (3-7) read well and look clearly toon. Then the flash (frame 8) replaces the body and nothing remains, so the spawn ends with nothing spawned (9-12); the ground circle pops off between frames 10 and 11.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

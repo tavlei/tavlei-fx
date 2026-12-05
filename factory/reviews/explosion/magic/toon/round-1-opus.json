@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:10:15.070Z",
+  "critic": "opus",
+  "fxHash": "49f0b9a48a875c99b2fb7f721b3ced34759b7ec337332a2eed37256b91b8e82a",
+  "key": {
+    "id": "explosion/magic",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/magic",
+    "fixes": [
+      {
+        "change": "Harden the ground ring and the expanding ring edges (alpha clip or step instead of soft falloff); they are fuzzy/aliased in frames 1-10 and the vertical ring is blurred on light in frame 4.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Replace the flat disc with a dark inner band (frame 3) by a lobed 2-3 band fireball, and hold it at least 2 frames before smoke takes over (frame 4).",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Sharpen the flash star edges (frame 2 tips are soft/smeared) and drop its value slightly below pure white.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Anticipation ring and sparkles (frame 1), flash (2) and purple smoke column with a lingering ground ring (5-12) give a clear sequence. The core in frame 3 reads as a flat badge/coin rather than a lobed fireball and is gone by frame 4; flash tips are smeared (frame 2) and the ground ring edges are fuzzy/aliased throughout (frames 1-10).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -33,7 +33,7 @@ jobs:
       id: impact/spark
       style: toon
     rounds: 1
-    state: critic
+    state: passed
   - cells:
       - impact/magic:arcane:toon:damage
       - impact/magic:fire:toon:damage
@@ -68,7 +68,7 @@ jobs:
       id: impact/magic
       style: toon
     rounds: 1
-    state: critic
+    state: passed
   - cells:
       - impact/critical:neutral:toon:damage
     checks:
@@ -98,7 +98,7 @@ jobs:
       id: impact/critical
       style: toon
     rounds: 3
-    state: critic
+    state: escalated
   - cells:
       - explosion/small:fire:toon:damage
       - explosion/small:physical:toon:damage
@@ -129,7 +129,7 @@ jobs:
       id: explosion/small
       style: toon
     rounds: 1
-    state: critic
+    state: passed
   - cells:
       - explosion/magic:arcane:toon:damage
       - explosion/magic:dark:toon:damage
@@ -160,7 +160,7 @@ jobs:
       id: explosion/magic
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - slash/arc:physical:toon:basic
       - slash/arc:fire:toon:damage
@@ -196,7 +196,7 @@ jobs:
       id: slash/arc
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - projectile/bolt:lightning:toon:damage
       - projectile/bolt:arcane:toon:damage
@@ -228,7 +228,7 @@ jobs:
       id: projectile/bolt
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - muzzle/magic:arcane:toon:basic
       - muzzle/magic:fire:toon:basic
@@ -261,7 +261,7 @@ jobs:
       id: muzzle/magic
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - death/dissolve_out:fire:toon:basic
       - death/dissolve_out:arcane:toon:basic
@@ -293,7 +293,7 @@ jobs:
       id: death/dissolve_out
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
   - cells:
       - spawn/dissolve_in:arcane:toon:basic
     checks:
@@ -323,6 +323,6 @@ jobs:
       id: spawn/dissolve_in
       style: toon
     rounds: 1
-    state: critic
+    state: briefed
 localFilter: on
 style: toon
