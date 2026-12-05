@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:17:21.849Z",
+  "critic": "opus",
+  "fxHash": "58b92f738f6ffad0a7a74d0318dd63b5e7548bedd4bc24caeb409fdfc8259969",
+  "key": {
+    "id": "explosion/barrel",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/barrel",
+    "fixes": [
+      {
+        "change": "smoke flipbook shows sharp letter-like X/A shapes in the middle of the cloud (frames 7-11, glaring on light): replace this atlas or mask its interior",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "fireball pops off between frames 3 and 4 (fire to white smoke in one frame): extend core life and cross-fade fire into smoke over 2-3 frames",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "smoke is near-white on dark (frames 4-9): darken to mid grey-brown, lighter only on top; tone down the saturated red halo (frames 1-3)",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "Fireball reads big and hot (frames 2-3) but vanishes in one frame (3 to 4). Smoke is near white on dark (frames 4-9) and the atlas shows hard letter-like X/A shapes inside the cloud (frames 7-11), worst on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 4,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

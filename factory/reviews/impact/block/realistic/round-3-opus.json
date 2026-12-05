@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:20:33.141Z",
+  "critic": "opus",
+  "fxHash": "325de6df4d7b7401dfc010390f883c78c9774af7b07e85eecc77d50f4ec374b8",
+  "key": {
+    "id": "impact/block",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/block",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Flash is now an irregular burst and debris are angular chips (frames 1-6); dust is one uneven cloud that reads on light (frames 3-10). Timing 8: fast spark burst gone by frame 5, dust lingers and fades out by frame 12.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

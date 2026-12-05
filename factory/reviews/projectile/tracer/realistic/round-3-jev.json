@@ -1,0 +1,144 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:11:04.726Z",
+  "critic": "jev",
+  "detail": {
+    "latencyMs": 1156,
+    "noul": {
+      "all_primary_brightest": 0.7,
+      "defect_frame_edge": 0.17,
+      "defect_light_vanishes": 0.84,
+      "defect_white_mass": 0.2,
+      "light_bg_ok": 0.14,
+      "real_blackbody": 0.72,
+      "real_haze_subtle": 0.66,
+      "real_no_gamey_ring": 0.89,
+      "real_smoke_lit_soft": 0.67,
+      "real_smoke_outlives": 0.95
+    },
+    "scoreConfidence": {
+      "layering_richness": 0.52,
+      "readability": 0.46,
+      "style_fidelity": 0.63,
+      "technical": 0.18,
+      "timing_weight": 0.29,
+      "value_colour": 0.46
+    },
+    "scoreFinal": {
+      "layering_richness": 6.695,
+      "readability": 4.455,
+      "style_fidelity": 7.13,
+      "technical": 6.59,
+      "timing_weight": 6.925,
+      "value_colour": 7.41
+    },
+    "scorePositions": {
+      "layering_richness": 6.695,
+      "readability": 5.715,
+      "style_fidelity": 7.13,
+      "technical": 6.59,
+      "timing_weight": 6.925,
+      "value_colour": 8.01
+    },
+    "scoreProbabilities": {
+      "layering_richness": {
+        "2": 0,
+        "4": 0.08,
+        "6": 0.38,
+        "9": 0.03,
+        "7.5": 0.51
+      },
+      "readability": {
+        "2": 0.02,
+        "4": 0.32,
+        "6": 0.41,
+        "9": 0.04,
+        "7.5": 0.21
+      },
+      "style_fidelity": {
+        "2": 0.01,
+        "4": 0.06,
+        "6": 0.18,
+        "9": 0.11,
+        "7.5": 0.64
+      },
+      "technical": {
+        "2": 0.03,
+        "4": 0.2,
+        "6": 0.26,
+        "9": 0.23,
+        "7.5": 0.28
+      },
+      "timing_weight": {
+        "2": 0.02,
+        "4": 0.06,
+        "6": 0.38,
+        "9": 0.21,
+        "7.5": 0.33
+      },
+      "value_colour": {
+        "2": 0,
+        "4": 0.03,
+        "6": 0.11,
+        "9": 0.52,
+        "7.5": 0.34
+      }
+    },
+    "usage": {
+      "costUsd": 0.000268674,
+      "inputTokens": 6397,
+      "outputTokens": 311
+    }
+  },
+  "fxHash": "b9645a930a93b6785a9c074fce4af67282c411274c002878ea0351932e38f7d7",
+  "key": {
+    "id": "projectile/tracer",
+    "style": "realistic"
+  },
+  "model": "typesafe/jev-1.14",
+  "result": {
+    "effect_id": "projectile/tracer",
+    "fixes": [],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Jev first filter (questions visual-tuned-light2-1024): handed to the Opus critic. Jev gives probabilities, no text; see detail.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 4,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "real_no_gamey_ring",
+        "ok": true
+      },
+      {
+        "check": "real_smoke_lit_soft",
+        "ok": true
+      },
+      {
+        "check": "real_blackbody",
+        "ok": true
+      },
+      {
+        "check": "real_smoke_outlives",
+        "ok": true
+      },
+      {
+        "check": "real_haze_subtle",
+        "ok": true
+      },
+      {
+        "check": "all_primary_brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

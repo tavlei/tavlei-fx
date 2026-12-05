@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:17:17.907Z",
+  "critic": "opus",
+  "fxHash": "fb6389ddee92f96cd711af6f2b0a6191309c95339a7dbe92b38274abc6ff9c93",
+  "key": {
+    "id": "muzzle/gun",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/gun",
+    "fixes": [
+      {
+        "change": "on light the flash is a white core inside a grey smudge (frame 1): drop the grey alpha halo, use an alpha-blended orange-yellow petal flipbook so it reads on light",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "flash is one frame of three straight parallel prongs (frame 1), a gamey symmetric shape: use 2-3 irregular flame petals over 2 frames plus a short spark burst",
+        "criterion": "layering_richness",
+        "layer": "flash"
+      },
+      {
+        "change": "smoke on light shows dark curly line artefacts (frames 2-10) and is bright white-grey on dark (frames 6-8): use a softer atlas and darker, lit smoke",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "Flash lasts a single frame and is three straight prongs (frame 1); on light it is a white core in a grey smudge. Smoke then dominates frames 2-11 and is brighter than smoke should be on dark (frames 6-8), with scribbled line texture on light (frames 2-9).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
