@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:05:59.550Z",
+  "critic": "opus",
+  "fxHash": "d6e329ebbc1a5f601e03a5ac3ed4c2fba0b305639bba7b84e642840efd3ccf8e",
+  "key": {
+    "id": "celebration/confetti",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "celebration/confetti",
+    "fixes": [
+      {
+        "change": "Confetti hangs as an unchanged blob from frame 5 to 12: add gravity and flutter so pieces fall and spread, and fade/shrink them out by frame 11 so frame 12 ends nearly empty.",
+        "criterion": "timing_weight",
+        "layer": null
+      },
+      {
+        "change": "Five equal-strength hues (red, pink, yellow, green, cyan) fight; keep 2-3 dominant hues plus one accent, and lower saturation on the far pieces.",
+        "criterion": "value_colour",
+        "layer": null
+      },
+      {
+        "change": "Remove the stray pure-white flecks in frame 5 and keep the frame-2 burst from reading as a tangled knot.",
+        "criterion": "technical",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "Good pop at frames 1-2 with a star and grey puffs, but from frame 5 to 12 the cloud keeps the same shape and size and barely falls, and frame 12 is still full. Five competing hues at equal value (frames 5-11); white flecks in frame 5.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
