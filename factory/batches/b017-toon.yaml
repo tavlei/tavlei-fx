@@ -34,8 +34,8 @@ jobs:
       id: movement/footstep
       style: toon
     renderedHash: 01c753e4f60dd168985d9a8a7f0171d0cec2e3dd9dc214d6f1f15d3ea321dcc9
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - movement/slide:earth:toon:basic
     checks:
@@ -66,8 +66,8 @@ jobs:
       id: movement/slide
       style: toon
     renderedHash: 6c45db0d09a7541965f95163b11ff1cb15fcb051b785555756689407414e9f38
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - movement/swim:water:toon:basic
     checks:
@@ -98,8 +98,8 @@ jobs:
       id: movement/swim
       style: toon
     renderedHash: 68e51e0976b16c7766dc0f3f38e61be764ddd5b9bbc4df8ae79133fbabc9d784
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - movement/jump:wind:toon:basic
     checks:
@@ -130,8 +130,8 @@ jobs:
       id: movement/jump
       style: toon
     renderedHash: 713574b8e0e3905036136a6a1e73c578af2b4d0f4024897a2d925f532d481582
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - status/curse:dark:toon:basic
     checks:
@@ -162,8 +162,8 @@ jobs:
       id: status/curse
       style: toon
     renderedHash: e3235fa82961350d7a6705d17a0e55b672785f2beaa1df62f307570b3a7f32e9
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - status/fear:dark:toon:basic
     checks:
@@ -194,8 +194,8 @@ jobs:
       id: status/fear
       style: toon
     renderedHash: 7dbbd56d6964c93d9c125ea833074679f4b673800d6bd4a4b492f165b213f040
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - status/invulnerable:holy:toon:basic
     checks:
@@ -258,8 +258,8 @@ jobs:
       id: weather/sandstorm
       style: toon
     renderedHash: 4b635f9befb27da24c820529a22538b59d18b65ae179df02e2146621985ed6fa
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - weather/leaves:nature:toon:idle
     checks:
@@ -290,8 +290,8 @@ jobs:
       id: weather/leaves
       style: toon
     renderedHash: b0559f76e4cb327bad6be221d3ef89d7877cf71fd7fb7d163cc90633e060600c
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - weather/rain:water:toon:idle
     checks:
@@ -322,7 +322,7 @@ jobs:
       id: weather/rain
       style: toon
     renderedHash: efaf00c5facc4e54beb1c3f40773d7e3716289d833a01249a277a7c55da3ea9f
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
 localFilter: on
 style: toon

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T16:41:41.084Z",
+  "critic": "opus",
+  "fxHash": "e3235fa82961350d7a6705d17a0e55b672785f2beaa1df62f307570b3a7f32e9",
+  "key": {
+    "id": "status/curse",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/curse",
+    "fixes": [
+      {
+        "change": "Keep the ring+star emblem in frame 12: it vanishes and only smoke remains, then the emblem returns in frame 1, a loop pop.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Warm the smoke toward purple: on the light sheet the puffs are grey and read as dirt (frames 2-12, worst in 12; audit fault: near-black/grey smoke reads as dirt).",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Tone down the frame-1 and frame-11 bursts (pale outer disc in 1, filled star flash in 11) so the status overlay does not flash twice per loop.",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The opaque disc fill is gone (frames 3-10), but the emblem still reads as a badge and vanishes in frame 12 (loop pop). Smoke goes grey on the light sheet (frames 2-12), and the loop still flashes twice (frames 1 and 11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
