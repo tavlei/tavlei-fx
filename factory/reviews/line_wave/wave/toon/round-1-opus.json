@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:40:25.298Z",
+  "critic": "opus",
+  "fxHash": "baf9e682efeacfc6a6d899690b3b9b8e6ad652cb5971213bf2c863ce9dbc9498",
+  "key": {
+    "id": "line_wave/wave",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "line_wave/wave",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "Best toon read of the batch: telegraph ring (f1), a curling crescent crest with lobed banded body rolling right (f3-f6), crash flash (f7), splash crescents and spray (f8-f9), steam puffs and a puddle (f10-f12). The crest switches to a flat white disc in one frame (f6 to f7), and the dark navy puddle is a heavy blob (f10-f11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

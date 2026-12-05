@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:15:30.951Z",
+  "critic": "opus",
+  "fxHash": "c6742b41b3da593af708bbe45ceece48247473d2c18df2930baf581350eb9a6f",
+  "key": {
+    "id": "pickup/gem",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/gem",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Fixed: a 2-band halo ring now frames the gem, the gem bobs slightly and a large glint crosses it (f7), so the hold has life (f5-f12); spawn flash and shard burst stay strong (f1-f4) and the bands are crisp toon (8 for style). Readability stays 7 because the opaque dark-violet ring makes it read a little like a coin or badge (f5-f12 dark), and timing 7 because the bob is only a few px between f5 and f12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

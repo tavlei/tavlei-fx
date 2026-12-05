@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:32:12.896Z",
+  "critic": "opus",
+  "fxHash": "2a1dc23067d8ce04b6f9075c755ee75cec03251f8fa051b3a39ed9003ae35f1b",
+  "key": {
+    "id": "loot_beam/common",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "loot_beam/common",
+    "fixes": [
+      {
+        "change": "Hold (5-11) is almost static; give the ground rings a steady outward pulse (stagger 2-3 rings) and a slow rising ring on the beam so the loop has motion.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "Beam is short and thin (~1/4 of the frame, 2-11); raise its height about 1.5x so it reads from distance, keep the muted slate palette for the common tier.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Star spawn (1), beam rise (2) and ring hold (3-11) then collapse (12) read clearly and the slate palette is suitably below the other tiers. The hold changes little apart from one white ring flash (8), and the beam is short and thin for a distance marker (2-11). Light sheet is clean (1-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

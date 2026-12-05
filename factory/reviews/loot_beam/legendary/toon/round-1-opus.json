@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:32:16.044Z",
+  "critic": "opus",
+  "fxHash": "710712f3e6f66638d1c323b94fbf55755585618dcaa00874172ad24c31f87835",
+  "key": {
+    "id": "loot_beam/legendary",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "loot_beam/legendary",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Tallest beam with a spiked star base, top halo and halos sliding down plus rising sparks (4-11) make it the richest tier and read as legendary. The outer band is a dark ochre that reads brownish, more so on the light sheet (4-11), which costs a point on value. Exit to a small star base and halo (12) is clean.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

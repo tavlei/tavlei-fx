@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:48:43.145Z",
+  "critic": "opus",
+  "fxHash": "eacb165a248cdb406d354f57d02f6bf7a8887ed4a99d53e08c79d2b1cb84783d",
+  "key": {
+    "id": "loot_beam/common",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "loot_beam/common",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Scored at the deliberate common height: R7, the beam and pulsing rings read on both sheets but stay small in frame (5-11); V7, slate bands with white core, the white ring flash is the hottest spot (4-8); T7, spawn star, rise, pulsing hold and exit ring (1-2, 5-11, 12). L7, beam, staggered rings, small halo and sparks now give the hold motion (5-11); S7, hard-banded toon shapes but plain; Tc7, clean, only a dim exit ring is left (12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

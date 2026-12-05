@@ -1,0 +1,78 @@
+{
+ "dark_smoke_puff": {
+  "group": "smoke_steam",
+  "loop": false
+ },
+ "dark_smoke_column_loop": {
+  "group": "smoke_steam",
+  "loop": true
+ },
+ "steam_jet": {
+  "group": "smoke_steam",
+  "loop": false
+ },
+ "steam_puff": {
+  "group": "smoke_steam",
+  "loop": false
+ },
+ "toon_smoke_puff": {
+  "group": "smoke_steam",
+  "loop": false
+ },
+ "dust_burst": {
+  "group": "dust_debris_sand",
+  "loop": false
+ },
+ "debris_burst": {
+  "group": "dust_debris_sand",
+  "loop": false
+ },
+ "rock_debris_ring": {
+  "group": "dust_debris_sand",
+  "loop": false
+ },
+ "sand_burst": {
+  "group": "dust_debris_sand",
+  "loop": false
+ },
+ "fire_torch_loop": {
+  "group": "fire_loops",
+  "loop": true
+ },
+ "candle_flame_loop": {
+  "group": "fire_loops",
+  "loop": true
+ },
+ "campfire_loop": {
+  "group": "fire_loops",
+  "loop": true
+ },
+ "toon_fire_loop": {
+  "group": "fire_loops",
+  "loop": true
+ },
+ "snow_puff": {
+  "group": "leaves_snow",
+  "loop": false
+ },
+ "leaves_gust": {
+  "group": "leaves_snow",
+  "loop": false
+ },
+ "electric_arc_loop": {
+  "group": "electric",
+  "loop": true
+ },
+ "toon_electric_loop": {
+  "group": "electric",
+  "loop": true
+ },
+ "shockwave_ring": {
+  "group": "new",
+  "loop": false
+ },
+ "magic_rune_loop": {
+  "group": "new",
+  "loop": true
+ }
+}

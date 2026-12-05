@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:40:22.787Z",
+  "critic": "opus",
+  "fxHash": "466ced9db31d8afffa7ff36ae5107a54ceb9ebd673c5b63b13d2933e13287146",
+  "key": {
+    "id": "line_wave/fissure",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "line_wave/fissure",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Clear telegraph (f1), a crack front racing right with flame spikes and smoke (f2-f6), a big star at the end (f6) and a ring (f7-f8), then flat lobed smoke and a cooling crack that fades from tail to tip (f9-f12); layers die in order. The crack decal tail is a soft grey gradient smear on the light bg (f9-f12 light), and the left flame spikes read as red thorns (f4-f5).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

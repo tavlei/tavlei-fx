@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:15:35.824Z",
+  "critic": "opus",
+  "fxHash": "bc19a553086c929fde72a3f246d70695da14be9c0dc727ba6c00fb7e1154c968",
+  "key": {
+    "id": "status/weaken",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/weaken",
+    "fixes": [
+      {
+        "change": "Replace the symmetric 3-blade red shape with a jagged, branching crack that starts at one edge of the triangle: it now reads as a fan or propeller (f2-f10).",
+        "criterion": "readability",
+        "layer": "crack"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The red mark is now the focal value, the outline pulses red (f3, f5, f8, f10) and the end shatters into grey shards (f11-f12), which fixes timing and the ending. But the new crack is a symmetric 3-blade shape that reads as a fan or propeller (f4-f10), so the debuff is less clear than before (readability 6). Other criteria are 7: grey frame and red accent are balanced, layers are frame, mark, drops and shards, with hard bands.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

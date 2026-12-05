@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:15:32.195Z",
+  "critic": "opus",
+  "fxHash": "289132466d3f25edfac56b7f8b8bc00fc06355968a82ef696cf9a6b7347a8fa1",
+  "key": {
+    "id": "pickup/xp_orb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/xp_orb",
+    "fixes": [
+      {
+        "change": "Spawn the rising streaks above the orb rim: at f2 a white comb of streaks still sits on the orb face, a one-frame artefact.",
+        "criterion": "technical",
+        "layer": "sparks"
+      },
+      {
+        "change": "Remove the soft dark shadow beside the orb (f4, f9-f12): it reads as a smudge.",
+        "criterion": "technical",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Crescent now keeps one magenta hue (f3-f12) and the core is the brightest value, which fixes the colour flicker. Each other criterion is 7 for a reason: readable orb but small (R), core-first value order but a flat single-hue crescent (V), the crescent angle jumps between sampled frames (f7 to f8) so the spin is only half-read (T), core, crescent, motes and streaks but no ground cue (L), hard bands but soft scratchy streaks (S). Technical is 6: the streaks overlap the orb face at f2.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

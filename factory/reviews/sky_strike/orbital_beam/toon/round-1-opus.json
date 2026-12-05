@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:32:20.038Z",
+  "critic": "opus",
+  "fxHash": "b1c7717dae30e55001955156f19271918e3e65cc83c0b456a2d8afca36f52107",
+  "key": {
+    "id": "sky_strike/orbital_beam",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/orbital_beam",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.8,
+    "notes": "Clear telegraph ring and sky halo with a pilot thread (1-4), a hard star flash at impact (5), a thick 3-band column (6-7) that retracts upward (8), and flat lobed smoke and stars outliving it (9-12). Tech element keeps the same value order (5-7). Minor: in frame 8 the retracting column hangs above the ground like a cup, and the smoke turns grey-lavender late (11-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
