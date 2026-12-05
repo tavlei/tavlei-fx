@@ -56,14 +56,14 @@
         ],
         [
           0.3,
-          1.18
+          1
         ],
         [
-          0.5,
-          0.97
+          0.53,
+          1.2
         ],
         [
-          0.7,
+          0.8,
           1
         ],
         [
@@ -123,14 +123,14 @@
         ],
         [
           0.3,
-          1.18
+          1
         ],
         [
-          0.5,
-          0.97
+          0.53,
+          1.2
         ],
         [
-          0.7,
+          0.8,
           1
         ],
         [
@@ -190,14 +190,14 @@
         ],
         [
           0.3,
-          1.18
+          1
         ],
         [
-          0.5,
-          0.97
+          0.53,
+          1.2
         ],
         [
-          0.7,
+          0.8,
           1
         ],
         [
@@ -257,14 +257,14 @@
         ],
         [
           0.3,
-          1.18
+          1
         ],
         [
-          0.5,
-          0.97
+          0.53,
+          1.2
         ],
         [
-          0.7,
+          0.8,
           1
         ],
         [
@@ -324,14 +324,14 @@
         ],
         [
           0.3,
-          1.18
+          1
         ],
         [
-          0.5,
-          0.97
+          0.53,
+          1.2
         ],
         [
-          0.7,
+          0.8,
           1
         ],
         [
@@ -377,7 +377,7 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "horizontal",
-        "texture": "disc"
+        "texture": "puff"
       },
       "rotation": 0,
       "shape": {
@@ -391,14 +391,14 @@
         ],
         [
           0.3,
-          1.18
+          1
         ],
         [
-          0.5,
-          0.97
+          0.53,
+          1.2
         ],
         [
-          0.7,
+          0.8,
           1
         ],
         [
@@ -639,7 +639,7 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "horizontal",
-        "texture": "disc"
+        "texture": "puff"
       },
       "rotation": 0,
       "shape": {
@@ -655,17 +655,17 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#fff2ff",
+          "color": "#e1a5e1",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#fff2ff",
+          "color": "#e1a5e1",
           "t": 0.5
         },
         {
           "a": 0,
-          "color": "#fff2ff",
+          "color": "#e1a5e1",
           "t": 1
         }
       ],
@@ -1102,7 +1102,7 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "horizontal",
-        "texture": "disc"
+        "texture": "puff"
       },
       "rotation": 0,
       "shape": {
@@ -1158,7 +1158,7 @@
     ],
     "intensity": "defensive",
     "lifecycle": "loop",
-    "perf": "mobile",
+    "perf": "pc",
     "role": "magic_circle"
   }
 }

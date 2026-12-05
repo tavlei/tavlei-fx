@@ -175,13 +175,13 @@
       ],
       "id": "bolt_outline",
       "lifetime": [
-        0.32,
-        0.38
+        0.2,
+        0.24
       ],
       "loop": true,
       "maxParticles": 60,
       "phase": "travel",
-      "rate": 110,
+      "rate": 90,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -189,29 +189,29 @@
         "texture": "streak"
       },
       "rotation": [
-        -75,
-        75
+        -60,
+        60
       ],
       "shape": {
         "radius": 0.05,
         "type": "sphere"
       },
       "size": [
-        0.68,
-        0.82
+        0.42,
+        0.5
       ],
       "sizeOverLifetime": [
         [
           0,
-          1.1
+          1
         ],
         [
-          0.6,
+          0.7,
           1
         ],
         [
           1,
-          0.2
+          0.4
         ]
       ],
       "space": "world",
@@ -249,13 +249,13 @@
       ],
       "id": "bolt",
       "lifetime": [
-        0.32,
-        0.38
+        0.2,
+        0.24
       ],
       "loop": true,
       "maxParticles": 60,
       "phase": "travel",
-      "rate": 110,
+      "rate": 90,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -263,29 +263,29 @@
         "texture": "streak"
       },
       "rotation": [
-        -75,
-        75
+        -60,
+        60
       ],
       "shape": {
         "radius": 0.05,
         "type": "sphere"
       },
       "size": [
-        0.36,
-        0.46
+        0.3,
+        0.36
       ],
       "sizeOverLifetime": [
         [
           0,
-          1.1
+          1
         ],
         [
-          0.6,
+          0.7,
           1
         ],
         [
           1,
-          0.2
+          0.4
         ]
       ],
       "space": "world",
@@ -323,13 +323,13 @@
       ],
       "id": "bolt_core",
       "lifetime": [
-        0.32,
-        0.38
+        0.2,
+        0.24
       ],
       "loop": true,
       "maxParticles": 60,
       "phase": "travel",
-      "rate": 110,
+      "rate": 90,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -337,29 +337,29 @@
         "texture": "streak"
       },
       "rotation": [
-        -75,
-        75
+        -60,
+        60
       ],
       "shape": {
         "radius": 0.05,
         "type": "sphere"
       },
       "size": [
-        0.2,
-        0.28
+        0.17,
+        0.21
       ],
       "sizeOverLifetime": [
         [
           0,
-          1.1
+          1
         ],
         [
-          0.6,
+          0.7,
           1
         ],
         [
           1,
-          0.2
+          0.4
         ]
       ],
       "space": "world",
@@ -460,21 +460,21 @@
         {
           "a": 1,
           "color": "#8fa8ff",
-          "t": 0.6
+          "t": 0.5
         },
         {
-          "a": 0.6,
+          "a": 1,
           "color": "#5148c8",
-          "t": 0.6
+          "t": 0.5
         },
         {
-          "a": 0.6,
+          "a": 1,
           "color": "#5148c8",
           "t": 1
         }
       ],
       "id": "flash_dark",
-      "lifetime": 0.3,
+      "lifetime": 0.2,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
@@ -488,7 +488,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.5,
+      "size": 1.3,
       "sizeOverLifetime": [
         [
           0,
@@ -500,7 +500,7 @@
         ],
         [
           1,
-          1
+          0.6
         ]
       ],
       "space": "local",
@@ -580,37 +580,27 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#cfe0ff",
+          "color": "#8fa8ff",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#cfe0ff",
-          "t": 0.4
+          "color": "#8fa8ff",
+          "t": 0.5
         },
         {
-          "a": 0.8,
-          "color": "#8fa8ff",
-          "t": 0.4
+          "a": 1,
+          "color": "#5148c8",
+          "t": 0.5
         },
         {
-          "a": 0.8,
-          "color": "#8fa8ff",
-          "t": 0.75
-        },
-        {
-          "a": 0.4,
-          "color": "#8fa8ff",
-          "t": 0.75
-        },
-        {
-          "a": 0.4,
-          "color": "#8fa8ff",
+          "a": 1,
+          "color": "#5148c8",
           "t": 1
         }
       ],
       "id": "ring",
-      "lifetime": 0.32,
+      "lifetime": 0.26,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
@@ -624,7 +614,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.15,
+      "size": 0.85,
       "sizeOverLifetime": [
         [
           0,
