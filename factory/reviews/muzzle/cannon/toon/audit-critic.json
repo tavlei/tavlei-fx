@@ -1,0 +1,40 @@
+{
+  "effect_id": "muzzle/cannon",
+  "style": "toon",
+  "round": 4,
+  "scores": {
+    "readability": 8,
+    "value_colour": 7,
+    "timing_weight": 7,
+    "layering_richness": 7,
+    "style_fidelity": 7,
+    "technical": 7
+  },
+  "mean": 7.2,
+  "style_checks": [
+    {
+      "check": "<= 4 colour bands",
+      "ok": true
+    },
+    {
+      "check": "hard edges",
+      "ok": true
+    },
+    {
+      "check": "smoke is alpha and flat-banded",
+      "ok": true
+    },
+    {
+      "check": "no smooth gradient cores",
+      "ok": true
+    },
+    {
+      "check": "scale pop present",
+      "ok": true
+    }
+  ],
+  "light_bg_ok": true,
+  "verdict": "pass",
+  "fixes": [],
+  "notes": "The wheel ring is gone: f2 is now a bigger flash with a forward flame lobe and f3 a thin expanding ring with flame puffs, so the cannon now outweighs the gun. Smoke is grey and cools to dark grey (f4-f11); 7s on V/T/L/S/Tc because the f2 star is still pasted over a round blob, the f8-f11 smoke splits into odd twin columns, and the sparks (f4-f5) are thin. Light bg reads."
+}

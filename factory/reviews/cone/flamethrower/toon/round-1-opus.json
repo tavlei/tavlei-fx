@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:18:58.296Z",
+  "critic": "opus",
+  "fxHash": "16e86cd6236f09a61f330831c49864c80befc61bbf605a3836b4af251cd45074",
+  "key": {
+    "id": "cone/flamethrower",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/flamethrower",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Reads as a jet: a star flash in frame 1, a long hot streak core with banded billows piling up at its end and dark smoke rising (frames 3-10), and the jet cuts off leaving smoke in frames 11-12. Element colours hold on the light sheet and the dark smoke gives value contrast there. Weak spot: the jet is thin and the whole effect sits small in frame; dark smoke nearly vanishes on the dark sheet (frame 9).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

@@ -1,0 +1,38 @@
+{
+  "asset": "fire_explosion_s13.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Visual effects stock footage on a pure black background, shot from far away: a small realistic fireball explosion floating in the middle of a large empty black frame. The explosion is small and occupies only the central third of the frame, with wide empty black margins on all sides that it never touches. A white-hot flash, then rolling orange and deep red flames that cool into dark grey smoke and fade fully to black. Static locked-off tripod camera, no zoom, no camera movement. No ground, no environment, no people, no text. Photorealistic fluid simulation. Audio: one deep explosion boom and a fading rumble. No dialogue, music, text or logos.",
+    "seed": 13,
+    "steps": 10,
+    "guidance": 1.0,
+    "resolution": [
+      864,
+      480
+    ],
+    "num_frames": 121,
+    "hardware": "RTX 4090 24 GB, Windows 11"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py meta/lite_fire_explosion_small_s13.mp4 --out k6lite/fire_explosion_small_s13 --start 14 --end 118 --cols 8 --rows 8 --cell 256 --key soft --black 0.17 --knee 0.3 --shade 0.8 --border-fade 0.2 --tail-fade 0.12 --meta meta/fire_explosion_small_s13.json --name k6lite_fire_explosion_small_s13",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "fire_explosion_small_s13.png",
+    "sha256": "e77a14064bb6b096de9c9859ba6b61e00923178f059c375d101dbd4dd73be1fc"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py fire_explosion_small_s13.png textures/flipbooks/k6lite/fire_explosion_s13.png --cols 8 --rows 8 --cell 128 --rgb-bits 6",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 14.769,
+    "loop": false,
+    "alpha": "straight"
+  }
+}

@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import { opt, renderer } from './args';
-import { listJobs } from './set';
+import { listJobs, withSeeds } from './set';
 import { createRunner, loadRig } from './render';
 import { writeChecks, writeRun } from './output';
 
@@ -9,13 +9,16 @@ const base = process.env.INIT_CWD ?? process.cwd();
 const out = opt(args, 'out');
 const engine = opt(args, 'engine') ?? 'web';
 if (!out || engine !== 'web') {
-  console.error('usage: npm run render:all -- --engine web [--renderer webgl|webgpu] --out <dir> [--only <role/variant>] [--effects <dir>] [--view side|elevated] [--checks]');
+  console.error('usage: npm run render:all -- --engine web [--renderer webgl|webgpu] --out <dir> [--only <role/variant>] [--effects <dir>] [--view side|elevated] [--checks] [--seeds N]');
+  console.error('--seeds N renders seeds 1..N of each variant into <variant>/seed-<s> (the parity seed set).');
   console.error('--checks also writes light/ (frames on the light background) and, for loop and compound effects, seam/ (two frames one loop period apart) per variant dir.');
   console.error('Unity renders the same set from the list written by `npm run render:list`.');
   process.exit(2);
 }
 const kind = renderer(args);
-const jobs = listJobs(resolve(base, opt(args, 'effects') ?? 'effects'), opt(args, 'only'));
+const seeds = opt(args, 'seeds');
+const listed = listJobs(resolve(base, opt(args, 'effects') ?? 'effects'), opt(args, 'only'));
+const jobs = seeds ? withSeeds(listed, Number(seeds)) : listed;
 if (jobs.length === 0) {
   console.error('no effects found. Check --effects and --only.');
   process.exit(1);

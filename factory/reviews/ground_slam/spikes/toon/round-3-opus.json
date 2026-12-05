@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:10:03.812Z",
+  "critic": "opus",
+  "fxHash": "ba3a2fe7cf43329bdb346e2556176b60742333696b53ab6c901f2ff51d759dc2",
+  "key": {
+    "id": "ground_slam/spikes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/spikes",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Clear telegraph (1), white star flash (2), spike burst with scale pop (3) settling (5-7) and staggered death (ring and smoke 7-8, spikes 9, decal last 10-12) read well as a ground slam for all four elements on dark and light sheets. Style is held back by the ring's soft blurred edge and a smooth cream-to-brown shading ramp along each spike face (3-4), plus stair-stepped spike edges (3-5) and darker blotches where alpha smoke puffs overlap (6-7). On the light sheet the decal turns a neutral grey shadow, not element-tinted (8-12), and is still faintly visible at 12; worst element is lightning, which reads as violet crystals rather than electricity (3-7).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

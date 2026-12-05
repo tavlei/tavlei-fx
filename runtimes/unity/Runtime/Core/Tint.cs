@@ -62,14 +62,26 @@ namespace Tavlei.Fx.Core
         public static bool TintsEmitter(IReadOnlyDictionary<string, FxMaterialStack> materials, string material)
         {
             if (material == null || materials == null || !materials.TryGetValue(material, out var stack) || stack == null) return true;
+            if (Recolors(stack)) return false; // the inserted ramp carries the colour; the white gradient stays white
             foreach (var n in stack.Nodes)
                 if (n.Node == "ramp" && n.Input == "luma" && n.ElementGradient) return false;
             return true;
         }
 
+        private static readonly string[] NodeOrder = { "flipbook", "distortion", "noise", "ramp", "dissolve", "fresnel", "soft", "emissive", "refraction" };
+
+        /// <summary>A flipbook node with recolor: the clip's brightness picks the element's ramp in the tint fallback.</summary>
+        public static bool Recolors(FxMaterialStack stack)
+        {
+            if (stack == null) return false;
+            foreach (var n in stack.Nodes) if (n.Node == "flipbook" && n.Recolor) return true;
+            return false;
+        }
+
         /// <summary>Tint fallback for a material stack: ramp nodes with an authored gradient are recoloured with <see cref="Apply"/>
-        /// (hard bands stay hard); "element" ramps and other nodes are shared unchanged. Null stays null. Same as tintMaterials
-        /// in spec/src/palettes.ts.</summary>
+        /// (hard bands stay hard); "element" ramps and other nodes are shared unchanged. A stack whose flipbook recolours (and
+        /// has no ramp node) gets a ramp node by luma onto the element's ramp, in node order. Null stays null. Same as
+        /// tintMaterials in spec/src/palettes.ts.</summary>
         public static FxMaterialStack Stack(FxMaterialStack stack, IReadOnlyList<string> ramp)
         {
             if (stack == null) return null;
@@ -80,6 +92,12 @@ namespace Tavlei.Fx.Core
                 var c = n.MemberwiseCloneNode();
                 c.Gradient = Apply(n.Gradient, ramp);
                 o.Nodes.Add(c);
+            }
+            if (Recolors(stack) && !o.Nodes.Exists(n => n.Node == "ramp"))
+            {
+                var rank = Array.IndexOf(NodeOrder, "ramp");
+                var at = o.Nodes.FindIndex(n => Array.IndexOf(NodeOrder, n.Node) > rank);
+                o.Nodes.Insert(at < 0 ? o.Nodes.Count : at, new FxMaterialNode { Node = "ramp", Input = "luma", ElementGradient = true });
             }
             return o;
         }

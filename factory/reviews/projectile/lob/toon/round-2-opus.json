@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:17:10.042Z",
+  "critic": "opus",
+  "fxHash": "eaf1112f3867ca852946997e00218014408432779d68ba11c03fca93d68a1483",
+  "key": {
+    "id": "projectile/lob",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/lob",
+    "fixes": [
+      {
+        "change": "The splat lobes end in the near-black stop, leaving dark specks scattered on the light sheet in frame 10: end the splat ramp on the mid stop instead.",
+        "criterion": "technical",
+        "layer": "splat"
+      },
+      {
+        "change": "Keep the splat lobes outside the ring rather than piling inside it (frame 9) so the splash shape reads.",
+        "criterion": "readability",
+        "layer": "splat"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Round 2: arc, blob and trail are good and the linger is lighter; the splat is still cluttered inside the ring and leaves dark specks.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

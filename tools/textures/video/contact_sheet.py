@@ -6,6 +6,8 @@
 
   uv run contact_sheet.py one clip.mp4 out.jpg [--frames 8] [--width 320]
   uv run contact_sheet.py sbs out.jpg --row "Kandinsky Lite=a.mp4" --row "Wan=b.mp4" [--frames 8] [--width 240]
+  uv run contact_sheet.py atlas out.png --row "before=old.png:8x8" --row "after=new.png:8x8" [--frames 8] [--width 160]
+      (flipbook atlases, straight alpha, composited over mid grey and over dark: halos and fringes show on grey)
 """
 
 from __future__ import annotations
@@ -27,6 +29,23 @@ def sample_frames(path: Path, n: int, width: int) -> list[Image.Image]:
     for i in idx:
         im = Image.fromarray(frames[i])
         out.append(im.resize((width, round(im.height * width / im.width))))
+    return out
+
+
+GREY = (128, 128, 128)
+DARK = (26, 26, 30)
+
+
+def atlas_frames(path: Path, cols: int, rows: int, n: int, width: int, bg: tuple[int, int, int]) -> list[Image.Image]:
+    """n evenly spaced cells of a straight-alpha atlas, alpha-composited over `bg`."""
+    a = np.asarray(Image.open(path).convert("RGBA")).astype(np.float32) / 255.0
+    h, w = a.shape[0] // rows, a.shape[1] // cols
+    out = []
+    for i in np.linspace(0, cols * rows - 1, n).round().astype(int):
+        r, c = divmod(int(i), cols)
+        cell = a[r * h : (r + 1) * h, c * w : (c + 1) * w]
+        comp = cell[..., :3] * cell[..., 3:4] + np.array(bg, np.float32) / 255.0 * (1.0 - cell[..., 3:4])
+        out.append(Image.fromarray(np.clip(comp * 255.0 + 0.5, 0, 255).astype(np.uint8)).resize((width, width), Image.LANCZOS))
     return out
 
 
@@ -56,8 +75,22 @@ def main() -> int:
     sbs.add_argument("--row", action="append", required=True, help="label=clip.mp4")
     sbs.add_argument("--frames", type=int, default=8)
     sbs.add_argument("--width", type=int, default=240)
+    at = sub.add_parser("atlas")
+    at.add_argument("out", type=Path)
+    at.add_argument("--row", action="append", required=True, help="label=atlas.png:COLSxROWS")
+    at.add_argument("--frames", type=int, default=8)
+    at.add_argument("--width", type=int, default=160)
     a = ap.parse_args()
-    if a.cmd == "one":
+    if a.cmd == "atlas":
+        rows = []
+        for r in a.row:
+            label, _, rest = r.partition("=")
+            p, _, grid = rest.rpartition(":")
+            cols, rws = (int(x) for x in grid.lower().split("x"))
+            for name, bg in (("grey", GREY), ("dark", DARK)):
+                rows.append((f"{label} / {name}", atlas_frames(Path(p), cols, rws, a.frames, a.width, bg)))
+        img = sheet(rows)
+    elif a.cmd == "one":
         img = sheet([(a.clip.stem, sample_frames(a.clip, a.frames, a.width))])
     else:
         rows = []

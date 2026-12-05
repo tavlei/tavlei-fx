@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:19:58.362Z",
+  "critic": "opus",
+  "fxHash": "dbaee2c9df88a070dc4497116d08f1f486c2c2548b00cbb540345b7c454c42d1",
+  "key": {
+    "id": "portal/ground",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "portal/ground",
+    "fixes": [
+      {
+        "change": "give the holy element a dark/saturated inner band and a darker swirl colour (amber or brown-gold) so the vortex separates from the pale disc; in frames 10-11 the swirl dissolves into a flat yellow plate",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "remove or band the large soft radial haze spreading below the disc in every frame (1-12); keep glow hitbox-sized with a hard step",
+        "criterion": "style_fidelity",
+        "layer": "glow"
+      },
+      {
+        "change": "make the opening read as a hole: keep the inner pit the darkest value and add depth cues (inward-scrolling crescents, rising flat-banded wisps) instead of a flat disc; on the light sheet the dark band turns muddy grey (arcane/void frames 4, 11, 12)",
+        "criterion": "readability",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "Scored the holy element, which is clearly worse than arcane: yellow-on-yellow bands with no dark pit make the swirl vanish in frames 4, 10 and 11 and the effect reads as a coin, not a portal. In all elements a big soft smooth haze sits below the disc in frames 1-12, and on the light sheet the dark inner band turns flat grey (arcane frames 4, 11, 12). The open (frame 1-2) and close (frame 12) have no scale overshoot, and frames 5-11 look like a flat spinning plate with few sparks rising above it.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

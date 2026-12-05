@@ -1,0 +1,41 @@
+{
+  "asset": "toon_fire_burst_s171.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "Wan-AI/Wan2.2-T2V-A14B-Diffusers + lightx2v/Wan2.2-Lightning/Wan2.2-T2V-A14B-4steps-lora-250928",
+    "revision": {
+      "Wan-AI/Wan2.2-T2V-A14B-Diffusers": "5be7df9619b54f4e2667b2755bc6a756675b5cd7",
+      "lightx2v/Wan2.2-Lightning": "18bccf8884ec0a078eed79785eb4ef13ea16ce1e"
+    },
+    "model_licence": "Apache-2.0",
+    "pipeline": null,
+    "prompt": "Stylized cartoon visual effect on a pure black background: a toon fire burst in the exact centre of the frame, cel-shaded 2D anime effect animation with flat colours and hard-edged colour bands: a pale yellow core, a bright orange band and a dark red outer band, no gradients. Bold lobed flame shapes pop out with a quick overshoot, then shrink into a few round flat dark smoke puffs and vanish into the black. Hand-drawn animation look, limited palette. Static locked-off camera, no camera movement. Pure black void, no ground, no environment, no characters, no text. Isolated on a pure solid black background, no backdrop, no fabric, no studio, no wall.",
+    "seed": 171,
+    "steps": 4,
+    "guidance": 3.5,
+    "resolution": [
+      832,
+      480
+    ],
+    "num_frames": 81,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/raw/wan_more/toon_fire_burst_s171/frames --out wan22/toon_fire_burst_s171 --start 2 --end 46 --crop 310 --cell 256 --key soft --black 0.06 --knee 0.25 --shade 0 --border-fade 0.15 --tail-fade 0.1 --meta C:/tavlei-gen/raw/wan_more/toon_fire_burst_s171/meta.json --name wan22_toon_fire_burst_s171",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "toon_fire_burst_s171.png",
+    "sha256": "3123545ef62106ff22090a58cbf8e41b56d83434a3c836ca9a4d64467a1dcae1"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py toon_fire_burst_s171.png textures/flipbooks/wan22/toon_fire_burst_s171.png --cols 8 --rows 8 --cell 128 --rgb-bits 6",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 23.273,
+    "loop": false,
+    "alpha": "straight"
+  }
+}
