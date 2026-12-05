@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:51:46.985Z",
+  "engines": {
+    "unity": "fail",
+    "web": "pass"
+  },
+  "failures": [
+    "arcane: frame_07.png: iou 0.392 < 0.5",
+    "arcane: frame_08.png: iou 0.298 < 0.5",
+    "arcane: frame_09.png: iou 0.137 < 0.5",
+    "arcane: frame_10.png: iou 0.026 < 0.5",
+    "arcane: frame_11.png: iou 0.004 < 0.5",
+    "arcane: frame_11.png: centroidPx 17.5 > 16",
+    "fire: frame_07.png: iou 0.390 < 0.5",
+    "fire: frame_08.png: iou 0.286 < 0.5",
+    "fire: frame_09.png: iou 0.123 < 0.5",
+    "fire: frame_10.png: iou 0.023 < 0.5",
+    "fire: frame_11.png: iou 0.001 < 0.5",
+    "fire: frame_11.png: centroidPx 18.1 > 16",
+    "neutral: frame_06.png: iou 0.494 < 0.5",
+    "neutral: frame_07.png: iou 0.338 < 0.5",
+    "neutral: frame_08.png: iou 0.239 < 0.5",
+    "neutral: frame_09.png: iou 0.125 < 0.5",
+    "neutral: frame_10.png: iou 0.024 < 0.5",
+    "neutral: frame_11.png: iou 0.002 < 0.5",
+    "neutral: frame_11.png: centroidPx 18.0 > 16"
+  ],
+  "fxHash": "ecb573408d015cae56ef64f4a8b3d5875391c5570b5ef466729f2ad3361d280e",
+  "key": {
+    "id": "death/dissolve_out",
+    "style": "toon"
+  },
+  "thresholds": "210d3524c74633256591726a131269c9e9326e41"
+}
