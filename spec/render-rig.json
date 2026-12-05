@@ -10,8 +10,9 @@
     "about": "Camera per view (FXIR rigView, or --view on the render commands). side = camera (about 5 degrees above the effect plane, the default; reference frames use it). elevated: same distance to lookAt, 35 degrees above the plane (35 is a guess by Claude, not set by the owner), for ground rings and decals.",
     "elevated": { "position": [0, 4.45, 4.93], "lookAt": [0, 1, 0] }
   },
-  "from": [-1.4, 1, 0],
-  "to": [1.4, 1, 0],
+  "from": [-1, 1, 0],
+  "to": [1, 1, 0],
+  "fromToAbout": "x = +-1 (was +-1.4, which put from and to 92 px from the frame edge: impact flashes and sparks of projectile/orb, slash/arc and beam/pillar left the frame). Keeps from and to at least 128 px (a quarter frame, guess by Claude) inside the frame in every view (tools/render/test/framing.test.ts).",
   "frames": 12,
   "point": [0, 1, 0],
   "singleAnchor": [0, 0, 0],

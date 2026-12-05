@@ -20,12 +20,12 @@ describe('palettes', () => {
     expect(rampFor(p, 'ice', 'realistic')).toEqual(p.ice!.rampRealistic ?? p.ice!.ramp);
   });
   for (const c of vec.cases)
-    it(`tint vector: ${c.name}`, () => expect(tintGradient(c.gradient, vec.ramp)).toEqual(c.expect));
-  it('tint negative control: darkest key maps to ramp[0], brightest to ramp[4]', () => {
-    const out = tintGradient(vec.cases[0].gradient, vec.ramp);
-    expect(out[0]!.color).toBe(vec.ramp[0]);
-    expect(out[2]!.color).toBe(vec.ramp[4]);
-    expect(out[1]!.color).not.toBe(vec.cases[0].gradient[1].color);
+    it(`tint vector: ${c.name}`, () => expect(tintGradient(c.gradient, c.ramp ?? vec.ramp)).toEqual(c.expect));
+  it('tint keeps value: a key as bright as a ramp stop gets that stop, black stays black', () => {
+    const out = tintGradient(vec.ramp.map((color: string, i: number) => ({ t: i / 4, color: ['#000000', '#555555', '#888888', '#bbbbbb', '#eeeeee'][i]!, a: 1 })), vec.ramp);
+    expect(out[0]!.color).toBe('#000000');
+    const same = tintGradient(vec.ramp.map((color: string, i: number) => ({ t: i / 4, color, a: 1 })), vec.ramp);
+    expect(same.map((k) => k.color)).toEqual(vec.ramp);
   });
   it('tint vector: material stacks (ramp nodes tinted, "element" ramps and other nodes unchanged)', () => {
     const before = structuredClone(vec.stack.materials);

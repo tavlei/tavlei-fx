@@ -73,3 +73,17 @@ describe('clip judge', () => {
     await expect(judgeClip(join(f.root, 'nope.mp4'), cfg, { env: { OPENROUTER_KEY_FILE: join(f.root, 'missing') } })).rejects.toThrow(/OPENROUTER_KEY_FILE/);
   });
 });
+
+describe('clip judge question sets', () => {
+  it('clip-v2 (default): one-dimension readability, background and loop flags with true/false criteria; clip-v1 stays selectable', () => {
+    const v2 = clipQuestions() as Record<string, any>;
+    const v1 = clipQuestions(undefined, 'clip-v1') as Record<string, any>;
+    expect(Object.keys(v2).sort()).toEqual(Object.keys(v1).sort());
+    expect(v1.score_readability.instructions).toMatch(/one-shot or a loop/);
+    expect(v2.score_readability.instructions).not.toMatch(/loop/);
+    for (const id of ['has_scene_background', 'has_person_or_character', 'loops_seamlessly']) {
+      expect(v2[id].criteria).toHaveProperty('true');
+      expect(v1[id].criteria).toBeUndefined();
+    }
+  });
+});
