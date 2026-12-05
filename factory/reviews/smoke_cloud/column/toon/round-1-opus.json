@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:22:41.077Z",
+  "critic": "opus",
+  "fxHash": "b673fc5874c86449cd525d85d4836520ddf1edca28ccac3f97542a47ef2f4621",
+  "key": {
+    "id": "smoke_cloud/column",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/column",
+    "fixes": [
+      {
+        "change": "Remove the detached flame bits: the lone red flame ring left under the smoke in frame 7 and the thin red streaks floating above the puff in frame 2; kill the flame lick layer together with the base fire (by frame 7) and spawn licks only on the fire core.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Make the build-up read as one rise: frames 1-3 stay a squat blob that even shrinks (fire core 1 -> 2) and frame 3 has ragged debris puffs; grow the column steadily upward from frame 2 so it is already tall by frame 4, and keep the base fire burning a beat longer (to frame 7) before the smoke-only linger.",
+        "criterion": "timing_weight",
+        "layer": null
+      },
+      {
+        "change": "Smoke mid band (grey-brown) is nearly the same value through frames 5-10 and the dark outer band almost vanishes on the dark background (frames 9-11); lift the top lit band of the smoke column a step warmer/lighter near the fire and darken toward the top so the value order leads the eye to the base fire.",
+        "criterion": "value_colour",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Lobed, hard-edged banded smoke column with a fire base reads clearly at peak (frames 5-6) and holds on the light sheet; neutral tint is equal or better. Detached flame artifacts float off the body (red streaks frame 2, orphan red flame ring frame 7) and the start is a squat jittery blob for frames 1-3 before the column suddenly stretches in frame 5. Smoke values are flat mid-grey through frames 5-10, so the focus on the fire base is weak once the flame dies after frame 6.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

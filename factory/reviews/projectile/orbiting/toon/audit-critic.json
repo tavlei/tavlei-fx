@@ -1,0 +1,40 @@
+{
+  "effect_id": "projectile/orbiting",
+  "style": "toon",
+  "round": 4,
+  "scores": {
+    "readability": 7,
+    "value_colour": 8,
+    "timing_weight": 7,
+    "layering_richness": 7,
+    "style_fidelity": 7,
+    "technical": 7
+  },
+  "mean": 7.2,
+  "style_checks": [
+    {
+      "check": "<= 4 colour bands",
+      "ok": true
+    },
+    {
+      "check": "hard edges",
+      "ok": true
+    },
+    {
+      "check": "smoke is alpha and flat-banded",
+      "ok": true
+    },
+    {
+      "check": "no smooth gradient cores",
+      "ok": true
+    },
+    {
+      "check": "scale pop present",
+      "ok": true
+    }
+  ],
+  "light_bg_ok": true,
+  "verdict": "pass",
+  "fixes": [],
+  "notes": "Satellites are now visible on every travel frame (f3-f7, closer on f4/f6 as the orbit turns), the muddy ochre crescent is gone, and the f8 white star is the hottest value at contact. 7s on R/T/L/S/Tc because the satellite trails are small ribbed squiggles (f3, f5, f7) that read as springs more than motion arcs, and the core still sits in a banded ring. The impact star with radial sparks and dark-red smoke (f8-f12) stays distinct."
+}

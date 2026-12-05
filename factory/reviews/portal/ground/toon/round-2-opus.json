@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:34:25.858Z",
+  "critic": "opus",
+  "fxHash": "e054966c86d08f5c5e929c2c1c013f3925734ad6d483feab5536e8cb74e6a12a",
+  "key": {
+    "id": "portal/ground",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "portal/ground",
+    "fixes": [
+      {
+        "change": "keep the inner vortex disc dark (outer band darker/less saturated toward centre) instead of the pale fill that covers it in frames 2-3, 6-9; the dark hole shrinks to a small blob and the inner swirl is as light as the outer rim, so there is no pull into depth",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "remove the shrink-and-refill dip at frames 12->1 (disc drops ~25% in size and the interior flips from swirl to flat rings, then pops back at frame 2); keep the loop at constant scale with only a small breathing pulse",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "drop the near-black star sparks (frames 3, 5, 7, 11) or tint them to the dominant hue; add a sparse rising wisp layer above the disc so the portal has vertical presence beyond the flat decal",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clean hard-banded rings with a dark outline that reads on both backgrounds in all elements (frames 1-12), but the pale vortex fill swallows the dark centre in frames 2-3 and 6-9 so it reads as a pink target disc more than a hole. Frames 12->1 show a visible size drop and interior swap that pops on loop. Dark star sparks in frames 3, 5 and 11 look like dirt on the dark sheet; holy on the light sheet is the weakest contrast but still outlined (frames 1-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

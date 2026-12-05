@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:21:29.899Z",
+  "critic": "opus",
+  "fxHash": "2eb4013d009d6f09425eecbf8e1c6b2a1c6ccf9fbf8d9307bbf982dcf26a289a",
+  "key": {
+    "id": "spawn/respawn",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "spawn/respawn",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Clear anticipation (thin beam and ring, frames 1-3), a strong pillar pop at frame 4, and staggered dissipation with the pillar shredding before the ring and crescent sparks die (frames 7-12). The anticipation beam in frames 1-2 nearly vanishes on the light background, and frames 2-3 are an almost identical hold. Pillar body is mostly one flat yellow with thin white streaks (frames 4-6), acceptable but plain.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

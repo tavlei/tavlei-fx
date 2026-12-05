@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:46:00.712Z",
+  "critic": "opus",
+  "fxHash": "2108cbfe4e277d692bcc019f2e9ff55c6516d45a4f5ac7c4fe66772167f71d6a",
+  "key": {
+    "id": "beam/tether",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/tether",
+    "fixes": [
+      {
+        "change": "Keep the target-end ring alive through the whole hold: it is full in frames 5, 6, 8, 9, 11 but nearly gone in frames 7 and 10, so the anchor pops; give it a steady base alpha and pulse scale only.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Make the beam reach the target before the impact burst: in frame 4 the burst ring fires while the beam stops about a third short of it; delay the ring/flash to the frame the beam connects.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Drop the near-white beam centre one band (to the pale tint) along the span and keep near-white only at the contact star; frames 5-11 show a white stripe the full beam length competing with the contact point.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Reads clearly as a tether on both backgrounds with a crisp dark outline on light (frames 5-11), and all three scored elements look the same, none worse than arcane. The target ring flickers out in frames 7 and 10 while full in 6, 8, 9 and 11, and in frame 4 the impact ring fires before the beam connects. The full-length white core stripe (frames 5-11) and the abrupt loss of both end caps in frame 12 weaken focus and ending.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

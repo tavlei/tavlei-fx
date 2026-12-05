@@ -1,0 +1,38 @@
+{
+  "asset": "lightning_impact_s62.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Visual effects element on a pure black background: a lightning impact flash in the centre of the frame. A jagged bright blue-white electric bolt strikes down to a point at the centre, an intense white flash bursts out with branching crackling electric arcs and small sparks, then everything flickers and fades completely into the black. Static locked-off camera, no camera movement. Pure black void, no ground, no clouds, no environment, no people, no text. High quality game visual effect. Isolated on a pure solid black background, no backdrop, no fabric, no studio, no wall.",
+    "seed": 62,
+    "steps": 10,
+    "guidance": 1.0,
+    "resolution": [
+      864,
+      480
+    ],
+    "num_frames": 121,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/raw/lite_all/lightning_impact_s62/frames --out k6lite/lightning_impact_s62 --start 33 --end 106 --cell 256 --key soft --black 0.12 --knee 0.3 --shade 0 --border-fade 0.3 --follow 0.6 --tail-fade 0.15 --meta C:/tavlei-gen/raw/lite_all/lightning_impact_s62/meta.json --name k6lite_lightning_impact_s62",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "lightning_impact_s62.png",
+    "sha256": "e21df3efaaaba30c6bdd8947ac17a76902cfe41e7a0a38ccdd397608b97294ff"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py lightning_impact_s62.png textures/flipbooks/k6lite/lightning_impact_s62.png --cols 8 --rows 8 --cell 128 --rgb-bits 5",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 21.041,
+    "loop": false,
+    "alpha": "straight"
+  }
+}
