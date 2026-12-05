@@ -92,17 +92,18 @@ namespace Tavlei.Fx.Testbed.Tests
             foreach (var xs in TipSpawns("world", "none"))
             {
                 Assert.AreEqual(4, xs.Length);
-                for (var k = 1; k < xs.Length; k++) Assert.AreEqual(xs[0], xs[k], 1e-5f);
+                for (var k = 1; k < xs.Length; k++) Assert.AreEqual(xs[0], xs[k], 1e-4f); // float noise; a spread step is 4e-2
             }
             foreach (var xs in TipSpawns("local", "straight"))
             {
                 Assert.AreEqual(4, xs.Length);
-                for (var k = 1; k < xs.Length; k++) Assert.AreEqual(xs[0], xs[k], 1e-5f);
+                for (var k = 1; k < xs.Length; k++) Assert.AreEqual(xs[0], xs[k], 1e-4f); // float noise; a spread step is 4e-2
             }
         }
 
-        /// <summary>Rate particles a looping rate 0.5 mesh emitter (one burst per loop start, cap 2, 2 s loop) spawns in 13 s.</summary>
-        int LowRateLoopBirths(double lifetime)
+        /// <summary>Steps with no live particle of a looping rate 0.5 mesh emitter (one burst per loop start, cap 2, 2 s
+        /// loop) over 13 s.</summary>
+        int LowRateLoopEmptySteps(double lifetime)
         {
             var fx = Fixture("loop-min");
             fx.Materials.Clear();
@@ -123,25 +124,22 @@ namespace Tavlei.Fx.Testbed.Tests
             e.Render.Material = null;
             var h = Play(fx, Vector3.zero, Vector3.zero);
             var ps = Ps(h.GameObject, e.Id);
-            var births = 0;
-            var buf = new ParticleSystem.Particle[2];
-            var seen = new HashSet<uint>();
+            var empty = 0;
             for (var step = 0; step < 13 * 60; step++)
             {
                 h.Step(OrbFixture.Dt);
-                var n = ps.GetParticles(buf);
-                for (var k = 0; k < n; k++) if (seen.Add(buf[k].randomSeed)) births++;
+                if (step > 31 && ps.particleCount == 0) empty++; // from the first loop step on
             }
-            return births;
+            return empty;
         }
 
         [Test]
         public void Low_rate_loop_keeps_emitting_under_its_cap()
         {
-            // 6 loop starts (one burst each) plus one rate particle per 2 s: the rate ones were lost before
-            var capped = LowRateLoopBirths(2.1);
-            Assert.AreEqual(LowRateLoopBirths(1), capped, "negative control: with lifetime 1 the cap never fills");
-            Assert.GreaterOrEqual(capped, 12);
+            // lifetime 2.1 > 1 / rate: with the rate particle owed when the cap drops it, one is always alive (the old
+            // rule lost it at every loop wrap, where the burst refills the cap: empty for ~2 s of every 4)
+            Assert.AreEqual(0, LowRateLoopEmptySteps(2.1));
+            Assert.Greater(LowRateLoopEmptySteps(1), 0, "negative control: lifetime 1 < 1 / rate leaves gaps, the metric can fail");
         }
 
         [Test]
