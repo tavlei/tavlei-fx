@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:21:32.254Z",
+  "critic": "opus",
+  "fxHash": "3e56ff8c3c3f79711f4895e341287aa9ecc4065a2e081d0863bd85e9ddcafe52",
+  "key": {
+    "id": "spawn/beam_in",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "spawn/beam_in",
+    "fixes": [
+      {
+        "change": "make the hex-ring stack dissolve as whole rings (stepped, top to bottom) instead of tearing into broken zigzag fragments and stray edge lines in frames 6-9",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "remove the soft blur on the dark-blue outro rings in frames 10-11; keep a hard alpha edge and fade by opacity/step",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "reduce the white edge highlights on every hex ring at peak (frames 4-5) so white is only the brief flash; mid band cyan should dominate",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Timing is good: rune circle anticipation (frames 1-3), stacked hex beam pop at frame 4, staggered decay with rings outliving the beam (frames 5-11). The hex stack is busy with white outlines on every ring at peak (frames 4-5) and breaks into ragged zigzag fragments while dissolving (frames 6-9), which on the light background read as grey ghost shapes (frame 6). The outro rings in frames 10-11 are soft and blurry, breaking the hard-edge toon look.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 8,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

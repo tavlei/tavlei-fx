@@ -465,31 +465,31 @@
         "trail": [
           {
             "a": 1,
-            "color": "#ee5a14",
+            "color": "#ffb23a",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#ffb23a",
+            "t": 0.3
+          },
+          {
+            "a": 1,
             "color": "#ee5a14",
-            "t": 0.35
+            "t": 0.3
           },
           {
             "a": 1,
-            "color": "#a3200c",
-            "t": 0.35
+            "color": "#ee5a14",
+            "t": 0.65
           },
           {
-            "a": 1,
+            "a": 0.6,
             "color": "#a3200c",
-            "t": 0.7
+            "t": 0.65
           },
           {
-            "a": 0.5,
-            "color": "#a3200c",
-            "t": 0.7
-          },
-          {
-            "a": 0.5,
+            "a": 0.6,
             "color": "#a3200c",
             "t": 1
           }
@@ -523,38 +523,6 @@
           {
             "a": 0.4,
             "color": "#3a0a08",
-            "t": 1
-          }
-        ],
-        "trail_core": [
-          {
-            "a": 1,
-            "color": "#fff2c8",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#fff2c8",
-            "t": 0.3
-          },
-          {
-            "a": 1,
-            "color": "#ffb23a",
-            "t": 0.3
-          },
-          {
-            "a": 1,
-            "color": "#ffb23a",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#ee5a14",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#ee5a14",
             "t": 1
           }
         ]
@@ -1023,31 +991,31 @@
         "trail": [
           {
             "a": 1,
-            "color": "#8fa8ff",
+            "color": "#cfe0ff",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#cfe0ff",
+            "t": 0.3
+          },
+          {
+            "a": 1,
             "color": "#8fa8ff",
-            "t": 0.35
+            "t": 0.3
           },
           {
             "a": 1,
-            "color": "#5148c8",
-            "t": 0.35
+            "color": "#8fa8ff",
+            "t": 0.65
           },
           {
-            "a": 1,
+            "a": 0.6,
             "color": "#5148c8",
-            "t": 0.7
+            "t": 0.65
           },
           {
-            "a": 0.5,
-            "color": "#5148c8",
-            "t": 0.7
-          },
-          {
-            "a": 0.5,
+            "a": 0.6,
             "color": "#5148c8",
             "t": 1
           }
@@ -1081,38 +1049,6 @@
           {
             "a": 0.4,
             "color": "#1e1a44",
-            "t": 1
-          }
-        ],
-        "trail_core": [
-          {
-            "a": 1,
-            "color": "#fbfcff",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#fbfcff",
-            "t": 0.3
-          },
-          {
-            "a": 1,
-            "color": "#cfe0ff",
-            "t": 0.3
-          },
-          {
-            "a": 1,
-            "color": "#cfe0ff",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#8fa8ff",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#8fa8ff",
             "t": 1
           }
         ]
@@ -1581,31 +1517,31 @@
         "trail": [
           {
             "a": 1,
-            "color": "#a8a8b0",
+            "color": "#dcdce0",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#dcdce0",
+            "t": 0.3
+          },
+          {
+            "a": 1,
             "color": "#a8a8b0",
-            "t": 0.35
+            "t": 0.3
           },
           {
             "a": 1,
-            "color": "#6b6b73",
-            "t": 0.35
+            "color": "#a8a8b0",
+            "t": 0.65
           },
           {
-            "a": 1,
+            "a": 0.6,
             "color": "#6b6b73",
-            "t": 0.7
+            "t": 0.65
           },
           {
-            "a": 0.5,
-            "color": "#6b6b73",
-            "t": 0.7
-          },
-          {
-            "a": 0.5,
+            "a": 0.6,
             "color": "#6b6b73",
             "t": 1
           }
@@ -1639,38 +1575,6 @@
           {
             "a": 0.4,
             "color": "#26262b",
-            "t": 1
-          }
-        ],
-        "trail_core": [
-          {
-            "a": 1,
-            "color": "#fafafc",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#fafafc",
-            "t": 0.3
-          },
-          {
-            "a": 1,
-            "color": "#dcdce0",
-            "t": 0.3
-          },
-          {
-            "a": 1,
-            "color": "#dcdce0",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#a8a8b0",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#a8a8b0",
             "t": 1
           }
         ]
@@ -2139,31 +2043,31 @@
         "trail": [
           {
             "a": 1,
-            "color": "#8fd3d4",
+            "color": "#cdf1ee",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#cdf1ee",
+            "t": 0.3
+          },
+          {
+            "a": 1,
             "color": "#8fd3d4",
-            "t": 0.35
+            "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4a8f94",
-            "t": 0.35
+            "color": "#8fd3d4",
+            "t": 0.65
           },
           {
-            "a": 1,
+            "a": 0.6,
             "color": "#4a8f94",
-            "t": 0.7
+            "t": 0.65
           },
           {
-            "a": 0.5,
-            "color": "#4a8f94",
-            "t": 0.7
-          },
-          {
-            "a": 0.5,
+            "a": 0.6,
             "color": "#4a8f94",
             "t": 1
           }
@@ -2197,38 +2101,6 @@
           {
             "a": 0.4,
             "color": "#1a3a3c",
-            "t": 1
-          }
-        ],
-        "trail_core": [
-          {
-            "a": 1,
-            "color": "#f6fffd",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#f6fffd",
-            "t": 0.3
-          },
-          {
-            "a": 1,
-            "color": "#cdf1ee",
-            "t": 0.3
-          },
-          {
-            "a": 1,
-            "color": "#cdf1ee",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#8fd3d4",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#8fd3d4",
             "t": 1
           }
         ]
@@ -2524,7 +2396,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.34,
+      "size": 0.36,
       "sizeOverLifetime": [
         [
           0,
@@ -2532,11 +2404,11 @@
         ],
         [
           0.6,
-          0.7
+          0.75
         ],
         [
           1,
-          0.1
+          0.3
         ]
       ],
       "space": "world",
@@ -2548,31 +2420,31 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#ee5a14",
+          "color": "#ffb23a",
           "t": 0
         },
         {
           "a": 1,
+          "color": "#ffb23a",
+          "t": 0.3
+        },
+        {
+          "a": 1,
           "color": "#ee5a14",
-          "t": 0.35
+          "t": 0.3
         },
         {
           "a": 1,
-          "color": "#a3200c",
-          "t": 0.35
+          "color": "#ee5a14",
+          "t": 0.65
         },
         {
-          "a": 1,
+          "a": 0.6,
           "color": "#a3200c",
-          "t": 0.7
+          "t": 0.65
         },
         {
-          "a": 0.5,
-          "color": "#a3200c",
-          "t": 0.7
-        },
-        {
-          "a": 0.5,
+          "a": 0.6,
           "color": "#a3200c",
           "t": 1
         }
@@ -2592,7 +2464,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.26,
+      "size": 0.27,
       "sizeOverLifetime": [
         [
           0,
@@ -2600,75 +2472,11 @@
         ],
         [
           0.6,
-          0.7
+          0.75
         ],
         [
           1,
-          0.1
-        ]
-      ],
-      "space": "world",
-      "speed": 0
-    },
-    {
-      "anchor": "projectile",
-      "bursts": [],
-      "colorOverLifetime": [
-        {
-          "a": 1,
-          "color": "#fff2c8",
-          "t": 0
-        },
-        {
-          "a": 1,
-          "color": "#fff2c8",
-          "t": 0.3
-        },
-        {
-          "a": 1,
-          "color": "#ffb23a",
-          "t": 0.3
-        },
-        {
-          "a": 1,
-          "color": "#ffb23a",
-          "t": 0.6
-        },
-        {
-          "a": 1,
-          "color": "#ee5a14",
-          "t": 0.6
-        },
-        {
-          "a": 1,
-          "color": "#ee5a14",
-          "t": 1
-        }
-      ],
-      "id": "trail_core",
-      "lifetime": 0.24,
-      "loop": true,
-      "maxParticles": 40,
-      "phase": "travel",
-      "rate": 110,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "billboard",
-        "texture": "disc"
-      },
-      "shape": {
-        "type": "point"
-      },
-      "size": 0.13,
-      "sizeOverLifetime": [
-        [
-          0,
-          1
-        ],
-        [
-          1,
-          0.2
+          0.3
         ]
       ],
       "space": "world",
@@ -3211,7 +3019,7 @@
         }
       ],
       "id": "land_ring_back",
-      "lifetime": 0.32,
+      "lifetime": 0.22,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
@@ -3225,19 +3033,19 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.6,
+      "size": 1.56,
       "sizeOverLifetime": [
         [
           0,
           0.2
         ],
         [
-          0.3,
-          0.85
+          0.25,
+          0.9
         ],
         [
           1,
-          1.1
+          1.2
         ]
       ],
       "space": "local",
@@ -3294,7 +3102,7 @@
         }
       ],
       "id": "land_ring",
-      "lifetime": 0.32,
+      "lifetime": 0.22,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
@@ -3315,12 +3123,12 @@
           0.2
         ],
         [
-          0.3,
-          0.85
+          0.25,
+          0.9
         ],
         [
           1,
-          1.1
+          1.2
         ]
       ],
       "space": "local",
@@ -3357,7 +3165,7 @@
         }
       ],
       "id": "land_star_back",
-      "lifetime": 0.18,
+      "lifetime": 0.3,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
@@ -3378,12 +3186,16 @@
           0.4
         ],
         [
-          0.25,
+          0.3,
           1.25
         ],
         [
+          0.55,
+          1
+        ],
+        [
           1,
-          0.4
+          0.3
         ]
       ],
       "space": "local",
@@ -3430,7 +3242,7 @@
         }
       ],
       "id": "land_star",
-      "lifetime": 0.18,
+      "lifetime": 0.3,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
@@ -3451,12 +3263,16 @@
           0.4
         ],
         [
-          0.25,
+          0.3,
           1.25
         ],
         [
+          0.55,
+          1
+        ],
+        [
           1,
-          0.4
+          0.3
         ]
       ],
       "space": "local",

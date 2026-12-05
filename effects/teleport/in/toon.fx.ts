@@ -58,15 +58,18 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
 type Tex = 'disc' | 'ring_hard' | 'star' | 'puff' | 'flash';
 const ALPHA = (texture: Tex) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1 });
 const FLAT = (texture: Tex) => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1 });
-/** The slit: an upright stretched disc (drifts up 1 m/s, stretch 1.9 s) about the unit's height; width over life. */
-const SLIT = { mode: 'stretched' as const, stretch: 1.9, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 };
+/** The slit: an upright stretched disc standing on the ground ring, about the unit's height (it drifts down 0.05 m/s and
+ * the stretch trails behind the motion, so it reaches up 0.05 x 38 = 1.9 m); width over life. */
+const SLIT = { mode: 'stretched' as const, stretch: 38, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 };
 /** Opens from a line past full width, settles, then thins away through the dissipation. */
 const slit = (id: string, width: number, life: number) =>
   em({
-    id, phase: 'impact', lifetime: life, size: width, velocity: [0, 1, 0], space: 'world',
+    id, phase: 'impact', lifetime: life, size: width, velocity: [0, -0.05, 0], space: 'world',
     sizeOverLifetime: [[0, 0.05], [0.22, 1.12], [0.35, 1], [0.6, 0.7], [1, 0.03]], render: SLIT,
   });
 
+/** Star: pop past full size, settle, collapse to a point. */
+const STAR: [number, number][] = [[0, 0.3], [0.3, 1.25], [0.45, 1], [0.75, 0.5], [1, 0.05]];
 const T_ARRIVE = 0.3;
 const T_OPEN = 0.42;
 
@@ -98,9 +101,9 @@ const emitters: Emitter[] = [
     id: 'gather', phase: 'anticipation', lifetime: [0.2, 0.24], size: [0.06, 0.09], maxParticles: 10, bursts: [{ time: 0.05, count: 8 }],
     shape: { type: 'sphere', radius: 0.9 }, space: 'world', speed: -3.4, sizeOverLifetime: [[0, 0.6], [1, 1]], render: ALPHA('disc'),
   }),
-  // The star pops over the point just before the slit opens.
-  em({ id: 'star_back', phase: 'anticipation', lifetime: 0.18, size: 1.0, bursts: [{ time: T_ARRIVE - 0.12, count: 1 }], sizeOverLifetime: [[0, 0.3], [0.4, 1.25], [1, 0.4]], render: ALPHA('star') }),
-  em({ id: 'star', phase: 'anticipation', lifetime: 0.18, size: 0.8, bursts: [{ time: T_ARRIVE - 0.12, count: 1 }], sizeOverLifetime: [[0, 0.3], [0.4, 1.25], [1, 0.4]], render: ALPHA('star') }),
+  // The star pops over the point just before the slit opens, then collapses into it over three frames.
+  em({ id: 'star_back', phase: 'anticipation', lifetime: 0.27, size: 1.0, bursts: [{ time: T_ARRIVE - 0.12, count: 1 }], sizeOverLifetime: STAR, render: ALPHA('star') }),
+  em({ id: 'star', phase: 'anticipation', lifetime: 0.27, size: 0.8, bursts: [{ time: T_ARRIVE - 0.12, count: 1 }], sizeOverLifetime: STAR, render: ALPHA('star') }),
   // Impact: the slit opens, the ground ring snaps out.
   slit('slit_back', 0.5, 0.5),
   slit('slit', 0.4, 0.49),
@@ -108,10 +111,10 @@ const emitters: Emitter[] = [
   em({ id: 'ring_back', phase: 'impact', lifetime: 0.34, size: 1.8, sizeOverLifetime: [[0, 0.15], [0.3, 0.85], [1, 1.1]], render: FLAT('ring_hard') }),
   em({ id: 'ring', phase: 'impact', lifetime: 0.34, size: 1.7, sizeOverLifetime: [[0, 0.15], [0.3, 0.85], [1, 1.1]], render: FLAT('ring_hard') }),
   // Dissipation: the pad settles and shrinks under the unit, motes fall off it.
-  em({ id: 'pad_back', phase: 'dissipation', lifetime: 0.4, size: 1.3, sizeOverLifetime: [[0, 1.05], [0.3, 1], [1, 0.3]], render: FLAT('ring_hard') }),
-  em({ id: 'pad', phase: 'dissipation', lifetime: 0.4, size: 1.22, sizeOverLifetime: [[0, 1.05], [0.3, 1], [1, 0.3]], render: FLAT('ring_hard') }),
+  em({ id: 'pad_back', phase: 'dissipation', lifetime: 0.55, size: 1.3, sizeOverLifetime: [[0, 1.05], [0.3, 1], [1, 0.3]], render: FLAT('ring_hard') }),
+  em({ id: 'pad', phase: 'dissipation', lifetime: 0.55, size: 1.22, sizeOverLifetime: [[0, 1.05], [0.3, 1], [1, 0.3]], render: FLAT('ring_hard') }),
   em({
-    id: 'motes', phase: 'dissipation', lifetime: [0.3, 0.42], size: [0.06, 0.09], maxParticles: 12, bursts: [{ time: 0, count: 10 }],
+    id: 'motes', phase: 'dissipation', lifetime: [0.4, 0.55], size: [0.06, 0.09], maxParticles: 12, bursts: [{ time: 0, count: 10 }],
     shape: { type: 'sphere', radius: 0.4 }, space: 'world', speed: [0.6, 1.2], velocity: [0, 0.9, 0], gravity: 2,
     sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]], render: ALPHA('disc'),
   }),

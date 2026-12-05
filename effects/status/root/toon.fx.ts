@@ -1,8 +1,9 @@
-// status/root, toon (nature; basic): a rooted unit, held by the feet. Loop: a cage of roots grips the legs, a short
-// tapered cylinder cut by noise into upright tendrils (dark outline, green band, light highlight band), over a flat ring
-// of thorny crescent vines on the ground and a dark ground stain; the tendrils creep slowly round the legs; a few small leaves pop off now and then. Proc (the
-// root lands or is refreshed): roots burst up out of the ground around the feet (stretched hard spikes), a dark crack
-// ring snaps out and dirt puffs kick up. Outro: the cage burns away in hard noise steps and sinks, the vines shrink.
+// status/root, toon (nature; basic): a rooted unit, held by the feet. Intro: the root cage, vines and stain spring out of
+// the ground, overshoot and settle. Loop: a cage of roots grips the legs, a short tapered cylinder cut by noise into
+// upright tendrils (dark outline, green band, light highlight band), over a flat ring of thorny crescent vines and a
+// dark ground stain; the tendrils creep slowly round the legs, a ring squeezes in along the ground once per beat and a
+// few small leaves pop off. Proc (the root lands or is refreshed): a dark crack ring snaps out and dirt puffs kick up.
+// Outro: the cage burns away in hard noise steps and sinks, the vines shrink.
 // Loop layers repeat identical copies (constant colour and size, whole count per loop period), so the loop has no seam.
 // Small and low saturation (basic tier). Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -22,8 +23,10 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 const flatC = (color: string, a: number): Gradient => [{ t: 0, color, a }, { t: 1, color, a }];
 
-const LOOP_END = 2;
-const END = 2.6;
+/** Intro: the roots spring out of the ground, overshoot and settle; the loop starts when they stand. */
+const INTRO = 0.4;
+const LOOP_END = 2.4;
+const END = 3;
 
 /** Cage bands: one noise field, a lower threshold is a wider tendril (outline outside, highlight inside). */
 const CUTS = { outline: 0.56, fill: 0.62, light: 0.74 } as const;
@@ -49,6 +52,9 @@ const cage = (grow: number, mat: string) => ({
   },
 });
 const at = { anchor: 'source' as const, shape: { type: 'point' as const }, space: 'local' as const, speed: 0, size: 1, colorOverLifetime: [] };
+/** Intro copies: one copy that grows out of the ground with an overshoot, overlapping the first loop copy a little. */
+const intro = { loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 1, lifetime: INTRO + 0.03 };
+const GROW_IN: [number, number][] = [[0, 0.1], [0.55, 1.12], [0.8, 0.97], [1, 1]];
 /** Loop copies: short-lived identical copies, 20 per second (40 per 2 s loop period). */
 const held = { loop: true, rate: 20, bursts: [{ time: 0, count: 1 }], maxParticles: 3, lifetime: 0.1 };
 const outro = { loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 1, lifetime: END - LOOP_END };
@@ -56,13 +62,14 @@ const SINK: [number, number][] = [[0, 1], [0.15, 1.05], [1, 0.6]];
 const GROW: Record<Band, number> = { outline: 0.012, fill: 0, light: -0.008 };
 
 const cageLayers: Emitter[] = BANDS.flatMap((b) => [
+  { id: `cage_${b}_in`, phase: 'intro' as const, ...at, ...intro, colorOverLifetime: flatC(COLOR[b], 1), sizeOverLifetime: GROW_IN, ...cage(GROW[b], `cage_${b}`) },
   { id: `cage_${b}`, phase: 'loop' as const, ...at, ...held, colorOverLifetime: flatC(COLOR[b], 1), ...cage(GROW[b], `cage_${b}`) },
   { id: `cage_${b}_out`, phase: 'outro' as const, ...at, ...outro, colorOverLifetime: flatC(COLOR[b], 1), sizeOverLifetime: SINK, ...cage(GROW[b], `wither_${b}`) },
 ]);
 
-const vine = (id: string, phase: 'loop' | 'outro', color: string, a: number, size: number, rot: number): Emitter => ({
-  id, phase, ...at, ...(phase === 'loop' ? held : outro), size, rotation: rot,
-  colorOverLifetime: flatC(color, a), sizeOverLifetime: phase === 'outro' ? [[0, 1], [1, 0.3]] : undefined,
+const vine = (id: string, phase: 'intro' | 'loop' | 'outro', color: string, a: number, size: number, rot: number): Emitter => ({
+  id, phase, ...at, ...(phase === 'loop' ? held : phase === 'intro' ? intro : outro), size, rotation: rot,
+  colorOverLifetime: flatC(color, a), sizeOverLifetime: phase === 'outro' ? [[0, 1], [1, 0.3]] : phase === 'intro' ? GROW_IN : undefined,
   render: { mode: 'horizontal', texture: 'crescent', blend: 'alpha', intensity: 1 },
 });
 
@@ -73,7 +80,8 @@ export default defineEffect({
   duration: END,
   seed: 1,
   phases: [
-    { name: 'loop', start: 0, end: LOOP_END },
+    { name: 'intro', start: 0, end: INTRO },
+    { name: 'loop', start: INTRO, end: LOOP_END },
     { name: 'outro', start: LOOP_END, end: END },
     { name: 'proc', start: 0, end: 0.6 },
   ],
@@ -83,6 +91,7 @@ export default defineEffect({
   materials,
   emitters: [
     // Dark ground stain under the feet (flat, alpha).
+    { id: 'stain_in', phase: 'intro', ...at, ...intro, size: 1.5, colorOverLifetime: flatC(EARTH[0], 0.55), sizeOverLifetime: [[0, 0.3], [0.5, 1], [1, 1]], render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 } },
     { id: 'stain', phase: 'loop', ...at, ...held, size: 1.5, colorOverLifetime: flatC(EARTH[0], 0.55), render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 } },
     { id: 'stain_out', phase: 'outro', ...at, ...outro, size: 1.5, colorOverLifetime: [{ t: 0, color: EARTH[0], a: 0.55 }, { t: 1, color: EARTH[0], a: 0 }], sizeOverLifetime: [[0, 1], [1, 0.7]], render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 } },
     // Proc: a dark crack ring snaps out along the ground.
@@ -93,6 +102,10 @@ export default defineEffect({
       render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
     },
     // Thorny vines lying in a ring around the feet: two crescents, outlined.
+    vine('vines_back_in', 'intro', N[0], 1, 1.3, 0),
+    vine('vines2_back_in', 'intro', N[0], 1, 1.1, 150),
+    vine('vines_in', 'intro', N[1], 1, 1.2, 0),
+    vine('vines2_in', 'intro', N[2], 1, 1.0, 150),
     vine('vines_back', 'loop', N[0], 1, 1.3, 0),
     vine('vines2_back', 'loop', N[0], 1, 1.1, 150),
     vine('vines', 'loop', N[1], 1, 1.2, 0),
@@ -101,19 +114,15 @@ export default defineEffect({
     vine('vines_out', 'outro', N[1], 1, 1.2, 0),
     ...cageLayers,
     {
-      // Proc: roots burst up out of the ground around the feet, pop past full length and pull back.
-      id: 'spikes_back', phase: 'proc', anchor: 'source', loop: false, maxParticles: 10, rate: 0, bursts: [{ time: 0, count: 8 }],
-      lifetime: [0.4, 0.5], speed: 0, size: [0.16, 0.2], shape: { type: 'sphere', radius: 0.5 }, space: 'world', velocity: [0, 1.6, 0], gravity: 5,
-      colorOverLifetime: bandsAt([[0, N[0], 1], [0.7, N[0], 0.7]]),
-      sizeOverLifetime: [[0, 0.3], [0.2, 1.15], [0.5, 1], [1, 0.2]],
-      render: { mode: 'stretched', stretch: 0.35, texture: 'disc', blend: 'alpha', intensity: 1 },
+      // A ring pulse squeezes in along the ground once per beat (1 s, two per loop period): the grip tightening.
+      id: 'squeeze_back', phase: 'loop', ...at, loop: true, rate: 1, bursts: [{ time: 0, count: 1 }], maxParticles: 2, lifetime: 0.5, size: 1.75,
+      colorOverLifetime: bandsAt([[0, N[0], 0.9], [0.6, N[0], 0.6]]), sizeOverLifetime: [[0, 1], [0.7, 0.55], [1, 0.5]],
+      render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
     },
     {
-      id: 'spikes', phase: 'proc', anchor: 'source', loop: false, maxParticles: 10, rate: 0, bursts: [{ time: 0, count: 8 }],
-      lifetime: [0.4, 0.5], speed: 0, size: [0.09, 0.11], shape: { type: 'sphere', radius: 0.5 }, space: 'world', velocity: [0, 1.6, 0], gravity: 5,
-      colorOverLifetime: bandsAt([[0, N[3], 1], [0.3, N[2], 1], [0.65, N[1], 1]]),
-      sizeOverLifetime: [[0, 0.3], [0.2, 1.15], [0.5, 1], [1, 0.2]],
-      render: { mode: 'stretched', stretch: 0.35, texture: 'disc', blend: 'alpha', intensity: 1 },
+      id: 'squeeze', phase: 'loop', ...at, loop: true, rate: 1, bursts: [{ time: 0, count: 1 }], maxParticles: 2, lifetime: 0.5, size: 1.65,
+      colorOverLifetime: bandsAt([[0, N[3], 1], [0.3, N[2], 1], [0.6, N[1], 0.8]]), sizeOverLifetime: [[0, 1], [0.7, 0.55], [1, 0.5]],
+      render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
     },
     {
       // Proc: dirt puffs kicked up with the roots.

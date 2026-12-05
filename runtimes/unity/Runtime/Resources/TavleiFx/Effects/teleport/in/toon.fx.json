@@ -2500,7 +2500,7 @@
         }
       ],
       "id": "star_back",
-      "lifetime": 0.18,
+      "lifetime": 0.27,
       "loop": false,
       "maxParticles": 1,
       "phase": "anticipation",
@@ -2521,12 +2521,20 @@
           0.3
         ],
         [
-          0.4,
+          0.3,
           1.25
         ],
         [
+          0.45,
+          1
+        ],
+        [
+          0.75,
+          0.5
+        ],
+        [
           1,
-          0.4
+          0.05
         ]
       ],
       "space": "local",
@@ -2573,7 +2581,7 @@
         }
       ],
       "id": "star",
-      "lifetime": 0.18,
+      "lifetime": 0.27,
       "loop": false,
       "maxParticles": 1,
       "phase": "anticipation",
@@ -2594,12 +2602,20 @@
           0.3
         ],
         [
-          0.4,
+          0.3,
           1.25
         ],
         [
+          0.45,
+          1
+        ],
+        [
+          0.75,
+          0.5
+        ],
+        [
           1,
-          0.4
+          0.05
         ]
       ],
       "space": "local",
@@ -2645,7 +2661,7 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "stretch": 1.9,
+        "stretch": 38,
         "texture": "disc"
       },
       "shape": {
@@ -2678,7 +2694,7 @@
       "speed": 0,
       "velocity": [
         0,
-        1,
+        -0.05,
         0
       ]
     },
@@ -2732,7 +2748,7 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "stretch": 1.9,
+        "stretch": 38,
         "texture": "disc"
       },
       "shape": {
@@ -2765,7 +2781,7 @@
       "speed": 0,
       "velocity": [
         0,
-        1,
+        -0.05,
         0
       ]
     },
@@ -2819,7 +2835,7 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "stretch": 1.9,
+        "stretch": 38,
         "texture": "disc"
       },
       "shape": {
@@ -2852,7 +2868,7 @@
       "speed": 0,
       "velocity": [
         0,
-        1,
+        -0.05,
         0
       ]
     },
@@ -3043,7 +3059,7 @@
         }
       ],
       "id": "pad_back",
-      "lifetime": 0.4,
+      "lifetime": 0.55,
       "loop": false,
       "maxParticles": 1,
       "phase": "dissipation",
@@ -3116,7 +3132,7 @@
         }
       ],
       "id": "pad",
-      "lifetime": 0.4,
+      "lifetime": 0.55,
       "loop": false,
       "maxParticles": 1,
       "phase": "dissipation",
@@ -3191,8 +3207,8 @@
       "gravity": 2,
       "id": "motes",
       "lifetime": [
-        0.3,
-        0.42
+        0.4,
+        0.55
       ],
       "loop": false,
       "maxParticles": 12,

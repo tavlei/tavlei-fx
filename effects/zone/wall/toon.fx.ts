@@ -1,12 +1,12 @@
 // zone/wall, toon: a ring-shaped wall of the element standing on the ground (defensive intensity: medium size, low
-// saturation, soft edges on the glow only). Intro: the wall pops up out of the ground, overshoots and settles. Loop: a
+// saturation, hard edges throughout). Intro: the wall pops up out of the ground, overshoots and settles. Loop: a
 // banded curtain (a cylinder cut by scrolling noise into lobes: dark outline, mid band, light inner band) stands on a
-// light solid base band that keeps the boundary readable; flat rings rise along the curtain and step darker as they go,
+// light solid base band that keeps the boundary readable, round a flat two-band floor disc; flat rings rise along the curtain and step darker as they go,
 // and the element's flavour layer drifts up (fire embers, ice flakes, dark smoke, holy twinkles, nature leaves, poison
 // bubbles, water droplets). Outro: the curtain burns away in hard noise steps and the base sinks.
 // Loop layers repeat identical copies (constant colour and size), so a new copy over an old one changes nothing and
-// the loop has no seam. Light-background read: alpha-blended bands with the element's darkest stop as the outline; the
-// only additive layer is the low ground glow. Numbers are art, tuned by eye on the factory renders; none is a target.
+// the loop has no seam. Light-background read: alpha-blended bands with the element's darkest stop as the outline; no
+// additive layers. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient, MaterialStack } from '../../../spec/src/fxir';
 
@@ -38,7 +38,7 @@ const LOOP_END = 2.85;
 const END = 3.25;
 /** Wall radius and height (m). */
 const R = 1.15;
-const H = 0.4;
+const H = 0.55;
 
 /** Curtain bands: copies of one short cylinder rise off the ground and are eaten by the same scrolling noise as they
  * go (dissolve threshold climbs over age), so the lower wall is solid and the top breaks into lobed tongues. A lower
@@ -58,13 +58,15 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     inner: flatC(p[2], 1),
   };
   const g: Record<string, Gradient> = {
-    glow: [{ t: 0, color: p[2], a: 0.22 }, { t: 1, color: p[2], a: 0.22 }],
-    glow_in: [{ t: 0, color: p[2], a: 0 }, { t: 1, color: p[2], a: 0.22 }],
-    glow_out: [{ t: 0, color: p[2], a: 0.22 }, { t: 1, color: p[2], a: 0 }],
+    floor: flatC(p[1], 0.35),
+    floor_in: flatC(p[1], 0.35),
+    floor_out: flatC(p[1], 0.35),
+    floor_core: flatC(p[2], 0.3),
+    floor_core_in: flatC(p[2], 0.3),
+    floor_core_out: flatC(p[2], 0.3),
     base_outline: flatC(p[0], 0.95),
     base: flatC(p[3], 1),
     rings: bandsAt([[0, p[3], 0.9], [0.35, p[2], 0.8], [0.7, p[1], 0.55]]),
-    pop_ring: bandsAt([[0, p[4], 1], [0.3, p[3], 0.9], [0.65, p[2], 0.5]]),
     fl_embers: only(el, ['fire', 'holy'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.8]])),
     fl_flakes: only(el, ['ice'], bandsAt([[0, p[4], 1], [0.45, p[3], 1], [0.8, p[2], 0.8]])),
     fl_smoke: only(el, ['dark', 'poison'], bandsAt([[0, p[1], 0.85], [0.45, p[0], 0.7], [0.8, p[0], 0.35]])),
@@ -117,16 +119,16 @@ const curtain: Emitter[] = BANDS.flatMap((b) => [
 ]);
 
 const emitters: Emitter[] = [
-  // Low soft glow on the ground inside the wall: the blurry part of the defensive tier, the only additive layer.
-  { id: 'glow_in', phase: 'intro', ...at, ...once(INTRO + 0.04), size: 2.9, sizeOverLifetime: POP, render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1 } },
-  { id: 'glow', phase: 'loop', ...at, ...held, size: 2.9, render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1 } },
-  { id: 'glow_out', phase: 'outro', ...at, ...once(END - LOOP_END), size: 2.9, sizeOverLifetime: SINK, render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1 } },
-  // Intro: a hard ring snaps out along the ground as the wall comes up.
-  {
-    id: 'pop_ring', phase: 'intro', ...at, ...once(0.45), size: 2 * R + 0.5,
-    sizeOverLifetime: [[0, 0.3], [0.35, 1.05], [1, 1.15]],
-    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
-  },
+  // The floor inside the wall: two flat hard-edged discs (dark outer band, lighter inner band), alpha.
+  ...(['floor', 'floor_core'] as const).flatMap((id): Emitter[] => {
+    const size = id === 'floor' ? 2.25 : 1.4;
+    const render = { mode: 'horizontal' as const, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 };
+    return [
+      { id: `${id}_in`, phase: 'intro', ...at, ...once(INTRO + 0.04), size, sizeOverLifetime: POP, render },
+      { id, phase: 'loop', ...at, ...held, size, render },
+      { id: `${id}_out`, phase: 'outro', ...at, ...once(END - LOOP_END), size, sizeOverLifetime: SINK, render },
+    ];
+  }),
   ...curtain,
   // The base band: short solid cylinder at the foot of the wall, the light boundary line, outlined below and above.
   { id: 'base_outline_in', phase: 'intro', ...at, ...once(INTRO + 0.04), sizeOverLifetime: POP, ...solid(R + 0.03, 0.2) },

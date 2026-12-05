@@ -1,6 +1,6 @@
 // status/regen, toon (nature; basic): a regenerating unit. Loop: slow green motes and plus-shaped sparkles (four-point
 // stars) rise off the body, small leaves tumble up now and then, and a thin pale ring climbs the body once per beat
-// (outlined). Proc (the buff starts or is refreshed): a heal pulse, a hard ring snaps out on the
+// (outlined), thin green wisps stream up round it over a held outlined ground ring. Proc (the buff starts or is refreshed): a heal pulse, a hard ring snaps out on the
 // ground and a burst of sparkles pops up. Outro: the last sparkles float off. Small and low
 // saturation (basic tier). Loop emitters run at rates whose count per loop period is a whole number and every copy is
 // alike, so the seam does not show. Numbers are art, tuned by eye on the factory renders; none is a target.
@@ -48,6 +48,7 @@ export default defineEffect({
     { name: 'proc', start: 0, end: 0.6 },
   ],
   motion: { kind: 'none' },
+  rigView: 'elevated',
   defaultElement: 'nature',
   elements: { nature: { gradients: {} } },
   // Draw order is emitter order inside one texture batch: dark backs before their light fronts.
@@ -86,10 +87,18 @@ export default defineEffect({
       sizeOverLifetime: [[0, 0.6], [0.15, 1.05], [0.3, 1], [1, 0.75]],
       render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
     },
+    {
+      // Wisps: thin upright green streaks rising round the body (the status tint/linger layer), dark outline first.
+      id: 'wisps', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6,
+      lifetime: [0.8, 1], speed: 0, size: [0.07, 0.09], rate: 5, bursts: [{ time: 0, count: 3 }], shape: { type: 'circle', radius: 0.42 }, space: 'world',
+      velocity: [0, 0.6, 0], colorOverLifetime: bandsAt([[0, N[2], 0.9], [0.45, N[1], 0.8], [0.8, N[1], 0.4]]),
+      sizeOverLifetime: [[0, 0.3], [0.2, 1], [1, 0.4]],
+      render: { mode: 'stretched', stretch: 0.5, texture: 'disc', blend: 'alpha', intensity: 1 },
+    },
     // Plus-sparkles rising slowly off the body, mid greens so they read on light and dark ground.
     {
-      id: 'plus', phase: 'loop', anchor: 'source', loop: true, maxParticles: 8,
-      lifetime: [0.9, 1.1], speed: 0, size: [0.2, 0.25], rate: 5, bursts: [{ time: 0, count: 3 }], shape: { type: 'sphere', radius: 0.45 }, space: 'world',
+      id: 'plus', phase: 'loop', anchor: 'source', loop: true, maxParticles: 12,
+      lifetime: [0.9, 1.1], speed: 0, size: [0.2, 0.25], rate: 8, bursts: [{ time: 0, count: 4 }], shape: { type: 'sphere', radius: 0.45 }, space: 'world',
       velocity: [0, 0.9, 0], colorOverLifetime: rise(), sizeOverLifetime: [[0, 0.2], [0.15, 1.15], [0.3, 1], [1, 0.2]],
       render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
     },
@@ -104,8 +113,8 @@ export default defineEffect({
     },
     {
       // Round motes drifting up, smaller than the sparkles.
-      id: 'motes', phase: 'loop', anchor: 'source', loop: true, maxParticles: 14,
-      lifetime: [0.9, 1.2], speed: 0, size: [0.05, 0.07], rate: 10, bursts: [{ time: 0, count: 5 }], shape: { type: 'sphere', radius: 0.5 }, space: 'world',
+      id: 'motes', phase: 'loop', anchor: 'source', loop: true, maxParticles: 20,
+      lifetime: [0.9, 1.2], speed: 0, size: [0.05, 0.07], rate: 15, bursts: [{ time: 0, count: 5 }], shape: { type: 'sphere', radius: 0.5 }, space: 'world',
       velocity: [0, 0.8, 0], noise: { strength: 0.3, frequency: 1.5, scrollSpeed: 0.5, octaves: 1 },
       colorOverLifetime: rise(), sizeOverLifetime: [[0, 0.4], [0.2, 1], [1, 0]],
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },

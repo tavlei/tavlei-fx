@@ -1,19 +1,19 @@
 // weather/ash, toon (fire; idle): ash falling over the whole view, the mood after a fire. Small lobed ash flakes drift
-// down and sway (two flat greys: dark flakes read on light ground, light flakes on dark ground), a few tumbling
-// curled flakes (crescents), and rare embers that glow cream-orange, step down to red and go out as they fall. Sparse
-// and small, so it never hides gameplay (idle tier: small size, low saturation, the embers are the only warm accent).
-// Intro: the fall starts from the top. Loop: rates whose count per loop period is a whole number, every particle alike
-// in colour and size curve, so the loop has no seam. Outro: nothing new falls; the last flakes drift out.
-// Density: ~250 small flakes at once (pc tier) drifting slowly in a volume that stays inside the rig frame (bounds
-// check); sparser fall made the guessed loop-seam check (gridIou >= 0.5 on an 8x8
-// grid) fail on sampling noise alone. Numbers are art, tuned by eye on the factory renders; none is a target.
+// down and sway in two flat greys (dark flakes read on light ground, light flakes on dark ground), a back layer of
+// large, slow, faint ash puffs, a few tumbling curled flakes (crescents), and rare embers, the only bright and warm
+// accent, that glow cream-orange, step down to red and go out as they fall. Small, so it never hides gameplay (idle).
+// The fall comes from a wide flat sheet facing the view (circle shape), spread evenly over the frame rather than
+// bunched in the middle, and stays inside the rig frame (bounds check): the drop over a flake's life is short.
+// Intro: the fall starts. Loop: rates whose count per loop period is a whole number, every particle alike in colour
+// and size curve, so the loop has no seam. Outro: nothing new falls; the last flakes drift out.
+// Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** Fire ramp of taxonomy/element.yaml, dark to light. */
 const F = ['#3a0a08', '#a3200c', '#ee5a14', '#ffb23a', '#fff2c8'] as const;
-/** Ash greys, warm (judgment): dark flake, light flake, fresh pale flake (light flakes start pale and step grey). */
-const ASH = ['#3a3030', '#9a8e8c', '#d8ccc4'] as const;
+/** Ash greys, warm (judgment): dark flake, light flake. */
+const ASH = ['#3a3030', '#9a8e8c'] as const;
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -26,8 +26,8 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const INTRO = 0.6;
 const LOOP_END = 4.6;
 const END = 5.2;
-/** The fall volume: a sphere round the view centre (inside the rig frame); flakes fall 0.55 m/s and sway on noise. */
-const VOLUME = { type: 'sphere' as const, radius: 1.25 };
+/** The fall sheet: a flat circle facing the view, round its centre (inside the rig frame); flakes fall 0.25 m/s and sway on noise. */
+const VOLUME = { type: 'circle' as const, radius: 1.55 };
 const FALL: [number, number, number] = [0, -0.25, 0];
 const SWAY = { strength: 0.35, frequency: 0.6, scrollSpeed: 0.3, octaves: 1 as const };
 /** Ash appears small, holds, shrinks away at the end of its life (no pop). */
@@ -61,11 +61,15 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'fire',
   elements: { fire: { gradients: {} } },
-  // Draw order: dark flakes, light flakes, curls, then embers on top. Rates x 4 s loop period are whole numbers.
+  // Draw order: back puffs, dark flakes, light flakes, curls, then embers on top. Rates x 4 s loop period are whole numbers.
   emitters: [
+    // Back layer: large, slow, faint ash puffs (flat, alpha), behind the flakes.
+    ...fall('puffs', {
+      size: [0.24, 0.32], rotation: [0, 360], velocity: [0, -0.12, 0], colorOverLifetime: bandsAt([[0, ASH[0], 0.4]]), render: BLOB,
+    }, 6, 18),
     // Lobed flakes in two flat greys: the dark ones read on light ground, the light ones on dark ground.
     ...fall('flakes_dark', { size: [0.07, 0.1], rotation: [0, 360], colorOverLifetime: bandsAt([[0, ASH[0], 0.95]]), render: BLOB }, 60, 160),
-    ...fall('flakes', { size: [0.06, 0.09], rotation: [0, 360], colorOverLifetime: bandsAt([[0, ASH[2], 1], [0.35, ASH[1], 1]]), render: BLOB }, 60, 160),
+    ...fall('flakes', { size: [0.06, 0.09], rotation: [0, 360], colorOverLifetime: bandsAt([[0, ASH[1], 1]]), render: BLOB }, 60, 160),
     // Curled flakes: small crescents, tumbling; a darker grey.
     ...fall('curls', {
       size: [0.1, 0.13], rotation: [0, 360], colorOverLifetime: bandsAt([[0, ASH[0], 0.95]]),

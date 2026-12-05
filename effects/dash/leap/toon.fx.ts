@@ -1,6 +1,6 @@
 // dash/leap, toon (fire, lightning, wind, neutral; basic): a jump along an arc from `from` to `to`. Anticipation: the
 // crouch, a ring squashes onto the start point and dust kicks out low. Travel: the body flies the arc; a tapered banded
-// tube trail (dark outline, mid band, light core) stays behind in world space and shows the arc, aimed crescents mark it
+// ribbon trail (dark outline, light band stepping darker) stays behind in world space and shows the arc, aimed crescents mark it
 // like afterimages, and the element's flavour falls off it (fire embers, lightning star sparks, wind swirl crescents,
 // neutral small rings). Impact: the landing, a hard ring snaps out, a star pops and dust puffs slide out along the
 // ground. Dissipation: trail and dust step down and shrink, the trail's start first. Low saturation, simple silhouette
@@ -32,8 +32,7 @@ const look = (p: Palette, el: string): Record<string, Gradient> => ({
   crouch: bandsAt([[0, p[2], 0], [0.2, p[2], 0.95], [0.75, p[3], 1]]),
   kick_dust: bandsAt([[0, p[1], 0.7], [0.4, p[1], 0.5], [0.75, p[0], 0.3]]),
   trail_back: bandsAt([[0, p[0], 1], [0.55, p[0], 0.8], [0.8, p[0], 0.4]]),
-  trail: bandsAt([[0, p[2], 1], [0.35, p[1], 1], [0.7, p[1], 0.5]]),
-  trail_core: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]]),
+  trail: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.65, p[1], 0.6]]),
   ghosts_back: bandsAt([[0, p[0], 0.9], [0.5, p[0], 0.6], [0.8, p[0], 0.25]]),
   ghosts: bandsAt([[0, p[2], 0.9], [0.3, p[1], 0.8], [0.6, p[1], 0.5], [0.8, p[1], 0.2]]),
   fl_embers: only(el, ['fire'], bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]])),
@@ -68,18 +67,15 @@ const emitters: Emitter[] = [
     shape: { type: 'sphere', radius: 0.15 }, space: 'world', speed: [0.4, 0.8], velocity: [-0.8, -0.5, 0], rotation: [0, 360],
     sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.2]], render: ALPHA('puff'),
   }),
-  // Travel: the trail, three nested bands of discs left in world space along the arc; they shrink to a taper.
+  // Travel: the trail, two nested bands of overlapping discs left in world space along the arc (a continuous ribbon);
+  // they shrink to a taper.
   em({
     id: 'trail_back', phase: 'travel', anchor: 'projectile', loop: true, rate: 110, bursts: [], maxParticles: 60,
-    lifetime: 0.42, size: 0.34, space: 'world', sizeOverLifetime: [[0, 1], [0.6, 0.7], [1, 0.1]], render: ALPHA('disc'),
+    lifetime: 0.42, size: 0.36, space: 'world', sizeOverLifetime: [[0, 1], [0.6, 0.75], [1, 0.3]], render: ALPHA('disc'),
   }),
   em({
     id: 'trail', phase: 'travel', anchor: 'projectile', loop: true, rate: 110, bursts: [], maxParticles: 60,
-    lifetime: 0.4, size: 0.26, space: 'world', sizeOverLifetime: [[0, 1], [0.6, 0.7], [1, 0.1]], render: ALPHA('disc'),
-  }),
-  em({
-    id: 'trail_core', phase: 'travel', anchor: 'projectile', loop: true, rate: 110, bursts: [], maxParticles: 40,
-    lifetime: 0.24, size: 0.13, space: 'world', sizeOverLifetime: [[0, 1], [1, 0.2]], render: ALPHA('disc'),
+    lifetime: 0.4, size: 0.27, space: 'world', sizeOverLifetime: [[0, 1], [0.6, 0.75], [1, 0.3]], render: ALPHA('disc'),
   }),
   // Afterimages: aimed crescents (open side back) dropped along the arc, popping big and fading in steps.
   em({
@@ -112,10 +108,10 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.3], [0.25, 1.1], [1, 1.3]], render: ALPHA('ring_hard'),
   }),
   // Impact: the landing.
-  em({ id: 'land_ring_back', phase: 'impact', anchor: 'target', lifetime: 0.32, size: 1.6, sizeOverLifetime: [[0, 0.2], [0.3, 0.85], [1, 1.1]], render: ALPHA('ring_hard') }),
-  em({ id: 'land_ring', phase: 'impact', anchor: 'target', lifetime: 0.32, size: 1.5, sizeOverLifetime: [[0, 0.2], [0.3, 0.85], [1, 1.1]], render: ALPHA('ring_hard') }),
-  em({ id: 'land_star_back', phase: 'impact', anchor: 'target', lifetime: 0.18, size: 0.85, sizeOverLifetime: [[0, 0.4], [0.25, 1.25], [1, 0.4]], render: ALPHA('star') }),
-  em({ id: 'land_star', phase: 'impact', anchor: 'target', lifetime: 0.18, size: 0.65, sizeOverLifetime: [[0, 0.4], [0.25, 1.25], [1, 0.4]], render: ALPHA('star') }),
+  em({ id: 'land_ring_back', phase: 'impact', anchor: 'target', lifetime: 0.22, size: 1.56, sizeOverLifetime: [[0, 0.2], [0.25, 0.9], [1, 1.2]], render: ALPHA('ring_hard') }),
+  em({ id: 'land_ring', phase: 'impact', anchor: 'target', lifetime: 0.22, size: 1.5, sizeOverLifetime: [[0, 0.2], [0.25, 0.9], [1, 1.2]], render: ALPHA('ring_hard') }),
+  em({ id: 'land_star_back', phase: 'impact', anchor: 'target', lifetime: 0.3, size: 0.85, sizeOverLifetime: [[0, 0.4], [0.3, 1.25], [0.55, 1], [1, 0.3]], render: ALPHA('star') }),
+  em({ id: 'land_star', phase: 'impact', anchor: 'target', lifetime: 0.3, size: 0.65, sizeOverLifetime: [[0, 0.4], [0.3, 1.25], [0.55, 1], [1, 0.3]], render: ALPHA('star') }),
   em({
     id: 'land_dust', phase: 'impact', anchor: 'target', lifetime: [0.45, 0.55], size: [0.3, 0.38], maxParticles: 6, bursts: [{ time: 0, count: 5 }],
     shape: { type: 'sphere', radius: 0.15 }, space: 'world', speed: [0.2, 0.4], velocity: [0, -0.4, 0], rotation: [0, 360],
