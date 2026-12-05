@@ -18,3 +18,17 @@ export function checkBounds(dir: string, bg: string, marginPx: number, delta: nu
   }
   return { name: 'bounds', status: 'pass', detail: `${frames.length} frames clear of the ${marginPx} px edge margin (guess)` };
 }
+
+/** Roles that fill or surround the view by design (taxonomy role ids). */
+const AMBIENT_ROLES = ['weather', 'screen'];
+
+/**
+ * Why an effect is exempt from the edge margin, or undefined. Uses the existing taxonomy fields: attach "screen"
+ * (camera space: vignette, flash, camera-following weather) or role "weather"/"screen" (area weather, full-screen).
+ */
+export function boundsExemption(fx: { taxonomy?: { attach?: string[]; role?: string } }): string | undefined {
+  const t = fx.taxonomy;
+  if (t?.attach?.includes('screen')) return 'attach "screen" is screen-filling by design';
+  if (t?.role && AMBIENT_ROLES.includes(t.role)) return `role "${t.role}" is screen-filling or ambient by design`;
+  return undefined;
+}
