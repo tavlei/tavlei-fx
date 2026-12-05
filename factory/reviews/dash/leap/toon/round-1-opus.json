@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:21:12.918Z",
+  "critic": "opus",
+  "fxHash": "e1648186c059a93536b8cf5af4ed5389b668c74bb3d4e4c48b5145d411488103",
+  "key": {
+    "id": "dash/leap",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "dash/leap",
+    "fixes": [
+      {
+        "change": "the trail is a chain of overlapping round sprites that reads as beads (frames 4-11); replace it with a continuous tapered ribbon (3 bands) or raise spawn density and stretch particles along velocity so no individual discs show",
+        "criterion": "technical",
+        "layer": "trail"
+      },
+      {
+        "change": "the landing star burst shows for one frame only (frame 8) at final size; add a 2-3 frame scale pop (overshoot then settle) and a short squash on landing",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "the landing ring is thick and holds almost unchanged for frames 9-10; make it thinner and expand faster so it dies before the dust (frames 11-12)",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The jump arc, take-off ring (frame 2), landing star (frame 8), ring and dust (frames 9-12) read clearly on dark and light, and layers die in a staggered order. The trail is visibly a string of round beads (frames 4-11), and the landing star has no scale pop (frame 8 only). The lightning element is just a recolour with no jagged or bolt shapes (frames 4-9), so it reads like wind.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

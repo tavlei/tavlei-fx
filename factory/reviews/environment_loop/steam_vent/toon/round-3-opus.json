@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:49:41.419Z",
+  "critic": "opus",
+  "fxHash": "247234fcc5a955774481d40c2562ae57cc29df0d557822a51e57cad57bc85da0",
+  "key": {
+    "id": "environment_loop/steam_vent",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/steam_vent",
+    "fixes": [
+      {
+        "change": "keep the jet alive across the loop seam: frames 1 and 12 show no jet and no vent line, so the vent blinks off at the wrap; give the core a continuous emission with random start offsets instead of a burst gap",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "fix the puff position jump at the wrap: the puff sits higher in frame 12 than in frame 1 (rising smoke drops ~50 px), so pre-warm/offset smoke so frame 1 continues frame 12",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "add a short scale pop (overshoot then settle) when the jet starts in frame 2, and make the sparse sparks (frames 6, 9, 11) larger and fewer-but-readable droplets",
+        "criterion": "layering_richness",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The blue-banded jet plus lobed white/blue puffs reads clearly as a steam vent in frames 3-11 on both backgrounds, though on the light sheet the white puff tops nearly dissolve into the grey (frames 8, 11). The loop wrap is the main problem: frames 12 and 1 have no jet or vent line and the puff drops from frame 12 to frame 1, so the vent visibly blinks. The jet pops in at full size in frame 2 with no scale overshoot, and the droplet sparks (frames 6, 9, 11) are tiny slivers that add little.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits (environment loop not over-bright)",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:51:20.731Z",
+  "critic": "opus",
+  "fxHash": "1213fb8cb9cb59c127ef425419ba511e7dcf3752233bfd4b3524288c44f73154",
+  "key": {
+    "id": "impact_surface/footstep",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/footstep",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Both audit faults are fixed: f2-f4 dust is muted tan with no cream highlight, and the decal is small and fades in steps f8-f10, gone by f11. Timing is good (fast kick f2-f4, slow settle f5-f7, layers die ring, puffs, decal in order). Layering stays 6 (puffs are one uniform clump that breaks into a lopsided arc f5-f6) and the ring edge is soft on f3-f4, most visible on the light bg.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

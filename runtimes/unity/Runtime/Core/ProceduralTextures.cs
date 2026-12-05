@@ -105,6 +105,14 @@ namespace Tavlei.Fx.Core
         /// <summary>Engine texture size of a procedural texture: the same in every runtime.</summary>
         public static int Size(string name) => IsHard(name) ? HardSize : SoftSize;
 
+        /// <summary>Anisotropic filtering level of the hard masks (a horizontal ring at a grazing angle keeps its hard edge);
+        /// same as HARD_MASK_ANISOTROPY in TS (a guess, not set by the owner).</summary>
+        public const int HardMaskAnisotropy = 16;
+
+        /// <summary>Anisotropic filtering level of a procedural texture: hard masks <see cref="HardMaskAnisotropy"/>, soft ones
+        /// (no mips) 1. The same in every runtime.</summary>
+        public static int Anisotropy(string name) => IsHard(name) ? HardMaskAnisotropy : 1;
+
         /// <summary>Mip chain of a mask, level 0 = size, down to 1 px; each level is the mask built at that size (as
         /// proceduralMips in TS), so every engine uploads the same bytes.</summary>
         public static byte[][] Mips(string name, int size)

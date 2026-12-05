@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:51:33.195Z",
+  "critic": "opus",
+  "fxHash": "e8f7fca8586ec7d4d62805db6e39befc1f7093301572c6b1c90c7b21ebe82a67",
+  "key": {
+    "id": "status/regen",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/regen",
+    "fixes": [
+      {
+        "change": "replace the soft dark-green halo in frame 2 and the blurred rising rings in frames 4 and 8 with hard-stepped bands or a stepped dissolve",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "make the rising pale ring pulse at a regular period that divides the loop (it fires at 1 and 6 but not 11), and emit the frame 2 halo on every pulse or not at all",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "lift the vertical streak particles to the mid green band; they read as grey smudges on the light sheet (3, 5, 8, 9)",
+        "criterion": "value_colour",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The base ring and rising stars and crescents read clearly as a heal overlay in every frame (1-12). Frame 2 shows a large soft dark halo that never recurs, and the rising rings blur into grey-green rings on the light sheet (4, 8), so the loop has one-off events and soft edges. The pale ring pulse comes at frames 1 and 6 but not 11, so frames 9-12 are a static ring before the bright jump back to frame 1.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

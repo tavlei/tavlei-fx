@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -21,8 +22,7 @@ namespace Tavlei.Fx.Core.Tests
             var bursts = c["bursts"].Select(b => new FxirBurst { Time = b["time"].Value<double>(), Count = b["count"].Value<int>() }).ToList();
             var e = new Emission(c["rate"].Value<double>(), c["duration"].Value<double>(), c["looping"].Value<bool>(), bursts);
             var expect = c["spawned"].Select(x => x.Value<int>()).ToArray();
-            var got = expect.Select(_ => e.Step(c["dt"].Value<double>())).ToArray();
-            Assert.Equal(expect, got);
+            Assert.Equal(expect, Run(c, e, c["dt"].Value<double>(), expect.Length));
         }
 
         /// <summary>Unity steps with a float dt: through StepTime the counts are the web's (the 1/60 case of the vector
@@ -36,8 +36,48 @@ namespace Tavlei.Fx.Core.Tests
             var e = new Emission(c["rate"].Value<double>(), c["duration"].Value<double>(), c["looping"].Value<bool>(), bursts);
             var expect = c["spawned"].Select(x => x.Value<int>()).ToArray();
             var dt = StepTime.Exact((float)c["dt"].Value<double>());
-            var got = expect.Select(_ => e.Step(dt)).ToArray();
-            Assert.Equal(expect, got);
+            Assert.Equal(expect, Run(c, e, dt, expect.Length));
+        }
+
+        /// <summary>Spawned per step. With maxParticles and lifetime: live particles are counted (spawn at the step start,
+        /// age dt, die once age reaches the lifetime) and the engine caps the emit at the free slots, as Unity's Emit.</summary>
+        private static int[] Run(JToken c, Emission e, double dt, int steps)
+        {
+            var max = c["maxParticles"]?.Value<int>() ?? int.MaxValue;
+            var life = c["lifetime"]?.Value<double>() ?? double.MaxValue;
+            var ages = new List<double>();
+            var got = new int[steps];
+            for (var i = 0; i < steps; i++)
+            {
+                var free = max == int.MaxValue ? int.MaxValue : max - ages.Count;
+                var n = Math.Min(e.Step(dt, free), free);
+                for (var k = 0; k < n; k++) ages.Add(0);
+                for (var k = 0; k < ages.Count; k++) ages[k] += dt;
+                ages.RemoveAll(a => a >= life);
+                got[i] = n;
+            }
+            return got;
+        }
+
+        [Fact]
+        public void NegativeControlDroppingTheOwedParticleStopsTheLoop()
+        {
+            // the capped case without the owed particle (the old rule: free slots ignored, Unity drops the rate particle)
+            var c = V["cases"].First(x => x["maxParticles"]?.Value<int>() == 2);
+            var bursts = c["bursts"].Select(b => new FxirBurst { Time = b["time"].Value<double>(), Count = b["count"].Value<int>() }).ToList();
+            var e = new Emission(c["rate"].Value<double>(), c["duration"].Value<double>(), c["looping"].Value<bool>(), bursts);
+            var expect = c["spawned"].Select(x => x.Value<int>()).ToArray();
+            var ages = new List<double>();
+            var got = new int[expect.Length];
+            for (var i = 0; i < got.Length; i++)
+            {
+                var n = Math.Min(e.Step(c["dt"].Value<double>()), 2 - ages.Count);
+                for (var k = 0; k < n; k++) ages.Add(0);
+                for (var k = 0; k < ages.Count; k++) ages[k] += c["dt"].Value<double>();
+                ages.RemoveAll(a => a >= c["lifetime"].Value<double>());
+                got[i] = n;
+            }
+            Assert.NotEqual(expect, got);
         }
 
         [Fact]

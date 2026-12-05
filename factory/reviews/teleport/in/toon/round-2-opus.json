@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:37:52.024Z",
+  "critic": "opus",
+  "fxHash": "0e29bebcd22ae6061bfc80d0d4e7e34cef000cb19d43792f47ea9122856888b6",
+  "key": {
+    "id": "teleport/in",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "teleport/in",
+    "fixes": [
+      {
+        "change": "frame 8 outer ring band is a soft blurred halo (grey smear on light bg): make it a hard-edged band with stepped alpha fade instead of blur",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "beam tip is soft/feathered in frames 5-8: clip the top of the beam mask to a hard tapered point",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "frames 1-3 anticipation is a few tiny specks (dark element's smoke nearly invisible on dark bg): enlarge the gathering motes/puffs and raise their value so the build-up reads",
+        "criterion": "readability",
+        "layer": "anticipation"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clear arc: specks gather (1-3), star flash (4), beam and banded ring at peak (5-7), staggered fade to a thin ring (9-12), outlined and readable on light bg. Frame 8's outer ring and the beam tip in 5-8 are soft blurs that break toon hard edges. Anticipation in frames 1-3 is too small to read, worst in the dark element where its dark puffs vanish on the dark bg.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
