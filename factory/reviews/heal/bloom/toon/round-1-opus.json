@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:21:19.121Z",
+  "critic": "opus",
+  "fxHash": "581c27c6f4b0105a21b6d918e4afc3ec940826c98c20ff1d643a6463707b81ab",
+  "key": {
+    "id": "heal/bloom",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "heal/bloom",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Clear bloom beat: halo ring telegraph (frame 2), flower scale-pop overshoot (frame 4) settling (frames 5-6), rising ring and sparkles (frames 6-8), darker shrinking flower (frames 9-10) and crescent linger (frames 11-12), with layers dying at different times. Weak spots: the cream-white flower core covers most of the shape at peak (frames 4-6) so focus is a large flat area rather than a point, frame 1 is only a faint soft blob, and the rising halo goes soft-edged on the light sheet (frame 7). Nature matches holy; neither element is worse.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
