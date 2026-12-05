@@ -1,5 +1,5 @@
 {
-  "about": "Shared contract for the TS spec and the C# runtime. 'effect' is a path relative to this file (valid FXIR). Case kinds: anchor {anchor, motion?, from, to, t, expected: [x,y,z]} (homing's optional height bulges like arc's; motion, when present, replaces the effect's motion; positions compare with 'positionTolerance'); phase {t, expected: name|null}; hitTime {expected}; texture {name, size, x, y, expected: byte}; stretch {size, speed, stretch, expected: length in metres} (stretched billboard length, compare with 'positionTolerance'); quad {mode, size, expected: side in metres} (the drawn quad of a billboard or horizontal sprite is 'size' across; compare with 'positionTolerance'); blend {blend, dst, src, intensity, alpha, expected: [r,g,b] bytes} (displayed sRGB bytes of one particle fragment over dst, blended in linear light).",
+  "about": "Shared contract for the TS spec and the C# runtime. 'effect' is a path relative to this file (valid FXIR). Case kinds: anchor {anchor, motion?, from, to, t, expected: [x,y,z]} (homing's optional height bulges like arc's; motion, when present, replaces the effect's motion; positions compare with 'positionTolerance'); phase {t, expected: name|null}; hitTime {expected}; texture {name, size, x, y, expected: byte}; stretch {size, speed, stretch, expected: length in metres} (stretched billboard length, compare with 'positionTolerance'); quad {mode, size, expected: side in metres} (the drawn quad of a billboard or horizontal sprite is 'size' across; compare with 'positionTolerance'); blend {blend, dst, src, intensity, alpha, expected: [r,g,b] bytes} (displayed sRGB bytes of one particle fragment over dst, blended in linear light); anisotropy {name, expected: level}; spread {i, n, expected} (the i-th of n rate particles of one step spawns that fraction of the way back along the emitter's path over the step) (anisotropic filtering level of a procedural texture: hard masks sharp at grazing angles).",
   "effect": "semantics-effect.json",
   "positionTolerance": 1e-6,
   "cases": [
@@ -31,6 +31,12 @@
     { "kind": "stretch", "name": "no stretch", "size": 0.3, "speed": 4, "stretch": 0, "expected": 0.3 },
     { "kind": "quad", "name": "billboard", "mode": "billboard", "size": 1.6, "expected": 1.6 },
     { "kind": "quad", "name": "horizontal is as wide as a billboard", "mode": "horizontal", "size": 2.4, "expected": 2.4 },
+    { "kind": "anisotropy", "name": "ring_hard", "expected": 16 },
+    { "kind": "anisotropy", "name": "disc", "expected": 16 },
+    { "kind": "anisotropy", "name": "soft_circle", "expected": 1 },
+    { "kind": "spread", "name": "one particle spawns at the emitter", "i": 0, "n": 1, "expected": 0 },
+    { "kind": "spread", "name": "first of four, three quarters back", "i": 0, "n": 4, "expected": 0.75 },
+    { "kind": "spread", "name": "last of four at the emitter", "i": 3, "n": 4, "expected": 0 },
     { "kind": "blend", "name": "alpha opaque shows the hex", "blend": "alpha", "dst": "#101014", "src": "#ee5a14", "intensity": 1, "alpha": 1, "expected": [238, 90, 20] },
     { "kind": "blend", "name": "alpha half white over black", "blend": "alpha", "dst": "#000000", "src": "#ffffff", "intensity": 1, "alpha": 0.5, "expected": [188, 188, 188] },
     { "kind": "blend", "name": "additive glow", "blend": "additive", "dst": "#101014", "src": "#ffffff", "intensity": 0.6, "alpha": 0.5, "expected": [150, 150, 150] },
