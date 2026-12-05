@@ -12,6 +12,19 @@ export function writeOutputs(dir: string, frames: Buffer[]): void {
   writeFileSync(join(dir, 'anim.gif'), makeGif(frames, 100));
 }
 
+/** Checks passes: light/frame_NN.png + light/sheet.png (the same frames on the light background), seam/a.png, seam/b.png. */
+export function writeChecks(dir: string, light: Buffer[], seam?: Buffer[]): void {
+  const l = join(dir, 'light');
+  mkdirSync(l, { recursive: true });
+  light.forEach((f, i) => writeFileSync(join(l, `frame_${String(i).padStart(2, '0')}.png`), f));
+  writeFileSync(join(l, 'sheet.png'), makeSheet(light));
+  if (seam) {
+    mkdirSync(join(dir, 'seam'), { recursive: true });
+    writeFileSync(join(dir, 'seam', 'a.png'), seam[0]!);
+    writeFileSync(join(dir, 'seam', 'b.png'), seam[1]!);
+  }
+}
+
 /** The stage 0 files plus events.json, counts.json (T4 format) and metrics.json. */
 export function writeRun(dir: string, run: RunOutput): void {
   writeOutputs(dir, run.frames);

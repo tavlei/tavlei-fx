@@ -23,7 +23,10 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 STATE = HERE / "state.json"
-BOARD_TTL = 60
+BOARD_TTL = 300  # guess, not an owner target: slow polling to stay under the GitHub GraphQL secondary rate limit
+BOARD_BACKOFF_BASE = 60  # after a failed fetch retry in 60 s, 120 s, ... (guess)
+BOARD_BACKOFF_MAX = 600  # guess
+BOARD_REFRESH_MIN = 30  # forced refresh (?refresh=1) allowed once per 30 s
 GALLERY_PORT = 4800
 STALE_SECONDS = 30 * 60
 
@@ -234,32 +237,46 @@ def cli(argv):
 
 # ---------- board ----------
 
-_board = {"t": 0, "items": None, "error": None}
+_board = {"t": 0, "items": None, "error": None, "fails": 0, "next": 0, "forced": 0}
 
 
-def fetch_board():
-    if _board["items"] is not None and time.time() - _board["t"] < BOARD_TTL:
+def _run_gh():
+    out = subprocess.run(
+        ["gh", "project", "item-list", "4", "--owner", "tavlei", "--format", "json", "--limit", "300"],
+        capture_output=True, text=True, timeout=45, encoding="utf-8")
+    if out.returncode != 0:
+        raise RuntimeError(out.stderr.strip()[:200])
+    return json.loads(out.stdout)["items"]
+
+
+def backoff_delay(fails):
+    return min(BOARD_BACKOFF_BASE * 2 ** max(fails - 1, 0), BOARD_BACKOFF_MAX)
+
+
+def fetch_board(force=False):
+    now = time.time()
+    if force and now - _board["forced"] >= BOARD_REFRESH_MIN:
+        _board["forced"] = now
+    else:
+        force = False
+    if not force and _board["items"] is not None and now < _board["next"]:
         return _board["items"], _board["error"]
     try:
-        out = subprocess.run(
-            ["gh", "project", "item-list", "4", "--owner", "tavlei", "--format", "json", "--limit", "300"],
-            capture_output=True, text=True, timeout=45, encoding="utf-8")
-        if out.returncode != 0:
-            raise RuntimeError(out.stderr.strip()[:200])
-        items = json.loads(out.stdout)["items"]
+        items = _run_gh()
         for i in items:
             i["number"] = (i.get("content") or {}).get("number")
-        _board.update(t=time.time(), items=items, error=None)
+        _board.update(t=now, items=items, error=None, fails=0, next=now + BOARD_TTL)
     except Exception as e:  # keep serving the last good data
+        _board["fails"] += 1
         _board["error"] = str(e)
-        _board["t"] = time.time() - BOARD_TTL + 10  # retry in 10 s
+        _board["next"] = now + backoff_delay(_board["fails"])
         if _board["items"] is None:
             _board["items"] = []
     return _board["items"], _board["error"]
 
 
-def build_progress():
-    items, err = fetch_board()
+def build_progress(force_board=False):
+    items, err = fetch_board(force_board)
     st = load_state()
     now = time.time()
     agents = []
@@ -301,10 +318,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        path = self.path.split("?")[0]
+        path, _, query = self.path.partition("?")
         if path == "/api/progress":
             try:
-                body = json.dumps(build_progress(), ensure_ascii=False).encode("utf-8")
+                body = json.dumps(build_progress("refresh=1" in query.split("&")), ensure_ascii=False).encode("utf-8")
                 self._send(200, body, "application/json; charset=utf-8")
             except Exception as e:
                 self._send(500, json.dumps({"error": str(e)}).encode(), "application/json")
