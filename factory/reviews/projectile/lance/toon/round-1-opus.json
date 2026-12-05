@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:21:58.596Z",
+  "critic": "opus",
+  "fxHash": "320f275d9eb4c6ecd100406436606e8c3820cc0b49657e21b7bf3d32e2964766",
+  "key": {
+    "id": "projectile/lance",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/lance",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Forming ring and tip in frames 1-2; a long outlined shaft with a teardrop tip in frames 3-6; a big outlined star pierce in frame 7, ring in frame 8, shards and puffs fading by frame 12. Clean hard edges on both sheets.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

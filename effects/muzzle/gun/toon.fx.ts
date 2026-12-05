@@ -50,7 +50,7 @@ const emitters: Emitter[] = [
   {
     // Smoke: one small flat puff (and a smaller one) left at the barrel, drifting forward and up, banded light to dark.
     id: 'smoke', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 3,
-    lifetime: [0.24, 0.3], speed: [0.1, 0.3], size: [0.2, 0.26], bursts: [{ time: 0.02, count: 2 }], rotation: [0, 360],
+    lifetime: [0.24, 0.28], speed: [0.1, 0.3], size: [0.3, 0.36], bursts: [{ time: 0.02, count: 2 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.05 }, space: 'local', velocity: [0.7, 0.4, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.6, 1.1], [1, 0.4]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
@@ -95,11 +95,11 @@ export default defineEffect({
   id: 'muzzle/gun',
   style: 'toon',
   taxonomy: { role: 'muzzle', attach: ['caster'], lifecycle: 'one_shot', intensity: 'basic', perf: 'pc' },
-  duration: 0.36,
+  duration: 0.45,
   seed: 1,
   phases: [
     { name: 'impact', start: 0, end: 0.07 },
-    { name: 'dissipation', start: 0.07, end: 0.36 },
+    { name: 'dissipation', start: 0.07, end: 0.45 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'physical',

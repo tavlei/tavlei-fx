@@ -131,22 +131,22 @@
         "fl_jag": [
           {
             "a": 0,
-            "color": "#fff2ff",
+            "color": "#c04adc",
             "t": 0
           },
           {
             "a": 0,
-            "color": "#fff2ff",
+            "color": "#c04adc",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#f09af0",
+            "color": "#6a2ec8",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#f09af0",
+            "color": "#6a2ec8",
             "t": 1
           }
         ],
@@ -621,22 +621,22 @@
         "fl_jag": [
           {
             "a": 0,
-            "color": "#f4e8ff",
+            "color": "#8a3fc4",
             "t": 0
           },
           {
             "a": 0,
-            "color": "#f4e8ff",
+            "color": "#8a3fc4",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#c79af0",
+            "color": "#4a1a6a",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#c79af0",
+            "color": "#4a1a6a",
             "t": 1
           }
         ],
@@ -1111,22 +1111,22 @@
         "fl_jag": [
           {
             "a": 0,
-            "color": "#fff2c8",
+            "color": "#ee5a14",
             "t": 0
           },
           {
             "a": 0,
-            "color": "#fff2c8",
+            "color": "#ee5a14",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#ffb23a",
+            "color": "#a3200c",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#ffb23a",
+            "color": "#a3200c",
             "t": 1
           }
         ],
@@ -1601,22 +1601,22 @@
         "fl_jag": [
           {
             "a": 0,
-            "color": "#fffbea",
+            "color": "#f5c342",
             "t": 0
           },
           {
             "a": 0,
-            "color": "#fffbea",
+            "color": "#f5c342",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#fde998",
+            "color": "#b8801a",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#fde998",
+            "color": "#b8801a",
             "t": 1
           }
         ],
@@ -2091,22 +2091,22 @@
         "fl_jag": [
           {
             "a": 0,
-            "color": "#f2fcff",
+            "color": "#5ec4e6",
             "t": 0
           },
           {
             "a": 0,
-            "color": "#f2fcff",
+            "color": "#5ec4e6",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#b5ebf7",
+            "color": "#2a6f9c",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#b5ebf7",
+            "color": "#2a6f9c",
             "t": 1
           }
         ],
@@ -2481,54 +2481,54 @@
         "cut": [
           {
             "a": 1,
-            "color": "#fbfcff",
+            "color": "#cfe0ff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#fbfcff",
-            "t": 0.35
-          },
-          {
-            "a": 1,
             "color": "#cfe0ff",
-            "t": 0.35
-          },
-          {
-            "a": 1,
-            "color": "#cfe0ff",
-            "t": 0.7
+            "t": 0.2
           },
           {
             "a": 1,
             "color": "#8fa8ff",
-            "t": 0.7
+            "t": 0.2
           },
           {
             "a": 1,
             "color": "#8fa8ff",
+            "t": 0.6
+          },
+          {
+            "a": 1,
+            "color": "#5148c8",
+            "t": 0.6
+          },
+          {
+            "a": 1,
+            "color": "#5148c8",
             "t": 1
           }
         ],
         "cut2": [
           {
             "a": 1,
-            "color": "#fbfcff",
+            "color": "#cfe0ff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#fbfcff",
-            "t": 0.45
+            "color": "#cfe0ff",
+            "t": 0.25
           },
           {
             "a": 1,
-            "color": "#cfe0ff",
-            "t": 0.45
+            "color": "#8fa8ff",
+            "t": 0.25
           },
           {
             "a": 1,
-            "color": "#cfe0ff",
+            "color": "#8fa8ff",
             "t": 1
           }
         ],
@@ -2581,22 +2581,22 @@
         "fl_jag": [
           {
             "a": 1,
-            "color": "#fbfcff",
+            "color": "#8fa8ff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#fbfcff",
+            "color": "#8fa8ff",
             "t": 0.5
           },
           {
             "a": 1,
-            "color": "#cfe0ff",
+            "color": "#5148c8",
             "t": 0.5
           },
           {
             "a": 1,
-            "color": "#cfe0ff",
+            "color": "#5148c8",
             "t": 1
           }
         ],
@@ -2831,23 +2831,18 @@
         "sparks": [
           {
             "a": 1,
-            "color": "#fbfcff",
+            "color": "#cfe0ff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#fbfcff",
-            "t": 0.3
-          },
-          {
-            "a": 1,
             "color": "#cfe0ff",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#cfe0ff",
-            "t": 0.65
+            "color": "#8fa8ff",
+            "t": 0.3
           },
           {
             "a": 1,
@@ -2856,7 +2851,12 @@
           },
           {
             "a": 1,
-            "color": "#8fa8ff",
+            "color": "#5148c8",
+            "t": 0.65
+          },
+          {
+            "a": 1,
+            "color": "#5148c8",
             "t": 1
           }
         ],
@@ -3071,22 +3071,22 @@
         "fl_jag": [
           {
             "a": 0,
-            "color": "#fafde0",
+            "color": "#8cd41f",
             "t": 0
           },
           {
             "a": 0,
-            "color": "#fafde0",
+            "color": "#8cd41f",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#d2f060",
+            "color": "#3f7a14",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#d2f060",
+            "color": "#3f7a14",
             "t": 1
           }
         ],
@@ -3561,22 +3561,22 @@
         "fl_jag": [
           {
             "a": 0,
-            "color": "#eefaff",
+            "color": "#2f8fe6",
             "t": 0
           },
           {
             "a": 0,
-            "color": "#eefaff",
+            "color": "#2f8fe6",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#8ed0f7",
+            "color": "#1650b0",
             "t": 0.5
           },
           {
             "a": 0,
-            "color": "#8ed0f7",
+            "color": "#1650b0",
             "t": 1
           }
         ],
@@ -4967,22 +4967,22 @@
       "colorOverLifetime": [
         {
           "a": 0,
-          "color": "#fff2c8",
+          "color": "#ee5a14",
           "t": 0
         },
         {
           "a": 0,
-          "color": "#fff2c8",
+          "color": "#ee5a14",
           "t": 0.5
         },
         {
           "a": 0,
-          "color": "#ffb23a",
+          "color": "#a3200c",
           "t": 0.5
         },
         {
           "a": 0,
-          "color": "#ffb23a",
+          "color": "#a3200c",
           "t": 1
         }
       ],

@@ -990,7 +990,7 @@
       "bursts": [
         {
           "count": 4,
-          "time": 0.04
+          "time": 0
         }
       ],
       "colorOverLifetime": [
@@ -1481,7 +1481,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.04
+          "time": 0
         }
       ],
       "colorOverLifetime": [
@@ -1534,7 +1534,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.04
+          "time": 0
         }
       ],
       "colorOverLifetime": [

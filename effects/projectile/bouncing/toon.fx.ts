@@ -53,7 +53,7 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     ball_hot: bandsAt([[0, dark ? p[2] : p[4], 1]]),
     land_outline: bandsAt([[0, p[0], 1]]),
     land: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
-    fl_jag: only(el, ['lightning'], bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),
+    fl_jag: only(el, ['lightning'], bandsAt([[0, p[2], 1], [0.5, p[1], 1]])),
     fl_stars: only(el, ['arcane', 'holy', 'lightning'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
     fl_shards: only(el, ['ice'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
     charge_outline: bandsAt([[0, p[0], 1]]),
@@ -73,7 +73,7 @@ const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticle
 // Hops: travel is three equal hops of HOP seconds; a hop particle is thrown up at G·HOP/2 and lands back on the flight
 // line after HOP seconds.
 const HOP = 0.16;
-const G = 160;
+const G = 250;
 const hops = { loop: false, rate: 0, maxParticles: 2, bursts: [0, HOP, 2 * HOP].map((time) => ({ time, count: 1 })) };
 const hop = { lifetime: HOP, speed: 0, velocity: [0, (G * HOP) / 2, 0] as [number, number, number], gravity: G };
 const landings = [HOP, 2 * HOP].map((time) => ({ time, count: 1 }));
@@ -101,7 +101,7 @@ const emitters: Emitter[] = [
   {
     // Two small puffs kicked back and out at each landing.
     id: 'land_puffs', phase: 'travel', anchor: 'projectile', loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.18, 0.24], speed: [0.6, 1], size: [0.16, 0.22], bursts: landings.map((b) => ({ ...b, count: 2 })),
+    lifetime: [0.2, 0.28], speed: [0.8, 1.3], size: [0.22, 0.3], bursts: landings.map((b) => ({ ...b, count: 3 })),
     rotation: [0, 360], shape: { type: 'circle', radius: 0.08 }, space: 'world', velocity: [-1, 0.5, 0],
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 0.3]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
@@ -148,26 +148,26 @@ const emitters: Emitter[] = [
   {
     // Charge at the hand: an outlined cream disc pops past full size and collapses as the ball leaves.
     id: 'charge_outline', phase: 'anticipation', anchor: 'source', ...once(),
-    lifetime: 0.12, size: 0.8, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.12, size: 1.05, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.5, 1.15], [0.75, 1], [1, 0.3]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'charge', phase: 'anticipation', anchor: 'source', ...once(),
-    lifetime: 0.12, size: 0.62, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.12, size: 0.82, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.5, 1.15], [0.75, 1], [1, 0.3]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     // Landing stamp: a small outlined four-point star pops where the ball touches down, two frames.
     id: 'land_outline', phase: 'travel', anchor: 'projectile', loop: false, rate: 0, maxParticles: 2, speed: 0,
-    bursts: landings, lifetime: 0.1, size: 0.62, rotation: 45, shape: { type: 'point' }, space: 'world',
+    bursts: landings, lifetime: 0.1, size: 0.9, rotation: 45, shape: { type: 'point' }, space: 'world',
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1.15], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'land', phase: 'travel', anchor: 'projectile', loop: false, rate: 0, maxParticles: 2, speed: 0,
-    bursts: landings, lifetime: 0.1, size: 0.46, rotation: 45, shape: { type: 'point' }, space: 'world',
+    bursts: landings, lifetime: 0.1, size: 0.68, rotation: 45, shape: { type: 'point' }, space: 'world',
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1.15], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },

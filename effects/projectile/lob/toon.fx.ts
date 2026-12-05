@@ -35,9 +35,9 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     glow: bandsAt([[0, p[2], 0.22]]),
     trail: smoke,
     linger: fire
-      ? bandsAt([[0, p[1], 0.75], [0.4, p[0], 0.6], [0.75, p[0], 0.3]])
-      : bandsAt([[0, p[2], 0.75], [0.4, p[1], 0.6], [0.75, p[1], 0.3]]),
-    splat: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.6, p[1], 1], [0.85, p[0], 1]]),
+      ? bandsAt([[0, p[2], 0.6], [0.4, p[1], 0.45], [0.75, p[1], 0.2]])
+      : bandsAt([[0, p[3], 0.6], [0.4, p[2], 0.45], [0.75, p[2], 0.2]]),
+    splat: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.65, p[1], 1]]),
     blob_outline: bandsAt([[0, p[0], 1]]),
     blob: bandsAt([[0, p[2], 1]]),
     swell_outline: bandsAt([[0, p[0], 1]]),
@@ -77,17 +77,17 @@ const emitters: Emitter[] = [
   {
     // Linger: puffs drifting up off the splat, last to go.
     id: 'linger', phase: 'linger', anchor: 'target', loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.32, 0.4], speed: [0.2, 0.4], size: [0.32, 0.42], bursts: [{ time: 0, count: 5 }], rotation: [0, 360],
+    lifetime: [0.22, 0.3], speed: [0.2, 0.4], size: [0.24, 0.32], bursts: [{ time: 0, count: 4 }], rotation: [0, 360],
     shape: { type: 'circle', radius: 0.3 }, space: 'world', velocity: [0, 0.5, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.5]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
 
   {
-    id: 'splat', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.28, 0.34], speed: [1.6, 2.2], size: [0.5, 0.56], bursts: [{ time: 0, count: 7 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.1 }, space: 'world', gravity: 3, colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.5], [0.25, 1.1], [1, 0.4]],
+    id: 'splat', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
+    lifetime: [0.22, 0.27], speed: [3.6, 4.2], size: [0.3, 0.36], bursts: [{ time: 0, count: 9 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.1 }, space: 'world', gravity: 7, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.6], [0.2, 1.15], [1, 0.3]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {

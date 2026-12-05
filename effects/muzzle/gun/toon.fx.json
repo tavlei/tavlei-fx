@@ -1,6 +1,6 @@
 {
   "defaultElement": "physical",
-  "duration": 0.36,
+  "duration": 0.45,
   "elements": {
     "physical": {
       "gradients": {
@@ -280,7 +280,7 @@
       "id": "smoke",
       "lifetime": [
         0.24,
-        0.3
+        0.28
       ],
       "loop": false,
       "maxParticles": 3,
@@ -301,8 +301,8 @@
         "type": "sphere"
       },
       "size": [
-        0.2,
-        0.26
+        0.3,
+        0.36
       ],
       "sizeOverLifetime": [
         [
@@ -693,7 +693,7 @@
       "start": 0
     },
     {
-      "end": 0.36,
+      "end": 0.45,
       "name": "dissipation",
       "start": 0.07
     }

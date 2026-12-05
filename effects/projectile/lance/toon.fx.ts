@@ -35,6 +35,7 @@ const only = (el: string, els: string[], g: Gradient): Gradient => (els.includes
 
 const look = (p: Palette, el: string): Record<string, Gradient> => {
   const dark = el === 'dark';
+  const lit = el === 'lightning'; // lightning's top stops are near-white: shift its bright layers down a stop so they read on light
   return {
     glow: bandsAt([[0, p[2], 0.22]]),
     puffs: bandsAt([[0, p[2], 0.75], [0.45, p[1], 0.6], [0.8, p[1], 0.3]]),
@@ -49,14 +50,14 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     pierce: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
     fl_drops: only(el, ['water', 'poison'], bandsAt([[0, p[3], 1], [0.5, p[2], 1]])),
     fl_shards: only(el, ['ice'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
-    sparks: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
+    sparks: lit ? bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.65, p[1], 1]]) : bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
     form_outline: bandsAt([[0, p[0], 1]]),
     form: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
     tip_outline: bandsAt([[0, dark ? p[3] : p[0], 1]]),
     tip: bandsAt([[0, dark ? p[1] : p[3], 1]]),
-    fl_jag: only(el, ['lightning'], bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),
+    fl_jag: only(el, ['lightning'], bandsAt([[0, p[2], 1], [0.5, p[1], 1]])),
     flash_outline: bandsAt([[0, p[0], 1]]),
-    flash: bandsAt([[0, p[4], 1], [0.4, p[2], 1]]),
+    flash: lit ? bandsAt([[0, p[3], 1], [0.2, p[2], 1]]) : bandsAt([[0, p[4], 1], [0.4, p[2], 1]]),
     fl_stars: only(el, ['arcane', 'holy', 'lightning'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
     ring_outline: bandsAt([[0, p[0], 1], [0.5, p[0], 0.6]]),
     ring: bandsAt([[0, p[3], 1], [0.45, p[2], 0.9]]),
@@ -100,15 +101,15 @@ const emitters: Emitter[] = [
   {
     // The shaft: outline capsule, saturated body, hot core.
     id: 'shaft_outline', ...head, size: 0.24, velocity: drift,
-    render: { mode: 'stretched', stretch: 1.3, texture: 'disc', blend: 'alpha', intensity: 1 },
+    render: { mode: 'stretched', stretch: 0.95, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'shaft', ...head, size: 0.16, velocity: drift,
-    render: { mode: 'stretched', stretch: 1.24, texture: 'disc', blend: 'alpha', intensity: 1 },
+    render: { mode: 'stretched', stretch: 0.9, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'shaft_hot', ...head, size: 0.07, velocity: drift,
-    render: { mode: 'stretched', stretch: 0.9, texture: 'disc', blend: 'alpha', intensity: 1 },
+    render: { mode: 'stretched', stretch: 0.62, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     // Pierce: a long capsule punched forward through the target, outline under body, gone in ~3 frames.

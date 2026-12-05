@@ -83,7 +83,7 @@ const emitters: Emitter[] = [
   {
     // Launch: a puff of smoke kicked back off the hand.
     id: 'launch', phase: 'anticipation', anchor: 'source', aim: true, loop: false, rate: 0, maxParticles: 5,
-    lifetime: [0.22, 0.3], speed: [0.3, 0.6], size: [0.3, 0.38], bursts: [{ time: 0.04, count: 4 }], rotation: [0, 360],
+    lifetime: [0.22, 0.3], speed: [0.3, 0.6], size: [0.3, 0.38], bursts: [{ time: 0, count: 4 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.1 }, space: 'local', velocity: [-1.2, 0.4, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.4], [0.3, 1.1], [1, 0.4]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
@@ -126,13 +126,13 @@ const emitters: Emitter[] = [
   },
   {
     // Launch pop: a small outlined star at the hand.
-    id: 'pop_outline', phase: 'anticipation', anchor: 'source', ...once(0.04),
+    id: 'pop_outline', phase: 'anticipation', anchor: 'source', ...once(0),
     lifetime: 0.1, size: 0.7, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.5], [0.35, 1.15], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'pop', phase: 'anticipation', anchor: 'source', ...once(0.04),
+    id: 'pop', phase: 'anticipation', anchor: 'source', ...once(0),
     lifetime: 0.1, size: 0.54, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.5], [0.35, 1.15], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },

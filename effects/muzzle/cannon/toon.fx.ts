@@ -26,13 +26,13 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const look = (p: Palette, el: string): Record<string, Gradient> => ({
   glow: [{ t: 0, color: p[2], a: 0.3 }, { t: 1, color: p[1], a: 0 }],
   smoke: el === 'fire'
-    ? bandsAt([[0, p[2], 0.9], [0.12, p[1], 0.85], [0.45, p[0], 0.7], [0.8, p[0], 0.4]])
+    ? bandsAt([[0, p[3], 0.9], [0.15, p[2], 0.8], [0.5, p[2], 0.55], [0.8, p[1], 0.3]])
     : bandsAt([[0, p[3], 0.9], [0.12, p[2], 0.85], [0.45, p[1], 0.7], [0.8, p[1], 0.4]]),
   cone_outline: bandsAt([[0, p[0], 1]]),
-  cone: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
+  cone: bandsAt([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[2], 1]]),
   sparks: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
   flash_outline: bandsAt([[0, p[0], 1]]),
-  flash: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+  flash: bandsAt([[0, p[4], 1], [0.18, p[3], 1]]),
 });
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k)]));
@@ -54,7 +54,7 @@ const emitters: Emitter[] = [
   {
     // Smoke: a ball of flat puffs blown forward out of the barrel, slowing, rolling up, banded light to dark.
     id: 'smoke', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.42, 0.52], speed: [0.4, 0.8], size: [0.36, 0.46], bursts: [{ time: 0.02, count: 7 }], rotation: [0, 360],
+    lifetime: [0.28, 0.34], speed: [0.6, 1.1], size: [0.36, 0.46], bursts: [{ time: 0.02, count: 7 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.12 }, space: 'local', velocity: [1.6, 0.35, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.6, 1.1], [1, 0.4]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
@@ -99,11 +99,11 @@ export default defineEffect({
   id: 'muzzle/cannon',
   style: 'toon',
   taxonomy: { role: 'muzzle', attach: ['caster'], lifecycle: 'one_shot', intensity: 'basic', perf: 'pc' },
-  duration: 0.6,
+  duration: 0.42,
   seed: 1,
   phases: [
     { name: 'impact', start: 0, end: 0.12 },
-    { name: 'dissipation', start: 0.12, end: 0.6 },
+    { name: 'dissipation', start: 0.12, end: 0.42 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'fire',

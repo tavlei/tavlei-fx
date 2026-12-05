@@ -35,6 +35,7 @@ const only = (el: string, els: string[], g: Gradient): Gradient => (els.includes
 
 const look = (p: Palette, el: string): Record<string, Gradient> => {
   const dark = el === 'dark';
+  const lit = el === 'lightning'; // lightning's top stops are near-white: shift its bright layers down a stop so they read on light
   return {
     glow: bandsAt([[0, p[2], 0.22]]),
     puffs: bandsAt([[0, p[2], 0.75], [0.45, p[1], 0.6], [0.8, p[1], 0.3]]),
@@ -45,7 +46,7 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     wake: bandsAt([[0, p[2], 1], [0.5, p[1], 1]]),
     fl_drops: only(el, ['water', 'poison'], bandsAt([[0, p[3], 1], [0.5, p[2], 1]])),
     fl_shards: only(el, ['ice'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
-    sparks: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
+    sparks: lit ? bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.65, p[1], 1]]) : bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
     // Dark inverts the blade: a near-black body inside a light rim.
     blade_outline: bandsAt([[0, dark ? p[3] : p[0], 1]]),
     blade: bandsAt([[0, dark ? p[0] : p[2], 1]]),
@@ -53,10 +54,10 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     spin: bandsAt([[0, dark ? p[3] : p[1], 1]]),
     slivers: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 1]]),
     cut_outline: bandsAt([[0, p[0], 1]]),
-    cut: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
+    cut: lit ? bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.6, p[1], 1]]) : bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
     cut2_outline: bandsAt([[0, p[0], 1]]),
-    cut2: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
-    fl_jag: only(el, ['lightning'], bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),
+    cut2: lit ? bandsAt([[0, p[3], 1], [0.25, p[2], 1]]) : bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
+    fl_jag: only(el, ['lightning'], bandsAt([[0, p[2], 1], [0.5, p[1], 1]])),
     fl_stars: only(el, ['arcane', 'holy', 'lightning'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
     ring_outline: bandsAt([[0, p[0], 1], [0.5, p[0], 0.6]]),
     ring: bandsAt([[0, p[3], 1], [0.45, p[2], 0.9]]),
