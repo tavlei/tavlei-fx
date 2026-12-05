@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:49:05.364Z",
+  "critic": "opus",
+  "fxHash": "a498cb1441453f516935dff386d8197a5cc2f0e2a9a569337d1a0ac119c59110",
+  "key": {
+    "id": "status/airborne",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/airborne",
+    "fixes": [
+      {
+        "change": "The near-white now covers broad mottled patches of the cone (frames 9-12): keep white to a thin core band and let cyan be the dominant body value.",
+        "criterion": "value_colour",
+        "layer": null
+      },
+      {
+        "change": "Replace the camouflage-like mottle with 2-3 clean vertical bands per blade that scroll upward.",
+        "criterion": "style_fidelity",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The cone now animates (5-12) and has white and dark-navy bands, fixing the static-crystal read from round 2. But the white is spread as broad mottled patches over the whole cone (9-12), so the bright value is no longer a core and the body looks noisy; ring falloff over frames 2-4 stays clean.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

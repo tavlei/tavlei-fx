@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:29:54.571Z",
+  "critic": "opus",
+  "fxHash": "e5a59d8f916d491781050b8a20f1642ccc3d3bfe469ebcfc48e934a713dc1b71",
+  "key": {
+    "id": "screen/transition",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/transition",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 faults fixed: the stray corner sliver is gone (frame 8 now starts the exit edge on purpose) and the hold (5-7) carries slate and cream sparkles plus the blue sweep in 6. The wipe edge still moves at an even speed (1-4, 8-11) with no fast-in ease, and the hold stripes stay two flat navy tones (5, 7); ends clean on empty in 12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
