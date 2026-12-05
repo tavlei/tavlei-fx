@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:00:39.267Z",
+  "critic": "opus",
+  "fxHash": "a3db886f75d1e4770d6593b7b0d488445547332b8087bf6735639a5a23a67aa9",
+  "key": {
+    "id": "vortex/tornado",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/tornado",
+    "fixes": [
+      {
+        "change": "Replace the camouflage-like noise blotches on the cone with 2-3 hard bands of scrolling diagonal swirl streaks; the blotches do not read as wind (frames 2-12).",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Lower the funnel so its tip touches the ground and add a ground dust ring at the base; it currently hovers above the floor (frames 2-12).",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Give the white streaks and the frame-1 ring a dark outline or darker band; on the light sheet they disappear (frames 1, 4-12).",
+        "criterion": "readability",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5,
+    "notes": "The funnel is a static cone filled with blotchy camo noise rather than swirling bands, so it reads as an ice-cream cone more than a tornado (frames 2-12). The tip hovers above the ground with no dust contact, and the cone rim nearly touches the top edge (frames 2-12). On the light sheet the white streaks and the opening ring vanish (frames 1, 4-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 4,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
