@@ -50,7 +50,9 @@ describe('one-shot placement (pure)', () => {
     // pillar, orb, arc span from to; the factory's single-anchor one-shots play centred on the ground
     expect(changed.sort()).toEqual([
       'death/dissolve_out/toon.fx.json',
+      'explosion/large/toon.fx.json',
       'explosion/magic/toon.fx.json',
+      'explosion/nuke/toon.fx.json',
       'explosion/small/toon.fx.json',
       'impact/critical/toon.fx.json',
       'impact/magic/toon.fx.json',
