@@ -58,3 +58,72 @@ slash colorDelta 59.7 -> 22.2 and the blade now lies on the web blade (f02-f03 i
 - **Stochastic (for T22):** orb f07-f09 (spark directions, smoke lifetimes; gridIou 0.26-0.30, hist 0.24-0.27), torch fire f11
   (smoke puffs), burn f10-f11 (flame licks), slash f03-f08 (sparks, chips, dust, collisions; gridIou 0 on the frames where
   one side is under the coverage floor). Same counts by emission, different random draws per engine.
+
+# Batch 3 (card follow-up of batch 2)
+
+Run: `render:list` -> `render:all --engine web` (reference) -> `scripts/check unity-render` (one batchmode launch, silent)
+-> `parity:batch`. "Before" = main (acb18fb) on both engines, the batch 2 table above (re-rendered here, same numbers).
+"After" = this branch on both engines (the web reference changed too, fix 2). Thresholds unchanged (guesses; T22).
+
+| variant | before | after | min iou | max colorDelta | max centroidPx | failures |
+|---|---|---|---|---|---|---|
+| beam/pillar/toon/holy | FAIL | FAIL | 0.793 -> 0.857 | 14.2 -> 9.9 | 21.7 -> 18.1 | 1 -> 1 |
+| beam/pillar/toon/neutral | FAIL | PASS | 0.800 -> 0.706 | 14.2 -> 22.2 | 17.9 -> 8.5 | 1 -> 0 |
+| environment_loop/torch/toon/fire | FAIL | FAIL | 0.385 -> 0.386 | 20.1 -> 17.8 | 17.6 -> 17.6 | 2 -> 2 |
+| environment_loop/torch/toon/neutral | PASS | PASS | 0.731 -> 0.735 | 25.3 -> 21.4 | 11.5 -> 9.8 | 0 -> 0 |
+| pickup/coin/toon/neutral | PASS | PASS | 0.574 -> 0.553 | 29.5 -> 27.8 | 14.1 -> 10.7 | 0 -> 0 |
+| projectile/orb/toon/fire | FAIL | FAIL | 0.164 -> 0.227 | 15.9 -> 17.2 | 21.0 -> 13.0 | 4 -> 2 |
+| projectile/orb/toon/ice | FAIL | FAIL | 0.161 -> 0.226 | 19.5 -> 18.3 | 20.9 -> 12.9 | 4 -> 2 |
+| projectile/orb/toon/neutral | FAIL | FAIL | 0.208 -> 0.370 | 42.0 -> 12.8 | 21.2 -> 7.2 | 5 -> 2 |
+| shield/dome/toon/arcane | FAIL | FAIL | 0.665 -> 0.575 | 34.9 -> 23.6 | 16.4 -> 27.3 | 1 -> 1 |
+| shield/dome/toon/neutral | FAIL | PASS | 0.877 -> 0.881 | 45.5 -> 26.1 | 8.5 -> 6.6 | 1 -> 0 |
+| slash/arc/realistic/neutral | FAIL | FAIL | 0.000 -> 0.000 | 18.2 -> 20.4 | 67.7 -> 38.9 | 9 -> 8 |
+| slash/arc/realistic/physical | FAIL | FAIL | 0.000 -> 0.000 | 22.2 -> 20.4 | 77.7 -> 15.0 | 9 -> 5 |
+| status/burn/toon/fire | FAIL | FAIL | 0.429 -> 0.425 | 31.5 -> 31.8 | 8.2 -> 7.9 | 1 -> 1 |
+| status/burn/toon/neutral | FAIL | FAIL | 0.347 -> 0.466 | 40.5 -> 45.8 | 10.0 -> 11.6 | 3 -> 3 |
+
+2/14 -> 4/14 pass. Frames that changed verdict (iou / colorDelta / centroidPx, before -> after):
+
+- fixed: beam holy f02 (0.79 / 14.2 / 21.7 -> 0.93 / 7.2 / 11.4), beam neutral f02 (17.9 -> 8.5 px), shield neutral f10
+  (colorDelta 45.5 -> 26.1), slash physical f01 (77.7 -> 14.1 px) and f02 (21.6 -> 15.0 px), slash neutral f01
+  (67.7 -> 12.9 px), orb f09 on all three elements (iou 0.16-0.21 -> 0.54-0.60, centroid ~21 -> ~7 px).
+- newly failing: beam holy f00 (centroid 8.2 -> 18.1 px): only the 16 charge motes differ (random sphere points); with
+  their box masked the two frames have the same centroid (0.0 px apart).
+
+## Root causes fixed
+
+1. **Over-lifetime values one step late (Unity adapter, Core).** quarks runs its behaviours (colour, size over life)
+   with the age before the step adds dt; Unity evaluated at the current age. Core `OverLife.Fraction` = (age - dt) /
+   life, pinned by `spec/test-vectors/over-life.json` (checked against quarks in `runtimes/web/test/over-life.test.ts`
+   and against Core in `OverLifeTests`). While a handle drives, Unity's colour / size modules are off and
+   `Modules/LifeValues` writes the values per particle each step (the particle's own start size is kept in custom data).
+   Fixes beam f02 (pillar pop) and shield f10.
+2. **Every new system stepped twice in its first step (web).** quarks re-registers a system with its renderer on its
+   first update (`updateSystem`: delete, add); the lane iterated its live Set, which visits the re-added system again
+   (quarks' own `BatchedRenderer.update` does the same with its Map). So everything active at t = 0 was one step old
+   at birth and got an extra rate particle, which contradicted `emission.json`. Before the fix, it cancelled fix 1 in
+   frames of the first phase: coin f00 matched only because both errors summed to zero. The lane now steps a snapshot.
+3. **Slash f01 "refraction draws nothing" was not a refraction bug.** `air` (refraction) and `smear` fade in from
+   alpha 0 (gradient key t = 0). Born in the step before f01, the web shows them at life fraction 0 (fix 1), so they
+   are transparent. Unity drew them at age dt. Check: with air's first alpha set to 0.9, strength 0.2 against 0 changes
+   frame 1 (6870 px), so the scene copy refracts in its first frame. Pinned by
+   `ParityTests.Fade_in_emitters_are_invisible_in_their_first_step`.
+4. **Sprite rotation sign measured.** A streak sprite rendered with rotation 0 and 30 (render rig, frame 3): the head
+   points at 180.0 deg and 210.0 deg on the web and in Unity alike, so a positive rotation turns it counter-clockwise on
+   screen and the -1 is right. Pinned by `ParityTests.Sprite_rotation_turns_counter_clockwise_as_on_the_web` (with +1
+   it measures -30.0).
+
+## Left (for T22)
+
+Random-only (same emission counts, different random draws per engine):
+- beam holy f00 and neutral f01: charge motes (random sphere points; the deterministic part matches, see above).
+- orb f07-f08 (iou 0.23-0.41): spark directions, smoke lifetimes.
+- torch fire f11 (iou 0.39): smoke puffs.
+- burn fire f11, burn neutral f10-f11 (iou 0.43-0.47): flame licks.
+- slash f04-f08 (iou 0.14-0.42, or one side under the coverage floor): sparks, chips, dust, collisions.
+
+Not verified as random (no per-emitter probe yet):
+- slash neutral f02-f03 (centroid 24.8, 38.9 px), physical f03 (iou 0.49): sparks / flash sizes most likely.
+- shield arcane f11 (centroid 16.4 -> 27.3 px): sparse frame (break shards and dissolve streaks). Neutral, with the
+  same random draws, passes at 6.6 px, so the arcane colours put more of the fragments under the mask threshold.
+- burn neutral f03 (colorDelta 40.5 -> 45.8).
