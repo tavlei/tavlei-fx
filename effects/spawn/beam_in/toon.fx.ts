@@ -26,7 +26,7 @@ const cut = (at: number): MaterialStack => ({ nodes: [bars, { node: 'dissolve', 
 const materials: Record<string, MaterialStack> = {
   scan_outline: cut(0.32),
   scan_band: cut(0.37),
-  scan_core: cut(0.56),
+  scan_core: cut(0.68),
 };
 const sheet = { cols: 15, rows: 1, mode: 'fps' as const, fps: 0.0001, startFrame: 7 };
 const column = (r: number, mat: string) => ({
@@ -47,8 +47,8 @@ const FLAT = (texture: 'ring_hard' | 'flash' | 'disc') => ({ mode: 'horizontal' 
 /** The column snaps up from a flat sliver (y scale is uniform, so it grows from the pad outwards), settles, then sinks
  * back into the pad. */
 const SNAP: [number, number][] = [[0, 0.3], [0.1, 1.06], [0.18, 1], [0.7, 0.95], [0.9, 0.45], [1, 0.1]];
-/** One-frame glitch blink: alpha drops to a third for ~0.05 s in the middle of the column's life; a stepped fade at the end. */
-const blink = (c: string, a: number): Gradient => bandsAt([[0, c, a], [0.44, c, a * 0.3], [0.5, c, a], [0.8, c, a * 0.55]]);
+/** One-frame glitch blink: alpha dips for ~0.05 s in the middle of the column's life (kept high: a low alpha turns grey on light ground). */
+const blink = (c: string, a: number): Gradient => bandsAt([[0, c, a], [0.44, c, a * 0.85], [0.5, c, a]]);
 const T_HIT = 0.2;
 /** The scan ring keeps full size, then snaps shut at the end of its fall (no fade). */
 const RING_OUT: [number, number][] = [[0, 1], [0.8, 1], [1, 0.15]];
@@ -60,7 +60,7 @@ const emitters: Emitter[] = [
   em({ id: 'pad_ring', phase: 'anticipation', lifetime: 0.95, size: 1.47, sizeOverLifetime: PAD, colorOverLifetime: bandsAt([[0, P[3], 1], [0.3, P[2], 1]]), render: FLAT('ring_hard') }),
   em({ id: 'pad_spokes', phase: 'anticipation', lifetime: 0.9, size: 1.2, rotation: 30, sizeOverLifetime: PAD, colorOverLifetime: bandsAt([[0, P[2], 0.9], [0.3, P[1], 0.85]]), render: FLAT('flash') }),
   // Impact: the scanline column, outline, band, core.
-  em({ id: 'scan_outline', phase: 'impact', lifetime: 0.62, size: 1, sizeOverLifetime: SNAP, colorOverLifetime: blink(P[0], 0.95), ...column(0.5, 'scan_outline') }),
+  em({ id: 'scan_outline', phase: 'impact', lifetime: 0.62, size: 1, sizeOverLifetime: SNAP, colorOverLifetime: blink(P[1], 1), ...column(0.5, 'scan_outline') }),
   em({ id: 'scan_band', phase: 'impact', lifetime: 0.6, size: 1, sizeOverLifetime: SNAP, colorOverLifetime: blink(P[2], 1), ...column(0.47, 'scan_band') }),
   em({ id: 'scan_core', phase: 'impact', lifetime: 0.56, size: 1, sizeOverLifetime: SNAP, colorOverLifetime: blink(P[3], 1), ...column(0.45, 'scan_core') }),
   // The scan ring: thrown up the body and pulled back down by gravity (up 1 m and back in 0.8 s), outlined.

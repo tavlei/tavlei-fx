@@ -1,6 +1,6 @@
 {
   "defaultElement": "nature",
-  "duration": 3,
+  "duration": 3.2,
   "elements": {
     "nature": {
       "gradients": {}
@@ -17,18 +17,18 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.55,
-          "color": "#2a2420",
+          "a": 0.7,
+          "color": "#6e5a4a",
           "t": 0
         },
         {
-          "a": 0.55,
-          "color": "#2a2420",
+          "a": 0.7,
+          "color": "#6e5a4a",
           "t": 1
         }
       ],
       "id": "stain_in",
-      "lifetime": 0.43000000000000005,
+      "lifetime": 0.63,
       "loop": false,
       "maxParticles": 1,
       "phase": "intro",
@@ -70,13 +70,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.55,
-          "color": "#2a2420",
+          "a": 0.7,
+          "color": "#6e5a4a",
           "t": 0
         },
         {
-          "a": 0.55,
-          "color": "#2a2420",
+          "a": 0.7,
+          "color": "#6e5a4a",
           "t": 1
         }
       ],
@@ -109,13 +109,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.55,
-          "color": "#2a2420",
+          "a": 0.7,
+          "color": "#6e5a4a",
           "t": 0
         },
         {
           "a": 0,
-          "color": "#2a2420",
+          "color": "#6e5a4a",
           "t": 1
         }
       ],
@@ -252,7 +252,7 @@
         }
       ],
       "id": "vines_back_in",
-      "lifetime": 0.43000000000000005,
+      "lifetime": 0.63,
       "loop": false,
       "maxParticles": 1,
       "phase": "intro",
@@ -310,7 +310,7 @@
         }
       ],
       "id": "vines2_back_in",
-      "lifetime": 0.43000000000000005,
+      "lifetime": 0.63,
       "loop": false,
       "maxParticles": 1,
       "phase": "intro",
@@ -368,7 +368,7 @@
         }
       ],
       "id": "vines_in",
-      "lifetime": 0.43000000000000005,
+      "lifetime": 0.63,
       "loop": false,
       "maxParticles": 1,
       "phase": "intro",
@@ -426,7 +426,7 @@
         }
       ],
       "id": "vines2_in",
-      "lifetime": 0.43000000000000005,
+      "lifetime": 0.63,
       "loop": false,
       "maxParticles": 1,
       "phase": "intro",
@@ -744,7 +744,7 @@
         }
       ],
       "id": "cage_outline_in",
-      "lifetime": 0.43000000000000005,
+      "lifetime": 0.63,
       "loop": false,
       "maxParticles": 1,
       "phase": "intro",
@@ -941,7 +941,7 @@
         }
       ],
       "id": "cage_fill_in",
-      "lifetime": 0.43000000000000005,
+      "lifetime": 0.63,
       "loop": false,
       "maxParticles": 1,
       "phase": "intro",
@@ -1138,7 +1138,7 @@
         }
       ],
       "id": "cage_light_in",
-      "lifetime": 0.43000000000000005,
+      "lifetime": 0.63,
       "loop": false,
       "maxParticles": 1,
       "phase": "intro",
@@ -1644,19 +1644,19 @@
       "nodes": [
         {
           "node": "distortion",
-          "scale": 1,
+          "scale": 1.5,
           "scroll": [
             0,
             0
           ],
-          "strength": 0.02
+          "strength": 0.08
         },
         {
           "node": "noise",
           "octaves": 1,
           "scale": 3,
           "scroll": [
-            0.02,
+            0.05,
             0
           ],
           "seed": 12
@@ -1674,19 +1674,19 @@
       "nodes": [
         {
           "node": "distortion",
-          "scale": 1,
+          "scale": 1.5,
           "scroll": [
             0,
             0
           ],
-          "strength": 0.02
+          "strength": 0.08
         },
         {
           "node": "noise",
           "octaves": 1,
           "scale": 3,
           "scroll": [
-            0.02,
+            0.05,
             0
           ],
           "seed": 12
@@ -1704,19 +1704,19 @@
       "nodes": [
         {
           "node": "distortion",
-          "scale": 1,
+          "scale": 1.5,
           "scroll": [
             0,
             0
           ],
-          "strength": 0.02
+          "strength": 0.08
         },
         {
           "node": "noise",
           "octaves": 1,
           "scale": 3,
           "scroll": [
-            0.02,
+            0.05,
             0
           ],
           "seed": 12
@@ -1734,19 +1734,19 @@
       "nodes": [
         {
           "node": "distortion",
-          "scale": 1,
+          "scale": 1.5,
           "scroll": [
             0,
             0
           ],
-          "strength": 0.02
+          "strength": 0.08
         },
         {
           "node": "noise",
           "octaves": 1,
           "scale": 3,
           "scroll": [
-            0.02,
+            0.05,
             0
           ],
           "seed": 12
@@ -1764,19 +1764,19 @@
       "nodes": [
         {
           "node": "distortion",
-          "scale": 1,
+          "scale": 1.5,
           "scroll": [
             0,
             0
           ],
-          "strength": 0.02
+          "strength": 0.08
         },
         {
           "node": "noise",
           "octaves": 1,
           "scale": 3,
           "scroll": [
-            0.02,
+            0.05,
             0
           ],
           "seed": 12
@@ -1794,19 +1794,19 @@
       "nodes": [
         {
           "node": "distortion",
-          "scale": 1,
+          "scale": 1.5,
           "scroll": [
             0,
             0
           ],
-          "strength": 0.02
+          "strength": 0.08
         },
         {
           "node": "noise",
           "octaves": 1,
           "scale": 3,
           "scroll": [
-            0.02,
+            0.05,
             0
           ],
           "seed": 12
@@ -1826,19 +1826,19 @@
   },
   "phases": [
     {
-      "end": 0.4,
+      "end": 0.6,
       "name": "intro",
       "start": 0
     },
     {
-      "end": 2.4,
+      "end": 2.6,
       "name": "loop",
-      "start": 0.4
+      "start": 0.6
     },
     {
-      "end": 3,
+      "end": 3.2,
       "name": "outro",
-      "start": 2.4
+      "start": 2.6
     },
     {
       "end": 0.6,

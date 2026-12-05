@@ -24,20 +24,20 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const flatC = (color: string, a: number): Gradient => [{ t: 0, color, a }, { t: 1, color, a }];
 
 /** Intro: the roots spring out of the ground, overshoot and settle; the loop starts when they stand. */
-const INTRO = 0.4;
-const LOOP_END = 2.4;
-const END = 3;
+const INTRO = 0.6;
+const LOOP_END = 2.6;
+const END = 3.2;
 
 /** Cage bands: one noise field, a lower threshold is a wider tendril (outline outside, highlight inside). */
 const CUTS = { outline: 0.56, fill: 0.62, light: 0.74 } as const;
 type Band = keyof typeof CUTS;
 const BANDS: Band[] = ['outline', 'fill', 'light'];
 const COLOR: Record<Band, string> = { outline: N[0], fill: N[1], light: N[2] };
-const noise = { node: 'noise' as const, scale: 3, scroll: [0.02, 0] as [number, number], octaves: 1 as const, seed: 12 };
+const noise = { node: 'noise' as const, scale: 3, scroll: [0.05, 0] as [number, number], octaves: 1 as const, seed: 12 };
 const materials: Record<string, MaterialStack> = Object.fromEntries(
   BANDS.flatMap((b) => [
-    [`cage_${b}`, { nodes: [{ node: 'distortion', strength: 0.02, scale: 1, scroll: [0, 0] }, noise, { node: 'dissolve', from: CUTS[b], to: CUTS[b], edge: 0, edgeColor: '#000000' }] }],
-    [`wither_${b}`, { nodes: [{ node: 'distortion', strength: 0.02, scale: 1, scroll: [0, 0] }, noise, { node: 'dissolve', from: CUTS[b], to: 1, edge: 0, edgeColor: '#000000' }] }],
+    [`cage_${b}`, { nodes: [{ node: 'distortion', strength: 0.08, scale: 1.5, scroll: [0, 0] }, noise, { node: 'dissolve', from: CUTS[b], to: CUTS[b], edge: 0, edgeColor: '#000000' }] }],
+    [`wither_${b}`, { nodes: [{ node: 'distortion', strength: 0.08, scale: 1.5, scroll: [0, 0] }, noise, { node: 'dissolve', from: CUTS[b], to: 1, edge: 0, edgeColor: '#000000' }] }],
   ]),
 );
 
@@ -91,9 +91,9 @@ export default defineEffect({
   materials,
   emitters: [
     // Dark ground stain under the feet (flat, alpha).
-    { id: 'stain_in', phase: 'intro', ...at, ...intro, size: 1.5, colorOverLifetime: flatC(EARTH[0], 0.55), sizeOverLifetime: [[0, 0.3], [0.5, 1], [1, 1]], render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 } },
-    { id: 'stain', phase: 'loop', ...at, ...held, size: 1.5, colorOverLifetime: flatC(EARTH[0], 0.55), render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 } },
-    { id: 'stain_out', phase: 'outro', ...at, ...outro, size: 1.5, colorOverLifetime: [{ t: 0, color: EARTH[0], a: 0.55 }, { t: 1, color: EARTH[0], a: 0 }], sizeOverLifetime: [[0, 1], [1, 0.7]], render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 } },
+    { id: 'stain_in', phase: 'intro', ...at, ...intro, size: 1.5, colorOverLifetime: flatC(EARTH[1], 0.7), sizeOverLifetime: [[0, 0.3], [0.5, 1], [1, 1]], render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 } },
+    { id: 'stain', phase: 'loop', ...at, ...held, size: 1.5, colorOverLifetime: flatC(EARTH[1], 0.7), render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 } },
+    { id: 'stain_out', phase: 'outro', ...at, ...outro, size: 1.5, colorOverLifetime: [{ t: 0, color: EARTH[1], a: 0.7 }, { t: 1, color: EARTH[1], a: 0 }], sizeOverLifetime: [[0, 1], [1, 0.7]], render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 } },
     // Proc: a dark crack ring snaps out along the ground.
     {
       id: 'crack', phase: 'proc', ...at, loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 1, lifetime: 0.4, size: 1.9,

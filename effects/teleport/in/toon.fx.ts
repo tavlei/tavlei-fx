@@ -81,7 +81,7 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.8]], render: ALPHA('flash'),
   }),
   em({
-    id: 'fl_twinkles', phase: 'anticipation', lifetime: [0.18, 0.24], size: [0.16, 0.24], maxParticles: 8, rate: 22, loop: true, bursts: [{ time: 0, count: 2 }],
+    id: 'fl_twinkles', phase: 'anticipation', lifetime: [0.18, 0.24], size: [0.24, 0.32], maxParticles: 8, rate: 22, loop: true, bursts: [{ time: 0, count: 2 }],
     shape: { type: 'sphere', radius: 0.55 }, space: 'world', rotation: [-20, 20], speed: -1,
     sizeOverLifetime: [[0, 0.3], [0.25, 1.15], [1, 0]], render: ALPHA('star'),
   }),
@@ -98,7 +98,7 @@ const emitters: Emitter[] = [
     shape: { type: 'sphere', radius: 0.8 }, space: 'world', speed: -2.6, sizeOverLifetime: [[0, 0.8], [1, 1]], render: ALPHA('disc'),
   }),
   em({
-    id: 'gather', phase: 'anticipation', lifetime: [0.2, 0.24], size: [0.06, 0.09], maxParticles: 10, bursts: [{ time: 0.05, count: 8 }],
+    id: 'gather', phase: 'anticipation', lifetime: [0.2, 0.24], size: [0.09, 0.13], maxParticles: 10, bursts: [{ time: 0.05, count: 8 }],
     shape: { type: 'sphere', radius: 0.9 }, space: 'world', speed: -3.4, sizeOverLifetime: [[0, 0.6], [1, 1]], render: ALPHA('disc'),
   }),
   // The star pops over the point just before the slit opens, then collapses into it over three frames.

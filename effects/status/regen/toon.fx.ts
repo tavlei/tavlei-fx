@@ -32,7 +32,7 @@ const held = (id: string, size: number, color: Gradient): Emitter[] => {
   };
   return [
     { ...base, id, phase: 'loop', loop: true, lifetime: 0.1, rate: 20, bursts: [{ time: 0, count: 1 }] },
-    { ...base, id: `${id}_out`, phase: 'outro', loop: false, lifetime: 0.4, rate: 0, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: [[0, 1], [0.6, 0.85], [1, 0]] },
+    { ...base, id: `${id}_out`, phase: 'outro', loop: false, lifetime: 0.6, rate: 0, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: [[0, 1], [0.8, 1], [1, 0.6]] },
   ];
 };
 
@@ -75,7 +75,7 @@ export default defineEffect({
     {
       // The climbing ring: one per beat (1.0 s, two per loop period), thin, pale, narrowing as it climbs.
       id: 'climb_back', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2,
-      lifetime: 0.8, speed: 0, size: 1.05, rate: 1, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', velocity: [0, 1.6, 0],
+      lifetime: 0.8, speed: 0, size: 1.03, rate: 1, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', velocity: [0, 1.6, 0],
       colorOverLifetime: bandsAt([[0, N[0], 0.7], [0.6, N[0], 0.45], [0.85, N[0], 0.15]]),
       sizeOverLifetime: [[0, 0.6], [0.15, 1.05], [0.3, 1], [1, 0.75]],
       render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
@@ -114,7 +114,7 @@ export default defineEffect({
     {
       // Round motes drifting up, smaller than the sparkles.
       id: 'motes', phase: 'loop', anchor: 'source', loop: true, maxParticles: 20,
-      lifetime: [0.9, 1.2], speed: 0, size: [0.05, 0.07], rate: 15, bursts: [{ time: 0, count: 5 }], shape: { type: 'sphere', radius: 0.5 }, space: 'world',
+      lifetime: [0.9, 1.2], speed: 0, size: [0.05, 0.07], rate: 8, bursts: [{ time: 0, count: 5 }], shape: { type: 'sphere', radius: 0.5 }, space: 'world',
       velocity: [0, 0.8, 0], noise: { strength: 0.3, frequency: 1.5, scrollSpeed: 0.5, octaves: 1 },
       colorOverLifetime: rise(), sizeOverLifetime: [[0, 0.4], [0.2, 1], [1, 0]],
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },

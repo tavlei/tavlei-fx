@@ -38,9 +38,9 @@ jobs:
     key:
       id: zone/wall
       style: toon
-    renderedHash: 856004571cd277ef07eaf4a43720779e17791fe8a7c586a272f5fc012d6a93c8
-    rounds: 1
-    state: critic
+    renderedHash: d0b314e72fff7f741bf63574b6048498c09845b8b722f09662a89783e54acbf0
+    rounds: 3
+    state: escalated
   - cells:
       - dash/leap:fire:toon:basic
       - dash/leap:lightning:toon:basic
@@ -65,7 +65,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 5.77% on light vs 6.25% on dark (need >=
+      - detail: "peak frame_07.png: coverage 6.16% on light vs 6.57% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -73,9 +73,9 @@ jobs:
     key:
       id: dash/leap
       style: toon
-    renderedHash: b2d9db8c9316ed1aa532125581faba434d5e8babfd2d22f88fa4c263fbf81aff
-    rounds: 1
-    state: critic
+    renderedHash: 9b7feee3d51bd6ccef80ce05eda71a9977cf4dbc165a89b3ac6fe3c61213e5f8
+    rounds: 3
+    state: passed
   - cells:
       - weather/ash:fire:toon:idle
     checks:
@@ -91,13 +91,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.648, coverageRatio 0.923, histDistance 0.049
+      - detail: gridIou 0.618, coverageRatio 0.956, histDistance 0.042
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 9.78% on light vs 7.63% on dark (need >=
+      - detail: "peak frame_03.png: coverage 12.51% on light vs 13.10% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -105,9 +105,9 @@ jobs:
     key:
       id: weather/ash
       style: toon
-    renderedHash: b9a9f7957e47b9dd044f49c07d5404e9b54c9feba16fa00d7dbc2d6aedaabc52
-    rounds: 1
-    state: critic
+    renderedHash: 0097f3e118b419f05865e51b8291a1ec2d06cbe7565c81b9d77e90272efd9ecd
+    rounds: 3
+    state: escalated
   - cells:
       - teleport/in:lightning:toon:basic
       - teleport/in:arcane:toon:basic
@@ -140,9 +140,9 @@ jobs:
     key:
       id: teleport/in
       style: toon
-    renderedHash: 0e29bebcd22ae6061bfc80d0d4e7e34cef000cb19d43792f47ea9122856888b6
-    rounds: 1
-    state: critic
+    renderedHash: 5012f1271b01be46a4fad5b57f5ea19c68054b2086d78747a3c5fa8efc4a7750
+    rounds: 3
+    state: passed
   - cells:
       - teleport/out:lightning:toon:basic
       - teleport/out:arcane:toon:basic
@@ -167,7 +167,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 4.12% on light vs 4.10% on dark (need >=
+      - detail: "peak frame_02.png: coverage 4.93% on light vs 5.12% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -175,9 +175,9 @@ jobs:
     key:
       id: teleport/out
       style: toon
-    renderedHash: 93d22bf47a6dc8c58e775c93089e5d2099bc4496a125162e2b9c1f5a248dd2a6
-    rounds: 1
-    state: critic
+    renderedHash: a689bc45cf218c6d8d190a31e04c90491dd4f1bb398398e6ce81ffbe7656a54f
+    rounds: 3
+    state: escalated
   - cells:
       - heal/bloom:holy:toon:defensive
       - heal/bloom:nature:toon:defensive
@@ -226,13 +226,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.784, coverageRatio 0.986, histDistance 0.034
+      - detail: gridIou 0.834, coverageRatio 0.968, histDistance 0.028
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 6.08% on light vs 5.56% on dark (need >=
+      - detail: "peak frame_01.png: coverage 6.16% on light vs 5.70% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -240,9 +240,9 @@ jobs:
     key:
       id: status/regen
       style: toon
-    renderedHash: b59f24db8c9696be395176c2d464fa1701d4dd4d3e8ceec6b197fa59c6b0119b
-    rounds: 1
-    state: critic
+    renderedHash: e8f7fca8586ec7d4d62805db6e39befc1f7093301572c6b1c90c7b21ebe82a67
+    rounds: 3
+    state: escalated
   - cells:
       - status/root:nature:toon:basic
     checks:
@@ -258,13 +258,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.970, coverageRatio 0.978, histDistance 0.016
+      - detail: gridIou 0.986, coverageRatio 0.986, histDistance 0.019
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 4.71% on light vs 2.98% on dark (need >=
+      - detail: "peak frame_02.png: coverage 5.76% on light vs 5.08% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -272,9 +272,9 @@ jobs:
     key:
       id: status/root
       style: toon
-    renderedHash: 9c94bcdbeac5db376e1c350e573a366122e1614bbef21b750e6eca4c40eabb69
-    rounds: 1
-    state: critic
+    renderedHash: f61c0722aa021bae5a0a1fe303e8b7e3300af963c91b094b57386a23e883655c
+    rounds: 3
+    state: passed
   - cells:
       - spawn/respawn:holy:toon:basic
     checks:
@@ -328,7 +328,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 10.45% on light vs 10.44% on dark (need >=
+      - detail: "peak frame_03.png: coverage 10.43% on light vs 10.55% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -336,8 +336,8 @@ jobs:
     key:
       id: spawn/beam_in
       style: toon
-    renderedHash: e4e99165916a6c11e7ca8f2868ad8ab41ba709dca54f9ac2414960fe03a1bc26
-    rounds: 1
-    state: critic
+    renderedHash: 588029e649d4089f26f660767b5707b2f8b9991b4b726bc2b239025a028ea2d5
+    rounds: 3
+    state: escalated
 localFilter: on
 style: toon

@@ -58,12 +58,12 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     inner: flatC(p[2], 1),
   };
   const g: Record<string, Gradient> = {
-    floor: flatC(p[1], 0.35),
-    floor_in: flatC(p[1], 0.35),
-    floor_out: flatC(p[1], 0.35),
-    floor_core: flatC(p[2], 0.3),
-    floor_core_in: flatC(p[2], 0.3),
-    floor_core_out: flatC(p[2], 0.3),
+    floor: flatC(p[1], 0.6),
+    floor_in: flatC(p[1], 0.6),
+    floor_out: flatC(p[1], 0.6),
+    floor_core: flatC(p[2], 0.55),
+    floor_core_in: flatC(p[2], 0.55),
+    floor_core_out: flatC(p[2], 0.55),
     base_outline: flatC(p[0], 0.95),
     base: flatC(p[3], 1),
     rings: bandsAt([[0, p[3], 0.9], [0.35, p[2], 0.8], [0.7, p[1], 0.55]]),

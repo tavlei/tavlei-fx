@@ -28,9 +28,9 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const only = (el: string, els: string[], g: Gradient): Gradient => (els.includes(el) ? g : g.map((k) => ({ ...k, a: 0 })));
 
 const look = (p: Palette, el: string): Record<string, Gradient> => ({
-  crouch_back: bandsAt([[0, p[0], 0], [0.2, p[0], 0.9], [0.75, p[1], 0.8]]),
-  crouch: bandsAt([[0, p[2], 0], [0.2, p[2], 0.95], [0.75, p[3], 1]]),
-  kick_dust: bandsAt([[0, p[1], 0.7], [0.4, p[1], 0.5], [0.75, p[0], 0.3]]),
+  crouch_back: bandsAt([[0, p[0], 0.9], [0.75, p[1], 0.8]]),
+  crouch: bandsAt([[0, p[2], 0.95], [0.75, p[3], 1]]),
+  kick_dust: bandsAt([[0, p[1], 1], [0.45, p[0], 1], [0.8, p[0], 0.6]]),
   trail_back: bandsAt([[0, p[0], 1], [0.55, p[0], 0.8], [0.8, p[0], 0.4]]),
   trail: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.65, p[1], 0.6]]),
   ghosts_back: bandsAt([[0, p[0], 0.9], [0.5, p[0], 0.6], [0.8, p[0], 0.25]]),
@@ -43,7 +43,7 @@ const look = (p: Palette, el: string): Record<string, Gradient> => ({
   land_ring: bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.45, p[1], 0.8], [0.7, p[1], 0.4]]),
   land_star_back: bandsAt([[0, p[0], 1], [0.7, p[1], 0.7]]),
   land_star: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 0.8]]),
-  land_dust: bandsAt([[0, p[1], 0.8], [0.35, p[1], 0.6], [0.7, p[0], 0.35]]),
+  land_dust: bandsAt([[0, p[1], 1], [0.4, p[0], 1], [0.75, p[0], 0.6]]),
 });
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k)]));
@@ -71,11 +71,11 @@ const emitters: Emitter[] = [
   // they shrink to a taper.
   em({
     id: 'trail_back', phase: 'travel', anchor: 'projectile', loop: true, rate: 110, bursts: [], maxParticles: 60,
-    lifetime: 0.42, size: 0.36, space: 'world', sizeOverLifetime: [[0, 1], [0.6, 0.75], [1, 0.3]], render: ALPHA('disc'),
+    lifetime: 0.42, size: 0.36, space: 'world', sizeOverLifetime: [[0, 1], [0.6, 0.85], [1, 0.6]], render: ALPHA('disc'),
   }),
   em({
     id: 'trail', phase: 'travel', anchor: 'projectile', loop: true, rate: 110, bursts: [], maxParticles: 60,
-    lifetime: 0.4, size: 0.27, space: 'world', sizeOverLifetime: [[0, 1], [0.6, 0.75], [1, 0.3]], render: ALPHA('disc'),
+    lifetime: 0.4, size: 0.27, space: 'world', sizeOverLifetime: [[0, 1], [0.6, 0.85], [1, 0.6]], render: ALPHA('disc'),
   }),
   // Afterimages: aimed crescents (open side back) dropped along the arc, popping big and fading in steps.
   em({
