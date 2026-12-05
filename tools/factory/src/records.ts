@@ -52,15 +52,35 @@ export const CriticResult = z
   });
 export type CriticResult = z.infer<typeof CriticResult>;
 
+/** Extra record of the Jev critic: the raw probabilities behind every score and check, latency and cost. */
+export const ReviewDetail = z.object({
+  /** score question -> level (1-10) -> probability. */
+  scoreProbabilities: z.record(z.string(), z.record(z.string(), z.number())).optional(),
+  /** score question -> probability-weighted level (1-10, fractional). */
+  scorePositions: z.record(z.string(), z.number()).optional(),
+  /** score question -> confidence reported by the model. */
+  scoreConfidence: z.record(z.string(), z.number()).optional(),
+  /** noul question -> probability of yes. */
+  noul: z.record(z.string(), z.number()).optional(),
+  usage: z.object({ inputTokens: z.number(), outputTokens: z.number(), costUsd: z.number().nullable() }).optional(),
+  latencyMs: z.number().optional(),
+});
+export type ReviewDetail = z.infer<typeof ReviewDetail>;
+
+/**
+ * One critic's review of one variant in one round. `local` and `jev` are first filters: their `verdict: "pass"` means
+ * "handed to the Opus critic", never "reviewed". Only an `opus` pass makes a variant reviewed.
+ */
 export const Review = z.object({
   v: z.literal(1),
   key: VariantKey,
   fxHash: str,
   round,
-  critic: z.enum(['local', 'opus']),
+  critic: z.enum(['local', 'jev', 'opus']),
   model: str,
   at: str,
   result: z.union([CriticResult, z.object({ error: str })]),
+  detail: ReviewDetail.optional(),
 });
 export type Review = z.infer<typeof Review>;
 
