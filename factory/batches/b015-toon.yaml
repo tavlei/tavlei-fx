@@ -33,8 +33,8 @@ jobs:
       id: status/shock
       style: toon
     renderedHash: 8b4d25f09b7a898ac44bd77ee9174086709655e6305c6a4c061b3ee7a855097a
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - weather/storm:lightning:toon:idle
     checks:
@@ -60,13 +60,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: weather/storm
       style: toon
     renderedHash: 898cfbd9425a22f636b26f276c8318d0e74f4b177740f236099f59fdeff8f702
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - pickup/chest_open:holy:toon:basic
     checks:
@@ -97,8 +97,8 @@ jobs:
       id: pickup/chest_open
       style: toon
     renderedHash: 34f638aa5420966c690700db044cefc789b8ea1df94f944e5f0a71a31139f39c
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - pickup/heart:holy:toon:idle
     checks:
