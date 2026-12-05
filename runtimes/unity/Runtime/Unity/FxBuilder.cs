@@ -140,9 +140,10 @@ namespace Tavlei.Fx
             var r = ps.GetComponent<ParticleSystemRenderer>();
             var material = MaterialFor(fx, em, element, path);
             r.sharedMaterial = material;
-            // Draw order is emitter order (as the web batches). Emitters overlap, so sorting by camera distance
-            // alone leaves the order to chance (burn: outer licks drawn over the inner flame in parity batch 1).
-            r.sortingOrder = index;
+            // Draw order is render.order, then emitter order (as the web batches; Core LayerOrder). Emitters overlap, so
+            // sorting by camera distance alone leaves the order to chance (burn: outer licks drawn over the inner flame
+            // in parity batch 1). Order 0 keeps sortingOrder = index.
+            r.sortingOrder = LayerOrder.SortingOrder(em.Render.Order, index);
             r.shadowCastingMode = ShadowCastingMode.Off;
             r.receiveShadows = false;
             r.minParticleSize = 0f;
