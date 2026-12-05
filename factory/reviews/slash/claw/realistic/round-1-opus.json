@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:25:24.761Z",
+  "critic": "opus",
+  "fxHash": "96b206155e171d00619d1de81ac3666fc5b8121ba574c65a170e01df71dd98fa",
+  "key": {
+    "id": "slash/claw",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/claw",
+    "fixes": [
+      {
+        "change": "Vary the four parallel claw streaks (frames 3-6) in length, spacing, curve and timing; they are identical and perfectly parallel.",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Replace the four round smoke blobs set in a cross (frames 7-12) with an irregular dust wisp along the claw path.",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add a brief near-white contact flash at frame 3 so the hit is brighter than the orange streak body.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Four identical parallel streaks appear at frame 3 and fade cleanly by frame 8. The trailing smoke is four round blobs in a cross pattern (frames 7-12) that looks placed, not physical. Frame 3 has no flash brighter than the orange streaks.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

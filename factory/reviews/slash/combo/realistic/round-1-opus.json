@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:25:20.272Z",
+  "critic": "opus",
+  "fxHash": "f558c3170f6f0280598e12d3085f78470532a3c98484875b3b07ac30fdf45508",
+  "key": {
+    "id": "slash/combo",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/combo",
+    "fixes": [
+      {
+        "change": "Remove the serrated sawtooth edge on the third swing (frames 5-6, and the comb-like flames in the fire tint frame 5); erode the edge with noise instead.",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Replace the star-shaped contact flash in the lightning tint (frames 2-6) and the stray straight line at the top of frame 4 with an irregular burst.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "Darken and light the lingering dust puff (frames 7-12) so it is clearly lower value than the swings.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Three swings read well with a clear peak at frame 5 and dust lingering to frame 12. Frame 5-6 blades have a serrated sawtooth edge (fire tint shows comb-shaped flames), and frame 4 has a detached straight line at the top. Lightning tint uses star flashes in frames 2-6.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
