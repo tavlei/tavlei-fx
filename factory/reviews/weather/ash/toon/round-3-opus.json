@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:53:40.009Z",
+  "critic": "opus",
+  "fxHash": "0097f3e118b419f05865e51b8291a1ec2d06cbe7565c81b9d77e90272efd9ecd",
+  "key": {
+    "id": "weather/ash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/ash",
+    "fixes": [
+      {
+        "change": "Spread the emitter into a wide flat volume above the view with a clear downward drift; now every frame (1-12) is a round ball of dots with no direction, so it reads as a burst cloud, not falling ash.",
+        "criterion": "readability",
+        "layer": null
+      },
+      {
+        "change": "Cut embers to one hue (orange) with one darker band and lower count; yellow, orange and red embers plus two greys (frames 3-5, 9-12) give 5+ colours and the embers out-shine the ash that should be the primary.",
+        "criterion": "value_colour",
+        "layer": "sparks"
+      },
+      {
+        "change": "Thin the smoke puffs and dense centre cluster (frames 4, 8, 9) and vary fall speed per flake so the loop shows drift and flutter instead of a static, evenly dense mass.",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "Every frame (1-12) shows the same dense spherical cluster with a brighter centre, so the weather read (ash falling over a scene) and any direction of motion are missing; on the light sheet the flakes turn dark and stay readable (frames 1-12). Embers in three hues (yellow frames 1-2, orange/red frames 3-5, 9-12) plus light grey flakes and grey puffs exceed the 2-4 colour rule, and the coloured embers, not the ash, are the focal accents. Shapes are hard-edged, puffs are flat lobed alpha, and no popping or seam jump is visible between frames 12 and 1.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 5,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present (n/a for a loop)",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay (ambient weather does not out-shine gameplay)",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
