@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:40:27.915Z",
+  "critic": "opus",
+  "fxHash": "0d9a6d02d56d8e01c80f68a0d7944aad2cd3ad6ab999ee07b449edb5e2684595",
+  "key": {
+    "id": "pickup/xp_orb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/xp_orb",
+    "fixes": [
+      {
+        "change": "Keep the orbiting crescent one hue and value: it jumps between magenta, lilac and dark violet frame to frame (f7, f8, f10, f11); the dark violet crescent (f8, f11) outweighs the core.",
+        "criterion": "value_colour",
+        "layer": "crescent"
+      },
+      {
+        "change": "Rotate the crescent steadily around the orb so the idle reads as spin; now its angle and colour change at random (f5-f12) and read as flicker.",
+        "criterion": "timing_weight",
+        "layer": "crescent"
+      },
+      {
+        "change": "Spawn the rising streaks above the orb, not over it (f2), and give them hard tips; they read as soft scratches (f3-f4).",
+        "criterion": "technical",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Readable banded orb with a clear ring flash (f1) and rising streaks (f2-f4). The orbiting crescent changes colour and angle randomly (f8 dark violet, f10 lilac, f11 dark violet), so the idle flickers instead of spinning. A dark soft shadow sits under the orb (f5-f12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
