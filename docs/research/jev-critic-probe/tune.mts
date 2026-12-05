@@ -2,7 +2,7 @@
 // Usage (repo root):
 //   npx tsx docs/research/jev-critic-probe/tune.mts run <set> <refDir> [runs=2] [capUsd=5]
 //   npx tsx docs/research/jev-critic-probe/tune.mts score <refDir> [set,set,...]
-// <refDir> is the critic-reference folder (inputs.json + sheets/, branch critic-reference, PR #150). Raw responses go to
+// <refDir> is the critic-reference folder, docs/reports/2026-12-05-critic-reference on main (#150): inputs.json + sheets/. Raw responses go to
 // docs/research/jev-critic-probe/tuning/<set>/<variant>-run<n>.json and are reused: a file that exists is never re-sent.
 // The key is read from the file named by env OPENROUTER_KEY_FILE (default: the studio secrets folder), never printed.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
