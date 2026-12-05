@@ -9,7 +9,11 @@ export const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'expected a colour like
 export const vec2 = z.tuple([num, num]);
 export const vec3 = z.tuple([num, num, num]);
 
-/** Unity's Gradient holds at most 8 colour keys; every engine follows the same limit. */
+/**
+ * Engine limit, not ours: Unity's Gradient holds at most 8 colour keys and 8 alpha keys,
+ * and every engine follows the same limit so one FXIR plays everywhere. A hard band needs 2 keys, so a stepped (toon)
+ * gradient gets at most 4 bands; more bands need a texture ramp.
+ */
 export const MAX_GRADIENT_KEYS = 8;
 
 /** `number` or `[min, max]` with min <= max. */
@@ -31,7 +35,7 @@ export const CurveSchema = z
 export const GradientSchema = z
   .array(z.strictObject({ t: unit, color: hex, a: unit }))
   .min(1)
-  .max(MAX_GRADIENT_KEYS, `a gradient has at most ${MAX_GRADIENT_KEYS} keys (Unity limit); merge or drop keys`)
+  .max(MAX_GRADIENT_KEYS, `a gradient has at most ${MAX_GRADIENT_KEYS} keys: Unity's Gradient holds ${MAX_GRADIENT_KEYS} colour keys and ${MAX_GRADIENT_KEYS} alpha keys, so this is an engine limit. Merge or drop keys; a hard band takes 2 keys (at most ${MAX_GRADIENT_KEYS / 2} bands). For more bands use a texture ramp: a 256x1 strip under textures/ with the bands baked in`)
   .refine((k) => k.every((key, i) => i === 0 || key.t >= k[i - 1]!.t), {
     message: 'gradient keys must be in ascending t order',
   });
