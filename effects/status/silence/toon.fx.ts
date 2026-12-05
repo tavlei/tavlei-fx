@@ -1,8 +1,9 @@
 // status/silence, toon, arcane: a silenced unit. Loop: a muted mark hangs above the head: a "no" sign, a flat ring and
 // a slash across it, each in three hard bands (violet outline, magenta body, pale pink core line), with tiny rune
-// sparkles winking round it. Twice a second a thin ring ripples out of the mark,
-// and muffled sound arcs try to get out of the mouth, ")" right and "(" left in turn: each grows out a little and is
-// squeezed shut. Proc (the silence lands or is re-applied): a seal stamp: a big pale ring slams down onto the
+// sparkles winking round it. Twice a second a thin ring ripples out of the mark. At the mouth a muffled sound wave,
+// one symmetric "(( ))" shape: a pair of arcs, left and right together, every 0.3 s, each pair widening outward and
+// fading in steps, so a bright inner pair always sits inside a dimmer outer one. Beside the head little music notes
+// (a magenta head on a violet stem) pop up and float, left and right in turn, then break into falling shards. Proc (the silence lands or is re-applied): a seal stamp: a big pale ring slams down onto the
 // mark, a near-white pop, a ring wave, small lilac dust puffs squirt out sideways and rune sparks fly. Outro: a small
 // seal stamp the other way: the mark flashes pale, swells and snaps shut, a last small ring and motes. Basic tier:
 // small, low saturation. Distinct from status/sleep (lilac mist and Zzz) and status/charm (hearts).
@@ -78,18 +79,53 @@ const slashSub = (k: 'o' | 'b' | 'c'): Emitter => {
   });
 };
 
-/** Muffled sound arcs from the mouth: a thin flat arc (crescent mesh, 70 degrees, round the mouth point) to the right,
- * then to the left, two per beat a few frames apart (")" then "))"); each grows out and is squeezed shut. */
+/** The muffled sound wave at the mouth: a pair of flat arcs (crescent meshes round the mouth point), right and left
+ * together, a pair every WAVE seconds living two of them: each widens out and fades in flat alpha steps, so at any time
+ * a bright inner pair sits inside a dim outer one, "(( ))", the same shape on every frame. */
 const MOUTH: Vec3 = [0, 0.42, 0];
-const ARC_BEATS = { r: [0, 0.6, 1.2], l: [0.3, 0.9, 1.5] } as const;
-const hush: [number, number][] = [[0, 0.55], [0.15, 1.05], [0.5, 1.3], [0.68, 1.4], [0.8, 0.9], [1, 0]];
+const WAVE = 0.3;
 const arcSub = (side: 'r' | 'l'): Emitter => subOf({
-  id: `arc_${side}`, lifetime: 0.5, size: 0.3, maxParticles: 4, rotation3d: [90, 0, side === 'r' ? 0 : 180], textureSheet: FLAT,
-  bursts: [{ time: 0, count: 1 }, { time: 0.09, count: 1 }],
-  colorOverLifetime: bandsAt([[0, A[3], 1], [0.15, A[2], 1], [0.7, LILAC[2], 1]]),
-  sizeOverLifetime: hush,
-  render: { mode: 'mesh', mesh: { procedural: 'crescent', radius: 1, width: 0.3, arc: 90, segments: 16 }, texture: 'disc', blend: 'alpha',
+  id: `arc_${side}`, lifetime: 2 * WAVE, size: 0.24, maxParticles: 3, rotation3d: [90, 0, side === 'r' ? 0 : 180], textureSheet: FLAT,
+  colorOverLifetime: bandsAt([[0, A[3], 1], [0.2, A[2], 1], [0.45, A[2], 0.7], [0.7, LILAC[2], 0.4]]),
+  sizeOverLifetime: [[0, 0.7], [0.1, 1], [1, 1.5]],
+  render: { mode: 'mesh', mesh: { procedural: 'crescent', radius: 1, width: 0.3, arc: 100, segments: 16 }, texture: 'disc', blend: 'alpha',
     intensity: 1, cull: 'none' },
+});
+
+/** Music notes beside the head: a disc head with a stem on its right (a stretched band riding along with it), rising
+ * straight up; as the head dies a carrier waiting at that point breaks it into shards (sub chains are one level deep).
+ * One note alive per side, left and right in turn. A break that falls past the loop end wraps to the loop start. */
+const NOTE = { l: [-0.5, 0.5, 0] as Vec3, r: [0.46, 0.6, 0] as Vec3 };
+const NOTE_BEATS = { l: [0, 0.6, 1.2], r: [0.3, 0.9, 1.5] } as const;
+const NOTE_V: Vec3 = [0, 0.32, 0];
+const NOTE_LIFE = 0.5;
+const NOTE_HEAD = 0.16;
+const LOOP_SPAN = LOOP_END - T0;
+const breakBursts = (side: 'l' | 'r') =>
+  NOTE_BEATS[side].map((t) => ({ time: +((t + NOTE_LIFE) % LOOP_SPAN).toFixed(4), count: 1 })).sort((a, b) => a.time - b.time);
+const STEM = { w: 0.05, len: 0.3, dx: 0.06 } as const;
+/** Note pop, hold, a quick wobble as it cracks, then it breaks (the shards take over). */
+const notePop: [number, number][] = [[0, 0.3], [0.12, 1.2], [0.24, 0.95], [0.32, 1], [0.78, 1], [0.86, 1.12], [1, 1.05]];
+const noteHead = (side: 'l' | 'r'): Emitter => subOf({
+  id: `note_${side}`, lifetime: NOTE_LIFE, size: NOTE_HEAD, maxParticles: 1, velocity: NOTE_V, rotation: -20,
+  colorOverLifetime: bandsAt([[0, A[3], 1], [0.12, A[2], 1]]),
+  sizeOverLifetime: notePop,
+  render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 8 },
+});
+const noteStem = (side: 'l' | 'r'): Emitter => subOf({
+  // length = size + speed * stretch; the stem hangs down from its spawn point (the band's head) as the note rises.
+  id: `stem_${side}`, lifetime: NOTE_LIFE, size: STEM.w, maxParticles: 1, velocity: NOTE_V,
+  colorOverLifetime: bandsAt([[0, A[3], 1], [0.12, A[1], 1]]),
+  sizeOverLifetime: notePop,
+  render: { mode: 'stretched', stretch: +((STEM.len - STEM.w) / NOTE_V[1]).toFixed(3), texture: 'disc', blend: 'alpha', intensity: 1, order: 8 },
+});
+const shards = (side: 'l' | 'r'): Emitter => subOf({
+  // The broken note: small crescent shards that spring apart and fall, fading in steps.
+  id: `shards_${side}`, lifetime: [0.32, 0.4], size: [0.1, 0.13], speed: [0.8, 1.1], maxParticles: 4, rotation: [0, 360],
+  shape: { type: 'circle', radius: 0.04 }, gravity: 2.2, bursts: [{ time: 0, count: 3 }],
+  colorOverLifetime: bandsAt([[0, A[2], 1], [0.4, A[2], 0.75], [0.7, LILAC[2], 0.45]]),
+  sizeOverLifetime: [[0, 1.1], [1, 0.6]],
+  render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1, order: 8 },
 });
 
 const emitters: Emitter[] = [
@@ -97,8 +133,14 @@ const emitters: Emitter[] = [
   carrier('mark_seed', MARK, ['ring_o', 'ring_b', 'ring_c', 'runes'], { phase: 'loop', loop: true, bursts: beats(PERIOD) }),
   carrier('slash_seed', add(MARK, SLASH_HEAD), ['slash_o', 'slash_b', 'slash_c'], { phase: 'loop', loop: true, bursts: beats(PERIOD) }),
   carrier('ripple_seed', MARK, ['ripple'], { phase: 'loop', loop: true, bursts: beats(0.6) }),
-  ...(['r', 'l'] as const).map((side) => carrier(`arc_${side}_seed`, MOUTH, [`arc_${side}`], { phase: 'loop', loop: true,
-    bursts: ARC_BEATS[side].map((time) => ({ time, count: 1 })) })),
+  carrier('wave_seed', MOUTH, ['arc_r', 'arc_l'], { phase: 'loop', loop: true, bursts: beats(WAVE) }),
+  ...(['l', 'r'] as const).flatMap((side) => [
+    carrier(`note_${side}_seed`, NOTE[side], [`note_${side}`], { phase: 'loop', loop: true, bursts: NOTE_BEATS[side].map((time) => ({ time, count: 1 })) }),
+    carrier(`stem_${side}_seed`, add(NOTE[side], [STEM.dx, STEM.len - STEM.w / 2, 0]), [`stem_${side}`],
+      { phase: 'loop', loop: true, bursts: NOTE_BEATS[side].map((time) => ({ time, count: 1 })) }),
+    carrier(`shards_${side}_seed`, add(NOTE[side], [0, NOTE_V[1] * NOTE_LIFE, 0]), [`shards_${side}`],
+      { phase: 'loop', loop: true, bursts: breakBursts(side) }),
+  ]),
   carrier('stamp_seed', MARK, ['stamp_line', 'stamp', 'stamp_pop', 'stamp_wave', 'stamp_dust', 'stamp_sparks'], { phase: 'proc', bursts: [{ time: 0, count: 1 }] }),
   carrier('outro_seed', MARK, ['end_pop', 'end_ring', 'end_wave', 'end_motes'], { phase: 'outro', bursts: [{ time: 0, count: 1 }] }),
 
@@ -170,8 +212,9 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.95], [0.35, 1.12], [1, 0]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 7 },
   }),
-  // Muffled sound arcs.
+  // The muffled sound wave, then the notes (stems, heads, shards).
   arcSub('r'), arcSub('l'),
+  noteStem('l'), noteStem('r'), noteHead('l'), noteHead('r'), shards('l'), shards('r'),
   subOf({
     // Tiny rune sparkles wink round the mark.
     id: 'runes', lifetime: [0.4, 0.5], size: [0.07, 0.09], maxParticles: 6, bursts: [{ time: 0, count: 1 }, { time: 0.15, count: 1 }], rotation: [-15, 15],

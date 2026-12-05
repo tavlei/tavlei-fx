@@ -3,7 +3,7 @@
 // tubes in hard toon bands: a dark cool-slate outline, a mid slate-blue body and a thin near-white core, so it reads on
 // dark and light ground alike. A number pops in with a squash and stretch (vertical bars stretch, horizontal bars
 // squash less; overshoot, undershoot, settle), its body flashing near-white on the peak, the brightest frame. Then it
-// settles to slate-blue, rises and slows, and fades out over its last frames while it shrinks.
+// settles to slate-blue, rises and slows, and fades out over its last three frames while it shrinks in steps.
 // Behind each pop (secondary): fast slate speed ticks flung out past the numeral and a few star sparks that arc down;
 // residue: small slate motes drift up after it. Outro: the last number fades; a few motes lift; nothing new pops.
 //
@@ -30,8 +30,9 @@ const LOOP_END = 2.5;
 const END = 3.0;
 /** Carrier flight time (s). */
 const SEED = 0.05;
-/** Life of a number (s): it spans six render frames (frames every 0.25 s). */
-const LIFE = 1.5;
+/** Life of a number (s): seven render frames (frames every 0.25 s), so the "74" (popped at 1.25 s) still shows,
+ * faint and small, on the last frame; the falloff spans three frames (life 0.61, 0.76, 0.90). */
+const LIFE = 1.75;
 /** One inner cell of a 4 x 4 sheet over `disc` lies inside the disc, so a mesh draws one flat colour edge to edge. */
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 /** Seven-segment half height (m) and the half widths of the outline, body and core tubes. */
@@ -69,18 +70,19 @@ const NUMS: Num[] = [
 const RISE = 1.0;
 const SLOW = 0.7;
 
-/** Peak of the pop at 0.05 of the life (the first render frame after a pop, which comes SEED after the burst). Vertical bars stretch, horizontal bars
- * squash (grow less), then they swap on the rebound and settle; the number shrinks as it fades. */
-const POP_V: [number, number][] = [[0, 0.3], [0.05, 1.27], [0.12, 0.88], [0.2, 1.05], [0.28, 1], [0.66, 1], [0.84, 0.86], [1, 0.6]];
-const POP_H: [number, number][] = [[0, 0.3], [0.05, 1.16], [0.12, 1.02], [0.2, 0.98], [0.28, 1], [0.66, 1], [0.84, 0.86], [1, 0.6]];
-/** Falloff over the last two render frames: the value steps down (darker body, light core) at 0.7, then the
- * body and core go half see-through at 0.86 while it shrinks, over an opaque outline. Opaque before that:
- * overlapping tube halves would show darker joints under a long alpha fade. */
+/** Peak of the pop at 0.045 of the life (the first render frame after a pop, which comes SEED after the burst).
+ * Vertical bars stretch, horizontal bars squash (grow less), then they swap on the rebound and settle; over the last
+ * three frames the number shrinks in steps as it fades. */
+const POP_V: [number, number][] = [[0, 0.3], [0.045, 1.27], [0.1, 0.88], [0.17, 1.05], [0.24, 1], [0.56, 1], [0.61, 0.93], [0.76, 0.78], [0.9, 0.58], [1, 0.45]];
+const POP_H: [number, number][] = [[0, 0.3], [0.045, 1.16], [0.1, 1.02], [0.17, 0.98], [0.24, 1], [0.56, 1], [0.61, 0.93], [0.76, 0.78], [0.9, 0.58], [1, 0.45]];
+/** Falloff over the last three render frames: the value steps down (darker body, light core) and goes slightly
+ * see-through at 0.58, the outline follows at 0.7, and from 0.8 all of it is faint while it shrinks. Opaque before
+ * that: overlapping tube halves would show darker joints under a long alpha fade. */
 const LOOK = {
   // Peak: light slate-blue body with a white core (brightest frame), then the mid slate-blue body.
-  line: bandsAt([[0, S[0], 1]]),
-  body: bandsAt([[0, '#d6e1f3', 1], [0.16, S[2], 1], [0.7, S[1], 1], [0.86, S[1], 0.55]]),
-  core: bandsAt([[0, '#ffffff', 1], [0.2, S[4], 1], [0.7, S[3], 1], [0.86, S[3], 0.55]]),
+  line: bandsAt([[0, S[0], 1], [0.7, S[0], 0.7], [0.85, S[0], 0.3]]),
+  body: bandsAt([[0, '#d6e1f3', 1], [0.14, S[2], 1], [0.58, S[1], 0.8], [0.8, S[1], 0.25]]),
+  core: bandsAt([[0, '#ffffff', 1], [0.17, S[4], 1], [0.58, S[3], 0.8], [0.8, S[3], 0.25]]),
 };
 const R = { line: R_LINE, body: R_BODY, core: R_CORE } as const;
 const ORDER = { line: 1, body: 2, core: 3 } as const;

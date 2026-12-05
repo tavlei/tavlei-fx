@@ -1,16 +1,15 @@
-// status/madness, toon, fire: a unit in a rage. Loop: a flame crown burns on top of the head (one tall tongue built from
-// four hard bands: dark red outside, orange, yellow, a cream core low in it), flicking sparks and leaving sparse warm
-// grey puffs; anger-vein marks (four red crescents bowed in to a point, the cartoon "throbbing vein") beat on the
-// temples like a pulse, left and right in turn: each pops in with an overshoot, throbs once and snaps shut. A low red
-// glow sits behind the crown. Proc (the rage starts or is re-applied): a rage flare at the head: a cream six-ray
-// flash, fat burst lines shooting up and out, a red ring snapping out, the crown flaring tall, sparks. Outro: the crown
-// gutters out into warm grey puffs. Basic tier: small, low saturation. Distinct from status/burn (licks over the whole
-// body): everything here sits on the head.
+// status/madness, toon, fire: a unit gone mad. Loop: a mad vortex spins above the head: three tapered fire arms
+// (dark red inner band under an orange face) curl round a yellow eye whose red pupil darts about; the vortex turns in
+// stepped 40-degree jumps (three arm states, five a second) and flicks sparks. Anger-vein marks (four red crescents
+// bowed in to a point, the cartoon "throbbing vein") beat on the temples like a pulse, left and right in turn. A low red
+// glow sits behind the vortex. Proc (the madness starts or is re-applied): a rage flare at the head: a cream six-ray
+// flash, fat burst lines shooting up and out, a red ring that snaps out and fades over three frames, sparks. Outro: the
+// vortex winds down (the arms shrink in stepped beats) into warm grey puffs. Basic tier: small, low saturation.
+// Distinct from status/burn (licks over the whole body) and status/confuse: everything here sits on the head.
 //
 // Keep one carrier alive per carrier emitter: with several alive, the web renders fired death subs at other carriers'
-// mid-flight positions (between the unit centre and the head). So the crown is one carrier per BEAT whose sub emitters
-// run their own burst streams at the head.
-// How things sit on the head: an unseen carrier flies from the unit centre to the head in SEED seconds (`carry`) and
+// mid-flight positions (between the unit centre and the head).
+// How things sit on the head: an unseen carrier flies from the unit centre to its point in SEED seconds (`carry`) and
 // fires its death sub emitters there. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
@@ -54,21 +53,11 @@ const carrier = (id: string, offset: Vec3, subs: string[], o: Partial<Emitter>):
   colorOverLifetime: bandsAt([[0, F[4], 0]]), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 }, ...o,
 });
 
-/** Crown carrier period (s): LOOP_END is four of them, so the streams run through the loop seam unbroken. */
+/** Glow carrier period (s): LOOP_END is four of them, so the streams run through the loop seam unbroken. */
 const BEAT = LOOP_END / 4;
 /** A sub stream: `perSecond` single bursts over one BEAT after its trigger. */
 const stream = (perSecond: number) =>
   Array.from({ length: Math.round(BEAT * perSecond) }, (_, i) => ({ time: +(i / perSecond).toFixed(4), count: 1 }));
-
-const flame = { material: 'flame', blend: 'alpha' as const, intensity: 1, texture: 'disc' as const };
-/** A crown band: discs born at the head that rise, accelerate and shrink, stretched into a tongue. */
-const band = (id: string, o: { life: number; size: [number, number]; v: number; g: number; stretch: number; colors: Gradient; order?: number; max: number; bursts: Emitter['bursts']; r: number }): Emitter =>
-  subOf({
-    id, bursts: o.bursts, shape: { type: 'sphere', radius: o.r }, lifetime: [o.life * 0.9, o.life], size: o.size, maxParticles: o.max, velocity: [0, o.v, 0], gravity: o.g,
-    noise: { strength: 0.12, frequency: 1.4, scrollSpeed: 1, octaves: 1 },
-    colorOverLifetime: o.colors, sizeOverLifetime: [[0, 0.75], [0.1, 1], [1, 0.08]],
-    render: { mode: 'stretched', stretch: o.stretch, ...flame, ...(o.order ? { order: o.order } : {}) },
-  });
 
 /** One vein piece band: a crescent at a diagonal of the mark, bowed in towards the centre. */
 const PIECES = [45, 135, 225, 315];
@@ -82,49 +71,70 @@ const piece = (v: string, k: number, band: 'o' | 'f'): Emitter => subOf({
 });
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
-const CROWN = ['c_outer', 'c_mid', 'c_inner', 'c_core'];
+/** The vortex centre, above the head. */
+const EYE: Vec3 = [HEAD[0], HEAD[1] + 0.28, HEAD[2]];
+/** Vortex arms: crescent meshes (radius R, tapered width) on circles whose centres sit D from the eye, three arms
+ * 120 degrees apart. The vortex shows one of three arm STATES at a time, each turned 40 degrees on (three-fold
+ * symmetry, so three states make a full turn), for SPIN seconds. */
+const ARM = { D: 0.08, R: 0.22, arc: 200, w: { o: 0.12, f: 0.07 } } as const;
+const SPIN = 0.2;
+const STATES = 3;
+const armAngle = (k: number, s: number) => 120 * k + 40 * s;
+const armAt = (k: number, s: number): Vec3 => {
+  const a = rad(armAngle(k, s));
+  return [EYE[0] + ARM.D * Math.cos(a), EYE[1] + ARM.D * Math.sin(a), EYE[2]];
+};
+const ARM_COLOR = { o: F[1], f: F[2] } as const;
+/** One arm band of one state; `outro` arms wind down (stepped shrink) instead of holding. */
+const armSub = (k: number, s: number, b: 'o' | 'f', outro = false): Emitter => subOf({
+  id: `${outro ? 'o_' : ''}arm_${k}${s}${b}`, lifetime: outro ? 0.36 : SPIN + 1 / 60, size: 1, maxParticles: 2,
+  rotation3d: [90, 90 + armAngle(k, s), 0],
+  colorOverLifetime: bandsAt(outro ? [[0, ARM_COLOR[b], 1], [0.6, b === 'o' ? F[1] : F[1], 1]] : [[0, ARM_COLOR[b], 1]]),
+  ...(outro ? { sizeOverLifetime: [[0, 1], [0.25, 1], [0.26, 0.72], [0.5, 0.72], [0.51, 0.42], [0.75, 0.42], [0.76, 0.15], [1, 0]] as [number, number][] } : {}),
+  render: { mode: 'mesh', mesh: { procedural: 'crescent', radius: ARM.R, width: ARM.w[b], arc: ARM.arc, segments: 20 }, texture: 'disc',
+    blend: 'alpha', intensity: 1, cull: 'none', order: b === 'o' ? 1 : 2 },
+});
+const loopBursts = (s: number) =>
+  Array.from({ length: Math.round(LOOP_END / (SPIN * STATES)) }, (_, n) => ({ time: +(s * SPIN + n * SPIN * STATES).toFixed(4), count: 1 }));
+const ARMS = [0, 1, 2].flatMap((k) => [0, 1, 2].map((s) => ({ k, s })));
 
 const emitters: Emitter[] = [
   // --- carriers (unseen) ---
-  // One crown carrier every BEAT seconds; each fires the crown's sub streams, which run for BEAT seconds at the head.
-  carrier('crown_seed', HEAD, ['glow', 'smoke', ...CROWN, 'sparks'], { phase: 'loop', loop: true, maxParticles: 1,
+  // One centre carrier every BEAT seconds: the glow, the eye and the sparks run for BEAT seconds at the vortex.
+  carrier('eye_seed', EYE, ['glow', 'eye', 'pupil', 'sparks'], { phase: 'loop', loop: true, maxParticles: 1,
     bursts: [0, 1, 2, 3].map((i) => ({ time: i * BEAT, count: 1 })) }),
+  // One carrier per arm and state, at the arm's circle centre; each state shows for SPIN seconds in turn.
+  ...ARMS.map(({ k, s }) => carrier(`arm_seed_${k}${s}`, armAt(k, s), [`arm_${k}${s}o`, `arm_${k}${s}f`],
+    { phase: 'loop', loop: true, maxParticles: 1, bursts: loopBursts(s) })),
   ...VEINS.flatMap((v) => PIECES.map((deg, k) => carrier(`vein_${v.id}${k}`,
     [v.at[0] + PIECE * Math.cos(rad(deg)), v.at[1] + PIECE * Math.sin(rad(deg)), 0], [`vein_${v.id}${k}o`, `vein_${v.id}${k}f`],
     { phase: 'loop', loop: true, maxParticles: 2, bursts: v.times.map((time) => ({ time, count: 1 })) }))),
-  // Proc: the rage flare at the head; the crown flares tall for a moment.
+  // Proc: the rage flare at the head.
   carrier('flare_seed', HEAD, ['flare_flash', 'flare_ring', 'flare_lines', 'flare_sparks'], { phase: 'proc', maxParticles: 1, bursts: [{ time: 0, count: 1 }] }),
-  carrier('flare_crown', HEAD, ['f_tongue'], { phase: 'proc', maxParticles: 1, bursts: [{ time: 0, count: 1 }] }),
-  // Outro: the crown gutters (a few small dying tongues) into puffs.
-  carrier('outro_seed', HEAD, ['o_tongue', 'o_smoke'], { phase: 'outro', maxParticles: 1, bursts: [{ time: 0, count: 1 }] }),
+  // Outro: the vortex winds down (next arm state, stepped shrink) into puffs.
+  ...[0, 1, 2].map((k) => carrier(`o_arm_seed_${k}`, armAt(k, 0), [`o_arm_${k}0o`, `o_arm_${k}0f`],
+    { phase: 'outro', maxParticles: 1, bursts: [{ time: 0, count: 1 }] })),
+  carrier('outro_seed', EYE, ['o_eye', 'o_smoke'], { phase: 'outro', maxParticles: 1, bursts: [{ time: 0, count: 1 }] }),
 
   // --- visible layers, back to front ---
   subOf({
-    // Low red glow behind the crown: the only soft layer.
-    id: 'glow', bursts: stream(6), lifetime: 0.5, size: [0.8, 0.9], maxParticles: 6,
-    colorOverLifetime: [{ t: 0, color: F[1], a: 0 }, { t: 0.3, color: F[2], a: 0.14 }, { t: 0.7, color: F[2], a: 0.14 }, { t: 1, color: F[1], a: 0 }],
+    // Low red glow behind the vortex: the only soft layer.
+    id: 'glow', bursts: stream(6), lifetime: 0.5, size: [0.9, 1.0], maxParticles: 6,
+    colorOverLifetime: [{ t: 0, color: F[1], a: 0 }, { t: 0.3, color: F[2], a: 0.12 }, { t: 0.7, color: F[2], a: 0.12 }, { t: 1, color: F[1], a: 0 }],
     sizeOverLifetime: [[0, 0.9], [0.5, 1.05], [1, 0.95]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
   }),
   subOf({
-    // Sparse warm grey puffs above the crown: hidden inside the flame at first, then small lobed puffs drifting up.
-    id: 'smoke', bursts: stream(3), shape: { type: 'sphere', radius: 0.08 }, lifetime: [0.75, 0.85], size: [0.16, 0.2], maxParticles: 4, rotation: [0, 360], velocity: [0, 0.85, 0],
-    noise: { strength: 0.25, frequency: 1, scrollSpeed: 0.5, octaves: 1 },
-    colorOverLifetime: bandsAt([[0, SMOKE[0], 0.8], [0.7, SMOKE[1], 0.6]]),
-    sizeOverLifetime: [[0, 0], [0.4, 0], [0.48, 0.9], [1, 1.3]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, material: 'smoke' },
-  }),
-  subOf({
-    id: 'o_smoke', bursts: [{ time: 0.04, count: 3 }, { time: 0.16, count: 2 }], shape: { type: 'sphere', radius: 0.1 }, lifetime: [0.5, 0.6], size: [0.22, 0.28], maxParticles: 6, rotation: [0, 360], velocity: [0, 0.7, 0],
+    id: 'o_smoke', bursts: [{ time: 0.1, count: 3 }, { time: 0.22, count: 2 }], shape: { type: 'sphere', radius: 0.12 }, lifetime: [0.4, 0.5], size: [0.2, 0.26], maxParticles: 6, rotation: [0, 360], velocity: [0, 0.6, 0],
     colorOverLifetime: bandsAt([[0, SMOKE[0], 0.75], [0.6, SMOKE[1], 0.5]]),
-    sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 1.3]],
+    sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 1.25]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, material: 'smoke' },
   }),
   subOf({
-    // Proc: a red ring snaps out round the head and fades over a few frames.
-    id: 'flare_ring', lifetime: 0.32, size: 1.5, maxParticles: 1,
-    colorOverLifetime: bandsAt([[0, F[3], 1], [0.3, F[2], 0.8], [0.65, F[1], 0.4]]),
-    sizeOverLifetime: [[0, 0.25], [0.3, 0.95], [1, 1.15]],
+    // Proc: a red ring snaps out round the head and fades in steps over three frames.
+    id: 'flare_ring', lifetime: 0.6, size: 1.5, maxParticles: 1,
+    colorOverLifetime: bandsAt([[0, F[3], 1], [0.2, F[2], 0.85], [0.45, F[1], 0.6], [0.7, F[1], 0.35]]),
+    sizeOverLifetime: [[0, 0.25], [0.15, 0.95], [1, 1.25]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   subOf({
@@ -135,27 +145,44 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.6], [0.15, 1.2], [1, 0.3]],
     render: { mode: 'stretched', stretch: 0.07, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
-  // Crown bands, outside in: dark red, orange, yellow, cream.
-  band('c_outer', { bursts: stream(70), r: 0.12, life: 0.5, size: [0.3, 0.34], v: 0.5, g: -3.6, stretch: 0.13, max: 60, colors: bandsAt([[0, F[2], 1], [0.4, F[1], 1]]) }),
-  band('f_tongue', { bursts: [{ time: 0, count: 8 }, { time: 0.06, count: 6 }, { time: 0.12, count: 4 }], r: 0.12, life: 0.45, size: [0.38, 0.44], v: 0.9, g: -3, stretch: 0.14, max: 20, colors: bandsAt([[0, F[4], 1], [0.2, F[3], 1], [0.45, F[2], 1], [0.75, F[1], 1]]) }),
-  band('o_tongue', { bursts: [{ time: 0, count: 4 }, { time: 0.08, count: 3 }], r: 0.1, life: 0.35, size: [0.18, 0.22], v: 0.4, g: -2.5, stretch: 0.12, max: 8, colors: bandsAt([[0, F[2], 1], [0.4, F[1], 1]]) }),
-  band('c_mid', { bursts: stream(60), r: 0.09, life: 0.4, size: [0.24, 0.27], v: 0.45, g: -3.4, stretch: 0.12, max: 48, colors: bandsAt([[0, F[2], 1]]) }),
-  band('c_inner', { bursts: stream(55), r: 0.06, life: 0.3, size: [0.18, 0.2], v: 0.4, g: -3, stretch: 0.1, max: 32, colors: bandsAt([[0, F[3], 1]]) }),
-  band('c_core', { bursts: stream(45), r: 0.04, life: 0.2, size: [0.13, 0.15], v: 0.35, g: -2.4, stretch: 0.08, max: 16, colors: bandsAt([[0, F[4], 1]]) }),
+  // Vortex arms: dark red bands (order 1) under orange faces (order 2).
+  ...ARMS.map(({ k, s }) => armSub(k, s, 'o')),
+  ...[0, 1, 2].map((k) => armSub(k, 0, 'o', true)),
+  ...ARMS.map(({ k, s }) => armSub(k, s, 'f')),
+  ...[0, 1, 2].map((k) => armSub(k, 0, 'f', true)),
+  subOf({
+    // The mad eye at the centre: a yellow disc (yellow, not cream, so it holds on a light ground; order 3) ...
+    id: 'eye', bursts: [{ time: 0, count: 1 }, { time: 0.2, count: 1 }], lifetime: 0.26, size: 0.15, maxParticles: 3,
+    colorOverLifetime: bandsAt([[0, F[3], 1]]),
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 3 },
+  }),
+  subOf({
+    id: 'o_eye', lifetime: 0.36, size: 0.15, maxParticles: 1,
+    colorOverLifetime: bandsAt([[0, F[4], 1], [0.3, F[3], 1]]),
+    sizeOverLifetime: [[0, 1], [0.3, 1.2], [0.5, 0.8], [1, 0]],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 3 },
+  }),
+  subOf({
+    // ... and its red pupil, darting to a new spot ten times a second (order 4).
+    id: 'pupil', bursts: Array.from({ length: 5 }, (_, i) => ({ time: +(i * 0.1).toFixed(4), count: 1 })), lifetime: 0.1, size: 0.065, maxParticles: 3,
+    shape: { type: 'circle', radius: 0.03 },
+    colorOverLifetime: bandsAt([[0, F[1], 1]]),
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 4 },
+  }),
   subOf({
     // Proc: the cream six-ray flash on the head, the brightest frame of the effect.
     id: 'flare_flash', lifetime: 0.16, size: 1.0, maxParticles: 1, rotation: 12,
     colorOverLifetime: bandsAt([[0, F[4], 1], [0.35, F[3], 1], [0.7, F[2], 0.8]]),
     sizeOverLifetime: [[0, 0.4], [0.25, 1.15], [1, 0.8]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 5 },
   }),
   // Anger veins: outline crescents (order 1) under the face crescents (order 2).
   ...VEINS.flatMap((v) => PIECES.map((_, k) => piece(v.id, k, 'o'))),
   ...VEINS.flatMap((v) => PIECES.map((_, k) => piece(v.id, k, 'f'))),
   subOf({
-    // Sparks flicked off the crown.
-    id: 'sparks', bursts: stream(7), lifetime: [0.4, 0.55], size: [0.06, 0.08], speed: [0.6, 1.1], maxParticles: 6, rotation: [-20, 20],
-    shape: { type: 'cone', angle: 35, radius: 0.05 }, velocity: [0, 0.8, 0], gravity: 1.5,
+    // Sparks flung off the spinning arms.
+    id: 'sparks', bursts: stream(7), lifetime: [0.4, 0.55], size: [0.06, 0.08], speed: [0.8, 1.2], maxParticles: 6, rotation: [-20, 20],
+    shape: { type: 'circle', radius: 0.26 }, velocity: [0, 0.4, 0], gravity: 1.5,
     colorOverLifetime: bandsAt([[0, F[4], 1], [0.35, F[3], 1], [0.7, F[2], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [0.7, 0.9], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
@@ -184,8 +211,7 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: { fire: { gradients: {} } },
   materials: {
-    // Hard, unlit flame bands; `soft` fades them where they cut into the unit's head.
-    flame: { nodes: [{ node: 'soft', distance: 0.15 }] },
+    // `soft` fades the puffs where they cut into the unit's head.
     smoke: { nodes: [{ node: 'soft', distance: 0.3 }] },
   },
   emitters,

@@ -1,13 +1,12 @@
 // screen/vignette, toon (blood, neutral; basic): a full-view edge cue, played at the centre of the view and facing the
-// camera. Intro: two flat ring bands snap in from outside the frame (overshoot, then settle): a dark outer band that
-// fills every corner and a mid band round all four edges. Then the splat: round drops of the mid colour pop out of the
-// band's inner edge at fixed places (lobes of the band) with a few loose satellite drops inside, each with a thin
-// lighter lip on its inner side. Loop: twice per loop the bands beat inward (a heartbeat) and the drops splat again;
-// blood drips run down from the upper lobes and flecks flick off the lower ones, neutral twinkles small clean sparks at
-// the lobe tips. Outro: the bands let go outward and fade; the drops sag back.
+// camera. Three stepped bands of the mid colour (a solid outer step that fills every corner, a mid step, a faint inner
+// step) frame the view; round drops of the mid colour sit on the inner edge with a few loose satellite drops inside,
+// each with a thin lighter lip on its inner side. The loop runs from the first frame (prewarmed): twice per loop the
+// bands beat inward (a heartbeat) and the drops splat again; blood drips run down from the upper lobes and flecks
+// flick off the lower ones, neutral twinkles small clean sparks at the lobe tips. Outro: the bands let go outward and
+// the drops sag, both fading in three steps.
 //
-// The two bands are mesh rings (only the band's own pixels are drawn), not filled quads: the old version stacked 3-4
-// full-view ring quads and read 15.6 view areas of overdraw.
+// The bands are mesh rings, edge to edge (only the band's own pixels are drawn, each once), not filled quads.
 //
 // Sized for the render rig (camera 6 m from the effect, 40 degree vertical fov, a square view: the view's half-height is
 // 2.19 m, its corners 3.09 m from the centre). In a game, play it at a point on the camera's view axis at that distance
@@ -31,15 +30,19 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
-const INTRO = 0.25;
-const LOOP_END = 2.05;
+/** Loop from the first frame (prewarmed: the bands and the splat are already there at frame 1), then the outro. */
+const LOOP_END = 1.95;
 const END = 2.55;
-/** Loop period: the bands and lobes are re-issued, with a beat, once per PERIOD (two per loop). */
-const PERIOD = 0.9;
-/** Dark outer band (m): past the corners even at the deepest beat. */
-const DARK: [number, number] = [2.04, 3.6];
-/** Mid band (m): reaches every edge of the view. */
-const BODY: [number, number] = [1.7, 2.12];
+const OUTRO = END - LOOP_END;
+/** Loop period: the drops are re-issued, with a beat, once per PERIOD (two per loop). */
+const PERIOD = LOOP_END / 2;
+/** Stepped vignette bands (m) [inner, outer radius, alpha]: a faint inner step, a mid step, a solid outer step that
+ * fills every corner (corners at 3.09 m) even at the deepest beat. Edge to edge, so each pixel draws once. */
+const BANDS: [id: string, r0: number, r1: number, a: number][] = [
+  ['edge', 2.5, 3.6, 1],
+  ['mid', 2.08, 2.5, 0.72],
+  ['inner', 1.7, 2.08, 0.42],
+];
 
 /** Stands a flat (XZ) mesh up facing the camera, spun `yaw` degrees counter-clockwise from +X (3 o'clock). */
 const stand = (yaw: number): [number, number, number] => [90, yaw, 0];
@@ -50,7 +53,7 @@ const mesh = (m: { procedural: 'ring'; inner: number; outer: number; segments: n
   render: { mode: 'mesh' as const, mesh: m, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const },
 });
 /** A unit ring (outer radius 1) scaled by `size` to the band [r0, r1]. */
-const ringMesh = ([r0, r1]: [number, number]) => mesh({ procedural: 'ring', inner: r0 / r1, outer: 1, segments: 96 });
+const ringMesh = (r0: number, r1: number) => mesh({ procedural: 'ring', inner: r0 / r1, outer: 1, segments: 96 });
 
 function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size'> & Partial<Emitter>): Emitter {
   return {
@@ -59,15 +62,19 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size'> & Partial<Emi
   } as Emitter;
 }
 
-/** Heartbeat: each re-issued copy closes in a little and settles (the copy under it holds the old edge). */
-const BEAT: [number, number][] = [[0, 1], [0.06, 0.95], [0.18, 0.99], [0.28, 1], [1, 1]];
-/** One band: snaps in during the intro, re-issued every PERIOD in the loop, lets go in the outro. */
-const band = (id: string, r: [number, number]): Emitter[] => {
-  const base = { size: r[1], rotation3d: stand(0), ...ringMesh(r) };
+/** Size keys in seconds over a life of `life` s. */
+const secs = (life: number, keys: [number, number][]): [number, number][] => keys.map(([t, v]) => [Math.min(1, t / life), v]);
+/** Heartbeat, twice per loop: the bands close in a little and settle. One band particle per loop cycle (no overlapping
+ * copies, so the translucent steps never double up). */
+const BAND_LIFE = LOOP_END + 0.04;
+const beat = (t: number): [number, number][] => [[t, 1], [t + 0.06, 0.95], [t + 0.18, 0.99], [t + 0.28, 1]];
+const BEAT = secs(BAND_LIFE, [...beat(0), ...beat(PERIOD), [BAND_LIFE, 1]]);
+/** One band: held through the loop, then lets go outward over the outro in three fading steps. */
+const band = ([id, r0, r1]: (typeof BANDS)[number]): Emitter[] => {
+  const base = { size: r1, rotation3d: stand(0), ...ringMesh(r0, r1) };
   return [
-    em({ id: `${id}_in`, phase: 'intro', lifetime: INTRO + 0.04, ...base, sizeOverLifetime: [[0, 1.35], [0.5, 0.95], [0.75, 1.01], [1, 1]] }),
-    em({ id, phase: 'loop', loop: true, lifetime: PERIOD + 0.04, rate: 1 / PERIOD, ...base, sizeOverLifetime: BEAT }),
-    em({ id: `${id}_off`, phase: 'outro', lifetime: 0.45, ...base, sizeOverLifetime: [[0, 1], [0.12, 0.96], [1, 1.35]] }),
+    em({ id, phase: 'loop', loop: true, lifetime: BAND_LIFE, ...base, sizeOverLifetime: BEAT }),
+    em({ id: `${id}_off`, phase: 'outro', lifetime: OUTRO, ...base, sizeOverLifetime: [[0, 1], [0.12, 0.97], [1, 1.25]] }),
   ];
 };
 
@@ -101,29 +108,36 @@ const sub = (o: Parameters<typeof em>[0]): Emitter => {
   return { ...e, sub: true };
 };
 const disc = (order = 0) => ({ mode: 'billboard' as const, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, order });
-/** Drop `i`: a carrier per beat for the lip (under) and one for the drop (over, order 1), each to its own centre. */
-const drop = ([deg, r, d]: [number, number, number], i: number): Emitter[] =>
-  ([[`lip${i}`, d, LIP * Math.min(1, d / 0.4), 0], [`drop${i}`, d, 0, 1]] as const).flatMap(([id, size, inward, order]) => [
-    em({
-      id: `${id}_go`, phase: 'loop', loop: true, lifetime: CARRIER, size: 0.01, velocity: carry(at(deg, r, inward), CARRIER),
-      bursts: [{ time: 0.01, count: 1 }, { time: PERIOD + 0.01, count: 1 }], subEmitters: [{ trigger: 'death', emitter: id }],
-      render: disc(),
-    }),
-    sub({ id, lifetime: PERIOD + 0.04, size: quad(size), sizeOverLifetime: SPLAT, render: disc(order) }),
-  ]);
+/** On stop the splat does not vanish: a copy of every drop, lip and glint takes over and shrinks and fades in three
+ * steps over the outro (full, then 0.6, then 0.28 alpha on frames 10-12 of the sheet), sagging into the band. */
+const SAG: [number, number][] = [[0, 1], [0.3, 0.84], [0.65, 0.58], [1, 0.3]];
+/** A carrier to `pos` and its sub: in the loop one per beat, in the outro one at its start (the `_off` copy). */
+const placed = (id: string, pos: [number, number, number], delay: number, s: Omit<Parameters<typeof em>[0], 'id' | 'phase' | 'lifetime'> & { lifetime: number }, order: number): Emitter[] => [
+  em({
+    id: `${id}_go`, phase: 'loop', loop: true, lifetime: CARRIER, size: 0.01, velocity: carry(pos, CARRIER),
+    bursts: [{ time: delay, count: 1 }, { time: PERIOD + delay, count: 1 }], subEmitters: [{ trigger: 'death', emitter: id }],
+    render: disc(),
+  }),
+  sub({ ...s, id, render: disc(order) }),
+  em({
+    id: `${id}_offgo`, phase: 'outro', lifetime: CARRIER, size: 0.01, velocity: carry(pos, CARRIER),
+    bursts: [{ time: 0, count: 1 }], subEmitters: [{ trigger: 'death', emitter: `${id}_off` }], render: disc(),
+  }),
+  sub({ ...s, id: `${id}_off`, lifetime: OUTRO - CARRIER, sizeOverLifetime: SAG, render: disc(order) }),
+];
+/** Drop `i`: the lip (under) and the drop (over, order 1), each on its own carrier to its own centre. */
+const drop = ([deg, r, d]: [number, number, number], i: number): Emitter[] => [
+  ...placed(`lip${i}`, at(deg, r, LIP * Math.min(1, d / 0.4)), 0.01, { lifetime: PERIOD + 0.04, size: quad(d), sizeOverLifetime: SPLAT }, 0),
+  ...placed(`drop${i}`, at(deg, r), 0.01, { lifetime: PERIOD + 0.04, size: quad(d), sizeOverLifetime: SPLAT }, 1),
+];
 
 /** Glint: a small near-white fleck on each big drop, up and in from its centre (a wet toon highlight). */
 const GLINTS = DROPS.filter(([, , d]) => d > 0.4);
 const glints: Emitter[] = GLINTS.flatMap(([deg, r, d], i) => {
   const [x, y] = at(deg, r, d * 0.22);
-  return [
-    em({
-      id: `glint${i}_go`, phase: 'loop', loop: true, lifetime: CARRIER, size: 0.01, velocity: carry([x - d * 0.12, y + d * 0.14, 0], CARRIER),
-      bursts: [{ time: 0.06, count: 1 }, { time: PERIOD + 0.06, count: 1 }], subEmitters: [{ trigger: 'death', emitter: `glint${i}` }],
-      render: disc(),
-    }),
-    sub({ id: `glint${i}`, lifetime: PERIOD - 0.03, size: quad(d * 0.17), sizeOverLifetime: [[0, 0.3], [0.08, 1.2], [0.16, 1], [0.85, 1], [1, 0.5]], render: disc(1) }),
-  ];
+  return placed(`glint${i}`, [x - d * 0.12, y + d * 0.14, 0], 0.06, {
+    lifetime: PERIOD - 0.03, size: quad(d * 0.17), sizeOverLifetime: [[0, 0.3], [0.08, 1.2], [0.16, 1], [0.85, 1], [1, 0.5]],
+  }, 1);
 });
 
 /** The big lobes drip (blood) or twinkle (neutral) from their inner tip, between beats. */
@@ -138,9 +152,8 @@ const tipCarriers: Emitter[] = TIPS.map(([deg, r, d], i) =>
 );
 
 const emitters: Emitter[] = [
-  // Back to front: the dark corner band, the mid band, the drop lips, then (order 1) the drops and the small bits.
-  ...band('dark', DARK),
-  ...band('body', BODY),
+  // Back to front: the three stepped bands, the drop lips, then (order 1) the drops and the small bits.
+  ...BANDS.flatMap(band),
   ...DROPS.flatMap(drop),
   ...glints,
   ...tipCarriers,
@@ -162,24 +175,31 @@ const emitters: Emitter[] = [
 
 const look = (p: Palette, blood: boolean): Record<string, Gradient> => {
   const flat = (c: string, a = 1) => bandsAt([[0, c, a]]);
-  const off = (c: string) => bandsAt([[0, c, 1], [0.35, c, 0.6], [0.7, c, 0.25]]);
+  /** Outro fade in three steps (frames 10, 11, 12 of the sheet land in one each). */
+  const off = (c: string, a = 1) => bandsAt([[0, c, a], [0.35, c, a * 0.6], [0.7, c, a * 0.28]]);
+  /** Both the loop copy and its `_off` copy; the carriers draw nothing. */
+  const pair = (id: string, c: string, lip = false) => {
+    out[id] = flat(c);
+    // Drops shrink (SAG) more than they fade. The lip goes after the first step: a translucent lip under a translucent
+    // drop would show as a second, offset disc.
+    out[`${id}_off`] = lip ? bandsAt([[0, c, 1], [0.35, c, 0]]) : bandsAt([[0, c, 1], [0.35, c, 0.85], [0.7, c, 0.5]]);
+    out[`${id}_go`] = flat(p[0], 0);
+    out[`${id}_offgo`] = flat(p[0], 0);
+  };
   const out: Record<string, Gradient> = {
-    dark_in: flat(p[0]), dark: flat(p[0]), dark_off: off(p[0]),
-    body_in: flat(p[1]), body: flat(p[1]), body_off: off(p[1]),
     drips: blood ? bandsAt([[0, p[2], 1], [0.7, p[1], 1]]) : flat(p[2], 0),
     flecks: blood ? bandsAt([[0, p[2], 1], [0.6, p[1], 1]]) : flat(p[2], 0),
     sparks: blood ? flat(p[4], 0) : bandsAt([[0, p[4], 1], [0.5, p[3], 1], [0.8, p[3], 0.5]]),
   };
+  for (const [id, , , a] of BANDS) {
+    out[id] = flat(p[1], a);
+    out[`${id}_off`] = off(p[1], a);
+  }
   DROPS.forEach((_, i) => {
-    out[`lip${i}`] = flat(p[blood ? 2 : 3]);
-    out[`drop${i}`] = flat(p[1]);
-    out[`lip${i}_go`] = flat(p[0], 0);
-    out[`drop${i}_go`] = flat(p[0], 0);
+    pair(`lip${i}`, p[blood ? 2 : 3], true);
+    pair(`drop${i}`, p[1]);
   });
-  GLINTS.forEach((_, i) => {
-    out[`glint${i}_go`] = flat(p[0], 0);
-    out[`glint${i}`] = flat(p[blood ? 3 : 4]);
-  });
+  GLINTS.forEach((_, i) => pair(`glint${i}`, p[blood ? 3 : 4]));
   TIPS.forEach((_, i) => {
     out[`tip${i}_go`] = flat(p[0], 0);
   });
@@ -196,8 +216,7 @@ export default defineEffect({
   duration: END,
   seed: 1,
   phases: [
-    { name: 'intro', start: 0, end: INTRO },
-    { name: 'loop', start: INTRO, end: LOOP_END },
+    { name: 'loop', start: 0, end: LOOP_END },
     { name: 'outro', start: LOOP_END, end: END },
   ],
   motion: { kind: 'none' },
