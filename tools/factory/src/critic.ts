@@ -4,18 +4,19 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BatchManifest, CriticResult, criticPasses, readRecord, Review, writeRecord } from './records';
 import type { Rules, VariantKey } from './records';
+import { batchRoot, defaultElement, renderDir } from './layout';
 import { fxHash, repoRoot, variantPath } from './repo';
 
 export type CriticPaths = { darkSheet: string; lightSheet: string; gif: string; checkJson: string };
 
-/** Where a batch keeps the renders a critic looks at (repo-relative, under gitignored out/). Path layout is a guess until T4/T6 fix it. */
-export function criticPaths(batch: string, k: VariantKey): CriticPaths {
-  const d = `out/factory/${batch}/${k.id}/${k.style}`;
-  return { darkSheet: `${d}/sheet-dark.png`, lightSheet: `${d}/sheet-light.png`, gif: `${d}/preview.gif`, checkJson: `${d}/checks.json` };
+/** The renders a critic looks at: the batch layout of T6 (src/layout.ts), defaultElement dir, repo-relative. */
+export function criticPaths(batch: string, k: VariantKey, root: string = repoRoot()): CriticPaths {
+  const d = renderDir(batchRoot(batch), 'web', k, defaultElement(k, root));
+  return { darkSheet: `${d}/sheet.png`, lightSheet: `${d}/light/sheet.png`, gif: `${d}/anim.gif`, checkJson: `${d}/check.json` };
 }
 
 const reviewDir = (k: VariantKey) => `factory/reviews/${k.id}/${k.style}`;
-/** The local filter (T7) writes round-<n>.json via reviewPath; the Opus critic of the same round needs its own file. */
+/** Each critic has its own file per round: round-<n>-local.json, round-<n>-jev.json (first filters) and round-<n>-opus.json. */
 export const opusReviewPath = (k: VariantKey, round: number): string => `${reviewDir(k)}/round-${round}-opus.json`;
 export const criticBriefPath = (batch: string, k: VariantKey, round: number): string =>
   `out/factory/${batch}/critic/${k.id}/${k.style}/round-${round}.md`;
@@ -32,12 +33,13 @@ export function renderCriticBrief(k: VariantKey, round: number, paths: CriticPat
   return tpl.replace(/\{\{(\w+)\}\}/g, (_, n: string) => vars[n] ?? `{{${n}}}`);
 }
 
-/** All reviews of a variant, ordered by round, local before opus within a round. */
+/** All reviews of a variant, ordered by round; first filters (local, jev) before opus within a round. */
 export function loadReviews(root: string, k: VariantKey): Review[] {
   const dir = join(root, reviewDir(k));
   if (!existsSync(dir)) return [];
-  const rs = readdirSync(dir).filter((f) => /^round-\d+(-opus)?\.json$/.test(f)).map((f) => readRecord(join(dir, f), Review));
-  return rs.sort((a, b) => a.round - b.round || (a.critic === b.critic ? 0 : a.critic === 'local' ? -1 : 1));
+  const rank = (c: Review['critic']) => (c === 'opus' ? 2 : c === 'jev' ? 1 : 0);
+  const rs = readdirSync(dir).filter((f) => /^round-\d+(-(opus|jev|local))?\.json$/.test(f)).map((f) => readRecord(join(dir, f), Review));
+  return rs.sort((a, b) => a.round - b.round || rank(a.critic) - rank(b.critic));
 }
 
 const failed = (r: Review): boolean => !('error' in r.result);
@@ -49,21 +51,27 @@ const failed = (r: Review): boolean => !('error' in r.result);
  */
 export function nextStep(reviews: Review[], rules: Pick<Rules, 'maxRounds' | 'critic'>): 'author-fix' | 'opus' | 'pass' | 'escalate' {
   const real = reviews.filter(failed);
-  const last = real[real.length - 1];
-  if (!last) return 'opus';
-  const res = last.result as CriticResult;
-  const ok = criticPasses(res, rules) && res.verdict === 'pass';
-  if (last.critic === 'local' && ok) return 'opus';
-  if (last.critic === 'opus' && ok) return 'pass';
-  return last.round >= rules.maxRounds ? 'escalate' : 'author-fix';
+  const top = real.reduce((m, r) => Math.max(m, r.round), 0);
+  if (!top) return 'opus';
+  const inRound = real.filter((r) => r.round === top);
+  const opus = inRound.find((r) => r.critic === 'opus');
+  const out = (revise: boolean) => (!revise ? null : top >= rules.maxRounds ? 'escalate' : 'author-fix');
+  if (opus) {
+    const res = opus.result as CriticResult;
+    return criticPasses(res, rules) && res.verdict === 'pass' ? 'pass' : (out(true) as 'author-fix' | 'escalate');
+  }
+  // First filters (local VLM, Jev) only decide revise or hand-off, by the filter rule written into their verdict. Any
+  // revise ends the round; a filter pass never passes a variant, only the Opus critic does.
+  const revise = inRound.some((r) => (r.result as CriticResult).verdict !== 'pass');
+  return revise ? (out(true) as 'author-fix' | 'escalate') : 'opus';
 }
 
 /** The round the next critic brief is for: same round after a local pass, else one more than the last real review. */
 export function nextRound(reviews: Review[], rules: Pick<Rules, 'maxRounds' | 'critic'>): number {
   const real = reviews.filter(failed);
-  const last = real[real.length - 1];
-  if (!last) return 1;
-  return nextStep(reviews, rules) === 'opus' ? last.round : last.round + 1;
+  const top = real.reduce((m, r) => Math.max(m, r.round), 0);
+  if (!top) return 1;
+  return nextStep(reviews, rules) === 'opus' ? top : top + 1;
 }
 
 export type Gate = { passRate: number; stop: boolean; finished: number; passed: number };
@@ -123,12 +131,14 @@ export function planCriticBriefs(root: string, m: BatchManifest, rules: Rules, t
   for (const j of m.jobs) {
     if (j.state !== 'critic') continue;
     const rs = loadReviews(root, j.key);
-    if (nextStep(rs, rules) !== 'opus') continue;
+    // State `critic` = the author has fixed after a revise (`author-fix`: next round) or the filter handed over (`opus`).
+    const step = nextStep(rs, rules);
+    if (step === 'pass' || step === 'escalate') continue;
     const round = nextRound(rs, rules);
     if (round > rules.maxRounds) continue;
     out.push({
       key: j.key, round, path: criticBriefPath(m.batch, j.key, round),
-      text: renderCriticBrief(j.key, round, criticPaths(m.batch, j.key), templateRoot, rules.maxRounds),
+      text: renderCriticBrief(j.key, round, criticPaths(m.batch, j.key, root), templateRoot, rules.maxRounds),
     });
   }
   return out;

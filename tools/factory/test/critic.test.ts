@@ -95,6 +95,16 @@ describe('recordReview', () => {
   });
 });
 
+describe('planCriticBriefs after an author fix', () => {
+  it('a job back in state critic after a round-1 revise gets a round-2 brief (a Jev or local revise too)', () => {
+    const root = mkdtempSync(join(tmpdir(), 'fx-t7-'));
+    const m: BatchManifest = { v: 1, batch: 'b1', style: 'toon', created: 'x', branch: 'b1', localFilter: 'off',
+      jobs: [{ key, cells: [], state: 'critic', rounds: 1 }] };
+    writeRecord(join(root, 'factory/reviews/projectile/fireball/toon/round-1-jev.json'), { ...review(1, 'local', BAD), critic: 'jev' });
+    expect(planCriticBriefs(root, m, R, repoRoot()).map((p) => p.round)).toEqual([2]);
+  });
+});
+
 describe('critic brief', () => {
   const paths = criticPaths('b1', key);
   it('is for a fresh agent: rubric, style guide, files, JSON-only, frames-only', () => {

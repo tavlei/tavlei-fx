@@ -9,7 +9,7 @@ import { fxHash, parityPath, variantPath } from '../../factory/src/repo';
 export type Candidate = {
   key: { id: string; style: string };
   fxHash: string;
-  /** Paths below are relative to outRoot (`web/<id>/<style>/<element>/...`), null if the render is missing. */
+  /** Paths below are relative to outRoot (T6 layout, tools/factory/src/layout.ts: `web/<id>/<style>/<element>/...`), null if the render is missing. */
   webSheet: string | null;
   unitySheet: string | null;
   gif: string | null;
@@ -36,19 +36,22 @@ export function readPicks(repo: string): Pick[] {
   return out;
 }
 
-/** Latest usable review of a variant at its current hash: highest round, Opus before local. */
+/**
+ * Latest Opus review of a variant at its current hash (highest round). Files: round-<n>-opus.json (T8) and the legacy
+ * round-<n>.json. Ruling: only an Opus pass makes a variant reviewed; Jev and local reviews are a first filter.
+ */
 function latestReview(repo: string, id: string, style: string, hash: string): Review | null {
   const base = join(repo, 'factory', 'reviews', id, style);
   let best: Review | null = null;
-  for (const f of files(base).filter((n) => /^round-\d+\.json$/.test(n))) {
+  for (const f of files(base).filter((n) => /^round-\d+(-opus)?\.json$/.test(n))) {
     let r: Review;
     try {
       r = readRecord(join(base, f), Review);
     } catch {
       continue;
     }
-    if (r.fxHash !== hash || 'error' in r.result) continue;
-    if (!best || r.round > best.round || (r.round === best.round && r.critic === 'opus')) best = r;
+    if (r.fxHash !== hash || 'error' in r.result || r.critic !== 'opus') continue;
+    if (!best || r.round > best.round) best = r;
   }
   return best;
 }
