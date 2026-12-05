@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:55:03.415Z",
+  "critic": "opus",
+  "fxHash": "326e6c3681649234eb7c2c58acdc2a4ab7a99bf3d50ceacd7e2da7bffbcf64b5",
+  "key": {
+    "id": "aura/ring",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/ring",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "A flat cel ring with a dark outline, a fat band and a shade floor reads as a ground aura on both backgrounds (2-10); pulses run out on the beat and stars rise (4-10). The outer rune arcs are thin and easy to miss (3-8); the intro snap (1) and the shrink with a star puff (11-12) work.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:17:38.686Z",
+  "critic": "opus",
+  "fxHash": "755c2967917dfca53cfe66436662dab0fcdc0ccfd74df4da00ec7e5d43e68735",
+  "key": {
+    "id": "aura/power",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/power",
+    "fixes": [
+      {
+        "change": "spikes still fill only the top of the oval (2-10) and the intro spikes cluster top-left of the shell (1); the lower body never surges",
+        "criterion": "readability",
+        "layer": "spikes"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Spikes now hold contrast on the light sheet and the loop has no gap (2-10), with streaks and crackles over a solid oval shell. But the spikes still sit in the upper half of the oval in every loop frame (2-10) and the intro burst (1) is off-centre, so the full-body power surge does not read; the solid oval reads more like a mirror than an aura.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
