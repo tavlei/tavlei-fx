@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:51:31.784Z",
+  "critic": "opus",
+  "fxHash": "a689bc45cf218c6d8d190a31e04c90491dd4f1bb398398e6ce81ffbe7656a54f",
+  "key": {
+    "id": "teleport/out",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "teleport/out",
+    "fixes": [
+      {
+        "change": "fade the closing star sparks in value, size and alpha so frame 12 ends empty instead of holding white stars (11-12)",
+        "criterion": "technical",
+        "layer": "sparks"
+      },
+      {
+        "change": "darken and outline the after-ring in frames 7-10 so it stays below the beam value and still reads on the light background",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "shorten or merge the second ring re-expansion (7-8) so the effect has one peak (beam, 3-4) and a single dissipation",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Worst element is lightning: large pure-white stars hold through frames 11-12 after the ring is gone, so the outro is brighter than the beam (3-4) and the sheet does not end on black; arcane shows the same at smaller size (11-12). On the light sheet the after-ring in frames 7-10 has no outline and washes out to near invisible by frame 10 (lightning and arcane). The beam tip is soft and blurred in frames 3-4, and the ring re-expanding in frames 7-8 after the collapse (5-6) gives a second peak instead of a clean exit.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

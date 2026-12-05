@@ -26,6 +26,19 @@ namespace Tavlei.Fx.Testbed.Tests
         [TestCase("sky_strike/lightning_strike", "realistic")]
         [TestCase("explosion/large", "stylized_realistic")]
         [TestCase("smoke_cloud/bomb", "realistic")]
+        [TestCase("portal/vertical", "realistic")]
+        [TestCase("portal/ground", "realistic")]
+        [TestCase("magic_circle/summon", "stylized_realistic")]
+        [TestCase("cast/channel", "stylized_realistic")]
+        [TestCase("cast/charge", "realistic")]
+        [TestCase("projectile/orb", "realistic")]
+        [TestCase("status/shock", "realistic")]
+        [TestCase("environment_loop/torch", "realistic")]
+        [TestCase("nova/pulse", "realistic")]
+        [TestCase("impact/magic", "realistic")]
+        [TestCase("splash/splash", "realistic")]
+        [TestCase("splash/splash", "stylized_realistic")]
+        [TestCase("impact/spark", "realistic")]
         public void Builds_with_its_flipbook_atlas(string id, string style)
         {
             var asset = Resources.Load<TextAsset>(ResourcePaths.Effect(id, style));
