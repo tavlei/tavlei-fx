@@ -44,7 +44,7 @@ jobs:
       style: toon
     renderedHash: 0aa01935a59ce47bf8328e6e69019380071004bd68b2a7486cff1c4e89d98357
     rounds: 3
-    state: critic
+    state: passed
   - cells:
       - cone/breath:fire:toon:damage
       - cone/breath:ice:toon:damage
@@ -115,8 +115,8 @@ jobs:
       id: cone/flamethrower
       style: toon
     renderedHash: ca75f033f42f20e92937815b047545d3caf10b9593d0055729b01e4b9525d51c
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - cone/spray:fire:toon:damage
       - cone/spray:ice:toon:damage
@@ -151,8 +151,8 @@ jobs:
       id: cone/spray
       style: toon
     renderedHash: 3ac47e9a4191b89cdf02711b6c6bdb7e4355e451a99d568a34061686fdcee269
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - sky_strike/barrage:fire:toon:ultimate
       - sky_strike/barrage:arcane:toon:ultimate
@@ -185,8 +185,8 @@ jobs:
       id: sky_strike/barrage
       style: toon
     renderedHash: 2ee3b8a075658a82ab978b341656e934f29f1837e02a45aeb5660c7d96644e1d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - vortex/whirlwind:fire:toon:damage
       - vortex/whirlwind:wind:toon:damage
@@ -257,7 +257,7 @@ jobs:
       style: toon
     renderedHash: d03397e440c2cc28d040e3b6a844d3c70be706610391ee9e8df70a2449e0b30e
     rounds: 3
-    state: critic
+    state: passed
   - cells:
       - zone/puddle:fire:toon:defensive
       - zone/puddle:ice:toon:defensive
@@ -332,8 +332,8 @@ jobs:
       id: zone/surface
       style: toon
     renderedHash: b69674a867f82f62be54956e553009ebc987f899464b0b984af8657333a8ddb9
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - zone/trap:fire:toon:defensive
       - zone/trap:ice:toon:defensive
@@ -370,7 +370,7 @@ jobs:
       id: zone/trap
       style: toon
     renderedHash: f676054beea0276bf593c94263f004d6c21fa2a2960266f4beff2cd39e729995
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: toon
