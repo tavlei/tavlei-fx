@@ -1,0 +1,98 @@
+v: 1
+batch: b001-toon
+branch: fx/b001-toon
+created: 2026-12-05T01:18:08.913Z
+jobs:
+  - cells:
+      - impact/spark:physical:toon:basic
+      - impact/spark:neutral:toon:basic
+    key:
+      id: impact/spark
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - impact/magic:arcane:toon:damage
+      - impact/magic:fire:toon:damage
+      - impact/magic:lightning:toon:damage
+      - impact/magic:ice:toon:damage
+      - impact/magic:dark:toon:damage
+      - impact/magic:holy:toon:damage
+    key:
+      id: impact/magic
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - impact/critical:neutral:toon:damage
+    key:
+      id: impact/critical
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - explosion/small:fire:toon:damage
+      - explosion/small:physical:toon:damage
+    key:
+      id: explosion/small
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - explosion/magic:arcane:toon:damage
+      - explosion/magic:dark:toon:damage
+    key:
+      id: explosion/magic
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - slash/arc:physical:toon:basic
+      - slash/arc:fire:toon:damage
+      - slash/arc:physical:toon:damage
+      - slash/arc:lightning:toon:damage
+      - slash/arc:ice:toon:damage
+      - slash/arc:dark:toon:damage
+      - slash/arc:holy:toon:damage
+    key:
+      id: slash/arc
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - projectile/bolt:lightning:toon:damage
+      - projectile/bolt:arcane:toon:damage
+      - projectile/bolt:ice:toon:damage
+    key:
+      id: projectile/bolt
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - muzzle/magic:arcane:toon:basic
+      - muzzle/magic:fire:toon:basic
+      - muzzle/magic:lightning:toon:basic
+      - muzzle/magic:ice:toon:basic
+    key:
+      id: muzzle/magic
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - death/dissolve_out:fire:toon:basic
+      - death/dissolve_out:arcane:toon:basic
+      - death/dissolve_out:neutral:toon:basic
+    key:
+      id: death/dissolve_out
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - spawn/dissolve_in:arcane:toon:basic
+    key:
+      id: spawn/dissolve_in
+      style: toon
+    rounds: 0
+    state: briefed
+localFilter: on
+style: toon
