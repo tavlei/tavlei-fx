@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:32:42.439Z",
+  "critic": "opus",
+  "fxHash": "96142410ff568999588768f7e587de41309ded75f165c57ffcb1e7e810c2fb07",
+  "key": {
+    "id": "impact/blunt",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/blunt",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "A heavy blunt hit in both elements: a large near-white star with a scale pop is the brightest shape in frame 1, a ring snaps around it in frame 2, and flat lobed dust bursts out in frames 3-4, then breaks into puffs that shrink away by frame 9. Value order holds in physical and in the all-grey neutral (star brightest in frames 1-2, ring and dust lower), and the dark outline keeps the star readable on the light sheet. Weak spots: the impact sparks are tiny and hidden behind the ring (frame 3), and the ring fades into a soft translucent band on the light sheet in frame 5.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
