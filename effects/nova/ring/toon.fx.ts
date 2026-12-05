@@ -61,7 +61,7 @@ const hz = (texture: 'ring_hard' | 'disc' | 'star' | 'puff'): Emitter['render'] 
 /** A ring that grows from `s0` to the full radius: three stacked bands. */
 const ring = (id: string, k: number, col: (p: P) => Gradient): Layer => ({
   ...flat, id, phase: 'impact', maxParticles: 1, lifetime: 0.65, speed: 0, size: (RAD / 0.45) * k, bursts: [{ time: 0, count: 1 }],
-  sizeOverLifetime: [[0, 0.15], [0.3, 0.8], [0.45, 1.06], [0.6, 1], [1, 1]],
+  sizeOverLifetime: [[0, 0.15], [0.3, 0.8], [0.45, 1.0], [1, 1.07]],
   col, render: hz('ring_hard'),
 });
 
@@ -70,7 +70,7 @@ const layers: Layer[] = [
     // Ground disc: the area marker, dark and low; the last thing to leave.
     ...flat, id: 'ground', phase: 'impact', maxParticles: 1, lifetime: 0.9, speed: 0, size: (RAD / 0.45) * 0.9, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.2], [0.3, 1], [1, 1]],
-    col: (p) => bandsFade([[0, p[1], 0.5], [0.4, p[1], 0.4], [0.6, p[0], 0.3], [0.75, p[0], 0.2]]), render: hz('disc'),
+    col: (p) => bandsFade([[0, p[1], 0.3], [0.4, p[1], 0.25], [0.6, p[0], 0.2], [0.75, p[0], 0.12]]), render: hz('disc'),
   },
   {
     // Anticipation: a ring contracts onto the caster.
@@ -81,12 +81,12 @@ const layers: Layer[] = [
     ...flat, id: 'charge', phase: 'anticipation', maxParticles: 1, lifetime: 0.25, speed: 0, size: 2.0, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 1.2], [1, 0.25]], col: (p) => bandsAt([[0, p[3], 1], [0.6, p[2], 1]]), render: hz('ring_hard'),
   },
-  ring('ring_dark', 1.06, (p) => bandsAt([[0, p[0], 1], [0.7, p[0], 0.8], [0.9, p[0], 0.4]])),
-  ring('ring_light', 1.0, (p) => bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.7, p[3], 0.6]])),
-  ring('ring_body', 0.93, (p) => bandsAt([[0, p[2], 1], [0.55, p[1], 0.95], [0.85, p[1], 0.6]])),
+  ring('ring_dark', 1.06, (p) => bandsAt([[0, p[0], 1], [0.6, p[0], 0.7], [0.8, p[0], 0.3]])),
+  ring('ring_light', 1.0, (p) => bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.65, p[3], 0.6], [0.85, p[3], 0.25]])),
+  ring('ring_body', 0.93, (p) => bandsAt([[0, p[2], 1], [0.55, p[1], 0.9], [0.75, p[1], 0.5], [0.9, p[1], 0.2]])),
   {
     // Shards: stars fly out along the ground ahead of the ring and shrink.
-    ...flat, id: 'shards', phase: 'impact', maxParticles: 24, lifetime: [0.4, 0.55], speed: [3, 4.6], size: [0.28, 0.4], bursts: [{ time: 0.02, count: 16 }],
+    ...flat, id: 'shards', phase: 'impact', maxParticles: 24, lifetime: [0.4, 0.55], speed: [2.6, 3.6], size: [0.28, 0.4], bursts: [{ time: 0.02, count: 16 }],
     shape: { type: 'circle', radius: 0.2 }, rotation: [0, 360],
     sizeOverLifetime: [[0, 0.6], [0.2, 1.15], [0.7, 0.9], [1, 0]],
     col: (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 1]]), render: hz('star'),

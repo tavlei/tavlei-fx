@@ -50,16 +50,16 @@ function assemble(layers: Layer[], def: string) {
 const INTRO = 0.4;
 const LOOP_END = 2.4;
 const END = 2.9;
-const at = { anchor: 'source' as const, shape: { type: 'sphere' as const, radius: 1.9 }, space: 'world' as const, speed: 0 };
+const at = { anchor: 'source' as const, shape: { type: 'circle' as const, radius: 1.4 }, space: 'world' as const, speed: 0 };
 type Ph = 'intro' | 'loop' | 'outro';
 
 /** One depth plane of the fall: `vy` fall speed, `size` flake size, `tex` and `ci` the colour band, `a` alpha, `rate` per second. */
 type Plane = { id: string; vy: number; size: [number, number]; tex: 'star' | 'disc'; ci: number; a: number; rate: number; life: [number, number] };
 const PLANES: Plane[] = [
-  { id: 'far', vy: -1.0, size: [0.09, 0.14], tex: 'disc', ci: 2, a: 0.7, rate: 66, life: [1.1, 1.3] },
-  { id: 'flakes', vy: -1.6, size: [0.18, 0.3], tex: 'star', ci: 1, a: 1, rate: 62, life: [1.0, 1.2] },
-  { id: 'dots', vy: -1.8, size: [0.07, 0.12], tex: 'disc', ci: 2, a: 1, rate: 78, life: [0.9, 1.1] },
-  { id: 'near', vy: -2.6, size: [0.3, 0.42], tex: 'star', ci: 1, a: 0.85, rate: 13, life: [0.7, 0.9] },
+  { id: 'far', vy: -0.5, size: [0.09, 0.14], tex: 'disc', ci: 2, a: 0.9, rate: 60, life: [1.1, 1.3] },
+  { id: 'flakes', vy: -0.8, size: [0.22, 0.34], tex: 'star', ci: 2, a: 1, rate: 60, life: [1.0, 1.2] },
+  { id: 'dots', vy: -0.75, size: [0.07, 0.12], tex: 'disc', ci: 2, a: 1, rate: 60, life: [0.9, 1.1] },
+  { id: 'near', vy: -1.0, size: [0.3, 0.42], tex: 'star', ci: 2, a: 0.85, rate: 8, life: [0.9, 1.1] },
 ];
 
 /**
@@ -70,18 +70,18 @@ function fall(phase: Ph): Layer[] {
   const loop = phase === 'loop';
   const intro = phase === 'intro';
   const mk = (pl: Plane, id: string, over: Partial<Layer>): Layer => ({
-    ...at, shape: { type: 'sphere', radius: 1.75 }, id, phase, loop, maxParticles: 400,
-    collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 }, velocity: [0.15, pl.vy, 0],
-    noise: { strength: 0.35, frequency: 0.8, scrollSpeed: 0.5, octaves: 1 },
+    ...at, shape: { type: 'circle', radius: 1.4 }, id, phase, loop, maxParticles: 400,
+    velocity: [0, pl.vy, 0],
+    noise: { strength: 0.15, frequency: 0.8, scrollSpeed: 0.5, octaves: 1 },
     lifetime: pl.life, size: pl.size, rate: phase === 'outro' ? 0 : pl.rate, bursts: [], rotation: [0, 90],
-    sizeOverLifetime: [[0, 0], [0.12, 1], [0.85, 1], [1, 0]],
+    sizeOverLifetime: [[0, 0], [0.1, 1], [0.6, 1], [1, 0]],
     col: (p) => bandsAt([[0, p[pl.ci]!, pl.a]]), render: { mode: 'billboard', texture: pl.tex, blend: 'alpha', intensity: 1 },
     ...over,
   });
   const out = PLANES.map((pl) => mk(pl, `${pl.id}_${phase}`, {}));
   if (intro) {
     // Short-lived flakes at full size from frame 1: they die before the loop settles, so they add no bump to it.
-    for (const pl of PLANES) out.push(mk(pl, `${pl.id}_warm`, { rate: 0, lifetime: [0.1, 1.2], bursts: [{ time: 0, count: Math.round(pl.rate * 1.3) }], sizeOverLifetime: [[0, 1], [0.85, 1], [1, 0]] }));
+    for (const pl of PLANES) out.push(mk(pl, `${pl.id}_warm`, { rate: 0, lifetime: [0.1, pl.life[1]], bursts: [{ time: 0, count: Math.round(pl.rate * pl.life[1] * 0.6) }], sizeOverLifetime: [[0, 1], [0.5, 1], [1, 0]] }));
   }
   return out;
 }
@@ -93,7 +93,7 @@ const layers: Layer[] = [
   {
     // Glints: a few near-white shards on a dark backing-free mid band.
     ...at, id: 'glints', phase: 'loop', loop: true, maxParticles: 10, lifetime: [0.5, 0.7], size: [0.16, 0.24], rate: 5, bursts: [{ time: 0.1, count: 1 }],
-    velocity: [0, -0.4, 0], rotation: [0, 360], shape: { type: 'sphere', radius: 1.3 },
+    velocity: [0, -0.4, 0], rotation: [0, 360], shape: { type: 'sphere', radius: 1.4 },
     sizeOverLifetime: [[0, 0], [0.2, 1.2], [0.6, 1], [1, 0]],
     col: (p) => bandsAt([[0, p[3], 1], [0.5, p[2], 1]]), render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
   },

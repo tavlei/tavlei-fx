@@ -64,7 +64,7 @@ const layers: Layer[] = [
     // Fill: grows during the telegraph, stays through impact, dims in steps.
     ...flat, id: 'fill', phase: 'telegraph', maxParticles: 1, lifetime: 1.4, size: S * 0.96, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.1], [0.32, 1], [1, 1]],
-    col: (p) => bandsFade([[0, p[1], 0.35], [0.36, p[3], 0.85], [0.46, p[2], 0.7], [0.7, p[1], 0.3]]), render: hz('disc'),
+    col: (p) => bandsFade([[0, p[1], 0.35], [0.36, p[3], 1], [0.46, p[2], 1], [0.7, p[1], 0.3]]), render: hz('disc'),
   },
   {
     // Edge: dark outline, light body; pulses at the telegraph, flashes at impact, thins away.
@@ -84,15 +84,15 @@ const layers: Layer[] = [
   },
   {
     // Burst: streaks shoot up across the area (stretched billboards), bright to saturated.
-    ...flat, id: 'streaks', phase: 'impact', maxParticles: 30, lifetime: [0.35, 0.5], speed: 0, size: [0.3, 0.46], bursts: [{ time: 0, count: 14 }, { time: 0.06, count: 10 }],
-    shape: { type: 'circle', radius: RAD * 0.6 }, space: 'world', velocity: [0, 3.6, 0],
+    ...flat, id: 'streaks', phase: 'impact', maxParticles: 60, lifetime: [0.35, 0.5], speed: 0, size: [0.3, 0.46], bursts: [{ time: 0, count: 26 }, { time: 0.06, count: 18 }],
+    shape: { type: 'circle', radius: RAD * 0.92 }, space: 'world', velocity: [0, 3.6, 0],
     sizeOverLifetime: [[0, 0.7], [0.25, 1.15], [1, 0.1]],
     col: (p) => bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]), render: { mode: 'stretched', stretch: 0.1, texture: 'streak', blend: 'alpha', intensity: 1 },
   },
   {
     // Stars pop across the area and shrink out.
     ...flat, id: 'stars', phase: 'impact', maxParticles: 20, lifetime: [0.4, 0.6], speed: 0, size: [0.3, 0.46], bursts: [{ time: 0.03, count: 12 }],
-    shape: { type: 'circle', radius: RAD * 0.65 }, space: 'world', velocity: [0, 1.2, 0], rotation: [-15, 15],
+    shape: { type: 'circle', radius: RAD * 0.9 }, space: 'world', velocity: [0, 1.2, 0], rotation: [-15, 15],
     sizeOverLifetime: [[0, 0.3], [0.15, 1.25], [0.6, 1], [1, 0]],
     col: (p) => bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },

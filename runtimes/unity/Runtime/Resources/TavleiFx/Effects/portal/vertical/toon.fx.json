@@ -2393,11 +2393,15 @@
       "sizeOverLifetime": [
         [
           0,
+          0.88
+        ],
+        [
+          0.5,
           1
         ],
         [
           1,
-          1
+          0.88
         ]
       ],
       "space": "local",
@@ -2589,11 +2593,15 @@
       "sizeOverLifetime": [
         [
           0,
-          1
+          0.8
+        ],
+        [
+          0.5,
+          1.2
         ],
         [
           1,
-          1
+          0.8
         ]
       ],
       "space": "local",
@@ -2638,11 +2646,15 @@
       "sizeOverLifetime": [
         [
           0,
-          1
+          0.7
+        ],
+        [
+          0.5,
+          1.3
         ],
         [
           1,
-          1
+          0.7
         ]
       ],
       "space": "local",
@@ -3061,13 +3073,19 @@
       ],
       "id": "swirl",
       "lifetime": [
-        0.7,
-        0.8
+        0.45,
+        0.55
       ],
       "loop": true,
       "maxParticles": 8,
+      "noise": {
+        "frequency": 1.2,
+        "octaves": 1,
+        "scrollSpeed": 1.5,
+        "strength": 0.6
+      },
       "phase": "loop",
-      "rate": 5,
+      "rate": 6,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -3079,12 +3097,12 @@
         360
       ],
       "shape": {
-        "radius": 0.78,
-        "type": "sphere"
+        "radius": 0.8,
+        "type": "circle"
       },
       "size": [
-        0.5,
-        0.6
+        0.4,
+        0.5
       ],
       "sizeOverLifetime": [
         [
@@ -3105,7 +3123,7 @@
         ]
       ],
       "space": "local",
-      "speed": -0.9
+      "speed": -0.8
     },
     {
       "anchor": "source",

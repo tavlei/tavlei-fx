@@ -54,48 +54,48 @@
         ],
         "far_intro": [
           {
-            "a": 0.7,
+            "a": 0.9,
             "color": "#5ec4e6",
             "t": 0
           },
           {
-            "a": 0.7,
+            "a": 0.9,
             "color": "#5ec4e6",
             "t": 1
           }
         ],
         "far_loop": [
           {
-            "a": 0.7,
+            "a": 0.9,
             "color": "#5ec4e6",
             "t": 0
           },
           {
-            "a": 0.7,
+            "a": 0.9,
             "color": "#5ec4e6",
             "t": 1
           }
         ],
         "far_outro": [
           {
-            "a": 0.7,
+            "a": 0.9,
             "color": "#5ec4e6",
             "t": 0
           },
           {
-            "a": 0.7,
+            "a": 0.9,
             "color": "#5ec4e6",
             "t": 1
           }
         ],
         "far_warm": [
           {
-            "a": 0.7,
+            "a": 0.9,
             "color": "#5ec4e6",
             "t": 0
           },
           {
-            "a": 0.7,
+            "a": 0.9,
             "color": "#5ec4e6",
             "t": 1
           }
@@ -103,48 +103,48 @@
         "flakes_intro": [
           {
             "a": 1,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 1
           }
         ],
         "flakes_loop": [
           {
             "a": 1,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 1
           }
         ],
         "flakes_outro": [
           {
             "a": 1,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 1
           }
         ],
         "flakes_warm": [
           {
             "a": 1,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 1
           }
         ],
@@ -173,48 +173,48 @@
         "near_intro": [
           {
             "a": 0.85,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 0
           },
           {
             "a": 0.85,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 1
           }
         ],
         "near_loop": [
           {
             "a": 0.85,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 0
           },
           {
             "a": 0.85,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 1
           }
         ],
         "near_outro": [
           {
             "a": 0.85,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 0
           },
           {
             "a": 0.85,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 1
           }
         ],
         "near_warm": [
           {
             "a": 0.85,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 0
           },
           {
             "a": 0.85,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 1
           }
         ]
@@ -225,20 +225,14 @@
     {
       "anchor": "source",
       "bursts": [],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
-          "a": 0.7,
+          "a": 0.9,
           "color": "#5ec4e6",
           "t": 0
         },
         {
-          "a": 0.7,
+          "a": 0.9,
           "color": "#5ec4e6",
           "t": 1
         }
@@ -254,10 +248,10 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "intro",
-      "rate": 66,
+      "rate": 60,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -269,8 +263,8 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
         0.09,
@@ -282,11 +276,11 @@
           0
         ],
         [
-          0.12,
+          0.1,
           1
         ],
         [
-          0.85,
+          0.6,
           1
         ],
         [
@@ -297,29 +291,23 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -1,
+        0,
+        -0.5,
         0
       ]
     },
     {
       "anchor": "source",
       "bursts": [],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 1
         }
       ],
@@ -334,10 +322,10 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "intro",
-      "rate": 62,
+      "rate": 60,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -349,12 +337,12 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
-        0.18,
-        0.3
+        0.22,
+        0.34
       ],
       "sizeOverLifetime": [
         [
@@ -362,11 +350,11 @@
           0
         ],
         [
-          0.12,
+          0.1,
           1
         ],
         [
-          0.85,
+          0.6,
           1
         ],
         [
@@ -377,20 +365,14 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -1.6,
+        0,
+        -0.8,
         0
       ]
     },
     {
       "anchor": "source",
       "bursts": [],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
           "a": 1,
@@ -414,10 +396,10 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "intro",
-      "rate": 78,
+      "rate": 60,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -429,8 +411,8 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
         0.07,
@@ -442,11 +424,11 @@
           0
         ],
         [
-          0.12,
+          0.1,
           1
         ],
         [
-          0.85,
+          0.6,
           1
         ],
         [
@@ -457,36 +439,30 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -1.8,
+        0,
+        -0.75,
         0
       ]
     },
     {
       "anchor": "source",
       "bursts": [],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
           "a": 0.85,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 0
         },
         {
           "a": 0.85,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 1
         }
       ],
       "id": "near_intro",
       "lifetime": [
-        0.7,
-        0.9
+        0.9,
+        1.1
       ],
       "loop": false,
       "maxParticles": 400,
@@ -494,10 +470,10 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "intro",
-      "rate": 13,
+      "rate": 8,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -509,8 +485,8 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
         0.3,
@@ -522,11 +498,11 @@
           0
         ],
         [
-          0.12,
+          0.1,
           1
         ],
         [
-          0.85,
+          0.6,
           1
         ],
         [
@@ -537,8 +513,8 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -2.6,
+        0,
+        -1,
         0
       ]
     },
@@ -546,24 +522,18 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 86,
+          "count": 47,
           "time": 0
         }
       ],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
-          "a": 0.7,
+          "a": 0.9,
           "color": "#5ec4e6",
           "t": 0
         },
         {
-          "a": 0.7,
+          "a": 0.9,
           "color": "#5ec4e6",
           "t": 1
         }
@@ -571,7 +541,7 @@
       "id": "far_warm",
       "lifetime": [
         0.1,
-        1.2
+        1.3
       ],
       "loop": false,
       "maxParticles": 400,
@@ -579,7 +549,7 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "intro",
       "rate": 0,
@@ -594,8 +564,8 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
         0.09,
@@ -607,7 +577,7 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
         ],
         [
@@ -618,8 +588,8 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -1,
+        0,
+        -0.5,
         0
       ]
     },
@@ -627,25 +597,19 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 81,
+          "count": 43,
           "time": 0
         }
       ],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 1
         }
       ],
@@ -660,7 +624,7 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "intro",
       "rate": 0,
@@ -675,12 +639,12 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
-        0.18,
-        0.3
+        0.22,
+        0.34
       ],
       "sizeOverLifetime": [
         [
@@ -688,7 +652,7 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
         ],
         [
@@ -699,8 +663,8 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -1.6,
+        0,
+        -0.8,
         0
       ]
     },
@@ -708,16 +672,10 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 101,
+          "count": 40,
           "time": 0
         }
       ],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
           "a": 1,
@@ -733,7 +691,7 @@
       "id": "dots_warm",
       "lifetime": [
         0.1,
-        1.2
+        1.1
       ],
       "loop": false,
       "maxParticles": 400,
@@ -741,7 +699,7 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "intro",
       "rate": 0,
@@ -756,8 +714,8 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
         0.07,
@@ -769,7 +727,7 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
         ],
         [
@@ -780,8 +738,8 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -1.8,
+        0,
+        -0.75,
         0
       ]
     },
@@ -789,32 +747,26 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 17,
+          "count": 5,
           "time": 0
         }
       ],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
           "a": 0.85,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 0
         },
         {
           "a": 0.85,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 1
         }
       ],
       "id": "near_warm",
       "lifetime": [
         0.1,
-        1.2
+        1.1
       ],
       "loop": false,
       "maxParticles": 400,
@@ -822,7 +774,7 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "intro",
       "rate": 0,
@@ -837,8 +789,8 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
         0.3,
@@ -850,7 +802,7 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
         ],
         [
@@ -861,28 +813,22 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -2.6,
+        0,
+        -1,
         0
       ]
     },
     {
       "anchor": "source",
       "bursts": [],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
-          "a": 0.7,
+          "a": 0.9,
           "color": "#5ec4e6",
           "t": 0
         },
         {
-          "a": 0.7,
+          "a": 0.9,
           "color": "#5ec4e6",
           "t": 1
         }
@@ -898,10 +844,10 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "loop",
-      "rate": 66,
+      "rate": 60,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -913,8 +859,8 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
         0.09,
@@ -926,11 +872,11 @@
           0
         ],
         [
-          0.12,
+          0.1,
           1
         ],
         [
-          0.85,
+          0.6,
           1
         ],
         [
@@ -941,29 +887,23 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -1,
+        0,
+        -0.5,
         0
       ]
     },
     {
       "anchor": "source",
       "bursts": [],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 1
         }
       ],
@@ -978,10 +918,10 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "loop",
-      "rate": 62,
+      "rate": 60,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -993,12 +933,12 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
-        0.18,
-        0.3
+        0.22,
+        0.34
       ],
       "sizeOverLifetime": [
         [
@@ -1006,11 +946,11 @@
           0
         ],
         [
-          0.12,
+          0.1,
           1
         ],
         [
-          0.85,
+          0.6,
           1
         ],
         [
@@ -1021,20 +961,14 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -1.6,
+        0,
+        -0.8,
         0
       ]
     },
     {
       "anchor": "source",
       "bursts": [],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
           "a": 1,
@@ -1058,10 +992,10 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "loop",
-      "rate": 78,
+      "rate": 60,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1073,8 +1007,8 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
         0.07,
@@ -1086,11 +1020,11 @@
           0
         ],
         [
-          0.12,
+          0.1,
           1
         ],
         [
-          0.85,
+          0.6,
           1
         ],
         [
@@ -1101,36 +1035,30 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -1.8,
+        0,
+        -0.75,
         0
       ]
     },
     {
       "anchor": "source",
       "bursts": [],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
           "a": 0.85,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 0
         },
         {
           "a": 0.85,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 1
         }
       ],
       "id": "near_loop",
       "lifetime": [
-        0.7,
-        0.9
+        0.9,
+        1.1
       ],
       "loop": true,
       "maxParticles": 400,
@@ -1138,10 +1066,10 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "loop",
-      "rate": 13,
+      "rate": 8,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1153,8 +1081,8 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
         0.3,
@@ -1166,11 +1094,11 @@
           0
         ],
         [
-          0.12,
+          0.1,
           1
         ],
         [
-          0.85,
+          0.6,
           1
         ],
         [
@@ -1181,28 +1109,22 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -2.6,
+        0,
+        -1,
         0
       ]
     },
     {
       "anchor": "source",
       "bursts": [],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
-          "a": 0.7,
+          "a": 0.9,
           "color": "#5ec4e6",
           "t": 0
         },
         {
-          "a": 0.7,
+          "a": 0.9,
           "color": "#5ec4e6",
           "t": 1
         }
@@ -1218,7 +1140,7 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "outro",
       "rate": 0,
@@ -1233,8 +1155,8 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
         0.09,
@@ -1246,11 +1168,11 @@
           0
         ],
         [
-          0.12,
+          0.1,
           1
         ],
         [
-          0.85,
+          0.6,
           1
         ],
         [
@@ -1261,29 +1183,23 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -1,
+        0,
+        -0.5,
         0
       ]
     },
     {
       "anchor": "source",
       "bursts": [],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 1
         }
       ],
@@ -1298,7 +1214,7 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "outro",
       "rate": 0,
@@ -1313,12 +1229,12 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
-        0.18,
-        0.3
+        0.22,
+        0.34
       ],
       "sizeOverLifetime": [
         [
@@ -1326,11 +1242,11 @@
           0
         ],
         [
-          0.12,
+          0.1,
           1
         ],
         [
-          0.85,
+          0.6,
           1
         ],
         [
@@ -1341,20 +1257,14 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -1.6,
+        0,
+        -0.8,
         0
       ]
     },
     {
       "anchor": "source",
       "bursts": [],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
           "a": 1,
@@ -1378,7 +1288,7 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "outro",
       "rate": 0,
@@ -1393,8 +1303,8 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
         0.07,
@@ -1406,11 +1316,11 @@
           0
         ],
         [
-          0.12,
+          0.1,
           1
         ],
         [
-          0.85,
+          0.6,
           1
         ],
         [
@@ -1421,36 +1331,30 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -1.8,
+        0,
+        -0.75,
         0
       ]
     },
     {
       "anchor": "source",
       "bursts": [],
-      "collision": {
-        "bounce": 0,
-        "dampen": 1,
-        "lifetimeLoss": 1,
-        "plane": "ground"
-      },
       "colorOverLifetime": [
         {
           "a": 0.85,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 0
         },
         {
           "a": 0.85,
-          "color": "#2a6f9c",
+          "color": "#5ec4e6",
           "t": 1
         }
       ],
       "id": "near_outro",
       "lifetime": [
-        0.7,
-        0.9
+        0.9,
+        1.1
       ],
       "loop": false,
       "maxParticles": 400,
@@ -1458,7 +1362,7 @@
         "frequency": 0.8,
         "octaves": 1,
         "scrollSpeed": 0.5,
-        "strength": 0.35
+        "strength": 0.15
       },
       "phase": "outro",
       "rate": 0,
@@ -1473,8 +1377,8 @@
         90
       ],
       "shape": {
-        "radius": 1.75,
-        "type": "sphere"
+        "radius": 1.4,
+        "type": "circle"
       },
       "size": [
         0.3,
@@ -1486,11 +1390,11 @@
           0
         ],
         [
-          0.12,
+          0.1,
           1
         ],
         [
-          0.85,
+          0.6,
           1
         ],
         [
@@ -1501,8 +1405,8 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.15,
-        -2.6,
+        0,
+        -1,
         0
       ]
     },
@@ -1556,7 +1460,7 @@
         360
       ],
       "shape": {
-        "radius": 1.3,
+        "radius": 1.4,
         "type": "sphere"
       },
       "size": [

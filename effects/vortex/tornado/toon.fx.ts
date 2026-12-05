@@ -47,36 +47,40 @@ function assemble(layers: Layer[], def: string) {
   };
 }
 
-const H = 1.8; // funnel height (m): the mesh grows up from the point (y = 1), so the top stays inside the frame
 const INTRO = 0.3;
 const LOOP_END = 2.3;
 const END = 2.8;
 
-const cone = (k: number, h = H) => ({ procedural: 'cone' as const, radiusBottom: 0.07 * k, radiusTop: 0.8 * k * (h / H), height: h, segments: 28 });
 const at = { anchor: 'source' as const, shape: { type: 'point' as const }, space: 'local' as const, speed: 0 };
 
-function funnel(phase: 'intro' | 'loop' | 'outro', life: number, s: [number, number][]): Layer[] {
+/**
+ * The funnel is wind, not a solid: many hard crescent and streak particles leave the tip in a narrow upward cone and fan
+ * out as they rise (radius grows with height), tumbling in noise; three flat bands (dark behind, mid, light on top).
+ */
+function funnel(phase: 'intro' | 'loop' | 'outro'): Layer[] {
   const loop = phase === 'loop';
-  const base = { ...at, phase, loop, maxParticles: 4, lifetime: life, size: 1, rate: loop ? 2 : 0, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: s };
-  // Stacked tiers: shorter, fatter cones nest over the tall one, so the funnel reads as hard horizontal bands; scrolling
-  // diagonal swirl streaks (dark and light) run over the whole body.
-  const m = (id: string, k: number, h: number, material: string, col: (p: P) => Gradient, alpha = 1): Layer => ({
-    ...base, id: `${id}_${phase}`, col, render: { mode: 'mesh', mesh: cone(k, h), texture: 'noise', blend: 'alpha', intensity: alpha, material, cull: 'none' },
+  const mk = (id: string, tex: 'crescent' | 'streak', size: [number, number], rate: number, ci: number[], over: Partial<Layer> = {}): Layer => ({
+    ...at, id: `${id}_${phase}`, phase, loop, maxParticles: 90, lifetime: [0.6, 0.72], speed: [1.1, 1.5], velocity: [0, 1.5, 0], size, rate: phase === 'outro' ? 0 : rate,
+    bursts: [], shape: { type: 'cone', angle: 40, radius: 0.1 }, space: 'world', rotation: [0, 360],
+    noise: { strength: 0.25, frequency: 1.1, scrollSpeed: 1.2, octaves: 1 },
+    sizeOverLifetime: phase === 'outro' ? [[0, 1], [0.5, 0.6], [1, 0]] : [[0, 0.4], [0.3, 1], [0.8, 1], [1, 0]],
+    col: (p) => bandsAt([[0, p[ci[0]!]!, 1], [0.5, p[ci[1]!]!, 1], [0.8, p[ci[2]!]!, 1]]),
+    render: tex === 'streak'
+      ? { mode: 'stretched', stretch: 0.14, texture: 'streak', blend: 'alpha', intensity: 1 }
+      : { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
+    ...over,
   });
   return [
-    m('outline', 1.12, H, 'solid', (p) => bandsAt([[0, p[0], 0.85]])),
-    m('body', 1.0, H, 'solid', (p) => bandsAt([[0, p[2], 1]])),
-    m('tier1', 1.03, H * 0.72, 'solid', (p) => bandsAt([[0, p[3], 1]])),
-    m('tier2', 1.06, H * 0.46, 'solid', (p) => bandsAt([[0, p[1], 1]])),
-    m('tier3', 1.09, H * 0.22, 'solid', (p) => bandsAt([[0, p[3], 1]])),
-    m('light', 1.12, H, 'streaks_hi', (p) => bandsAt([[0, p[3], 1]])),
+    mk('wind_dark', 'crescent', [0.34, 0.46], 26, [1, 1, 0]),
+    mk('wind', 'crescent', [0.28, 0.42], 30, [2, 2, 1]),
+    mk('wind_hi', 'crescent', [0.16, 0.26], 20, [4, 3, 2]),
   ];
 }
 
 const layers: Layer[] = [
-  ...funnel('intro', 0.34, [[0, 0.1], [0.5, 1.04], [1, 1]]),
-  ...funnel('loop', 1, [[0, 1], [1, 1]]),
-  ...funnel('outro', 0.5, [[0, 1], [1, 0.05]]),
+  ...funnel('intro'),
+  ...funnel('loop'),
+  ...funnel('outro'),
   {
     // Debris: streaks flung up and out, bright then saturated.
     ...at, id: 'debris', phase: 'loop', loop: true, maxParticles: 24, lifetime: [0.6, 0.9], size: [0.2, 0.3], rate: 16, bursts: [{ time: 0, count: 6 }],
@@ -135,23 +139,6 @@ export default defineEffect({
     { name: 'outro', start: LOOP_END, end: END },
   ],
   motion: { kind: 'none' },
-  materials: {
-    // Hard-edged noise streaks scrolling around the funnel (threshold, no soft edge); the scroll covers a whole number
-    // of noise cells per loop period (2 s) so the loop seams.
-    solid: { nodes: [] },
-    streaks_lo: {
-      nodes: [
-        { node: 'noise', scale: 5, scroll: [0.5, 0], octaves: 1, seed: 4 },
-        { node: 'dissolve', from: 0.7, to: 0.7, edge: 0, edgeColor: '#ffffff' },
-      ],
-    },
-    streaks_hi: {
-      nodes: [
-        { node: 'noise', scale: 4, scroll: [1, 0], octaves: 1, seed: 9 },
-        { node: 'dissolve', from: 0.86, to: 0.86, edge: 0, edgeColor: '#ffffff' },
-      ],
-    },
-  },
   ...assemble(layers, 'wind'),
   lights: [{ id: 'steady', anchor: 'source', phase: 'loop', color: 'element', intensity: [[0, 2], [0.5, 2.5], [1, 2]], range: 3 }],
 });
