@@ -118,6 +118,12 @@ describe('variantStatus', () => {
     expect(st()).toBe('picked');
   });
 
+  it('local-filter pass alone -> still authored, not reviewed', () => {
+    put('effects/impact/spark/toon.fx.json', '{"a":1}');
+    writeRecord(join(repo, 'factory/reviews/impact/spark/toon/round-1.json'), { ...review(hash(), 'pass', 8), critic: 'local' });
+    expect(st()).toBe('authored');
+  });
+
   it('a failing review keeps the variant authored', () => {
     put('effects/impact/spark/toon.fx.json', '{"a":1}');
     writeRecord(join(repo, 'factory/reviews/impact/spark/toon/round-1.json'), review(hash(), 'revise', 5));

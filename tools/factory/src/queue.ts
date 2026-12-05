@@ -106,6 +106,7 @@ function latestReviewPasses(key: VariantKey, repo: string, hash: string): boolea
     if (!best || r.round > best.round) best = r;
   }
   if (!best || 'error' in best.result) return false;
+  if (best.critic !== 'opus') return false; // a local-filter pass is only a first filter, never 'reviewed'
   const res: CriticResult = best.result;
   return res.verdict === 'pass' && criticPasses(res, rules());
 }
