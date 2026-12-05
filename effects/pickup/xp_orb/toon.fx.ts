@@ -1,8 +1,7 @@
 // pickup/xp_orb, toon: marks an experience orb to collect and confirms the collection. Loop (idle): a round orb, soft
 // where the gem is faceted and crisp. The shape is a solid banded mass (dark outline band, a wide saturated body, a
-// light band, a small near-white core) that swells gently on the 0.8 s beat, so it reads on a light ground too; a
-// small, low glow breathes just past the outline (two copies crossfade half a beat apart, so it never pops) and stays
-// secondary; one arcane crescent spins steadily around it in toon steps, and small
+// light band, a small near-white core) that swells gently on the 0.8 s beat, so it reads on a light ground too (no soft glow: it
+// read as a dark smudge); one arcane crescent spins steadily around it in toon steps, and small
 // motes that float up off it. Proc (collect): the orb swells and is sucked in, a hard ring snaps inward (an implode,
 // not the coin's burst), and its motes streak straight up toward the player. Numbers are art, tuned by
 // eye on the renders; none is a target.
@@ -38,14 +37,6 @@ const band = (id: string, size: number, color: string, texture: 'disc' | 'ring_h
 });
 
 const build = (p: Palette): Emitter[] => [
-  // Glow halo: soft, low alpha, breathing; two copies half a beat apart fade in and out, so the sum is steady.
-  {
-    id: 'halo', phase: 'loop', anchor: 'source', loop: true, maxParticles: 3, lifetime: BEAT, speed: 0, size: 0.78,
-    rate: 2 / BEAT, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: [{ t: 0, color: p[2], a: 0 }, { t: 0.5, color: p[2], a: 0.3 }, { t: 1, color: p[2], a: 0 }],
-    sizeOverLifetime: [[0, 0.9], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
-  },
   // Orb body, back to front: a dark rim ring (reads on light ground), the saturated body, a light band, the core.
   band('rim', 0.53, p[1]),
   band('body', 0.46, p[2]),
@@ -93,7 +84,8 @@ const build = (p: Palette): Emitter[] => [
     id: 'streaks', phase: 'proc', anchor: 'source', loop: false, maxParticles: 10,
     lifetime: [0.3, 0.42], speed: [0.2, 0.6], size: [0.06, 0.09], rate: 0, bursts: [{ time: 0.12, count: 8 }],
     shape: { type: 'sphere', radius: 0.16 }, space: 'world', velocity: [0, 4.2, 0],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
+    // Hidden until they have cleared the orb's rim, so they never sit on its face.
+    colorOverLifetime: bandsAt([[0, p[3], 0], [0.3, p[3], 1], [0.6, p[2], 1]]),
     sizeOverLifetime: [[0, 1], [1, 0.3]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   },

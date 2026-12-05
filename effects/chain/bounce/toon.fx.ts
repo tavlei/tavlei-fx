@@ -7,7 +7,7 @@
 // Dissipation: the bolt drains into the target (pieces die from the source end, sleeve and core together, so the core
 // keeps its outline on a light background) and a few sparks crackle on. Numbers are art, tuned by eye; none is a target.
 //
-// Draw calls: the bolt is flat-shaded tube meshes (square ends), and each mesh emitter is one draw call. Every stroke
+// Draw calls: the bolt is flat-shaded tapered blade meshes (cones to a point), and each mesh emitter is one draw call. Every stroke
 // of one emitter has one angle and length: a band is one rise and one fall emitter per tooth shape (2 x 3 x 2 = 12),
 // dropped on the from-to line by the projectile. Everything else is billboards and stretched sprites in two batches.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -55,8 +55,18 @@ const fall = (t: Tooth) => piece(-t.gap * STEP_M * (1 - t.apex), t.h);
 
 /** One inner cell of a 4 x 4 sheet over `disc` lies inside the disc: a tube draws one flat colour with square ends. */
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
-/** A tube mesh `len` long along its +Y from its pivot. */
-const tube = (radius: number, len: number) => ({ procedural: 'cone' as const, radiusBottom: radius, radiusTop: radius, height: len, segments: 12 });
+/** A blade mesh `len` long along its +Y from its pivot (the line vertex). Every stroke is a wedge, full width where
+ * the bolt enters it and a sharp point where it leaves (the next stroke's wide end swallows the point): a rise is
+ * wide at its pivot, a fall (laid from its later vertex back to the apex) is wide at the apex end. */
+const blade = (kind: 'rise' | 'fall', radius: number, tip: number, len: number) => ({
+  procedural: 'cone' as const, radiusBottom: kind === 'rise' ? radius : tip, radiusTop: kind === 'rise' ? tip : radius, height: len, segments: 12,
+});
+/** Width per tooth shape and stroke, so the strokes of the bolt are not one gauge. */
+const WIDTH: Record<'A' | 'B' | 'C', { rise: number; fall: number }> = {
+  A: { rise: 1.15, fall: 0.95 },
+  B: { rise: 0.85, fall: 1.1 },
+  C: { rise: 0.75, fall: 0.85 },
+};
 /** rotation3d that lays the tube's +Y at `deg` in the XY plane (from +X, counter-clockwise) and turns the middle of the
  * disc mask's u range towards the camera (rounded ends, straight sides). Euler XYZ of Rz(deg - 90) * Ry(90). */
 function lay(deg: number): [number, number, number] {
@@ -69,13 +79,13 @@ function lay(deg: number): [number, number, number] {
  * at the vertex). */
 const at = (steps: number[]) => steps.map((k) => ({ time: Math.max(0, (k - 0.5) * STEP), count: 1 }));
 
-type Band = { id: string; r: number; order: number; life: number; color: (p: Palette) => Gradient };
+type Band = { id: string; r: number; tip: number; reach: number; order: number; life: number; color: (p: Palette) => Gradient };
 const BANDS: Band[] = [
   // Sleeve: a saturated stroke that darkens (the outline band, so the bolt and its white core read on a light
   // background); it dies with the core, piece by piece from the source end.
-  { id: 'sleeve', r: 0.08, order: 0, life: 0.44, color: (p) => bandsAt([[0, p[2], 1], [0.35, p[1], 1]]) },
+  { id: 'sleeve', r: 0.08, tip: 0.012, reach: 0.03, order: 0, life: 0.44, color: (p) => bandsAt([[0, p[1], 1]]) },
   // Core: near white with an on-twos flicker; drains to a thread from the source end.
-  { id: 'core', r: 0.03, order: 1, life: 0.44, color: (p) => bandsAt([[0, '#ffffff', 1], [0.3, p[4], 1], [0.45, p[3], 1], [0.58, p[4], 1]]) },
+  { id: 'core', r: 0.042, tip: 0, reach: 0.0, order: 1, life: 0.44, color: (p) => bandsAt([[0, '#ffffff', 1], [0.3, p[4], 1], [0.45, p[3], 1], [0.58, p[4], 1]]) },
 ];
 
 /** Per band and tooth shape: one emitter of rises and one of falls, spawned on the line by the projectile. Every piece
@@ -96,8 +106,10 @@ const bolt = (p: Palette): Emitter[] =>
         maxParticles: steps.length, lifetime: b.life, speed: 0, size: 1, rate: 0, bursts: at(steps), rotation3d: lay(pc.deg),
         shape: { type: 'point' }, space: 'world',
         colorOverLifetime: b.color(p),
-        sizeOverLifetime: [[0, 1.2], [0.08, 1], [1, 1]], textureSheet: FLAT,
-        render: { mode: 'mesh', mesh: tube(b.r, pc.len + 0.06), texture: 'disc', blend: 'alpha', intensity: 1, order: b.order },
+        // Pop in, hold, then the blade retracts into its line vertex with an on-twos flicker (no square stubs).
+        sizeOverLifetime: [[0, 1.2], [0.08, 1], [0.56, 1], [0.6, 0.6], [0.66, 0.85], [0.72, 0.45], [0.8, 0.55], [0.88, 0.2], [1, 0]],
+        textureSheet: FLAT,
+        render: { mode: 'mesh', mesh: blade(kind, b.r * WIDTH[k][kind], b.tip, pc.len + b.reach), texture: 'disc', blend: 'alpha', intensity: 1, order: b.order },
       }));
     }),
   );
@@ -110,7 +122,7 @@ const forks = (p: Palette): Emitter => ({
   lifetime: [0.2, 0.3], speed: [0.05, 0.09], size: [0.026, 0.036], rate: 0,
   bursts: VERTS.slice(1, -1).map((k) => ({ time: (k - 0.5) * STEP, count: 3 })),
   shape: { type: 'sphere', radius: 0.01 }, space: 'world',
-  colorOverLifetime: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.55, p[2], 1]]),
+  colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[2], 1], [0.5, p[1], 1]]),
   sizeOverLifetime: [[0, 0.6], [0.1, 1.15], [0.3, 1], [1, 0.7]],
   render: { mode: 'stretched', stretch: 5, texture: 'disc', blend: 'alpha', intensity: 1, order: 3 },
 });
@@ -146,7 +158,7 @@ const build = (p: Palette): Emitter[] => [
   flare({
     id: 'nodes', phase: 'travel', anchor: 'projectile', lifetime: 0.12, size: [0.3, 0.42], rotation: [-20, 20], maxParticles: 6,
     bursts: VERTS.slice(1, -1).map((k) => ({ time: (k - 0.5) * STEP, count: 1 })),
-    colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
+    colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.3, p[2], 1], [0.65, p[1], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [1, 0.3]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
   }),
@@ -207,7 +219,4 @@ export default defineEffect({
   defaultElement: 'lightning',
   elements: { lightning: { gradients: grads(LIGHTNING) }, arcane: { gradients: grads(ARCANE) } },
   emitters: build(LIGHTNING),
-  lights: [
-    { id: 'hit_light', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 2], [0.5, 1.2], [1, 0.3]], range: 1.1 },
-  ],
 });
