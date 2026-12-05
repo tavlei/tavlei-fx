@@ -1,5 +1,5 @@
 {
-  "note": "Expected values computed by the reference implementation (spec/src/palettes.ts); endpoints verified by hand: darkest key -> ramp[0], brightest -> ramp[4].",
+  "note": "Expected values computed by the reference implementation (spec/src/palettes.ts): each key keeps its linear luminance; the colour is the point of that luminance on the ramp extended with black and white. Endpoints checked by hand: a key as bright as ramp[k] gets ramp[k].",
   "ramp": [
     "#120604",
     "#6a1c0a",
@@ -30,23 +30,23 @@
       "expect": [
         {
           "t": 0,
-          "color": "#120604",
+          "color": "#551608",
           "a": 1
         },
         {
           "t": 0.5,
-          "color": "#ab3e14",
+          "color": "#e98d37",
           "a": 0.8
         },
         {
           "t": 1,
-          "color": "#ffe6b0",
+          "color": "#fff5e2",
           "a": 0
         }
       ]
     },
     {
-      "name": "flat gradient goes to the last stop",
+      "name": "flat gradient keeps its value (mid grey stays mid)",
       "gradient": [
         {
           "t": 0,
@@ -62,18 +62,18 @@
       "expect": [
         {
           "t": 0,
-          "color": "#ffe6b0",
+          "color": "#d55a1f",
           "a": 1
         },
         {
           "t": 1,
-          "color": "#ffe6b0",
+          "color": "#d55a1f",
           "a": 0.5
         }
       ]
     },
     {
-      "name": "single key goes to the last stop",
+      "name": "single dark key stays dark",
       "gradient": [
         {
           "t": 0.3,
@@ -84,8 +84,99 @@
       "expect": [
         {
           "t": 0.3,
-          "color": "#ffe6b0",
+          "color": "#3d0f06",
           "a": 0.7
+        }
+      ]
+    },
+    {
+      "name": "toon bands: torch flame onto the neutral ramp keeps two bands, tips darker",
+      "ramp": [
+        "#26262b",
+        "#6b6b73",
+        "#a8a8b0",
+        "#dcdce0",
+        "#fafafc"
+      ],
+      "gradient": [
+        {
+          "t": 0,
+          "color": "#ee5a14",
+          "a": 1
+        },
+        {
+          "t": 0.72,
+          "color": "#ee5a14",
+          "a": 1
+        },
+        {
+          "t": 0.72,
+          "color": "#a3200c",
+          "a": 1
+        },
+        {
+          "t": 1,
+          "color": "#a3200c",
+          "a": 1
+        }
+      ],
+      "expect": [
+        {
+          "t": 0,
+          "color": "#8a8a92",
+          "a": 1
+        },
+        {
+          "t": 0.72,
+          "color": "#8a8a92",
+          "a": 1
+        },
+        {
+          "t": 0.72,
+          "color": "#53535a",
+          "a": 1
+        },
+        {
+          "t": 1,
+          "color": "#53535a",
+          "a": 1
+        }
+      ]
+    },
+    {
+      "name": "core above the top stop goes toward white, smoke stays dark, black stays black",
+      "gradient": [
+        {
+          "t": 0,
+          "color": "#fff2c8",
+          "a": 1
+        },
+        {
+          "t": 0.5,
+          "color": "#5e4c58",
+          "a": 0.8
+        },
+        {
+          "t": 1,
+          "color": "#000000",
+          "a": 0
+        }
+      ],
+      "expect": [
+        {
+          "t": 0,
+          "color": "#fff1d6",
+          "a": 1
+        },
+        {
+          "t": 0.5,
+          "color": "#913110",
+          "a": 0.8
+        },
+        {
+          "t": 1,
+          "color": "#000000",
+          "a": 0
         }
       ]
     }
@@ -166,22 +257,22 @@
             "gradient": [
               {
                 "t": 0,
-                "color": "#120604",
+                "color": "#360d05",
                 "a": 1
               },
               {
                 "t": 0.5,
-                "color": "#120604",
+                "color": "#360d05",
                 "a": 1
               },
               {
                 "t": 0.5,
-                "color": "#ffe6b0",
+                "color": "#d4591e",
                 "a": 1
               },
               {
                 "t": 1,
-                "color": "#ffe6b0",
+                "color": "#d4591e",
                 "a": 0.5
               }
             ]
@@ -206,15 +297,66 @@
   "selectors": {
     "note": "tintsEmitterGradient (spec/src/palettes.ts; C# Tint.TintsEmitter): in the tint fallback an emitter's gradient is NOT recoloured when its material has a ramp node with input \"luma\" and gradient \"element\": its colours are value steps that pick ramp stops (stop k = a grey of linear luma k/4), and recolouring them would pick the wrong stops. Every other emitter is tinted.",
     "materials": {
-      "steps": { "nodes": [{ "node": "ramp", "input": "luma", "gradient": "element" }] },
-      "by_alpha": { "nodes": [{ "node": "ramp", "input": "alpha", "gradient": "element" }] },
-      "authored": { "nodes": [{ "node": "ramp", "input": "luma", "gradient": [{ "t": 0, "color": "#000000", "a": 1 }, { "t": 1, "color": "#ffffff", "a": 1 }] }] }
+      "steps": {
+        "nodes": [
+          {
+            "node": "ramp",
+            "input": "luma",
+            "gradient": "element"
+          }
+        ]
+      },
+      "by_alpha": {
+        "nodes": [
+          {
+            "node": "ramp",
+            "input": "alpha",
+            "gradient": "element"
+          }
+        ]
+      },
+      "authored": {
+        "nodes": [
+          {
+            "node": "ramp",
+            "input": "luma",
+            "gradient": [
+              {
+                "t": 0,
+                "color": "#000000",
+                "a": 1
+              },
+              {
+                "t": 1,
+                "color": "#ffffff",
+                "a": 1
+              }
+            ]
+          }
+        ]
+      }
     },
     "cases": [
-      { "name": "element ramp by luma keeps its steps", "material": "steps", "tints": false },
-      { "name": "element ramp by alpha is tinted (colour does not pick stops)", "material": "by_alpha", "tints": true },
-      { "name": "authored ramp by luma is tinted", "material": "authored", "tints": true },
-      { "name": "no material is tinted", "material": null, "tints": true }
+      {
+        "name": "element ramp by luma keeps its steps",
+        "material": "steps",
+        "tints": false
+      },
+      {
+        "name": "element ramp by alpha is tinted (colour does not pick stops)",
+        "material": "by_alpha",
+        "tints": true
+      },
+      {
+        "name": "authored ramp by luma is tinted",
+        "material": "authored",
+        "tints": true
+      },
+      {
+        "name": "no material is tinted",
+        "material": null,
+        "tints": true
+      }
     ]
   }
 }

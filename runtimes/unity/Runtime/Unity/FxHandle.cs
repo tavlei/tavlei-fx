@@ -21,6 +21,8 @@ namespace Tavlei.Fx
         readonly Emission[] emission;
         // Colour / size over lifetime one step late, as three.quarks evaluates them (Core OverLife).
         readonly Modules.LifeValues[] lifeValues;
+        // Particle draw order as three.quarks keeps it (Core DrawOrder); null where Unity's order draws the same.
+        readonly Modules.ParticleDrawOrder[] drawOrder;
         readonly Light[] lights;
         readonly Renderer[] renderers;
         readonly List<(string kind, Action<FxEvent> cb)> listeners = new List<(string, Action<FxEvent>)>();
@@ -52,11 +54,13 @@ namespace Tavlei.Fx
             foreach (var ps in root.GetComponentsInChildren<ParticleSystem>(true)) byName[ps.name] = ps;
             emission = new Emission[n];
             lifeValues = new Modules.LifeValues[n];
+            drawOrder = new Modules.ParticleDrawOrder[n];
             for (var i = 0; i < n; i++)
             {
                 systems[i] = byName[fx.Emitters[i].Id];
                 withChildren[i] = Modules.SubEmitters.HasSubs(fx.Emitters[i]);
                 lifeValues[i] = Modules.LifeValues.TakeOver(systems[i]);
+                drawOrder[i] = Modules.ParticleDrawOrder.For(systems[i], fx.Emitters[i]);
                 if (!fx.Emitters[i].Sub)
                 {
                     emission[i] = new Emission(fx.Emitters[i], systems[i].main.duration);
@@ -165,6 +169,8 @@ namespace Tavlei.Fx
             for (var i = 0; i < systems.Length; i++)
                 if (fx.Emitters[i].Collision != null) particles = Modules.Collision.KeepAboveGround(systems[i], fx.Emitters[i], particles);
             for (var i = 0; i < systems.Length; i++) particles = lifeValues[i].Apply(dt, particles);
+            for (var i = 0; i < systems.Length; i++)
+                if (drawOrder[i] != null) particles = drawOrder[i].Apply(particles);
             var events = play.Advance(dt);
             Steps++;
             foreach (var r in renderers) FxMaterials.SetTime(r, (float)play.Time); // noise / distortion scroll

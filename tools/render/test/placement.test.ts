@@ -106,7 +106,7 @@ describe('one-shot placement (render)', () => {
     const p = join(tmp, 'span.fx.json');
     writeFileSync(p, JSON.stringify(both));
     const c = centroid((await runner.run({ fxPath: p, seed: 1 })).frames[5]!);
-    expect(c.x).toBeCloseTo(256, -1); // symmetric about the centre: left and right blobs (from at -1.4, to at 1.4)
+    expect(c.x).toBeCloseTo(256, -1); // symmetric about the centre: left and right blobs (from at -1, to at 1)
     const png = PNG.sync.read((await runner.run({ fxPath: p, seed: 1 })).frames[5]!);
     const at = (x: number, y: number) => png.data[(y * png.width + x) * 4]!;
     expect(at(256, 256)).toBeLessThan(0x20); // nothing in the middle

@@ -105,7 +105,7 @@ describe('factory critic-local <batch> --backend', () => {
   it('writes round-1-jev.json, hands a pass to Opus (job stays in critic) and never overwrites', async () => {
     const f = batchRoot();
     const s = await serve(() => [200, jevAnswer(7)]);
-    const cfg = { ...loadJevCfg(repoRoot()), endpoint: `${s.url}/api/alpha/decisions` };
+    const cfg = { ...loadJevCfg(repoRoot()), endpoint: `${s.url}/api/alpha/decisions`, questionSet: 'rubric-v1' };
     const crit = (i: any) => jevCritique(i, cfg, { root: f.root, env: f.env });
     const lines = await filterBatch(f.root, 'b1', 'jev', crit);
     expect(lines.join('\n')).toMatch(/handed to the Opus critic/);
@@ -126,7 +126,7 @@ describe('factory critic-local <batch> --backend', () => {
     const mp = join(f.root, 'factory/batches/b1.yaml');
     const bad = jevAnswer(1); // rubric 2 everywhere
     const s = await serve(() => [200, bad]);
-    const cfg = { ...loadJevCfg(repoRoot()), endpoint: `${s.url}/api/alpha/decisions` };
+    const cfg = { ...loadJevCfg(repoRoot()), endpoint: `${s.url}/api/alpha/decisions`, questionSet: 'rubric-v1' };
     const crit = (i: any) => jevCritique(i, cfg, { root: f.root, env: f.env });
     await filterBatch(f.root, 'b1', 'jev', crit);
     let m = readRecord(mp, BatchManifest);

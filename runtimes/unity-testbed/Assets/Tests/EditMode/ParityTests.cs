@@ -97,11 +97,11 @@ namespace Tavlei.Fx.Testbed.Tests
         [Test]
         public void Intensity_above_one_keeps_its_colour()
         {
-            // beam/pillar holy frame 0: the guide ray (intensity 2.5, gold #fde998 at alpha 0.3). Particle colours are
+            // beam/pillar holy frame 0: the guide ray (intensity 2.5, gold #fde998 at alpha 0.3; rig from/to at x = +-1 since #157, the row was x 410-436 at +-1.4). Particle colours are
             // Color32 (clamped at 1) and the 8-bit rig target clamped each fragment before blending, so the ray drew
             // grey-white (129, 129, 117) where the web draws gold (196, 181, 118).
             var best = new Color32(0, 0, 0, 0);
-            foreach (var c in Row("beam/pillar", "holy", "intensity", 0, 100, 410, 436))
+            foreach (var c in Row("beam/pillar", "holy", "intensity", 0, 100, 366, 392))
                 if (c.r > best.r) best = c;
             Assert.GreaterOrEqual(best.r, 170, "ray brightest pixel " + best);
             Assert.GreaterOrEqual(best.r - best.b, 60, "gold, not grey: " + best);
@@ -164,9 +164,9 @@ namespace Tavlei.Fx.Testbed.Tests
         [Test]
         public void Rotation3d_uses_the_three_js_euler_order()
         {
-            // slash/arc realistic frame 2: the blade (rotation3d [62, 32, 0], two axes) passes (339, 120) on the web
+            // slash/arc realistic frame 2: the blade (rotation3d [62, 32, 0], two axes) passes (382, 120) on the web (was 339 before the rig narrowed from/to to +-1 in #157)
             // render. Per-axis Euler angles in Unity's Z-X-Y order stood the swing plane up elsewhere (iou 0).
-            var c = Pixel("slash/arc", "physical", "rot3d", 2, 339, 120, "realistic");
+            var c = Pixel("slash/arc", "physical", "rot3d", 2, 382, 120, "realistic");
             Assert.GreaterOrEqual(c.r, 150, "blade pixel " + c);
         }
 
@@ -303,6 +303,61 @@ namespace Tavlei.Fx.Testbed.Tests
             // with rotation 30, so a positive FXIR rotation turns the sprite counter-clockwise on screen.
             var turn = HeadDirection(StreakFrame(30)) - HeadDirection(StreakFrame(0));
             Assert.AreEqual(30, turn, 3, "screen turn of rotation 30");
+        }
+
+        [Test]
+        public void A_particle_dying_on_a_step_with_size_over_life_does_not_throw()
+        {
+            // burn with fixed lifetimes (the middle of each range; e.g. flare_ring 0.36 s and size over life): a particle
+            // reaches zero lifetime left exactly on a step. Writing it back (SetParticles) kills it, so custom data written after it was one entry too
+            // long and threw.
+            var fx = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Effect("status/burn")));
+            foreach (Newtonsoft.Json.Linq.JObject em in (Newtonsoft.Json.Linq.JArray)fx["emitters"])
+                if (em["lifetime"] is Newtonsoft.Json.Linq.JArray r) em["lifetime"] = ((double)r[0] + (double)r[1]) / 2;
+            var h = FxPlayer.Play(FxirParser.Parse(fx.ToString()), Vector3.zero, Vector3.zero, "fire");
+            try
+            {
+                for (var i = 0; i < 90; i++) h.Step(1f / 60f);
+                Assert.Greater(h.GameObject.transform.Find("licks").GetComponent<ParticleSystem>().particleCount, 0);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
+        }
+
+        [Test]
+        public void Alpha_particles_keep_the_quarks_buffer_order()
+        {
+            // burn licks (alpha, 130/s, random lifetimes): the order a system keeps its particles in is the order it draws
+            // them in. quarks swaps a dead particle with its last one (spec/test-vectors/draw-order.json); Unity's own
+            // kill order differs (measured: first difference at step 8 of a 1/30 s burst + rate run). Particles are told
+            // apart by their random seed; after every step the array must be the Core DrawOrder replay.
+            var fx = FxirParser.Parse(File.ReadAllText(Effect("status/burn")));
+            var h = FxPlayer.Play(fx, Vector3.zero, Vector3.zero, "fire");
+            try
+            {
+                var ps = h.GameObject.transform.Find("licks").GetComponent<ParticleSystem>();
+                var buf = new ParticleSystem.Particle[ps.main.maxParticles];
+                var model = new Tavlei.Fx.Core.DrawOrder();
+                var idOf = new System.Collections.Generic.Dictionary<uint, int>();
+                for (var s = 0; s < 90; s++)
+                {
+                    h.Step(1f / 60f);
+                    var n = ps.GetParticles(buf);
+                    var fresh = buf.Take(n).Where(p => !idOf.ContainsKey(p.randomSeed)).ToList();
+                    var born = new System.Collections.Generic.HashSet<int>(model.Spawn(fresh.Count));
+                    var present = new System.Collections.Generic.HashSet<int>(buf.Take(n).Where(p => idOf.ContainsKey(p.randomSeed)).Select(p => idOf[p.randomSeed]));
+                    model.Kill(id => !born.Contains(id) && !present.Contains(id));
+                    // particles born in one step are alike (same age): a newborn slot of the model takes the array's newborn
+                    Assert.AreEqual(model.Ids.Count, n, "licks count after step " + (s + 1));
+                    for (var i = 0; i < n; i++)
+                    {
+                        var id = model.Ids[i];
+                        if (born.Contains(id) && !idOf.ContainsKey(buf[i].randomSeed)) idOf[buf[i].randomSeed] = id;
+                        Assert.IsTrue(idOf.TryGetValue(buf[i].randomSeed, out var got) && got == id,
+                            "licks order after step " + (s + 1) + " at " + i + ": want " + string.Join(",", model.Ids));
+                    }
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(h.GameObject); }
         }
     }
 }
