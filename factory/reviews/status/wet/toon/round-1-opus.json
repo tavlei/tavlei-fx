@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:06:07.599Z",
+  "critic": "opus",
+  "fxHash": "a9b08eb6ac55f9489ba1b9fddc30d073d99ad5acfad4db3a65c7725b909c3002",
+  "key": {
+    "id": "status/wet",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/wet",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Splash onset (1), ring and drops (2-3), puddle with drips hold (4-11) and a clean puddle at 12. The ring fades darker at 3 then is gone at 4, and the onset splash shape in frame 1 is a little flat.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
