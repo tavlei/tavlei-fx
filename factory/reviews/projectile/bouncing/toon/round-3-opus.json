@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:33:12.263Z",
+  "critic": "opus",
+  "fxHash": "9e285b5f834380d70d00a2f72d9b4d0aa033fba1759b37e18260e5c6ede1b256",
+  "key": {
+    "id": "projectile/bouncing",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/bouncing",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Bounce marks are now small rings with puffs (f5, f7) instead of squares, and the f8 white star, f9 star-in-ring and f10 ring with sparks give the impact its own build. The trail is a tapered graded stack (f4, f6) that still shows as overlapping circles rather than one ribbon, so layering and style stay at 7, not higher. Value order is right: white core at contact f8, dark-red smoke f11-f12.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

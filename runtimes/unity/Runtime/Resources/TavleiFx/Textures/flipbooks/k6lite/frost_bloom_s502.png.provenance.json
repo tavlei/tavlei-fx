@@ -1,0 +1,38 @@
+{
+  "asset": "frost_bloom_s502.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Photorealistic volumetric simulation, high-speed footage: ice crystals growing: thin pale blue frost branches and hexagonal crystals spread outward from one point in a flat radial pattern, glittering. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First one point freezes, then branching crystals grow outward, finally the crystals sparkle and melt away completely into the black. Hard edges, separate crystals with dark gaps. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+    "seed": 502,
+    "steps": 10,
+    "guidance": 1.0,
+    "resolution": [
+      864,
+      480
+    ],
+    "num_frames": 121,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/raw/k6_r2_ice/frost_bloom_s502/clip.mp4 --out C:/tavlei-gen/atlases/v3/k6lite/frost_bloom_s502 --meta C:/tavlei-gen/raw/k6_r2_ice/frost_bloom_s502/meta.json --name kandinsky6-lite_frost_bloom_s502 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --tail-fade 0.4 --start 0 --end 62",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "frost_bloom_s502.png",
+    "sha256": "2b14dc829a9fb787f5a4ec92edd00dbf1d729d47969686d0ecfc97076fe10650"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py frost_bloom_s502.png textures/flipbooks/k6lite/frost_bloom_s502.png --cols 4 --rows 4 --cell 256 --rgb-bits 6",
+  "flipbook": {
+    "cols": 4,
+    "rows": 4,
+    "frames": 16,
+    "cell": 256,
+    "fps": 6.194,
+    "loop": false,
+    "alpha": "straight"
+  }
+}

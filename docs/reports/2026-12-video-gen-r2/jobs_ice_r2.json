@@ -1,0 +1,32 @@
+[
+ {
+  "id": "ice_shatter",
+  "seeds": [
+   501,
+   502,
+   503,
+   504
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a block of clear ice shattering: transparent glass-like shards with sharp edges and dark gaps between them, pale blue with bright white edge highlights. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small clear crystal cluster appears and cracks, then it breaks outward into separate flying shards and fine glittering ice dust, finally the shards spin apart, fade and disappear completely into the black. The centre becomes dark and empty as the shards leave it. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "frost_bloom",
+  "seeds": [
+   501,
+   502,
+   503,
+   504
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: ice crystals growing: thin pale blue frost branches and hexagonal crystals spread outward from one point in a flat radial pattern, glittering. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First one point freezes, then branching crystals grow outward, finally the crystals sparkle and melt away completely into the black. Hard edges, separate crystals with dark gaps. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "ice_shard_burst",
+  "seeds": [
+   501,
+   502,
+   503,
+   504
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a burst of long thin pale blue ice spikes and shards thrown outward from one point, transparent with bright white edges. Seen from far away, the whole effect stays inside the middle quarter of a large empty frame, with wide black margins on all four sides. First a small cluster of crystals forms, then sharp spikes shoot outward, finally the spikes break into glittering dust and disappear completely into the black. Hard sharp edges, dark gaps between the spikes, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ }
+]

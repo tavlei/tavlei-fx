@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:33:13.761Z",
+  "critic": "opus",
+  "fxHash": "249aa25cf8a9787edf07c1bc3ec731253b8e74901f6c775d8defb06759b89b89",
+  "key": {
+    "id": "projectile/missile",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/missile",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "The f8 explosion is now a 3-band lobed fireball with a near-white core and the trail smoke is grey from f3 on, so both audit faults are fixed; f9-f10 cool to orange then grey smoke with sparks. The missile body is small (f3-f6) and f2 shows only a launch puff with no missile.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
