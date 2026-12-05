@@ -7,9 +7,32 @@ namespace Tavlei.Fx
         {
             public const string Pillar = "beam/pillar";
         }
+        public static class Dash
+        {
+            public const string Dash = "dash/dash";
+        }
         public static class EnvironmentLoop
         {
             public const string Torch = "environment_loop/torch";
+        }
+        public static class Explosion
+        {
+            public const string Barrel = "explosion/barrel";
+        }
+        public static class Impact
+        {
+            public const string Block = "impact/block";
+            public const string Blunt = "impact/blunt";
+            public const string Flash = "impact/flash";
+            public const string Parry = "impact/parry";
+        }
+        public static class LevelUp
+        {
+            public const string Ring = "level_up/ring";
+        }
+        public static class Movement
+        {
+            public const string Land = "movement/land";
         }
         public static class Pickup
         {
@@ -23,6 +46,10 @@ namespace Tavlei.Fx
         {
             public const string Dome = "shield/dome";
         }
+        public static class SkyStrike
+        {
+            public const string Meteor = "sky_strike/meteor";
+        }
         public static class Slash
         {
             public const string Arc = "slash/arc";
@@ -31,8 +58,12 @@ namespace Tavlei.Fx
         {
             public const string Burn = "status/burn";
         }
-        public static readonly string[] All = { "beam/pillar", "environment_loop/torch", "pickup/coin", "projectile/orb", "shield/dome", "slash/arc", "status/burn" };
+        public static class Telegraph
+        {
+            public const string Circle = "telegraph/circle";
+        }
+        public static readonly string[] All = { "beam/pillar", "dash/dash", "environment_loop/torch", "explosion/barrel", "impact/block", "impact/blunt", "impact/flash", "impact/parry", "level_up/ring", "movement/land", "pickup/coin", "projectile/orb", "shield/dome", "sky_strike/meteor", "slash/arc", "status/burn", "telegraph/circle" };
         /// <summary>Every authored effect and style, "role/variant/style".</summary>
-        public static readonly string[] Keys = { "beam/pillar/toon", "environment_loop/torch/toon", "pickup/coin/toon", "projectile/orb/toon", "shield/dome/toon", "slash/arc/realistic", "status/burn/toon" };
+        public static readonly string[] Keys = { "beam/pillar/toon", "dash/dash/toon", "environment_loop/torch/toon", "explosion/barrel/toon", "impact/block/toon", "impact/blunt/toon", "impact/flash/toon", "impact/parry/toon", "level_up/ring/toon", "movement/land/toon", "pickup/coin/toon", "projectile/orb/toon", "shield/dome/toon", "sky_strike/meteor/toon", "slash/arc/realistic", "status/burn/toon", "telegraph/circle/toon" };
     }
 }
