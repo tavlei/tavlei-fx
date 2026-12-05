@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:46:04.022Z",
+  "critic": "opus",
+  "fxHash": "bc7f10970fb40103e425bdb44386b166a837cb333a7d150bafc4f03a0cf09d62",
+  "key": {
+    "id": "portal/rift",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "portal/rift",
+    "fixes": [
+      {
+        "change": "Replace the soft falloff at the top of the rim with a hard step: on the light sheet the top outline is a blurred smear in frames 1 and 5, and the pale-to-pink cap is a smooth gradient in frames 1, 2, 5 and 9.",
+        "criterion": "technical",
+        "layer": "fresnel_rim"
+      },
+      {
+        "change": "Spread the corona spikes evenly over the loop instead of bursting by region: frame 1 shows spikes only at the bottom and frame 3 only on the left, then the full ring in frames 6-12, so the silhouette jumps; randomise start offsets around the rim.",
+        "criterion": "timing_weight",
+        "layer": "sparks"
+      },
+      {
+        "change": "Give the flat dark interior one banded inner layer (a darker inner slit or a slow stepped swirl band) so the rift reads as a tear with depth, not an empty oval with a spark column (frames 4-12).",
+        "criterion": "layering_richness",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The vertical slit reads as a portal on both backgrounds, and the rim stays readable in the dark, void and holy elements (frames 1-12), none clearly worse than arcane. The top of the rim is a smooth gradient with a blurred edge on light (frames 1, 5, 9), which breaks toon hard edges. The corona spikes jump from bottom-only (frame 1) to left-only (frame 3) to all-round (frames 6-12), and the interior is a flat dark oval, so it reads more like an oval gate than a torn rift.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
