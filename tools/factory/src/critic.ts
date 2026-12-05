@@ -1,0 +1,135 @@
+// Opus critic brief, review records, round logic and batch gate (stage 2 plan, T8).
+// The factory never calls an AI: it renders briefs for fresh Opus agents and validates what they answer.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { BatchManifest, CriticResult, criticPasses, readRecord, Review, writeRecord } from './records';
+import type { Rules, VariantKey } from './records';
+import { fxHash, repoRoot, variantPath } from './repo';
+
+export type CriticPaths = { darkSheet: string; lightSheet: string; gif: string; checkJson: string };
+
+/** Where a batch keeps the renders a critic looks at (repo-relative, under gitignored out/). Path layout is a guess until T4/T6 fix it. */
+export function criticPaths(batch: string, k: VariantKey): CriticPaths {
+  const d = `out/factory/${batch}/${k.id}/${k.style}`;
+  return { darkSheet: `${d}/sheet-dark.png`, lightSheet: `${d}/sheet-light.png`, gif: `${d}/preview.gif`, checkJson: `${d}/checks.json` };
+}
+
+const reviewDir = (k: VariantKey) => `factory/reviews/${k.id}/${k.style}`;
+/** The local filter (T7) writes round-<n>.json via reviewPath; the Opus critic of the same round needs its own file. */
+export const opusReviewPath = (k: VariantKey, round: number): string => `${reviewDir(k)}/round-${round}-opus.json`;
+export const criticBriefPath = (batch: string, k: VariantKey, round: number): string =>
+  `out/factory/${batch}/critic/${k.id}/${k.style}/round-${round}.md`;
+
+export function renderCriticBrief(k: VariantKey, round: number, paths: CriticPaths, root: string = repoRoot(), maxRounds = 3): string {
+  const tpl = readFileSync(join(root, 'tools/factory/templates/critic-brief.md'), 'utf8');
+  const rubric = readFileSync(join(root, 'docs/style/critic-rubric.md'), 'utf8');
+  const guide = readFileSync(join(root, `docs/style/${k.style}.md`), 'utf8');
+  const vars: Record<string, string> = {
+    effect_id: k.id, style: k.style, round: String(round), max_rounds: String(maxRounds),
+    dark_sheet: paths.darkSheet, light_sheet: paths.lightSheet, gif: paths.gif, check_json: paths.checkJson,
+    rubric, style_guide: guide,
+  };
+  return tpl.replace(/\{\{(\w+)\}\}/g, (_, n: string) => vars[n] ?? `{{${n}}}`);
+}
+
+/** All reviews of a variant, ordered by round, local before opus within a round. */
+export function loadReviews(root: string, k: VariantKey): Review[] {
+  const dir = join(root, reviewDir(k));
+  if (!existsSync(dir)) return [];
+  const rs = readdirSync(dir).filter((f) => /^round-\d+(-opus)?\.json$/.test(f)).map((f) => readRecord(join(dir, f), Review));
+  return rs.sort((a, b) => a.round - b.round || (a.critic === b.critic ? 0 : a.critic === 'local' ? -1 : 1));
+}
+
+const failed = (r: Review): boolean => !('error' in r.result);
+
+/**
+ * Next step for one variant. A round = local filter then, if it passes, the Opus critic. A local reject ends the round
+ * and counts. An `error` review is not a round and never a pass. With no review yet the answer is `opus`: when the
+ * manifest says localFilter "on", the caller runs the local filter first (T7), and a local error also falls to `opus`.
+ */
+export function nextStep(reviews: Review[], rules: Pick<Rules, 'maxRounds' | 'critic'>): 'author-fix' | 'opus' | 'pass' | 'escalate' {
+  const real = reviews.filter(failed);
+  const last = real[real.length - 1];
+  if (!last) return 'opus';
+  const res = last.result as CriticResult;
+  const ok = criticPasses(res, rules) && res.verdict === 'pass';
+  if (last.critic === 'local' && ok) return 'opus';
+  if (last.critic === 'opus' && ok) return 'pass';
+  return last.round >= rules.maxRounds ? 'escalate' : 'author-fix';
+}
+
+/** The round the next critic brief is for: same round after a local pass, else one more than the last real review. */
+export function nextRound(reviews: Review[], rules: Pick<Rules, 'maxRounds' | 'critic'>): number {
+  const real = reviews.filter(failed);
+  const last = real[real.length - 1];
+  if (!last) return 1;
+  return nextStep(reviews, rules) === 'opus' ? last.round : last.round + 1;
+}
+
+export type Gate = { passRate: number; stop: boolean; finished: number; passed: number };
+/** Pass rate over jobs that finished their rounds (passed or escalated). Threshold is a guess (spec s.10). */
+export function batchGate(m: BatchManifest, rules: Pick<Rules, 'batchPassMin'>): Gate {
+  const passed = m.jobs.filter((j) => j.state === 'passed').length;
+  const finished = passed + m.jobs.filter((j) => j.state === 'escalated').length;
+  const passRate = finished === 0 ? 0 : passed / finished;
+  return { passRate, stop: finished > 0 && passRate < rules.batchPassMin, finished, passed };
+}
+
+type RecordOpts = { root?: string; rules?: Rules; model?: string; now?: string };
+
+/** Validate an Opus critic answer against the rubric rules and the variant, then write the review. */
+export function recordReview(jsonPath: string, k: VariantKey, critic: 'opus', opts: RecordOpts = {}): Review {
+  const root = opts.root ?? repoRoot();
+  const rules = opts.rules ?? (JSON.parse(readFileSync(join(root, 'tools/factory/rules.json'), 'utf8')) as Rules);
+  let raw: unknown;
+  try {
+    raw = JSON.parse(readFileSync(jsonPath, 'utf8'));
+  } catch (e) {
+    throw new Error(`${jsonPath}: not valid JSON (${(e as Error).message}). What to do: ask the critic for exactly the rubric JSON.`);
+  }
+  const parsed = CriticResult.safeParse(raw);
+  if (!parsed.success) {
+    const i = parsed.error.issues[0]!;
+    throw new Error(`${jsonPath}: ${i.path.join('.') || '(root)'}: ${i.message}. What to do: ask the critic to fix that field and answer again.`);
+  }
+  const r = parsed.data;
+  const bad = (what: string, todo: string) => {
+    throw new Error(`${jsonPath}: ${what}. What to do: ${todo}.`);
+  };
+  if (r.effect_id !== k.id) bad(`effect_id "${r.effect_id}" is not "${k.id}"`, 'check the critic judged the right effect and ask again');
+  if (r.style !== k.style) bad(`style "${r.style}" is not "${k.style}"`, 'check the critic judged the right style and ask again');
+  if (r.round > rules.maxRounds) bad(`round ${r.round} is beyond the ${rules.maxRounds} rounds allowed`, 'escalate to the owner, there is no further round');
+  const passes = criticPasses(r, rules);
+  if (r.verdict === 'pass' && !passes) bad('verdict "pass" but the scores break the pass rule', 'ask the critic to apply the rubric pass rule');
+  if (r.verdict !== 'pass' && passes) bad(`verdict "${r.verdict}" but the scores meet the pass rule`, 'ask the critic to apply the rubric pass rule');
+  if (r.verdict === 'escalate' && r.round !== rules.maxRounds) bad(`verdict "escalate" at round ${r.round}`, `use "revise"; escalate is only for round ${rules.maxRounds}`);
+  if (r.verdict === 'pass' && r.fixes.length) bad('fixes must be empty on pass', 'ask the critic to drop them');
+  if (r.verdict !== 'pass' && (r.fixes.length < 1 || r.fixes.length > 3)) bad(`fixes has ${r.fixes.length} items, 1-3 are required when not passing`, 'ask the critic for 1-3 concrete fixes');
+  const hashPath = join(root, variantPath(k));
+  if (!existsSync(hashPath)) bad(`${variantPath(k)} does not exist`, 'check the id and style');
+  const review: Review = {
+    v: 1, key: k, fxHash: fxHash(hashPath), round: r.round, critic,
+    model: opts.model ?? 'opus', at: opts.now ?? new Date().toISOString(), result: r,
+  };
+  writeRecord(join(root, opusReviewPath(k, r.round)), review);
+  return review;
+}
+
+export type BriefPlan = { key: VariantKey; round: number; path: string; text: string };
+
+/** One brief per job in state `critic` whose next step is `opus`. Never a brief beyond maxRounds. */
+export function planCriticBriefs(root: string, m: BatchManifest, rules: Rules, templateRoot: string = root): BriefPlan[] {
+  const out: BriefPlan[] = [];
+  for (const j of m.jobs) {
+    if (j.state !== 'critic') continue;
+    const rs = loadReviews(root, j.key);
+    if (nextStep(rs, rules) !== 'opus') continue;
+    const round = nextRound(rs, rules);
+    if (round > rules.maxRounds) continue;
+    out.push({
+      key: j.key, round, path: criticBriefPath(m.batch, j.key, round),
+      text: renderCriticBrief(j.key, round, criticPaths(m.batch, j.key), templateRoot, rules.maxRounds),
+    });
+  }
+  return out;
+}
