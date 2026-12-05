@@ -1,6 +1,6 @@
 // cast/channel, toon: a precast loop at the caster's hands while a spell is channelled. Intro: a banded core pops in
 // with a scale overshoot and a ring snaps out. Loop: energy streams in (outlined streaks fly inward from all around),
-// hard rings close in on the hands one after another, and the core (dark outline, saturated mid band, near-white heart)
+// hard crescent arcs sweep in onto the hands at random angles, and the core (dark outline, saturated mid band, near-white heart)
 // pulses at the centre with a few crackle stars; no light and no soft glow, the flat bands carry it. Outro: the core
 // swells and pops into a star flash, the hand-off to the delivery effect. One look recoloured per element from its taxonomy ramp; dark inverts the value order (a black heart
 // edged in lilac). Basic tier: small, few layers. Numbers are art, tuned by eye on the factory renders; none is a target.
@@ -33,7 +33,7 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 
 const INTRO = 0.25;
 const LOOP_END = 1.85;
-const END = 2.3;
+const END = 2.45;
 /** Loop period 1.6 s: every looping layer repeats a whole number of times in it, so the seam does not show. */
 
 const look = (p: Palette, invert = false): Record<string, Gradient> => {
@@ -76,27 +76,28 @@ const coreLayer = (id: string, size: number): Emitter =>
   });
 
 const emitters: Emitter[] = [
-  // Closing rings: a ring every 0.4 s shrinks from wide onto the hands (gathering), dark outline ring under each.
+  // Closing arcs: crescents at random angles sweep in from wide onto the hands (gathering), a dark outline arc under
+  // each; two in flight at a time, so the centre never reads as a bullseye.
   em({
-    id: 'rings_back', phase: 'loop', loop: true, lifetime: 0.4, size: 2.1, rate: 2.5, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 1], [1, 0.3]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    id: 'rings_back', phase: 'loop', loop: true, lifetime: 0.4, size: 1.9, rate: 5, bursts: [{ time: 0, count: 1 }],
+    rotation: [0, 360], sizeOverLifetime: [[0, 1], [1, 0.35]],
+    render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'rings', phase: 'loop', loop: true, lifetime: 0.4, size: 1.98, rate: 2.5, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 1], [1, 0.3]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    id: 'rings', phase: 'loop', loop: true, lifetime: 0.4, size: 1.78, rate: 5, bursts: [{ time: 0, count: 1 }],
+    rotation: [0, 360], sizeOverLifetime: [[0, 1], [1, 0.35]],
+    render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
   }),
   // Inflow: streaks spawn on a sphere around the hands and fly inward (negative speed), stretched along their path.
   em({
-    id: 'streaks_back', phase: 'loop', loop: true, lifetime: [0.3, 0.34], size: [0.24, 0.28], speed: -3, rate: 25,
-    maxParticles: 16, bursts: [], shape: { type: 'sphere', radius: 1.15 }, space: 'local',
+    id: 'streaks_back', phase: 'loop', loop: true, lifetime: [0.3, 0.34], size: [0.5, 0.6], speed: -3.8, rate: 40,
+    maxParticles: 20, bursts: [], shape: { type: 'sphere', radius: 1.45 }, space: 'local',
     sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.5]],
     render: { mode: 'stretched', stretch: 0.12, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'streaks', phase: 'loop', loop: true, lifetime: [0.3, 0.34], size: [0.15, 0.18], speed: -3, rate: 25,
-    maxParticles: 16, bursts: [], shape: { type: 'sphere', radius: 1.15 }, space: 'local',
+    id: 'streaks', phase: 'loop', loop: true, lifetime: [0.3, 0.34], size: [0.34, 0.4], speed: -3.8, rate: 40,
+    maxParticles: 20, bursts: [], shape: { type: 'sphere', radius: 1.45 }, space: 'local',
     sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.5]],
     render: { mode: 'stretched', stretch: 0.12, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
@@ -134,18 +135,18 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'pop_ring', phase: 'outro', lifetime: 0.26, size: 2, bursts: [{ time: 0.14, count: 1 }],
-    sizeOverLifetime: [[0, 0.3], [0.4, 0.9], [1, 1.1]],
+    id: 'pop_ring', phase: 'outro', lifetime: 0.44, size: 2.3, bursts: [{ time: 0.14, count: 1 }],
+    sizeOverLifetime: [[0, 0.3], [0.3, 0.9], [1, 1.12]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'pop_back', phase: 'outro', lifetime: 0.14, size: 1.4, rotation: 45, bursts: [{ time: 0.14, count: 1 }],
-    sizeOverLifetime: [[0, 0.4], [0.25, 1.25], [1, 0.3]],
+    id: 'pop_back', phase: 'outro', lifetime: 0.34, size: 1.6, rotation: 45, bursts: [{ time: 0.14, count: 1 }],
+    sizeOverLifetime: [[0, 0.4], [0.15, 1.25], [0.6, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'pop', phase: 'outro', lifetime: 0.14, size: 1.1, rotation: 45, bursts: [{ time: 0.14, count: 1 }],
-    sizeOverLifetime: [[0, 0.4], [0.25, 1.25], [1, 0.3]],
+    id: 'pop', phase: 'outro', lifetime: 0.32, size: 1.26, rotation: 45, bursts: [{ time: 0.14, count: 1 }],
+    sizeOverLifetime: [[0, 0.4], [0.15, 1.25], [0.6, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
 ];

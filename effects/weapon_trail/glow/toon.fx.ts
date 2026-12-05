@@ -1,5 +1,5 @@
 // weapon_trail/glow, toon: a glowing weapon edge leaving a light-streak in the air. The tip rides the rig's arc from
-// `from` to `to`; it leaves a thin bright line (near-white core over a light band) inside a wide translucent halo band
+// `from` to `to`; it leaves a bright flat line (light band, then the mid colour toward the tail) inside a wide translucent halo band
 // in the element's mid colour, all flat discs in world space that taper to the tail. A soft glow (the only soft layer,
 // low alpha) rides the tip, and small four-point sparkles shed off the line and hang a moment after it has gone, so the
 // glow lingers longer and reads lighter than weapon_trail/ribbon's solid smear. Fire, physical, lightning, ice from their
@@ -52,10 +52,9 @@ const band = (id: string, size: number, life: number, order: number, rate = 240)
 
 const look = (p: Palette): Record<string, Gradient> => ({
   ready: bandsAt([[0, p[3], 1], [0.5, p[2], 0.8]]),
-  halo_edge: bandsAt([[0, p[1], 0.75], [0.5, p[1], 0.5]]),
-  halo: bandsAt([[0, p[2], 0.55], [0.5, p[2], 0.35]]),
-  line: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
-  core: bandsAt([[0, p[4], 1]]),
+  halo_edge: bandsAt([[0, p[1], 0.5], [0.5, p[1], 0.3]]),
+  halo: bandsAt([[0, p[2], 0.3], [0.5, p[2], 0.18]]),
+  line: bandsAt([[0, p[3], 1], [0.6, p[2], 1]]),
   bloom: bandsAt([[0, p[3], 0.35]]),
   sparkles: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.75, p[2], 0.8]]),
   end: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
@@ -64,11 +63,10 @@ const look = (p: Palette): Record<string, Gradient> => ({
 const emitters: Emitter[] = [
   em({ id: 'ready', phase: 'anticipation', lifetime: 0.1, size: 0.7, sizeOverLifetime: [[0, 1], [1, 0.3]], render: sprite('ring_hard') }),
   // Halo: wide, translucent, with a thin darker rim band so the line keeps its edge on light ground.
-  band('halo_edge', 0.66, 0.3, 0),
-  band('halo', 0.56, 0.3, 1),
+  band('halo_edge', 0.66, 0.24, 0, 300),
+  band('halo', 0.56, 0.24, 1, 300),
   // The bright line inside it.
-  band('line', 0.2, 0.26, 2),
-  band('core', 0.1, 0.2, 3),
+  band('line', 0.24, 0.26, 2, 320),
   // Soft bloom on the tip.
   em({ id: 'bloom', phase: 'travel', loop: true, lifetime: 0.06, size: 1, rate: 20, maxParticles: 2, render: sprite('soft_circle', 4, 'additive') }),
   // Sparkles: shed off the line, drift a little and hang after the trail is gone.

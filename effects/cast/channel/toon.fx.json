@@ -1,6 +1,6 @@
 {
   "defaultElement": "arcane",
-  "duration": 2.3,
+  "duration": 2.45,
   "elements": {
     "arcane": {
       "gradients": {
@@ -3975,17 +3975,21 @@
       "loop": true,
       "maxParticles": 4,
       "phase": "loop",
-      "rate": 2.5,
+      "rate": 5,
       "render": {
         "blend": "alpha",
         "intensity": 1,
         "mode": "billboard",
-        "texture": "ring_hard"
+        "texture": "crescent"
       },
+      "rotation": [
+        0,
+        360
+      ],
       "shape": {
         "type": "point"
       },
-      "size": 2.1,
+      "size": 1.9,
       "sizeOverLifetime": [
         [
           0,
@@ -3993,7 +3997,7 @@
         ],
         [
           1,
-          0.3
+          0.35
         ]
       ],
       "space": "local",
@@ -4054,17 +4058,21 @@
       "loop": true,
       "maxParticles": 4,
       "phase": "loop",
-      "rate": 2.5,
+      "rate": 5,
       "render": {
         "blend": "alpha",
         "intensity": 1,
         "mode": "billboard",
-        "texture": "ring_hard"
+        "texture": "crescent"
       },
+      "rotation": [
+        0,
+        360
+      ],
       "shape": {
         "type": "point"
       },
-      "size": 1.98,
+      "size": 1.78,
       "sizeOverLifetime": [
         [
           0,
@@ -4072,7 +4080,7 @@
         ],
         [
           1,
-          0.3
+          0.35
         ]
       ],
       "space": "local",
@@ -4109,9 +4117,9 @@
         0.34
       ],
       "loop": true,
-      "maxParticles": 16,
+      "maxParticles": 20,
       "phase": "loop",
-      "rate": 25,
+      "rate": 40,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -4120,12 +4128,12 @@
         "texture": "streak"
       },
       "shape": {
-        "radius": 1.15,
+        "radius": 1.45,
         "type": "sphere"
       },
       "size": [
-        0.24,
-        0.28
+        0.5,
+        0.6
       ],
       "sizeOverLifetime": [
         [
@@ -4142,7 +4150,7 @@
         ]
       ],
       "space": "local",
-      "speed": -3
+      "speed": -3.8
     },
     {
       "anchor": "source",
@@ -4185,9 +4193,9 @@
         0.34
       ],
       "loop": true,
-      "maxParticles": 16,
+      "maxParticles": 20,
       "phase": "loop",
-      "rate": 25,
+      "rate": 40,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -4196,12 +4204,12 @@
         "texture": "streak"
       },
       "shape": {
-        "radius": 1.15,
+        "radius": 1.45,
         "type": "sphere"
       },
       "size": [
-        0.15,
-        0.18
+        0.34,
+        0.4
       ],
       "sizeOverLifetime": [
         [
@@ -4218,7 +4226,7 @@
         ]
       ],
       "space": "local",
-      "speed": -3
+      "speed": -3.8
     },
     {
       "anchor": "source",
@@ -4767,7 +4775,7 @@
         }
       ],
       "id": "pop_ring",
-      "lifetime": 0.26,
+      "lifetime": 0.44,
       "loop": false,
       "maxParticles": 4,
       "phase": "outro",
@@ -4781,19 +4789,19 @@
       "shape": {
         "type": "point"
       },
-      "size": 2,
+      "size": 2.3,
       "sizeOverLifetime": [
         [
           0,
           0.3
         ],
         [
-          0.4,
+          0.3,
           0.9
         ],
         [
           1,
-          1.1
+          1.12
         ]
       ],
       "space": "local",
@@ -4830,7 +4838,7 @@
         }
       ],
       "id": "pop_back",
-      "lifetime": 0.14,
+      "lifetime": 0.34,
       "loop": false,
       "maxParticles": 4,
       "phase": "outro",
@@ -4845,19 +4853,23 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.4,
+      "size": 1.6,
       "sizeOverLifetime": [
         [
           0,
           0.4
         ],
         [
-          0.25,
+          0.15,
           1.25
         ],
         [
+          0.6,
+          1
+        ],
+        [
           1,
-          0.3
+          0
         ]
       ],
       "space": "local",
@@ -4894,7 +4906,7 @@
         }
       ],
       "id": "pop",
-      "lifetime": 0.14,
+      "lifetime": 0.32,
       "loop": false,
       "maxParticles": 4,
       "phase": "outro",
@@ -4909,19 +4921,23 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.1,
+      "size": 1.26,
       "sizeOverLifetime": [
         [
           0,
           0.4
         ],
         [
-          0.25,
+          0.15,
           1.25
         ],
         [
+          0.6,
+          1
+        ],
+        [
           1,
-          0.3
+          0
         ]
       ],
       "space": "local",
@@ -4945,7 +4961,7 @@
       "start": 0.25
     },
     {
-      "end": 2.3,
+      "end": 2.45,
       "name": "outro",
       "start": 1.85
     }

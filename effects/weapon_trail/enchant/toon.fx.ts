@@ -1,6 +1,6 @@
 // weapon_trail/enchant, toon: an element enchant riding a weapon swing. Anticipation: the element catches on the tip
-// with a scale pop. Travel: the tip rides the rig's arc from `from` to `to` wrapped in a banded element ball, leaving a
-// thin dark-edged core line; element licks peel off the tip and rise (stretched flat discs in three bands, hot at birth,
+// with a scale pop. Travel: the tip rides the rig's arc from `from` to `to` wrapped in a banded element star, leaving a
+// thin dark-edged core line; element licks peel off the tip and rise (stretched tapered streaks in three bands, hot at birth,
 // darkening as they climb and shrink) and small star motes spit out around them, so the weapon looks charged rather
 // than smeared. Impact: a small banded burst where the tip stops; the last licks rise and go out. Fire, physical,
 // lightning, ice from their taxonomy ramps. Basic tier. Numbers are art, tuned by eye on the factory renders; none is a
@@ -60,7 +60,7 @@ const look = (p: Palette): Record<string, Gradient> => ({
   licks: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.5, p[2], 1], [0.8, p[1], 1]]),
   motes: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
   ball_back: bandsAt([[0, p[0], 1]]),
-  ball: bandsAt([[0, p[2], 1]]),
+  ball: bandsAt([[0, p[3], 1]]),
   ball_hot: bandsAt([[0, p[4], 1]]),
   burst_back: bandsAt([[0, p[0], 1], [0.6, p[1], 0.7]]),
   burst: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]),
@@ -69,29 +69,29 @@ const look = (p: Palette): Record<string, Gradient> => ({
 /** A lick: shed at the tip, rises; stretched along its rise so it reads as a flame tongue, wisp or crackle. */
 const lick = (id: string, size: [number, number], order: number): Emitter =>
   em({
-    id, phase: 'travel', loop: true, lifetime: [0.26, 0.34], size, speed: [0.3, 0.6], rate: 70, maxParticles: 30, bursts: [],
+    id, phase: 'travel', loop: true, lifetime: [0.26, 0.34], size, speed: [0.3, 0.6], rate: 36, maxParticles: 16, bursts: [],
     shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 1.8, 0],
-    sizeOverLifetime: [[0, 0.6], [0.15, 1], [1, 0.1]], render: { mode: 'stretched' as const, stretch: 0.12, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, order },
+    sizeOverLifetime: [[0, 0.6], [0.15, 1], [1, 0.1]], render: { mode: 'stretched' as const, stretch: 0.2, texture: 'streak' as const, blend: 'alpha' as const, intensity: 1, order },
   });
 /** The element ball on the tip, three bands, re-born every frame so it rides the anchor. */
 const ball = (id: string, size: number, order: number): Emitter =>
-  em({ id, phase: 'travel', loop: true, lifetime: 0.04, size, rate: 30, maxParticles: 2, render: sprite('disc', order) });
+  em({ id, phase: 'travel', loop: true, lifetime: 0.04, size, rate: 30, maxParticles: 2, rotation: 45, render: sprite('star', order) });
 
 const emitters: Emitter[] = [
   em({ id: 'catch_back', phase: 'anticipation', lifetime: 0.1, size: 0.62, sizeOverLifetime: [[0, 0.2], [0.5, 1.25], [1, 1]], render: sprite('star', 0) }),
   em({ id: 'catch', phase: 'anticipation', lifetime: 0.1, size: 0.48, sizeOverLifetime: [[0, 0.2], [0.5, 1.25], [1, 1]], render: sprite('star', 1) }),
-  band('line_back', 0.18, 0.18, 0),
-  band('line', 0.1, 0.16, 1),
-  lick('licks_back', [0.28, 0.34], 0),
-  lick('licks', [0.2, 0.25], 1),
+  band('line_back', 0.22, 0.18, 0, 400),
+  band('line', 0.13, 0.16, 1, 400),
+  lick('licks_back', [0.42, 0.5], 0),
+  lick('licks', [0.31, 0.37], 1),
   em({
     id: 'motes', phase: 'travel', loop: true, lifetime: [0.25, 0.35], size: [0.1, 0.14], speed: [1, 1.6], rate: 30, maxParticles: 14, bursts: [],
     shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 0.8, 0], rotation: [0, 45],
     sizeOverLifetime: [[0, 1], [1, 0]], render: sprite('star', 2),
   }),
-  ball('ball_back', 0.44, 2),
-  ball('ball', 0.34, 3),
-  ball('ball_hot', 0.16, 4),
+  ball('ball_back', 0.7, 2),
+  ball('ball', 0.56, 3),
+  ball('ball_hot', 0.3, 4),
   em({ id: 'burst_back', phase: 'impact', lifetime: 0.12, size: 0.9, sizeOverLifetime: [[0, 0.4], [0.3, 1.2], [1, 0.3]], render: sprite('star', 3) }),
   em({ id: 'burst', phase: 'impact', lifetime: 0.11, size: 0.7, sizeOverLifetime: [[0, 0.4], [0.3, 1.2], [1, 0.3]], render: sprite('star', 4) }),
 ];

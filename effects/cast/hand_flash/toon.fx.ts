@@ -40,7 +40,7 @@ const look = (p: Palette, invert = false): Record<string, Gradient> => {
     dot: bandsAt([[0, warm, 1], [0.5, hot, 1]]),
     puff: bandsAt([[0, p[2], 0.6], [0.35, p[1], 0.45], [0.65, p[1], 0.2]]),
     ring_back: bandsAt([[0, ink, 1], [0.5, ink, 0.6], [0.8, ink, 0.2]]),
-    ring: bandsAt([[0, warm, 1], [0.45, p[2], 0.85], [0.8, p[1], 0.35]]),
+    ring: bandsAt([[0, p[2], 1], [0.45, p[2], 0.85], [0.8, p[1], 0.35]]),
     sparks_back: bandsAt([[0, ink, 1], [0.6, ink, 0.7]]),
     sparks: bandsAt([[0, hot, 1], [0.3, warm, 1], [0.65, p[2], 1]]),
     star_back: bandsAt([[0, ink, 1], [0.6, ink, 0.7]]),
@@ -64,41 +64,41 @@ const POP: [number, number][] = [[0, 0.3], [0.2, 1.3], [0.5, 1], [1, 0.25]];
 
 const emitters: Emitter[] = [
   // Anticipation: a ring pinches in onto a growing dot.
-  em({ id: 'pinch_back', phase: 'anticipation', lifetime: 0.11, size: 1.36, sizeOverLifetime: [[0, 1], [1, 0.25]], render: sprite('ring_hard') }),
-  em({ id: 'pinch', phase: 'anticipation', lifetime: 0.11, size: 1.26, sizeOverLifetime: [[0, 1], [1, 0.25]], render: sprite('ring_hard') }),
-  em({ id: 'dot', phase: 'anticipation', lifetime: 0.11, size: 0.3, sizeOverLifetime: [[0, 0.2], [1, 1]], render: sprite('disc') }),
+  em({ id: 'pinch_back', phase: 'anticipation', lifetime: 0.11, size: 1.76, sizeOverLifetime: [[0, 1], [1, 0.25]], render: sprite('ring_hard') }),
+  em({ id: 'pinch', phase: 'anticipation', lifetime: 0.11, size: 1.64, sizeOverLifetime: [[0, 1], [1, 0.25]], render: sprite('ring_hard') }),
+  em({ id: 'dot', phase: 'anticipation', lifetime: 0.11, size: 0.4, sizeOverLifetime: [[0, 0.2], [1, 1]], render: sprite('disc') }),
   // Dissipation puff behind the flash: one lobed shape that swells a little and fades.
-  em({ id: 'puff', phase: 'release', lifetime: 0.4, size: 0.8, rotation: 20, sizeOverLifetime: [[0, 0.3], [0.3, 1], [1, 0.7]], render: sprite('puff') }),
+  em({ id: 'puff', phase: 'release', lifetime: 0.3, size: 1.0, rotation: 20, sizeOverLifetime: [[0, 0.3], [0.3, 1], [1, 0.7]], render: sprite('puff') }),
   // Ring snaps out.
-  em({ id: 'ring_back', phase: 'release', lifetime: 0.24, size: 1.95, sizeOverLifetime: [[0, 0.25], [0.35, 0.85], [1, 1.08]], render: sprite('ring_hard') }),
-  em({ id: 'ring', phase: 'release', lifetime: 0.24, size: 1.82, sizeOverLifetime: [[0, 0.25], [0.35, 0.85], [1, 1.08]], render: sprite('ring_hard') }),
+  em({ id: 'ring_back', phase: 'release', lifetime: 0.24, size: 2.3, sizeOverLifetime: [[0, 0.25], [0.35, 0.85], [1, 1.08]], render: sprite('ring_hard') }),
+  em({ id: 'ring', phase: 'release', lifetime: 0.24, size: 2.18, sizeOverLifetime: [[0, 0.25], [0.35, 0.85], [1, 1.08]], render: sprite('ring_hard') }),
   // Stubby sparks out and slowing, a dark backing under each.
   em({
-    id: 'sparks_back', phase: 'release', lifetime: [0.26, 0.32], size: [0.36, 0.42], speed: [2.4, 3.2], maxParticles: 8,
-    bursts: [{ time: 0, count: 7 }], shape: { type: 'circle', radius: 0.15 }, space: 'world', gravity: 2,
+    id: 'sparks_back', phase: 'release', lifetime: [0.26, 0.32], size: [0.46, 0.54], speed: [2.7, 3.5], maxParticles: 8,
+    bursts: [{ time: 0, count: 7 }], shape: { type: 'circle', radius: 0.15 }, space: 'world', gravity: 0,
     sizeOverLifetime: [[0, 1], [1, 0.2]], render: streak,
   }),
   em({
-    id: 'sparks', phase: 'release', lifetime: [0.26, 0.32], size: [0.24, 0.28], speed: [2.4, 3.2], maxParticles: 8,
-    bursts: [{ time: 0, count: 7 }], shape: { type: 'circle', radius: 0.15 }, space: 'world', gravity: 2,
+    id: 'sparks', phase: 'release', lifetime: [0.26, 0.32], size: [0.31, 0.36], speed: [2.7, 3.5], maxParticles: 8,
+    bursts: [{ time: 0, count: 7 }], shape: { type: 'circle', radius: 0.15 }, space: 'world', gravity: 0,
     sizeOverLifetime: [[0, 1], [1, 0.2]], render: streak,
   }),
   // The star flash: outline, mid band, hot centre; pops past full size.
-  em({ id: 'star_back', phase: 'release', lifetime: 0.17, size: 1.35, sizeOverLifetime: POP, render: sprite('star') }),
-  em({ id: 'star', phase: 'release', lifetime: 0.16, size: 1.12, sizeOverLifetime: POP, render: sprite('star') }),
-  em({ id: 'star_hot', phase: 'release', lifetime: 0.13, size: 0.62, sizeOverLifetime: POP, render: sprite('disc') }),
+  em({ id: 'star_back', phase: 'release', lifetime: 0.17, size: 1.75, sizeOverLifetime: POP, render: sprite('star') }),
+  em({ id: 'star', phase: 'release', lifetime: 0.16, size: 1.46, sizeOverLifetime: POP, render: sprite('star') }),
+  em({ id: 'star_hot', phase: 'release', lifetime: 0.13, size: 0.8, sizeOverLifetime: POP, render: sprite('disc') }),
 ];
 
 export default defineEffect({
   id: 'cast/hand_flash',
   style: 'toon',
   taxonomy: { role: 'cast', attach: ['caster'], lifecycle: 'one_shot', intensity: 'basic', perf: 'mobile' },
-  duration: 0.65,
+  duration: 0.44,
   seed: 1,
   phases: [
     { name: 'anticipation', start: 0, end: 0.1 },
     { name: 'release', start: 0.1, end: 0.24 },
-    { name: 'dissipation', start: 0.24, end: 0.65 },
+    { name: 'dissipation', start: 0.24, end: 0.44 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'holy',

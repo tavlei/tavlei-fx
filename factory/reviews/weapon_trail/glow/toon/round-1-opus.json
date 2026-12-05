@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:57:44.732Z",
+  "critic": "opus",
+  "fxHash": "d8b1787f70112cf84e3139f3dfed37e2db42341500ec54c2b722a4b75ccd3fd2",
+  "key": {
+    "id": "weapon_trail/glow",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/glow",
+    "fixes": [
+      {
+        "change": "Remove the bead artefact: make the core line wider than the per-step spacing or drop it and let the light line carry the centre.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Lower the halo band alpha so the glow reads lighter than the ribbon.",
+        "criterion": "style_fidelity",
+        "layer": "halo"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The halo band with a bright line and shed sparkles follows the arc (frames 3-9) and sparkles linger after it (frames 10-12). The near-white core line breaks into visible beads along the trail (frames 4-7), a sprite-spacing artefact, and the halo band is nearly as opaque as a ribbon, so it does not read as a glow.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

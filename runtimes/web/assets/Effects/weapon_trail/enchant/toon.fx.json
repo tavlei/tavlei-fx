@@ -7,12 +7,12 @@
         "ball": [
           {
             "a": 1,
-            "color": "#ee5a14",
+            "color": "#ffb23a",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#ee5a14",
+            "color": "#ffb23a",
             "t": 1
           }
         ],
@@ -255,12 +255,12 @@
         "ball": [
           {
             "a": 1,
-            "color": "#5ec4e6",
+            "color": "#b5ebf7",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#5ec4e6",
+            "color": "#b5ebf7",
             "t": 1
           }
         ],
@@ -503,12 +503,12 @@
         "ball": [
           {
             "a": 1,
-            "color": "#8fa8ff",
+            "color": "#cfe0ff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#8fa8ff",
+            "color": "#cfe0ff",
             "t": 1
           }
         ],
@@ -751,12 +751,12 @@
         "ball": [
           {
             "a": 1,
-            "color": "#c88a4a",
+            "color": "#f2c98a",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#c88a4a",
+            "color": "#f2c98a",
             "t": 1
           }
         ],
@@ -1137,9 +1137,9 @@
       "id": "line_back",
       "lifetime": 0.18,
       "loop": true,
-      "maxParticles": 48,
+      "maxParticles": 76,
       "phase": "travel",
-      "rate": 240,
+      "rate": 400,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1150,7 +1150,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.18,
+      "size": 0.22,
       "sizeOverLifetime": [
         [
           0,
@@ -1201,9 +1201,9 @@
       "id": "line",
       "lifetime": 0.16,
       "loop": true,
-      "maxParticles": 43,
+      "maxParticles": 68,
       "phase": "travel",
-      "rate": 240,
+      "rate": 400,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1214,7 +1214,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.1,
+      "size": 0.13,
       "sizeOverLifetime": [
         [
           0,
@@ -1263,24 +1263,24 @@
         0.34
       ],
       "loop": true,
-      "maxParticles": 30,
+      "maxParticles": 16,
       "phase": "travel",
-      "rate": 70,
+      "rate": 36,
       "render": {
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
         "order": 0,
-        "stretch": 0.12,
-        "texture": "disc"
+        "stretch": 0.2,
+        "texture": "streak"
       },
       "shape": {
         "radius": 0.1,
         "type": "sphere"
       },
       "size": [
-        0.28,
-        0.34
+        0.42,
+        0.5
       ],
       "sizeOverLifetime": [
         [
@@ -1358,24 +1358,24 @@
         0.34
       ],
       "loop": true,
-      "maxParticles": 30,
+      "maxParticles": 16,
       "phase": "travel",
-      "rate": 70,
+      "rate": 36,
       "render": {
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 0.12,
-        "texture": "disc"
+        "stretch": 0.2,
+        "texture": "streak"
       },
       "shape": {
         "radius": 0.1,
         "type": "sphere"
       },
       "size": [
-        0.2,
-        0.25
+        0.31,
+        0.37
       ],
       "sizeOverLifetime": [
         [
@@ -1517,12 +1517,13 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 2,
-        "texture": "disc"
+        "texture": "star"
       },
+      "rotation": 45,
       "shape": {
         "type": "point"
       },
-      "size": 0.44,
+      "size": 0.7,
       "space": "local",
       "speed": 0
     },
@@ -1537,12 +1538,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#ee5a14",
+          "color": "#ffb23a",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#ee5a14",
+          "color": "#ffb23a",
           "t": 1
         }
       ],
@@ -1557,12 +1558,13 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 3,
-        "texture": "disc"
+        "texture": "star"
       },
+      "rotation": 45,
       "shape": {
         "type": "point"
       },
-      "size": 0.34,
+      "size": 0.56,
       "space": "local",
       "speed": 0
     },
@@ -1597,12 +1599,13 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 4,
-        "texture": "disc"
+        "texture": "star"
       },
+      "rotation": 45,
       "shape": {
         "type": "point"
       },
-      "size": 0.16,
+      "size": 0.3,
       "space": "local",
       "speed": 0
     },
