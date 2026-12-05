@@ -29,3 +29,4 @@ examples/vite/dist/
 examples/showcase/node_modules/
 examples/showcase/dist/
 examples/showcase/package-lock.json
+runtimes/web/assets/

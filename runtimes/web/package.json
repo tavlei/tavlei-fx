@@ -22,7 +22,9 @@
   ],
   "sideEffects": false,
   "scripts": {
-    "build": "tsup",
+    "assets": "tsx ../../spec/bin/fx-build.ts --assets ../../effects",
+    "build": "npm run assets && tsup",
+    "prepack": "npm run build",
     "test": "vitest run"
   },
   "dependencies": {

@@ -27,7 +27,7 @@ export function loadMeshFile(file: string): Promise<MeshData> {
   if (!p) {
     const url = assetUrl(file);
     p = fetch(url).then((r) => {
-      if (!r.ok) throw new Error(`mesh "${file}" not found at ${url}\nRun: npm run fx:build (publishes meshes to runtimes/web/assets)`);
+      if (!r.ok) throw new Error(`mesh "${file}" not found at ${url}\nRun: npm run fx:assets (copies meshes and textures to runtimes/web/assets)`);
       return r.json() as Promise<MeshData>;
     });
     files.set(file, p);
