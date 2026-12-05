@@ -23,8 +23,8 @@ const SLOW = 0.28;
 
 /** Smoke lit from the fire below at first, cooling to warm grey, fading by alpha. */
 const smoke = (hot: number, a = 0.9): Gradient => [
-  { t: 0, color: '#8a6048', a: 0 }, { t: 0.06, color: '#8a6048', a }, { t: hot, color: '#56504c', a: a * 0.95 },
-  { t: 0.75, color: '#56504c', a: a * 0.7 }, { t: 1, color: '#56504c', a: 0 },
+  { t: 0, color: '#7a5240', a: 0 }, { t: 0.06, color: '#7a5240', a }, { t: hot, color: '#46403c', a: a * 0.95 },
+  { t: 0.55, color: '#46403c', a: a * 0.8 }, { t: 0.8, color: '#46403c', a: a * 0.35 }, { t: 1, color: '#46403c', a: 0 },
 ];
 
 /** Size range scaled. */
@@ -40,7 +40,7 @@ const withShade = (list: Emitter[]): Emitter[] => list.flatMap((e) => {
     colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, a: Math.min(1, k.a) })),
     render: { ...e.render, texture: 'soft_circle', material: 'shade', order: 1 },
   };
-  return [{ ...e, colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, color: '#ffffff', a: k.a * 0.35 })) }, shade];
+  return [{ ...e, colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, color: '#ffffff', a: k.a * 0.22 })) }, shade];
 });
 
 const emitters: Emitter[] = withShade([
@@ -91,8 +91,8 @@ const emitters: Emitter[] = withShade([
     lifetime: phase === 'hold' ? 2.45 : 1.3, speed: 0, size: 0.7, rate: 10, bursts: [], rotation: [0, 360],
     shape: { type: 'point' }, space: 'world', velocity: [0, 0.72, 0], gravity: 0.06,
     colorOverLifetime: [
-      { t: 0, color: '#6a5a50', a: 0 }, { t: 0.12, color: '#6a5a50', a: 0.7 }, { t: 0.4, color: '#5e5854', a: 0.65 },
-      { t: 0.8, color: '#5e5854', a: 0.45 }, { t: 1, color: '#5e5854', a: 0 },
+      { t: 0, color: '#56483f', a: 0 }, { t: 0.12, color: '#56483f', a: 0.7 }, { t: 0.4, color: '#4a4440', a: 0.65 },
+      { t: 0.8, color: '#4a4440', a: 0.45 }, { t: 1, color: '#4a4440', a: 0 },
     ],
     sizeOverLifetime: [[0, 1], [0.3, 1.1], [1, 1.35]],
     textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime', cycles: UNCUT },
@@ -105,18 +105,18 @@ const emitters: Emitter[] = withShade([
     [0.42, 0.04, 0.94, 1.65, 0.42], [-0.16, -0.1, 0.86, 1.6, 0.5], [0.16, 0.1, 0.86, 1.6, 0.52],
   ] as const).map(([vx, vz, rise, size, time], i): Emitter => ({
     id: `cap${i}`, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 1,
-    lifetime: 5.2 - (i % 3) * 0.1, speed: 0, size, bursts: [{ time, count: 1 }],
+    lifetime: 4.9 - (i % 3) * 0.1, speed: 0, size, bursts: [{ time, count: 1 }],
     rotation: [0, 360], shape: { type: 'point' }, space: 'world', velocity: [vx, rise, vz], gravity: SLOW,
     colorOverLifetime: smoke(0.35),
     sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.3]],
     textureSheet: { cols: 4, rows: 4, frames: 16, mode: 'lifetime', cycles: UNCUT },
     render: { mode: 'billboard', texture: PUFF_A, blend: 'alpha', intensity: 1, material: 'smoke' },
   })),
-  ...([['cap_fire_l', -0.42, 0.1, 1.5], ['cap_fire_r', 0.42, 0.14, 1.5]] as const).map(([id, vx, time, size]): Emitter => ({
+  ...([['cap_fire_l', -0.24, 0.1, 1.35], ['cap_fire_r', 0.3, 0.2, 1.15]] as const).map(([id, vx, time, size]): Emitter => ({
     // Cap fire: smaller fireballs riding up to either side of the main one, so the head is broad.
     id, phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
     lifetime: 4.3, size, bursts: [{ time, count: 1 }], rotation: vx < 0 ? 120 : 300,
-    shape: { type: 'point' }, space: 'world', velocity: [vx, RISE + 0.35, 0], gravity: SLOW * 2.2,
+    shape: { type: 'point' }, space: 'world', velocity: [vx, RISE + (vx < 0 ? 0.5 : 0.42), vx < 0 ? 0.25 : -0.2], gravity: SLOW * 2.2,
     colorOverLifetime: white([[0, 0], [0.12, 0.25], [0.17, 1], [0.55, 1], [0.8, 0]]),
     sizeOverLifetime: [[0, 0.7], [0.14, 1], [0.47, 1.15], [1, 1.15]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime' },

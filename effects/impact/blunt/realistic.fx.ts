@@ -21,9 +21,9 @@ type Look = {
   clean: number;
 };
 const PHYSICAL: Look = {
-  // a real hue: white-hot core, amber pop, rust-brown dust (a clear value range, dark rust to pale sand)
+  // white-hot core and amber pop over a mid grey-brown dust (warm but muted, so the hit stays the brightest thing)
   ramp: ['#2e1a10', '#6e3c20', '#c4702e', '#f4b866', '#fff4e0'],
-  dust: ['#4a2e20', '#7a4e34', '#a87a56', '#d4b088'],
+  dust: ['#3e3029', '#5e4c40', '#806c5c', '#a08c7a'],
   hot: ['#fff4e0', '#f6c27a', '#d0702c', '#8a3a14'],
   chunk: '#2a1810',
   clean: 0,
@@ -31,7 +31,7 @@ const PHYSICAL: Look = {
 const NEUTRAL: Look = {
   // a definite cool blue: blue-white core and sparks, steel-blue body, blue dust with dark blue edges
   ramp: ['#14223a', '#2e5080', '#5a8cc8', '#a8ccf4', '#f0f8ff'],
-  dust: ['#1e3254', '#3a5c8c', '#6a90c4', '#a4c2e8'],
+  dust: ['#1c2c48', '#34527e', '#5a80b4', '#8eaed6'],
   hot: ['#f0f8ff', '#b4d4f8', '#5a8cc8', '#2e5080'],
   chunk: '#142038',
   clean: 1,
@@ -62,7 +62,7 @@ const build = ({ ramp: P, dust: D, hot: H, chunk: CHUNK, clean: C }: Look): Emit
     id: 'haze', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 3,
     lifetime: [1.2, 1.45], speed: [0.05, 0.12], size: [1.0, 1.25], bursts: [{ time: 0.12, count: 3 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.25 }, space: 'world', velocity: [0.08, 0.14, 0],
-    colorOverLifetime: g([0, D[2], 0], [0.25, D[2], 0.2], [0.65, D[1], 0.12], [1, D[1], 0]),
+    colorOverLifetime: g([0, D[1], 0], [0.25, D[1], 0.2], [0.65, D[0], 0.12], [1, D[0], 0]),
     sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
   },
@@ -73,14 +73,14 @@ const build = ({ ramp: P, dust: D, hot: H, chunk: CHUNK, clean: C }: Look): Emit
       lifetime: 1.0 + 0.04 * i, size: 0.75 + 0.05 * i, rotation: -30 + 15 * i, bursts: [{ time: 0.03, count: 1 }],
       velocity: [Math.cos(a) * v, 0.08, Math.sin(a) * v * 0.6], gravity: 0.1,
       sizeOverLifetime: [[0, 0.35], [0.3, 0.85], [1, 1.2]],
-    }, [[0, 0.3], [0.3, 0.25], [0.7, 0.12], [1, 0]], g([0, D[2], 1], [0.3, D[1], 0.95], [0.7, D[1], 0.6], [1, D[0], 0]));
+    }, [[0, 0.16], [0.3, 0.08], [0.6, 0.03], [1, 0]], g([0, D[2], 0.95], [0.3, D[1], 0.85], [0.6, D[1], 0.5], [1, D[0], 0]));
   }),
   // Puff: the main body, a low dome of dust thrown up by the blow, slowing as it billows; its body is lit warm by
   // the hit for its first moment.
   ...dusty('puff', PUFF_A, {
     lifetime: 1.2, size: 1.35, rotation: 8, bursts: [{ time: 0, count: 1 }], velocity: [0.05, 0.22, 0], gravity: 0.15,
     sizeOverLifetime: [[0, 0.3], [0.2, 0.8], [1, 1.15]],
-  }, [[0, 0.35], [0.12, 0.3], [0.5, 0.2], [0.8, 0.1], [1, 0]], g([0, P[2], 0.7], [0.12, D[2], 1], [0.5, D[2], 0.85], [0.8, D[1], 0.5], [1, D[1], 0])),
+  }, [[0, 0.18], [0.12, 0.16], [0.35, 0.08], [0.65, 0.03], [1, 0]], g([0, P[2], 0.7], [0.12, D[2], 0.95], [0.35, D[1], 0.85], [0.65, D[1], 0.5], [1, D[0], 0])),
   {
     // Grit: a fine spray of dirt thrown up out of the puff, falling back fast.
     id: 'grit', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
@@ -102,10 +102,10 @@ const build = ({ ramp: P, dust: D, hot: H, chunk: CHUNK, clean: C }: Look): Emit
   {
     // Thud: a dull warm pop of light, wide and low-value, cooling over three frames.
     id: 'thud', phase: 'impact', anchor: 'target', ...one, space: 'world',
-    lifetime: 0.22, size: 1.0,
-    colorOverLifetime: g([0, P[3], 0.9], [0.35, P[2], 0.4], [1, P[1], 0]),
+    lifetime: 0.2, size: 0.7, rotation: 25,
+    colorOverLifetime: g([0, P[3], 0.8], [0.35, P[2], 0.35], [1, P[1], 0]),
     sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.2 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.1, material: 'dust_breakup' },
   },
   {
     // Sparks: only a handful of short ones; this is a blunt hit, not a blade.
@@ -126,9 +126,18 @@ const build = ({ ramp: P, dust: D, hot: H, chunk: CHUNK, clean: C }: Look): Emit
     render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1.4 },
   },
   {
+    // Blaze: the flash itself, a few small ragged hot blobs scattered off the contact (never one round disc).
+    id: 'blaze', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 5,
+    lifetime: [0.09, 0.15], speed: [0.3, 0.8], size: [0.18, 0.32], bursts: [{ time: 0, count: 4 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.06 }, space: 'world',
+    colorOverLifetime: g([0, P[4], 1], [0.35, P[3], 0.85], [0.7, P[2], 0.4], [1, P[1], 0]),
+    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.5, material: 'dust_breakup', order: 1 },
+  },
+  {
     // Core: a small hot point at the contact, the brightest thing, gone in two frames.
     id: 'core', phase: 'impact', anchor: 'target', ...one, space: 'world',
-    lifetime: 0.14, size: 0.5,
+    lifetime: 0.1, size: 0.22,
     colorOverLifetime: g([0, P[4], 1], [0.45, P[3], 0.5], [1, P[2], 0]),
     sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.7]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.6, order: 1 },

@@ -12,7 +12,7 @@ const P = ['#2a2420', '#6e5a4a', '#c88a4a', '#f2c98a', '#fff4e0'] as const;
 /** Flame: blackbody steps between the ramp's stops (white -> yellow -> orange -> dark warm edge). */
 const FLAME = { yellow: '#ffd77a', orange: '#e8892e', dark: '#7a3a14' } as const;
 /** Smoke body: a darker warm grey-brown, lit by the white flipbook on top. */
-const SMOKE = '#46403a';
+const SMOKE = '#3e3934';
 const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_s21.png' } as const;
 /** Every emitter is aimed: local +X points at `to`, so "forward" is +X. */
 const at = { anchor: 'source' as const, aim: true };
@@ -20,11 +20,12 @@ const once = { loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time:
 
 const emitters: Emitter[] = [
   {
-    // Shade: the smoke's plain soft grey-brown body under the flipbook (same launch), so it reads on light ground.
-    id: 'smoke_shade', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 6,
-    lifetime: [1.25, 1.45], speed: [0.05, 0.35], size: [0.36, 0.66], rotation: [0, 360],
-    bursts: [{ time: 0.005, count: 2 }, { time: 0.025, count: 2 }, { time: 0.045, count: 1 }],
-    shape: { type: 'sphere', radius: 0.07 }, space: 'world', velocity: [0.55, 0.1, 0], gravity: -0.25,
+    // Shade: the smoke's grey-brown body under the flipbook (same launch): a cluster of small soft lumps of different
+    // size and speed, so the outline is puffy on light ground, not one oval.
+    id: 'smoke_shade', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 12,
+    lifetime: [1.2, 1.45], speed: [0.05, 0.3], size: [0.26, 0.5], rotation: [0, 360],
+    bursts: [{ time: 0.005, count: 4 }, { time: 0.025, count: 4 }, { time: 0.045, count: 3 }],
+    shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [0.55, 0.1, 0], gravity: -0.25,
     colorOverLifetime: [{ t: 0, color: SMOKE, a: 0 }, { t: 0.05, color: SMOKE, a: 0.8 }, { t: 0.35, color: SMOKE, a: 0.62 }, { t: 0.7, color: SMOKE, a: 0.3 }, { t: 1, color: SMOKE, a: 0 }],
     sizeOverLifetime: [[0, 0.3], [0.25, 0.85], [1, 1.5]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
@@ -36,7 +37,7 @@ const emitters: Emitter[] = [
     lifetime: [1.25, 1.45], speed: [0.05, 0.35], size: [0.3, 0.55], rotation: [0, 360],
     bursts: [{ time: 0.005, count: 2 }, { time: 0.025, count: 2 }, { time: 0.045, count: 1 }],
     shape: { type: 'sphere', radius: 0.07 }, space: 'world', velocity: [0.55, 0.1, 0], gravity: -0.25,
-    colorOverLifetime: [{ t: 0, color: '#ffffff', a: 0 }, { t: 0.05, color: '#ffffff', a: 0.08 }, { t: 0.35, color: '#ffffff', a: 0.055 }, { t: 0.7, color: '#ffffff', a: 0.025 }, { t: 1, color: '#ffffff', a: 0 }],
+    colorOverLifetime: [{ t: 0, color: '#ffffff', a: 0 }, { t: 0.05, color: '#ffffff', a: 0.035 }, { t: 0.35, color: '#ffffff', a: 0.025 }, { t: 0.7, color: '#ffffff', a: 0.01 }, { t: 1, color: '#ffffff', a: 0 }],
     sizeOverLifetime: [[0, 0.3], [0.25, 0.85], [1, 1.5]],
     textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
     render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
@@ -50,19 +51,28 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'heat_haze' },
   },
   {
+    // Petal body: an opaque yellow-orange alpha lobe the petals grow from, so the flash has a solid silhouette on light.
+    id: 'petal_body', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 2,
+    lifetime: [0.1, 0.11], speed: 0, size: 0.36, bursts: [{ time: 0, count: 1 }, { time: 0.125, count: 1 }],
+    shape: { type: 'point' }, space: 'local', velocity: [4.2, 0, 0],
+    colorOverLifetime: [{ t: 0, color: FLAME.orange, a: 1 }, { t: 0.5, color: FLAME.orange, a: 1 }, { t: 1, color: FLAME.dark, a: 0 }],
+    sizeOverLifetime: [[0, 0.8], [0.4, 1], [1, 0.7]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 },
+  },
+  {
     // Petals: 2-3 irregular orange flame petals (alpha, velocity-stretched) splayed at different angles and lengths
     // ahead of the barrel, over two frames; they keep the flash's colour and shape on light ground.
     id: 'petals', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 5,
     lifetime: [0.1, 0.12], speed: [1.5, 3.2], size: [0.34, 0.5], bursts: [{ time: 0, count: 3 }, { time: 0.125, count: 2 }],
     shape: { type: 'sphere', radius: 0.02 }, space: 'local', velocity: [7.5, 0, 0],
-    colorOverLifetime: [{ t: 0, color: FLAME.orange, a: 1 }, { t: 0.4, color: FLAME.orange, a: 0.85 }, { t: 0.75, color: FLAME.dark, a: 0.5 }, { t: 1, color: FLAME.dark, a: 0 }],
+    colorOverLifetime: [{ t: 0, color: FLAME.orange, a: 1 }, { t: 0.4, color: FLAME.orange, a: 1 }, { t: 0.75, color: FLAME.dark, a: 0.7 }, { t: 1, color: FLAME.dark, a: 0 }],
     sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.55]],
     render: { mode: 'stretched', stretch: 0.02, texture: 'spark', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
     // Flame body: a yellow-orange glow just ahead of the barrel, below the core in value.
     id: 'body', phase: 'impact', ...at, ...once, space: 'local',
-    lifetime: 0.2, size: 0.42, velocity: [1.2, 0, 0],
+    lifetime: 0.2, size: 0.3, velocity: [1.2, 0, 0],
     colorOverLifetime: [{ t: 0, color: FLAME.yellow, a: 0.9 }, { t: 0.4, color: FLAME.orange, a: 0.6 }, { t: 1, color: FLAME.orange, a: 0 }],
     sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.3 },
@@ -110,6 +120,7 @@ export default defineEffect({
     physical: { gradients: {} },
     // neutral (the tint fallback): the petals go to the neutral ramp's dark greys so the flash holds on light ground.
     neutral: { gradients: {
+      petal_body: [{ t: 0, color: '#8a8a92', a: 1 }, { t: 0.4, color: '#6b6b73', a: 1 }, { t: 1, color: '#3a3a40', a: 0 }],
       petals: [{ t: 0, color: '#6b6b73', a: 1 }, { t: 0.4, color: '#6b6b73', a: 0.85 }, { t: 0.75, color: '#3a3a40', a: 0.5 }, { t: 1, color: '#3a3a40', a: 0 }],
     } },
   },

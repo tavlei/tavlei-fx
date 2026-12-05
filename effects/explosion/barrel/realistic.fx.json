@@ -193,7 +193,7 @@
       "bursts": [
         {
           "count": 3,
-          "time": 0.2
+          "time": 0
         }
       ],
       "colorOverLifetime": [
@@ -203,19 +203,24 @@
           "t": 0
         },
         {
-          "a": 0.4275,
+          "a": 0.19,
           "color": "#ffffff",
-          "t": 0.1
+          "t": 0.2
         },
         {
-          "a": 0.36000000000000004,
+          "a": 0.17,
           "color": "#ffffff",
-          "t": 0.45
+          "t": 0.4
         },
         {
-          "a": 0.18000000000000002,
+          "a": 0.1,
           "color": "#ffffff",
-          "t": 0.8
+          "t": 0.65
+        },
+        {
+          "a": 0.036,
+          "color": "#ffffff",
+          "t": 0.85
         },
         {
           "a": 0,
@@ -225,12 +230,12 @@
       ],
       "id": "smoke",
       "lifetime": [
-        2.9,
-        3.1
+        3.1,
+        3.3
       ],
       "loop": false,
       "maxParticles": 4,
-      "phase": "impact",
+      "phase": "hold",
       "rate": 0,
       "render": {
         "blend": "alpha",
@@ -290,44 +295,49 @@
       "bursts": [
         {
           "count": 3,
-          "time": 0.2
+          "time": 0
         }
       ],
       "colorOverLifetime": [
         {
           "a": 0,
-          "color": "#5e4e44",
+          "color": "#4e4038",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#5e4e44",
-          "t": 0.1
+          "color": "#4e4038",
+          "t": 0.2
         },
         {
           "a": 1,
-          "color": "#544e4a",
-          "t": 0.45
+          "color": "#46403c",
+          "t": 0.4
         },
         {
-          "a": 0.9360000000000002,
-          "color": "#544e4a",
-          "t": 0.8
+          "a": 0.722,
+          "color": "#46403c",
+          "t": 0.65
+        },
+        {
+          "a": 0.28728,
+          "color": "#4a4542",
+          "t": 0.85
         },
         {
           "a": 0,
-          "color": "#5a5552",
+          "color": "#4a4542",
           "t": 1
         }
       ],
       "id": "smoke_shade",
       "lifetime": [
-        2.9,
-        3.1
+        3.1,
+        3.3
       ],
       "loop": false,
       "maxParticles": 4,
-      "phase": "impact",
+      "phase": "hold",
       "rate": 0,
       "render": {
         "blend": "alpha",
@@ -379,7 +389,7 @@
       "bursts": [
         {
           "count": 3,
-          "time": 0.3
+          "time": 0.08
         }
       ],
       "colorOverLifetime": [
@@ -389,19 +399,24 @@
           "t": 0
         },
         {
-          "a": 0.4275,
+          "a": 0.19,
           "color": "#ffffff",
-          "t": 0.1
+          "t": 0.2
         },
         {
-          "a": 0.36000000000000004,
+          "a": 0.17,
           "color": "#ffffff",
-          "t": 0.45
+          "t": 0.4
         },
         {
-          "a": 0.18000000000000002,
+          "a": 0.1,
           "color": "#ffffff",
-          "t": 0.8
+          "t": 0.65
+        },
+        {
+          "a": 0.036,
+          "color": "#ffffff",
+          "t": 0.85
         },
         {
           "a": 0,
@@ -411,12 +426,12 @@
       ],
       "id": "smoke_b",
       "lifetime": [
-        2.6,
-        2.8
+        2.9,
+        3.1
       ],
       "loop": false,
       "maxParticles": 3,
-      "phase": "impact",
+      "phase": "hold",
       "rate": 0,
       "render": {
         "blend": "alpha",
@@ -476,44 +491,49 @@
       "bursts": [
         {
           "count": 3,
-          "time": 0.3
+          "time": 0.08
         }
       ],
       "colorOverLifetime": [
         {
           "a": 0,
-          "color": "#5e4e44",
+          "color": "#4e4038",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#5e4e44",
-          "t": 0.1
+          "color": "#4e4038",
+          "t": 0.2
         },
         {
           "a": 1,
-          "color": "#544e4a",
-          "t": 0.45
+          "color": "#46403c",
+          "t": 0.4
         },
         {
-          "a": 0.9360000000000002,
-          "color": "#544e4a",
-          "t": 0.8
+          "a": 0.722,
+          "color": "#46403c",
+          "t": 0.65
+        },
+        {
+          "a": 0.28728,
+          "color": "#4a4542",
+          "t": 0.85
         },
         {
           "a": 0,
-          "color": "#5a5552",
+          "color": "#4a4542",
           "t": 1
         }
       ],
       "id": "smoke_b_shade",
       "lifetime": [
-        2.6,
-        2.8
+        2.9,
+        3.1
       ],
       "loop": false,
       "maxParticles": 3,
-      "phase": "impact",
+      "phase": "hold",
       "rate": 0,
       "render": {
         "blend": "alpha",
@@ -575,7 +595,7 @@
           "t": 0
         },
         {
-          "a": 0.225,
+          "a": 0.1,
           "color": "#ffffff",
           "t": 0.12
         },
@@ -659,7 +679,7 @@
           "t": 0
         },
         {
-          "a": 0.558,
+          "a": 0.5206000000000001,
           "color": "#a08068",
           "t": 0.12
         },
@@ -761,7 +781,7 @@
         "intensity": 1,
         "material": "clip",
         "mode": "billboard",
-        "order": 2,
+        "order": 0,
         "texture": {
           "file": "textures/flipbooks/k6lite/fire_explosion_s13.png"
         }
@@ -799,8 +819,8 @@
       },
       "velocity": [
         -1.7,
-        0.25,
-        0
+        0.2,
+        -0.2
       ]
     },
     {
@@ -808,7 +828,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.05
+          "time": 0.12
         }
       ],
       "colorOverLifetime": [
@@ -834,7 +854,7 @@
         }
       ],
       "id": "flank_r",
-      "lifetime": 1.7,
+      "lifetime": 1.4,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
@@ -844,16 +864,16 @@
         "intensity": 1,
         "material": "clip",
         "mode": "billboard",
-        "order": 2,
+        "order": 0,
         "texture": {
           "file": "textures/flipbooks/k6lite/fire_explosion_s13.png"
         }
       },
-      "rotation": 200,
+      "rotation": 290,
       "shape": {
         "type": "point"
       },
-      "size": 1.3,
+      "size": 1,
       "sizeOverLifetime": [
         [
           0,
@@ -881,9 +901,9 @@
         "rows": 8
       },
       "velocity": [
-        1.7,
-        0.25,
-        0
+        0.9,
+        0.75,
+        0.5
       ]
     },
     {
@@ -927,7 +947,7 @@
         "intensity": 1,
         "material": "clip",
         "mode": "billboard",
-        "order": 2,
+        "order": 0,
         "texture": {
           "file": "textures/flipbooks/k6lite/fire_explosion_s13.png"
         }

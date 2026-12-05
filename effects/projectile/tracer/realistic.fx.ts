@@ -19,6 +19,9 @@ const WAKE_GREY = '#3e3934';
 const SMOKE = '#4a4139';
 /** Neutral impact smoke: the same value in plain grey. */
 const NEUTRAL_SMOKE = '#444347';
+/** Top light of the impact smoke: a lighter warm grey. */
+const SMOKE_TOP = '#7a7066';
+const SMOKE_KEYS = (c: string) => [{ t: 0, color: c, a: 0 }, { t: 0.12, color: c, a: 0.85 }, { t: 0.5, color: c, a: 0.6 }, { t: 1, color: c, a: 0 }];
 const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_s22.png' } as const;
 
 const START = 0.03;
@@ -57,10 +60,21 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2, order: 2 },
   },
   {
-    // Shade: the puff's soft grey-brown body under the flipbook (same launch); plain soft sprite, no line texture.
-    id: 'puff_shade', phase: 'impact', anchor: 'target', ...once, space: 'world',
-    lifetime: 0.6, size: 0.75, velocity: [0.15, 0.35, 0],
-    colorOverLifetime: [{ t: 0, color: SMOKE, a: 0 }, { t: 0.12, color: SMOKE, a: 0.85 }, { t: 0.5, color: SMOKE, a: 0.65 }, { t: 1, color: SMOKE, a: 0 }],
+    // Shade: the puff's grey-brown body under the flipbook: a cluster of small soft lumps of different size and speed,
+    // so the outline is ragged, not one round blur.
+    id: 'puff_shade', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
+    lifetime: [0.5, 0.6], speed: [0.05, 0.3], size: [0.22, 0.4], bursts: [{ time: 0, count: 7 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.07 }, space: 'world', velocity: [0.15, 0.3, 0],
+    colorOverLifetime: SMOKE_KEYS(SMOKE),
+    sizeOverLifetime: [[0, 0.4], [0.4, 0.9], [1, 1.15]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+  },
+  {
+    // Top light: a few lighter lumps riding the top of the puff, so it reads lit from above.
+    id: 'puff_top', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 3,
+    lifetime: [0.45, 0.55], speed: [0.05, 0.2], size: [0.16, 0.26], bursts: [{ time: 0.02, count: 3 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [0.15, 0.48, 0],
+    colorOverLifetime: [{ t: 0, color: SMOKE_TOP, a: 0 }, { t: 0.15, color: SMOKE_TOP, a: 0.55 }, { t: 0.5, color: SMOKE_TOP, a: 0.35 }, { t: 1, color: SMOKE_TOP, a: 0 }],
     sizeOverLifetime: [[0, 0.4], [0.4, 0.9], [1, 1.1]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
@@ -106,12 +120,12 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.4, order: 2 },
   },
   {
-    // Jet: a short directional spray of hot streaks off the contact, thrown back and up, gone in a few frames.
-    id: 'jet', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 14,
-    lifetime: [0.08, 0.18], speed: [0.8, 2.4], size: [0.012, 0.02], bursts: [{ time: 0, count: 12 }],
+    // Jet: a directional spray of 14 hot streaks off the contact in two bursts, thrown back and up, over two frames.
+    id: 'jet', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 16,
+    lifetime: [0.1, 0.16], speed: [0.8, 2.4], size: [0.016, 0.026], bursts: [{ time: 0, count: 8 }, { time: 0.07, count: 6 }],
     shape: { type: 'sphere', radius: 0.01 }, space: 'world', velocity: [-2.6, 1.4, 0], gravity: 6,
     colorOverLifetime: [{ t: 0, color: P[4], a: 1 }, { t: 0.4, color: P[3], a: 1 }, { t: 1, color: P[2], a: 0 }],
-    render: { mode: 'stretched', stretch: 0.04, texture: 'spark', blend: 'additive', intensity: 2.6, order: 2 },
+    render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.8, order: 2 },
   },
   {
     // Pop backing: a warm smudge (alpha) under the pop, so the glance reads on light ground too.
@@ -151,7 +165,8 @@ export default defineEffect({
     neutral: { gradients: {
       sheath: fadeKeys(NEUTRAL_BACK, 1),
       head_back: [{ t: 0, color: NEUTRAL_BACK, a: 0.9 }, { t: 1, color: NEUTRAL_BACK, a: 0.9 }],
-      puff_shade: [{ t: 0, color: NEUTRAL_SMOKE, a: 0 }, { t: 0.12, color: NEUTRAL_SMOKE, a: 0.85 }, { t: 0.5, color: NEUTRAL_SMOKE, a: 0.65 }, { t: 1, color: NEUTRAL_SMOKE, a: 0 }],
+      puff_shade: SMOKE_KEYS(NEUTRAL_SMOKE),
+      puff_top: [{ t: 0, color: '#76767c', a: 0 }, { t: 0.15, color: '#76767c', a: 0.55 }, { t: 0.5, color: '#76767c', a: 0.35 }, { t: 1, color: '#76767c', a: 0 }],
       pop_back: [{ t: 0, color: NEUTRAL_BACK, a: 0.9 }, { t: 0.5, color: NEUTRAL_BACK, a: 0.5 }, { t: 1, color: NEUTRAL_BACK, a: 0 }],
     } },
   },

@@ -35,20 +35,21 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
-    // Shade: the smoke's darker body under the flipbook (same launch), so it reads on light ground.
-    id: 'dust_shade', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 2,
-    lifetime: [0.95, 1.15], speed: [0.1, 0.25], size: [0.84, 1.02], bursts: [{ time: 0, count: 2 }], rotation: [-20, 20],
-    shape: { type: 'sphere', radius: 0.04 }, space: 'world', velocity: [-0.15, 1.05, 0], gravity: 0.9,
-    colorOverLifetime: [{ t: 0, color: DUST[0], a: 0.8 }, { t: 0.3, color: DUST[0], a: 0.75 }, { t: 0.7, color: DUST[0], a: 0.4 }, { t: 1, color: DUST[0], a: 0 }],
-    sizeOverLifetime: [[0, 0.35], [0.3, 0.85], [1, 1.15]],
+    // Shade: the dust's dark grey-brown body: a cluster of small soft lumps of different size and speed kicked up and
+    // back off the surface (same direction as the flipbook), so the outline is ragged, not a round blob.
+    id: 'dust_shade', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
+    lifetime: [0.9, 1.15], speed: [0.1, 0.45], size: [0.3, 0.55], bursts: [{ time: 0, count: 6 }, { time: 0.03, count: 3 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.06 }, space: 'world', velocity: [-0.55, 1.4, 0], gravity: 1.4,
+    colorOverLifetime: [{ t: 0, color: DUST[0], a: 0.8 }, { t: 0.3, color: DUST[0], a: 0.72 }, { t: 0.7, color: DUST[0], a: 0.38 }, { t: 1, color: DUST[0], a: 0 }],
+    sizeOverLifetime: [[0, 0.35], [0.3, 0.85], [1, 1.2]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
     // Dust jet: the generated puff, two copies kicked up and slightly back off the surface, slowing as they billow.
     id: 'dust', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 2,
     lifetime: [0.95, 1.15], speed: [0.1, 0.25], size: [0.7, 0.85], bursts: [{ time: 0, count: 2 }], rotation: [-20, 20],
-    shape: { type: 'sphere', radius: 0.04 }, space: 'world', velocity: [-0.15, 1.05, 0], gravity: 0.9,
-    colorOverLifetime: [{ t: 0, color: '#ffffff', a: 0.11 }, { t: 0.25, color: '#ffffff', a: 0.09 }, { t: 0.7, color: '#ffffff', a: 0.04 }, { t: 1, color: '#ffffff', a: 0 }],
+    shape: { type: 'sphere', radius: 0.04 }, space: 'world', velocity: [-0.55, 1.4, 0], gravity: 1.4,
+    colorOverLifetime: [{ t: 0, color: '#ffffff', a: 0.05 }, { t: 0.25, color: '#ffffff', a: 0.04 }, { t: 0.7, color: '#ffffff', a: 0.02 }, { t: 1, color: '#ffffff', a: 0 }],
     sizeOverLifetime: [[0, 0.35], [0.3, 0.85], [1, 1.15]],
     textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
     render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
@@ -64,13 +65,14 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1 },
   },
   {
-    // Sparks: a tiny fan of short hot streaks (metal on stone), gone in a few frames.
-    id: 'sparks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.14, 0.26], speed: [1.5, 2.8], size: [0.022, 0.032], bursts: [{ time: 0, count: 9 }],
-    shape: { type: 'sphere', radius: 0.02 }, space: 'world', velocity: [0, 3, 0], gravity: 9.8,
+    // Sparks: a short jet of hot streaks off the surface normal (metal on stone), in three bursts so it holds three
+    // frames, each burst gone fast.
+    id: 'sparks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
+    lifetime: [0.09, 0.14], speed: [0.8, 2.2], size: [0.024, 0.034], bursts: [{ time: 0, count: 8 }, { time: 0.12, count: 5 }, { time: 0.24, count: 3 }],
+    shape: { type: 'sphere', radius: 0.02 }, space: 'world', velocity: [-0.5, 4.2, 0], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.4, dampen: 0.4, lifetimeLoss: 0.3 },
     colorOverLifetime: [{ t: 0, color: P[4], a: 1 }, { t: 0.5, color: P[3], a: 1 }, { t: 1, color: P[2], a: 0 }],
-    render: { mode: 'stretched', stretch: 0.06, texture: 'spark', blend: 'additive', intensity: 2.4, order: 1 },
+    render: { mode: 'stretched', stretch: 0.075, texture: 'spark', blend: 'additive', intensity: 2.6, order: 1 },
   },
   {
     // Flash: a pinpoint white-hot pop at the hole, fading over three frames.
@@ -89,8 +91,8 @@ export default defineEffect({
   duration: 1.5,
   seed: 1,
   phases: [
-    { name: 'impact', start: 0, end: 0.1 },
-    { name: 'linger', start: 0.1, end: 0.9 },
+    { name: 'impact', start: 0, end: 0.3 },
+    { name: 'linger', start: 0.3, end: 0.9 },
     { name: 'dissipation', start: 0.9, end: 1.5 },
   ],
   motion: { kind: 'none' },

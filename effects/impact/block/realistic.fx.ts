@@ -1,8 +1,8 @@
-// impact/block, realistic (basic, physical): a blow stopped dead on a guard or shield. The story is a flat stop: a
-// short warm contact glow, then hot sparks that skate off along the face of the guard in two low, wide fans to the
-// left and right (the deflecting plane), a dull shove of dust pushed out sideways along the ground from a generated
+// impact/block, realistic (basic, physical): a blow stopped dead on a guard or shield. The story is a flat stop: an
+// irregular hot flash (a few ragged blobs and flecks), then hot sparks that skate off along the face of the guard in two low, wide fans to the
+// left and right (the deflecting plane), one uneven cloud of dust shoved out low along the ground from a generated
 // smoke puff (Kandinsky 6 Lite video -> 4x4 flipbook, textures/flipbooks/k6lite/smoke_puff_s22.png, played untinted
-// over a warm dust cast), a few grit chips that skitter sideways, and a faint haze that hangs after. Wide and flat, never round; no
+// over a warm dust cast), a few faceted grit chips (tiny pyramid meshes) that tumble out, and a faint haze that hangs after. Wide and flat, never round; no
 // rings. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter } from '../../../spec/src/fxir';
@@ -53,15 +53,8 @@ const shove = (id: string, dir: -1 | 1, speed: number, size: number, time: numbe
   ];
 };
 
-/** One half of the edge smear: a soft dot drifting slowly to the other side and stretched back past the contact
- * (length = size + speed * stretch, drawn behind the motion), so it reaches `len` out to side `dir`. */
-const edge = (id: string, dir: -1 | 1, len: number): Emitter => ({
-  id, phase: 'impact', anchor: 'target', ...one, space: 'world',
-  lifetime: 0.2, size: 0.16, velocity: [-dir * 0.2, 0, 0],
-  colorOverLifetime: [{ t: 0, color: P[4], a: 0.9 }, { t: 0.4, color: P[3], a: 0.5 }, { t: 1, color: P[2], a: 0 }],
-  sizeOverLifetime: [[0, 0.7], [0.25, 1], [1, 1.1]],
-  render: { mode: 'stretched', stretch: len / 0.2, texture: 'soft_circle', blend: 'additive', intensity: 1.6 },
-});
+/** Chip mesh: a small three-sided pyramid, so each chip shows hard facets and turns a different face to the camera. */
+const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, height: 0.8, segments: 3 };
 
 const emitters: Emitter[] = [
   {
@@ -79,29 +72,35 @@ const emitters: Emitter[] = [
   {
     // Grit: a few chips knocked off the guard, skittering sideways low over the ground.
     id: 'grit', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.6, 0.85], speed: [1.2, 2.0], size: [0.03, 0.05], bursts: [{ time: 0, count: 6 }], rotation: [0, 360],
+    lifetime: [0.6, 0.85], speed: [1.2, 2.0], size: [0.06, 0.1], bursts: [{ time: 0, count: 6 }], rotation3d: [[0, 360], [0, 360], [0, 360]],
     shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [0, 1.5, 0], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.7, lifetimeLoss: 0.05 },
     colorOverLifetime: [{ t: 0, color: P[1], a: 1 }, { t: 0.85, color: P[1], a: 1 }, { t: 1, color: P[1], a: 0 }],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    render: { mode: 'mesh', mesh: CHIP, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
-    // Contact glow: a small warm glow where the blow stopped, cooling over three frames.
-    id: 'glow', phase: 'impact', anchor: 'target', ...one, space: 'world',
-    lifetime: 0.26, size: 0.6,
-    colorOverLifetime: [{ t: 0, color: P[4], a: 0.8 }, { t: 0.3, color: P[3], a: 0.4 }, { t: 1, color: P[2], a: 0 }],
-    sizeOverLifetime: [[0, 0.7], [0.2, 1], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.3 },
+    // Blaze: the flash itself, a few small ragged hot blobs scattered off the contact (never one round disc).
+    id: 'blaze', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 5,
+    lifetime: [0.09, 0.15], speed: [0.3, 0.8], size: [0.16, 0.3], bursts: [{ time: 0, count: 4 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.06 }, space: 'world',
+    colorOverLifetime: [{ t: 0, color: P[4], a: 1 }, { t: 0.35, color: P[3], a: 0.85 }, { t: 0.7, color: P[2], a: 0.4 }, { t: 1, color: P[1], a: 0 }],
+    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.5, material: 'dust_breakup', order: 1 },
   },
-  // Edge: a flat hot smear along the face of the guard, the plane the sparks skate on; wide, never round.
-  edge('edge_l', -1, 0.32),
-  edge('edge_r', 1, 0.24),
+  {
+    // Flecks: short hot flecks knocked off the contact in uneven directions, one to two frames.
+    id: 'flecks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
+    lifetime: [0.05, 0.1], speed: [1.5, 3.2], size: [0.026, 0.04], bursts: [{ time: 0, count: 8 }],
+    shape: { type: 'sphere', radius: 0.03 }, space: 'world',
+    colorOverLifetime: [{ t: 0, color: P[4], a: 1 }, { t: 0.4, color: P[3], a: 1 }, { t: 1, color: P[2], a: 0 }],
+    render: { mode: 'stretched', stretch: 0.035, texture: 'soft_circle', blend: 'alpha', intensity: 1.4, order: 1 },
+  },
   fan('sparks_left', -1, 18, 0, 1.2),
   fan('sparks_right', 1, 12, 0.02, 2.0),
   {
     // Core: the white-hot contact point itself, the brightest thing in the first frame.
     id: 'core', phase: 'impact', anchor: 'target', ...one, space: 'world',
-    lifetime: 0.14, size: 0.36,
+    lifetime: 0.1, size: 0.2,
     colorOverLifetime: [{ t: 0, color: P[4], a: 1 }, { t: 0.5, color: P[3], a: 0.55 }, { t: 1, color: P[2], a: 0 }],
     sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.7]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.4, order: 1 },

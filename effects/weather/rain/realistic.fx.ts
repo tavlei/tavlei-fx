@@ -19,7 +19,9 @@ const PALE = '#667e94';
 /** Darker blue-grey body of the mid streaks: carries the rain on a light ground under the paler near highlights. */
 const BODY = '#2c3e52';
 /** Gust streaks and spray: a lighter cool grey, so the wave reads over the steady rain. */
-const GUSTC = '#3a5066';
+const GUSTC = '#2a3c4e';
+/** Light gust streaks: every third gust burst, so the wave also reads on a dark ground. */
+const GUSTL = '#7e96ac';
 
 const INTRO = 0.6;
 /** Gust: start within the loop period (s) and its bursts `[offset s, count]`, swelling then dying away. */
@@ -79,7 +81,7 @@ const emitters: Emitter[] = [
   // Mid volume: the body of the rain, falling through the space around the target.
   ...both(rain('mid', {
     rate: 360, maxParticles: 380, size: [0.032, 0.038], shape: { type: 'sphere', radius: 3.2 },
-    colorOverLifetime: fadeLine(BODY, 0.7), stretch: 0.085,
+    colorOverLifetime: fadeLine(BODY, 0.8), stretch: 0.085,
   }), 65),
   // Near: a few pale, longer streaks closer to the camera.
   ...both(rain('near', {
@@ -90,8 +92,8 @@ const emitters: Emitter[] = [
   // Bursts in a loop phase repeat every period (quarks burst cycle), so the loop stays seamless.
   ...GUST.map(([dt, n], i): Emitter => ({
     ...rain(`gust_${i}`, {
-      rate: 0, maxParticles: n + 4, size: [0.034, 0.04], shape: { type: i % 2 ? 'sphere' : 'circle', radius: 3.3 } as Emitter['shape'],
-      colorOverLifetime: fadeLine(GUSTC, 0.75), stretch: 0.11,
+      rate: 0, maxParticles: n + 4, size: i % 3 === 1 ? [0.032, 0.036] : [0.046, 0.052], shape: { type: i % 2 ? 'sphere' : 'circle', radius: 3.3 } as Emitter['shape'],
+      colorOverLifetime: i % 3 === 1 ? fadeLine(GUSTL, 0.7) : fadeLine(GUSTC, 0.9), stretch: 0.11,
     }),
     phase: 'loop', velocity: [3.8, -7, 0], bursts: [{ time: GUST_AT + dt, count: n }],
   })),

@@ -19,8 +19,8 @@ const PUFF_B = { file: 'textures/flipbooks/k6lite/smoke_puff_s22.png' } as const
 const UNCUT = 0.4;
 /** Smoke: desaturated warm grey, darker as it thickens, fading by alpha. */
 const SMOKE: Gradient = [
-  { t: 0, color: '#5e4e44', a: 0 }, { t: 0.1, color: '#5e4e44', a: 0.95 }, { t: 0.45, color: '#544e4a', a: 0.8 }, { t: 0.8, color: '#544e4a', a: 0.4 },
-  { t: 1, color: '#5a5552', a: 0 },
+  { t: 0, color: '#4e4038', a: 0 }, { t: 0.2, color: '#4e4038', a: 0.95 }, { t: 0.4, color: '#46403c', a: 0.85 }, { t: 0.65, color: '#46403c', a: 0.5 },
+  { t: 0.85, color: '#4a4542', a: 0.18 }, { t: 1, color: '#4a4542', a: 0 },
 ];
 
 /** Size range scaled. */
@@ -33,10 +33,10 @@ const withShade = (list: Emitter[]): Emitter[] => list.flatMap((e) => {
   const { textureSheet: _sheet, ...rest } = e;
   const shade: Emitter = {
     ...rest, id: `${e.id}_shade`, size: scaleSize(e.size, 1.1),
-    colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, a: Math.min(1, k.a * 0.9 * (1 + 2 * k.t)) })),
+    colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, a: Math.min(1, k.a * 0.95 * (1 + 0.8 * k.t)) })),
     render: { ...e.render, texture: 'soft_circle', material: 'shade', order: 1 },
   };
-  return [{ ...e, colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, color: '#ffffff', a: k.a * 0.45 })) }, shade];
+  return [{ ...e, colorOverLifetime: e.colorOverLifetime.map((k) => ({ ...k, color: '#ffffff', a: k.a * 0.2 })) }, shade];
 });
 
 const emitters: Emitter[] = withShade([
@@ -69,8 +69,8 @@ const emitters: Emitter[] = withShade([
   },
   {
     // Smoke: grey-brown clips that rise slowly from the blast and outlive the fire by seconds.
-    id: 'smoke', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
-    lifetime: [2.9, 3.1], speed: [0.05, 0.15], size: [1.9, 2.2], bursts: [{ time: 0.2, count: 3 }], rotation: [0, 360],
+    id: 'smoke', phase: 'hold', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
+    lifetime: [3.1, 3.3], speed: [0.05, 0.15], size: [1.9, 2.2], bursts: [{ time: 0, count: 3 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0, 0.55, 0],
     colorOverLifetime: SMOKE,
     sizeOverLifetime: [[0, 0.6], [0.4, 1.05], [1, 1.35]],
@@ -78,8 +78,8 @@ const emitters: Emitter[] = withShade([
     render: { mode: 'billboard', texture: PUFF_A, blend: 'alpha', intensity: 1, material: 'smoke' },
   },
   {
-    id: 'smoke_b', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 3,
-    lifetime: [2.6, 2.8], speed: [0.05, 0.15], size: [1.7, 1.9], bursts: [{ time: 0.3, count: 3 }], rotation: [0, 360],
+    id: 'smoke_b', phase: 'hold', anchor: 'target', loop: false, rate: 0, maxParticles: 3,
+    lifetime: [2.9, 3.1], speed: [0.05, 0.15], size: [1.7, 1.9], bursts: [{ time: 0.08, count: 3 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.4 }, space: 'world', velocity: [0, 0.4, 0],
     colorOverLifetime: SMOKE,
     sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.3]],
@@ -99,12 +99,13 @@ const emitters: Emitter[] = withShade([
   ...([['flank_l', -1], ['flank_r', 1]] as const).map(([id, sx]): Emitter => ({
     // Flank fireballs: smaller copies of the clip thrown out low to each side, so the blast is wide and squat.
     id, phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: sx < 0 ? 1.9 : 1.7, size: sx < 0 ? 1.5 : 1.3, bursts: [{ time: sx < 0 ? 0.02 : 0.05, count: 1 }],
-    rotation: sx < 0 ? 40 : 200, velocity: [1.7 * sx, 0.25, 0], shape: { type: 'point' }, space: 'world',
+    // Not a mirrored pair: the left one low, wide and early; the right one small, late, higher and toward the camera.
+    lifetime: sx < 0 ? 1.9 : 1.4, size: sx < 0 ? 1.5 : 1.0, bursts: [{ time: sx < 0 ? 0.02 : 0.12, count: 1 }],
+    rotation: sx < 0 ? 40 : 290, velocity: sx < 0 ? [-1.7, 0.2, -0.2] : [0.9, 0.75, 0.5], shape: { type: 'point' }, space: 'world',
     colorOverLifetime: white([[0, 0.55], [0.12, 1], [0.3, 1], [0.6, 0]]),
     sizeOverLifetime: [[0, 0.7], [0.15, 1], [0.5, 1.15], [1, 1.15]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: BLAST, blend: 'alpha', intensity: 1, material: 'clip', order: 2 },
+    render: { mode: 'billboard', texture: BLAST, blend: 'alpha', intensity: 1, material: 'clip', order: 0 },
   })),
   {
     // The main fireball: the generated clip, squat and close to the ground, rising only a little.
@@ -114,7 +115,7 @@ const emitters: Emitter[] = withShade([
     colorOverLifetime: white([[0, 0.55], [0.12, 1], [0.3, 1], [0.6, 0]]),
     sizeOverLifetime: [[0, 0.8], [0.15, 1], [0.5, 1.1], [1, 1.1]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: BLAST, blend: 'alpha', intensity: 1, material: 'clip', order: 2 },
+    render: { mode: 'billboard', texture: BLAST, blend: 'alpha', intensity: 1, material: 'clip', order: 0 },
   },
   {
     // Heat haze: one large subtle quad over the fire.
