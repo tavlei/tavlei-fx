@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:15:31.064Z",
+  "critic": "opus",
+  "fxHash": "c8f5376493c24137e2a356982ea5aaac06fb64a6fe5512e31ac8a926f89443c6",
+  "key": {
+    "id": "world_ui/highlight",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/highlight",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The outer ring now grows out of the inner ring and fades (f3-f5, again f7-f9) instead of blinking, which gives the hold a clear beat; the banded ring and leaf brackets read on both sheets. The expanding ring turns beige-grey on the light sheet (f4-f5, f8-f9), so value stays at 6.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

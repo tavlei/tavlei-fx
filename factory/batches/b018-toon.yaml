@@ -67,8 +67,8 @@ jobs:
       id: splash/splatter
       style: toon
     renderedHash: f05412b56db9b8838f4ddae6ead1e16901d03d50a71f99586819c0ae040b1b0e
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - splash/ripple:water:toon:basic
     checks:
@@ -131,8 +131,8 @@ jobs:
       id: screen/frost_edge
       style: toon
     renderedHash: 7d0b908c9853f051d9980863facb1d816e516e5efe2ad43cbdc1b877a5763a6d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - status/bleed:blood:toon:basic
     checks:
@@ -163,8 +163,8 @@ jobs:
       id: status/bleed
       style: toon
     renderedHash: d37d2fa07f906bdb952ea69710e6e0dfede462c2c0e787c3ed8f4279148c1c61
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - status/invisible:neutral:toon:basic
     checks:
@@ -190,13 +190,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: status/invisible
       style: toon
     renderedHash: 745d2837780a5701293bf6ba4789e0a1bed78384cc2b512d142d47383e90e938
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - weather/fog:neutral:toon:idle
     checks:
@@ -259,8 +259,8 @@ jobs:
       id: status/bless
       style: toon
     renderedHash: cee36597936292225946e1d07645b427e7a9786492027a25e71dc0dab4a91ace
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - world_ui/highlight:holy:toon:idle
       - world_ui/highlight:neutral:toon:idle
@@ -287,13 +287,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: world_ui/highlight
       style: toon
     renderedHash: c8f5376493c24137e2a356982ea5aaac06fb64a6fe5512e31ac8a926f89443c6
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - world_ui/ping:holy:toon:idle
       - world_ui/ping:neutral:toon:idle
