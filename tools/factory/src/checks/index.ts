@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import type { CheckReport, CheckResult } from '../records';
 import { fxHash, repoRoot } from '../repo';
-import { checkBounds } from './bounds';
+import { boundsExemption, checkBounds } from './bounds';
 import { checkBudget } from './budget';
 import { checkDeterminism } from './determinism';
 import { checkPhases } from './phases';
@@ -42,7 +42,9 @@ export function runChecks(variantDir: string, fxPath: string, opts: { rerunDir?:
       checkPhases(variantDir, fx as any),
       checkDeterminism(variantDir, opts.rerunDir),
       checkSeam(variantDir, fx.taxonomy.lifecycle, rules.seam, rig.background),
-      checkBounds(variantDir, rig.background, rules.boundsMarginPx, rules.nonBackgroundDelta),
+      boundsExemption(fx) !== undefined
+        ? ({ name: 'bounds', status: 'n/a', detail: `edge margin skipped: ${boundsExemption(fx)}` } as CheckResult)
+        : checkBounds(variantDir, rig.background, rules.boundsMarginPx, rules.nonBackgroundDelta),
       checkSilhouette(variantDir, fx as any, { dark: rig.background, light: rig.lightBackground, ratio: rules.silhouetteLightRatio, delta: rules.nonBackgroundDelta }),
     );
   }

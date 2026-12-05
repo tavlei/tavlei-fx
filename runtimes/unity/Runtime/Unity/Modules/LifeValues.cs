@@ -16,7 +16,7 @@ namespace Tavlei.Fx.Modules
         readonly AnimationCurve size;
         readonly List<Vector4> custom = new List<Vector4>();
         // The emitter's fixed lifetime (NaN when random). Death is left to Unity for sub emitters (born inside Unity's
-        // step, not at its start) and for emitters with death sub emitters (Unity fires them only on its own deaths).
+        // step, not at its start). Death sub emitters fire for the particles ended here too (DeathTriggers).
         readonly double life = double.NaN;
         readonly bool death;
 
@@ -27,7 +27,7 @@ namespace Tavlei.Fx.Modules
             this.size = size;
             if (em == null) return;
             if (em.Lifetime != null && em.Lifetime.Min == em.Lifetime.Max) life = em.Lifetime.Min;
-            death = !em.Sub && !em.SubEmitters.Exists(s => s.Trigger == "death");
+            death = !em.Sub;
         }
 
         /// <summary>Takes the system's colour / size over lifetime (built by FxBuilder) and turns the modules off.</summary>

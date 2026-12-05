@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:56:32.109Z",
+  "critic": "opus",
+  "fxHash": "dbdac3c4c6f267710f1ea2af0780375f4052a5c66da96cd62574df0d847cbd73",
+  "key": {
+    "id": "weather/leaves",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/leaves",
+    "fixes": [
+      {
+        "change": "Give the leaves a leaf shape (teardrop/leaf mask with a 2-band split) instead of plain ellipses (frames 1-12).",
+        "criterion": "style_fidelity",
+        "layer": "leaves"
+      },
+      {
+        "change": "Cut count and spread them out with a drift direction: frames 1-5 are a dense uniform blob; on light dark-green ovals dominate.",
+        "criterion": "readability",
+        "layer": "leaves"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "A dense ball of green ellipses with white dots and small crescents; it reads as confetti or a swarm, not falling leaves, in frames 1-12. No drift direction; on the light sheet the dark-green ovals dominate. Loop is smooth.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

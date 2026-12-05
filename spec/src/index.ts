@@ -18,6 +18,7 @@ export {
 } from './semantics/textures';
 export { stretchedLength, quadSide, blendPixel, drawSequence, batchKey, srgbToLinear, linearToSrgb } from './semantics/render';
 export { defineEffect } from './dsl';
+export { STEP, reachSteps, carry, carried, capsule } from './bands';
 export { buildEffects, checkEffects, buildAll, checkAll, checkPublished, stringifyFxir } from './build';
 
 export { buildSearchIndex, searchEffects, suggest, loadCatalog, type SearchIndex, type SearchHit, type SearchOptions, type CatalogCell } from './search';

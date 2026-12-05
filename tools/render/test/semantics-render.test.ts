@@ -24,12 +24,15 @@ function effect(emitters: object[]): object {
   };
 }
 const flat = (color: string, a: number) => [{ t: 0, color, a }, { t: 1, color, a }];
+/** Toon hard-stop bands (effects' `bandsAt`): two flat bands of one value with a zero-width step at t 0.5. */
+const bands = (color: string, a: number) => [{ t: 0, color, a }, { t: 0.5, color, a }, { t: 0.5, color, a }, { t: 1, color, a }];
 
 let dir: string;
 let colour: PNG;
 let stretch: PNG;
 let rest: PNG;
 let drift: PNG;
+let faint: PNG;
 
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), 'fx-semantics-'));
@@ -58,6 +61,14 @@ beforeAll(async () => {
   ])));
   drift = PNG.sync.read((await renderFrames({ fxPath: driftFx, seed: 1 }))[5]!);
   colour = PNG.sync.read((await renderFrames({ fxPath: colourFx, seed: 1 }))[0]!);
+  const faintFx = join(dir, 'faint.fx.json');
+  writeFileSync(faintFx, JSON.stringify(effect([
+    { id: 'flat', anchor: 'source', size: 0.8, colorOverLifetime: flat('#ffffff', 0.1),
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
+    { id: 'bands', anchor: 'target', size: 0.8, colorOverLifetime: bands('#ffffff', 0.1),
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
+  ])));
+  faint = PNG.sync.read((await renderFrames({ fxPath: faintFx, seed: 1 }))[2]!);
   stretch = PNG.sync.read((await renderFrames({ fxPath: stretchFx, seed: 1 }))[5]!);
 }, 180_000);
 
@@ -83,6 +94,13 @@ describe('render semantics in the web reference render', () => {
   it('an alpha-blended particle shows its sRGB hex colour (blended in linear light)', () => {
     const want = blendPixel('alpha', BG, '#ee5a14', 1, texPeak);
     peak(colour, 0, 256).forEach((c, i) => expect(Math.abs(c - want[i]!), `channel ${i}: ${c} vs ${want[i]}`).toBeLessThanOrEqual(3));
+  });
+
+  it('a faint alpha (0.1) is coverage in linear light, flat or in toon bands (not an sRGB-space blend)', () => {
+    // docs/reports/2026-12-06-web-alpha.md: white at a 0.1 over #101014 is (91, 91, 92), not the sRGB-space (40, 40, 44)
+    const want = blendPixel('alpha', BG, '#ffffff', 1, 0.1);
+    for (const [name, got] of [['flat', peak(faint, 0, 256)], ['bands', peak(faint, 256, 512)]] as const)
+      got.forEach((c, i) => expect(Math.abs(c - want[i]!), `${name} channel ${i}: ${c} vs ${want[i]}`).toBeLessThanOrEqual(2));
   });
 
   it('an additive glow adds its linear colour times intensity and alpha', () => {
