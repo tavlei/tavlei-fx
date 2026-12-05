@@ -1,0 +1,182 @@
+{
+  "element": "blank-control",
+  "review": {
+    "v": 1,
+    "key": {
+      "id": "beam/pillar",
+      "style": "toon"
+    },
+    "round": 1,
+    "critic": "jev",
+    "result": {
+      "effect_id": "beam/pillar",
+      "style": "toon",
+      "round": 1,
+      "scores": {
+        "readability": 1,
+        "value_colour": 2,
+        "timing_weight": 1,
+        "layering_richness": 1,
+        "style_fidelity": 1,
+        "technical": 4
+      },
+      "mean": 1.7,
+      "style_checks": [
+        {
+          "check": "toon_bands",
+          "ok": true
+        },
+        {
+          "check": "toon_hard_edges",
+          "ok": false
+        },
+        {
+          "check": "toon_smoke_flat",
+          "ok": true
+        },
+        {
+          "check": "toon_no_gradient_core",
+          "ok": true
+        },
+        {
+          "check": "toon_scale_pop",
+          "ok": false
+        },
+        {
+          "check": "all_primary_brightest",
+          "ok": false
+        }
+      ],
+      "light_bg_ok": false,
+      "verdict": "revise",
+      "fixes": [
+        {
+          "criterion": "readability",
+          "layer": null,
+          "change": "Jev scored readability 1 of 10: review the frames for that criterion and raise it"
+        },
+        {
+          "criterion": "timing_weight",
+          "layer": null,
+          "change": "Jev scored timing_weight 1 of 10: review the frames for that criterion and raise it"
+        },
+        {
+          "criterion": "layering_richness",
+          "layer": null,
+          "change": "Jev scored layering_richness 1 of 10: review the frames for that criterion and raise it"
+        }
+      ],
+      "notes": "Jev first filter: rejected by the filter rule (low mean or a criterion of 3 or less). Jev gives probabilities, no text; see detail."
+    },
+    "detail": {
+      "scoreProbabilities": {
+        "readability": {
+          "1": 0.98,
+          "2": 0.01,
+          "3": 0.01,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0
+        },
+        "value_colour": {
+          "1": 0.76,
+          "2": 0.08,
+          "3": 0.03,
+          "4": 0.02,
+          "5": 0.01,
+          "6": 0.01,
+          "7": 0.01,
+          "8": 0.01,
+          "9": 0.02,
+          "10": 0.05
+        },
+        "timing_weight": {
+          "1": 0.95,
+          "2": 0.01,
+          "3": 0.04,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0
+        },
+        "layering_richness": {
+          "1": 0.99,
+          "2": 0.01,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0
+        },
+        "style_fidelity": {
+          "1": 0.95,
+          "2": 0.03,
+          "3": 0.01,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0.01
+        },
+        "technical": {
+          "1": 0.65,
+          "2": 0.01,
+          "3": 0.01,
+          "4": 0.01,
+          "5": 0.01,
+          "6": 0.01,
+          "7": 0.01,
+          "8": 0.01,
+          "9": 0.15,
+          "10": 0.13
+        }
+      },
+      "scorePositions": {
+        "readability": 1.12,
+        "value_colour": 2.04,
+        "timing_weight": 1.16,
+        "layering_richness": 1.06,
+        "style_fidelity": 1.2,
+        "technical": 3.62
+      },
+      "scoreConfidence": {
+        "readability": 0.99,
+        "value_colour": 0.59,
+        "timing_weight": 0.96,
+        "layering_richness": 1,
+        "style_fidelity": 0.94,
+        "technical": 0
+      },
+      "noul": {
+        "toon_bands": 0.65,
+        "toon_hard_edges": 0.24,
+        "toon_smoke_flat": 0.58,
+        "toon_no_gradient_core": 0.81,
+        "toon_scale_pop": 0.08,
+        "all_primary_brightest": 0.25,
+        "light_bg_ok": 0.06
+      },
+      "usage": {
+        "inputTokens": 13421,
+        "outputTokens": 247,
+        "costUsd": 0.000563682
+      },
+      "latencyMs": 1277
+    },
+    "fxHash": "a598389ceb4fdb68a76bf8001a93b866b6239a145c872000beb058f42db9f546",
+    "at": "2026-12-05T00:26:14.003Z",
+    "model": "typesafe/jev-1.14"
+  }
+}
