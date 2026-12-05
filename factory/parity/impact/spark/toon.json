@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:51:46.985Z",
+  "engines": {
+    "unity": "fail",
+    "web": "pass"
+  },
+  "failures": [
+    "neutral: frame_06.png: iou 0.000 < 0.5",
+    "neutral: frame_06.png: centroidPx 21.5 > 16",
+    "physical: frame_06.png: iou 0.036 < 0.5",
+    "physical: frame_06.png: colorDelta 124.6 > 40",
+    "physical: frame_07.png: unity drew nothing (coverage 0.16% < floor 0.2%) while web drew 0.21%"
+  ],
+  "fxHash": "d5f18d2ea6f9a3c0a49d284e3320154d7660ee0c219c01053145c0e24b75c605",
+  "key": {
+    "id": "impact/spark",
+    "style": "toon"
+  },
+  "thresholds": "210d3524c74633256591726a131269c9e9326e41"
+}

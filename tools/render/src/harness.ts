@@ -10,6 +10,7 @@ import { texturesReady } from '../../../runtimes/web/src/textures';
 import { createRenderer } from '../../../runtimes/web/src/renderer';
 import { startClock, type FxEvent, type Fxir } from '@tavlei-fx/spec';
 import { cameraFor, placementFor, type RigCamera, type RigView } from './view';
+import { DEFAULT_GROUND, makeGround, type Ground } from './ground';
 
 export type Rig = {
   size: [number, number];
@@ -25,8 +26,8 @@ export type Rig = {
   point?: [number, number, number];
   /** Single-anchor one-shots (view.ts `isSingleAnchor`) play here: from = to = singleAnchor. Default centred on the ground. */
   singleAnchor?: [number, number, number];
-  /** Lit ground disc, drawn only when the effect has lights (and `whenLit` is not false). */
-  ground?: { y: number; radius: number; color: string; whenLit?: boolean };
+  /** Ground light receiver (ground.ts), drawn only when the effect has lights (and `whenLit` is not false). */
+  ground?: Ground;
   /** Background of the light pass (a guess, see spec/render-rig.json). */
   lightBackground?: string;
 };
@@ -59,7 +60,6 @@ export type RunResult = {
   seam?: string[];
 };
 
-const DEFAULT_GROUND = { y: 0, radius: 4, color: '#3a3a40', whenLit: true };
 
 type LiveSystem = {
   particleNum: number;
@@ -176,10 +176,7 @@ async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: Ha
   scene.add(inst.object);
   const ground = rig.ground ?? DEFAULT_GROUND;
   if ((fx.lights ?? []).length > 0 && ground.whenLit !== false) {
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(ground.radius, 48), new THREE.MeshStandardMaterial({ color: ground.color }));
-    disc.rotation.x = -Math.PI / 2;
-    disc.position.y = ground.y - 0.001;
-    scene.add(disc);
+    scene.add(makeGround(ground));
   }
   return { canvas, scene, camera, inst, batch, draw, drawCalls, dispose };
 }
