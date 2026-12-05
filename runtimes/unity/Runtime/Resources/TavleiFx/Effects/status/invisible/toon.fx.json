@@ -77,12 +77,12 @@
         {
           "a": 1,
           "color": "#a6b0c0",
-          "t": 0.55
+          "t": 0.4
         },
         {
           "a": 1,
           "color": "#5f6b7d",
-          "t": 0.55
+          "t": 0.4
         },
         {
           "a": 1,
@@ -177,7 +177,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.68,
+      "size": 1.74,
       "space": "local",
       "speed": 0
     },
@@ -192,18 +192,8 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#a6b0c0",
-          "t": 0
-        },
-        {
-          "a": 1,
-          "color": "#a6b0c0",
-          "t": 0.2
-        },
-        {
-          "a": 1,
           "color": "#5f6b7d",
-          "t": 0.2
+          "t": 0
         },
         {
           "a": 1,
@@ -245,7 +235,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.6,
+      "size": 1.68,
       "space": "local",
       "speed": 0
     },
@@ -260,22 +250,22 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#ffffff",
+          "color": "#f2f6fb",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#ffffff",
-          "t": 0.15
+          "color": "#f2f6fb",
+          "t": 0.12
         },
         {
           "a": 1,
-          "color": "#f2f6fb",
-          "t": 0.15
+          "color": "#c9d0db",
+          "t": 0.12
         },
         {
           "a": 1,
-          "color": "#f2f6fb",
+          "color": "#c9d0db",
           "t": 0.35
         },
         {
@@ -289,7 +279,65 @@
           "t": 1
         }
       ],
-      "id": "flash_core",
+      "id": "flash_crest",
+      "lifetime": 0.5,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "proc",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "material": "vanish",
+        "mesh": {
+          "procedural": "quad"
+        },
+        "mode": "mesh",
+        "texture": "ring_hard"
+      },
+      "rotation3d": [
+        [
+          0,
+          0
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.62,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#5f6b7d",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#5f6b7d",
+          "t": 1
+        }
+      ],
+      "id": "flash_inner",
       "lifetime": 0.5,
       "loop": false,
       "maxParticles": 1,
@@ -338,26 +386,16 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#f2f6fb",
+          "color": "#222a36",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#f2f6fb",
-          "t": 0.2
-        },
-        {
-          "a": 1,
-          "color": "#a6b0c0",
-          "t": 0.2
-        },
-        {
-          "a": 1,
-          "color": "#a6b0c0",
+          "color": "#222a36",
           "t": 1
         }
       ],
-      "id": "flash_inner",
+      "id": "flash_inner_outline",
       "lifetime": 0.5,
       "loop": false,
       "maxParticles": 1,
@@ -391,7 +429,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.42,
+      "size": 1.44,
       "space": "local",
       "speed": 0
     },
@@ -448,7 +486,64 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.58,
+      "size": 1.62,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#5f6b7d",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#5f6b7d",
+          "t": 1
+        }
+      ],
+      "id": "rim_mid",
+      "lifetime": 1.82,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "procedural": "quad"
+        },
+        "mode": "mesh",
+        "texture": "ring_hard"
+      },
+      "rotation3d": [
+        [
+          0,
+          0
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.56,
       "space": "local",
       "speed": 0
     },
@@ -505,7 +600,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.52,
+      "size": 1.5,
       "space": "local",
       "speed": 0
     },
@@ -563,7 +658,121 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.52,
+      "size": 1.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#5f6b7d",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#5f6b7d",
+          "t": 1
+        }
+      ],
+      "id": "rim_inner",
+      "lifetime": 1.82,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "procedural": "quad"
+        },
+        "mode": "mesh",
+        "texture": "ring_hard"
+      },
+      "rotation3d": [
+        [
+          0,
+          0
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.4,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#222a36",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#222a36",
+          "t": 1
+        }
+      ],
+      "id": "rim_inner_outline",
+      "lifetime": 1.82,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "procedural": "quad"
+        },
+        "mode": "mesh",
+        "texture": "ring_hard"
+      },
+      "rotation3d": [
+        [
+          0,
+          0
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.32,
       "space": "local",
       "speed": 0
     },
@@ -621,7 +830,65 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.58,
+      "size": 1.62,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#5f6b7d",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#5f6b7d",
+          "t": 1
+        }
+      ],
+      "id": "rim_out_mid",
+      "lifetime": 0.42,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "outro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "material": "fade",
+        "mesh": {
+          "procedural": "quad"
+        },
+        "mode": "mesh",
+        "texture": "ring_hard"
+      },
+      "rotation3d": [
+        [
+          0,
+          0
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.56,
       "space": "local",
       "speed": 0
     },
@@ -689,7 +956,123 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.52,
+      "size": 1.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#5f6b7d",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#5f6b7d",
+          "t": 1
+        }
+      ],
+      "id": "rim_out_inner",
+      "lifetime": 0.42,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "outro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "material": "fade",
+        "mesh": {
+          "procedural": "quad"
+        },
+        "mode": "mesh",
+        "texture": "ring_hard"
+      },
+      "rotation3d": [
+        [
+          0,
+          0
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.4,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#222a36",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#222a36",
+          "t": 1
+        }
+      ],
+      "id": "rim_out_inner_outline",
+      "lifetime": 0.46,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "outro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "material": "fade_late",
+        "mesh": {
+          "procedural": "quad"
+        },
+        "mode": "mesh",
+        "texture": "ring_hard"
+      },
+      "rotation3d": [
+        [
+          0,
+          0
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.32,
       "space": "local",
       "speed": 0
     },
@@ -797,12 +1180,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#f2f6fb",
+          "color": "#c9d0db",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#f2f6fb",
+          "color": "#c9d0db",
           "t": 0.25
         },
         {

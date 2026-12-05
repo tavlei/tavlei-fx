@@ -58,7 +58,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 3.64% on light vs 3.76% on dark (need >=
+      - detail: "peak frame_03.png: coverage 3.63% on light vs 3.76% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -66,9 +66,9 @@ jobs:
     key:
       id: splash/splatter
       style: toon
-    renderedHash: 8eb001338c360b049e0fa14a7a81317e8ca8b1cba9aa74700e6a49f9e8602297
+    renderedHash: f05412b56db9b8838f4ddae6ead1e16901d03d50a71f99586819c0ae040b1b0e
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - splash/ripple:water:toon:basic
     checks:
@@ -116,13 +116,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.790, coverageRatio 0.955, histDistance 0.064
+      - detail: gridIou 0.869, coverageRatio 0.977, histDistance 0.016
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_00.png: coverage 28.07% on light vs 28.18% on dark (need >=
+      - detail: "peak frame_03.png: coverage 29.21% on light vs 29.26% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -130,9 +130,9 @@ jobs:
     key:
       id: screen/frost_edge
       style: toon
-    renderedHash: 93490cd4995901c2d59121460d362b5b9345a6fa3a088b00a0ee54eed13ef64c
+    renderedHash: 7d0b908c9853f051d9980863facb1d816e516e5efe2ad43cbdc1b877a5763a6d
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - status/bleed:blood:toon:basic
     checks:
@@ -148,7 +148,7 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.749, coverageRatio 0.749, histDistance 0.124
+      - detail: gridIou 0.886, coverageRatio 0.897, histDistance 0.015
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
@@ -162,9 +162,9 @@ jobs:
     key:
       id: status/bleed
       style: toon
-    renderedHash: 1e5c85dc625e88e0d099245d1e47e441087ca28b63a194c18e27d78a90e316a4
+    renderedHash: d37d2fa07f906bdb952ea69710e6e0dfede462c2c0e787c3ed8f4279148c1c61
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - status/invisible:neutral:toon:basic
     checks:
@@ -180,13 +180,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.927, coverageRatio 0.996, histDistance 0.009
+      - detail: gridIou 0.967, coverageRatio 0.992, histDistance 0.024
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_00.png: coverage 3.21% on light vs 3.89% on dark (need >=
+      - detail: "peak frame_00.png: coverage 4.10% on light vs 4.28% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -194,9 +194,9 @@ jobs:
     key:
       id: status/invisible
       style: toon
-    renderedHash: 7429b3532a6a620bb9f66c6ccc01ca9e0f2231574178080d287a9feb9a292451
+    renderedHash: 745d2837780a5701293bf6ba4789e0a1bed78384cc2b512d142d47383e90e938
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - weather/fog:neutral:toon:idle
     checks:
@@ -212,21 +212,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.552, coverageRatio 0.997, histDistance 0.119
+      - detail: gridIou 0.997, coverageRatio 0.999, histDistance 0.001
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_02.png: coverage 28.04% on light vs 52.83% on dark (need >=
+      - detail: "peak frame_00.png: coverage 29.51% on light vs 29.29% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 2
     key:
       id: weather/fog
       style: toon
-    renderedHash: 7ab2e6f79057c6aba1272e2384e876cd4e862aafe5b185266da20f4f78e10d22
+    renderedHash: 036f03d0877a0984a368faf92812badfd180860f6e26b7c6cb9a3f988666151f
     rounds: 1
     state: briefed
   - cells:
@@ -244,13 +244,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.963, coverageRatio 0.992, histDistance 0.024
+      - detail: gridIou 0.968, coverageRatio 0.998, histDistance 0.018
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 4.31% on light vs 6.76% on dark (need >=
+      - detail: "peak frame_02.png: coverage 4.31% on light vs 6.16% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -258,9 +258,9 @@ jobs:
     key:
       id: status/bless
       style: toon
-    renderedHash: 38c5caec38db0bf6b4052a58485c34ec9cd0f7720f43f67655a86818c592ec83
+    renderedHash: cee36597936292225946e1d07645b427e7a9786492027a25e71dc0dab4a91ace
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - world_ui/highlight:holy:toon:idle
       - world_ui/highlight:neutral:toon:idle
@@ -283,7 +283,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 4.72% on light vs 4.87% on dark (need >=
+      - detail: "peak frame_04.png: coverage 4.74% on light vs 4.87% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -291,9 +291,9 @@ jobs:
     key:
       id: world_ui/highlight
       style: toon
-    renderedHash: 765275432c95a8332e94990952a38605b81271ee250081073e99172d9510f022
+    renderedHash: c8f5376493c24137e2a356982ea5aaac06fb64a6fe5512e31ac8a926f89443c6
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - world_ui/ping:holy:toon:idle
       - world_ui/ping:neutral:toon:idle

@@ -31,8 +31,8 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 /** Value bands per element: thick dark outline, shade, mid body (the dominant mass), near-white core line only. */
 const bandsOf = (p: Palette) =>
   p === NEUTRAL
-    ? { ink: p[0], shade: p[1], body: p[2], core: p[4] }
-    : { ink: p[1], shade: mute(p[1], 0.1), body: mute(p[2], 0.2), core: p[4] };
+    ? { ink: p[0], shade: p[2], body: p[1], core: p[4] }
+    : { ink: p[1], shade: mute(p[1], 0.1), body: p[2], core: p[4] };
 type Bands = ReturnType<typeof bandsOf>;
 
 const INTRO = 0.4;
@@ -78,7 +78,7 @@ const TURNS = [45, 135, 225, 315];
 const ARC_BANDS: [id: string, radius: number, width: number, deg: number, pick: (b: Bands) => string][] = [
   ['ink', 0.94, 0.27, 60, (b) => b.ink],
   ['body', 0.91, 0.2, 53, (b) => b.body],
-  ['core', 0.875, 0.045, 34, (b) => b.core],
+  ['core', 0.87, 0.035, 32, (b) => b.core],
 ];
 const mring = (inner: number, outer: number) => ({
   textureSheet: FLAT,

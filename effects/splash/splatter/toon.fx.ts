@@ -2,8 +2,8 @@
 // Anticipation: a small lobed blob swells over the hit point. Impact: it bursts with a scale pop (dark rim, mid body,
 // pale heart that collapses first) and a six-ray flash; a dozen fat blobs fly out in all directions, stretched by
 // speed and arc down to the ground. Linger: a spiky splat decal (dark rays and rim, mid fill, a lighter wet inner band)
-// spreads under the burst with a few satellite dots; poison also boils a few bubbles up out of the pool. Dissipation: the decal shrinks
-// and fades. Elevated rig view. The burst sits 0.5 m over the anchor through an invisible carrier (a sub emitter is
+// spreads under the burst with a few satellite dots; poison also boils a few bubbles up out of the pool. Dissipation: its rim and
+// inner band shrink under the fill, the fill fades in alpha steps and a few dots stay. Elevated rig view. The burst sits 0.5 m over the anchor through an invisible carrier (a sub emitter is
 // born where its carrier dies). Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -32,11 +32,11 @@ const look = ({ p, bubbles }: { p: Palette; bubbles: boolean }): Record<string, 
   carrier: bandsAt([[0, p[2], 0]]),
   swell_rim: bandsAt([[0, p[1], 1]]),
   swell: bandsAt([[0, p[2], 1]]),
-  decal_rim: bandsAt([[0, p[1], 1], [0.8, p[1], 0.6]]),
-  decal_edge: bandsAt([[0, p[1], 1], [0.8, p[1], 0.6]]),
-  decal: bandsAt([[0, p[2], 1], [0.8, p[2], 0.6]]),
-  decal_inner: bandsAt([[0, p[4], 1], [0.12, p[3], 1], [0.8, p[3], 0.6]]),
-  dots: bandsAt([[0, p[2], 1], [0.8, p[2], 0.6]]),
+  decal_rim: bandsAt([[0, p[1], 1]]),
+  decal_edge: bandsAt([[0, p[1], 1]]),
+  decal: bandsAt([[0, p[2], 1], [0.72, p[2], 0.65], [0.86, p[2], 0.3]]),
+  decal_inner: bandsAt([[0, p[4], 1], [0.12, p[3], 1]]),
+  dots: bandsAt([[0, p[2], 1]]),
   bubbles: bubbles ? bandsAt([[0, p[3], 1], [0.3, p[2], 1]]) : bandsAt([[0, p[2], 0]]),
   burst_rim: bandsAt([[0, p[1], 1]]),
   burst: bandsAt([[0, p[3], 1], [0.35, p[2], 1]]),
@@ -65,14 +65,16 @@ const pop: [number, number][] = [[0, 0.5], [0.15, 1.2], [0.4, 1], [1, 0.3]];
 // Draw order: decal rays, edge and dots (-2) under the decal fill and its lighter inner band (-1); the burst body (1) over its rim, the heart and the
 // flash (2) on top; else emitter order.
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
-  // Splat decal on the ground: spreads fast as the blobs land, holds, then shrinks and fades.
+  // Splat decal on the ground: spreads fast as the blobs land and holds. Every layer stays opaque; the rays, the dark
+  // edge and the wet inner band shrink back under the fill and die first, then the fill alone fades in alpha steps
+  // (no translucent layers stacked over each other during the fade).
   em({
-    id: 'decal_rim', phase: 'impact', lifetime: 1.2, size: 1.9, rotation: 12, bursts: [{ time: 0.08, count: 1 }],
-    sizeOverLifetime: [[0, 0.2], [0.12, 1.06], [0.25, 1], [0.7, 0.95], [1, 0.5]], render: flat('flash', -2),
+    id: 'decal_rim', phase: 'impact', lifetime: 0.9, size: 1.9, rotation: 12, bursts: [{ time: 0.08, count: 1 }],
+    sizeOverLifetime: [[0, 0.2], [0.16, 1.06], [0.33, 1], [0.75, 0.9], [1, 0.42]], render: flat('flash', -2),
   }),
   em({
-    id: 'decal_edge', phase: 'impact', lifetime: 1.2, size: 1.16, rotation: 30, bursts: [{ time: 0.08, count: 1 }],
-    sizeOverLifetime: [[0, 0.2], [0.12, 1.06], [0.25, 1], [0.7, 0.95], [1, 0.45]], render: flat('puff', -2),
+    id: 'decal_edge', phase: 'impact', lifetime: 0.9, size: 1.16, rotation: 30, bursts: [{ time: 0.08, count: 1 }],
+    sizeOverLifetime: [[0, 0.2], [0.16, 1.06], [0.33, 1], [0.75, 0.95], [1, 0.78]], render: flat('puff', -2),
   }),
   em({
     id: 'decal', phase: 'impact', lifetime: 1.2, size: 1.0, rotation: 30, bursts: [{ time: 0.08, count: 1 }],
@@ -80,13 +82,13 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   }),
   // Wet sheen: a lighter inner band, off-centre lobes, gone a little before the pool.
   em({
-    id: 'decal_inner', phase: 'impact', lifetime: 1.0, size: 0.5, rotation: 75, bursts: [{ time: 0.1, count: 1 }],
+    id: 'decal_inner', phase: 'impact', lifetime: 0.8, size: 0.5, rotation: 75, bursts: [{ time: 0.1, count: 1 }],
     sizeOverLifetime: [[0, 0.2], [0.12, 1.1], [0.25, 1], [0.7, 0.9], [1, 0.2]], render: flat('puff', -1),
   }),
-  // Satellite dots around the splat.
+  // Satellite dots beside the splat: droplets that stay on the ground after the pool is gone.
   em({
-    id: 'dots', phase: 'impact', lifetime: [1.0, 1.1], size: [0.09, 0.15], maxParticles: 8, bursts: [{ time: 0.12, count: 6 }],
-    shape: { type: 'sphere', radius: 0.75 }, sizeOverLifetime: [[0, 0.2], [0.1, 1.1], [0.25, 1], [1, 0.4]], render: flat('disc', -2),
+    id: 'dots', phase: 'impact', lifetime: [1.4, 1.5], size: [0.09, 0.15], maxParticles: 8, bursts: [{ time: 0.12, count: 6 }],
+    shape: { type: 'sphere', radius: 0.75 }, sizeOverLifetime: [[0, 0.2], [0.08, 1.1], [0.2, 1], [1, 0.8]], render: flat('disc', -2),
   }),
   // Carrier: invisible, it puts the burst at the burst height.
   em({ id: 'carrier', phase: 'anticipation', lifetime: A, size: 0.01, velocity: [0, Y / A, 0], subEmitters: deathOf('burst_rim', 'burst', 'burst_heart', 'flash', 'blobs'), render: sprite('disc') }),

@@ -2,7 +2,7 @@
 // above onto the unit, then a narrow spotlight column of light (gold outline, gold band, cream core) pops wide over it
 // and breaks up into rays, a flat ring snaps out round the body and the halo pops in over the head with an overshoot.
 // Loop: a small banded halo (gold outline, gold band, cream core) hovers over the head and bobs gently; every 0.6 s a
-// bright ring flashes off it; golden sparkles rise up the body to it over a flat two-band warm disc. Outro: the halo shrinks away and the last motes float off.
+// bright ring flashes off it; golden sparkles rise up the body to it inside a pale two-band ring. Outro: the halo fades out and the last motes float off.
 // Small and low saturation (basic tier). Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient, MaterialStack } from '../../../spec/src/fxir';
@@ -66,11 +66,11 @@ function haloLayers(P: Pal, BAND: string): Emitter[] {
       sizeOverLifetime: hidden([[0, 1], [1, 1]]),
     } as Emitter,
     {
-      // Outro: one last copy swells a little and shrinks to nothing.
+      // Outro: one last copy swells a little and fades out in hard alpha steps (it keeps its size).
       ...one, ...halo(inner, outer), id: `halo_${id}_out`, phase: 'outro', loop: false, ...HOVER, size: 1,
       bursts: [{ time: 0, count: 1 }],
-      colorOverLifetime: bandsAt([[0, color, 1], [0.8, color, 0.6]]),
-      sizeOverLifetime: hidden([[0, 1], [0.25, 1.1], [1, 0]]),
+      colorOverLifetime: bandsAt([[0, color, 1], [0.8, color, 0.65], [0.9, color, 0.35]]),
+      sizeOverLifetime: hidden([[0, 1], [0.25, 1.06], [1, 1.02]]),
     } as Emitter,
   ]);
 }
@@ -97,21 +97,20 @@ const T_HIT = 0.36;
 const POP: Curve = [[0, 0.5], [0.12, 1.18], [0.3, 1], [1, 0.75]];
 
 const build = (P: Pal, BAND: string): Emitter[] => [
-  // Low warm glow over the body: a flat disc in two hard bands (pale outer band, warmer inner band), low alpha. One
-  // particle per loop period (seamless), then an outro copy that steps down and shrinks away. Blending is in linear light,
-  // so these small alphas still show as a clear flat tint.
-  ...([['glow_outer', 1.0, P[3], 0.02], ['glow_inner', 0.6, P[2], 0.03]] as const).flatMap(([id, size, color, a]): Emitter[] => [
+  // Pale warm aura round the body: ring only (no fill, so it never reads as a plate), two hard bands (pale gold rim,
+  // cream inner band), low alpha. One particle per loop period (seamless), then an outro copy that fades in steps.
+  ...([['glow_outer', 1.0, P[3], 0.1], ['glow_inner', 0.92, P[4], 0.1]] as const).flatMap(([id, size, color, a]): Emitter[] => [
     {
       id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: LOOP_END - LOOP_START, speed: 0, size,
       rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
       colorOverLifetime: bandsAt([[0, color, a]]), sizeOverLifetime: [[0, 1], [0.5, 1.04], [1, 1]],
-      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+      render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
     },
     {
       id: `${id}_out`, phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: 0.45, speed: 0, size,
       rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: bandsAt([[0, color, a], [0.5, color, a * 0.5]]), sizeOverLifetime: [[0, 1], [1, 0.4]],
-      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+      colorOverLifetime: bandsAt([[0, color, a], [0.5, color, a * 0.5], [0.8, color, a * 0.2]]), sizeOverLifetime: [[0, 1], [1, 1.1]],
+      render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
     },
   ]),
   // Proc anticipation: thin rays fall from above onto the unit (thrown up hidden, visible only on the way down).

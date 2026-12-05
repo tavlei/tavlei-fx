@@ -44,8 +44,10 @@ const GROUND = 1;
 const look = (p: Palette): Record<string, Gradient> => ({
   pool_rim: bandsAt([[0, p[1], 0.9]]),
   pool: bandsAt([[0, p[2], 0.85]]),
-  pool_out_rim: bandsAt([[0, p[1], 0.9], [0.35, p[1], 0.55], [0.7, p[1], 0.25]]),
-  pool_out: bandsAt([[0, p[2], 0.85], [0.35, p[2], 0.55], [0.7, p[2], 0.25]]),
+  pool_out_rim: bandsAt([[0, p[1], 0.9]]),
+  pool_out: bandsAt([[0, p[2], 0.85], [0.4, p[2], 0.5], [0.75, p[2], 0.22]]),
+  rim_out_back: steady(p[1]),
+  rim_out: bandsAt([[0, p[2], 1], [0.4, p[2], 0.55], [0.75, p[2], 0.25]]),
   rim_back: steady(p[1]),
   rim: steady(p[2]),
   tick_rim: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
@@ -94,7 +96,7 @@ const emitters: Emitter[] = [
   pool('pool_rim', 0.8, 20, -3),
   pool('pool', 0.64, 20, -2),
   {
-    // Outro: the puddle dries out, darkening and shrinking.
+    // Outro: the puddle fades out in alpha steps, keeping its hue, and shrinks a little.
     id: 'pool_out', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1,
     lifetime: END - LOOP_END, speed: 0, size: 0.64, rate: 0, bursts: [{ time: 0, count: 1 }], rotation: 20,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
@@ -102,11 +104,18 @@ const emitters: Emitter[] = [
     render: flat('puff', -2),
   },
   {
+    // The puddle's dark edge goes first (opaque, shrinking under the fill), so only one translucent layer fades.
     id: 'pool_out_rim', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1,
-    lifetime: END - LOOP_END, speed: 0, size: 0.8, rate: 0, bursts: [{ time: 0, count: 1 }], rotation: 20,
+    lifetime: 0.25, speed: 0, size: 0.8, rate: 0, bursts: [{ time: 0, count: 1 }], rotation: 20,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 1], [1, 0.7]], ...toGround,
+    sizeOverLifetime: [[0, 1], [1, 0.8]], ...toGround,
     render: flat('puff', -3),
+  },
+  // Outro: the host rim lets go over two or three frames: the outline goes first, the red band fades in alpha steps.
+  { ...shell, id: 'rim_out_back', phase: 'outro', loop: false, rate: 0, lifetime: 0.2, bursts: [{ time: 0, count: 1 }], colorOverLifetime: [], render: band(0.9, 1.06) },
+  {
+    ...shell, id: 'rim_out', phase: 'outro', loop: false, rate: 0, lifetime: 0.55, bursts: [{ time: 0, count: 1 }], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [1, 1.08]], render: band(0.93, 1.02),
   },
   // Host rim: a banded red ring around the body (dark outline band under a red band), facing the camera; no fill.
   { ...shell, id: 'rim_back', colorOverLifetime: [], render: band(0.9, 1.06) },

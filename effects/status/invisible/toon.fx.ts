@@ -12,7 +12,7 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** Neutral as a faint cool slate (orchestrator ruling, b018 round 2), dark to light: outline, mid body, light, core.
  * Only the core is near-white, and only in small amounts (the flash, glint centres); the bulk is outline and mid. */
-const N = ['#222a36', '#5f6b7d', '#a6b0c0', '#f2f6fb'] as const;
+const N = ['#222a36', '#5f6b7d', '#a6b0c0', '#c9d0db', '#f2f6fb'] as const;
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -50,27 +50,35 @@ const rim = (id: string, phase: 'proc' | 'loop' | 'outro', size: number, colorOv
 const emitters: Emitter[] = [
   // Proc: a ring snaps out round the middle as the unit vanishes, outline band behind; gone before the rim settles.
   ring('ring_outline', 'proc', 0.02, 0.24, 1.52, flat(N[0])),
-  ring('ring', 'proc', 0.02, 0.24, 1.38, bandsAt([[0, N[2], 1], [0.55, N[1], 1]])),
-  // Proc: the body's rim flashes thick and white, then shimmers apart in hard noise chunks over a few frames (the
-  // inner copies first, the outline last), down to the thin rim of the loop. The body itself stays see-through.
-  rim('flash_outline', 'proc', 1.68, flat(N[0]), 'vanish_late', 0.5),
-  rim('flash_mid', 'proc', 1.6, bandsAt([[0, N[2], 1], [0.2, N[1], 1]]), 'vanish_mid', 0.5),
-  rim('flash_core', 'proc', 1.52, bandsAt([[0, '#ffffff', 1], [0.15, N[3], 1], [0.35, N[2], 1]]), 'vanish', 0.5),
-  rim('flash_inner', 'proc', 1.42, bandsAt([[0, N[3], 1], [0.2, N[2], 1]]), 'vanish', 0.5),
-  // Loop: the hidden body is a thin banded rim (dark outline outside, light band inside) and nothing else; a light
-  // shimmer slides along it (scrolling noise at a fixed threshold). One particle per period, dies as the loop ends.
-  rim('rim_outline', 'loop', 1.58, flat(N[0]), undefined, LOOP_END + 0.02, true),
-  rim('rim', 'loop', 1.52, flat(N[2]), undefined, LOOP_END + 0.02, true),
-  rim('shimmer', 'loop', 1.52, flat(N[3]), 'shimmer', LOOP_END + 0.02, true),
+  ring('ring', 'proc', 0.02, 0.24, 1.38, bandsAt([[0, N[2], 1], [0.4, N[1], 1]])),
+  // Proc: the rim flashes wide (the loop's bands, a size step out, the crest near-white for a moment), then breaks
+  // apart in hard noise chunks over a few frames (the inner copies first, the outline last) down to the loop rim.
+  rim('flash_outline', 'proc', 1.74, flat(N[0]), 'vanish_late', 0.5),
+  rim('flash_mid', 'proc', 1.68, flat(N[1]), 'vanish_mid', 0.5),
+  rim('flash_crest', 'proc', 1.62, bandsAt([[0, N[4], 1], [0.12, N[3], 1], [0.35, N[2], 1]]), 'vanish', 0.5),
+  rim('flash_inner', 'proc', 1.52, flat(N[1]), 'vanish', 0.5),
+  rim('flash_inner_outline', 'proc', 1.44, flat(N[0]), 'vanish', 0.5),
+  // Loop: the hidden body is a banded rim and nothing else: a dark outline, a mid band, a thin light crest with a
+  // near-white shimmer sliding along it (scrolling noise at a fixed threshold), a mid band and a dark inner line. The
+  // inside stays see-through. One particle per period, dies as the loop ends.
+  rim('rim_outline', 'loop', 1.62, flat(N[0]), undefined, LOOP_END + 0.02, true),
+  rim('rim_mid', 'loop', 1.56, flat(N[1]), undefined, LOOP_END + 0.02, true),
+  rim('rim', 'loop', 1.5, flat(N[2]), undefined, LOOP_END + 0.02, true),
+  rim('shimmer', 'loop', 1.5, flat(N[4]), 'shimmer', LOOP_END + 0.02, true),
+  rim('rim_inner', 'loop', 1.4, flat(N[1]), undefined, LOOP_END + 0.02, true),
+  rim('rim_inner_outline', 'loop', 1.32, flat(N[0]), undefined, LOOP_END + 0.02, true),
   // Outro: the rim breaks apart in hard chunks over a few frames and is gone (the effect ends on nothing).
-  rim('rim_out_outline', 'outro', 1.58, flat(N[0]), 'fade_late', 0.46),
-  rim('rim_out', 'outro', 1.52, bandsAt([[0, N[2], 1], [0.5, N[1], 1]]), 'fade', 0.42),
+  rim('rim_out_outline', 'outro', 1.62, flat(N[0]), 'fade_late', 0.46),
+  rim('rim_out_mid', 'outro', 1.56, flat(N[1]), 'fade', 0.42),
+  rim('rim_out', 'outro', 1.5, bandsAt([[0, N[2], 1], [0.5, N[1], 1]]), 'fade', 0.42),
+  rim('rim_out_inner', 'outro', 1.4, flat(N[1]), 'fade', 0.42),
+  rim('rim_out_inner_outline', 'outro', 1.32, flat(N[0]), 'fade_late', 0.46),
   {
     // Loop: star glints pop on the contour: a white flick, then light, mid and outline slate.
     id: 'glints', phase: 'loop', anchor: 'source', loop: true, rate: 5, bursts: [], maxParticles: 5,
     lifetime: [0.3, 0.4], speed: 0, size: [0.17, 0.21], shape: { type: 'sphere', radius: 0.45 }, space: 'world',
     rotation: [-15, 15], sizeOverLifetime: [[0, 0.3], [0.15, 1.25], [0.35, 1], [1, 0.2]],
-    colorOverLifetime: bandsAt([[0, N[3], 1], [0.2, N[2], 1], [0.5, N[1], 1], [0.8, N[0], 1]]),
+    colorOverLifetime: bandsAt([[0, N[4], 1], [0.2, N[2], 1], [0.5, N[1], 1], [0.8, N[0], 1]]),
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
