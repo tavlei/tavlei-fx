@@ -15,7 +15,7 @@ export { anchorPosition, type Vec3 } from './semantics/motion';
 export {
   proceduralTexture, proceduralMips, textureSize, isHardMask, HARD_TEXTURE_SIZE, SOFT_TEXTURE_SIZE, valueNoise, ihash,
 } from './semantics/textures';
-export { stretchedLength, blendPixel, drawSequence, srgbToLinear, linearToSrgb } from './semantics/render';
+export { stretchedLength, quadSide, blendPixel, drawSequence, srgbToLinear, linearToSrgb } from './semantics/render';
 export { defineEffect } from './dsl';
 export { buildEffects, checkEffects, buildAll, checkAll, checkPublished, stringifyFxir } from './build';
 
