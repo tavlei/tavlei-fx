@@ -1117,6 +1117,9 @@
                     },
                     "blend": {
                       "type": "boolean"
+                    },
+                    "recolor": {
+                      "type": "boolean"
                     }
                   },
                   "required": [

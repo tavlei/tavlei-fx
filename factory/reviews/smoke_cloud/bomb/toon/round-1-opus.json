@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:19:53.353Z",
+  "critic": "opus",
+  "fxHash": "538ec1eddf0b277ea24961bc35a3588b3aabbefe57b4391e2e6c7669b8dd70bc",
+  "key": {
+    "id": "smoke_cloud/bomb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/bomb",
+    "fixes": [
+      {
+        "change": "Lengthen the cloud hold and let puffs drift outward and grow slightly while fading; the cloud is at full size only frames 4-7, then shatters into small shrinking puffs (8-10) and is gone by frame 11, too short for a smoke bomb.",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      },
+      {
+        "change": "Replace the soft blurred falloff on the ground ring with a hard stepped edge (frames 2-3; on the light sheet it shows a grey smear).",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Break the boxy, square-cornered cluster (frames 4-6) into a rounder, taller lobed mass; also raise the starting flash size on light bg, where frame 1 is nearly invisible.",
+        "criterion": "readability",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Flash star (1), soft ground ring (2-3) and lobed 3-band puffs (2-7) read well on dark, and the neutral element behaves the same. The ring falloff in frames 2-3 is a smooth gradient rather than a hard toon edge. The cloud breaks up early: puffs shrink and scatter in frames 8-10 and the screen is empty by 11, so the smoke barely lingers.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

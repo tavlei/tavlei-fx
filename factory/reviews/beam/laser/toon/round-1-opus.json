@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:00:04.729Z",
+  "critic": "opus",
+  "fxHash": "5a9d01444f0133dd5ac40748eb0e281c48cbf9c3e0403100f810bb6810c8b888",
+  "key": {
+    "id": "beam/laser",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/laser",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear charge (1-2), fat scale-pop flash with star muzzle and impact star (3), then a 3-band beam with hard edges and pulsing impact rings and sparks (4-10), thin dark-red fade-out (11) and clean empty end (12); tech element matches the default. Weak points: the ground blob under the impact (4-10) is a soft smooth smudge, not a flat-banded puff, and nearly vanishes on light bg; in the outro (11) the ring is brighter than the dying beam. Beam caps soften to blur on the light sheet (11) and a thin stray line sits under the beam end (4).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

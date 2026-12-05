@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:59:57.515Z",
+  "critic": "opus",
+  "fxHash": "f52329e98d822987e8bd0b8d37d9e3fd12087e406a8dd66cb8fa8f3208a5c489",
+  "key": {
+    "id": "environment_loop/campfire",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/campfire",
+    "fixes": [
+      {
+        "change": "Ground glow pool: move it up to the flame base (it sits ~110 px below the base in frames 1-11, so the fire floats above its own light) and add a simple grounded base (dark banded log/ember shapes) instead of the thin red horizontal dash.",
+        "criterion": "readability",
+        "layer": null
+      },
+      {
+        "change": "Outro: stop the orange flame body from sinking below the base line (frame 11 shows an orange drop hanging under the base); shrink it in place toward the base instead.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Dark-red upper licks: hard alpha-clip edge instead of the smeared vertical streak look (frames 4, 9 on the light sheet); fewer, fatter teardrop tongues.",
+        "criterion": "style_fidelity",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Frames 2-10 give a good tall banded flame with cream core, square embers and lobed alpha smoke that outlives the fire (frame 12), and the loop seam passes (IoU 0.85). The fire has no base and its floor glow sits well below it, so it reads as floating in every frame (1-11); in frame 11 the orange body drops below the base line. The upper red licks have smeared streak edges (light frames 4, 9), and frame 1 is a flat cream egg with no bands or overshoot.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits (ambient loop does not out-shine combat)",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

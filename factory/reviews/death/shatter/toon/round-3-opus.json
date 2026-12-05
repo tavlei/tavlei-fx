@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:06:56.457Z",
+  "critic": "opus",
+  "fxHash": "f12b3e2286f5950860feba91d897f578dab84ced6ea50d53f0d998b67b156bcb",
+  "key": {
+    "id": "death/shatter",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/shatter",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Clear anticipation (orb brightens and swells in frames 1-2), a short white star flash with shards on frame 3, then ring (frames 4-5), shards (to frame 10) and smoke (to frame 11) die in order, ending empty on frame 12, in both ice and crystal and on the light sheet. Minor: the smoke in frames 4-7 is a single horizontal sausage of identical puffs with one flat band, which reads less like lobed toon smoke than the rest of the effect. The ring in frame 5 is thick and dull but correctly lower value than the flash on frame 3.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

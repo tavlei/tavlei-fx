@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:37:49.612Z",
+  "critic": "opus",
+  "fxHash": "b2d9db8c9316ed1aa532125581faba434d5e8babfd2d22f88fa4c263fbf81aff",
+  "key": {
+    "id": "dash/leap",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "dash/leap",
+    "fixes": [
+      {
+        "change": "the tail of the arc breaks into separate round beads (frames 7, 10, 11): raise trail emission rate / use a continuous tapered ribbon so the tail tapers instead of dotting out",
+        "criterion": "technical",
+        "layer": "trail"
+      },
+      {
+        "change": "smoke puffs overlap into darker soft blotches and go translucent grey/pink on the light sheet (frames 3-5, 11-12): render smoke as one flat opaque band plus a darker outline band, fade by stepped dissolve rather than alpha",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "frame 1 is empty and the take-off ring in frame 2 is small: start the take-off ring/dust on frame 1 with a 2-frame overshoot so the launch has a beat like the landing (frames 8-9)",
+        "criterion": "timing_weight",
+        "layer": "anticipation"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The leap arc reads clearly in every element and on light bg, with a strong landing star+ring as the brightest beat (frames 8-9) and smoke outliving the ring (frames 10-12). The trail tail dissolves into separate dots (frames 7, 10, 11) and smoke puffs stack into soft darker overlaps, grey/pink on the light sheet (frames 3-5, 11-12). Frame 1 is blank and the take-off (frame 2) is weak versus the landing; neutral is the dullest element but reads the same.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
