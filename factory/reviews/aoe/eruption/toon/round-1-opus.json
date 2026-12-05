@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:00:03.354Z",
+  "critic": "opus",
+  "fxHash": "bc4fbba937f9ad4c38e3cdaf13195f86974b34ad4e9049997df9dd167797f4d2",
+  "key": {
+    "id": "aoe/eruption",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/eruption",
+    "fixes": [
+      {
+        "change": "Erupting flame licks: swap the plain ellipse sprites (frames 3-6 read as eggs/balloons) for teardrop or flame-lick masks with a pointed top, stretched along velocity, so the column reads as fire bursting up.",
+        "criterion": "style_fidelity",
+        "layer": null
+      },
+      {
+        "change": "Fading flame licks and smoke: replace the opacity fade with a stepped alpha-clip dissolve; on the light sheet the dying licks become translucent grey/pink ghosts (5-6) and the smoke shows overlap darkening (9).",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Telegraph disc (frames 1-2): on light background it washes out to pale salmon; render it alpha-blended with the dark outer band kept, and fade the spiky decal out fully by frame 12 instead of holding it at constant low value through 10-12.",
+        "criterion": "value_colour",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "Timing is strong: a ground telegraph ring and filling disc (1-2) burst into a tall flame column with a cream core (3-4), break up with sparks and a rising smoke stem (5-6), and leave smoke (7-9) and a spiky decal (10-12). The flame licks are plain ovals that read as bubbles rather than fire (3-6), dying licks turn into grey/pink translucent ghosts on the light sheet (5-6), and the decal is still visible at frame 12. The other elements (ice, holy, poison, dark, lightning) are straight recolours with the same faults; dark has the weakest smoke, nearly invisible on dark bg (7-9).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 8,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

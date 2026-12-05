@@ -15,7 +15,10 @@ export type RefractionSource = (typeof REFRACTION_SOURCES)[number];
 export type NodeName = (typeof NODE_ORDER)[number];
 
 export type MaterialNode =
-  | { node: 'flipbook'; blend: boolean } // needs emitter.textureSheet
+  /** Needs emitter.textureSheet. `recolor` (optional, default off): for an element the effect does not define, the
+   * clip's brightness picks that element's ramp (a fire clip plays as ice); the effect's own elements keep the clip's
+   * colour. */
+  | { node: 'flipbook'; blend: boolean; recolor?: boolean }
   | { node: 'distortion'; strength: number; scale: number; scroll: [number, number] }
   | { node: 'noise'; scale: number; scroll: [number, number]; octaves: 1 | 2 | 3 | 4; seed: number }
   | { node: 'ramp'; input: 'mask' | 'alpha' | 'luma'; gradient: Gradient | 'element' }
@@ -32,7 +35,7 @@ export type MaterialStack = { nodes: MaterialNode[] };
 const octaves = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]);
 
 export const MaterialNodeSchema = z.discriminatedUnion('node', [
-  z.strictObject({ node: z.literal('flipbook'), blend: z.boolean() }),
+  z.strictObject({ node: z.literal('flipbook'), blend: z.boolean(), recolor: z.boolean().optional() }),
   z.strictObject({ node: z.literal('distortion'), strength: z.number(), scale: pos, scroll: vec2 }),
   z.strictObject({ node: z.literal('noise'), scale: pos, scroll: vec2, octaves, seed: z.number().int().min(0) }),
   z.strictObject({

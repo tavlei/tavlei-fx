@@ -56,6 +56,7 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'neutral',
   elements: { neutral: { gradients: {} } },
-  materials: { clip: { nodes: [{ node: 'flipbook', blend: true }] } },
+  // recolor: its own element keeps the clip's colour; any other element maps the clip's brightness onto its ramp.
+  materials: { clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }] } },
   emitters,
 });

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:22:44.352Z",
+  "critic": "opus",
+  "fxHash": "c785bc5ecaf12f1d4c00749555b12e416f9854ccd11d16b92556fa199896f64e",
+  "key": {
+    "id": "aoe/eruption",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/eruption",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Clear ground telegraph that fills before the hit (frames 1-2), a white-cored burst of sharp teardrop spikes at impact (frames 3-4) that sprays out over an expanding ring (frame 5), then staggered deaths: ring gone by frame 6, spikes by frame 7, smoke and spiky decal last (frames 7-10), all elements read the same way. Weak spots: the pale ring in frames 2-4 is nearly as bright as the spike core, the smoke is a single flat band that drifts off as scattered blobs and turns near-black and heavy on the light sheet (frames 7-8), and in the dark element the smoke and decal almost vanish on the dark background (frames 7-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

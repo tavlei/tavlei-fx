@@ -23,4 +23,4 @@ export { buildSearchIndex, searchEffects, suggest, loadCatalog, type SearchIndex
 export { buildCatalogJson } from './search/catalog-json';
 export { loadPalettes, rampFor, tintGradient, tintMaterials, tintsEmitterGradient, type ElementRamp } from './palettes';
 export { suggestIds, notFound, defaultStyle, STYLE_ORDER } from './suggest';
-export { publish } from './publish';
+export { publish, publishWebAssets, WEB_ASSETS } from './publish';
