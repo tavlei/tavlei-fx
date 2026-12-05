@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:22:32.648Z",
+  "critic": "opus",
+  "fxHash": "14dd673f389149af689e70b5ace73a1904953caaedaf471879ed3844fc6f48d9",
+  "key": {
+    "id": "weather/snow",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/snow",
+    "fixes": [
+      {
+        "change": "spread flakes over the whole volume and fall them top to bottom; frames 1-12 show a round clump in mid-air, not falling snow",
+        "criterion": "readability",
+        "layer": "sparks"
+      },
+      {
+        "change": "raise flake value toward near-white-blue; the dark blue stars (frames 1-12) sink into the dark background",
+        "criterion": "value_colour",
+        "layer": "sparks"
+      },
+      {
+        "change": "keep density constant across the loop; frame 1 is a dense core while frame 12 is sparse (seam gridIou 0.549)",
+        "criterion": "technical",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "Hard flat stars, dots and crescents fit toon, but frames 1-12 show a round clump of particles floating in mid-air, not snowfall. Many flakes are dark mid-blue, so they read poorly on the dark sheet. Density drops from a dense core in frame 1 to sparse in frame 12, which makes a loop jump.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:22:26.477Z",
+  "critic": "opus",
+  "fxHash": "90c9a8eb14a7db510b057e122b4a921bbda514564b6012b9d0c6807e0324b5b3",
+  "key": {
+    "id": "teleport/blink",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "teleport/blink",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Departure ring with a scale pop (frames 1-2), flash star at the origin (frames 3-4), streak to the arrival ring (frames 5-6) and alpha puffs dissipating there (frames 7-11) read clearly on both sheets. Minor: arrival streaks poke below the ground line in frames 6-7, and the effect is small in frame compared with the departure ring in frame 1.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

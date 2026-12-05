@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:22:28.553Z",
+  "critic": "opus",
+  "fxHash": "1bc2d4e5ee101b58f03043b23b67f9149536ab8641dcadf0a970027e2770fec2",
+  "key": {
+    "id": "ground_slam/slam",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/slam",
+    "fixes": [
+      {
+        "change": "stop debris pebbles from being cut flat at the floor in frames 7-8 (land and rest, or fade before reaching the ground plane)",
+        "criterion": "technical",
+        "layer": "debris"
+      },
+      {
+        "change": "clean the blurred, stair-stepped ring edges in frames 2, 5 and 6 with a hard alpha edge",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "let the dust puffs rise and spread more in frames 7-8; they stay small and low",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Telegraph ring (frames 1-2), flash (frame 3), star-burst impact with ring and debris (frames 4-6) and a fading spiky decal (frames 9-11) give a readable slam with weight. Debris pebbles are cut off flat by the floor in frames 7-8 (hard clipping). Ring edges are blurred and stair-stepped in frames 2, 5 and 6.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

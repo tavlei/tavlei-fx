@@ -36,7 +36,7 @@ jobs:
       id: portal/vertical
       style: toon
     rounds: 2
-    state: critic
+    state: briefed
   - cells:
       - teleport/blink:arcane:toon:basic
       - teleport/blink:lightning:toon:basic
@@ -69,7 +69,7 @@ jobs:
       id: teleport/blink
       style: toon
     rounds: 2
-    state: critic
+    state: passed
   - cells:
       - nova/ring:ice:toon:damage
       - nova/ring:fire:toon:damage
@@ -104,7 +104,7 @@ jobs:
       id: nova/ring
       style: toon
     rounds: 2
-    state: critic
+    state: briefed
   - cells:
       - pickup/collect_burst:neutral:toon:basic
     checks:
@@ -197,7 +197,7 @@ jobs:
       id: ground_slam/slam
       style: toon
     rounds: 2
-    state: critic
+    state: briefed
   - cells:
       - aoe/circle:fire:toon:damage
       - aoe/circle:lightning:toon:damage
@@ -234,7 +234,7 @@ jobs:
       id: aoe/circle
       style: toon
     rounds: 2
-    state: critic
+    state: briefed
   - cells:
       - vortex/tornado:wind:toon:damage
       - vortex/tornado:fire:toon:game_changer
@@ -268,7 +268,7 @@ jobs:
       id: vortex/tornado
       style: toon
     rounds: 2
-    state: critic
+    state: briefed
   - cells:
       - splash/splash:water:toon:basic
       - splash/splash:poison:toon:basic
@@ -300,7 +300,7 @@ jobs:
       id: splash/splash
       style: toon
     rounds: 2
-    state: critic
+    state: briefed
   - cells:
       - weather/snow:ice:toon:idle
     checks:
@@ -330,6 +330,6 @@ jobs:
       id: weather/snow
       style: toon
     rounds: 2
-    state: critic
+    state: briefed
 localFilter: on
 style: toon

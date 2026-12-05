@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:22:29.565Z",
+  "critic": "opus",
+  "fxHash": "9ceec8d3993152913b16613792a5edc879e9ce84fe961495b6a105b6a8d61744",
+  "key": {
+    "id": "aoe/circle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/circle",
+    "fixes": [
+      {
+        "change": "fix the stair-stepped, soft disc rims in frames 3-4 and 6-7 (hard alpha edge, higher mask resolution)",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "remove the smooth light-centre gradient in the frame-5 disc; use 2-3 flat bands",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "spread the flame tongues over the whole circle in frames 6-7; they bunch in the upper-left",
+        "criterion": "layering_richness",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Strong toon AoE: the inner telegraph ring grows to fill the warning circle (frames 1-4), erupts with a star flash (frame 5) and flame tongues (frames 6-7), then smoke and decal fade (frames 8-11). The disc rims are soft and stair-stepped in frames 3-4 and 6-7, and frame 5 has a smooth gradient centre. The flames bunch on one side in frames 6-7.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
