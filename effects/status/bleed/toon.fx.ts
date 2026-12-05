@@ -2,10 +2,10 @@
 // lobed blob in three bands (dark rim, red body, pale heart) popping past full size under a six-ray flash, with fat
 // drops sprayed out sideways that arc down. Loop: beads well up on the body, swell and shrink; red drips run off the
 // body under gravity, stretched by speed, small flat splats pop up around a lobed puddle that slowly spreads under the
-// unit. Outro: the drips stop with a last few drops and the puddle dries out.
-// Unlike status/burn there is no rising motion at all: everything falls. Elevated rig view, so the puddle and the
-// splats read. Numbers are art, tuned by eye on the factory
-// renders; none is a target.
+// unit. A banded red rim (dark outline band under a red band, no fill) marks the host; every 0.45 s a bleed tick pops
+// the rim, bursts a small blob on the body and throws a few drops. Outro: the drips stop with a last few drops and the
+// puddle fades out by alpha. Unlike status/burn there is no rising motion at all: everything falls. Elevated rig view,
+// so the puddle and the splats read. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -25,6 +25,18 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 
 const LOOP_END = 1.8;
+/** Bleed ticks in the loop (s): a regular beat, the proc burst at 0 being the first; period 0.45 so the loop wraps clean. */
+const TICKS = [0.45, 0.9, 1.35];
+/** Body rim radius (m) around the rig point, and the tilt that faces the elevated rig camera (35 degrees up). */
+const R = 0.48;
+const FACE: [number, number, number] = [55, 0, 0];
+/** One inner cell of a 4 x 4 sheet over `disc` lies inside the disc, so a mesh draws one flat colour edge to edge. */
+const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
+const band = (inner: number, outer: number) =>
+  ({ mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner: R * inner, outer: R * outer, segments: 40 }, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const });
+/** Loop shell layers: short particles back to back, so the rim holds steady and is gone within a frame of the outro. */
+const shell = { phase: 'loop' as const, anchor: 'source' as const, loop: true, maxParticles: 3, lifetime: 0.108, speed: 0, size: 1, rate: 10, bursts: [], shape: { type: 'point' as const }, space: 'local' as const, rotation3d: [FACE[0], 0, 0] as [number, number, number], textureSheet: FLAT };
+const steady = (color: string, a = 1): Gradient => [{ t: 0, color, a }, { t: 1, color, a }];
 const END = 2.4;
 /** The rig plays a status at 1 m over the ground: the ground is this far below the anchor. */
 const GROUND = 1;
@@ -32,7 +44,15 @@ const GROUND = 1;
 const look = (p: Palette): Record<string, Gradient> => ({
   pool_rim: bandsAt([[0, p[1], 0.9]]),
   pool: bandsAt([[0, p[2], 0.85]]),
-  pool_out: bandsAt([[0, p[2], 0.85], [0.35, p[1], 0.7], [0.7, p[1], 0.35]]),
+  pool_out_rim: bandsAt([[0, p[1], 0.9], [0.35, p[1], 0.55], [0.7, p[1], 0.25]]),
+  pool_out: bandsAt([[0, p[2], 0.85], [0.35, p[2], 0.55], [0.7, p[2], 0.25]]),
+  rim_back: steady(p[1]),
+  rim: steady(p[2]),
+  tick_rim: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
+  tick_rim_back: bandsAt([[0, p[1], 1]]),
+  tick_back: bandsAt([[0, p[1], 1]]),
+  tick: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
+  tick_drops: bandsAt([[0, p[3], 1], [0.2, p[2], 1]]),
   splat: bandsAt([[0, p[2], 1], [0.4, p[1], 0.85], [0.75, p[1], 0.4]]),
   beads: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.75, p[1], 1]]),
   drips: bandsAt([[0, p[3], 1], [0.15, p[2], 1], [0.6, p[1], 1]]),
@@ -76,10 +96,45 @@ const emitters: Emitter[] = [
   {
     // Outro: the puddle dries out, darkening and shrinking.
     id: 'pool_out', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1,
+    lifetime: END - LOOP_END, speed: 0, size: 0.64, rate: 0, bursts: [{ time: 0, count: 1 }], rotation: 20,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [1, 0.7]], ...toGround,
+    render: flat('puff', -2),
+  },
+  {
+    id: 'pool_out_rim', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1,
     lifetime: END - LOOP_END, speed: 0, size: 0.8, rate: 0, bursts: [{ time: 0, count: 1 }], rotation: 20,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 1], [1, 0.55]], ...toGround,
-    render: flat('puff', -2),
+    sizeOverLifetime: [[0, 1], [1, 0.7]], ...toGround,
+    render: flat('puff', -3),
+  },
+  // Host rim: a banded red ring around the body (dark outline band under a red band), facing the camera; no fill.
+  { ...shell, id: 'rim_back', colorOverLifetime: [], render: band(0.9, 1.06) },
+  { ...shell, id: 'rim', colorOverLifetime: [], render: band(0.93, 1.02) },
+  // Ticks: on each beat the rim flashes and pops, a small blob bursts on the body and a few drops spray off.
+  {
+    ...shell, id: 'tick_rim_back', loop: false, rate: 0, lifetime: 0.22, bursts: TICKS.map((time) => ({ time, count: 1 })),
+    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.25, 1.14], [1, 1]], render: band(0.86, 1.1),
+  },
+  {
+    ...shell, id: 'tick_rim', loop: false, rate: 0, lifetime: 0.22, bursts: TICKS.map((time) => ({ time, count: 1 })),
+    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.25, 1.14], [1, 1]], render: band(0.9, 1.04),
+  },
+  {
+    id: 'tick_back', phase: 'loop', anchor: 'source', loop: false, maxParticles: 2,
+    lifetime: 0.2, speed: 0, size: 0.46, rate: 0, bursts: TICKS.map((time) => ({ time, count: 1 })), rotation: 15,
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: pop, render: sprite('puff', 1),
+  },
+  {
+    id: 'tick', phase: 'loop', anchor: 'source', loop: false, maxParticles: 2,
+    lifetime: 0.18, speed: 0, size: 0.36, rate: 0, bursts: TICKS.map((time) => ({ time, count: 1 })), rotation: -20,
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: pop, render: sprite('puff', 2),
+  },
+  {
+    id: 'tick_drops', phase: 'loop', anchor: 'source', loop: false, maxParticles: 12,
+    lifetime: 0.9, speed: [1.1, 1.6], size: [0.09, 0.12], rate: 0, bursts: TICKS.map((time) => ({ time, count: 3 })),
+    shape: { type: 'circle', radius: 0.12 }, space: 'world', velocity: [0, 0.8, 0], gravity: 9, colorOverLifetime: [],
+    collision: land, sizeOverLifetime: [[0, 0.5], [0.08, 1.15], [0.3, 1], [1, 0.9]], render: capsule,
   },
   {
     // Splats: small flat discs popping up around the puddle as the drips land, spreading and fading.

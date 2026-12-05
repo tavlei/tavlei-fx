@@ -1,6 +1,6 @@
 // world_ui/highlight, toon (holy, neutral; idle): a calm marker round an object the player can use. A broken reticle of
 // four tapered arcs (dark outline, mid body, thin near-white core band) round a thin inner ring; a thin
-// ripple runs out from the arcs once a second and small light ticks rise off them. Intro: the pieces pop
+// ripple grows out of the inner ring once a second (the inner ring kicks on the beat) and small light ticks rise off them. Intro: the pieces pop
 // in one after another with an overshoot; loop: the reticle breathes (one particle per layer per loop period, the
 // ripple and ticks run whole counts per period, so the seam does not show); outro: the pieces shrink away. Idle tier:
 // small, muted, soft. Rendered from the elevated rig view (lying flat). Numbers are art, tuned by eye; none is a target.
@@ -52,7 +52,10 @@ const one = { anchor: 'source', speed: 0, rate: 0, shape: { type: 'point' }, spa
 /** Breath: two slow swells per loop period. */
 const BREATH: Curve = [[0, 1], [0.25, 1.035], [0.5, 1], [0.75, 1.035], [1, 1]];
 
-type Piece = { id: string; colour: (b: Bands) => Gradient; em: Partial<Emitter> & Pick<Emitter, 'render'>; delay: number; out: number };
+/** Beat: the inner ring kicks out a little each time a ripple leaves it (twice per loop period, once a second). */
+const BEAT: Curve = [[0, 1.07], [0.06, 0.97], [0.12, 1], [0.5, 1.07], [0.56, 0.97], [0.62, 1], [1, 1.07]];
+
+type Piece = { id: string; colour: (b: Bands) => Gradient; em: Partial<Emitter> & Pick<Emitter, 'render'>; delay: number; out: number; hold?: Curve };
 /** One layer as three emitters: pops in with an overshoot, one particle per loop period, shrinks away. */
 function piece(d: Piece, b: Bands): Emitter[] {
   const colorOverLifetime = d.colour(b);
@@ -61,7 +64,7 @@ function piece(d: Piece, b: Bands): Emitter[] {
       ...one, ...d.em, id: `${d.id}_in`, phase: 'intro', loop: false, lifetime: INTRO - d.delay, bursts: [{ time: d.delay, count: 1 }],
       colorOverLifetime, sizeOverLifetime: [[0, 0.3], [0.45, 1.14], [0.7, 0.96], [1, 1]],
     } as Emitter,
-    { ...one, ...d.em, id: d.id, phase: 'loop', loop: true, lifetime: PERIOD, bursts: [{ time: 0, count: 1 }], colorOverLifetime, sizeOverLifetime: BREATH } as Emitter,
+    { ...one, ...d.em, id: d.id, phase: 'loop', loop: true, lifetime: PERIOD, bursts: [{ time: 0, count: 1 }], colorOverLifetime, sizeOverLifetime: d.hold ?? BREATH } as Emitter,
     {
       ...one, ...d.em, id: `${d.id}_out`, phase: 'outro', loop: false, lifetime: d.out, bursts: [{ time: 0, count: 1 }],
       colorOverLifetime, sizeOverLifetime: [[0, 1], [0.3, 1.08], [1, 0]],
@@ -85,9 +88,9 @@ const mring = (inner: number, outer: number) => ({
 const hring = (size: number) => ({ size, render: { mode: 'horizontal' as const, texture: 'ring_hard' as const, blend: 'alpha' as const, intensity: 1 } });
 const pieces: Piece[] = [
   // Thin inner ring: outline outside and inside, shade band.
-  { id: 'inner_ink', delay: 0.04, out: 0.35, colour: flat((b) => b.ink), em: hring(1.22) },
-  { id: 'inner_rim', delay: 0.04, out: 0.35, colour: flat((b) => b.ink), em: hring(1.0) },
-  { id: 'inner', delay: 0.04, out: 0.35, colour: flat((b) => b.body), em: hring(1.12) },
+  { id: 'inner_ink', delay: 0.04, out: 0.35, hold: BEAT, colour: flat((b) => b.ink), em: hring(1.22) },
+  { id: 'inner_rim', delay: 0.04, out: 0.35, hold: BEAT, colour: flat((b) => b.ink), em: hring(1.0) },
+  { id: 'inner', delay: 0.04, out: 0.35, hold: BEAT, colour: flat((b) => b.body), em: hring(1.12) },
   // The reticle arcs.
   ...ARC_BANDS.flatMap(([band, radius, width, deg, pick], li) =>
     TURNS.map((turn, i) => ({
@@ -100,12 +103,16 @@ function build(p: Palette): Emitter[] {
   const b = bandsOf(p);
   return [
     ...pieces.flatMap((d) => piece(d, b)),
-    {
-      // Ripple: a thin ring (shade band, reads on dark and light ground) runs out past the arcs and fades, once a second.
-      ...one, ...mring(0.9, 0.96), id: 'ripple', phase: 'loop', loop: true, lifetime: 0.9, rate: 1, bursts: [], maxParticles: 2,
-      colorOverLifetime: bandsAt([[0, b.shade, 0.8], [0.45, b.shade, 0.5], [0.75, b.shade, 0.22]]),
-      sizeOverLifetime: [[0, 1], [1, 1.35]],
-    } as Emitter,
+    // Ripple: once a second a ring grows out of the inner ring past the arcs and fades away in hard alpha steps
+    // (outline under it, so it reads on light ground). Bursts on the inner ring's beat.
+    ...([['ripple_ink', 0.44, 0.495, (c: Bands) => c.ink, 0.75], ['ripple', 0.448, 0.487, (c: Bands) => c.shade, 1]] as const).map(
+      ([id, inner, outer, pick, a]) => ({
+        ...one, ...mring(inner, outer), id, phase: 'loop', loop: true, lifetime: 0.95, rate: 0, maxParticles: 3,
+        bursts: [{ time: 0, count: 1 }, { time: 1, count: 1 }],
+        colorOverLifetime: bandsAt([[0, pick(b), a], [0.4, pick(b), a * 0.65], [0.7, pick(b), a * 0.35], [0.9, pick(b), 0]]),
+        sizeOverLifetime: [[0, 1], [0.35, 1.7], [1, 2.15]],
+      }) as Emitter,
+    ),
     {
       // Small light ticks rise off the reticle and pop away (steady stream; 4 per second).
       id: 'ticks', phase: 'loop', anchor: 'source', loop: true, maxParticles: 8,

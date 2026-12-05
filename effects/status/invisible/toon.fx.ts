@@ -1,13 +1,11 @@
-// status/invisible, toon (neutral; basic): a unit that has turned invisible. Proc (the unit vanishes): a stand-in body
-// silhouette (an upright oval) flashes white at its core and shimmers out in hard noise chunks (three copies with the same
-// noise erode one after another: the pale core first, the mid band next, the dark outline band last, so every chunk
-// keeps a dark edge), with a fat ring snapping out round the middle, lobed puffs thrown off the body and white star
-// glints flying away. Loop (the unit is hidden): only its contour is left: a fat dashed oval line (outline, mid and a
-// light centre band) whose dashes crawl upward (scrolling noise at a fixed threshold), short shimmer streaks rise along
-// it and small star glints pop on its surface. Outro (the unit reappears): the silhouette chunks back in, mid band
-// first, and pops away with a small ring. Neutral as a faint cool slate in hard value bands: dark outline, mid body,
-// light, and a near-white core only in small amounts; nothing smooth. In a game the capsule layers stand in for the
-// unit's own dissolve shader.
+// status/invisible, toon (neutral; basic): a unit that has turned invisible. The body itself is never drawn: it is
+// see-through, and only its rim shows. Proc (the unit vanishes): the rim (an upright oval round the unit) flashes thick
+// and white with a ring snapping out round the middle and star glints flying off, then shimmers apart in hard noise
+// chunks over a few frames (four copies with the same noise: the inner ones first, the dark outline last) down to the
+// thin rim of the loop. Loop (the unit is hidden): a thin banded rim, a dark outline band outside a light band, with a
+// light shimmer sliding along it and small star glints popping on it. Outro (the state ends): the rim breaks apart in
+// hard chunks over a few frames and the effect ends on nothing. Neutral as a faint cool slate in hard value bands;
+// near-white only in the flash and the glint centres. In a game the rim layers stand in for the unit's own fresnel.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -31,10 +29,10 @@ const PROC = 0.7;
 
 /** The stand-in body: a flat quad turned 62 degrees round y, so the `disc` on it reads as an upright oval
  * (half as wide as tall) centred on the anchor; `size` is its height. */
-const capsule = (size: number, material: string, life: number, time = 0, texture: 'disc' | 'ring_hard' = 'disc'): Partial<Emitter> & Pick<Emitter, 'render'> => ({
+const capsule = (size: number, material: string | undefined, life: number, time = 0, texture: 'disc' | 'ring_hard' = 'disc'): Partial<Emitter> & Pick<Emitter, 'render'> => ({
   anchor: 'source', loop: false, rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, speed: 0, size, lifetime: life,
   rotation3d: [[0, 0], [62, 62], [0, 0]], shape: { type: 'point' }, space: 'local',
-  render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture, blend: 'alpha', intensity: 1, cull: 'none', material },
+  render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture, blend: 'alpha', intensity: 1, cull: 'none', ...(material ? { material } : {}) },
 });
 const once = { loop: false, rate: 0 } as const;
 /** A camera-facing hard ring that snaps out past full size. */
@@ -44,46 +42,29 @@ const ring = (id: string, phase: 'proc' | 'outro', time: number, life: number, s
   render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
 });
 
-// Draw order (one order, back to front): puffs, ghost (outline, pale), the vanish capsule (outline, mid, core), the
-// rings, streaks, glints, flying stars.
+/** The body's rim: hard oval rings on the stand-in quad, `ring_hard` at a few sizes so they nest into bands. */
+const rim = (id: string, phase: 'proc' | 'loop' | 'outro', size: number, colorOverLifetime: Gradient, material: string | undefined, life: number, loop = false): Emitter =>
+  ({ id, phase, colorOverLifetime, ...capsule(size, material, life, 0, 'ring_hard'), ...(loop ? { loop: true, maxParticles: 2 } : {}) }) as Emitter;
+
+// Draw order (one order, back to front): proc ring, the rims (outline, mid, light, shimmer), glints, flying stars.
 const emitters: Emitter[] = [
-  {
-    // Proc: lobed puffs thrown off the body as it vanishes: mid slate, then the outline slate; behind everything.
-    id: 'puffs', phase: 'proc', anchor: 'source', ...once, bursts: [{ time: 0.06, count: 7 }], maxParticles: 7,
-    lifetime: [0.42, 0.52], speed: [0.9, 1.3], size: [0.28, 0.36], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0, 0.4, 0],
-    sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.5, 1], [1, 0.25]],
-    colorOverLifetime: bandsAt([[0, N[2], 1], [0.3, N[1], 1], [0.7, N[0], 0.9]]),
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  },
-  // Loop ghost: only the contour of the hidden body is left, broken into dashes that crawl upward (scrolling noise at
-  // a fixed threshold). Five concentric hard rings cut by the same noise make one fat banded line: outline, mid, a
-  // light centre line, mid, outline. One particle per period.
-  ...([['ghost_outer', 1.74, 0], ['ghost_inner', 1.26, 0], ['ghost_mid_out', 1.62, 1], ['ghost_mid_in', 1.38, 1], ['ghost', 1.5, 2]] as const).map(
-    ([id, size, c]) => ({ id, phase: 'loop', colorOverLifetime: flat(N[c]), ...capsule(size, 'ghost', LOOP_END + 0.02, 0, 'ring_hard'), loop: true, maxParticles: 2 }) as Emitter,
-  ),
-  // Proc: the body flashes and shimmers out; the small white core erodes first, the mid band next, the outline last.
-  { id: 'vanish_outline', phase: 'proc', colorOverLifetime: flat(N[0]), ...capsule(1.66, 'vanish_late', 0.5) } as Emitter,
-  { id: 'vanish_mid', phase: 'proc', colorOverLifetime: bandsAt([[0, N[2], 1], [0.15, N[1], 1]]), ...capsule(1.5, 'vanish_mid', 0.5) } as Emitter,
-  { id: 'vanish_core', phase: 'proc', colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.12, N[3], 1], [0.3, N[2], 1]]), ...capsule(0.95, 'vanish', 0.5) } as Emitter,
-  // Outro: the body chunks back in (dissolve runs backwards), then pops away.
-  { id: 'appear_outline', phase: 'outro', colorOverLifetime: flat(N[0]), ...capsule(1.56, 'appear_wide', 0.42, 0.04) } as Emitter,
-  { id: 'appear', phase: 'outro', colorOverLifetime: bandsAt([[0, N[1], 1], [0.6, N[2], 1]]), ...capsule(1.42, 'appear', 0.42, 0.04) } as Emitter,
-  // Proc: a fat ring snaps out round the middle, outline band behind; gone before the capsule.
-  ring('ring_outline', 'proc', 0.02, 0.3, 1.52, flat(N[0])),
-  ring('ring', 'proc', 0.02, 0.3, 1.38, bandsAt([[0, N[2], 1], [0.55, N[1], 1]])),
-  // Outro: a small ring as the body pops back, outline band behind.
-  ring('ring_back_outline', 'outro', 0.42, 0.16, 1.22, flat(N[0])),
-  ring('ring_back', 'outro', 0.42, 0.16, 1.1, bandsAt([[0, N[2], 1], [0.5, N[1], 1]])),
-  {
-    // Loop: bold shimmer streaks rising inside the contour: light head, mid, outline tail.
-    id: 'streaks', phase: 'loop', anchor: 'source', loop: true, rate: 10, bursts: [], maxParticles: 8,
-    lifetime: [0.4, 0.5], speed: 0, size: [0.26, 0.32], shape: { type: 'sphere', radius: 0.38 }, space: 'world',
-    velocity: [0, 0.7, 0],
-    sizeOverLifetime: [[0, 0.3], [0.2, 1.15], [0.35, 1], [1, 0.2]],
-    colorOverLifetime: bandsAt([[0, N[2], 1], [0.4, N[1], 1], [0.75, N[0], 1]]),
-    render: { mode: 'stretched', stretch: 0.14, texture: 'streak', blend: 'alpha', intensity: 1 },
-  },
+  // Proc: a ring snaps out round the middle as the unit vanishes, outline band behind; gone before the rim settles.
+  ring('ring_outline', 'proc', 0.02, 0.24, 1.52, flat(N[0])),
+  ring('ring', 'proc', 0.02, 0.24, 1.38, bandsAt([[0, N[2], 1], [0.55, N[1], 1]])),
+  // Proc: the body's rim flashes thick and white, then shimmers apart in hard noise chunks over a few frames (the
+  // inner copies first, the outline last), down to the thin rim of the loop. The body itself stays see-through.
+  rim('flash_outline', 'proc', 1.68, flat(N[0]), 'vanish_late', 0.5),
+  rim('flash_mid', 'proc', 1.6, bandsAt([[0, N[2], 1], [0.2, N[1], 1]]), 'vanish_mid', 0.5),
+  rim('flash_core', 'proc', 1.52, bandsAt([[0, '#ffffff', 1], [0.15, N[3], 1], [0.35, N[2], 1]]), 'vanish', 0.5),
+  rim('flash_inner', 'proc', 1.42, bandsAt([[0, N[3], 1], [0.2, N[2], 1]]), 'vanish', 0.5),
+  // Loop: the hidden body is a thin banded rim (dark outline outside, light band inside) and nothing else; a light
+  // shimmer slides along it (scrolling noise at a fixed threshold). One particle per period, dies as the loop ends.
+  rim('rim_outline', 'loop', 1.58, flat(N[0]), undefined, LOOP_END + 0.02, true),
+  rim('rim', 'loop', 1.52, flat(N[2]), undefined, LOOP_END + 0.02, true),
+  rim('shimmer', 'loop', 1.52, flat(N[3]), 'shimmer', LOOP_END + 0.02, true),
+  // Outro: the rim breaks apart in hard chunks over a few frames and is gone (the effect ends on nothing).
+  rim('rim_out_outline', 'outro', 1.58, flat(N[0]), 'fade_late', 0.46),
+  rim('rim_out', 'outro', 1.52, bandsAt([[0, N[2], 1], [0.5, N[1], 1]]), 'fade', 0.42),
   {
     // Loop: star glints pop on the contour: a white flick, then light, mid and outline slate.
     id: 'glints', phase: 'loop', anchor: 'source', loop: true, rate: 5, bursts: [], maxParticles: 5,
@@ -126,8 +107,8 @@ export default defineEffect({
     vanish: cut(vanishNoise, 0.3, 1),
     vanish_mid: cut(vanishNoise, 0.1, 0.95),
     vanish_late: cut(vanishNoise, 0, 0.9),
-    ghost: cut(ghostNoise, 0.5, 0.5),
-    appear: cut(vanishNoise, 0.9, 0.05),
-    appear_wide: cut(vanishNoise, 0.85, 0),
+    shimmer: cut(ghostNoise, 0.72, 0.72),
+    fade: cut(vanishNoise, 0, 1),
+    fade_late: cut(vanishNoise, 0, 0.92),
   },
 });

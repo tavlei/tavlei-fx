@@ -1,8 +1,8 @@
 // status/bless, toon (holy, neutral slate; basic): a blessed unit. Proc (the bless starts or is refreshed): thin light rays fall from
 // above onto the unit, then a narrow spotlight column of light (gold outline, gold band, cream core) pops wide over it
 // and breaks up into rays, a flat ring snaps out round the body and the halo pops in over the head with an overshoot.
-// Loop: a small banded halo (gold outline, gold band, cream core) hovers over the head and bobs gently, soft golden
-// motes drift up round the body over a faint warm glow. Outro: the halo shrinks away and the last motes float off.
+// Loop: a small banded halo (gold outline, gold band, cream core) hovers over the head and bobs gently; every 0.6 s a
+// bright ring flashes off it; golden sparkles rise up the body to it over a flat two-band warm disc. Outro: the halo shrinks away and the last motes float off.
 // Small and low saturation (basic tier). Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient, MaterialStack } from '../../../spec/src/fxir';
@@ -97,16 +97,23 @@ const T_HIT = 0.36;
 const POP: Curve = [[0, 0.5], [0.12, 1.18], [0.3, 1], [1, 0.75]];
 
 const build = (P: Pal, BAND: string): Emitter[] => [
-  {
-    // Low warm glow over the body: the only soft layer, low alpha.
-    id: 'glow', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6,
-    lifetime: 0.6, speed: 0, size: [0.95, 1.0], rate: 5, bursts: [{ time: 0, count: 3 }],
-    shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: [
-      { t: 0, color: P[2], a: 0 }, { t: 0.3, color: P[2], a: 0.07 }, { t: 0.7, color: P[2], a: 0.07 }, { t: 1, color: P[2], a: 0 },
-    ],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
-  },
+  // Low warm glow over the body: a flat disc in two hard bands (pale outer band, warmer inner band), low alpha. One
+  // particle per loop period (seamless), then an outro copy that steps down and shrinks away. Blending is in linear light,
+  // so these small alphas still show as a clear flat tint.
+  ...([['glow_outer', 1.0, P[3], 0.02], ['glow_inner', 0.6, P[2], 0.03]] as const).flatMap(([id, size, color, a]): Emitter[] => [
+    {
+      id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: LOOP_END - LOOP_START, speed: 0, size,
+      rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
+      colorOverLifetime: bandsAt([[0, color, a]]), sizeOverLifetime: [[0, 1], [0.5, 1.04], [1, 1]],
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    },
+    {
+      id: `${id}_out`, phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: 0.45, speed: 0, size,
+      rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
+      colorOverLifetime: bandsAt([[0, color, a], [0.5, color, a * 0.5]]), sizeOverLifetime: [[0, 1], [1, 0.4]],
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    },
+  ]),
   // Proc anticipation: thin rays fall from above onto the unit (thrown up hidden, visible only on the way down).
   {
     id: 'rays_fall', phase: 'proc', anchor: 'source', loop: false, maxParticles: 8,
@@ -136,6 +143,12 @@ const build = (P: Pal, BAND: string): Emitter[] => [
   // Halo: proc pop, loop hold, outro shrink.
   ...haloLayers(P, BAND),
   {
+    // Halo beat: every 0.6 s a thin bright ring flashes off the halo and swells out (same hover as the halo copies).
+    ...one, ...halo(0.255, 0.285), id: 'halo_beat', phase: 'loop', loop: true, ...HOVER, size: 1, rate: 1 / 0.6, bursts: [],
+    colorOverLifetime: bandsAt([[0, P[4], 1], [SHOW + 0.12, P[3], 0.9], [SHOW + 0.26, BAND, 0.6]]),
+    sizeOverLifetime: hidden([[0, 1], [1, 1.55]]),
+  } as Emitter,
+  {
     // Proc: a puff of motes thrown up with the column.
     id: 'flare_motes', phase: 'proc', anchor: 'source', loop: false, maxParticles: 12,
     lifetime: [0.5, 0.7], speed: [0.4, 0.8], size: [0.09, 0.13], rate: 0, bursts: [{ time: T_HIT + 0.02, count: 9 }],
@@ -145,10 +158,10 @@ const build = (P: Pal, BAND: string): Emitter[] => [
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
-    // Loop: soft golden motes drift up round the body and twinkle out (steady stream, the loop seam does not show).
+    // Loop: golden sparkles rise up the body to the halo and twinkle out (steady stream, the loop seam does not show).
     id: 'motes', phase: 'loop', anchor: 'source', loop: true, maxParticles: 16,
-    lifetime: [1.0, 1.3], speed: [0, 0.1], size: [0.08, 0.11], rate: 7, bursts: [{ time: 0, count: 4 }],
-    shape: { type: 'sphere', radius: 0.45 }, space: 'world', velocity: [0, 0.55, 0], rotation: [-20, 20],
+    lifetime: [1.0, 1.2], speed: [0, 0.1], size: [0.09, 0.12], rate: 10, bursts: [{ time: 0, count: 4 }],
+    shape: { type: 'sphere', radius: 0.45 }, space: 'world', velocity: [0, 0.9, 0], rotation: [-20, 20],
     noise: { strength: 0.2, frequency: 1.2, scrollSpeed: 0.5, octaves: 1 },
     colorOverLifetime: bandsAt([[0, P[4], 1], [0.3, P[3], 1], [0.55, BAND, 1], [0.8, P[1], 0.8]]),
     sizeOverLifetime: [[0, 0], [0.15, 1], [0.7, 0.85], [1, 0]],

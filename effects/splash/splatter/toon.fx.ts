@@ -1,8 +1,8 @@
 // splash/splatter, toon (blood, poison): a hit that bursts a blob of liquid into a radial spray and a splat decal.
 // Anticipation: a small lobed blob swells over the hit point. Impact: it bursts with a scale pop (dark rim, mid body,
 // pale heart that collapses first) and a six-ray flash; a dozen fat blobs fly out in all directions, stretched by
-// speed, arc down and stick to the ground as dots. Linger: a spiky splat decal (dark rim, mid fill) spreads under the
-// burst with a few satellite dots; poison also boils a few bubbles up out of the pool. Dissipation: the decal shrinks
+// speed and arc down to the ground. Linger: a spiky splat decal (dark rays and rim, mid fill, a lighter wet inner band)
+// spreads under the burst with a few satellite dots; poison also boils a few bubbles up out of the pool. Dissipation: the decal shrinks
 // and fades. Elevated rig view. The burst sits 0.5 m over the anchor through an invisible carrier (a sub emitter is
 // born where its carrier dies). Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -32,15 +32,17 @@ const look = ({ p, bubbles }: { p: Palette; bubbles: boolean }): Record<string, 
   carrier: bandsAt([[0, p[2], 0]]),
   swell_rim: bandsAt([[0, p[1], 1]]),
   swell: bandsAt([[0, p[2], 1]]),
-  decal_rim: bandsAt([[0, p[1], 0.95], [0.6, p[1], 0.75], [0.85, p[1], 0.4]]),
-  decal: bandsAt([[0, p[2], 0.95], [0.6, p[2], 0.75], [0.85, p[2], 0.4]]),
-  dots: bandsAt([[0, p[1], 0.95], [0.6, p[1], 0.75], [0.85, p[1], 0.4]]),
+  decal_rim: bandsAt([[0, p[1], 1], [0.8, p[1], 0.6]]),
+  decal_edge: bandsAt([[0, p[1], 1], [0.8, p[1], 0.6]]),
+  decal: bandsAt([[0, p[2], 1], [0.8, p[2], 0.6]]),
+  decal_inner: bandsAt([[0, p[4], 1], [0.12, p[3], 1], [0.8, p[3], 0.6]]),
+  dots: bandsAt([[0, p[2], 1], [0.8, p[2], 0.6]]),
   bubbles: bubbles ? bandsAt([[0, p[3], 1], [0.3, p[2], 1]]) : bandsAt([[0, p[2], 0]]),
   burst_rim: bandsAt([[0, p[1], 1]]),
   burst: bandsAt([[0, p[3], 1], [0.35, p[2], 1]]),
   burst_heart: bandsAt([[0, p[4], 1], [0.7, p[3], 1]]),
   flash: bandsAt([[0, p[4], 1], [0.6, p[3], 1]]),
-  blobs: bandsAt([[0, p[3], 1], [0.15, p[2], 1], [0.5, p[1], 1], [0.8, p[1], 0.6]]),
+  blobs: bandsAt([[0, p[3], 1], [0.15, p[2], 1]]),
 });
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, r]) => [k, look(r)]));
@@ -60,7 +62,7 @@ const sprite = (texture: Tex) => ({ mode: 'billboard' as const, texture, blend: 
 const flat = (texture: Tex, order: number) => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1, order });
 const pop: [number, number][] = [[0, 0.5], [0.15, 1.2], [0.4, 1], [1, 0.3]];
 
-// Draw order: decal rim and dots (-2) under the decal fill (-1); the burst body (1) over its rim, the heart and the
+// Draw order: decal rays, edge and dots (-2) under the decal fill and its lighter inner band (-1); the burst body (1) over its rim, the heart and the
 // flash (2) on top; else emitter order.
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   // Splat decal on the ground: spreads fast as the blobs land, holds, then shrinks and fades.
@@ -69,12 +71,21 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     sizeOverLifetime: [[0, 0.2], [0.12, 1.06], [0.25, 1], [0.7, 0.95], [1, 0.5]], render: flat('flash', -2),
   }),
   em({
+    id: 'decal_edge', phase: 'impact', lifetime: 1.2, size: 1.16, rotation: 30, bursts: [{ time: 0.08, count: 1 }],
+    sizeOverLifetime: [[0, 0.2], [0.12, 1.06], [0.25, 1], [0.7, 0.95], [1, 0.45]], render: flat('puff', -2),
+  }),
+  em({
     id: 'decal', phase: 'impact', lifetime: 1.2, size: 1.0, rotation: 30, bursts: [{ time: 0.08, count: 1 }],
     sizeOverLifetime: [[0, 0.2], [0.12, 1.06], [0.25, 1], [0.7, 0.95], [1, 0.45]], render: flat('puff', -1),
   }),
+  // Wet sheen: a lighter inner band, off-centre lobes, gone a little before the pool.
+  em({
+    id: 'decal_inner', phase: 'impact', lifetime: 1.0, size: 0.5, rotation: 75, bursts: [{ time: 0.1, count: 1 }],
+    sizeOverLifetime: [[0, 0.2], [0.12, 1.1], [0.25, 1], [0.7, 0.9], [1, 0.2]], render: flat('puff', -1),
+  }),
   // Satellite dots around the splat.
   em({
-    id: 'dots', phase: 'impact', lifetime: [1.0, 1.1], size: [0.1, 0.18], maxParticles: 8, bursts: [{ time: 0.12, count: 6 }],
+    id: 'dots', phase: 'impact', lifetime: [1.0, 1.1], size: [0.09, 0.15], maxParticles: 8, bursts: [{ time: 0.12, count: 6 }],
     shape: { type: 'sphere', radius: 0.75 }, sizeOverLifetime: [[0, 0.2], [0.1, 1.1], [0.25, 1], [1, 0.4]], render: flat('disc', -2),
   }),
   // Carrier: invisible, it puts the burst at the burst height.
@@ -98,13 +109,13 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   em({ id: 'burst_rim', ...sub, lifetime: 0.24, size: 1.05, rotation: 15, sizeOverLifetime: pop, render: sprite('puff') }),
   em({ id: 'burst', ...sub, lifetime: 0.22, size: 0.86, rotation: -10, sizeOverLifetime: pop, render: { ...sprite('puff'), order: 1 } }),
   em({ id: 'burst_heart', ...sub, lifetime: 0.17, size: 0.55, rotation: 40, sizeOverLifetime: pop, render: { ...sprite('puff'), order: 2 } }),
-  // Blobs: fat drops flung out in every direction; they arc down and stick to the ground as dots.
+  // Blobs: fat drops flung out in every direction; they arc down under gravity and vanish where they hit the ground.
   em({
-    id: 'blobs', ...sub, lifetime: [0.75, 0.9], size: [0.15, 0.22], speed: [2.6, 3.8], velocity: [0, 1.4, 0], gravity: 10, maxParticles: 16,
+    id: 'blobs', ...sub, lifetime: 1.2, size: [0.15, 0.22], speed: [1.8, 2.7], velocity: [0, 0.9, 0], gravity: 15, maxParticles: 16,
     bursts: [{ time: 0, count: 12 }], shape: { type: 'sphere', radius: 0.15 },
-    collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 },
+    collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 },
     sizeOverLifetime: [[0, 0.6], [0.08, 1.15], [0.5, 1], [1, 0.4]],
-    render: { mode: 'stretched', stretch: 0.045, texture: 'disc', blend: 'alpha', intensity: 1 },
+    render: { mode: 'stretched', stretch: 0.06, texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
   // Flash: a six-ray burst on top for one or two frames, the brightest moment.
   em({ id: 'flash', ...sub, lifetime: 0.14, size: 1.25, rotation: 8, sizeOverLifetime: [[0, 0.6], [0.3, 1.15], [1, 0.4]], render: { ...sprite('flash'), order: 2 } }),
