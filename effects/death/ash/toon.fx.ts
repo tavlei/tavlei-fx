@@ -1,7 +1,7 @@
 // death/ash, toon: a unit burns out and crumbles into ash (fire, basic intensity). A unit-sized stand-in silhouette (a
-// tall hard capsule) flashes, chars to a flat grey with a glowing ember band, then crumbles in hard noise chunks: three
-// copies with the same noise erode one after another, so an orange ember band and a dark outline band trail every
-// crumbling edge. Grey ash flakes lift off and drift down, a few embers wink upward, flat grey puffs rise, and a
+// tall hard capsule, bitten by burn holes from the first frame) flashes, chars to a flat grey, then crumbles in hard
+// noise chunks: four copies with the same noise erode one after another, so every hole is a see-through cut-out with
+// a hot and an orange band along its edge (the dark outline goes first, so no dark band is left in a hole). Grey ash flakes lift off and drift down, a few embers wink upward, flat grey puffs rise, and a
 // grey ash pile spreads on the ground and outlasts everything. A thin hard ring marks the death on the ground.
 // The stand-in is part of the preview: in a game the capsule layers are the fallback silhouette when the effect plays
 // without the unit's own dissolve shader. Light-background read: alpha-blended flat bands with a dark outline band.
@@ -28,7 +28,8 @@ const LOOK: Record<string, Gradient> = {
   pile_top: bandsAt([[0, ASH[2], 1], [0.75, ASH[2], 0.7], [0.9, ASH[2], 0.35]]),
   puffs: bandsAt([[0, ASH[2], 0.85], [0.5, ASH[1], 0.6], [0.8, ASH[1], 0.3]]),
   outline: bandsAt([[0, ASH[0], 1]]),
-  rim: bandsAt([[0, p[4], 1], [0.1, p[3], 1], [0.45, p[2], 1], [0.8, p[1], 1]]),
+  rim: bandsAt([[0, p[4], 1], [0.1, p[2], 1], [0.55, p[1], 1]]),
+  rim_hot: bandsAt([[0, p[4], 1], [0.1, p[3], 1], [0.6, p[2], 1]]),
   body: bandsAt([[0, '#ffffff', 1], [0.05, p[3], 1], [0.12, p[2], 1], [0.2, ASH[1], 1]]),
   ring_outline: bandsAt([[0, p[0], 1], [0.5, p[0], 0.6]]),
   ring: bandsAt([[0, p[3], 1], [0.5, p[2], 0.85]]),
@@ -70,10 +71,12 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 0.6]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
-  // Three copies of the capsule with the same noise: the outline crumbles last, the ember band a little before it,
-  // the charred body first.
-  { id: 'outline', phase: 'impact', anchor: 'source', colorOverLifetime: [], ...capsule(0.82, 'crumble_late') } as Emitter,
-  { id: 'rim', phase: 'impact', anchor: 'source', colorOverLifetime: [], ...capsule(0.78, 'crumble_mid') } as Emitter,
+  // Four copies of the capsule with the same noise. The dark outline crumbles first, so no dark band is ever left
+  // inside a hole; then the charred body, then a hot band, then an orange band: every hole is a real cut-out (the
+  // ground shows through) framed by a two-band glowing edge, hot next to the body and red at the hole.
+  { id: 'outline', phase: 'impact', anchor: 'source', colorOverLifetime: [], ...capsule(0.82, 'crumble_outline') } as Emitter,
+  { id: 'rim', phase: 'impact', anchor: 'source', colorOverLifetime: [], ...capsule(0.79, 'crumble_rim') } as Emitter,
+  { id: 'rim_hot', phase: 'impact', anchor: 'source', colorOverLifetime: [], ...capsule(0.765, 'crumble_hot') } as Emitter,
   { id: 'body', phase: 'impact', anchor: 'source', colorOverLifetime: [], ...capsule(0.74, 'crumble') } as Emitter,
   {
     // A thin hard ring on the ground as the unit goes: the first layer gone.
@@ -127,10 +130,12 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: { fire: { gradients: LOOK } },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: LOOK[e.id]! })),
+  // Thresholds start above 0, so the silhouette is already bitten at the first frame (a burning body, not an egg).
   materials: {
-    crumble: crumble(0.1, 1),
-    crumble_mid: crumble(0.03, 0.95),
-    crumble_late: crumble(0, 0.9),
+    crumble_outline: crumble(0.36, 1),
+    crumble: crumble(0.3, 0.97),
+    crumble_hot: crumble(0.22, 0.92),
+    crumble_rim: crumble(0.14, 0.86),
   },
   lights: [{ id: 'ember_light', anchor: 'source', phase: 'impact', color: 'element', intensity: [[0, 2], [0.5, 1], [1, 0.4]], range: 3 }],
 });
