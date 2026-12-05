@@ -212,7 +212,14 @@ async function seeded(fx: Fxir, rig: Rig, element: string, seed: number, kind: H
   return { stage, offStream };
 }
 
-async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl', view: RigView = 'side', background?: string, seam = false): Promise<RunResult> {
+/** Frame times of a preview video: 0, 1/fps, ... over the whole effect (a loop/compound effect: its start plus two loop cycles). */
+function videoTimes(fx: Fxir, fps: number): number[] {
+  const loop = fx.phases.find((p) => p.name === 'loop');
+  const seconds = fx.taxonomy.lifecycle !== 'one_shot' && loop ? loop.start + 2 * (loop.end - loop.start) : fx.duration;
+  return Array.from({ length: Math.ceil(seconds * fps - 1e-9) }, (_, i) => i / fps);
+}
+
+async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl', view: RigView = 'side', background?: string, seam = false, video?: { fps: number }): Promise<RunResult> {
   const { stage, offStream } = await seeded(fx, rig, element, seed, kind, view, background);
   const { canvas, camera, inst, drawCalls, dispose } = stage;
   // Every frame renders off the simulation stream, on both renderers: a renderer may draw random numbers lazily on its
@@ -235,7 +242,7 @@ async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind
   const oneShot = fx.taxonomy.lifecycle === 'one_shot';
 
   const loop = fx.phases.find((p) => p.name === 'loop');
-  let stopped = oneShot || !loop;
+  let stopped = oneShot || !loop || !!video; // video: a loop plays on unstopped for its cycles
   const startCount = startClock(fx).events.length;
   const events: EventOut[] = [];
   let steps = 0;
@@ -254,8 +261,9 @@ async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind
   const frames: string[] = [];
   const counts: { particles: number; systems: number }[] = [];
   let peak = { particles: -1, drawCalls: 0, overdraw: 0 };
-  for (let i = 0; i < rig.frames; i++) {
-    const target = Math.floor((fx.duration * (i + 0.5)) / rig.frames / STEP + 1e-9); // rounded down to whole steps
+  const times = video ? videoTimes(fx, video.fps) : Array.from({ length: rig.frames }, (_, i) => (fx.duration * (i + 0.5)) / rig.frames);
+  for (const t of times) {
+    const target = Math.floor(t / STEP + 1e-9); // rounded down to whole steps
     while (steps < target) step();
     const particles = systems.reduce((n, s) => n + s.particleNum, 0);
     counts.push({ particles, systems: systems.length });
@@ -264,7 +272,7 @@ async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind
     if (particles > peak.particles) peak = { particles, drawCalls: drawCalls(), overdraw: overdrawOf(systems, camera, rig.size) };
   }
   const cap = Math.ceil(fx.duration * 60) + 600;
-  while (!inst.done && steps < cap) step();
+  while (!video && !inst.done && steps < cap) step();
   dispose();
   const metrics = { peakParticles: Math.max(0, peak.particles), drawCalls: peak.drawCalls, overdraw: Number(peak.overdraw.toFixed(4)) };
   const out: RunResult = { frames, events, counts: { frames: counts }, metrics };
