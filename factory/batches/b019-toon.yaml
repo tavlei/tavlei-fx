@@ -34,8 +34,8 @@ jobs:
       id: world_ui/quest_marker
       style: toon
     renderedHash: 360ab37e69897112f02731f3bb5747e2a9e95fa3e9fe5c5f1f5def3a9982346a
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - world_ui/selection_ring:holy:toon:idle
       - world_ui/selection_ring:neutral:toon:idle
@@ -132,8 +132,8 @@ jobs:
       id: status/silence
       style: toon
     renderedHash: 1ce7c09f0f86382b4d58eafd82efbe980dfafd8f0224699c0175696c5d7be676
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - telegraph/cone:neutral:toon:idle
     checks:
@@ -196,8 +196,8 @@ jobs:
       id: telegraph/line
       style: toon
     renderedHash: 7af6b4be067fc55ba1847d9fc2d7e9ecd1bd712e2fcf9cec2cb5485c4988cdb3
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - telegraph/track_marker:neutral:toon:idle
     checks:
@@ -228,8 +228,8 @@ jobs:
       id: telegraph/track_marker
       style: toon
     renderedHash: 75ec51554e22055dfe64c7809add89431fbb18135ca2f4b52a2f704879193b86
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - status/madness:fire:toon:basic
     checks:
@@ -260,8 +260,8 @@ jobs:
       id: status/madness
       style: toon
     renderedHash: bf6197a77d54e9efbd36f3654bff97c3c941ebcc7e8fe243b375deedf46f3bc1
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - world_ui/damage_number:neutral:toon:idle
     checks:
@@ -292,8 +292,8 @@ jobs:
       id: world_ui/damage_number
       style: toon
     renderedHash: 4805ca013432c23b9336761d34808511f1aecd95ed2db5ebbf9179e376881c1e
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - screen/vignette:blood:toon:basic
       - screen/vignette:neutral:toon:basic
@@ -325,7 +325,7 @@ jobs:
       id: screen/vignette
       style: toon
     renderedHash: ed405c8426527f5c17fa375707967913b9ee61287b63c43bad683aad32888b4e
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: toon
