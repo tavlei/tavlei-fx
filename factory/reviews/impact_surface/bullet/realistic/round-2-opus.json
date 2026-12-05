@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:51:18.908Z",
+  "critic": "opus",
+  "fxHash": "d2edaeb11d0016d404f6819d6d8dcb1bff35a438de6e3fc053f6fd901e026264",
+  "key": {
+    "id": "impact_surface/bullet",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/bullet",
+    "fixes": [
+      {
+        "change": "spark burst is 3-4 thin lines in frame 2 only: add a short directional spark jet off the surface normal over frames 1-3",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "dust on light is two soft featureless blobs (frames 3-8): give it turbulent edges and a directional kick away from the surface",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Debris are now small chips and the scribble artefact is gone (frames 2-7). Sparks are still a few thin lines (frame 2) and the dust is a soft featureless blob on light (frames 3-8).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -33,8 +33,8 @@ jobs:
       id: projectile/tracer
       style: realistic
     renderedHash: fe2e40eefedcda6827f0967fd3814de110b6a3ee27a9f74085249d6c18c9ded3
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - muzzle/gun:physical:realistic:basic
     checks:
@@ -65,8 +65,8 @@ jobs:
       id: muzzle/gun
       style: realistic
     renderedHash: 3b5c4267798723d33d19ed1341c5814ca38df2fd6663230fc16b6fb3acc2f3ef
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - impact_surface/bullet:physical:realistic:basic
     checks:
@@ -97,8 +97,8 @@ jobs:
       id: impact_surface/bullet
       style: realistic
     renderedHash: d2edaeb11d0016d404f6819d6d8dcb1bff35a438de6e3fc053f6fd901e026264
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - weather/rain:water:realistic:idle
     checks:
@@ -161,8 +161,8 @@ jobs:
       id: impact/block
       style: realistic
     renderedHash: f27a34ae31490ba94a184865e24a5ddb655b63a93bdbce2b476894050e368466
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - impact/blunt:physical:realistic:basic
       - impact/blunt:neutral:realistic:basic
@@ -189,13 +189,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 4
+    filterRejects: 0
     key:
       id: impact/blunt
       style: realistic
     renderedHash: 05205fc7623435b2ad65634d17c793db40b835335d3d49eefeb6844765ee5887
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/flash:physical:realistic:basic
       - impact/flash:neutral:realistic:basic
@@ -222,13 +222,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 4
+    filterRejects: 0
     key:
       id: impact/flash
       style: realistic
     renderedHash: 6fd36ecef11b804865916a7100425d58fdd051ada08ed409e596b5386ff71cd6
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/parry:physical:realistic:basic
     checks:
@@ -259,8 +259,8 @@ jobs:
       id: impact/parry
       style: realistic
     renderedHash: b32f1e80cd4e8cef40734769c837dfab9e6af51fc99bca9f797612f38d0f8a59
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - explosion/barrel:fire:realistic:damage
     checks:
@@ -291,8 +291,8 @@ jobs:
       id: explosion/barrel
       style: realistic
     renderedHash: 5b6976178abd50bf3b0030920ddb0ceae9f80d790fe3d347475fdd7a96a28417
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - explosion/nuke:fire:realistic:ultimate
     checks:
@@ -323,7 +323,7 @@ jobs:
       id: explosion/nuke
       style: realistic
     renderedHash: daacce10840303566f427f8058380d35204cb1aaa95eafee4f8bdc19c0cc4004
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: realistic
