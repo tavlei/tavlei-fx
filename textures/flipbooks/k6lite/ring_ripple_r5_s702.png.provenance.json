@@ -1,0 +1,39 @@
+{
+  "asset": "ring_ripple_r5_s702.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Photorealistic high-speed footage, seen from directly above: a single thin circular ripple of white light spreading outward like a wave on still dark water, hollow dark centre. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The ripple starts as a small circle and expands steadily outward, the line gets thinner and dimmer as it grows, finally it fades completely into the black. One thin sharp bright circle, nothing inside it, nothing outside it. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+    "seed": 702,
+    "steps": 10,
+    "guidance": 3.0,
+    "resolution": [
+      576,
+      320
+    ],
+    "num_frames": 65,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04",
+    "negative_prompt": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:\\tavlei-gen\\raw\\k6_r5\\shockwave_ring_r5v2_s702\\frames --out C:\\tavlei-gen\\atlases\\kandinsky6-lite\\shockwave_ring_r5v2_s702 --meta C:\\tavlei-gen\\raw\\k6_r5\\shockwave_ring_r5v2_s702\\meta.json --name kandinsky6-lite_shockwave_ring_r5v2_s702 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --tail-fade 0.5 --start 0 --end 65",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "shockwave_ring_r5v2_s702.png",
+    "sha256": "c8ad5712bd70c236a046c14da66119f5387efd4484f6346d42245f5d4c91e113"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py shockwave_ring_r5v2_s702.png textures/flipbooks/k6lite/ring_ripple_r5_s702.png --cols 8 --rows 8 --cell 128 --rgb-bits 6",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 23.631,
+    "loop": false,
+    "alpha": "straight"
+  }
+}

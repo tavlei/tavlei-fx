@@ -1,0 +1,39 @@
+{
+  "asset": "smoke_column_r5_s704.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin column of dark grey smoke rising straight up from one point, curling into separate slow wisps. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The smoke rises steadily and the wisps peel off to both sides and fade into the black before the top edge. The motion repeats steadily at constant size, the last second looks like the first. Soft top light, fine wispy edges, dark gaps between the wisps. Monochrome black-and-white footage, neutral grey tones only, no colour. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+    "seed": 704,
+    "steps": 10,
+    "guidance": 2.5,
+    "resolution": [
+      576,
+      320
+    ],
+    "num_frames": 65,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04",
+    "negative_prompt": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/clips/kandinsky6-lite/dark_smoke_column_loop_r5g25m_s704.mp4 --out C:/tavlei-gen/atlases/v5/k6lite/dark_smoke_column_loop_r5g25m_s704 --meta C:/tavlei-gen/raw/k6_r5/dark_smoke_column_loop_r5g25m_s704/meta.json --name kandinsky6-lite_dark_smoke_column_loop_r5g25m_s704 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --start 2 --end 55 --loop --crossfade 8",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "dark_smoke_column_loop_r5g25m_s704.png",
+    "sha256": "f2b1b86dcb7c0d4f7dfbdd994ac31acc9bf49adcb8b684320c497ef7f51d8e8f"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py dark_smoke_column_loop_r5g25m_s704.png textures/flipbooks/k6lite/smoke_column_r5_s704.png --cols 8 --rows 8 --cell 128 --rgb-bits 6",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 28.981,
+    "loop": true,
+    "alpha": "straight"
+  }
+}
