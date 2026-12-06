@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:00:51.336Z",
+  "critic": "opus",
+  "fxHash": "945727468b7d92ad948d7eb7e3485b807f2c8ad7a01682e1e3a9063fbd57949d",
+  "key": {
+    "id": "ground_slam/spikes",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/spikes",
+    "fixes": [
+      {
+        "change": "replace toon/spike_band.png on the spikes with lit, noisy rock shading (no hard two-tone band) and make them break out of the ground over 2-3 frames instead of appearing full height in frame 2",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "break up the round dust puffs and fade them smoothly; on the light background frames 9-11 are a grey smudge, and the fire element spikes are saturated flat orange",
+        "criterion": "technical",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.2,
+    "notes": "Spikes pop in full height in frame 2 with no rise and are flat cones with hard toon bands (toon/spike_band.png), frames 2-8. The effect is small for a slam, debris is a few chips (frames 3-4) and dust is round puffs that leave a grey smudge on the light background (frames 9-11). The fire element in frames 3-5 is saturated flat orange.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 4,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "toon texture not reused (toon/spike_band.png)",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
