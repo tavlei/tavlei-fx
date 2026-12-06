@@ -271,8 +271,8 @@ jobs:
       id: status/stun
       style: toon
     renderedHash: 1bdc29cb964951cddd2cf8960b2a84c5390b6265ec317bf36df8cdfe3782df37
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - status/freeze:ice:toon:basic
     checks:
