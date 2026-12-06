@@ -1,8 +1,8 @@
 // vortex/tornado, toon (wind, fire, lightning, ice, neutral): a standing tornado that holds its place. The funnel is
 // cone meshes standing on the ground, narrow at the floor and wide at the top, built of wind bands with open gaps: the
 // shared swirl-stripe flipbooks wrap them as helices that turn once per loop cycle. The far wall's bands show darker
-// from inside, a thin light core column runs up the axis (the value focus, seen through the gaps), and the near wall's
-// bands carry a dark outline and a thin pale streak. A hard ground band rings the foot. Intro: the funnel shoots up
+// from inside, the near wall's bands carry a thin pale streak, and one thin tapered light column runs up the axis in
+// front (the value focus). A hard ground band rings the foot. Intro: the funnel shoots up
 // from the floor with a scale pop and a ring bursts out on the floor. Loop: a few crescent gusts and debris streaks are
 // flung off the top, flat dust puffs churn and dust rings spread where the tip meets the floor. Outro: the funnel sinks
 // steadily back into the floor and throws its last gusts. The cones are dropped onto the floor from the placement point
@@ -63,9 +63,9 @@ const DROP = { velocity: [0, -60, 0] as [number, number, number], collision: { p
 
 /** One funnel layer in every phase: one particle per loop cycle (stripes turn once per cycle, so the copy that takes
  * over shows the same frame), a pop-up copy in the intro, a copy sinking into the floor in the outro. */
-function funnelLayer(id: string, grow: number, order: number, col: (p: P) => Gradient, stripes?: 'wide' | 'thin', cull: 'back' | 'front' = 'back'): Layer[] {
+function funnelLayer(id: string, grow: number, order: number, col: (p: P) => Gradient, stripes?: 'wide' | 'thin', cull: 'back' | 'front' = 'back', scale = 1): Layer[] {
   const base = {
-    anchor: 'source' as const, speed: 0, size: 1, maxParticles: 2, shape: { type: 'point' as const }, space: 'world' as const,
+    anchor: 'source' as const, speed: 0, size: scale, maxParticles: 2, shape: { type: 'point' as const }, space: 'world' as const,
     ...DROP, textureSheet: stripes ? turning : FLAT, col,
     render: {
       mode: 'mesh' as const, mesh: cone(grow), texture: stripes ? STRIPES(stripes) : ('disc' as const), blend: 'alpha' as const,
@@ -83,19 +83,21 @@ function funnelLayer(id: string, grow: number, order: number, col: (p: P) => Gra
 }
 
 /** Thin solid core column up the funnel's axis. */
-const CORE = { procedural: 'cone' as const, radiusBottom: 0.025, radiusTop: 0.11, height: H * 0.88, segments: 32 };
+const CORE = { procedural: 'cone' as const, radiusBottom: 0.015, radiusTop: 0.075, height: H * 0.86, segments: 32 };
+
+/** Gusts stay hidden while they rise through the funnel and show near and above its rim. */
+const GUST_SIZE: [number, number][] = [[0, 0], [0.4, 0], [0.5, 1.05], [0.75, 1], [1, 0]];
 
 const at = { anchor: 'source' as const, shape: { type: 'point' as const }, space: 'world' as const, speed: 0 };
 
 const layers: Layer[] = [
-  // The funnel is wind bands with open gaps, not a shell: the far wall's bands seen from inside (darker), a thin light
-  // core column up the axis (the value focus, seen through the gaps), the near wall's bands with a dark outline a size
-  // up, and a thin pale streak riding each band.
-  ...funnelLayer('far_bands', 0, 0, (p) => solid(p[1]), 'wide', 'front'),
-  ...funnelLayer('core', 0, 1, (p) => solid(p[3])).map((l) => ({ ...l, render: { ...l.render, mesh: CORE } })),
-  ...funnelLayer('band_outline', 0.035, 2, (p) => solid(p[0]), 'wide'),
-  ...funnelLayer('bands', 0, 3, (p) => solid(p[2]), 'wide'),
-  ...funnelLayer('streaks', 0.004, 4, (p) => solid(p[4]), 'thin'),
+  // The funnel is wind bands with open gaps, not a shell: the far wall's bands seen from inside (darker, a size in), the
+  // near wall's bands, a thin pale streak riding each band (a size out, so the layers never share a depth), and a thin
+  // light core column up the axis (the value focus).
+  ...funnelLayer('far_bands', 0, 0, (p) => solid(p[1]), 'wide', 'front', 0.96),
+  ...funnelLayer('bands', 0, 2, (p) => solid(p[2]), 'wide'),
+  ...funnelLayer('streaks', 0, 3, (p) => solid(p[4]), 'thin', 'back', 1.015),
+  ...funnelLayer('core', 0, 4, (p) => solid(p[3])).map((l) => ({ ...l, render: { ...l.render, mesh: CORE } })),
   // Ground band: a hard dark ring held on the floor round the foot.
   ...[['ground_band', 1.5, -3, 1]].map(([id, size, order, ci]) => ({
     ...at, id: id as string, phase: 'loop' as const, loop: true, maxParticles: 3, lifetime: 0.5, size: size as number, rate: 4,
@@ -106,13 +108,13 @@ const layers: Layer[] = [
   {
     // Gusts: a few big crescents flung off the top rim, a dark back and a light face (born together, same path).
     ...at, id: 'gust_back', sub: true, loop: false, maxParticles: 8, lifetime: 0.55, size: 0.46, rate: 0, bursts: [{ time: 0, count: 1 }],
-    rotation: [0, 360], sizeOverLifetime: [[0, 0.3], [0.2, 1.05], [0.7, 1], [1, 0]],
+    rotation: [0, 360], sizeOverLifetime: GUST_SIZE,
     col: (p) => solid(p[1]), render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1, order: 4 },
   },
   {
-    ...at, id: 'gust', phase: 'loop', loop: true, maxParticles: 8, lifetime: 0.55, size: 0.4, rate: 6, bursts: [{ time: 0, count: 2 }],
+    ...at, id: 'gust', phase: 'loop', loop: true, maxParticles: 8, lifetime: 0.55, size: 0.4, rate: 3, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'circle', radius: 0.7 }, velocity: [0, 2.3, 0], rotation: [0, 360],
-    sizeOverLifetime: [[0, 0.3], [0.2, 1.05], [0.7, 1], [1, 0]], subEmitters: [{ trigger: 'birth', emitter: 'gust_back' }],
+    sizeOverLifetime: GUST_SIZE, subEmitters: [{ trigger: 'birth', emitter: 'gust_back' }],
     col: (p) => bandsAt([[0, p[3], 1], [0.5, p[2], 1]]), render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1, order: 5 },
   },
   {
@@ -124,9 +126,9 @@ const layers: Layer[] = [
   },
   {
     // Dust churning round the tip on the floor: flat puffs dropped onto the ground, swelling and shrinking away.
-    ...at, id: 'dust', phase: 'loop', loop: true, maxParticles: 10, lifetime: [0.6, 0.8], size: [0.32, 0.44], rate: 10, bursts: [{ time: 0, count: 5 }],
+    ...at, id: 'dust', phase: 'loop', loop: true, maxParticles: 6, lifetime: [0.6, 0.8], size: [0.28, 0.38], rate: 5, bursts: [{ time: 0, count: 3 }],
     shape: { type: 'circle', radius: 0.32 }, ...DROP, rotation: [0, 360],
-    sizeOverLifetime: [[0, 0], [0.04, 0], [0.05, 0.5], [0.3, 1], [0.75, 0.9], [1, 0]],
+    sizeOverLifetime: [[0, 0], [0.08, 0], [0.1, 0.5], [0.3, 1], [0.75, 0.9], [1, 0]],
     col: (p) => bandsAt([[0, p[2], 1], [0.5, p[1], 1]]), render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 7 },
   },
   {

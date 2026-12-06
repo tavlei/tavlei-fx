@@ -1377,7 +1377,7 @@
         }
       ],
       "id": "shard",
-      "lifetime": 0.75,
+      "lifetime": 0.9,
       "loop": false,
       "maxParticles": 8,
       "rate": 0,
@@ -1400,20 +1400,16 @@
           0
         ],
         [
-          0.1,
-          1.15
-        ],
-        [
           0.2,
+          1.1
+        ],
+        [
+          0.28,
           1
         ],
         [
-          0.75,
+          0.74,
           1
-        ],
-        [
-          0.9,
-          0.5
         ],
         [
           1,
@@ -1455,7 +1451,7 @@
         }
       ],
       "id": "shard_big",
-      "lifetime": 0.75,
+      "lifetime": 0.9,
       "loop": false,
       "maxParticles": 8,
       "rate": 0,
@@ -1478,20 +1474,16 @@
           0
         ],
         [
-          0.1,
-          1.15
-        ],
-        [
           0.2,
+          1.1
+        ],
+        [
+          0.28,
           1
         ],
         [
-          0.75,
+          0.74,
           1
-        ],
-        [
-          0.9,
-          0.5
         ],
         [
           1,
@@ -1563,96 +1555,6 @@
         }
       ],
       "id": "rim1",
-      "lifetime": 0.1,
-      "loop": true,
-      "maxParticles": 2,
-      "phase": "loop",
-      "rate": 1.1111111111111112,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "billboard",
-        "texture": "disc"
-      },
-      "shape": {
-        "type": "point"
-      },
-      "size": 0.01,
-      "space": "world",
-      "speed": 0,
-      "subEmitters": [
-        {
-          "emitter": "shard",
-          "trigger": "death"
-        }
-      ],
-      "velocity": [
-        2.816829376715345,
-        -8.559999999999999,
-        5.29768555715356
-      ]
-    },
-    {
-      "anchor": "source",
-      "bursts": [],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 0
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 1
-        }
-      ],
-      "id": "rim2",
-      "lifetime": 0.13333333333333333,
-      "loop": true,
-      "maxParticles": 2,
-      "phase": "loop",
-      "rate": 1.1111111111111112,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "billboard",
-        "texture": "disc"
-      },
-      "shape": {
-        "type": "point"
-      },
-      "size": 0.01,
-      "space": "world",
-      "speed": 0,
-      "subEmitters": [
-        {
-          "emitter": "shard_big",
-          "trigger": "death"
-        }
-      ],
-      "velocity": [
-        -2.4144251800417225,
-        -6.874285714285714,
-        4.540873334703053
-      ]
-    },
-    {
-      "anchor": "source",
-      "bursts": [],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 0
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 1
-        }
-      ],
-      "id": "rim3",
       "lifetime": 0.18333333333333332,
       "loop": true,
       "maxParticles": 2,
@@ -1677,9 +1579,9 @@
         }
       ],
       "velocity": [
-        -3.5453079108439485,
-        -5.082,
-        0.625133439600949
+        1.690097626029207,
+        -5.136,
+        3.1786113342921367
       ]
     },
     {
@@ -1697,8 +1599,8 @@
           "t": 1
         }
       ],
-      "id": "rim4",
-      "lifetime": 0.23333333333333334,
+      "id": "rim2",
+      "lifetime": 0.3,
       "loop": true,
       "maxParticles": 2,
       "phase": "loop",
@@ -1722,9 +1624,9 @@
         }
       ],
       "velocity": [
-        -2.106390971028836,
-        -3.5142857142857142,
-        -1.4749108363312606
+        -0.994175074134827,
+        -2.8305882352941176,
+        1.8697713731130219
       ]
     },
     {
@@ -1742,8 +1644,8 @@
           "t": 1
         }
       ],
-      "id": "rim5",
-      "lifetime": 0.26666666666666666,
+      "id": "rim3",
+      "lifetime": 0.43333333333333335,
       "loop": true,
       "maxParticles": 2,
       "phase": "loop",
@@ -1767,9 +1669,9 @@
         }
       ],
       "velocity": [
-        -0.2091737825943798,
-        -3.46,
-        -2.3908672754201894
+        -1.363579965709211,
+        -1.9546153846153844,
+        0.2404359383080573
       ]
     },
     {
@@ -1787,8 +1689,8 @@
           "t": 1
         }
       ],
-      "id": "rim6",
-      "lifetime": 0.31666666666666665,
+      "id": "rim4",
+      "lifetime": 0.5666666666666667,
       "loop": true,
       "maxParticles": 2,
       "phase": "loop",
@@ -1812,9 +1714,99 @@
         }
       ],
       "velocity": [
-        1.3382612127177156,
-        -2.763333333333333,
-        -1.4862896509547892
+        -0.8936204119516276,
+        -1.4909090909090907,
+        -0.6257197487465954
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "rim5",
+      "lifetime": 0.7,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 1.1111111111111112,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shard",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -0.07652699363209017,
+        -1.2658536585365854,
+        -0.8747075397878742
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "rim6",
+      "lifetime": 0.8166666666666667,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 1.1111111111111112,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shard_big",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.5018479547691432,
+        -1.03625,
+        -0.5573586191080458
       ]
     },
     {

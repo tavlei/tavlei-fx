@@ -1,6 +1,6 @@
 // status/chill, toon, ice: a chilled unit. Loop: a flat frost patch lies on the ground round the feet (a slate outline
 // disc under a pale ice disc, held steady), one thin frost ring at a time spreads out from the feet on a steady beat,
-// ice shards sprout one after another round the rim of the patch each beat, a few outlined frost puffs sink round the
+// ice shards keep regrowing one spot at a time round the rim of the patch, a few outlined frost puffs sink round the
 // body, and hexagonal snowflakes drift down. Flakes, puffs and shards are sprites with baked value bands (dark outline,
 // mid band, pale core; tools/textures/frost.py), so they read on light ground too. Nothing covers the unit. Proc (the
 // chill lands): a small pale star flash at the body, a wide ground ring that spreads and thins over three frames, a puff
@@ -70,13 +70,15 @@ const flakes = (id: string, size: Emitter['size'], gradient: Gradient, order: nu
   render: { mode: 'billboard', texture: FLAKE, blend: 'alpha', intensity: 1, order },
 });
 
-/** Ice shards round the rim of the patch: each beat they sprout one after another round the rim (the carrier's travel
- * time sets the delay), hold and sink back. Fixed spots, a period of one beat: the loop repeats exactly. */
+/** Ice shards round the rim of the patch: each spot regrows a shard once a beat, the spots' phases spread evenly over
+ * the beat (the carrier's travel time sets the delay), so a shard grows in over ~2 frames as the old one at its spot
+ * shrinks, and the ring as a whole stays steady (never pops as a group). Fixed spots, a period of one beat: the loop
+ * repeats exactly. */
 const RIM: [angle: number, size: number][] = [[10, 1], [62, 0.8], [118, 1.1], [170, 0.85], [215, 1], [265, 0.75], [312, 0.95]];
 const SHARD_SIZE = 0.4;
 const hidden = bandsAt([[0, '#ffffff', 0]]);
 const rimCarrier = (i: number, [deg, k]: [number, number]): Emitter => {
-  const life = Math.round((0.05 + i * 0.045) * 60) / 60;
+  const life = Math.round((0.05 + (i * BEAT) / RIM.length) * 60) / 60;
   const a = (deg * Math.PI) / 180;
   const h = (SHARD_SIZE * k) / 2;
   return {
@@ -90,10 +92,10 @@ const rimCarrier = (i: number, [deg, k]: [number, number]): Emitter => {
 };
 const shard = (id: string, size: number, gradient: Gradient): Emitter => ({
   id, sub: true, anchor: 'source', loop: false, maxParticles: 8,
-  lifetime: 0.75, speed: 0, size, rate: 0, bursts: [{ time: 0, count: 1 }],
+  lifetime: BEAT, speed: 0, size, rate: 0, bursts: [{ time: 0, count: 1 }],
   shape: { type: 'point' }, space: 'world',
   colorOverLifetime: gradient,
-  sizeOverLifetime: [[0, 0], [0.1, 1.15], [0.2, 1], [0.75, 1], [0.9, 0.5], [1, 0]],
+  sizeOverLifetime: [[0, 0], [0.2, 1.1], [0.28, 1], [0.74, 1], [1, 0]],
   render: { mode: 'billboard', texture: SHARD, blend: 'alpha', intensity: 1, order: 2 },
 });
 
