@@ -1,0 +1,11 @@
+{
+  "asset": "storm_bolt_rim.png",
+  "kind": "procedural sprite sheet (code-drawn lightning bolts, 1 x 2 cells, greyscale value + alpha) (rim sheet matching storm_bolt.png)",
+  "generator": {
+    "script": "tools/textures/procedural/storm_bolt.py",
+    "tool": "Python + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07"
+}

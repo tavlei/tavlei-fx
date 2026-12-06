@@ -1,0 +1,160 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:29:45.884Z",
+  "critic": "jev",
+  "detail": {
+    "latencyMs": 3202,
+    "noul": {
+      "all_primary_brightest": 0.72,
+      "defect_frame_edge": 0.65,
+      "defect_light_vanishes": 0.85,
+      "defect_white_mass": 0.34,
+      "light_bg_ok": 0.06,
+      "real_blackbody": 0.32,
+      "real_haze_subtle": 0.51,
+      "real_no_gamey_ring": 0.92,
+      "real_smoke_lit_soft": 0.44,
+      "real_smoke_outlives": 0.07
+    },
+    "scoreConfidence": {
+      "layering_richness": 0.52,
+      "readability": 0.51,
+      "style_fidelity": 0.48,
+      "technical": 0.22,
+      "timing_weight": 0.28,
+      "value_colour": 0.48
+    },
+    "scoreFinal": {
+      "layering_richness": 4.695,
+      "readability": 3.53,
+      "style_fidelity": 8.035,
+      "technical": 6.68,
+      "timing_weight": 3.695,
+      "value_colour": 3.325
+    },
+    "scorePositions": {
+      "layering_richness": 4.695,
+      "readability": 4.805,
+      "style_fidelity": 8.035,
+      "technical": 6.68,
+      "timing_weight": 3.695,
+      "value_colour": 4.345
+    },
+    "scoreProbabilities": {
+      "layering_richness": {
+        "2": 0.09,
+        "4": 0.63,
+        "6": 0.14,
+        "9": 0.07,
+        "7.5": 0.07
+      },
+      "readability": {
+        "2": 0.07,
+        "4": 0.6,
+        "6": 0.18,
+        "9": 0.04,
+        "7.5": 0.11
+      },
+      "style_fidelity": {
+        "2": 0,
+        "4": 0.04,
+        "6": 0.03,
+        "9": 0.48,
+        "7.5": 0.45
+      },
+      "technical": {
+        "2": 0.04,
+        "4": 0.18,
+        "6": 0.22,
+        "9": 0.24,
+        "7.5": 0.32
+      },
+      "timing_weight": {
+        "2": 0.55,
+        "4": 0.12,
+        "6": 0.27,
+        "9": 0.03,
+        "7.5": 0.03
+      },
+      "value_colour": {
+        "2": 0.2,
+        "4": 0.6,
+        "6": 0.06,
+        "9": 0.09,
+        "7.5": 0.05
+      }
+    },
+    "usage": {
+      "costUsd": 0.000268548,
+      "inputTokens": 6394,
+      "outputTokens": 311
+    }
+  },
+  "fxHash": "7769e614d29abb4428064cc91b1f18d7e0f196675d06d2834197c931f03b6072",
+  "key": {
+    "id": "weather/snow",
+    "style": "realistic"
+  },
+  "model": "typesafe/jev-1.14",
+  "result": {
+    "effect_id": "weather/snow",
+    "fixes": [
+      {
+        "change": "Jev scored value_colour 3 of 10: review the frames for that criterion and raise it",
+        "criterion": "value_colour",
+        "layer": null
+      },
+      {
+        "change": "Jev scored readability 4 of 10: review the frames for that criterion and raise it",
+        "criterion": "readability",
+        "layer": null
+      },
+      {
+        "change": "Jev scored timing_weight 4 of 10: review the frames for that criterion and raise it",
+        "criterion": "timing_weight",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.2,
+    "notes": "Jev first filter (questions visual-tuned-light2-1024): rejected by the filter rule (low mean or a criterion too low). Jev gives probabilities, no text; see detail.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 4,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 4,
+      "value_colour": 3
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "real_no_gamey_ring",
+        "ok": true
+      },
+      {
+        "check": "real_smoke_lit_soft",
+        "ok": false
+      },
+      {
+        "check": "real_blackbody",
+        "ok": false
+      },
+      {
+        "check": "real_smoke_outlives",
+        "ok": false
+      },
+      {
+        "check": "real_haze_subtle",
+        "ok": true
+      },
+      {
+        "check": "all_primary_brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

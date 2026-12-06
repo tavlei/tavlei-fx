@@ -1,0 +1,11 @@
+{
+  "asset": "tether_leaf.png",
+  "kind": "procedural sprite (code-drawn, greyscale value + alpha)",
+  "generator": {
+    "script": "tools/textures/procedural/tether_leaf.py",
+    "tool": "Python + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-06"
+}
