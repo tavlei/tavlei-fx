@@ -104,8 +104,8 @@ jobs:
       id: projectile/missile
       style: realistic
     renderedHash: d6089f8783c8770f5e7e9db5549041cbcf3853339732994b038c314bdd54c247
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - projectile/orbiting:fire:realistic:damage
       - projectile/orbiting:lightning:realistic:damage
@@ -140,8 +140,8 @@ jobs:
       id: projectile/orbiting
       style: realistic
     renderedHash: a9ce5e95758a3e0d01e62ba9178f942720a2db0f3e53bcf548f2ad67108b9d26
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/cannon:fire:realistic:basic
       - muzzle/cannon:physical:realistic:basic
@@ -173,8 +173,8 @@ jobs:
       id: muzzle/cannon
       style: realistic
     renderedHash: 8599a6e1c271d66adffb3e6a385a6c85cfdf6a190ede87cdc5dc3d6d946af34d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - environment_loop/campfire:fire:realistic:idle
     checks:
@@ -205,8 +205,8 @@ jobs:
       id: environment_loop/campfire
       style: realistic
     renderedHash: e747d4e803b1255870d0cfafd4d95f0ef0071c0cd52db7c9ca18b2060a707c43
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - impact/critical:neutral:realistic:damage
     checks:
@@ -269,8 +269,8 @@ jobs:
       id: beam/laser
       style: realistic
     renderedHash: 8d67e653278a1ef225d0a98db7f8591243e469f57079e5c7a3f62891ca555f0c
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - beam/pillar:fire:realistic:game_changer
     checks:
@@ -301,8 +301,8 @@ jobs:
       id: beam/pillar
       style: realistic
     renderedHash: 06dc7ef3289f659301ba82daf27ace6a645f0b537c453cbc382cc9698736fed0
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - beam/ray:fire:realistic:damage
       - beam/ray:lightning:realistic:damage
@@ -334,7 +334,7 @@ jobs:
       id: beam/ray
       style: realistic
     renderedHash: bfc3c858a0c514208ed52ee6a9ad33c956967d0bc289733a821c8cef8eb9ec05
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: realistic
