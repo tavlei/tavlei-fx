@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:39:17.160Z",
+  "critic": "opus",
+  "fxHash": "607544fedb9f0f7dd2c3804f9646507e4a349bc97caf5126c91011106a5ed226",
+  "key": {
+    "id": "chain/lightning",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "chain/lightning",
+    "fixes": [
+      {
+        "change": "Make the arc one clear zig-zag ribbon with a bright core line: frames 4-6 read as a fuzzy caterpillar of overlapping blobs and spikes, especially on the light sheet; cut blob count and widen the white core band.",
+        "criterion": "readability",
+        "layer": "trail"
+      },
+      {
+        "change": "The source ring/star in frame 2 vanishes completely by frame 3; shrink or fade it over 1-2 frames so the launch does not pop.",
+        "criterion": "technical",
+        "layer": "anticipation"
+      },
+      {
+        "change": "Leftover sparks in frames 9-12 are tiny and same value as the arc; drop their value and opacity further or end them by frame 10 so the outro is clearly secondary.",
+        "criterion": "value_colour",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Travel and impact read in order (charge frames 1-2, arc 3-6, star hit 6-7, ring 8, dust 9-12), but the arc itself is a cluttered blob-and-spike streak with no clean bolt silhouette (frames 4-6), muddier on the light sheet. The charge mark pops out between frames 2 and 3. Dissipation in frames 9-12 is only a few tiny dots.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

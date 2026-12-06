@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:08:05.664Z",
+  "critic": "opus",
+  "fxHash": "e2444a3d4d793ef99d34bda6972312b69cab23e8d146515e3a8b3a8ca3b97cb7",
+  "key": {
+    "id": "smoke_cloud/puff",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/puff",
+    "fixes": [
+      {
+        "change": "Stop overlapping puffs from multiplying alpha; on light, frames 8-10 show dark blotches where puffs overlap.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Shade the cloud with a top highlight band instead of separate flower-shaped light puffs stamped on top (frames 3-6 read as polka dots).",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "Hard-edge the ground ring in frames 1-2 and let it outlive the flash by a frame.",
+        "criterion": "value_colour",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Good lobed toon smoke: pop in frames 1-2, full mass by 3-4, slow dissolve 5-10, gone by 11, and it reads well on light. The light flower puffs sit on the cloud as separate stamps (frames 3-6) rather than as a shading band. On light, overlapping puffs darken into blotches during the fade (frames 8-10) and the ground ring edge is feathered (frames 1-2).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
