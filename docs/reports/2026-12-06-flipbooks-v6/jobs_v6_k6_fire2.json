@@ -1,0 +1,24 @@
+[
+ {
+  "id": "fire_burst_r6c",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc",
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a small fireball from a gas explosion in mid-air, a compact ball of rolling flame. Seen from very far away: the fireball is small, about one fifth of the frame height, and floats in the centre of a large empty black frame; it never grows near the edges. First a small white-yellow ball of fire swells quickly, then its surface cools to dull orange and dark red while it rolls upward, finally the fire goes out and the ball turns into a dark grey-brown cloud of soot smoke that rises slowly and fades completely into the black. Blackbody colours: white-yellow core, orange, dark red, then grey-brown soot; sharp turbulent edges, the black around it stays completely dark. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "fire_burst_r6d",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc",
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a small burst of fire and black smoke, like a small fuel can exploding far away. Seen from very far away: the fireball is small, about one fifth of the frame height, and floats in the centre of a large empty black frame; it never grows near the edges. The fire bursts out from one point bright yellow, within one second the flames turn deep orange, then the flames die and only a rising puff of dark brown-grey sooty smoke is left, which thins out and disappears completely into the black. Real fire and real soot, sharp edges, no light spilling into the background, wide empty black space around the burst. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ }
+]

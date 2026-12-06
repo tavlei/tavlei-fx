@@ -1,0 +1,39 @@
+{
+  "asset": "spark_spray_r6_s801.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Photorealistic volumetric simulation, high-speed footage: a dense spray of hundreds of tiny bright metal sparks shooting from the left side towards the right, like sparks from an angle grinder. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The sparks stream out from one point on the left in a narrow cone, fly fast to the right as thin straight streaks, then arc slightly downward, and finally the spray stops and the last sparks fade completely into the black. Thin sharp streaks, each spark separate, dark gaps between them. Monochrome black-and-white footage, neutral grey tones only, no colour. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+    "seed": 801,
+    "steps": 10,
+    "guidance": 2.5,
+    "resolution": [
+      576,
+      320
+    ],
+    "num_frames": 65,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04",
+    "negative_prompt": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:\\tavlei-gen\\raw\\k6_v6\\spark_spray_r6a_s801\\frames --out C:\\tavlei-gen\\atlases\\v6\\k6wide\\spark_spray_r6a_s801 --meta C:\\tavlei-gen\\raw\\k6_v6\\spark_spray_r6a_s801\\meta.json --name kandinsky6-lite_spark_spray_r6a_s801 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --tail-fade 0.5 --start 0 --end 65 --crop 576",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-06",
+  "derived_from": {
+    "file": "spark_spray_r6a_s801.png",
+    "sha256": "10bf4614a202eb729460b9c84d03a009a02a03fe350399ddbfdff9f637afd778"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py spark_spray_r6a_s801.png textures/flipbooks/k6lite/spark_spray_r6_s801.png --cols 8 --rows 8 --cell 128 --rgb-bits 6 --grey",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 23.631,
+    "loop": false,
+    "alpha": "straight"
+  }
+}
