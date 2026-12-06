@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T12:34:19.986Z",
+  "at": "2026-12-06T23:08:38.712Z",
   "critic": "opus",
-  "fxHash": "97c1e10a83ba491c75d7db88691881077e452ad87745ee63ec4f003789cbe50c",
+  "fxHash": "c0bbac791e3b77c4c1960c27cb0b309b572f3d8da08c96a02bca547823b634fb",
   "key": {
     "id": "environment_loop/waterfall",
     "style": "toon"
@@ -12,32 +12,32 @@
     "effect_id": "environment_loop/waterfall",
     "fixes": [
       {
-        "change": "keep the water curtain continuously alive across the loop: it vanishes in frame 12 and regrows from a stub in frame 1, so the loop visibly restarts; prewarm/offset start times so every frame shows the full curtain",
-        "criterion": "technical",
-        "layer": "core"
-      },
-      {
-        "change": "clip the curtain at the lip: the dark-blue lobes bulge above the ledge line in frames 2-11, making it read as a blue flame or jellyfish; start the sheet at the lip and taper/straighten it downward",
+        "change": "The tapered column is a solid opaque cone with a flat top, so it reads as a striped vase or bottle (1-12); start it from a curved ledge lip, break the sheet into separate streak bands with gaps and ragged side edges.",
         "criterion": "readability",
         "layer": "core"
       },
       {
-        "change": "lengthen and speed up the white falling streaks (short static dashes in frames 4-11) so the downward flow reads on stills",
+        "change": "The surge is still a pale rectangular band with zigzags sliding down (2-3, 5-6, 8-9), not a bulge; push the sheet edges outward at the surge so the silhouette swells.",
         "criterion": "timing_weight",
-        "layer": "trail"
+        "layer": "core"
+      },
+      {
+        "change": "Make the splash wider and continuous: droplets show only at 5, 8 and 11, and the foam ring pops on every third frame (6, 9, 12); stagger the rings and arc 4-6 droplets out every frame.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
       }
     ],
     "light_bg_ok": true,
-    "mean": 6.2,
-    "notes": "The loop breaks: the whole curtain is gone in frame 12 (only splash) and is a small stub in frame 1, then full from frame 4, a visible pulse each cycle. The column's rounded top rises above the lip line in frames 2-11, so the silhouette reads as a blue flame more than falling water, though bands are hard and few and it holds on the light bg (frames 5-11). Splash puffs and mist at the base (frames 4-12) are a good secondary layer.",
+    "mean": 6,
+    "notes": "No lip, about 2x taller and tapered, with steady base foam (1-12), but it reads as a solid striped vase or bottle, not falling water (1-12). Readability 6: the shape still reads as an object. Value 6: one blue ramp with no focus. Timing 6: the surge is a pale band sliding down (2-3, 5-6, 8-9). Layering 6: droplets come only at 5, 8 and 11. Style 6: the bands are hard but the shape is rigid. Technical 6: the foam ring pops in every third frame (6, 9, 12).",
     "round": 2,
     "scores": {
-      "layering_richness": 7,
+      "layering_richness": 6,
       "readability": 6,
-      "style_fidelity": 7,
-      "technical": 5,
-      "timing_weight": 5,
-      "value_colour": 7
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
     },
     "style": "toon",
     "style_checks": [
@@ -59,14 +59,6 @@
       },
       {
         "check": "scale pop present",
-        "ok": true
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
-        "ok": true
-      },
-      {
-        "check": "desaturated: primary still brightest",
         "ok": true
       }
     ],

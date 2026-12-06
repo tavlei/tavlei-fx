@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T13:28:14.586Z",
+  "critic": "opus",
+  "fxHash": "f86fca5eff6d83ccd63616e1edef869de8aa23e70d749d6174b5b93db348e7bc",
+  "key": {
+    "id": "vortex/whirlwind",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/whirlwind",
+    "fixes": [
+      {
+        "change": "Give the helical stripes hard edges (posterize the stripe flipbook to 3 flat bands); now the stripe borders are soft gradients (f2-f10).",
+        "criterion": "style_fidelity",
+        "layer": "whirl_* flipbooks"
+      },
+      {
+        "change": "Break the solid opaque cone into separate translucent wind bands with gaps and edge wisps; f2-f10 read as a striped party hat or ice-cream cone, not air.",
+        "criterion": "readability",
+        "layer": "body"
+      },
+      {
+        "change": "Remove the dark sliver under the top lip and the thin horizontal seam across the middle of the body (f2, f5-f7).",
+        "criterion": "technical",
+        "layer": "body"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "The random camouflage blobs and black holes are gone, but the body is now a solid opaque cone with soft-edged candy stripes (f2-f10) that reads as an object, not wind. A dark sliver shows under the top lip and a thin seam line crosses the body (f2, f5-f7). f1 is a flat yellow cone; the outro breaks up cleanly (f11-f12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
