@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:00:49.326Z",
+  "critic": "opus",
+  "fxHash": "f66b0c6bc0beebeeb89bdf0efa11e4a5d0fd37103fb2833be9e159ce0ce782bf",
+  "key": {
+    "id": "ground_slam/quake",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/quake",
+    "fixes": [
+      {
+        "change": "darken and desaturate the beige dust so it stays below the hit bursts; in frames 5-8 dust is as bright as the secondary impacts",
+        "criterion": "value_colour",
+        "layer": "dust"
+      },
+      {
+        "change": "replace the round white disc flash of frame 2 with a short flash stretched along the ground, 1-2 frames",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "replace the toon/crack_core.png star-burst crack decal (reads as clean star stencils on the light background, frames 4-11) with an irregular realistic crack texture",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "Frame 2 flash is a round white disc and from frame 3 the bright beige dust competes with the secondary bursts (frames 5-8), so focus is lost. The crack decal is the toon crack_core star stencil, very graphic on the light background in frames 4-11; dust also reads as separate round blobs in frames 9-11.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "toon texture not reused (toon/crack_core.png)",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

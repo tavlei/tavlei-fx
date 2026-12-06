@@ -1,0 +1,144 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:02:37.537Z",
+  "critic": "jev",
+  "detail": {
+    "latencyMs": 1888,
+    "noul": {
+      "all_primary_brightest": 0.62,
+      "defect_frame_edge": 0.16,
+      "defect_light_vanishes": 0.46,
+      "defect_white_mass": 0.49,
+      "light_bg_ok": 0.68,
+      "real_blackbody": 0.08,
+      "real_haze_subtle": 0.6,
+      "real_no_gamey_ring": 0.37,
+      "real_smoke_lit_soft": 0.71,
+      "real_smoke_outlives": 0.68
+    },
+    "scoreConfidence": {
+      "layering_richness": 0.83,
+      "readability": 0.52,
+      "style_fidelity": 0.14,
+      "technical": 0.1,
+      "timing_weight": 0.39,
+      "value_colour": 0.22
+    },
+    "scoreFinal": {
+      "layering_richness": 7.375,
+      "readability": 6.01,
+      "style_fidelity": 5.85,
+      "technical": 6.23,
+      "timing_weight": 6.955,
+      "value_colour": 5.3
+    },
+    "scorePositions": {
+      "layering_richness": 7.375,
+      "readability": 6.7,
+      "style_fidelity": 5.85,
+      "technical": 6.23,
+      "timing_weight": 6.955,
+      "value_colour": 6.77
+    },
+    "scoreProbabilities": {
+      "layering_richness": {
+        "2": 0,
+        "4": 0.01,
+        "6": 0.12,
+        "9": 0.06,
+        "7.5": 0.81
+      },
+      "readability": {
+        "2": 0,
+        "4": 0.07,
+        "6": 0.4,
+        "9": 0.03,
+        "7.5": 0.5
+      },
+      "style_fidelity": {
+        "2": 0,
+        "4": 0.39,
+        "6": 0.25,
+        "9": 0.06,
+        "7.5": 0.3
+      },
+      "technical": {
+        "2": 0.08,
+        "4": 0.22,
+        "6": 0.22,
+        "9": 0.18,
+        "7.5": 0.3
+      },
+      "timing_weight": {
+        "2": 0,
+        "4": 0.04,
+        "6": 0.49,
+        "9": 0.22,
+        "7.5": 0.25
+      },
+      "value_colour": {
+        "2": 0.01,
+        "4": 0.21,
+        "6": 0.22,
+        "9": 0.26,
+        "7.5": 0.3
+      }
+    },
+    "usage": {
+      "costUsd": 0.000268464,
+      "inputTokens": 6392,
+      "outputTokens": 311
+    }
+  },
+  "fxHash": "15852a7b2d64bb0fa99c4c7df60103d987c2da5af11c24c027224dd67c0cc12f",
+  "key": {
+    "id": "cone/breath",
+    "style": "realistic"
+  },
+  "model": "typesafe/jev-1.14",
+  "result": {
+    "effect_id": "cone/breath",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Judged 5 elements (fire: 7.2 pass, ice: 6.7 pass, poison: 6.3 pass, water: 6.5 pass, wind: 6.2 pass); this is the worst, wind. Jev first filter (questions visual-tuned-light2-1024): handed to the Opus critic. Jev gives probabilities, no text; see detail.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "real_no_gamey_ring",
+        "ok": false
+      },
+      {
+        "check": "real_smoke_lit_soft",
+        "ok": true
+      },
+      {
+        "check": "real_blackbody",
+        "ok": false
+      },
+      {
+        "check": "real_smoke_outlives",
+        "ok": true
+      },
+      {
+        "check": "real_haze_subtle",
+        "ok": true
+      },
+      {
+        "check": "all_primary_brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

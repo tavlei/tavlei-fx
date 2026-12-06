@@ -1,0 +1,11 @@
+{
+  "asset": "ground_fissure_tile_depth.png",
+  "kind": "procedural decal tile (code-drawn fissure across a square tile: walls and depth; greyscale value + alpha)",
+  "generator": {
+    "script": "tools/textures/procedural/ground_crack.py",
+    "tool": "Python + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-06"
+}

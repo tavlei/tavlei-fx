@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:15:53.579Z",
+  "critic": "opus",
+  "fxHash": "68a288b80d575cd80bd7514cfd6c207dff6e08e7a97014ff1d9de5ae5c7613bc",
+  "key": {
+    "id": "ground_slam/slam",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/slam",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The frame 2 contact flash is now a ragged streak along the ground below clipping instead of the clean white ellipse. Faceted shards arc out and fall in frames 3-6, dust rolls and fades smoothly through frame 12, and the realistic crack decal reads on both backgrounds. One dark shard sits still mid-dust in frames 3-6, a minor flaw.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
