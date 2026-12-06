@@ -31,3 +31,8 @@ body.embed .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 body.embed .meta { padding: 4px 6px; }
 #sbs-link { color: var(--accent); text-decoration: none; margin-left: auto; }
 #sbs-link:hover { text-decoration: underline; }
+.tier { font-size: 11px; font-weight: 700; min-width: 18px; text-align: center; padding: 0 5px; border-radius: 4px; border: 1px solid var(--line); color: var(--dim); }
+.tier[data-tier="S"] { color: #1b1300; background: #f2c14e; border-color: #f2c14e; }
+.tier[data-tier="A"] { color: #08210f; background: #5fd08a; border-color: #5fd08a; }
+.tier[data-tier="B"] { color: #d9dbe1; background: #3a4f7a; border-color: #5b8cff; }
+.tier[data-tier="C"] { color: #ffb3b3; border-color: #7a2f2f; }

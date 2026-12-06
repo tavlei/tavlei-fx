@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createSbsHandler, sbsOptionsFromEnv } from './src/sbs-server';
 import { createPickHandler, pickOptionsFromEnv } from './src/pick-server';
 import { createFlipbooksHandler } from './src/flipbooks-server';
+import { createTiersHandler } from './src/tiers-api';
 import { listEffects, servable, sourceRoot, worktreeNames, worktreesBase } from './src/listing';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -25,6 +26,8 @@ function galleryApi(): Plugin {
       });
       // Generated video flipbooks (Wan, Kandinsky) played on camera-facing particles in a 3D scene: /flipbooks.
       server.middlewares.use(createFlipbooksHandler(root));
+      // Quality tiers (S/A/B/C/unrated) of main's effects for the badges and the tier filter: /api/tiers.
+      server.middlewares.use(createTiersHandler(root));
       // The human pick page: /pick, its API under /api/pick (verdicts go to picks/<PICK_BATCH>.yaml, picker from PICKER).
       const pick = createPickHandler(pickOptionsFromEnv(root));
       server.middlewares.use((req, res, next) => {
