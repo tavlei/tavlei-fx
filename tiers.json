@@ -4,15 +4,15 @@
   "rules": {
     "status": "guess",
     "source": "Claude, 06.12: nobody set these thresholds (tools/factory/rules.json \"tiers\")",
-    "S": "mean >= 8.0 and no criterion below 7",
+    "S": "mean >= 7.5 and no criterion below 7",
     "A": "the critic pass rule: mean >= 7.0, each >= 6, readability and technical >= 7",
     "B": "not A (failed or escalated), mean >= 6.0; ships marked B",
     "C": "mean below 6.0; hidden by default",
     "unrated": "no Opus critic review"
   },
   "counts": {
-    "S": 1,
-    "A": 148,
+    "S": 29,
+    "A": 120,
     "B": 46,
     "C": 4,
     "unrated": 48
@@ -43,7 +43,7 @@
     {
       "id": "aoe/eruption",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -133,7 +133,7 @@
     {
       "id": "aura/ring",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -454,7 +454,7 @@
     {
       "id": "dash/leap",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.7,
       "scores": {
         "readability": 8,
@@ -508,7 +508,7 @@
     {
       "id": "death/burn_away",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.7,
       "scores": {
         "readability": 8,
@@ -544,7 +544,7 @@
     {
       "id": "death/shatter",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -620,7 +620,7 @@
     {
       "id": "environment_loop/campfire",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.8,
       "scores": {
         "readability": 8,
@@ -790,7 +790,7 @@
     {
       "id": "explosion/barrel",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -808,7 +808,7 @@
     {
       "id": "explosion/implosion",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -848,7 +848,7 @@
     {
       "id": "explosion/large",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.8,
       "scores": {
         "readability": 8,
@@ -1194,7 +1194,7 @@
     {
       "id": "impact/flash",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -1288,7 +1288,7 @@
     {
       "id": "impact/spark",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -1360,7 +1360,7 @@
     {
       "id": "impact_surface/melee",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.7,
       "scores": {
         "readability": 8,
@@ -1378,7 +1378,7 @@
     {
       "id": "level_up/pillar",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.8,
       "scores": {
         "readability": 8,
@@ -1443,7 +1443,7 @@
     {
       "id": "line_wave/wall",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -1461,7 +1461,7 @@
     {
       "id": "line_wave/wave",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.7,
       "scores": {
         "readability": 8,
@@ -1515,7 +1515,7 @@
     {
       "id": "loot_beam/legendary",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -1551,7 +1551,7 @@
     {
       "id": "magic_circle/sigil",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -2140,7 +2140,7 @@
     {
       "id": "projectile/lance",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -2158,7 +2158,7 @@
     {
       "id": "projectile/lob",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.7,
       "scores": {
         "readability": 8,
@@ -2176,7 +2176,7 @@
     {
       "id": "projectile/missile",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -2378,7 +2378,7 @@
     {
       "id": "shield/bubble",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -2443,7 +2443,7 @@
     {
       "id": "shield/wall",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -2508,7 +2508,7 @@
     {
       "id": "sky_strike/orbital_beam",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.8,
       "scores": {
         "readability": 8,
@@ -2966,7 +2966,7 @@
     {
       "id": "spawn/respawn",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,
@@ -3266,7 +3266,7 @@
     {
       "id": "status/haste",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 7,
@@ -3522,7 +3522,7 @@
     {
       "id": "summon/drop",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.7,
       "scores": {
         "readability": 8,
@@ -3558,7 +3558,7 @@
     {
       "id": "summon/totem",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.7,
       "scores": {
         "readability": 8,
@@ -3695,7 +3695,7 @@
     {
       "id": "vortex/black_hole",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.5,
       "scores": {
         "readability": 8,

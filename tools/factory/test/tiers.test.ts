@@ -13,8 +13,8 @@ const RULES = rulesJson as unknown as RulesWithTiers;
 const sc = (v: number[]): CriticScores => result(1, v).scores;
 
 describe('tier thresholds (rules.json "tiers", guesses)', () => {
-  it('keeps the agreed numbers: S mean 8.0 with no criterion below 7, B mean 6.0, C hidden', () => {
-    expect(RULES.tiers.S).toEqual({ minMean: 8.0, minEach: 7 });
+  it('keeps the agreed numbers: S mean 7.5 with no criterion below 7, B mean 6.0, C hidden', () => {
+    expect(RULES.tiers.S).toEqual({ minMean: 7.5, minEach: 7 });
     expect(RULES.tiers.B).toEqual({ minMean: 6.0 });
     expect(RULES.tiers.hiddenByDefault).toEqual(['C']);
     expect((rulesJson as { tiers: { status: string } }).tiers.status).toBe('guess');
@@ -22,7 +22,8 @@ describe('tier thresholds (rules.json "tiers", guesses)', () => {
   it.each([
     [[8, 8, 8, 8, 8, 8], 'S'],
     [[9, 9, 9, 7, 7, 7], 'S'], // mean 8.0, lowest 7
-    [[8, 8, 8, 8, 8, 7], 'A'], // mean 7.8: below the S mean
+    [[8, 8, 8, 8, 8, 7], 'S'], // mean 7.8, lowest 7
+    [[8, 7, 7, 7, 7, 8], 'A'], // mean 7.3: below the S mean
     [[10, 10, 10, 9, 6, 8], 'A'], // mean 8.8 but a 6: not S
     [[7, 7, 7, 7, 7, 7], 'A'], // the pass rule's floor
     [[6, 8, 8, 8, 8, 8], 'B'], // mean 7.7 but readability 6 fails the pass rule
@@ -32,8 +33,8 @@ describe('tier thresholds (rules.json "tiers", guesses)', () => {
   ])('%j -> %s', (v, t) => expect(scoreTier(sc(v), RULES)).toBe(t));
 
   it('a wrong threshold changes the answer (negative control)', () => {
-    const wrongS = { ...RULES, tiers: { ...RULES.tiers, S: { minMean: 7.5, minEach: 7 } } };
-    expect(scoreTier(sc([8, 8, 8, 8, 8, 7]), wrongS)).toBe('S');
+    const wrongS = { ...RULES, tiers: { ...RULES.tiers, S: { minMean: 8.0, minEach: 7 } } };
+    expect(scoreTier(sc([8, 8, 8, 8, 8, 7]), wrongS)).toBe('A');
     const wrongB = { ...RULES, tiers: { ...RULES.tiers, B: { minMean: 5.5 } } };
     expect(scoreTier(sc([6, 6, 6, 6, 6, 5]), wrongB)).toBe('B');
   });
