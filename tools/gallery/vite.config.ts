@@ -29,6 +29,8 @@ function galleryApi(): Plugin {
       const pick = createPickHandler(pickOptionsFromEnv(root));
       server.middlewares.use((req, res, next) => {
         if (/^\/pick\/?(\?.*)?$/.test(req.url ?? '')) req.url = '/pick.html';
+        // Escalated effects (PICK_SOURCE=escalated, `npm run pick:escalated`): /escalated, also the start page there.
+        if (/^\/escalated\/?(\?.*)?$/.test(req.url ?? '') || (process.env.PICK_SOURCE === 'escalated' && /^\/(\?.*)?$/.test(req.url ?? ''))) req.url = '/escalated.html';
         pick(req, res, next);
       });
       server.middlewares.use((req, res, next) => {
