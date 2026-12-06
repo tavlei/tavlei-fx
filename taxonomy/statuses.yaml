@@ -420,3 +420,114 @@ statuses:
       en: [bless, blessed, holy buff, divine favor]
     demand_note: "rollshade status, pixelfx 'Blessing' (01); not in 02 table."
     verified: unverified
+  # ---- launch batch 2 (07.12.2026): statuses common in shooters, ARPGs and survival games; toon + realistic.
+  - id: taunt
+    name: Taunt
+    kind: debuff
+    element: neutral
+    overlay: red anger marks pulsing above the head
+    proc: red burst and a ring when applied
+    synonyms:
+      en: [taunt]
+    demand_note: "no research count; added for the launch batch 2 (07.12), demand is the guess default."
+    verified: unverified
+  - id: marked
+    name: Marked
+    kind: debuff
+    element: neutral
+    overlay: target mark hovering over the unit and a faint outline
+    proc: mark snaps on with a flash
+    synonyms:
+      en: [marked]
+    demand_note: "no research count; added for the launch batch 2 (07.12), demand is the guess default."
+    verified: unverified
+  - id: armor_break
+    name: Armor break
+    kind: debuff
+    element: physical
+    overlay: cracked plates and small fragments falling off
+    proc: shatter burst of fragments on apply
+    synonyms:
+      en: [armor break]
+    demand_note: "no research count; added for the launch batch 2 (07.12), demand is the guess default."
+    verified: unverified
+  - id: berserk
+    name: Berserk
+    kind: buff
+    element: fire
+    overlay: red glow on the body, heat haze and angry sparks
+    proc: roar burst of red light and dust
+    synonyms:
+      en: [berserk]
+    demand_note: "no research count; added for the launch batch 2 (07.12), demand is the guess default."
+    verified: unverified
+  - id: corrode
+    name: Corrode
+    kind: dot
+    element: poison
+    overlay: acid sizzle and bubbling spots on the body
+    proc: hiss burst of fumes on each tick
+    synonyms:
+      en: [corrode]
+    demand_note: "no research count; added for the launch batch 2 (07.12), demand is the guess default."
+    verified: unverified
+  - id: radiation
+    name: Radiation
+    kind: dot
+    element: poison
+    overlay: sickly green glow and slow drifting motes
+    proc: green pulse on each tick
+    synonyms:
+      en: [radiation]
+    demand_note: "no research count; added for the launch batch 2 (07.12), demand is the guess default."
+    verified: unverified
+  - id: overheat
+    name: Overheat
+    kind: debuff
+    element: fire
+    overlay: red-hot glow with venting steam
+    proc: steam burst when it starts and ends
+    synonyms:
+      en: [overheat]
+    demand_note: "no research count; added for the launch batch 2 (07.12), demand is the guess default."
+    verified: unverified
+  - id: plague
+    name: Plague
+    kind: dot
+    element: poison
+    overlay: flies and green spores drifting around the body
+    proc: spore puff that can spread
+    synonyms:
+      en: [plague]
+    demand_note: "no research count; added for the launch batch 2 (07.12), demand is the guess default."
+    verified: unverified
+  - id: empower
+    name: Empower
+    kind: buff
+    element: neutral
+    overlay: rising orange arrows and a warm rim light
+    proc: upward burst on apply
+    synonyms:
+      en: [empower]
+    demand_note: "no research count; added for the launch batch 2 (07.12), demand is the guess default."
+    verified: unverified
+  - id: stoneskin
+    name: Stoneskin
+    kind: buff
+    element: earth
+    overlay: stone plates over the skin with dust falling from the edges
+    proc: rock-crack burst on apply and on break
+    synonyms:
+      en: [stoneskin]
+    demand_note: "no research count; added for the launch batch 2 (07.12), demand is the guess default."
+    verified: unverified
+  - id: thorns
+    name: Thorns
+    kind: buff
+    element: nature
+    overlay: spiky vine shell around the body
+    proc: thorn burst back at the attacker when hit
+    synonyms:
+      en: [thorns]
+    demand_note: "no research count; added for the launch batch 2 (07.12), demand is the guess default."
+    verified: unverified
