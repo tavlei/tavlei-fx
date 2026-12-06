@@ -256,13 +256,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.749, coverageRatio 0.932, histDistance 0.094
+      - detail: gridIou 0.738, coverageRatio 0.958, histDistance 0.085
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 3.14% on light vs 3.15% on dark (need >=
+      - detail: "peak frame_01.png: coverage 3.20% on light vs 3.21% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -272,7 +272,7 @@ jobs:
       style: toon
     renderedHash: 1bdc29cb964951cddd2cf8960b2a84c5390b6265ec317bf36df8cdfe3782df37
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - status/freeze:ice:toon:basic
     checks:
