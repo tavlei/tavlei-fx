@@ -1,6 +1,7 @@
 // impact/ricochet, toon: a basic glancing hit, aimed along the incoming shot (local +X yawed from source to target).
-// A star pops at the contact point and is gone in two frames. On frames 2-4 a bent streak draws the deflection: an
-// in-leg along the incoming line meets an out-leg leaving at about 35 degrees up, both outlined capsules. A long lopsided fan of fat outlined sparks skids off on the exit side, spreading
+// The in-leg arrives along the incoming line on frame 1; on frame 2 a star pops at the contact point (gone in two
+// frames) and an out-leg leaves at about 35 degrees up. Both legs are outlined tapered streaks: fat at the hit point,
+// a sharp tail. A long lopsided fan of fat outlined sparks skids off on the exit side, spreading
 // and arcing down on frames 3-6, and three flat-banded puffs follow one another out along the exit line.
 // Everything sits on the exit side of the hit: no radial burst, no ring.
 // Light-background read: star, legs and sparks sit on darker outline bands; no additive layer.
@@ -32,18 +33,34 @@ const rad = (deg: number) => (deg * Math.PI) / 180;
 /** The glance: the out-leg leaves at about 35 degrees above the incoming line. */
 const OUT_DEG = 35;
 const OUT: [number, number, number] = [Math.cos(rad(OUT_DEG)), Math.sin(rad(OUT_DEG)), 0];
-const DRIFT = 0.1;
 
-/** A held leg of the bent streak: a capsule (a stretched `disc`) from the contact point out along `dir`. A stretched quad
- * grows back from its particle against its velocity, so the slow drift points back toward the contact point. */
-const leg = (id: string, dir: [number, number, number], len: number, size: number, grad: Gradient, order: number): Emitter =>
-  em({
-    id, phase: 'impact', lifetime: 0.12, size, bursts: [{ time: 0.012, count: 1 }],
-    velocity: [-dir[0] * DRIFT, -dir[1] * DRIFT, 0], colorOverLifetime: grad,
-    sizeOverLifetime: [[0, 1.1], [0.5, 0.9], [1, 0.15]],
-    render: { mode: 'stretched', stretch: (len - size) / DRIFT, texture: 'disc', blend: 'alpha', intensity: 1, order },
-  });
-const IN: [number, number, number] = [-1, 0, 0];
+/** Leg cone base radius per metre of length: body and outline. */
+const LEG = 0.084;
+const LEG_BACK = 0.13;
+/** A held leg of the bent streak: a round cone (a triangle from the side) with its base at the contact point
+ * and its tip `len` out along `deg` (degrees from +X, up is +). Fat at the hit point, a sharp tail; a cone mesh starts
+ * at its base, so a wider, longer outline cone shows on every side but the base, which a round `cap` covers. */
+const leg = (id: string, deg: number, len: number, ratio: number, grad: Gradient, order: number, at: number): Emitter[] => {
+  const life = 0.13 - at;
+  // Base radius as a share of the length: legs of one ratio share one cone mesh, so one draw call.
+  const width = 2 * ratio * len;
+  const shrink: [number, number][] = [[0, 1.1], [0.5, 0.9], [1, 0.15]];
+  return [
+    em({
+      id, phase: 'impact', lifetime: life, size: len, bursts: [{ time: at, count: 1 }], rotation3d: [0, 0, deg - 90],
+      colorOverLifetime: grad, sizeOverLifetime: shrink,
+      render: {
+        mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: ratio, radiusTop: 0, height: 1, segments: 12 },
+        texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order,
+      },
+    }),
+    em({
+      id: `${id}_cap`, phase: 'impact', lifetime: life, size: width / 0.9, bursts: [{ time: at, count: 1 }],
+      colorOverLifetime: grad, sizeOverLifetime: [[0, 1], [0.5, 0.9], [1, 0.4]],
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order },
+    }),
+  ];
+};
 
 /** Skid fan rays: [angle from +X in degrees (up is +), speed m/s, width]. Fixed, so each outline sits under its body. */
 const FAN: [number, number, number][] = [
@@ -65,6 +82,8 @@ const fan = (p: Palette, back: boolean): Emitter[] =>
   );
 
 const STAR_POP: [number, number][] = [[0, 0.8], [0.3, 1.15], [1, 0.1]];
+/** The round arrives first: the in-leg is drawn on frame 1, the star and the out-leg pop one frame later. */
+const STAR_AT = 0.02;
 
 const build = (p: Palette): Emitter[] => [
   // Dust: three puffs that follow one another out along the exit line, quieter than everything else.
@@ -78,25 +97,25 @@ const build = (p: Palette): Emitter[] => [
     }),
   ),
   // The bent streak, outlines first: in-leg along the incoming line, out-leg up the glance.
-  leg('in_back', IN, 1.25, 0.2, bandsAt([[0, p[0], 1], [0.55, p[1], 0.85]]), 1),
-  leg('out_back', OUT, 1.0, 0.2, bandsAt([[0, p[0], 1], [0.55, p[1], 0.85]]), 1),
+  ...leg('in_back', 180, 1.33, LEG_BACK, bandsAt([[0, p[0], 1], [0.55, p[1], 0.85]]), 1, 0),
+  ...leg('out_back', OUT_DEG, 1.08, LEG_BACK, bandsAt([[0, p[0], 1], [0.55, p[1], 0.85]]), 1, STAR_AT),
   ...fan(p, true),
-  leg('in', IN, 1.22, 0.13, bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 1]]), 2),
-  leg('out', OUT, 0.97, 0.13, bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]), 2),
+  ...leg('in', 180, 1.22, LEG, bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 1]]), 2, 0),
+  ...leg('out', OUT_DEG, 0.98, LEG, bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]), 2, STAR_AT),
   ...fan(p, false),
   // Contact star: amber on a dark outline star, pops past full size on frame 1, gone by frame 3; a white star core.
   em({
-    id: 'star_back', phase: 'impact', lifetime: 0.08, size: 1.15, rotation: 15,
+    id: 'star_back', phase: 'impact', bursts: [{ time: STAR_AT, count: 1 }], lifetime: 0.08, size: 1.15, rotation: 15,
     colorOverLifetime: bandsAt([[0, p[0], 1], [0.6, p[1], 0.9]]), sizeOverLifetime: STAR_POP,
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
   }),
   em({
-    id: 'star', phase: 'impact', lifetime: 0.08, size: 0.97, rotation: 15,
+    id: 'star', phase: 'impact', bursts: [{ time: STAR_AT, count: 1 }], lifetime: 0.08, size: 0.97, rotation: 15,
     colorOverLifetime: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]), sizeOverLifetime: STAR_POP,
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
   }),
   em({
-    id: 'core', phase: 'impact', lifetime: 0.07, size: 0.5, rotation: 15,
+    id: 'core', phase: 'impact', bursts: [{ time: STAR_AT, count: 1 }], lifetime: 0.07, size: 0.5, rotation: 15,
     colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.4, p[4], 1]]),
     sizeOverLifetime: [[0, 1.2], [0.4, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
@@ -109,7 +128,7 @@ const grads = Object.fromEntries(BASE.map((e) => [e.id, e.colorOverLifetime])) a
 export default defineEffect({
   id: 'impact/ricochet',
   style: 'toon',
-  taxonomy: { role: 'impact', attach: ['point', 'unit'], lifecycle: 'one_shot', intensity: 'basic', perf: 'mobile' },
+  taxonomy: { role: 'impact', attach: ['point', 'unit'], lifecycle: 'one_shot', intensity: 'basic', perf: 'pc' },
   duration: 0.4,
   seed: 1,
   phases: [

@@ -107,7 +107,7 @@ jobs:
       - detail: valid FXIR
         name: schema
         status: pass
-      - detail: within the mobile budget (guess)
+      - detail: within the pc budget (guess)
         name: budget
         status: pass
       - detail: all phases entered; exactly one hit
@@ -122,7 +122,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 2.27% on light vs 2.55% on dark (need >=
+      - detail: "peak frame_02.png: coverage 1.95% on light vs 2.18% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -130,9 +130,9 @@ jobs:
     key:
       id: impact/ricochet
       style: toon
-    renderedHash: bcb3df1156364007c94f17eea90a13b548afe207f8bae8dbe6bb79434cfe4577
+    renderedHash: 1e4b01b3a3794ed9ecac591e80d9953299d3b171883b8544293803bda9356c34
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - explosion/airburst:fire:toon:damage
       - explosion/airburst:physical:toon:damage
