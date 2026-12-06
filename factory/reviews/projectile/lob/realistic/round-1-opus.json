@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:10:12.952Z",
+  "critic": "opus",
+  "fxHash": "5a3c13d0ea08c42beb30a0e5a16fdbc7d603b3ffebe8b02add3a32e5a2bb7317",
+  "key": {
+    "id": "projectile/lob",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/lob",
+    "fixes": [
+      {
+        "change": "Re-anchor the impact flash to the landing point and stretch it along the fall direction; frame 6 shows a flat white horizontal smear offset below-left of the projectile.",
+        "criterion": "technical",
+        "layer": "flash"
+      },
+      {
+        "change": "Desaturate the frame 7 burst toward blackbody (white-yellow core, dull orange, soot) and, for water, remove the flat disc at the splash foot (frames 6-9) and fade the splash instead of cutting it at frame 9-10.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Arc trail of smoke reads well (frames 3-6) and smoke lingers to frame 12. The hit flash in frame 6 is a flat horizontal white smear offset from the landing point, and the frame 7 burst is a saturated orange blob. Water: a flat disc sits under the splash (frames 6-9) and the splash pops off between frames 9 and 10.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
