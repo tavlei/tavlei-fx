@@ -26,27 +26,27 @@ const H = 9;
 const UP = 5;
 
 const look = (p: Palette): Record<string, Gradient> => {
-  const flame = g([[0, p[4], 0.75], [0.15, p[3], 0.8], [0.38, '#e07a30', 0.7], [0.62, '#9a4424', 0.5], [0.85, '#5a4a44', 0.28], [1, '#5a4a44', 0]]);
+  const flame = g([[0, p[4], 0.75], [0.15, '#f4c486', 0.8], [0.38, '#d08048', 0.7], [0.62, '#86503a', 0.5], [0.85, '#5a4c46', 0.28], [1, '#5a4c46', 0]]);
   return {
     // Ground and residue.
     ground_glow: g([[0, p[1], 0], [0.6, p[2], 0.55], [1, p[3], 0.8]]),
     scorch: g([[0, '#1c1412', 0], [0.04, '#1c1412', 0.85], [0.75, '#1c1412', 0.7], [1, '#1c1412', 0]]),
     smoulder: g([[0, p[3], 0.85], [0.2, p[2], 0.8], [0.5, '#7a2a10', 0.6], [1, '#2a1e1a', 0]]),
-    creep: g([[0, '#5a504a', 0], [0.3, '#5a504a', 0.65], [1, '#5a504a', 0]]),
+    creep: g([[0, '#5a504a', 0], [0.3, '#5a504a', 0.55], [1, '#5a504a', 0]]),
     skirt: g([[0, '#6a5e56', 0], [0.08, '#6a5e56', 0.65], [0.6, '#5e5650', 0.35], [1, '#5e5650', 0]]),
-    soot: g([[0, '#5a4e48', 0], [0.25, '#5a4e48', 0.7], [0.55, '#5e5650', 0.55], [1, '#66605c', 0]]),
-    soot_late: g([[0, '#4a3e38', 0], [0.08, '#4a3e38', 0.7], [0.5, '#504844', 0.5], [1, '#5c5652', 0]]),
+    soot: g([[0, '#5a4e48', 0], [0.25, '#5a4e48', 0.5], [0.55, '#5e5650', 0.36], [1, '#66605c', 0]]),
+    soot_late: g([[0, '#4a3e38', 0], [0.08, '#4a3e38', 0.5], [0.5, '#504844', 0.34], [1, '#5c5652', 0]]),
     haze: g([[0, '#ffffff', 0], [0.1, '#ffffff', 0.7], [0.85, '#ffffff', 0.7], [1, '#ffffff', 0]]),
     // Column.
     body: flame,
     body_rise: flame,
-    licks: g([[0, p[4], 0.8], [0.2, p[3], 0.85], [0.5, p[2], 0.7], [0.8, '#7a3418', 0.35], [1, '#3a2e2a', 0]]),
-    licks_off: g([[0, p[3], 0.75], [0.3, p[2], 0.65], [0.7, '#7a3418', 0.35], [1, '#3a2e2a', 0]]),
+    licks: g([[0, p[4], 0.8], [0.2, '#f4c486', 0.85], [0.5, '#d08048', 0.7], [0.8, '#7a4430', 0.35], [1, '#3a2e2a', 0]]),
+    licks_off: g([[0, '#f4c486', 0.75], [0.3, '#d08048', 0.65], [0.7, '#7a4430', 0.35], [1, '#3a2e2a', 0]]),
     hot: g([[0, '#ffffff', 0.8], [0.3, p[4], 0.6], [0.7, p[3], 0.3], [1, p[2], 0]]),
     // Eruption.
     flash_back: g([[0, '#7a2a10', 0.9], [0.5, '#5a2a18', 0.5], [1, '#3a2a24', 0]]),
     flash: g([[0, '#ffffff', 1], [0.35, p[4], 0.9], [0.7, p[3], 0.5], [1, p[2], 0]]),
-    burst: g([[0, p[3], 1], [0.15, p[3], 1], [0.45, p[2], 0.85], [0.75, '#7a3418', 0.45], [1, '#3a2e2a', 0]]),
+    burst: g([[0, p[4], 1], [0.15, '#f6c27e', 1], [0.45, '#d07a44', 0.85], [0.75, '#7a4a36', 0.45], [1, '#3a2e2a', 0]]),
     sparks: g([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]]),
     debris: g([[0, p[3], 1], [0.2, p[2], 1], [0.45, '#6a4a38', 1], [0.85, '#5a4638', 1], [1, '#5a4638', 0]]),
     embers: g([[0, p[4], 0], [0.1, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]]),
@@ -59,7 +59,7 @@ const once = (time = 0) => ({ loop: false, rate: 0, speed: 0, maxParticles: 2, b
 const column = (radius: number) => ({ procedural: 'cone' as const, radiusBottom: radius, radiusTop: radius * 1.25, height: H, segments: 32 });
 
 /** Spark jets thrown out of the eruption: id and velocity (m/s). */
-const JETS: [string, Vec3][] = [['sparks', [2.4, 4.6, 0.4]], ['sparks_b', [-2.6, 4.2, -0.3]], ['sparks_c', [0.4, 5.6, 1.2]]];
+const JETS: [string, Vec3][] = [['sparks', [2.2, 4.0, 0.4]], ['sparks_b', [-2.4, 3.7, -0.3]], ['sparks_c', [0.4, 4.6, 1.2]]];
 for (const [id] of JETS.slice(1)) LOOK[id] = LOOK.sparks!;
 
 const emitters: Emitter[] = [
@@ -82,14 +82,15 @@ const emitters: Emitter[] = [
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1.3, material: 'cloud', order: -2 },
   },
   {
-    id: 'creep', phase: 'anticipation', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 8 }], maxParticles: 10,
-    lifetime: [0.5, 0.6], speed: [-1.6, -1.0], size: [0.7, 0.9], rotation: [0, 360], shape: { type: 'circle', radius: 1.3 },
-    space: 'world', velocity: [0, 0.15, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 1], [1, 0.7]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
+    id: 'creep', phase: 'anticipation', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 7 }, { time: 0.12, count: 5 }], maxParticles: 14,
+    lifetime: [0.4, 0.62], speed: [-0.9, -0.2], size: [0.7, 1.3], rotation: [0, 360], shape: { type: 'circle', radius: 0.9 },
+    space: 'world', velocity: [0, 0.05, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 0.85]],
+    // Lying on the ground: overlapping flat swells of dust drawn in toward the spot, not a ring of standing puffs.
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
   },
   {
-    id: 'skirt', phase: 'release', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0.02, count: 12 }], maxParticles: 14,
-    lifetime: [1.2, 1.6], speed: [0.9, 1.5], size: [0.7, 0.95], rotation: [0, 360], shape: { type: 'circle', radius: 0.4 },
+    id: 'skirt', phase: 'release', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0.02, count: 12 }, { time: 0.08, count: 8 }], maxParticles: 22,
+    lifetime: [0.9, 1.6], speed: [0.15, 1.0], size: [0.5, 1.0], rotation: [0, 360], shape: { type: 'circle', radius: 0.4 },
     space: 'world', velocity: [0, 0.2, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.5]], collision: { plane: 'ground', bounce: 0, dampen: 0.5, lifetimeLoss: 0 },
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
@@ -97,7 +98,7 @@ const emitters: Emitter[] = [
   {
     // Soot boiling off the column and climbing out of the frame; it slows as it rises.
     id: 'soot', phase: 'hold', anchor: 'target', loop: true, rate: 14, bursts: [{ time: 0, count: 4 }], maxParticles: 40,
-    lifetime: [1.4, 1.7], speed: [0.4, 0.9], size: [0.9, 1.2], rotation: [0, 360], shape: { type: 'circle', radius: 0.6 },
+    lifetime: [1.4, 1.7], speed: [0.2, 0.7], size: [0.6, 1.2], rotation: [0, 360], shape: { type: 'circle', radius: 0.3 },
     space: 'world', velocity: [0, 1.4, 0], gravity: 0.6, colorOverLifetime: [], noise: { strength: 0.3, frequency: 0.8, scrollSpeed: 0.4, octaves: 2 },
     sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.5]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
@@ -126,8 +127,8 @@ const emitters: Emitter[] = [
   {
     // The eruption's first rise: the same flame shooting up out of the ground.
     id: 'body_rise', phase: 'release', anchor: 'target', loop: true, rate: 150, bursts: [{ time: 0, count: 16 }], maxParticles: 60,
-    lifetime: [0.4, 0.5], speed: [0.1, 0.5], size: [0.8, 0.95], rotation: [0, 360], shape: { type: 'circle', radius: 0.25 },
-    space: 'world', velocity: [0, UP * 1.2, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.45], [0.4, 0.9], [1, 1.3]],
+    lifetime: [0.36, 0.46], speed: [0.1, 0.5], size: [0.8, 0.95], rotation: [0, 360], shape: { type: 'circle', radius: 0.25 },
+    space: 'world', velocity: [0, UP * 1.05, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.45], [0.4, 0.9], [1, 1.3]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.4, material: 'flame' },
   },
   {

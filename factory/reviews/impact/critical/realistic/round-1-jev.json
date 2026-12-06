@@ -1,96 +1,96 @@
 {
   "v": 1,
-  "at": "2026-12-06T09:52:01.092Z",
+  "at": "2026-12-06T10:35:42.257Z",
   "critic": "jev",
   "detail": {
-    "latencyMs": 2580,
+    "latencyMs": 312,
     "noul": {
-      "all_primary_brightest": 0.73,
-      "defect_frame_edge": 0.18,
-      "defect_light_vanishes": 0.83,
-      "defect_white_mass": 0.86,
-      "light_bg_ok": 0.22,
-      "real_blackbody": 0.23,
-      "real_haze_subtle": 0.6,
-      "real_no_gamey_ring": 0.9,
-      "real_smoke_lit_soft": 0.77,
-      "real_smoke_outlives": 0.96
+      "all_primary_brightest": 0.76,
+      "defect_frame_edge": 0.2,
+      "defect_light_vanishes": 0.61,
+      "defect_white_mass": 0.9,
+      "light_bg_ok": 0.36,
+      "real_blackbody": 0.17,
+      "real_haze_subtle": 0.61,
+      "real_no_gamey_ring": 0.91,
+      "real_smoke_lit_soft": 0.8,
+      "real_smoke_outlives": 0.95
     },
     "scoreConfidence": {
-      "layering_richness": 0.8,
-      "readability": 0.58,
+      "layering_richness": 0.77,
+      "readability": 0.6,
       "style_fidelity": 0.57,
-      "technical": 0.22,
-      "timing_weight": 0.47,
-      "value_colour": 0.12
+      "technical": 0.28,
+      "timing_weight": 0.52,
+      "value_colour": 0.14
     },
     "scoreFinal": {
-      "layering_richness": 7.405,
-      "readability": 4.455,
-      "style_fidelity": 7.3,
-      "technical": 6.54,
-      "timing_weight": 8.035,
-      "value_colour": 3.125
+      "layering_richness": 7.315,
+      "readability": 4.93,
+      "style_fidelity": 7.63,
+      "technical": 6.885,
+      "timing_weight": 8.14,
+      "value_colour": 2.93
     },
     "scorePositions": {
-      "layering_richness": 7.405,
-      "readability": 5.7,
-      "style_fidelity": 7.3,
-      "technical": 6.54,
-      "timing_weight": 8.035,
-      "value_colour": 5.705
+      "layering_richness": 7.315,
+      "readability": 5.845,
+      "style_fidelity": 7.63,
+      "technical": 6.885,
+      "timing_weight": 8.14,
+      "value_colour": 5.63
     },
     "scoreProbabilities": {
       "layering_richness": {
         "2": 0,
         "4": 0.01,
-        "6": 0.13,
-        "9": 0.09,
-        "7.5": 0.77
+        "6": 0.18,
+        "9": 0.08,
+        "7.5": 0.73
       },
       "readability": {
         "2": 0.01,
-        "4": 0.28,
-        "6": 0.52,
+        "4": 0.23,
+        "6": 0.54,
         "9": 0.01,
-        "7.5": 0.18
+        "7.5": 0.21
       },
       "style_fidelity": {
         "2": 0,
         "4": 0.04,
-        "6": 0.24,
-        "9": 0.2,
+        "6": 0.13,
+        "9": 0.31,
         "7.5": 0.52
       },
       "technical": {
-        "2": 0.04,
-        "4": 0.19,
-        "6": 0.24,
-        "9": 0.19,
-        "7.5": 0.34
+        "2": 0.03,
+        "4": 0.15,
+        "6": 0.21,
+        "9": 0.26,
+        "7.5": 0.35
       },
       "timing_weight": {
         "2": 0,
         "4": 0.01,
-        "6": 0.09,
-        "9": 0.47,
-        "7.5": 0.43
+        "6": 0.07,
+        "9": 0.52,
+        "7.5": 0.4
       },
       "value_colour": {
-        "2": 0.03,
-        "4": 0.5,
-        "6": 0.15,
-        "9": 0.23,
-        "7.5": 0.09
+        "2": 0.04,
+        "4": 0.51,
+        "6": 0.13,
+        "9": 0.22,
+        "7.5": 0.1
       }
     },
     "usage": {
-      "costUsd": 0.000268464,
-      "inputTokens": 6392,
+      "costUsd": 0.000268716,
+      "inputTokens": 6398,
       "outputTokens": 311
     }
   },
-  "fxHash": "63551d4d326519ffe5b158d5ad5e9fbd566ee3b2e8418beb9757b90a06744b59",
+  "fxHash": "ecb09672b3e700864974f8b2431d5acd69419f3fcaddeea21b4b2eca1f0b2417",
   "key": {
     "id": "impact/critical",
     "style": "realistic"
@@ -105,7 +105,7 @@
         "layer": null
       },
       {
-        "change": "Jev scored readability 4 of 10: review the frames for that criterion and raise it",
+        "change": "Jev scored readability 5 of 10: review the frames for that criterion and raise it",
         "criterion": "readability",
         "layer": null
       },
@@ -116,13 +116,13 @@
       }
     ],
     "light_bg_ok": false,
-    "mean": 6,
+    "mean": 6.3,
     "notes": "Jev first filter (questions visual-tuned-light2-1024): rejected by the filter rule (low mean or a criterion too low). Jev gives probabilities, no text; see detail.",
     "round": 1,
     "scores": {
       "layering_richness": 7,
-      "readability": 4,
-      "style_fidelity": 7,
+      "readability": 5,
+      "style_fidelity": 8,
       "technical": 7,
       "timing_weight": 8,
       "value_colour": 3

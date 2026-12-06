@@ -40,21 +40,22 @@ const V = (G * HALF) / 2;
 const look = (p: Palette, el: string): Record<string, Gradient> => {
   const hot = el === 'fire' || el === 'lightning';
   const smoke = { fire: '#4a403a', lightning: '#3a3c54', ice: '#3e5a6c', poison: '#3a4a24', water: '#34506c' }[el]!;
+  const wake = { fire: '#4a403a', lightning: '#262840', ice: '#24384a', poison: '#28341a', water: '#1e3454' }[el]!;
   const on = (a: number, c: string) => g([[0, c, a], [1, c, a]]);
   return {
     spin_flare: g([[0, p[4], 0], [0.2, p[4], 1], [0.6, p[3], 0.5], [1, p[2], 0]]),
     spin_sparks: hot ? g([[0, p[4], 1], [0.4, p[3], 1], [1, p[2], 0]]) : g([[0, p[3], 1], [0.5, p[2], 1], [1, p[1], 0]]),
-    wake: g([[0, smoke, 0], [0.12, smoke, el === 'fire' ? 0.45 : 0.4], [0.55, smoke, 0.26], [1, smoke, 0]]),
+    // The wake is a shade darker than the hit smoke: thin, it still reads on a light background without glowing on dark.
+    wake: g([[0, wake, 0], [0.12, wake, 0.36], [0.55, wake, 0.24], [1, wake, 0]]),
     gas: only(el, ['poison'], g([[0, p[1], 0], [0.15, p[1], 0.45], [0.5, smoke, 0.32], [1, smoke, 0]])),
     licks: only(el, ['fire'], g([[0, p[4], 0.9], [0.2, p[3], 0.85], [0.5, '#b8743a', 0.55], [0.8, '#5a4a40', 0.25], [1, '#3a3430', 0]])),
     hit_smoke: g([[0, smoke, 0], [0.06, smoke, 0.85], [0.35, smoke, 0.6], [1, smoke, 0]]),
-    // Satellite ribbons: a dark sheath under a coloured tracer line (both fade along the trail).
-    sat_sheath: on(0.8, p[0]),
-    sat_body: on(0.9, p[1]),
-    core_shell: on(0.9, p[1]),
-    sat_trail: on(1, p[2]),
-    sat_glow: on(0.5, p[2]),
+    // Satellites: a faint smoke wisp along each half orbit, a darker rim, an element body and a white-hot point.
+    sat_sheath: on(0.22, smoke),
+    sat_body: on(0.95, p[0]),
+    sat_glow: on(1, p[2]),
     sat_head: on(1, p[4]),
+    core_shell: on(0.9, p[0]),
     core_glow: on(0.35, p[2]),
     core_body: on(1, p[3]),
     core: on(1, p[4]),
@@ -83,9 +84,9 @@ const SATS: [string, 1 | -1][] = [['hi', 1], ['lo', -1]];
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => {
   const l = look(p, k);
-  for (const [s] of SATS) for (const part of ['sheath', 'trail', 'body', 'glow', 'head']) l[`${s}_${part}`] = l[`sat_${part}`]!;
+  for (const [s] of SATS) for (const part of ['sheath', 'body', 'glow', 'head']) l[`${s}_${part}`] = l[`sat_${part}`]!;
   JETS.forEach((_, i) => { l[`sparks_${i}`] = l.hit_sparks!; l[`drops_${i}`] = l.hit_drops!; });
-  for (const id of ['sat_sheath', 'sat_trail', 'sat_body', 'sat_glow', 'sat_head', 'hit_sparks', 'hit_drops']) delete l[id];
+  for (const id of ['sat_sheath', 'sat_body', 'sat_glow', 'sat_head', 'hit_sparks', 'hit_drops']) delete l[id];
   return [k, l];
 }));
 const BASE = ELEMENTS.fire!;
@@ -94,7 +95,7 @@ const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticle
 const ride = { phase: 'travel' as const, anchor: 'projectile' as const, aim: true, loop: true, rate: 90, bursts: [],
   maxParticles: 6, lifetime: 0.025, speed: 0, shape: { type: 'point' as const }, space: 'local' as const, colorOverLifetime: [] };
 /** Rig distance from `from` to `to` (2 m). The satellites are world-space particles moving forward at the core's speed
- * (as projectile/bouncing does), so their ribbons are left behind in the world and draw the weave. */
+ * (as projectile/bouncing does), so their wisps are left behind in the world and draw the weave. */
 const SPAN = 2;
 /** One satellite's half orbits above (+1) or below (-1) the line; they swap sides every half orbit. */
 const sat = (side: 1 | -1) => ({
@@ -105,15 +106,15 @@ const sat = (side: 1 | -1) => ({
 const tail = (fade: number) => ({ lifetime: 1, width: [[0, 1], [0.5, 0.7], [1, 0.15]] as [number, number][],
   colorOverTrail: g([[0, '#ffffff', 1], [0.5, '#ffffff', fade], [1, '#ffffff', 0]]), minVertexDistance: 0 });
 
-// Draw order: wake and puffs (-1); ribbons, shed, sparks (0); satellites and core (1-2); flash on top (3).
+// Draw order: wake and puffs (-1); wisps, shed, sparks (0); satellites and core (1-2); flash on top (3).
 const emitters: Emitter[] = [
   {
     // Wake: soot, ozone haze, frost mist, gas or spray hanging along the flight line and drifting up.
     id: 'wake', phase: 'travel', anchor: 'projectile', loop: true, rate: 55, bursts: [], maxParticles: 60,
-    lifetime: [0.7, 1.0], speed: [0.05, 0.2], size: [0.24, 0.38], rotation: [0, 360],
+    lifetime: [0.7, 1.0], speed: [0.05, 0.2], size: [0.3, 0.46], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [0, 0.2, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.4], [0.4, 1], [1, 1.5]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'wisp', order: -1 },
   },
   {
     id: 'gas', phase: 'travel', anchor: 'projectile', loop: true, rate: 28, bursts: [], maxParticles: 24,
@@ -128,7 +129,7 @@ const emitters: Emitter[] = [
     lifetime: [1.0, 1.25], speed: [0.2, 0.5], size: [0.5, 0.75], bursts: [{ time: 0.01, count: 6 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.12 }, space: 'world', velocity: [-0.5, 0.4, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.4]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'wisp', order: -1 },
   },
   {
     id: 'licks', phase: 'travel', anchor: 'projectile', loop: true, rate: 40, bursts: [], maxParticles: 16,
@@ -137,13 +138,9 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.8]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
   },
-  // Satellite ribbons: a dark sheath under a coloured tracer line, each drawing its own half orbit.
-  ...SATS.flatMap(([s, side]): Emitter[] => [
-    { id: `${s}_sheath`, ...sat(side), size: 0.075, trail: tail(0.5),
-      render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1 } },
-    { id: `${s}_trail`, ...sat(side), size: 0.04, trail: tail(0.6),
-      render: { mode: 'billboard', texture: 'streak', blend: 'additive', intensity: 1.2 } },
-  ]),
+  // Satellite wakes: a faint smoke wisp left along each half orbit (no bright orbit line).
+  ...SATS.map(([s, side]): Emitter => ({ id: `${s}_sheath`, ...sat(side), size: 0.2, trail: tail(0.4),
+    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1 } })),
   {
     id: 'shed_hot', phase: 'travel', anchor: 'projectile', loop: true, rate: 60, bursts: [], maxParticles: 36,
     lifetime: [0.25, 0.45], speed: [0.6, 1.3], size: [0.016, 0.028], shape: { type: 'sphere', radius: 0.2 },
@@ -171,7 +168,7 @@ const emitters: Emitter[] = [
   },
   {
     // Core: a low glow, a short element body and a white-hot tracer point, the brightest thing in flight.
-    id: 'core_glow', ...ride, size: 0.42,
+    id: 'core_glow', ...ride, size: 0.32,
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: 1 },
   },
   {
@@ -183,20 +180,20 @@ const emitters: Emitter[] = [
     rotation: [0, 360], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
     render: { mode: 'billboard', texture: ARC, blend: 'additive', intensity: 1.1, material: 'clip', order: 1 },
   },
-  // Satellites: element glow and a white-hot head, swelling as they swing out and back.
+  // Satellites: embers stretched along their motion (a short tail behind each), a darker element rim under a hot
+  // element body and a white-hot point.
   ...SATS.flatMap(([s, side]): Emitter[] => [
-    // A darker element body under the glow, so the satellite keeps a silhouette on a light background.
-    { id: `${s}_body`, ...sat(side), size: 0.1, sizeOverLifetime: [[0, 0.8], [0.5, 1.15], [1, 0.8]],
-      render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 } },
-    { id: `${s}_glow`, ...sat(side), size: 0.2, sizeOverLifetime: [[0, 0.7], [0.5, 1.1], [1, 0.7]],
-      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: 2 } },
-    { id: `${s}_head`, ...sat(side), size: 0.09, sizeOverLifetime: [[0, 0.8], [0.5, 1.15], [1, 0.8]],
-      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.6, order: 2 } },
+    { id: `${s}_body`, ...sat(side), size: 0.17,
+      render: { mode: 'stretched', stretch: 0.014, texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 } },
+    { id: `${s}_glow`, ...sat(side), size: 0.13,
+      render: { mode: 'stretched', stretch: 0.012, texture: 'soft_circle', blend: 'additive', intensity: 1.6, order: 2 } },
+    { id: `${s}_head`, ...sat(side), size: 0.07,
+      render: { mode: 'stretched', stretch: 0.008, texture: 'soft_circle', blend: 'additive', intensity: 2.8, order: 2 } },
   ]),
   {
     // A darker element shell round the hot point: the core's silhouette on a light background.
-    id: 'core_shell', ...ride, size: 0.2,
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 },
+    id: 'core_shell', ...ride, size: 0.2, velocity: [1, 0, 0],
+    render: { mode: 'stretched', stretch: 0.3, texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
     id: 'core', ...ride, size: 0.12,
@@ -281,6 +278,11 @@ export default defineEffect({
       { node: 'soft', distance: 0.3 },
     ] },
     clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }] },
+    // Wake: a softer warp with no erosion, so overlapping puffs merge into one continuous wisp (no beads).
+    wisp: { nodes: [
+      { node: 'distortion', strength: 0.2, scale: 0.8, scroll: [0, 0.1] },
+      { node: 'soft', distance: 0.3 },
+    ] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! })),
   lights: [

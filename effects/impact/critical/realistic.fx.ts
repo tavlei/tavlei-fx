@@ -14,7 +14,7 @@ const N = ['#26262b', '#6b6b73', '#a8a8b0', '#dcdce0', '#fafafc'] as const;
 /** Cool slate ramp: dark outline, mid body, light, near-white core. */
 const S = { dark: '#2c3340', deep: '#46505f', mid: '#6c7889', light: '#aeb9c8', pale: '#dbe2ec', white: '#f6f9fd' } as const;
 /** Dust: blue-grey, below the hit in value and saturation. */
-const DUST = ['#3e4652', '#525c6a', '#6a7482'] as const;
+const DUST = ['#3a4454', '#4e5a6c', '#66748a'] as const;
 
 /** The line of the blow: in from the upper left, out to the lower right (and a little toward the camera). */
 const BLOW: Vec3 = [0.86, -0.42, 0.28];
@@ -74,27 +74,27 @@ const emitters: Emitter[] = [
   {
     // Pinch (anticipation): a cool glint that tightens on the contact for a few frames before the blow lands.
     id: 'pinch', phase: 'impact', anchor: 'target', ...one(0), space: 'world',
-    lifetime: AT + 0.01, size: 0.8,
-    colorOverLifetime: [{ t: 0, color: S.light, a: 0 }, { t: 0.5, color: S.pale, a: 0.5 }, { t: 1, color: S.white, a: 0.9 }],
-    sizeOverLifetime: [[0, 1], [1, 0.25]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.2, order: 1 },
+    lifetime: AT + 0.01, size: 0.22, velocity: [BLOW[0] * 0.5, BLOW[1] * 0.5, 0],
+    colorOverLifetime: [{ t: 0, color: S.light, a: 0 }, { t: 0.5, color: S.pale, a: 0.6 }, { t: 1, color: S.white, a: 1 }],
+    sizeOverLifetime: [[0, 0.4], [1, 1]],
+    render: { mode: 'stretched', stretch: 1.2, texture: 'soft_circle', blend: 'additive', intensity: 1.6, order: 1 },
   },
   {
     // Shell: darker slate lobes under the flash along the blow, so the peak keeps a ragged shape on a light ground.
     id: 'shell', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 5,
-    lifetime: [0.1, 0.13], speed: [0.1, 0.5], size: [0.38, 0.55], bursts: [{ time: AT, count: 6 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.12 }, space: 'world', velocity: [-BLOW[0] * 4, -BLOW[1] * 4, 0],
-    colorOverLifetime: [{ t: 0, color: S.deep, a: 0.95 }, { t: 0.5, color: S.deep, a: 0.7 }, { t: 1, color: S.dark, a: 0 }],
-    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: 1 },
+    lifetime: [0.18, 0.24], speed: [0.3, 0.9], size: [0.7, 0.95], bursts: [{ time: AT, count: 8 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.24 }, space: 'world', velocity: [-BLOW[0] * 1.1, -BLOW[1] * 1.1, 0],
+    colorOverLifetime: [{ t: 0, color: S.deep, a: 0.95 }, { t: 0.3, color: S.deep, a: 0.9 }, { t: 0.7, color: S.dark, a: 0.5 }, { t: 1, color: S.dark, a: 0 }],
+    sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.15]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: 0 },
   },
   {
     // Flash: one ragged soft flash stretched along the blow, two frames.
     id: 'flash', phase: 'impact', anchor: 'target', ...one(AT), space: 'world',
-    lifetime: 0.15, size: 0.34, velocity: [BLOW[0] * 8, BLOW[1] * 8, 0],
-    colorOverLifetime: [{ t: 0, color: S.white, a: 1 }, { t: 0.45, color: S.pale, a: 0.8 }, { t: 1, color: S.light, a: 0 }],
+    lifetime: 0.2, size: 0.5, velocity: [BLOW[0] * 6, BLOW[1] * 6, 0],
+    colorOverLifetime: [{ t: 0, color: S.white, a: 1 }, { t: 0.3, color: S.pale, a: 1 }, { t: 0.65, color: S.light, a: 0.7 }, { t: 1, color: S.mid, a: 0 }],
     sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.7]],
-    render: { mode: 'stretched', stretch: 0.12, texture: 'soft_circle', blend: 'alpha', intensity: 1.5, material: 'cloud', order: 1 },
+    render: { mode: 'stretched', stretch: 0.1, texture: 'soft_circle', blend: 'alpha', intensity: 1.5, material: 'cloud', order: 1 },
   },
   {
     // Flecks: short fast flecks off the contact in uneven directions, one to two frames.
@@ -105,7 +105,7 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.035, texture: 'spark', blend: 'alpha', intensity: 1.3, order: 1 },
   },
   // Main jet out the far side of the blow, long and dense; a short spray kicked back up the other way.
-  jet('jet', 36, [3.8, 1.0, 0.8], [0.4, 2.0], [0.35, 0.65], [0.045, 0.065], 0.06, AT),
+  jet('jet', 48, [3.8, 1.0, 0.8], [0.4, 2.0], [0.35, 0.65], [0.045, 0.07], 0.075, AT),
   jet('jet_low', 16, [3.0, -0.4, 0.5], [0.3, 1.2], [0.25, 0.45], [0.04, 0.055], 0.05, AT + 0.01),
   jet('kick', 12, [-1.8, 2.8, -0.3], [0.2, 1.0], [0.25, 0.45], [0.036, 0.05], 0.045, AT + 0.015),
   {

@@ -37,14 +37,14 @@ const look = (p: Palette): Record<string, Gradient> => ({
   snap_core: g([[0, '#ffffff', 1], [0.5, p[4], 1], [1, p[4], 0.8]]),
   snap_glow: g([[0, p[3], 0.8], [0.4, p[2], 0.5], [1, p[2], 0]]),
   snap_bloom: g([[0, p[2], 0.35], [0.35, p[1], 0.25], [1, p[1], 0]]),
-  core: g([[0, p[4], 1], [1, p[4], 1]]),
-  body: g([[0, p[3], 1], [1, p[3], 1]]),
-  sleeve: g([[0, '#a3200c', 0.95], [1, '#a3200c', 0.95]]),
+  core: g([[0, '#ffffff', 1], [1, '#ffffff', 1]]),
+  body: g([[0, '#ffe6bc', 0.9], [1, '#ffe6bc', 0.9]]),
+  sleeve: g([[0, '#94402a', 0.9], [1, '#94402a', 0.9]]),
   snap_sheath: g([[0, '#a3200c', 1], [0.6, '#a3200c', 0.9], [1, '#a3200c', 0.6]]),
   bloom: g([[0, p[1], 0.2], [1, p[1], 0.2]]),
   haze: g([[0, '#ffffff', 0], [0.1, '#ffffff', 0.7], [0.9, '#ffffff', 0.7], [1, '#ffffff', 0]]),
-  core_off: g([[0, p[4], 1], [0.5, p[3], 0.7], [1, p[2], 0]]),
-  sleeve_off: g([[0, '#a3200c', 0.9], [1, '#a3200c', 0]]),
+  core_off: g([[0, '#ffffff', 0.8], [0.4, p[3], 0.35], [1, p[2], 0]]),
+  sleeve_off: g([[0, '#94402a', 0.6], [0.5, '#94402a', 0.15], [1, '#94402a', 0]]),
   muzzle: g([[0, p[3], 0.9], [1, p[3], 0.9]]),
   muzzle_hot: g([[0, p[4], 1], [1, p[4], 1]]),
   hit_flash_back: g([[0, '#7a2a10', 1], [0.5, p[1], 0.6], [1, p[1], 0]]),
@@ -117,10 +117,10 @@ const emitters: Emitter[] = [
     id: 'haze', phase: 'hold', ...along, ...one(), lifetime: HOLD, size: 1, colorOverLifetime: [],
     render: { mode: 'mesh', mesh: tube(0.16), texture: 'disc', blend: 'alpha', intensity: 1, material: 'heat_haze' },
   },
-  held('bloom', 0.085, 'additive', 1),
-  held('sleeve', 0.04, 'alpha', 1, 'shimmer'),
-  held('body', 0.018, 'additive', 1.5),
-  held('core', 0.008, 'additive', 2.6),
+  held('bloom', 0.06, 'additive', 1),
+  held('sleeve', 0.034, 'alpha', 1, 'breakup'),
+  held('body', 0.017, 'additive', 1.6),
+  held('core', 0.0095, 'additive', 3),
   // Release: the beam snaps on overbright with a glow down its whole length.
   {
     id: 'snap_bloom', phase: 'release', ...along, ...one(), lifetime: 0.2, size: 1, colorOverLifetime: [],
@@ -141,11 +141,11 @@ const emitters: Emitter[] = [
   },
   // Dissipation: the beam thins to a thread and goes.
   {
-    id: 'sleeve_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.16, size: 1, colorOverLifetime: [],
+    id: 'sleeve_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.1, size: 1, colorOverLifetime: [],
     render: { mode: 'mesh', mesh: tube(0.02), texture: 'disc', blend: 'alpha', intensity: 1.2 },
   },
   {
-    id: 'core_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.24, size: 1, colorOverLifetime: [],
+    id: 'core_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.12, size: 1, colorOverLifetime: [],
     render: { mode: 'mesh', mesh: tube(0.006), texture: 'disc', blend: 'additive', intensity: 2.2 },
   },
   // Muzzle: a small hot point on the emitter with a short glare along the beam.
@@ -205,14 +205,14 @@ const emitters: Emitter[] = [
   {
     // Stretched up and down the target's face: the beam splashing on the surface.
     id: 'hit_flash_back', phase: 'release', anchor: 'target', ...one(), lifetime: 0.16, size: 0.3,
-    shape: { type: 'point' }, space: 'world', velocity: [0, 0.3, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.05]],
-    render: { mode: 'stretched', stretch: 2.2, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+    shape: { type: 'point' }, space: 'world', rotation: [0, 360], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.05]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'breakup' },
   },
   {
-    id: 'hit_flash', phase: 'release', anchor: 'target', ...one(), lifetime: 0.15, size: 0.2,
-    shape: { type: 'point' }, space: 'world', velocity: [0, 0.3, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.9]],
-    render: { mode: 'stretched', stretch: 2, texture: 'soft_circle', blend: 'additive', intensity: 2.6, order: 1 },
+    id: 'hit_flash', phase: 'release', anchor: 'target', ...one(), lifetime: 0.12, size: 0.2,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.7]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.6, order: 1 },
   },
   {
     id: 'hit_burst', phase: 'release', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 34 }], maxParticles: 40,
@@ -251,6 +251,12 @@ export default defineEffect({
     ] },
     // A beam band whose edges wobble in the heat.
     shimmer: { nodes: [{ node: 'distortion', strength: 0.03, scale: 3, scroll: [0, 2.5] }] },
+    // The beam's outer falloff: heat-wobbled and broken up by scrolling noise, so it is never a flat cylinder.
+    breakup: { nodes: [
+      { node: 'distortion', strength: 0.05, scale: 3, scroll: [0, 2.5] },
+      { node: 'noise', scale: 1.4, scroll: [0, 3], octaves: 2, seed: 3 },
+      { node: 'ramp', input: 'mask', gradient: g([[0, '#6a3220', 0.5], [0.5, '#8a3a24', 0.9], [1, '#b05a36', 1]]) },
+    ] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.008, scale: 4, scroll: [0, 1.2], source: 'noise' }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: LOOK[e.id]! })),

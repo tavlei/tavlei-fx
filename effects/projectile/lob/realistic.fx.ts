@@ -5,8 +5,8 @@
 // leaving its element hanging on the arc (fire: flame licks that turn to grey-brown smoke and falling embers; poison:
 // sickly green gas and falling drips; water: thin spray mist and falling droplets). Impact (its own silhouette: a low,
 // wide splat, no ring, no star): a short ragged flash; a burst thrown up and out low (fire: ragged blackbody flame
-// lumps, white-yellow to dull orange to soot, with a dark red-brown edge; water: a generated splash crown,
-// textures/flipbooks/k6lite/water_splash_r5_s702.png, untinted; poison: lumpy green gas) over soft body lumps in the
+// lumps, pale yellow to dull orange-brown to soot, with a dark red-brown edge; water: a crown of droplets and thin
+// sheet tongues thrown up that fall back, no ground disc; poison: lumpy green gas) over soft body lumps in the
 // element colour; gobs and drops thrown up in arcs that fall and skip; and a cloud that hangs
 // and thins out last (soot, green gas, mist). Each element switches on its own flavour layers; the others keep them at
 // zero alpha. Numbers are art, tuned by eye on the renders; none is a target.
@@ -22,7 +22,6 @@ const RAMPS: Record<string, Palette> = {
 };
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const only = (el: string, els: string[], gr: Gradient): Gradient => (els.includes(el) ? gr : gr.map((k) => ({ ...k, a: 0 })));
-const SPLASH = { file: 'textures/flipbooks/k6lite/water_splash_r5_s702.png' } as const;
 
 const RELEASE = 0.16;
 const HIT = 0.82;
@@ -34,8 +33,8 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
   // Shell: the glob's body (fire: charred pitch with a red glow; poison: dark green slime; water: deep blue water).
   const shell = fire ? '#4a1a0e' : water ? p[1] : '#2f5a12';
   // Cloud tint: soot (fire), sickly grey-green gas (poison), pale blue-grey mist (water); low saturation.
-  const cloud = fire ? '#4a423c' : water ? '#4e6c88' : '#4a5c36';
-  const cloudLit = fire ? '#6e6660' : water ? '#6e8ca6' : '#62744a';
+  const cloud = fire ? '#4a423c' : water ? '#3e5a74' : '#4a5c36';
+  const cloudLit = fire ? '#6e6660' : water ? '#56728c' : '#62744a';
   return {
     swell: g([[0, shell, 0], [0.3, shell, 0.95], [1, shell, 1]]),
     swell_core: g([[0, p[3], 0], [0.5, p[3], 0.8], [1, p[4], 1]]),
@@ -49,14 +48,15 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     drops: fire
       ? g([[0, p[4], 1], [0.3, p[3], 1], [0.8, p[2], 0.9], [1, p[1], 0]])
       : g([[0, p[3], 1], [0.3, p[2], 1], [0.8, p[1], 1], [1, p[1], 0]]),
-    hit_smoke: g([[0, cloud, 0], [0.08, cloudLit, fire ? 0.75 : water ? 0.5 : 0.75], [0.4, cloud, fire ? 0.55 : water ? 0.3 : 0.55], [1, cloud, 0]]),
+    hit_smoke: g([[0, cloud, 0], [0.08, cloudLit, fire ? 0.75 : water ? 0.6 : 0.75], [0.4, cloud, fire ? 0.55 : water ? 0.4 : 0.55], [1, cloud, 0]]),
     hit_body: fire
       ? g([[0, p[3], 0.95], [0.25, '#d0763a', 0.9], [0.5, '#7a4a30', 0.7], [1, '#4a403a', 0]])
       : water
         ? g([[0, p[4], 0.9], [0.3, p[3], 0.8], [0.6, '#6a9cc8', 0.5], [1, '#6a9cc8', 0]])
         : g([[0, p[3], 0.95], [0.25, p[2], 0.9], [0.55, '#4e7a24', 0.7], [1, '#4e6a3a', 0]]),
-    hit_burst: only(el, ['fire'], g([[0, p[4], 1], [0.15, p[3], 1], [0.4, '#d0763a', 0.9], [0.7, '#6a3a24', 0.7], [1, '#3e3430', 0]])),
-    hit_splash: only(el, ['water'], g([[0, '#ffffff', 0.75], [0.6, '#ffffff', 0.65], [1, '#ffffff', 0]])),
+    hit_burst: only(el, ['fire'], g([[0, p[4], 1], [0.15, '#f0cc94', 1], [0.4, '#b8845e', 0.9], [0.7, '#5e4436', 0.7], [1, '#3e3430', 0]])),
+    hit_crown: only(el, ['water'], g([[0, '#cfe6f4', 1], [0.2, '#7fa8c8', 1], [0.6, '#46729a', 0.95], [1, '#2a4a6e', 0]])),
+    hit_sheet: only(el, ['water'], g([[0, '#dcecf6', 0.85], [0.3, '#7ea6c6', 0.8], [0.7, '#4e769a', 0.5], [1, '#3e5a76', 0]])),
     hit_flash: fire ? g([[0, p[4], 1], [0.5, p[3], 0.7], [1, p[2], 0]]) : g([[0, water ? p[3] : p[2], 0.7], [0.5, p[2], 0.45], [1, p[1], 0]]),
     hit_gobs: fire
       ? g([[0, p[4], 1], [0.3, p[3], 1], [0.75, p[2], 0.9], [1, p[1], 0]])
@@ -172,11 +172,21 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.15, material: 'burst', order: 1 },
   },
   {
-    // Water: the generated splash crown, every frame played over its life (untinted).
-    id: 'hit_splash', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.75, size: 1.3,
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: SPLASH, blend: 'alpha', intensity: 1, material: 'clip' },
+    // Water: a crown of droplets thrown up and out of the splat, falling back and skipping.
+    id: 'hit_crown', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 30,
+    lifetime: [0.45, 0.7], speed: [0.3, 1.1], size: [0.05, 0.085], bursts: [{ time: 0, count: 18 }, { time: 0.03, count: 10 }],
+    shape: { type: 'circle', radius: 0.18 }, space: 'world', velocity: [0.2, 3.1, 0], gravity: 9.8,
+    collision: { plane: 'ground', bounce: 0.25, dampen: 0.5, lifetimeLoss: 0.5 }, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [1, 0.6]],
+    render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1.15, order: 1 },
+  },
+  {
+    // Water: thin sheet tongues shooting up out of the splat, thinning to mist as they fall back.
+    id: 'hit_sheet', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
+    lifetime: [0.3, 0.45], speed: [0.3, 0.9], size: [0.22, 0.32], bursts: [{ time: 0, count: 7 }],
+    shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0.15, 2.3, 0], gravity: 5, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.2]],
+    render: { mode: 'stretched', stretch: 0.1, texture: 'soft_circle', blend: 'alpha', intensity: 1.1, material: 'cloud', order: 1 },
   },
   // Gobs: hot gobs, slime drops or water drops thrown up in arcs, falling and skipping.
   ...JETS.map(([id, v]) => ({
@@ -188,11 +198,11 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched' as const, stretch: 0.05, texture: 'soft_circle', blend: 'alpha' as const, intensity: 1.2, order: 1 },
   })),
   {
-    // Flash: a short ragged flash where the glob lands, wider than tall.
-    id: 'hit_flash', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.1, size: 0.5,
-    shape: { type: 'point' }, space: 'world', velocity: [1.2, 0.2, 0], rotation: [0, 360], colorOverLifetime: [],
+    // Flash: a short ragged flash at the landing point, stretched back up along the fall.
+    id: 'hit_flash', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.1, size: 0.42,
+    shape: { type: 'point' }, space: 'world', velocity: [0.5, -0.9, 0], rotation: [0, 360], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.8]],
-    render: { mode: 'stretched', stretch: 0.25, texture: 'soft_circle', blend: 'additive', intensity: 2.2, material: 'cloud', order: 2 },
+    render: { mode: 'stretched', stretch: 0.3, texture: 'soft_circle', blend: 'additive', intensity: 2.2, material: 'cloud', order: 2 },
   },
 ];
 
@@ -228,8 +238,6 @@ export default defineEffect({
     ] },
     // The glob: a soft sprite warped into an irregular lump (no erosion: it stays solid).
     lump: { nodes: [{ node: 'distortion', strength: 0.18, scale: 1.4, scroll: [0.2, 0.3] }, { node: 'soft', distance: 0.2 }] },
-    // recolor: its own element keeps the clip's colour; any other element maps the clip's brightness onto its ramp.
-    clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }, { node: 'soft', distance: 0.3 }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! })),
   lights: [

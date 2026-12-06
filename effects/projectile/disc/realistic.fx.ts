@@ -37,19 +37,18 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
   const smoke = { fire: '#4a403a', lightning: '#3a3c54', ice: '#3e5a6c', poison: '#3a4a24', water: '#34506c' }[el]!;
   // Rim blur: the element's darkest stop, so the whirl keeps an edge on a light background.
   const rim = p[0];
-  // Scar: what stays in the cut (glowing metal for fire, charge for lightning, frost, acid, wet).
   return {
     spin_streak: g([[0, p[4], 0.9], [0.5, p[3], 0.6], [1, p[2], 0]]),
     spin_sparks: hot ? g([[0, p[4], 1], [0.4, p[3], 1], [1, p[2], 0]]) : g([[0, p[3], 1], [0.5, p[2], 1], [1, p[1], 0]]),
-    wake: g([[0, smoke, 0], [0.12, smoke, el === 'fire' ? 0.5 : 0.42], [0.55, smoke, 0.28], [1, smoke, 0]]),
+    wake: g([[0, smoke, 0], [0.12, smoke, el === 'fire' ? 0.34 : 0.3], [0.55, smoke, 0.2], [1, smoke, 0]]),
     licks: only(el, ['fire'], g([[0, p[4], 0.9], [0.2, p[3], 0.85], [0.5, '#b8743a', 0.55], [0.8, '#5a4a40', 0.25], [1, '#3a3430', 0]])),
     gas: only(el, ['poison'], g([[0, p[2], 0], [0.15, p[2], 0.55], [0.5, p[1], 0.4], [1, smoke, 0]])),
     streak: g([[0, p[2], 0], [0.03, p[2], 0.7], [0.97, p[2], 0.7], [1, p[2], 0]]),
     streak_core: g([[0, p[3], 0], [0.03, p[3], 0.75], [0.97, p[3], 0.75], [1, p[3], 0]]),
-    rim: g([[0, rim, 0.8], [1, rim, 0.8]]),
+    rim: g([[0, rim, 1], [1, rim, 1]]),
     blade: g([[0, p[2], 1], [1, p[2], 1]]),
-    edge: g([[0, p[3], 1], [1, p[3], 1]]),
-    body: g([[0, p[2], 0.55], [1, p[2], 0.55]]),
+    edge: g([[0, p[3], 0.9], [1, p[3], 0.9]]),
+    body: g([[0, p[4], 1], [1, p[4], 1]]),
     glow: g([[0, p[2], 0.22], [1, p[2], 0.22]]),
     hub: g([[0, p[4], 1], [1, p[4], 1]]),
     arc: only(el, ['lightning'], white([[0, 0], [0.1, 0.9], [0.9, 0.9], [1, 0]])),
@@ -64,7 +63,6 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     // A darker element body under the flash: the burst keeps its shape on a light background.
     hit_shell: g([[0, p[1], 0.85], [0.5, p[1], 0.6], [1, p[0], 0]]),
     hit_arc: only(el, ['lightning'], white([[0, 1], [0.5, 0.8], [1, 0]])),
-    scar: g([[0, p[4], 0], [0.08, p[4], 1], [0.3, p[3], 0.85], [0.7, p[2], 0.4], [1, p[1], 0]]),
     hit_flash: g([[0, '#ffffff', 1], [0.4, p[4], 0.9], [0.8, p[3], 0.3], [1, p[2], 0]]),
     hit_sparks: only(el, ['fire', 'lightning'], g([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 0.8], [1, p[1], 0]])),
     // Alpha streaks with a darker tail, so the spray reads on a light background too: ice glints, poison and water
@@ -106,18 +104,18 @@ const ribbon = (id: string, size: number, len: number, blend: 'alpha' | 'additiv
   trail: { lifetime: len / (FLIGHT + len), width: [[0, 1], [0.5, 0.6], [1, 0.1]], colorOverTrail: g([[0, '#ffffff', 1], [0.5, '#ffffff', 0.6], [1, '#ffffff', 0]]), minVertexDistance: 0 },
   render: { mode: 'billboard', texture: 'streak', blend, intensity: blend === 'additive' ? 1.3 : 1 },
 });
-const mesh = (blend: 'alpha' | 'additive', intensity: number, order: number, texture: 'ring' | 'soft_circle') =>
+const mesh = (blend: 'alpha' | 'additive', intensity: number, order: number, texture: 'soft_circle') =>
   ({ mode: 'mesh' as const, mesh: { procedural: 'quad' as const }, texture, blend, intensity, cull: 'none' as const, order });
 
 // Draw order: wake and puffs (-1); streak ribbons, sparks and drops (0); the flat blade meshes (1-3); hub, flash (4).
 const emitters: Emitter[] = [
   {
     // Wake: soot, ozone haze, frost mist, gas or spray hanging along the flight line and drifting up.
-    id: 'wake', phase: 'travel', anchor: 'projectile', loop: true, rate: 60, bursts: [], maxParticles: 60,
-    lifetime: [0.7, 1.0], speed: [0.05, 0.2], size: [0.26, 0.4], rotation: [0, 360],
+    id: 'wake', phase: 'travel', anchor: 'projectile', loop: true, rate: 110, bursts: [], maxParticles: 110,
+    lifetime: [0.7, 1.0], speed: [0.05, 0.2], size: [0.3, 0.46], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.06 }, space: 'world', velocity: [0, 0.2, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.4], [0.4, 1], [1, 1.5]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'wisp', order: -1 },
   },
   {
     // Poison: a thicker green gas peeling off the blade.
@@ -133,7 +131,7 @@ const emitters: Emitter[] = [
     lifetime: [1.0, 1.25], speed: [0.2, 0.5], size: [0.5, 0.75], bursts: [{ time: 0.01, count: 6 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [-0.5, 0.35, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.4]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'wisp', order: -1 },
   },
   {
     // Fire: flame licks peeling off the rim, cooling to soot.
@@ -172,16 +170,21 @@ const emitters: Emitter[] = [
     shape: { type: 'circle', radius: 0.15 }, space: 'world', gravity: 5, colorOverLifetime: [],
     render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2 },
   },
-  // The blade, flat and tilted: a translucent noise-broken saucer of element haze (spin flicker), a dark lip under the
-  // leading rim, the hot leading rim (motion-blurred, so it is brightest at the front) and a dimmer trailing rim.
-  { id: 'body', ...ride, size: 0.46, ...flat, render: { ...mesh('additive', 0.8, 1, 'soft_circle'), material: 'haze' } },
-  { id: 'rim', ...ride, size: 0.64, ...flat, render: { ...mesh('alpha', 1, 1, 'ring'), material: 'broken_dark' } },
-  { id: 'blade', ...ride, size: 0.56, ...flat, render: { ...mesh('alpha', 1, 2, 'ring'), material: 'broken' } },
-  { id: 'edge', ...ride, size: 0.53, ...flat, render: { ...mesh('additive', 1.8, 3, 'ring'), material: 'broken_fine' } },
+  // The blade, flat and tilted: no ring anywhere. A dark, tattered saucer edge under a tattered element-coloured blade
+  // (noise-warped soft discs re-rolled every spawn, so the outline flickers like a spinning, motion-blurred edge), a
+  // hot inner sheen, and a white-hot tracer smear through the hub.
+  { id: 'rim', ...ride, size: 0.6, ...flat, render: { ...mesh('alpha', 1, 1, 'soft_circle'), material: 'tatter' } },
+  { id: 'blade', ...ride, size: 0.54, ...flat, render: { ...mesh('additive', 1.5, 2, 'soft_circle'), material: 'tatter' } },
+  { id: 'edge', ...ride, size: 0.42, ...flat, render: { ...mesh('additive', 1.4, 3, 'soft_circle'), material: 'haze' } },
+  {
+    // The tracer: a short white-hot smear along the flight through the hub, the brightest part of the head.
+    id: 'body', ...ride, size: 0.09, velocity: [1, 0, 0],
+    render: { mode: 'stretched', stretch: 0.32, texture: 'streak', blend: 'additive', intensity: 2, order: 4 },
+  },
   {
     // A low glow round the blade (small, so it does not turn the head into an orb).
-    id: 'glow', ...ride, size: 0.55,
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
+    id: 'glow', ...ride, size: 0.7, ...flat,
+    render: mesh('additive', 1, 1, 'soft_circle'),
   },
   {
     // Lightning: crackling arcs round the blade from the generated arc flipbook, every frame of it.
@@ -192,12 +195,6 @@ const emitters: Emitter[] = [
   {
     // The hub: a small white-hot core, the brightest point of the head.
     id: 'hub', ...ride, size: 0.18, render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 3, order: 4 },
-  },
-  {
-    // Impact: the scar the blade cuts into the target, glowing and cooling, a little longer than the flash.
-    id: 'scar', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.55, size: 0.07, shape: { type: 'point' },
-    space: 'local', velocity: [0, 1, 0], colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: 0.5, texture: 'streak', blend: 'additive', intensity: 1.8, order: 4 },
   },
   {
     // Fire: a blackbody burst off the cut; others: a coloured puff of the element (mist, gas, spray, ozone).
@@ -275,23 +272,21 @@ export default defineEffect({
       { node: 'soft', distance: 0.3 },
     ] },
     clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }] },
-    // The spinning blade: soft rings broken by noise into arcs; re-rolled at a new angle every spawn, so they flicker
-    // like a motion-blurred saw edge, never a clean ring.
+    // Wake: a softer warp with no erosion, so overlapping puffs merge into one continuous wisp (no beads).
+    wisp: { nodes: [
+      { node: 'distortion', strength: 0.2, scale: 0.8, scroll: [0, 0.1] },
+      { node: 'soft', distance: 0.3 },
+    ] },
+    // The spinning blade: soft discs warped and eroded by noise into a tattered, flickering edge (never a clean ring).
+    tatter: { nodes: [
+      { node: 'distortion', strength: 0.35, scale: 1.6, scroll: [0, 0] },
+      { node: 'noise', scale: 1.8, scroll: [0, 0], octaves: 3, seed: 3 },
+      { node: 'dissolve', from: 0.1, to: 0.1, edge: 0.25, edgeColor: '#1a1410' },
+    ] },
     haze: { nodes: [
-      { node: 'noise', scale: 1.6, scroll: [0, 0], octaves: 2, seed: 9 },
-      { node: 'dissolve', from: 0.3, to: 0.3, edge: 0.25, edgeColor: '#ffffff' },
-    ] },
-    broken: { nodes: [
-      { node: 'noise', scale: 1.4, scroll: [0, 0], octaves: 2, seed: 3 },
-      { node: 'dissolve', from: 0.4, to: 0.4, edge: 0.15, edgeColor: '#ffe0a0' },
-    ] },
-    broken_dark: { nodes: [
-      { node: 'noise', scale: 1.2, scroll: [0, 0], octaves: 2, seed: 4 },
-      { node: 'dissolve', from: 0.35, to: 0.35, edge: 0.15, edgeColor: '#1a1410' },
-    ] },
-    broken_fine: { nodes: [
-      { node: 'noise', scale: 2.2, scroll: [0, 0], octaves: 2, seed: 7 },
-      { node: 'dissolve', from: 0.45, to: 0.45, edge: 0.12, edgeColor: '#ffffff' },
+      { node: 'distortion', strength: 0.3, scale: 2, scroll: [0, 0] },
+      { node: 'noise', scale: 2.2, scroll: [0, 0], octaves: 2, seed: 9 },
+      { node: 'dissolve', from: 0.18, to: 0.18, edge: 0.25, edgeColor: '#ffffff' },
     ] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! })),

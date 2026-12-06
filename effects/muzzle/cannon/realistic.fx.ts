@@ -36,6 +36,13 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
       ? g([[0, p[4], 1], [0.35, p[3], 1], [0.7, '#d0803a', 0.7], [1, '#8a4a24', 0]])
       : g([[0, p[4], 1], [0.35, p[3], 0.95], [0.7, '#8a7258', 0.7], [1, '#5a4c40', 0]]),
     core: g([[0, p[4], 1], [0.4, p[3], 0.8], [1, p[2], 0]]),
+    // Flare: the flash cone stretched forward along the bore, white-hot at the mouth, dull orange (or dust) at its tip.
+    flare: fire
+      ? g([[0, p[4], 1], [0.3, p[3], 1], [0.65, '#c47a3e', 0.8], [1, '#6a3a24', 0]])
+      : g([[0, p[4], 1], [0.3, p[3], 0.95], [0.65, '#9a7c5c', 0.8], [1, '#5a4c40', 0]]),
+    sparks: fire
+      ? g([[0, p[4], 1], [0.25, p[3], 1], [0.7, p[2], 0.95], [1, '#7a2a10', 0]])
+      : g([[0, '#ffffff', 1], [0.25, p[4], 1], [0.7, p[3], 0.95], [1, '#8a5a30', 0]]),
     flecks: fire
       ? g([[0, p[4], 1], [0.3, p[3], 1], [0.8, p[2], 0.9], [1, p[1], 0]])
       : g([[0, '#ffffff', 1], [0.3, p[4], 1], [0.8, p[3], 0.9], [1, p[2], 0]]),
@@ -55,7 +62,7 @@ const BASE = ELEMENTS.fire!;
 const at = { anchor: 'source' as const, aim: true };
 const once = (time = 0) => ({ loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time, count: 1 }], shape: { type: 'point' as const } });
 /** Chip mesh: a small three-sided pyramid. */
-const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, height: 0.8, segments: 3 };
+const CHIP = { procedural: 'cone' as const, radiusBottom: 0.6, radiusTop: 0, height: 0.55, segments: 3 };
 
 /** One side jet of the muzzle brake: a short stretched tongue venting at `vy` (up +, down -) and a little forward. */
 const brake = (id: string, vy: number, time: number): Emitter => ({
@@ -105,11 +112,28 @@ const emitters: Emitter[] = [
   {
     // Blast: lumpy flame (or flash-dust) thrown forward along the bore, cooling to soot as it slows.
     id: 'blast', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.2, 0.28], speed: [0.3, 1.0], size: [0.5, 0.75], rotation: [0, 360],
-    bursts: [{ time: 0, count: 4 }, { time: 0.03, count: 3 }], shape: { type: 'sphere', radius: 0.05 }, space: 'local',
-    velocity: [3.2, 0.1, 0], colorOverLifetime: [],
+    lifetime: [0.2, 0.28], speed: [0.3, 0.9], size: [0.3, 0.44], rotation: [0, 360],
+    bursts: [{ time: 0, count: 4 }, { time: 0.03, count: 3 }], shape: { type: 'sphere', radius: 0.05 }, space: 'world',
+    velocity: [5, 0.1, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.5], [0.25, 1], [1, 1.25]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.1, material: 'cloud', order: 1 },
+    render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1.1, material: 'cloud', order: 1 },
+  },
+  {
+    // Flare: the flash cone shot forward along the bore, long and thin, two frames.
+    id: 'flare', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 4,
+    lifetime: [0.1, 0.14], speed: [0.2, 0.8], size: [0.3, 0.4], bursts: [{ time: 0, count: 3 }],
+    shape: { type: 'sphere', radius: 0.02 }, space: 'world', velocity: [12, 0, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.7]],
+    render: { mode: 'stretched', stretch: 0.065, texture: 'soft_circle', blend: 'alpha', intensity: 1.4, material: 'cloud', order: 1 },
+  },
+  {
+    // Sparks: a dense jet of hot grains along the bore, mixed lengths, arcing down and skipping.
+    id: 'sparks', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 36,
+    lifetime: [0.18, 0.45], speed: [0.4, 2.6], size: [0.026, 0.04], bursts: [{ time: 0, count: 20 }, { time: 0.02, count: 12 }],
+    shape: { type: 'cone', angle: 9, radius: 0.03 }, space: 'world', velocity: [4.6, 0.6, 0], gravity: 6,
+    collision: { plane: 'ground', bounce: 0.35, dampen: 0.45, lifetimeLoss: 0.4 }, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [1, 0.5]],
+    render: { mode: 'stretched', stretch: 0.04, texture: 'soft_circle', blend: 'alpha', intensity: 1.5, order: 1 },
   },
   brake('brake_up', 3.0, 0),
   brake('brake_down', -2.4, 0.01),
@@ -125,7 +149,7 @@ const emitters: Emitter[] = [
   {
     // Chips (physical): wad and grit chips arcing out ahead, bouncing once and settling.
     id: 'chips', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.8, 1.1], speed: [0.4, 1.2], size: [0.05, 0.08], bursts: [{ time: 0.01, count: 7 }], rotation3d: [[0, 360], [0, 360], [0, 360]],
+    lifetime: [0.8, 1.1], speed: [0.4, 1.2], size: [0.09, 0.14], bursts: [{ time: 0.01, count: 7 }], rotation3d: [[0, 360], [0, 360], [0, 360]],
     shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [2.6, 1.6, 0], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.7, lifetimeLoss: 0.5 }, colorOverLifetime: [],
     render: { mode: 'mesh', mesh: CHIP, texture: 'disc', blend: 'alpha', intensity: 1 },
@@ -133,9 +157,9 @@ const emitters: Emitter[] = [
   {
     // Core: the white-hot point at the mouth, brightest for one frame, gone over three.
     id: 'core', phase: 'impact', ...at, ...once(), space: 'local',
-    lifetime: 0.16, size: 0.55, velocity: [0.8, 0, 0], colorOverLifetime: [],
+    lifetime: 0.12, size: 0.36, velocity: [3, 0, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [0.3, 0.9], [1, 0.5]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.4, order: 2 },
+    render: { mode: 'stretched', stretch: 0.08, texture: 'soft_circle', blend: 'additive', intensity: 2.4, order: 2 },
   },
 ];
 
@@ -163,6 +187,6 @@ export default defineEffect({
     heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.008, scale: 4, scroll: [0, 0.6], source: 'noise' }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! })),
-  lights: [{ id: 'flash', anchor: 'source', phase: 'impact', color: 'element', intensity: [[0, 4], [0.5, 1.2], [1, 0]], range: 1.6 }],
+  lights: [{ id: 'flash', anchor: 'source', phase: 'impact', color: 'element', intensity: [[0, 2.6], [0.5, 0.8], [1, 0]], range: 1.2 }],
   feel: { shake: [{ phase: 'impact', amplitude: 0.02, frequency: 20, seconds: 0.12 }] },
 });

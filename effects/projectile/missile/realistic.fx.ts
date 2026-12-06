@@ -29,7 +29,7 @@ const look = (p: Palette, el: 'fire' | 'physical'): Record<string, Gradient> => 
   const fire = el === 'fire';
   // Smoke: warm soot for the incendiary, pale cold grey for the kinetic round.
   const trail = fire ? '#57504b' : '#6c6c72';
-  const dust = '#6e604f';
+  const dust = '#5e5244';
   // Exhaust flame: desaturated blackbody; the kinetic round burns a paler, whiter motor.
   const flame = fire
     ? g([[0, p[4], 1], [0.2, p[3], 0.95], [0.5, p[2], 0.8], [0.8, '#7a3418', 0.4], [1, '#3a2a24', 0]])
@@ -50,12 +50,13 @@ const look = (p: Palette, el: 'fire' | 'physical'): Record<string, Gradient> => 
       ? g([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]])
       : g([[0, '#ffffff', 1], [0.1, '#fff0c8', 1], [0.35, '#f2b060', 1], [0.8, '#9a4a1c', 0.8], [1, '#6a3010', 0]]),
     // Fire: fireball, burning fragments, embers, soot.
-    fireball: only(fire, g([[0, p[3], 1], [0.15, '#f0a040', 1], [0.4, '#d8702c', 0.85], [0.65, '#8a4424', 0.55], [0.85, '#6a5a50', 0.25], [1, '#6a5a50', 0]])),
+    fireball: only(fire, g([[0, '#fff0d0', 1], [0.1, '#f8c070', 1], [0.3, '#d8743a', 0.92], [0.55, '#7a4a36', 0.75], [0.8, '#54483f', 0.4], [1, '#54483f', 0]])),
+    fireball_hot: only(fire, g([[0, '#ffffff', 0.9], [0.3, '#ffe0a8', 0.7], [0.7, '#e09050', 0.25], [1, '#c06030', 0]])),
     fragments: only(fire, g([[0, p[4], 1], [0.25, p[3], 1], [0.7, p[2], 0.8], [1, '#b0441c', 0]])),
     embers: only(fire, g([[0, p[4], 0], [0.1, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]])),
     soot: only(fire, g([[0, '#5a4e48', 0], [0.25, '#5a4e48', 0.75], [0.5, '#5e5650', 0.6], [1, '#66605c', 0]])),
     // Physical: debris, dust.
-    debris: only(!fire, g([[0, '#f2c98a', 1], [0.08, '#6a5848', 1], [0.7, '#3a302a', 1], [1, '#3a302a', 0]])),
+    debris: only(!fire, g([[0, '#f2c98a', 1], [0.08, '#6a5848', 1], [0.75, '#4a3e34', 1], [1, '#4a3e34', 0]])),
     dust: only(!fire, g([[0, dust, 0], [0.06, dust, 0.8], [0.5, dust, 0.55], [1, '#7a706a', 0]])),
     dust_low: only(!fire, g([[0, dust, 0], [0.1, '#7a6a58', 0.65], [0.6, '#7a6a58', 0.35], [1, '#7a6a58', 0]])),
   };
@@ -100,7 +101,7 @@ const emitters: Emitter[] = [
   },
   {
     id: 'dust', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0.02, count: 11 }], maxParticles: 12,
-    lifetime: [1.2, 1.5], speed: [0.3, 0.9], size: [0.55, 0.8], rotation: [0, 360], shape: { type: 'sphere', radius: 0.12 },
+    lifetime: [1.2, 1.5], speed: [0.15, 0.5], size: [0.5, 0.72], rotation: [0, 360], shape: { type: 'sphere', radius: 0.12 },
     space: 'world', velocity: [0.12, 0.5, 0], gravity: 0.1, colorOverLifetime: [], sizeOverLifetime: [[0, 0.35], [0.25, 1], [1, 1.45]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
   },
@@ -147,10 +148,18 @@ const emitters: Emitter[] = [
   // ---- impact ----
   {
     // Fire: a lumpy fireball blown forward and up off the hit.
-    id: 'fireball', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 8 }, { time: 0.05, count: 5 }], maxParticles: 14,
-    lifetime: [0.5, 0.8], speed: [0.8, 1.8], size: [0.3, 0.62], rotation: [0, 360], shape: { type: 'sphere', radius: 0.12 },
-    space: 'world', velocity: [0.15, 0.9, 0], gravity: -0.4, colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.2, 1], [1, 1.3]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.4, material: 'ball', order: 2 },
+    id: 'fireball', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 14 }, { time: 0.04, count: 8 }], maxParticles: 24,
+    lifetime: [0.45, 0.9], speed: [0.25, 0.9], size: [0.24, 0.52], rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 },
+    space: 'world', velocity: [0.1, 0.8, 0], gravity: -0.3, colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.25, 1.05], [1, 1.45]],
+    noise: { strength: 0.12, frequency: 3, scrollSpeed: 1, octaves: 2 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.25, material: 'ball', order: 2 },
+  },
+  {
+    // The hot heart of the mass: one bright, quickly cooling core inside the turbulent ball.
+    id: 'fireball_hot', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 4 }], maxParticles: 6,
+    lifetime: [0.25, 0.4], speed: [0.1, 0.3], size: [0.3, 0.4], rotation: [0, 360], shape: { type: 'sphere', radius: 0.06 },
+    space: 'world', velocity: [0.05, 0.6, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.1]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.8, material: 'ball', order: 3 },
   },
   {
     id: 'hit_back', phase: 'impact', anchor: 'target', ...one(), lifetime: 0.16, size: 0.5,
@@ -177,10 +186,11 @@ const emitters: Emitter[] = [
   {
     // Physical: dark angular debris, up at about 45 degrees, falling, bouncing once and settling.
     id: 'debris', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0.01, count: 18 }], maxParticles: 20,
-    lifetime: [1.0, 1.3], speed: [0.9, 1.9], size: [0.07, 0.1], rotation: [0, 360], shape: { type: 'sphere', radius: 0.08 }, space: 'world',
-    velocity: [0.05, 2.3, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.25, dampen: 0.7, lifetimeLoss: 0 },
-    colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: 0.03, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
+    lifetime: [1.0, 1.2], speed: [0.9, 1.9], size: [0.07, 0.1], rotation: [0, 360], shape: { type: 'sphere', radius: 0.08 }, space: 'world',
+    velocity: [0.05, 2.3, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.4, dampen: 0.5, lifetimeLoss: 0.7 },
+    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.8, 0.9], [1, 0.4]],
+    // Angular chips: a short hard sliver at a random angle; one bounce takes most of their life.
+    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
     id: 'embers', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0.1, count: 14 }], maxParticles: 16,
