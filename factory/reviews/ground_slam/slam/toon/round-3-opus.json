@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:40:43.111Z",
+  "critic": "opus",
+  "fxHash": "4687d3301f3cbd127cb756bf1ecf181cd4fe51dce960b62b55b1fe114f132746",
+  "key": {
+    "id": "ground_slam/slam",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/slam",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Readable telegraph ring (1-2), flash (3), impact with star crack decal, puffs and debris (4-6), puffs drifting up while the ring dies (7-8) and a decal that fades last (9-11), so layers die at different times. Impact frames 4-5 are a bit mushy because puffs, debris and star share one earth hue, and the puffs vanish at full size between 8 and 9. Fire, ice and lightning show the same beats in the same frames (1-11).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:40:44.095Z",
+  "critic": "opus",
+  "fxHash": "d77a038307eb5ae53e6f082a4a6d7ce5b6f1fe6d14116897815a41f383e91f0f",
+  "key": {
+    "id": "aoe/circle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/circle",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Strong telegraph: inner ring grows to fill the outer ring (1-4), a bright flat impact disc with star (5), flame teardrops and sparks rising (6-8), then a darkening decal with small puffs (8-10) and clean empty frames (11-12). The telegraph takes a full third (1-4), slightly long, and the decal drops out between 10 and 11. All eight scored elements keep the same band and value order (1-10).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

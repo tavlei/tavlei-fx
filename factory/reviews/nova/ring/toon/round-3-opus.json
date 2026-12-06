@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:40:42.112Z",
+  "critic": "opus",
+  "fxHash": "38b1ddb0b4554175e5933be008b0c1ad564026f2c7d7925a29953e4eaa8fa3b5",
+  "key": {
+    "id": "nova/ring",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "nova/ring",
+    "fixes": [
+      {
+        "change": "keep the outer band in the element hue while fading (ice, fire and holy turn olive/brown in frame 8); fade by value and opacity only",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "add a short flat-banded dust or frost-puff layer at the ring edge on frames 5-8 so the expansion has a secondary layer",
+        "criterion": "layering_richness",
+        "layer": "dust"
+      },
+      {
+        "change": "raise the disc interior value near the centre after the flash (frames 4-7 read as a dark hole; brightest value sits only on the rim)",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clear anticipation (ring contracts 1-2), star flash (3) and expanding disc (4-8), then a faint decal (9-10) and empty frames (11-12). After the flash the disc centre is dark navy (4-8), so the brightest value is only the rim, and the outer band turns a dirty olive/brown in frame 8 on ice, fire and holy. Secondary layers are thin: a few sparks (5-7) and one small puff (4-6), no dust.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
