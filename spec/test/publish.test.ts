@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
-import { checkAll, checkPublished, publish, publishWebAssets, WEB_ASSETS } from '../src/index';
+import { checkPublished, publish, publishWebAssets, WEB_ASSETS } from '../src/index';
 
 const repo = fileURLToPath(new URL('../..', import.meta.url));
 const effects = join(repo, 'effects');
@@ -61,17 +61,21 @@ describe('publish', () => {
     writeFileSync(join(src, 'b/toon.fx.json'), toon);
     expect(() => publish(src, temp('pub-dup-out'))).toThrow(/"projectile\/orb" style "toon" is authored twice/);
   });
-  // Runs fx:check twice over every effect; 60 s timed out with 8 agents rendering.
-  it('fx:check passes now and fails when a published copy is edited (negative control)', { timeout: 240_000 }, () => {
-    expect(checkAll(effects)).toEqual([]);
-    const f = join(repo, 'runtimes/web/src/generated/ids.ts');
+  // The negative control runs on a small fixture (one effect, published to a temp dir), not the whole repo: the
+  // full fx:check rebuilds every effect and is already run by scripts/check. Same code path: publish + checkPublished.
+  it('checkPublished passes on a fresh publish and fails when a published copy is edited (negative control)', { timeout: 30_000 }, () => {
+    const src = temp('pub-nc-src');
+    mkdirSync(join(src, 'projectile/orb'), { recursive: true });
+    writeFileSync(join(src, 'projectile/orb/toon.fx.json'), readFileSync(join(effects, 'projectile/orb/toon.fx.json')));
+    const pub = temp('pub-nc-out');
+    publish(src, pub);
+    expect(checkPublished(src, pub)).toEqual([]);
+    const f = join(pub, 'runtimes/web/src/generated/ids.ts');
     const orig = readFileSync(f);
-    try {
-      appendFileSync(f, '// edited\n');
-      expect(checkAll(effects).join('\n')).toMatch(/ids\.ts: stale/);
-    } finally {
-      writeFileSync(f, orig);
-    }
+    appendFileSync(f, '// edited\n');
+    expect(checkPublished(src, pub).join('\n')).toMatch(/ids\.ts: stale/);
+    writeFileSync(f, orig);
+    expect(checkPublished(src, pub)).toEqual([]);
   });
   it('tsc rejects an unknown EffectId', { timeout: 120_000 }, () => {
     const dir = temp('tsc-id');
