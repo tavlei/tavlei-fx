@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T20:25:47.803Z",
+  "critic": "opus",
+  "fxHash": "4d2e769570e0b272ea76e4f086a46e892f8c84c3ca2628d4ba7ca3dfb7bc79f8",
+  "key": {
+    "id": "cone/breath",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/breath",
+    "fixes": [
+      {
+        "change": "make it read as a cone: a jet that leaves the mouth narrow and widens with distance over 2-3x its length; today it is a short blurry blob (frames 2-10) and on ice/poison/water a round bubbly cluster",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "give the fire blackbody structure (white-yellow at the mouth, dull orange, then grey-brown soot) instead of a flat saturated orange blur, and drop the round dot of frame 1",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "Frame 1 is a round orange dot and frames 2-10 are a short, out-of-focus orange blob that never spreads into a cone. Ice, poison and water render as round bubbly clusters (frames 3-10). Smoke takes over and fades smoothly in frames 10-12.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

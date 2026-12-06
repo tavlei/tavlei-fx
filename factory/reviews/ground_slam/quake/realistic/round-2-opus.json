@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T20:25:42.079Z",
+  "critic": "opus",
+  "fxHash": "a3d7ac6ba284a3033e087458fb0eb208dcd6d562f99c296923bf14d23955406c",
+  "key": {
+    "id": "ground_slam/quake",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/quake",
+    "fixes": [
+      {
+        "change": "replace the cigar-shaped flat white ellipse of frame 2 (a flat horizontal bar) with an irregular, noise-broken ground flash, below white",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "the secondary hit bursts in frames 3-7 are also small yellow cigar shapes; replace with short dust-and-chip eruptions, and keep the dust from splitting into round puffs in frames 9-11",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Frame 2 flash is a clean white cigar ellipse, a flat horizontal bar the realistic guide forbids, and the secondary bursts repeat that cigar shape (frames 3-7). The new crack decal is realistic and holds well on light (frames 4-11). Dust is darker than before but still reads as separate round puffs in frames 9-11.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

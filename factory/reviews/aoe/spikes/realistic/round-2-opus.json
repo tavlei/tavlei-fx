@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T20:25:39.568Z",
+  "critic": "opus",
+  "fxHash": "ca675f09cfce07ea8af0e3fb00f8d2be4bc60f6a256ea00275a3de2b79bf6830",
+  "key": {
+    "id": "aoe/spikes",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/spikes",
+    "fixes": [
+      {
+        "change": "replace the clipped pure-white cloud-shaped flash of frame 2 with a soft ground flash stretched along the surface, below white, 1-2 frames",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "let the element read on the spikes: the fire spikes in frames 3-8 are plain grey-brown rock with no ember heat in tips or cracks",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Toon textures are gone: the spikes are lit noisy rock and rise over frames 3-4, then thin out smoothly by frame 10. Frame 2 flash is a clipped pure-white cloud blob, the brightest but shapeless. The fire element shows almost no heat on the spikes (frames 3-8); the light check reads well.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
