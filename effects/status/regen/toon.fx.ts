@@ -59,21 +59,21 @@ export default defineEffect({
     {
       // Proc: the heal pulse on the ground, outlined.
       id: 'pulse_back', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1,
-      lifetime: 0.5, speed: 0, size: 1.9, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: bandsAt([[0, N[1], 1], [0.6, N[1], 0.55], [0.8, N[1], 0.2]]),
+      lifetime: 0.45, speed: 0, size: 1.9, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
+      colorOverLifetime: bandsAt([[0, N[1], 1], [0.55, N[0], 1]]),
       sizeOverLifetime: [[0, 0.2], [0.3, 0.95], [1, 1.1]],
       render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
     },
     {
       id: 'pulse', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1,
-      lifetime: 0.5, speed: 0, size: 1.8, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: bandsAt([[0, N[4], 1], [0.25, N[3], 1], [0.6, N[3], 0.55], [0.8, N[2], 0.2]]),
+      lifetime: 0.45, speed: 0, size: 1.8, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
+      colorOverLifetime: bandsAt([[0, N[4], 1], [0.25, N[3], 1], [0.55, N[2], 1]]),
       sizeOverLifetime: [[0, 0.2], [0.3, 0.95], [1, 1.1]],
       render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
     },
     // Held ground ring under the unit for the whole loop (identical copies: lifetime 0.1 s, 20 a second), outlined, so
     // the buff reads on light and dark ground and the loop has a steady base. Outro copies shrink it away.
-    ...held('mark_back', 1.3, bandsAt([[0, N[0], 0.85]])),
+    ...held('mark_back', 1.3, bandsAt([[0, N[0], 1]])),
     ...held('mark', 1.22, bandsAt([[0, N[2], 1]])),
     {
       // The climbing ring: one per beat (1.0 s, two per loop period), thin, pale, narrowing as it climbs.

@@ -1,7 +1,7 @@
 // vortex/whirlwind, toon (fire, wind): a spinning funnel that holds its place. Intro: the funnel twists up past full
 // size and settles; loop: a see-through funnel, one cone standing on the ground (narrow at the foot, wide at the top, no
 // joint, so the helices run unbroken), built only of hard-edged wind
-// bands: low bands that wrap round and climb it, mid-tone with a thin pale streak each on the near wall and a darker
+// bands: low bands that wrap round and climb it, mid-tone with a thin pale streak each on the near wall and one flat darker
 // tone on the inside of the far wall, seen through the gaps, so the two walls turn against each other and the spin
 // reads; the bands turn once per loop cycle (no seam). A light lobed dust skirt at its foot,
 // flat rings sweeping up it and debris stars drifting up around it; outro: the funnel shrinks into its axis and lets
@@ -38,7 +38,8 @@ const look = (p: Palette): Record<string, Gradient> => ({
   shell: bandsAt([[0, p[1], 1]]),
   mid: bandsAt([[0, p[2], 1]]),
   streak: bandsAt([[0, p[4], 1]]),
-  back_streak: bandsAt([[0, p[3], 1]]),
+  wisps: bandsAt([[0, p[3], 1], [0.7, p[2], 1]]),
+  foot: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
   rings: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
   debris: bandsAt([[0, p[3], 1], [0.6, p[2], 1]]),
   puffs: bandsAt([[0, p[3], 1], [0.6, mix(p[2], GREY), 0.8]]),
@@ -91,14 +92,29 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.7, 1.05], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
-  funnel('shell', 'wide', 1, 'far'),
-  funnel('back_streak', 'thin', 0.985, 'far'),
+  funnel('shell', 'wide', 0.96, 'far'),
   funnel('mid', 'wide', 1),
   funnel('streak', 'thin', 1.015),
   {
+    // Wisps torn off the top lip: crescents flung up and out, shown only near the rim, so the lip reads ragged.
+    id: 'wisps', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 10, bursts: [{ time: 0, count: 5 }],
+    maxParticles: 12, lifetime: [0.7, 0.8], speed: [1.1, 1.4], size: [0.3, 0.38], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.15 }, velocity: [0, 1.5, 0],
+    sizeOverLifetime: [[0, 0], [0.5, 0], [0.51, 0.7], [0.65, 1.05], [1, 0]],
+    render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
+  },
+  {
+    // Foot: short crescents whipped round the tip on the ground, so the base frays instead of ending in a clean cut.
+    id: 'foot', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 8, bursts: [{ time: 0, count: 4 }],
+    maxParticles: 8, lifetime: [0.4, 0.5], speed: [0.5, 0.8], size: [0.22, 0.3], rotation: [0, 360],
+    shape: { type: 'circle', radius: 0.15 }, velocity: [0, -2.1, 0],
+    sizeOverLifetime: [[0, 0], [0.4, 0], [0.41, 1], [0.8, 0.9], [1, 0]],
+    render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
+  },
+  {
     // Flat rings sweeping up the funnel, widening with it.
     id: 'rings', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 3 / PERIOD * 2, bursts: [],
-    maxParticles: 4, lifetime: 0.6, speed: 0, size: 0.5, shape: { type: 'point' }, velocity: [0, 3.2, 0],
+    maxParticles: 4, lifetime: 0.6, speed: 0, size: 0.5, shape: { type: 'point' }, velocity: [0, 2.2, 0],
     sizeOverLifetime: [[0, 0.6], [0.5, 2.6], [1, 4]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
@@ -106,12 +122,12 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     // Debris stars (embers, leaves by tint) drifting up around the funnel.
     id: 'debris', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 16, bursts: [], maxParticles: 16,
     lifetime: [0.6, 0.8], speed: [0.3, 0.6], size: [0.15, 0.2], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 1.2 }, velocity: [0, 1.4, 0],
+    shape: { type: 'sphere', radius: 1.1 }, velocity: [0, 0.9, 0],
     sizeOverLifetime: [[0, 0.2], [0.15, 1.2], [0.4, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   // Intro: the funnel twists up out of the ground past full size and settles into the loop funnel.
-  ...([['twist_back', 'wide', 1, 'far'], ['twist', 'wide', 1, 'near'], ['twist_streak', 'thin', 1.015, 'near']] as const).map(([id, kind, scale, side]) => ({
+  ...([['twist_back', 'wide', 0.96, 'far'], ['twist', 'wide', 1, 'near'], ['twist_streak', 'thin', 1.015, 'near']] as const).map(([id, kind, scale, side]) => ({
     ...funnel(id, kind, scale, side), phase: 'intro' as const, loop: false, maxParticles: 1, lifetime: INTRO + 0.03,
     sizeOverLifetime: [[0, 0], [0.05, 0], [0.06, 0.25], [0.6, 1.12], [0.85, 0.97], [1, 1]] as [number, number][],
   })),

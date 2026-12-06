@@ -24,31 +24,21 @@
         {
           "a": 1,
           "color": "#2a6a22",
-          "t": 0.6
+          "t": 0.55
         },
         {
-          "a": 0.55,
-          "color": "#2a6a22",
-          "t": 0.6
+          "a": 1,
+          "color": "#0c2810",
+          "t": 0.55
         },
         {
-          "a": 0.55,
-          "color": "#2a6a22",
-          "t": 0.8
-        },
-        {
-          "a": 0.2,
-          "color": "#2a6a22",
-          "t": 0.8
-        },
-        {
-          "a": 0.2,
-          "color": "#2a6a22",
+          "a": 1,
+          "color": "#0c2810",
           "t": 1
         }
       ],
       "id": "pulse_back",
-      "lifetime": 0.5,
+      "lifetime": 0.45,
       "loop": false,
       "maxParticles": 1,
       "phase": "proc",
@@ -107,31 +97,21 @@
         {
           "a": 1,
           "color": "#b4e68a",
-          "t": 0.6
+          "t": 0.55
         },
         {
-          "a": 0.55,
-          "color": "#b4e68a",
-          "t": 0.6
-        },
-        {
-          "a": 0.55,
-          "color": "#b4e68a",
-          "t": 0.8
-        },
-        {
-          "a": 0.2,
+          "a": 1,
           "color": "#5ab83a",
-          "t": 0.8
+          "t": 0.55
         },
         {
-          "a": 0.2,
+          "a": 1,
           "color": "#5ab83a",
           "t": 1
         }
       ],
       "id": "pulse",
-      "lifetime": 0.5,
+      "lifetime": 0.45,
       "loop": false,
       "maxParticles": 1,
       "phase": "proc",
@@ -173,12 +153,12 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.85,
+          "a": 1,
           "color": "#0c2810",
           "t": 0
         },
         {
-          "a": 0.85,
+          "a": 1,
           "color": "#0c2810",
           "t": 1
         }
@@ -212,12 +192,12 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.85,
+          "a": 1,
           "color": "#0c2810",
           "t": 0
         },
         {
-          "a": 0.85,
+          "a": 1,
           "color": "#0c2810",
           "t": 1
         }
