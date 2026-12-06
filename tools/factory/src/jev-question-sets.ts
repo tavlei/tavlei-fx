@@ -41,6 +41,8 @@ export type QuestionSet = {
   combine: 'ev' | 'argmax';
   scores: (style: string) => ScoreQ[];
   flags: (style: string) => FlagQ[];
+  /** Set by forLifecycle when the questions were adapted to a seamless loop. */
+  lifecycle?: 'loop';
 };
 
 // ---- rubric-v1: the first adapter, ten levels per criterion built from the rubric's 3/6/9 anchors ----
@@ -313,6 +315,55 @@ export const QUESTION_SETS: Record<string, QuestionSet> = {
     flags: visualFlags,
   },
 };
+
+// ---- loops: a seamless ambient loop (weather, environment_loop) has no build-up, peak or fade ----
+
+/** Timing for a loop: rhythm, variation and seamlessness instead of anticipation, impact and dissipation. */
+const LOOP_TIMING: ScoreQ = {
+  id: 'score_timing_weight',
+  fills: ['timing_weight'],
+  instructions: 'The frames are samples from a seamless loop with no start and no end. Reading them in order, how good is the rhythm of the motion: lively variation (gusts, density waves, parts at different speeds and depths) and no visible restart?',
+  levels: five([
+    'Nothing changes from frame to frame, or the effect blinks on and off, or it visibly restarts: a frame jumps back to an earlier state.',
+    'The motion is mechanical: every part moves the same way at the same speed, like one sliding texture, with no variation across the frames.',
+    'There is motion and some variation, but it is weak or uneven: one part stays static, or the changes are too small to notice.',
+    'Lively motion: parts move at different speeds and depths, and the density or brightness changes gently across the frames, with no visible restart.',
+    'A natural, living rhythm: layered motion at several speeds, irregular gusts or waves that build and settle, and the last frame flows into the first without a jump.',
+  ]),
+};
+
+/** Value and colour for a loop: depth order and a fitting palette instead of a bright core with a coloured band. */
+const LOOP_VALUE_COLOUR: ScoreQ = {
+  id: 'score_value_colour',
+  fills: ['value_colour'],
+  instructions: 'How well are brightness and colour organised in this ambient effect: a clear brightness order between near and far parts and between the main moving parts and the haze, in colours that suit it (white or grey is right for fog, snow, steam and mist)?',
+  levels: five([
+    'The whole effect is one flat, even veil or scatter with no brightness differences, or many clashing colours.',
+    'Little brightness order: the main moving parts are as bright as the haze around them, or the colours do not suit the effect, such as neon where nature is muted.',
+    'Some brightness order: the main parts stand out from the haze, but one part is too bright or too flat, or one colour looks out of place.',
+    'Clear brightness order: the main parts stand out from the haze behind them, near parts are stronger than far parts, in one or two colours that suit the effect.',
+    'Excellent control: a clear depth order from strong near parts to dim far parts, few harmonious colours that suit the effect, and no part brighter than it should be.',
+  ]),
+};
+
+const LOOP_SCORES: Record<string, ScoreQ> = { [TIMING.id]: LOOP_TIMING, [VALUE_COLOUR.id]: LOOP_VALUE_COLOUR };
+
+/**
+ * The set for an effect lifecycle (taxonomy.lifecycle in the .fx.json). A `loop` swaps the one-shot timing and the
+ * core-and-band value questions for the loop ones and keeps the white-mass flag as a record only (white fog, snow and
+ * steam are right). The id stays, so the set's filter thresholds still apply. Other lifecycles get the set unchanged;
+ * so does a set without the five-level timing question (rubric-v1).
+ */
+export function forLifecycle(set: QuestionSet, lifecycle: string | undefined): QuestionSet {
+  if (lifecycle !== 'loop' || set.lifecycle === 'loop' || !set.scores('toon').some((q) => q === TIMING)) return set;
+  return {
+    ...set,
+    lifecycle: 'loop',
+    about: `${set.about}; loop rubric (rhythm and depth order, white mass not penalised)`,
+    scores: (style) => set.scores(style).map((q) => (q === TIMING || q === VALUE_COLOUR ? LOOP_SCORES[q.id]! : q)),
+    flags: (style) => set.flags(style).map((f) => (f.id === 'defect_white_mass' ? { ...f, penalty: [], gate: undefined } : f)),
+  };
+}
 
 /** Used when critic-jev.json names no set: the best set of the tuning run (docs/research/2026-12-05-jev-critic-probe.md). */
 export const DEFAULT_QUESTION_SET = 'visual-tuned-light2-1024';
