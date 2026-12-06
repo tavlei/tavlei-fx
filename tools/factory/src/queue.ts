@@ -12,7 +12,8 @@ export type CatalogCell = {
 };
 export type Job = { key: VariantKey; cells: CatalogCell[]; rank: number; needs: string[] }; // rank = min cell rank
 export type Status = 'todo' | 'claimed' | 'authored' | 'reviewed' | 'parity' | 'picked' | 'rejected' | 'rework';
-export type Claims = { v: 1; batches: Record<string, { branch: string; keys: string[] }> };
+/** `at` (ISO time of the first claim) is missing in claims made before `factory coverage` existed. */
+export type Claims = { v: 1; batches: Record<string, { branch: string; keys: string[]; at?: string }> };
 
 const kstr = (k: VariantKey): string => `${k.id}/${k.style}`;
 
@@ -69,14 +70,17 @@ function writeClaims(repo: string, c: Claims): void {
 const claimedSet = (c: Claims): Set<string> => new Set(Object.values(c.batches).flatMap((b) => b.keys));
 
 /** Claim variants for a batch. Variants another batch already holds are skipped; returns the ones taken. */
-export function claim(batch: string, keys: VariantKey[], opts: { repo?: string; branch?: string } = {}): VariantKey[] {
+export function claim(batch: string, keys: VariantKey[], opts: { repo?: string; branch?: string; now?: Date } = {}): VariantKey[] {
   const repo = opts.repo ?? repoRoot();
   const c = readClaims(repo);
   const taken = claimedSet(c);
   const mine = c.batches[batch] ?? { branch: opts.branch ?? batch, keys: [] };
   const got = keys.filter((k) => !taken.has(kstr(k)));
   mine.keys.push(...got.map(kstr));
-  if (got.length) c.batches[batch] = mine;
+  if (got.length) {
+    mine.at ??= (opts.now ?? new Date()).toISOString();
+    c.batches[batch] = mine;
+  }
   writeClaims(repo, c);
   return got;
 }
