@@ -37,8 +37,8 @@ jobs:
       id: aoe/spikes
       style: realistic
     renderedHash: f83d20a85680340d2cf0fab318d2f4cb9dea8fb900b463e3d948ff1fee70c21b
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - ground_slam/crack:fire:realistic:damage
       - ground_slam/crack:lightning:realistic:damage
@@ -72,8 +72,8 @@ jobs:
       id: ground_slam/crack
       style: realistic
     renderedHash: 62c8760ac4719b888a85c0001f4361e3115790ae00ba7639d435971a737efc92
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - ground_slam/quake:fire:realistic:damage
       - ground_slam/quake:lightning:realistic:damage
@@ -107,8 +107,8 @@ jobs:
       id: ground_slam/quake
       style: realistic
     renderedHash: 35747f37cce08e4d103ed6ab55954306b7ebac8484b648387e1d84e5942a4015
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - ground_slam/slam:fire:realistic:damage
       - ground_slam/slam:lightning:realistic:damage
@@ -177,8 +177,8 @@ jobs:
       id: ground_slam/spikes
       style: realistic
     renderedHash: 9e66fe9be9d9ebb0f5fefacc437187f77d9e150061440f179c5df23808f10cfa
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - environment_loop/crystals:ice:realistic:idle
     checks:
@@ -209,8 +209,8 @@ jobs:
       id: environment_loop/crystals
       style: realistic
     renderedHash: ae846b05473c74ed0fcaf1dc09a9d20e80540bb68f14f1e7b4bc14b6bc744537
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - impact_surface/footstep:physical:realistic:basic
     checks:
@@ -309,8 +309,8 @@ jobs:
       id: cone/breath
       style: realistic
     renderedHash: 596eeda3778dcefd45fa697ace1465320e393c064a3a3604ccc4a079204763eb
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - cone/flamethrower:fire:realistic:damage
       - cone/flamethrower:ice:realistic:damage
