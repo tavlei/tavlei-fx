@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:53:15.101Z",
+  "critic": "opus",
+  "fxHash": "b6fbaf86ff98da9278cf559c40c188b7ca631e050714dfc8dce1d2cd9796723e",
+  "key": {
+    "id": "splash/drip",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/drip",
+    "fixes": [
+      {
+        "change": "The splash crown is a few separate blue petals that read as leaves or sparks (f5, f7, f9). Make it a connected thin water sheet: use water_splash_r6_s802 (luma ramp) or a crown with a bright rim and a transparent body, about 2x its present height.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "The bead still trails an additive blue halo (f3-f6), and the hanging drop at the source is a round glowing dot (f1, f4); on light both read as fuzzy blobs. Drop the halo and give the bead a dark edge and a small specular highlight.",
+        "criterion": "value_colour",
+        "layer": "projectile"
+      },
+      {
+        "change": "The ripple is a thin dotted ellipse (f6, f8, f10) that reads as a ring of dots; use a soft noise-broken ring that expands and fades. Also scale the whole event up: it fills under 10% of the frame.",
+        "criterion": "readability",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Clear improvement: the box base and flat bar are gone, and the drip-fall-splash rhythm with droplets arcing under gravity reads well (f5-f11). Still weak: the crown petals look like leaves (f5, f7), the drop glows (f3-f6), and the ripple is a dotted ring (f6, f10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no flat horizontal bar flash",
+        "ok": true
+      },
+      {
+        "check": "no round-dot elements",
+        "ok": false
+      },
+      {
+        "check": "no hard sprite edges",
+        "ok": true
+      },
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
