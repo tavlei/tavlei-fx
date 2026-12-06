@@ -1,0 +1,17 @@
+{
+  "asset": "rock_grit.png",
+  "kind": "procedural sprite (code-drawn dust puff with angular grit, greyscale value + alpha)",
+  "generator": {
+    "script": "tools/textures/procedural/rock_chips.py",
+    "tool": "Python + Pillow, deterministic, no inputs",
+    "args": [
+      "--seed",
+      "11"
+    ]
+  },
+  "seed": 11,
+  "procedural": true,
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-06"
+}

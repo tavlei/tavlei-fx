@@ -2,7 +2,7 @@
 // seamless loop -> 8x8 flipbook, textures/flipbooks/k6lite/void_tendrils_r5_s705.png: an oval violet glow, hazy strands round a bright
 // point) added like light, with authored layers: a black core over the clip's centre (alpha blend: reads on
 // both backgrounds), motes and streaks falling in, a slow violet light. Intro: motes rush into a point and the hole
-// opens; outro: it shrinks shut with a last flash. The flipbook carries its own colour (white tint). Loop copies start
+// opens; outro: it shrinks shut with a last soft glint. The flipbook carries its own colour (white tint). Loop copies start
 // one clip length apart and live two with a triangle fade, so their alphas sum to 1 and no restart shows. Numbers are
 // art, tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -93,10 +93,13 @@ export default defineEffect({
       render: { mode: 'billboard', texture: HOLE, blend: 'additive', intensity: 1.2, material: 'clip' },
     },
     {
+      // The last glint as it shuts: a soft round pulse that shrinks into the point (no hard star shape: realistic
+      // style has no clean stars, and a star on the end frame read as a badge).
       id: 'close_flash', phase: 'outro', anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 1,
-      lifetime: 0.25, size: 0.9, bursts: [{ time: 0.35, count: 1 }], shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: [{ t: 0, color: V[4], a: 0.9 }, { t: 1, color: V[3], a: 0 }],
-      render: { mode: 'billboard', texture: 'star', blend: 'additive', intensity: 1.8, order: 3 },
+      lifetime: 0.25, size: 0.7, bursts: [{ time: 0.35, count: 1 }], shape: { type: 'point' }, space: 'local',
+      colorOverLifetime: [{ t: 0, color: V[3], a: 0.7 }, { t: 1, color: V[2], a: 0 }],
+      sizeOverLifetime: [[0, 1], [1, 0.2]],
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.4, order: 3 },
     },
   ],
   lights: [
