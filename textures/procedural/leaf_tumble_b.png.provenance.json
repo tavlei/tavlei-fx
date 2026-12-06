@@ -7,7 +7,7 @@
   },
   "output_licence": "CC0-1.0",
   "ai_generated": false,
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "flipbook": {
     "cols": 8,
     "rows": 8,
@@ -15,5 +15,6 @@
     "cell": 128,
     "loop": true,
     "alpha": "straight"
-  }
+  },
+  "sha256": "7884318f7606b3a6a7b616f0e4c47c24257dfcf3a519e93d29bd645ab890727b"
 }

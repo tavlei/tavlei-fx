@@ -1,21 +1,15 @@
 // splash/drip, realistic (water, poison): three heavy drops let go one after another from the same point overhead.
-// Each one first gathers as a bead that swells and sags (anticipation), lets go and falls under real gravity,
-// stretching with speed, and lands in a small contact splash (generated clip, textures/flipbooks/k6lite/
-// water_splash_r6_s802.png: a crown of separate droplets, kept white, its brightness mapped onto a muted ramp per
-// element) with a few flecks thrown up that fall back and skip. A wet spot darkens the ground and
-// grows a little with every drop; poison also lets a thin sickly vapour creep off the spot. Bead and drop carry a dark rim, a lit
-// body and a specular glint; a bright flash stretched along the ground marks each contact. Side rig view. Numbers are art, tuned by eye on the renders;
-// none is a target.
+// Each one first gathers as a clear bead that swells and sags (anticipation), lets go and falls under real gravity,
+// stretching with speed: a see-through body with a dark edge and a small specular glint, never a glowing dot. Where it
+// lands: a crown of droplets thrown up in a ring that arc out, fall back and bounce once, a rebound jet that pops
+// straight up a beat later and falls back, and a soft ripple running out on the wet surface (no flat flash). A wet spot
+// darkens the ground and grows a little with every drop; poison also lets a thin sickly vapour creep off the spot. The
+// crown is built from droplets (the generated splash clips all have a flat tray at the base). Side rig view. Numbers are
+// art, tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
-const SPLASH = { file: 'textures/flipbooks/k6lite/water_splash_r6_s802.png' } as const;
-/** Splash brightness -> colour, one ramp per element (the clip stays white): dark edges, a muted body, pale highlights. */
-const ramp = (stops: string[]): Gradient => stops.map((color, i) => ({ t: [0, 0.3, 0.7, 1][i]!, color, a: 1 }));
-const WATER_RAMP = ramp(['#0e2236', '#2c5a84', '#7fb0d4', '#e2f2fc']);
-// Poison: a restrained sickly green, never neon.
-const POISON_RAMP = ramp(['#1c240e', '#4a5f2c', '#9cb072', '#e8eecc']);
 
 /** Drop height over the ground, gravity, and the beat of the three drops. */
 const H = 1.5;
@@ -29,37 +23,34 @@ const T0 = LAND[0]!;
 const AT = LAND.map((t) => +(t - T0).toFixed(3));
 const END = LAND[2]! + 0.9;
 
-/** Contact splash: its life and how far it rises so the clip's base sits on the ground. */
-const SPLASH_LIFE = 0.55;
-const SPLASH_SIZE = 0.58;
-const RISE = 0.24 * SPLASH_SIZE;
-
-interface Look { deep: string; body: string; light: string; glint: string; spot: string; fume: number; fumeC: string }
+interface Look { deep: string; body: string; light: string; glint: string; spot: string; sheen: string; fume: number; fumeC: string }
 const LOOKS: Record<'water' | 'poison', Look> = {
-  water: { deep: '#1a3a5c', body: '#3a73a6', light: '#a9d2ee', glint: '#f2fbff', spot: '#1f3a55', fume: 0, fumeC: '#8aa0b0' },
+  water: { deep: '#123150', body: '#4f8cc0', light: '#b4daf2', glint: '#f4fbff', spot: '#22476a', sheen: '#9cc8e8', fume: 0, fumeC: '#8aa0b0' },
   // Poison: a restrained sickly green, never neon.
-  poison: { deep: '#2c3a18', body: '#64813a', light: '#bfd296', glint: '#f2f6dc', spot: '#3a4a20', fume: 0.2, fumeC: '#8a9a68' },
+  poison: { deep: '#26341a', body: '#62803a', light: '#b4c88a', glint: '#f4f8e2', spot: '#46582a', sheen: '#b4c68c', fume: 0.1, fumeC: '#62803a' },
 };
 
 const look = (l: Look): Record<string, Gradient> => ({
   carrier: g([[0, l.body, 0], [1, l.body, 0]]),
   carrier_drop: g([[0, l.body, 0], [1, l.body, 0]]),
-  wet_spot: g([[0, l.spot, 0], [0.04, l.spot, 0.45], [0.8, l.spot, 0.4], [1, l.spot, 0]]),
+  wet_spot: g([[0, l.spot, 0], [0.04, l.spot, 0.5], [0.8, l.spot, 0.45], [1, l.spot, 0]]),
+  ripple: g([[0, l.body, 0.8], [0.4, l.body, 0.5], [1, l.body, 0]]),
   fume: g([[0, l.fumeC, 0], [0.25, l.fumeC, l.fume], [0.6, l.fumeC, l.fume * 0.6], [1, l.fumeC, 0]]),
-  bead_rim: g([[0, l.deep, 0.6], [0.4, l.deep, 1], [1, l.deep, 1]]),
-  bead: g([[0, l.body, 0.6], [0.4, l.body, 1], [1, l.body, 1]]),
-  bead_glint: g([[0, l.glint, 0.3], [0.5, l.glint, 0.9], [1, l.glint, 1]]),
-  drop_rim: g([[0, l.deep, 1], [1, l.deep, 1]]),
-  drop: g([[0, l.body, 1], [1, l.body, 1]]),
-  drop_glint: g([[0, l.glint, 1], [1, l.glint, 1]]),
-  splash_water: g([[0, '#ffffff', l.fume ? 0 : 1], [0.75, '#ffffff', l.fume ? 0 : 0.95], [1, '#ffffff', 0]]),
-  splash_poison: g([[0, '#ffffff', l.fume ? 1 : 0], [0.75, '#ffffff', l.fume ? 0.95 : 0], [1, '#ffffff', 0]]),
+  // Clear bead and drop: a dark edge, a see-through body, a small glint.
+  bead_rim: g([[0, l.deep, 0.4], [0.4, l.deep, 0.85], [1, l.deep, 0.9]]),
+  bead: g([[0, l.body, 0.3], [0.4, l.body, 0.55], [1, l.body, 0.6]]),
+  bead_glint: g([[0, l.glint, 0.2], [0.5, l.glint, 0.8], [1, l.glint, 0.95]]),
+  drop_rim: g([[0, l.deep, 0.9], [1, l.deep, 0.9]]),
+  drop: g([[0, l.body, 0.6], [1, l.body, 0.6]]),
+  drop_glint: g([[0, l.glint, 0.95], [1, l.glint, 0.95]]),
+  // The impact is the brightest moment: pale crown droplets that darken as they fall back.
+  crown: g([[0, l.body, 0.6], [0.2, l.body, 0.95], [0.8, l.spot, 0.95], [1, l.spot, 0]]),
+  jet: g([[0, l.body, 0.7], [0.4, l.light, 0.75], [1, l.body, 0]]),
   flecks: g([[0, l.light, 1], [0.3, l.body, 1], [0.85, l.deep, 0.9], [1, l.deep, 0]]),
-  contact: g([[0, l.glint, 1], [0.5, l.glint, 0.8], [1, l.light, 0]]),
 });
 const ELEMENTS = { water: look(LOOKS.water), poison: look(LOOKS.poison) };
 
-const sub = { sub: true, phase: undefined } as const;
+const sub = { sub: true, phase: undefined, anchor: 'target' as const, loop: false, rate: 0 };
 /** Ground layers run on the impact phase, which spans the three landings, bursting at each one. */
 const hit = { phase: 'impact' as const, anchor: 'target' as const, loop: false, rate: 0 };
 const deathOf = (...ids: string[]) => ids.map((emitter) => ({ trigger: 'death' as const, emitter }));
@@ -69,97 +60,75 @@ const carrier = (id: string, times: number[], subs: string[]): Omit<Emitter, 'co
   shape: { type: 'point' }, space: 'world', subEmitters: deathOf(...subs),
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
 });
-/** One burst per landing. */
-const landings = (count: number) => AT.map((time) => ({ time, count }));
+/** One burst per landing (plus a delay). */
+const landings = (count: number, delay = 0) => AT.map((time) => ({ time: +(time + delay).toFixed(3), count }));
+const swell: [number, number][] = [[0, 0.15], [0.6, 0.85], [0.9, 1.08], [1, 1]];
+const bead = (id: string, size: number, blend: 'alpha', order?: number): Omit<Emitter, 'colorOverLifetime'> => ({
+  id, ...sub, maxParticles: 3, speed: 0, lifetime: [0.28, 0.4], size, bursts: [{ time: 0, count: 1 }],
+  shape: { type: 'point' }, space: 'world', sizeOverLifetime: swell,
+  render: { mode: 'billboard', texture: 'soft_circle', blend, intensity: 1, ...(order === undefined ? {} : { order }) },
+});
+const drop = (id: string, size: number, stretch: number, order?: number): Omit<Emitter, 'colorOverLifetime'> => ({
+  id, ...sub, maxParticles: 3, speed: 0, lifetime: FALL, size, bursts: [{ time: 0, count: 1 }],
+  shape: { type: 'point' }, space: 'world', gravity: G,
+  render: { mode: 'stretched', stretch, texture: 'soft_circle', blend: 'alpha', intensity: 1, ...(order === undefined ? {} : { order }) },
+});
 
-// Draw order: the wet spot and vapour under everything (-1); glints and contact flash on top (1).
+// Draw order: the wet spot, ripple and vapour under everything (-1); glints over the bead and drop (1).
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
     // Wet spot: the ground darkens where the drops land, growing a step with every drop, staying to the end.
-    id: 'wet_spot', ...hit, maxParticles: 1, speed: 0, lifetime: END - T0 - 0.02, size: 1.2, rotation: [0, 360],
+    id: 'wet_spot', ...hit, maxParticles: 1, speed: 0, lifetime: END - T0 - 0.02, size: 1.1, rotation: [0, 360],
     bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
     sizeOverLifetime: [[0, 0.3], [0.06, 0.62], [(AT[1]! + 0.05) / (END - T0), 0.66], [(AT[1]! + 0.12) / (END - T0), 0.84],
       [(AT[2]! + 0.05) / (END - T0), 0.87], [(AT[2]! + 0.12) / (END - T0), 1], [1, 1.04]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'stain', order: -1 },
   },
   {
+    // Ripple: a soft ring running out on the wet surface from each contact, thinning as it goes.
+    id: 'ripple', ...hit, maxParticles: 3, speed: 0, lifetime: 0.5, size: 0.75, rotation: [0, 360],
+    bursts: landings(1, 0.02), shape: { type: 'point' }, space: 'world',
+    sizeOverLifetime: [[0, 0.12], [1, 1]],
+    render: { mode: 'horizontal', texture: 'ring', blend: 'alpha', intensity: 1, material: 'ripple', order: -1 },
+  },
+  {
     // Poison only: a thin sickly vapour creeping off the spot (zero alpha for water).
     id: 'fume', ...hit, maxParticles: 8, speed: [0.05, 0.15], lifetime: [1.4, 1.9], size: [0.4, 0.6], rotation: [0, 360],
-    bursts: AT.map((t) => ({ time: +(t + 0.08).toFixed(3), count: 2 })),
-    shape: { type: 'circle', radius: 0.15 }, space: 'world', velocity: [0.04, 0.22, 0],
+    bursts: landings(2, 0.08), shape: { type: 'sphere', radius: 0.12 }, space: 'world', velocity: [0.04, 0.22, 0],
     sizeOverLifetime: [[0, 0.4], [0.5, 1], [1, 1.3]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'vapour', order: -1 },
   },
   // Carriers: invisible, they lift the bead and the drop to the drip height (a sub emitter is born where its carrier dies).
   carrier('carrier', START, ['bead_rim', 'bead', 'bead_glint']),
   carrier('carrier_drop', START.map((s, i) => s + HANG[i]!), ['drop_rim', 'drop', 'drop_glint']),
+  // Bead: gathers, swells and sags, then lets go (the drop takes over where it vanishes).
+  bead('bead_rim', 0.26, 'alpha'),
+  bead('bead', 0.2, 'alpha'),
+  bead('bead_glint', 0.05, 'alpha', 1),
+  // The drop: falls under gravity, stretching with speed; it dies on the ground as the crown starts.
+  drop('drop_rim', 0.2, 0.03),
+  drop('drop', 0.15, 0.03),
+  drop('drop_glint', 0.045, 0.025, 1),
   {
-    // Bead: gathers, swells and sags, then lets go (the drop takes over where it vanishes). A dark rim behind a lit body
-    // and a specular glint give it a readable value structure on both backgrounds.
-    id: 'bead_rim', ...sub, anchor: 'target', loop: false, rate: 0, maxParticles: 3, speed: 0, lifetime: [0.28, 0.4], size: 0.3,
-    bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
-    sizeOverLifetime: [[0, 0.15], [0.6, 0.85], [0.9, 1.08], [1, 1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+    // Crown: droplets thrown up and out in a ring, arcing over, falling back and bouncing once.
+    id: 'crown', ...hit, maxParticles: 70, speed: [0.6, 1.1], lifetime: [0.5, 0.7], size: [0.055, 0.085],
+    bursts: landings(22), shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [0, 1.9, 0], gravity: G,
+    collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.4 },
+    render: { mode: 'stretched', stretch: 0.06, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'bead', ...sub, anchor: 'target', loop: false, rate: 0, maxParticles: 3, speed: 0, lifetime: [0.28, 0.4], size: 0.22,
-    bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
-    sizeOverLifetime: [[0, 0.15], [0.6, 0.85], [0.9, 1.08], [1, 1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+    // Rebound jet: a short column pops straight up a beat after the contact and falls back.
+    id: 'jet', ...hit, maxParticles: 3, speed: 0, lifetime: 0.36, size: 0.05,
+    bursts: landings(1, 0.07), shape: { type: 'point' }, space: 'world', velocity: [0, 1.75, 0], gravity: G,
+    sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.6]],
+    render: { mode: 'stretched', stretch: 0.09, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'bead_glint', ...sub, anchor: 'target', loop: false, rate: 0, maxParticles: 3, speed: 0, lifetime: [0.28, 0.4], size: 0.08,
-    bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
-    sizeOverLifetime: [[0, 0.2], [0.5, 0.75], [1, 1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.2, order: 1 },
-  },
-  {
-    // The drop: falls under gravity, stretching visibly with speed (dark rim, lit body, specular streak); it dies on the
-    // ground as the splash starts.
-    id: 'drop_rim', ...sub, anchor: 'target', loop: false, rate: 0, maxParticles: 3, speed: 0, lifetime: FALL, size: 0.26,
-    bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', gravity: G,
-    render: { mode: 'stretched', stretch: 0.07, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
-  },
-  {
-    id: 'drop', ...sub, anchor: 'target', loop: false, rate: 0, maxParticles: 3, speed: 0, lifetime: FALL, size: 0.19,
-    bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', gravity: G,
-    render: { mode: 'stretched', stretch: 0.07, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
-  },
-  {
-    id: 'drop_glint', ...sub, anchor: 'target', loop: false, rate: 0, maxParticles: 3, speed: 0, lifetime: FALL, size: 0.075,
-    bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', gravity: G,
-    render: { mode: 'stretched', stretch: 0.06, texture: 'soft_circle', blend: 'additive', intensity: 2.4, order: 1 },
-  },
-  {
-    // Contact splash: the generated crown of droplets, small, rising so its base sits on the ground.
-    id: 'splash_water', ...hit, maxParticles: 3, speed: 0, lifetime: [SPLASH_LIFE * 0.92, SPLASH_LIFE * 1.08], size: [SPLASH_SIZE * 0.9, SPLASH_SIZE * 1.1],
-    rotation: [-8, 8], bursts: landings(1), shape: { type: 'point' }, space: 'world',
-    sizeOverLifetime: [[0, 0.35], [0.25, 0.9], [1, 1.05]],
-    velocity: [0, (2 * RISE) / SPLASH_LIFE, 0], gravity: (2 * RISE) / SPLASH_LIFE / SPLASH_LIFE,
-    textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: SPLASH, blend: 'alpha', intensity: 0.95, material: 'splash_water' },
-  },
-  {
-    // The same splash through the poison ramp (each element shows only its own copy).
-    id: 'splash_poison', ...hit, maxParticles: 3, speed: 0, lifetime: [SPLASH_LIFE * 0.92, SPLASH_LIFE * 1.08], size: [SPLASH_SIZE * 0.9, SPLASH_SIZE * 1.1],
-    rotation: [-8, 8], bursts: landings(1), shape: { type: 'point' }, space: 'world',
-    sizeOverLifetime: [[0, 0.35], [0.25, 0.9], [1, 1.05]],
-    velocity: [0, (2 * RISE) / SPLASH_LIFE, 0], gravity: (2 * RISE) / SPLASH_LIFE / SPLASH_LIFE,
-    textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: SPLASH, blend: 'alpha', intensity: 0.95, material: 'splash_poison' },
-  },
-  {
-    // Flecks: droplets thrown up and out in arcs, falling back and bouncing once.
-    id: 'flecks', ...hit, maxParticles: 48, speed: [0.6, 1.4], lifetime: [0.7, 0.95], size: [0.05, 0.08],
-    bursts: landings(14), shape: { type: 'sphere', radius: 0.03 }, space: 'world', velocity: [0, 1.9, 0], gravity: G,
-    collision: { plane: 'ground', bounce: 0.35, dampen: 0.5, lifetimeLoss: 0.4 },
+    // Flecks: a few fine droplets flung wider and lower.
+    id: 'flecks', ...hit, maxParticles: 30, speed: [1, 1.8], lifetime: [0.4, 0.6], size: [0.025, 0.04],
+    bursts: landings(8), shape: { type: 'sphere', radius: 0.04 }, space: 'world', velocity: [0, 0.9, 0], gravity: G,
+    collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.5 },
     render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
-  },
-  {
-    // Contact flash: a bright glint stretched along the ground at the landing, two frames: the peak.
-    id: 'contact', ...hit, maxParticles: 3, speed: 0, lifetime: 0.06, size: 0.08, velocity: [2.2, 0, 0],
-    bursts: landings(1), shape: { type: 'point' }, space: 'world',
-    render: { mode: 'stretched', stretch: 0.1, texture: 'soft_circle', blend: 'additive', intensity: 2, order: 1 },
   },
 ];
 
@@ -179,13 +148,16 @@ export default defineEffect({
   defaultElement: 'water',
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, v]) => [k, { gradients: v }])),
   materials: {
-    // The splash clip: its brightness picks a slate-to-white value ramp; the particle colour adds the element's hue.
-    splash_water: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: WATER_RAMP }, { node: 'soft', distance: 0.2 }] },
-    splash_poison: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: POISON_RAMP }, { node: 'soft', distance: 0.2 }] },
     // Wet ground: a soft spot with a noise-broken, irregular edge.
     stain: { nodes: [
       { node: 'distortion', strength: 0.2, scale: 1.4, scroll: [0, 0] },
       { node: 'noise', scale: 1.1, scroll: [0, 0], octaves: 3, seed: 11 },
+    ] },
+    // Ripple: the ring broken up by noise so it reads as a disturbed surface, not a clean ring.
+    ripple: { nodes: [
+      { node: 'distortion', strength: 0.08, scale: 2.5, scroll: [0, 0] },
+      { node: 'noise', scale: 2.2, scroll: [0, 0], octaves: 2, seed: 5 },
+      { node: 'dissolve', from: 0.15, to: 0.5, edge: 0.15, edgeColor: '#5a7f9e' },
     ] },
     // Vapour: soft and warped, thinning out by alpha.
     vapour: { nodes: [

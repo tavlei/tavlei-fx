@@ -7,6 +7,8 @@
 // mouth edge), and on it a flat ring of foam streaks spirals in, fading to
 // nothing at both edges (no hard ring). Off the rim: fine spray streaks and droplets thrown up and out that arc down
 // under gravity and die where they land.
+// Foam arms differ in width, brightness and length and fray at the edges; a wide faint ring of spray mist rides the
+// outer flow. The outro fades the funnel over its whole length (no pop).
 // Intro: the funnel sinks open from a point while the first drops jump; loop: one swirl cycle, spray at steady rates
 // (no seam); outro: the funnel fills back in and throws a last plume of drops up from the centre.
 // Numbers are art, tuned by eye on the renders; none is a target.
@@ -53,17 +55,27 @@ const opening = (e: Emitter): Emitter => ({
   ...e, id: `${e.id}_open`, phase: 'intro', loop: false, lifetime: INTRO + 0.03, size: 1,
   sizeOverLifetime: scaled([[0, 0.05], [0.6, 0.85], [0.85, 1.04], [1, 1]], e.size as number),
 });
-/** The outro copy: fills back in and fades. */
-const closing = (e: Emitter): Emitter => ({
-  ...e, id: `${e.id}_fill`, phase: 'outro', loop: false, lifetime: 0.5, size: 1,
-  sizeOverLifetime: scaled([[0, 1], [0.3, 1.03], [1, 0.05]], e.size as number),
-  colorOverLifetime: [e.colorOverLifetime[0]!, { ...e.colorOverLifetime[0]!, t: 0.6 }, { ...e.colorOverLifetime[0]!, t: 1, a: 0 }],
-});
+/** The outro copy: fills back in, shrinking a little and fading out over the whole outro (no pop in the last frames).
+ * The funnel and the pale foam fade faster (`fast`), so no grey or milky disc is left over light ground as it calms. */
+const closing = (e: Emitter, fast = false): Emitter => {
+  const k = e.colorOverLifetime[0]!;
+  return {
+    ...e, id: `${e.id}_fill`, phase: 'outro', loop: false, lifetime: END - LOOP_END - 0.02, size: 1,
+    sizeOverLifetime: scaled([[0, 1], [0.5, 0.85], [1, 0.6]], e.size as number),
+    colorOverLifetime: fast
+      ? [k, { ...k, t: 0.25, a: k.a * 0.35 }, { ...k, t: 0.5, a: 0 }, { ...k, t: 1, a: 0 }]
+      // the water calms to a clearer, lighter blue as it thins, never a grey slate over light ground
+      : [k, { t: 0.3, color: '#2f6db0', a: k.a * 0.45 }, { t: 0.7, color: '#4a88c8', a: 0 }, { t: 1, color: '#4a88c8', a: 0 }],
+  };
+};
 
-const water = meshLayer('pool', pool, 'surface_water', flat('#164f9c', 1), { yaw: 100 });
-const body = meshLayer('body', funnel, 'funnel_water', flat('#1a5cb4', 1));
+const water = meshLayer('pool', pool, 'surface_water', flat('#123f7e', 1), { yaw: 100 });
+const body = meshLayer('body', funnel, 'funnel_water', flat('#164a92', 1));
 const foam = meshLayer('foam', funnel, 'funnel_foam', flat(W[4], 1), { scale: 0.97 });
 const surface = meshLayer('surface', skirt, 'surface_foam', flat('#cfeaf8', 0.75), { yaw: 35 });
+/** Rim mist: a wide, faint ring of foam spray riding the outer flow. */
+const mistRing = { procedural: 'ring' as const, inner: 1.5, outer: 2.2, segments: 64 };
+const mist = meshLayer('mist', mistRing, 'surface_foam', flat('#d8ecf8', 0.32), { yaw: 160, material: 'mist' });
 
 /** Spray streaks and droplets thrown off the swirling mouth, arcing down, gone where they land. */
 const drops = (id: string, o: Partial<Emitter>): Emitter => ({
@@ -76,7 +88,7 @@ const drops = (id: string, o: Partial<Emitter>): Emitter => ({
   ...o,
 });
 const throat = (o: Partial<Emitter>): Emitter => ({
-  id: 'throat', ...cycle, size: 1.8, colorOverLifetime: flat(W[0], 1),
+  id: 'throat', ...cycle, size: 2.1, colorOverLifetime: flat(W[0], 1),
   render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
   ...o,
 });
@@ -86,9 +98,11 @@ const emitters: Emitter[] = [
   throat({ id: 'throat_open', phase: 'intro', loop: false, lifetime: INTRO + 0.03, sizeOverLifetime: [[0, 0.1], [0.8, 1], [1, 1]],
     colorOverLifetime: [{ t: 0, color: W[0], a: 0 }, { t: 0.8, color: W[0], a: 1 }, { t: 1, color: W[0], a: 1 }] }),
   throat({}),
-  throat({ id: 'throat_fill', phase: 'outro', loop: false, lifetime: 0.5, sizeOverLifetime: [[0, 1], [1, 0.2]],
-    colorOverLifetime: [{ t: 0, color: W[0], a: 1 }, { t: 1, color: W[0], a: 0 }] }),
-  ...[water, body, foam, surface].flatMap((e) => [opening(e), e, closing(e)]),
+  // Outro: the throat fills in with the calming water (lighter blue) as the funnel fades, so no hard hole is left.
+  throat({ id: 'throat_fill', phase: 'outro', loop: false, lifetime: END - LOOP_END - 0.02, sizeOverLifetime: [[0, 1], [1, 0.6]],
+    colorOverLifetime: [{ t: 0, color: W[0], a: 1 }, { t: 0.45, color: '#2f6db0', a: 0.5 }, { t: 1, color: '#4a88c8', a: 0 }] }),
+  ...[water].flatMap((e) => [opening(e), e, closing(e)]),
+  ...[body, foam, surface, mist].flatMap((e) => [opening(e), e, closing(e, true)]),
   // Intro: the first drops jump as the funnel opens.
   drops('drops_open', { phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0.1, count: 24 }] }),
   // Loop: drops and longer spray streaks off the rim.
@@ -117,6 +131,8 @@ export default defineEffect({
   materials: {
     // Swirl layers: frame blending between the 64 turning frames (no uv distortion: it would sample the next cell).
     water: { nodes: [{ node: 'flipbook', blend: true }] },
+    // Rim mist: the foam ring softened against what it crosses.
+    mist: { nodes: [{ node: 'flipbook', blend: true }, { node: 'soft', distance: 0.4 }] },
   },
   emitters,
   rigView: 'elevated',

@@ -188,7 +188,7 @@
         4.2
       ],
       "loop": false,
-      "maxParticles": 20,
+      "maxParticles": 16,
       "noise": {
         "frequency": 0.45,
         "octaves": 2,
@@ -248,8 +248,8 @@
         ]
       },
       "velocity": [
-        0.55,
-        -0.32,
+        0.7,
+        -0.3,
         0
       ]
     },
@@ -284,7 +284,7 @@
         4.2
       ],
       "loop": true,
-      "maxParticles": 20,
+      "maxParticles": 16,
       "noise": {
         "frequency": 0.45,
         "octaves": 2,
@@ -292,7 +292,7 @@
         "strength": 0.45
       },
       "phase": "intro",
-      "rate": 2.5,
+      "rate": 2,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -348,8 +348,8 @@
         ]
       },
       "velocity": [
-        0.55,
-        -0.32,
+        0.7,
+        -0.3,
         0
       ]
     },
@@ -384,7 +384,7 @@
         4.2
       ],
       "loop": true,
-      "maxParticles": 20,
+      "maxParticles": 16,
       "noise": {
         "frequency": 0.45,
         "octaves": 2,
@@ -392,7 +392,7 @@
         "strength": 0.45
       },
       "phase": "loop",
-      "rate": 2.5,
+      "rate": 2,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -448,8 +448,8 @@
         ]
       },
       "velocity": [
-        0.55,
-        -0.32,
+        0.7,
+        -0.3,
         0
       ]
     },
@@ -457,7 +457,7 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 7,
+          "count": 6,
           "time": 0
         }
       ],
@@ -484,7 +484,7 @@
         4.2
       ],
       "loop": false,
-      "maxParticles": 16,
+      "maxParticles": 12,
       "noise": {
         "frequency": 0.45,
         "octaves": 2,
@@ -544,8 +544,8 @@
         ]
       },
       "velocity": [
-        0.55,
-        -0.32,
+        0.7,
+        -0.3,
         0
       ]
     },
@@ -580,7 +580,7 @@
         4.2
       ],
       "loop": true,
-      "maxParticles": 16,
+      "maxParticles": 12,
       "noise": {
         "frequency": 0.45,
         "octaves": 2,
@@ -588,7 +588,7 @@
         "strength": 0.45
       },
       "phase": "intro",
-      "rate": 2,
+      "rate": 1.5,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -644,8 +644,8 @@
         ]
       },
       "velocity": [
-        0.55,
-        -0.32,
+        0.7,
+        -0.3,
         0
       ]
     },
@@ -680,7 +680,7 @@
         4.2
       ],
       "loop": true,
-      "maxParticles": 16,
+      "maxParticles": 12,
       "noise": {
         "frequency": 0.45,
         "octaves": 2,
@@ -688,7 +688,7 @@
         "strength": 0.45
       },
       "phase": "loop",
-      "rate": 2,
+      "rate": 1.5,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -744,8 +744,8 @@
         ]
       },
       "velocity": [
-        0.55,
-        -0.32,
+        0.7,
+        -0.3,
         0
       ]
     },
@@ -840,8 +840,8 @@
         ]
       },
       "velocity": [
-        0.55,
-        -0.32,
+        0.7,
+        -0.3,
         0
       ]
     },
@@ -940,8 +940,8 @@
         ]
       },
       "velocity": [
-        0.55,
-        -0.32,
+        0.7,
+        -0.3,
         0
       ]
     },
@@ -1040,8 +1040,8 @@
         ]
       },
       "velocity": [
-        0.55,
-        -0.32,
+        0.7,
+        -0.3,
         0
       ]
     },
@@ -1073,10 +1073,10 @@
       "id": "near_pre",
       "lifetime": [
         0.5,
-        4.2
+        3.8
       ],
       "loop": false,
-      "maxParticles": 4,
+      "maxParticles": 5,
       "noise": {
         "frequency": 0.45,
         "octaves": 2,
@@ -1103,8 +1103,8 @@
         "type": "sphere"
       },
       "size": [
-        0.42,
-        0.48
+        0.56,
+        0.66
       ],
       "sizeOverLifetime": [
         [
@@ -1127,7 +1127,7 @@
       ],
       "textureSheet": {
         "cols": 8,
-        "fps": 12,
+        "fps": 24,
         "mode": "fps",
         "rows": 8,
         "startFrame": [
@@ -1136,8 +1136,8 @@
         ]
       },
       "velocity": [
-        0.8,
-        -0.4,
+        1.45,
+        -0.42,
         0
       ]
     },
@@ -1168,11 +1168,11 @@
       ],
       "id": "near_in",
       "lifetime": [
-        3.6,
-        4.2
+        3.2,
+        3.8
       ],
       "loop": true,
-      "maxParticles": 4,
+      "maxParticles": 5,
       "noise": {
         "frequency": 0.45,
         "octaves": 2,
@@ -1180,7 +1180,7 @@
         "strength": 0.45
       },
       "phase": "intro",
-      "rate": 0.5,
+      "rate": 0.75,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1199,8 +1199,8 @@
         "type": "sphere"
       },
       "size": [
-        0.42,
-        0.48
+        0.56,
+        0.66
       ],
       "sizeOverLifetime": [
         [
@@ -1227,7 +1227,7 @@
       ],
       "textureSheet": {
         "cols": 8,
-        "fps": 12,
+        "fps": 24,
         "mode": "fps",
         "rows": 8,
         "startFrame": [
@@ -1236,8 +1236,8 @@
         ]
       },
       "velocity": [
-        0.8,
-        -0.4,
+        1.45,
+        -0.42,
         0
       ]
     },
@@ -1268,11 +1268,11 @@
       ],
       "id": "near",
       "lifetime": [
-        3.6,
-        4.2
+        3.2,
+        3.8
       ],
       "loop": true,
-      "maxParticles": 4,
+      "maxParticles": 5,
       "noise": {
         "frequency": 0.45,
         "octaves": 2,
@@ -1280,7 +1280,7 @@
         "strength": 0.45
       },
       "phase": "loop",
-      "rate": 0.5,
+      "rate": 0.75,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1299,8 +1299,8 @@
         "type": "sphere"
       },
       "size": [
-        0.42,
-        0.48
+        0.56,
+        0.66
       ],
       "sizeOverLifetime": [
         [
@@ -1327,7 +1327,7 @@
       ],
       "textureSheet": {
         "cols": 8,
-        "fps": 12,
+        "fps": 24,
         "mode": "fps",
         "rows": 8,
         "startFrame": [
@@ -1336,8 +1336,533 @@
         ]
       },
       "velocity": [
-        0.8,
-        -0.4,
+        1.45,
+        -0.42,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0.4
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#6e8c3a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#6e8c3a",
+          "t": 0.015
+        },
+        {
+          "a": 1,
+          "color": "#6e8c3a",
+          "t": 0.985
+        },
+        {
+          "a": 0,
+          "color": "#6e8c3a",
+          "t": 1
+        }
+      ],
+      "id": "gust_0",
+      "lifetime": [
+        0.5,
+        0.68
+      ],
+      "loop": true,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 0.45,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.45
+      },
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "leaf",
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/procedural/leaf_tumble_a.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 2.4,
+        "type": "sphere"
+      },
+      "size": [
+        0.2,
+        0.26
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.06,
+          1
+        ],
+        [
+          0.94,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.2
+      ],
+      "textureSheet": {
+        "cols": 8,
+        "fps": 40,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      },
+      "velocity": [
+        2.6,
+        -0.5,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0.6
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#9aa64a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#9aa64a",
+          "t": 0.015
+        },
+        {
+          "a": 1,
+          "color": "#9aa64a",
+          "t": 0.985
+        },
+        {
+          "a": 0,
+          "color": "#9aa64a",
+          "t": 1
+        }
+      ],
+      "id": "gust_1",
+      "lifetime": [
+        0.5,
+        0.68
+      ],
+      "loop": true,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 0.45,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.45
+      },
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "leaf",
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/procedural/leaf_tumble_b.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 2.4,
+        "type": "sphere"
+      },
+      "size": [
+        0.2,
+        0.26
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.06,
+          1
+        ],
+        [
+          0.94,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.2
+      ],
+      "textureSheet": {
+        "cols": 8,
+        "fps": 40,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      },
+      "velocity": [
+        2.6,
+        -0.5,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0.8
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#6e8c3a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#6e8c3a",
+          "t": 0.015
+        },
+        {
+          "a": 1,
+          "color": "#6e8c3a",
+          "t": 0.985
+        },
+        {
+          "a": 0,
+          "color": "#6e8c3a",
+          "t": 1
+        }
+      ],
+      "id": "gust_2",
+      "lifetime": [
+        0.5,
+        0.68
+      ],
+      "loop": true,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 0.45,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.45
+      },
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "leaf",
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/procedural/leaf_tumble_a.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 2.4,
+        "type": "sphere"
+      },
+      "size": [
+        0.2,
+        0.26
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.06,
+          1
+        ],
+        [
+          0.94,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.2
+      ],
+      "textureSheet": {
+        "cols": 8,
+        "fps": 40,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      },
+      "velocity": [
+        2.6,
+        -0.5,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 1
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#9aa64a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#9aa64a",
+          "t": 0.015
+        },
+        {
+          "a": 1,
+          "color": "#9aa64a",
+          "t": 0.985
+        },
+        {
+          "a": 0,
+          "color": "#9aa64a",
+          "t": 1
+        }
+      ],
+      "id": "gust_3",
+      "lifetime": [
+        0.5,
+        0.68
+      ],
+      "loop": true,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 0.45,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.45
+      },
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "leaf",
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/procedural/leaf_tumble_b.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 2.4,
+        "type": "sphere"
+      },
+      "size": [
+        0.2,
+        0.26
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.06,
+          1
+        ],
+        [
+          0.94,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.2
+      ],
+      "textureSheet": {
+        "cols": 8,
+        "fps": 40,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      },
+      "velocity": [
+        2.6,
+        -0.5,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 1.2
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#6e8c3a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#6e8c3a",
+          "t": 0.015
+        },
+        {
+          "a": 1,
+          "color": "#6e8c3a",
+          "t": 0.985
+        },
+        {
+          "a": 0,
+          "color": "#6e8c3a",
+          "t": 1
+        }
+      ],
+      "id": "gust_4",
+      "lifetime": [
+        0.5,
+        0.68
+      ],
+      "loop": true,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 0.45,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.45
+      },
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "leaf",
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/procedural/leaf_tumble_a.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 2.4,
+        "type": "sphere"
+      },
+      "size": [
+        0.2,
+        0.26
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.06,
+          1
+        ],
+        [
+          0.94,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.2
+      ],
+      "textureSheet": {
+        "cols": 8,
+        "fps": 40,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      },
+      "velocity": [
+        2.6,
+        -0.5,
         0
       ]
     },

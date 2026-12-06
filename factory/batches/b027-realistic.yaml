@@ -18,13 +18,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.998, coverageRatio 0.999, histDistance 0.002
+      - detail: gridIou 0.998, coverageRatio 0.999, histDistance 0.003
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 28.67% on light vs 33.17% on dark (need >=
+      - detail: "peak frame_03.png: coverage 28.80% on light vs 29.99% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -32,9 +32,9 @@ jobs:
     key:
       id: vortex/whirlpool
       style: realistic
-    renderedHash: a9da585938650740827e28af68fb44a2ff531b0f85eeae7703d70158e5e9c580
+    renderedHash: 3cbe56e4bc64d25ecd05c83cf05e5c7df086d17a7e21585565218508cf7e66a1
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - weather/sandstorm:earth:realistic:idle
     checks:
@@ -50,21 +50,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.720, coverageRatio 0.854, histDistance 0.133
+      - detail: gridIou 0.655, coverageRatio 0.846, histDistance 0.218
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_00.png: coverage 33.61% on light vs 45.78% on dark (need >=
+      - detail: "peak frame_09.png: coverage 49.96% on light vs 75.32% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 3
     key:
       id: weather/sandstorm
       style: realistic
-    renderedHash: 0e6d3e3cd6a4aba5c24fd236230e8c0ab2e13a82636c9c979fc4db7d04f6306c
+    renderedHash: 449e871fbb835cbf073452b33295d23062d73422455e3f8df9933d2b8c82d216
     rounds: 0
     state: briefed
   - cells:
@@ -82,21 +82,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.653, coverageRatio 0.939, histDistance 0.041
+      - detail: gridIou 0.724, coverageRatio 0.835, histDistance 0.026
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_08.png: coverage 5.86% on light vs 4.43% on dark (need >=
+      - detail: "peak frame_03.png: coverage 7.13% on light vs 5.11% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 2
     key:
       id: weather/leaves
       style: realistic
-    renderedHash: a010752a4e4d8b5d483bdd53185a3b58ea3d75a4458f9e8ce38e375e980262f4
+    renderedHash: f9986925df5177860ba3df3bd2969ed9fd00d1078b87acf13d29b06d62e2a849
     rounds: 0
     state: briefed
   - cells:
@@ -121,7 +121,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 0.66% on light vs 0.98% on dark (need >=
+      - detail: "peak frame_05.png: coverage 0.29% on light vs 0.53% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -129,9 +129,9 @@ jobs:
     key:
       id: splash/drip
       style: realistic
-    renderedHash: 1e38fc23deb5d3872a9a4ac7d89ebd3d117bd79d42267d751ef5762d1daf41f7
+    renderedHash: b6fbaf86ff98da9278cf559c40c188b7ca631e050714dfc8dce1d2cd9796723e
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - splash/splatter:poison:realistic:basic
     checks:
@@ -153,7 +153,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 1.34% on light vs 2.10% on dark (need >=
+      - detail: "peak frame_06.png: coverage 1.17% on light vs 1.90% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -161,9 +161,9 @@ jobs:
     key:
       id: splash/splatter
       style: realistic
-    renderedHash: 77e15eabe569b284ac859d811132d475cc1e22196f0d5d9f8cb5a996e6a82ab9
+    renderedHash: d9fb90dde0a3047f51fca0a0b4d4c6c1942a378648fe5bb89420fd2dc15cb05d
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - weather/fog:neutral:realistic:idle
     checks:
@@ -179,21 +179,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.830, coverageRatio 0.949, histDistance 0.164
+      - detail: gridIou 0.814, coverageRatio 0.873, histDistance 0.198
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_11.png: coverage 31.10% on light vs 40.72% on dark (need >=
+      - detail: "peak frame_11.png: coverage 30.48% on light vs 52.71% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 2
     key:
       id: weather/fog
       style: realistic
-    renderedHash: b9297effa38a7362fbcbc4e86f78748301884ee14a89e338bd535ad14adc3011
+    renderedHash: 6a1c6cbb45e62209e673d6e2b82b3bcba78a46cb1f415f37af48cc468ab09bd6
     rounds: 0
     state: briefed
   - cells:
@@ -211,13 +211,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.704, coverageRatio 0.867, histDistance 0.104
+      - detail: gridIou 0.778, coverageRatio 0.881, histDistance 0.056
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 2.68% on light vs 5.14% on dark (need >=
+      - detail: "peak frame_03.png: coverage 0.76% on light vs 1.41% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -225,8 +225,8 @@ jobs:
     key:
       id: status/wet
       style: realistic
-    renderedHash: d716f9831183a675a1457497f73c290797b2ffcbd1a81356d686dd6466588e57
+    renderedHash: e873d037639fed7c14588936b01c8a9ead52a1d609a32f4c191ab9ba552781ff
     rounds: 1
-    state: briefed
+    state: critic
 localFilter: on
 style: realistic

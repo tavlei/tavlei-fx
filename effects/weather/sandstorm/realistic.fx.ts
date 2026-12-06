@@ -1,41 +1,47 @@
-// weather/sandstorm, realistic (earth; idle): a steady sandstorm blowing left to right across the whole view. Back to
-// front: a faint ochre pall that fills the sky; long soft streamers through the whole view height; sheets of blown dust (generated dust atlas
-// textures/flipbooks/k6lite/dust_kick_r6_s802.png, a low wide band that thins and settles, kept white; its brightness picks
-// a desaturated ochre ramp, drawn out along the wind) low along the ground; rolling billows kicked up off the floor
-// (textures/flipbooks/k6lite/smoke_puff_r6_s802.png on a darker ochre ramp); fast horizontal grit streaks in a dark and a
-// pale tone (so they read on dark and light ground alike); and grains that skip along the ground under gravity
-// (saltation), bouncing lower each time. Colour stays a desaturated ochre (earth ramp as a restrained tint), values low:
-// it sets the mood and gameplay stays readable through it (idle).
-// Loop: steady rates, random positions, every particle alike, so frames one period apart match. Intro: a prewarm burst
-// of every layer with lifetimes spread over the whole life (so they die off as the loop takes over) and no fade-in, so
-// the first frame already looks like a storm in progress. Outro: the storm keeps blowing at the loop rate.
+// weather/sandstorm, realistic (earth; idle): a sandstorm blowing left to right across the whole view. Parallax, back
+// to front: a faint pall of long streaks (slowest), soft dust veils through the whole height (mid), low dust masses on
+// the ground with heavier billows rolling under them (generated smoke atlas textures/flipbooks/k6lite/smoke_puff_r6_s802.png),
+// then the fastest layer: torn puffs of stone grit (textures/procedural/rock_grit.png), thin grit lines in a dark and a
+// pale tone, and cut stone chips (textures/procedural/rock_chips.png, one atlas chip each) skipping along the floor.
+// Value: the dust masses take their colour from their own coverage (material ramp on alpha): dark umber cores, pale
+// sand rims; a slow warp keeps every edge ragged (no straight sprite edges). Grit and chips are tinted by body tones.
+// Rhythm: once per loop period a gust builds and releases (extra veils and grit streaks in rising, then falling
+// bursts). Values stay low: it sets the mood and gameplay stays readable through it (idle).
+// Loop: steady rates plus gust bursts that repeat every period, so frames one period apart match. Intro: a prewarm
+// burst of every steady layer with lifetimes spread over the whole life and no fade-in, so the first frame already
+// looks like a storm in progress. Outro: the storm keeps blowing at the loop rate.
 // Ground layers spawn in a volume and drop to the floor hidden (no size, no alpha) in under a fifth of a second, then show.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
-const DUST = { file: 'textures/flipbooks/k6lite/dust_kick_r6_s802.png' } as const;
 const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as const;
-/** Dust brightness -> desaturated ochre (earth ramp #2a1c10 .. #f7ecc8, pulled toward grey). */
-const DUST_RAMP: Gradient = [
-  { t: 0, color: '#34281a', a: 1 },
-  { t: 0.3, color: '#5a4630', a: 1 },
-  { t: 0.6, color: '#82694a', a: 1 },
-  { t: 0.85, color: '#a68c66', a: 1 },
-  { t: 1, color: '#c4ae88', a: 1 },
-];
-/** Billows: the same ramp a step darker, so they read as heavier dust rolling under the sheets. */
+/** Billows: smoke-atlas brightness -> darker ochre, so they read as heavier dust rolling under the masses. */
 const BILLOW_RAMP: Gradient = [
   { t: 0, color: '#3a2a18', a: 1 },
   { t: 0.35, color: '#6a4e2e', a: 1 },
   { t: 0.7, color: '#9a7a4c', a: 1 },
   { t: 1, color: '#c4a674', a: 1 },
 ];
-const PALL = '#4e3c28';
-const STREAM = '#58442e';
+/** Coverage -> colour for the soft dust masses (keys at the low alphas they use): thin edges pale sand, dense cores dark
+ * umber, so every mass has a shadowed body and bright rims. */
+const SAND_RAMP: Gradient = [
+  { t: 0, color: '#76603f', a: 1 },
+  { t: 0.05, color: '#634e33', a: 1 },
+  { t: 0.12, color: '#4c3a26', a: 1 },
+  { t: 0.2, color: '#3c2d1d', a: 1 },
+  { t: 1, color: '#2e2214', a: 1 },
+];
+/** Vertex colour is replaced by the ramp; white keeps it readable. */
+const W = '#ffffff';
+/** Body tones for the grit and chips (they take their hue from these; the rock textures are grey). */
 const GRIT_DARK = '#5a4228';
 const GRIT_PALE = '#d6c08e';
-const GRAIN = '#4a3620';
+const CHIP = '#6a5236';
+const ROCK = {
+  chips: { file: 'textures/procedural/rock_chips.png' },
+  grit: { file: 'textures/procedural/rock_grit.png' },
+} as const;
 
 const INTRO = 0.5;
 const P = 5;
@@ -95,56 +101,81 @@ const base = (id: string, life: number, o: Partial<Emitter> & Pick<Emitter, 'rat
   bursts: [], space: 'world', ...o,
 });
 
-const flip = { cols: 8, rows: 8, mode: 'lifetime' as const, cycles: 1 };
 const GROUND = { plane: 'ground' as const, bounce: 0, dampen: 0, lifetimeLoss: 0 };
 
-const L_PALL = 5, L_SHEET = 2, L_BILLOW = 2.6, L_GRIT = 0.9, L_GRAIN = 1.6;
-const H_SHEET = FALL / (L_SHEET * 0.85), H_BILLOW = FALL / (L_BILLOW * 0.85), H_GRAIN = FALL / (L_GRAIN * 0.85);
+const L_PALL = 5, L_STREAM = 2, L_MASS = 2.2, L_BILLOW = 2.6, L_GRIT = 0.9, L_STREAK = 1.2, L_CHIP = 1.6;
+const H_MASS = FALL / (L_MASS * 0.85), H_BILLOW = FALL / (L_BILLOW * 0.85), H_CHIP = FALL / (L_CHIP * 0.85);
+const flip = { cols: 8, rows: 8, mode: 'lifetime' as const, cycles: 1 };
+/** One chip of the 4x4 atlas each, held (a cut chip, never animated). */
+const cut = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: [0, 15.99] as [number, number] };
 
 const layers: Layer[] = [
-  // Pall: a faint ochre sky of long thin soft streaks behind everything, through the whole view height.
+  // Far: a faint pall of long soft streaks behind everything, through the whole view height; the slowest layer.
   { ...base('pall', L_PALL, {
-    rate: 4, size: [0.8, 1.1], shape: { type: 'circle', radius: 4.2 }, velocity: [WIND * 0.45, 0, 0],
-    colorOverLifetime: c(PALL, 0.22), sizeOverLifetime: [[0, 0.9], [1, 1.15]],
+    rate: 4, size: [0.8, 1.1], shape: { type: 'circle', radius: 4.2 }, velocity: [WIND * 0.3, 0, 0],
+    colorOverLifetime: c(W, 0.16), sizeOverLifetime: [[0, 0.9], [1, 1.15]],
     render: { mode: 'stretched', stretch: 3, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust', order: -1 },
   }), life: L_PALL, drop: false },
-  // Streamers: long soft dust veils drawn out along the wind through the whole view height (noise-broken, no outline).
-  { ...base('streamer', L_SHEET, {
-    rate: 22, size: [0.45, 0.7], shape: { type: 'sphere', radius: 3.8 }, velocity: [WIND, 0.05, 0],
-    colorOverLifetime: c(STREAM, 0.13), sizeOverLifetime: [[0, 0.9], [1, 1.2]],
+  // Mid: soft dust veils drawn out along the wind through the whole view height (noise-broken, no outline).
+  { ...base('streamer', L_STREAM, {
+    rate: 16, size: [0.45, 0.7], shape: { type: 'sphere', radius: 3.8 }, velocity: [WIND, 0.05, 0],
+    colorOverLifetime: c(W, 0.17), sizeOverLifetime: [[0, 0.9], [1, 1.2]],
     render: { mode: 'stretched', stretch: 1.5, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust' },
-  }), life: L_SHEET, drop: false },
-  // Billows: heavier dust rolling up off the floor, growing as it goes.
+  }), life: L_STREAM, drop: false },
+  // Low masses: the main body of blown dust hugging the ground, warped so no edge is ever straight.
+  { ...base('mass', L_MASS, {
+    rate: 16, size: [0.7, 1], shape: { type: 'sphere', radius: 3.8 }, velocity: [WIND, DROP, 0],
+    collision: GROUND, colorOverLifetime: c(W, 0.3, H_MASS), sizeOverLifetime: hiddenSize(H_MASS, [[0, 0.9], [1, 1.2]]),
+    render: { mode: 'stretched', stretch: 1.2, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust' },
+  }), life: L_MASS, drop: true },
+  // Billows: heavier dust rolling up off the floor (generated smoke atlas on a darker ochre ramp), growing as it goes.
   { ...base('billow', L_BILLOW, {
     rate: 1.2, size: [1, 1.4], shape: { type: 'sphere', radius: 3.2 }, velocity: [WIND * 0.8, DROP, 0],
     collision: GROUND, colorOverLifetime: w(0.18, H_BILLOW, 0.5), sizeOverLifetime: hiddenSize(H_BILLOW, [[0, 0.8], [1, 1.25]]), textureSheet: flip,
     render: { mode: 'stretched', stretch: 0.6, texture: PUFF, blend: 'alpha', intensity: 1, material: 'billow' },
   }), life: L_BILLOW, drop: true },
-  // Low sheets: the main mass, long dust bands hugging the ground.
-  { ...base('sheet_low', L_SHEET, {
-    rate: 22, size: [0.7, 1], shape: { type: 'sphere', radius: 3.8 }, velocity: [WIND, DROP, 0],
-    collision: GROUND, colorOverLifetime: w(0.2, H_SHEET), sizeOverLifetime: hiddenSize(H_SHEET, [[0, 0.9], [1, 1.2]]), textureSheet: flip,
-    render: { mode: 'stretched', stretch: 1, texture: DUST, blend: 'alpha', intensity: 1, material: 'sheet' },
-  }), life: L_SHEET, drop: true },
-  // Grit: fast thin streaks through the whole view, a dark and a pale tone.
+  // Near: grit streaks, puffs of fine stone grit (procedural rock_grit) torn out along the wind, fastest of the masses.
+  { ...base('streak', L_STREAK, {
+    rate: 10, size: [0.2, 0.32], shape: { type: 'sphere', radius: 3.4 }, velocity: [WIND * 2.2, -0.2, 0], rotation: [0, 360],
+    colorOverLifetime: [{ t: 0, color: GRIT_PALE, a: 0 }, { t: 0.12, color: GRIT_PALE, a: 0.55 }, { t: 0.6, color: GRIT_DARK, a: 0.45 }, { t: 1, color: GRIT_DARK, a: 0 }],
+    render: { mode: 'stretched', stretch: 0.35, texture: ROCK.grit, blend: 'alpha', intensity: 1 },
+  }), life: L_STREAK, drop: false },
+  // Near: fast thin grit lines through the whole view, a dark and a pale tone.
   { ...base('grit_dark', L_GRIT, {
-    rate: 160, size: [0.018, 0.026], speed: [0, 0.6], shape: { type: 'sphere', radius: 3.2 }, velocity: [WIND * 3, -0.4, 0],
+    rate: 150, size: [0.018, 0.026], speed: [0, 0.6], shape: { type: 'sphere', radius: 3.2 }, velocity: [WIND * 3.4, -0.4, 0],
     colorOverLifetime: c(GRIT_DARK, 0.75),
     render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   }), life: L_GRIT, drop: false },
   { ...base('grit_pale', L_GRIT, {
-    rate: 80, size: [0.02, 0.028], speed: [0, 0.6], shape: { type: 'sphere', radius: 3.2 }, velocity: [WIND * 3.2, -0.3, 0],
+    rate: 70, size: [0.02, 0.028], speed: [0, 0.6], shape: { type: 'sphere', radius: 3.2 }, velocity: [WIND * 3.6, -0.3, 0],
     colorOverLifetime: c(GRIT_PALE, 0.7),
     render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   }), life: L_GRIT, drop: false },
-  // Grains: land, then skip along the floor in short hops under gravity, each lower than the last.
-  { ...base('grain', L_GRAIN, {
-    rate: 40, size: [0.03, 0.045], speed: [0, 1.2], shape: { type: 'sphere', radius: 3 }, velocity: [WIND * 1.4, DROP, 0], gravity: 9.8,
-    collision: { plane: 'ground', bounce: 0.14, dampen: 0.08, lifetimeLoss: 0 },
-    colorOverLifetime: c(GRAIN, 0.9, H_GRAIN), sizeOverLifetime: hiddenSize(H_GRAIN, [[0, 1], [1, 0.8]]),
-    render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
-  }), life: L_GRAIN, drop: true, prewarm: false },
+  // Chips: cut stone chips (procedural rock_chips atlas) that land and skip along the floor, each hop lower.
+  { ...base('chip', L_CHIP, {
+    rate: 26, size: [0.05, 0.085], speed: [0, 1.2], shape: { type: 'sphere', radius: 3 }, velocity: [WIND * 1.4, DROP, 0], gravity: 9.8,
+    rotation: [0, 360], collision: { plane: 'ground', bounce: 0.14, dampen: 0.08, lifetimeLoss: 0 }, textureSheet: cut,
+    colorOverLifetime: c(CHIP, 1, H_CHIP), sizeOverLifetime: hiddenSize(H_CHIP, [[0, 1], [1, 0.85]]),
+    render: { mode: 'billboard', texture: ROCK.chips, blend: 'alpha', intensity: 1 },
+  }), life: L_CHIP, drop: true, prewarm: false },
 ];
+
+/** Gusts: once per loop period the wind builds and releases: extra dust veils and grit streaks in bursts that rise
+ * then fall (repeating every period, so the seam matches). */
+const GUST_AT = 2.8;
+const GUST: [number, number, number][] = [[0, 3, 2], [0.3, 6, 4], [0.6, 9, 6], [0.9, 7, 5], [1.2, 4, 3], [1.5, 2, 1]];
+const gusts: Emitter[] = GUST.flatMap(([dt, veil, grit], i): Emitter[] => [
+  { ...base(`gust_veil_${i}`, L_STREAM, {
+    rate: 0, size: [0.55, 0.8], shape: { type: 'sphere', radius: 3.6 }, velocity: [WIND * 1.5, 0.05, 0],
+    colorOverLifetime: c(W, 0.2), sizeOverLifetime: [[0, 0.9], [1, 1.25]],
+    render: { mode: 'stretched', stretch: 1.8, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust' },
+  }), phase: 'loop', maxParticles: veil + 2, bursts: [{ time: GUST_AT + dt, count: veil }] },
+  { ...base(`gust_grit_${i}`, L_STREAK, {
+    rate: 0, size: [0.22, 0.34], shape: { type: 'sphere', radius: 3.4 }, velocity: [WIND * 2.8, -0.2, 0], rotation: [0, 360],
+    colorOverLifetime: [{ t: 0, color: GRIT_PALE, a: 0 }, { t: 0.12, color: GRIT_PALE, a: 0.6 }, { t: 0.6, color: GRIT_DARK, a: 0.5 }, { t: 1, color: GRIT_DARK, a: 0 }],
+    render: { mode: 'stretched', stretch: 0.45, texture: ROCK.grit, blend: 'alpha', intensity: 1 },
+  }), phase: 'loop', maxParticles: grit + 2, bursts: [{ time: GUST_AT + dt, count: grit }] },
+]);
 
 export default defineEffect({
   id: 'weather/sandstorm',
@@ -161,15 +192,14 @@ export default defineEffect({
   defaultElement: 'earth',
   elements: { earth: { gradients: {} } },
   materials: {
-    // Pall: a soft blob, warped and broken by a scrolling noise along the wind.
+    // Dust masses: a soft blob, warped and broken by a scrolling noise along the wind (ragged, never a straight edge);
+    // its coverage picks the sand ramp (dark core, pale rim).
     dust: { nodes: [
-      { node: 'distortion', strength: 0.16, scale: 0.8, scroll: [0.3, 0] },
-      { node: 'noise', scale: 0.9, scroll: [0.4, 0], octaves: 3, seed: 13 },
+      { node: 'distortion', strength: 0.2, scale: 0.8, scroll: [0.3, 0] },
+      { node: 'ramp', input: 'alpha', gradient: SAND_RAMP },
       { node: 'soft', distance: 0.5 },
     ] },
-    // Dust sheets: the generated dust atlas; its brightness picks the ochre ramp.
-    sheet: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST_RAMP }, { node: 'soft', distance: 1 }] },
     billow: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BILLOW_RAMP }, { node: 'soft', distance: 1 }] },
   },
-  emitters: layers.flatMap(both),
+  emitters: [...layers.flatMap(both), ...gusts],
 });

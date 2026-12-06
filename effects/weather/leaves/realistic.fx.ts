@@ -2,10 +2,11 @@
 // light breeze. Each leaf is a code-drawn tumbling-leaf flipbook (tools/textures/procedural/leaf_tumble.py: a grey
 // lit leaf with midrib, veins and a paler back that turns in the plane and flips edge-on and back, 64 frames per
 // loop), tinted by the emitter: muted olive and yellow-green, with a few dry ochre leaves. Three depths: a far sheet
-// of small, faint, slower leaves over the whole frame, the mid leaves (two leaf shapes, the body) and a couple of
-// large, soft near leaves passing close to the camera (darker). Rare pale pollen motes drift between them.
-// Motion: a steady breeze to the right, a slow fall and a strong slow noise, so each leaf sways and lifts unevenly;
-// tumble speeds differ per layer and every leaf starts at a random frame and roll. Values are low and desaturated
+// of small, faint, slower leaves over the whole frame, the mid leaves (two leaf shapes, the body) and a few
+// large near leaves passing fast close to the camera (darker). Each leaf has a dark core and lit, lighter edges. Rare pale pollen motes drift between them.
+// Motion: a breeze to the right, a slow fall and a strong slow noise, so each leaf sways and lifts unevenly; one
+// gust per loop builds and releases (the far sheet speeds up and a flurry of fast leaves blows through); far, mid and
+// near drift at clearly different speeds (parallax); tumble speeds differ per layer and every leaf starts at a random frame and roll. Values are low and desaturated
 // (idle: sets the mood, never hides gameplay).
 // Intro: a prewarm burst of every layer with spread lifetimes (already steady on the first frame); loop: rates whose
 // count per 4 s loop period is a whole number, every particle alike, so the loop has no seam; outro: nothing new,
@@ -28,8 +29,14 @@ const PERIOD = LOOP_END - INTRO;
 const FAR_FPS = 64 / PERIOD;
 const FAR_SIZE = 6.4;
 const END = 5.4;
-/** Breeze to the right with a slow fall (m/s). */
-const WIND: [number, number, number] = [0.55, -0.32, 0];
+/** Breeze to the right with a slow fall (m/s): the mid layer. Parallax: the far sheet drifts slower (far_leaves.py),
+ * the near leaves twice as fast, the gust leaves faster still. */
+const WIND: [number, number, number] = [0.7, -0.3, 0];
+const NEAR_WIND: [number, number, number] = [1.45, -0.42, 0];
+/** One gust per loop builds and releases: the far sheet speeds up around GUST_PEAK of the loop (far_leaves.py uses
+ * the same share), and a flurry of fast leaves blows through then. The flurry is dead before mid-loop, where the seam
+ * is checked, and repeats every period. */
+const GUST_PEAK = 0.28; // x PERIOD = 1.12 s into the loop: the flurry bursts below centre on it
 /** Slow, strong noise: the leaves sway, lift and slow down unevenly. */
 const GUST = { strength: 0.45, frequency: 0.45, scrollSpeed: 0.3, octaves: 2 as const };
 
@@ -84,23 +91,31 @@ const emitters: Emitter[] = [
   })),
   // Mid leaves, the body: two leaf shapes, olive and yellow-green.
   ...layer('mid_a', {
-    k: 'a', color: OLIVE, a: 1, fps: 18, rate: 2.5, maxParticles: 20, lifetime: [3.4, 4.2], size: [0.22, 0.26],
+    k: 'a', color: OLIVE, a: 1, fps: 18, rate: 2, maxParticles: 16, lifetime: [3.4, 4.2], size: [0.22, 0.26],
     shape: { type: 'sphere', radius: 3.1 },
   }, 9),
   ...layer('mid_b', {
-    k: 'b', color: YELLOW, a: 1, fps: 14, rate: 2, maxParticles: 16, lifetime: [3.4, 4.2], size: [0.22, 0.27],
+    k: 'b', color: YELLOW, a: 1, fps: 14, rate: 1.5, maxParticles: 12, lifetime: [3.4, 4.2], size: [0.22, 0.27],
     shape: { type: 'sphere', radius: 3.1 },
-  }, 7),
+  }, 6),
   // A few dry ochre leaves.
   ...layer('dry', {
     k: 'b', color: OCHRE, a: 1, fps: 22, rate: 1, maxParticles: 8, lifetime: [3.4, 4.2], size: [0.19, 0.22],
     shape: { type: 'sphere', radius: 3.1 },
   }, 4),
-  // Near: a couple of large, soft leaves passing close to the camera (darker).
+  // Near: a few large leaves passing close to the camera, fast and clearly tumbling (darker).
   ...layer('near', {
-    k: 'a', color: NEAR, a: 1, fps: 12, rate: 0.5, maxParticles: 4, lifetime: [3.6, 4.2], size: [0.42, 0.48],
-    shape: { type: 'sphere', radius: 2.6 }, velocity: [0.8, -0.4, 0],
+    k: 'a', color: NEAR, a: 1, fps: 24, rate: 0.75, maxParticles: 5, lifetime: [3.2, 3.8], size: [0.56, 0.66],
+    shape: { type: 'sphere', radius: 2.6 }, velocity: NEAR_WIND,
   }, 2),
+  // The gust: a flurry of fast, fast-spinning leaves that builds and releases around GUST_PEAK of each loop.
+  ...[[0.4, 2], [0.6, 3], [0.8, 4], [1.0, 3], [1.2, 2]].map(([time, count], i): Emitter => ({
+    id: `gust_${i}`, phase: 'loop', anchor: 'source', loop: true, rate: 0, bursts: [{ time, count }],
+    maxParticles: 4, lifetime: [0.5, 0.68], speed: [0, 0.2], size: [0.2, 0.26], sizeOverLifetime: TURN, rotation: [0, 360],
+    shape: { type: 'sphere', radius: 2.4 }, space: 'world', velocity: [2.6, -0.5, 0], noise: GUST,
+    colorOverLifetime: fadeLine(i % 2 ? YELLOW : OLIVE, 1), textureSheet: tumble(40),
+    render: { mode: 'billboard', texture: LEAF(i % 2 ? 'b' : 'a'), blend: 'alpha', intensity: 1, material: 'leaf' },
+  })),
   // Pollen: rare pale motes drifting up through the leaves.
   ...layer('pollen', {
     k: 'a', color: POLLEN, a: 1, fps: 1, rate: 3, maxParticles: 18, lifetime: [3, 3.6], size: [0.025, 0.035],

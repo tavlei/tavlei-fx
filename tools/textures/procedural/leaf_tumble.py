@@ -2,8 +2,8 @@
 
 Each sheet is 8 x 8 cells of 128 px: one leaf seen while it tumbles. Over the 64 frames the leaf turns once in the
 image plane and flips twice about its long axis (its width shrinks to a thin edge-on sliver and opens again, showing
-the paler back), so the sheet loops with no seam. The leaf is drawn in grey values only (lit front up to white, matte
-back, darker rim, lighter midrib and veins, a few blotches): its hue comes from the emitter's colour.
+the paler back), so the sheet loops with no seam. The leaf is drawn in grey values only (a dark core, lit translucent edges
+up to white, a matte back, a lighter midrib and veins, a few blotches): its hue comes from the emitter's colour.
 
   python tools/textures/procedural/leaf_tumble.py   # writes textures/procedural/leaf_tumble_{a,b}.png
 """
@@ -55,19 +55,20 @@ def leaf(kind: str, back: bool) -> Image.Image:
                 a = max(0.0, min(1.0, d * BIG * 0.7 + 0.5))
                 if a > 0:
                     u = abs(xm) / max(w, 1e-4)  # 0 midrib .. 1 rim
-                    v = 0.8
-                    v += 0.07 if xm > 0 else -0.04  # fold along the midrib: one half catches the light
-                    v -= 0.16 * u ** 3  # rim darker
-                    v += 0.05 * blotch(x, y, seed) - 0.02
+                    v = 0.5  # a dark core
+                    v += 0.08 if xm > 0 else -0.06  # fold along the midrib: one half catches the light
+                    v += 0.42 * u ** 2.2 * (1.0 if xm > 0 else 0.6)  # lit, translucent edges, brightest on the lit half
+                    v -= 0.1 * max(0.0, u - 0.94) / 0.06  # a thin darker margin keeps the outline
+                    v += 0.06 * blotch(x, y, seed) - 0.02
                     # midrib and lateral veins
                     rib = max(0.0, 1 - abs(xm) / 0.009)
                     vein_ph = (t - abs(xm) * 1.4) * (9 if kind == "a" else 7)
                     vein = max(0.0, 1 - abs(vein_ph - round(vein_ph)) / 0.07) * (1 - u) * (t < 0.97)
                     if back:
-                        v = 0.62 + 0.35 * (v - 0.62)  # matte, paler contrast
+                        v = 0.6 + 0.6 * (v - 0.6)  # matte back, softer contrast
                         v += 0.12 * rib + 0.07 * vein  # raised veins
                     else:
-                        v += 0.16 * rib + 0.06 * vein
+                        v += 0.3 * rib + 0.1 * vein  # light midrib and veins over the dark core
             # stalk
             if -0.11 < t <= 0.02 and abs(x - 0.004 * t) < 0.008:
                 a = max(a, 1.0)

@@ -48,7 +48,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.8,
+      "size": 2.1,
       "sizeOverLifetime": [
         [
           0,
@@ -102,7 +102,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.8,
+      "size": 2.1,
       "sizeOverLifetime": [
         [
           0,
@@ -131,13 +131,18 @@
           "t": 0
         },
         {
+          "a": 0.5,
+          "color": "#2f6db0",
+          "t": 0.45
+        },
+        {
           "a": 0,
-          "color": "#08224a",
+          "color": "#4a88c8",
           "t": 1
         }
       ],
       "id": "throat_fill",
-      "lifetime": 0.5,
+      "lifetime": 0.7800000000000002,
       "loop": false,
       "maxParticles": 2,
       "phase": "outro",
@@ -152,7 +157,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.8,
+      "size": 2.1,
       "sizeOverLifetime": [
         [
           0,
@@ -160,7 +165,7 @@
         ],
         [
           1,
-          0.2
+          0.6
         ]
       ],
       "space": "local",
@@ -177,12 +182,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#164f9c",
+          "color": "#123f7e",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#164f9c",
+          "color": "#123f7e",
           "t": 1
         }
       ],
@@ -255,12 +260,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#164f9c",
+          "color": "#123f7e",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#164f9c",
+          "color": "#123f7e",
           "t": 1
         }
       ],
@@ -325,22 +330,27 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#164f9c",
+          "color": "#123f7e",
           "t": 0
         },
         {
-          "a": 1,
-          "color": "#164f9c",
-          "t": 0.6
+          "a": 0.45,
+          "color": "#2f6db0",
+          "t": 0.3
         },
         {
           "a": 0,
-          "color": "#164f9c",
+          "color": "#4a88c8",
+          "t": 0.7
+        },
+        {
+          "a": 0,
+          "color": "#4a88c8",
           "t": 1
         }
       ],
       "id": "pool_fill",
-      "lifetime": 0.5,
+      "lifetime": 0.7800000000000002,
       "loop": false,
       "maxParticles": 2,
       "phase": "outro",
@@ -376,12 +386,12 @@
           1
         ],
         [
-          0.3,
-          1.03
+          0.5,
+          0.85
         ],
         [
           1,
-          0.05
+          0.6
         ]
       ],
       "space": "local",
@@ -404,12 +414,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#1a5cb4",
+          "color": "#164a92",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#1a5cb4",
+          "color": "#164a92",
           "t": 1
         }
       ],
@@ -483,12 +493,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#1a5cb4",
+          "color": "#164a92",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#1a5cb4",
+          "color": "#164a92",
           "t": 1
         }
       ],
@@ -554,22 +564,27 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#1a5cb4",
+          "color": "#164a92",
           "t": 0
         },
         {
-          "a": 1,
-          "color": "#1a5cb4",
-          "t": 0.6
+          "a": 0.35,
+          "color": "#164a92",
+          "t": 0.25
         },
         {
           "a": 0,
-          "color": "#1a5cb4",
+          "color": "#164a92",
+          "t": 0.5
+        },
+        {
+          "a": 0,
+          "color": "#164a92",
           "t": 1
         }
       ],
       "id": "body_fill",
-      "lifetime": 0.5,
+      "lifetime": 0.7800000000000002,
       "loop": false,
       "maxParticles": 2,
       "phase": "outro",
@@ -606,12 +621,12 @@
           1
         ],
         [
-          0.3,
-          1.03
+          0.5,
+          0.85
         ],
         [
           1,
-          0.05
+          0.6
         ]
       ],
       "space": "local",
@@ -788,9 +803,14 @@
           "t": 0
         },
         {
-          "a": 1,
+          "a": 0.35,
           "color": "#eefaff",
-          "t": 0.6
+          "t": 0.25
+        },
+        {
+          "a": 0,
+          "color": "#eefaff",
+          "t": 0.5
         },
         {
           "a": 0,
@@ -799,7 +819,7 @@
         }
       ],
       "id": "foam_fill",
-      "lifetime": 0.5,
+      "lifetime": 0.7800000000000002,
       "loop": false,
       "maxParticles": 2,
       "phase": "outro",
@@ -836,12 +856,12 @@
           0.97
         ],
         [
-          0.3,
-          0.9991
+          0.5,
+          0.8245
         ],
         [
           1,
-          0.0485
+          0.582
         ]
       ],
       "space": "local",
@@ -1016,9 +1036,14 @@
           "t": 0
         },
         {
-          "a": 0.75,
+          "a": 0.26249999999999996,
           "color": "#cfeaf8",
-          "t": 0.6
+          "t": 0.25
+        },
+        {
+          "a": 0,
+          "color": "#cfeaf8",
+          "t": 0.5
         },
         {
           "a": 0,
@@ -1027,7 +1052,7 @@
         }
       ],
       "id": "surface_fill",
-      "lifetime": 0.5,
+      "lifetime": 0.7800000000000002,
       "loop": false,
       "maxParticles": 2,
       "phase": "outro",
@@ -1063,12 +1088,244 @@
           1
         ],
         [
-          0.3,
-          1.03
+          0.5,
+          0.85
         ],
         [
           1,
+          0.6
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 26.666666666666668,
+        "mode": "fps",
+        "rows": 8
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.02
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.32,
+          "color": "#d8ecf8",
+          "t": 0
+        },
+        {
+          "a": 0.32,
+          "color": "#d8ecf8",
+          "t": 1
+        }
+      ],
+      "id": "mist_open",
+      "lifetime": 0.53,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "intro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "material": "mist",
+        "mesh": {
+          "inner": 1.5,
+          "outer": 2.2,
+          "procedural": "ring",
+          "segments": 64
+        },
+        "mode": "mesh",
+        "texture": {
+          "file": "textures/procedural/swirl_surface_foam.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        160,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "sizeOverLifetime": [
+        [
+          0,
           0.05
+        ],
+        [
+          0.6,
+          0.85
+        ],
+        [
+          0.85,
+          1.04
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 26.666666666666668,
+        "mode": "fps",
+        "rows": 8
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.02
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.32,
+          "color": "#d8ecf8",
+          "t": 0
+        },
+        {
+          "a": 0.32,
+          "color": "#d8ecf8",
+          "t": 1
+        }
+      ],
+      "id": "mist",
+      "lifetime": 2.4499999999999997,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "material": "mist",
+        "mesh": {
+          "inner": 1.5,
+          "outer": 2.2,
+          "procedural": "ring",
+          "segments": 64
+        },
+        "mode": "mesh",
+        "texture": {
+          "file": "textures/procedural/swirl_surface_foam.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        160,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 26.666666666666668,
+        "mode": "fps",
+        "rows": 8
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.02
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.32,
+          "color": "#d8ecf8",
+          "t": 0
+        },
+        {
+          "a": 0.11199999999999999,
+          "color": "#d8ecf8",
+          "t": 0.25
+        },
+        {
+          "a": 0,
+          "color": "#d8ecf8",
+          "t": 0.5
+        },
+        {
+          "a": 0,
+          "color": "#d8ecf8",
+          "t": 1
+        }
+      ],
+      "id": "mist_fill",
+      "lifetime": 0.7800000000000002,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "outro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "material": "mist",
+        "mesh": {
+          "inner": 1.5,
+          "outer": 2.2,
+          "procedural": "ring",
+          "segments": 64
+        },
+        "mode": "mesh",
+        "texture": {
+          "file": "textures/procedural/swirl_surface_foam.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        160,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          0.85
+        ],
+        [
+          1,
+          0.6
         ]
       ],
       "space": "local",
@@ -1370,6 +1627,18 @@
   "fxir": "1.0",
   "id": "vortex/whirlpool",
   "materials": {
+    "mist": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
+          "distance": 0.4,
+          "node": "soft"
+        }
+      ]
+    },
     "water": {
       "nodes": [
         {
