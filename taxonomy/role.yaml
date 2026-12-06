@@ -781,7 +781,7 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [core, smoke, debris]
-    variants: [rain, snow, fog, leaves, ash, sandstorm, storm]
+    variants: [rain, snow, fog, haze, leaves, ash, sandstorm, storm]
     synonyms:
       en: [rain, snow, fog, leaves, embers, fireflies, weather]
       ru: [дождь, снег, туман]
