@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:44:54.257Z",
+  "critic": "opus",
+  "fxHash": "15c499d6d83157ae548180afe1ab0f39400047b348e32abebc40f23fe2dc3f8e",
+  "key": {
+    "id": "beam/tether",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/tether",
+    "fixes": [
+      {
+        "change": "replace the straight uniform green tube (frames 3-9) with a noisy, slightly sagging/twisting strand: UV-distort the core along its length, vary width and brightness per segment, white-hot only near the two anchors, desaturated sap-green elsewhere",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "remove the dark grey outer casing that shows on the light sheet (frames 3-9) and lower core saturation; keep the brightest value at the anchors, not along the whole beam",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "leaf chips spawn in a dense clump at the target end (frames 3-4) and hang around the beam in frames 5-8; give them drift along the beam and gravity, fewer at once, and fade them before frame 11",
+        "criterion": "technical",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "Frames 3-9 read as a clean straight green laser rod with an even neon core, not a natural tether; on the light sheet the rod gets a dark grey tube outline (frames 3-9). Leaf chips crowd the target end in frames 3-4 and float statically around the beam in frames 5-10, and the beam snaps short then vanishes between frames 9 and 10. Smoke at the target end (frames 6-12) is soft and fades smoothly.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 4,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody/element tint restrained",
+        "ok": false
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturated screen: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

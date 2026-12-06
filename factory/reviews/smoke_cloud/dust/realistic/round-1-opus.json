@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:45:00.253Z",
+  "critic": "opus",
+  "fxHash": "7a86815a35c34ca7168e427283dcfac7b384bb809afeba757943a7b235d97190",
+  "key": {
+    "id": "smoke_cloud/dust",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/dust",
+    "fixes": [
+      {
+        "change": "on the light sheet the brown inner sprites and the grey outer sprites show hard cut-out outlines with different tones (frames 4-8); unify the tint ramp across both sprite sets and soften alpha edges (depth fade / erosion) so the cloud reads as one mass",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "the ground skirt separates from the plume and floats as a flat slab below it (frames 5-8); keep the skirt connected to the plume base, roll it outward along the ground and let it thin before the plume",
+        "criterion": "layering_richness",
+        "layer": "dust"
+      },
+      {
+        "change": "debris is only a few specks in frames 1-2; add angular grit chips that arc out at ~45 degrees, land and settle over frames 2-5",
+        "criterion": "layering_richness",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.8,
+    "notes": "On dark the plume grows and fades well with a soft lit body (frames 2-12, no pop). On light the plume shows two sprite sets with hard outlines and mismatched brown and grey tones (frames 4-8), and the ground skirt hangs as a separate slab under the plume (frames 5-8). Debris is a few dots in frames 1-2 only.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "smoke desaturated",
+        "ok": true
+      },
+      {
+        "check": "no sprite edges / layer seams",
+        "ok": false
+      },
+      {
+        "check": "fades smoothly, no pop",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
