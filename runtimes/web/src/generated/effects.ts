@@ -40919,22 +40919,22 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.85,
               "color": "#fffbea",
-              "t": 0.0999
+              "t": 0.0799
             },
             {
               "a": 0.6,
               "color": "#fde998",
-              "t": 0.1
+              "t": 0.08
             },
             {
               "a": 0.6,
               "color": "#fde998",
-              "t": 0.8599
+              "t": 0.8699
             },
             {
               "a": 0.8,
               "color": "#f5c342",
-              "t": 0.86
+              "t": 0.87
             },
             {
               "a": 0.8,
@@ -41197,12 +41197,12 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.8,
               "color": "#3a2606",
-              "t": 0.8599
+              "t": 0.8699
             },
             {
               "a": 0.8,
               "color": "#3a2606",
-              "t": 0.86
+              "t": 0.87
             },
             {
               "a": 0.8,
@@ -41219,15 +41219,15 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.85,
               "color": "#3a2606",
-              "t": 0.8399
+              "t": 0.8699
             },
             {
-              "a": 0.85,
+              "a": 0.8,
               "color": "#3a2606",
-              "t": 0.84
+              "t": 0.87
             },
             {
-              "a": 0.85,
+              "a": 0.8,
               "color": "#3a2606",
               "t": 1
             }
@@ -41273,25 +41273,25 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.95,
               "color": "#fffbea",
-              "t": 0.0999
+              "t": 0.0799
             },
             {
               "a": 0.95,
               "color": "#f5c342",
-              "t": 0.1
+              "t": 0.08
             },
             {
               "a": 0.95,
               "color": "#f5c342",
-              "t": 0.8399
+              "t": 0.8699
             },
             {
-              "a": 0.8,
+              "a": 0.85,
               "color": "#f5c342",
-              "t": 0.84
+              "t": 0.87
             },
             {
-              "a": 0.8,
+              "a": 0.85,
               "color": "#f5c342",
               "t": 1
             }
@@ -41373,22 +41373,22 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.85,
               "color": "#f6f9fd",
-              "t": 0.0999
+              "t": 0.0799
             },
             {
               "a": 0.6,
               "color": "#cddaea",
-              "t": 0.1
+              "t": 0.08
             },
             {
               "a": 0.6,
               "color": "#cddaea",
-              "t": 0.8599
+              "t": 0.8699
             },
             {
               "a": 0.8,
               "color": "#8ea4c2",
-              "t": 0.86
+              "t": 0.87
             },
             {
               "a": 0.8,
@@ -41651,12 +41651,12 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.8,
               "color": "#1a2230",
-              "t": 0.8599
+              "t": 0.8699
             },
             {
               "a": 0.8,
               "color": "#1a2230",
-              "t": 0.86
+              "t": 0.87
             },
             {
               "a": 0.8,
@@ -41673,15 +41673,15 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.85,
               "color": "#1a2230",
-              "t": 0.8399
+              "t": 0.8699
             },
             {
-              "a": 0.85,
+              "a": 0.8,
               "color": "#1a2230",
-              "t": 0.84
+              "t": 0.87
             },
             {
-              "a": 0.85,
+              "a": 0.8,
               "color": "#1a2230",
               "t": 1
             }
@@ -41727,25 +41727,25 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.95,
               "color": "#f6f9fd",
-              "t": 0.0999
+              "t": 0.0799
             },
             {
               "a": 0.95,
               "color": "#8ea4c2",
-              "t": 0.1
+              "t": 0.08
             },
             {
               "a": 0.95,
               "color": "#8ea4c2",
-              "t": 0.8399
+              "t": 0.8699
             },
             {
-              "a": 0.8,
+              "a": 0.85,
               "color": "#8ea4c2",
-              "t": 0.84
+              "t": 0.87
             },
             {
-              "a": 0.8,
+              "a": 0.85,
               "color": "#8ea4c2",
               "t": 1
             }
@@ -42105,21 +42105,21 @@ export const effects: Record<string, unknown> = {
           {
             "a": 0.85,
             "color": "#3a2606",
-            "t": 0.8399
+            "t": 0.8699
           },
           {
-            "a": 0.85,
+            "a": 0.8,
             "color": "#3a2606",
-            "t": 0.84
+            "t": 0.87
           },
           {
-            "a": 0.85,
+            "a": 0.8,
             "color": "#3a2606",
             "t": 1
           }
         ],
         "id": "outline",
-        "lifetime": 1.25,
+        "lifetime": 1.45,
         "loop": false,
         "maxParticles": 2,
         "phase": "impact",
@@ -42137,15 +42137,47 @@ export const effects: Record<string, unknown> = {
           "mode": "mesh",
           "order": -3,
           "texture": {
-            "file": "textures/toon/pillar_top.png"
+            "file": "textures/toon/pillar_crown.png"
           }
         },
         "shape": {
           "type": "point"
         },
         "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            1
+          ],
+          [
+            0.76,
+            1
+          ],
+          [
+            0.7601,
+            0.8
+          ],
+          [
+            0.87,
+            0.8
+          ],
+          [
+            0.8701,
+            0.55
+          ],
+          [
+            1,
+            0.55
+          ]
+        ],
         "space": "local",
-        "speed": 0
+        "speed": 0,
+        "textureSheet": {
+          "cols": 4,
+          "fps": 12,
+          "mode": "fps",
+          "rows": 1
+        }
       },
       {
         "anchor": "target",
@@ -42164,31 +42196,31 @@ export const effects: Record<string, unknown> = {
           {
             "a": 0.95,
             "color": "#fffbea",
-            "t": 0.0999
+            "t": 0.0799
           },
           {
             "a": 0.95,
             "color": "#f5c342",
-            "t": 0.1
+            "t": 0.08
           },
           {
             "a": 0.95,
             "color": "#f5c342",
-            "t": 0.8399
+            "t": 0.8699
           },
           {
-            "a": 0.8,
+            "a": 0.85,
             "color": "#f5c342",
-            "t": 0.84
+            "t": 0.87
           },
           {
-            "a": 0.8,
+            "a": 0.85,
             "color": "#f5c342",
             "t": 1
           }
         ],
         "id": "sleeve",
-        "lifetime": 1.25,
+        "lifetime": 1.45,
         "loop": false,
         "maxParticles": 2,
         "phase": "impact",
@@ -42206,15 +42238,47 @@ export const effects: Record<string, unknown> = {
           "mode": "mesh",
           "order": -2,
           "texture": {
-            "file": "textures/toon/pillar_top.png"
+            "file": "textures/toon/pillar_crown.png"
           }
         },
         "shape": {
           "type": "point"
         },
         "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            1
+          ],
+          [
+            0.76,
+            1
+          ],
+          [
+            0.7601,
+            0.8
+          ],
+          [
+            0.87,
+            0.8
+          ],
+          [
+            0.8701,
+            0.55
+          ],
+          [
+            1,
+            0.55
+          ]
+        ],
         "space": "local",
-        "speed": 0
+        "speed": 0,
+        "textureSheet": {
+          "cols": 4,
+          "fps": 12,
+          "mode": "fps",
+          "rows": 1
+        }
       },
       {
         "anchor": "target",
@@ -42233,12 +42297,12 @@ export const effects: Record<string, unknown> = {
           {
             "a": 0.8,
             "color": "#3a2606",
-            "t": 0.8599
+            "t": 0.8699
           },
           {
             "a": 0.8,
             "color": "#3a2606",
-            "t": 0.86
+            "t": 0.87
           },
           {
             "a": 0.8,
@@ -42247,7 +42311,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "inner",
-        "lifetime": 1.4,
+        "lifetime": 1.45,
         "loop": false,
         "maxParticles": 2,
         "phase": "impact",
@@ -42256,7 +42320,7 @@ export const effects: Record<string, unknown> = {
           "blend": "alpha",
           "intensity": 1,
           "mesh": {
-            "height": 1.7408000000000001,
+            "height": 1.6320000000000001,
             "procedural": "cone",
             "radiusBottom": 0.31,
             "radiusTop": 0.31,
@@ -42272,6 +42336,32 @@ export const effects: Record<string, unknown> = {
           "type": "point"
         },
         "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            1
+          ],
+          [
+            0.76,
+            1
+          ],
+          [
+            0.7601,
+            0.8
+          ],
+          [
+            0.87,
+            0.8
+          ],
+          [
+            0.8701,
+            0.55
+          ],
+          [
+            1,
+            0.55
+          ]
+        ],
         "space": "local",
         "speed": 0
       },
@@ -42292,22 +42382,22 @@ export const effects: Record<string, unknown> = {
           {
             "a": 0.85,
             "color": "#fffbea",
-            "t": 0.0999
+            "t": 0.0799
           },
           {
             "a": 0.6,
             "color": "#fde998",
-            "t": 0.1
+            "t": 0.08
           },
           {
             "a": 0.6,
             "color": "#fde998",
-            "t": 0.8599
+            "t": 0.8699
           },
           {
             "a": 0.8,
             "color": "#f5c342",
-            "t": 0.86
+            "t": 0.87
           },
           {
             "a": 0.8,
@@ -42316,7 +42406,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body",
-        "lifetime": 1.4,
+        "lifetime": 1.45,
         "loop": false,
         "maxParticles": 2,
         "phase": "impact",
@@ -42325,7 +42415,7 @@ export const effects: Record<string, unknown> = {
           "blend": "additive",
           "intensity": 1,
           "mesh": {
-            "height": 1.7408000000000001,
+            "height": 1.6320000000000001,
             "procedural": "cone",
             "radiusBottom": 0.28,
             "radiusTop": 0.28,
@@ -42341,6 +42431,32 @@ export const effects: Record<string, unknown> = {
           "type": "point"
         },
         "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            1
+          ],
+          [
+            0.76,
+            1
+          ],
+          [
+            0.7601,
+            0.8
+          ],
+          [
+            0.87,
+            0.8
+          ],
+          [
+            0.8701,
+            0.55
+          ],
+          [
+            1,
+            0.55
+          ]
+        ],
         "space": "local",
         "speed": 0
       },
@@ -42385,7 +42501,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "core",
           "mesh": {
-            "height": 1.6320000000000001,
+            "height": 1.5232000000000003,
             "procedural": "cone",
             "radiusBottom": 0.16,
             "radiusTop": 0.16,
@@ -42455,7 +42571,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.2,
           "material": "core",
           "mesh": {
-            "height": 1.6320000000000001,
+            "height": 1.5232000000000003,
             "procedural": "cone",
             "radiusBottom": 0.12,
             "radiusTop": 0.12,
