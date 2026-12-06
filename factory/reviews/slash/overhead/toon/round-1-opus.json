@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:50:32.416Z",
+  "critic": "opus",
+  "fxHash": "79cfbea6fa61c2a4b3475c7e5a9d1b936e0b6ba700b6737568c908f09a8d1e39",
+  "key": {
+    "id": "slash/overhead",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/overhead",
+    "fixes": [
+      {
+        "change": "smooth the smear outline: remove the notched step on the outer edge (visible f3, f5-6, light sheet), one clean crescent per frame",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "shrink the f4 flash to about 60% and push it to the ground contact below the blade tip, or start it one frame later, so the blade head stays visible",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "dissolve the smear over 2 frames f6-8 instead of vanishing between f6 and f7",
+        "criterion": "timing_weight",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Down-cut arc with anticipation f1-3, flash f4, ground ring and dust f5-6 and lingering embers f7-11 read as an overhead slam. The smear edge is lumpy with a notch (f3, f5) and the big flat flash covers the blade head on f4. The smear disappears in one step f6 to f7.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

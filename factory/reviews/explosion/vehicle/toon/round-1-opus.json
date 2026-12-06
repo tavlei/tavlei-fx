@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:50:31.129Z",
+  "critic": "opus",
+  "fxHash": "6552da74b9ab16a316695a8c8328184435fff3002fdc0cf9cc7858b22a2eece7",
+  "key": {
+    "id": "explosion/vehicle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/vehicle",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "Big ring flash f2, lobed fireball with metal shards f3-4, then a tall smoke stack over a lingering wreck fire f5-12: the burning-wreck tail makes it clearly distinct from large/barrel. The f4 fireball is one big flat red mass and the f5 smoke is one value, minor. Holds on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
