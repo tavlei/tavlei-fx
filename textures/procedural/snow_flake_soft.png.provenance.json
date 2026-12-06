@@ -1,0 +1,11 @@
+{
+  "asset": "snow_flake_soft.png",
+  "kind": "procedural sprite (code-drawn, greyscale value + alpha; out-of-focus variant of snow_flake.png)",
+  "generator": {
+    "script": "tools/textures/procedural/snow_flake.py",
+    "tool": "Python + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07"
+}

@@ -1,0 +1,850 @@
+{
+  "defaultElement": "ice",
+  "duration": 5.2,
+  "elements": {
+    "ice": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 320,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 1,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0.8,
+          "color": "#5e7488",
+          "t": 0
+        },
+        {
+          "a": 0.8,
+          "color": "#5e7488",
+          "t": 0.1
+        },
+        {
+          "a": 0.8,
+          "color": "#5e7488",
+          "t": 0.85
+        },
+        {
+          "a": 0,
+          "color": "#5e7488",
+          "t": 1
+        }
+      ],
+      "id": "far_in",
+      "lifetime": [
+        0.2,
+        5.5
+      ],
+      "loop": true,
+      "maxParticles": 700,
+      "noise": {
+        "frequency": 0.6,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.35
+      },
+      "phase": "intro",
+      "rate": 120,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.03,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 3.6,
+        "type": "circle"
+      },
+      "size": [
+        0.03,
+        0.04
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.05
+      ],
+      "velocity": [
+        0.22,
+        -0.75,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 1,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#5e7488",
+          "t": 0
+        },
+        {
+          "a": 0.8,
+          "color": "#5e7488",
+          "t": 0.1
+        },
+        {
+          "a": 0.8,
+          "color": "#5e7488",
+          "t": 0.85
+        },
+        {
+          "a": 0,
+          "color": "#5e7488",
+          "t": 1
+        }
+      ],
+      "id": "far",
+      "lifetime": [
+        3.5,
+        5.5
+      ],
+      "loop": true,
+      "maxParticles": 700,
+      "noise": {
+        "frequency": 0.6,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.35
+      },
+      "phase": "loop",
+      "rate": 120,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.03,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 3.6,
+        "type": "circle"
+      },
+      "size": [
+        0.03,
+        0.04
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.05
+      ],
+      "velocity": [
+        0.22,
+        -0.75,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 1,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#5e7488",
+          "t": 0
+        },
+        {
+          "a": 0.8,
+          "color": "#5e7488",
+          "t": 0.1
+        },
+        {
+          "a": 0.8,
+          "color": "#5e7488",
+          "t": 0.85
+        },
+        {
+          "a": 0,
+          "color": "#5e7488",
+          "t": 1
+        }
+      ],
+      "id": "far_out",
+      "lifetime": [
+        3.5,
+        5.5
+      ],
+      "loop": false,
+      "maxParticles": 700,
+      "noise": {
+        "frequency": 0.6,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.35
+      },
+      "phase": "outro",
+      "rate": 120,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.03,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 3.6,
+        "type": "circle"
+      },
+      "size": [
+        0.03,
+        0.04
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.05
+      ],
+      "velocity": [
+        0.22,
+        -0.75,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 190,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 1,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0.88,
+          "color": "#8aa2b8",
+          "t": 0
+        },
+        {
+          "a": 0.88,
+          "color": "#8aa2b8",
+          "t": 0.1
+        },
+        {
+          "a": 0.88,
+          "color": "#8aa2b8",
+          "t": 0.85
+        },
+        {
+          "a": 0,
+          "color": "#8aa2b8",
+          "t": 1
+        }
+      ],
+      "id": "mid_in",
+      "lifetime": [
+        0.2,
+        5.5
+      ],
+      "loop": true,
+      "maxParticles": 450,
+      "noise": {
+        "frequency": 0.6,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.35
+      },
+      "phase": "intro",
+      "rate": 72,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/procedural/snow_flake.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 3.1,
+        "type": "sphere"
+      },
+      "size": [
+        0.13,
+        0.19
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.08
+      ],
+      "velocity": [
+        0.2,
+        -0.6,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 1,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#8aa2b8",
+          "t": 0
+        },
+        {
+          "a": 0.88,
+          "color": "#8aa2b8",
+          "t": 0.1
+        },
+        {
+          "a": 0.88,
+          "color": "#8aa2b8",
+          "t": 0.85
+        },
+        {
+          "a": 0,
+          "color": "#8aa2b8",
+          "t": 1
+        }
+      ],
+      "id": "mid",
+      "lifetime": [
+        3.5,
+        5.5
+      ],
+      "loop": true,
+      "maxParticles": 450,
+      "noise": {
+        "frequency": 0.6,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.35
+      },
+      "phase": "loop",
+      "rate": 72,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/procedural/snow_flake.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 3.1,
+        "type": "sphere"
+      },
+      "size": [
+        0.13,
+        0.19
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.08
+      ],
+      "velocity": [
+        0.2,
+        -0.6,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 1,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#8aa2b8",
+          "t": 0
+        },
+        {
+          "a": 0.88,
+          "color": "#8aa2b8",
+          "t": 0.1
+        },
+        {
+          "a": 0.88,
+          "color": "#8aa2b8",
+          "t": 0.85
+        },
+        {
+          "a": 0,
+          "color": "#8aa2b8",
+          "t": 1
+        }
+      ],
+      "id": "mid_out",
+      "lifetime": [
+        3.5,
+        5.5
+      ],
+      "loop": false,
+      "maxParticles": 450,
+      "noise": {
+        "frequency": 0.6,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.35
+      },
+      "phase": "outro",
+      "rate": 72,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/procedural/snow_flake.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 3.1,
+        "type": "sphere"
+      },
+      "size": [
+        0.13,
+        0.19
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.08
+      ],
+      "velocity": [
+        0.2,
+        -0.6,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 64,
+          "time": 0.2
+        },
+        {
+          "count": 128,
+          "time": 0.32
+        },
+        {
+          "count": 96,
+          "time": 0.44
+        },
+        {
+          "count": 48,
+          "time": 0.56
+        },
+        {
+          "count": 64,
+          "time": 2.3
+        },
+        {
+          "count": 128,
+          "time": 2.42
+        },
+        {
+          "count": 96,
+          "time": 2.54
+        },
+        {
+          "count": 48,
+          "time": 2.6599999999999997
+        }
+      ],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 1,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#5a7290",
+          "t": 0
+        },
+        {
+          "a": 0.9,
+          "color": "#5a7290",
+          "t": 0.1
+        },
+        {
+          "a": 0.9,
+          "color": "#5a7290",
+          "t": 0.85
+        },
+        {
+          "a": 0,
+          "color": "#5a7290",
+          "t": 1
+        }
+      ],
+      "id": "gust",
+      "lifetime": [
+        0.9,
+        1.3
+      ],
+      "loop": true,
+      "maxParticles": 800,
+      "noise": {
+        "frequency": 0.8,
+        "octaves": 2,
+        "scrollSpeed": 0.8,
+        "strength": 0.6
+      },
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.1,
+        "texture": "soft_circle"
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 3.4,
+        "type": "circle"
+      },
+      "size": [
+        0.06,
+        0.09
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.1
+      ],
+      "velocity": [
+        3.2,
+        -1.2,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 45,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 1,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0.5,
+          "color": "#4a5e72",
+          "t": 0
+        },
+        {
+          "a": 0.5,
+          "color": "#4a5e72",
+          "t": 0.1
+        },
+        {
+          "a": 0.5,
+          "color": "#4a5e72",
+          "t": 0.85
+        },
+        {
+          "a": 0,
+          "color": "#4a5e72",
+          "t": 1
+        }
+      ],
+      "id": "near_in",
+      "lifetime": [
+        0.2,
+        3.4
+      ],
+      "loop": true,
+      "maxParticles": 120,
+      "noise": {
+        "frequency": 0.6,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.35
+      },
+      "phase": "intro",
+      "rate": 24,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/snow_flake_soft.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 4.6,
+        "type": "sphere"
+      },
+      "size": [
+        0.45,
+        0.7
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.1
+      ],
+      "velocity": [
+        0.4,
+        -1.3,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 1,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#4a5e72",
+          "t": 0
+        },
+        {
+          "a": 0.5,
+          "color": "#4a5e72",
+          "t": 0.1
+        },
+        {
+          "a": 0.5,
+          "color": "#4a5e72",
+          "t": 0.85
+        },
+        {
+          "a": 0,
+          "color": "#4a5e72",
+          "t": 1
+        }
+      ],
+      "id": "near",
+      "lifetime": [
+        2.4,
+        3.4
+      ],
+      "loop": true,
+      "maxParticles": 120,
+      "noise": {
+        "frequency": 0.6,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.35
+      },
+      "phase": "loop",
+      "rate": 24,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/snow_flake_soft.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 4.6,
+        "type": "sphere"
+      },
+      "size": [
+        0.45,
+        0.7
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.1
+      ],
+      "velocity": [
+        0.4,
+        -1.3,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 1,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#4a5e72",
+          "t": 0
+        },
+        {
+          "a": 0.5,
+          "color": "#4a5e72",
+          "t": 0.1
+        },
+        {
+          "a": 0.5,
+          "color": "#4a5e72",
+          "t": 0.85
+        },
+        {
+          "a": 0,
+          "color": "#4a5e72",
+          "t": 1
+        }
+      ],
+      "id": "near_out",
+      "lifetime": [
+        2.4,
+        3.4
+      ],
+      "loop": false,
+      "maxParticles": 120,
+      "noise": {
+        "frequency": 0.6,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.35
+      },
+      "phase": "outro",
+      "rate": 24,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/snow_flake_soft.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 4.6,
+        "type": "sphere"
+      },
+      "size": [
+        0.45,
+        0.7
+      ],
+      "space": "world",
+      "speed": [
+        0,
+        0.1
+      ],
+      "velocity": [
+        0.4,
+        -1.3,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "weather/snow",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.6,
+      "name": "intro",
+      "start": 0
+    },
+    {
+      "end": 4.6,
+      "name": "loop",
+      "start": 0.6
+    },
+    {
+      "end": 5.2,
+      "name": "outro",
+      "start": 4.6
+    }
+  ],
+  "seed": 7,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "area",
+      "screen"
+    ],
+    "intensity": "idle",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "weather"
+  }
+}

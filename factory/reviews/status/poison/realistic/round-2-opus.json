@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:34:44.356Z",
+  "critic": "opus",
+  "fxHash": "b5d65ecf84750afc4a4c6adfc5cd4cb63ecc642ae1bc5558c0e157dd71a6b052",
+  "key": {
+    "id": "status/poison",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/poison",
+    "fixes": [
+      {
+        "change": "on the light sheet the cloud is still a faint blurred grey-green smudge (frames 2-12), even weaker than round 1: raise smoke alpha/density at the core, keep a darker olive underside and a lighter yellow-green lit top, and use a crisper turbulent flipbook edge instead of the blurred one",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "bubbles are thin outline rings that almost vanish on light (frames 4-12); give them a filled dark-green body with a small specular highlight",
+        "criterion": "readability",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "On dark the fixes landed: the radial needle crown is gone, and drips fall and leave small splats in frames 2-12 while the cloud shape shifts. On light the whole effect is a faint, soft green-grey smudge with near-invisible bubbles (frames 2-12), so it would not read over a bright scene.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "element tint restrained (sickly green smoke)",
+        "ok": true
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      },
+      {
+        "check": "sparks not a symmetric radial crown",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

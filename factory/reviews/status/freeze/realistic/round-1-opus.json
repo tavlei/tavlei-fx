@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:44:55.787Z",
+  "critic": "opus",
+  "fxHash": "391d5c882efa8126adb542f9da735145ee3a854d656881bb017f82f6fe273095",
+  "key": {
+    "id": "status/freeze",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/freeze",
+    "fixes": [
+      {
+        "change": "close the horizontal seam between the upper and lower crystal halves (visible as a dark gap/step frames 2-11): build the cocoon as one shell or overlap the halves by ~15% with matching facet normals and a frost crust layer over the joint",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "the cocoon is frozen still frames 2-11, then shatters in one frame (12): add a 0.2-0.3 s crack-spread anticipation (white crack lines, small chip ejections) before the break and let shards arc under gravity over 3-4 frames instead of a static radial shell",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "faceted low-poly crystals read as stylised; add frost crust/rime noise and refraction on the faces, plus cold vapour sliding down off the cocoon (not only the ground puff)",
+        "criterion": "style_fidelity",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.5,
+    "notes": "A hard horizontal seam splits the cocoon into two offset halves in every hold frame (2-11), on both sheets. Nothing moves between frames 2 and 11, then frame 12 jumps straight to a near-symmetric shell of chips with no crack build-up. Ground vapour (frames 1-11) is soft and well tinted.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 4,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "element tint restrained (cold blue-white vapour)",
+        "ok": true
+      },
+      {
+        "check": "no hard geometric seams",
+        "ok": false
+      },
+      {
+        "check": "desaturated screen: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
