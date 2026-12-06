@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:31:15.205Z",
+  "critic": "opus",
+  "fxHash": "fda14f9526966988aa13d797f61aff4bc61526a4b63f151dacba6c736be7c9be",
+  "key": {
+    "id": "portal/rift",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "portal/rift",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 fixes landed: frame 1 has the full spike ring, the one-off white glint is gone, and the rim bands now pulse in steps (3, 6, 8, 11) so the loop is no longer static. Minor: a thin dark arc crosses the top of the rim at 8, and the colour swaps of 6 and 11 read as a flicker more than a breath.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

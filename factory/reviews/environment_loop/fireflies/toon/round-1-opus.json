@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:31:20.124Z",
+  "critic": "opus",
+  "fxHash": "a683bad7793248f9a2de6680bfd424fcfe7c65b6ae746d10b77e84f33e9cb0e0",
+  "key": {
+    "id": "environment_loop/fireflies",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/fireflies",
+    "fixes": [
+      {
+        "change": "Desync the blink: frame 1 has every bug at full size and 2-4 all small together, which reads as a pulse. Give each bug a random phase and a slow wandering drift instead of the near-static positions (1-12).",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the black outline on each bug with a low-alpha hard-stepped halo band, and add a second layer (short light trails or glints in the grass); on light they read as green buttons or peas (1-12).",
+        "criterion": "layering_richness",
+        "layer": "glow"
+      },
+      {
+        "change": "Remove the soft smooth ground glow (frames 1-12, dark sheet) or make it a hard-stepped band.",
+        "criterion": "style_fidelity",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "A field of green glowing dots on both backgrounds (1-12), but they blink in sync (all large at 1, all small at 2-4) and barely move, so it reads as a pulse, not wandering fireflies. Each dot has a black outline that turns it into a green button on light (1-12), and the only other layer is a faint smooth ground glow (1-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

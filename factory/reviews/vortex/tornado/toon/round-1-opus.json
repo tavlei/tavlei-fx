@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:31:17.607Z",
+  "critic": "opus",
+  "fxHash": "b5abe1db25193a1a18a66ba13146bbb61ca0194274208703ce0edfa632e92c35",
+  "key": {
+    "id": "vortex/tornado",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/tornado",
+    "fixes": [
+      {
+        "change": "Break the solid outlined cone into separate helical bands with open gaps (as whirlwind did); frames 2-11 read as a striped cup or vase, not wind, in every element.",
+        "criterion": "style_fidelity",
+        "layer": "body"
+      },
+      {
+        "change": "Clean the stair-stepped stripe edges (frames 2-11) and fix the outro: frame 12 drops from a full funnel to a small cone in one step; shrink it over 10-12.",
+        "criterion": "technical",
+        "layer": "body"
+      },
+      {
+        "change": "Replace the soft smooth ground glow (frames 2-11, dark sheet) with a hard-stepped band, and give the body a light core band so there is a value focus; now it is one flat teal mass.",
+        "criterion": "value_colour",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "The funnel reads at once (2-11), with crescents, dust at the base and a ground ring, but the body is an opaque outlined cone that looks like a striped cup or vase in every element, and its stripes have stair-stepped edges (2-11). A smooth soft glow sits under it on dark (2-11), there is no value focus inside the flat teal mass, and the outro jumps from a full funnel at 11 to a small cone at 12. Fire, ice and lightning share the same faults.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

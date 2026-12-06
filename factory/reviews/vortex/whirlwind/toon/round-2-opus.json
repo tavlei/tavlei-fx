@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:31:13.977Z",
+  "critic": "opus",
+  "fxHash": "10293174b8b59d360fb9f4932b37d4883e8ab10c104e5a23e2d59981258b2b88",
+  "key": {
+    "id": "vortex/whirlwind",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/whirlwind",
+    "fixes": [
+      {
+        "change": "The back bands still have stair-stepped dashed edges where they show through the gaps (frames 2, 3, 5, 6); use a clean mask edge or one flat colour for the back half so no dashed hatching shows.",
+        "criterion": "technical",
+        "layer": "whirl bands"
+      },
+      {
+        "change": "Break the flat horizontal cut at the top lip (frames 2-10): flare it outward and let 2-3 band ends peel off as ragged wisps above the rim, so it stops reading as a cut paper cone.",
+        "criterion": "style_fidelity",
+        "layer": "body"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Crescent wisps and dust were added around the body (4-12), but the top lip is still a straight horizontal cut (2-10). Dashed, stair-stepped edges still show on the back bands through the gaps (2, 3, 5, 6). Otherwise it is a clear funnel with a good silhouette and a clean outro (11-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
