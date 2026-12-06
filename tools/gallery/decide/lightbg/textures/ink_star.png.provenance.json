@@ -1,0 +1,11 @@
+{
+  "asset": "ink_star.png",
+  "made_by": "tavlei-fx",
+  "licence": "CC0-1.0",
+  "tool": "drafts/lightbg/make-ink.ts (pngjs)",
+  "generator": "procedural (no AI model)",
+  "script": "drafts/lightbg/make-ink.ts",
+  "args": [],
+  "seed": 0,
+  "created": "2026-12-06"
+}
