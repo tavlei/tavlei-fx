@@ -8,6 +8,7 @@ import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 // Generated puffs (Kandinsky 6 Lite, 4x4 at 256 px). Not the r6 puff: its late frames are cut flat at the top.
+const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
 const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_s21.png' } as const;
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const once = { loop: false, rate: 0, speed: 0 } as const;
@@ -15,8 +16,8 @@ const once = { loop: false, rate: 0, speed: 0 } as const;
 type Tones = { lit: string; body: string; shade: string; grit: string; gritDark: string; haze: string };
 /** Desaturated dust tones (lit top, body, shadowed base); earth from its ramp (#6b4a26 .. #dcc07a), neutral a plain warm grey that matches the dust body. */
 const TONES: Record<'earth' | 'neutral', Tones> = {
-  earth: { lit: '#c8b088', body: '#a08868', shade: '#6e5a44', grit: '#5a442e', gritDark: '#3a2c1e', haze: '#8c7a62' },
-  neutral: { lit: '#aca69c', body: '#8c867c', shade: '#605b54', grit: '#4a4640', gritDark: '#2e2c28', haze: '#807a72' },
+  earth: { lit: '#c8b088', body: '#a08868', shade: '#6e5a44', grit: '#866c50', gritDark: '#54422e', haze: '#8c7a62' },
+  neutral: { lit: '#aca69c', body: '#8c867c', shade: '#605b54', grit: '#7a756c', gritDark: '#4c4842', haze: '#807a72' },
 };
 
 const W = '#ffffff';
@@ -28,7 +29,7 @@ const look = (c: Tones): Record<string, Gradient> => ({
   roll_l: g([[0, W, 0], [0.07, W, 0], [0.13, W, 0.75], [0.45, W, 0.5], [0.85, W, 0], [1, W, 0]]),
   puff: g([[0, W, 0], [0.04, W, 0.5], [0.09, W, 1], [0.45, W, 0.94], [0.7, W, 0.72], [0.85, W, 0.3], [0.96, W, 0], [1, W, 0]]),
   puff_b: g([[0, W, 0], [0.06, W, 0.6], [0.11, W, 0.9], [0.45, W, 0.88], [0.7, W, 0.62], [0.85, W, 0.28], [0.96, W, 0], [1, W, 0]]),
-  grit: g([[0, c.grit, 1], [0.7, c.gritDark, 1], [1, c.gritDark, 0]]),
+  grit: g([[0, c.grit, 1], [0.6, c.gritDark, 1], [0.88, c.gritDark, 1], [1, c.gritDark, 0]]),
   sand: g([[0, c.body, 0], [0.1, c.body, 0.9], [0.7, c.shade, 0.7], [1, c.shade, 0]]),
   haze: g([[0, c.haze, 0], [0.25, c.haze, 0.3], [0.65, c.haze, 0.2], [1, c.haze, 0]]),
 });
@@ -81,13 +82,15 @@ const emitters: Emitter[] = [
   },
   {
     // Grit: dark angular chips thrown out at about 45 degrees, falling, skipping once, then gone.
-    id: 'grit', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 24,
-    lifetime: [0.9, 1.2], speed: [1, 1.9], size: [0.07, 0.1], rotation: [0, 360],
-    bursts: [{ time: 0, count: 14 }, { time: 0.06, count: 7 }],
-    shape: { type: 'sphere', radius: 0.12 }, space: 'world', gravity: 9.8, velocity: [0.2, 2.2, 0],
-    collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0.5 },
-    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.8, 0.9], [1, 0.5]],
-    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
+    id: 'grit', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 20,
+    lifetime: [1.3, 1.7], speed: [0.8, 1.7], size: [0.07, 0.13], rotation: [0, 360],
+    bursts: [{ time: 0, count: 12 }, { time: 0.06, count: 6 }],
+    shape: { type: 'sphere', radius: 0.1 }, space: 'world', gravity: 9.8, velocity: [0.3, 2.0, 0.1],
+    collision: { plane: 'ground', bounce: 0.25, dampen: 0.75, lifetimeLoss: 0.05 },
+    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.85, 0.95], [1, 0.6]],
+    // Angular stone chips (procedural rock_chips 4x4 atlas, one random chip each); grey luma, the keys give the hue.
+    textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
+    render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, order: 1 },
   },
   {
     // Sand: fine grains sifting down out of the rising cloud as it slows.

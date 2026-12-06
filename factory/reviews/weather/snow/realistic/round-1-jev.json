@@ -1,96 +1,96 @@
 {
   "v": 1,
-  "at": "2026-12-06T21:29:45.884Z",
+  "at": "2026-12-06T22:22:12.641Z",
   "critic": "jev",
   "detail": {
-    "latencyMs": 3202,
+    "latencyMs": 5416,
     "noul": {
-      "all_primary_brightest": 0.72,
-      "defect_frame_edge": 0.65,
-      "defect_light_vanishes": 0.85,
-      "defect_white_mass": 0.34,
-      "light_bg_ok": 0.06,
-      "real_blackbody": 0.32,
-      "real_haze_subtle": 0.51,
-      "real_no_gamey_ring": 0.92,
-      "real_smoke_lit_soft": 0.44,
+      "all_primary_brightest": 0.76,
+      "defect_frame_edge": 0.62,
+      "defect_light_vanishes": 0.67,
+      "defect_white_mass": 0.47,
+      "light_bg_ok": 0.11,
+      "real_blackbody": 0.27,
+      "real_haze_subtle": 0.47,
+      "real_no_gamey_ring": 0.88,
+      "real_smoke_lit_soft": 0.45,
       "real_smoke_outlives": 0.07
     },
     "scoreConfidence": {
-      "layering_richness": 0.52,
-      "readability": 0.51,
-      "style_fidelity": 0.48,
-      "technical": 0.22,
-      "timing_weight": 0.28,
-      "value_colour": 0.48
+      "layering_richness": 0.3,
+      "readability": 0.38,
+      "style_fidelity": 0.41,
+      "technical": 0.11,
+      "timing_weight": 0.23,
+      "value_colour": 0.33
     },
     "scoreFinal": {
-      "layering_richness": 4.695,
-      "readability": 3.53,
-      "style_fidelity": 8.035,
-      "technical": 6.68,
-      "timing_weight": 3.695,
-      "value_colour": 3.325
+      "layering_richness": 5.38,
+      "readability": 4.985,
+      "style_fidelity": 7.185,
+      "technical": 6.285,
+      "timing_weight": 5,
+      "value_colour": 3.485
     },
     "scorePositions": {
-      "layering_richness": 4.695,
-      "readability": 4.805,
-      "style_fidelity": 8.035,
-      "technical": 6.68,
-      "timing_weight": 3.695,
-      "value_colour": 4.345
+      "layering_richness": 5.38,
+      "readability": 5.99,
+      "style_fidelity": 7.185,
+      "technical": 6.285,
+      "timing_weight": 5,
+      "value_colour": 4.895
     },
     "scoreProbabilities": {
       "layering_richness": {
-        "2": 0.09,
-        "4": 0.63,
-        "6": 0.14,
-        "9": 0.07,
-        "7.5": 0.07
+        "2": 0.03,
+        "4": 0.52,
+        "6": 0.19,
+        "9": 0.1,
+        "7.5": 0.16
       },
       "readability": {
-        "2": 0.07,
-        "4": 0.6,
-        "6": 0.18,
-        "9": 0.04,
-        "7.5": 0.11
+        "2": 0.02,
+        "4": 0.28,
+        "6": 0.39,
+        "9": 0.11,
+        "7.5": 0.2
       },
       "style_fidelity": {
-        "2": 0,
-        "4": 0.04,
-        "6": 0.03,
-        "9": 0.48,
-        "7.5": 0.45
+        "2": 0.01,
+        "4": 0.16,
+        "6": 0.08,
+        "9": 0.28,
+        "7.5": 0.47
       },
       "technical": {
-        "2": 0.04,
-        "4": 0.18,
-        "6": 0.22,
-        "9": 0.24,
-        "7.5": 0.32
+        "2": 0.05,
+        "4": 0.26,
+        "6": 0.21,
+        "9": 0.19,
+        "7.5": 0.29
       },
       "timing_weight": {
-        "2": 0.55,
-        "4": 0.12,
-        "6": 0.27,
-        "9": 0.03,
-        "7.5": 0.03
+        "2": 0.24,
+        "4": 0.2,
+        "6": 0.38,
+        "9": 0.06,
+        "7.5": 0.12
       },
       "value_colour": {
-        "2": 0.2,
-        "4": 0.6,
-        "6": 0.06,
-        "9": 0.09,
-        "7.5": 0.05
+        "2": 0.13,
+        "4": 0.57,
+        "6": 0.07,
+        "9": 0.14,
+        "7.5": 0.09
       }
     },
     "usage": {
-      "costUsd": 0.000268548,
-      "inputTokens": 6394,
+      "costUsd": 0.000268464,
+      "inputTokens": 6392,
       "outputTokens": 311
     }
   },
-  "fxHash": "7769e614d29abb4428064cc91b1f18d7e0f196675d06d2834197c931f03b6072",
+  "fxHash": "bc3e11dee59f7dba987fbd713d6752243d7d2d05a4d063e60e07b9f9cb61e978",
   "key": {
     "id": "weather/snow",
     "style": "realistic"
@@ -105,12 +105,12 @@
         "layer": null
       },
       {
-        "change": "Jev scored readability 4 of 10: review the frames for that criterion and raise it",
+        "change": "Jev scored readability 5 of 10: review the frames for that criterion and raise it",
         "criterion": "readability",
         "layer": null
       },
       {
-        "change": "Jev scored timing_weight 4 of 10: review the frames for that criterion and raise it",
+        "change": "Jev scored timing_weight 5 of 10: review the frames for that criterion and raise it",
         "criterion": "timing_weight",
         "layer": null
       }
@@ -121,10 +121,10 @@
     "round": 1,
     "scores": {
       "layering_richness": 5,
-      "readability": 4,
-      "style_fidelity": 8,
-      "technical": 7,
-      "timing_weight": 4,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 5,
       "value_colour": 3
     },
     "style": "realistic",
@@ -147,7 +147,7 @@
       },
       {
         "check": "real_haze_subtle",
-        "ok": true
+        "ok": false
       },
       {
         "check": "all_primary_brightest",
