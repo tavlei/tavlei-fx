@@ -5,10 +5,11 @@
 // settling, each breaking out of the ground from a stub to full height over two or three frames. The spikes are cone
 // meshes with a code-drawn faceted rock strip (textures/procedural/rock_facets.png: lit top, shaded foot, cracks)
 // mapped through one rock ramp per element: earth sandstone, fire basalt with a dull blackbody ember at fresh tips,
-// lightning slate with charged tips, ice blue crystal. At the thrust the ground flares under the cluster (soft glows
+// lightning slate with charged blue-white crack lines, ice blue crystal. At the thrust the ground flares under the cluster (soft glows
 // lying flat on the surface, the brightest frame). Rock chunks blast out
 // and fall, bounce once and settle; a dust skirt rolls out along the ground and lingers. The element adds its own
-// layer: fire a heat burst and embers, lightning arcs snapping between the spike tips, ice frost vapour rolling off
+// layer: fire glowing cracks, flame tongues and embers streaming off each spike, lightning jagged branching arcs
+// crawling over the spikes with crackle sparks, ice frost vapour rolling off
 // the spikes, earth a heavier dust and grit. Hold: the spikes stand. Then they crack and crumble: their surface is eaten
 // by noise, chips break off and fall, and they sink back into the ground while the dust settles. Elevated rig view.
 // Numbers are art, tuned by eye on the rig sheets; none is a target.
@@ -28,9 +29,11 @@ const HIDDEN: Gradient = g([0, '#ffffff', 0], [1, '#ffffff', 0]);
 // faces land near 0.5, fresh tips near 0.85.
 const ROCK: Record<El, Gradient> = {
   earth: g([0, '#1c140c', 1], [0.08, '#34261a', 1], [0.2, '#4e3c28', 1], [0.36, '#6a5438', 1], [0.54, '#8a704c', 1], [0.72, '#ae946a', 1], [0.88, '#d4c09a', 1], [1, '#f2e6c8', 1]),
-  // fire: basalt; only the freshest tips reach a dull blackbody ember (no flat orange), cooling to warm grey-brown
-  fire: g([0, '#100c0a', 1], [0.16, '#3a302a', 1], [0.3, '#5a4a40', 1], [0.48, '#76624e', 1], [0.66, '#9c7448', 1], [0.8, '#d49a62', 1], [0.92, '#f2d29c', 1], [1, '#fff0d8', 1]),
-  lightning: g([0, '#14141c', 1], [0.08, '#22232e', 1], [0.2, '#343644', 1], [0.36, '#4c5064', 1], [0.54, '#6a7290', 1], [0.7, '#8e9cd0', 1], [0.84, '#bccaff', 1], [1, '#f0f4ff', 1]),
+  // fire: magma stone. The black crack lines glow dull orange (the bottom key), the shaded foot is charred basalt, and
+  // the lit upper faces run up a desaturated blackbody: deep red-brown, dull orange, white-yellow at fresh tips
+  fire: g([0, '#e8822e', 1], [0.006, '#7a3012', 1], [0.02, '#181210', 1], [0.34, '#32261f', 1], [0.52, '#5a3220', 1], [0.66, '#b4521c', 1], [0.8, '#f09a48', 1], [1, '#fff2d6', 1]),
+  // lightning: dark slate whose black crack lines carry a charged blue-white glow (the bottom key)
+  lightning: g([0, '#c8d6ff', 1], [0.006, '#5a6ad8', 1], [0.02, '#16161e', 1], [0.2, '#2c2e3e', 1], [0.4, '#4c5064', 1], [0.6, '#6e78a0', 1], [0.82, '#b4c4ff', 1], [1, '#f0f4ff', 1]),
   ice: g([0, '#0a1a2a', 1], [0.08, '#10324e', 1], [0.2, '#1a4c6e', 1], [0.36, '#2a6c94', 1], [0.54, '#4892b6', 1], [0.72, '#7cbcd8', 1], [0.88, '#bce6f4', 1], [1, '#f2fcff', 1]),
 };
 /** Element light and smoke: hot, light, mid; dust (light, dark). */
@@ -48,6 +51,14 @@ const SPIKE = { procedural: 'cone' as const, radiusBottom: 0.1, radiusTop: 0, he
 const CHUNK = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0.15, height: 0.7, segments: 4 };
 /** Faceted rock value (alpha 1): darker foot, lit upper part; the rock material maps its brightness onto the rock ramp. */
 const ROCK_TEX = { file: 'textures/procedural/rock_facets.png' };
+/** Soft ragged ground flash (tools/textures/procedural/ground_crack.py): broad lobes along +x, white + soft alpha. */
+const FLASH = { file: 'textures/procedural/ground_flash_a.png' };
+/** Generated fire burst atlas (8x8, kept white; its brightness picks the blackbody ramp of material 'burst'). */
+const BURST = { file: 'textures/flipbooks/k6lite/fire_burst_r6_s801.png' };
+/** Fire burst brightness -> desaturated blackbody: soot, deep red-brown, dull orange, pale yellow, white-yellow. */
+const BLACKBODY: Gradient = g([0, '#2e2620', 1], [0.15, '#4a3024', 1], [0.32, '#8a4a26', 1], [0.5, '#d08a48', 1], [0.68, '#f4cc88', 1], [0.85, '#fff4dc', 1]);
+/** Edge colour of the crumbling (dissolve): fire cracks open on glowing orange, lightning on charged blue-white. */
+const CRACK_EDGE: Record<El, string> = { earth: '#1a1410', fire: '#e8782a', lightning: '#b8c8ff', ice: '#1a2a38' };
 
 type Layer = Emitter & { look: (p: Pal, el: El) => Gradient };
 /** Spike alpha over life: hidden until the thrust, solid, then gone as it sinks (the dissolve eats it first). */
@@ -66,7 +77,38 @@ const spikesFor = (el: El): Layer[] => [
     bursts: [{ time: 0, count: 4 }, { time: 0.03, count: 7 }, { time: 0.06, count: 6 }], lifetime: [1.25, 1.5], size: [0.5, 1.9],
     rotation3d: [[-24, 24], [0, 360], [-24, 24]], shape: { type: 'sphere', radius: 0.9 }, space: 'world', colorOverLifetime: [], gravity: 200,
     collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 }, sizeOverLifetime: thrust(0.01, 0.7),
+    ...(el === 'fire' ? { subEmitters: [{ trigger: 'birth' as const, emitter: 'foot_embers' }] } : {}),
     render: { mode: 'mesh', mesh: SPIKE, texture: ROCK_TEX, blend: 'alpha', intensity: 1, material: `rock_${el}` },
+  },
+];
+
+/** Lightning arcs: a fast particle shaken by high-frequency noise crawls up and across the spikes in its short life
+ * and draws a ribbon of its whole path (a jagged arc). A thin white-blue core and a wide faint glow share one batch;
+ * each core arc splits two forks at its root and spits crackle sparks where it ends. Emitted through impact and hold. */
+const BOLT_CORE = g([0, '#ffffff', 1], [0.2, '#d0dcff', 1], [0.6, '#7c92f8', 0.95], [1, '#5a6ae0', 0]);
+const BOLT_GLOW = g([0, '#a8bcff', 0.26], [0.6, '#7a8cf0', 0.18], [1, '#5a68d8', 0]);
+const TRAIL = { lifetime: 1, width: [[0, 0.35], [0.5, 1], [1, 0.45]] as [number, number][], colorOverTrail: g([0, '#ffffff', 0.4], [0.3, '#ffffff', 1], [1, '#ffffff', 1]), minVertexDistance: 0.02 };
+const lit = (grad: Gradient) => (_p: Pal, el: El) => (el === 'lightning' ? grad : HIDDEN);
+const bolt = (id: string, phase: 'impact' | 'hold', rate: number, burst: number, width: number, glow: boolean): Layer => ({
+  id, look: lit(glow ? BOLT_GLOW : BOLT_CORE), phase, anchor: 'target', loop: phase !== 'impact', rate,
+  bursts: burst ? [{ time: 0.03, count: burst }] : [], maxParticles: 80, lifetime: [0.2, 0.3], speed: [1, 2.2], size: width,
+  shape: { type: 'circle', radius: 0.55 }, space: 'world', colorOverLifetime: [], velocity: [0, 2.8, 0],
+  noise: { strength: 0.1, frequency: 36, scrollSpeed: 8, octaves: 3 }, trail: TRAIL,
+  ...(glow ? {} : { subEmitters: [{ trigger: 'birth' as const, emitter: 'forks' }, { trigger: 'death' as const, emitter: 'crackle' }] }),
+  // the core draws alpha-blended (like beam/ray's bolts) so the arcs also read on a light ground; the glow adds
+  render: { mode: 'billboard', texture: 'soft_circle', blend: glow ? 'additive' : 'alpha', intensity: glow ? 1.2 : 2.4, order: 1 },
+});
+const BOLTS: Layer[] = [
+  bolt('bolts_hit', 'impact', 55, 8, 0.065, false),
+  bolt('bolts_hit_glow', 'impact', 24, 4, 0.14, true),
+  bolt('bolts_hold', 'hold', 38, 0, 0.06, false),
+  bolt('bolts_hold_glow', 'hold', 15, 0, 0.13, true),
+  {
+    // forks: two thinner, shorter jagged branches split off at each arc's root
+    sub: true, id: 'forks', look: lit(BOLT_CORE), anchor: 'target', loop: false, rate: 0, maxParticles: 120,
+    bursts: [{ time: 0.02, count: 2 }], lifetime: [0.1, 0.18], speed: [1.5, 3], size: 0.03, shape: { type: 'sphere', radius: 0.02 },
+    space: 'world', colorOverLifetime: [], velocity: [0, 1.6, 0], noise: { strength: 0.07, frequency: 40, scrollSpeed: 8, octaves: 3 }, trail: TRAIL,
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 2.2, order: 1 },
   },
 ];
 
@@ -79,14 +121,14 @@ const layers: Layer[] = [
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1, material: 'scar' },
   },
   {
-    // the thrust: the ground flares white-hot under the cluster, a few soft glows of different sizes lying flat on
-    // the surface and overlapping off-centre (the view stretches them along the ground; never one disc), 1-2 frames
-    id: 'ground_flash', look: (p) => g([0, '#ffffff', 0.6], [0.3, p.hot, 0.42], [0.65, p.light, 0.18], [1, p.mid, 0]),
-    phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 10,
-    bursts: [{ time: 0, count: 12 }], lifetime: [0.14, 0.22], size: [0.5, 1.2],
-    shape: { type: 'circle', radius: 0.45 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.02, 0],
-    sizeOverLifetime: [[0, 0.8], [1, 1.15]],
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1, order: 1 },
+    // the thrust: the ground flares at the contact point: three soft ragged flash lobes lying flat on the surface at
+    // different angles and sizes, stretched along the ground (never a disc or a cloud), below white, 1-2 frames
+    id: 'ground_flash', look: (p) => g([0, p.hot, 0.7], [0.3, p.light, 0.48], [0.65, p.mid, 0.16], [1, p.mid, 0]),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 3,
+    bursts: [{ time: 0, count: 3 }], lifetime: [0.11, 0.16], size: [1.2, 2.0], rotation: [0, 360],
+    shape: { type: 'circle', radius: 0.12 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.02, 0],
+    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.12]],
+    render: { mode: 'horizontal', texture: FLASH, blend: 'additive', intensity: 1.6, order: 1 },
   },
   {
     // anticipation: a dark pressure patch spreads as the ground bulges
@@ -107,27 +149,27 @@ const layers: Layer[] = [
   ...ELS.flatMap(spikesFor),
   {
     // dust skirt: shoved out along the ground by the spikes, rolling and slowing, lingering longest
-    id: 'skirt', look: (p) => g([0, p.dust[1], 0.5], [0.08, p.dust[1], 0.5], [0.45, p.dust[0], 0.24], [1, p.dust[0], 0]),
-    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 20,
-    bursts: [{ time: 0, count: 16 }, { time: 0.08, count: 10 }], lifetime: [1.1, 1.5], speed: [0.6, 1.1], size: [0.18, 0.28],
+    id: 'skirt', look: (p) => g([0, p.dust[0], 0.62], [0.1, p.dust[0], 0.58], [0.45, p.dust[1], 0.3], [1, p.dust[1], 0]),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 36,
+    bursts: [{ time: 0, count: 22 }, { time: 0.06, count: 12 }], lifetime: [1.1, 1.5], speed: [0.9, 1.6], size: [0.22, 0.34],
     shape: { type: 'circle', radius: 0.35 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.08, 0],
     sizeOverLifetime: [[0, 0.8], [0.3, 1.1], [1, 1.6]],
     render: { mode: 'stretched', stretch: 0.5, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust' },
   },
   {
     // dust thrown up with the spikes, hanging between them and sinking
-    id: 'plume', look: (p) => g([0, p.dust[1], 0], [0.1, p.dust[1], 0.4], [0.5, p.dust[1], 0.2], [1, p.dust[1], 0]),
-    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
-    bursts: [{ time: 0.03, count: 10 }], lifetime: [0.9, 1.2], speed: [0.3, 0.6], size: [0.2, 0.3],
-    shape: { type: 'sphere', radius: 0.35 }, space: 'world', colorOverLifetime: [], velocity: [0, 1.0, 0], gravity: 0.8,
+    id: 'plume', look: (p) => g([0, p.dust[0], 0], [0.08, p.dust[0], 0.55], [0.5, p.dust[1], 0.3], [1, p.dust[1], 0]),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
+    bursts: [{ time: 0.01, count: 10 }, { time: 0.05, count: 8 }], lifetime: [0.9, 1.3], speed: [0.6, 1.2], size: [0.24, 0.36],
+    shape: { type: 'sphere', radius: 0.4 }, space: 'world', colorOverLifetime: [], velocity: [0, 1.3, 0], gravity: 0.9,
     sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.4]],
     render: { mode: 'stretched', stretch: 0.5, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust' },
   },
   {
-    // rock chunks blasted out by the thrust: arc, bounce once, settle
-    id: 'chunks', look: () => g([0, '#7a6a5c', 1], [0.85, '#5c4e42', 1], [1, '#5c4e42', 0]),
-    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
-    bursts: [{ time: 0, count: 10 }, { time: 0.05, count: 6 }], lifetime: [0.8, 1.2], speed: [2.0, 3.4], size: [0.07, 0.14],
+    // dark angular rock chips blasted out of the spike bases in two waves: arc, bounce once, settle
+    id: 'chunks', look: () => g([0, '#806e5c', 1], [0.25, '#64554a', 1], [0.85, '#54473c', 1], [1, '#54473c', 0]),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 30,
+    bursts: [{ time: 0, count: 17 }, { time: 0.04, count: 11 }], lifetime: [0.9, 1.3], speed: [1.2, 2.6], size: [0.07, 0.15],
     rotation3d: [[0, 360], [0, 360], [0, 360]], shape: { type: 'cone', angle: 50, radius: 0.25 }, space: 'world', colorOverLifetime: [],
     velocity: [0, 1.2, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.55, lifetimeLoss: 0.35 },
     render: { mode: 'mesh', mesh: CHUNK, texture: 'disc', blend: 'alpha', intensity: 1 },
@@ -169,13 +211,21 @@ const layers: Layer[] = [
   },
   // ---- element layers ----
   {
-    // fire: a blackbody heat burst out of the broken ground, cooling to soot within a few frames
-    // (tongues licking up the spikes, white-yellow to dull orange to grey-brown, never a round blob)
-    id: 'heat', look: (_p, el) => (el === 'fire' ? g([0, '#fff2dc', 0.9], [0.2, '#f2c890', 0.7], [0.5, '#b8724a', 0.35], [1, '#4a3428', 0]) : HIDDEN),
-    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
-    bursts: [{ time: 0, count: 5 }, { time: 0.05, count: 4 }], lifetime: [0.25, 0.4], speed: [0.2, 0.5], size: [0.1, 0.16],
-    shape: { type: 'sphere', radius: 0.3 }, space: 'world', colorOverLifetime: [], velocity: [0, 2.2, 0], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.8]],
-    render: { mode: 'stretched', stretch: 0.2, texture: 'soft_circle', blend: 'additive', intensity: 1.3, order: 1 },
+    // fire: tongues of flame bursting up between the spike bases with the two waves (generated burst, blackbody ramp)
+    id: 'flames', look: (_p, el) => (el === 'fire' ? g([0, '#ffffff', 0], [0.04, '#ffffff', 0.95], [0.6, '#ffffff', 0.85], [1, '#ffffff', 0]) : HIDDEN),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 6,
+    bursts: [{ time: 0.05, count: 1 }, { time: 0.09, count: 2 }], lifetime: [0.8, 1.0], size: [0.7, 1.1], rotation: [-25, 25],
+    shape: { type: 'circle', radius: 0.3 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.5, 0], sizeOverLifetime: [[0, 0.45], [0.25, 1], [1, 1.2]],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'burst', order: 2 },
+  },
+  {
+    // fire: embers streaming up off each spike as it breaks out (blackbody, drifting, flickering out)
+    sub: true, id: 'foot_embers', look: (_p, el) => (el === 'fire' ? g([0, '#fff0d4', 0], [0.08, '#ffd89a', 1], [0.5, '#e08a3a', 0.9], [0.85, '#9a4418', 0.6], [1, '#5a3020', 0]) : HIDDEN),
+    anchor: 'target', loop: false, rate: 0, maxParticles: 90, bursts: [{ time: 0, count: 5 }],
+    lifetime: [0.5, 1.0], speed: [0.4, 1.0], size: [0.014, 0.024], shape: { type: 'sphere', radius: 0.08 }, space: 'world',
+    colorOverLifetime: [], velocity: [0, 1.0, 0], gravity: -0.2, noise: { strength: 0.2, frequency: 2, scrollSpeed: 0.8, octaves: 2 },
+    render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.2, order: 1 },
   },
   {
     // fire embers and lightning crackle share one additive streak emitter: embers drift up, crackle is fast and short
@@ -186,13 +236,13 @@ const layers: Layer[] = [
     noise: { strength: 0.7, frequency: 1.5, scrollSpeed: 0.6, octaves: 2 },
     render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.2, order: 1 },
   },
+  ...BOLTS,
   {
-    // lightning: arcs snapping between the spike tips, in flickering bursts
-    id: 'arcs', look: (_p, el) => (el === 'lightning' ? g([0, '#fbfcff', 1], [0.4, '#cfe0ff', 1], [1, '#8fa8ff', 0]) : HIDDEN),
-    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 40,
-    bursts: [{ time: 0.06, count: 10 }, { time: 0.16, count: 8 }, { time: 0.3, count: 8 }, { time: 0.48, count: 6 }, { time: 0.7, count: 5 }],
-    lifetime: [0.05, 0.11], speed: [3, 6], size: [0.02, 0.035], shape: { type: 'sphere', radius: 0.5 }, space: 'world', colorOverLifetime: [],
-    velocity: [0, 1.2, 0], render: { mode: 'stretched', stretch: 0.03, texture: 'spark', blend: 'additive', intensity: 2.6, order: 1 },
+    // lightning: crackle sparks spat where an arc ends (short, fast, falling)
+    sub: true, id: 'crackle', look: (_p, el) => (el === 'lightning' ? g([0, '#ffffff', 1], [0.3, '#dce8ff', 1], [0.7, '#9ab4ff', 0.8], [1, '#6a7ce0', 0]) : HIDDEN),
+    anchor: 'target', loop: false, rate: 0, maxParticles: 160, bursts: [{ time: 0, count: 4 }],
+    lifetime: [0.12, 0.25], speed: [1.5, 3.5], size: [0.012, 0.022], shape: { type: 'sphere', radius: 0.03 }, space: 'world',
+    colorOverLifetime: [], gravity: 6, render: { mode: 'stretched', stretch: 0.04, texture: 'spark', blend: 'additive', intensity: 2.6, order: 1 },
   },
   {
     // ice: frost vapour rolling down off the spikes and spreading low
@@ -230,7 +280,7 @@ const rock = (el: El): MaterialStack => ({
     { node: 'distortion', strength: 0.16, scale: 2.5, scroll: [0, 0] },
     { node: 'noise', scale: 2.2, scroll: [0, 0], octaves: 3, seed: 13 },
     { node: 'ramp', input: 'luma', gradient: ROCK[el] },
-    { node: 'dissolve', from: 0, to: 0.42, edge: 0.04, edgeColor: '#1a1410' },
+    { node: 'dissolve', from: 0, to: 0.42, edge: 0.04, edgeColor: CRACK_EDGE[el] },
   ],
 });
 
@@ -253,6 +303,7 @@ export default defineEffect({
   emitters,
   materials: {
     ...Object.fromEntries(ELS.map((el) => [`rock_${el}`, rock(el)])),
+    burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
     scar: {
       nodes: [
         { node: 'distortion', strength: 0.16, scale: 1.1, scroll: [0, 0] },

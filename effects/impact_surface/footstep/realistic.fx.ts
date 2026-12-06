@@ -2,8 +2,8 @@
 // the whole effect stays low and close to the ground. A flat skirt of grey-brown dust pushed out sideways from under the
 // sole and kicked back along the step (to the left), a low generated dust puff (Kandinsky 6 Lite video -> 4x4 flipbook,
 // textures/flipbooks/k6lite/smoke_puff_s21.png, white, over the plain dust body) rolling back and settling, a flat
-// dust sheet and low dust streaks skidding out in the first frames (no round blob), fine grit and a few angular chips
-// flicked back that hop, land and settle, a faint haze that
+// dust sheet and low dust streaks skidding out in the first frames (no round blob), fine grit and a scatter of dark angular chips
+// flicked back that hop once, land and settle, a faint haze that
 // settles last, and a soft dark print pressed into the ground. Small, low saturation, no rings. Numbers are
 // art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -17,6 +17,8 @@ const HAZE = '#62564a';
 /** The print: packed earth, a little darker and warmer than the dust. */
 const PRINT = '#463a30';
 const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_s21.png' } as const;
+/** Grit chip: a squat, irregular four-sided lump (~0.6 m tall at size 1). */
+const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0.14, height: 0.55, segments: 4 };
 const once = { loop: false, rate: 0, speed: 0, maxParticles: 1, shape: { type: 'point' as const } };
 
 /** The step goes to the right; the dust is kicked back to the left. */
@@ -91,14 +93,15 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.035, texture: 'streak', blend: 'alpha', intensity: 1 },
   },
   {
-    // Chips: a handful of small angular grit chips flicked back and low off the heel; they hop, land, skid a little,
-    // settle and fade by frame 6. A mid value, so they read on both a dark and a light ground.
-    id: 'pebbles', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.6, 0.8], speed: [0.35, 0.9], size: [0.07, 0.1], bursts: [{ time: 0, count: 4 }, { time: 0.02, count: 3 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.06 }, space: 'world', velocity: [BACK * 1.2, 1.5, 0], gravity: 9.8,
-    collision: { plane: 'ground', bounce: 0.25, dampen: 0.75, lifetimeLoss: 0 },
-    colorOverLifetime: [{ t: 0, color: '#c4b098', a: 1 }, { t: 0.35, color: '#9a8670', a: 1 }, { t: 0.75, color: '#7a6654', a: 1 }, { t: 1, color: '#6a5848', a: 0 }],
-    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
+    // Chips: angular grit chips (low-poly lumps, dark packed earth so they read on dark and light ground) flicked back
+    // and low off the heel in two quick bursts; they arc under gravity, hop once, skid and settle, then fade by frame 6.
+    id: 'chips', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 20,
+    lifetime: [0.6, 0.85], speed: [0.9, 1.9], size: [0.045, 0.085], bursts: [{ time: 0, count: 11 }, { time: 0.025, count: 7 }],
+    rotation3d: [[0, 360], [0, 360], [0, 360]],
+    shape: { type: 'cone', angle: 60, radius: 0.07 }, space: 'world', velocity: [BACK * 1.3, 1.0, 0], gravity: 9.8,
+    collision: { plane: 'ground', bounce: 0.3, dampen: 0.7, lifetimeLoss: 0 },
+    colorOverLifetime: [{ t: 0, color: '#6a5a4a', a: 1 }, { t: 0.3, color: '#4a3e32', a: 1 }, { t: 0.8, color: '#3c3229', a: 1 }, { t: 1, color: '#3c3229', a: 0 }],
+    render: { mode: 'mesh', mesh: CHIP, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   },
 ];
 

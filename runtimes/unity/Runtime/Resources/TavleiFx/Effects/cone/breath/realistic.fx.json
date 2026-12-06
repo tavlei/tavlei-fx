@@ -4,7 +4,7 @@
   "elements": {
     "fire": {
       "gradients": {
-        "body": [
+        "carrier": [
           {
             "a": 0,
             "color": "#ffffff",
@@ -23,16 +23,36 @@
             "t": 0
           },
           {
+            "a": 0.75,
+            "color": "#ffffff",
+            "t": 0.12
+          },
+          {
+            "a": 0.5,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
             "a": 0,
             "color": "#ffffff",
             "t": 1
           }
         ],
-        "debris": [
+        "cough": [
           {
             "a": 0,
             "color": "#ffffff",
             "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#ffffff",
+            "t": 0.1
+          },
+          {
+            "a": 0.6,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
@@ -79,70 +99,6 @@
             "t": 1
           }
         ],
-        "exhale": [
-          {
-            "a": 0.8,
-            "color": "#ffe6b0",
-            "t": 0
-          },
-          {
-            "a": 0.7,
-            "color": "#f2a040",
-            "t": 0.2
-          },
-          {
-            "a": 0.3,
-            "color": "#d2501a",
-            "t": 0.45
-          },
-          {
-            "a": 0.1,
-            "color": "#5e2a18",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#3e2c26",
-            "t": 1
-          }
-        ],
-        "flame": [
-          {
-            "a": 0,
-            "color": "#ffe6b0",
-            "t": 0
-          },
-          {
-            "a": 0.55,
-            "color": "#fff0c8",
-            "t": 0.08
-          },
-          {
-            "a": 0.62,
-            "color": "#f2a040",
-            "t": 0.22
-          },
-          {
-            "a": 0.44,
-            "color": "#d8641e",
-            "t": 0.4
-          },
-          {
-            "a": 0.26,
-            "color": "#8a3416",
-            "t": 0.58
-          },
-          {
-            "a": 0.13,
-            "color": "#4a3028",
-            "t": 0.76
-          },
-          {
-            "a": 0,
-            "color": "#3e302c",
-            "t": 1
-          }
-        ],
         "flecks": [
           {
             "a": 0,
@@ -152,28 +108,6 @@
           {
             "a": 0,
             "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "glow": [
-          {
-            "a": 0,
-            "color": "#fff2d0",
-            "t": 0
-          },
-          {
-            "a": 0.8,
-            "color": "#ffe0a0",
-            "t": 0.15
-          },
-          {
-            "a": 0.4,
-            "color": "#f2a040",
-            "t": 0.6
-          },
-          {
-            "a": 0,
-            "color": "#d2501a",
             "t": 1
           }
         ],
@@ -211,38 +145,21 @@
             "t": 1
           }
         ],
-        "residue": [
+        "plume": [
           {
             "a": 0,
-            "color": "#4a3e38",
+            "color": "#ffffff",
             "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#4a3e38",
-            "t": 0.4
           },
           {
             "a": 0.5,
-            "color": "#4e4440",
-            "t": 0.55
-          },
-          {
-            "a": 0.36,
-            "color": "#58504c",
-            "t": 0.78
-          },
-          {
-            "a": 0,
-            "color": "#625c58",
-            "t": 1
-          }
-        ],
-        "sheath": [
-          {
-            "a": 0,
             "color": "#ffffff",
-            "t": 0
+            "t": 0.2
+          },
+          {
+            "a": 0.42,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
@@ -250,11 +167,21 @@
             "t": 1
           }
         ],
-        "spray": [
+        "residue": [
           {
             "a": 0,
             "color": "#ffffff",
             "t": 0
+          },
+          {
+            "a": 0.55,
+            "color": "#ffffff",
+            "t": 0.2
+          },
+          {
+            "a": 0.38,
+            "color": "#ffffff",
+            "t": 0.7
           },
           {
             "a": 0,
@@ -262,25 +189,25 @@
             "t": 1
           }
         ],
-        "tongue": [
+        "stream": [
           {
             "a": 0,
-            "color": "#fff8e8",
+            "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 0.9,
-            "color": "#fff8e8",
-            "t": 0.12
+            "a": 0.85,
+            "color": "#ffffff",
+            "t": 0.1
           },
           {
-            "a": 0.7,
-            "color": "#ffe6b0",
-            "t": 0.5
+            "a": 0.65,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
-            "color": "#f2a040",
+            "color": "#ffffff",
             "t": 1
           }
         ]
@@ -288,35 +215,15 @@
     },
     "ice": {
       "gradients": {
-        "body": [
+        "carrier": [
           {
             "a": 0,
-            "color": "#d8eef6",
+            "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 0.55,
-            "color": "#d8eef6",
-            "t": 0.2
-          },
-          {
-            "a": 0.8,
-            "color": "#c8e6f2",
-            "t": 0.3
-          },
-          {
-            "a": 0.74,
-            "color": "#6a9cba",
-            "t": 0.45
-          },
-          {
-            "a": 0.52,
-            "color": "#4a7896",
-            "t": 0.7
-          },
-          {
             "a": 0,
-            "color": "#4a6c82",
+            "color": "#ffffff",
             "t": 1
           }
         ],
@@ -327,26 +234,36 @@
             "t": 0
           },
           {
-            "a": 0.95,
-            "color": "#f8feff",
-            "t": 0.1
+            "a": 0.6900000000000001,
+            "color": "#ffffff",
+            "t": 0.12
           },
           {
-            "a": 0.8,
-            "color": "#d8f2fa",
-            "t": 0.5
+            "a": 0.46,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
-            "color": "#b5ebf7",
+            "color": "#ffffff",
             "t": 1
           }
         ],
-        "debris": [
+        "cough": [
           {
             "a": 0,
             "color": "#ffffff",
             "t": 0
+          },
+          {
+            "a": 0.782,
+            "color": "#ffffff",
+            "t": 0.1
+          },
+          {
+            "a": 0.552,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
@@ -388,40 +305,6 @@
             "t": 1
           }
         ],
-        "exhale": [
-          {
-            "a": 0.95,
-            "color": "#f8feff",
-            "t": 0
-          },
-          {
-            "a": 0.85,
-            "color": "#c8e6f2",
-            "t": 0.3
-          },
-          {
-            "a": 0.5,
-            "color": "#7aa4bc",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#5a7c92",
-            "t": 1
-          }
-        ],
-        "flame": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
         "flecks": [
           {
             "a": 0,
@@ -434,25 +317,13 @@
             "t": 0.1
           },
           {
-            "a": 0.9,
-            "color": "#b5ebf7",
+            "a": 0.95,
+            "color": "#8ed8f0",
             "t": 0.6
           },
           {
             "a": 0,
-            "color": "#5ec4e6",
-            "t": 1
-          }
-        ],
-        "glow": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
+            "color": "#2a6f9c",
             "t": 1
           }
         ],
@@ -480,63 +351,31 @@
             "t": 1
           }
         ],
+        "plume": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.46,
+            "color": "#ffffff",
+            "t": 0.2
+          },
+          {
+            "a": 0.3864,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "residue": [
           {
             "a": 0,
-            "color": "#8eaec0",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#8eaec0",
-            "t": 0.4
-          },
-          {
-            "a": 0.45,
-            "color": "#8eaec0",
-            "t": 0.55
-          },
-          {
-            "a": 0.32,
-            "color": "#86a4b6",
-            "t": 0.78
-          },
-          {
-            "a": 0,
-            "color": "#8aa6b6",
-            "t": 1
-          }
-        ],
-        "sheath": [
-          {
-            "a": 0,
-            "color": "#3a5c74",
-            "t": 0
-          },
-          {
-            "a": 0.3,
-            "color": "#3a5c74",
-            "t": 0.12
-          },
-          {
-            "a": 0.55,
-            "color": "#3a5c74",
-            "t": 0.35
-          },
-          {
-            "a": 0.42,
-            "color": "#36546a",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#3a5468",
-            "t": 1
-          }
-        ],
-        "spray": [
-          {
-            "a": 0,
             "color": "#ffffff",
             "t": 0
           },
@@ -546,11 +385,21 @@
             "t": 1
           }
         ],
-        "tongue": [
+        "stream": [
           {
             "a": 0,
             "color": "#ffffff",
             "t": 0
+          },
+          {
+            "a": 0.782,
+            "color": "#ffffff",
+            "t": 0.1
+          },
+          {
+            "a": 0.5980000000000001,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
@@ -562,65 +411,55 @@
     },
     "poison": {
       "gradients": {
-        "body": [
+        "carrier": [
           {
             "a": 0,
-            "color": "#d4e888",
+            "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 0.55,
-            "color": "#c8dc78",
-            "t": 0.2
-          },
-          {
-            "a": 0.82,
-            "color": "#b0c858",
-            "t": 0.3
-          },
-          {
-            "a": 0.74,
-            "color": "#7a9a34",
-            "t": 0.48
-          },
-          {
-            "a": 0.6,
-            "color": "#5a7a24",
-            "t": 0.68
-          },
-          {
             "a": 0,
-            "color": "#4a5a2a",
+            "color": "#ffffff",
             "t": 1
           }
         ],
         "core": [
           {
             "a": 0,
-            "color": "#fafde0",
+            "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 0.95,
-            "color": "#f4fac8",
-            "t": 0.1
+            "a": 0.6900000000000001,
+            "color": "#ffffff",
+            "t": 0.12
           },
           {
-            "a": 0.8,
-            "color": "#d2f060",
-            "t": 0.5
+            "a": 0.46,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
-            "color": "#a8d040",
+            "color": "#ffffff",
             "t": 1
           }
         ],
-        "debris": [
+        "cough": [
           {
             "a": 0,
             "color": "#ffffff",
             "t": 0
+          },
+          {
+            "a": 0.782,
+            "color": "#ffffff",
+            "t": 0.1
+          },
+          {
+            "a": 0.552,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
@@ -662,53 +501,7 @@
             "t": 1
           }
         ],
-        "exhale": [
-          {
-            "a": 0.95,
-            "color": "#f4fac8",
-            "t": 0
-          },
-          {
-            "a": 0.85,
-            "color": "#c2e050",
-            "t": 0.3
-          },
-          {
-            "a": 0.55,
-            "color": "#6a8a2a",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#4a5a2a",
-            "t": 1
-          }
-        ],
-        "flame": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
         "flecks": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "glow": [
           {
             "a": 0,
             "color": "#ffffff",
@@ -744,36 +537,31 @@
             "t": 1
           }
         ],
+        "plume": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.46,
+            "color": "#ffffff",
+            "t": 0.2
+          },
+          {
+            "a": 0.3864,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "residue": [
           {
             "a": 0,
-            "color": "#5a6a2e",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#5a6a2e",
-            "t": 0.4
-          },
-          {
-            "a": 0.55,
-            "color": "#5a6a2e",
-            "t": 0.55
-          },
-          {
-            "a": 0.4,
-            "color": "#56622e",
-            "t": 0.78
-          },
-          {
-            "a": 0,
-            "color": "#5a6238",
-            "t": 1
-          }
-        ],
-        "sheath": [
-          {
-            "a": 0,
             "color": "#ffffff",
             "t": 0
           },
@@ -783,23 +571,21 @@
             "t": 1
           }
         ],
-        "spray": [
+        "stream": [
           {
             "a": 0,
             "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 0,
+            "a": 0.782,
             "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "tongue": [
+            "t": 0.1
+          },
           {
-            "a": 0,
+            "a": 0.5980000000000001,
             "color": "#ffffff",
-            "t": 0
+            "t": 0.6
           },
           {
             "a": 0,
@@ -811,35 +597,15 @@
     },
     "water": {
       "gradients": {
-        "body": [
+        "carrier": [
           {
             "a": 0,
-            "color": "#c8e6f8",
+            "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 0.45,
-            "color": "#c8e6f8",
-            "t": 0.2
-          },
-          {
-            "a": 0.6,
-            "color": "#8abce4",
-            "t": 0.3
-          },
-          {
-            "a": 0.5,
-            "color": "#4a84bc",
-            "t": 0.5
-          },
-          {
-            "a": 0.32,
-            "color": "#30669c",
-            "t": 0.75
-          },
-          {
             "a": 0,
-            "color": "#3a6a98",
+            "color": "#ffffff",
             "t": 1
           }
         ],
@@ -850,26 +616,36 @@
             "t": 0
           },
           {
-            "a": 0.9,
-            "color": "#f4fcff",
-            "t": 0.1
+            "a": 0.675,
+            "color": "#ffffff",
+            "t": 0.12
           },
           {
-            "a": 0.75,
-            "color": "#c8ecfc",
-            "t": 0.5
+            "a": 0.45,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
-            "color": "#8ed0f7",
+            "color": "#ffffff",
             "t": 1
           }
         ],
-        "debris": [
+        "cough": [
           {
             "a": 0,
             "color": "#ffffff",
             "t": 0
+          },
+          {
+            "a": 0.765,
+            "color": "#ffffff",
+            "t": 0.1
+          },
+          {
+            "a": 0.54,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
@@ -879,13 +655,23 @@
         ],
         "drops": [
           {
-            "a": 0,
-            "color": "#ffffff",
+            "a": 1,
+            "color": "#eefaff",
             "t": 0
           },
           {
+            "a": 1,
+            "color": "#a8dcf8",
+            "t": 0.25
+          },
+          {
+            "a": 0.95,
+            "color": "#2f8fe6",
+            "t": 0.7
+          },
+          {
             "a": 0,
-            "color": "#ffffff",
+            "color": "#1650b0",
             "t": 1
           }
         ],
@@ -901,53 +687,7 @@
             "t": 1
           }
         ],
-        "exhale": [
-          {
-            "a": 0.9,
-            "color": "#f4fcff",
-            "t": 0
-          },
-          {
-            "a": 0.75,
-            "color": "#b8e2f8",
-            "t": 0.3
-          },
-          {
-            "a": 0.4,
-            "color": "#5a98cc",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#3a6a98",
-            "t": 1
-          }
-        ],
-        "flame": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
         "flecks": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "glow": [
           {
             "a": 0,
             "color": "#ffffff",
@@ -983,92 +723,55 @@
             "t": 1
           }
         ],
-        "residue": [
-          {
-            "a": 0,
-            "color": "#9abed6",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#9abed6",
-            "t": 0.4
-          },
-          {
-            "a": 0.32,
-            "color": "#9abed6",
-            "t": 0.55
-          },
-          {
-            "a": 0.2,
-            "color": "#90b4cc",
-            "t": 0.78
-          },
-          {
-            "a": 0,
-            "color": "#90b4cc",
-            "t": 1
-          }
-        ],
-        "sheath": [
-          {
-            "a": 0,
-            "color": "#285684",
-            "t": 0
-          },
-          {
-            "a": 0.3,
-            "color": "#285684",
-            "t": 0.12
-          },
-          {
-            "a": 0.52,
-            "color": "#285684",
-            "t": 0.35
-          },
-          {
-            "a": 0.38,
-            "color": "#24507a",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#2a5070",
-            "t": 1
-          }
-        ],
-        "spray": [
-          {
-            "a": 0,
-            "color": "#eefaff",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#eefaff",
-            "t": 0.06
-          },
-          {
-            "a": 1,
-            "color": "#a8dcf8",
-            "t": 0.3
-          },
-          {
-            "a": 0.95,
-            "color": "#2f8fe6",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#1650b0",
-            "t": 1
-          }
-        ],
-        "tongue": [
+        "plume": [
           {
             "a": 0,
             "color": "#ffffff",
             "t": 0
+          },
+          {
+            "a": 0.45,
+            "color": "#ffffff",
+            "t": 0.2
+          },
+          {
+            "a": 0.378,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "residue": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "stream": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.765,
+            "color": "#ffffff",
+            "t": 0.1
+          },
+          {
+            "a": 0.5850000000000001,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
@@ -1080,30 +783,15 @@
     },
     "wind": {
       "gradients": {
-        "body": [
+        "carrier": [
           {
             "a": 0,
-            "color": "#c8e4e0",
+            "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 0.32,
-            "color": "#b8d8d4",
-            "t": 0.18
-          },
-          {
-            "a": 0.28,
-            "color": "#7aa29e",
-            "t": 0.4
-          },
-          {
-            "a": 0.18,
-            "color": "#5a7a78",
-            "t": 0.7
-          },
-          {
             "a": 0,
-            "color": "#6a8884",
+            "color": "#ffffff",
             "t": 1
           }
         ],
@@ -1114,17 +802,44 @@
             "t": 0
           },
           {
-            "a": 0.55,
-            "color": "#f6fffd",
-            "t": 0.15
+            "a": 0.46499999999999997,
+            "color": "#ffffff",
+            "t": 0.12
+          },
+          {
+            "a": 0.31,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
-            "color": "#cdf1ee",
+            "color": "#ffffff",
             "t": 1
           }
         ],
-        "debris": [
+        "cough": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.527,
+            "color": "#ffffff",
+            "t": 0.1
+          },
+          {
+            "a": 0.372,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "drops": [
           {
             "a": 1,
             "color": "#7a6a40",
@@ -1146,48 +861,7 @@
             "t": 1
           }
         ],
-        "drops": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
         "embers": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "exhale": [
-          {
-            "a": 0.6,
-            "color": "#f6fffd",
-            "t": 0
-          },
-          {
-            "a": 0.35,
-            "color": "#a8d0cc",
-            "t": 0.4
-          },
-          {
-            "a": 0,
-            "color": "#7a9894",
-            "t": 1
-          }
-        ],
-        "flame": [
           {
             "a": 0,
             "color": "#ffffff",
@@ -1207,56 +881,44 @@
           },
           {
             "a": 0.9,
-            "color": "#b8ac90",
+            "color": "#a09070",
             "t": 0.1
           },
           {
-            "a": 0.7,
-            "color": "#a09478",
+            "a": 0.75,
+            "color": "#7a6a50",
             "t": 0.7
           },
           {
             "a": 0,
-            "color": "#a09478",
-            "t": 1
-          }
-        ],
-        "glow": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
+            "color": "#7a6a50",
             "t": 1
           }
         ],
         "gusts": [
           {
             "a": 0,
-            "color": "#f6fffd",
+            "color": "#cdf1ee",
             "t": 0
           },
           {
             "a": 0.95,
-            "color": "#e4f8f4",
+            "color": "#8fd3d4",
             "t": 0.12
           },
           {
-            "a": 0.85,
-            "color": "#8fd3d4",
+            "a": 0.9,
+            "color": "#4a8f94",
             "t": 0.5
           },
           {
-            "a": 0.6,
-            "color": "#4a8f94",
+            "a": 0.65,
+            "color": "#2e5e62",
             "t": 0.85
           },
           {
             "a": 0,
-            "color": "#3a6e72",
+            "color": "#2e5e62",
             "t": 1
           }
         ],
@@ -1272,63 +934,31 @@
             "t": 1
           }
         ],
+        "plume": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.31,
+            "color": "#ffffff",
+            "t": 0.2
+          },
+          {
+            "a": 0.26039999999999996,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "residue": [
           {
             "a": 0,
-            "color": "#857f72",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#857f72",
-            "t": 0.4
-          },
-          {
-            "a": 0.4,
-            "color": "#857f72",
-            "t": 0.55
-          },
-          {
-            "a": 0.25,
-            "color": "#8a857a",
-            "t": 0.78
-          },
-          {
-            "a": 0,
-            "color": "#8e8a80",
-            "t": 1
-          }
-        ],
-        "sheath": [
-          {
-            "a": 0,
-            "color": "#3a5e60",
-            "t": 0
-          },
-          {
-            "a": 0.3,
-            "color": "#3a5e60",
-            "t": 0.12
-          },
-          {
-            "a": 0.5,
-            "color": "#3a5e60",
-            "t": 0.35
-          },
-          {
-            "a": 0.38,
-            "color": "#36585a",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#3e5a5a",
-            "t": 1
-          }
-        ],
-        "spray": [
-          {
-            "a": 0,
             "color": "#ffffff",
             "t": 0
           },
@@ -1338,11 +968,21 @@
             "t": 1
           }
         ],
-        "tongue": [
+        "stream": [
           {
             "a": 0,
             "color": "#ffffff",
             "t": 0
+          },
+          {
+            "a": 0.527,
+            "color": "#ffffff",
+            "t": 0.1
+          },
+          {
+            "a": 0.403,
+            "color": "#ffffff",
+            "t": 0.6
           },
           {
             "a": 0,
@@ -1357,68 +997,63 @@
     {
       "aim": true,
       "anchor": "source",
-      "bursts": [],
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
       "colorOverLifetime": [
         {
           "a": 0,
-          "color": "#4a3e38",
+          "color": "#ffffff",
           "t": 0
         },
         {
-          "a": 0,
-          "color": "#4a3e38",
-          "t": 0.4
+          "a": 0.55,
+          "color": "#ffffff",
+          "t": 0.2
         },
         {
-          "a": 0.5,
-          "color": "#4e4440",
-          "t": 0.55
-        },
-        {
-          "a": 0.36,
-          "color": "#58504c",
-          "t": 0.78
+          "a": 0.38,
+          "color": "#ffffff",
+          "t": 0.7
         },
         {
           "a": 0,
-          "color": "#625c58",
+          "color": "#ffffff",
           "t": 1
         }
       ],
       "id": "residue",
       "lifetime": [
-        2.2,
-        2.5
+        1.8,
+        2.1
       ],
-      "loop": true,
-      "maxParticles": 30,
-      "noise": {
-        "frequency": 0.8,
-        "octaves": 2,
-        "scrollSpeed": 0.3,
-        "strength": 0.2
-      },
-      "phase": "loop",
-      "rate": 11,
+      "loop": false,
+      "maxParticles": 20,
+      "rate": 0,
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "cloud",
+        "material": "soot",
         "mode": "billboard",
         "order": -1,
-        "texture": "soft_circle"
+        "texture": {
+          "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
+        }
       },
       "rotation": [
         0,
         360
       ],
       "shape": {
-        "radius": 0.06,
+        "radius": 0.1,
         "type": "sphere"
       },
       "size": [
-        0.8,
-        0.95
+        0.65,
+        0.75
       ],
       "sizeOverLifetime": [
         [
@@ -1426,12 +1061,12 @@
           0.6
         ],
         [
-          0.45,
-          1
+          0.5,
+          1.05
         ],
         [
           1,
-          1.5
+          1.3
         ]
       ],
       "space": "world",
@@ -1439,9 +1074,69 @@
         0.05,
         0.15
       ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 8
+      },
       "velocity": [
-        0.42,
+        -0.08,
         0.3,
+        0
+      ]
+    },
+    {
+      "aim": true,
+      "anchor": "source",
+      "bursts": [],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "carrier",
+      "lifetime": [
+        0.7,
+        0.8
+      ],
+      "loop": true,
+      "maxParticles": 8,
+      "phase": "loop",
+      "rate": 3,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.04,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": [
+        0,
+        0.2
+      ],
+      "subEmitters": [
+        {
+          "emitter": "residue",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.7,
+        0.15,
         0
       ]
     },
@@ -1493,7 +1188,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.9,
+      "size": 1.7,
       "space": "world",
       "speed": 0,
       "velocity": [
@@ -1507,7 +1202,7 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 10,
+          "count": 4,
           "time": 0
         }
       ],
@@ -1518,88 +1213,14 @@
           "t": 0
         },
         {
-          "a": 0,
+          "a": 0.5,
           "color": "#ffffff",
-          "t": 1
-        }
-      ],
-      "id": "body",
-      "lifetime": [
-        0.8400000000000001,
-        0.9600000000000001
-      ],
-      "loop": true,
-      "maxParticles": 96,
-      "noise": {
-        "frequency": 1.1,
-        "octaves": 2,
-        "scrollSpeed": 0.6,
-        "strength": 0.4
-      },
-      "phase": "loop",
-      "rate": 84,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "material": "cloud",
-        "mode": "billboard",
-        "texture": "soft_circle"
-      },
-      "rotation": [
-        0,
-        360
-      ],
-      "shape": {
-        "radius": 0.04,
-        "type": "sphere"
-      },
-      "size": [
-        0.6,
-        0.7
-      ],
-      "sizeOverLifetime": [
-        [
-          0,
-          0.22
-        ],
-        [
-          0.3,
-          0.58
-        ],
-        [
-          0.65,
-          1
-        ],
-        [
-          1,
-          1.28
-        ]
-      ],
-      "space": "world",
-      "speed": [
-        0.32,
-        0.56
-      ],
-      "velocity": [
-        1.5,
-        0,
-        0
-      ]
-    },
-    {
-      "aim": true,
-      "anchor": "source",
-      "bursts": [
+          "t": 0.2
+        },
         {
-          "count": 3,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
+          "a": 0.42,
           "color": "#ffffff",
-          "t": 0
+          "t": 0.6
         },
         {
           "a": 0,
@@ -1607,42 +1228,47 @@
           "t": 1
         }
       ],
-      "id": "core",
+      "id": "plume",
       "lifetime": [
-        0.3,
-        0.36
+        0.9,
+        1.05
       ],
       "loop": true,
-      "maxParticles": 18,
+      "maxParticles": 44,
       "phase": "loop",
       "rate": 34,
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "soft",
-        "mode": "billboard",
-        "texture": "soft_circle"
+        "material": "stream",
+        "mode": "stretched",
+        "order": -1,
+        "stretch": 0,
+        "texture": {
+          "file": "textures/flipbooks/k6lite/flame_stream_r6_s801.png"
+        }
       },
-      "rotation": [
-        0,
-        360
-      ],
       "shape": {
-        "radius": 0.03,
-        "type": "sphere"
+        "angle": 24,
+        "radius": 0.05,
+        "type": "cone"
       },
       "size": [
-        0.4,
-        0.46
+        1.45,
+        1.65
       ],
       "sizeOverLifetime": [
         [
           0,
-          0.45
+          0.15
         ],
         [
-          0.4,
-          0.85
+          0.35,
+          0.55
+        ],
+        [
+          0.7,
+          0.9
         ],
         [
           1,
@@ -1651,12 +1277,120 @@
       ],
       "space": "world",
       "speed": [
-        0.15,
-        0.3
+        0.3,
+        0.7
       ],
+      "textureSheet": {
+        "cols": 8,
+        "fps": 18,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      },
       "velocity": [
-        1.5750000000000002,
-        0,
+        1.4,
+        0.06,
+        0
+      ]
+    },
+    {
+      "aim": true,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 6,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0.85,
+          "color": "#ffffff",
+          "t": 0.1
+        },
+        {
+          "a": 0.65,
+          "color": "#ffffff",
+          "t": 0.6
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "stream",
+      "lifetime": [
+        0.6599999999999999,
+        0.78
+      ],
+      "loop": true,
+      "maxParticles": 70,
+      "phase": "loop",
+      "rate": 72,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "stream",
+        "mode": "stretched",
+        "stretch": 0,
+        "texture": {
+          "file": "textures/flipbooks/k6lite/flame_stream_r6_s801.png"
+        }
+      },
+      "shape": {
+        "angle": 16,
+        "radius": 0.04,
+        "type": "cone"
+      },
+      "size": [
+        1.15,
+        1.3
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.18
+        ],
+        [
+          0.35,
+          0.6
+        ],
+        [
+          0.7,
+          0.95
+        ],
+        [
+          1,
+          1.15
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0.3,
+        0.9
+      ],
+      "textureSheet": {
+        "cols": 8,
+        "fps": 18,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      },
+      "velocity": [
+        2,
+        0.05,
         0
       ]
     },
@@ -1671,80 +1405,85 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.8,
-          "color": "#ffe6b0",
+          "a": 0,
+          "color": "#ffffff",
           "t": 0
         },
         {
-          "a": 0.7,
-          "color": "#f2a040",
-          "t": 0.2
+          "a": 0.85,
+          "color": "#ffffff",
+          "t": 0.1
         },
         {
-          "a": 0.3,
-          "color": "#d2501a",
-          "t": 0.45
-        },
-        {
-          "a": 0.1,
-          "color": "#5e2a18",
-          "t": 0.7
+          "a": 0.6,
+          "color": "#ffffff",
+          "t": 0.6
         },
         {
           "a": 0,
-          "color": "#3e2c26",
+          "color": "#ffffff",
           "t": 1
         }
       ],
-      "id": "exhale",
+      "id": "cough",
       "lifetime": [
-        0.55,
-        0.7
+        0.5,
+        0.6
       ],
       "loop": false,
-      "maxParticles": 7,
+      "maxParticles": 8,
       "phase": "intro",
       "rate": 0,
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "cloud",
-        "mode": "billboard",
-        "texture": "soft_circle"
+        "material": "stream",
+        "mode": "stretched",
+        "stretch": 0,
+        "texture": {
+          "file": "textures/flipbooks/k6lite/flame_stream_r6_s801.png"
+        }
       },
-      "rotation": [
-        0,
-        360
-      ],
       "shape": {
-        "radius": 0.08,
-        "type": "sphere"
+        "angle": 14,
+        "radius": 0.04,
+        "type": "cone"
       },
       "size": [
-        0.5,
-        0.62
+        0.75,
+        0.85
       ],
       "sizeOverLifetime": [
         [
           0,
-          0.3
+          0.2
         ],
         [
-          0.3,
-          0.85
+          0.4,
+          0.65
         ],
         [
           1,
-          1.3
+          1
         ]
       ],
       "space": "world",
       "speed": [
         0.3,
-        0.6
+        0.7
       ],
+      "textureSheet": {
+        "cols": 8,
+        "fps": 18,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      },
       "velocity": [
-        1.6,
+        2,
         0.05,
         0
       ]
@@ -1768,10 +1507,10 @@
       "id": "gusts",
       "lifetime": [
         0.5,
-        0.62
+        0.6
       ],
       "loop": true,
-      "maxParticles": 22,
+      "maxParticles": 26,
       "noise": {
         "frequency": 1,
         "octaves": 1,
@@ -1779,7 +1518,7 @@
         "strength": 0.6
       },
       "phase": "loop",
-      "rate": 16,
+      "rate": 20,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1787,12 +1526,12 @@
         "texture": "streak"
       },
       "shape": {
-        "radius": 0.06,
+        "radius": 0.04,
         "type": "sphere"
       },
       "size": [
-        0.03,
-        0.045
+        0.035,
+        0.05
       ],
       "sizeOverLifetime": [
         [
@@ -1814,8 +1553,8 @@
       ],
       "space": "world",
       "speed": [
-        0.4,
-        0.8
+        0.3,
+        0.6
       ],
       "trail": {
         "colorOverTrail": [
@@ -1853,7 +1592,7 @@
         ]
       },
       "velocity": [
-        2.0999999999999996,
+        1.9,
         0.05,
         0
       ]
@@ -1874,14 +1613,14 @@
           "t": 1
         }
       ],
-      "gravity": 0.7,
+      "gravity": 0.8,
       "id": "flecks",
       "lifetime": [
-        0.6,
-        0.85
+        0.7,
+        0.9
       ],
       "loop": true,
-      "maxParticles": 34,
+      "maxParticles": 40,
       "noise": {
         "frequency": 1.8,
         "octaves": 2,
@@ -1889,7 +1628,7 @@
         "strength": 0.7
       },
       "phase": "loop",
-      "rate": 26,
+      "rate": 32,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1898,20 +1637,21 @@
         "texture": "streak"
       },
       "shape": {
-        "radius": 0.06,
-        "type": "sphere"
+        "angle": 18,
+        "radius": 0.05,
+        "type": "cone"
       },
       "size": [
-        0.022,
-        0.035
+        0.024,
+        0.036
       ],
       "space": "world",
       "speed": [
-        0.5,
-        0.9
+        0.4,
+        0.8
       ],
       "velocity": [
-        1.5750000000000002,
+        1.5,
         0.1,
         0
       ]
@@ -1938,16 +1678,16 @@
           "t": 1
         }
       ],
-      "gravity": 6,
+      "gravity": 6.5,
       "id": "drops",
       "lifetime": [
-        0.5,
-        0.72
+        0.55,
+        0.75
       ],
       "loop": true,
-      "maxParticles": 40,
+      "maxParticles": 60,
       "phase": "loop",
-      "rate": 30,
+      "rate": 50,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1956,12 +1696,13 @@
         "texture": "streak"
       },
       "shape": {
-        "radius": 0.06,
-        "type": "sphere"
+        "angle": 18,
+        "radius": 0.05,
+        "type": "cone"
       },
       "size": [
-        0.028,
-        0.045
+        0.026,
+        0.042
       ],
       "space": "world",
       "speed": [
@@ -1969,124 +1710,8 @@
         1.1
       ],
       "velocity": [
-        1.9500000000000002,
-        0.55,
-        0
-      ]
-    },
-    {
-      "aim": true,
-      "anchor": "source",
-      "bursts": [],
-      "collision": {
-        "bounce": 0.25,
-        "dampen": 0.6,
-        "lifetimeLoss": 0.6,
-        "plane": "ground"
-      },
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 0
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 1
-        }
-      ],
-      "gravity": 7,
-      "id": "spray",
-      "lifetime": [
+        1.8,
         0.5,
-        0.7
-      ],
-      "loop": true,
-      "maxParticles": 90,
-      "phase": "loop",
-      "rate": 80,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "stretched",
-        "stretch": 0.04,
-        "texture": "streak"
-      },
-      "shape": {
-        "radius": 0.06,
-        "type": "sphere"
-      },
-      "size": [
-        0.03,
-        0.05
-      ],
-      "space": "world",
-      "speed": [
-        0.7,
-        1.2
-      ],
-      "velocity": [
-        1.9500000000000002,
-        0.75,
-        0
-      ]
-    },
-    {
-      "aim": true,
-      "anchor": "source",
-      "bursts": [],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 0
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 1
-        }
-      ],
-      "gravity": 2.2,
-      "id": "debris",
-      "lifetime": [
-        0.6,
-        0.8
-      ],
-      "loop": true,
-      "maxParticles": 14,
-      "noise": {
-        "frequency": 1.5,
-        "octaves": 2,
-        "scrollSpeed": 1,
-        "strength": 1
-      },
-      "phase": "loop",
-      "rate": 9,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "stretched",
-        "stretch": 0.02,
-        "texture": "streak"
-      },
-      "shape": {
-        "radius": 0.06,
-        "type": "sphere"
-      },
-      "size": [
-        0.035,
-        0.05
-      ],
-      "space": "world",
-      "speed": [
-        0.6,
-        1
-      ],
-      "velocity": [
-        1.875,
-        0.4,
         0
       ]
     },
@@ -2095,78 +1720,93 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 2,
+          "count": 3,
           "time": 0
         }
       ],
       "colorOverLifetime": [
         {
           "a": 0,
-          "color": "#fff2d0",
+          "color": "#ffffff",
           "t": 0
         },
         {
-          "a": 0.8,
-          "color": "#ffe0a0",
-          "t": 0.15
+          "a": 0.75,
+          "color": "#ffffff",
+          "t": 0.12
         },
         {
-          "a": 0.4,
-          "color": "#f2a040",
+          "a": 0.5,
+          "color": "#ffffff",
           "t": 0.6
         },
         {
           "a": 0,
-          "color": "#d2501a",
+          "color": "#ffffff",
           "t": 1
         }
       ],
-      "id": "glow",
+      "id": "core",
       "lifetime": [
-        0.26,
-        0.32
+        0.22,
+        0.28
       ],
       "loop": true,
-      "maxParticles": 14,
+      "maxParticles": 18,
       "phase": "loop",
-      "rate": 26,
+      "rate": 40,
       "render": {
         "blend": "additive",
-        "intensity": 0.9,
+        "intensity": 1.2,
+        "material": "stream",
         "mode": "stretched",
         "order": 1,
-        "stretch": 0.25,
-        "texture": "soft_circle"
+        "stretch": 0,
+        "texture": {
+          "file": "textures/flipbooks/k6lite/flame_stream_r6_s801.png"
+        }
       },
       "shape": {
-        "type": "point"
+        "angle": 8,
+        "radius": 0.03,
+        "type": "cone"
       },
       "size": [
-        0.2,
-        0.24
+        0.5,
+        0.58
       ],
       "sizeOverLifetime": [
         [
           0,
-          0.6
+          0.3
         ],
         [
-          0.4,
-          1
+          0.5,
+          0.7
         ],
         [
           1,
-          1.1
+          1
         ]
       ],
       "space": "world",
       "speed": [
-        0.02,
-        0.08
+        0.05,
+        0.25
       ],
+      "textureSheet": {
+        "cols": 8,
+        "fps": 18,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      },
       "velocity": [
-        1.7999999999999998,
-        0,
+        2.2,
+        0.02,
         0
       ]
     },
@@ -2204,8 +1844,8 @@
       "gravity": -0.8,
       "id": "embers",
       "lifetime": [
-        0.5,
-        0.75
+        0.45,
+        0.6
       ],
       "loop": true,
       "maxParticles": 30,
@@ -2226,8 +1866,9 @@
         "texture": "spark"
       },
       "shape": {
-        "radius": 0.06,
-        "type": "sphere"
+        "angle": 20,
+        "radius": 0.05,
+        "type": "cone"
       },
       "size": [
         0.02,
@@ -2235,283 +1876,12 @@
       ],
       "space": "world",
       "speed": [
-        0.6,
-        1.1
+        0.4,
+        0.8
       ],
       "velocity": [
-        1.9500000000000002,
-        0.3,
-        0
-      ]
-    },
-    {
-      "aim": true,
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 8,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#ffe6b0",
-          "t": 0
-        },
-        {
-          "a": 0.55,
-          "color": "#fff0c8",
-          "t": 0.08
-        },
-        {
-          "a": 0.62,
-          "color": "#f2a040",
-          "t": 0.22
-        },
-        {
-          "a": 0.44,
-          "color": "#d8641e",
-          "t": 0.4
-        },
-        {
-          "a": 0.26,
-          "color": "#8a3416",
-          "t": 0.58
-        },
-        {
-          "a": 0.13,
-          "color": "#4a3028",
-          "t": 0.76
-        },
-        {
-          "a": 0,
-          "color": "#3e302c",
-          "t": 1
-        }
-      ],
-      "id": "flame",
-      "lifetime": [
-        0.8600000000000001,
-        0.98
-      ],
-      "loop": true,
-      "maxParticles": 80,
-      "noise": {
-        "frequency": 1,
-        "octaves": 2,
-        "scrollSpeed": 0.6,
-        "strength": 0.25
-      },
-      "phase": "loop",
-      "rate": 72,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "material": "cloud",
-        "mode": "stretched",
-        "stretch": 0.2,
-        "texture": "soft_circle"
-      },
-      "shape": {
-        "radius": 0.03,
-        "type": "sphere"
-      },
-      "size": [
-        0.44,
-        0.54
-      ],
-      "sizeOverLifetime": [
-        [
-          0,
-          0.2
-        ],
-        [
-          0.3,
-          0.7
-        ],
-        [
-          0.7,
-          1.25
-        ],
-        [
-          1,
-          1.6
-        ]
-      ],
-      "space": "world",
-      "speed": [
-        0.5,
-        0.95
-      ],
-      "velocity": [
-        1.7249999999999999,
-        0.12,
-        0
-      ]
-    },
-    {
-      "aim": true,
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 3,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#fff8e8",
-          "t": 0
-        },
-        {
-          "a": 0.9,
-          "color": "#fff8e8",
-          "t": 0.12
-        },
-        {
-          "a": 0.7,
-          "color": "#ffe6b0",
-          "t": 0.5
-        },
-        {
-          "a": 0,
-          "color": "#f2a040",
-          "t": 1
-        }
-      ],
-      "id": "tongue",
-      "lifetime": [
-        0.24,
-        0.3
-      ],
-      "loop": true,
-      "maxParticles": 16,
-      "phase": "loop",
-      "rate": 40,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "material": "soft",
-        "mode": "stretched",
-        "stretch": 0.22,
-        "texture": "soft_circle"
-      },
-      "shape": {
-        "type": "point"
-      },
-      "size": [
-        0.22,
-        0.26
-      ],
-      "sizeOverLifetime": [
-        [
-          0,
-          0.6
-        ],
-        [
-          0.4,
-          1
-        ],
-        [
-          1,
-          1.2
-        ]
-      ],
-      "space": "world",
-      "speed": [
-        0.02,
-        0.06
-      ],
-      "velocity": [
-        1.9500000000000002,
-        0,
-        0
-      ]
-    },
-    {
-      "aim": true,
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 6,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 0
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 1
-        }
-      ],
-      "id": "sheath",
-      "lifetime": [
-        0.8400000000000001,
-        0.9600000000000001
-      ],
-      "loop": true,
-      "maxParticles": 60,
-      "noise": {
-        "frequency": 1.1,
-        "octaves": 2,
-        "scrollSpeed": 0.6,
-        "strength": 0.4
-      },
-      "phase": "loop",
-      "rate": 52,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "material": "cloud",
-        "mode": "billboard",
-        "order": -1,
-        "texture": "soft_circle"
-      },
-      "rotation": [
-        0,
-        360
-      ],
-      "shape": {
-        "radius": 0.04,
-        "type": "sphere"
-      },
-      "size": [
-        0.72,
-        0.84
-      ],
-      "sizeOverLifetime": [
-        [
-          0,
-          0.22
-        ],
-        [
-          0.3,
-          0.58
-        ],
-        [
-          0.65,
-          1
-        ],
-        [
-          1,
-          1.28
-        ]
-      ],
-      "space": "world",
-      "speed": [
-        0.32,
-        0.56
-      ],
-      "velocity": [
-        1.5,
-        0,
+        1.3,
+        0.35,
         0
       ]
     }
@@ -2530,11 +1900,11 @@
         ],
         [
           1,
-          2.2
+          1.2
         ]
       ],
       "phase": "intro",
-      "range": 4
+      "range": 2.4
     },
     {
       "anchor": "source",
@@ -2543,31 +1913,31 @@
       "intensity": [
         [
           0,
-          2.2
+          1.2
         ],
         [
           0.2,
-          1.9
+          1.05
         ],
         [
           0.4,
-          2.4
+          1.3
         ],
         [
           0.6,
-          2
+          1.1
         ],
         [
           0.8,
-          2.3
+          1.25
         ],
         [
           1,
-          2.2
+          1.2
         ]
       ],
       "phase": "loop",
-      "range": 4
+      "range": 2.4
     },
     {
       "anchor": "source",
@@ -2576,11 +1946,11 @@
       "intensity": [
         [
           0,
-          2.2
+          1.2
         ],
         [
           0.5,
-          0.6
+          0.35
         ],
         [
           1,
@@ -2588,44 +1958,10 @@
         ]
       ],
       "phase": "outro",
-      "range": 4
+      "range": 2.4
     }
   ],
   "materials": {
-    "cloud": {
-      "nodes": [
-        {
-          "node": "distortion",
-          "scale": 0.6,
-          "scroll": [
-            0.1,
-            0.12
-          ],
-          "strength": 0.035
-        },
-        {
-          "node": "noise",
-          "octaves": 2,
-          "scale": 0.45,
-          "scroll": [
-            0.05,
-            0.08
-          ],
-          "seed": 7
-        },
-        {
-          "edge": 0.03,
-          "edgeColor": "#5a5450",
-          "from": 0,
-          "node": "dissolve",
-          "to": 0.2
-        },
-        {
-          "distance": 0.4,
-          "node": "soft"
-        }
-      ]
-    },
     "heat_haze": {
       "nodes": [
         {
@@ -2644,10 +1980,57 @@
         }
       ]
     },
-    "soft": {
+    "soot": {
       "nodes": [
         {
-          "distance": 0.3,
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#181513",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#2a2522",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#3e3833",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#625a52",
+              "t": 1
+            }
+          ],
+          "input": "luma",
+          "node": "ramp"
+        },
+        {
+          "distance": 0.4,
+          "node": "soft"
+        }
+      ]
+    },
+    "stream": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
+          "gradient": "element",
+          "input": "luma",
+          "node": "ramp"
+        },
+        {
+          "distance": 0.25,
           "node": "soft"
         }
       ]
@@ -2658,19 +2041,19 @@
   },
   "phases": [
     {
-      "end": 0.25,
+      "end": 0.2,
       "name": "intro",
       "start": 0
     },
     {
-      "end": 2.25,
+      "end": 2.2,
       "name": "loop",
-      "start": 0.25
+      "start": 0.2
     },
     {
       "end": 3.4,
       "name": "outro",
-      "start": 2.25
+      "start": 2.2
     }
   ],
   "seed": 1,

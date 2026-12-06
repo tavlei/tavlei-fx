@@ -29,14 +29,15 @@ const HIDDEN: Gradient = g([0, '#ffffff', 0], [1, '#ffffff', 0]);
 
 const LOOKS: Record<string, (p: Pal) => Gradient> = {
   none: () => HIDDEN,
-  flash: (p) => g([0, '#ffffff', 1], [0.35, p.hot, 0.8], [1, p.light, 0]),
-  pop: (p) => g([0, p.hot, 0.9], [0.3, p.light, 0.55], [1, p.mid, 0]),
+  flash: (p) => g([0, p.hot, 0.95], [0.35, p.hot, 0.7], [0.7, p.light, 0.3], [1, p.mid, 0]),
+  pop: (p) => g([0, p.light, 0.8], [0.4, p.mid, 0.45], [1, p.low, 0]),
+  chips: (p) => g([0, p.rock[1], 1], [0.85, p.rock[1], 1], [1, p.rock[1], 0]),
   glow: (p) => g([0, p.light, 0.7], [0.3, p.mid, 0.35], [1, p.low, 0]),
   // the crack decals carry their own value (black depth, light broken lip): tinted with the ground colour
   mark: (p) => g([0, p.ground, 0], [0.04, p.ground, 1], [0.8, p.ground, 0.9], [1, p.ground, 0]),
   fissure: (p) => g([0, p.light, 0], [0.05, p.light, 0.8], [0.35, p.mid, 0.45], [1, p.low, 0]),
   geyser: (p) => g([0, p.dust[0], 0], [0.06, p.dust[0], 0.78], [0.45, p.dust[1], 0.55], [0.8, p.dust[1], 0.25], [1, p.dust[1], 0]),
-  crawl: (p) => g([0, p.dust[1], 0], [0.15, p.dust[1], 0.4], [0.6, p.dust[1], 0.25], [1, p.dust[1], 0]),
+  crawl: (p) => g([0, p.dust[1], 0], [0.15, p.dust[1], 0.26], [0.6, p.dust[1], 0.16], [1, p.dust[1], 0]),
   plume: (p) => g([0, p.smoke[0], 0], [0.12, p.smoke[0], 0.62], [0.55, p.smoke[1], 0.42], [0.85, p.smoke[1], 0.14], [1, p.smoke[1], 0]),
   rocks: (p) => g([0, p.rock[0], 1], [0.15, p.rock[1], 1], [0.9, p.rock[1], 1], [1, p.rock[1], 0]),
   grit: (p) => g([0, p.rock[1], 1], [0.8, p.rock[1], 0.95], [1, p.rock[1], 0]),
@@ -78,9 +79,11 @@ const FISSURE_SEAM = { file: 'textures/procedural/ground_fissure_seam.png' } as 
 const FLASH_B = { file: 'textures/procedural/ground_flash_b.png' } as const;
 const FLASH_A = { file: 'textures/procedural/ground_flash_a.png' } as const;
 const ROCK = { procedural: 'cone' as const, radiusBottom: 0.42, radiusTop: 0.08, height: 0.5, segments: 4 };
+/** A flat angular chip (a low five-sided pyramid, closed from above). */
+const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0.05, height: 0.28, segments: 5 };
 
 /** What every eruption spawns where its carrier dies (sub emitters, shared by all eruptions). */
-const SUBS = ['er_mark', 'er_plume', 'er_geyser', 'er_rocks', 'er_grit', 'er_flash', 'er_licks', 'er_embers', 'er_arcs', 'er_shards_edge', 'er_shards', 'er_mist', 'er_sand'];
+const SUBS = ['er_mark', 'er_plume', 'er_kick', 'er_geyser', 'er_rocks', 'er_chips', 'er_grit', 'er_flash', 'er_licks', 'er_embers', 'er_arcs', 'er_shards_edge', 'er_shards', 'er_mist', 'er_sand'];
 const sub = (o: Omit<Layer, 'anchor' | 'loop' | 'rate' | 'space' | 'colorOverLifetime' | 'sub'>): Layer =>
   ({ sub: true, anchor: 'target', loop: false, rate: 0, space: 'world', colorOverLifetime: [], ...o });
 
@@ -108,17 +111,17 @@ const layers: Layer[] = [
     render: { mode: 'stretched', stretch: 0.02, texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'stir', look: 'crawl', phase: 'anticipation', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
-    bursts: [{ time: 0, count: 4 }, { time: 0.15, count: 4 }], lifetime: [0.5, 0.7], speed: [0.1, 0.3], size: [0.35, 0.55], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 1.3 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.1, 0], gravity: 2,
+    id: 'stir', look: 'crawl', phase: 'anticipation', anchor: 'target', loop: false, rate: 0, maxParticles: 12,
+    bursts: [{ time: 0, count: 5 }, { time: 0.15, count: 5 }], lifetime: [0.5, 0.7], speed: [0.1, 0.3], size: [0.7, 1.0], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 1.0 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.1, 0], gravity: 2,
     collision: { plane: 'ground', bounce: 0, dampen: 0.6, lifetimeLoss: 0 }, sizeOverLifetime: [[0, 0.5], [1, 1.2]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
   },
   // ---- the rumble keeps going under the eruptions: low dust crawling and grit hopping over the whole area ----
   {
-    id: 'crawl', look: 'crawl', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 30,
-    bursts: [0.05, 0.3, 0.55, 0.8, 1.05, 1.3, 1.55].map((time) => ({ time, count: 2 })), lifetime: [1.1, 1.4], speed: [0.2, 0.5], size: [0.45, 0.7], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 1.7 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.08, 0], gravity: 2,
+    id: 'crawl', look: 'crawl', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 40,
+    bursts: [0.05, 0.3, 0.55, 0.8, 1.05, 1.3, 1.55].map((time) => ({ time, count: 4 })), lifetime: [1.1, 1.4], speed: [0.2, 0.5], size: [0.75, 1.05], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 1.4 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.08, 0], gravity: 2,
     collision: { plane: 'ground', bounce: 0, dampen: 0.6, lifetimeLoss: 0 }, sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.5]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
   },
@@ -149,18 +152,22 @@ const layers: Layer[] = [
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [1, 1.2]], velocity: [0, 0.2, 0],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'heat_haze' },
   },
-  // the first hit's light lying flat on the ground, a long thin ragged smear toward where the quake runs (never a disc)
-  {
-    id: 'flash', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.13, size: 2.1, rotation: -14,
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
-    render: { mode: 'horizontal', texture: FLASH_B, blend: 'additive', intensity: 1.15, order: 1 },
-  },
-  {
-    // a shorter, broader lobe crossing it, so the flash never reads as one clean ellipse
-    id: 'flash_cross', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.1, size: 1.1, rotation: 148,
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
-    render: { mode: 'horizontal', texture: FLASH_A, blend: 'additive', intensity: 0.9, order: 1 },
-  },
+  // the first hit's light spilled flat on the ground for 1-2 frames: several ragged smears (a hot contact spot, a
+  // lopsided torn spill, thin raking fingers), each a different size and angle, the small ones sliding out along the
+  // ground; hot-tinted and low intensity so the stack never clips into one white shape
+  ...([
+    // [texture, size, rotation deg, slide direction deg, slide speed m/s, life s, intensity]
+    [FLASH_A, 2.3, 346, 0, 0, 0.13, 0.9],
+    [FLASH_B, 1.7, 158, 158, 1.4, 0.11, 0.6],
+    [FLASH_B, 1.1, 58, 58, 2.0, 0.1, 0.45],
+    [FLASH_A, 0.85, 241, 241, 1.6, 0.09, 0.4],
+  ] as const).map(([tex, size, rot, dir, v, life, intensity], i): Layer => ({
+    id: i === 0 ? 'flash' : `flash_smear_${i}`, look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: life, size, rotation: rot,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
+    velocity: [r3(Math.cos(dir / 57.2958) * v), 0, r3(-Math.sin(dir / 57.2958) * v)],
+    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.15]],
+    render: { mode: 'horizontal', texture: tex, blend: 'additive', intensity, order: 1 },
+  })),
   // ---- the eruptions: an invisible carrier slides out along the ground to each spot and dies there ----
   ...ERUPT.map(([x, z, t], i): Layer => ({
     id: `quake_${i}`, look: 'none', phase: 'impact', anchor: 'target', ...once(0), lifetime: t, size: 0.01,
@@ -175,8 +182,8 @@ const layers: Layer[] = [
   }),
   sub({
     // a dust plume drifting up and off each eruption, outliving it
-    id: 'er_plume', look: 'plume', maxParticles: 3 * N, bursts: [{ time: 0, count: 3 }], lifetime: [1.4, 1.7], speed: [0.1, 0.3], size: [0.6, 0.8], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.2 }, velocity: [0.12, 0.6, 0], sizeOverLifetime: [[0, 0.4], [0.35, 1], [1, 1.5]],
+    id: 'er_plume', look: 'plume', maxParticles: 5 * N, bursts: [{ time: 0, count: 3 }, { time: 0.12, count: 2 }], lifetime: [1.4, 1.7], speed: [0.1, 0.3], size: [0.62, 0.85], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.28 }, velocity: [-0.04, 0.6, 0], sizeOverLifetime: [[0, 0.4], [0.35, 1], [1, 1.5]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
   }),
   sub({
@@ -199,10 +206,24 @@ const layers: Layer[] = [
     render: { mode: 'stretched', stretch: 0.03, texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   sub({
-    // a small hot flash smeared along the ground over each eruption, not a disc
-    id: 'er_flash', look: 'pop', maxParticles: N, bursts: [{ time: 0, count: 1 }], lifetime: 0.14, speed: 0, size: 1.0, rotation: [0, 360],
-    shape: { type: 'point' }, sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.9]],
-    render: { mode: 'horizontal', texture: FLASH_B, blend: 'additive', intensity: 1.3, order: 1 },
+    // the ground lit faintly under each eruption: a wide torn spill, dim and warm, never a bright shape of its own
+    id: 'er_flash', look: 'pop', maxParticles: N, bursts: [{ time: 0, count: 1 }], lifetime: 0.12, speed: 0, size: 1.5, rotation: [0, 360],
+    shape: { type: 'point' }, sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
+    render: { mode: 'horizontal', texture: FLASH_A, blend: 'additive', intensity: 0.45, order: -1 },
+  }),
+  sub({
+    // angular chips torn out at each eruption, up at about 45-70 degrees, falling, bouncing once, settling
+    id: 'er_chips', look: 'chips', maxParticles: 9 * N, bursts: [{ time: 0, count: 9 }], lifetime: [0.6, 0.8], speed: [0.8, 1.45], size: [0.06, 0.11],
+    rotation3d: [[0, 360], [0, 360], [0, 360]], shape: { type: 'sphere', radius: 0.12 }, velocity: [0, 2.4, 0], gravity: 9.8,
+    collision: { plane: 'ground', bounce: 0.3, dampen: 0.65, lifetimeLoss: 0 }, sizeOverLifetime: [[0, 1], [0.7, 1], [1, 0]],
+    render: { mode: 'mesh', mesh: CHIP, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
+  }),
+  sub({
+    // a low dust kick rolling out sideways at the foot of each geyser, one mass with it
+    id: 'er_kick', look: 'geyser', maxParticles: 5 * N, bursts: [{ time: 0, count: 5 }], lifetime: [1.0, 1.3], speed: [0.6, 1.1], size: [0.4, 0.6], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.15 }, velocity: [0, 0.3, 0], gravity: 1.5,
+    collision: { plane: 'ground', bounce: 0, dampen: 0.6, lifetimeLoss: 0 }, sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.6]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
   }),
   sub({
     id: 'er_licks', look: 'lick', only: 'fire', maxParticles: 8 * N, bursts: [{ time: 0, count: 8 }], lifetime: [0.25, 0.45], speed: [0.2, 0.6], size: [0.06, 0.09],

@@ -30,7 +30,7 @@ const HIDDEN: Gradient = g([0, '#ffffff', 0], [1, '#ffffff', 0]);
 const LOOKS: Record<string, (p: Pal) => Gradient> = {
   smear: (p) => g([0, p.dust[1], 0], [0.15, p.dust[1], 0.6], [0.6, p.dust[1], 0.4], [1, p.dust[1], 0]),
   fall: (p) => g([0, p.light, 0.2], [0.5, p.hot, 0.85], [1, p.hot, 1]),
-  flash: (p) => g([0, '#ffffff', 1], [0.4, p.hot, 0.85], [1, p.light, 0]),
+  flash: (p) => g([0, p.hot, 0.95], [0.35, p.hot, 0.7], [0.7, p.light, 0.3], [1, p.mid, 0]),
   glow: (p) => g([0, p.hot, 0.9], [0.2, p.light, 0.6], [0.55, p.mid, 0.25], [1, p.low, 0]),
   // the crack decal carries its own value (black depth, light broken lip): tint it with the ground colour
   mark: (p) => g([0, p.ground, 0], [0.02, p.ground, 1], [0.8, p.ground, 0.92], [1, p.ground, 0]),
@@ -89,7 +89,7 @@ const CRACK_ROT = 23;
 /** Low-poly rock chunk (an irregular four-sided pyramid), ~0.5 m at size 1. */
 const ROCK = { procedural: 'cone' as const, radiusBottom: 0.42, radiusTop: 0.08, height: 0.5, segments: 4 };
 /** A flatter slab chunk. */
-const SLAB = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0.3, height: 0.2, segments: 5 };
+const SLAB = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0.06, height: 0.24, segments: 5 };
 
 const layers: Layer[] = [
   // ---- ground, under everything (order -1): crater, crack mark, crack glow ----
@@ -104,9 +104,10 @@ const layers: Layer[] = [
     render: { mode: 'horizontal', texture: CRACK, blend: 'alpha', intensity: 1, order: -1 },
   },
   {
-    id: 'ground_glow', look: 'glow', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.45, size: 2.6,
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.15, 1], [1, 1.1]],
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.3, order: -1 },
+    // the ground lit around the strike: a wide, torn, lopsided spill (never a soft disc) that cools
+    id: 'ground_glow', look: 'glow', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.45, size: 3.4, rotation: 197,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.15, 1], [1, 1.1]],
+    render: { mode: 'horizontal', texture: FLASH_A, blend: 'additive', intensity: 0.9, order: -1 },
   },
   {
     // the fissure glows hot as it rips open, then cools and erodes into a broken line (earth: no glow)
@@ -254,7 +255,7 @@ const layers: Layer[] = [
   },
   {
     id: 'mist', look: 'mist', only: 'ice', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
-    bursts: [{ time: 0.05, count: 8 }], lifetime: [1.6, 2.2], speed: [0.6, 1.2], size: [0.6, 0.9], rotation: [0, 360],
+    bursts: [{ time: 0.05, count: 8 }], lifetime: [1.6, 2.2], speed: [0.45, 0.95], size: [0.6, 0.85], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.4 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.1, 0],
     collision: { plane: 'ground', bounce: 0, dampen: 0.5, lifetimeLoss: 0 },
     sizeOverLifetime: [[0, 0.5], [1, 1.7]], render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
@@ -291,23 +292,27 @@ const layers: Layer[] = [
     collision: { plane: 'ground', bounce: 0, dampen: 0.8, lifetimeLoss: 0.5 },
     render: { mode: 'stretched', stretch: 0.08, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_soft' },
   },
-  // ---- the flash on top: pressed flat along the ground, two frames ----
-  // the blow's light pressed flat on the ground: two soft ragged smears (tools/textures/procedural/ground_crack.py) lying
-  // across each other, never a disc; one frame white-hot, a second cooling
+  // ---- the flash on top: the blow's light spilled flat along the ground, 1-2 frames ----
+  // several ragged smears (tools/textures/procedural/ground_crack.py: a hot contact spot, a lopsided torn spill and thin
+  // raking fingers), each a different size and angle, the smaller ones sliding out from the contact along the ground, so
+  // no single symmetric shape forms; held below white (hot-tinted, low intensity) so the stack never clips
+  ...([
+    // [texture, size, rotation deg, slide direction deg, slide speed m/s, life s, intensity]
+    [FLASH_A, 2.6, 6, 0, 0, 0.13, 1.0],
+    [FLASH_B, 1.9, 147, 147, 1.6, 0.11, 0.75],
+    [FLASH_B, 1.25, 331, 331, 2.2, 0.1, 0.5],
+    [FLASH_A, 1.0, 228, 228, 1.2, 0.09, 0.45],
+    [FLASH_B, 0.8, 78, 78, 1.8, 0.08, 0.4],
+  ] as const).map(([tex, size, rot, dir, v, life, intensity], i): Layer => ({
+    id: i === 0 ? 'flash_ground' : `flash_smear_${i}`, look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: life, size, rotation: rot,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: ground(dir).map((x) => r3(x * v)) as V3,
+    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.15]],
+    render: { mode: 'horizontal', texture: tex, blend: 'additive', intensity, order: 1 },
+  })),
   {
-    id: 'flash_ground', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.13, size: 2.5, rotation: 6,
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 1.1]],
-    render: { mode: 'horizontal', texture: FLASH_A, blend: 'additive', intensity: 1.3, order: 1 },
-  },
-  {
-    id: 'flash_cross', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.11, size: 1.7, rotation: 118,
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
-    render: { mode: 'horizontal', texture: FLASH_B, blend: 'additive', intensity: 1.05, order: 1 },
-  },
-  {
-    id: 'flash_core', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.1, size: 0.55,
+    id: 'flash_core', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.08, size: 0.4,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: [0, 0.4, 0], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.8]],
-    render: { mode: 'stretched', stretch: 0.6, texture: 'soft_circle', blend: 'additive', intensity: 1.6, order: 1, material: 'burst_breakup' },
+    render: { mode: 'stretched', stretch: 0.5, texture: 'soft_circle', blend: 'additive', intensity: 0.9, order: 1, material: 'burst_breakup' },
   },
 ];
 

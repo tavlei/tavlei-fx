@@ -34,8 +34,8 @@ const LOOKS: Record<string, (p: Pal, el: El) => Gradient> = {
   press: (p) => g([0, p.mark, 0], [0.5, p.mark, 0.35], [1, p.mark, 0.6]),
   pebbles: () => g([0, '#6e5e50', 1], [0.85, '#5a4c40', 1], [1, '#5a4c40', 0]),
   // the flash smeared flat along the ground: white-hot for a frame, then the element's light
-  smear: (p) => g([0, '#ffffff', 1], [0.3, p.seam[0], 0.85], [0.7, p.seam[1], 0.3], [1, p.seam[2], 0]),
-  core: (p) => g([0, '#ffffff', 1], [0.25, p.seam[0], 0.9], [0.6, p.seam[1], 0.4], [1, p.seam[2], 0]),
+  smear: (p) => g([0, p.seam[0], 0.95], [0.5, p.seam[0], 0.75], [0.8, p.seam[1], 0.3], [1, p.seam[2], 0]),
+  core: (p) => g([0, p.seam[0], 1], [0.25, p.seam[0], 0.9], [0.6, p.seam[1], 0.4], [1, p.seam[2], 0]),
   // the crater and the torn fissure carry their own value (black depth, light broken lip): tinted with the ground colour
   crater: (p) => g([0, p.ground, 0.7], [0.02, p.ground, 1], [0.8, p.ground, 0.92], [1, p.ground, 0]),
   lip: (p) => g([0, p.ground, 0], [0.04, p.ground, 1], [0.8, p.ground, 0.9], [1, p.ground, 0]),
@@ -48,8 +48,9 @@ const LOOKS: Record<string, (p: Pal, el: El) => Gradient> = {
   // vent puffs: start thin, thicken, climb and thin out
   vent: (p) => g([0, p.smoke[1], 0], [0.15, p.smoke[1], 0.24], [0.5, p.smoke[0], 0.15], [1, p.smoke[0], 0]),
   pool: (p) => g([0, p.seam[0], 0.9], [0.3, p.seam[1], 0.6], [1, p.seam[2], 0]),
-  rocks: () => g([0, '#7a6a5c', 1], [0.85, '#5c4e42', 1], [1, '#5c4e42', 0]),
-  chips: () => g([0, '#9c8a74', 1], [0.85, '#6e5e4e', 1], [1, '#6e5e4e', 0]),
+  // debris: dark, opaque angular stone so it reads on both backgrounds
+  rocks: () => g([0, '#4a3e34', 1], [0.85, '#3a3028', 1], [1, '#3a3028', 0]),
+  chips: () => g([0, '#54463a', 1], [0.85, '#3c3229', 1], [1, '#3c3229', 0]),
   // vent jets: additive for the hot elements, alpha grit for earth and ice shards
   glints: (p, el) => (el === 'earth' ? HIDDEN : el === 'ice'
     ? g([0, p.jet[0], 1], [0.5, p.jet[1], 0.8], [1, p.jet[2], 0])
@@ -77,6 +78,11 @@ const TILE_DEPTH = { file: 'textures/procedural/ground_fissure_tile_depth.png' }
 const CRATER = { file: 'textures/procedural/ground_crack_b.png' } as const;
 /** Low-poly rock chunk (an irregular four-sided pyramid), shared by pebbles, chips and rocks so they draw together. */
 const ROCK = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0.1, height: 0.7, segments: 4 };
+/** A flat angular chip torn off the lip (a low five-sided pyramid, closed from above). */
+const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0.05, height: 0.28, segments: 5 };
+/** Soft ragged ground flashes (same script): a broad, b long and thin. */
+const FLASH_A = { file: 'textures/procedural/ground_flash_a.png' } as const;
+const FLASH_B = { file: 'textures/procedural/ground_flash_b.png' } as const;
 /** The rip runs forward at this speed (m/s). */
 const RIP = 9;
 /** Crack scale: the drawn path is this much longer than the step lengths below. */
@@ -213,12 +219,12 @@ const layers: Layer[] = [
   {
     // angular chips torn out of the lip wherever a chipped segment opens (one emitter fired by every such carrier): up at
     // about 45 degrees, mostly forward with the rip, land, bounce once, settle
-    sub: true, id: 'chips', look: 'chips', anchor: 'target', loop: false, rate: 0, maxParticles: 6 * 12,
-    bursts: [{ time: 0, count: 4 }, { time: 0.05, count: 2 }], lifetime: [0.7, 1.0], speed: [0.9, 1.7], size: [0.07, 0.14],
-    rotation3d: [[0, 360], [0, 360], [0, 360]], shape: { type: 'cone', angle: 45, radius: 0.1 }, space: 'world', colorOverLifetime: [],
-    velocity: along(0.5, 0.5), gravity: 9.8,
-    collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0.3 }, sizeOverLifetime: [[0, 1], [0.7, 1], [1, 0]],
-    render: { mode: 'mesh', mesh: ROCK, texture: 'noise', blend: 'alpha', intensity: 1 },
+    sub: true, id: 'chips', look: 'chips', anchor: 'target', loop: false, rate: 0, maxParticles: 5 * 12,
+    bursts: [{ time: 0, count: 3 }, { time: 0.05, count: 2 }], lifetime: [0.75, 1.0], speed: [1.3, 2.3], size: [0.11, 0.2],
+    rotation3d: [[0, 360], [0, 360], [0, 360]], shape: { type: 'cone', angle: 50, radius: 0.12 }, space: 'world', colorOverLifetime: [],
+    velocity: along(0.4, 1.0), gravity: 9.8,
+    collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0.2 }, sizeOverLifetime: [[0, 1], [0.75, 1], [1, 0]],
+    render: { mode: 'mesh', mesh: CHIP, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
   },
   {
     // the dust blast at contact: up and out at about 45 degrees, mostly forward with the crack, then sinking and spreading
@@ -241,10 +247,10 @@ const layers: Layer[] = [
   {
     // rock chunks heaved up by the blow and along the first metre of the crack: arc, bounce once, settle
     id: 'rocks', look: 'rocks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
-    bursts: [{ time: 0, count: 9 }, { time: 0.06, count: 5 }], lifetime: [0.8, 1.2], speed: [1.4, 2.6], size: [0.07, 0.14],
+    bursts: [{ time: 0, count: 9 }, { time: 0.06, count: 5 }], lifetime: [0.8, 1.2], speed: [1.4, 2.6], size: [0.12, 0.22],
     rotation3d: [[0, 360], [0, 360], [0, 360]], shape: { type: 'cone', angle: 45, radius: 0.2 }, space: 'world', colorOverLifetime: [],
     velocity: along(0.8, 0.8), gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.55, lifetimeLoss: 0.35 },
-    render: { mode: 'mesh', mesh: ROCK, texture: 'noise', blend: 'alpha', intensity: 1 },
+    render: { mode: 'mesh', mesh: ROCK, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
   },
   {
     // hot sparks off the contact, flung mostly forward in a fan, falling and skipping
@@ -254,24 +260,31 @@ const layers: Layer[] = [
     collision: { plane: 'ground', bounce: 0.35, dampen: 0.5, lifetimeLoss: 0.6 },
     render: { mode: 'stretched', stretch: 0.035, texture: 'spark', blend: 'additive', intensity: 2.4, order: 1 },
   },
-  ...([[3.6, 0.012, 0.55], [-2.6, -0.01, 0.4]] as const).map(([vx, vz, size], i): Layer => ({
-    // the flash smeared flat along the ground both ways (one frame white, a second cooling), not a disc
+  // the blow's light spilled flat along the ground for 1-2 frames: ragged smears (hot contact spot, torn lopsided
+  // spill, raking fingers) of different sizes and angles, the long one along the crack, small ones sliding out
+  ...([
+    // [texture, size, rotation offset from the crack deg, slide forward m/s, slide side m/s, life s, intensity]
+    [FLASH_B, 2.1, 0, 0, 0, 0.17, 1.15],
+    [FLASH_A, 1.4, 128, -0.8, 0.6, 0.15, 0.8],
+    [FLASH_B, 1.0, 63, 1.6, -0.9, 0.14, 0.65],
+    [FLASH_A, 0.8, 205, -1.2, -1.0, 0.13, 0.5],
+  ] as const).map(([tex, size, rot, fwd, side, life, intensity], i): Layer => ({
     id: `smear_${i}`, look: 'smear', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-    lifetime: 0.11, size, shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: along(vx, 0.02, vz),
-    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.8]],
-    render: { mode: 'stretched', stretch: 0.25, texture: 'soft_circle', blend: 'additive', intensity: 2, order: 1 },
+    lifetime: life, size, rotation: TURN + rot, shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: along(fwd, 0, side),
+    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.15]],
+    render: { mode: 'horizontal', texture: tex, blend: 'additive', intensity, order: 1 },
   })),
   {
-    // a hot pool of light on the ground at the contact, ragged, two or three frames
+    // the ground lit around the contact, wide, dim, torn (never a soft disc), two or three frames
     id: 'pool', look: 'pool', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-    lifetime: 0.2, size: 0.75, rotation: [0, 360], shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.1]],
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.4, material: 'flash_breakup' },
+    lifetime: 0.2, size: 1.3, rotation: TURN + 170, shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.1]],
+    render: { mode: 'horizontal', texture: FLASH_A, blend: 'additive', intensity: 0.9, order: -1 },
   },
   {
     id: 'core', look: 'core', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-    lifetime: 0.14, size: 0.36, shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: [0, 0.3, 0],
+    lifetime: 0.1, size: 0.28, shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: [0, 0.3, 0],
     sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.7]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.2, order: 1, material: 'flash_breakup' },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.2, order: 1, material: 'flash_breakup' },
   },
   {
     id: 'haze', look: 'haze', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0.02, count: 1 }],

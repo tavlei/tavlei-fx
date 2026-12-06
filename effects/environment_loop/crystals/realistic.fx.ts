@@ -3,10 +3,10 @@
 // body (denser where its facets turn edge-on, a fresnel falloff, so it reads as thick ice), a cyan inner light seen
 // through it (mottled by the noise texture), and a thin near-white rim on the facet edges. Once per loop a slow breath
 // of light rises through the cluster, the big shard first and the small ones after it: the inner light and the rims
-// swell to a peak, glints run up the facets with a sparkle at the crest, a puff of cold vapour spills from the root
-// (pale on top, a denser cold-blue tongue of falling air under it, stretched along its fall), sinks to the ground and
-// creeps out along it, then everything settles back to rest. A thin steady vapour, a few frost motes and a cold light
-// (breathing with the crystals) carry through. Idle tier: small, low saturation.
+// swell to a peak, glints run up the facets with a sparkle at the crest, a pale puff of cold air rolls off the root and
+// spreads round the base, then everything settles back to rest. The cluster stands in its own mist: a thin bed of cold
+// vapour pools round the root at its height, and a few wisps hug the base in front of the shards. A few frost motes
+// and a cold light (breathing with the crystals) carry through. Idle tier: small, low saturation.
 // Seamless loop: the shards and glow are steady copies handed over at the loop wrap, at their rest value on both sides
 // of it; the breath is over (and its vapour spilled out) before the wrap; steady layers emit through the seam and the
 // intro prewarms them, so frame 1 and frame 12 show the same rest state. Numbers are art, tuned by eye on the renders;
@@ -92,42 +92,42 @@ const steady = (e: Emitter, prewarm: Emitter): Emitter[] => [
   { ...e, id: `${e.id}_outro`, phase: 'outro', loop: false },
 ];
 
-// Vapour: cold air pours off the root, sinks to the ground and creeps out along it, thinning. Pale cyan-white and
-// thin: it shows on a dark ground and fades away on a light one, as real cold vapour does.
-const VAPOUR = g([0, '#cfe9f2', 0], [0.15, '#c4e2ee', 0.022], [0.6, '#b8d8e6', 0.016], [1, '#b0d2e2', 0]);
-const VAPOUR_PRE = g([0, '#c4e2ee', 0.018], [0.6, '#b8d8e6', 0.014], [1, '#b0d2e2', 0]);
+// Mist pool: cold vapour lying round the root at its height, so the cluster stands in its own mist. Flat sheets of
+// vapour (lying level, warped and noise-edged) are born round the base and creep slowly outwards, thinning. Pale cold
+// blue-grey and thin: on a dark ground it glows faintly, on a light one it is a soft blue-grey haze, never a dark patch.
+const MIST = g([0, '#aac8d8', 0], [0.2, '#9cbccc', 0.11], [0.65, '#92b2c4', 0.08], [1, '#8eaec0', 0]);
+const MIST_PRE = g([0, '#9cbccc', 0.1], [0.6, '#92b2c4', 0.08], [1, '#8eaec0', 0]);
 const vapour: Emitter = {
-  id: 'vapour', phase: 'loop', anchor: 'source', loop: true, maxParticles: 14, rate: 3, bursts: [],
-  lifetime: [2.6, 3.4], speed: [0.2, 0.35], size: [0.5, 0.65], rotation: [0, 360],
-  shape: { type: 'circle', radius: 0.18 }, space: 'world', velocity: [0, -0.5, 0], gravity: 0.15,
-  collision: { plane: 'ground', bounce: 0, dampen: 0.3, lifetimeLoss: 0 },
-  noise: { strength: 0.1, frequency: 0.7, scrollSpeed: 0.25, octaves: 2 },
-  colorOverLifetime: VAPOUR, sizeOverLifetime: [[0, 0.6], [0.5, 1.2], [1, 1.7]],
-  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'mist', order: -1 },
+  id: 'vapour', phase: 'loop', anchor: 'source', loop: true, maxParticles: 16, rate: 4, bursts: [],
+  lifetime: [2.6, 3.4], speed: [0.03, 0.08], size: [0.6, 0.75], rotation: [0, 360],
+  shape: { type: 'sphere', radius: 0.16 }, space: 'world', velocity: [0, -0.01, 0],
+  noise: { strength: 0.04, frequency: 0.7, scrollSpeed: 0.25, octaves: 2 },
+  colorOverLifetime: MIST, sizeOverLifetime: [[0, 0.6], [0.5, 1.1], [1, 1.45]],
+  render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'mist', order: -1 },
 };
-// Prewarm: a prewarm burst is born young at the root, so it is thrown down fast to reach where the steady vapour lies
-// by frame 1: most of it already on the ground and spreading, some still on the way down.
+// Prewarm: a burst of mixed ages already lying round the base by frame 1.
 const vapourPre: Emitter = {
-  ...vapour, id: 'vapour_pre', phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0, count: 3 }], lifetime: [0.6, 1.8],
-  speed: [0.4, 0.9], velocity: [0, -6, 0], shape: { type: 'circle', radius: 0.4 }, sizeOverLifetime: [[0, 1.3], [1, 1.7]],
-  colorOverLifetime: VAPOUR_PRE,
+  ...vapour, id: 'vapour_pre', phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0, count: 8 }], lifetime: [0.8, 3.2],
+  speed: [0.05, 0.12], sizeOverLifetime: [[0, 1.0], [1, 1.45]], colorOverLifetime: MIST_PRE,
 };
-const vapourPreMid: Emitter = { ...vapourPre, id: 'vapour_pre_mid', bursts: [{ time: 0, count: 2 }], velocity: [0, -2.6, 0], speed: [0.2, 0.4] };
+/** Veil: thin wisps hugging the base, drawn over the shards, so the mist wraps over the root, not beside it. */
+const veil: Emitter = {
+  ...vapour, id: 'veil', maxParticles: 18, rate: 6, lifetime: [1.8, 2.4], speed: [0.03, 0.08], size: [0.34, 0.46],
+  shape: { type: 'sphere', radius: 0.16 }, velocity: [0, 0.01, 0],
+  colorOverLifetime: g([0, '#b4d0de', 0], [0.25, '#a6c4d4', 0.11], [0.7, '#9cbccc', 0.075], [1, '#98b8c8', 0]),
+  sizeOverLifetime: [[0, 0.7], [1, 1.3]],
+  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'mist', order: 2 },
+};
+const veilPre: Emitter = { ...veil, id: 'veil_pre', phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0, count: 8 }], lifetime: [0.6, 2.2] };
 
-/** The spill: one puff at the crest of the breath, poured off the root; it lands, spreads and is gone before the wrap.
- * Pale on top; under it a denser cold-blue pour (smooth, no warp), the exhale that also reads on a light ground. */
+/** The spill: one pale breath of cold air at the crest, rolling off the root and spreading level round the base; it
+ * thins out and is gone before the wrap. */
 const SPILL_AT = 0.47 * PERIOD;
 const spill: Emitter = {
-  ...vapour, id: 'spill', rate: 0, maxParticles: 10, bursts: [{ time: SPILL_AT, count: 6 }], lifetime: [1.2, 1.6], size: [0.55, 0.7],
-  speed: [0.35, 0.6], velocity: [0, -0.9, 0], gravity: 0.4,
-  colorOverLifetime: g([0, '#d6eef6', 0], [0.12, '#cce8f2', 0.032], [0.55, '#bcdcea', 0.02], [1, '#b0d2e2', 0]),
-  sizeOverLifetime: [[0, 0.5], [0.4, 1.2], [1, 1.9]],
-};
-const pour: Emitter = {
-  ...spill, id: 'pour', size: [0.55, 0.7], maxParticles: 14, bursts: [{ time: SPILL_AT, count: 5 }, { time: SPILL_AT + 0.12, count: 4 }],
-  colorOverLifetime: g([0, '#0e2a40', 0], [0.12, '#0e2a40', 0.42], [0.55, '#0c263a', 0.23], [1, '#0c263a', 0]),
-  // Stretched along its velocity: a falling tongue of cold air, then a low sheet once it creeps along the ground.
-  render: { ...vapour.render, mode: 'stretched', stretch: 0.45, material: 'pour', order: -2 },
+  ...vapour, id: 'spill', rate: 0, maxParticles: 10, bursts: [{ time: SPILL_AT, count: 5 }], lifetime: [1.2, 1.6], size: [0.5, 0.65],
+  speed: [0.15, 0.3], velocity: [0, -0.02, 0],
+  colorOverLifetime: g([0, '#dcf0f8', 0], [0.12, '#d0eaf4', 0.11], [0.55, '#c2e0ec', 0.06], [1, '#b8d8e6', 0]),
+  sizeOverLifetime: [[0, 0.5], [0.4, 1.2], [1, 1.8]],
 };
 
 /** Glints: highlights run up the facets. A slow trickle at rest; a cluster at the crest, the sparkle peak. */
@@ -149,7 +149,7 @@ const sparkle: Emitter = {
 const GLOW_REST: Key = ['#2a6f9c', 0.1];
 const glow: Emitter = {
   id: 'glow', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, rate: 0, bursts: [{ time: 0, count: 1 }],
-  lifetime: PERIOD + STEP, speed: 0, size: 0.75, shape: { type: 'point' }, space: 'local',
+  lifetime: PERIOD + STEP, speed: 0, size: 0.6, shape: { type: 'point' }, space: 'local',
   colorOverLifetime: breath(GLOW_REST, ['#3f93c0', 0.12], ['#5ec4e6', 0.16], 0.47),
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: 2 },
 };
@@ -167,8 +167,6 @@ const motesPre: Emitter = { ...motes, id: 'motes_pre', phase: 'intro', loop: fal
 const glintsPre: Emitter = { ...glints, id: 'glints_pre', phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }] };
 
 const emitters: Emitter[] = [
-  pour,
-  vapourPreMid,
   ...steady(vapour, vapourPre),
   spill,
   { ...glow, id: 'glow_intro', phase: 'intro', loop: false, lifetime: INTRO + STEP, colorOverLifetime: flat(...GLOW_REST) },
@@ -180,6 +178,7 @@ const emitters: Emitter[] = [
   ...steady(glints, glintsPre),
   sparkle,
   ...steady(motes, motesPre),
+  ...steady(veil, veilPre),
 ];
 
 /** Cold light on the surroundings: rests, swells with the breath, settles; same value at both ends of the loop. */
@@ -206,13 +205,11 @@ export default defineEffect({
     rim: { nodes: [{ node: 'fresnel', power: 3, bias: 0 }] },
     // Vapour: softly warped edges, depth-faded.
     mist: { nodes: [{ node: 'distortion', strength: 0.12, scale: 0.7, scroll: [0.04, 0.06] }, { node: 'soft', distance: 0.4 }] },
-    // The pour: smooth and depth-faded, no warp, so it never breaks into spots.
-    pour: { nodes: [{ node: 'soft', distance: 0.4 }] },
   },
   emitters,
   lights: [
-    { id: 'wake', anchor: 'source', phase: 'intro', color: '#bfe2f0', intensity: [[0, 0.7], [1, 0.7]], range: 3 },
-    { id: 'glow', anchor: 'source', phase: 'loop', color: '#bfe2f0', intensity: lightBreath, range: 3 },
-    { id: 'rest', anchor: 'source', phase: 'outro', color: '#bfe2f0', intensity: [[0, 0.7], [1, 0.7]], range: 3 },
+    { id: 'wake', anchor: 'source', phase: 'intro', color: '#bfe2f0', intensity: [[0, 0.7], [1, 0.7]], range: 2.5 },
+    { id: 'glow', anchor: 'source', phase: 'loop', color: '#bfe2f0', intensity: lightBreath, range: 2.5 },
+    { id: 'rest', anchor: 'source', phase: 'outro', color: '#bfe2f0', intensity: [[0, 0.7], [1, 0.7]], range: 2.5 },
   ],
 });

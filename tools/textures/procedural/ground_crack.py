@@ -14,8 +14,9 @@ midpoint displacement, independent jitter on each edge, uneven width along the r
                           scuffed halo + broken lip and its walls + depth, for flat decals rotated along a path (two
                           layers, so overlapping tiles never cover each other's depth)
   ground_flash_a.png / ground_flash_b.png   a soft, ragged ground flash stretched along +x (white + soft alpha), for a
-                          flat (horizontal) quad: a lumpy run of overlapping soft lobes eaten by noise, never a disc;
-                          a is broad and lobed, b long and thin
+                          flat (horizontal) quad: a small hot contact spot and a lopsided spill of lobes and thin
+                          raking fingers, torn by noise into a ragged rim with loose scraps, never a disc or ellipse;
+                          a is broad, b long and thin
 
   python tools/textures/procedural/ground_crack.py   # writes textures/procedural/ground_*.png
 """
@@ -262,35 +263,56 @@ def strip(seed: int, w: int, h: int, hw_k: float = 0.2, wob_k: float = 0.12, hai
     return compose(cv, rng, paths, None, [pts], halo_k, split, lip_k, core_k)
 
 
-def flash(seed: int, size: int, lobes: int, spread: float, thick: float) -> Image.Image:
-    """Soft lobes along a wavering line in x, summed, eroded by noise at the rim, a hot dense middle."""
+def flash(seed: int, size: int, lobes: int, spread: float, thick: float, fingers: int = 11) -> Image.Image:
+    """A ragged ground flash: a small hot spot at the contact point (the quad centre) and an uneven, lopsided spill of
+    soft lobes and thin raking fingers along x, eaten by noise into a torn rim with loose scraps. Its body sits well
+    below opaque (about 0.45) and only the contact spot reaches 1, so stacked additive copies never clip to one shape."""
     rng = random.Random(seed)
-    sm = 64  # field resolution, scaled up smooth
-    field = [[0.0] * sm for _ in range(sm)]
+    sm = 96  # field resolution, scaled up smooth
+    blobs: list[tuple[float, float, float, float, float, float]] = []  # cx, cy, sx, sy, angle, amp
+    lean = rng.choice([-1, 1]) * rng.uniform(0.15, 0.35)  # the spill runs further to one side
+    blobs.append((rng.uniform(-0.03, 0.03), rng.uniform(-0.02, 0.02), 0.07, 0.05, rng.uniform(-0.4, 0.4), 2.2))  # contact
     for k in range(lobes):
-        f = (k + 0.5) / lobes * 2 - 1
-        cx = f * spread + rng.uniform(-0.06, 0.06)
-        cy = rng.uniform(-0.12, 0.12) * thick / 0.3
-        sx = rng.uniform(0.16, 0.3) * (1.15 - 0.5 * abs(f))
-        sy = rng.uniform(0.6, 1.0) * thick * (1.1 - 0.55 * abs(f))
-        amp = rng.uniform(0.8, 1.0) * (1.1 - 0.45 * abs(f))
+        side = rng.choice([-1, 1])
+        f = rng.random() ** 0.8 * side
+        cx = f * spread * (1 + lean * side)
+        cy = rng.uniform(-1, 1) * thick * 0.35 * (1 - abs(f) * 0.5)
+        sx = rng.uniform(0.07, 0.2) * (1.1 - 0.5 * abs(f))
+        sy = rng.uniform(0.35, 0.8) * thick * (1.1 - 0.6 * abs(f))
+        blobs.append((cx, cy, sx, sy, rng.uniform(-0.5, 0.5), rng.uniform(0.35, 0.75) * (1.1 - 0.6 * abs(f))))
+    for k in range(fingers):
+        # thin raking streaks out of the contact, mostly along x (light skimming the ground), different lengths
+        a = (0 if rng.random() < 0.5 else math.pi) + rng.uniform(-0.55, 0.55)
+        L = rng.uniform(0.25, 0.85) * spread * (1.25 if math.cos(a) * lean > 0 else 0.9)
+        cx, cy = math.cos(a) * L * 0.55, math.sin(a) * L * 0.55 * 0.6
+        blobs.append((cx, cy, L * 0.5, rng.uniform(0.012, 0.03), math.atan2(math.sin(a) * 0.6, math.cos(a)), rng.uniform(0.3, 0.6)))
+    field = [[0.0] * sm for _ in range(sm)]
+    for cx, cy, sx, sy, ang, amp in blobs:
+        ca, sa = math.cos(ang), math.sin(ang)
         for j in range(sm):
-            y = (j + 0.5) / sm * 2 - 1
+            y = (j + 0.5) / sm * 2 - 1 - cy
             for i in range(sm):
-                x = (i + 0.5) / sm * 2 - 1
-                field[j][i] += amp * math.exp(-(((x - cx) / sx) ** 2 + ((y - cy) / sy) ** 2))
+                x = (i + 0.5) / sm * 2 - 1 - cx
+                u, v = (x * ca + y * sa) / sx, (-x * sa + y * ca) / sy
+                d = u * u + v * v
+                if d < 12:
+                    field[j][i] += amp * math.exp(-d)
     g = Image.new("L", (sm, sm))
-    peak = max(max(r) for r in field)
-    g.putdata([min(255, round(255 * 1.2 * v / peak)) for r in field for v in r])
+    # soft roll-off: the body saturates gently near 0.45, the contact spot climbs to 1
+    g.putdata([min(255, round(255 * (0.5 * (1 - math.exp(-1.6 * v)) + 0.5 * max(0.0, v - 1.2) / 1.2))) for r in field for v in r])
     g = g.resize((size, size), Image.BICUBIC)
-    n = Image.blend(noise(rng, size, size, 5), noise(rng, size, size, 11), 0.35)
-    # noise eats the rim (low values) more than the middle: a ragged soft edge, no holes in the core
-    a = ImageChops.multiply(g, n.point(lambda v: min(255, 90 + v)))
-    a = a.point(lambda v: round(255 * min(1.0, (v / 255) ** 1.3 * 1.5)))
+    # two noise scales: coarse tears the rim into scraps, fine roughens every edge; the middle keeps more of itself
+    coarse = Image.blend(noise(rng, size, size, 7), noise(rng, size, size, 13), 0.4)
+    fine = noise(rng, size, size, 31)
+    tear = Image.blend(coarse, fine, 0.3).point(lambda v: max(0, min(255, (v - 70) * 2)))
+    keep = g.point(lambda v: min(255, v * 3))  # where the field is strong, tearing is weaker
+    erosion = ImageChops.screen(tear, ImageChops.multiply(keep, keep))
+    a = ImageChops.multiply(g, erosion)
+    a = a.filter(ImageFilter.GaussianBlur(size / 256 * 1.2))
     # fade to zero well inside the quad so no edge is cut
     edge = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(edge).ellipse([size * 0.03, size * 0.03, size * 0.97, size * 0.97], fill=255)
-    a = ImageChops.multiply(a, edge.filter(ImageFilter.GaussianBlur(size * 0.04)))
+    ImageDraw.Draw(edge).ellipse([size * 0.04, size * 0.04, size * 0.96, size * 0.96], fill=255)
+    a = ImageChops.multiply(a, edge.filter(ImageFilter.GaussianBlur(size * 0.05)))
     white = Image.new("L", (size, size), 255)
     return Image.merge("RGBA", (white, white, white, a))
 
@@ -314,8 +336,8 @@ def main() -> None:
     strip(9, 256, 256, 0.3, 0.03, (0.1, 0.26), 0.95, 0.2, 0.6, x0=-0.08, split=split, lip_k=1.45, core_k=0.62)
     split[0].save(OUT / "ground_fissure_tile_lip.png", optimize=True)
     split[1].save(OUT / "ground_fissure_tile_depth.png", optimize=True)
-    flash(31, 256, 7, 0.6, 0.26).save(OUT / "ground_flash_a.png", optimize=True)
-    flash(47, 256, 7, 0.72, 0.16).save(OUT / "ground_flash_b.png", optimize=True)
+    flash(31, 256, 9, 0.62, 0.22).save(OUT / "ground_flash_a.png", optimize=True)
+    flash(47, 256, 8, 0.78, 0.13, 14).save(OUT / "ground_flash_b.png", optimize=True)
     for p in sorted(OUT.glob("ground_*.png")):
         print(p)
 
