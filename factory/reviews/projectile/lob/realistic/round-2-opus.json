@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:46:33.955Z",
+  "critic": "opus",
+  "fxHash": "bedd8e5e17a58bd7330b3039736c15f2c5b179fc061309847e70931434795636",
+  "key": {
+    "id": "projectile/lob",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/lob",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The impact flash is now anchored at the landing point and stretched along the fall (frame 6), and the frame 7 burst is less saturated with soot. Arc, impact and long smoke linger (frames 3-12) are well proportioned; the water splash no longer has a flat disc and fades out by frame 10. Poison stays a strong lime green in frames 6-7 but keeps the value order.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

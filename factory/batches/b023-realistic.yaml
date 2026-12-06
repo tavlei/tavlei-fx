@@ -37,8 +37,8 @@ jobs:
       id: projectile/disc
       style: realistic
     renderedHash: e28d9625e3f2e5b4ea730e58c835c8f687b16347aceb4d846657e73735d3a021
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - projectile/lob:fire:realistic:damage
       - projectile/lob:poison:realistic:damage
@@ -71,8 +71,8 @@ jobs:
       id: projectile/lob
       style: realistic
     renderedHash: bedd8e5e17a58bd7330b3039736c15f2c5b179fc061309847e70931434795636
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - projectile/missile:fire:realistic:damage
       - projectile/missile:physical:realistic:damage
@@ -104,8 +104,8 @@ jobs:
       id: projectile/missile
       style: realistic
     renderedHash: 528fb8c8650467636ce6fffaf32430bd823ed9a14406fcc8b451878e89a00ab9
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - projectile/orbiting:fire:realistic:damage
       - projectile/orbiting:lightning:realistic:damage
@@ -140,8 +140,8 @@ jobs:
       id: projectile/orbiting
       style: realistic
     renderedHash: e831a718716ab79b1cf5f8709e0a61a71ad413213b1270fb13b02f0e7b78bc0e
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - muzzle/cannon:fire:realistic:basic
       - muzzle/cannon:physical:realistic:basic
@@ -173,8 +173,8 @@ jobs:
       id: muzzle/cannon
       style: realistic
     renderedHash: bac689fd86c5b2c41afcd8aaf715f09f01492e02f0d0e9d607c32faffe2547ff
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - environment_loop/campfire:fire:realistic:idle
     checks:
@@ -205,8 +205,8 @@ jobs:
       id: environment_loop/campfire
       style: realistic
     renderedHash: 2378b45d45dcb68864a36e053a1a95c66b2dcdd995f1338a07cc522806871cbd
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - impact/critical:neutral:realistic:damage
     checks:
@@ -269,8 +269,8 @@ jobs:
       id: beam/laser
       style: realistic
     renderedHash: 378c18768bdc89918b04b2361e9ab327a22599d78d3c1943090d1276e0934e61
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - beam/pillar:fire:realistic:game_changer
     checks:
@@ -301,8 +301,8 @@ jobs:
       id: beam/pillar
       style: realistic
     renderedHash: 52ec3ff6b706507cf4aaacf265410c7f7b7ea71a4e8f3d4d1b22a6e13080cb63
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - beam/ray:fire:realistic:damage
       - beam/ray:lightning:realistic:damage
@@ -334,7 +334,7 @@ jobs:
       id: beam/ray
       style: realistic
     renderedHash: 8d819aecd64771fa25ff36c9e03c20653cd0bd80d907188d30217c8de7cc5a02
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: realistic

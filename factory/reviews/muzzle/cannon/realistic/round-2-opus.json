@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:46:37.022Z",
+  "critic": "opus",
+  "fxHash": "bac689fd86c5b2c41afcd8aaf715f09f01492e02f0d0e9d607c32faffe2547ff",
+  "key": {
+    "id": "muzzle/cannon",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/cannon",
+    "fixes": [
+      {
+        "change": "Make the spark jet dense and directional along the barrel with varied lengths; frames 2-3 still show only about 6 short streaks.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Keep the smoke as one rolling mass; in frames 9-11 it splits into separate round puffs.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The frame 1 flash is now a forward cone and the physical debris are chips (frames 3-4). Sparks are still sparse (frames 2-3), and the smoke splits into round puffs as it fades (frames 9-11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
