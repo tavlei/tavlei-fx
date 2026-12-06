@@ -10,6 +10,7 @@
   <body>
     <header>
       <h1>Выбор эффектов</h1>
+      <select id="tier-filter" title="Уровень качества (пороги угаданные)"></select>
       <span id="counter"></span>
       <a href="/">Эффекты</a>
       <span id="status"></span>
@@ -17,7 +18,7 @@
     <main>
       <div id="empty" hidden>Нечего выбирать: нет эффектов, прошедших критика и ещё без вердикта.</div>
       <div id="stage" hidden>
-        <div id="title"></div>
+        <div id="title"><span id="tier" class="tier"></span><span id="title-text"></span></div>
         <div class="sheets">
           <figure><img id="web" alt="web" /><figcaption>Web</figcaption></figure>
           <figure><img id="unity" alt="Unity" /><div id="unity-none" hidden>Unity: ещё не снят</div><figcaption id="unity-cap">Unity</figcaption></figure>

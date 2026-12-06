@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:58:48.817Z",
+  "critic": "opus",
+  "fxHash": "f8ccef5dad2d54212003b3b87ed992b45240956a4d8c4fb3bf960775f7248c50",
+  "key": {
+    "id": "status/chill",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/chill",
+    "fixes": [
+      {
+        "change": "Cut the opaque mid-blue puff cluster that fills the centre in frames 3-12 to a few small, lower-opacity wisps at the edges, so the status reads as a frost aura on a target rather than a solid blue cloud that would hide it; carry the chill with a banded rim/tint layer per the status recipe.",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "Remove the jump from the large camera-facing ring in frames 1-2 to the small ground ellipse in frame 3 (the ring vanishes in one frame); scale it down and flatten it into the ground ring over 2-3 frames.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Spawn one ground ring at a time on a steady beat; frames 5 and 7 show two rings at once at different heights, which reads as flicker in the loop.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.5,
+    "notes": "Frames 1-2 read as a separate bubble/button (a big flat face-on ring around a cloud) and pop to a small cluster by frame 3. The loop (3-11) is a dense, jittering clump of opaque dark-blue puffs with white stars scattered through it, so no focal point and no clear 'chilled' read, and it would cover the target; doubled ground rings flicker in 5 and 7. Neutral reads the same in grey (1-12), no worse than ice.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": false
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

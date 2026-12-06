@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-06T09:23:34.400Z",
+  "critic": "opus",
+  "fxHash": "1bdc29cb964951cddd2cf8960b2a84c5390b6265ec317bf36df8cdfe3782df37",
+  "key": {
+    "id": "status/stun",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/stun",
+    "fixes": [
+      {
+        "change": "Arrange the dizzy stars on a visible orbit (fewer stars, 4-6, on a flat ellipse around the head) and add the status recipe's banded rim/tint or linger wisps so frames 3-11 are more than a loose star cluster.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Raise the value of the dominant dark slate stars (or swap them to the mid band) so the pale accent is not the only readable part on dark bg; keep outline-dark only as a thin edge.",
+        "criterion": "value_colour",
+        "layer": "sparks"
+      },
+      {
+        "change": "Avoid the empty frame 12 to full ring+star frame 1 jump on loop: keep stars alive across the seam and let the ring pop only on apply, not every loop.",
+        "criterion": "technical",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "Frame 1 reads well (fat ring, 6-point star, scale pop), but the ring already drops to a dim dark band by frame 2 and frames 3-11 are a shapeless jumble of mostly dark slate stars with no visible orbit, so the stun read is weak on the dark sheet. Light sheet reads fine (frames 1-11) because the dark stars become the silhouette, which also shows the primary is the low-value layer. Frame 12 is empty while frame 1 is the full burst, a visible pop if this loops.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
