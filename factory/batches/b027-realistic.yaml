@@ -66,7 +66,7 @@ jobs:
       style: realistic
     renderedHash: 449e871fbb835cbf073452b33295d23062d73422455e3f8df9933d2b8c82d216
     rounds: 0
-    state: briefed
+    state: critic
   - cells:
       - weather/leaves:nature:realistic:idle
     checks:
@@ -98,7 +98,7 @@ jobs:
       style: realistic
     renderedHash: f9986925df5177860ba3df3bd2969ed9fd00d1078b87acf13d29b06d62e2a849
     rounds: 0
-    state: briefed
+    state: critic
   - cells:
       - splash/drip:poison:realistic:basic
       - splash/drip:water:realistic:basic
@@ -189,7 +189,7 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 3
     key:
       id: weather/fog
       style: realistic
