@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/poison
       style: realistic
     renderedHash: 785061ef539c0f5af3ee07c80fad79530e19d51bfd95ff1d03efc35c7a60d068
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - environment_loop/fireflies:nature:realistic:idle
     checks:
@@ -123,12 +124,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/waterfall
       style: realistic
     renderedHash: 08ff679a0b36b5b9d39d25fdd35b33b483c3619f8ce11f9b2488b9649d961c17
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - smoke_cloud/dust:earth:realistic:basic
       - smoke_cloud/dust:neutral:realistic:basic
@@ -155,13 +157,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: smoke_cloud/dust
       style: realistic
     renderedHash: 7a86815a35c34ca7168e427283dcfac7b384bb809afeba757943a7b235d97190
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - smoke_cloud/steam:water:realistic:basic
     checks:
@@ -187,12 +189,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: smoke_cloud/steam
       style: realistic
     renderedHash: 27739f6f273b126884c4984aa6c0499d1f2e0b7f98df8964a5a901b3fbdba728
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - weather/storm:lightning:realistic:idle
     checks:
@@ -250,12 +253,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: beam/tether
       style: realistic
     renderedHash: 15c499d6d83157ae548180afe1ab0f39400047b348e32abebc40f23fe2dc3f8e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/freeze:ice:realistic:basic
     checks:
@@ -281,12 +285,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/freeze
       style: realistic
     renderedHash: 391d5c882efa8126adb542f9da735145ee3a854d656881bb017f82f6fe273095
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/snow:ice:realistic:idle
     checks:
