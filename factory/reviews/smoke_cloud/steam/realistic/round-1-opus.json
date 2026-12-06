@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:45:01.579Z",
+  "critic": "opus",
+  "fxHash": "27739f6f273b126884c4984aa6c0499d1f2e0b7f98df8964a5a901b3fbdba728",
+  "key": {
+    "id": "smoke_cloud/steam",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/steam",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "A jet in frame 1 builds into one billowing blue-white column (frames 2-6) that thins and fades smoothly by frame 10, readable on both sheets. Value 7: the column is slightly too even in tone, no bright core at the vent (frames 4-7); timing 7: it rises little and fades from frame 8 to 10 a bit fast for steam; layering 7: jet, cloud, wet ground mark and droplets (frames 1-2), but no thin wisps; style 7: the lobes look somewhat stacked (frames 3-5); technical 7: no pop, ground mark lingers cleanly (frames 9-11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "element tint restrained (blue-white vapour)",
+        "ok": true
+      },
+      {
+        "check": "fades smoothly, no pop",
+        "ok": true
+      },
+      {
+        "check": "desaturated screen: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

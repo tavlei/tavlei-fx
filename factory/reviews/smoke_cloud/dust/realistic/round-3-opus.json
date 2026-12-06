@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:59:21.298Z",
+  "critic": "opus",
+  "fxHash": "2c435b47de5d6c1e3c4a461ab8575ce65a6f8c40bc0f0e97324d45c4d8d00a92",
+  "key": {
+    "id": "smoke_cloud/dust",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/dust",
+    "fixes": [
+      {
+        "change": "on light the outer grey sprites still show cut-out outlines around a separate brown inner patch (frames 4-9); soften the outer sprites' alpha edges and keep the inner and outer sets at the same value",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "within one frame the core is ochre and the shell is cool grey (frames 7-8 on light); shift the shell to a warm grey-brown so the ramp reads as one material",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.8,
+    "notes": "The fixes landed on dark: one ochre tone throughout and no vertical edge at frame 9, and the chips, skirt and slow fade (frames 1-12) are good. On the light sheet a brown core still sits inside grey shells with visible sprite outlines (frames 4-9), so technical stays at 6 after three rounds.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 8,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "smoke desaturated",
+        "ok": true
+      },
+      {
+        "check": "no sprite edges / layer seams",
+        "ok": false
+      },
+      {
+        "check": "fades smoothly, no pop",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
