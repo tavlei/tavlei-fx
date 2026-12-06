@@ -40,15 +40,16 @@ const fireLook = (p: Palette): Record<string, Gradient> => {
   // Desaturated blackbody: white-yellow, gold, orange, dull red, then soot.
   const flame = g([[0, p[4], 0.45], [0.15, '#f2c48a', 0.6], [0.45, '#d0784a', 0.55], [0.75, '#7a4630', 0.38], [1, '#4a3c36', 0]]);
   return {
-    f_gather: g([[0, p[3], 0], [0.3, p[3], 0.9], [0.7, p[2], 0.8], [1, p[1], 0]]),
+    f_gather: g([[0, p[3], 0], [0.3, p[4], 1], [0.7, p[3], 0.9], [1, p[2], 0]]),
     f_gather_hot: g([[0, p[3], 0], [0.5, p[4], 0.8], [1, p[4], 1]]),
     f_stream: flame,
+    f_stream_off: g([[0, p[4], 0.35], [0.15, '#f2c48a', 0.45], [0.45, '#d0784a', 0.4], [0.75, '#7a4630', 0.25], [1, '#4a3c36', 0]]),
     f_front: flame,
     f_front_b: flame,
     f_stream_hot: g([[0, '#ffffff', 0.7], [0.3, p[4], 0.55], [0.7, p[3], 0.25], [1, p[2], 0]]),
     f_core: g([[0, '#ffd8a0', 0.8], [1, '#ffd8a0', 0.8]]),
     f_core_hot: g([[0, '#fff6e6', 1], [1, '#fff6e6', 1]]),
-    f_core_off: g([[0, p[4], 0.5], [0.4, p[3], 0.15], [1, p[2], 0]]),
+    f_core_off: g([[0, '#fff6e6', 0.9], [0.5, p[3], 0.4], [1, p[2], 0]]),
     f_splash: g([[0, p[4], 0.9], [0.2, p[3], 0.9], [0.5, p[2], 0.7], [0.8, '#6a3a26', 0.4], [1, '#3a2e2a', 0]]),
     f_flash: g([[0, '#ffffff', 1], [0.35, p[4], 0.9], [0.7, p[3], 0.5], [1, p[2], 0]]),
     f_flash_back: g([[0, p[4], 1], [0.2, p[3], 0.95], [0.5, p[2], 0.8], [0.8, '#7a3418', 0.4], [1, '#3a2a24', 0]]),
@@ -62,10 +63,14 @@ const fireLook = (p: Palette): Record<string, Gradient> => {
 const lightningLook = (p: Palette): Record<string, Gradient> => ({
   l_charge: g([[0, p[1], 0], [0.5, p[1], 0.6], [1, p[2], 0.8]]),
   l_jumps: g([[0, p[4], 1], [0.5, p[3], 1], [1, p[2], 0]]),
-  l_channel: g([[0, p[2], 0.45], [1, p[2], 0.45]]),
+  l_channel: g([[0, p[3], 0.5], [1, p[3], 0.5]]),
   l_thread: g([[0, '#f4f8ff', 1], [1, '#f4f8ff', 1]]),
-  l_sheath: g([[0, '#3a4cc0', 0.9], [1, '#3a4cc0', 0.9]]),
-  l_sheath_strike: g([[0, '#5148c8', 0.95], [0.6, '#5148c8', 0.85], [1, '#5148c8', 0]]),
+  l_sheath: g([[0, '#3a5ad8', 0.9], [1, '#3a5ad8', 0.9]]),
+  l_sheath_off: g([[0, '#3a5ad8', 0.9], [0.45, '#3a5ad8', 0.4], [1, '#3a5ad8', 0]]),
+  l_thread_off: g([[0, '#f4f8ff', 1], [0.4, '#cfe0ff', 0.5], [1, '#8fa8ff', 0]]),
+  l_air: g([[0, '#ffffff', 0.7], [1, '#ffffff', 0.7]]),
+  l_air_off: g([[0, '#ffffff', 0.7], [1, '#ffffff', 0]]),
+  l_sheath_strike: g([[0, '#3a5ad8', 0.95], [0.6, '#3a5ad8', 0.85], [1, '#3a5ad8', 0]]),
   l_bolts: g([[0, '#ffffff', 1], [0.3, p[3], 1], [0.65, '#4a5ad0', 0.95], [1, '#3a4cc0', 0]]),
   l_bolts_wide: g([[0, '#4a5ad0', 0.2], [0.6, '#3a4cc0', 0.12], [1, '#3a4cc0', 0]]),
   l_strike: g([[0, p[4], 1], [0.5, p[3], 1], [0.8, '#5148c8', 0.9], [1, '#5148c8', 0]]),
@@ -150,9 +155,10 @@ const emitters: Emitter[] = [
   // ---- fire: gather, stream, front, core, splash, flash, embers ----
   {
     id: 'f_gather', phase: 'anticipation', anchor: 'source', loop: true, rate: 30, bursts: [], maxParticles: 16,
-    lifetime: [0.22, 0.3], speed: [-0.9, -0.5], size: [0.2, 0.3], rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 },
-    space: 'world', velocity: [0, 0.3, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 1], [1, 0.5]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.3, material: 'flame' },
+    lifetime: [0.18, 0.26], speed: [-1.8, -1.1], size: [0.035, 0.05], shape: { type: 'sphere', radius: 0.32 },
+    space: 'world', velocity: [0, 0.2, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.5, 1], [1, 0.7]],
+    // Hot streaks drawn in toward the hand, not round puffs.
+    render: { mode: 'stretched', stretch: 0.09, texture: 'soft_circle', blend: 'alpha', intensity: 1.5 },
   },
   {
     id: 'f_gather_hot', phase: 'anticipation', anchor: 'source', ...one(), lifetime: T_REL, size: 0.3,
@@ -160,7 +166,8 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.8, order: 1 },
   },
   stream('f_stream', 'hold', 240, 0, [0.48, 0.62], 'alpha', 1.3),
-  stream('f_front', 'release', 240, 6, [0.48, 0.6], 'alpha', 1.35),
+  // The front licks out as stretched tongues, not round dots.
+  { ...stream('f_front', 'release', 240, 6, [0.3, 0.42], 'alpha', 1.35), render: { mode: 'stretched', stretch: 0.06, texture: 'soft_circle', blend: 'alpha', intensity: 1.35, material: 'flame' } },
   stream('f_front_b', 'impact', 240, 0, [0.48, 0.6], 'alpha', 1.35),
   {
     id: 'f_core', phase: 'hold', ...along, ...blink, size: 1, colorOverLifetime: [],
@@ -172,10 +179,12 @@ const emitters: Emitter[] = [
     render: { mode: 'mesh', mesh: tube(0.011), texture: 'disc', blend: 'additive', intensity: 2.6, order: 2 },
   },
   {
-    id: 'f_core_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.1, size: 1, colorOverLifetime: [],
+    id: 'f_core_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.35, size: 1, colorOverLifetime: [],
     render: { mode: 'mesh', mesh: tube(0.025), texture: 'disc', blend: 'additive', intensity: 1.2, material: 'flow' },
   },
   stream('f_stream_hot', 'hold', 160, 0, [0.18, 0.24], 'additive', 1.2, 1),
+  // The stream thins out over the dissipation rather than stopping dead.
+  { ...stream('f_stream_off', 'hold', 110, 0, [0.36, 0.5], 'alpha', 1.2), phase: 'dissipation' },
   {
     id: 'f_splash', phase: 'hold', anchor: 'target', loop: true, rate: 34, bursts: [{ time: 0, count: 6 }], maxParticles: 30,
     lifetime: [0.4, 0.6], speed: [0.3, 0.9], size: [0.32, 0.46], rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 },
@@ -216,22 +225,40 @@ const emitters: Emitter[] = [
   {
     // Deep indigo sheath under the white channel, so the ray keeps its line on a light ground.
     id: 'l_sheath', phase: 'hold', ...along, ...blink, size: 1, colorOverLifetime: [],
-    render: { mode: 'mesh', mesh: tube(0.046), texture: 'disc', blend: 'alpha', intensity: 1, material: 'breakup' },
+    render: { mode: 'mesh', mesh: tube(0.04), texture: 'disc', blend: 'alpha', intensity: 1, material: 'breakup' },
+  },
+  {
+    // Ionised air shimmering around the channel, so it wobbles and never reads as a tube.
+    id: 'l_air', phase: 'hold', ...along, ...one(), lifetime: T_OFF - T_HOLD, size: 1, colorOverLifetime: [],
+    render: { mode: 'mesh', mesh: tube(0.14), texture: 'disc', blend: 'alpha', intensity: 1, material: 'air' },
+  },
+  {
+    id: 'l_air_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.4, size: 1, colorOverLifetime: [],
+    render: { mode: 'mesh', mesh: tube(0.14), texture: 'disc', blend: 'alpha', intensity: 1, material: 'air' },
+  },
+  {
+    // The channel dims over the dissipation instead of cutting out.
+    id: 'l_sheath_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.4, size: 1, colorOverLifetime: [],
+    render: { mode: 'mesh', mesh: tube(0.034), texture: 'disc', blend: 'alpha', intensity: 1, material: 'breakup' },
+  },
+  {
+    id: 'l_thread_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.36, size: 1, colorOverLifetime: [],
+    render: { mode: 'mesh', mesh: tube(0.01), texture: 'disc', blend: 'additive', intensity: 2.4, order: 2 },
   },
   {
     id: 'l_sheath_strike', phase: 'impact', ...along, ...one(), lifetime: 0.16, size: 1, colorOverLifetime: [],
-    render: { mode: 'mesh', mesh: tube(0.032), texture: 'disc', blend: 'alpha', intensity: 1, material: 'shimmer' },
+    render: { mode: 'mesh', mesh: tube(0.03), texture: 'disc', blend: 'alpha', intensity: 1, material: 'breakup' },
   },
   {
     id: 'l_channel', phase: 'hold', ...along, ...blink, size: 1, colorOverLifetime: [],
-    render: { mode: 'mesh', mesh: tube(0.04), texture: 'disc', blend: 'additive', intensity: 1, material: 'shimmer' },
+    render: { mode: 'mesh', mesh: tube(0.022), texture: 'disc', blend: 'additive', intensity: 1.2, material: 'shimmer' },
   },
   {
     id: 'l_thread', phase: 'hold', ...along, ...blink, size: 1, colorOverLifetime: [],
     render: { mode: 'mesh', mesh: tube(0.011), texture: 'disc', blend: 'additive', intensity: 2.6, order: 2 },
   },
   bolts('l_bolts_wide', 'hold', 30, 0, 0.16, 'alpha', 1.3),
-  bolts('l_bolts', 'hold', 44, 0, 0.045, 'alpha', 1.8),
+  bolts('l_bolts', 'hold', 64, 0, 0.04, 'alpha', 1.9),
   bolts('l_strike', 'release', 0, 3, 0.05, 'alpha', 2.4),
   { ...bolts('l_strike', 'impact', 0, 6, 0.06, 'alpha', 2.6), id: 'l_strike_main' },
   { ...bolts('l_bolts_wide', 'impact', 0, 5, 0.22, 'additive', 1.2), id: 'l_strike_glow' },
@@ -308,11 +335,12 @@ export default defineEffect({
     ] },
     // A band whose edges wobble.
     shimmer: { nodes: [{ node: 'distortion', strength: 0.04, scale: 3, scroll: [0, 2.5] }] },
+    air: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.008, scale: 5, scroll: [0, 2], source: 'noise' }] },
     // Outer falloff broken by scrolling noise, so the sheath never reads as a flat tube.
     breakup: { nodes: [
       { node: 'distortion', strength: 0.06, scale: 3, scroll: [0, 3] },
       { node: 'noise', scale: 1.4, scroll: [0, 4], octaves: 2, seed: 3 },
-      { node: 'ramp', input: 'mask', gradient: g([[0, '#2a3490', 0.7], [0.5, '#3a4cc0', 0.9], [1, '#6a80e8', 1]]) },
+      { node: 'ramp', input: 'mask', gradient: g([[0, '#2a44a8', 0.7], [0.5, '#3a5ad8', 0.9], [1, '#8aa8f4', 1]]) },
     ] },
     // A hot core that flows along the ray: streaky noise scrolling down the tube, eroded into tongues.
     flow: { nodes: [

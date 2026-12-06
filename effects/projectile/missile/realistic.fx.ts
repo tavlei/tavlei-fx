@@ -3,9 +3,10 @@
 // and a gout of grey launch smoke blown back. Travel: a slim dark casing aimed along the flight; behind it a
 // white-hot motor core and a short ragged exhaust flame (white-yellow, orange, dull red), and a thick smoke trail
 // left hanging on the arc, that swells, sags and thins over about a second and a half. Fire: an incendiary round:
-// burning drips fall off the trail, and it bursts into a lumpy fireball thrown forward and up, with burning fragments
+// burning drips fall off the trail, and it bursts into a turbulent fireball (generated burst atlas
+// textures/flipbooks/k6lite/fire_burst_r6_s801.png kept white, its brightness mapped to a blackbody ramp), with burning fragments
 // that arc down and skip, embers, and a dark soot plume. Physical: a kinetic round: a pale cold-grey trail; it hits
-// with a short white flash, a dense spray of metal sparks, dark angular debris that falls and bounces, and a tan dust
+// with a one-frame white contact flash, a dense spray of metal sparks, dark angular debris that falls and bounces, and a tan dust
 // cloud that rolls out and settles. Each element switches on its own layers; the others stay at zero alpha.
 // No rings, no discs. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -19,6 +20,17 @@ const RAMPS: Record<'fire' | 'physical', Palette> = {
 };
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const only = (on: boolean, gr: Gradient): Gradient => (on ? gr : gr.map((k) => ({ ...k, a: 0 })));
+const w = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
+const BURST = { file: 'textures/flipbooks/k6lite/fire_burst_r6_s801.png' } as const;
+/** Burst brightness -> desaturated blackbody: soot, deep red-brown, dull orange, pale yellow, white-yellow. */
+const BLACKBODY: Gradient = [
+  { t: 0, color: '#2e2620', a: 1 },
+  { t: 0.15, color: '#4a3024', a: 1 },
+  { t: 0.32, color: '#8a4a26', a: 1 },
+  { t: 0.5, color: '#d08a48', a: 1 },
+  { t: 0.68, color: '#f4cc88', a: 1 },
+  { t: 0.85, color: '#fff4dc', a: 1 },
+];
 
 const LAUNCH = 0.2;
 const HIT = 1.0;
@@ -50,8 +62,10 @@ const look = (p: Palette, el: 'fire' | 'physical'): Record<string, Gradient> => 
       ? g([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]])
       : g([[0, '#ffffff', 1], [0.1, '#fff0c8', 1], [0.35, '#f2b060', 1], [0.8, '#9a4a1c', 0.8], [1, '#6a3010', 0]]),
     // Fire: fireball, burning fragments, embers, soot.
-    fireball: only(fire, g([[0, '#fff0d0', 1], [0.1, '#f8c070', 1], [0.3, '#d8743a', 0.92], [0.55, '#7a4a36', 0.75], [0.8, '#54483f', 0.4], [1, '#54483f', 0]])),
-    fireball_hot: only(fire, g([[0, '#ffffff', 0.9], [0.3, '#ffe0a8', 0.7], [0.7, '#e09050', 0.25], [1, '#c06030', 0]])),
+    // The fireball plays the generated fire burst atlas kept white; its brightness picks the blackbody ramp (material
+    // 'burst'), so the mass is turbulent: a white-yellow heart, dull orange licks and soot that rolls into the smoke.
+    fireball: only(fire, w([[0, 0], [0.03, 1], [0.6, 0.95], [1, 0]])),
+    fireball_b: only(fire, w([[0, 0], [0.05, 0.9], [0.6, 0.8], [1, 0]])),
     fragments: only(fire, g([[0, p[4], 1], [0.25, p[3], 1], [0.7, p[2], 0.8], [1, '#b0441c', 0]])),
     embers: only(fire, g([[0, p[4], 0], [0.1, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]])),
     soot: only(fire, g([[0, '#5a4e48', 0], [0.25, '#5a4e48', 0.75], [0.5, '#5e5650', 0.6], [1, '#66605c', 0]])),
@@ -147,30 +161,29 @@ const emitters: Emitter[] = [
   },
   // ---- impact ----
   {
-    // Fire: a lumpy fireball blown forward and up off the hit.
-    id: 'fireball', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 14 }, { time: 0.04, count: 8 }], maxParticles: 24,
-    lifetime: [0.45, 0.9], speed: [0.25, 0.9], size: [0.24, 0.52], rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 },
-    space: 'world', velocity: [0.1, 0.8, 0], gravity: -0.3, colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.25, 1.05], [1, 1.45]],
-    noise: { strength: 0.12, frequency: 3, scrollSpeed: 1, octaves: 2 },
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.25, material: 'ball', order: 2 },
+    // Fire: a turbulent fireball (generated burst atlas, every frame once): it blooms, cools and rolls into soot.
+    id: 'fireball', phase: 'impact', anchor: 'target', ...one(0), lifetime: 1.0, size: 1.05, rotation: [-15, 15],
+    shape: { type: 'point' }, space: 'world', velocity: [0.1, 0.35, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.55], [0.2, 1], [1, 1.2]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'burst', order: 2 },
   },
   {
-    // The hot heart of the mass: one bright, quickly cooling core inside the turbulent ball.
-    id: 'fireball_hot', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 4 }], maxParticles: 6,
-    lifetime: [0.25, 0.4], speed: [0.1, 0.3], size: [0.3, 0.4], rotation: [0, 360], shape: { type: 'sphere', radius: 0.06 },
-    space: 'world', velocity: [0.05, 0.6, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.8, material: 'ball', order: 3 },
+    // A second, smaller lobe thrown up and forward a beat later, so the mass is lumpy and not one round ball.
+    id: 'fireball_b', phase: 'impact', anchor: 'target', ...one(0.04), lifetime: 0.9, size: 0.7, rotation: [150, 200],
+    shape: { type: 'point' }, space: 'world', velocity: [0.35, 0.75, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.5], [0.25, 1], [1, 1.25]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'burst', order: 2 },
   },
   {
-    id: 'hit_back', phase: 'impact', anchor: 'target', ...one(), lifetime: 0.16, size: 0.5,
-    shape: { type: 'point' }, space: 'world', velocity: [0.3, -0.3, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.05]],
-    render: { mode: 'stretched', stretch: 1.4, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+    id: 'hit_back', phase: 'impact', anchor: 'target', ...one(), lifetime: 0.07, size: 0.42,
+    shape: { type: 'point' }, space: 'world', velocity: [0.3, -0.3, 0], colorOverLifetime: [],
+    render: { mode: 'stretched', stretch: 0.35, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
-    // Flash: stretched along the dive, two frames.
-    id: 'hit_flash', phase: 'impact', anchor: 'target', ...one(), lifetime: 0.13, size: 0.34,
-    shape: { type: 'point' }, space: 'world', velocity: [0.3, -0.3, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.9]],
-    render: { mode: 'stretched', stretch: 1.4, texture: 'soft_circle', blend: 'additive', intensity: 2.6, order: 2 },
+    // Contact flash: one frame, stretched a little along the dive at the contact point.
+    id: 'hit_flash', phase: 'impact', anchor: 'target', ...one(), lifetime: 0.07, size: 0.36,
+    shape: { type: 'point' }, space: 'world', velocity: [0.3, -0.3, 0], colorOverLifetime: [],
+    render: { mode: 'stretched', stretch: 0.35, texture: 'soft_circle', blend: 'additive', intensity: 2.8, order: 3 },
   },
   jet('sparks', 22, [0.8, 2.8, 0.3], [0.6, 1.6], [0.3, 0.55], [0.026, 0.04]),
   jet('sparks_b', 14, [-1.8, 2.0, -0.4], [0.5, 1.8], [0.3, 0.6], [0.022, 0.034]),
@@ -223,12 +236,8 @@ export default defineEffect({
       { node: 'dissolve', from: 0, to: 0.3, edge: 0.3, edgeColor: '#4a3e38' },
       { node: 'soft', distance: 0.3 },
     ] },
-    // Fireball lumps: warped and noisy but never eroded (erosion went black on the cooling puffs).
-    ball: { nodes: [
-      { node: 'distortion', strength: 0.16, scale: 1.1, scroll: [0, 0.3] },
-      { node: 'noise', scale: 0.6, scroll: [0, 0.2], octaves: 2, seed: 11 },
-      { node: 'soft', distance: 0.3 },
-    ] },
+    // The burst atlas: its brightness picks the blackbody ramp.
+    burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
     // Flame puffs: lightly warped; no erosion (eroded flame went to black specks as it cooled).
     flame: { nodes: [
       { node: 'distortion', strength: 0.1, scale: 1.2, scroll: [0, 0.3] },

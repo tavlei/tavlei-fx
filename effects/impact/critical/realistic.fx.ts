@@ -1,10 +1,9 @@
 // impact/critical, realistic (damage, neutral in a cool slate ramp): a heavy blow that lands hard and drives through.
-// Anticipation: a cool glint pinches in on the contact for a few frames. Peak: one ragged white-hot flash stretched
-// along the line of the blow (down to the right), over a darker slate shell so it keeps its shape on a light ground,
-// with a white-hot core; a dense jet of streaks of mixed length thrown out the far side of the blow that arcs over
-// under gravity and skips on the ground, a short spray kicked back up the other way, and angular slate chips that
-// tumble out, bounce once and settle. Residue: a blue-grey dust plume blown along the blow (darker than the hit,
-// noise-eroded) that thins out slowly, a faint air shimmer, and a low haze that hangs last. No rings, no round flash.
+// Anticipation: a thin cool glint pinches in on the contact. Peak: one bold silhouette, a white-hot flash stretched
+// along the line of the blow (down to the right) with a white core, on a solid dark slate backing that bulges back up
+// the blow, so it reads the same on dark and light ground; a dense jet of streaks thrown out the far side that arcs
+// over and skips, a short spray kicked back up the other way, and angular slate chips that bounce once and settle.
+// Residue: a blue-slate dust plume blown along the blow that thins out slowly. No rings, no round flash.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Vec3 } from '../../../spec/src/fxir';
@@ -37,30 +36,13 @@ const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, hei
 
 const emitters: Emitter[] = [
   {
-    // Haze: a faint low slate haze that hangs over the spot after everything else.
-    id: 'haze', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 3,
-    lifetime: [1.2, 1.4], speed: [0.05, 0.12], size: [1.0, 1.3], bursts: [{ time: AT + 0.12, count: 2 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.2 }, space: 'world', velocity: [0.15, 0.12, 0],
-    colorOverLifetime: [{ t: 0, color: DUST[1], a: 0 }, { t: 0.25, color: DUST[1], a: 0.22 }, { t: 0.7, color: DUST[0], a: 0.12 }, { t: 1, color: DUST[0], a: 0 }],
-    sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.3]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
-  },
-  {
     // Plume: blue-grey dust blown out along the blow, uneven lumps of different size and speed, thinning slowly.
     id: 'plume', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.9, 1.3], speed: [0.2, 0.8], size: [0.35, 0.85], bursts: [{ time: AT + 0.01, count: 5 }, { time: AT + 0.06, count: 3 }], rotation: [0, 360],
+    lifetime: [0.9, 1.3], speed: [0.1, 0.35], size: [0.6, 0.95], bursts: [{ time: AT + 0.01, count: 4 }, { time: AT + 0.06, count: 3 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.25 }, space: 'world', velocity: [1.1, 0.25, 0.2], gravity: -0.3,
     colorOverLifetime: [{ t: 0, color: DUST[2], a: 0 }, { t: 0.06, color: DUST[1], a: 0.6 }, { t: 0.35, color: DUST[1], a: 0.46 }, { t: 0.7, color: DUST[0], a: 0.24 }, { t: 1, color: DUST[0], a: 0 }],
     sizeOverLifetime: [[0, 0.35], [0.3, 0.9], [1, 1.35]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
-  },
-  {
-    // Shimmer: one subtle air-distortion quad over the contact.
-    id: 'shimmer', phase: 'impact', anchor: 'target', ...one(AT), space: 'world',
-    lifetime: 0.35, size: 1.1,
-    colorOverLifetime: [{ t: 0, color: '#ffffff', a: 0 }, { t: 0.15, color: '#ffffff', a: 0.8 }, { t: 1, color: '#ffffff', a: 0 }],
-    sizeOverLifetime: [[0, 0.6], [1, 1.3]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'shimmer' },
   },
   {
     // Chips: angular slate chips knocked out along the blow, arcing over, bouncing once and settling.
@@ -81,40 +63,31 @@ const emitters: Emitter[] = [
   },
   {
     // Shell: darker slate lobes under the flash along the blow, so the peak keeps a ragged shape on a light ground.
-    id: 'shell', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 5,
-    lifetime: [0.18, 0.24], speed: [0.3, 0.9], size: [0.7, 0.95], bursts: [{ time: AT, count: 8 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.24 }, space: 'world', velocity: [-BLOW[0] * 1.1, -BLOW[1] * 1.1, 0],
-    colorOverLifetime: [{ t: 0, color: S.deep, a: 0.95 }, { t: 0.3, color: S.deep, a: 0.9 }, { t: 0.7, color: S.dark, a: 0.5 }, { t: 1, color: S.dark, a: 0 }],
-    sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.15]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: 0 },
+    id: 'shell', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 6,
+    lifetime: [0.24, 0.3], speed: [0.2, 0.6], size: [0.85, 1.1], bursts: [{ time: AT, count: 5 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.16 }, space: 'world', velocity: [-BLOW[0] * 0.8, -BLOW[1] * 0.8, 0],
+    colorOverLifetime: [{ t: 0, color: S.deep, a: 1 }, { t: 0.4, color: S.dark, a: 0.95 }, { t: 0.75, color: S.dark, a: 0.5 }, { t: 1, color: S.dark, a: 0 }],
+    sizeOverLifetime: [[0, 0.55], [0.25, 1], [1, 1.1]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'backing', order: 0 },
   },
   {
     // Flash: one ragged soft flash stretched along the blow, two frames.
     id: 'flash', phase: 'impact', anchor: 'target', ...one(AT), space: 'world',
-    lifetime: 0.2, size: 0.5, velocity: [BLOW[0] * 6, BLOW[1] * 6, 0],
-    colorOverLifetime: [{ t: 0, color: S.white, a: 1 }, { t: 0.3, color: S.pale, a: 1 }, { t: 0.65, color: S.light, a: 0.7 }, { t: 1, color: S.mid, a: 0 }],
-    sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.7]],
-    render: { mode: 'stretched', stretch: 0.1, texture: 'soft_circle', blend: 'alpha', intensity: 1.5, material: 'cloud', order: 1 },
-  },
-  {
-    // Flecks: short fast flecks off the contact in uneven directions, one to two frames.
-    id: 'flecks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 14,
-    lifetime: [0.1, 0.16], speed: [1.6, 3.4], size: [0.035, 0.05], bursts: [{ time: AT, count: 12 }],
-    shape: { type: 'sphere', radius: 0.03 }, space: 'world', velocity: [1.2, 0.4, 0],
-    colorOverLifetime: [{ t: 0, color: S.white, a: 1 }, { t: 0.5, color: S.pale, a: 1 }, { t: 1, color: S.mid, a: 0 }],
-    render: { mode: 'stretched', stretch: 0.035, texture: 'spark', blend: 'alpha', intensity: 1.3, order: 1 },
+    lifetime: 0.24, size: 0.62, velocity: [BLOW[0] * 4, BLOW[1] * 4, 0],
+    colorOverLifetime: [{ t: 0, color: S.white, a: 1 }, { t: 0.4, color: S.white, a: 1 }, { t: 0.7, color: S.pale, a: 0.8 }, { t: 1, color: S.light, a: 0 }],
+    sizeOverLifetime: [[0, 0.8], [0.25, 1], [1, 0.75]],
+    render: { mode: 'stretched', stretch: 0.12, texture: 'soft_circle', blend: 'alpha', intensity: 1.4, material: 'backing', order: 1 },
   },
   // Main jet out the far side of the blow, long and dense; a short spray kicked back up the other way.
   jet('jet', 48, [3.8, 1.0, 0.8], [0.4, 2.0], [0.35, 0.65], [0.045, 0.07], 0.075, AT),
-  jet('jet_low', 16, [3.0, -0.4, 0.5], [0.3, 1.2], [0.25, 0.45], [0.04, 0.055], 0.05, AT + 0.01),
   jet('kick', 12, [-1.8, 2.8, -0.3], [0.2, 1.0], [0.25, 0.45], [0.036, 0.05], 0.045, AT + 0.015),
   {
     // Core: the white-hot contact point, the brightest thing in the peak frame.
     id: 'core', phase: 'impact', anchor: 'target', ...one(AT), space: 'world',
-    lifetime: 0.17, size: 0.42,
-    colorOverLifetime: [{ t: 0, color: S.white, a: 1 }, { t: 0.4, color: S.pale, a: 0.6 }, { t: 1, color: S.light, a: 0 }],
-    sizeOverLifetime: [[0, 1], [0.3, 0.85], [1, 0.5]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.6, order: 2 },
+    lifetime: 0.2, size: 0.34,
+    colorOverLifetime: [{ t: 0, color: S.white, a: 1 }, { t: 0.5, color: S.white, a: 0.9 }, { t: 1, color: S.pale, a: 0 }],
+    sizeOverLifetime: [[0, 1], [0.4, 0.9], [1, 0.5]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.5, order: 2 },
   },
 ];
 
@@ -142,8 +115,9 @@ export default defineEffect({
       { node: 'dissolve', from: 0.05, to: 0.45, edge: 0.3, edgeColor: '#4a5362' },
       { node: 'soft', distance: 0.3 },
     ] },
-    shimmer: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.01, scale: 4, scroll: [0, 0.5], source: 'noise' }] },
+    // Backing: a solid, warped lump (no erosion), for the bold dark backing and the white flash on it.
+    backing: { nodes: [{ node: 'distortion', strength: 0.1, scale: 0.7, scroll: [0, 0.2] }, { node: 'soft', distance: 0.3 }] },
   },
-  lights: [{ id: 'contact', anchor: 'target', phase: 'impact', color: '#dfe6f2', intensity: [[0, 0], [0.3, 5], [0.6, 1.5], [1, 0]], range: 3 }],
+  lights: [{ id: 'contact', anchor: 'target', phase: 'impact', color: '#dfe6f2', intensity: [[0, 0], [0.3, 3], [0.6, 1], [1, 0]], range: 2 }],
   feel: { shake: [{ phase: 'impact', amplitude: 0.035, frequency: 26, seconds: 0.14 }], hitstop: { seconds: 0.06 } },
 });

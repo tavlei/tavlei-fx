@@ -34,17 +34,20 @@ const look = (p: Palette): Record<string, Gradient> => ({
   charge: g([[0, p[3], 0], [0.6, p[3], 0.9], [1, p[4], 1]]),
   charge_back: g([[0, p[1], 0], [0.6, p[1], 0.8], [1, p[2], 0.9]]),
   sight: g([[0, p[2], 0.2], [0.3, p[2], 0.6], [0.45, p[2], 0.25], [0.7, p[3], 0.7], [1, p[3], 0.9]]),
-  snap_core: g([[0, '#ffffff', 1], [0.5, p[4], 1], [1, p[4], 0.8]]),
-  snap_glow: g([[0, p[3], 0.8], [0.4, p[2], 0.5], [1, p[2], 0]]),
-  snap_bloom: g([[0, p[2], 0.35], [0.35, p[1], 0.25], [1, p[1], 0]]),
+  snap_core: g([[0, '#ffffff', 1], [1, '#ffffff', 1]]),
+  snap_glow: g([[0, '#ffe6bc', 0.9], [1, '#ffe6bc', 0.9]]),
+  snap_bloom: g([[0, p[2], 0.3], [0.5, p[1], 0.22], [1, p[1], 0.2]]),
   core: g([[0, '#ffffff', 1], [1, '#ffffff', 1]]),
   body: g([[0, '#ffe6bc', 0.9], [1, '#ffe6bc', 0.9]]),
   sleeve: g([[0, '#94402a', 0.9], [1, '#94402a', 0.9]]),
-  snap_sheath: g([[0, '#a3200c', 1], [0.6, '#a3200c', 0.9], [1, '#a3200c', 0.6]]),
+  snap_sheath: g([[0, '#94402a', 1], [1, '#94402a', 0.9]]),
   bloom: g([[0, p[1], 0.2], [1, p[1], 0.2]]),
   haze: g([[0, '#ffffff', 0], [0.1, '#ffffff', 0.7], [0.9, '#ffffff', 0.7], [1, '#ffffff', 0]]),
-  core_off: g([[0, '#ffffff', 0.8], [0.4, p[3], 0.35], [1, p[2], 0]]),
-  sleeve_off: g([[0, '#94402a', 0.6], [0.5, '#94402a', 0.15], [1, '#94402a', 0]]),
+  haze_snap: g([[0, '#ffffff', 0.7], [1, '#ffffff', 0.7]]),
+  haze_off: g([[0, '#ffffff', 0.7], [1, '#ffffff', 0]]),
+  core_off: g([[0, '#ffffff', 1], [0.35, '#ffffff', 0.6], [0.7, p[3], 0.25], [1, p[2], 0]]),
+  body_off: g([[0, '#ffe6bc', 0.9], [0.4, '#ffe6bc', 0.45], [1, p[3], 0]]),
+  sleeve_off: g([[0, '#94402a', 0.9], [0.45, '#94402a', 0.45], [1, '#94402a', 0]]),
   muzzle: g([[0, p[3], 0.9], [1, p[3], 0.9]]),
   muzzle_hot: g([[0, p[4], 1], [1, p[4], 1]]),
   hit_flash_back: g([[0, '#7a2a10', 1], [0.5, p[1], 0.6], [1, p[1], 0]]),
@@ -117,6 +120,15 @@ const emitters: Emitter[] = [
     id: 'haze', phase: 'hold', ...along, ...one(), lifetime: HOLD, size: 1, colorOverLifetime: [],
     render: { mode: 'mesh', mesh: tube(0.16), texture: 'disc', blend: 'alpha', intensity: 1, material: 'heat_haze' },
   },
+  {
+    // The heat haze starts with the snap and runs on through the fade, so the beam wobbles from first to last frame.
+    id: 'haze_snap', phase: 'release', ...along, ...one(), lifetime: T_HOLD - T_REL, size: 1, colorOverLifetime: [],
+    render: { mode: 'mesh', mesh: tube(0.16), texture: 'disc', blend: 'alpha', intensity: 1, material: 'heat_haze' },
+  },
+  {
+    id: 'haze_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.45, size: 1, colorOverLifetime: [],
+    render: { mode: 'mesh', mesh: tube(0.16), texture: 'disc', blend: 'alpha', intensity: 1, material: 'heat_haze' },
+  },
   held('bloom', 0.06, 'additive', 1),
   held('sleeve', 0.034, 'alpha', 1, 'breakup'),
   held('body', 0.017, 'additive', 1.6),
@@ -124,29 +136,24 @@ const emitters: Emitter[] = [
   // Release: the beam snaps on overbright with a glow down its whole length.
   {
     id: 'snap_bloom', phase: 'release', ...along, ...one(), lifetime: 0.2, size: 1, colorOverLifetime: [],
-    render: { mode: 'mesh', mesh: tube(0.06), texture: 'disc', blend: 'additive', intensity: 1, material: 'shimmer' },
+    render: { mode: 'mesh', mesh: tube(0.05), texture: 'disc', blend: 'additive', intensity: 0.8, material: 'breakup' },
+  },
+  // Snap layers re-spawn every step like the held beam, so the noisy white-core look starts on the first lit frame.
+  { ...held('snap_sheath', 0.036, 'alpha', 1, 'breakup'), phase: 'release' },
+  { ...held('snap_glow', 0.018, 'additive', 1.8), phase: 'release' },
+  { ...held('snap_core', 0.011, 'additive', 3), phase: 'release' },
+  // Dissipation: the same core, body and broken falloff dim together over about half a second.
+  {
+    id: 'sleeve_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.5, size: 1, colorOverLifetime: [],
+    render: { mode: 'mesh', mesh: tube(0.034), texture: 'disc', blend: 'alpha', intensity: 1, material: 'breakup' },
   },
   {
-    // A deep red sheath under the snap so the beam keeps its line on a light ground.
-    id: 'snap_sheath', phase: 'release', ...along, ...one(), lifetime: 0.2, size: 1, colorOverLifetime: [],
-    render: { mode: 'mesh', mesh: tube(0.045), texture: 'disc', blend: 'alpha', intensity: 1, material: 'shimmer' },
+    id: 'body_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.45, size: 1, colorOverLifetime: [],
+    render: { mode: 'mesh', mesh: tube(0.017), texture: 'disc', blend: 'additive', intensity: 1.6 },
   },
   {
-    id: 'snap_glow', phase: 'release', ...along, ...one(), lifetime: 0.16, size: 1, colorOverLifetime: [],
-    render: { mode: 'mesh', mesh: tube(0.03), texture: 'disc', blend: 'additive', intensity: 1.6 },
-  },
-  {
-    id: 'snap_core', phase: 'release', ...along, ...one(), lifetime: 0.14, size: 1, colorOverLifetime: [],
-    render: { mode: 'mesh', mesh: tube(0.014), texture: 'disc', blend: 'additive', intensity: 2.6 },
-  },
-  // Dissipation: the beam thins to a thread and goes.
-  {
-    id: 'sleeve_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.1, size: 1, colorOverLifetime: [],
-    render: { mode: 'mesh', mesh: tube(0.02), texture: 'disc', blend: 'alpha', intensity: 1.2 },
-  },
-  {
-    id: 'core_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.12, size: 1, colorOverLifetime: [],
-    render: { mode: 'mesh', mesh: tube(0.006), texture: 'disc', blend: 'additive', intensity: 2.2 },
+    id: 'core_off', phase: 'dissipation', ...along, ...one(), lifetime: 0.4, size: 1, colorOverLifetime: [],
+    render: { mode: 'mesh', mesh: tube(0.0095), texture: 'disc', blend: 'additive', intensity: 2.6 },
   },
   // Muzzle: a small hot point on the emitter with a short glare along the beam.
   {

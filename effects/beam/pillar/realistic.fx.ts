@@ -29,13 +29,13 @@ const look = (p: Palette): Record<string, Gradient> => {
   const flame = g([[0, p[4], 0.75], [0.15, '#f4c486', 0.8], [0.38, '#d08048', 0.7], [0.62, '#86503a', 0.5], [0.85, '#5a4c46', 0.28], [1, '#5a4c46', 0]]);
   return {
     // Ground and residue.
-    ground_glow: g([[0, p[1], 0], [0.6, p[2], 0.55], [1, p[3], 0.8]]),
+    ground_glow: g([[0, '#3a2418', 0], [0.6, '#5a2a18', 0.3], [1, p[2], 0.4]]),
     scorch: g([[0, '#1c1412', 0], [0.04, '#1c1412', 0.85], [0.75, '#1c1412', 0.7], [1, '#1c1412', 0]]),
-    smoulder: g([[0, p[3], 0.85], [0.2, p[2], 0.8], [0.5, '#7a2a10', 0.6], [1, '#2a1e1a', 0]]),
-    creep: g([[0, '#5a504a', 0], [0.3, '#5a504a', 0.55], [1, '#5a504a', 0]]),
+    smoulder: g([[0, '#4a2418', 0.35], [0.3, '#3a2218', 0.3], [0.7, '#2a1e1a', 0.2], [1, '#2a1e1a', 0]]),
+    creep: g([[0, '#6a5e56', 0], [0.3, '#6a5e56', 0.45], [1, '#6a5e56', 0]]),
     skirt: g([[0, '#6a5e56', 0], [0.08, '#6a5e56', 0.65], [0.6, '#5e5650', 0.35], [1, '#5e5650', 0]]),
-    soot: g([[0, '#5a4e48', 0], [0.25, '#5a4e48', 0.5], [0.55, '#5e5650', 0.36], [1, '#66605c', 0]]),
-    soot_late: g([[0, '#4a3e38', 0], [0.08, '#4a3e38', 0.5], [0.5, '#504844', 0.34], [1, '#5c5652', 0]]),
+    soot: g([[0, '#5a4e48', 0], [0.25, '#5a4e48', 0.42], [0.55, '#5e5650', 0.24], [1, '#66605c', 0]]),
+    soot_late: g([[0, '#4a3e38', 0], [0.08, '#4a3e38', 0.38], [0.5, '#504844', 0.2], [1, '#5c5652', 0]]),
     haze: g([[0, '#ffffff', 0], [0.1, '#ffffff', 0.7], [0.85, '#ffffff', 0.7], [1, '#ffffff', 0]]),
     // Column.
     body: flame,
@@ -59,7 +59,7 @@ const once = (time = 0) => ({ loop: false, rate: 0, speed: 0, maxParticles: 2, b
 const column = (radius: number) => ({ procedural: 'cone' as const, radiusBottom: radius, radiusTop: radius * 1.25, height: H, segments: 32 });
 
 /** Spark jets thrown out of the eruption: id and velocity (m/s). */
-const JETS: [string, Vec3][] = [['sparks', [2.2, 4.0, 0.4]], ['sparks_b', [-2.4, 3.7, -0.3]], ['sparks_c', [0.4, 4.6, 1.2]]];
+const JETS: [string, Vec3][] = [['sparks', [1.8, 4.0, 0.4]], ['sparks_b', [-2.0, 3.7, -0.3]], ['sparks_c', [0.4, 4.6, 0.8]]];
 for (const [id] of JETS.slice(1)) LOOK[id] = LOOK.sparks!;
 
 const emitters: Emitter[] = [
@@ -72,21 +72,22 @@ const emitters: Emitter[] = [
   {
     id: 'ground_glow', phase: 'anticipation', anchor: 'target', ...once(), lifetime: T_REL + 0.04, size: 2.2, rotation: [0, 360],
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [1, 1]],
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1.3, material: 'cloud', order: -2 },
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -2 },
   },
   {
-    // The scorched patch smoulders after the column: glowing, cooling to a dark burn.
+    // A dim scorch mark darkens the ground after the column.
     id: 'smoulder', phase: 'dissipation', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 2,
     lifetime: 1.9, speed: 0, size: 1.5, rotation: [0, 360], shape: { type: 'point' },
     space: 'world', colorOverLifetime: [],
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1.3, material: 'cloud', order: -2 },
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -2 },
   },
   {
-    id: 'creep', phase: 'anticipation', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 7 }, { time: 0.12, count: 5 }], maxParticles: 14,
-    lifetime: [0.4, 0.62], speed: [-0.9, -0.2], size: [0.7, 1.3], rotation: [0, 360], shape: { type: 'circle', radius: 0.9 },
-    space: 'world', velocity: [0, 0.05, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 0.85]],
-    // Lying on the ground: overlapping flat swells of dust drawn in toward the spot, not a ring of standing puffs.
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
+    id: 'creep', phase: 'anticipation', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 8 }, { time: 0.1, count: 6 }, { time: 0.22, count: 4 }], maxParticles: 20,
+    lifetime: [0.45, 0.7], speed: [-0.7, -0.15], size: [0.35, 0.85], rotation: [0, 360], shape: { type: 'circle', radius: 0.8 },
+    space: 'world', velocity: [0, 0.35, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.5, 1], [1, 1.2]],
+    noise: { strength: 0.25, frequency: 1.2, scrollSpeed: 0.5, octaves: 2 },
+    // An irregular swell of dust kicked up off the ground, drawn in toward the spot: low uneven puffs, no ring.
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
   },
   {
     id: 'skirt', phase: 'release', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0.02, count: 12 }, { time: 0.08, count: 8 }], maxParticles: 22,
@@ -184,7 +185,7 @@ const emitters: Emitter[] = [
   },
   ...JETS.map(([id, v]): Emitter => ({
     id, phase: 'release', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0.01, count: 16 }], maxParticles: 20,
-    lifetime: [0.5, 0.9], speed: [0.6, 2.2], size: [0.035, 0.05], shape: { type: 'circle', radius: 0.3 }, space: 'world',
+    lifetime: [0.5, 0.9], speed: [0.6, 1.9], size: [0.035, 0.05], shape: { type: 'circle', radius: 0.3 }, space: 'world',
     velocity: v, gravity: 9.8, collision: { plane: 'ground', bounce: 0.35, dampen: 0.45, lifetimeLoss: 0.3 }, colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [1, 0.5]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1.25, order: 1 },
@@ -192,7 +193,7 @@ const emitters: Emitter[] = [
   {
     // Grit thrown up at about 45 degrees, falling, bouncing once and settling.
     id: 'debris', phase: 'release', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0.02, count: 16 }], maxParticles: 18,
-    lifetime: [1.1, 1.5], speed: [2.2, 3.6], size: [0.035, 0.055], shape: { type: 'circle', radius: 0.4 }, space: 'world',
+    lifetime: [1.1, 1.5], speed: [1.8, 3.0], size: [0.035, 0.055], shape: { type: 'circle', radius: 0.4 }, space: 'world',
     velocity: [0, 3.2, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.25, dampen: 0.7, lifetimeLoss: 0 }, colorOverLifetime: [],
     render: { mode: 'stretched', stretch: 0.03, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
   },
@@ -236,7 +237,7 @@ export default defineEffect({
     { id: 'erupt', anchor: 'target', phase: 'release', color: '#ffd8a0', intensity: [[0, 6], [1, 3.5]], range: 3.5 },
     { id: 'roar', anchor: 'target', phase: 'hold', color: '#ffb46a', intensity: [[0, 3.5], [0.2, 3], [0.45, 3.8], [0.7, 3.1], [1, 3.5]], range: 3.2 },
     { id: 'die', anchor: 'target', phase: 'dissipation', color: '#ff9a50', intensity: [[0, 4], [1, 0.6]], range: 3.5 },
-    { id: 'smoulder', anchor: 'target', phase: 'linger', color: '#ff7a3a', intensity: [[0, 0.6], [1, 0]], range: 2 },
+    { id: 'smoulder', anchor: 'target', phase: 'linger', color: '#ff7a3a', intensity: [[0, 0.25], [1, 0]], range: 1.2 },
   ],
   feel: { shake: [
     { phase: 'anticipation', amplitude: 0.01, frequency: 18, seconds: 0.45 },

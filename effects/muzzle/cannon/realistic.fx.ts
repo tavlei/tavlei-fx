@@ -41,8 +41,8 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
       ? g([[0, p[4], 1], [0.3, p[3], 1], [0.65, '#c47a3e', 0.8], [1, '#6a3a24', 0]])
       : g([[0, p[4], 1], [0.3, p[3], 0.95], [0.65, '#9a7c5c', 0.8], [1, '#5a4c40', 0]]),
     sparks: fire
-      ? g([[0, p[4], 1], [0.25, p[3], 1], [0.7, p[2], 0.95], [1, '#7a2a10', 0]])
-      : g([[0, '#ffffff', 1], [0.25, p[4], 1], [0.7, p[3], 0.95], [1, '#8a5a30', 0]]),
+      ? g([[0, p[4], 1], [0.15, p[3], 1], [0.5, p[2], 1], [1, '#7a2a10', 0]])
+      : g([[0, p[4], 1], [0.15, p[3], 1], [0.5, p[2], 1], [1, '#6a4020', 0]]),
     flecks: fire
       ? g([[0, p[4], 1], [0.3, p[3], 1], [0.8, p[2], 0.9], [1, p[1], 0]])
       : g([[0, '#ffffff', 1], [0.3, p[4], 1], [0.8, p[3], 0.9], [1, p[2], 0]]),
@@ -78,8 +78,8 @@ const emitters: Emitter[] = [
   {
     // Smoke body: the darker mass of the powder cloud, rolling forward off the mouth, slowing and climbing.
     id: 'smoke_shade', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 12,
-    lifetime: [1.5, 1.85], speed: [0.1, 0.5], size: [0.45, 0.8], rotation: [0, 360],
-    bursts: [{ time: 0.01, count: 5 }, { time: 0.05, count: 4 }], shape: { type: 'sphere', radius: 0.15 }, space: 'world',
+    lifetime: [1.5, 1.85], speed: [0.05, 0.22], size: [0.7, 1.0], rotation: [0, 360],
+    bursts: [{ time: 0.01, count: 5 }, { time: 0.05, count: 4 }], shape: { type: 'sphere', radius: 0.1 }, space: 'world',
     velocity: [1.0, 0.12, 0], gravity: -0.35, colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.2, 0.85], [1, 1.6]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
@@ -87,8 +87,8 @@ const emitters: Emitter[] = [
   {
     // Smoke billows: lighter, lit lumps over the body, a little faster, so the cloud has a lit top and a ragged edge.
     id: 'smoke', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 10,
-    lifetime: [1.6, 1.9], speed: [0.15, 0.6], size: [0.35, 0.65], rotation: [0, 360],
-    bursts: [{ time: 0.02, count: 4 }, { time: 0.07, count: 3 }], shape: { type: 'sphere', radius: 0.2 }, space: 'world',
+    lifetime: [1.6, 1.9], speed: [0.05, 0.25], size: [0.55, 0.85], rotation: [0, 360],
+    bursts: [{ time: 0.02, count: 4 }, { time: 0.07, count: 3 }], shape: { type: 'sphere', radius: 0.12 }, space: 'world',
     velocity: [1.2, 0.25, 0], gravity: -0.4, colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.2, 0.85], [1, 1.55]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
@@ -128,12 +128,12 @@ const emitters: Emitter[] = [
   },
   {
     // Sparks: a dense jet of hot grains along the bore, mixed lengths, arcing down and skipping.
-    id: 'sparks', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 36,
-    lifetime: [0.18, 0.45], speed: [0.4, 2.6], size: [0.026, 0.04], bursts: [{ time: 0, count: 20 }, { time: 0.02, count: 12 }],
+    id: 'sparks', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 70,
+    lifetime: [0.3, 0.6], speed: [0.4, 2.4], size: [0.026, 0.042], bursts: [{ time: 0, count: 22 }, { time: 0.05, count: 16 }, { time: 0.1, count: 14 }, { time: 0.16, count: 10 }],
     shape: { type: 'cone', angle: 9, radius: 0.03 }, space: 'world', velocity: [4.6, 0.6, 0], gravity: 6,
     collision: { plane: 'ground', bounce: 0.35, dampen: 0.45, lifetimeLoss: 0.4 }, colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [1, 0.5]],
-    render: { mode: 'stretched', stretch: 0.04, texture: 'soft_circle', blend: 'alpha', intensity: 1.5, order: 1 },
+    render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1.6, order: 1 },
   },
   brake('brake_up', 3.0, 0),
   brake('brake_down', -2.4, 0.01),

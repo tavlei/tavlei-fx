@@ -233,12 +233,12 @@
           {
             "a": 1,
             "color": "#ffb23a",
-            "t": 0.25
+            "t": 0.15
           },
           {
-            "a": 0.95,
+            "a": 1,
             "color": "#ee5a14",
-            "t": 0.7
+            "t": 0.5
           },
           {
             "a": 0,
@@ -495,22 +495,22 @@
         "sparks": [
           {
             "a": 1,
-            "color": "#ffffff",
+            "color": "#fff4e0",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#fff4e0",
-            "t": 0.25
+            "color": "#f2c98a",
+            "t": 0.15
           },
           {
-            "a": 0.95,
-            "color": "#f2c98a",
-            "t": 0.7
+            "a": 1,
+            "color": "#c88a4a",
+            "t": 0.5
           },
           {
             "a": 0,
-            "color": "#8a5a30",
+            "color": "#6a4020",
             "t": 1
           }
         ],
@@ -603,12 +603,12 @@
         360
       ],
       "shape": {
-        "radius": 0.15,
+        "radius": 0.1,
         "type": "sphere"
       },
       "size": [
-        0.45,
-        0.8
+        0.7,
+        1
       ],
       "sizeOverLifetime": [
         [
@@ -626,8 +626,8 @@
       ],
       "space": "world",
       "speed": [
-        0.1,
-        0.5
+        0.05,
+        0.22
       ],
       "velocity": [
         1,
@@ -698,12 +698,12 @@
         360
       ],
       "shape": {
-        "radius": 0.2,
+        "radius": 0.12,
         "type": "sphere"
       },
       "size": [
-        0.35,
-        0.65
+        0.55,
+        0.85
       ],
       "sizeOverLifetime": [
         [
@@ -721,8 +721,8 @@
       ],
       "space": "world",
       "speed": [
-        0.15,
-        0.6
+        0.05,
+        0.25
       ],
       "velocity": [
         1.2,
@@ -1058,12 +1058,20 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 20,
+          "count": 22,
           "time": 0
         },
         {
-          "count": 12,
-          "time": 0.02
+          "count": 16,
+          "time": 0.05
+        },
+        {
+          "count": 14,
+          "time": 0.1
+        },
+        {
+          "count": 10,
+          "time": 0.16
         }
       ],
       "collision": {
@@ -1081,12 +1089,12 @@
         {
           "a": 1,
           "color": "#ffb23a",
-          "t": 0.25
+          "t": 0.15
         },
         {
-          "a": 0.95,
+          "a": 1,
           "color": "#ee5a14",
-          "t": 0.7
+          "t": 0.5
         },
         {
           "a": 0,
@@ -1097,19 +1105,19 @@
       "gravity": 6,
       "id": "sparks",
       "lifetime": [
-        0.18,
-        0.45
+        0.3,
+        0.6
       ],
       "loop": false,
-      "maxParticles": 36,
+      "maxParticles": 70,
       "phase": "impact",
       "rate": 0,
       "render": {
         "blend": "alpha",
-        "intensity": 1.5,
+        "intensity": 1.6,
         "mode": "stretched",
         "order": 1,
-        "stretch": 0.04,
+        "stretch": 0.05,
         "texture": "soft_circle"
       },
       "shape": {
@@ -1119,7 +1127,7 @@
       },
       "size": [
         0.026,
-        0.04
+        0.042
       ],
       "sizeOverLifetime": [
         [
@@ -1134,7 +1142,7 @@
       "space": "world",
       "speed": [
         0.4,
-        2.6
+        2.4
       ],
       "velocity": [
         4.6,
