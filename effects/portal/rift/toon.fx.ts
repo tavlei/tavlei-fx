@@ -36,7 +36,7 @@ const INTRO = 0.35;
 const LOOP_END = 3.35;
 const END = 3.5;
 
-const SLIT_IDS = ['outline', 'edge', 'edge_hi', 'hole'] as const;
+const SLIT_IDS = ['outline', 'edge', 'edge_hi', 'hole', 'deep'] as const;
 
 const gradients = (el: string, p: Palette): Record<string, Gradient> => {
   const g: Record<string, Gradient> = {
@@ -47,7 +47,10 @@ const gradients = (el: string, p: Palette): Record<string, Gradient> => {
     outline: bandsAt([[0, p[0], 1]]),
     edge: bandsAt([[0, outerEdge(el, p), 1]]),
     edge_hi: bandsAt([[0, innerEdge(el, p), 1]]),
-    hole: bandsAt([[0, inside(el, p), 1]]),
+    hole: bandsAt([[0, p[1], 1]]),
+    deep: bandsAt([[0, inside(el, p), 1]]),
+    flash: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+    flash_back: bandsAt([[0, p[0], 1]]),
     specks: bandsAt([[0, specks(el, p), 1], [0.6, p[3], 1]]),
     pull_back: bandsAt([[0, p[0], 1]]),
     pull: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
@@ -81,14 +84,16 @@ const once = (e: Emitter, kind: 'open' | 'shut'): Emitter => ({
   sizeOverLifetime: kind === 'open' ? [[0, 0.05], [0.5, 1.4], [0.75, 0.9], [1, 1]] : [[0, 1], [0.3, 1.12], [1, 0.02]],
 });
 
-const SLIT: Emitter[] = [slit('outline', 0.62, 2), slit('edge', 0.54, 3), slit('edge_hi', 0.44, 4), slit('hole', 0.34, 5)];
+const SLIT: Emitter[] = [
+  slit('outline', 0.62, 2), slit('edge', 0.54, 3), slit('edge_hi', 0.44, 4), slit('hole', 0.34, 5), slit('deep', 0.2, 5),
+];
 
 /** Jagged teeth: hard stars a little wider than the slit, behind it, climbing its length and turning at random, so
  * their points poke out of both sides as a torn, crawling edge (a dark tooth layer and an edge-colour one). */
-const JAG_LIFE = 0.6;
+const JAG_LIFE = 0.3;
 const jags = (id: string, size: Emitter['size'], order: number): Emitter => ({
-  id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 16,
-  lifetime: JAG_LIFE, speed: 0, size, rate: 20, bursts: [{ time: 0, count: 12 }], rotation: [0, 360],
+  id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 24,
+  lifetime: JAG_LIFE, speed: 0, size, rate: 48, bursts: [], rotation: [0, 360],
   shape: { type: 'sphere', radius: 0.02 }, space: 'local', velocity: [0, (2 * MID - 0.1) / JAG_LIFE, 0],
   colorOverLifetime: [],
   sizeOverLifetime: [[0, 0.2], [0.15, 1], [0.85, 1], [1, 0.2]],
@@ -107,7 +112,19 @@ const pull = (id: string, size: Emitter['size'], order: number): Emitter => ({
   render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order },
 });
 
+const flash = (id: string, size: number, order: number): Emitter => ({
+  id, phase: 'intro', anchor: 'source', loop: false, maxParticles: 1,
+  lifetime: 0.24, speed: 0, size, rate: 0, bursts: [{ time: 0, count: 1 }],
+  shape: { type: 'point' }, space: 'local', velocity: [0, MID / 0.15, 0], colorOverLifetime: [],
+  sizeOverLifetime: [[0, 0.3], [0.3, 1.1], [0.65, 0.75], [1, 0]],
+  render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order },
+});
+
 const emitters: Emitter[] = [
+  // Opening flash: a pale ray burst behind the slit that sweeps up it as it unzips, pops wide and pinches away; a
+  // dark copy just behind it keeps the rays readable on a light background.
+  flash('flash_back', 1.42, -2),
+  flash('flash', 1.25, -1),
   ...SLIT.map((e) => once(e, 'open')),
   pull('pull_back', [0.11, 0.14], 6),
   pull('pull', [0.08, 0.1], 7),
