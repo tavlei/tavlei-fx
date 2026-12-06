@@ -33,7 +33,7 @@ jobs:
       id: beam/pillar
       style: toon
     renderedHash: 2ee63144062116c747ed731ca3154608f9fe1431060affc8b424be85a8155b6f
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: toon
