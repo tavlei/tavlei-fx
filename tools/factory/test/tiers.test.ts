@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { writeRecord, type CriticScores, type Review, type VariantKey } from '../src/records';
 import { fxHash, variantPath } from '../src/repo';
-import { AUDIT_AT, AUDIT_REPORT, OVERRIDES, computeTiers, parseAudit, scoreTier, tierOf, tiersJson, type RulesWithTiers } from '../src/tiers';
+import { ESCALATED_PICKS, AUDIT_AT, AUDIT_REPORT, OVERRIDES, computeTiers, parseAudit, scoreTier, tierOf, tiersJson, type RulesWithTiers } from '../src/tiers';
 import { run } from '../src/commands/tiers';
 import { result } from './helpers';
 import rulesJson from '../rules.json';
@@ -44,6 +44,41 @@ describe('tier thresholds (rules.json "tiers", guesses)', () => {
     expect(tierOf(sc([8, 8, 8, 8, 8, 8]), true, RULES)).toBe('B');
     expect(tierOf(sc([7, 7, 7, 7, 7, 6]), true, RULES)).toBe('B');
     expect(tierOf(sc([6, 6, 6, 6, 5, 5]), true, RULES)).toBe('C');
+  });
+});
+
+describe('owner-approved escalated variants', () => {
+  it.each([
+    [[7, 7, 7, 7, 7, 6], 'A'], // mean 6.8
+    [[8, 8, 8, 8, 8, 8], 'S'],
+    [[7, 8, 7, 8, 7, 8], 'S'], // mean 7.5, none below 7
+    [[9, 9, 9, 9, 9, 6], 'A'], // mean 8.5 but a 6: not S
+    [[6, 7, 6, 7, 6, 7], 'A'], // mean 6.5
+    [[6, 6, 6, 6, 6, 7], 'B'], // mean 6.2
+    [[6, 6, 6, 6, 5, 5], 'C'], // mean 5.7
+  ])('%j -> %s', (v, t) => {
+    expect(tierOf(sc(v), true, RULES, true)).toBe(t);
+  });
+  it('mean 6.8 approved lands in A, unapproved stays B', () => {
+    expect(tierOf(sc([7, 7, 7, 7, 7, 6]), true, RULES, true)).toBe('A');
+    expect(tierOf(sc([7, 7, 7, 7, 7, 6]), true, RULES, false)).toBe('B');
+    expect(tierOf(sc([7, 7, 7, 7, 7, 6]), true, RULES)).toBe('B');
+  });
+  it('computeTiers reads yes in picks/escalated.yaml at the current hash; no, rework and an old hash do not count', () => {
+    const f = fixture();
+    const yes = f.k('yes'), no = f.k('no'), old = f.k('old'), plain = f.k('plain');
+    const sixEight = [7, 7, 7, 7, 7, 6];
+    const hy = f.effect(yes), hn = f.effect(no), ho = f.effect(old, '{"v":2}'), hp = f.effect(plain);
+    for (const [k, h] of [[yes, hy], [no, hn], [old, 'oldhash'], [plain, hp]] as const) f.rev(k, h === 'oldhash' ? ho : h, 3, sixEight, BEFORE);
+    writeRecord(join(f.root, 'factory/batches/b1.yaml'), { v: 1, batch: 'b1', style: 'toon', created: '2026-12-05T00:00:00Z', branch: 'b1', localFilter: 'on', jobs: [yes, no, old, plain].map((key) => ({ key, cells: [], state: 'escalated', rounds: 3 })) });
+    const pick = (key: VariantKey, fxHash: string, verdict: 'yes' | 'no') => ({ effect: key.id, style: key.style, fxHash, verdict, note: 'owner approved on the escalation page 06.12', at: AFTER });
+    writeRecord(join(f.root, ESCALATED_PICKS), { v: 1, batch: 'escalated', picker: 'owner', picks: [pick(yes, hy, 'yes'), pick(no, hn, 'no'), pick(old, 'stale-hash', 'yes')] });
+    const lib = computeTiers(f.root);
+    const t = (key: VariantKey) => lib.entries.find((e) => e.id === key.id)!;
+    expect(t(yes)).toMatchObject({ tier: 'A', escalated: true, approved: true });
+    expect(t(no)).toMatchObject({ tier: 'B', approved: false });
+    expect(t(old)).toMatchObject({ tier: 'B', approved: false });
+    expect(t(plain)).toMatchObject({ tier: 'B', approved: false });
   });
 });
 

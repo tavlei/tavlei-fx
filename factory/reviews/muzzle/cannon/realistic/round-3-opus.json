@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-06T11:18:10.700Z",
+  "critic": "opus",
+  "fxHash": "8599a6e1c271d66adffb3e6a385a6c85cfdf6a190ede87cdc5dc3d6d946af34d",
+  "key": {
+    "id": "muzzle/cannon",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/cannon",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The flash is a forward cone (frame 1) and the sparks are now a dense directional jet that arcs down under gravity (frames 2-4). Smoke stays one soft mass, drifts and fades to empty by frame 12, with clean fast-in slow-out timing.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

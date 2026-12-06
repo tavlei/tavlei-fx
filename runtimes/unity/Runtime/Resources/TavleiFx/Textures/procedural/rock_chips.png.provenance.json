@@ -1,0 +1,23 @@
+{
+  "asset": "rock_chips.png",
+  "kind": "procedural sprite atlas (code-drawn angular rock chips and shards, greyscale value + alpha)",
+  "generator": {
+    "script": "tools/textures/procedural/rock_chips.py",
+    "tool": "Python + Pillow, deterministic, no inputs",
+    "args": [
+      "--seed",
+      "11"
+    ]
+  },
+  "seed": 11,
+  "procedural": true,
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-06",
+  "atlas": {
+    "cols": 4,
+    "rows": 4,
+    "frames": 16,
+    "cell": 128
+  }
+}
