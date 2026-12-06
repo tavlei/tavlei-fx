@@ -33,8 +33,8 @@ jobs:
       id: status/poison
       style: realistic
     renderedHash: b5d65ecf84750afc4a4c6adfc5cd4cb63ecc642ae1bc5558c0e157dd71a6b052
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - environment_loop/fireflies:nature:realistic:idle
     checks:
@@ -162,8 +162,8 @@ jobs:
       id: smoke_cloud/dust
       style: realistic
     renderedHash: b7a4ad18dd40a1af717404933e6e61306ea5e90fe68846a244ae72e579aac824
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - smoke_cloud/steam:water:realistic:basic
     checks:
@@ -258,8 +258,8 @@ jobs:
       id: beam/tether
       style: realistic
     renderedHash: c2adb36de424dd65efed27a2bbf3c4a52823b953848f151874c1111b474dd47f
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - status/freeze:ice:realistic:basic
     checks:
@@ -290,8 +290,8 @@ jobs:
       id: status/freeze
       style: realistic
     renderedHash: 3a90735cbf1a54ff3b03276ee8e08fa44c4b02cacc50d0ca75c49a4ab4907f91
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - weather/snow:ice:realistic:idle
     checks:
