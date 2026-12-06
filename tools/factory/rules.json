@@ -26,10 +26,10 @@
   "tiers": {
     "status": "guess",
     "source": "guess (Claude, 06.12): nobody set these numbers; the owner may change them",
-    "S": { "minMean": 7.5, "minEach": 7 },
+    "S": { "minMean": 7.3, "minEach": 7 },
     "B": { "minMean": 6.0 },
     "hiddenByDefault": ["C"],
-    "note": "S: mean >= 7.5 (owner 06.12: more S) and no criterion below 7. A: the critic pass rule above (criticPasses). B: not A, mean >= 6.0; escalated and failed effects ship marked B. C: mean below 6.0, hidden by default. No Opus review: unrated."
+    "note": "S: mean >= 7.3 (owner 06.12: more S) and no criterion below 7. A: the critic pass rule above (criticPasses). B: not A, mean >= 6.0; escalated and failed effects ship marked B. C: mean below 6.0, hidden by default. No Opus review: unrated."
   },
   "filterRetryMax": 5,
   "filterRetryMaxSource": "guess (Claude, 06.12): Jev/local rejects per Opus round before the job goes to Opus anyway"

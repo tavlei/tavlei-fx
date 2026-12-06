@@ -13,8 +13,8 @@ const RULES = rulesJson as unknown as RulesWithTiers;
 const sc = (v: number[]): CriticScores => result(1, v).scores;
 
 describe('tier thresholds (rules.json "tiers", guesses)', () => {
-  it('keeps the agreed numbers: S mean 7.5 with no criterion below 7, B mean 6.0, C hidden', () => {
-    expect(RULES.tiers.S).toEqual({ minMean: 7.5, minEach: 7 });
+  it('keeps the agreed numbers: S mean 7.3 with no criterion below 7, B mean 6.0, C hidden', () => {
+    expect(RULES.tiers.S).toEqual({ minMean: 7.3, minEach: 7 });
     expect(RULES.tiers.B).toEqual({ minMean: 6.0 });
     expect(RULES.tiers.hiddenByDefault).toEqual(['C']);
     expect((rulesJson as { tiers: { status: string } }).tiers.status).toBe('guess');
@@ -23,7 +23,8 @@ describe('tier thresholds (rules.json "tiers", guesses)', () => {
     [[8, 8, 8, 8, 8, 8], 'S'],
     [[9, 9, 9, 7, 7, 7], 'S'], // mean 8.0, lowest 7
     [[8, 8, 8, 8, 8, 7], 'S'], // mean 7.8, lowest 7
-    [[8, 7, 7, 7, 7, 8], 'A'], // mean 7.3: below the S mean
+    [[8, 7, 7, 7, 7, 8], 'S'], // mean 7.33
+    [[8, 7, 7, 7, 7, 7], 'A'], // mean 7.17: below the S mean
     [[10, 10, 10, 9, 6, 8], 'A'], // mean 8.8 but a 6: not S
     [[7, 7, 7, 7, 7, 7], 'A'], // the pass rule's floor
     [[6, 8, 8, 8, 8, 8], 'B'], // mean 7.7 but readability 6 fails the pass rule
@@ -86,7 +87,7 @@ describe('computeTiers', () => {
     f.rev(esc, f.effect(esc), 3, [8, 8, 8, 8, 8, 6], BEFORE);
     f.rev(aud, f.effect(aud), 1, [8, 8, 8, 8, 8, 8], BEFORE); // audit newer -> audit score
     f.rev(fixed, f.effect(fixed, '{"old":1}'), 1, [7, 7, 7, 7, 7, 7], BEFORE);
-    f.rev(fixed, f.effect(fixed, '{"new":1}'), 2, [7, 7, 8, 8, 7, 7], AFTER); // fixed after the audit -> audit stale
+    f.rev(fixed, f.effect(fixed, '{"new":1}'), 2, [7, 7, 8, 7, 7, 7], AFTER); // fixed after the audit -> audit stale
     f.rev(ov, f.effect(ov), 1, [6, 6, 6, 6, 6, 5], BEFORE);
     f.effect(st, '{"v":1}');
     f.rev(st, 'oldhash', 1, [7, 7, 7, 7, 7, 7], BEFORE);
@@ -101,7 +102,7 @@ describe('computeTiers', () => {
     expect(t(un)).toMatchObject({ tier: 'unrated', mean: null, source: null });
     expect(t(esc)).toMatchObject({ tier: 'B', escalated: true });
     expect(t(aud)).toMatchObject({ tier: 'B', source: 'audit', mean: 6 });
-    expect(t(fixed)).toMatchObject({ tier: 'A', source: 'opus', mean: 7.3 });
+    expect(t(fixed)).toMatchObject({ tier: 'A', source: 'opus', mean: 7.2 });
     expect(t(ov)).toMatchObject({ tier: 'B', computed: 'C', override: { by: 'owner', note: 'keeps the look' } });
     expect(t(st)).toMatchObject({ tier: 'A', stale: true });
     expect(lib.counts).toEqual({ S: 1, A: 3, B: 3, C: 0, unrated: 1 });

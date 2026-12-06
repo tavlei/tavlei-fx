@@ -4,15 +4,15 @@
   "rules": {
     "status": "guess",
     "source": "Claude, 06.12: nobody set these thresholds (tools/factory/rules.json \"tiers\")",
-    "S": "mean >= 7.5 and no criterion below 7",
+    "S": "mean >= 7.3 and no criterion below 7",
     "A": "the critic pass rule: mean >= 7.0, each >= 6, readability and technical >= 7",
     "B": "not A (failed or escalated), mean >= 6.0; ships marked B",
     "C": "mean below 6.0; hidden by default",
     "unrated": "no Opus critic review"
   },
   "counts": {
-    "S": 29,
-    "A": 120,
+    "S": 45,
+    "A": 104,
     "B": 46,
     "C": 4,
     "unrated": 48
@@ -97,7 +97,7 @@
     {
       "id": "aura/flame",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 7,
@@ -418,7 +418,7 @@
     {
       "id": "dash/afterimage",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 7,
@@ -490,7 +490,7 @@
     {
       "id": "death/ash",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 7,
@@ -877,7 +877,7 @@
     {
       "id": "explosion/magic",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 7,
@@ -1140,7 +1140,7 @@
     {
       "id": "impact/blunt",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 8,
@@ -1324,7 +1324,7 @@
     {
       "id": "impact_surface/bullet",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 7,
@@ -1425,7 +1425,7 @@
     {
       "id": "line_wave/fissure",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 7,
@@ -1497,7 +1497,7 @@
     {
       "id": "loot_beam/epic",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 8,
@@ -1963,7 +1963,7 @@
     {
       "id": "portal/ground",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 8,
@@ -2306,7 +2306,7 @@
     {
       "id": "screen/speed_lines",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 8,
@@ -2573,7 +2573,7 @@
     {
       "id": "slash/claw",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 8,
@@ -2984,7 +2984,7 @@
     {
       "id": "splash/drip",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 8,
@@ -3468,7 +3468,7 @@
     {
       "id": "status/sleep",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 8,
@@ -3540,7 +3540,7 @@
     {
       "id": "summon/rise",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 8,
@@ -3713,7 +3713,7 @@
     {
       "id": "vortex/whirlpool",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 8,
@@ -3958,7 +3958,7 @@
     {
       "id": "world_ui/ping",
       "style": "toon",
-      "tier": "A",
+      "tier": "S",
       "mean": 7.3,
       "scores": {
         "readability": 8,

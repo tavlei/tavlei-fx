@@ -10,7 +10,7 @@ at 4ea50f7 (b022 merged; b023/b024 not included).
 
 | Tier | Rule | Shown by default |
 |---|---|---|
-| S | critic mean >= 7.5 and no criterion below 7 (lowered from 8.0 on the owner's word, 06.12) | yes |
+| S | critic mean >= 7.3 and no criterion below 7 (lowered from 8.0 via 7.5 on the owner's word, 06.12) | yes |
 | A | passed: the factory pass rule (`criticPasses`: mean >= 7.0, each >= 6, readability and technical >= 7) | yes |
 | B | not A (failed or escalated) and mean >= 6.0; ships marked B | yes |
 | C | mean below 6.0 | no |
@@ -36,10 +36,10 @@ at 4ea50f7 (b022 merged; b023/b024 not included).
 
 | Style | S | A | B | C | unrated | Total |
 |---|---|---|---|---|---|---|
-| toon | 29 | 112 | 35 | 4 | 6 | 186 |
+| toon | 45 | 96 | 35 | 4 | 6 | 186 |
 | realistic | 0 | 8 | 11 | 0 | 34 | 53 |
 | stylized_realistic | 0 | 0 | 0 | 0 | 8 | 8 |
-| **all** | **29** | **120** | **46** | **4** | **48** | **247** |
+| **all** | **45** | **104** | **46** | **4** | **48** | **247** |
 
 - B: 46, of them 43 escalated and 3 failed after the critic (impact/blunt realistic 6.2, impact/flash realistic 6.7,
   vortex/whirlwind toon 6.7 from its audit-critic review).
