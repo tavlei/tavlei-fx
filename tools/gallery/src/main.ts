@@ -9,6 +9,8 @@ import { cameraFor, viewFor } from '../../render/src/view';
 import rigJson from '../../../spec/render-rig.json';
 import type { EffectEntry } from './listing';
 import { applyFilter, hasFilter, parseFilter } from './filter';
+import { TIER_NAMES, applyTierFilter, parseTierFilter, tierParam, type TierName } from './tier-filter';
+import type { TierMap } from './tiers-api';
 
 const FILTER = parseFilter(location.search);
 if (FILTER.embed) document.body.classList.add('embed');
@@ -167,6 +169,10 @@ class Cell {
 }
 
 // ---------- state ----------
+// Quality tiers of main's effects (/api/tiers); pending effects have none yet (shown as unrated).
+let tiers: TierMap = {};
+let wantTiers = parseTierFilter(location.search);
+const tierOf = (e: EffectEntry): TierName | undefined => (e.pending ? undefined : tiers[e.key]?.tier);
 type Card = { cell: Cell; el: HTMLElement; sig: string };
 const cards = new Map<string, Card>();
 let big: Card | null = null;
@@ -214,11 +220,26 @@ function makeCard(e: EffectEntry, fx: Fxir): Card {
     tag.title = 'Ветка: ещё не в main';
     id.after(tag);
   }
+  const badge = document.createElement('span');
+  badge.className = 'tier';
+  id.before(badge);
   view.onclick = () => openBig(card);
   const card: Card = { cell, el, sig: sig(e) };
+  setBadge(card);
   showError(card);
   io.observe(view);
   return card;
+}
+
+/** Tier badge of a card: S/A/B/C, or "?" for unrated (and pending) effects. */
+function setBadge(c: Card): void {
+  const b = c.el.querySelector<HTMLElement>('.tier');
+  if (!b) return;
+  const t = tierOf(c.cell.entry) ?? 'unrated';
+  const info = c.cell.entry.pending ? undefined : tiers[c.cell.entry.key];
+  b.textContent = t === 'unrated' ? '?' : t;
+  b.dataset.tier = t;
+  b.title = t === 'unrated' ? 'Без оценки критика' : `Уровень ${t}: среднее ${info?.mean ?? '?'}${info?.escalated ? ', застрял у критика' : ''} (пороги угаданные)`;
 }
 
 function showError(c: Card): void {
@@ -243,7 +264,9 @@ async function sync(): Promise<void> {
   if (syncing) return;
   syncing = true;
   try {
-    const list = applyFilter((await (await fetch('/api/effects', { cache: 'no-store' })).json()) as EffectEntry[], FILTER);
+    tiers = (await (await fetch('/api/tiers', { cache: 'no-store' })).json()) as TierMap;
+    const all = applyFilter((await (await fetch('/api/effects', { cache: 'no-store' })).json()) as EffectEntry[], FILTER);
+    const list = applyTierFilter(all, wantTiers, tierOf);
     const ids = new Set(list.map(idOf));
     for (const [id, c] of cards) {
       if (!ids.has(id)) {
@@ -271,6 +294,7 @@ async function sync(): Promise<void> {
       cards.set(id, card);
       if (!old) card.el.dataset.new = '1';
     }
+    for (const c of cards.values()) setBadge(c);
     layout(list);
     $('count').textContent = `${list.filter((e) => !e.pending).length} в main, ${list.filter((e) => e.pending).length} на проверке`;
     $('status').textContent = '';
@@ -323,6 +347,29 @@ function layout(list: EffectEntry[]): void {
   }
   grid.replaceChildren(frag);
 }
+
+// ---------- tier filter ----------
+const tierSelect = $<HTMLSelectElement>('tier-filter');
+const TIER_OPTIONS: [string, TierName[]][] = [
+  ['Уровни: S, A, B (без C)', ['S', 'A', 'B', 'unrated']],
+  ['Только S', ['S']],
+  ['S и A', ['S', 'A']],
+  ['Только B', ['B']],
+  ['Только C', ['C']],
+  ['Без оценки', ['unrated']],
+  ['Все уровни', [...TIER_NAMES]],
+];
+for (const [label, want] of TIER_OPTIONS) tierSelect.add(new Option(label, tierParam(want)));
+tierSelect.value = tierParam(wantTiers);
+if (tierSelect.selectedIndex < 0) tierSelect.add(new Option(`Уровни: ${wantTiers.join(', ')}`, tierParam(wantTiers), true, true));
+tierSelect.onchange = () => {
+  wantTiers = parseTierFilter(`?tier=${tierSelect.value}`);
+  const u = new URL(location.href);
+  if (tierSelect.value) u.searchParams.set('tier', tierSelect.value);
+  else u.searchParams.delete('tier');
+  history.replaceState(null, '', u);
+  void sync();
+};
 
 // ---------- big view ----------
 const bigEl = $('big');

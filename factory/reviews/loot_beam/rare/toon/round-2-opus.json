@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:56:08.363Z",
+  "critic": "opus",
+  "fxHash": "70c583de53e0c5379cbf489bf8f3a85c01a799dc8afe692f47078ef9de576fbd",
+  "key": {
+    "id": "loot_beam/rare",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "loot_beam/rare",
+    "fixes": [
+      {
+        "change": "Replace the soft grey noise shading on the beam column with a hard-stepped 2-3 band ramp (bright centre band, mid band, darker edge band) so no smooth gradient remains inside the beam (frames 2-10)",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Lower the beam's overall value toward the top and edges so the base star stays the single brightest point; the whole column is near-white now (frames 2-10) and washes into the light background (light frames 2-10)",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Move the soft floor light pool under the beam base or make it a banded decal; it sits detached below the beam as a smooth blur (frames 2-10), and keep the base ground ripple alive through the loop instead of dropping out after frame 6",
+        "criterion": "technical",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "The pillar grows in (frame 1), loops with rising star sparks and a crisp base star (frames 2-10) and collapses in the outro (frames 11-12), so role and timing read well. The beam column is shaded with soft smooth grey noise rather than hard bands (frames 2-10, clearest in frame 5), which reads realistic, and on the light sheet it washes out to a near-white shape held only by grey edges (light frames 2-10). The floor glow is a smooth blur detached from the beam base (frames 2-10) and the base ripple vanishes from frame 7 on.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 4,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

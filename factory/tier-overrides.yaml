@@ -1,0 +1,10 @@
+# Owner overrides of the quality tiers (`npm run factory -- tiers`). An override wins over the computed tier;
+# tiers.json keeps the computed one as `computed`. Example:
+#   - effect: projectile/bolt
+#     style: toon
+#     tier: A          # S, A, B or C
+#     note: reads well in the game, keep it in A
+#     by: Danila
+#     at: "2026-12-06"
+v: 1
+overrides: []

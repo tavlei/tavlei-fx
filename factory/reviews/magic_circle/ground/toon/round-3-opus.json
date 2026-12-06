@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:39:15.162Z",
+  "critic": "opus",
+  "fxHash": "4eda279e2c8a529d4347b058a5cb2b917e0d1e1e994554f5e55db7a1ada423ba",
+  "key": {
+    "id": "magic_circle/ground",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/ground",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear banded disc with an 8-point star and warm-white core, scale pop in frame 2 settling by 3-4 and a shrink-out in 12; reads on both backgrounds (frames 2-10). Layering is thin: disc, star, core and a few sparks, the inner ring pulse (frames 5, 7, 9) is the only motion inside the loop. On the light sheet frames 11-12 the fading layers show through each other as a grey translucent stack, and frame 10 has a dull grey inner ring band (minor).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

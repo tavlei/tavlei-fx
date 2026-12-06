@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:22:27.545Z",
+  "critic": "opus",
+  "fxHash": "62c58474788703d3b45d59dba9267b0870cb0090ada35fcc93c404e8b56e1e93",
+  "key": {
+    "id": "nova/ring",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "nova/ring",
+    "fixes": [
+      {
+        "change": "keep the ring expanding fast after frame 5 and thin/fade it out by frame 8; it holds almost the same size from frame 5 to 8",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "fix the stair-stepped, blurred ring edge in frames 6-8 (hard alpha clip at higher mask resolution)",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "drop the radial gradient highlight in the dark disc (frames 5-7) and lower the disc opacity so the ring, not the navy plate, carries the shape",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Good beat order: contracting telegraph ring (frames 1-2), white star flash (frame 3), ring burst with sparks (frames 4-6), decal fade (frames 9-10). But the ring barely grows after frame 5 and holds until frame 8, its edge is aliased and blurred in frames 6-8, and the navy disc with a smooth centre highlight (frames 5-7) reads as a flat plate.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

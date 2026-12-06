@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:22:25.292Z",
+  "critic": "opus",
+  "fxHash": "507442444f5294ac0823864121e256dd9210f14fe6cc73ab61ff134fa3e38949",
+  "key": {
+    "id": "portal/vertical",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "portal/vertical",
+    "fixes": [
+      {
+        "change": "add visible swirl motion or pulse in the inner disc between frames 2-11; the portal reads nearly static across the hold",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "replace the soft blurred halo on the outer rim (frames 2-11, dark smear on light bg) with a hard 1-2 px outline band",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "reduce overlapping crescents in the centre (frames 3,4,8) so the inner core reads as one shape",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clear vertical portal disc in every frame 2-11 with an opening scale pop in frame 1 and a close in frame 12, readable on the light sheet. The outer rim has a soft blurred halo (frames 2-11; a grey smear on the light sheet) instead of a hard edge, and the overlapping crescents make the centre muddy in frames 3, 4 and 8. Motion across the hold (frames 2-11) is small, so the loop feels static.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

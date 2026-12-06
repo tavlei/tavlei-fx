@@ -1,0 +1,18 @@
+[
+ {
+  "id": "fire_burst_w6a",
+  "seeds": [
+   801,
+   802
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a burst of real fire from a fuel explosion, dense rolling flame with sharp edges. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small white-yellow fireball swells from the centre, then it rolls outward in turbulent curls and cools to dull orange, finally the flame dies and leaves grey-brown soot smoke that thins out and disappears completely into the black. Blackbody colours only: white-yellow, then orange, then dark red edges, then grey-brown soot. The black around the fire stays completely dark right up to its edge. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "flame_stream_loop_w6a",
+  "seeds": [
+   801,
+   802
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a steady stream of fire shot from a flamethrower, a long horizontal jet of flame from the left side to the right. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The jet pours out steadily from the left, the flame rolls and swirls as it travels right and widens into turbulent curls that break up into dark smoke at its far end. The motion repeats steadily at constant size, the last second looks like the first. Bright yellow-white near the nozzle, orange in the middle, dark red and sooty at the end, sharp turbulent edges, the black around it stays dark. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ }
+]

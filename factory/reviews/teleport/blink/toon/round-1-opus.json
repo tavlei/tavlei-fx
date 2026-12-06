@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:00:34.775Z",
+  "critic": "opus",
+  "fxHash": "ee4e69973c8cdd54b86ece528f14ed583daa42a4db91a01f557a8601060ce6f5",
+  "key": {
+    "id": "teleport/blink",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "teleport/blink",
+    "fixes": [
+      {
+        "change": "Add a link between departure and arrival (a short banded streak or rising wisps travelling right) so the blink reads as one move, not two separate puffs (frames 3-5).",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      },
+      {
+        "change": "Scale up the departure ring and streaks by ~1.5x; the departure is small and thin next to the arrival ring (frames 1-3 vs 6).",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "Replace the soft purple ground glow under both points with a hard-stepped ring decal or remove it (frames 3-6).",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Departure (frames 1-4) and arrival (flash frame 5, ring frame 6, puffs frames 7-11) are both legible and read on the light sheet with outlines. Nothing connects the two points, so it reads as two small unrelated pops, and the departure is noticeably smaller than the arrival (frames 1-3 vs 6). The ground glow is a soft smooth blob, off-style for toon (frames 3-6).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:07:54.885Z",
+  "critic": "opus",
+  "fxHash": "0d969d57a87778aad1c1f912f0dc4cbae99415564d1468a56d0a357e4a372c5b",
+  "key": {
+    "id": "magic_circle/summon",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/summon",
+    "fixes": [
+      {
+        "change": "Replace the soft blurred halo in frames 2-3 with a hard-edged ring that steps out in 2 bands; on light (frame 3) it reads as a grey smear.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "Hard alpha-clip the disc rim; it is feathered and stair-stepped in frames 2-11.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "Keep the top rising ring tied to the disc at the end: in frame 12 a ring floats alone above a shrunken disc.",
+        "criterion": "readability",
+        "layer": "rings"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Good focal point: the white-warm star core is the brightest element and the rising rings give vertical motion (frames 4-10). The burst halo in frames 2-3 is a smooth gradient smear (muddy dark purple on dark, grey on light in frame 3), and the disc rim is blurred and aliased throughout (frames 2-11). Frame 12 leaves a lone ring hovering over a small disc.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -80,7 +80,16 @@ def shrink(rgba: np.ndarray, rgb_bits: int = 6) -> np.ndarray:
     return out
 
 
-def build(src: Path, out: Path, cols: int, rows: int, cell: int, command: str | None = None, rgb_bits: int = 8) -> dict:
+def grey(rgba: np.ndarray) -> np.ndarray:
+    """Drop hue and saturation, keep brightness (Rec. 709 weights on the stored values) and alpha: a neutral texture
+    (smoke, water, dust, sparks) that the engine tints."""
+    out = rgba.copy()
+    y = 0.2126 * rgba[..., 0] + 0.7152 * rgba[..., 1] + 0.0722 * rgba[..., 2]
+    out[..., :3] = np.clip(y + 0.5, 0, 255).astype(np.uint8)[..., None]
+    return out
+
+
+def build(src: Path, out: Path, cols: int, rows: int, cell: int, command: str | None = None, rgb_bits: int = 8, to_grey: bool = False) -> dict:
     stem = src.with_suffix("")
     meta = json.loads(Path(f"{stem}.json").read_text(encoding="utf8"))
     prov = json.loads(Path(f"{stem}.provenance.json").read_text(encoding="utf8"))
@@ -90,6 +99,8 @@ def build(src: Path, out: Path, cols: int, rows: int, cell: int, command: str | 
     n_out = cols * rows
     loop = bool(meta.get("loop", False))
     picked = resize_cells(cells[pick_frames(n_in, n_out, loop)], cell)
+    if to_grey:
+        picked = grey(picked)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(shrink(atlas(picked, cols, rows), rgb_bits), "RGBA").save(out, optimize=True, compress_level=9)
@@ -98,7 +109,7 @@ def build(src: Path, out: Path, cols: int, rows: int, cell: int, command: str | 
         **prov,
         "asset": out.name,
         "derived_from": {"file": src.name, "sha256": hashlib.sha256(src.read_bytes()).hexdigest()},
-        "library_post": command or f"tools/textures/video/atlas_to_library.py {src.name} {out.as_posix()} --cols {cols} --rows {rows} --cell {cell} --rgb-bits {rgb_bits}",
+        "library_post": command or f"tools/textures/video/atlas_to_library.py {src.name} {out.as_posix()} --cols {cols} --rows {rows} --cell {cell} --rgb-bits {rgb_bits}{' --grey' if to_grey else ''}",
         "flipbook": {"cols": cols, "rows": rows, "frames": n_out, "cell": cell, "fps": out_fps(float(meta["fps"]), n_in, n_out), "loop": loop, "alpha": "straight"},
     }
     Path(f"{out}.provenance.json").write_text(json.dumps(prov, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
@@ -113,9 +124,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rows", type=int, default=8)
     ap.add_argument("--cell", type=int, default=128)
     ap.add_argument("--rgb-bits", type=int, default=6, help="colour bits per channel kept (alpha keeps 8)")
+    ap.add_argument("--grey", action="store_true", help="store brightness only (neutral texture, tinted in the engine)")
     a = ap.parse_args(argv)
-    cmd = f"tools/textures/video/atlas_to_library.py {a.src.name} {a.out.as_posix()} --cols {a.cols} --rows {a.rows} --cell {a.cell} --rgb-bits {a.rgb_bits}"
-    prov = build(a.src, a.out, a.cols, a.rows, a.cell, cmd, a.rgb_bits)
+    cmd = f"tools/textures/video/atlas_to_library.py {a.src.name} {a.out.as_posix()} --cols {a.cols} --rows {a.rows} --cell {a.cell} --rgb-bits {a.rgb_bits}{' --grey' if a.grey else ''}"
+    prov = build(a.src, a.out, a.cols, a.rows, a.cell, cmd, a.rgb_bits, a.grey)
     print(f"{a.out} {a.out.stat().st_size // 1024} KiB {json.dumps(prov['flipbook'])}")
     return 0
 

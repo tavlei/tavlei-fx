@@ -187,3 +187,41 @@ describe('emitter shapes fill their volume or area (FXIR shape; Unity shape modu
     }
   });
 });
+
+describe('a death-spawned sub particle is drawn with its ramp from its first frame (no white frame)', () => {
+  // The sub ramp is a constant dark red at alpha 0.5; quarks' start colour is white (intensity) at alpha 1. A sub
+  // particle that reaches the batch buffers before its colour/size behaviours ran draws as a full white sprite.
+  const red = [{ t: 0, color: '#800000', a: 0.5 }, { t: 1, color: '#800000', a: 0.5 }];
+  const parent = () =>
+    em({ id: 'spark', phase: 'impact', loop: true, lifetime: 0.25, rate: 20, bursts: [], speed: 0, maxParticles: 100, subEmitters: [{ trigger: 'death', emitter: 'pop' }] });
+  const kid = () => pop({ colorOverLifetime: red, size: 0.2, sizeOverLifetime: [[0, 0.5], [1, 0.5]], bursts: [{ time: 0, count: 2 }] });
+
+  /** Every sub particle state that would be drawn after a step (what `flush` copies into the batch). */
+  function drawn(order: 'parent-first' | 'sub-first') {
+    const ems = order === 'parent-first' ? [parent(), kid()] : [kid(), parent()];
+    const fx = effect(ems, 1);
+    const inst = playFx(fx, { from: [0, 1, 0], to: [0, 1, 0] });
+    new THREE.Scene().add(inst.object);
+    const s = systems(inst)[fx.emitters.findIndex((e) => e.id === 'pop')]!;
+    const out: { r: number; g: number; a: number; size: number }[] = [];
+    for (let i = 0; i < 60; i++) {
+      inst.step(DT);
+      for (let k = 0; k < s.particleNum; k++) {
+        const p = s.particles[k]!;
+        out.push({ r: p.color.x, g: p.color.y, a: p.color.w, size: p.size.x });
+      }
+    }
+    return out;
+  }
+
+  for (const order of ['parent-first', 'sub-first'] as const)
+    it(`${order}: colour, alpha and size follow the sub ramp on every drawn frame`, () => {
+      const d = drawn(order);
+      expect(d.length).toBeGreaterThan(20);
+      for (const p of d) {
+        expect(p.g).toBeLessThan(0.01); // white has green
+        expect(p.a).toBeCloseTo(0.5, 5);
+        expect(p.size).toBeCloseTo(0.1, 5);
+      }
+    });
+});
