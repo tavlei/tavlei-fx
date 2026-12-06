@@ -131,8 +131,8 @@ jobs:
       id: impact/ricochet
       style: toon
     renderedHash: 1e4b01b3a3794ed9ecac591e80d9953299d3b171883b8544293803bda9356c34
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - explosion/airburst:fire:toon:damage
       - explosion/airburst:physical:toon:damage
