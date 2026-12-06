@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:44:57.323Z",
+  "critic": "opus",
+  "fxHash": "785061ef539c0f5af3ee07c80fad79530e19d51bfd95ff1d03efc35c7a60d068",
+  "key": {
+    "id": "status/poison",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/poison",
+    "fixes": [
+      {
+        "change": "on the light sheet the cloud is a dark grey-green smudge and bubbles vanish (frames 3-12): add a lit top side and a more saturated sickly-yellow-green value on the thin edges; give bubbles a dark rim so they read on light",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "frame 1 opens with a symmetric radial crown of green needles; replace with a few asymmetric droplet streaks thrown down/out under gravity, and let the cloud pulse or drift so frames 4-12 are not the same static ball",
+        "criterion": "timing_weight",
+        "layer": "sparks"
+      },
+      {
+        "change": "add wisps that peel off the top and sink toward the ground haze, plus drips that hit the ground and leave small splats, so the status reads as wrapping a target rather than a floating ball",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "On dark the green smoke mass is soft and desaturated with bubbles and drips (frames 2-12), but on light it turns into a grey smudge where bubbles disappear (frames 3-12). Frame 1 is a symmetric radial needle crown. From frame 4 to 12 the ball barely changes shape or position.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "element tint restrained (sickly green smoke)",
+        "ok": true
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      },
+      {
+        "check": "sparks not a symmetric radial crown",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

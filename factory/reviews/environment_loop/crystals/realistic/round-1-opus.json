@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T20:25:49.823Z",
+  "critic": "opus",
+  "fxHash": "e840ed90c4a53ae27a5b3a0da908b31f59d894a19da6e0e65e9b047b7413e553",
+  "key": {
+    "id": "environment_loop/crystals",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/crystals",
+    "fixes": [
+      {
+        "change": "seat the crystal in the ground: the mist pool sits well below the crystal base in every frame, so the crystal floats",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "replace the dark grey spill tongue (frames 8-10 on light) with pale blue-white cold vapour that sinks and spreads along the ground",
+        "criterion": "value_colour",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The crystal pulses from frames 5-7 and the loop returns cleanly by frame 12, but it hovers above its mist pool in every frame. The spill in frames 8-10 reads as a dark grey shadow on the light background, not frost vapour, and the facets are flat low-poly with little inner light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

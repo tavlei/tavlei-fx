@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:59:19.906Z",
+  "critic": "opus",
+  "fxHash": "b4c1a4ccb1832bb612454f1eb8affbd20475a56c77ddac8fe5d452e741220420",
+  "key": {
+    "id": "status/poison",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/poison",
+    "fixes": [
+      {
+        "change": "the denser gas is now a cluster of hard-edged scalloped lime puffs, like a cartoon bush (frames 1-12); go back to a soft turbulent smoke flipbook with depth fade, and get density from alpha rather than opaque cut-out sprites",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "the hard sprite outlines on every puff on both sheets (frames 2-12) are cut-out edges; erode them with noise",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "the bright lime top puffs are more saturated than a restrained poison tint (frames 1-12 on dark); desaturate them toward olive",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "Readability on light is fixed: the cloud and the dark filled bubbles read clearly (frames 1-12). But the gas is now a ball of hard-edged, saturated lime blobs (frames 1-12), which reads as toon foliage rather than realistic smoke, so style regressed from round 2.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 4,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "element tint restrained (sickly green smoke)",
+        "ok": false
+      },
+      {
+        "check": "smoke not split into round blobs",
+        "ok": false
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

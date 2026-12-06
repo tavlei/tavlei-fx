@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T11:04:21.911Z",
+  "at": "2026-12-06T21:50:35.671Z",
   "critic": "opus",
-  "fxHash": "2d0a8a0b57fa0d144d9f646fc90135f2d926bd92c87cda5b04a516a7599004ce",
+  "fxHash": "752fc27a6611ff684e14d59bbc73bfc590dd62eab96c0858f7be3f5bc0751d27",
   "key": {
     "id": "ground_slam/crack",
     "style": "toon"
@@ -10,31 +10,15 @@
   "model": "opus",
   "result": {
     "effect_id": "ground_slam/crack",
-    "fixes": [
-      {
-        "change": "replace the radial starburst decal with a crack shape: 4-7 jagged branching fissure lines (thin, forked, uneven length) radiating from the slam point, optionally with a small dark broken-ground core; the current star in frames 5-12 reads as a cartoon explosion, not a crack",
-        "criterion": "readability",
-        "layer": "decal"
-      },
-      {
-        "change": "fade the two stacked star decals out together or crossfade them; in frames 11-12 the many-point star disappears and a different 6-point shape remains, a visible shape swap",
-        "criterion": "technical",
-        "layer": "decal"
-      },
-      {
-        "change": "for earth, lift the decal's lit band (frames 8-10 are mid-brown on near-black and lose shape) and give the crack interior a darker value than its rim so the fissure reads by value, not only by colour",
-        "criterion": "value_colour",
-        "layer": "decal"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 7,
-    "notes": "Clean toon beat: dark telegraph ring (frame 1), white flash (frame 2), ring plus burst (frames 3-4), smoke and sparks dying before the decal (frames 5-8), decal lingering (frames 9-12), and the outline reads well on the light sheet. The main problem is the name: the ground mark is a symmetric spiky starburst in every frame from 3 to 12 with no fissure lines, so it reads as an explosion splat, not a crack. Worst element is earth (dim brown decal in frames 8-12); the cream flash in frame 2 also nearly vanishes on the light sheet.",
+    "mean": 7.3,
+    "notes": "Old faults fixed: the crack is now tapered, jagged and outlined (3-10) and steps down to a flat ghost at 11 and nothing at 12; the ring telegraph (1), star flash (2) and ring/smoke/sparks (3-7) are staggered. It still appears full size at 3 instead of growing, and the earth smoke is a low-contrast muddy brown on dark (5-7) with soft translucent overlaps on light (5-7). Fire, ice and lightning share the shape and are no worse than earth.",
     "round": 1,
     "scores": {
-      "layering_richness": 7,
-      "readability": 6,
-      "style_fidelity": 8,
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
       "technical": 7,
       "timing_weight": 7,
       "value_colour": 7
@@ -60,13 +44,9 @@
       {
         "check": "scale pop present",
         "ok": true
-      },
-      {
-        "check": "intensity tier / primary brightest when desaturated",
-        "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 1
 }

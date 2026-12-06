@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T12:19:54.933Z",
+  "at": "2026-12-06T21:50:46.961Z",
   "critic": "opus",
-  "fxHash": "c2668b38c0c270ab490e4daaa2aa91be745685dfd0325bb9f42d39b2a1b8b7d4",
+  "fxHash": "aee59d1b86df8646ab4c4faeabdd7011a3230de381596393da44422d01a2e6d9",
   "key": {
     "id": "smoke_cloud/steam",
     "style": "toon"
@@ -10,34 +10,18 @@
   "model": "opus",
   "result": {
     "effect_id": "smoke_cloud/steam",
-    "fixes": [
-      {
-        "change": "Shift the puff ramp toward near-white with a pale blue shadow band; the saturated mid-blue mass in frames 4-8 reads as a blue cloud or water blob, not steam.",
-        "criterion": "readability",
-        "layer": "smoke"
-      },
-      {
-        "change": "Make the steam rise and stretch upward into tapering wisps over frames 5-10 with slow fade; now it hovers in place (4-8) and then scatters sideways into small puffs (9-10).",
-        "criterion": "timing_weight",
-        "layer": "smoke"
-      },
-      {
-        "change": "Give the ground ring a hard stepped edge instead of the soft blur in frames 1-2, and drop the stray white puff hanging below the cloud in frame 3.",
-        "criterion": "technical",
-        "layer": "ring"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6.2,
-    "notes": "Burst with ring and droplets (1-3) is snappy and lobed puffs have clean hard edges on both sheets. But the saturated blue body (4-8) does not read as steam, and the cloud does not rise; it breaks apart sideways in frames 9-10 and is gone by 11. The ring in frames 1-2 has a soft gradient falloff that breaks the toon hard-edge rule.",
+    "mean": 7.2,
+    "notes": "Old faults fixed: the puffs are pale near-white with blue only as a bottom shadow band (2-7), the column rises and breaks into small detached wisps that thin out (8-11) and is gone at 12. It still does not spread as it rises (largest at 5, then shrinks 7-10), the big pale mass at 5-6 is close to white everywhere, and the frame-3 ring is a pale ghost on light.",
     "round": 1,
     "scores": {
-      "layering_richness": 6,
-      "readability": 6,
-      "style_fidelity": 7,
-      "technical": 6,
-      "timing_weight": 6,
-      "value_colour": 6
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -47,7 +31,7 @@
       },
       {
         "check": "hard edges",
-        "ok": false
+        "ok": true
       },
       {
         "check": "smoke is alpha and flat-banded",
@@ -60,17 +44,9 @@
       {
         "check": "scale pop present",
         "ok": true
-      },
-      {
-        "check": "intensity tier fits",
-        "ok": true
-      },
-      {
-        "check": "desaturated: primary still brightest",
-        "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 1
 }

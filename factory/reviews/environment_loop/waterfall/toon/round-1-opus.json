@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T12:19:51.919Z",
+  "at": "2026-12-06T22:52:29.470Z",
   "critic": "opus",
-  "fxHash": "d38acdfa9444b41baf53500e293685018ecb9ce8ad8ebd51c2351aff0dc41731",
+  "fxHash": "d00bde163ebcba84e45413bc930af6de7c1b8b33fc72eb3c5bf6e9994b32db8e",
   "key": {
     "id": "environment_loop/waterfall",
     "style": "toon"
@@ -12,30 +12,30 @@
     "effect_id": "environment_loop/waterfall",
     "fixes": [
       {
-        "change": "Make the loop steady-state: pre-warm/random start offsets so the column is full-height in every frame; it grows from a tiny blob in frame 1 and vanishes leaving only mist in frame 12, a visible loop jump.",
-        "criterion": "technical",
-        "layer": "core"
-      },
-      {
-        "change": "Give the fall a waterfall silhouette: a flat lip/top edge, a wider sheet, and clearly downward-streaking bands; the lobed rounded top in frames 5-11 reads as a blue flame or geyser column, and the whole thing is small in frame.",
+        "change": "The flat top disc and straight-sided striped column read as a striped bucket or top hat (1-12); drop the disc lip, taper the sheet and let it widen and break up as it falls, about 2x taller.",
         "criterion": "readability",
         "layer": "core"
       },
       {
-        "change": "Raise mist opacity/value contrast and keep it at the base splash; on the light sheet the mist puffs nearly vanish (frames 3-12), and the base foam should stay constant instead of appearing only from frame 4.",
-        "criterion": "timing_weight",
+        "change": "Replace the single big white foam puff that pops on for one frame (4, 7, 10) with continuous staggered foam puffs at the base plus splash droplets arcing outward.",
+        "criterion": "technical",
         "layer": "smoke"
+      },
+      {
+        "change": "The surge beat is a pale horizontal band sliding down (2-3, 5-6, 8-9); make the surge a bulge in the sheet with stepped streaks scrolling down so the fall reads as continuous flow.",
+        "criterion": "timing_weight",
+        "layer": "core"
       }
     ],
-    "light_bg_ok": false,
-    "mean": 5.5,
-    "notes": "Frame 1 shows a tiny blob and frame 12 shows only mist with no column, so the loop pops instead of flowing. In frames 5-11 the rounded, lobed top and narrow width read more like a blue flame or geyser than a waterfall with a lip. On the light sheet the pale mist puffs (frames 4-6, 12) almost disappear, leaving only the core.",
+    "light_bg_ok": true,
+    "mean": 5.3,
+    "notes": "A small striped blue column under a flat disc, which reads as a bucket or top hat, not falling water (1-12). The surge is a pale horizontal band sliding down (2-3, 5-6, 8-9), and a big white foam puff pops on for single frames (4, 7, 10). Foam rings at the base (5, 6, 9, 12) are the only other layer.",
     "round": 1,
     "scores": {
-      "layering_richness": 6,
+      "layering_richness": 5,
       "readability": 5,
-      "style_fidelity": 7,
-      "technical": 4,
+      "style_fidelity": 6,
+      "technical": 5,
       "timing_weight": 5,
       "value_colour": 6
     },
@@ -59,14 +59,6 @@
       },
       {
         "check": "scale pop present",
-        "ok": false
-      },
-      {
-        "check": "intensity tier fits (ambient loop does not out-shine)",
-        "ok": true
-      },
-      {
-        "check": "desaturated: primary still brightest",
         "ok": true
       }
     ],

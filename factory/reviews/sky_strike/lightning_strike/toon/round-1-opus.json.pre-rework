@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:07:57.069Z",
+  "critic": "opus",
+  "fxHash": "2c981f1a65e05987630e0ea9f5efa5e7c8e0cc5c6b9a3e64d5bb4bc5717ad7d0",
+  "key": {
+    "id": "sky_strike/lightning_strike",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/lightning_strike",
+    "fixes": [
+      {
+        "change": "Rebuild the bolt as an irregular jagged line with tapered segments and forks; frames 5-6 show a regular zigzag of round beads that reads like a spring or sausage chain.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Put the ground flash on the bolt contact frame or after it; the star flash in frame 4 appears before the bolt exists (frame 5), and the bolt holds unchanged for frames 5-6.",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      },
+      {
+        "change": "Make the aftermath readable: the smoke and scorch in frames 7-12 are tiny and near-black on dark, grey blots on light.",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "Anticipation telegraph rings in frames 1-3 are clear and the impact ring in frame 5 has good scale. The bolt itself (frames 5-6) is a uniform bead zigzag that does not read as lightning, does not visibly reach the ground, and is identical across both frames. The tail (frames 7-12) is a small dim puff that adds little; the telegraph ring edges are feathered (frames 1-2, 5).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
