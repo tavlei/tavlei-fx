@@ -1,9 +1,45 @@
 {
   "defaultElement": "wind",
-  "duration": 2.8,
+  "duration": 3.1,
   "elements": {
     "fire": {
       "gradients": {
+        "band_outline": [
+          {
+            "a": 1,
+            "color": "#3a0a08",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#3a0a08",
+            "t": 1
+          }
+        ],
+        "band_outline_in": [
+          {
+            "a": 1,
+            "color": "#3a0a08",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#3a0a08",
+            "t": 1
+          }
+        ],
+        "band_outline_out": [
+          {
+            "a": 1,
+            "color": "#3a0a08",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#3a0a08",
+            "t": 1
+          }
+        ],
         "bands": [
           {
             "a": 1,
@@ -37,6 +73,42 @@
           {
             "a": 1,
             "color": "#ee5a14",
+            "t": 1
+          }
+        ],
+        "core": [
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 1
+          }
+        ],
+        "core_in": [
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 1
+          }
+        ],
+        "core_out": [
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffb23a",
             "t": 1
           }
         ],
@@ -84,7 +156,7 @@
             "t": 1
           }
         ],
-        "funnel": [
+        "far_bands": [
           {
             "a": 1,
             "color": "#a3200c",
@@ -96,7 +168,7 @@
             "t": 1
           }
         ],
-        "funnel_in": [
+        "far_bands_in": [
           {
             "a": 1,
             "color": "#a3200c",
@@ -108,7 +180,7 @@
             "t": 1
           }
         ],
-        "funnel_out": [
+        "far_bands_out": [
           {
             "a": 1,
             "color": "#a3200c",
@@ -120,39 +192,15 @@
             "t": 1
           }
         ],
-        "funnel_outline": [
+        "ground_band": [
           {
             "a": 1,
-            "color": "#3a0a08",
+            "color": "#a3200c",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#3a0a08",
-            "t": 1
-          }
-        ],
-        "funnel_outline_in": [
-          {
-            "a": 1,
-            "color": "#3a0a08",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#3a0a08",
-            "t": 1
-          }
-        ],
-        "funnel_outline_out": [
-          {
-            "a": 1,
-            "color": "#3a0a08",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#3a0a08",
+            "color": "#a3200c",
             "t": 1
           }
         ],
@@ -279,36 +327,36 @@
         "streaks": [
           {
             "a": 1,
-            "color": "#ffb23a",
+            "color": "#fff2c8",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#ffb23a",
+            "color": "#fff2c8",
             "t": 1
           }
         ],
         "streaks_in": [
           {
             "a": 1,
-            "color": "#ffb23a",
+            "color": "#fff2c8",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#ffb23a",
+            "color": "#fff2c8",
             "t": 1
           }
         ],
         "streaks_out": [
           {
             "a": 1,
-            "color": "#ffb23a",
+            "color": "#fff2c8",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#ffb23a",
+            "color": "#fff2c8",
             "t": 1
           }
         ]
@@ -316,6 +364,42 @@
     },
     "ice": {
       "gradients": {
+        "band_outline": [
+          {
+            "a": 1,
+            "color": "#0c2438",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c2438",
+            "t": 1
+          }
+        ],
+        "band_outline_in": [
+          {
+            "a": 1,
+            "color": "#0c2438",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c2438",
+            "t": 1
+          }
+        ],
+        "band_outline_out": [
+          {
+            "a": 1,
+            "color": "#0c2438",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c2438",
+            "t": 1
+          }
+        ],
         "bands": [
           {
             "a": 1,
@@ -349,6 +433,42 @@
           {
             "a": 1,
             "color": "#5ec4e6",
+            "t": 1
+          }
+        ],
+        "core": [
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 1
+          }
+        ],
+        "core_in": [
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 1
+          }
+        ],
+        "core_out": [
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b5ebf7",
             "t": 1
           }
         ],
@@ -396,7 +516,7 @@
             "t": 1
           }
         ],
-        "funnel": [
+        "far_bands": [
           {
             "a": 1,
             "color": "#2a6f9c",
@@ -408,7 +528,7 @@
             "t": 1
           }
         ],
-        "funnel_in": [
+        "far_bands_in": [
           {
             "a": 1,
             "color": "#2a6f9c",
@@ -420,7 +540,7 @@
             "t": 1
           }
         ],
-        "funnel_out": [
+        "far_bands_out": [
           {
             "a": 1,
             "color": "#2a6f9c",
@@ -432,39 +552,15 @@
             "t": 1
           }
         ],
-        "funnel_outline": [
+        "ground_band": [
           {
             "a": 1,
-            "color": "#0c2438",
+            "color": "#2a6f9c",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#0c2438",
-            "t": 1
-          }
-        ],
-        "funnel_outline_in": [
-          {
-            "a": 1,
-            "color": "#0c2438",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#0c2438",
-            "t": 1
-          }
-        ],
-        "funnel_outline_out": [
-          {
-            "a": 1,
-            "color": "#0c2438",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#0c2438",
+            "color": "#2a6f9c",
             "t": 1
           }
         ],
@@ -591,36 +687,36 @@
         "streaks": [
           {
             "a": 1,
-            "color": "#b5ebf7",
+            "color": "#f2fcff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#b5ebf7",
+            "color": "#f2fcff",
             "t": 1
           }
         ],
         "streaks_in": [
           {
             "a": 1,
-            "color": "#b5ebf7",
+            "color": "#f2fcff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#b5ebf7",
+            "color": "#f2fcff",
             "t": 1
           }
         ],
         "streaks_out": [
           {
             "a": 1,
-            "color": "#b5ebf7",
+            "color": "#f2fcff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#b5ebf7",
+            "color": "#f2fcff",
             "t": 1
           }
         ]
@@ -628,6 +724,42 @@
     },
     "lightning": {
       "gradients": {
+        "band_outline": [
+          {
+            "a": 1,
+            "color": "#1e1a44",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1e1a44",
+            "t": 1
+          }
+        ],
+        "band_outline_in": [
+          {
+            "a": 1,
+            "color": "#1e1a44",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1e1a44",
+            "t": 1
+          }
+        ],
+        "band_outline_out": [
+          {
+            "a": 1,
+            "color": "#1e1a44",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1e1a44",
+            "t": 1
+          }
+        ],
         "bands": [
           {
             "a": 1,
@@ -661,6 +793,42 @@
           {
             "a": 1,
             "color": "#8fa8ff",
+            "t": 1
+          }
+        ],
+        "core": [
+          {
+            "a": 1,
+            "color": "#cfe0ff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#cfe0ff",
+            "t": 1
+          }
+        ],
+        "core_in": [
+          {
+            "a": 1,
+            "color": "#cfe0ff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#cfe0ff",
+            "t": 1
+          }
+        ],
+        "core_out": [
+          {
+            "a": 1,
+            "color": "#cfe0ff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#cfe0ff",
             "t": 1
           }
         ],
@@ -708,7 +876,7 @@
             "t": 1
           }
         ],
-        "funnel": [
+        "far_bands": [
           {
             "a": 1,
             "color": "#5148c8",
@@ -720,7 +888,7 @@
             "t": 1
           }
         ],
-        "funnel_in": [
+        "far_bands_in": [
           {
             "a": 1,
             "color": "#5148c8",
@@ -732,7 +900,7 @@
             "t": 1
           }
         ],
-        "funnel_out": [
+        "far_bands_out": [
           {
             "a": 1,
             "color": "#5148c8",
@@ -744,39 +912,15 @@
             "t": 1
           }
         ],
-        "funnel_outline": [
+        "ground_band": [
           {
             "a": 1,
-            "color": "#1e1a44",
+            "color": "#5148c8",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1e1a44",
-            "t": 1
-          }
-        ],
-        "funnel_outline_in": [
-          {
-            "a": 1,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#1e1a44",
-            "t": 1
-          }
-        ],
-        "funnel_outline_out": [
-          {
-            "a": 1,
-            "color": "#1e1a44",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#1e1a44",
+            "color": "#5148c8",
             "t": 1
           }
         ],
@@ -903,36 +1047,36 @@
         "streaks": [
           {
             "a": 1,
-            "color": "#cfe0ff",
+            "color": "#fbfcff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cfe0ff",
+            "color": "#fbfcff",
             "t": 1
           }
         ],
         "streaks_in": [
           {
             "a": 1,
-            "color": "#cfe0ff",
+            "color": "#fbfcff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cfe0ff",
+            "color": "#fbfcff",
             "t": 1
           }
         ],
         "streaks_out": [
           {
             "a": 1,
-            "color": "#cfe0ff",
+            "color": "#fbfcff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cfe0ff",
+            "color": "#fbfcff",
             "t": 1
           }
         ]
@@ -940,6 +1084,42 @@
     },
     "neutral": {
       "gradients": {
+        "band_outline": [
+          {
+            "a": 1,
+            "color": "#283246",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#283246",
+            "t": 1
+          }
+        ],
+        "band_outline_in": [
+          {
+            "a": 1,
+            "color": "#283246",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#283246",
+            "t": 1
+          }
+        ],
+        "band_outline_out": [
+          {
+            "a": 1,
+            "color": "#283246",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#283246",
+            "t": 1
+          }
+        ],
         "bands": [
           {
             "a": 1,
@@ -973,6 +1153,42 @@
           {
             "a": 1,
             "color": "#8ea4c8",
+            "t": 1
+          }
+        ],
+        "core": [
+          {
+            "a": 1,
+            "color": "#cfdcf0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#cfdcf0",
+            "t": 1
+          }
+        ],
+        "core_in": [
+          {
+            "a": 1,
+            "color": "#cfdcf0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#cfdcf0",
+            "t": 1
+          }
+        ],
+        "core_out": [
+          {
+            "a": 1,
+            "color": "#cfdcf0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#cfdcf0",
             "t": 1
           }
         ],
@@ -1020,7 +1236,7 @@
             "t": 1
           }
         ],
-        "funnel": [
+        "far_bands": [
           {
             "a": 1,
             "color": "#56688a",
@@ -1032,7 +1248,7 @@
             "t": 1
           }
         ],
-        "funnel_in": [
+        "far_bands_in": [
           {
             "a": 1,
             "color": "#56688a",
@@ -1044,7 +1260,7 @@
             "t": 1
           }
         ],
-        "funnel_out": [
+        "far_bands_out": [
           {
             "a": 1,
             "color": "#56688a",
@@ -1056,39 +1272,15 @@
             "t": 1
           }
         ],
-        "funnel_outline": [
+        "ground_band": [
           {
             "a": 1,
-            "color": "#283246",
+            "color": "#56688a",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#283246",
-            "t": 1
-          }
-        ],
-        "funnel_outline_in": [
-          {
-            "a": 1,
-            "color": "#283246",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#283246",
-            "t": 1
-          }
-        ],
-        "funnel_outline_out": [
-          {
-            "a": 1,
-            "color": "#283246",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#283246",
+            "color": "#56688a",
             "t": 1
           }
         ],
@@ -1215,36 +1407,36 @@
         "streaks": [
           {
             "a": 1,
-            "color": "#cfdcf0",
+            "color": "#f6f9ff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cfdcf0",
+            "color": "#f6f9ff",
             "t": 1
           }
         ],
         "streaks_in": [
           {
             "a": 1,
-            "color": "#cfdcf0",
+            "color": "#f6f9ff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cfdcf0",
+            "color": "#f6f9ff",
             "t": 1
           }
         ],
         "streaks_out": [
           {
             "a": 1,
-            "color": "#cfdcf0",
+            "color": "#f6f9ff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cfdcf0",
+            "color": "#f6f9ff",
             "t": 1
           }
         ]
@@ -1252,6 +1444,42 @@
     },
     "wind": {
       "gradients": {
+        "band_outline": [
+          {
+            "a": 1,
+            "color": "#1a3a3c",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1a3a3c",
+            "t": 1
+          }
+        ],
+        "band_outline_in": [
+          {
+            "a": 1,
+            "color": "#1a3a3c",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1a3a3c",
+            "t": 1
+          }
+        ],
+        "band_outline_out": [
+          {
+            "a": 1,
+            "color": "#1a3a3c",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1a3a3c",
+            "t": 1
+          }
+        ],
         "bands": [
           {
             "a": 1,
@@ -1285,6 +1513,42 @@
           {
             "a": 1,
             "color": "#8fd3d4",
+            "t": 1
+          }
+        ],
+        "core": [
+          {
+            "a": 1,
+            "color": "#cdf1ee",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#cdf1ee",
+            "t": 1
+          }
+        ],
+        "core_in": [
+          {
+            "a": 1,
+            "color": "#cdf1ee",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#cdf1ee",
+            "t": 1
+          }
+        ],
+        "core_out": [
+          {
+            "a": 1,
+            "color": "#cdf1ee",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#cdf1ee",
             "t": 1
           }
         ],
@@ -1332,7 +1596,7 @@
             "t": 1
           }
         ],
-        "funnel": [
+        "far_bands": [
           {
             "a": 1,
             "color": "#4a8f94",
@@ -1344,7 +1608,7 @@
             "t": 1
           }
         ],
-        "funnel_in": [
+        "far_bands_in": [
           {
             "a": 1,
             "color": "#4a8f94",
@@ -1356,7 +1620,7 @@
             "t": 1
           }
         ],
-        "funnel_out": [
+        "far_bands_out": [
           {
             "a": 1,
             "color": "#4a8f94",
@@ -1368,39 +1632,15 @@
             "t": 1
           }
         ],
-        "funnel_outline": [
+        "ground_band": [
           {
             "a": 1,
-            "color": "#1a3a3c",
+            "color": "#4a8f94",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1a3a3c",
-            "t": 1
-          }
-        ],
-        "funnel_outline_in": [
-          {
-            "a": 1,
-            "color": "#1a3a3c",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#1a3a3c",
-            "t": 1
-          }
-        ],
-        "funnel_outline_out": [
-          {
-            "a": 1,
-            "color": "#1a3a3c",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#1a3a3c",
+            "color": "#4a8f94",
             "t": 1
           }
         ],
@@ -1527,36 +1767,36 @@
         "streaks": [
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 1
           }
         ],
         "streaks_in": [
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 1
           }
         ],
         "streaks_out": [
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 1
           }
         ]
@@ -1581,16 +1821,16 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#1a3a3c",
+          "color": "#4a8f94",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#1a3a3c",
+          "color": "#4a8f94",
           "t": 1
         }
       ],
-      "id": "funnel_outline_in",
+      "id": "far_bands_in",
       "lifetime": 0.35,
       "loop": false,
       "maxParticles": 2,
@@ -1598,16 +1838,291 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "front",
         "intensity": 1,
         "mesh": {
-          "height": 2.16,
+          "height": 2.1,
           "procedural": "cone",
-          "radiusBottom": 0.14,
-          "radiusTop": 0.8400000000000001,
-          "segments": 40
+          "radiusBottom": 0.08,
+          "radiusTop": 0.78,
+          "segments": 128
         },
         "mode": "mesh",
         "order": 0,
+        "texture": {
+          "file": "textures/procedural/whirl_wide_up.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.05,
+          0
+        ],
+        [
+          0.06,
+          0.2
+        ],
+        [
+          0.5,
+          1.15
+        ],
+        [
+          0.75,
+          0.96
+        ],
+        [
+          0.9,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 32.00000000000001,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": 0
+      },
+      "velocity": [
+        0,
+        -60,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 0,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#4a8f94",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#4a8f94",
+          "t": 1
+        }
+      ],
+      "id": "far_bands",
+      "lifetime": 2.05,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "front",
+        "intensity": 1,
+        "mesh": {
+          "height": 2.1,
+          "procedural": "cone",
+          "radiusBottom": 0.08,
+          "radiusTop": 0.78,
+          "segments": 128
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/whirl_wide_up.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.008,
+          0
+        ],
+        [
+          0.009,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 32.00000000000001,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": 0
+      },
+      "velocity": [
+        0,
+        -60,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 0,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#4a8f94",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#4a8f94",
+          "t": 1
+        }
+      ],
+      "id": "far_bands_out",
+      "lifetime": 0.8000000000000003,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "outro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "front",
+        "intensity": 1,
+        "mesh": {
+          "height": 2.1,
+          "procedural": "cone",
+          "radiusBottom": 0.08,
+          "radiusTop": 0.78,
+          "segments": 128
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/whirl_wide_up.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.025,
+          0
+        ],
+        [
+          0.03,
+          1
+        ],
+        [
+          0.12,
+          1.04
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 32.00000000000001,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": 0
+      },
+      "velocity": [
+        0,
+        -60,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 0,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#cdf1ee",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#cdf1ee",
+          "t": 1
+        }
+      ],
+      "id": "core_in",
+      "lifetime": 0.35,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "intro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1,
+        "mesh": {
+          "height": 1.848,
+          "procedural": "cone",
+          "radiusBottom": 0.025,
+          "radiusTop": 0.11,
+          "segments": 32
+        },
+        "mode": "mesh",
+        "order": 1,
         "texture": "disc"
       },
       "shape": {
@@ -1676,16 +2191,16 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#1a3a3c",
+          "color": "#cdf1ee",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#1a3a3c",
+          "color": "#cdf1ee",
           "t": 1
         }
       ],
-      "id": "funnel_outline",
+      "id": "core",
       "lifetime": 2.05,
       "loop": true,
       "maxParticles": 2,
@@ -1693,16 +2208,17 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 2.16,
+          "height": 1.848,
           "procedural": "cone",
-          "radiusBottom": 0.14,
-          "radiusTop": 0.8400000000000001,
-          "segments": 40
+          "radiusBottom": 0.025,
+          "radiusTop": 0.11,
+          "segments": 32
         },
         "mode": "mesh",
-        "order": 0,
+        "order": 1,
         "texture": "disc"
       },
       "shape": {
@@ -1759,33 +2275,34 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#1a3a3c",
+          "color": "#cdf1ee",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#1a3a3c",
+          "color": "#cdf1ee",
           "t": 1
         }
       ],
-      "id": "funnel_outline_out",
-      "lifetime": 0.5,
+      "id": "core_out",
+      "lifetime": 0.8000000000000003,
       "loop": false,
       "maxParticles": 2,
       "phase": "outro",
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 2.16,
+          "height": 1.848,
           "procedural": "cone",
-          "radiusBottom": 0.14,
-          "radiusTop": 0.8400000000000001,
-          "segments": 40
+          "radiusBottom": 0.025,
+          "radiusTop": 0.11,
+          "segments": 32
         },
         "mode": "mesh",
-        "order": 0,
+        "order": 1,
         "texture": "disc"
       },
       "shape": {
@@ -1798,16 +2315,16 @@
           0
         ],
         [
-          0.04,
+          0.025,
           0
         ],
         [
-          0.05,
+          0.03,
           1
         ],
         [
-          0.25,
-          1.05
+          0.12,
+          1.04
         ],
         [
           1,
@@ -1846,16 +2363,16 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#4a8f94",
+          "color": "#1a3a3c",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#4a8f94",
+          "color": "#1a3a3c",
           "t": 1
         }
       ],
-      "id": "funnel_in",
+      "id": "band_outline_in",
       "lifetime": 0.35,
       "loop": false,
       "maxParticles": 2,
@@ -1863,17 +2380,20 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 2.1,
+          "height": 2.1350000000000002,
           "procedural": "cone",
-          "radiusBottom": 0.08,
-          "radiusTop": 0.78,
-          "segments": 40
+          "radiusBottom": 0.115,
+          "radiusTop": 0.8150000000000001,
+          "segments": 128
         },
         "mode": "mesh",
-        "order": 1,
-        "texture": "disc"
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/whirl_wide_up.png"
+        }
       },
       "shape": {
         "type": "point"
@@ -1912,11 +2432,11 @@
       "space": "world",
       "speed": 0,
       "textureSheet": {
-        "cols": 4,
-        "fps": 0.001,
+        "cols": 8,
+        "fps": 32.00000000000001,
         "mode": "fps",
-        "rows": 4,
-        "startFrame": 5
+        "rows": 8,
+        "startFrame": 0
       },
       "velocity": [
         0,
@@ -1941,16 +2461,16 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#4a8f94",
+          "color": "#1a3a3c",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#4a8f94",
+          "color": "#1a3a3c",
           "t": 1
         }
       ],
-      "id": "funnel",
+      "id": "band_outline",
       "lifetime": 2.05,
       "loop": true,
       "maxParticles": 2,
@@ -1958,17 +2478,20 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 2.1,
+          "height": 2.1350000000000002,
           "procedural": "cone",
-          "radiusBottom": 0.08,
-          "radiusTop": 0.78,
-          "segments": 40
+          "radiusBottom": 0.115,
+          "radiusTop": 0.8150000000000001,
+          "segments": 128
         },
         "mode": "mesh",
-        "order": 1,
-        "texture": "disc"
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/whirl_wide_up.png"
+        }
       },
       "shape": {
         "type": "point"
@@ -1995,11 +2518,11 @@
       "space": "world",
       "speed": 0,
       "textureSheet": {
-        "cols": 4,
-        "fps": 0.001,
+        "cols": 8,
+        "fps": 32.00000000000001,
         "mode": "fps",
-        "rows": 4,
-        "startFrame": 5
+        "rows": 8,
+        "startFrame": 0
       },
       "velocity": [
         0,
@@ -2024,34 +2547,37 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#4a8f94",
+          "color": "#1a3a3c",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#4a8f94",
+          "color": "#1a3a3c",
           "t": 1
         }
       ],
-      "id": "funnel_out",
-      "lifetime": 0.5,
+      "id": "band_outline_out",
+      "lifetime": 0.8000000000000003,
       "loop": false,
       "maxParticles": 2,
       "phase": "outro",
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 2.1,
+          "height": 2.1350000000000002,
           "procedural": "cone",
-          "radiusBottom": 0.08,
-          "radiusTop": 0.78,
-          "segments": 40
+          "radiusBottom": 0.115,
+          "radiusTop": 0.8150000000000001,
+          "segments": 128
         },
         "mode": "mesh",
-        "order": 1,
-        "texture": "disc"
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/whirl_wide_up.png"
+        }
       },
       "shape": {
         "type": "point"
@@ -2063,16 +2589,16 @@
           0
         ],
         [
-          0.04,
+          0.025,
           0
         ],
         [
-          0.05,
+          0.03,
           1
         ],
         [
-          0.25,
-          1.05
+          0.12,
+          1.04
         ],
         [
           1,
@@ -2082,11 +2608,11 @@
       "space": "world",
       "speed": 0,
       "textureSheet": {
-        "cols": 4,
-        "fps": 0.001,
+        "cols": 8,
+        "fps": 32.00000000000001,
         "mode": "fps",
-        "rows": 4,
-        "startFrame": 5
+        "rows": 8,
+        "startFrame": 0
       },
       "velocity": [
         0,
@@ -2128,16 +2654,17 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 2.104,
+          "height": 2.1,
           "procedural": "cone",
-          "radiusBottom": 0.084,
-          "radiusTop": 0.784,
-          "segments": 40
+          "radiusBottom": 0.08,
+          "radiusTop": 0.78,
+          "segments": 128
         },
         "mode": "mesh",
-        "order": 2,
+        "order": 3,
         "texture": {
           "file": "textures/procedural/whirl_wide_up.png"
         }
@@ -2225,16 +2752,17 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 2.104,
+          "height": 2.1,
           "procedural": "cone",
-          "radiusBottom": 0.084,
-          "radiusTop": 0.784,
-          "segments": 40
+          "radiusBottom": 0.08,
+          "radiusTop": 0.78,
+          "segments": 128
         },
         "mode": "mesh",
-        "order": 2,
+        "order": 3,
         "texture": {
           "file": "textures/procedural/whirl_wide_up.png"
         }
@@ -2303,23 +2831,24 @@
         }
       ],
       "id": "bands_out",
-      "lifetime": 0.5,
+      "lifetime": 0.8000000000000003,
       "loop": false,
       "maxParticles": 2,
       "phase": "outro",
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 2.104,
+          "height": 2.1,
           "procedural": "cone",
-          "radiusBottom": 0.084,
-          "radiusTop": 0.784,
-          "segments": 40
+          "radiusBottom": 0.08,
+          "radiusTop": 0.78,
+          "segments": 128
         },
         "mode": "mesh",
-        "order": 2,
+        "order": 3,
         "texture": {
           "file": "textures/procedural/whirl_wide_up.png"
         }
@@ -2334,16 +2863,16 @@
           0
         ],
         [
-          0.04,
+          0.025,
           0
         ],
         [
-          0.05,
+          0.03,
           1
         ],
         [
-          0.25,
-          1.05
+          0.12,
+          1.04
         ],
         [
           1,
@@ -2382,12 +2911,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#cdf1ee",
+          "color": "#f6fffd",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#cdf1ee",
+          "color": "#f6fffd",
           "t": 1
         }
       ],
@@ -2399,16 +2928,17 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 2.108,
+          "height": 2.104,
           "procedural": "cone",
-          "radiusBottom": 0.088,
-          "radiusTop": 0.788,
-          "segments": 40
+          "radiusBottom": 0.084,
+          "radiusTop": 0.784,
+          "segments": 128
         },
         "mode": "mesh",
-        "order": 3,
+        "order": 4,
         "texture": {
           "file": "textures/procedural/whirl_thin_up.png"
         }
@@ -2479,12 +3009,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#cdf1ee",
+          "color": "#f6fffd",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#cdf1ee",
+          "color": "#f6fffd",
           "t": 1
         }
       ],
@@ -2496,16 +3026,17 @@
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 2.108,
+          "height": 2.104,
           "procedural": "cone",
-          "radiusBottom": 0.088,
-          "radiusTop": 0.788,
-          "segments": 40
+          "radiusBottom": 0.084,
+          "radiusTop": 0.784,
+          "segments": 128
         },
         "mode": "mesh",
-        "order": 3,
+        "order": 4,
         "texture": {
           "file": "textures/procedural/whirl_thin_up.png"
         }
@@ -2564,33 +3095,34 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#cdf1ee",
+          "color": "#f6fffd",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#cdf1ee",
+          "color": "#f6fffd",
           "t": 1
         }
       ],
       "id": "streaks_out",
-      "lifetime": 0.5,
+      "lifetime": 0.8000000000000003,
       "loop": false,
       "maxParticles": 2,
       "phase": "outro",
       "rate": 0,
       "render": {
         "blend": "alpha",
+        "cull": "back",
         "intensity": 1,
         "mesh": {
-          "height": 2.108,
+          "height": 2.104,
           "procedural": "cone",
-          "radiusBottom": 0.088,
-          "radiusTop": 0.788,
-          "segments": 40
+          "radiusBottom": 0.084,
+          "radiusTop": 0.784,
+          "segments": 128
         },
         "mode": "mesh",
-        "order": 3,
+        "order": 4,
         "texture": {
           "file": "textures/procedural/whirl_thin_up.png"
         }
@@ -2605,16 +3137,16 @@
           0
         ],
         [
-          0.04,
+          0.025,
           0
         ],
         [
-          0.05,
+          0.03,
           1
         ],
         [
-          0.25,
-          1.05
+          0.12,
+          1.04
         ],
         [
           1,
@@ -2630,6 +3162,75 @@
         "rows": 8,
         "startFrame": 0
       },
+      "velocity": [
+        0,
+        -60,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0,
+        "dampen": 1,
+        "lifetimeLoss": 0,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#4a8f94",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#4a8f94",
+          "t": 1
+        }
+      ],
+      "id": "ground_band",
+      "lifetime": 0.5,
+      "loop": true,
+      "maxParticles": 3,
+      "phase": "loop",
+      "rate": 4,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -3,
+        "texture": "ring_hard"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.5,
+      "sizeOverLifetime": [
+        [
+          0,
+          0
+        ],
+        [
+          0.03,
+          0
+        ],
+        [
+          0.04,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
       "velocity": [
         0,
         -60,
@@ -3227,29 +3828,6 @@
   ],
   "fxir": "1.0",
   "id": "vortex/tornado",
-  "lights": [
-    {
-      "anchor": "source",
-      "color": "element",
-      "id": "steady",
-      "intensity": [
-        [
-          0,
-          2
-        ],
-        [
-          0.5,
-          2.5
-        ],
-        [
-          1,
-          2
-        ]
-      ],
-      "phase": "loop",
-      "range": 3
-    }
-  ],
   "motion": {
     "kind": "none"
   },
@@ -3265,7 +3843,7 @@
       "start": 0.3
     },
     {
-      "end": 2.8,
+      "end": 3.1,
       "name": "outro",
       "start": 2.3
     }

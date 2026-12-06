@@ -1,13 +1,14 @@
 // status/chill, toon, ice: a chilled unit. Loop: a flat frost patch lies on the ground round the feet (a slate outline
 // disc under a pale ice disc, held steady), one thin frost ring at a time spreads out from the feet on a steady beat,
-// small frost crystals twinkle on the patch, a few small see-through frost wisps sink round the body, and a few
-// snowflake stars drift down (pale ones for dark ground, mid-cyan ones for light ground). Nothing covers the unit: the
-// chill reads as a frost aura round it. Proc (the chill lands): a white star flash at the body, a wide ground ring that
-// spreads and thins over three frames, a puff of frost and ice shards flung out. Outro: the patch shrinks away and the
-// last flakes fall. Ground layers fall from the body anchor (y 1) unseen and stop on the ground (collision), then
-// show. Every layer leaves by shrinking or a stepped alpha band, never a soft fade. Numbers are art, tuned by eye on
-// the factory renders; none is a target.
+// ice shards sprout one after another round the rim of the patch each beat, a few outlined frost puffs sink round the
+// body, and hexagonal snowflakes drift down. Flakes, puffs and shards are sprites with baked value bands (dark outline,
+// mid band, pale core; tools/textures/frost.py), so they read on light ground too. Nothing covers the unit. Proc (the
+// chill lands): a small pale star flash at the body, a wide ground ring that spreads and thins over three frames, a puff
+// of frost and ice shards flung out. Outro: the patch shrinks away and the last flakes fall. Ground layers fall from the
+// body anchor (y 1) unseen and stop on the ground (collision), then show. Every layer leaves by shrinking or a stepped
+// alpha band, never a soft fade. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
+import { carry } from '../../../spec/src/bands';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** taxonomy/element.yaml ramp of ice, dark to light. */
@@ -24,6 +25,12 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
     { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
   ]);
 }
+
+/** Frost sprites with baked value bands (dark outline, mid band, pale core; tools/textures/frost.py): the element
+ * colour multiplies them, so flakes, puffs and shards keep an outline and read on light ground in every element. */
+const FLAKE = { file: 'textures/toon/frost_flake.png' } as const;
+const PUFF = { file: 'textures/toon/frost_puff.png' } as const;
+const SHARD = { file: 'textures/toon/frost_shard.png' } as const;
 
 const LOOP_END = 1.8;
 const END = 2.4;
@@ -60,7 +67,34 @@ const flakes = (id: string, size: Emitter['size'], gradient: Gradient, order: nu
   noise: { strength: 0.35, frequency: 1.2, scrollSpeed: 0.6, octaves: 1 },
   colorOverLifetime: gradient,
   sizeOverLifetime: [[0, 0], [0.06, 1.3], [0.14, 1], [0.8, 0.9], [1, 0]],
-  render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order },
+  render: { mode: 'billboard', texture: FLAKE, blend: 'alpha', intensity: 1, order },
+});
+
+/** Ice shards round the rim of the patch: each beat they sprout one after another round the rim (the carrier's travel
+ * time sets the delay), hold and sink back. Fixed spots, a period of one beat: the loop repeats exactly. */
+const RIM: [angle: number, size: number][] = [[10, 1], [62, 0.8], [118, 1.1], [170, 0.85], [215, 1], [265, 0.75], [312, 0.95]];
+const SHARD_SIZE = 0.4;
+const hidden = bandsAt([[0, '#ffffff', 0]]);
+const rimCarrier = (i: number, [deg, k]: [number, number]): Emitter => {
+  const life = Math.round((0.05 + i * 0.045) * 60) / 60;
+  const a = (deg * Math.PI) / 180;
+  const h = (SHARD_SIZE * k) / 2;
+  return {
+    id: `rim${i}`, phase: 'loop', anchor: 'source', loop: true, maxParticles: 2,
+    lifetime: life, speed: 0, size: 0.01, rate: 1 / BEAT, bursts: [],
+    shape: { type: 'point' }, space: 'world', velocity: carry([0.6 * Math.cos(a), h * 0.9 - 1, 0.6 * Math.sin(a)], life),
+    colorOverLifetime: hidden,
+    subEmitters: [{ trigger: 'death', emitter: k > 0.9 ? 'shard_big' : 'shard' }],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  };
+};
+const shard = (id: string, size: number, gradient: Gradient): Emitter => ({
+  id, sub: true, anchor: 'source', loop: false, maxParticles: 8,
+  lifetime: 0.75, speed: 0, size, rate: 0, bursts: [{ time: 0, count: 1 }],
+  shape: { type: 'point' }, space: 'world',
+  colorOverLifetime: gradient,
+  sizeOverLifetime: [[0, 0], [0.1, 1.15], [0.2, 1], [0.75, 1], [0.9, 0.5], [1, 0]],
+  render: { mode: 'billboard', texture: SHARD, blend: 'alpha', intensity: 1, order: 2 },
 });
 
 const build = (P: Ramp): Emitter[] => [
@@ -70,34 +104,29 @@ const build = (P: Ramp): Emitter[] => [
   // The spreading frost ring, a slate outline ring under a pale one, one pair per beat.
   ring('ring_back', 1.72, bandsAt([[0, P[1], 1], [0.55, P[1], 0.6], [0.8, P[1], 0]]), -1),
   ring('ring', 1.64, bandsAt([[0, P[4], 1], [0.3, P[3], 1], [0.6, P[2], 0.8], [0.85, P[2], 0]]), 0),
+  // Ice shards sprouting round the rim of the patch, each beat.
+  shard('shard', SHARD_SIZE * 0.85, bandsAt([[0, P[4], 1], [0.6, P[3], 1]])),
+  shard('shard_big', SHARD_SIZE * 1.05, bandsAt([[0, P[4], 1], [0.6, P[3], 1]])),
+  ...RIM.map((r, i) => rimCarrier(i, r)),
   {
-    // Frost crystals on the patch: small stars that pop up, hold and shrink away.
-    id: 'crystals', phase: 'loop', anchor: 'source', loop: true, maxParticles: 8,
-    lifetime: [0.6, 0.8], speed: 0, size: [0.13, 0.18], rate: 50 / 9, bursts: [{ time: 0, count: 3 }],
-    shape: { type: 'cone', angle: 0, radius: 0.5 }, space: 'world', ...toGround,
-    colorOverLifetime: bandsAt([[0, P[4], 1], [0.5, P[3], 1]]),
-    sizeOverLifetime: [[0, 0], [landedAt(0.6), 0], [landedAt(0.6) + 0.05, 1.4], [0.3, 1], [0.8, 0.9], [1, 0]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
-  },
-  {
-    // Cold air sinking round the body: a few small pale frost wisps, see-through, drifting down and shrinking away.
+    // Cold air sinking round the body: a few small frost puffs (outlined), drifting down and shrinking away.
     id: 'sink', phase: 'loop', anchor: 'source', loop: true, maxParticles: 8,
     lifetime: [1.0, 1.2], speed: 0, size: [0.2, 0.28], rate: 40 / 9, bursts: [{ time: 0, count: 3 }],
     shape: { type: 'circle', radius: 0.6 }, space: 'world', velocity: [0, -0.4, 0], rotation: [0, 360],
     noise: { strength: 0.2, frequency: 1, scrollSpeed: 0.4, octaves: 1 },
-    colorOverLifetime: bandsAt([[0, P[3], 0.6], [0.5, P[2], 0.5]]),
+    colorOverLifetime: bandsAt([[0, P[4], 0.9], [0.5, P[3], 0.85]]),
     sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.7, 1.1], [1, 0]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, order: 1 },
   },
-  // Snowflakes: pale ones read on dark ground, mid-cyan ones on light ground.
-  flakes('flakes', [0.2, 0.26], bandsAt([[0, P[4], 1], [0.5, P[3], 1]]), 3),
-  flakes('flakes_mid', [0.16, 0.22], bandsAt([[0, P[2], 1], [0.6, P[1], 1]]), 3),
+  // Hexagonal snowflakes, outlined, in two sizes.
+  flakes('flakes', [0.26, 0.32], bandsAt([[0, P[4], 1], [0.5, P[3], 1]]), 3),
+  flakes('flakes_mid', [0.17, 0.22], bandsAt([[0, P[3], 1], [0.6, P[2], 1]]), 3),
 
   // Proc: the chill lands.
   {
     // A dark outline star behind the white flash, so the peak frame reads on light ground too.
     id: 'proc_flash_back', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1,
-    lifetime: 0.22, speed: 0, size: 1.3, rate: 0, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.18, speed: 0, size: 0.95, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local',
     colorOverLifetime: bandsAt([[0, P[1], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.6, 0.8], [1, 0]],
@@ -105,9 +134,9 @@ const build = (P: Ramp): Emitter[] => [
   },
   {
     id: 'proc_flash', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1,
-    lifetime: 0.22, speed: 0, size: 1.1, rate: 0, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.18, speed: 0, size: 0.8, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.5, P[4], 1]]),
+    colorOverLifetime: bandsAt([[0, P[4], 1], [0.4, P[3], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.6, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 6 },
   },
@@ -128,13 +157,13 @@ const build = (P: Ramp): Emitter[] => [
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 5 },
   },
   {
-    // A short frost puff at the body: pale front lobes, gone by shrinking.
+    // A short frost puff at the body: outlined lobes, gone by shrinking.
     id: 'proc_puff', phase: 'proc', anchor: 'source', loop: false, maxParticles: 8,
     lifetime: [0.35, 0.5], speed: [0.6, 1.1], size: [0.3, 0.4], rate: 0, bursts: [{ time: 0, count: 6 }],
     shape: { type: 'sphere', radius: 0.2 }, space: 'world', rotation: [0, 360],
     colorOverLifetime: bandsAt([[0, P[4], 1], [0.3, P[3], 1]]),
     sizeOverLifetime: [[0, 0.3], [0.15, 1.2], [0.45, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 5 },
+    render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, order: 5 },
   },
   {
     id: 'proc_shards', phase: 'proc', anchor: 'source', loop: false, maxParticles: 10,
@@ -168,7 +197,7 @@ const build = (P: Ramp): Emitter[] => [
     shape: { type: 'sphere', radius: 0.6 }, space: 'world', velocity: [0, -0.5, 0], rotation: [0, 90],
     colorOverLifetime: bandsAt([[0, P[3], 1], [0.5, P[2], 1]]),
     sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
+    render: { mode: 'billboard', texture: FLAKE, blend: 'alpha', intensity: 1, order: 3 },
   },
 ];
 

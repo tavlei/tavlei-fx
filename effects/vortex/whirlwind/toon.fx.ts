@@ -60,7 +60,7 @@ const BASE = ELEMENTS.wind!;
 
 /** The funnel is one cone mesh standing on the ground, narrow at the foot and wide at the top, so its helices run
  * unbroken from foot to rim (no joint). Radii and height in m. */
-const cone = { procedural: 'cone' as const, radiusBottom: 0.14, radiusTop: 1, height: 2.4, segments: 48 };
+const cone = { procedural: 'cone' as const, radiusBottom: 0.14, radiusTop: 1, height: 2.4, segments: 128 };
 /** Dropped from the placement point (about 1 m up) onto the floor in one step and held there by the ground collision;
  * the first sample of each copy is hidden (size 0) so the drop step never shows. */
 const DROP = { velocity: [0, -60, 0] as [number, number, number], collision: { plane: 'ground' as const, bounce: 0, dampen: 1, lifetimeLoss: 0 } };
@@ -96,11 +96,12 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   funnel('mid', 'wide', 1),
   funnel('streak', 'thin', 1.015),
   {
-    // Wisps torn off the top lip: crescents flung up and out, shown only near the rim, so the lip reads ragged.
-    id: 'wisps', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 10, bursts: [{ time: 0, count: 5 }],
-    maxParticles: 12, lifetime: [0.7, 0.8], speed: [1.1, 1.4], size: [0.3, 0.38], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.15 }, velocity: [0, 1.5, 0],
-    sizeOverLifetime: [[0, 0], [0.5, 0], [0.51, 0.7], [0.65, 1.05], [1, 0]],
+    // Band ends peeling off the lip: crescents thrown up to the rim, shown only round the top of their arc, then
+    // shrinking away outward.
+    id: 'wisps', phase: 'loop', anchor: 'source', space: 'local', loop: true, rate: 6, bursts: [{ time: 0, count: 3 }],
+    maxParticles: 8, lifetime: 0.8, speed: [1.2, 1.5], size: [0.4, 0.5], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.05 }, velocity: [0, 6, 0], gravity: 15.5,
+    sizeOverLifetime: [[0, 0], [0.42, 0], [0.43, 1], [0.75, 0.9], [1, 0]],
     render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
   },
   {

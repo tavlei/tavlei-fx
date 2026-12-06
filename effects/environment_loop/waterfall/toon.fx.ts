@@ -1,8 +1,9 @@
 // environment_loop/waterfall, toon (water; idle): a small waterfall pouring from a ledge at the placement point to the
 // ground about 1 m below. A flat lip of water (a horizontal disc, outline under a pale top) marks the ledge; the
 // curtain is an open cone hanging from the lip, flat at the top and a little wider below, with hard vertical water
-// stripes (deep, mid, light, foam white) whose edges ripple downward. On a steady beat a pale wave band slides down the
-// curtain and lands with a splash pop and a spreading ripple ring, so the fall has a visible rhythm. At the bottom a
+// stripes (deep, mid, light, foam white) whose edges ripple downward. On a steady beat (three review frames long) a wide
+// pale surge band slides down the curtain and lands with a big splash burst and a foam ring that keeps spreading
+// for a whole beat, so two rings step outward at once and the fall has a clear 1-2-3 rhythm. At the bottom a
 // steady bed of foam puffs, hopping droplets and a little mist. Ground layers fall with the water unseen and show when
 // they land (collision stops them). Every loop layer is a steady stream or a beat that divides the loop period, so the
 // loop has no seam. Numbers are art, tuned by eye on the factory renders; none is a target.
@@ -21,9 +22,12 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
-const INTRO = 0.5;
+/** The 12 review frames fall every END / 12 = 0.367 s; the beat is three frames long and the loop three beats, and the
+ * intro is set so the frames catch each beat at the same three moments: the surge at the top, the surge mid-fall, the
+ * splash. So the rhythm reads as a steady 1-2-3 across the frames. */
+const INTRO = 0.4;
 const LOOP_END = 3.7;
-const END = 4.3;
+const END = 4.4;
 /** Seconds to fall from the ledge (y 1) to the ground (y 0) with the start speed and gravity below. */
 const FALL = 0.36;
 const DROP = { velocity: [0, -1, 0] as [number, number, number], gravity: 9.8 };
@@ -41,7 +45,7 @@ const gradients: Record<string, Gradient> = {
   wave: bandsAt([[0, W[4], 1]]),
   splash_back: bandsAt([[0, W[2], 1]]),
   splash: bandsAt([[0, W[4], 1], [0.9, W[3], 1]]),
-  splash_ring: bandsAt([[0, W[4], 1], [0.9, W[3], 1], [0.95, W[2], 1]]),
+  splash_ring: bandsAt([[0, W[4], 1], [0.7, W[3], 1], [0.88, W[2], 1]]),
   drops: bandsAt([[0, W[4], 1], [0.5, W[3], 1]]),
   mist: bandsAt([[0, W[3], 0.85], [0.6, W[3], 0.7]]),
 };
@@ -78,11 +82,15 @@ const landing = (id: string, life: Emitter['lifetime'], o: Partial<Emitter> & Pi
   };
 };
 
-/** Seconds between wave bands; divides the loop period (3.2 s), so the beat has no seam. */
-const BEAT = 0.8;
-/** Wave bands and splashes fall at this steady speed (no gravity), so a splash lands exactly when its band does. */
-const WAVE_V = 1.05;
-const WAVE_LIFE = 1.2;
+/** Seconds between surges; divides the loop period (3.3 s), so the beat has no seam. */
+const BEAT = 1.1;
+/** Surge bands and splashes fall at this steady speed (no gravity), so a splash lands exactly when its band does. */
+const WAVE_V = 1.4;
+/** A splash shows for 0.45 s after it lands. */
+const WAVE_LIFE = 1 / WAVE_V + 0.45;
+/** A foam ring spreads for a whole beat after it lands, so two rings step outward at once. */
+const RING_LIFE = 1 / WAVE_V + BEAT;
+const RING_LAND = Math.round((1 / WAVE_V / RING_LIFE) * 100) / 100;
 /** Share of the splash life spent falling unseen. */
 const BEAT_LAND = Math.round((1 / WAVE_V / WAVE_LIFE) * 100) / 100;
 const wave = (id: string, height: number, color: string, order: number, r: number): Emitter => ({
@@ -90,7 +98,7 @@ const wave = (id: string, height: number, color: string, order: number, r: numbe
   lifetime: 1 / WAVE_V, speed: 0, size: 1, rate: 1 / BEAT, bursts: [{ time: 0, count: 1 }],
   shape: { type: 'point' }, space: 'world', velocity: [0, -WAVE_V, 0],
   colorOverLifetime: bandsAt([[0, color, 1]]),
-  sizeOverLifetime: [[0, 0], [0.1, 0], [0.11, 1], [1, 1]],
+  sizeOverLifetime: [[0, 0], [0.04, 0], [0.05, 1], [1, 1]],
   render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: r, radiusTop: r - 0.004, height, segments: 32 }, texture: SOLID, blend: 'alpha', intensity: 1, order },
 });
 const beatLanding = (id: string, o: Partial<Emitter> & Pick<Emitter, 'render' | 'size'>): Emitter => ({
@@ -99,7 +107,7 @@ const beatLanding = (id: string, o: Partial<Emitter> & Pick<Emitter, 'render' | 
   shape: { type: 'point' }, space: 'world', velocity: [0, -WAVE_V, 0],
   collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 },
   colorOverLifetime: [],
-  sizeOverLifetime: [[0, 0], [BEAT_LAND, 0], [BEAT_LAND + 0.03, 1.35], [BEAT_LAND + 0.08, 1], [0.92, 0.5], [1, 0]],
+  sizeOverLifetime: [[0, 0], [BEAT_LAND, 0], [BEAT_LAND + 0.03, 1.3], [BEAT_LAND + 0.12, 1], [0.85, 0.6], [1, 0]],
   ...o,
 });
 
@@ -129,12 +137,13 @@ const emitters: Emitter[] = [
   curtain('sheet', 0.3, 0.335, 1, 'flow'),
   // The beat: every BEAT s a pale wave band slides down the curtain (a short ring of the cone, white over light blue)
   // and lands with a splash pop and a ripple at the base, on the same frame.
-  wave('wave_back', 0.12, W[3], 2, 0.318),
-  wave('wave', 0.06, W[4], 3, 0.324),
-  beatLanding('splash_back', { size: 0.62, render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 5 } }),
-  beatLanding('splash', { size: 0.46, render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 6 } }),
+  wave('wave_back', 0.26, W[3], 2, 0.318),
+  wave('wave', 0.15, W[4], 3, 0.324),
+  beatLanding('splash_back', { size: 0.85, render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 5 } }),
+  beatLanding('splash', { size: 0.64, render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 6 } }),
   beatLanding('splash_ring', {
-    size: 1.0, sizeOverLifetime: [[0, 0], [BEAT_LAND, 0], [BEAT_LAND + 0.02, 0.5], [0.9, 1.2], [1, 1.25]],
+    lifetime: RING_LIFE, size: 1.0, maxParticles: 4,
+    sizeOverLifetime: [[0, 0], [RING_LAND, 0], [RING_LAND + 0.01, 0.55], [1, 1.75]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 0 },
   }),
   landing('foam_back', [0.75, 0.85], { size: [0.32, 0.36], rate: 18, render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 3 } }),

@@ -1,11 +1,13 @@
 // vortex/tornado, toon (wind, fire, lightning, ice, neutral): a standing tornado that holds its place. The funnel is
-// a cone mesh standing on the ground, narrow at the floor and wide at the top: a dark outline cone, the saturated body,
-// and over it hard-thresholded noise bands (dark swirl streaks and a light band) that scroll around and up it, so it
-// spins without moving. Intro: the funnel shoots up from the floor with a scale pop. Loop: a few crescent gusts and
-// debris streaks are flung off the top, flat dust puffs churn and a dust ring spreads where the tip meets the floor.
-// Outro: the funnel sinks back into the floor and throws its last gusts. The cones are dropped onto the floor from the
-// placement point (one fast step, then they sit on the ground plane by collision) and renewed by identical copies; the
-// bands scroll with effect time, so every copy shows the same bands and the loop has no seam. Alpha blended flat bands,
+// cone meshes standing on the ground, narrow at the floor and wide at the top, built of wind bands with open gaps: the
+// shared swirl-stripe flipbooks wrap them as helices that turn once per loop cycle. The far wall's bands show darker
+// from inside, a thin light core column runs up the axis (the value focus, seen through the gaps), and the near wall's
+// bands carry a dark outline and a thin pale streak. A hard ground band rings the foot. Intro: the funnel shoots up
+// from the floor with a scale pop and a ring bursts out on the floor. Loop: a few crescent gusts and debris streaks are
+// flung off the top, flat dust puffs churn and dust rings spread where the tip meets the floor. Outro: the funnel sinks
+// steadily back into the floor and throws its last gusts. The cones are dropped onto the floor from the placement point
+// (one fast step, then they sit on the ground plane by collision); one copy per loop cycle, and the stripes turn once
+// per cycle, so the copy that takes over shows the same frame and the loop has no seam. Alpha blended flat bands,
 // readable on a light background. Palette only changes per element. Numbers are art, tuned by eye on the render sheets.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -41,7 +43,7 @@ function assemble(layers: Layer[], def: string) {
 
 const INTRO = 0.3;
 const LOOP_END = 2.3;
-const END = 2.8;
+const END = 3.1;
 
 /** Swirl stripes: the shared code-drawn 8 x 8 flipbooks (tools/textures/procedural/whirl_stripes.py). A cell wraps the
  * whole cone mesh (u around, v up), so each stripe is a helix; 64 frames per loop cycle turn it once per cycle. */
@@ -54,20 +56,20 @@ const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5
 /** Funnel cone (m): from the floor up, narrow at the floor. */
 const H = 2.1;
 const cone = (grow: number) =>
-  ({ procedural: 'cone' as const, radiusBottom: 0.08 + grow, radiusTop: 0.78 + grow, height: H + grow, segments: 40 });
+  ({ procedural: 'cone' as const, radiusBottom: 0.08 + grow, radiusTop: 0.78 + grow, height: H + grow, segments: 128 });
 
 /** Dropped from the placement point (1 m up) onto the floor in one step, then held there by the ground collision. */
 const DROP = { velocity: [0, -60, 0] as [number, number, number], collision: { plane: 'ground' as const, bounce: 0, dampen: 1, lifetimeLoss: 0 } };
 
 /** One funnel layer in every phase: one particle per loop cycle (stripes turn once per cycle, so the copy that takes
  * over shows the same frame), a pop-up copy in the intro, a copy sinking into the floor in the outro. */
-function funnelLayer(id: string, grow: number, order: number, col: (p: P) => Gradient, stripes?: 'wide' | 'thin'): Layer[] {
+function funnelLayer(id: string, grow: number, order: number, col: (p: P) => Gradient, stripes?: 'wide' | 'thin', cull: 'back' | 'front' = 'back'): Layer[] {
   const base = {
     anchor: 'source' as const, speed: 0, size: 1, maxParticles: 2, shape: { type: 'point' as const }, space: 'world' as const,
     ...DROP, textureSheet: stripes ? turning : FLAT, col,
     render: {
       mode: 'mesh' as const, mesh: cone(grow), texture: stripes ? STRIPES(stripes) : ('disc' as const), blend: 'alpha' as const,
-      intensity: 1, order,
+      intensity: 1, order, cull,
     },
   };
   return [
@@ -76,18 +78,31 @@ function funnelLayer(id: string, grow: number, order: number, col: (p: P) => Gra
     { ...base, id, phase: 'loop', loop: true, lifetime: PERIOD + 0.05, rate: 0, bursts: [{ time: 0, count: 1 }],
       sizeOverLifetime: [[0, 0], [0.008, 0], [0.009, 1], [1, 1]] },
     { ...base, id: `${id}_out`, phase: 'outro', loop: false, lifetime: END - LOOP_END, rate: 0,
-      bursts: [{ time: 0, count: 1 }], sizeOverLifetime: [[0, 0], [0.04, 0], [0.05, 1], [0.25, 1.05], [1, 0]] },
+      bursts: [{ time: 0, count: 1 }], sizeOverLifetime: [[0, 0], [0.025, 0], [0.03, 1], [0.12, 1.04], [1, 0]] },
   ];
 }
+
+/** Thin solid core column up the funnel's axis. */
+const CORE = { procedural: 'cone' as const, radiusBottom: 0.025, radiusTop: 0.11, height: H * 0.88, segments: 32 };
 
 const at = { anchor: 'source' as const, shape: { type: 'point' as const }, space: 'world' as const, speed: 0 };
 
 const layers: Layer[] = [
-  // The funnel: outline cone, body, then dark swirl streaks and a light band scrolling round it.
-  ...funnelLayer('funnel_outline', 0.06, 0, (p) => solid(p[0])),
-  ...funnelLayer('funnel', 0, 1, (p) => solid(p[1])),
-  ...funnelLayer('bands', 0.004, 2, (p) => solid(p[2]), 'wide'),
-  ...funnelLayer('streaks', 0.008, 3, (p) => solid(p[3]), 'thin'),
+  // The funnel is wind bands with open gaps, not a shell: the far wall's bands seen from inside (darker), a thin light
+  // core column up the axis (the value focus, seen through the gaps), the near wall's bands with a dark outline a size
+  // up, and a thin pale streak riding each band.
+  ...funnelLayer('far_bands', 0, 0, (p) => solid(p[1]), 'wide', 'front'),
+  ...funnelLayer('core', 0, 1, (p) => solid(p[3])).map((l) => ({ ...l, render: { ...l.render, mesh: CORE } })),
+  ...funnelLayer('band_outline', 0.035, 2, (p) => solid(p[0]), 'wide'),
+  ...funnelLayer('bands', 0, 3, (p) => solid(p[2]), 'wide'),
+  ...funnelLayer('streaks', 0.004, 4, (p) => solid(p[4]), 'thin'),
+  // Ground band: a hard dark ring held on the floor round the foot.
+  ...[['ground_band', 1.5, -3, 1]].map(([id, size, order, ci]) => ({
+    ...at, id: id as string, phase: 'loop' as const, loop: true, maxParticles: 3, lifetime: 0.5, size: size as number, rate: 4,
+    bursts: [{ time: 0, count: 1 }], ...DROP, sizeOverLifetime: [[0, 0], [0.03, 0], [0.04, 1], [1, 1]] as [number, number][],
+    col: (p: P) => solid(p[ci as number]!),
+    render: { mode: 'horizontal' as const, texture: 'ring_hard' as const, blend: 'alpha' as const, intensity: 1, order: order as number },
+  })),
   {
     // Gusts: a few big crescents flung off the top rim, a dark back and a light face (born together, same path).
     ...at, id: 'gust_back', sub: true, loop: false, maxParticles: 8, lifetime: 0.55, size: 0.46, rate: 0, bursts: [{ time: 0, count: 1 }],
@@ -148,5 +163,4 @@ export default defineEffect({
   ],
   motion: { kind: 'none' },
   ...assemble(layers, 'wind'),
-  lights: [{ id: 'steady', anchor: 'source', phase: 'loop', color: 'element', intensity: [[0, 2], [0.5, 2.5], [1, 2]], range: 3 }],
 });

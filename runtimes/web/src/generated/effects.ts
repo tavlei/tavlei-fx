@@ -119552,102 +119552,6 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "far0": [
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 0
-            },
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 1
-            }
-          ],
-          "far1": [
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 0
-            },
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 1
-            }
-          ],
-          "far2": [
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 0
-            },
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 1
-            }
-          ],
-          "far3": [
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 0
-            },
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 1
-            }
-          ],
-          "far4": [
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 0
-            },
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 1
-            }
-          ],
-          "far5": [
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 0
-            },
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 1
-            }
-          ],
-          "far6": [
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 0
-            },
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 1
-            }
-          ],
-          "far7": [
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 0
-            },
-            {
-              "a": 0,
-              "color": "#ffffff",
-              "t": 1
-            }
-          ],
           "fly0": [
             {
               "a": 1,
@@ -119684,7 +119588,53 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in0": [
+          "fly3": [
+            {
+              "a": 1,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "fly4": [
+            {
+              "a": 1,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "glint": [
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 1
+            }
+          ],
+          "grass0": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119696,7 +119646,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in1": [
+          "grass1": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119708,7 +119658,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in10": [
+          "grass2": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119720,7 +119670,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in11": [
+          "grass3": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119732,7 +119682,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in12": [
+          "grass4": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119744,7 +119694,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in13": [
+          "grass5": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119756,7 +119706,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in14": [
+          "grass6": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119768,7 +119718,67 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in15": [
+          "halo0": [
+            {
+              "a": 0.45,
+              "color": "#2a6a22",
+              "t": 0
+            },
+            {
+              "a": 0.45,
+              "color": "#2a6a22",
+              "t": 1
+            }
+          ],
+          "halo1": [
+            {
+              "a": 0.45,
+              "color": "#2a6a22",
+              "t": 0
+            },
+            {
+              "a": 0.45,
+              "color": "#2a6a22",
+              "t": 1
+            }
+          ],
+          "halo2": [
+            {
+              "a": 0.45,
+              "color": "#2a6a22",
+              "t": 0
+            },
+            {
+              "a": 0.45,
+              "color": "#2a6a22",
+              "t": 1
+            }
+          ],
+          "halo3": [
+            {
+              "a": 0.45,
+              "color": "#2a6a22",
+              "t": 0
+            },
+            {
+              "a": 0.45,
+              "color": "#2a6a22",
+              "t": 1
+            }
+          ],
+          "halo4": [
+            {
+              "a": 0.45,
+              "color": "#2a6a22",
+              "t": 0
+            },
+            {
+              "a": 0.45,
+              "color": "#2a6a22",
+              "t": 1
+            }
+          ],
+          "intro0": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119780,7 +119790,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in2": [
+          "intro1": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119792,7 +119802,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in3": [
+          "intro10": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119804,7 +119814,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in4": [
+          "intro11": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119816,7 +119826,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in5": [
+          "intro12": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119828,7 +119838,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in6": [
+          "intro13": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119840,7 +119850,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in7": [
+          "intro14": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119852,7 +119862,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in8": [
+          "intro15": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119864,7 +119874,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in9": [
+          "intro2": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119876,7 +119886,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in_far0": [
+          "intro3": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119888,7 +119898,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in_far1": [
+          "intro4": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119900,7 +119910,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in_far2": [
+          "intro5": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119912,7 +119922,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in_far3": [
+          "intro6": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119924,7 +119934,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in_far4": [
+          "intro7": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119936,7 +119946,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in_far5": [
+          "intro8": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119948,7 +119958,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in_far6": [
+          "intro9": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119960,7 +119970,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "in_far7": [
+          "intro_far0": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119972,7 +119982,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near0": [
+          "intro_far1": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119984,7 +119994,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near1": [
+          "intro_far2": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -119996,7 +120006,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near10": [
+          "intro_far3": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120008,7 +120018,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near11": [
+          "intro_far4": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120020,7 +120030,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near12": [
+          "intro_far5": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120032,7 +120042,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near13": [
+          "intro_far6": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120044,7 +120054,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near14": [
+          "intro_far7": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120056,7 +120066,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near15": [
+          "loop0": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120068,7 +120078,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near2": [
+          "loop1": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120080,7 +120090,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near3": [
+          "loop10": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120092,7 +120102,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near4": [
+          "loop11": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120104,7 +120114,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near5": [
+          "loop12": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120116,7 +120126,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near6": [
+          "loop13": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120128,7 +120138,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near7": [
+          "loop14": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120140,7 +120150,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near8": [
+          "loop15": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120152,7 +120162,187 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "near9": [
+          "loop2": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop3": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop4": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop5": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop6": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop7": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop8": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop9": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop_far0": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop_far1": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop_far2": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop_far3": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop_far4": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop_far5": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop_far6": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "loop_far7": [
             {
               "a": 0,
               "color": "#ffffff",
@@ -120178,35 +120368,32 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 1,
-            "color": "#ffffff",
+            "a": 0.45,
+            "color": "#2a6a22",
             "t": 0
           },
           {
-            "a": 1,
-            "color": "#ffffff",
+            "a": 0.45,
+            "color": "#2a6a22",
             "t": 1
           }
         ],
-        "id": "fly0",
-        "lifetime": 0.75,
+        "id": "halo0",
+        "lifetime": 1.1,
         "loop": false,
         "maxParticles": 24,
         "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "firefly",
           "mode": "billboard",
           "order": 1,
-          "texture": {
-            "file": "textures/toon/orb.png"
-          }
+          "texture": "disc"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.19,
+        "size": 0.3,
         "sizeOverLifetime": [
           [
             0,
@@ -120214,10 +120401,10 @@ export const effects: Record<string, unknown> = {
           ],
           [
             0.06,
-            1.7
+            1.35
           ],
           [
-            0.16,
+            0.14,
             1
           ],
           [
@@ -120237,9 +120424,154 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "sub": true,
         "velocity": [
-          0.12,
-          0.1,
+          0.22,
+          0.08,
           0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "fly0",
+        "lifetime": 1.1,
+        "loop": false,
+        "maxParticles": 24,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "firefly",
+          "mode": "billboard",
+          "order": 2,
+          "texture": {
+            "file": "textures/toon/orb.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.19,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.06,
+            1.35
+          ],
+          [
+            0.14,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.22,
+          0.08,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0.45,
+            "color": "#2a6a22",
+            "t": 0
+          },
+          {
+            "a": 0.45,
+            "color": "#2a6a22",
+            "t": 1
+          }
+        ],
+        "id": "halo1",
+        "lifetime": 1.1,
+        "loop": false,
+        "maxParticles": 24,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 1,
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.3,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.06,
+            1.35
+          ],
+          [
+            0.14,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.2,
+          0.12,
+          0.05
         ]
       },
       {
@@ -120263,7 +120595,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "fly1",
-        "lifetime": 0.75,
+        "lifetime": 1.1,
         "loop": false,
         "maxParticles": 24,
         "rate": 0,
@@ -120272,7 +120604,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "firefly",
           "mode": "billboard",
-          "order": 1,
+          "order": 2,
           "texture": {
             "file": "textures/toon/orb.png"
           }
@@ -120288,10 +120620,10 @@ export const effects: Record<string, unknown> = {
           ],
           [
             0.06,
-            1.7
+            1.35
           ],
           [
-            0.16,
+            0.14,
             1
           ],
           [
@@ -120311,9 +120643,80 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "sub": true,
         "velocity": [
-          -0.1,
+          -0.2,
           0.12,
-          0
+          0.05
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0.45,
+            "color": "#2a6a22",
+            "t": 0
+          },
+          {
+            "a": 0.45,
+            "color": "#2a6a22",
+            "t": 1
+          }
+        ],
+        "id": "halo2",
+        "lifetime": 1.1,
+        "loop": false,
+        "maxParticles": 24,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 1,
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.3,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.06,
+            1.35
+          ],
+          [
+            0.14,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.06,
+          0.2,
+          -0.05
         ]
       },
       {
@@ -120337,7 +120740,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "fly2",
-        "lifetime": 0.75,
+        "lifetime": 1.1,
         "loop": false,
         "maxParticles": 24,
         "rate": 0,
@@ -120346,7 +120749,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "firefly",
           "mode": "billboard",
-          "order": 1,
+          "order": 2,
           "texture": {
             "file": "textures/toon/orb.png"
           }
@@ -120362,10 +120765,10 @@ export const effects: Record<string, unknown> = {
           ],
           [
             0.06,
-            1.7
+            1.35
           ],
           [
-            0.16,
+            0.14,
             1
           ],
           [
@@ -120385,8 +120788,79 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "sub": true,
         "velocity": [
-          0.02,
-          0.15,
+          0.06,
+          0.2,
+          -0.05
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0.45,
+            "color": "#2a6a22",
+            "t": 0
+          },
+          {
+            "a": 0.45,
+            "color": "#2a6a22",
+            "t": 1
+          }
+        ],
+        "id": "halo3",
+        "lifetime": 1.1,
+        "loop": false,
+        "maxParticles": 24,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 1,
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.3,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.06,
+            1.35
+          ],
+          [
+            0.14,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.12,
+          -0.1,
           0
         ]
       },
@@ -120410,10 +120884,235 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "far",
+        "id": "fly3",
         "lifetime": 1.1,
         "loop": false,
+        "maxParticles": 24,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "firefly",
+          "mode": "billboard",
+          "order": 2,
+          "texture": {
+            "file": "textures/toon/orb.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.19,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.06,
+            1.35
+          ],
+          [
+            0.14,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.12,
+          -0.1,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0.45,
+            "color": "#2a6a22",
+            "t": 0
+          },
+          {
+            "a": 0.45,
+            "color": "#2a6a22",
+            "t": 1
+          }
+        ],
+        "id": "halo4",
+        "lifetime": 1.1,
+        "loop": false,
+        "maxParticles": 24,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 1,
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.3,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.06,
+            1.35
+          ],
+          [
+            0.14,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.16,
+          -0.06,
+          0.08
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "fly4",
+        "lifetime": 1.1,
+        "loop": false,
+        "maxParticles": 24,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "firefly",
+          "mode": "billboard",
+          "order": 2,
+          "texture": {
+            "file": "textures/toon/orb.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.19,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.06,
+            1.35
+          ],
+          [
+            0.14,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.16,
+          -0.06,
+          0.08
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "far",
+        "lifetime": 1.3,
+        "loop": false,
         "maxParticles": 12,
+        "noise": {
+          "frequency": 0.6,
+          "octaves": 1,
+          "scrollSpeed": 0.25,
+          "strength": 0.22
+        },
         "rate": 0,
         "render": {
           "blend": "alpha",
@@ -120451,8 +121150,8 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "sub": true,
         "velocity": [
-          0,
           0.05,
+          0.06,
           0
         ]
       },
@@ -120466,45 +121165,63 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0,
-            "color": "#ffffff",
+            "a": 1,
+            "color": "#f0ffd8",
             "t": 0
           },
           {
-            "a": 0,
-            "color": "#ffffff",
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
             "t": 1
           }
         ],
-        "id": "in0",
-        "lifetime": 0.2,
+        "id": "glint",
+        "lifetime": 0.35,
         "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
+        "maxParticles": 8,
         "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1,
           "mode": "billboard",
-          "texture": "disc"
+          "order": 1,
+          "texture": "star"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.01,
+        "size": 0.13,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.12,
+            1.3
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
         "space": "world",
         "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly0",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          1.2132006930187345,
-          -1.2062492966651917,
-          0.21145999431610107
-        ]
+        "sub": true
       },
       {
         "anchor": "source",
@@ -120526,757 +121243,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "in1",
-        "lifetime": 0.26666666666666666,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly1",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          1.7218542098999023,
-          0.5985799789428712,
-          1.479574203491211
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in2",
-        "lifetime": 0.1,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly2",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          -10.63600778579712,
-          9.455343276262282,
-          -2.9036617279052734
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in3",
-        "lifetime": 0.1,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly0",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          12.31900304555893,
-          -6.49642014503479,
-          -1.159355342388153
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in4",
-        "lifetime": 0.16666666666666666,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly1",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          -7.133441728850206,
-          2.635088215271632,
-          2.8267566363016767
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in5",
-        "lifetime": 0.1,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly2",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          6.030592322349548,
-          -6.416879773139954,
-          1.1811867356300354
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in6",
-        "lifetime": 0.16666666666666666,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly0",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          -4.935022195180258,
-          5.1129485964775085,
-          -2.8739126523335776
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in7",
-        "lifetime": 0.21666666666666667,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly1",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          -4.080644020667442,
-          -3.248079946407905,
-          0.9991767601324961
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in8",
-        "lifetime": 0.11666666666666667,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly2",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          7.78313194002424,
-          5.4853275162833075,
-          2.8787306376865933
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in9",
-        "lifetime": 0.1,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly0",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          -11.595052480697632,
-          -1.7368375957012183,
-          -3.497260808944702
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in10",
-        "lifetime": 0.1,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly1",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          -2.9230594635009766,
-          -2.40999984741211,
-          2.9018592834472656
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in11",
-        "lifetime": 0.1,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly2",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          9.36121940612793,
-          1.9874687194824214,
-          -2.994365692138672
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in12",
-        "lifetime": 0.16666666666666666,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly0",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          1.234330733617147,
-          -0.2953174114227294,
-          -1.34442408879598
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in13",
-        "lifetime": 0.18333333333333332,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly1",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          1.51187002658844,
-          -0.8966904401779179,
-          1.3046858310699463
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in14",
-        "lifetime": 0.1,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly2",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          -2.5133758783340454,
-          2.253415942192077,
-          -2.626415491104126
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in15",
-        "lifetime": 0.1,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "fly0",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          2.282114326953888,
-          1.4261364936828613,
-          -0.45295238494873047
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "near0",
+        "id": "intro0",
         "lifetime": 1.3166666666666667,
-        "loop": true,
+        "loop": false,
         "maxParticles": 4,
-        "phase": "loop",
-        "rate": 0.75,
+        "phase": "intro",
+        "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121290,6 +121262,10 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "subEmitters": [
+          {
+            "emitter": "halo0",
+            "trigger": "death"
+          },
           {
             "emitter": "fly0",
             "trigger": "death"
@@ -121316,12 +121292,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near1",
-        "lifetime": 1.8333333333333333,
+        "id": "loop0",
+        "lifetime": 1.3166666666666667,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.5,
+        "rate": 0.75,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121335,6 +121311,64 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "subEmitters": [
+          {
+            "emitter": "halo0",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly0",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          0.18664626046442068,
+          -0.18557681487156794,
+          0.032532306817861706
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro1",
+        "lifetime": 1.8333333333333333,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo1",
+            "trigger": "death"
+          },
           {
             "emitter": "fly1",
             "trigger": "death"
@@ -121361,12 +121395,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near2",
-        "lifetime": 0.2,
+        "id": "loop1",
+        "lifetime": 1.8333333333333333,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 1,
+        "rate": 0.5,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121380,6 +121414,64 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "subEmitters": [
+          {
+            "emitter": "halo1",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly1",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          0.2347983013499867,
+          0.0816245425831188,
+          0.2017601186578924
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro2",
+        "lifetime": 0.2,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo2",
+            "trigger": "death"
+          },
           {
             "emitter": "fly2",
             "trigger": "death"
@@ -121406,12 +121498,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near3",
-        "lifetime": 0.1,
+        "id": "loop2",
+        "lifetime": 0.2,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 1.25,
+        "rate": 1,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121426,7 +121518,65 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
-            "emitter": "fly0",
+            "emitter": "halo2",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly2",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -5.31800389289856,
+          4.727671638131141,
+          -1.4518308639526367
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro3",
+        "lifetime": 0.1,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo3",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly3",
             "trigger": "death"
           }
         ],
@@ -121451,12 +121601,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near4",
-        "lifetime": 1.0833333333333333,
+        "id": "loop3",
+        "lifetime": 0.1,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.75,
+        "rate": 1.25,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121471,7 +121621,65 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
-            "emitter": "fly1",
+            "emitter": "halo3",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly3",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          12.31900304555893,
+          -6.49642014503479,
+          -1.159355342388153
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro4",
+        "lifetime": 1.0833333333333333,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo4",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly4",
             "trigger": "death"
           }
         ],
@@ -121496,12 +121704,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near5",
-        "lifetime": 0.5,
+        "id": "loop4",
+        "lifetime": 1.0833333333333333,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 1,
+        "rate": 0.75,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121516,7 +121724,65 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
-            "emitter": "fly2",
+            "emitter": "halo4",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly4",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -1.0031402431195602,
+          0.37055928027257323,
+          0.39751265197992325
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro5",
+        "lifetime": 0.5,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo0",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly0",
             "trigger": "death"
           }
         ],
@@ -121541,12 +121807,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near6",
-        "lifetime": 1.0666666666666667,
+        "id": "loop5",
+        "lifetime": 0.5,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.75,
+        "rate": 1,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121561,7 +121827,65 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
+            "emitter": "halo0",
+            "trigger": "death"
+          },
+          {
             "emitter": "fly0",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          1.2061184644699097,
+          -1.2833759546279908,
+          0.23623734712600708
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro6",
+        "lifetime": 1.0666666666666667,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo1",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly1",
             "trigger": "death"
           }
         ],
@@ -121586,12 +121910,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near7",
-        "lifetime": 1.4833333333333334,
+        "id": "loop6",
+        "lifetime": 1.0666666666666667,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.5,
+        "rate": 0.75,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121606,7 +121930,65 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
+            "emitter": "halo1",
+            "trigger": "death"
+          },
+          {
             "emitter": "fly1",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -0.7050031707400367,
+          0.7304212280682154,
+          -0.4105589503333682
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro7",
+        "lifetime": 1.4833333333333334,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo2",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly2",
             "trigger": "death"
           }
         ],
@@ -121631,12 +122013,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near8",
-        "lifetime": 0.75,
+        "id": "loop7",
+        "lifetime": 1.4833333333333334,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 1,
+        "rate": 0.5,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121651,7 +122033,65 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
+            "emitter": "halo2",
+            "trigger": "death"
+          },
+          {
             "emitter": "fly2",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -0.5960491266143456,
+          -0.4744386438573344,
+          0.1459471672103646
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro8",
+        "lifetime": 0.75,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo3",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly3",
             "trigger": "death"
           }
         ],
@@ -121676,12 +122116,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near9",
-        "lifetime": 0.5333333333333333,
+        "id": "loop8",
+        "lifetime": 0.75,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 1.25,
+        "rate": 1,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121696,7 +122136,65 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
-            "emitter": "fly0",
+            "emitter": "halo3",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly3",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          1.2382255359129473,
+          0.8726657412268899,
+          0.4579798741774126
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro9",
+        "lifetime": 0.5333333333333333,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo4",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly4",
             "trigger": "death"
           }
         ],
@@ -121721,12 +122219,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near10",
-        "lifetime": 0.4166666666666667,
+        "id": "loop9",
+        "lifetime": 0.5333333333333333,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.75,
+        "rate": 1.25,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121741,7 +122239,65 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
-            "emitter": "fly1",
+            "emitter": "halo4",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly4",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -2.2442037059414774,
+          -0.33616211529701,
+          -0.676889188828007
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro10",
+        "lifetime": 0.4166666666666667,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo0",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly0",
             "trigger": "death"
           }
         ],
@@ -121766,12 +122322,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near11",
-        "lifetime": 0.4666666666666667,
+        "id": "loop10",
+        "lifetime": 0.4166666666666667,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 1,
+        "rate": 0.75,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121786,7 +122342,65 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
-            "emitter": "fly2",
+            "emitter": "halo0",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly0",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -0.7015342712402344,
+          -0.5783999633789063,
+          0.6964462280273437
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro11",
+        "lifetime": 0.4666666666666667,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo1",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly1",
             "trigger": "death"
           }
         ],
@@ -121811,12 +122425,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near12",
-        "lifetime": 1.1166666666666667,
+        "id": "loop11",
+        "lifetime": 0.4666666666666667,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.75,
+        "rate": 1,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121831,7 +122445,65 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
-            "emitter": "fly0",
+            "emitter": "halo1",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly1",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          2.0059755870274136,
+          0.4258861541748046,
+          -0.6416497911725725
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro12",
+        "lifetime": 1.1166666666666667,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo2",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly2",
             "trigger": "death"
           }
         ],
@@ -121856,12 +122528,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near13",
-        "lifetime": 1.1666666666666667,
+        "id": "loop12",
+        "lifetime": 1.1166666666666667,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.5,
+        "rate": 0.75,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121876,7 +122548,65 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
-            "emitter": "fly1",
+            "emitter": "halo2",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly2",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          0.1683178273114291,
+          -0.04027055610309945,
+          -0.18333055756308814
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro13",
+        "lifetime": 1.1666666666666667,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo3",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly3",
             "trigger": "death"
           }
         ],
@@ -121901,12 +122631,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near14",
-        "lifetime": 0.1,
+        "id": "loop13",
+        "lifetime": 1.1666666666666667,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 1,
+        "rate": 0.5,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121921,7 +122651,65 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
-            "emitter": "fly2",
+            "emitter": "halo3",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly3",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          0.21911159805629565,
+          -0.12995513625766927,
+          0.18908490305361542
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro14",
+        "lifetime": 0.1,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo4",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly4",
             "trigger": "death"
           }
         ],
@@ -121946,12 +122734,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "near15",
-        "lifetime": 0.23333333333333334,
+        "id": "loop14",
+        "lifetime": 0.1,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 1.25,
+        "rate": 1,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -121965,6 +122753,64 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "subEmitters": [
+          {
+            "emitter": "halo4",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly4",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -2.5133758783340454,
+          2.253415942192077,
+          -2.626415491104126
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro15",
+        "lifetime": 0.23333333333333334,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo0",
+            "trigger": "death"
+          },
           {
             "emitter": "fly0",
             "trigger": "death"
@@ -121991,12 +122837,66 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "far0",
-        "lifetime": 0.1,
+        "id": "loop15",
+        "lifetime": 0.23333333333333334,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.5,
+        "rate": 1.25,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "halo0",
+            "trigger": "death"
+          },
+          {
+            "emitter": "fly0",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          0.978048997265952,
+          0.6112013544355119,
+          -0.19412245069231304
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro_far0",
+        "lifetime": 0.1,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -122036,12 +122936,62 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "far1",
-        "lifetime": 0.43333333333333335,
+        "id": "loop_far0",
+        "lifetime": 0.1,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.75,
+        "rate": 0.5,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "far",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          9.566559847444296,
+          5.4299137592315665,
+          -11.06104803085327
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro_far1",
+        "lifetime": 0.43333333333333335,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -122081,12 +123031,62 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "far2",
-        "lifetime": 0.4166666666666667,
+        "id": "loop_far1",
+        "lifetime": 0.43333333333333335,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.5,
+        "rate": 0.75,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "far",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -0.39448320865631104,
+          2.3294883645497837,
+          -1.7445935836205115
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro_far2",
+        "lifetime": 0.4166666666666667,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -122126,12 +123126,62 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "far3",
-        "lifetime": 1.25,
+        "id": "loop_far2",
+        "lifetime": 0.4166666666666667,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.75,
+        "rate": 0.5,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "far",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -1.5045999526977538,
+          1.7258954429626463,
+          -2.165868415832519
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro_far3",
+        "lifetime": 1.25,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -122171,12 +123221,62 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "far4",
-        "lifetime": 1.5,
+        "id": "loop_far3",
+        "lifetime": 1.25,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.5,
+        "rate": 0.75,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "far",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -0.9327225991197534,
+          -0.21530173437015432,
+          -0.8933919329900999
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro_far4",
+        "lifetime": 1.5,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -122216,12 +123316,62 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "far5",
-        "lifetime": 0.95,
+        "id": "loop_far4",
+        "lifetime": 1.5,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.75,
+        "rate": 0.5,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "far",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -0.18891596794128418,
+          -0.09023012320200603,
+          -0.6046544432640076
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro_far5",
+        "lifetime": 0.95,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -122261,12 +123411,62 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "far6",
-        "lifetime": 1.8,
+        "id": "loop_far5",
+        "lifetime": 0.95,
         "loop": true,
         "maxParticles": 4,
         "phase": "loop",
-        "rate": 0.5,
+        "rate": 0.75,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "far",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -0.2944866248539516,
+          0.20897202832358222,
+          -0.8151098319462368
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro_far6",
+        "lifetime": 1.8,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -122306,7 +123506,102 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "far7",
+        "id": "loop_far6",
+        "lifetime": 1.8,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0.5,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "far",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -0.731513500213623,
+          0.48992734319633907,
+          -0.46952855587005615
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "intro_far7",
+        "lifetime": 1.05,
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "far",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          1.426666282838391,
+          -0.11565237660561842,
+          -0.7335220594559948
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "loop_far7",
         "lifetime": 1.05,
         "loop": true,
         "maxParticles": 4,
@@ -122338,12 +123633,7 @@ export const effects: Record<string, unknown> = {
       },
       {
         "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
+        "bursts": [],
         "colorOverLifetime": [
           {
             "a": 0,
@@ -122356,12 +123646,192 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "in_far0",
+        "id": "grass0",
+        "lifetime": 0.9166666666666666,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 1,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "glint",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -1.2467194706615476,
+          -0.9778546275364028,
+          -0.40288956960042316
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "grass1",
+        "lifetime": 0.25,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 1.25,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "glint",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -2.8120898246765136,
+          -3.7498409688472747,
+          0.6861900329589844
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "grass2",
+        "lifetime": 1.2,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0.75,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "glint",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -0.33998132087814975,
+          -0.7762797248195594,
+          0.4097711804886938
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "grass3",
+        "lifetime": 0.75,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 1,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "glint",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -0.7008958729830655,
+          -1.2989312020215122,
+          0.8108605092222041
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "grass4",
         "lifetime": 0.1,
-        "loop": false,
+        "loop": true,
         "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
+        "phase": "loop",
+        "rate": 0.75,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -122376,24 +123846,19 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
-            "emitter": "far",
+            "emitter": "glint",
             "trigger": "death"
           }
         ],
         "velocity": [
-          9.566559847444296,
-          5.4299137592315665,
-          -11.06104803085327
+          -11.758983612060547,
+          -9.652017185091971,
+          -2.6796405315399165
         ]
       },
       {
         "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
+        "bursts": [],
         "colorOverLifetime": [
           {
             "a": 0,
@@ -122406,12 +123871,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "in_far1",
-        "lifetime": 0.1,
-        "loop": false,
+        "id": "grass5",
+        "lifetime": 1.3166666666666667,
+        "loop": true,
         "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
+        "phase": "loop",
+        "rate": 0.5,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -122426,24 +123891,19 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
-            "emitter": "far",
+            "emitter": "glint",
             "trigger": "death"
           }
         ],
         "velocity": [
-          -1.7094272375106812,
-          10.094449579715729,
-          -7.559905529022217
+          -0.07927901297807693,
+          -0.691802474627128,
+          -0.08912174518291767
         ]
       },
       {
         "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
+        "bursts": [],
         "colorOverLifetime": [
           {
             "a": 0,
@@ -122456,12 +123916,12 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "in_far2",
-        "lifetime": 0.1,
-        "loop": false,
+        "id": "grass6",
+        "lifetime": 0.55,
+        "loop": true,
         "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
+        "phase": "loop",
+        "rate": 1,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -122476,354 +123936,19 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "subEmitters": [
           {
-            "emitter": "far",
+            "emitter": "glint",
             "trigger": "death"
           }
         ],
         "velocity": [
-          -6.269166469573975,
-          7.1912310123443595,
-          -9.024451732635498
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in_far3",
-        "lifetime": 0.18333333333333332,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "far",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          -6.9021472334861755,
-          -1.593232834339142,
-          -6.61110030412674
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in_far4",
-        "lifetime": 0.23333333333333334,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "far",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          -1.2144597939082553,
-          -0.5800507920128959,
-          -3.887064278125763
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in_far5",
-        "lifetime": 0.13333333333333333,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "far",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          -2.355892998831613,
-          1.6717762265886578,
-          -6.520878655569894
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in_far6",
-        "lifetime": 0.26666666666666666,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "far",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          -5.266897201538086,
-          3.5274768710136413,
-          -3.380605602264404
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 1,
-            "time": 0
-          }
-        ],
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "in_far7",
-        "lifetime": 0.15,
-        "loop": false,
-        "maxParticles": 4,
-        "phase": "intro",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "mode": "billboard",
-          "texture": "disc"
-        },
-        "shape": {
-          "type": "point"
-        },
-        "size": 0.01,
-        "space": "world",
-        "speed": 0,
-        "subEmitters": [
-          {
-            "emitter": "far",
-            "trigger": "death"
-          }
-        ],
-        "velocity": [
-          11.056663691997528,
-          -0.8963059186935427,
-          -5.684795960783958
+          0.4117739796638489,
+          -1.6676225155591964,
+          0.9607061147689818
         ]
       }
     ],
     "fxir": "1.0",
     "id": "environment_loop/fireflies",
-    "lights": [
-      {
-        "anchor": "source",
-        "color": "element",
-        "id": "wake",
-        "intensity": [
-          [
-            0,
-            0
-          ],
-          [
-            1,
-            1
-          ]
-        ],
-        "phase": "intro",
-        "range": 3
-      },
-      {
-        "anchor": "source",
-        "color": "element",
-        "id": "flicker",
-        "intensity": [
-          [
-            0,
-            1
-          ],
-          [
-            0.1,
-            0.8
-          ],
-          [
-            0.2,
-            1.1
-          ],
-          [
-            0.32,
-            0.85
-          ],
-          [
-            0.45,
-            1.05
-          ],
-          [
-            0.55,
-            0.75
-          ],
-          [
-            0.68,
-            1.1
-          ],
-          [
-            0.8,
-            0.9
-          ],
-          [
-            0.9,
-            1.05
-          ],
-          [
-            1,
-            1
-          ]
-        ],
-        "phase": "loop",
-        "range": 3
-      },
-      {
-        "anchor": "source",
-        "color": "element",
-        "id": "fade",
-        "intensity": [
-          [
-            0,
-            1
-          ],
-          [
-            1,
-            0
-          ]
-        ],
-        "phase": "outro",
-        "range": 3
-      }
-    ],
     "materials": {
       "far": {
         "nodes": [
@@ -122871,38 +123996,28 @@ export const effects: Record<string, unknown> = {
             "gradient": [
               {
                 "a": 1,
-                "color": "#0c2810",
+                "color": "#5ab83a",
                 "t": 0
               },
               {
                 "a": 1,
-                "color": "#0c2810",
-                "t": 0.1
-              },
-              {
-                "a": 1,
                 "color": "#5ab83a",
-                "t": 0.1
-              },
-              {
-                "a": 1,
-                "color": "#5ab83a",
-                "t": 0.4
+                "t": 0.38
               },
               {
                 "a": 1,
                 "color": "#b4e68a",
-                "t": 0.4
+                "t": 0.38
               },
               {
                 "a": 1,
                 "color": "#b4e68a",
-                "t": 0.65
+                "t": 0.64
               },
               {
                 "a": 1,
                 "color": "#f0ffd8",
-                "t": 0.65
+                "t": 0.64
               },
               {
                 "a": 1,
@@ -125497,7 +126612,7 @@ export const effects: Record<string, unknown> = {
   },
   'environment_loop/waterfall/toon': {
     "defaultElement": "water",
-    "duration": 4.3,
+    "duration": 4.4,
     "elements": {
       "water": {
         "gradients": {
@@ -125844,22 +126959,22 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#eefaff",
-              "t": 0.9
+              "t": 0.7
             },
             {
               "a": 1,
               "color": "#8ed0f7",
-              "t": 0.9
+              "t": 0.7
             },
             {
               "a": 1,
               "color": "#8ed0f7",
-              "t": 0.95
+              "t": 0.88
             },
             {
               "a": 1,
               "color": "#2f8fe6",
-              "t": 0.95
+              "t": 0.88
             },
             {
               "a": 1,
@@ -126798,16 +127913,16 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "wave_back",
-        "lifetime": 0.9523809523809523,
+        "lifetime": 0.7142857142857143,
         "loop": true,
         "maxParticles": 3,
         "phase": "loop",
-        "rate": 1.25,
+        "rate": 0.9090909090909091,
         "render": {
           "blend": "alpha",
           "intensity": 1,
           "mesh": {
-            "height": 0.12,
+            "height": 0.26,
             "procedural": "cone",
             "radiusBottom": 0.318,
             "radiusTop": 0.314,
@@ -126829,11 +127944,11 @@ export const effects: Record<string, unknown> = {
             0
           ],
           [
-            0.1,
+            0.04,
             0
           ],
           [
-            0.11,
+            0.05,
             1
           ],
           [
@@ -126845,7 +127960,7 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "velocity": [
           0,
-          -1.05,
+          -1.4,
           0
         ]
       },
@@ -126870,16 +127985,16 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "wave",
-        "lifetime": 0.9523809523809523,
+        "lifetime": 0.7142857142857143,
         "loop": true,
         "maxParticles": 3,
         "phase": "loop",
-        "rate": 1.25,
+        "rate": 0.9090909090909091,
         "render": {
           "blend": "alpha",
           "intensity": 1,
           "mesh": {
-            "height": 0.06,
+            "height": 0.15,
             "procedural": "cone",
             "radiusBottom": 0.324,
             "radiusTop": 0.32,
@@ -126901,11 +128016,11 @@ export const effects: Record<string, unknown> = {
             0
           ],
           [
-            0.1,
+            0.04,
             0
           ],
           [
-            0.11,
+            0.05,
             1
           ],
           [
@@ -126917,7 +128032,7 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "velocity": [
           0,
-          -1.05,
+          -1.4,
           0
         ]
       },
@@ -126948,11 +128063,11 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "splash_back",
-        "lifetime": 1.2,
+        "lifetime": 1.1642857142857144,
         "loop": true,
         "maxParticles": 3,
         "phase": "loop",
-        "rate": 1.25,
+        "rate": 0.9090909090909091,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -126963,27 +128078,27 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.62,
+        "size": 0.85,
         "sizeOverLifetime": [
           [
             0,
             0
           ],
           [
-            0.79,
+            0.61,
             0
           ],
           [
-            0.8200000000000001,
-            1.35
+            0.64,
+            1.3
           ],
           [
-            0.87,
+            0.73,
             1
           ],
           [
-            0.92,
-            0.5
+            0.85,
+            0.6
           ],
           [
             1,
@@ -126994,7 +128109,7 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "velocity": [
           0,
-          -1.05,
+          -1.4,
           0
         ]
       },
@@ -127035,11 +128150,11 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "splash",
-        "lifetime": 1.2,
+        "lifetime": 1.1642857142857144,
         "loop": true,
         "maxParticles": 3,
         "phase": "loop",
-        "rate": 1.25,
+        "rate": 0.9090909090909091,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -127050,27 +128165,27 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.46,
+        "size": 0.64,
         "sizeOverLifetime": [
           [
             0,
             0
           ],
           [
-            0.79,
+            0.61,
             0
           ],
           [
-            0.8200000000000001,
-            1.35
+            0.64,
+            1.3
           ],
           [
-            0.87,
+            0.73,
             1
           ],
           [
-            0.92,
-            0.5
+            0.85,
+            0.6
           ],
           [
             1,
@@ -127081,7 +128196,7 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "velocity": [
           0,
-          -1.05,
+          -1.4,
           0
         ]
       },
@@ -127108,22 +128223,22 @@ export const effects: Record<string, unknown> = {
           {
             "a": 1,
             "color": "#eefaff",
-            "t": 0.9
+            "t": 0.7
           },
           {
             "a": 1,
             "color": "#8ed0f7",
-            "t": 0.9
+            "t": 0.7
           },
           {
             "a": 1,
             "color": "#8ed0f7",
-            "t": 0.95
+            "t": 0.88
           },
           {
             "a": 1,
             "color": "#2f8fe6",
-            "t": 0.95
+            "t": 0.88
           },
           {
             "a": 1,
@@ -127132,11 +128247,11 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "splash_ring",
-        "lifetime": 1.2,
+        "lifetime": 1.8142857142857145,
         "loop": true,
-        "maxParticles": 3,
+        "maxParticles": 4,
         "phase": "loop",
-        "rate": 1.25,
+        "rate": 0.9090909090909091,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -127154,27 +128269,23 @@ export const effects: Record<string, unknown> = {
             0
           ],
           [
-            0.79,
+            0.39,
             0
           ],
           [
-            0.81,
-            0.5
-          ],
-          [
-            0.9,
-            1.2
+            0.4,
+            0.55
           ],
           [
             1,
-            1.25
+            1.75
           ]
         ],
         "space": "world",
         "speed": 0,
         "velocity": [
           0,
-          -1.05,
+          -1.4,
           0
         ]
       },
@@ -127701,17 +128812,17 @@ export const effects: Record<string, unknown> = {
     },
     "phases": [
       {
-        "end": 0.5,
+        "end": 0.4,
         "name": "intro",
         "start": 0
       },
       {
         "end": 3.7,
         "name": "loop",
-        "start": 0.5
+        "start": 0.4
       },
       {
-        "end": 4.3,
+        "end": 4.4,
         "name": "outro",
         "start": 3.7
       }
@@ -572862,28 +573973,6 @@ export const effects: Record<string, unknown> = {
     "elements": {
       "ice": {
         "gradients": {
-          "crystals": [
-            {
-              "a": 1,
-              "color": "#f2fcff",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#f2fcff",
-              "t": 0.5
-            },
-            {
-              "a": 1,
-              "color": "#b5ebf7",
-              "t": 0.5
-            },
-            {
-              "a": 1,
-              "color": "#b5ebf7",
-              "t": 1
-            }
-          ],
           "flakes": [
             {
               "a": 1,
@@ -572909,22 +573998,22 @@ export const effects: Record<string, unknown> = {
           "flakes_mid": [
             {
               "a": 1,
-              "color": "#5ec4e6",
+              "color": "#b5ebf7",
               "t": 0
             },
             {
               "a": 1,
+              "color": "#b5ebf7",
+              "t": 0.6
+            },
+            {
+              "a": 1,
               "color": "#5ec4e6",
               "t": 0.6
             },
             {
               "a": 1,
-              "color": "#2a6f9c",
-              "t": 0.6
-            },
-            {
-              "a": 1,
-              "color": "#2a6f9c",
+              "color": "#5ec4e6",
               "t": 1
             }
           ],
@@ -573001,22 +574090,22 @@ export const effects: Record<string, unknown> = {
           "proc_flash": [
             {
               "a": 1,
-              "color": "#ffffff",
+              "color": "#f2fcff",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#ffffff",
-              "t": 0.5
+              "color": "#f2fcff",
+              "t": 0.4
             },
             {
               "a": 1,
-              "color": "#f2fcff",
-              "t": 0.5
+              "color": "#b5ebf7",
+              "t": 0.4
             },
             {
               "a": 1,
-              "color": "#f2fcff",
+              "color": "#b5ebf7",
               "t": 1
             }
           ],
@@ -573160,6 +574249,90 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "rim0": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "rim1": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "rim2": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "rim3": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "rim4": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "rim5": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "rim6": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
           "ring": [
             {
               "a": 1,
@@ -573234,25 +574407,69 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "sink": [
+          "shard": [
             {
-              "a": 0.6,
-              "color": "#b5ebf7",
+              "a": 1,
+              "color": "#f2fcff",
               "t": 0
             },
             {
-              "a": 0.6,
+              "a": 1,
+              "color": "#f2fcff",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#b5ebf7",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#b5ebf7",
+              "t": 1
+            }
+          ],
+          "shard_big": [
+            {
+              "a": 1,
+              "color": "#f2fcff",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f2fcff",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#b5ebf7",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#b5ebf7",
+              "t": 1
+            }
+          ],
+          "sink": [
+            {
+              "a": 0.9,
+              "color": "#f2fcff",
+              "t": 0
+            },
+            {
+              "a": 0.9,
+              "color": "#f2fcff",
+              "t": 0.5
+            },
+            {
+              "a": 0.85,
               "color": "#b5ebf7",
               "t": 0.5
             },
             {
-              "a": 0.5,
-              "color": "#5ec4e6",
-              "t": 0.5
-            },
-            {
-              "a": 0.5,
-              "color": "#5ec4e6",
+              "a": 0.85,
+              "color": "#b5ebf7",
               "t": 1
             }
           ]
@@ -573260,28 +574477,6 @@ export const effects: Record<string, unknown> = {
       },
       "neutral": {
         "gradients": {
-          "crystals": [
-            {
-              "a": 1,
-              "color": "#f3f6f9",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#f3f6f9",
-              "t": 0.5
-            },
-            {
-              "a": 1,
-              "color": "#aebdcc",
-              "t": 0.5
-            },
-            {
-              "a": 1,
-              "color": "#aebdcc",
-              "t": 1
-            }
-          ],
           "flakes": [
             {
               "a": 1,
@@ -573307,22 +574502,22 @@ export const effects: Record<string, unknown> = {
           "flakes_mid": [
             {
               "a": 1,
-              "color": "#7d90a5",
+              "color": "#aebdcc",
               "t": 0
             },
             {
               "a": 1,
+              "color": "#aebdcc",
+              "t": 0.6
+            },
+            {
+              "a": 1,
               "color": "#7d90a5",
               "t": 0.6
             },
             {
               "a": 1,
-              "color": "#46586c",
-              "t": 0.6
-            },
-            {
-              "a": 1,
-              "color": "#46586c",
+              "color": "#7d90a5",
               "t": 1
             }
           ],
@@ -573399,22 +574594,22 @@ export const effects: Record<string, unknown> = {
           "proc_flash": [
             {
               "a": 1,
-              "color": "#ffffff",
+              "color": "#f3f6f9",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#ffffff",
-              "t": 0.5
+              "color": "#f3f6f9",
+              "t": 0.4
             },
             {
               "a": 1,
-              "color": "#f3f6f9",
-              "t": 0.5
+              "color": "#aebdcc",
+              "t": 0.4
             },
             {
               "a": 1,
-              "color": "#f3f6f9",
+              "color": "#aebdcc",
               "t": 1
             }
           ],
@@ -573558,6 +574753,90 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "rim0": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "rim1": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "rim2": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "rim3": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "rim4": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "rim5": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
+          "rim6": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
           "ring": [
             {
               "a": 1,
@@ -573632,25 +574911,69 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "sink": [
+          "shard": [
             {
-              "a": 0.6,
-              "color": "#aebdcc",
+              "a": 1,
+              "color": "#f3f6f9",
               "t": 0
             },
             {
-              "a": 0.6,
+              "a": 1,
+              "color": "#f3f6f9",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#aebdcc",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#aebdcc",
+              "t": 1
+            }
+          ],
+          "shard_big": [
+            {
+              "a": 1,
+              "color": "#f3f6f9",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f3f6f9",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#aebdcc",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#aebdcc",
+              "t": 1
+            }
+          ],
+          "sink": [
+            {
+              "a": 0.9,
+              "color": "#f3f6f9",
+              "t": 0
+            },
+            {
+              "a": 0.9,
+              "color": "#f3f6f9",
+              "t": 0.5
+            },
+            {
+              "a": 0.85,
               "color": "#aebdcc",
               "t": 0.5
             },
             {
-              "a": 0.5,
-              "color": "#7d90a5",
-              "t": 0.5
-            },
-            {
-              "a": 0.5,
-              "color": "#7d90a5",
+              "a": 0.85,
+              "color": "#aebdcc",
               "t": 1
             }
           ]
@@ -573996,16 +575319,10 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [
           {
-            "count": 3,
+            "count": 1,
             "time": 0
           }
         ],
-        "collision": {
-          "bounce": 0,
-          "dampen": 1,
-          "lifetimeLoss": 0,
-          "plane": "ground"
-        },
         "colorOverLifetime": [
           {
             "a": 1,
@@ -574015,12 +575332,12 @@ export const effects: Record<string, unknown> = {
           {
             "a": 1,
             "color": "#f2fcff",
-            "t": 0.5
+            "t": 0.6
           },
           {
             "a": 1,
             "color": "#b5ebf7",
-            "t": 0.5
+            "t": 0.6
           },
           {
             "a": 1,
@@ -574028,51 +575345,44 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "crystals",
-        "lifetime": [
-          0.6,
-          0.8
-        ],
-        "loop": true,
+        "id": "shard",
+        "lifetime": 0.75,
+        "loop": false,
         "maxParticles": 8,
-        "phase": "loop",
-        "rate": 5.555555555555555,
+        "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1,
           "mode": "billboard",
           "order": 2,
-          "texture": "star"
+          "texture": {
+            "file": "textures/toon/frost_shard.png"
+          }
         },
         "shape": {
-          "angle": 0,
-          "radius": 0.5,
-          "type": "cone"
+          "type": "point"
         },
-        "size": [
-          0.13,
-          0.18
-        ],
+        "size": 0.34,
         "sizeOverLifetime": [
           [
             0,
             0
           ],
           [
-            0.13,
-            0
+            0.1,
+            1.15
           ],
           [
-            0.18,
-            1.4
-          ],
-          [
-            0.3,
+            0.2,
             1
           ],
           [
-            0.8,
-            0.9
+            0.75,
+            1
+          ],
+          [
+            0.9,
+            0.5
           ],
           [
             1,
@@ -574081,10 +575391,399 @@ export const effects: Record<string, unknown> = {
         ],
         "space": "world",
         "speed": 0,
+        "sub": true
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#f2fcff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f2fcff",
+            "t": 0.6
+          },
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 0.6
+          },
+          {
+            "a": 1,
+            "color": "#b5ebf7",
+            "t": 1
+          }
+        ],
+        "id": "shard_big",
+        "lifetime": 0.75,
+        "loop": false,
+        "maxParticles": 8,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 2,
+          "texture": {
+            "file": "textures/toon/frost_shard.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.42000000000000004,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.1,
+            1.15
+          ],
+          [
+            0.2,
+            1
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "rim0",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 2,
+        "phase": "loop",
+        "rate": 1.1111111111111112,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "shard_big",
+            "trigger": "death"
+          }
+        ],
         "velocity": [
-          0,
-          -14,
-          0
+          17.72653955421974,
+          -24.599999999999998,
+          3.125667198004746
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "rim1",
+        "lifetime": 0.1,
+        "loop": true,
+        "maxParticles": 2,
+        "phase": "loop",
+        "rate": 1.1111111111111112,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "shard",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          2.816829376715345,
+          -8.559999999999999,
+          5.29768555715356
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "rim2",
+        "lifetime": 0.13333333333333333,
+        "loop": true,
+        "maxParticles": 2,
+        "phase": "loop",
+        "rate": 1.1111111111111112,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "shard_big",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -2.4144251800417225,
+          -6.874285714285714,
+          4.540873334703053
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "rim3",
+        "lifetime": 0.18333333333333332,
+        "loop": true,
+        "maxParticles": 2,
+        "phase": "loop",
+        "rate": 1.1111111111111112,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "shard",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -3.5453079108439485,
+          -5.082,
+          0.625133439600949
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "rim4",
+        "lifetime": 0.23333333333333334,
+        "loop": true,
+        "maxParticles": 2,
+        "phase": "loop",
+        "rate": 1.1111111111111112,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "shard_big",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -2.106390971028836,
+          -3.5142857142857142,
+          -1.4749108363312606
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "rim5",
+        "lifetime": 0.26666666666666666,
+        "loop": true,
+        "maxParticles": 2,
+        "phase": "loop",
+        "rate": 1.1111111111111112,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "shard",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -0.2091737825943798,
+          -3.46,
+          -2.3908672754201894
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "rim6",
+        "lifetime": 0.31666666666666665,
+        "loop": true,
+        "maxParticles": 2,
+        "phase": "loop",
+        "rate": 1.1111111111111112,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "shard_big",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          1.3382612127177156,
+          -2.763333333333333,
+          -1.4862896509547892
         ]
       },
       {
@@ -574097,23 +575796,23 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0.6,
-            "color": "#b5ebf7",
+            "a": 0.9,
+            "color": "#f2fcff",
             "t": 0
           },
           {
-            "a": 0.6,
+            "a": 0.9,
+            "color": "#f2fcff",
+            "t": 0.5
+          },
+          {
+            "a": 0.85,
             "color": "#b5ebf7",
             "t": 0.5
           },
           {
-            "a": 0.5,
-            "color": "#5ec4e6",
-            "t": 0.5
-          },
-          {
-            "a": 0.5,
-            "color": "#5ec4e6",
+            "a": 0.85,
+            "color": "#b5ebf7",
             "t": 1
           }
         ],
@@ -574137,7 +575836,9 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "billboard",
           "order": 1,
-          "texture": "puff"
+          "texture": {
+            "file": "textures/toon/frost_puff.png"
+          }
         },
         "rotation": [
           0,
@@ -574227,7 +575928,9 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "billboard",
           "order": 3,
-          "texture": "star"
+          "texture": {
+            "file": "textures/toon/frost_flake.png"
+          }
         },
         "rotation": [
           0,
@@ -574238,8 +575941,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.2,
-          0.26
+          0.26,
+          0.32
         ],
         "sizeOverLifetime": [
           [
@@ -574282,22 +575985,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#5ec4e6",
+            "color": "#b5ebf7",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#b5ebf7",
+            "t": 0.6
+          },
+          {
+            "a": 1,
             "color": "#5ec4e6",
             "t": 0.6
           },
           {
             "a": 1,
-            "color": "#2a6f9c",
-            "t": 0.6
-          },
-          {
-            "a": 1,
-            "color": "#2a6f9c",
+            "color": "#5ec4e6",
             "t": 1
           }
         ],
@@ -574321,7 +576024,9 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "billboard",
           "order": 3,
-          "texture": "star"
+          "texture": {
+            "file": "textures/toon/frost_flake.png"
+          }
         },
         "rotation": [
           0,
@@ -574332,7 +576037,7 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.16,
+          0.17,
           0.22
         ],
         "sizeOverLifetime": [
@@ -574386,7 +576091,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "proc_flash_back",
-        "lifetime": 0.22,
+        "lifetime": 0.18,
         "loop": false,
         "maxParticles": 1,
         "phase": "proc",
@@ -574401,7 +576106,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 1.3,
+        "size": 0.95,
         "sizeOverLifetime": [
           [
             0,
@@ -574434,27 +576139,27 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#ffffff",
+            "color": "#f2fcff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#ffffff",
-            "t": 0.5
+            "color": "#f2fcff",
+            "t": 0.4
           },
           {
             "a": 1,
-            "color": "#f2fcff",
-            "t": 0.5
+            "color": "#b5ebf7",
+            "t": 0.4
           },
           {
             "a": 1,
-            "color": "#f2fcff",
+            "color": "#b5ebf7",
             "t": 1
           }
         ],
         "id": "proc_flash",
-        "lifetime": 0.22,
+        "lifetime": 0.18,
         "loop": false,
         "maxParticles": 1,
         "phase": "proc",
@@ -574469,7 +576174,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 1.1,
+        "size": 0.8,
         "sizeOverLifetime": [
           [
             0,
@@ -574731,7 +576436,9 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "billboard",
           "order": 5,
-          "texture": "puff"
+          "texture": {
+            "file": "textures/toon/frost_puff.png"
+          }
         },
         "rotation": [
           0,
@@ -575029,7 +576736,9 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "billboard",
           "order": 3,
-          "texture": "star"
+          "texture": {
+            "file": "textures/toon/frost_flake.png"
+          }
         },
         "rotation": [
           0,
@@ -662943,10 +664652,46 @@ export const effects: Record<string, unknown> = {
   },
   'vortex/tornado/toon': {
     "defaultElement": "wind",
-    "duration": 2.8,
+    "duration": 3.1,
     "elements": {
       "fire": {
         "gradients": {
+          "band_outline": [
+            {
+              "a": 1,
+              "color": "#3a0a08",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#3a0a08",
+              "t": 1
+            }
+          ],
+          "band_outline_in": [
+            {
+              "a": 1,
+              "color": "#3a0a08",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#3a0a08",
+              "t": 1
+            }
+          ],
+          "band_outline_out": [
+            {
+              "a": 1,
+              "color": "#3a0a08",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#3a0a08",
+              "t": 1
+            }
+          ],
           "bands": [
             {
               "a": 1,
@@ -662980,6 +664725,42 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#ee5a14",
+              "t": 1
+            }
+          ],
+          "core": [
+            {
+              "a": 1,
+              "color": "#ffb23a",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#ffb23a",
+              "t": 1
+            }
+          ],
+          "core_in": [
+            {
+              "a": 1,
+              "color": "#ffb23a",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#ffb23a",
+              "t": 1
+            }
+          ],
+          "core_out": [
+            {
+              "a": 1,
+              "color": "#ffb23a",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#ffb23a",
               "t": 1
             }
           ],
@@ -663027,7 +664808,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel": [
+          "far_bands": [
             {
               "a": 1,
               "color": "#a3200c",
@@ -663039,7 +664820,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_in": [
+          "far_bands_in": [
             {
               "a": 1,
               "color": "#a3200c",
@@ -663051,7 +664832,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_out": [
+          "far_bands_out": [
             {
               "a": 1,
               "color": "#a3200c",
@@ -663063,39 +664844,15 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_outline": [
+          "ground_band": [
             {
               "a": 1,
-              "color": "#3a0a08",
+              "color": "#a3200c",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#3a0a08",
-              "t": 1
-            }
-          ],
-          "funnel_outline_in": [
-            {
-              "a": 1,
-              "color": "#3a0a08",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#3a0a08",
-              "t": 1
-            }
-          ],
-          "funnel_outline_out": [
-            {
-              "a": 1,
-              "color": "#3a0a08",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#3a0a08",
+              "color": "#a3200c",
               "t": 1
             }
           ],
@@ -663222,36 +664979,36 @@ export const effects: Record<string, unknown> = {
           "streaks": [
             {
               "a": 1,
-              "color": "#ffb23a",
+              "color": "#fff2c8",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#ffb23a",
+              "color": "#fff2c8",
               "t": 1
             }
           ],
           "streaks_in": [
             {
               "a": 1,
-              "color": "#ffb23a",
+              "color": "#fff2c8",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#ffb23a",
+              "color": "#fff2c8",
               "t": 1
             }
           ],
           "streaks_out": [
             {
               "a": 1,
-              "color": "#ffb23a",
+              "color": "#fff2c8",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#ffb23a",
+              "color": "#fff2c8",
               "t": 1
             }
           ]
@@ -663259,6 +665016,42 @@ export const effects: Record<string, unknown> = {
       },
       "ice": {
         "gradients": {
+          "band_outline": [
+            {
+              "a": 1,
+              "color": "#0c2438",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c2438",
+              "t": 1
+            }
+          ],
+          "band_outline_in": [
+            {
+              "a": 1,
+              "color": "#0c2438",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c2438",
+              "t": 1
+            }
+          ],
+          "band_outline_out": [
+            {
+              "a": 1,
+              "color": "#0c2438",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c2438",
+              "t": 1
+            }
+          ],
           "bands": [
             {
               "a": 1,
@@ -663292,6 +665085,42 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#5ec4e6",
+              "t": 1
+            }
+          ],
+          "core": [
+            {
+              "a": 1,
+              "color": "#b5ebf7",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#b5ebf7",
+              "t": 1
+            }
+          ],
+          "core_in": [
+            {
+              "a": 1,
+              "color": "#b5ebf7",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#b5ebf7",
+              "t": 1
+            }
+          ],
+          "core_out": [
+            {
+              "a": 1,
+              "color": "#b5ebf7",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#b5ebf7",
               "t": 1
             }
           ],
@@ -663339,7 +665168,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel": [
+          "far_bands": [
             {
               "a": 1,
               "color": "#2a6f9c",
@@ -663351,7 +665180,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_in": [
+          "far_bands_in": [
             {
               "a": 1,
               "color": "#2a6f9c",
@@ -663363,7 +665192,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_out": [
+          "far_bands_out": [
             {
               "a": 1,
               "color": "#2a6f9c",
@@ -663375,39 +665204,15 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_outline": [
+          "ground_band": [
             {
               "a": 1,
-              "color": "#0c2438",
+              "color": "#2a6f9c",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#0c2438",
-              "t": 1
-            }
-          ],
-          "funnel_outline_in": [
-            {
-              "a": 1,
-              "color": "#0c2438",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#0c2438",
-              "t": 1
-            }
-          ],
-          "funnel_outline_out": [
-            {
-              "a": 1,
-              "color": "#0c2438",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#0c2438",
+              "color": "#2a6f9c",
               "t": 1
             }
           ],
@@ -663534,36 +665339,36 @@ export const effects: Record<string, unknown> = {
           "streaks": [
             {
               "a": 1,
-              "color": "#b5ebf7",
+              "color": "#f2fcff",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#b5ebf7",
+              "color": "#f2fcff",
               "t": 1
             }
           ],
           "streaks_in": [
             {
               "a": 1,
-              "color": "#b5ebf7",
+              "color": "#f2fcff",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#b5ebf7",
+              "color": "#f2fcff",
               "t": 1
             }
           ],
           "streaks_out": [
             {
               "a": 1,
-              "color": "#b5ebf7",
+              "color": "#f2fcff",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#b5ebf7",
+              "color": "#f2fcff",
               "t": 1
             }
           ]
@@ -663571,6 +665376,42 @@ export const effects: Record<string, unknown> = {
       },
       "lightning": {
         "gradients": {
+          "band_outline": [
+            {
+              "a": 1,
+              "color": "#1e1a44",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1e1a44",
+              "t": 1
+            }
+          ],
+          "band_outline_in": [
+            {
+              "a": 1,
+              "color": "#1e1a44",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1e1a44",
+              "t": 1
+            }
+          ],
+          "band_outline_out": [
+            {
+              "a": 1,
+              "color": "#1e1a44",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1e1a44",
+              "t": 1
+            }
+          ],
           "bands": [
             {
               "a": 1,
@@ -663604,6 +665445,42 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#8fa8ff",
+              "t": 1
+            }
+          ],
+          "core": [
+            {
+              "a": 1,
+              "color": "#cfe0ff",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#cfe0ff",
+              "t": 1
+            }
+          ],
+          "core_in": [
+            {
+              "a": 1,
+              "color": "#cfe0ff",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#cfe0ff",
+              "t": 1
+            }
+          ],
+          "core_out": [
+            {
+              "a": 1,
+              "color": "#cfe0ff",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#cfe0ff",
               "t": 1
             }
           ],
@@ -663651,7 +665528,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel": [
+          "far_bands": [
             {
               "a": 1,
               "color": "#5148c8",
@@ -663663,7 +665540,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_in": [
+          "far_bands_in": [
             {
               "a": 1,
               "color": "#5148c8",
@@ -663675,7 +665552,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_out": [
+          "far_bands_out": [
             {
               "a": 1,
               "color": "#5148c8",
@@ -663687,39 +665564,15 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_outline": [
+          "ground_band": [
             {
               "a": 1,
-              "color": "#1e1a44",
+              "color": "#5148c8",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#1e1a44",
-              "t": 1
-            }
-          ],
-          "funnel_outline_in": [
-            {
-              "a": 1,
-              "color": "#1e1a44",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#1e1a44",
-              "t": 1
-            }
-          ],
-          "funnel_outline_out": [
-            {
-              "a": 1,
-              "color": "#1e1a44",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#1e1a44",
+              "color": "#5148c8",
               "t": 1
             }
           ],
@@ -663846,36 +665699,36 @@ export const effects: Record<string, unknown> = {
           "streaks": [
             {
               "a": 1,
-              "color": "#cfe0ff",
+              "color": "#fbfcff",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#cfe0ff",
+              "color": "#fbfcff",
               "t": 1
             }
           ],
           "streaks_in": [
             {
               "a": 1,
-              "color": "#cfe0ff",
+              "color": "#fbfcff",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#cfe0ff",
+              "color": "#fbfcff",
               "t": 1
             }
           ],
           "streaks_out": [
             {
               "a": 1,
-              "color": "#cfe0ff",
+              "color": "#fbfcff",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#cfe0ff",
+              "color": "#fbfcff",
               "t": 1
             }
           ]
@@ -663883,6 +665736,42 @@ export const effects: Record<string, unknown> = {
       },
       "neutral": {
         "gradients": {
+          "band_outline": [
+            {
+              "a": 1,
+              "color": "#283246",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#283246",
+              "t": 1
+            }
+          ],
+          "band_outline_in": [
+            {
+              "a": 1,
+              "color": "#283246",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#283246",
+              "t": 1
+            }
+          ],
+          "band_outline_out": [
+            {
+              "a": 1,
+              "color": "#283246",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#283246",
+              "t": 1
+            }
+          ],
           "bands": [
             {
               "a": 1,
@@ -663916,6 +665805,42 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#8ea4c8",
+              "t": 1
+            }
+          ],
+          "core": [
+            {
+              "a": 1,
+              "color": "#cfdcf0",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#cfdcf0",
+              "t": 1
+            }
+          ],
+          "core_in": [
+            {
+              "a": 1,
+              "color": "#cfdcf0",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#cfdcf0",
+              "t": 1
+            }
+          ],
+          "core_out": [
+            {
+              "a": 1,
+              "color": "#cfdcf0",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#cfdcf0",
               "t": 1
             }
           ],
@@ -663963,7 +665888,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel": [
+          "far_bands": [
             {
               "a": 1,
               "color": "#56688a",
@@ -663975,7 +665900,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_in": [
+          "far_bands_in": [
             {
               "a": 1,
               "color": "#56688a",
@@ -663987,7 +665912,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_out": [
+          "far_bands_out": [
             {
               "a": 1,
               "color": "#56688a",
@@ -663999,39 +665924,15 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_outline": [
+          "ground_band": [
             {
               "a": 1,
-              "color": "#283246",
+              "color": "#56688a",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#283246",
-              "t": 1
-            }
-          ],
-          "funnel_outline_in": [
-            {
-              "a": 1,
-              "color": "#283246",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#283246",
-              "t": 1
-            }
-          ],
-          "funnel_outline_out": [
-            {
-              "a": 1,
-              "color": "#283246",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#283246",
+              "color": "#56688a",
               "t": 1
             }
           ],
@@ -664158,36 +666059,36 @@ export const effects: Record<string, unknown> = {
           "streaks": [
             {
               "a": 1,
-              "color": "#cfdcf0",
+              "color": "#f6f9ff",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#cfdcf0",
+              "color": "#f6f9ff",
               "t": 1
             }
           ],
           "streaks_in": [
             {
               "a": 1,
-              "color": "#cfdcf0",
+              "color": "#f6f9ff",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#cfdcf0",
+              "color": "#f6f9ff",
               "t": 1
             }
           ],
           "streaks_out": [
             {
               "a": 1,
-              "color": "#cfdcf0",
+              "color": "#f6f9ff",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#cfdcf0",
+              "color": "#f6f9ff",
               "t": 1
             }
           ]
@@ -664195,6 +666096,42 @@ export const effects: Record<string, unknown> = {
       },
       "wind": {
         "gradients": {
+          "band_outline": [
+            {
+              "a": 1,
+              "color": "#1a3a3c",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1a3a3c",
+              "t": 1
+            }
+          ],
+          "band_outline_in": [
+            {
+              "a": 1,
+              "color": "#1a3a3c",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1a3a3c",
+              "t": 1
+            }
+          ],
+          "band_outline_out": [
+            {
+              "a": 1,
+              "color": "#1a3a3c",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1a3a3c",
+              "t": 1
+            }
+          ],
           "bands": [
             {
               "a": 1,
@@ -664228,6 +666165,42 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#8fd3d4",
+              "t": 1
+            }
+          ],
+          "core": [
+            {
+              "a": 1,
+              "color": "#cdf1ee",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#cdf1ee",
+              "t": 1
+            }
+          ],
+          "core_in": [
+            {
+              "a": 1,
+              "color": "#cdf1ee",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#cdf1ee",
+              "t": 1
+            }
+          ],
+          "core_out": [
+            {
+              "a": 1,
+              "color": "#cdf1ee",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#cdf1ee",
               "t": 1
             }
           ],
@@ -664275,7 +666248,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel": [
+          "far_bands": [
             {
               "a": 1,
               "color": "#4a8f94",
@@ -664287,7 +666260,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_in": [
+          "far_bands_in": [
             {
               "a": 1,
               "color": "#4a8f94",
@@ -664299,7 +666272,7 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_out": [
+          "far_bands_out": [
             {
               "a": 1,
               "color": "#4a8f94",
@@ -664311,39 +666284,15 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "funnel_outline": [
+          "ground_band": [
             {
               "a": 1,
-              "color": "#1a3a3c",
+              "color": "#4a8f94",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#1a3a3c",
-              "t": 1
-            }
-          ],
-          "funnel_outline_in": [
-            {
-              "a": 1,
-              "color": "#1a3a3c",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#1a3a3c",
-              "t": 1
-            }
-          ],
-          "funnel_outline_out": [
-            {
-              "a": 1,
-              "color": "#1a3a3c",
-              "t": 0
-            },
-            {
-              "a": 1,
-              "color": "#1a3a3c",
+              "color": "#4a8f94",
               "t": 1
             }
           ],
@@ -664470,36 +666419,36 @@ export const effects: Record<string, unknown> = {
           "streaks": [
             {
               "a": 1,
-              "color": "#cdf1ee",
+              "color": "#f6fffd",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#cdf1ee",
+              "color": "#f6fffd",
               "t": 1
             }
           ],
           "streaks_in": [
             {
               "a": 1,
-              "color": "#cdf1ee",
+              "color": "#f6fffd",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#cdf1ee",
+              "color": "#f6fffd",
               "t": 1
             }
           ],
           "streaks_out": [
             {
               "a": 1,
-              "color": "#cdf1ee",
+              "color": "#f6fffd",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#cdf1ee",
+              "color": "#f6fffd",
               "t": 1
             }
           ]
@@ -664524,16 +666473,16 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#1a3a3c",
+            "color": "#4a8f94",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1a3a3c",
+            "color": "#4a8f94",
             "t": 1
           }
         ],
-        "id": "funnel_outline_in",
+        "id": "far_bands_in",
         "lifetime": 0.35,
         "loop": false,
         "maxParticles": 2,
@@ -664541,16 +666490,291 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "front",
           "intensity": 1,
           "mesh": {
-            "height": 2.16,
+            "height": 2.1,
             "procedural": "cone",
-            "radiusBottom": 0.14,
-            "radiusTop": 0.8400000000000001,
-            "segments": 40
+            "radiusBottom": 0.08,
+            "radiusTop": 0.78,
+            "segments": 128
           },
           "mode": "mesh",
           "order": 0,
+          "texture": {
+            "file": "textures/procedural/whirl_wide_up.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.05,
+            0
+          ],
+          [
+            0.06,
+            0.2
+          ],
+          [
+            0.5,
+            1.15
+          ],
+          [
+            0.75,
+            0.96
+          ],
+          [
+            0.9,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "textureSheet": {
+          "cols": 8,
+          "fps": 32.00000000000001,
+          "mode": "fps",
+          "rows": 8,
+          "startFrame": 0
+        },
+        "velocity": [
+          0,
+          -60,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0,
+          "dampen": 1,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#4a8f94",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#4a8f94",
+            "t": 1
+          }
+        ],
+        "id": "far_bands",
+        "lifetime": 2.05,
+        "loop": true,
+        "maxParticles": 2,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "cull": "front",
+          "intensity": 1,
+          "mesh": {
+            "height": 2.1,
+            "procedural": "cone",
+            "radiusBottom": 0.08,
+            "radiusTop": 0.78,
+            "segments": 128
+          },
+          "mode": "mesh",
+          "order": 0,
+          "texture": {
+            "file": "textures/procedural/whirl_wide_up.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.008,
+            0
+          ],
+          [
+            0.009,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "textureSheet": {
+          "cols": 8,
+          "fps": 32.00000000000001,
+          "mode": "fps",
+          "rows": 8,
+          "startFrame": 0
+        },
+        "velocity": [
+          0,
+          -60,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0,
+          "dampen": 1,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#4a8f94",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#4a8f94",
+            "t": 1
+          }
+        ],
+        "id": "far_bands_out",
+        "lifetime": 0.8000000000000003,
+        "loop": false,
+        "maxParticles": 2,
+        "phase": "outro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "cull": "front",
+          "intensity": 1,
+          "mesh": {
+            "height": 2.1,
+            "procedural": "cone",
+            "radiusBottom": 0.08,
+            "radiusTop": 0.78,
+            "segments": 128
+          },
+          "mode": "mesh",
+          "order": 0,
+          "texture": {
+            "file": "textures/procedural/whirl_wide_up.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.025,
+            0
+          ],
+          [
+            0.03,
+            1
+          ],
+          [
+            0.12,
+            1.04
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "textureSheet": {
+          "cols": 8,
+          "fps": 32.00000000000001,
+          "mode": "fps",
+          "rows": 8,
+          "startFrame": 0
+        },
+        "velocity": [
+          0,
+          -60,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0,
+          "dampen": 1,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#cdf1ee",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#cdf1ee",
+            "t": 1
+          }
+        ],
+        "id": "core_in",
+        "lifetime": 0.35,
+        "loop": false,
+        "maxParticles": 2,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "cull": "back",
+          "intensity": 1,
+          "mesh": {
+            "height": 1.848,
+            "procedural": "cone",
+            "radiusBottom": 0.025,
+            "radiusTop": 0.11,
+            "segments": 32
+          },
+          "mode": "mesh",
+          "order": 1,
           "texture": "disc"
         },
         "shape": {
@@ -664619,16 +666843,16 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#1a3a3c",
+            "color": "#cdf1ee",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1a3a3c",
+            "color": "#cdf1ee",
             "t": 1
           }
         ],
-        "id": "funnel_outline",
+        "id": "core",
         "lifetime": 2.05,
         "loop": true,
         "maxParticles": 2,
@@ -664636,16 +666860,17 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "back",
           "intensity": 1,
           "mesh": {
-            "height": 2.16,
+            "height": 1.848,
             "procedural": "cone",
-            "radiusBottom": 0.14,
-            "radiusTop": 0.8400000000000001,
-            "segments": 40
+            "radiusBottom": 0.025,
+            "radiusTop": 0.11,
+            "segments": 32
           },
           "mode": "mesh",
-          "order": 0,
+          "order": 1,
           "texture": "disc"
         },
         "shape": {
@@ -664702,33 +666927,34 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#1a3a3c",
+            "color": "#cdf1ee",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1a3a3c",
+            "color": "#cdf1ee",
             "t": 1
           }
         ],
-        "id": "funnel_outline_out",
-        "lifetime": 0.5,
+        "id": "core_out",
+        "lifetime": 0.8000000000000003,
         "loop": false,
         "maxParticles": 2,
         "phase": "outro",
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "back",
           "intensity": 1,
           "mesh": {
-            "height": 2.16,
+            "height": 1.848,
             "procedural": "cone",
-            "radiusBottom": 0.14,
-            "radiusTop": 0.8400000000000001,
-            "segments": 40
+            "radiusBottom": 0.025,
+            "radiusTop": 0.11,
+            "segments": 32
           },
           "mode": "mesh",
-          "order": 0,
+          "order": 1,
           "texture": "disc"
         },
         "shape": {
@@ -664741,16 +666967,16 @@ export const effects: Record<string, unknown> = {
             0
           ],
           [
-            0.04,
+            0.025,
             0
           ],
           [
-            0.05,
+            0.03,
             1
           ],
           [
-            0.25,
-            1.05
+            0.12,
+            1.04
           ],
           [
             1,
@@ -664789,16 +667015,16 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#4a8f94",
+            "color": "#1a3a3c",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#4a8f94",
+            "color": "#1a3a3c",
             "t": 1
           }
         ],
-        "id": "funnel_in",
+        "id": "band_outline_in",
         "lifetime": 0.35,
         "loop": false,
         "maxParticles": 2,
@@ -664806,17 +667032,20 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "back",
           "intensity": 1,
           "mesh": {
-            "height": 2.1,
+            "height": 2.1350000000000002,
             "procedural": "cone",
-            "radiusBottom": 0.08,
-            "radiusTop": 0.78,
-            "segments": 40
+            "radiusBottom": 0.115,
+            "radiusTop": 0.8150000000000001,
+            "segments": 128
           },
           "mode": "mesh",
-          "order": 1,
-          "texture": "disc"
+          "order": 2,
+          "texture": {
+            "file": "textures/procedural/whirl_wide_up.png"
+          }
         },
         "shape": {
           "type": "point"
@@ -664855,11 +667084,11 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "textureSheet": {
-          "cols": 4,
-          "fps": 0.001,
+          "cols": 8,
+          "fps": 32.00000000000001,
           "mode": "fps",
-          "rows": 4,
-          "startFrame": 5
+          "rows": 8,
+          "startFrame": 0
         },
         "velocity": [
           0,
@@ -664884,16 +667113,16 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#4a8f94",
+            "color": "#1a3a3c",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#4a8f94",
+            "color": "#1a3a3c",
             "t": 1
           }
         ],
-        "id": "funnel",
+        "id": "band_outline",
         "lifetime": 2.05,
         "loop": true,
         "maxParticles": 2,
@@ -664901,17 +667130,20 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "back",
           "intensity": 1,
           "mesh": {
-            "height": 2.1,
+            "height": 2.1350000000000002,
             "procedural": "cone",
-            "radiusBottom": 0.08,
-            "radiusTop": 0.78,
-            "segments": 40
+            "radiusBottom": 0.115,
+            "radiusTop": 0.8150000000000001,
+            "segments": 128
           },
           "mode": "mesh",
-          "order": 1,
-          "texture": "disc"
+          "order": 2,
+          "texture": {
+            "file": "textures/procedural/whirl_wide_up.png"
+          }
         },
         "shape": {
           "type": "point"
@@ -664938,11 +667170,11 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "textureSheet": {
-          "cols": 4,
-          "fps": 0.001,
+          "cols": 8,
+          "fps": 32.00000000000001,
           "mode": "fps",
-          "rows": 4,
-          "startFrame": 5
+          "rows": 8,
+          "startFrame": 0
         },
         "velocity": [
           0,
@@ -664967,34 +667199,37 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#4a8f94",
+            "color": "#1a3a3c",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#4a8f94",
+            "color": "#1a3a3c",
             "t": 1
           }
         ],
-        "id": "funnel_out",
-        "lifetime": 0.5,
+        "id": "band_outline_out",
+        "lifetime": 0.8000000000000003,
         "loop": false,
         "maxParticles": 2,
         "phase": "outro",
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "back",
           "intensity": 1,
           "mesh": {
-            "height": 2.1,
+            "height": 2.1350000000000002,
             "procedural": "cone",
-            "radiusBottom": 0.08,
-            "radiusTop": 0.78,
-            "segments": 40
+            "radiusBottom": 0.115,
+            "radiusTop": 0.8150000000000001,
+            "segments": 128
           },
           "mode": "mesh",
-          "order": 1,
-          "texture": "disc"
+          "order": 2,
+          "texture": {
+            "file": "textures/procedural/whirl_wide_up.png"
+          }
         },
         "shape": {
           "type": "point"
@@ -665006,16 +667241,16 @@ export const effects: Record<string, unknown> = {
             0
           ],
           [
-            0.04,
+            0.025,
             0
           ],
           [
-            0.05,
+            0.03,
             1
           ],
           [
-            0.25,
-            1.05
+            0.12,
+            1.04
           ],
           [
             1,
@@ -665025,11 +667260,11 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "textureSheet": {
-          "cols": 4,
-          "fps": 0.001,
+          "cols": 8,
+          "fps": 32.00000000000001,
           "mode": "fps",
-          "rows": 4,
-          "startFrame": 5
+          "rows": 8,
+          "startFrame": 0
         },
         "velocity": [
           0,
@@ -665071,16 +667306,17 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "back",
           "intensity": 1,
           "mesh": {
-            "height": 2.104,
+            "height": 2.1,
             "procedural": "cone",
-            "radiusBottom": 0.084,
-            "radiusTop": 0.784,
-            "segments": 40
+            "radiusBottom": 0.08,
+            "radiusTop": 0.78,
+            "segments": 128
           },
           "mode": "mesh",
-          "order": 2,
+          "order": 3,
           "texture": {
             "file": "textures/procedural/whirl_wide_up.png"
           }
@@ -665168,16 +667404,17 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "back",
           "intensity": 1,
           "mesh": {
-            "height": 2.104,
+            "height": 2.1,
             "procedural": "cone",
-            "radiusBottom": 0.084,
-            "radiusTop": 0.784,
-            "segments": 40
+            "radiusBottom": 0.08,
+            "radiusTop": 0.78,
+            "segments": 128
           },
           "mode": "mesh",
-          "order": 2,
+          "order": 3,
           "texture": {
             "file": "textures/procedural/whirl_wide_up.png"
           }
@@ -665246,23 +667483,24 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "bands_out",
-        "lifetime": 0.5,
+        "lifetime": 0.8000000000000003,
         "loop": false,
         "maxParticles": 2,
         "phase": "outro",
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "back",
           "intensity": 1,
           "mesh": {
-            "height": 2.104,
+            "height": 2.1,
             "procedural": "cone",
-            "radiusBottom": 0.084,
-            "radiusTop": 0.784,
-            "segments": 40
+            "radiusBottom": 0.08,
+            "radiusTop": 0.78,
+            "segments": 128
           },
           "mode": "mesh",
-          "order": 2,
+          "order": 3,
           "texture": {
             "file": "textures/procedural/whirl_wide_up.png"
           }
@@ -665277,16 +667515,16 @@ export const effects: Record<string, unknown> = {
             0
           ],
           [
-            0.04,
+            0.025,
             0
           ],
           [
-            0.05,
+            0.03,
             1
           ],
           [
-            0.25,
-            1.05
+            0.12,
+            1.04
           ],
           [
             1,
@@ -665325,12 +667563,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 1
           }
         ],
@@ -665342,16 +667580,17 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "back",
           "intensity": 1,
           "mesh": {
-            "height": 2.108,
+            "height": 2.104,
             "procedural": "cone",
-            "radiusBottom": 0.088,
-            "radiusTop": 0.788,
-            "segments": 40
+            "radiusBottom": 0.084,
+            "radiusTop": 0.784,
+            "segments": 128
           },
           "mode": "mesh",
-          "order": 3,
+          "order": 4,
           "texture": {
             "file": "textures/procedural/whirl_thin_up.png"
           }
@@ -665422,12 +667661,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 1
           }
         ],
@@ -665439,16 +667678,17 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "back",
           "intensity": 1,
           "mesh": {
-            "height": 2.108,
+            "height": 2.104,
             "procedural": "cone",
-            "radiusBottom": 0.088,
-            "radiusTop": 0.788,
-            "segments": 40
+            "radiusBottom": 0.084,
+            "radiusTop": 0.784,
+            "segments": 128
           },
           "mode": "mesh",
-          "order": 3,
+          "order": 4,
           "texture": {
             "file": "textures/procedural/whirl_thin_up.png"
           }
@@ -665507,33 +667747,34 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#cdf1ee",
+            "color": "#f6fffd",
             "t": 1
           }
         ],
         "id": "streaks_out",
-        "lifetime": 0.5,
+        "lifetime": 0.8000000000000003,
         "loop": false,
         "maxParticles": 2,
         "phase": "outro",
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "back",
           "intensity": 1,
           "mesh": {
-            "height": 2.108,
+            "height": 2.104,
             "procedural": "cone",
-            "radiusBottom": 0.088,
-            "radiusTop": 0.788,
-            "segments": 40
+            "radiusBottom": 0.084,
+            "radiusTop": 0.784,
+            "segments": 128
           },
           "mode": "mesh",
-          "order": 3,
+          "order": 4,
           "texture": {
             "file": "textures/procedural/whirl_thin_up.png"
           }
@@ -665548,16 +667789,16 @@ export const effects: Record<string, unknown> = {
             0
           ],
           [
-            0.04,
+            0.025,
             0
           ],
           [
-            0.05,
+            0.03,
             1
           ],
           [
-            0.25,
-            1.05
+            0.12,
+            1.04
           ],
           [
             1,
@@ -665573,6 +667814,75 @@ export const effects: Record<string, unknown> = {
           "rows": 8,
           "startFrame": 0
         },
+        "velocity": [
+          0,
+          -60,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0,
+          "dampen": 1,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#4a8f94",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#4a8f94",
+            "t": 1
+          }
+        ],
+        "id": "ground_band",
+        "lifetime": 0.5,
+        "loop": true,
+        "maxParticles": 3,
+        "phase": "loop",
+        "rate": 4,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "horizontal",
+          "order": -3,
+          "texture": "ring_hard"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.5,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.03,
+            0
+          ],
+          [
+            0.04,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
         "velocity": [
           0,
           -60,
@@ -666170,29 +668480,6 @@ export const effects: Record<string, unknown> = {
     ],
     "fxir": "1.0",
     "id": "vortex/tornado",
-    "lights": [
-      {
-        "anchor": "source",
-        "color": "element",
-        "id": "steady",
-        "intensity": [
-          [
-            0,
-            2
-          ],
-          [
-            0.5,
-            2.5
-          ],
-          [
-            1,
-            2
-          ]
-        ],
-        "phase": "loop",
-        "range": 3
-      }
-    ],
     "motion": {
       "kind": "none"
     },
@@ -666208,7 +668495,7 @@ export const effects: Record<string, unknown> = {
         "start": 0.3
       },
       {
-        "end": 2.8,
+        "end": 3.1,
         "name": "outro",
         "start": 2.3
       }
@@ -668297,7 +670584,7 @@ export const effects: Record<string, unknown> = {
             "procedural": "cone",
             "radiusBottom": 0.14,
             "radiusTop": 1,
-            "segments": 48
+            "segments": 128
           },
           "mode": "mesh",
           "texture": {
@@ -668382,7 +670669,7 @@ export const effects: Record<string, unknown> = {
             "procedural": "cone",
             "radiusBottom": 0.14,
             "radiusTop": 1,
-            "segments": 48
+            "segments": 128
           },
           "mode": "mesh",
           "texture": {
@@ -668467,7 +670754,7 @@ export const effects: Record<string, unknown> = {
             "procedural": "cone",
             "radiusBottom": 0.14,
             "radiusTop": 1,
-            "segments": 48
+            "segments": 128
           },
           "mode": "mesh",
           "texture": {
@@ -668515,7 +670802,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [
           {
-            "count": 5,
+            "count": 3,
             "time": 0
           }
         ],
@@ -668541,15 +670828,13 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
+        "gravity": 15.5,
         "id": "wisps",
-        "lifetime": [
-          0.7,
-          0.8
-        ],
+        "lifetime": 0.8,
         "loop": true,
-        "maxParticles": 12,
+        "maxParticles": 8,
         "phase": "loop",
-        "rate": 10,
+        "rate": 6,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -668561,12 +670846,12 @@ export const effects: Record<string, unknown> = {
           360
         ],
         "shape": {
-          "radius": 0.15,
+          "radius": 0.05,
           "type": "sphere"
         },
         "size": [
-          0.3,
-          0.38
+          0.4,
+          0.5
         ],
         "sizeOverLifetime": [
           [
@@ -668574,16 +670859,16 @@ export const effects: Record<string, unknown> = {
             0
           ],
           [
-            0.5,
+            0.42,
             0
           ],
           [
-            0.51,
-            0.7
+            0.43,
+            1
           ],
           [
-            0.65,
-            1.05
+            0.75,
+            0.9
           ],
           [
             1,
@@ -668592,12 +670877,12 @@ export const effects: Record<string, unknown> = {
         ],
         "space": "local",
         "speed": [
-          1.1,
-          1.4
+          1.2,
+          1.5
         ],
         "velocity": [
           0,
-          1.5,
+          6,
           0
         ]
       },
@@ -668876,7 +671161,7 @@ export const effects: Record<string, unknown> = {
             "procedural": "cone",
             "radiusBottom": 0.14,
             "radiusTop": 1,
-            "segments": 48
+            "segments": 128
           },
           "mode": "mesh",
           "texture": {
@@ -668979,7 +671264,7 @@ export const effects: Record<string, unknown> = {
             "procedural": "cone",
             "radiusBottom": 0.14,
             "radiusTop": 1,
-            "segments": 48
+            "segments": 128
           },
           "mode": "mesh",
           "texture": {
@@ -669072,7 +671357,7 @@ export const effects: Record<string, unknown> = {
             "procedural": "cone",
             "radiusBottom": 0.14,
             "radiusTop": 1,
-            "segments": 48
+            "segments": 128
           },
           "mode": "mesh",
           "texture": {
@@ -669175,7 +671460,7 @@ export const effects: Record<string, unknown> = {
             "procedural": "cone",
             "radiusBottom": 0.14,
             "radiusTop": 1,
-            "segments": 48
+            "segments": 128
           },
           "mode": "mesh",
           "texture": {
