@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:00:37.067Z",
+  "critic": "opus",
+  "fxHash": "4902a7d6e436856b116a14ef8037621b77aaa11dc2a4221b33b53e96bd4c17b1",
+  "key": {
+    "id": "ground_slam/slam",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/slam",
+    "fixes": [
+      {
+        "change": "Raise the smoke puff value one step (lighter tan band plus a dark outline); the dark brown puffs nearly vanish on the dark ground (frames 7-8).",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Give the shock ring a hard alpha edge; it is blurred on both sides (frames 2, 5-6).",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "Replace the crescent-shaped debris with chunky low-poly rocks for earth; crescents read as wind or magic (frames 4-7).",
+        "criterion": "layering_richness",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Telegraph ring (frames 1-2), flash (frame 3), cracked star decal with ring and debris (frames 4-6), then smoke and a lingering decal that fades (frames 7-11): the phases are good and layers die at different times. The smoke is dark brown on a black ground and almost disappears (frames 7-8), and the shock ring has blurred edges (frames 5-6). The debris is crescents rather than rocks, which does not read as earth (frames 4-7).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

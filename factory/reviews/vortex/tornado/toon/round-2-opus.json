@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:22:30.580Z",
+  "critic": "opus",
+  "fxHash": "f24a108ef75c6717442afa394204cbddfadf289cc2a1f2817df62d8cf29cf796",
+  "key": {
+    "id": "vortex/tornado",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/tornado",
+    "fixes": [
+      {
+        "change": "give the funnel spiral bands or crescent wind streaks that wrap the cone; in frames 2-12 it reads as a solid flat cone with specks, not as wind",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "lower or shrink the cone so its top clears the frame top (frames 2-12) and its tip meets the ground ring; the tip floats above the base and the column detaches in frames 11-12",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "replace the soft blurred top rim (visible on the light sheet frames 2-12) with a hard band",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "A big flat turquoise cone with white specks fills frames 2-12 with its top nearly at the frame top, reading as a funnel or cup rather than a whirling tornado, with no visible spiral motion across frames 5-10. The tip floats above the ground rings and the dust column detaches in frames 11-12. The top rim is soft and blurred on the light sheet (frames 2-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

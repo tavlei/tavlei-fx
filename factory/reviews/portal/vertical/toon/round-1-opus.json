@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:00:33.679Z",
+  "critic": "opus",
+  "fxHash": "eb54cc6da5ba15d664e03ca66052ddbffe0e87b83017aca0c10301c3b5dcfb84",
+  "key": {
+    "id": "portal/vertical",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "portal/vertical",
+    "fixes": [
+      {
+        "change": "Lower the outer ring band value and give the interior a near-white-warm centre so the highest value sits in the portal core, not on the pink rim (frames 2-11).",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Cut the white streak sparks inside the disc by about half and move them to the rim; they compete with the crescent swirls and clutter the interior (frames 4-10).",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Replace the soft halo outside the rim with a hard 2-band step or drop its opacity; the blurred edge reads as a smooth gradient (frames 2-11).",
+        "criterion": "style_fidelity",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clear round silhouette with an open pop (frame 1) and close (frame 12), and the dark outline keeps it readable on the light sheet (frames 2-11). The brightest values are the pink rim and white streaks, not the centre, so the interior crescents and sparks read as clutter (frames 4-10). The rim carries a soft blurred halo that breaks the hard-edge toon look (frames 2-11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:56:07.440Z",
+  "critic": "opus",
+  "fxHash": "f12c321a4493055b5ea12a0cb31f2de2804aed17325e324335c29dfe6ea2f9da",
+  "key": {
+    "id": "pickup/collect_burst",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/collect_burst",
+    "fixes": [
+      {
+        "change": "Raise the dark-grey star sparks to a mid/light value below the core (they read as dark holes on the dark bg in frames 1, 4, 5 and become the highest-contrast black shapes on the light sheet in frames 1, 4, 5)",
+        "criterion": "value_colour",
+        "layer": "sparks"
+      },
+      {
+        "change": "Remove or lighten the dark shard shapes inside the white disc at the peak so the core reads as one clean star burst (frame 3)",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Drop the sub-pixel specks left after the burst or give them a minimum size and a clean fade (frames 6-7)",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "Idle ring with star (frames 2, 8-12) pops into a white disc and an expanding fat ring (frames 3-4) with a spark spray (frame 5): clear role, good scale pop. Half of the star sparks are dark grey, so they vanish on the dark bg and dominate as black stars on the light sheet (frames 1, 4, 5), inverting focus; the peak disc is cluttered by dark shards (frame 3). Tiny sub-pixel specks linger in frames 6-7.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

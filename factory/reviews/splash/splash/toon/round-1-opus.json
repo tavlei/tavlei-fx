@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:00:40.383Z",
+  "critic": "opus",
+  "fxHash": "701ecf2e7237b0b0f08c7e9a1fc7b900315508324d419914e3fa894b2da796d6",
+  "key": {
+    "id": "splash/splash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/splash",
+    "fixes": [
+      {
+        "change": "Add a vertical crown or sheet of water rising 1-2 disc-widths at impact; the splash is a flat puddle with tiny drips and covers ~7% of frame at peak (frames 2-5).",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Throw droplets up and outward in an arc instead of dropping below the disc, and stretch the dissipation so frames 10-12 are not empty (frames 5-7, 10-12).",
+        "criterion": "timing_weight",
+        "layer": "sparks"
+      },
+      {
+        "change": "Remove the grey soft halo around the disc that shows on the light sheet (frames 5-7, 9).",
+        "criterion": "style_fidelity",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.5,
+    "notes": "Reads as a small blue puddle with a few short drips, with no rising crown or scale pop, so the splash lacks weight (frames 1-5). Droplets fall below the disc as if off a plate rather than arcing out (frames 5-7), and the effect is gone by frame 10, leaving frames 10-12 empty. On the light sheet a soft grey halo shows around the disc (frames 5-7, 9).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
