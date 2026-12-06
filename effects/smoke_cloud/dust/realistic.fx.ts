@@ -21,13 +21,13 @@ const TONES: Record<'earth' | 'neutral', Tones> = {
 };
 
 const W = '#ffffff';
-/** Dust body by the clip's brightness: shaded folds a dark warm grey, lit tops a pale sand-grey (low saturation). */
-const DUST_RAMP: Gradient = g([[0, '#40372d', 1], [0.35, '#584c3e', 1], [0.7, '#6c5f4e', 1], [1, '#807261', 1]]);
+/** Dust body by the clip's brightness: one ochre-to-grey-brown ramp, so thin edges stay ochre instead of going grey. */
+const DUST_RAMP: Gradient = g([[0, '#4a3826', 1], [0.35, '#685034', 1], [0.7, '#856a46', 1], [1, '#9c825c', 1]]);
 const look = (c: Tones): Record<string, Gradient> => ({
   skirt: g([[0, c.shade, 0], [0.1, c.shade, 0.5], [0.5, c.haze, 0.32], [1, c.haze, 0]]),
   roll_r: g([[0, W, 0], [0.07, W, 0], [0.13, W, 0.8], [0.45, W, 0.55], [0.85, W, 0], [1, W, 0]]),
   roll_l: g([[0, W, 0], [0.07, W, 0], [0.13, W, 0.75], [0.45, W, 0.5], [0.85, W, 0], [1, W, 0]]),
-  puff: g([[0, W, 0], [0.04, W, 0.5], [0.09, W, 1], [0.45, W, 0.94], [0.7, W, 0.72], [0.85, W, 0.3], [0.96, W, 0], [1, W, 0]]),
+  puff: g([[0, W, 0], [0.04, W, 0.5], [0.09, W, 1], [0.45, W, 0.94], [0.62, W, 0.7], [0.76, W, 0.36], [0.9, W, 0], [1, W, 0]]),
   puff_b: g([[0, W, 0], [0.06, W, 0.6], [0.11, W, 0.9], [0.45, W, 0.88], [0.7, W, 0.62], [0.85, W, 0.28], [0.96, W, 0], [1, W, 0]]),
   grit: g([[0, c.grit, 1], [0.6, c.gritDark, 1], [0.88, c.gritDark, 1], [1, c.gritDark, 0]]),
   sand: g([[0, c.body, 0], [0.1, c.body, 0.9], [0.7, c.shade, 0.7], [1, c.shade, 0]]),
@@ -126,9 +126,9 @@ export default defineEffect({
   defaultElement: 'earth',
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, v]) => [k, { gradients: v }])),
   materials: {
-    // The atlases stay white (white tint); the clip's brightness picks a dull warm-grey dust ramp shared by both
-    // elements (dust is dust; the skirt, grit and haze carry the element tone), soft against the ground.
-    clip: { nodes: [{ node: 'flipbook', blend: true }, { node: 'distortion', strength: 0.04, scale: 1.2, scroll: [0.02, 0.04] }, { node: 'ramp', input: 'luma', gradient: DUST_RAMP }, { node: 'soft', distance: 0.7 }] },
+    // The atlases stay white (white tint); the clip's brightness picks the dust ramp shared by both
+    // elements (one ochre-to-grey-brown ramp; the skirt, grit and haze carry the element tone), soft against the ground.
+    clip: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST_RAMP }, { node: 'soft', distance: 0.7 }] },
     // Ground skirt: a soft blob with warped edges, no erosion (holes read as dirt patches on the floor).
     ground: { nodes: [{ node: 'distortion', strength: 0.05, scale: 0.9, scroll: [0.03, 0.03] }, { node: 'soft', distance: 0.2 }] },
     // Haze: a soft blob with slightly warped edges (no erosion: holes read as dark chips).

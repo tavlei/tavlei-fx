@@ -1,8 +1,8 @@
 """Procedural bubble sprite for status/poison realistic (no AI, deterministic).
 
-One 64 x 64 sprite: a gas bubble seen as a thin film. Value + alpha: a faint light film inside, denser and darker toward
-the rim (the film seen edge-on, so the bubble keeps a dark outline on a light ground), a bright crescent highlight at the top left and a small
-reflection at the bottom right. Greyscale, so the particle colour gives the hue.
+One 64 x 64 sprite: a bubble of thick venom. Value + alpha: a filled dark body (reads on a light ground), a little
+lighter toward the bottom where light passes through, darkest at the rim, a bright crescent highlight at the top left and
+a small specular dot beside it. Greyscale, so the particle colour gives the hue.
 
   python tools/textures/procedural/poison_bubble.py   # writes textures/procedural/poison_bubble.png
 """
@@ -30,17 +30,17 @@ def main() -> None:
                     d = math.hypot(u, v) / R
                     if d > 1:
                         continue
-                    edge = d ** 6  # film seen edge-on
-                    a = 0.15 + 0.8 * edge
-                    val = 0.85 - 0.6 * edge  # the edge-on film is dark: a dark rim that reads on light ground
+                    edge = d ** 4
+                    a = 0.78 + 0.22 * edge  # a filled body, solid at the rim
+                    val = 0.32 + 0.18 * max(0.0, v / R) - 0.2 * edge  # dark body, light passing through the bottom
                     # highlight: a crescent at the top left
                     hl = math.hypot(u + 0.17, v + 0.17)
                     h = max(0.0, 1 - abs(hl - 0.12) / 0.03) * min(1.0, max(0.0, -(u + v + 0.34)) / 0.1)
-                    # small reflection at the bottom right
-                    r2 = max(0.0, 1 - math.hypot(u - 0.2, v - 0.22) / 0.05)
+                    # a small specular dot beside the crescent
+                    r2 = max(0.0, 1 - math.hypot(u + 0.09, v + 0.2) / 0.035)
                     h = min(1.0, h + r2 * 0.8)
                     a = min(1.0, a + h)
-                    val = min(1.0, val + 0.3 * h)
+                    val = min(1.0, val + 0.75 * h)
                     acc_a += a
                     acc_v += val * a
             n = SS * SS

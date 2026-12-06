@@ -27,13 +27,13 @@ const breath: [number, number][] = [[0, 0.3], [0.2, 0.42], [0.45, 0.28], [0.7, 0
 
 const gas: Emitter = {
   // Gas clinging to the body and creeping up off it.
-  id: 'gas', phase: 'loop', anchor: 'source', loop: true, maxParticles: 16, rate: 8, bursts: [],
+  id: 'gas', phase: 'loop', anchor: 'source', loop: true, maxParticles: 20, rate: 11, bursts: [],
   lifetime: [1.0, 1.3], speed: [0.03, 0.1], size: [0.6, 0.8], rotation: [0, 360],
-  shape: { type: 'sphere', radius: 0.32 }, space: 'world', velocity: [0.14, 0.2, 0],
-  noise: { strength: 0.3, frequency: 0.7, scrollSpeed: 0.4, octaves: 2 },
-  colorOverLifetime: g([0, GAS, 0], [0.15, GAS, 0.42], [0.6, GAS, 0.3], [1, GAS, 0]),
+  shape: { type: 'sphere', radius: 0.2 }, space: 'world', velocity: [0.1, 0.16, 0],
+  noise: { strength: 0.18, frequency: 0.7, scrollSpeed: 0.4, octaves: 2 },
+  colorOverLifetime: g([0, GAS, 0], [0.12, GAS, 0.62], [0.6, GAS, 0.45], [1, GAS, 0]),
   sizeOverLifetime: [[0, 0.6], [0.5, 1], [1, 1.35]],
-  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'gas', order: -1 },
+  render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, material: 'gas', order: -1 },
 };
 const top: Emitter = {
   // The lit top of the cloud: a paler yellow-green layer riding up over the gas.
@@ -41,9 +41,9 @@ const top: Emitter = {
   lifetime: [0.9, 1.2], speed: [0.03, 0.08], size: [0.4, 0.55], rotation: [0, 360],
   shape: { type: 'sphere', radius: 0.22 }, space: 'world', velocity: [0.12, 0.5, 0],
   noise: { strength: 0.3, frequency: 0.7, scrollSpeed: 0.4, octaves: 2 },
-  colorOverLifetime: g([0, '#a6cc4a', 0], [0.25, '#a6cc4a', 0.3], [0.7, '#94bc48', 0.18], [1, '#94bc48', 0]),
+  colorOverLifetime: g([0, '#b4d84a', 0], [0.25, '#b4d84a', 0.55], [0.7, '#a2c846', 0.32], [1, '#a2c846', 0]),
   sizeOverLifetime: [[0, 0.6], [0.5, 1], [1, 1.3]],
-  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'haze' },
+  render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, material: 'gas' },
 };
 const wisps: Emitter = {
   // Wisps peel off the cloud, drift out and sink toward the ground, stretched along their path.
@@ -58,15 +58,15 @@ const haze: Emitter = {
   // The dense low haze: dark olive, close on the body, the cloud's silhouette on a light ground.
   id: 'haze', phase: 'loop', anchor: 'source', loop: true, maxParticles: 10, rate: 3, bursts: [],
   lifetime: [1.2, 1.5], speed: [0.02, 0.06], size: [0.55, 0.7], rotation: [0, 360],
-  shape: { type: 'sphere', radius: 0.26 }, space: 'world', velocity: [0, 0.08, 0],
-  colorOverLifetime: g([0, GAS_DARK, 0], [0.2, GAS_DARK, 0.6], [0.7, GAS_DARK, 0.42], [1, GAS_DARK, 0]),
+  shape: { type: 'sphere', radius: 0.26 }, space: 'world', velocity: [0, -0.06, 0],
+  colorOverLifetime: g([0, GAS_DARK, 0], [0.2, GAS_DARK, 0.72], [0.7, GAS_DARK, 0.52], [1, GAS_DARK, 0]),
   sizeOverLifetime: [[0, 0.7], [1, 1.15]],
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'haze', order: -2 },
 };
 const bubbles: Emitter = {
   // Bubbles swell on the skin, drift up a little and pop.
   id: 'bubbles', phase: 'loop', anchor: 'source', loop: true, maxParticles: 16, rate: 7, bursts: [],
-  lifetime: [0.6, 1.1], speed: [0.02, 0.08], size: [0.06, 0.11], shape: { type: 'sphere', radius: 0.36 }, space: 'world',
+  lifetime: [0.6, 1.1], speed: [0.02, 0.08], size: [0.07, 0.12], shape: { type: 'sphere', radius: 0.36 }, space: 'world',
   velocity: [0, 0.12, 0],
   colorOverLifetime: g([0, P[2], 0], [0.1, P[2], 0.9], [0.85, P[2], 1], [0.9, P[3], 1], [1, P[3], 0]),
   sizeOverLifetime: [[0, 0.2], [0.85, 1], [0.9, 1.2], [1, 1.3]],
@@ -108,8 +108,8 @@ const emitters: Emitter[] = [
   glow, pre(glow, 2, [0.5, 1.4]),
   haze, pre(haze, 5, [0.4, 1.4]),
   wisps, pre(wisps, 3, [0.4, 1.4]),
-  gas, pre(gas, 9, [0.3, 1.25]),
-  top, pre(top, 4, [0.3, 1.1]),
+  gas, pre(gas, 13, [0.3, 1.25]),
+  top, pre(top, 5, [0.3, 1.1]),
   {
     // Proc: the dense dark-green heart of the puff behind it, so the burst keeps its shape on a light ground.
     id: 'puff_back', phase: 'proc', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0, count: 5 }], maxParticles: 6,
@@ -166,9 +166,9 @@ export default defineEffect({
   materials: {
     // Gas: the atlas puff, softly warped, depth-faded.
     gas: { nodes: [
-      { node: 'distortion', strength: 0.16, scale: 0.9, scroll: [0.02, 0.1] },
-      { node: 'noise', scale: 0.75, scroll: [0, 0.06], octaves: 3, seed: 4 },
-      { node: 'soft', distance: 0.5 },
+      { node: 'distortion', strength: 0.08, scale: 1.4, scroll: [0.02, 0.1] },
+      { node: 'noise', scale: 1.3, scroll: [0, 0.06], octaves: 3, seed: 4 },
+      { node: 'soft', distance: 0.3 },
     ] },
     // The low haze: smooth and depth-faded, no erosion, so its dark tone never breaks into specks.
     haze: { nodes: [{ node: 'distortion', strength: 0.1, scale: 0.7, scroll: [0.02, 0.05] }, { node: 'soft', distance: 0.5 }] },
