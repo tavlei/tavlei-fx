@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:20:54.966Z",
+  "critic": "opus",
+  "fxHash": "26173b6f78acb1e5fa6d5200f8023fd631e88a414974398368279c3902bc9dd2",
+  "key": {
+    "id": "slash/overhead",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/overhead",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Fixes landed: the crescent edge is clean with no notch f3-8, the f4 flash is smaller and sits at the contact, and the smear now thins and darkens over f6-8 instead of cutting out. The fat comet head is gone, so the down-cut reads a little lighter than round 1 at f4-5. Ground ring, embers and dust f5-11 give the slam weight.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

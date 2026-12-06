@@ -66,8 +66,8 @@ jobs:
       id: impact/headshot
       style: toon
     renderedHash: 2887409e1392b6dda98e6270106ffedfdf305e212bbbaf43f723b3334ab3ad5b
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - impact/pierce:physical:toon:basic
       - impact/pierce:lightning:toon:basic
@@ -99,8 +99,8 @@ jobs:
       id: impact/pierce
       style: toon
     renderedHash: 89d4a61ee9be4f86c98d5407bd81fc8530a7e7d8539966606376aad7333d26c9
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - impact/ricochet:physical:toon:basic
     checks:
@@ -131,8 +131,8 @@ jobs:
       id: impact/ricochet
       style: toon
     renderedHash: bcb3df1156364007c94f17eea90a13b548afe207f8bae8dbe6bb79434cfe4577
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - explosion/airburst:fire:toon:damage
       - explosion/airburst:physical:toon:damage
@@ -197,8 +197,8 @@ jobs:
       id: explosion/mine
       style: toon
     renderedHash: c27f1ca8dd7722c231bb0aa0e82519143a771f7f63ab443aa477343bba97c514
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - explosion/vehicle:fire:toon:game_changer
     checks:
@@ -262,8 +262,8 @@ jobs:
       id: slash/overhead
       style: toon
     renderedHash: 26173b6f78acb1e5fa6d5200f8023fd631e88a414974398368279c3902bc9dd2
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - slash/whip:fire:toon:damage
       - slash/whip:physical:toon:damage
@@ -328,7 +328,7 @@ jobs:
       id: slash/flurry
       style: toon
     renderedHash: 06dc77b1a079aabdb5298c09782e7159158bb91b5d3060d9714d2f8861ac2b79
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
 localFilter: on
 style: toon
