@@ -1,0 +1,27 @@
+{
+  "asset": "wan_fire_explosion_s12.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "Wan-AI/Wan2.2-T2V-A14B-Diffusers + lightx2v/Wan2.2-Lightning/Wan2.2-T2V-A14B-4steps-lora-250928",
+    "revision": {
+      "Wan-AI/Wan2.2-T2V-A14B-Diffusers": "5be7df9619b54f4e2667b2755bc6a756675b5cd7",
+      "lightx2v/Wan2.2-Lightning": "18bccf8884ec0a078eed79785eb4ef13ea16ce1e"
+    },
+    "model_licence": "Apache-2.0",
+    "pipeline": null,
+    "prompt": "Visual effects element on a pure black background: a single realistic fireball explosion in the exact centre of the frame. It bursts from a tiny white-hot core into rolling orange and deep red flames with turbulent edges, then cools into thick dark grey smoke that drifts up and fades completely into the black. Static locked-off camera, no camera movement, the effect stays centred and fully inside the frame. Pure black void, no ground, no environment, no people, no text. Photorealistic fluid simulation, high detail. Isolated on a pure solid black background, no backdrop, no fabric, no studio, no wall.",
+    "seed": 12,
+    "steps": 4,
+    "guidance": 1.0,
+    "resolution": [
+      832,
+      480
+    ],
+    "num_frames": 81,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/raw/wan_t2/fire_explosion_s12/frames --out docs/reports/2026-12-wan22-probe/atlases/wan_fire_explosion_s12 --start 0 --end 81 --cell 256 --black 0.10 --edge-fade 0.85 --meta C:/tavlei-gen/raw/wan_t2/fire_explosion_s12/meta.json --name wan_fire_explosion_s12",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05"
+}

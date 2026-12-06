@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:26:42.861Z",
+  "engines": {
+    "unity": "pass",
+    "web": "pass"
+  },
+  "failures": [],
+  "fxHash": "f37b114cc135dfa1db1c6844507f4c29493a8dda5923dd388c6c45a6ec13935c",
+  "key": {
+    "id": "impact/critical",
+    "style": "toon"
+  },
+  "thresholds": "3b0dc37c398954c1a788aa87844a83dd634327d5"
+}

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "electric_arc_loop_a",
+  "seeds": [
+   707,
+   708,
+   709,
+   710,
+   711,
+   712,
+   713,
+   714
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin jagged blue-white arc of electricity between two points in the middle of the frame, with small branching tendrils and tiny sparks. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The arc crackles continuously and the tendrils jump and re-branch. The motion repeats steadily at constant size, the last second looks like the first. Thin sharp lines, fine sparks. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "magic_rune_loop_a",
+  "seeds": [
+   707,
+   708,
+   709,
+   710,
+   711,
+   712,
+   713,
+   714
+  ],
+  "prompt": "Photorealistic glowing magical energy effect: a flat circular magic rune seal made of thin glowing cyan lines: concentric rings, geometric symbols and small tick marks, seen from directly above. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The glowing lines pulse softly and the outer ring turns slowly, sparks of light drift off the lines. The motion repeats steadily at constant size, the last second looks like the first. Thin sharp glowing lines, soft glow, distinct small sparks. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "fire_torch_loop_a",
+  "seeds": [
+   707,
+   708,
+   709,
+   710,
+   711,
+   712,
+   713,
+   714
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single free-floating flame like a torch flame: yellow-white at the base, orange tongues above, dark red tips, no fuel, only fire. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The flame flickers and sways at constant height, thin tongues detach and vanish. The motion repeats steadily at constant size, the last second looks like the first. Fine glowing embers, sharp turbulent edges. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "candle_flame_loop_a",
+  "seeds": [
+   707,
+   708,
+   709,
+   710,
+   711,
+   712,
+   713,
+   714
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single small teardrop-shaped candle flame: bright yellow-white core, orange outer edge, blue base, floating alone. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The flame flickers gently and sways a little at constant size. The motion repeats steadily at constant size, the last second looks like the first. Soft warm glow, a thin wisp of smoke at the very tip. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "toon_fire_loop_a",
+  "seeds": [
+   707,
+   708,
+   709,
+   710,
+   711,
+   712,
+   713,
+   714
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a single bold flame with three flat colour bands, pale yellow core, orange middle, dark red outer edge, drawn with hard outlines. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The flame pulses and sways, a few small round flat sparks rise. The motion repeats steadily at constant size, the last second looks like the first. Clean shapes, no gradients inside the bands. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "campfire_loop_a",
+  "seeds": [
+   707,
+   708,
+   709,
+   710,
+   711,
+   712,
+   713,
+   714
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a broad low cluster of orange and yellow flame tongues with glowing embers rising, only fire floating free. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The flames lick upward and flicker, embers rise and fade, at constant height. The motion repeats steadily at constant size, the last second looks like the first. Turbulent sharp tongues, bright separate embers. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "heal_sparkles_loop_a",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705,
+   706
+  ],
+  "prompt": "Photorealistic glowing magical energy effect: many tiny separate green and pale gold sparkles and small soft glowing motes rising gently around an empty centre. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The sparkles drift upward in a loose column, each one twinkles, grows faint and vanishes before the top edge while new ones appear at the bottom. The motion repeats steadily at constant size, the last second looks like the first. Distinct pin-point lights with dark gaps between them, soft green glow, no solid shape. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "portal_swirl_loop_a",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705,
+   706
+  ],
+  "prompt": "Photorealistic glowing magical energy effect: a round swirling portal seen from the front, a spiral of many separate glowing violet and blue streaks circling a dark empty centre. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The streaks spiral steadily inward around the centre, small sparks spin off the outer edge and fade. The motion repeats steadily at constant size, the last second looks like the first. Thin bright streaks with dark gaps between them, soft violet glow, the centre stays black. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "ice_shards_burst_a",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705,
+   706
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: about thirty sharp translucent pale-blue ice shards, each a separate clear crystal with bright edges, bursting outward from one point. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small flash of frost at the centre, then the shards fly outward in all directions and spin slowly, finally they shrink and disappear completely into the black. Each shard clearly shaped with sharp facets and a cold rim light, fine frost dust, large dark gaps between the shards. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "poison_bubbles_loop_a",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705,
+   706
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a cluster of separate round toxic green bubbles rising from one point, each bubble a thin glossy shell with a bright rim highlight. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. Bubbles of different sizes rise slowly, wobble and pop into tiny green droplets, new bubbles keep rising from the same point. The motion repeats steadily at constant size, the last second looks like the first. Glossy translucent shells, faint green glow inside, dark gaps between the bubbles. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "holy_rays_loop_a",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705,
+   706
+  ],
+  "prompt": "Photorealistic glowing magical energy effect: a fan of soft golden-white light rays shining down from one bright point at the top of the effect, separate rays with dark gaps between them, tiny gold motes drifting in the light. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The rays shimmer and slowly sway, their brightness breathes gently, the motes drift down and fade. The motion repeats steadily at constant size, the last second looks like the first. Soft-edged separate beams, warm gold glow, the space between the rays stays dark. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ }
+]

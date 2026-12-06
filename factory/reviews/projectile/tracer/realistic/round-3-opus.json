@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:20:30.226Z",
+  "critic": "opus",
+  "fxHash": "b9645a930a93b6785a9c074fce4af67282c411274c002878ea0351932e38f7d7",
+  "key": {
+    "id": "projectile/tracer",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/tracer",
+    "fixes": [
+      {
+        "change": "the start flash is a clean round dot (frame 1) and the ricochet sparks are thin white lines invisible on light (frames 7-8): use an irregular muzzle glint and give sparks a warm alpha body",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Contact now has a spark jet and the smoke has some form (frames 6-11). The start flash is a clean round dot (frame 1) and the sparks vanish on light (frames 7-8).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

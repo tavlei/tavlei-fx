@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:29:56.659Z",
+  "critic": "opus",
+  "fxHash": "b9c41ff56c6815187447781ebecdfcf84f9ec4206bde04825c5776ac13f5e4ee",
+  "key": {
+    "id": "status/airborne",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/airborne",
+    "fixes": [
+      {
+        "change": "The blade cone is one flat cyan (frames 4-12): add a near-white core band and a dark navy outline band so value steps read on both sheets.",
+        "criterion": "value_colour",
+        "layer": null
+      },
+      {
+        "change": "The blade cone is the same static shape in every loop frame (5-12): scroll or step it upward (flipbook on twos) so it reads as rising wind, not a fixed crystal.",
+        "criterion": "timing_weight",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Ring now fades over frames 2-4 and the loop has a real body (blade cone), fixing round 1. But the cone is one flat cyan with no core or outline and is the same static shape in every frame 5-12, so it reads as an ice crystal more than lift.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

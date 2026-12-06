@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:18:39.023Z",
+  "critic": "opus",
+  "fxHash": "d38207435da446823b8f2bd131271bcfe2d9c1cfdd7abe31c5313f66c4756029",
+  "key": {
+    "id": "summon/drop",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "summon/drop",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "Clear telegraph ring (frames 1-4), falling egg (5), a hard white star flash (6), expanding ring with crystal, alpha puffs and sparks (7-10) and a staggered fade (11-12): good timing and toon shapes. The thick opaque telegraph ring (frames 1-4) reads a bit like a plate, and frame 6's flash disc is large but only for one frame; dark, holy and nature elements match the default.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

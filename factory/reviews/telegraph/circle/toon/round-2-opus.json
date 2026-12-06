@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:24:48.161Z",
+  "critic": "opus",
+  "fxHash": "66414f2004e18aa0ceb68e6567397cb9a7b44b406702e8c26494886c7d939b76",
+  "key": {
+    "id": "telegraph/circle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/circle",
+    "fixes": [
+      {
+        "change": "Fade or shrink the release disc over frame 11 and keep it inside the telegraph radius; now it is larger than the circle in frame 11 and gone in frame 12.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Make the fill grow monotonically from the centre to the rim over frames 2-9 and reach the rim exactly at the flash (frame 10); the pulse rings moving in and out (frames 2-8) fight that read, so make them thin or drop them.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Keep one fill colour band through the countdown (it switches from orange in frame 7 to dark red in frame 9), with the rim brightest until the flash.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The warning reads as a ground circle with a bright rim, an inner fill and a hit flash in frame 10 (fire and neutral alike). The fill does not grow steadily: inner pulse rings move in and out in frames 2-8, the fill is orange and full in frame 7 but dark red in frame 9, so the countdown is hard to read. After the flash, a full-size disc larger than the circle fills frame 11 (touching the cell edge on the dark sheet) and vanishes completely in frame 12, a hard pop.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

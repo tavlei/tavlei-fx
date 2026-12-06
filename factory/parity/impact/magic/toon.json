@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:26:42.861Z",
+  "engines": {
+    "unity": "pass",
+    "web": "pass"
+  },
+  "failures": [],
+  "fxHash": "c52d05efb422eb5539e58c23500f53e91d7dca8493c1638153e16ab0b681ac95",
+  "key": {
+    "id": "impact/magic",
+    "style": "toon"
+  },
+  "thresholds": "3b0dc37c398954c1a788aa87844a83dd634327d5"
+}

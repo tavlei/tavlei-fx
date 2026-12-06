@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:48:44.524Z",
+  "critic": "opus",
+  "fxHash": "1b18470974cce1adc8cce7aaf50031a78e743709a51fb95dd894a38b90a378aa",
+  "key": {
+    "id": "loot_beam/uncommon",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "loot_beam/uncommon",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "At its deliberate 1.3 m height the green beam is a clear step above common, with top-star flashes (4, 8) and now visible rising stars along the beam (6-11). Hard green bands with a near-white core keep the toon look on both sheets (2-11). The exit to a few sparks and a small ring is clean (12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

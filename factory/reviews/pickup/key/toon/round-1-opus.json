@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:32:18.686Z",
+  "critic": "opus",
+  "fxHash": "c79f0bae9ebd413bbe97e94900a5b56954acc019b2bcd2d5608aa35c09c047a6",
+  "key": {
+    "id": "pickup/key",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/key",
+    "fixes": [
+      {
+        "change": "Idle phase (4-12) is one small star with grey drips repeating; add a slow rotating ring or orbiting warm stars so the hold has a secondary layer and visible motion.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Grey crescents (2-3) and grey vertical drips under the star (5-12) read as dull dirt; tint them toward the pale cool-white of the star at lower opacity, or drop the drips.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Remove the near-black teardrop streak above the star (3, visible on the light sheet) and the dark drip tails (9-12).",
+        "criterion": "technical",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Big star pop (1) and crescent burst (2-3) read, and the warm #f6e4b4 accent stays small on the glint centre (1, 8) as allowed. After frame 4 the effect is the same small star with grey drips (4-12), so the hold is flat and the grey crescents/drips read as dirt (2-3, 5-12). A dark streak shows above the star on the light sheet (3).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

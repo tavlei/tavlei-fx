@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T13:28:02.266Z",
+  "critic": "opus",
+  "fxHash": "1d51dfd09ec55ee258eab6bed5c25e0efd08ae5a5fc5e8bc32042ae3d2d98bc7",
+  "key": {
+    "id": "cast/precast",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/precast",
+    "fixes": [
+      {
+        "change": "Thin the ring meshes and drop the outer ring to the darkest band at lower opacity, so the cream orb stays the brightest area in f5-f10 instead of three equal thick orange rings.",
+        "criterion": "value_colour",
+        "layer": "ring meshes"
+      },
+      {
+        "change": "Grow the orb core and its glow steadily from f5 to f10 so the build toward the f11 release is visible; now f5-f10 look the same.",
+        "criterion": "timing_weight",
+        "layer": "orb core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The ring stream no longer pops at random and the release is now a real peak (f11 six-ray flash, f12 thrown streaks). But f5-f10 are three thick, equally saturated orange rings around a small orb, so the rings outweigh the core and the build is not visible; f1 is a flat cream disc bigger than the later orb. Light bg reads (f2-f12 light).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

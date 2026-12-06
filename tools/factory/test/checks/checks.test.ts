@@ -100,6 +100,30 @@ describe('bounds', () => {
   });
 });
 
+describe('bounds exemption for screen-filling and ambient effects', () => {
+  const full = () => png(DARK, [0, 0, 64, 64]);
+  const run = (tax: object) => {
+    const base = fresh();
+    const fxPath = join(base, 'x', 'y', 'toon.fx.json');
+    mkdirSync(join(base, 'x', 'y'), { recursive: true });
+    writeFileSync(fxPath, JSON.stringify({ ...orbFx, taxonomy: { ...orbFx.taxonomy, ...tax } }));
+    const d = join(base, 'out');
+    writeFrames(d, [full()]);
+    return runChecks(d, fxPath, { root }).results.find((r) => r.name === 'bounds')!;
+  };
+  it('control: an ordinary effect that fills the frame fails bounds', () => expect(run({}).status).toBe('fail'));
+  it('attach "screen" is n/a with the reason', () => {
+    const r = run({ attach: ['screen'] });
+    expect(r.status).toBe('n/a');
+    expect(r.detail).toContain('screen');
+  });
+  it('role "weather" is n/a with the reason', () => {
+    const r = run({ role: 'weather' });
+    expect(r.status).toBe('n/a');
+    expect(r.detail).toContain('weather');
+  });
+});
+
 describe('silhouette', () => {
   const alpha = { emitters: [{ render: { blend: 'alpha' } }] };
   const o = { dark: DARK, light: LIGHT, ratio: rules.silhouetteLightRatio, delta: rules.nonBackgroundDelta };

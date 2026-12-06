@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:39:17.650Z",
+  "critic": "opus",
+  "fxHash": "5286de528dd4abbaf179943935665832944840212563f9514b9bab8f93c27bda",
+  "key": {
+    "id": "summon/rise",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "summon/rise",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "The telegraph is now rings only (frames 1-3) and the reveal flash moved to frame 6, so the build is tighter. The capsule still fades through grey on the light background (frames 10-11) and the dark smoke outline smudges on light (frames 5-6), which keep style and technical at 7.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

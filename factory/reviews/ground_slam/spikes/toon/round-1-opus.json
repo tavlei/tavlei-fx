@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:04:25.223Z",
+  "critic": "opus",
+  "fxHash": "bca4221223a8af0b81db058d0c3b8b19679ea0de73917e9339a16f99037cff1a",
+  "key": {
+    "id": "ground_slam/spikes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/spikes",
+    "fixes": [
+      {
+        "change": "make the spikes the hero: fewer, larger, clearly separated spikes in a ring/fan around the slam point (taller, wider bases) instead of a small tangled clump, and push the smoke puffs behind/outward so they stop covering the spike bases in frames 4-6",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "raise spike value and add a light top band over a darker base so spikes outshine the decal and smoke; for earth replace the dull mid-brown fill with a lighter sand/ochre top band (earth spikes in frames 5-8 sit at nearly the decal's value)",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "fix the detached spike at upper-left that hangs in the air unmoving from frame 4 to frame 8: either root it to the ground or give it a real ballistic arc and fall",
+        "criterion": "technical",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "Anticipation in frame 1 is a near-invisible dark disc, and the flash in frame 2 vanishes on the light sheet; at peak (frames 4-6) the spikes are a small muddy clump half hidden by smoke, so the slam reads as a burst more than as spikes. The ring lasts one frame (frame 3) and pops off by frame 4, and the lone spike at upper-left floats static from frame 4 to frame 8. Worst element is earth: brown spikes in frames 5-9 barely separate from the brown decal and dark background.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier / primary brightest when desaturated",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

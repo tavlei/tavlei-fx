@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:07:34.328Z",
+  "critic": "opus",
+  "fxHash": "ca75f033f42f20e92937815b047545d3caf10b9593d0055729b01e4b9525d51c",
+  "key": {
+    "id": "cone/flamethrower",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/flamethrower",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Now a fire jet that opens into a wedge, with a cream nozzle, a yellow band along the jet, orange body and little dark red (f3-f10), grey wisps that stay light on light bg (f4-f11 light). Hard-edged flat bands make the style clear (8). Still lumpy puff clusters at the tip (f4, f7) and the body is mostly one orange.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

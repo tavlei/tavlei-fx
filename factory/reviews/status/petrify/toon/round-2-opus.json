@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:29:57.872Z",
+  "critic": "opus",
+  "fxHash": "8e527e93ffba165418a217b584c6c603841bffb53c5fb35eebac9bffa2aa94ea",
+  "key": {
+    "id": "status/petrify",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/petrify",
+    "fixes": [
+      {
+        "change": "Plates are still grey-beige with an inner hex highlight that reads as honeycomb (frames 4-11): give them a warm earth mid band (ochre/brown) and drop the inner hex.",
+        "criterion": "value_colour",
+        "layer": null
+      },
+      {
+        "change": "The onset ring switches from cream (frame 1) to grey (2-3): keep one hue and fade it, and make the frame 11 to 12 crumble take two steps.",
+        "criterion": "technical",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Fewer, larger plates and fewer crack strokes now (frames 4-11), and the ring fades over 1-3 instead of popping. The palette is still near-neutral grey with honeycomb-like inner hexes; the light sheet reads, with the ring at 2-3 and dust at 12 faint but visible.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

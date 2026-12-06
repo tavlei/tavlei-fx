@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:47:10.118Z",
+  "critic": "opus",
+  "fxHash": "b70e17a5be1259e94ae5a41203a7053c18e306bca2d5b7feea51f4c1494c0920",
+  "key": {
+    "id": "projectile/arrow",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/arrow",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The fire tint impact is now a pale orange-grey burst (frames 6-8), not a red blob, and frame 6 is the peak; the in-flight head is still small (frames 1-5). Each 7 is reasoned: the role reads at the peak on both sheets, the value order is right with the hit brightest, the phases are proportioned with a slow fade, the recipe layers are present and staggered, it is plainly realistic in palette and motion, and there are no pops or clipping; none reaches 9.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:05:33.828Z",
+  "critic": "opus",
+  "fxHash": "2879bd6cc47897191137055738ccd86ce2c073f2b828d99ad3536a58faf6bc37",
+  "key": {
+    "id": "dash/dash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "dash/dash",
+    "fixes": [
+      {
+        "change": "Give the start puff ring (frame 2), the end burst (frame 8) and the arrival ring (frame 9) a darker outer band or outline so they survive the light background, where they almost vanish.",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "Lower the dash head from pure white to a near-white tint for frames 3-7 and keep full white only for the start/end flash frames 2 and 8.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Make the speed-line trail a tapered banded ribbon thicker at the head (frames 3-7 show thin hairlines) so the dash shape reads as movement, not a ball with lines.",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "Start puff (frame 2), travel (frames 3-7), arrival burst (frame 8) and expanding ring outro (frames 9-11) are well staged with fast-in, slow-out. The head is a pure white ball for frames 3-7, so it reads more like a projectile than a dash, and the thin speed lines add little. On the light sheet the pale cyan ring, sparks and crescents nearly disappear (frames 1, 2, 8, 9); the extra fire/lightning/neutral renders were not judged.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

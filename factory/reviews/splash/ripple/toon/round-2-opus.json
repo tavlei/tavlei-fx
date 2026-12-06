@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T17:49:03.639Z",
+  "critic": "opus",
+  "fxHash": "03f10484b9fb8921fc537835b5735cebd33505fe8ffff13ac73998f919489237",
+  "key": {
+    "id": "splash/ripple",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/ripple",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The f1 pre-ring is now a small dot-ring and the f2 flash has a blue outline that reads on the light sheet. Rings now fade inner first over f9-f12 and end as one faint ring at f12, with no pop; layering is still rings plus one drop (f3-f5), no splash droplets, so layering stays at 6.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

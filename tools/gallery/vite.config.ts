@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSbsHandler, sbsOptionsFromEnv } from './src/sbs-server';
 import { createPickHandler, pickOptionsFromEnv } from './src/pick-server';
+import { createFlipbooksHandler } from './src/flipbooks-server';
 import { listEffects, servable, sourceRoot, worktreeNames, worktreesBase } from './src/listing';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -22,6 +23,8 @@ function galleryApi(): Plugin {
         if (/^\/sbs\/?(\?.*)?$/.test(req.url ?? '')) req.url = '/sbs.html';
         sbs(req, res, next);
       });
+      // Generated video flipbooks (Wan, Kandinsky) played on camera-facing particles in a 3D scene: /flipbooks.
+      server.middlewares.use(createFlipbooksHandler(root));
       // The human pick page: /pick, its API under /api/pick (verdicts go to picks/<PICK_BATCH>.yaml, picker from PICKER).
       const pick = createPickHandler(pickOptionsFromEnv(root));
       server.middlewares.use((req, res, next) => {

@@ -1,0 +1,102 @@
+[
+ {
+  "id": "water_splash_burst_r5g25s",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a splash of clear water thrown up from one point, a crown of separate droplets and thin streams. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small splash rises from the centre, then it opens into a crown of droplets that fly outward and arc down, finally the droplets fall and disappear completely into the black. Clear glossy droplets with bright highlights, pale blue-white, dark gaps between the drops. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint"
+ },
+ {
+  "id": "blood_burst_r5g25s",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a burst of dark red liquid droplets and short splatter streaks thrown outward from one point. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small splash leaves the centre, then the droplets fly outward in all directions and stretch into streaks, finally they fall and disappear completely into the black. Glossy deep red droplets with small highlights, separate drops, dark gaps between them. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint"
+ },
+ {
+  "id": "poison_gas_puff_r5g25s",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a puff of sickly yellow-green poison gas made of several separate rolling curls. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small dense puff leaves the centre, then it unfolds into slow heavy curls with dark gaps between them, finally it thins into wisps and disappears completely into the black. Murky green translucent curls, soft top light, fine wispy edges, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint"
+ },
+ {
+  "id": "heal_sparkle_burst_r5g25s",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705
+  ],
+  "prompt": "Photorealistic glowing magical energy effect: a burst of many tiny separate green and pale gold sparkles bursting outward from one point. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small soft green flash, then the sparkles burst outward and twinkle, finally they slow down, drift upward and fade completely into the black. Distinct pin-point lights with dark gaps between them, soft green glow, no solid shape. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint"
+ },
+ {
+  "id": "void_tendrils_loop_r5g1",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705
+  ],
+  "prompt": "Photorealistic glowing magical energy effect: several thin dark purple shadowy tendrils writhing outward from a small dark core, edged with a faint violet glow. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The tendrils curl, reach outward and pull back slowly like smoke-like tentacles, faint violet sparks drift off their tips. The motion repeats steadily at constant size, the last second looks like the first. Thin separate tendrils with violet rim light, dark gaps between them. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ },
+ {
+  "id": "wind_gust_burst_r5g25s",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705
+  ],
+  "prompt": "Japanese 2D animation effect, flat colour bands, hand-drawn: a gust of wind drawn as several thin curved white streak lines sweeping across. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The streak lines sweep in from the left, curl at their ends and stretch out, finally they thin out and vanish completely into the black. Thin clean white curved lines with dark gaps between them, a few tiny specks of dust. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint"
+ },
+ {
+  "id": "fireball_explosion_burst_r5g25s",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: an explosion fireball of bright orange and yellow flame with rolling black-edged curls. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a bright flash at the centre, then the fireball swells outward in rolling flame curls, finally it darkens into thin smoke and disappears completely into the black. Bright hot core turning to orange and dark red at the edges, separate rolling curls, wispy edges. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint"
+ },
+ {
+  "id": "magic_projectile_trail_loop_r5g1",
+  "seeds": [
+   701,
+   702,
+   703,
+   704,
+   705
+  ],
+  "prompt": "Photorealistic glowing magical energy effect: a glowing blue-white magic bolt flying from left to right through the middle of the frame, leaving a trail of separate fading sparks and a thin streak. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The bolt crosses the frame steadily, the trail of sparks stretches behind it and fades, a new bolt follows the same path. The motion repeats steadily at constant size, the last second looks like the first. Bright small head, thin tapering trail, tiny sparks with dark gaps. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void."
+ }
+]

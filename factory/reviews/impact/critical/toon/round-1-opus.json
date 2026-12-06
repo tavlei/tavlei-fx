@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:10:22.093Z",
+  "critic": "opus",
+  "fxHash": "f37b114cc135dfa1db1c6844507f4c29493a8dda5923dd388c6c45a6ec13935c",
+  "key": {
+    "id": "impact/critical",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/critical",
+    "fixes": [
+      {
+        "change": "Remove the smeared/blurred edges on the grey star flash (frames 1-2); use a hard alpha-clipped star with a clean outline.",
+        "criterion": "technical",
+        "layer": "flash"
+      },
+      {
+        "change": "The grey ring and flash are lower value than the gold sparks (frames 4-6), so the hit centre is not the brightest; raise the flash/ring core value or warm it toward the gold palette.",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "The double ring with spokes looks like a tyre/wheel (frames 3-4, very dark on the light sheet); use one thin fast ring and harden its fringe.",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Strong scale pop in the star flash (frames 1-2), a ring with streak sparks (3-5) and gold stars that drift and die last (6-11) give a readable crit beat. But the grey star has smeared, blurry edges (frames 1-2), the grey ring reads as a tyre (frames 3-4) and is dimmer than the gold sparks (4-6), so the contact point is not the value peak.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 1
+}

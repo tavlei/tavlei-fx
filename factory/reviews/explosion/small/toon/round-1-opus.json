@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:10:14.061Z",
+  "critic": "opus",
+  "fxHash": "33789993c2cc0c6f66e5eb4f1c5c6f7920e273ffecb6b5de9479ee3caafeb671",
+  "key": {
+    "id": "explosion/small",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/small",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Good beats: small anticipation dot (frame 1), flash disc (2), orange fireball with ring (3), red lobes into grey smoke and a spiky decal that lingers (4-12). Peak fireball colour lasts one frame (3) before turning red (4), and dark maroon blobs read muddy over the smoke (frames 5-6); dark debris specks sit on top of the flash disc (frame 2) and the ring fringe is soft on light (frame 3).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

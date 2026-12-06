@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T16:41:39.959Z",
+  "critic": "opus",
+  "fxHash": "efaf00c5facc4e54beb1c3f40773d7e3716289d833a01249a277a7c55da3ea9f",
+  "key": {
+    "id": "weather/rain",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/rain",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Loop break fixed: streaks continue through frame 12 and the loop is seamless. Ripples are now a brighter blue and stay blue on light (frames 3-12); splash crowns give the hottest value. The ripple rings are a single thin band.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

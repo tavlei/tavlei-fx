@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:17:19.891Z",
+  "critic": "opus",
+  "fxHash": "c9f48d3c661885eb1208785b24b137a1941376dd6009cc5ba3cc3c9e2bd357ad",
+  "key": {
+    "id": "impact/block",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/block",
+    "fixes": [
+      {
+        "change": "the two dust puffs grow brighter and whiter after the hit (frames 5-8) than the flash: darken dust to grey-brown and fade it from frame 4",
+        "criterion": "value_colour",
+        "layer": "dust"
+      },
+      {
+        "change": "on light the dust is two grey blurs with a mirrored left/right layout (frames 3-10): break the symmetry (one main cloud, uneven offsets) and add darker cores so it reads as dust",
+        "criterion": "readability",
+        "layer": "dust"
+      },
+      {
+        "change": "flash is a clean horizontal lens streak (frames 1-2), a gamey shape: shorten it and make it an irregular burst",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "Flash and spark streaks are good (frames 1-3), but the two near-white puffs then peak in frames 7-8, so the brightest frame is not the hit. On light the dust is two grey blurs in a mirrored pair (frames 3-10). Ends clean on frame 12.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

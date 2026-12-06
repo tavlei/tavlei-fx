@@ -47,14 +47,12 @@ describe('one-shot placement (pure)', () => {
       const p = placementFor(fx, rig);
       if (fx.taxonomy.lifecycle === 'one_shot' && p.from[0] === 0) changed.push(dir.split(sep).join('/'));
     }
-    // pillar, orb and arc span from to; these single-anchor one-shots (all emitters on one anchor) play centred on the
-    // ground plane. Extend this list when a new single-anchor one-shot lands.
-    expect(changed.sort()).toEqual([
-      'aoe/circle/toon.fx.json',
-      'ground_slam/slam/toon.fx.json',
-      'nova/ring/toon.fx.json',
-      'splash/splash/toon.fx.json',
-    ]);
+    // single-anchor one-shots (impacts, explosions, ground effects) play centred; pillar, orb, arc, dash span from to
+    for (const c of changed) {
+      const fx = JSON.parse(readFileSync(join(root, 'effects', c), 'utf8'));
+      expect(isSingleAnchor(fx), c).toBe(true);
+    }
+    expect(changed).not.toContain('beam/pillar/toon.fx.json');
   });
 });
 

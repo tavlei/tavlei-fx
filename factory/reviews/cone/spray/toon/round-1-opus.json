@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:19:00.705Z",
+  "critic": "opus",
+  "fxHash": "d5aed8f53a5bb566cd2094abe5e5eecfbcd2b5f541038bdc55f472ce80df10aa",
+  "key": {
+    "id": "cone/spray",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/spray",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Reads as a forward spray: a banded pop in frame 1, then a pale plume with teardrop drops fanning out and falling under gravity (frames 3-10), and the last drops scatter off in frame 12. Light-sheet drops have dark outlines and read well. Weak spot: the drops cluster into a busy slashy mass near the plume (frames 5-8) and the darkest drops are lost on the dark sheet.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:13:14.800Z",
+  "critic": "opus",
+  "fxHash": "de8ebe809e695fa3314ca7ad78f47c4ad082cae152e94833d65ba1dd6c805f37",
+  "key": {
+    "id": "aura/flame",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/flame",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Flames now burn without a gap from the catch (1) into the loop (2-10), with hard cel bands from a hot core to dark outer teeth and drifting embers. Cone bases still show as small rounded cups in 2 and 6, a minor flaw; the die-down into dark puffs (11-12) is good.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

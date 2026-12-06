@@ -34,20 +34,35 @@ function refs(v: unknown, key: 'texture' | 'mesh', out: Set<string>): void {
 }
 
 /**
+ * The web package's published files (effect JSON, textures, meshes). Build output, not committed (.gitignore):
+ * `npm run fx:build`, `npm run fx:assets`, the root `npm install` (postinstall) and the web package's `build` write it.
+ * Unity's copy under Resources stays committed: a git-URL UPM install takes `runtimes/unity` as it is in the repo.
+ */
+export const WEB_ASSETS = 'runtimes/web/assets';
+
+/**
  * Writes the generated runtime data (one file per effect and style: `Effects/<role>/<variant>/<style>.fx.json`, the layout of `effects/`) from the built `.fx.json` files under `rootDir` (sorted, byte-stable) to `outRoot`
  * (default: the repo root). Every `{ file }` texture and mesh is copied from `assetRoot` (default: the repo root) with its
  * `.provenance.json`: to `runtimes/web/assets/<file>` and to Unity Resources (`TavleiFx/Textures/..`, `TavleiFx/Meshes/..`,
  * without the `textures/` or `meshes/` prefix). A missing file or provenance is an error. Returns the written paths.
  */
-export function publish(rootDir: string, outRoot: string = repoRoot, assetRoot: string = repoRoot): { written: string[] } {
+export function publish(
+  rootDir: string,
+  outRoot: string = repoRoot,
+  assetRoot: string = repoRoot,
+  only: 'all' | 'web-assets' = 'all',
+): { written: string[] } {
   const written: string[] = [];
+  const want = (rel: string) => only === 'all' || rel.startsWith(`${WEB_ASSETS}/`);
   const put = (rel: string, text: string) => {
+    if (!want(rel)) return;
     const p = join(outRoot, rel);
     mkdirSync(dirname(p), { recursive: true });
     writeFileSync(p, text);
     written.push(p);
   };
   const copy = (from: string, rel: string) => {
+    if (!want(rel)) return;
     const p = join(outRoot, rel);
     mkdirSync(dirname(p), { recursive: true });
     copyFileSync(from, p);
@@ -103,7 +118,7 @@ export function publish(rootDir: string, outRoot: string = repoRoot, assetRoot: 
   const cs = [`// ${HEADER}`, 'namespace Tavlei.Fx', '{', '    public static class FxIds', '    {'];
   for (const [role, vs] of byKey([...roles.entries()])) {
     cs.push(`        public static class ${pascal(role)}`, '        {');
-    // C# forbids a member named like its class (splash/splash): that one gets an `Id` suffix (FxIds.Splash.SplashId).
+    // C# forbids a member named like its enclosing class (dash/dash): suffix it.
     for (const [v, id] of vs) cs.push(`            public const string ${v === pascal(role) ? `${v}Id` : v} = "${id}";`);
     cs.push('        }');
   }
@@ -133,15 +148,20 @@ export function publish(rootDir: string, outRoot: string = repoRoot, assetRoot: 
     if (!existsSync(`${src}.provenance.json`)) throw new Error(`file "${a.file}" has no "${a.file}.provenance.json"; add one (source, licence, tool)`);
   }
 
-  for (const target of ['runtimes/unity/Runtime/Resources/TavleiFx', 'runtimes/web/assets']) {
+  for (const target of ['runtimes/unity/Runtime/Resources/TavleiFx', WEB_ASSETS]) {
     for (const [id, style, text] of effects) put(`${target}/Effects/${id}/${style}.fx.json`, text);
   }
   for (const a of assets) {
     const src = join(assetRoot, a.file);
-    for (const dest of [`runtimes/web/assets/${a.file}`, `runtimes/unity/Runtime/Resources/TavleiFx/${a.unity}`]) {
+    for (const dest of [`${WEB_ASSETS}/${a.file}`, `runtimes/unity/Runtime/Resources/TavleiFx/${a.unity}`]) {
       copy(src, dest);
       copy(`${src}.provenance.json`, `${dest}.provenance.json`);
     }
   }
   return { written };
+}
+
+/** Only the web package's assets (`WEB_ASSETS`): what `npm run fx:assets`, postinstall and the web build run. */
+export function publishWebAssets(rootDir: string, outRoot: string = repoRoot, assetRoot: string = repoRoot): { written: string[] } {
+  return publish(rootDir, outRoot, assetRoot, 'web-assets');
 }

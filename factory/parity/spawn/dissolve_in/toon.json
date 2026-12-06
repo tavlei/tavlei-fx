@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:26:42.861Z",
+  "engines": {
+    "unity": "pass",
+    "web": "pass"
+  },
+  "failures": [],
+  "fxHash": "0fcdcf4f004582f961843f55fdb58e27791cf24492c6b9ed69c5614a81729e1d",
+  "key": {
+    "id": "spawn/dissolve_in",
+    "style": "toon"
+  },
+  "thresholds": "3b0dc37c398954c1a788aa87844a83dd634327d5"
+}

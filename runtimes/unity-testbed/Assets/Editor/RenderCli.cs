@@ -221,8 +221,10 @@ namespace Tavlei.Fx.Testbed
             RenderSettings.fog = false;
         }
 
-        /// <summary>Lit ground disc (URP Lit, no collider) at rig ground y, so effect lights have something to light.
-        /// Matte as the web's MeshStandardMaterial defaults (roughness 1, metalness 0), no environment reflections.</summary>
+        /// <summary>Ground light receiver (URP Lit, no collider) at rig ground y, as the web harness (tools/render/src/ground.ts):
+        /// it adds only the light it receives (transparent, additive, no depth write), so away from the light the frame
+        /// keeps the rig background, and it draws before the effect (queue below Transparent), so it never hides or clips
+        /// particles. Matte as the web's MeshStandardMaterial defaults (roughness 1, metalness 0), no environment reflections.</summary>
         static GameObject MakeGround(Ground g)
         {
             var radius = g != null && g.radius > 0 ? g.radius : DefaultGroundRadius;
@@ -239,6 +241,16 @@ namespace Tavlei.Fx.Testbed
             m.SetFloat("_Metallic", 0f);
             m.SetFloat("_EnvironmentReflections", 0f);
             m.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
+            m.SetFloat("_Surface", 1f); // transparent
+            m.SetFloat("_Blend", 2f); // additive
+            m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.One);
+            m.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
+            m.SetFloat("_SrcBlendAlpha", (float)UnityEngine.Rendering.BlendMode.One);
+            m.SetFloat("_DstBlendAlpha", (float)UnityEngine.Rendering.BlendMode.One);
+            m.SetFloat("_ZWrite", 0f);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent - 1;
             go.GetComponent<MeshRenderer>().sharedMaterial = m;
             return go;
         }

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:57:31.601Z",
+  "critic": "opus",
+  "fxHash": "bb1459a1f78c30b101df6e060c7b488933e13e3fd22aa8eea1c40e8f50265b62",
+  "key": {
+    "id": "cast/channel",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/channel",
+    "fixes": [
+      {
+        "change": "Make the inflow streaks two to three times bigger and denser so energy visibly pours in from all around.",
+        "criterion": "readability",
+        "layer": "streaks"
+      },
+      {
+        "change": "Replace the concentric closing rings (bullseye) with fewer, thinner closing rings or orbiting crescents so the core is not a target.",
+        "criterion": "layering_richness",
+        "layer": "rings"
+      },
+      {
+        "change": "Hold the outro star pop and ring long enough to be seen in frames 11-12.",
+        "criterion": "timing_weight",
+        "layer": "pop"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Every element reads as the same small bullseye: core plus a closing ring (frames 3, 5, 7), and the inflow streaks are so thin they barely register at sheet size (frames 4, 8). Value order is right and the light sheet holds through the dark outline bands (frames 3-9). The release is weak: frame 11 is a bare core and frame 12 an empty ring, the star pop is never caught.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

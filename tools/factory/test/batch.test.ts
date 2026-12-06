@@ -152,6 +152,27 @@ describe('runBatch', () => {
     expect(readRecord(join(root, 'factory/batches/b001-toon.yaml'), BatchManifest).jobs[0]!.state).toBe('authored');
   });
 
+  it('a review recorded while batch run renders is not overwritten by the stale manifest copy', async () => {
+    const root = batchRepo('authored');
+    const mPath = join(root, 'factory/batches/b001-toon.yaml');
+    const inner = renderStub(root);
+    const exec: Exec = (cmd, args, o) => {
+      if (args.includes('render:all')) {
+        // like `factory review` on the other job, mid-render
+        const cur = readRecord(mPath, BatchManifest);
+        cur.jobs[1]!.state = 'passed';
+        cur.jobs[1]!.rounds = 2;
+        writeRecord(mPath, cur);
+      }
+      return inner(cmd, args, o);
+    };
+    const res = await runBatch('b001-toon', { root, exec, log, filter: 'off', check: (dir) => report(dir.split(/[\\/]/).pop()!, dir.endsWith('neutral')) });
+    const disk = readRecord(mPath, BatchManifest);
+    expect(disk.jobs[1]).toMatchObject({ state: 'passed', rounds: 2 });
+    expect(res.manifest.jobs[1]!.state).toBe('passed');
+    expect(disk.jobs[0]!.state).toBe('authored'); // this run's own change is kept
+  });
+
   it('passing checks hand the job to the Jev filter, then an Opus critic brief is written', async () => {
     const root = batchRepo('authored');
     const seen: string[] = [];
@@ -261,6 +282,25 @@ describe('runBatch: stale jobs', () => {
     await runBatch('b001-toon', opts(root));
     expect(calls.some((c) => c.args.includes('render:all'))).toBe(true);
     expect(critiqued).toBe(1);
+  });
+
+  it('batch run rebuilds effects first: a .fx.ts edit (fx:build rewrites .fx.json) makes the job stale and re-rendered', async () => {
+    const { root, cur } = setup(undefined);
+    const mPath = join(root, 'factory/batches/b001-toon.yaml');
+    const m = readRecord(mPath, BatchManifest);
+    Object.assign(m.jobs[0]!, { renderedHash: cur }); // rendered from the current .fx.json
+    writeRecord(mPath, m);
+    writeRecord(join(root, 'factory/reviews/a/one/toon/round-1-jev.json'), jevReview(cur, 1));
+    const fxJson = join(root, 'effects/a/one/toon.fx.json');
+    const stub = renderStub(root);
+    const exec: Exec = (cmd, args, o) => {
+      if (args.includes('fx:build')) writeFileSync(fxJson, JSON.stringify({ id: 'a/one', style: 'toon', defaultElement: 'fire', edited: true }));
+      return stub(cmd, args, o);
+    };
+    const res = await runBatch('b001-toon', { ...opts(root), exec });
+    expect(calls.findIndex((c) => c.args.includes('fx:build'))).toBeLessThan(calls.findIndex((c) => c.args.includes('render:all')));
+    expect(res.manifest.jobs[0]!.renderedHash).toBe(fxHash(fxJson));
+    expect(res.manifest.jobs[0]!.renderedHash).not.toBe(cur);
   });
 
   it('negative control: an up-to-date job in state critic is neither re-rendered nor re-filtered', async () => {

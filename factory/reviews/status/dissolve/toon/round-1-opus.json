@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:40:30.461Z",
+  "critic": "opus",
+  "fxHash": "9c02c83703b41d3760eee35f2321c4279ce134b7913078823480824af84e399e",
+  "key": {
+    "id": "status/dissolve",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/dissolve",
+    "fixes": [
+      {
+        "change": "Bridge f8 to f9: the rings vanish and three flat cream ovals pop in (f9); shrink the rings into the final burst instead of a hard cut, and make f12 (smoke) lead back into f1 or end on empty.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Point the flame teardrops up, away from the scan rings; they hang down like drips (f2-f7), so the effect reads as dripping rings, not a body burning away.",
+        "criterion": "readability",
+        "layer": "flames"
+      },
+      {
+        "change": "Drop the value of the late cream burst (f9): it is brighter than anything in the hold, so the outro outshines the primary.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Two banded fire rings split and scan apart (f2-f8) and it ends in flame and grey smoke (f10-f12), but what dissolves is unclear and the flame licks point downward (f2-f7). f9 is a hard cut to three cream ovals brighter than the hold, and the cycle jumps from a smoke cloud (f12) to a ring flash (f1).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

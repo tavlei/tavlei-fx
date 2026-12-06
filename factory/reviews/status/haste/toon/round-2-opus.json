@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:22:39.633Z",
+  "critic": "opus",
+  "fxHash": "4f7d9375050d5021b33146a0c3b012404b9fed128b3ef7a2b5093d2ba3fe302c",
+  "key": {
+    "id": "status/haste",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/haste",
+    "fixes": [
+      {
+        "change": "The loop splits into an upper tangle of crescents and a separate ground ring with an empty gap between (frames 5-11), and the crescents overlap into knotted S/8 shapes (4, 8, 11); spread 2-3 crescents evenly up one vertical swirl around the body height so it reads as one wind wrap.",
+        "criterion": "readability",
+        "layer": null
+      },
+      {
+        "change": "Overlapping semi-transparent crescents turn into dark slate-grey shapes and the ground ring nearly vanishes on the light sheet (frames 5, 7, 10, 11, 12); make the crescents opaque hard bands of the teal ramp and give the ring a darker teal outer band.",
+        "criterion": "value_colour",
+        "layer": null
+      },
+      {
+        "change": "Grey-green smoke puffs in the intro (frames 1-3) cover the swirl and read as dirt, not wind; replace them with a few short white speed streaks or drop them.",
+        "criterion": "technical",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Intro has a clear white ring flash and ground-ring overshoot (1-2) and the loop has teal crescents plus vertical speed streaks in a 3-band teal ramp. In the loop the crescents knot into S/8 shapes and sit in two separate clusters with a gap (4-11), so the haste swirl around a body is hard to read. On the light sheet the overlapping crescents go dark slate grey and the ground ring fades out (5, 7, 10-12), and the intro smoke puffs (1-3) look like grey dirt.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

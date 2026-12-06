@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:06:51.776Z",
+  "critic": "opus",
+  "fxHash": "2b7afaf2d3f4e97eb41cdd32681eec9f00690e47f7f006da1bbbaeaee709f667",
+  "key": {
+    "id": "ground_slam/quake",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/quake",
+    "fixes": [
+      {
+        "change": "Use one crack decal with a stepped alpha dissolve; in frame 10 two cracks overlap as a ghosted double exposure and in 11 the crack becomes a soft blurred stain (worst on light bg).",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "Cut the frame-3 flash to roughly the ring footprint and lay it on the ground; it is a pure-white camera-facing disc wider than the effect, and the frame-4 ring is near-white too, so two frames sit at max value. Drop the ring at 4 one band below the flash.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "Make the smoke puffs smaller and lower opacity and push them to the ring edge; in 8-9 the large opaque grey puffs cover the crack and the aftershock ring.",
+        "criterion": "readability",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The layering is rich (telegraph ring 1-2, flash 3, ring and crack 4-7, debris chunks 4-7, aftershock ring 8-10, smoke 7-10, crack linger 11), and the dark crack reads well against the ring (4-7). The flash is an oversized pure-white billboard (3) followed by a near-white ring (4), the smoke clumps hide the crack (8-9), and the crack decal ghosts and blurs (10-11). All elements share these faults; the light-bg ring in frame 2 is faint for ice and lightning (2).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

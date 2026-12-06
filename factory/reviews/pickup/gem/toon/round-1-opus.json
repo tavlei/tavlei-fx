@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:40:26.705Z",
+  "critic": "opus",
+  "fxHash": "a880abaa51f9c814d1142f51df4fddbc25c7a946972de9833e1372781a9d4933",
+  "key": {
+    "id": "pickup/gem",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/gem",
+    "fixes": [
+      {
+        "change": "During the idle hold (f5-f12) the gem never moves: add a slow bob (a few % of its height) or a 1-frame banded glint sweep every ~1 s so the pickup draws the eye.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Add a low-alpha 2-band ground ring or halo under the gem during the hold (f5-f12); now the hold is one gem plus a single twinkle.",
+        "criterion": "layering_richness",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Strong spawn: white 8-point flash (f1) shatters into shards around a cleanly banded gem (f2-f4); the gem itself is crisp toon on both backgrounds. But the hold (f5-f12) is the same static gem with one small twinkle per frame, and the white twinkles vanish on the light bg (f5, f9 light), so the pickup has no idle life.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -15,14 +15,21 @@ const UNITY_OUT = 'out/factory/parity/unity';
 async function plan(): Promise<number> {
   const repo = repoRoot();
   const pending = pendingParity(repo);
-  const { listJobs } = await load<{ listJobs: (dir: string, only?: string) => Job[] }>('tools/render/src/set.ts');
+  const { listJobs, withSeeds } = await load<{
+    listJobs: (dir: string, only?: string) => Job[];
+    withSeeds: (jobs: Job[], n: number) => Job[];
+  }>('tools/render/src/set.ts');
+  const { thresholds } = await load<{ thresholds: { seeded?: { seeds: number } } }>('tools/parity/src/compare.ts');
+  const seeds = thresholds.seeded?.seeds ?? 1;
   const want = new Set(pending.map((k) => `${k.id}|${k.style}`));
-  const jobs = listJobs(join(repo, 'effects')).filter((j) => want.has(`${j.id}|${j.style}`));
+  // The seed set: random emitters are judged on the mean over seeds 1..N (tools/parity/src/seeded.ts).
+  const jobs = withSeeds(listJobs(join(repo, 'effects')).filter((j) => want.has(`${j.id}|${j.style}`)), seeds);
   const list = jobs.map((j) => ({ fx: j.fxPath, element: j.element, seed: j.seed, out: resolve(repo, UNITY_OUT, j.rel) }));
   const file = join(repo, 'out/factory/parity/list.json');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify(list, null, 2) + '\n');
-  process.stdout.write(`${pending.length} variants pending parity, ${list.length} renders: out/factory/parity/list.json\n`);
+  process.stdout.write(`${pending.length} variants pending parity, ${list.length} renders (${seeds} seeds each): out/factory/parity/list.json\n`);
+  process.stdout.write(`web side: npm run render:all -- --engine web --seeds ${seeds} --out out/factory/parity/web --only <role/variant>\n`);
   for (const k of pending) process.stdout.write(`  ${k.id}/${k.style}\n`);
   return 0;
 }
@@ -41,7 +48,7 @@ async function record(args: string[]): Promise<number> {
   }>('tools/parity/src/batch.ts');
   const rows = batchCompare(resolve(base, web), resolve(base, unity));
   if (rows.length === 0) {
-    process.stderr.write(`no rendered variants under ${web}.\nWhat to do: run \`npm run render:all -- --engine web --out ${web}\` first.\n`);
+    process.stderr.write(`no rendered variants under ${web}.\nWhat to do: run \`npm run render:all -- --engine web --seeds <seeded.seeds in tools/parity/thresholds.json> --out ${web}\` first.\n`);
     return 2;
   }
   const keys = new Map<string, VariantKey>();

@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:00:05.959Z",
+  "critic": "opus",
+  "fxHash": "5e51f0df0ac4292244d7cdf563c0ca2dbb1398aea57b457a1bd05cc18d82eebf",
+  "key": {
+    "id": "beam/ray",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/ray",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Strong toon read: spark charge (1-2), fat scale-pop flash with star caps (3), thick 3-band beam with muzzle disc, travelling rings and an inked star burst at the contact (4-10), holds on the light sheet. Value control is the weak spot: in the outro the big pale impact ring is the brightest thing over a dying dark beam (11), a lone full-saturation ring is left floating after the beam is gone (12), up to four rings stack at once (5, 9), and the dark element's beam goes near-black inside (4-10). The ground blob under the impact is a soft smooth smudge, not a flat-banded puff (4-10).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

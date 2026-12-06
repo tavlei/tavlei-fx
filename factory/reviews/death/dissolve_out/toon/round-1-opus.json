@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:10:19.221Z",
+  "critic": "opus",
+  "fxHash": "d2e65c0b3d17b804d903f0fc60bb456dc8b0e63f2b33a953a863f7b81f5db193",
+  "key": {
+    "id": "death/dissolve_out",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/dissolve_out",
+    "fixes": [
+      {
+        "change": "The ring stands face-on across the body like a hoop (frames 1-2); lay it flat on the ground at the feet or shrink it so it does not cross the body.",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "Harden the ring's outer edge; it has a soft grey fringe on the light sheet (frame 2).",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Make the orange under-glow stepped or remove it (smooth radial glow under the body in frames 3-6).",
+        "criterion": "value_colour",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The burn dissolve is strong toon work: hard holes with orange-banded edges eat the body (frames 3-9), then embers and grey puffs linger (10-12). The opening is confusing: a large face-on ring crosses the body like a hoop (frames 1-2) with a soft fringe on light (frame 2), and a smooth orange glow sits under the body (frames 3-6).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

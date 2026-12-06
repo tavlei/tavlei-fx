@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:59:59.268Z",
+  "critic": "opus",
+  "fxHash": "1f48019862005a35665e2c0042765f4ac1f11626a78bf5b6ba775af89db3c417",
+  "key": {
+    "id": "environment_loop/candle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/candle",
+    "fixes": [
+      {
+        "change": "Main teardrop flame: add a visible stepped flicker in the loop (small height and lean changes, on twos) - frames 5-9 are nearly identical; and give the intro a small overshoot after the flat egg of frame 1.",
+        "criterion": "timing_weight",
+        "layer": null
+      },
+      {
+        "change": "Add a dark wick stub under the flame and pull the floor glow up to the flame base (it sits ~110 px below in frames 1-10); optionally a rare thin smoke wisp in the loop, not only in the outro (frames 11-12).",
+        "criterion": "layering_richness",
+        "layer": null
+      },
+      {
+        "change": "Dark-red tip licks: merge into one tapered hard-edged tip instead of 2-3 ragged streaks with soft edges (frames 3-4, 7-9).",
+        "criterion": "style_fidelity",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The flame is a clean teardrop with cream, orange and red bands and a small halo, readable on both backgrounds (frames 2-10), and the seam passes (IoU 0.93). The loop barely moves (frames 5-9 almost the same), there is no wick and the floor glow floats far below the flame (frames 1-10), so it looks thin and detached. The tip is ragged dark-red streaks with soft edges (frames 3-4, 7-9); the outro wisp of frames 11-12 is fine.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits (ambient loop does not out-shine combat)",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

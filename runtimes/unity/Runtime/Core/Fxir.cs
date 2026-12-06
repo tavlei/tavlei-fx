@@ -136,6 +136,7 @@ namespace Tavlei.Fx.Core
     {
         public string Node; // flipbook | distortion | noise | ramp | dissolve | fresnel | soft | emissive | refraction
         public bool Blend;                                   // flipbook
+        public bool Recolor;                                 // flipbook (optional): brightness → element ramp in the tint fallback
         public double Strength, Scale;                       // distortion, refraction; noise (Scale)
         public double ScrollX, ScrollY;                      // distortion, noise, refraction
         public string Source;                                // refraction: noise | radial | normal

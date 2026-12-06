@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:36:24.810Z",
+  "critic": "opus",
+  "fxHash": "6fc513eba97580f5386ea52029f4d371150be0f4f57dc37f8723893abe3c3ba7",
+  "key": {
+    "id": "slash/ground",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/ground",
+    "fixes": [
+      {
+        "change": "Make it a ground slash: a crescent wave that travels along the ground plane with a ground crack/decal line behind it and dust kicked along its path; today frames 4-6 are an upright crescent in the air.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Remove the 3 empty lead-in frames (1-3); start the swing on frame 1-2.",
+        "criterion": "timing_weight",
+        "layer": null
+      },
+      {
+        "change": "Dust should trail along the ground path, not curl into a floating arc (frames 7-10).",
+        "criterion": "layering_richness",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "Frames 1-3 are empty. Frames 4-6 show an upright crescent and flash in the air with nothing touching a ground; frames 7-11 dust curls into a floating arc. It reads as a generic slash, not a ground slash.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

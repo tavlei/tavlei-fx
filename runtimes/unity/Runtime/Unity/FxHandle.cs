@@ -19,10 +19,14 @@ namespace Tavlei.Fx
         readonly bool[] withChildren;
         // Spawning as three.quarks counts it (Core Emission); Unity's emission module stays off while a handle drives.
         readonly Emission[] emission;
+        // Emitter position (Unity world) at its last spawn step: one step's rate particles spread back along the path.
+        readonly Vector3?[] lastSpawnAt;
         // Colour / size over lifetime one step late, as three.quarks evaluates them (Core OverLife).
         readonly Modules.LifeValues[] lifeValues;
         // Particle draw order as three.quarks keeps it (Core DrawOrder); null where Unity's order draws the same.
         readonly Modules.ParticleDrawOrder[] drawOrder;
+        // Death sub emitters fired for every particle that ends (Modules.DeathTriggers); null without death sub emitters.
+        readonly Modules.DeathTriggers[] deaths;
         readonly Light[] lights;
         readonly Renderer[] renderers;
         readonly List<(string kind, Action<FxEvent> cb)> listeners = new List<(string, Action<FxEvent>)>();
@@ -53,14 +57,17 @@ namespace Tavlei.Fx
             var byName = new Dictionary<string, ParticleSystem>();
             foreach (var ps in root.GetComponentsInChildren<ParticleSystem>(true)) byName[ps.name] = ps;
             emission = new Emission[n];
+            lastSpawnAt = new Vector3?[n];
             lifeValues = new Modules.LifeValues[n];
             drawOrder = new Modules.ParticleDrawOrder[n];
+            deaths = new Modules.DeathTriggers[n];
             for (var i = 0; i < n; i++)
             {
                 systems[i] = byName[fx.Emitters[i].Id];
                 withChildren[i] = Modules.SubEmitters.HasSubs(fx.Emitters[i]);
                 lifeValues[i] = Modules.LifeValues.TakeOver(systems[i], fx.Emitters[i]);
                 drawOrder[i] = Modules.ParticleDrawOrder.For(systems[i], fx.Emitters[i]);
+                deaths[i] = Modules.DeathTriggers.For(systems[i], fx.Emitters[i]);
                 if (!fx.Emitters[i].Sub)
                 {
                     emission[i] = new Emission(fx.Emitters[i], systems[i].main.duration);
@@ -85,6 +92,7 @@ namespace Tavlei.Fx
             {
                 systems[i].Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
                 if (emission[i] != null) emission[i] = new Emission(fx.Emitters[i], systems[i].main.duration);
+                lastSpawnAt[i] = null;
             }
             lastAt = targets.Read();
             PlaceAnchors(lastAt);
@@ -155,15 +163,19 @@ namespace Tavlei.Fx
                         // restart: clears and reseeds (randomSeed); emission time starts over (bursts at phase start)
                         ps.Simulate(0f, withChildren[i], true, false);
                         emission[i].Restart();
-                        Spawn(ps, emission[i].Step(step));
+                        lastSpawnAt[i] = null; // the path of this phase starts here
+                        Spawn(i, emission[i].Step(step, Free(ps)));
+                        deaths[i]?.Before();
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                     case EmitterAction.EmissionOff:
                         // phase over: no new particles, live ones finish their lifetime
+                        deaths[i]?.Before();
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                     case EmitterAction.Simulate:
-                        if (emission[i] != null && play.Emitting(i)) Spawn(ps, emission[i].Step(step));
+                        if (emission[i] != null && play.Emitting(i)) Spawn(i, emission[i].Step(step, Free(ps)));
+                        deaths[i]?.Before();
                         ps.Simulate(dt, withChildren[i], false, false);
                         break;
                 }
@@ -171,6 +183,8 @@ namespace Tavlei.Fx
             for (var i = 0; i < systems.Length; i++)
                 if (fx.Emitters[i].Collision != null) particles = Modules.Collision.KeepAboveGround(systems[i], fx.Emitters[i], particles);
             for (var i = 0; i < systems.Length; i++) particles = lifeValues[i].Apply(step, particles);
+            for (var i = 0; i < systems.Length; i++)
+                if (deaths[i] != null) particles = deaths[i].After(particles);
             for (var i = 0; i < systems.Length; i++)
                 if (drawOrder[i] != null) particles = drawOrder[i].Apply(particles);
             var events = play.Advance(step);
@@ -180,11 +194,33 @@ namespace Tavlei.Fx
             Dispatch(events);
         }
 
-        /// <summary>New particles at the start of the step, before the system advances (they age dt in it, as on the web).</summary>
-        static void Spawn(ParticleSystem ps, int count)
+        /// <summary>New particles at the start of the step, before the system advances (they age dt in it, as on the web). A
+        /// world-space system spreads the step's rate particles back along the emitter's path since its last spawn step
+        /// (<see cref="Emission.SpawnSpread"/>; the web's spawn-spread.ts), so a fast emitter does not stack them on one
+        /// point. Bursts (after the rate particles in the count) and local-space systems are not spread.</summary>
+        void Spawn(int i, int count)
         {
-            if (count > 0) ps.Emit(count);
+            var ps = systems[i];
+            var at = ps.transform.position;
+            var prev = lastSpawnAt[i];
+            lastSpawnAt[i] = at;
+            if (count <= 0) return;
+            var before = ps.particleCount;
+            ps.Emit(count);
+            particles = Modules.SpawnRadius.Apply(ps, fx.Emitters[i].Shape, before, particles); // the point speed quarks draws
+            var n = Math.Min(emission[i].LastRate, ps.particleCount - before);
+            if (n < 2 || prev == null || ps.main.simulationSpace != ParticleSystemSimulationSpace.World) return;
+            var back = prev.Value - at;
+            if (back == Vector3.zero) return;
+            if (particles == null || particles.Length < ps.main.maxParticles) particles = new ParticleSystem.Particle[ps.main.maxParticles];
+            var live = ps.GetParticles(particles);
+            for (var k = 0; k < n; k++)
+                particles[before + k].position += back * (float)Emission.SpawnSpread(k, n);
+            ps.SetParticles(particles, live);
         }
+
+        /// <summary>Slots under the system's cap: maxParticles minus the live particles.</summary>
+        static int Free(ParticleSystem ps) => ps.main.maxParticles - ps.particleCount;
 
         static void SetEmission(ParticleSystem ps, bool on)
         {

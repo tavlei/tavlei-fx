@@ -5,8 +5,8 @@ using UnityEngine;
 namespace Tavlei.Fx
 {
     /// <summary>Particle textures. Procedural ones (white RGB, alpha from <see cref="ProceduralTextures"/>) are built once per
-    /// name, same size, filtering and mips as the web runtime (soft: 64 px bilinear, no mips; hard masks: 512 px trilinear
-    /// over the spec's own mip chain, <see cref="ProceduralTextures.Mips"/>). File textures load from
+    /// name, same size, filtering and mips as the web runtime (soft: 64 px bilinear, no mips; hard masks: 512 px trilinear,
+    /// anisotropic, over the spec's own mip chain, <see cref="ProceduralTextures.Mips"/>). File textures load from
     /// Resources/TavleiFx/Textures, where <c>npm run fx:build</c> copies them.</summary>
     public static class FxTextures
     {
@@ -34,6 +34,9 @@ namespace Tavlei.Fx
                 name = "tavlei_fx_" + name,
                 filterMode = hard ? FilterMode.Trilinear : FilterMode.Bilinear,
                 wrapMode = TextureWrapMode.Clamp,
+                // the web's level (spec textureAnisotropy): hard masks anisotropic, so a ground ring seen at a grazing
+                // angle keeps its hard edge; soft textures 1. Quality "Forced On" would override the soft ones.
+                anisoLevel = ProceduralTextures.Anisotropy(name),
                 hideFlags = HideFlags.DontSave,
             };
             var levels = hard ? ProceduralTextures.Mips(name, size) : new[] { ProceduralTextures.Alpha(name, size) };

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:23:51.263Z",
+  "critic": "opus",
+  "fxHash": "e1d490f04dfe0c15fd223f6795f374df06da9788764297e09890219af4347d45",
+  "key": {
+    "id": "explosion/magic",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/magic",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Clear arc: anticipation sparks and ring (1), white star flash (2), lobed core with ring and outlined puffs (3-5), smoke drifting and dying after the decal (6-11), empty at 12. Remaining issues: the flash star and the orb rim have blurred, not hard, edges (2-4) and show a grey/pale halo on the light sheet (3-4); the core hue jumps from magenta to blue-violet in one frame (5->6). Smoke reads as flat alpha puffs on both backgrounds (7-11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

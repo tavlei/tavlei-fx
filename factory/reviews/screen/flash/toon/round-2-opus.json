@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:29:59.937Z",
+  "critic": "opus",
+  "fxHash": "c73d644cfaaf41252894b3efcefff199cdef0f3c24914c2ae582a5db929ce99a",
+  "key": {
+    "id": "screen/flash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/flash",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 faults fixed: a cool slate ramp with a dark outline and a near-white core (3-8), the surround fades over frames 8-9, and outlined sparkles show on the light sheet (9-12). Strong anticipation-burst-iris shape; the iris rings are still wide flat bands (5-7).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

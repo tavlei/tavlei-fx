@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:10:12.048Z",
+  "critic": "opus",
+  "fxHash": "d5f18d2ea6f9a3c0a49d284e3320154d7660ee0c219c01053145c0e24b75c605",
+  "key": {
+    "id": "impact/spark",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/spark",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Clear star flash with scale pop (frames 1-2), thin ring and short sparks (3-6), alpha smoke puffs that outlive everything (7-12): good stagger and fast-in slow-out. The ring has a soft blurred fringe and a smooth radial glow inside it (frames 3-6, grey halo on the light sheet), and a small dark shard sits near the centre on the light sheet (frames 3-8).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

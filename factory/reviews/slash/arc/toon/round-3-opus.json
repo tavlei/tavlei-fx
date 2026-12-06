@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:57:46.451Z",
+  "critic": "opus",
+  "fxHash": "99d787ff78ae04a30ffd5ec9b7cbad82ecf423ecc7f88e8e5453310f3f48f1aa",
+  "key": {
+    "id": "slash/arc",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/arc",
+    "fixes": [
+      {
+        "change": "Dissolve the crescent over 2-3 stepped frames after impact instead of the full-size dull-brown arc in frame 6 vanishing completely by frame 7 (visible pop).",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Keep one continuous swept arc: frames 4-5 show two crescents meeting at a sharp V-kink, so the swing reads as a doubled shape rather than one blade path; lag the trail band behind the leading edge instead of overlapping it.",
+        "criterion": "timing_weight",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "In the dark element the flash star core is near-black (frame 5), so the contact point is the lowest value; give it a light rim-to-core value order like the other elements.",
+        "criterion": "readability",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clean toon read: faint anticipation crescent (2), banded hard-edged blade (3-4), 4-point star flash at contact (5), sparks and flat alpha smoke that outlive the blade (7-12), consistent on light bg and across elements. Remaining problems: the blade forms a V-kinked double crescent in frames 4-5 and then the full-size arc in frame 6 pops out entirely by frame 7. Dark element is the worst: its flash core is near-black at the contact point (frame 5).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

@@ -1,0 +1,48 @@
+{
+  "effect_id": "cast/precast",
+  "style": "toon",
+  "round": 4,
+  "scores": {
+    "readability": 7,
+    "value_colour": 7,
+    "timing_weight": 7,
+    "layering_richness": 7,
+    "style_fidelity": 7,
+    "technical": 7
+  },
+  "mean": 7.0,
+  "style_checks": [
+    {
+      "check": "<= 4 colour bands",
+      "ok": true
+    },
+    {
+      "check": "hard edges",
+      "ok": true
+    },
+    {
+      "check": "smoke is alpha and flat-banded",
+      "ok": true
+    },
+    {
+      "check": "no smooth gradient cores",
+      "ok": true
+    },
+    {
+      "check": "scale pop present",
+      "ok": true
+    },
+    {
+      "check": "intensity tier fits gameplay impact",
+      "ok": true
+    },
+    {
+      "check": "desaturate audit: primary still brightest",
+      "ok": true
+    }
+  ],
+  "light_bg_ok": true,
+  "verdict": "pass",
+  "fixes": [],
+  "notes": "Rings are now thin and the cream orb is the brightest area (f2-f9); the orb swells white at f10 before the f11 flash and f12 thrown streaks, on both backgrounds. 7 on all six, each for a reason: R7 clear hand glow but f1 is a flat cream disc bigger than the orb; V7 value order right but three rings of one orange; T7 build only at f10, f5-f9 alike; L7 orb, rings, motes, flash, streaks with no extra secondary; S7 flat bands but a soft halo around the orb (f2-f9); Tc7 no artefacts beyond the f1 disc pop."
+}

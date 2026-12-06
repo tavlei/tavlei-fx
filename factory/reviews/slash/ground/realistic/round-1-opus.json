@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:25:22.523Z",
+  "critic": "opus",
+  "fxHash": "ddf3a7fd8ef358fba86e8df2d0d7dfc34c51809007a6a5ac2e397cb932325e8e",
+  "key": {
+    "id": "slash/ground",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/ground",
+    "fixes": [
+      {
+        "change": "Frame 1 streak sits at the upper-left, unrelated to the strike point in frame 2; start the anticipation streak on the path of the downward blow.",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Add a ground dust burst and debris kicked up at ~45 deg at contact (frames 2-4); the impact is a thin horizontal line and a small puff with no weight.",
+        "criterion": "timing_weight",
+        "layer": "dust"
+      },
+      {
+        "change": "Replace the cartoon flame sprite in the fire tint (frames 3-6) with a blackbody flipbook burst; widen the ground crack streaks into an irregular decal.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.2,
+    "notes": "Frame 1 streak is at the upper-left while the strike lands mid-frame in frame 2, a position jump. The ground hit (frames 2-4) is a few thin horizontal lines and a small puff with no dust kick, so it lacks weight. Fire tint frames 3-6 show a cartoon flame sprite; light sheet frames 5-12 hold a static dark smudge.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:51:19.215Z",
+  "critic": "opus",
+  "fxHash": "343323364eb3781214e7f15e77cf8784a8edbdfcc0b6c1868101181e1db8b22b",
+  "key": {
+    "id": "cast/channel",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/channel",
+    "fixes": [
+      {
+        "change": "Dark element: replace the near-black fills (core f2-f10, spurs f5-f9, release star interior f11) with a mid violet band and a pale violet centre, so no layer reads as a black hole on the light bg",
+        "criterion": "value_colour",
+        "layer": null
+      },
+      {
+        "change": "Open the f5-f9 orb: thin or partly transparent crescents so the hold is not one solid purple disc",
+        "criterion": "readability",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.8,
+    "notes": "Arcane is fixed: tear spurs are mid-tone (f3-f9), earth now matches the shared shape (f7, f11), and f10 adds a white squeeze ring before the f11 release star. But the dark element keeps the exact audit fault: near-black core, black spurs and a black diamond release star that read as dirt and turn into a black tile on the light bg (dark light sheet f2-f11). The hold f5-f9 is one solid purple disc with little internal read.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

@@ -10,8 +10,9 @@ namespace Tavlei.Fx
         /// <summary>Unity gradients hold at most 8 colour and 8 alpha keys.</summary>
         public const int MaxGradientKeys = 8;
 
-        public static ParticleSystem.MinMaxCurve Curve(FxRange r) =>
-            r.Min == r.Max ? new ParticleSystem.MinMaxCurve((float)r.Min) : new ParticleSystem.MinMaxCurve((float)r.Min, (float)r.Max);
+        public static ParticleSystem.MinMaxCurve Curve(FxRange r, double scale = 1) =>
+            r.Min == r.Max ? new ParticleSystem.MinMaxCurve((float)(r.Min * scale))
+                : new ParticleSystem.MinMaxCurve((float)(r.Min * scale), (float)(r.Max * scale));
 
         /// <summary>Degrees range to a radians curve, multiplied by <paramref name="sign"/> (axis mirroring).</summary>
         public static ParticleSystem.MinMaxCurve Radians(FxRange r, int sign)

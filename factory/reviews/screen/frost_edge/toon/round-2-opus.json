@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T17:49:02.454Z",
+  "critic": "opus",
+  "fxHash": "93490cd4995901c2d59121460d362b5b9345a6fa3a088b00a0ee54eed13ef64c",
+  "key": {
+    "id": "screen/frost_edge",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/frost_edge",
+    "fixes": [
+      {
+        "change": "remove the straight-edged dark navy triangles in the corners (f3-f12, clearest bottom-left and top-right); they show the quad corners as hard sprite edges",
+        "criterion": "technical",
+        "layer": "corner fill"
+      },
+      {
+        "change": "keep spike positions stable and grow or creep them slowly; now the whole fringe is re-drawn in new places every frame (f1-f12), so it boils instead of freezing in",
+        "criterion": "timing_weight",
+        "layer": "crystal spikes"
+      },
+      {
+        "change": "cut coverage and opacity so the clear centre is larger and less perfectly round; the opaque fringe now covers roughly a third of the view on every frame",
+        "criterion": "value_colour",
+        "layer": "frost_border"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Now it reads as full-view: frost fills all four edges and corners on every frame (f1-f12) and the spike tips are the lightest band. But the corners show straight-edged dark navy triangles (f3-f12) that read as quad edges, and the spikes jump to new positions each frame, so the border boils rather than freezes in.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

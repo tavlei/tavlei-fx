@@ -10,15 +10,35 @@ namespace Tavlei.Fx.Core.Tests
     {
         private static readonly JObject V = JObject.Parse(File.ReadAllText(Path.Combine(Paths.RepoRoot(), "spec", "test-vectors", "layer-order.json")));
 
+        /// <summary>The vector layer as an emitter (texture, blend, mode) through LayerOrder.BatchKey.</summary>
+        private static string BatchOf(JToken e) => LayerOrder.BatchKey(new FxirEmitter
+        {
+            Id = e["id"].Value<string>(),
+            Render = new FxirRender
+            {
+                Mode = e["mode"]?.Value<string>() ?? "billboard",
+                Texture = new FxTextureRef { Name = e["texture"].Value<string>() },
+                Blend = e["blend"].Value<string>(),
+            },
+        });
+
         [Fact]
         public void MatchesTheVector()
         {
             foreach (var c in V["cases"])
             {
-                var layers = c["emitters"].Select(e => (e["id"].Value<string>(), e["order"]?.Value<int>() ?? 0)).ToList();
+                var layers = c["emitters"].Select(e => (e["id"].Value<string>(), BatchOf(e), e["order"]?.Value<int>() ?? 0)).ToList();
                 Assert.True(c["sequence"].Values<string>().SequenceEqual(LayerOrder.Sequence(layers)),
                     c["name"] + ": " + string.Join(",", LayerOrder.Sequence(layers)));
             }
+        }
+
+        [Fact]
+        public void A_later_emitter_of_an_earlier_batch_sorts_under_the_emitters_between()
+        {
+            // explosion/magic: smoke (puff), ring (ring_hard), dome (puff): the web draws the puff batch, then the ring
+            var so = LayerOrder.SortingOrders(new[] { ("puff", 0), ("ring_hard", 0), ("puff", 0) });
+            Assert.Equal(new[] { 0, 2, 1 }, so);
         }
 
         [Fact]

@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:21:57.374Z",
+  "critic": "opus",
+  "fxHash": "18b4a1c6af43c64e19fe50adc64bb8e777df973a4d489b8d2cbf890967a442e9",
+  "key": {
+    "id": "projectile/disc",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/disc",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Spin-up ring in frames 1-2; an outlined spiked blade disc with a hub and a banded wake in frames 3-7, slivers flicked off; a crescent slash plus star cut in frame 8, ring and sparks in frame 9, flat puffs fading by frame 12. Lightning keeps its outline on the light sheet.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

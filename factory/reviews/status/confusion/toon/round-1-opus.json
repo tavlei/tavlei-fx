@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:06:06.615Z",
+  "critic": "opus",
+  "fxHash": "29cffde2809f0dacf9fdec27d76ef1f2f3879d94ddb1ed49597855de4fffe94c",
+  "key": {
+    "id": "status/confusion",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/confusion",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear onset burst (1), crescent scatter (2), orbiting star halo hold (3-9) and break-up (10-12). The frame-1 flash washes out on the light sheet and the halo is small, but the dizzy read is unmistakable.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

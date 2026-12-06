@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:11:32.158Z",
+  "critic": "opus",
+  "fxHash": "300bd3dc85db56eaa27b06028d47b71d0a9fa79620a84f225ef4490b6906aa4b",
+  "key": {
+    "id": "slash/ground",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/ground",
+    "fixes": [
+      {
+        "change": "End the cleave low and nearly flat so the blade visibly meets a floor line at the contact (frames 5-7 still show an upright crescent in the air).",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Make the ground crack a long, clearly visible flat band along the floor line from the contact forward (it is a short thin sliver at frames 5-8).",
+        "criterion": "readability",
+        "layer": "crack"
+      },
+      {
+        "change": "Spread the dust as a row of puffs along the crack instead of one clump at the contact (frames 8-11).",
+        "criterion": "layering_richness",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The blade sweeps down from frame 2 to frame 6 but stays an upright crescent in the air; the crack at frames 5-8 is a short thin sliver and the dust at frames 8-11 is one clump. It still reads as a generic slash with a dust puff, not a ground slash.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

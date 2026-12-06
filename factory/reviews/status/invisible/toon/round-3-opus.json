@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:26:56.633Z",
+  "critic": "opus",
+  "fxHash": "f45218fdd8735f1327238291328bc96cfe8892ddddd4a05f40e7bdafb47fb927",
+  "key": {
+    "id": "status/invisible",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/invisible",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Exactly 7 on all six, with a reason for each. Readability 7: the thin rim with a clear inside reads as a shimmering outline at every phase (f2-f11), though it says 'outline' more than 'vanishing'. Value 7: the rim is mid-grey with a lighter band, and the heavy dark O-ring on the light sheet is gone (light f3-f10). Timing 7: burst at f1, hold f3-f10, stepped dissolve f10-f11, empty at f12. Layering 7: the rim's lighter band moves around the oval (left at f3, top-right at f6, bottom at f8), plus glints. Style 7: flat hard-edged bands throughout (f2-f11). Technical 7: no pop, and it ends on zero at f12; only the overlapping ovals at f1 are a little busy.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

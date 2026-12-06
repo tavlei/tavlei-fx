@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:25:28.084Z",
+  "critic": "opus",
+  "fxHash": "5d3d08dcd7d32e769b7f2a615e62161e37b19f41e9119bfdf4d3fc3d89cad16c",
+  "key": {
+    "id": "projectile/arrow",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/arrow",
+    "fixes": [
+      {
+        "change": "Make the impact (frame 6) the brightest frame; the glowing head in frames 2-5 is as bright as the hit.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "Replace the radial sunburst lines at impact (frame 6) with 3-7 jets of velocity-stretched sparks; shape the head as an arrow tip rather than a glowing ball.",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Flight, smoke trail and impact read clearly (frames 1-8), and dust lingers to frame 12. The in-flight head is a glowing ball as bright as the impact, so frame 6 is not the peak. The impact uses a symmetric radial sunburst (frame 6), and the dust puffs in frames 9-11 form a placed cross.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

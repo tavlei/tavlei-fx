@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkTaxonomyRefs, loadTaxonomy } from './taxonomy';
-import { publish } from './publish';
+import { publish, WEB_ASSETS } from './publish';
 import type { Fxir } from './fxir';
 import { validateFxir } from './validate';
 
@@ -64,6 +64,15 @@ function findEffectFiles(dir: string): string[] {
 
 const jsonName = (ts: string) => ts.replace(/\.fx\.ts$/, '.fx.json');
 
+/** A failed effect must not leave an old `.fx.json` that later steps would silently use: remove it and say so. */
+function dropStale(file: string, outDir: string | undefined, errors: string[], shown: string): void {
+  if (outDir) return;
+  const json = jsonName(file);
+  if (!existsSync(json)) return;
+  rmSync(json);
+  errors.push(`${shown}: stale ${relative(dirname(file), json)} removed because this build failed; fix the errors above and run npm run fx:build`);
+}
+
 /**
  * Imports every `**\/*.fx.ts` default export under `rootDir`, validates it (schema, then taxonomy) and writes the
  * `.fx.json` next to it, or under `outDir` with the same relative path. `{ file }` assets are checked against
@@ -85,12 +94,14 @@ export function buildEffects(
       fx = loadDefault(file);
     } catch (e) {
       errors.push(`${shown}: ${(e as Error).message}`);
+      dropStale(file, outDir, errors, shown);
       continue;
     }
     const v = validateFxir(fx);
     const problems = v.ok ? [...checkTaxonomyRefs(v.fx, tax), ...checkAssetFiles(v.fx, assetRoot)] : v.errors;
     if (problems.length) {
       for (const m of problems) errors.push(`${shown}: ${m}`);
+      dropStale(file, outDir, errors, shown);
       continue;
     }
     const target = outDir ? join(outDir, jsonName(relative(rootDir, file))) : jsonName(file);
@@ -163,6 +174,7 @@ export function checkPublished(builtDir: string, publishedRoot: string = repoRoo
     const stale: string[] = [];
     for (const w of publish(builtDir, tmp, assetRoot).written) {
       const rel = relative(tmp, w).split(sep).join('/');
+      if (rel.startsWith(`${WEB_ASSETS}/`)) continue; // build output, gitignored
       let current: Buffer | undefined;
       try {
         current = readFileSync(join(publishedRoot, rel));

@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:52:40.695Z",
+  "critic": "jev",
+  "fxHash": "2879bd6cc47897191137055738ccd86ce2c073f2b828d99ad3536a58faf6bc37",
+  "key": {
+    "id": "dash/dash",
+    "style": "toon"
+  },
+  "model": "typesafe/jev-1.14",
+  "result": {
+    "error": "jev input: out/factory/b004-toon/web/dash/dash/toon/wind/sheet.png: cannot read as PNG (ENOENT: no such file or directory, open 'out/factory/b004-toon/web/dash/dash/toon/wind/sheet.png'). What to do: render the contact sheet again."
+  },
+  "round": 1
+}

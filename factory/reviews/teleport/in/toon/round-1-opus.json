@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:21:15.848Z",
+  "critic": "opus",
+  "fxHash": "16029aebfdfed184f08a37576d57fe03aa5d8e2853b31574d74aaa57d5cdb88f",
+  "key": {
+    "id": "teleport/in",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "teleport/in",
+    "fixes": [
+      {
+        "change": "Fix the outer ring overlapping the pillar: a lighter rectangular step shows on the pillar where the ring crosses it (frames 7-8, all elements); sort the ring behind the pillar or make it opaque-banded, and give the outer ring a hard alpha edge instead of the blurred rim seen on the light sheet (frame 8).",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "The big anticipation star pops out in one frame (frame 4 to 5) and every layer dies together by frame 11; shrink/collapse the star into the pillar over 1-2 frames and keep a low wisp or spark linger into frames 11-12 instead of empty frames.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "The ring sits on top of a downward spindle so the peak reads as a pushpin (frames 6-8); anchor the ring at the base of the pillar (ground) and let the beam rise from it so it reads as an arrival column.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Anticipation sparkles (frames 1-3) are tiny and the star (frame 4) vanishes in one frame, then ring+spindle form a pushpin shape rather than an arrival beam (frames 5-8). A lighter box shows on the pillar where the outer ring crosses it (frames 7-8) and the outer ring has a soft blurred edge on the light sheet (frame 8); frames 11-12 are empty. Elements are consistent; void reads as well as arcane (frames 3-4 dark core), lightning frame 6 is the most white-washed.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

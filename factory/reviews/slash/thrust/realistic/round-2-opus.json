@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:13:00.831Z",
+  "critic": "opus",
+  "fxHash": "514aa5926e814f07d723664834f762fd8bf4f30786e5fa451b4312abcbf7a885",
+  "key": {
+    "id": "slash/thrust",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/thrust",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The floating ground-light is gone, and sparks jet from the contact in frames 3-6; the hit at frame 3 is the brightest frame and holds on the light sheet. Each 7 is reasoned: readability (clear at frames 2-4 on both sheets), value (near-white contact, lower-value dust frames 5-11), timing (tip, thrust, hit, slow fade), layering (streak, flash, sparks, dust), style (lit dust, stretched sparks), technical (no pops or clipping). None reaches 9, because the dust is a single round mass (frames 7-10) and the sparks are still few.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

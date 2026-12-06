@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:55:05.699Z",
+  "critic": "opus",
+  "fxHash": "58fd2d0ae612c8824a0c8bdd32afcb300318b3d3fb055a1c036ae759de97c886",
+  "key": {
+    "id": "shield/hex",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/hex",
+    "fixes": [
+      {
+        "change": "the fill is a round disc inside a hexagon: visible as a circle in frame 1 and leaves the hex corners empty; make the fill hexagon-shaped",
+        "criterion": "technical",
+        "layer": "fill"
+      },
+      {
+        "change": "the inner hex lines almost vanish on the light background (light sheet 2-10); give them more value contrast",
+        "criterion": "layering_richness",
+        "layer": "panel"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The hex frame, rim and cell flicker read as a tech shield (2-10) and the shatter into hex shards is good (11-12). Frame 1 shows a round fill disc inside the hexagon, and on the light sheet the inner panel lines nearly disappear.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

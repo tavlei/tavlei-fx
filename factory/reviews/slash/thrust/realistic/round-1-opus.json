@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:25:25.831Z",
+  "critic": "opus",
+  "fxHash": "7ae603de31e2f7878aaf5176104cd92de91c7009f83a66de01c19202b16c434d",
+  "key": {
+    "id": "slash/thrust",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/thrust",
+    "fixes": [
+      {
+        "change": "The ground light ellipse (frames 3-5) floats below and right of the contact; anchor it under the impact point and shorten it to 1-2 frames.",
+        "criterion": "technical",
+        "layer": "light"
+      },
+      {
+        "change": "Add a short jet of velocity-stretched sparks from the contact at frame 3; the few sparks in frames 5-6 are sparse.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clean read: tip at frame 1, thrust streak at frame 2, peak contact at frame 3, dust lingering to frame 11, and it holds on the light sheet. The floating ground-light ellipse in frames 3-5 is detached from the contact point. Sparks are sparse (frames 5-6); scores of 7 are given because each criterion shows its rubric-7 traits but none reaches the 9 anchor.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
