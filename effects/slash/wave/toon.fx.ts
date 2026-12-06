@@ -1,6 +1,6 @@
 // slash/wave, toon: a cutting wave thrown off the blade. A quick dark swipe at the attacker, then a fat banded crescent
 // (outline shell, element body, hot edge on its leading curve) leaves the blade and flies forward along the aim, a
-// tapered ribbon trail (ink, body, light inner band) streaming off its back edge. At the target the crescent splits: its two
+// thin tapered ribbon trail (ink, dim body, inner band; a band darker than the crescent) streaming off its back edge. At the target the crescent splits: its two
 // horns peel away up and down, a small star pops, sparks (physical) or curled leaves (wind) burst out, and dust or swirl
 // lines are carried on past the target and left drifting.
 // Elements: physical and wind. Element-only layers draw at alpha 0 in the other element.
@@ -35,9 +35,9 @@ const look = (p: Palette, wind: boolean): Record<string, Gradient> => {
     outline: bandsAt([[0, ink, 1]]),
     body: bandsAt([[0, warm, 1], [0.2, sat, 1]]),
     edge: bandsAt([[0, hot, 1], [0.7, warm, 1]]),
-    trail_outline: bandsAt([[0, ink, 0], [TRAIL_HIDE, ink, 1], [TRAIL_GONE, ink, 0]]),
-    trail: bandsAt([[0, sat, 0], [TRAIL_HIDE, sat, 1], [TRAIL_GONE, mid, 0]]),
-    trail_inner: bandsAt([[0, warm, 0], [TRAIL_HIDE, warm, 1], [TRAIL_GONE, sat, 0]]),
+    trail_outline: bandsAt([[0, ink, 0], [TRAIL_HIDE, ink, 0.85], [TRAIL_GONE, ink, 0]]),
+    trail: bandsAt([[0, mid, 0], [TRAIL_HIDE, mid, 0.85], [TRAIL_GONE, mid, 0]]),
+    trail_inner: bandsAt([[0, sat, 0], [TRAIL_HIDE, sat, 0.85], [TRAIL_GONE, sat, 0]]),
     horn_outline: bandsAt([[0, ink, 1], [0.6, ink, 0.7]]),
     horn: bandsAt([[0, hot, 1], [0.2, warm, 1], [0.45, sat, 1], [0.75, mid, 1]]),
     flash_outline: bandsAt([[0, ink, 1]]),
@@ -125,12 +125,12 @@ const trail = (id: string, width: number): Emitter => ({
   // world space: the ribbon records the particle's own flight (a local trail would ride the still anchor)
   shape: { type: 'point' }, space: 'world', velocity: [SPEED, 0, 0], colorOverLifetime: [],
   trail: {
-    lifetime: 0.85, width: [[0, 1], [0.2, 0.72], [0.6, 0.3], [1, 0.02]],
+    lifetime: 0.85, width: [[0, 1], [0.15, 0.6], [0.45, 0.22], [1, 0.02]],
     colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0,
   },
   render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -1 },
 });
-const trails: Emitter[] = [trail('trail_outline', 0.9), trail('trail', 0.7), trail('trail_inner', 0.3)];
+const trails: Emitter[] = [trail('trail_outline', 0.45), trail('trail', 0.33), trail('trail_inner', 0.12)];
 
 /** The split: the crescent's two horns peel off up and down where it meets the target, still flying forward. */
 const horn = (id: string, sign: 1 | -1, width: number, dr: number, arc: number): Emitter[] =>

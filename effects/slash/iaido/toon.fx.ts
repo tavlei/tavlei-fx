@@ -43,7 +43,7 @@ const look = (p: Palette, flicker: boolean): Record<string, Gradient> => {
     line_core: line,
     sliver_outline: bandsAt([[0, ink, 1]]),
     sliver_body: flicker ? bandsAt([[0, sat, 1], [0.5, warm, 1]]) : bandsAt([[0, warm, 1], [0.5, sat, 1]]),
-    sliver_core: bandsAt([[0, hot, 1], [0.6, warm, 1]]),
+    sliver_core: bandsAt([[0, hot, 1]]),
     settle_outline: bandsAt([[0, ink, 1], [0.6, ink, 0.85]]),
     settle_body: bandsAt([[0, sat, 1], [0.55, mid, 1]]),
     settle_core: bandsAt([[0, warm, 1], [0.5, sat, 1]]),
@@ -112,7 +112,7 @@ const LINE_POP: Curve = [[0, 0.7], [0.1, 1.4], [0.25, 1], [1, 1]];
 // CUT_MID is the middle of its top edge, raised half a body width so the cut line (the streak) runs through its middle.
 const R = 5;
 const YAW = 88;
-const CUT_MID: Vec3 = [-0.4, 0.12, 0];
+const CUT_MID: Vec3 = [-0.4, 0.32, 0];
 const DIR: Vec3 = [Math.cos((YAW * Math.PI) / 180), Math.sin((YAW * Math.PI) / 180), 0];
 /** Arc (degrees) for a chord of `len` metres at radius `r`. */
 const arcFor = (len: number, r: number) => (2 * Math.asin(len / 2 / r) * 180) / Math.PI;
@@ -184,11 +184,12 @@ const emitters: Emitter[] = [
   ...band('scar_outline', 'target', T_OPEN + 0.19, SCAR_A, SCAR_B, 0.1, 0.32, [[0, 1], [0.6, 0.85], [1, 0.4]]),
   ...band('scar', 'target', T_OPEN + 0.19, SCAR_A, SCAR_B, 0.05, 0.32, [[0, 1], [0.6, 0.85], [1, 0.4]]),
   // The cut bursts open. Pose 1: the sliver at its widest, a white-hot streak flashing along the cut line over it.
-  ...sliver('sliver_outline', T_OPEN, 0.035, 0.32, 2.75, OPEN_LIFE),
-  ...sliver('sliver_body', T_OPEN, 0, 0.25, 2.6, OPEN_LIFE),
-  ...sliver('sliver_core', T_OPEN, -0.02, 0.12, 2.1, OPEN_LIFE),
-  ...band('streak_outline', 'target', T_OPEN, [-2.3, 0.08, 0], [1.2, -0.04, 0], 0.11, 0.07, [[0, 0.8], [0.4, 1.1], [1, 0.9]], 1),
-  ...band('streak', 'target', T_OPEN, [-2.3, 0.08, 0], [1.2, -0.04, 0], 0.055, 0.07, [[0, 0.8], [0.4, 1.1], [1, 0.9]], 1),
+  // About 2x the settle pose, with a wide white core: the peak frame is the brightest and widest of the effect.
+  ...sliver('sliver_outline', T_OPEN, 0.05, 0.62, 2.9, OPEN_LIFE),
+  ...sliver('sliver_body', T_OPEN, 0, 0.5, 2.75, OPEN_LIFE),
+  ...sliver('sliver_core', T_OPEN, -0.05, 0.28, 2.4, OPEN_LIFE),
+  ...band('streak_outline', 'target', T_OPEN, [-2.3, 0.08, 0], [1.2, -0.04, 0], 0.14, 0.07, [[0, 0.8], [0.4, 1.1], [1, 0.9]], 1),
+  ...band('streak', 'target', T_OPEN, [-2.3, 0.08, 0], [1.2, -0.04, 0], 0.08, 0.07, [[0, 0.8], [0.4, 1.1], [1, 0.9]], 1),
   // Pose 2: thinner and a little shorter, the hot core gone to warm; then the scar takes over.
   ...sliver('settle_outline', T_OPEN + OPEN_LIFE, 0.03, 0.2, 2.5, SETTLE_LIFE),
   ...sliver('settle_body', T_OPEN + OPEN_LIFE, 0, 0.14, 2.35, SETTLE_LIFE),
