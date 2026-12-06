@@ -11127,6 +11127,19 @@ cells:
     Weather, variant fog, neutral: Area or camera-following weather (rain, snow, fog, wind, leaves, ash, sandstorm). Element look: clean sparks and rings only.
     In play, a loop over the whole view that sets the mood; must not hide gameplay. Intensity idle: small size, low saturation, blurry silhouette.
     Style toon: shape bold simple silhouettes, puffy lobed smoke, crescents; shading hard-stop color ramps (2-4 bands), unlit, optional outline; motion snappy, squash and stretch, scale pops.
+- key: weather/haze:neutral:toon:idle
+  id: weather/haze
+  element: neutral
+  style: toon
+  intensity: idle
+  demand: 3.25
+  demand_source: 0.5*role weather 3 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
+  rank: 745
+  chain: []
+  brief: |
+    Weather, variant haze, neutral: Area or camera-following weather (rain, snow, fog, wind, leaves, ash, sandstorm). Element look: clean sparks and rings only.
+    In play, a loop over the whole view that sets the mood; must not hide gameplay. Intensity idle: small size, low saturation, blurry silhouette.
+    Style toon: shape bold simple silhouettes, puffy lobed smoke, crescents; shading hard-stop color ramps (2-4 bands), unlit, optional outline; motion snappy, squash and stretch, scale pops.
 - key: splash/splash:blood:toon:basic
   id: splash/splash
   element: blood
@@ -11134,7 +11147,7 @@ cells:
   intensity: basic
   demand: 3.25
   demand_source: 0.5*role splash 3 + 0.3*element blood 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 745
+  rank: 746
   chain: []
   brief: |
     Liquid splash, variant splash, blood: Liquid burst or drip (water splash, blood splatter, acid splash, ripples). Element look: droplets, splatter decals, drips.
@@ -11147,7 +11160,7 @@ cells:
   intensity: basic
   demand: 3.25
   demand_source: 0.5*role splash 3 + 0.3*element blood 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 746
+  rank: 747
   chain: []
   brief: |
     Liquid splash, variant splatter, blood: Liquid burst or drip (water splash, blood splatter, acid splash, ripples). Element look: droplets, splatter decals, drips.
@@ -11160,7 +11173,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role cone 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 747
+  rank: 748
   chain: []
   brief: |
     Cone / breath, variant breath, ice: Particle cone from the caster (breath, flamethrower, gust). Element look: shards, frost mist, snowflakes, crystal facets.
@@ -11175,7 +11188,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role cone 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 748
+  rank: 749
   chain: []
   brief: |
     Cone / breath, variant flamethrower, ice: Particle cone from the caster (breath, flamethrower, gust). Element look: shards, frost mist, snowflakes, crystal facets.
@@ -11190,7 +11203,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role cone 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 749
+  rank: 750
   chain: []
   brief: |
     Cone / breath, variant spray, ice: Particle cone from the caster (breath, flamethrower, gust). Element look: shards, frost mist, snowflakes, crystal facets.
@@ -11205,7 +11218,7 @@ cells:
   intensity: ultimate
   demand: 3.15
   demand_source: 0.5*role sky_strike 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 750
+  rank: 751
   chain: []
   brief: |
     Sky strike / meteor, variant barrage, ice: Something falls from above onto a point (meteor, lightning strike, orbital beam, rain of arrows). Element look: shards, frost mist, snowflakes, crystal facets.
@@ -11220,7 +11233,7 @@ cells:
   intensity: ultimate
   demand: 3.15
   demand_source: 0.5*role sky_strike 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 751
+  rank: 752
   chain:
   - bundle/meteor_strike
   brief: |
@@ -11236,7 +11249,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role line_wave 2.5 + 0.3*element earth 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 752
+  rank: 753
   chain: []
   brief: |
     Line / wave, variant fissure, earth: Wave or rectangle sweeping forward from the caster (tsunami, fissure line, wave slash). Element look: rock chunks, dust, cracks, spikes.
@@ -11249,7 +11262,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role line_wave 2.5 + 0.3*element earth 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 753
+  rank: 754
   chain: []
   brief: |
     Line / wave, variant wall, earth: Wave or rectangle sweeping forward from the caster (tsunami, fissure line, wave slash). Element look: rock chunks, dust, cracks, spikes.
@@ -11262,7 +11275,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role line_wave 2.5 + 0.3*element earth 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 754
+  rank: 755
   chain: []
   brief: |
     Line / wave, variant wave, earth: Wave or rectangle sweeping forward from the caster (tsunami, fissure line, wave slash). Element look: rock chunks, dust, cracks, spikes.
@@ -11275,7 +11288,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role line_wave 2.5 + 0.3*element water 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 755
+  rank: 756
   chain: []
   brief: |
     Line / wave, variant fissure, water: Wave or rectangle sweeping forward from the caster (tsunami, fissure line, wave slash). Element look: droplets, foam, ripples, caustics.
@@ -11288,7 +11301,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role line_wave 2.5 + 0.3*element water 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 756
+  rank: 757
   chain: []
   brief: |
     Line / wave, variant wall, water: Wave or rectangle sweeping forward from the caster (tsunami, fissure line, wave slash). Element look: droplets, foam, ripples, caustics.
@@ -11301,7 +11314,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role line_wave 2.5 + 0.3*element water 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 757
+  rank: 758
   chain: []
   brief: |
     Line / wave, variant wave, water: Wave or rectangle sweeping forward from the caster (tsunami, fissure line, wave slash). Element look: droplets, foam, ripples, caustics.
@@ -11314,7 +11327,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role line_wave 2.5 + 0.3*element wind 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 758
+  rank: 759
   chain: []
   brief: |
     Line / wave, variant fissure, wind: Wave or rectangle sweeping forward from the caster (tsunami, fissure line, wave slash). Element look: curved streaks, leaves or dust carried, swirl lines.
@@ -11327,7 +11340,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role line_wave 2.5 + 0.3*element wind 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 759
+  rank: 760
   chain: []
   brief: |
     Line / wave, variant wall, wind: Wave or rectangle sweeping forward from the caster (tsunami, fissure line, wave slash). Element look: curved streaks, leaves or dust carried, swirl lines.
@@ -11340,7 +11353,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role line_wave 2.5 + 0.3*element wind 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 760
+  rank: 761
   chain: []
   brief: |
     Line / wave, variant wave, wind: Wave or rectangle sweeping forward from the caster (tsunami, fissure line, wave slash). Element look: curved streaks, leaves or dust carried, swirl lines.
@@ -11353,7 +11366,7 @@ cells:
   intensity: damage
   demand: 3.15
   demand_source: 0.5*role vortex 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 761
+  rank: 762
   chain: []
   brief: |
     Vortex / tornado, variant tornado, ice: Rotating column or swirl (tornado, whirlwind, black hole, whirlpool). Element look: shards, frost mist, snowflakes, crystal facets.
@@ -11368,7 +11381,7 @@ cells:
   intensity: defensive
   demand: 3.15
   demand_source: 0.5*role zone 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 762
+  rank: 763
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11385,7 +11398,7 @@ cells:
   intensity: defensive
   demand: 3.15
   demand_source: 0.5*role zone 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 763
+  rank: 764
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11402,7 +11415,7 @@ cells:
   intensity: defensive
   demand: 3.15
   demand_source: 0.5*role zone 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 764
+  rank: 765
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11419,7 +11432,7 @@ cells:
   intensity: defensive
   demand: 3.15
   demand_source: 0.5*role zone 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 765
+  rank: 766
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11436,7 +11449,7 @@ cells:
   intensity: defensive
   demand: 3.15
   demand_source: 0.5*role zone 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 766
+  rank: 767
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11453,7 +11466,7 @@ cells:
   intensity: basic
   demand: 3.15
   demand_source: 0.5*status bless guess 2.5 2.5 + 0.3*element holy 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 767
+  rank: 768
   chain:
   - bundle/status_cycle
   brief: |
@@ -11467,7 +11480,7 @@ cells:
   intensity: basic
   demand: 3.15
   demand_source: 0.5*status freeze 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 768
+  rank: 769
   chain:
   - bundle/status_cycle
   brief: |
@@ -11483,7 +11496,7 @@ cells:
   intensity: idle
   demand: 3.15
   demand_source: 0.5*role world_ui 2.5 + 0.3*element holy 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 769
+  rank: 770
   chain: []
   brief: |
     In-world UI, variant highlight, holy: Gameplay markers in the 3D world (selection ring, waypoint, quest marker, interact highlight, ping, damage number). Element look: rays, feathers, halos, soft bloom.
@@ -11496,7 +11509,7 @@ cells:
   intensity: idle
   demand: 3.15
   demand_source: 0.5*role world_ui 2.5 + 0.3*element holy 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 770
+  rank: 771
   chain: []
   brief: |
     In-world UI, variant ping, holy: Gameplay markers in the 3D world (selection ring, waypoint, quest marker, interact highlight, ping, damage number). Element look: rays, feathers, halos, soft bloom.
@@ -11509,7 +11522,7 @@ cells:
   intensity: idle
   demand: 3.15
   demand_source: 0.5*role world_ui 2.5 + 0.3*element holy 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 771
+  rank: 772
   chain: []
   brief: |
     In-world UI, variant quest_marker, holy: Gameplay markers in the 3D world (selection ring, waypoint, quest marker, interact highlight, ping, damage number). Element look: rays, feathers, halos, soft bloom.
@@ -11522,7 +11535,7 @@ cells:
   intensity: idle
   demand: 3.15
   demand_source: 0.5*role world_ui 2.5 + 0.3*element holy 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 772
+  rank: 773
   chain: []
   brief: |
     In-world UI, variant selection_ring, holy: Gameplay markers in the 3D world (selection ring, waypoint, quest marker, interact highlight, ping, damage number). Element look: rays, feathers, halos, soft bloom.
@@ -11535,7 +11548,7 @@ cells:
   intensity: idle
   demand: 3.15
   demand_source: 0.5*role world_ui 2.5 + 0.3*element holy 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 773
+  rank: 774
   chain: []
   brief: |
     In-world UI, variant waypoint, holy: Gameplay markers in the 3D world (selection ring, waypoint, quest marker, interact highlight, ping, damage number). Element look: rays, feathers, halos, soft bloom.
@@ -11548,7 +11561,7 @@ cells:
   intensity: idle
   demand: 3.15
   demand_source: 0.5*role weather 3 + 0.3*element ice 3.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 774
+  rank: 775
   chain: []
   brief: |
     Weather, variant snow, ice: Area or camera-following weather (rain, snow, fog, wind, leaves, ash, sandstorm). Element look: shards, frost mist, snowflakes, crystal facets.
@@ -11561,7 +11574,7 @@ cells:
   intensity: damage
   demand: 3.1
   demand_source: 0.5*role vortex 3 + 0.3*element void 2 + 0.2*style toon 5 (weights are a guess)
-  rank: 775
+  rank: 776
   chain: []
   brief: |
     Vortex / tornado, variant black_hole, void: Rotating column or swirl (tornado, whirlwind, black hole, whirlpool). Element look: star specks, black core, gravitational swirl.
@@ -11574,7 +11587,7 @@ cells:
   intensity: basic
   demand: 3.05
   demand_source: 0.5*status silence 2 + 0.3*element arcane 3.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 776
+  rank: 777
   chain:
   - bundle/status_cycle
   brief: |
@@ -11588,7 +11601,7 @@ cells:
   intensity: damage
   demand: 3.0
   demand_source: 0.5*role cone 3 + 0.3*element poison 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 777
+  rank: 778
   chain: []
   brief: |
     Cone / breath, variant breath, poison: Particle cone from the caster (breath, flamethrower, gust). Element look: bubbles, gas clouds, drips.
@@ -11603,7 +11616,7 @@ cells:
   intensity: damage
   demand: 3.0
   demand_source: 0.5*role cone 3 + 0.3*element poison 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 778
+  rank: 779
   chain: []
   brief: |
     Cone / breath, variant flamethrower, poison: Particle cone from the caster (breath, flamethrower, gust). Element look: bubbles, gas clouds, drips.
@@ -11618,7 +11631,7 @@ cells:
   intensity: damage
   demand: 3.0
   demand_source: 0.5*role cone 3 + 0.3*element poison 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 779
+  rank: 780
   chain: []
   brief: |
     Cone / breath, variant spray, poison: Particle cone from the caster (breath, flamethrower, gust). Element look: bubbles, gas clouds, drips.
@@ -11633,7 +11646,7 @@ cells:
   intensity: damage
   demand: 3.0
   demand_source: 0.5*role cone 3 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 780
+  rank: 781
   chain: []
   brief: |
     Cone / breath, variant breath, water: Particle cone from the caster (breath, flamethrower, gust). Element look: droplets, foam, ripples, caustics.
@@ -11648,7 +11661,7 @@ cells:
   intensity: damage
   demand: 3.0
   demand_source: 0.5*role cone 3 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 781
+  rank: 782
   chain: []
   brief: |
     Cone / breath, variant flamethrower, water: Particle cone from the caster (breath, flamethrower, gust). Element look: droplets, foam, ripples, caustics.
@@ -11663,7 +11676,7 @@ cells:
   intensity: damage
   demand: 3.0
   demand_source: 0.5*role cone 3 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 782
+  rank: 783
   chain: []
   brief: |
     Cone / breath, variant spray, water: Particle cone from the caster (breath, flamethrower, gust). Element look: droplets, foam, ripples, caustics.
@@ -11678,7 +11691,7 @@ cells:
   intensity: damage
   demand: 3.0
   demand_source: 0.5*role cone 3 + 0.3*element wind 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 783
+  rank: 784
   chain: []
   brief: |
     Cone / breath, variant breath, wind: Particle cone from the caster (breath, flamethrower, gust). Element look: curved streaks, leaves or dust carried, swirl lines.
@@ -11693,7 +11706,7 @@ cells:
   intensity: damage
   demand: 3.0
   demand_source: 0.5*role cone 3 + 0.3*element wind 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 784
+  rank: 785
   chain: []
   brief: |
     Cone / breath, variant flamethrower, wind: Particle cone from the caster (breath, flamethrower, gust). Element look: curved streaks, leaves or dust carried, swirl lines.
@@ -11708,7 +11721,7 @@ cells:
   intensity: damage
   demand: 3.0
   demand_source: 0.5*role cone 3 + 0.3*element wind 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 785
+  rank: 786
   chain: []
   brief: |
     Cone / breath, variant spray, wind: Particle cone from the caster (breath, flamethrower, gust). Element look: curved streaks, leaves or dust carried, swirl lines.
@@ -11723,7 +11736,7 @@ cells:
   intensity: damage
   demand: 3.0
   demand_source: 0.5*role vortex 3 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 786
+  rank: 787
   chain: []
   brief: |
     Vortex / tornado, variant whirlpool, water: Rotating column or swirl (tornado, whirlwind, black hole, whirlpool). Element look: droplets, foam, ripples, caustics.
@@ -11738,7 +11751,7 @@ cells:
   intensity: damage
   demand: 3.0
   demand_source: 0.5*role vortex 3 + 0.3*element wind 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 787
+  rank: 788
   chain: []
   brief: |
     Vortex / tornado, variant tornado, wind: Rotating column or swirl (tornado, whirlwind, black hole, whirlpool). Element look: curved streaks, leaves or dust carried, swirl lines.
@@ -11753,7 +11766,7 @@ cells:
   intensity: damage
   demand: 3.0
   demand_source: 0.5*role vortex 3 + 0.3*element wind 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 788
+  rank: 789
   chain: []
   brief: |
     Vortex / tornado, variant whirlwind, wind: Rotating column or swirl (tornado, whirlwind, black hole, whirlpool). Element look: curved streaks, leaves or dust carried, swirl lines.
@@ -11768,7 +11781,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element nature 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 789
+  rank: 790
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11785,7 +11798,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element nature 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 790
+  rank: 791
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11802,7 +11815,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element nature 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 791
+  rank: 792
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11819,7 +11832,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element nature 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 792
+  rank: 793
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11836,7 +11849,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element nature 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 793
+  rank: 794
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11853,7 +11866,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element poison 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 794
+  rank: 795
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11870,7 +11883,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element poison 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 795
+  rank: 796
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11887,7 +11900,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element poison 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 796
+  rank: 797
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11904,7 +11917,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element poison 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 797
+  rank: 798
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11921,7 +11934,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element poison 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 798
+  rank: 799
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11938,7 +11951,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 799
+  rank: 800
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11955,7 +11968,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 800
+  rank: 801
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11972,7 +11985,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 801
+  rank: 802
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -11989,7 +12002,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 802
+  rank: 803
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -12006,7 +12019,7 @@ cells:
   intensity: defensive
   demand: 3.0
   demand_source: 0.5*role zone 3 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 803
+  rank: 804
   chain:
   - bundle/meteor_strike
   - bundle/aoe_spell
@@ -12023,7 +12036,7 @@ cells:
   intensity: idle
   demand: 3.0
   demand_source: 0.5*role telegraph 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 804
+  rank: 805
   chain:
   - bundle/meteor_strike
   - bundle/lightning_call
@@ -12038,7 +12051,7 @@ cells:
   intensity: idle
   demand: 3.0
   demand_source: 0.5*role telegraph 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 805
+  rank: 806
   chain:
   - bundle/meteor_strike
   - bundle/lightning_call
@@ -12053,7 +12066,7 @@ cells:
   intensity: idle
   demand: 3.0
   demand_source: 0.5*role telegraph 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 806
+  rank: 807
   chain:
   - bundle/meteor_strike
   - bundle/lightning_call
@@ -12068,7 +12081,7 @@ cells:
   intensity: basic
   demand: 3.0
   demand_source: 0.5*status madness 1 + 0.3*element fire 5 + 0.2*style toon 5 (weights are a guess)
-  rank: 807
+  rank: 808
   chain:
   - bundle/status_cycle
   brief: |
@@ -12082,7 +12095,7 @@ cells:
   intensity: idle
   demand: 3.0
   demand_source: 0.5*role world_ui 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 808
+  rank: 809
   chain: []
   brief: |
     In-world UI, variant damage_number, neutral: Gameplay markers in the 3D world (selection ring, waypoint, quest marker, interact highlight, ping, damage number). Element look: clean sparks and rings only.
@@ -12095,7 +12108,7 @@ cells:
   intensity: idle
   demand: 3.0
   demand_source: 0.5*role world_ui 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 809
+  rank: 810
   chain: []
   brief: |
     In-world UI, variant highlight, neutral: Gameplay markers in the 3D world (selection ring, waypoint, quest marker, interact highlight, ping, damage number). Element look: clean sparks and rings only.
@@ -12108,7 +12121,7 @@ cells:
   intensity: idle
   demand: 3.0
   demand_source: 0.5*role world_ui 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 810
+  rank: 811
   chain: []
   brief: |
     In-world UI, variant ping, neutral: Gameplay markers in the 3D world (selection ring, waypoint, quest marker, interact highlight, ping, damage number). Element look: clean sparks and rings only.
@@ -12121,7 +12134,7 @@ cells:
   intensity: idle
   demand: 3.0
   demand_source: 0.5*role world_ui 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 811
+  rank: 812
   chain: []
   brief: |
     In-world UI, variant quest_marker, neutral: Gameplay markers in the 3D world (selection ring, waypoint, quest marker, interact highlight, ping, damage number). Element look: clean sparks and rings only.
@@ -12134,7 +12147,7 @@ cells:
   intensity: idle
   demand: 3.0
   demand_source: 0.5*role world_ui 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 812
+  rank: 813
   chain: []
   brief: |
     In-world UI, variant selection_ring, neutral: Gameplay markers in the 3D world (selection ring, waypoint, quest marker, interact highlight, ping, damage number). Element look: clean sparks and rings only.
@@ -12147,7 +12160,7 @@ cells:
   intensity: idle
   demand: 3.0
   demand_source: 0.5*role world_ui 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 813
+  rank: 814
   chain: []
   brief: |
     In-world UI, variant waypoint, neutral: Gameplay markers in the 3D world (selection ring, waypoint, quest marker, interact highlight, ping, damage number). Element look: clean sparks and rings only.
@@ -12160,7 +12173,7 @@ cells:
   intensity: idle
   demand: 3.0
   demand_source: 0.5*role weather 3 + 0.3*element earth 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 814
+  rank: 815
   chain: []
   brief: |
     Weather, variant sandstorm, earth: Area or camera-following weather (rain, snow, fog, wind, leaves, ash, sandstorm). Element look: rock chunks, dust, cracks, spikes.
@@ -12173,7 +12186,7 @@ cells:
   intensity: idle
   demand: 3.0
   demand_source: 0.5*role weather 3 + 0.3*element nature 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 815
+  rank: 816
   chain: []
   brief: |
     Weather, variant leaves, nature: Area or camera-following weather (rain, snow, fog, wind, leaves, ash, sandstorm). Element look: leaves, vines, petals, spores.
@@ -12186,7 +12199,7 @@ cells:
   intensity: basic
   demand: 3.0
   demand_source: 0.5*role splash 3 + 0.3*element poison 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 816
+  rank: 817
   chain: []
   brief: |
     Liquid splash, variant drip, poison: Liquid burst or drip (water splash, blood splatter, acid splash, ripples). Element look: bubbles, gas clouds, drips.
@@ -12201,7 +12214,7 @@ cells:
   intensity: basic
   demand: 3.0
   demand_source: 0.5*role splash 3 + 0.3*element poison 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 817
+  rank: 818
   chain: []
   brief: |
     Liquid splash, variant splash, poison: Liquid burst or drip (water splash, blood splatter, acid splash, ripples). Element look: bubbles, gas clouds, drips.
@@ -12216,7 +12229,7 @@ cells:
   intensity: basic
   demand: 3.0
   demand_source: 0.5*role splash 3 + 0.3*element poison 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 818
+  rank: 819
   chain: []
   brief: |
     Liquid splash, variant splatter, poison: Liquid burst or drip (water splash, blood splatter, acid splash, ripples). Element look: bubbles, gas clouds, drips.
@@ -12231,7 +12244,7 @@ cells:
   intensity: basic
   demand: 3.0
   demand_source: 0.5*role splash 3 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 819
+  rank: 820
   chain: []
   brief: |
     Liquid splash, variant drip, water: Liquid burst or drip (water splash, blood splatter, acid splash, ripples). Element look: droplets, foam, ripples, caustics.
@@ -12246,7 +12259,7 @@ cells:
   intensity: basic
   demand: 3.0
   demand_source: 0.5*role splash 3 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 820
+  rank: 821
   chain: []
   brief: |
     Liquid splash, variant ripple, water: Liquid burst or drip (water splash, blood splatter, acid splash, ripples). Element look: droplets, foam, ripples, caustics.
@@ -12261,7 +12274,7 @@ cells:
   intensity: basic
   demand: 3.0
   demand_source: 0.5*role splash 3 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 821
+  rank: 822
   chain: []
   brief: |
     Liquid splash, variant splash, water: Liquid burst or drip (water splash, blood splatter, acid splash, ripples). Element look: droplets, foam, ripples, caustics.
@@ -12276,7 +12289,7 @@ cells:
   intensity: basic
   demand: 3.0
   demand_source: 0.5*role screen 2.5 + 0.3*element blood 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 822
+  rank: 823
   chain: []
   brief: |
     Screen effect, variant vignette, blood: Camera-space feedback (damage vignette, speed lines, hit flash, frost edge, transition). Camera shake and hit-stop are timeline events, not particles. Element look: droplets, splatter decals, drips.
@@ -12289,7 +12302,7 @@ cells:
   intensity: basic
   demand: 3.0
   demand_source: 0.5*role screen 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 823
+  rank: 824
   chain: []
   brief: |
     Screen effect, variant flash, neutral: Camera-space feedback (damage vignette, speed lines, hit flash, frost edge, transition). Camera shake and hit-stop are timeline events, not particles. Element look: clean sparks and rings only.
@@ -12302,7 +12315,7 @@ cells:
   intensity: basic
   demand: 3.0
   demand_source: 0.5*role screen 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 824
+  rank: 825
   chain: []
   brief: |
     Screen effect, variant speed_lines, neutral: Camera-space feedback (damage vignette, speed lines, hit flash, frost edge, transition). Camera shake and hit-stop are timeline events, not particles. Element look: clean sparks and rings only.
@@ -12315,7 +12328,7 @@ cells:
   intensity: basic
   demand: 3.0
   demand_source: 0.5*role screen 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 825
+  rank: 826
   chain: []
   brief: |
     Screen effect, variant transition, neutral: Camera-space feedback (damage vignette, speed lines, hit flash, frost edge, transition). Camera shake and hit-stop are timeline events, not particles. Element look: clean sparks and rings only.
@@ -12328,7 +12341,7 @@ cells:
   intensity: basic
   demand: 3.0
   demand_source: 0.5*role screen 2.5 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 826
+  rank: 827
   chain: []
   brief: |
     Screen effect, variant vignette, neutral: Camera-space feedback (damage vignette, speed lines, hit flash, frost edge, transition). Camera shake and hit-stop are timeline events, not particles. Element look: clean sparks and rings only.
@@ -12341,7 +12354,7 @@ cells:
   intensity: basic
   demand: 2.9
   demand_source: 0.5*status blind 2 + 0.3*element dark 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 827
+  rank: 828
   chain:
   - bundle/status_cycle
   brief: |
@@ -12355,10 +12368,23 @@ cells:
   intensity: idle
   demand: 2.85
   demand_source: 0.5*role weather 3 + 0.3*element neutral guess 2.5 2.5 + 0.2*style realistic 3 (weights are a guess)
-  rank: 828
+  rank: 829
   chain: []
   brief: |
     Weather, variant fog, neutral: Area or camera-following weather (rain, snow, fog, wind, leaves, ash, sandstorm). Element look: clean sparks and rings only.
+    In play, a loop over the whole view that sets the mood; must not hide gameplay. Intensity idle: small size, low saturation, blurry silhouette.
+    Style realistic: shape natural irregular forms, no gamey rings; shading lit, soft particles (depth fade), heat distortion; motion physical, debris with gravity, smoke at least a few seconds.
+- key: weather/haze:neutral:realistic:idle
+  id: weather/haze
+  element: neutral
+  style: realistic
+  intensity: idle
+  demand: 2.85
+  demand_source: 0.5*role weather 3 + 0.3*element neutral guess 2.5 2.5 + 0.2*style realistic 3 (weights are a guess)
+  rank: 830
+  chain: []
+  brief: |
+    Weather, variant haze, neutral: Area or camera-following weather (rain, snow, fog, wind, leaves, ash, sandstorm). Element look: clean sparks and rings only.
     In play, a loop over the whole view that sets the mood; must not hide gameplay. Intensity idle: small size, low saturation, blurry silhouette.
     Style realistic: shape natural irregular forms, no gamey rings; shading lit, soft particles (depth fade), heat distortion; motion physical, debris with gravity, smoke at least a few seconds.
 - key: status/airborne:neutral:toon:basic
@@ -12368,7 +12394,7 @@ cells:
   intensity: basic
   demand: 2.75
   demand_source: 0.5*status airborne 2 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 829
+  rank: 831
   chain:
   - bundle/status_cycle
   brief: |
@@ -12382,7 +12408,7 @@ cells:
   intensity: damage
   demand: 2.75
   demand_source: 0.5*role celebration 2 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 830
+  rank: 832
   chain: []
   brief: |
     Celebration / fireworks, variant confetti, neutral: Fireworks, confetti, victory burst. Element look: clean sparks and rings only.
@@ -12395,7 +12421,7 @@ cells:
   intensity: damage
   demand: 2.75
   demand_source: 0.5*role celebration 2 + 0.3*element neutral guess 2.5 2.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 831
+  rank: 833
   chain: []
   brief: |
     Celebration / fireworks, variant fireworks, neutral: Fireworks, confetti, victory burst. Element look: clean sparks and rings only.
@@ -12408,7 +12434,7 @@ cells:
   intensity: basic
   demand: 2.55
   demand_source: 0.5*status confusion 1 + 0.3*element arcane 3.5 + 0.2*style toon 5 (weights are a guess)
-  rank: 832
+  rank: 834
   chain:
   - bundle/status_cycle
   brief: |
@@ -12422,7 +12448,7 @@ cells:
   intensity: basic
   demand: 2.4
   demand_source: 0.5*status petrify 1 + 0.3*element earth 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 833
+  rank: 835
   chain:
   - bundle/status_cycle
   brief: |
@@ -12436,7 +12462,7 @@ cells:
   intensity: basic
   demand: 2.4
   demand_source: 0.5*status wet 1 + 0.3*element water 3 + 0.2*style toon 5 (weights are a guess)
-  rank: 834
+  rank: 836
   chain:
   - bundle/status_cycle
   brief: |
@@ -12450,7 +12476,7 @@ cells:
   intensity: basic
   demand: 2.0
   demand_source: 0.5*status wet 1 + 0.3*element water 3 + 0.2*style realistic 3 (weights are a guess)
-  rank: 835
+  rank: 837
   chain:
   - bundle/status_cycle
   brief: |
