@@ -1,0 +1,331 @@
+v: 1
+batch: b023-realistic
+branch: fx/b023-realistic
+created: 2026-12-06T08:41:11.940Z
+jobs:
+  - cells:
+      - projectile/disc:fire:realistic:damage
+      - projectile/disc:lightning:realistic:damage
+      - projectile/disc:ice:realistic:damage
+      - projectile/disc:poison:realistic:damage
+      - projectile/disc:water:realistic:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 1.74% on light vs 2.05% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: projectile/disc
+      style: realistic
+    renderedHash: e5473ac1c109e2561cfb36355dcee54b09f787dcaa818175330384cb005cc7f5
+    rounds: 0
+    state: critic
+  - cells:
+      - projectile/lob:fire:realistic:damage
+      - projectile/lob:poison:realistic:damage
+      - projectile/lob:water:realistic:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 2.76% on light vs 3.56% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: projectile/lob
+      style: realistic
+    renderedHash: 5a3c13d0ea08c42beb30a0e5a16fdbc7d603b3ffebe8b02add3a32e5a2bb7317
+    rounds: 0
+    state: critic
+  - cells:
+      - projectile/missile:fire:realistic:damage
+      - projectile/missile:physical:realistic:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 4.41% on light vs 8.38% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: projectile/missile
+      style: realistic
+    renderedHash: 0916e8a67dd143127c3c3cb6d1e39468947539cbaf82c187329e1839909067e8
+    rounds: 0
+    state: critic
+  - cells:
+      - projectile/orbiting:fire:realistic:damage
+      - projectile/orbiting:lightning:realistic:damage
+      - projectile/orbiting:ice:realistic:damage
+      - projectile/orbiting:poison:realistic:damage
+      - projectile/orbiting:water:realistic:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 1.57% on light vs 2.02% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: projectile/orbiting
+      style: realistic
+    renderedHash: 33e68a58c1f7f180610cc4bd268ce8feba6edebb57be6c88dc6797d9f8b37085
+    rounds: 0
+    state: critic
+  - cells:
+      - muzzle/cannon:fire:realistic:basic
+      - muzzle/cannon:physical:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 2.07% on light vs 3.38% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: muzzle/cannon
+      style: realistic
+    renderedHash: 6f46d751f76485f4c8e30dfa31cca91c8cf66c99f8b5a3e48cf5d146310ca9a7
+    rounds: 0
+    state: critic
+  - cells:
+      - environment_loop/campfire:fire:realistic:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.595, coverageRatio 0.735, histDistance 0.185
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 1.64% on light vs 2.43% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: environment_loop/campfire
+      style: realistic
+    renderedHash: 1d04bbf2d21a0c9fec2c92b5a284317600db957ecc9853f0651f474f14a0d27b
+    rounds: 0
+    state: critic
+  - cells:
+      - impact/critical:neutral:realistic:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_04.png: coverage 0.99% on light vs 1.56% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    filterRejects: 1
+    key:
+      id: impact/critical
+      style: realistic
+    renderedHash: 63551d4d326519ffe5b158d5ad5e9fbd566ee3b2e8418beb9757b90a06744b59
+    rounds: 0
+    state: briefed
+  - cells:
+      - beam/laser:fire:realistic:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (no travel or impact phase)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 2.35% on light vs 4.19% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: beam/laser
+      style: realistic
+    renderedHash: 6a48e5455fa5f6b996c8e74990c1466c6b6ca6da6c1548190828b70e84213a52
+    rounds: 0
+    state: critic
+  - cells:
+      - beam/pillar:fire:realistic:game_changer
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (no travel or impact phase)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_02.png: coverage 18.00% on light vs 25.49% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: beam/pillar
+      style: realistic
+    renderedHash: 2f484ea614957c89d95e5343367e9d327d8949f26397dbb71b8586209bb748f3
+    rounds: 0
+    state: critic
+  - cells:
+      - beam/ray:fire:realistic:damage
+      - beam/ray:lightning:realistic:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 5.91% on light vs 8.08% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: beam/ray
+      style: realistic
+    renderedHash: f8fd1706b02480903c2cd22fbc1160bab3f61a91c178b139c2ab185dac25b364
+    rounds: 0
+    state: critic
+localFilter: on
+style: realistic
