@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "at": "2026-12-06T20:25:40.842Z",
+  "critic": "opus",
+  "fxHash": "9051089ce0bc4efe0fadd9a4f34617b9635dd8ab3d6cd112db9e2aaaa08a32ca",
+  "key": {
+    "id": "ground_slam/crack",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/crack",
+    "fixes": [
+      {
+        "change": "throw more angular chips (about 15-25) along the full crack length at ~45 deg in frames 2-4 so they land and settle; today only about 6-8 appear near one end",
+        "criterion": "layering_richness",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The dust is now one continuous sheet along the crack that fades smoothly (frames 3-12) and the crack decal reads clearly on the light background. Debris is still sparse, a few chips in frames 3-4, so the slam lacks weight for its size.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

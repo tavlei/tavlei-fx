@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T20:25:48.789Z",
+  "critic": "opus",
+  "fxHash": "88490529ad77718020359a74a89eb0cb9656d578f341dcf0263e43f4b63cb068",
+  "key": {
+    "id": "cone/flamethrower",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/flamethrower",
+    "fixes": [
+      {
+        "change": "replace the cluster of round orange bokeh blobs (frames 3-10) with turbulent flame flipbook sprites stretched along the jet that widen and roll with distance",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "break up the uniform white rod at the nozzle (frames 2-9) with a tapered, flickering core, and move the colour along blackbody to dull orange and soot instead of saturated orange",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "The jet core is a uniform white rod (frames 2-9), a flat horizontal bar, and the flame body is a cluster of round orange blobs, not a fire plume (frames 3-10). Sparks and the grey smoke tail (frames 8-12) are fine, and the light check is readable.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

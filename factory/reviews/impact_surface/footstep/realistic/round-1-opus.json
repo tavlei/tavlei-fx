@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:00:52.259Z",
+  "critic": "opus",
+  "fxHash": "143a84e5a39beeb59b44f8ffb14646984e9c428a2d9023adb133a91193cbbabf",
+  "key": {
+    "id": "impact_surface/footstep",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/footstep",
+    "fixes": [
+      {
+        "change": "lower the bright round cream blob of frame 1 (it is the brightest element and reads as a dot); spread it as a low flat dust kick along the ground",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "add 4-8 small angular grit chips that hop out low, land and settle in frames 2-5",
+        "criterion": "layering_richness",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Frame 1 is a small bright round blob; the dust then spreads as two soft puffs that fade smoothly to frame 12 and stays readable on the light background. Only a few thin flecks appear in frames 2-4, so the step has little grit or weight.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

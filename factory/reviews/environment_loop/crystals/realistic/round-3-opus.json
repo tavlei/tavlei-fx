@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:15:56.381Z",
+  "critic": "opus",
+  "fxHash": "321f1d47974954dfcad19d6ca3852393c46e581c2e80d21700b7cd53c5862e2e",
+  "key": {
+    "id": "environment_loop/crystals",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/crystals",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Readability 7 and technical 7: the crystal now sits in its cool-blue mist pool on both backgrounds, and the loop returns cleanly from frame 12 to frame 1 with no pop. Value 7 and timing 7: the inner glow peaks in frames 6-7 and eases off, and the mist stays below the crystal in value. Layering 7 and style 7: the frost patch, mist, motes and pulse are a fitting realistic set, though the facets are still flat with little inner refraction.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

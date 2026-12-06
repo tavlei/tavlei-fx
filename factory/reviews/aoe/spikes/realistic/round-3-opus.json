@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:39:18.620Z",
+  "critic": "opus",
+  "fxHash": "f83d20a85680340d2cf0fab318d2f4cb9dea8fb900b463e3d948ff1fee70c21b",
+  "key": {
+    "id": "aoe/spikes",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/spikes",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Frame 2 flash is now an irregular streak along the ground below clipping, and frames 3-5 add small blackbody fire bursts with ember-lit spike bases, so the fire element reads. Lit rock spikes rise over frames 3-4 and erode smoothly through frame 10 with smoke, sparks and chips layered at different times. The light check holds the spike silhouettes in frames 3-8; smoke fades without popping (frames 9-12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
