@@ -1,6 +1,15 @@
 // FXIR `subEmitters` → quarks EmitSubParticleSystem (birth / death). A sub emitter (`sub: true`) has no phase: it emits
 // only through its parent (onlyUsedByOther), once per parent particle event.
-import { EmitSubParticleSystem, SubParticleEmitMode, type Particle, type ParticleSystem } from 'three.quarks';
+import {
+  ColorOverLife,
+  EmitSubParticleSystem,
+  FrameOverLife,
+  SizeOverLife,
+  SubParticleEmitMode,
+  type Behavior,
+  type Particle,
+  type ParticleSystem,
+} from 'three.quarks';
 import type { Emitter, Fxir } from '@tavlei-fx/spec';
 
 /**
@@ -14,6 +23,22 @@ export function subDuration(em: Emitter): number {
 }
 
 type Stamped = Particle & { fxSpawn?: number };
+/** quarks' ParticleSystem as the batch sees it (the class the emitter field points to). */
+type SubSystem = { particleNum: number; particles: Particle[]; behaviors: Behavior[] };
+
+/** Behaviours that set what a particle looks like from its age alone (colour + alpha, size, flipbook frame). */
+const looks = (b: Behavior) => b instanceof ColorOverLife || b instanceof SizeOverLife || b instanceof FrameOverLife;
+
+/**
+ * Gives freshly spawned sub particles their look at their age. quarks spawns a particle at its start colour (white ×
+ * intensity, alpha 1) and start size, and its own update runs the over-life behaviours before drawing. A sub
+ * emission spawns from the parent's update instead: when the sub system was already stepped this frame (it comes
+ * before its parent in the update order), the batch drew the raw start values for one frame, a full white sprite.
+ */
+export function lookAtSpawn(sub: SubSystem, from: number): void {
+  const bs = sub.behaviors.filter(looks);
+  for (let i = from; i < sub.particleNum; i++) for (const b of bs) b.update(sub.particles[i]!, 0);
+}
 type SubEmission = { particle?: Stamped; fxSpawn?: number };
 let spawns = 0;
 
@@ -40,7 +65,10 @@ class OwnCarrierSubEmitter extends EmitSubParticleSystem {
   }
   override frameUpdate(delta: number): void {
     for (const s of this.emissions) if (s.particle && s.particle.fxSpawn !== s.fxSpawn) s.particle = undefined;
+    const sub = this.subParticleSystem?.system as unknown as SubSystem | undefined;
+    const before = sub?.particleNum ?? 0;
     super.frameUpdate(delta);
+    if (sub) lookAtSpawn(sub, before);
   }
 }
 
