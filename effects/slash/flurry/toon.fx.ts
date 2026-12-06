@@ -33,7 +33,8 @@ const look = (p: Palette, s: readonly [string, string]): Record<string, Gradient
   gather: bandsAt([[0, p[1], 0.9], [0.5, p[2], 1]]),
   outline: bandsAt([[0, p[0], 1], [0.7, p[0], 0.6]]),
   cut: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.45, p[2], 1], [0.7, p[1], 0.85]]),
-  swirl: bandsAt([[0, p[2], 0.95], [0.5, p[1], 0.8]]),
+  swirl_outline: bandsAt([[0, p[0], 1]]),
+  swirl: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 0.9]]),
   sparks: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
   pops_outline: bandsAt([[0, p[0], 1]]),
   pops: bandsAt([[0, p[4], 1], [0.65, p[3], 1]]),
@@ -47,18 +48,25 @@ const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticle
 const crescent = (radius: number, width: number, arc: number) => ({ procedural: 'crescent' as const, radius, width, arc, segments: 40 });
 
 const IMPACT = 0.07;
-/** Golden-ratio scatter: a fixed, even spread of angles, radii and tilts for the cuts (no randomness). */
+/** Golden-ratio scatter: a fixed, even spread of angles, sizes and tilts for the cuts (no randomness). */
 const frac = (x: number) => x - Math.floor(x);
-type Cut = { t: number; deg: number; r: number; arc: number; w: number; tilt: number; roll: number; life: number };
+/** Three shared crescent meshes (small cut, big cut, closing cut); each cut varies only by size and rotation, so all
+ * cuts of one kind share a mesh. Every other cut is a big one, so 2-3 big cuts are up at any moment. */
+const KINDS = {
+  small: { r: 0.66, w: 0.1, arc: 74, ow: 0.075 },
+  big: { r: 0.95, w: 0.2, arc: 92, ow: 0.1 },
+  last: { r: 1.0, w: 0.24, arc: 112, ow: 0.12 },
+} as const;
+type Kind = keyof typeof KINDS;
+type Cut = { t: number; kind: Kind; deg: number; scale: number; tilt: number; roll: number; life: number };
 const N = 16;
 const CUTS: Cut[] = Array.from({ length: N }, (_, i) => {
   const last = i === N - 1;
   return {
     t: 0.026 * i + (last ? 0.04 : 0),
+    kind: last ? 'last' : i % 2 ? 'big' : 'small',
     deg: last ? 150 : (i * 137.5 + 20) % 360,
-    r: last ? 0.95 : 0.55 + 0.3 * frac(i * 0.618 + 0.3),
-    arc: last ? 110 : 62 + 30 * frac(i * 0.382),
-    w: last ? 0.2 : 0.075 + 0.035 * frac(i * 0.7),
+    scale: last ? 1 : 0.85 + 0.3 * frac(i * 0.618 + 0.3),
     tilt: last ? 0 : (i % 2 ? 1 : -1) * (22 + 40 * frac(i * 0.45)),
     roll: last ? 0 : (i % 3 - 1) * 22,
     life: last ? 0.24 : 0.15,
@@ -68,23 +76,44 @@ const FINAL = CUTS[N - 1]!.t;
 
 const cuts: Emitter[] = (['outline', 'cut'] as const).flatMap((part) => CUTS.map((c, i): Emitter => {
   const o = part === 'outline';
+  const k = KINDS[c.kind];
   return {
     id: `${part}_${i}`, phase: 'impact', anchor: 'target', aim: true, ...once(c.t),
-    lifetime: c.life, size: 1, rotation3d: [90 + c.tilt, c.deg, c.roll], shape: { type: 'point' }, space: 'local',
+    lifetime: c.life, size: c.scale, rotation3d: [90 + c.tilt, c.deg, c.roll], shape: { type: 'point' }, space: 'local',
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.85], [0.2, 1.06], [0.5, 1], [1, 0.96]],
-    render: { mode: 'mesh', mesh: crescent(c.r + (o ? 0.035 : 0), c.w + (o ? (i === N - 1 ? 0.11 : 0.075) : 0), c.arc + (o ? 5 : 0)), texture: 'disc', blend: 'alpha', intensity: 1 },
+    render: { mode: 'mesh', mesh: crescent(k.r + (o ? 0.035 : 0), k.w + (o ? k.ow : 0), k.arc + (o ? 5 : 0)), texture: 'disc', blend: 'alpha', intensity: 1 },
   };
 }));
+
+/** Wind arcs: thick outlined swirl strokes whipping round the target at set angles while the flurry runs (one shared
+ * mesh pair). [start, yaw, tilt, roll]. */
+const SWIRLS: [t: number, yaw: number, tilt: number, roll: number][] = [
+  [0.0, 30, 70, 0], [0.07, 200, 105, 15], [0.14, 110, 80, -15], [0.21, 290, 110, 10], [0.28, 60, 75, -10], [0.35, 240, 100, 0],
+];
+const swirls: Emitter[] = (['swirl_outline', 'swirl'] as const).flatMap((id) => SWIRLS.map(([t, yaw, tilt, roll], i): Emitter => ({
+  id: `${id}_${i}`, phase: 'impact', anchor: 'target', aim: true, ...once(t), lifetime: 0.13, size: 1,
+  rotation3d: [tilt, yaw, roll], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+  sizeOverLifetime: [[0, 0.88], [0.4, 1.0], [1, 1.06]],
+  render: { mode: 'mesh', mesh: id === 'swirl' ? crescent(0.98, 0.11, 140) : crescent(1.01, 0.17, 146), texture: 'disc', blend: 'alpha', intensity: 1 },
+})));
 
 const bb = (texture: 'star' | 'ring_hard' | 'puff' | 'disc'): Emitter['render'] => ({ mode: 'billboard', texture, blend: 'alpha', intensity: 1 });
 
 const emitters: Emitter[] = [
-  // Dust / wisps thrown out by the closing cut, the last layer to go.
+  // Dust / wisps thrown out by the closing cut, the last layer to go: a few big slow puffs and more small fast ones,
+  // scattered (two emitters, one batch).
   {
-    id: 'dust', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.45, 0.6], speed: [0.7, 1.1], size: [0.26, 0.36], bursts: [{ time: FINAL + 0.01, count: 7 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0, 0.2, 0], colorOverLifetime: [],
+    id: 'dust', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 4,
+    lifetime: [0.5, 0.66], speed: [0.2, 0.6], size: [0.36, 0.52], bursts: [{ time: FINAL + 0.01, count: 3 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.35 }, space: 'world', velocity: [0.15, 0.25, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.7, 0.9], [1, 0.5]],
+    render: bb('puff'),
+  },
+  {
+    id: 'dust_1', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 7,
+    lifetime: [0.35, 0.55], speed: [0.9, 1.7], size: [0.13, 0.26], bursts: [{ time: FINAL + 0.02, count: 6 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.5 }, space: 'world', velocity: [-0.2, 0.35, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.4], [0.25, 1], [0.6, 0.85], [1, 0.35]],
     render: bb('puff'),
   },
   // Wind-up: one long swirl stroke closing in onto the target.
@@ -93,13 +122,7 @@ const emitters: Emitter[] = [
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 1.15], [1, 0.55]],
     render: { mode: 'mesh', mesh: crescent(r, w, 290), texture: 'disc', blend: 'alpha', intensity: 1 },
   })),
-  // Swirl lines: thin long arcs whipping round the target at scattered angles while the flurry runs.
-  {
-    id: 'swirl', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 18, maxParticles: 6, speed: 0,
-    bursts: [], lifetime: 0.12, size: 1, rotation3d: [[60, 120], [0, 360], [-20, 20]],
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.9], [0.4, 1.05], [1, 1.12]],
-    render: { mode: 'mesh', mesh: crescent(1.08, 0.045, 140), texture: 'disc', blend: 'alpha', intensity: 1 },
-  },
+  ...swirls,
   ...cuts,
   // Sparks spitting off the core all through the flurry.
   {

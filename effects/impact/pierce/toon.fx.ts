@@ -1,9 +1,10 @@
-// impact/pierce, toon: a basic piercing hit (small, low saturation, simple), aimed along the hit (local +X yawed from
-// source to target). One stretched blade punches through the contact point: on frame 1 its round hot head sits on
-// the target with its tail back along the entry side, then the head races out of the exit side; a narrow splash of short fat blades bursts forward with it; a narrow fan of thin streak sparks follows it forward and
-// droops; two or three small flat-banded puffs pop out behind the target on the exit side and drift on. Nothing is
+// impact/pierce, toon: a basic piercing hit, aimed along the hit (local +X yawed from source to target). On frame 1 a
+// thick entry streak lies along the shot line with its round head on the target, and a near-white outlined star
+// flashes at the entry point; a blade then punches through and races out of the far side, where an exit wound
+// opens on frames 2-3: a small outlined flash thrown out ahead and a forward cone of fat outlined streaks. A narrow fan
+// of thin sparks follows and droops, and three flat-banded puffs pop out on the exit side and drift on. Nothing is
 // radial: the whole shape leans forward. Lightning keeps the shapes and swaps the ramp (pale blue, low saturation).
-// Light-background read: the blade sits on a darker outline band, splash and sparks are mid-ramp; no additive layer.
+// Light-background read: streaks, flashes and the exit cone sit on dark outline bands; no additive layer.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -36,46 +37,83 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
   };
 }
 
-const BLADE_V = 7;
-const blade = (id: string, size: number, grad: Gradient, order?: number): Emitter =>
+const rad = (deg: number) => (deg * Math.PI) / 180;
+const stretched = (stretch: number, order: number): Emitter['render'] => ({
+  mode: 'stretched', stretch, texture: 'streak', blend: 'alpha', intensity: 1, order,
+});
+
+/** Entry beam: a capsule (a stretched `disc`: even width, round ends) along the shot line, its front end just past
+ * the target. It slides a little forward over its life, so the shot reads as punching through. */
+const ENTRY_LEN = 1.9;
+const PUSH = 2.4;
+const entry = (id: string, size: number, grad: Gradient, order: number): Emitter =>
   em({
-    id, phase: 'impact', lifetime: 0.12, size, velocity: [BLADE_V, 0, 0], colorOverLifetime: grad,
-    sizeOverLifetime: [[0, 1.25], [0.25, 1], [1, 0.3]],
-    render: { mode: 'stretched', stretch: 0.1, texture: 'streak', blend: 'alpha', intensity: 1, ...(order ? { order } : {}) },
+    id, phase: 'impact', lifetime: 0.1, size, velocity: [PUSH, 0, 0], colorOverLifetime: grad,
+    sizeOverLifetime: [[0, 1], [0.45, 0.85], [1, 0.1]],
+    render: { mode: 'stretched', stretch: (ENTRY_LEN - 0.3) / PUSH, texture: 'disc', blend: 'alpha', intensity: 1, order },
+  });
+
+/** Exit cone rays: [angle from +X in degrees, speed m/s, width]. Fixed, so each outline sits under its body. */
+const CONE: [number, number, number][] = [
+  [-26, 5.6, 0.17], [-17, 7.2, 0.22], [-9, 6.2, 0.24], [-3, 8.2, 0.27],
+  [3, 7.4, 0.26], [10, 8.4, 0.24], [18, 6.4, 0.21], [27, 7.6, 0.17],
+];
+const cone = (p: Palette, back: boolean): Emitter[] =>
+  CONE.map(([deg, v, w], i) =>
+    em({
+      id: `cone${back ? '_back' : ''}_${i}`, phase: 'impact', lifetime: 0.15, size: back ? w * 1.5 : w,
+      bursts: [{ time: 0.012, count: 1 }], velocity: [Math.cos(rad(deg)) * v, Math.sin(rad(deg)) * v, 0], gravity: 5,
+      // Hidden for the first steps, while a stretched tail still reaches back across the target.
+      colorOverLifetime: back
+        ? bandsAt([[0, p[0], 0], [0.22, p[0], 0.9], [0.6, p[1], 0.8]])
+        : bandsAt([[0, p[4], 0], [0.22, p[4], 1], [0.42, p[3], 1], [0.72, p[2], 1]]),
+      sizeOverLifetime: [[0, 1.15], [0.55, 1], [1, 0.2]],
+      render: stretched(0.05, back ? 2 : 3),
+    }),
+  );
+
+const POP: [number, number][] = [[0, 0.8], [0.35, 1.15], [1, 0.15]];
+const star = (id: string, size: number, grad: Gradient, o: Partial<Emitter>): Emitter =>
+  em({
+    id, phase: 'impact', lifetime: 0.07, size, colorOverLifetime: grad, sizeOverLifetime: POP,
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 4 }, ...o,
   });
 
 const build = (el: string): Emitter[] => {
   const p = RAMPS[el]!;
   const [f1, f2] = PUFF[el]!;
+  const exitFlash = { bursts: [{ time: 0.034, count: 1 }], velocity: [11, 0, 0] as [number, number, number], lifetime: 0.06 };
   return [
-    // Exit puffs: small lobed puffs thrown out behind the target along the hit, opening and drifting on.
+    // Exit puffs: lobed puffs thrown out of the far side along the hit, opening and drifting on.
     em({
-      id: 'puff', phase: 'impact', lifetime: [0.26, 0.32], size: [0.32, 0.4], maxParticles: 4,
-      bursts: [{ time: 0.035, count: 3 }], shape: { type: 'sphere', radius: 0.08 }, speed: [0.3, 0.6],
-      velocity: [2.2, 0.3, 0], rotation: [0, 360],
-      colorOverLifetime: bandsAt([[0, f1, 0.8], [0.45, f2, 0.6], [0.8, f2, 0.3]]),
-      sizeOverLifetime: [[0, 0.35], [0.3, 1], [1, 1.25]],
+      id: 'puff', phase: 'impact', lifetime: [0.26, 0.32], size: [0.5, 0.62], maxParticles: 4,
+      bursts: [{ time: 0.04, count: 3 }], shape: { type: 'sphere', radius: 0.1 }, speed: [0.3, 0.6],
+      velocity: [1.9, 0.3, 0], rotation: [0, 360],
+      colorOverLifetime: bandsAt([[0, f1, 0.85], [0.45, f2, 0.65], [0.8, f2, 0.32]]),
+      sizeOverLifetime: [[0, 0.35], [0.3, 1], [1, 1.2]],
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
     }),
-    // The blade punching through: an outline blade under a lighter one, gone by frame 4.
-    blade('blade_back', 0.5, bandsAt([[0, p[1], 1], [0.5, p[0], 0.85]])),
-    // Sparks: a narrow forward fan of thin streaks (forward drift plus a little random spread), drooping.
+    // Sparks: a narrow forward fan of thin streaks, drooping.
     em({
-      id: 'sparks', phase: 'impact', lifetime: [0.13, 0.18], size: [0.05, 0.065], speed: [0.8, 1.8], maxParticles: 10,
-      bursts: [{ time: 0.01, count: 8 }], shape: { type: 'sphere', radius: 0.03 }, velocity: [3.8, 0.5, 0], gravity: 5,
-      colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
+      id: 'sparks', phase: 'impact', lifetime: [0.15, 0.2], size: [0.06, 0.08], speed: [1, 2.2], maxParticles: 10,
+      bursts: [{ time: 0.03, count: 8 }], shape: { type: 'sphere', radius: 0.03 }, velocity: [4.2, 0.6, 0], gravity: 6,
+      colorOverLifetime: bandsAt([[0, p[3], 1], [0.45, p[2], 1]]),
       sizeOverLifetime: [[0, 1], [0.6, 0.85], [1, 0]],
-      render: { mode: 'stretched', stretch: 0.055, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
+      render: stretched(0.06, 3),
     }),
-    // Forward splash: a narrow fan of short, fat blades thrown out of the exit side in the first frames (the burst).
-    em({
-      id: 'splash', phase: 'impact', lifetime: [0.09, 0.12], size: [0.24, 0.3], speed: [2, 3.2], maxParticles: 8,
-      bursts: [{ time: 0.015, count: 7 }], shape: { type: 'sphere', radius: 0.02 }, velocity: [5, 0, 0],
-      colorOverLifetime: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
-      sizeOverLifetime: [[0, 1.2], [0.4, 1], [1, 0.2]],
-      render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
-    }),
-    blade('blade', 0.42, bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.6, p[2], 1]]), 1),
+    // Entry beam in three bands: dark outline, mid body, near-white core.
+    entry('entry_back', 0.3, bandsAt([[0, p[0], 1], [0.5, p[1], 0.9]]), 2),
+    ...cone(p, true),
+    entry('entry', 0.22, bandsAt([[0, p[2], 1], [0.6, p[1], 1]]), 3),
+    entry('entry_core', 0.11, bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]), 3),
+    ...cone(p, false),
+    // Entry flash: a near-white four-point star on a dark outline star, frames 1-2.
+    star('flash_back', 1.3, bandsAt([[0, p[0], 1], [0.6, p[1], 0.9]]), {}),
+    star('flash_mid', 1.15, bandsAt([[0, p[2], 1], [0.6, p[1], 1]]), {}),
+    star('flash', 0.95, bandsAt([[0, p[4], 1], [0.5, p[3], 1]]), {}),
+    // Exit flash: a smaller outlined star thrown out ahead of the far side, frames 2-3.
+    star('exit_back', 0.78, bandsAt([[0, p[0], 1], [0.6, p[1], 0.9]]), exitFlash),
+    star('exit', 0.6, bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]), exitFlash),
   ];
 };
 

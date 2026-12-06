@@ -20,7 +20,7 @@ const RAMPS: Record<string, Look> = {
   },
   earth: {
     p: ['#2a1c10', '#6b4a26', '#b0803c', '#dcc07a', '#f7ecc8'],
-    dirt: ['#4e361c', '#6b4a26', '#b0803c'], dust: ['#c4a876', '#9a7c50', '#7a5e3a'], spark: ['#b0803c', '#8a6432', '#6b4a26'],
+    dirt: ['#4e361c', '#8a6432', '#b0803c'], dust: ['#c4a876', '#9a7c50', '#7a5e3a'], spark: ['#b0803c', '#8a6432', '#6b4a26'],
   },
 };
 
@@ -35,16 +35,17 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const look = ({ p, dirt, dust, spark }: Look): Record<string, Gradient> => ({
   mound: bandsAt([[0, dirt[0], 1], [0.5, dirt[1], 1]]),
   pebbles: bandsAt([[0, dirt[1], 1]]),
-  skirt: bandsAt([[0, dust[1], 1], [0.5, dust[2], 1], [0.85, dust[2], 0.6]]),
+  skirt: bandsAt([[0, dust[0], 1], [0.5, dust[1], 1], [0.85, dust[1], 0.6]]),
   haze: bandsAt([[0, dust[0], 0.95], [0.55, dust[1], 0.9], [0.88, dust[1], 0.5]]),
   glow: [{ t: 0, color: p[3], a: 0.25 }, { t: 1, color: p[2], a: 0 }],
-  base_fire_back: bandsAt([[0, p[2], 1], [0.4, p[1], 1]]),
-  base_fire: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]]),
-  column_back: bandsAt([[0, dirt[1], 1], [0.55, dirt[0], 1], [0.88, dirt[0], 0.75]]),
-  column: bandsAt([[0, dirt[2], 1], [0.6, dirt[1], 1], [0.88, dirt[1], 0.75]]),
-  column_core: bandsAt([[0, p[4], 1], [0.15, p[3], 1], [0.45, dirt[2], 1]]),
+  base_fire_back: bandsAt([[0, p[2], 1], [0.35, p[1], 1]]),
+  base_fire: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.55, p[2], 1], [0.82, p[1], 1]]),
+  column_back: bandsAt([[0, dirt[0], 1], [0.85, dirt[0], 0.7]]),
+  column: bandsAt([[0, dirt[2], 1], [0.65, dirt[1], 1], [0.85, dirt[1], 0.7]]),
+  column_core: bandsAt([[0, p[4], 1], [0.1, p[3], 1], [0.38, p[2], 1], [0.68, dirt[2], 1]]),
   spikes: bandsAt([[0, dirt[2], 1], [0.4, dirt[1], 1], [0.75, dirt[0], 1]]),
   stones: bandsAt([[0, dirt[1], 1], [0.85, dirt[0], 1]]),
+  chunks: bandsAt([[0, dirt[0], 1]]),
   sparks: bandsAt([[0, spark[0], 1], [0.3, spark[1], 1], [0.65, spark[2], 1]]),
   flash_back: bandsAt([[0, p[1], 1], [0.6, p[1], 0.7]]),
   flash: bandsAt([[0, '#ffffff', 1], [0.5, p[4], 1]]),
@@ -70,8 +71,10 @@ const JET = 6.2;
 const G = 9;
 const LEVELS = [1.2, 2.0, 2.8, 3.6, 4.3, 5.0, 5.6, JET];
 /** Copies of an emitter, one per upward speed; each lives until a little after its apex (`tail` s). */
-const stack = (e: Emitter, vs: number[], tail: number): Emitter[] =>
-  vs.map((v, i) => ({ ...e, id: `${e.id}_${i}`, velocity: [0, v, 0] as [number, number, number], lifetime: [v / G + tail, v / G + tail + 0.08] as [number, number] }));
+const stack = (e: Emitter, vs: number[], base: number, k: number): Emitter[] =>
+  vs.map((v, i) => ({ ...e, id: `${e.id}_${i}`, velocity: [0, v, 0] as [number, number, number], lifetime: [base + k * (v / G), base + k * (v / G) + 0.08] as [number, number] }));
+/** Column lobes that come down settle on the ground (no bounce), so the column slumps into a heap instead of sinking. */
+const settle = { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 } as const;
 
 // Draw order: emitters that share a texture and blend share a batch, and batches draw in the order of their first
 // emitter, so the order below is: haze and skirt behind, the column from the dark outer lobes in, flash on top.
@@ -103,42 +106,42 @@ const emitters: Emitter[] = [
   // Column, outer band: big dark dirt lobes thrown straight up in one burst at stepped speeds, so they stand stacked
   // from the ground to the top at once, stall and fall back (the column slumps from the top down).
   ...stack({
-    id: 'column_back', phase: 'impact', anchor: 'target', ...once, maxParticles: 2,
-    lifetime: 0, size: [0.6, 0.74], bursts: [{ time: 0, count: 2 }], rotation: [0, 360], speed: [0, 0.2],
-    shape: { type: 'sphere', radius: 0.1 }, space: 'world', gravity: G, colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.1, 1.15], [0.55, 1.1], [1, 0.2]],
+    id: 'column_back', phase: 'impact', anchor: 'target', ...once, maxParticles: 3,
+    lifetime: 0, size: [0.62, 0.7], bursts: [{ time: 0, count: 3 }], rotation: [0, 360], speed: [0, 0.4],
+    shape: { type: 'sphere', radius: 0.1 }, space: 'world', gravity: G, collision: settle, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.4], [0.08, 1.1], [0.55, 1.2], [0.82, 1.0], [1, 0.2]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  }, LEVELS, 0.4),
+  }, LEVELS, 0.72, 0.5),
   // Column, mid band: smaller dirt lobes inside the outer ones.
   ...stack({
-    id: 'column', phase: 'impact', anchor: 'target', ...once, maxParticles: 2,
-    lifetime: 0, size: [0.44, 0.54], bursts: [{ time: 0, count: 2 }], rotation: [0, 360], speed: [0, 0.12],
-    shape: { type: 'sphere', radius: 0.06 }, space: 'world', gravity: G, colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.1, 1.15], [0.55, 1.05], [1, 0.15]],
+    id: 'column', phase: 'impact', anchor: 'target', ...once, maxParticles: 3,
+    lifetime: 0, size: [0.54, 0.62], bursts: [{ time: 0, count: 3 }], rotation: [0, 360], speed: [0, 0.45],
+    shape: { type: 'sphere', radius: 0.06 }, space: 'world', gravity: G, collision: settle, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.4], [0.08, 1.1], [0.55, 1.2], [0.82, 1.0], [1, 0.15]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  }, LEVELS, 0.3),
+  }, LEVELS, 0.7, 0.5),
   // Column core: pale, flash-lit lobes up the lower middle; the first band to cool and die.
   ...stack({
-    id: 'column_core', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 0, size: [0.3, 0.36], bursts: [{ time: 0, count: 1 }], rotation: [0, 360], speed: 0,
-    shape: { type: 'point' }, space: 'world', gravity: G, colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.15, 1.15], [0.6, 0.9], [1, 0.1]],
+    id: 'column_core', phase: 'impact', anchor: 'target', ...once, maxParticles: 2,
+    lifetime: 0, size: [0.34, 0.4], bursts: [{ time: 0, count: 2 }], rotation: [0, 360], speed: [0, 0.25],
+    shape: { type: 'point' }, space: 'world', gravity: G, collision: settle, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.4], [0.12, 1.15], [0.6, 0.95], [1, 0.1]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  }, LEVELS.slice(0, 4), 0.05),
+  }, LEVELS.slice(0, 5), 0.55, 0.3),
   {
     // Little fire, outer band: dark-red lobes behind the hot ones, a little bigger.
     id: 'base_fire_back', phase: 'impact', anchor: 'target', ...once, maxParticles: 6,
-    lifetime: [0.3, 0.38], speed: [0.7, 1.1], size: [0.62, 0.76], bursts: [{ time: 0.02, count: 5 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 0.8, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.15, 1.15], [0.5, 0.9], [1, 0.1]],
+    lifetime: [0.48, 0.56], speed: [0.5, 0.8], size: [0.68, 0.8], bursts: [{ time: 0.02, count: 5 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 0.6, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.4], [0.1, 1.2], [0.6, 1.0], [1, 0.1]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
     // Little fire: a few hot lobes kicked at the base, gone in a few frames.
     id: 'base_fire', phase: 'impact', anchor: 'target', ...once, maxParticles: 6,
-    lifetime: [0.26, 0.34], speed: [0.7, 1.1], size: [0.5, 0.64], bursts: [{ time: 0.02, count: 5 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 0.8, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.15, 1.15], [0.5, 0.9], [1, 0.1]],
+    lifetime: [0.44, 0.52], speed: [0.5, 0.8], size: [0.54, 0.66], bursts: [{ time: 0.02, count: 5 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 0.6, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.4], [0.1, 1.2], [0.6, 1.0], [1, 0.1]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
@@ -159,6 +162,15 @@ const emitters: Emitter[] = [
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0 }, colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [0.85, 1], [1, 0]],
     render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'star', blend: 'alpha', intensity: 1, cull: 'none' },
+  },
+  {
+    // Dirt chunks: a few big dark clods thrown up and out of the column, arcing and falling back to the ground.
+    id: 'chunks', phase: 'impact', anchor: 'target', ...once, maxParticles: 6,
+    lifetime: [0.95, 1.1], speed: [2.2, 3.0], size: [0.22, 0.3], bursts: [{ time: 0.07, count: 6 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, JET - 1.2, 0], gravity: G,
+    collision: { plane: 'ground', bounce: 0.25, dampen: 0.6, lifetimeLoss: 0 }, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.6], [0.1, 1], [0.85, 1], [1, 0]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
     // Sparks (fire: embers; earth: grit): a short spray low at the base.
