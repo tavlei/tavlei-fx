@@ -124,21 +124,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.672, coverageRatio 0.672, histDistance 0.158
+      - detail: gridIou 0.657, coverageRatio 0.657, histDistance 0.068
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 4.15% on light vs 6.85% on dark (need >=
+      - detail: "peak frame_03.png: coverage 3.64% on light vs 6.62% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 0
+    filterRejects: 2
     key:
       id: pickup/collect_burst
       style: toon
-    renderedHash: f12c321a4493055b5ea12a0cb31f2de2804aed17325e324335c29dfe6ea2f9da
+    renderedHash: 535b5837af75279b87298ad51e976777703a2aa1dcba99e71565c5ee22c11862
     rounds: 2
     state: briefed
   - cells:
@@ -156,21 +156,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.959, coverageRatio 0.962, histDistance 0.006
+      - detail: gridIou 0.984, coverageRatio 0.987, histDistance 0.006
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 43.94% on light vs 7.40% on dark (need >=
+      - detail: "peak frame_05.png: coverage 5.88% on light vs 8.47% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 0
+    filterRejects: 1
     key:
       id: loot_beam/rare
       style: toon
-    renderedHash: 70c583de53e0c5379cbf489bf8f3a85c01a799dc8afe692f47078ef9de576fbd
+    renderedHash: 38cffa8e307bd9c99f83e5e846a8f744d2e66138d313e5fe317088a946a393e3
     rounds: 2
     state: briefed
   - cells:

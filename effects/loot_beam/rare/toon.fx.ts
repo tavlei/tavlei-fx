@@ -75,7 +75,7 @@ function column(phase: 'intro' | 'loop' | 'outro'): Layer[] {
     sizeOverLifetime: curve, col: () => flat('#ffffff'),
     render: { mode: 'mesh', mesh: colMesh(r), texture: 'noise', blend, intensity: 1, material: mat },
   });
-  return [mk('outline', 0.44, 'outline', 'alpha'), mk('core', 0.3, 'core', 'alpha')];
+  return [mk('outline', 0.56, 'outline', 'alpha'), mk('core', 0.3, 'core', 'alpha')];
 }
 
 const ground = (id: string, size: number, tex: 'disc' | 'ring_hard', order: number): Layer => ({

@@ -55,26 +55,26 @@ const layers: Layer[] = [
     // Pulse ring: thin, dark body with a light inner edge; steps up and down in size.
     ...at, id: 'pulse_dark', phase: 'loop', loop: true, maxParticles: 4, lifetime: 0.8, size: 0.78, rate: 1.25, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.9], [0.5, 1.06], [1, 0.9]],
-    col: (p) => bandsAt([[0, p[1], 0.9]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    col: (p) => bandsAt([[0, p[0], 1]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     ...at, id: 'pulse', phase: 'loop', loop: true, maxParticles: 4, lifetime: 0.8, size: 0.68, rate: 1.25, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.9], [0.5, 1.06], [1, 0.9]],
-    col: (p) => bandsAt([[0, p[2], 1]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    col: (p) => bandsAt([[0, p[3], 1]]), render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     // Motes: tiny dots drifting up.
     ...at, id: 'motes', phase: 'loop', loop: true, maxParticles: 12, lifetime: [0.9, 1.2], size: [0.06, 0.08], rate: 6, bursts: [{ time: 0, count: 2 }],
     shape: { type: 'sphere', radius: 0.4 }, space: 'world', velocity: [0, 0.35, 0],
     sizeOverLifetime: [[0, 0.3], [0.15, 1], [0.8, 1], [1, 0]],
-    col: (p) => bandsAt([[0, p[2], 1], [0.6, p[1], 0.9]]), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    col: (p) => bandsAt([[0, p[4], 1], [0.6, p[3], 1]]), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
     // Glints: dark star backing + light star, popped in big.
     ...at, id: 'glint_dark', phase: 'loop', loop: true, maxParticles: 4, lifetime: 0.46, size: 0.56, rate: 1.5, bursts: [{ time: 0.15, count: 1 }],
     rotation: [0, 0],
     sizeOverLifetime: [[0, 0], [0.18, 1.25], [0.35, 1], [1, 0]],
-    col: (p) => bandsAt([[0, p[1], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+    col: (p) => bandsAt([[0, p[0], 1]]), render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
     // Gather: dark-backed sparks fly in from a wide circle to the item, then vanish into the pop.
