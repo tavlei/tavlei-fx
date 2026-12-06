@@ -6,5 +6,5 @@
   "generator": "procedural script (no AI model)",
   "script": "tools/textures/pillar_band.py",
   "args": ["--mode", "top", "--seed", "3"],
-  "created": "2026-12-06T00:00:00+0300"
+  "created": "2026-12-07T00:00:00+0300"
 }

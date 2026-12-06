@@ -24,7 +24,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 11.10% on light vs 15.47% on dark (need >=
+      - detail: "peak frame_04.png: coverage 9.70% on light vs 13.91% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -32,8 +32,8 @@ jobs:
     key:
       id: beam/pillar
       style: toon
-    renderedHash: 199c9aef9ba058a26d66589319e042002d371b4d4921dbdd38ba28163b85f327
+    renderedHash: 2ee63144062116c747ed731ca3154608f9fe1431060affc8b424be85a8155b6f
     rounds: 1
-    state: briefed
+    state: critic
 localFilter: on
 style: toon
