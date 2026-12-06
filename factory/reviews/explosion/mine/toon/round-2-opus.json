@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:20:53.879Z",
+  "critic": "opus",
+  "fxHash": "c27f1ca8dd7722c231bb0aa0e82519143a771f7f63ab443aa477343bba97c514",
+  "key": {
+    "id": "explosion/mine",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/mine",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Fixes landed: the fireball now holds at the base f3-5, dirt clods are thrown and fall f4-9, and the column stays connected through f6-8 instead of splitting into blobs. The column is still one dominant tan value f6-7 and the f9 breakup is a little busy. Distinct vertical dirt-column silhouette, holds on light.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

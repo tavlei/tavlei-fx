@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:20:52.772Z",
+  "critic": "opus",
+  "fxHash": "bcb3df1156364007c94f17eea90a13b548afe207f8bae8dbe6bb79434cfe4577",
+  "key": {
+    "id": "impact/ricochet",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/ricochet",
+    "fixes": [
+      {
+        "change": "taper the in and out legs into teardrops/streaks (fat head at the hit point, sharp tail) instead of the round-ended pill ovals of f2-4",
+        "criterion": "style_fidelity",
+        "layer": "trail"
+      },
+      {
+        "change": "start the in-leg on f1 together with or before the star, so the flash does not fire before the round arrives",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Fixes partly landed: a bent in/out path now shows f2-4, the spark fan is about 2x bigger and holds on light f5-7, and the smoke is a 2-puff pair f8-11. But both legs are flat round-ended ovals (f2-4), which read as pills rather than toon streaks, and the star flash f1 fires before any leg appears.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

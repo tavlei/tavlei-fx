@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:50:33.703Z",
+  "critic": "opus",
+  "fxHash": "ea3d3a6b8d2705cb4417d186353acf45e31fdfa6a0aaf2b5c49aa44b92b18774",
+  "key": {
+    "id": "slash/whip",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/whip",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Unique S-curve lash that extends f1-3 and cracks with a star at the tip f3-4 is unmistakable and distinct from arc/cross. The line has an even width (no taper) with a small kink at the inflection f3-5, and the aftermath is only 2-3 small puffs f7-11, so layering is thin. Holds on light with its outline.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

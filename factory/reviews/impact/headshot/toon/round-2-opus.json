@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:20:50.690Z",
+  "critic": "opus",
+  "fxHash": "2887409e1392b6dda98e6270106ffedfdf305e212bbbaf43f723b3334ab3ad5b",
+  "key": {
+    "id": "impact/headshot",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/headshot",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 fixes landed: the star now grows f1 to f2, the X-ticks are gone, a directional back-spray with chunks fires f4-7 and the smoke is a 3-5 puff cluster that outlives everything f8-12. The f2 star inside a thin cream ring still has a slight emblem look and the effect stays compact (about a quarter of the frame). Holds on light with its outline.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

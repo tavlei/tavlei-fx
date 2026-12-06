@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:50:25.246Z",
+  "critic": "opus",
+  "fxHash": "6df04b9ee8a155e3ba3987f46f7ed092d05a2ef2086b3007d33c4cef1848b9c9",
+  "key": {
+    "id": "impact/ricochet",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/ricochet",
+    "fixes": [
+      {
+        "change": "make the deflection spark fan 2x longer and brighter with 8-10 streaks on f3-6 and a dark outline band so it reads on light",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "add a clear bent ricochet streak (in-line then out-line at an angle) on f2-4; the in-line now is a hairline and the out direction is only sparks",
+        "criterion": "readability",
+        "layer": "trail"
+      },
+      {
+        "change": "grow the single puff to 2-3 puffs and let it drift along the exit line; f7-10 are one tiny blob",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "Good star flash with outline f1-2, but from f3 the spark fan is a few faint hairlines and on light it nearly disappears f4-6. The rest is one tiny smoke puff f7-10. The deflection idea (in-line plus angled out) is not legible.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
