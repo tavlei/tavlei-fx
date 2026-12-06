@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: vortex/whirlpool
       style: realistic
     renderedHash: a9da585938650740827e28af68fb44a2ff531b0f85eeae7703d70158e5e9c580
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/sandstorm:earth:realistic:idle
     checks:
@@ -124,13 +125,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: splash/drip
       style: realistic
     renderedHash: 1e38fc23deb5d3872a9a4ac7d89ebd3d117bd79d42267d751ef5762d1daf41f7
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - splash/splatter:poison:realistic:basic
     checks:
@@ -156,12 +157,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: splash/splatter
       style: realistic
     renderedHash: 77e15eabe569b284ac859d811132d475cc1e22196f0d5d9f8cb5a996e6a82ab9
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/fog:neutral:realistic:idle
     checks:
@@ -219,11 +221,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/wet
       style: realistic
     renderedHash: d716f9831183a675a1457497f73c290797b2ffcbd1a81356d686dd6466588e57
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: realistic

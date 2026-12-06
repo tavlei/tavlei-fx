@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:04:32.540Z",
+  "critic": "opus",
+  "fxHash": "77e15eabe569b284ac859d811132d475cc1e22196f0d5d9f8cb5a996e6a82ab9",
+  "key": {
+    "id": "splash/splatter",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/splatter",
+    "fixes": [
+      {
+        "change": "The tilted crown is a flat card with straight edges that reads as a box in f2-f3 (and a pale plane on light in f3); replace it with the water_splash_r6_s802 flipbook (luma-ramped green) or 2-3 crossed sprites with noise-eroded edges, oriented along the splash direction.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "The six decals (f4-f12) are similar-sized round lacy blobs on a near-grid; make them elongated teardrop/streak stains pointing away from impact, decreasing in size with distance, plus one larger irregular main pool.",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      },
+      {
+        "change": "The pre-hit glow in f1 is brighter than the impact in f2; move the brightest moment to f2 at the contact point, and give the mist (f4-f11) more green and lower opacity so it is not a grey smudge on the light sheet.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "The directional burst with velocity-stretched droplets in f2-f3 and the lingering decals and mist (f4-f12) give good timing. The crown is a planar box in f2-f3, the decals are uniform round blobs, and on the light sheet the mist and stains turn into grey smudges (f5-f11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no hard sprite edges / planar cards",
+        "ok": false
+      },
+      {
+        "check": "natural irregular forms, asymmetry",
+        "ok": false
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      },
+      {
+        "check": "peak frame is the brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
