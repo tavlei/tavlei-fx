@@ -345,13 +345,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.9,
-          "color": "#fff0c8",
+          "a": 0.7,
+          "color": "#a8b4ff",
           "t": 0
         },
         {
           "a": 0,
-          "color": "#a8b4ff",
+          "color": "#6a48d8",
           "t": 1
         }
       ],
@@ -363,15 +363,25 @@
       "rate": 0,
       "render": {
         "blend": "additive",
-        "intensity": 1.8,
+        "intensity": 1.4,
         "mode": "billboard",
         "order": 3,
-        "texture": "star"
+        "texture": "soft_circle"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.9,
+      "size": 0.7,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0.2
+        ]
+      ],
       "space": "local",
       "speed": 0
     }

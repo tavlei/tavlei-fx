@@ -937,7 +937,7 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [core, smoke, debris]
-    variants: [rain, snow, fog, leaves, ash, sandstorm, storm, petals, heat_haze, aurora, wind_streaks]
+    variants: [rain, snow, fog, haze, leaves, ash, sandstorm, storm, petals, heat_haze, aurora, wind_streaks]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
       petals: "petals drifting and tumbling slowly across the view"
       heat_haze: "wavy heat distortion near the ground over the whole view"

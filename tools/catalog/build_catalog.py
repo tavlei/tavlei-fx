@@ -233,7 +233,7 @@ VARIANT_ELEMENTS: dict[tuple[str, str], list[str]] = {
     ("environment_loop", "candle"): ["fire"], ("environment_loop", "brazier"): ["fire"],
     ("environment_loop", "steam_vent"): ["water"], ("environment_loop", "fireflies"): ["nature"],
     ("environment_loop", "crystals"): ["arcane", "ice"], ("environment_loop", "waterfall"): ["water"],
-    ("weather", "rain"): ["water"], ("weather", "snow"): ["ice"], ("weather", "fog"): ["neutral"],
+    ("weather", "rain"): ["water"], ("weather", "snow"): ["ice"], ("weather", "fog"): ["neutral"], ("weather", "haze"): ["neutral"],
     ("weather", "leaves"): ["nature"], ("weather", "ash"): ["fire"], ("weather", "sandstorm"): ["earth"],
     ("weather", "storm"): ["lightning"],
     ("smoke_cloud", "dust"): ["earth", "neutral"], ("smoke_cloud", "steam"): ["water"], ("smoke_cloud", "puff"): ["neutral"],
