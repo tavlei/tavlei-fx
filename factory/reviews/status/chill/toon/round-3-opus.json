@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:08:36.014Z",
+  "critic": "opus",
+  "fxHash": "7186495bb05ddf8ce64a474df4a28337bb92796777ebcbb16356b68b9f01fa13",
+  "key": {
+    "id": "status/chill",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/chill",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Round-2 fix landed: the rim shards now stand as a steady ring from 4 to 11, each growing in over about 2 frames, and they thin out only in the outro (11-12). Outlined hex snowflakes, puffs and the shard ring read as ice on both backgrounds; the frame-3 outer ring is still a pale ghost on light.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

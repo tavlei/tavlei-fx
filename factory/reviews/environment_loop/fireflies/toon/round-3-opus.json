@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:08:37.450Z",
+  "critic": "opus",
+  "fxHash": "c890e627fbb56698fb510ab6ed71a9d76391035896f1cb84d1a96525c1169457",
+  "key": {
+    "id": "environment_loop/fireflies",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/fireflies",
+    "fixes": [
+      {
+        "change": "The halos read as dull olive discs on dark (frames 2-12) and are larger than the bugs; use a smaller, lighter green halo band at low alpha so the bright core stays the focus.",
+        "criterion": "value_colour",
+        "layer": "glow"
+      },
+      {
+        "change": "Drift is still only a few pixels per frame (compare 9 and 10) and the trails are tiny commas; double the wander speed and lengthen the trails to 2-3 body widths.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Round-2 fixes partly landed: the halos are light green on light (2-12), rising specks add a second layer (2-12), and the blink is random. On dark the halos are dull olive discs bigger than the bugs (2-12), and the bugs still barely move between frames (9-10) with trails too small to see.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

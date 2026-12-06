@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:08:34.865Z",
+  "critic": "opus",
+  "fxHash": "529aab5bef66b7078a5a6abce7df33b66062c13b790f3aaba28306773e1c0785",
+  "key": {
+    "id": "vortex/tornado",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/tornado",
+    "fixes": [
+      {
+        "change": "Band edges against the gaps are still speckled and ragged on dark (frames 2-10, clear on the right side of 6); clip the band mask to a clean hard edge.",
+        "criterion": "technical",
+        "layer": "body"
+      },
+      {
+        "change": "The core is now a straight flat-ended rectangle running top to bottom (frames 1-11), which reads as a pole or a cocktail stick; taper it to a point at the base and break it into short stepped streaks that spin with the bands.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Z-fighting is gone: the bands read as open spiral strips over hard ground rings on both backgrounds, crescents peel off the top (3, 6, 10), and the funnel shrinks steadily over 10-12. But the core is a straight rectangular stick through the middle that reads as a pole (1-11), and the band edges are still speckled against the dark gaps (2-10).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

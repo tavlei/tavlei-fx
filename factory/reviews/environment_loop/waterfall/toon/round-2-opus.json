@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:08:38.712Z",
+  "critic": "opus",
+  "fxHash": "c0bbac791e3b77c4c1960c27cb0b309b572f3d8da08c96a02bca547823b634fb",
+  "key": {
+    "id": "environment_loop/waterfall",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/waterfall",
+    "fixes": [
+      {
+        "change": "The tapered column is a solid opaque cone with a flat top, so it reads as a striped vase or bottle (1-12); start it from a curved ledge lip, break the sheet into separate streak bands with gaps and ragged side edges.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "The surge is still a pale rectangular band with zigzags sliding down (2-3, 5-6, 8-9), not a bulge; push the sheet edges outward at the surge so the silhouette swells.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Make the splash wider and continuous: droplets show only at 5, 8 and 11, and the foam ring pops on every third frame (6, 9, 12); stagger the rings and arc 4-6 droplets out every frame.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "No lip, about 2x taller and tapered, with steady base foam (1-12), but it reads as a solid striped vase or bottle, not falling water (1-12). Readability 6: the shape still reads as an object. Value 6: one blue ramp with no focus. Timing 6: the surge is a pale band sliding down (2-3, 5-6, 8-9). Layering 6: droplets come only at 5, 8 and 11. Style 6: the bands are hard but the shape is rigid. Technical 6: the foam ring pops in every third frame (6, 9, 12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
