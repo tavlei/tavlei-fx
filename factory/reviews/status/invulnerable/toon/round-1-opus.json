@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:56:28.666Z",
+  "critic": "opus",
+  "fxHash": "65d5ccb12ecb22dd8749511fe35d08ab7f679b6dfdb9b0d4bddb6019d18d8c9c",
+  "key": {
+    "id": "status/invulnerable",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/invulnerable",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Gold bubble with hard rim and glint highlights reads clearly on dark and light (frames 2-10); white-warm star flash opens (1) and closes (11) with sparks dissolving in 12. Interior is sparse (thin sparkles, frames 3-10) so richness is modest, but no plate fill and no pops.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

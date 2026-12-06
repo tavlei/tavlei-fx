@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:15:28.473Z",
+  "critic": "opus",
+  "fxHash": "cee36597936292225946e1d07645b427e7a9786492027a25e71dc0dab4a91ace",
+  "key": {
+    "id": "status/bless",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/bless",
+    "fixes": [
+      {
+        "change": "tint the under-halo ring warm gold at low alpha; it is now a desaturated grey-khaki hoop on the dark sheet (f2, f4-f11) that reads as a grey tyre",
+        "criterion": "value_colour",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The brown plate is now a ring and the halo fades by alpha at f12, so both round 2 fixes landed; beam, halo pulse and sparkles read well (f3-f11). The under-halo ring is grey-khaki on the dark sheet (f5-f11), a dull, dirty secondary under a bright gold halo.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

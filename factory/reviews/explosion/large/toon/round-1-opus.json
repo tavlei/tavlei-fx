@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T04:36:20.548Z",
+  "critic": "opus",
+  "fxHash": "a02709828af9902b5055378c71fe4f1179923f6a87c8fd90774a74daa999569f",
+  "key": {
+    "id": "explosion/large",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/large",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.8,
+    "notes": "Clear read: spark anticipation frame 1, star flash frame 2, lobed 2-band fireball and ring frames 3-4, lobed alpha smoke lingering frames 6-10. Light sheet keeps the silhouette (frames 2-8). Frame 5 dark-red fireball blob is slightly muddy but short.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

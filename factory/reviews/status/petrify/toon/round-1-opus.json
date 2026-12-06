@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:06:01.581Z",
+  "critic": "opus",
+  "fxHash": "5044c2c7da71ad9b4982e7c174f1c8246d9679cb48f9cc0a94a0515421acf6e9",
+  "key": {
+    "id": "status/petrify",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/petrify",
+    "fixes": [
+      {
+        "change": "The stone column is a cluttered pile of small outlined hexagons with dark crack strokes (frames 4-11): use fewer, larger stone plates and a clear body silhouette, and drop most crack hairlines.",
+        "criterion": "readability",
+        "layer": null
+      },
+      {
+        "change": "The frame-1 ground ring vanishes at frame 2: fade or shrink it over 2-3 frames.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Palette is near-neutral grey-beige; add a warm earth mid band and a darker outline band so value order reads (core lighter, edge darker).",
+        "criterion": "value_colour",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Clear onset star (1), petrify build (2-4), hold (5-8) and crumble (9-12), but the column reads as honeycomb tiles with scribbled crack strokes (5-9). The frame-1 ring pops off at 2, and the frame-12 crumble loses the body shape abruptly.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

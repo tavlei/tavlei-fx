@@ -47,8 +47,12 @@ describe('one-shot placement (pure)', () => {
       const p = placementFor(fx, rig);
       if (fx.taxonomy.lifecycle === 'one_shot' && p.from[0] === 0) changed.push(dir.split(sep).join('/'));
     }
-    // pillar, orb, arc and the chain span from to; these one-shots sit on one anchor, so the rig centres them on the ground
-    expect(changed.sort()).toEqual(['heal/burst/toon.fx.json', 'sky_strike/lightning_strike/toon.fx.json', 'smoke_cloud/puff/toon.fx.json']);
+    // single-anchor one-shots (impacts, explosions, ground effects) play centred; pillar, orb, arc, dash span from to
+    for (const c of changed) {
+      const fx = JSON.parse(readFileSync(join(root, 'effects', c), 'utf8'));
+      expect(isSingleAnchor(fx), c).toBe(true);
+    }
+    expect(changed).not.toContain('beam/pillar/toon.fx.json');
   });
 });
 

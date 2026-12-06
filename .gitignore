@@ -29,3 +29,8 @@ examples/vite/dist/
 examples/showcase/node_modules/
 examples/showcase/dist/
 examples/showcase/package-lock.json
+runtimes/web/assets/
+# Effect ids can be named like build folders (teleport/out, */bin, */obj): never hide sources, reviews or Unity copies.
+!effects/**/
+!factory/reviews/**/
+!runtimes/unity/Runtime/Resources/TavleiFx/Effects/**/

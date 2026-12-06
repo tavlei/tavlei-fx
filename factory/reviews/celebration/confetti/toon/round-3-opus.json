@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:49:04.365Z",
+  "critic": "opus",
+  "fxHash": "4c7bb1cbcd3227c6b6363327bb7a3e5a94395149e845a3c4421bb27d001a0277",
+  "key": {
+    "id": "celebration/confetti",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "celebration/confetti",
+    "fixes": [
+      {
+        "change": "The cloud still hangs at one height from frame 5 to 10; add gravity so it clearly falls, and stagger piece lifetimes.",
+        "criterion": "timing_weight",
+        "layer": null
+      },
+      {
+        "change": "Almost every piece vanishes together between frames 10 and 11; fade them out over frames 9-12 at staggered times.",
+        "criterion": "technical",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Round-2 fixes partly landed: two-tone ribbons now add a second layer (5-10) and the white flecks in frame 5 are gone. But the cloud still hangs at about the same height from 5 to 10, and nearly every piece disappears at once between frames 10 and 11 instead of a staggered falloff.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

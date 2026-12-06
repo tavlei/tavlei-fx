@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:40:24.049Z",
+  "critic": "opus",
+  "fxHash": "d6db312d8c0da688809cf36b8b6c744f1016271fcdd302374a613d7bc742a736",
+  "key": {
+    "id": "line_wave/wall",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "line_wave/wall",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Reads instantly as a wall of fire: line telegraph (f1), flames rise along the line (f2-f4), full banded wall (f5-f8), dies left to right into flat lobed smoke (f9-f12). Minor issues: a cream teardrop at the right end dips below the ground line (f5), one flat yellow flame without bands (f7), and the scorch is a soft gradient smear on the light bg (f9-f12 light).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

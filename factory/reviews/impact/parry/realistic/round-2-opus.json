@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:51:22.802Z",
+  "critic": "opus",
+  "fxHash": "b32f1e80cd4e8cef40734769c837dfab9e6af51fc99bca9f797612f38d0f8a59",
+  "key": {
+    "id": "impact/parry",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/parry",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Cross star replaced by a directional glint (frame 1) and the contact is the brightest point; sparks now read on light as dark-red streaks (frames 2-6). Readability/timing/layering/style/tech at 7: clear on both backgrounds but small flash, fast-in slow-out with sparks outliving the puff, flash+sparks+puff but no light, streak sparks per guide but puff is plain, clean fade to empty by frame 11.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

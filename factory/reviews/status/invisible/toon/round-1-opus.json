@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T17:09:13.105Z",
+  "critic": "opus",
+  "fxHash": "d4e64e823ddd7a75e08d782a7e094c72265212c6f2131838c06df0bbacb591b5",
+  "key": {
+    "id": "status/invisible",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/invisible",
+    "fixes": [
+      {
+        "change": "remove the solid grey ring that pops in at f12; end the effect on alpha zero",
+        "criterion": "technical",
+        "layer": "rim"
+      },
+      {
+        "change": "keep the body transparent with only a thin banded fresnel rim and shimmer; the opaque grey filled ovals at f1, f2 and f11 read as a coin or stain, not a vanishing body",
+        "criterion": "readability",
+        "layer": "body"
+      },
+      {
+        "change": "make the fade-out a stepped dissolve over 2-3 frames; the broken cog ring f3-f9 changes little and then switches to a blotchy disc at f11",
+        "criterion": "timing_weight",
+        "layer": "dissolve"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.5,
+    "notes": "Nothing reads as a body going invisible: f1-f2 are a filled grey badge with blotches, f3-f9 a broken cog-like ring with teardrop marks, f11 a grey blotchy disc and f12 a clean solid ring that pops in. Hard edges and few bands are toon, but the shapes read as a mechanical icon on both sheets.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

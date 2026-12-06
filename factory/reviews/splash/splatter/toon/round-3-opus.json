@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T18:15:25.873Z",
+  "critic": "opus",
+  "fxHash": "f05412b56db9b8838f4ddae6ead1e16901d03d50a71f99586819c0ae040b1b0e",
+  "key": {
+    "id": "splash/splatter",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/splatter",
+    "fixes": [
+      {
+        "change": "spawn the satellite dots with the hit at f3-f5 and let them land; now four new dots pop in at f10 on the left of the pool",
+        "criterion": "technical",
+        "layer": "satellite drops"
+      },
+      {
+        "change": "fade the dots with the pool; at f11-f12 they stay full crimson on a pale-pink pool on the light sheet, so the outro is brighter than the body",
+        "criterion": "value_colour",
+        "layer": "satellite drops"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The ghost stacking is gone: the pool now fades as one shape to pale pink (light f10-f12), and the 3-band pool still reads (f4-f9). But satellite dots appear from nowhere at f10, and they stay at full strength while the pool fades (f11-f12), so the outro inverts the value order.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

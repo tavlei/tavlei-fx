@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:22:37.517Z",
+  "critic": "opus",
+  "fxHash": "e9713874537213849ad968ee1c0377c6dbd8e76b485ee6efd0b318dfed23850f",
+  "key": {
+    "id": "screen/vignette",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/vignette",
+    "fixes": [
+      {
+        "change": "frame 1 ghost to frame 2 full strength and frame 11 full to frame 12 ghost each jump in one frame: ramp bands and blobs over 2-3 frames at both ends (e.g. frames 1-3 in, 10-12 out)",
+        "criterion": "technical",
+        "layer": "bands"
+      },
+      {
+        "change": "frames 2-11 hold one strength with only a small breath; give the in-ramp an overshoot pulse and let the blobs shrink in steps during the out-ramp",
+        "criterion": "timing_weight",
+        "layer": "blobs"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The seam is fixed (frames 1 and 12 are both the faint ghost), the inner bands now stay red on the light sheet (frames 2-11) and the outer band breathes (frames 3, 7, 11). But the effect jumps from ghost to full in one frame (1 to 2) and from full to ghost in one frame (11 to 12), the one-frame pop fault.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

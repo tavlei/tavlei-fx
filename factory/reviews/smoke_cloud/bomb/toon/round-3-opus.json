@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:45:57.529Z",
+  "critic": "opus",
+  "fxHash": "b662d2dbdb6b4671b298b46d0e32d74d27d1ff6a4b8c3461baa5dece5cca6cda",
+  "key": {
+    "id": "smoke_cloud/bomb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/bomb",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Star anticipation (1), pale flash puffs with a ring (2) and a lobed 3-band poison cloud that billows up and breaks into scattered puffs (5-11) read as a smoke bomb on both backgrounds; neutral is equivalent. Weak points: the ring in frame 2 is feathered rather than hard-edged, and in frames 8-10 overlapping semi-transparent puffs stack into many in-between tones, so the dissipation looks muddy rather than flat-banded. On the light sheet the pale top puffs of neutral nearly vanish in frames 8-9, but the main mass still reads.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

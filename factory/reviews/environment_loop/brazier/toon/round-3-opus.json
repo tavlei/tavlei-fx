@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:29:46.934Z",
+  "critic": "opus",
+  "fxHash": "6ff5f67bf695f47dbda8fad973317cc58359487c29a901b3c78b7f9428d31518",
+  "key": {
+    "id": "environment_loop/brazier",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/brazier",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 8,
+    "notes": "Hard-banded flame (dark red, orange, amber, cream core) reads clearly in the bowl on both backgrounds in frames 2-10, with an ignite pop in frame 1 and an extinguish into red embers then smoke in frames 11-12. Sparse lobed alpha smoke puffs (frames 5-12) and rare star sparks (frames 4-10) add depth without clutter. The faint soft orange halo at the bowl rim (frames 2-10) is the only soft element and stays low.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 8,
+      "timing_weight": 8,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

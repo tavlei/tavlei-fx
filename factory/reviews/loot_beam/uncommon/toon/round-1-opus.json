@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:32:17.512Z",
+  "critic": "opus",
+  "fxHash": "ecee30195c0f6b828f3c194fb13b001b6172aa8fc675cc43b8d3f654ba0b3186",
+  "key": {
+    "id": "loot_beam/uncommon",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "loot_beam/uncommon",
+    "fixes": [
+      {
+        "change": "Beam is short and thin (2-11); raise it about 1.5x and widen the base so the tier step above common is visible in size as well as colour.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Rising sparks along the beam are almost invisible (5-11); add 3-5 larger stars rising per second so the hold is alive between the top-star flashes (4, 8).",
+        "criterion": "timing_weight",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Green tier keeps the same anatomy as common with a top star flash (4, 8) and banded rings (3-11), and the exit (12) is clean. Apart from the star flashes the hold is static, sparks are tiny (5-11) and the beam is short in frame. Light sheet holds.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

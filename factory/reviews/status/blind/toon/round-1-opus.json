@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:06:02.593Z",
+  "critic": "opus",
+  "fxHash": "4ca91d3d7e04f4de065dfdaa763479ea12e141d4b677d34d3e4d8d9a6e027819",
+  "key": {
+    "id": "status/blind",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/blind",
+    "fixes": [
+      {
+        "change": "Value range is narrow: the dark purple cloud merges with the dark background (frames 3-9); add a near-white lavender core highlight on the swirls and a lighter mid band on the cloud lobes.",
+        "criterion": "value_colour",
+        "layer": null
+      },
+      {
+        "change": "The hold (frames 3-9) is a static band with two swirl eyes: add slow orbiting motes or drifting wisps above/below the band so the status lives, and let the drips fall further.",
+        "criterion": "layering_richness",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Reads as a blindfold cloud with dizzy swirl eyes from frame 2; onset star (1) and dispersal (10-12) are clear. The hold (3-9) is almost static, and the dark purple lobes sit close to the dark background value.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

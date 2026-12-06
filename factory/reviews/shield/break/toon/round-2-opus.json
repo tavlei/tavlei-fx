@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-05T11:40:50.801Z",
+  "critic": "opus",
+  "fxHash": "786563425ed60daa5a2ccd2b5aa5673ad0094091233c50e499730e4c6cc127fb",
+  "key": {
+    "id": "shield/break",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/break",
+    "fixes": [
+      {
+        "change": "ramp shard value, saturation and opacity down over life so the falling shards in frames 6-11 read as an outro instead of staying the same full magenta/cyan as at the break",
+        "criterion": "value_colour",
+        "layer": "debris"
+      },
+      {
+        "change": "give the pale first-generation shards a dark 1-2 px outline or darker band so they hold on the light bg at frame 5, where they nearly vanish",
+        "criterion": "readability",
+        "layer": "debris"
+      },
+      {
+        "change": "make the crack build in frames 1-3 more of a beat: hold/squash the bubble on the crack frame and spread shards outward faster at frame 5 so the break has weight, then let them fall slower",
+        "criterion": "timing_weight",
+        "layer": "fresnel_rim"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clear read: bubble cracks (2-3), star burst pops at 4, shards scatter and fall 5-11, empty at 12; ice matches arcane. Shards keep full-value saturated fill through frames 6-10, as bright as the break itself, so the outro does not drop in value. On light bg the pale shards of frame 5 and the bubble's washed inner disc (1-2) lose contrast.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer; not required for shield)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

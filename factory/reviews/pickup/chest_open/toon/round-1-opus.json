@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:18:34.315Z",
+  "critic": "opus",
+  "fxHash": "70b3cb97a97f49842305e88a1aca3b76dfbf994253a12117db1d3bbb26b4e097",
+  "key": {
+    "id": "pickup/chest_open",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/chest_open",
+    "fixes": [
+      {
+        "change": "add a near-white core band and a dark-amber outline to the ray fan so frames 2-5 hold on the light bg, where the pale yellow rays wash out",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "frames 6-12 are a flat disc and 2-3 motes: keep a rising column of coins/stars or a slowly fading ray fan through frames 6-9 so the reward lingers",
+        "criterion": "timing_weight",
+        "layer": "linger"
+      },
+      {
+        "change": "the outer ring in frame 4 turns brown-tan on the light bg; fade it by opacity in the gold hue, not toward brown",
+        "criterion": "value_colour",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "Frames 2-5 give a nice gold ray burst with rings, but the peak (frame 3) has no hot core, and on the light background the pale rays and everything in frames 6-12 nearly vanish. After frame 5 the effect is a static flat disc with a few motes for 7 frames, so the reward feels short and thin.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

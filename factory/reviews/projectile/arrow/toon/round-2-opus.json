@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:07:42.009Z",
+  "critic": "opus",
+  "fxHash": "bb127fc56ae679b716e329deb856b6066d7363a94a89430c2b487412ef063018",
+  "key": {
+    "id": "projectile/arrow",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/arrow",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Reads as an arrow: a hard pyramid head on a long thin shaft flies frames 3-7 after a short release streak at frame 2, then a star flash at frame 8, ring and sparks frames 9-10 and small puffs. The shaft is thin and there is no fletching, so the layering is light.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

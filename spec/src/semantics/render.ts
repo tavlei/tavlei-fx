@@ -13,6 +13,16 @@ export function stretchedLength(size: number, speed: number, stretch: number): n
   return size + speed * stretch;
 }
 
+/**
+ * Side of the quad a `billboard` or `horizontal` sprite draws, in metres: `size` (a horizontal sprite lies flat on
+ * the ground, facing up, and is as wide as a billboard of the same size). three.quarks draws both this way. Unity's
+ * HorizontalBillboard quad is narrower (runtimes/unity RenderSemantics.UnityStartSizeScale makes up for it).
+ */
+export function quadSide(mode: 'billboard' | 'horizontal', size: number): number {
+  if (mode !== 'billboard' && mode !== 'horizontal') throw new Error(`quadSide: unknown mode ${mode as string}`);
+  return size;
+}
+
 const hexBytes = (hex: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
 
 /** sRGB transfer (IEC 61966-2-1), channel 0..1. */
@@ -41,15 +51,50 @@ export function blendPixel(
   }) as [number, number, number];
 }
 
+/** The fields of an emitter that decide its draw layer (`drawSequence`). Absent render fields: billboard, no material. */
+export type DrawLayer = {
+  id: string;
+  render: { order?: number; mode?: string; texture?: unknown; blend?: string; material?: string; cull?: string };
+  trail?: unknown;
+  textureSheet?: { cols: number; rows: number };
+};
+
 /**
- * Layer draw order: emitter ids bottom to top. Layers draw in ascending `render.order` (absent = 0; later = on top);
- * equal orders keep emitter order (a stable sort). On the web an order is the batch `renderOrder` (times 2, so a
- * refraction batch draws right after its own order with +1) and a different order never shares a batch; in Unity
- * it is `sortingOrder = order * 1000 + emitter index`.
+ * Batch of a layer: emitters with equal keys (and equal order) draw as one batch on the web. three.quarks merges
+ * systems whose material and renderer settings are equal: texture, blend, material plan, render mode (a trail is its
+ * own mode), mesh cull, flipbook tiles and renderOrder; mesh emitters each get their own geometry, so they never
+ * merge. The material plan is keyed by the material name (two names with the same plan would merge on the web; no
+ * effect does that).
  */
-export function drawSequence(emitters: readonly { id: string; render: { order?: number } }[]): string[] {
-  return emitters
-    .map((e, i) => ({ id: e.id, order: e.render.order ?? 0, i }))
-    .sort((a, b) => a.order - b.order || a.i - b.i)
-    .map((e) => e.id);
+export function batchKey(e: DrawLayer): string {
+  const r = e.render;
+  const mode = e.trail ? 'trail' : (r.mode ?? 'billboard');
+  return JSON.stringify([
+    mode === 'mesh' ? e.id : null,
+    mode,
+    r.texture ?? null,
+    r.blend ?? null,
+    r.material ?? null,
+    e.textureSheet ? [e.textureSheet.cols, e.textureSheet.rows] : null,
+  ]);
+}
+
+/**
+ * Layer draw order: emitter ids bottom to top. Layers draw in ascending `render.order` (absent = 0; later = on top).
+ * Within one order the web draws batches (`batchKey`) in the order of their first emitter, and the emitters of a batch
+ * together in emitter order: an emitter that shares a batch with an earlier one draws with it, under emitters listed
+ * between them (explosion/magic: the rings, listed after the smoke puff, draw over the dome puffs listed after them).
+ * On the web an order is the batch `renderOrder` (times 2, so a refraction batch draws right after its own order
+ * with +1) and a different order never shares a batch; in Unity it is `sortingOrder = order * 1000 + rank` (rank =
+ * place in this sequence within the order).
+ */
+export function drawSequence(emitters: readonly DrawLayer[]): string[] {
+  const first = new Map<string, number>();
+  const rows = emitters.map((e, i) => {
+    const order = e.render.order ?? 0;
+    const k = JSON.stringify([order, batchKey(e)]);
+    if (!first.has(k)) first.set(k, i);
+    return { id: e.id, order, batch: first.get(k)!, i };
+  });
+  return rows.sort((a, b) => a.order - b.order || a.batch - b.batch || a.i - b.i).map((e) => e.id);
 }

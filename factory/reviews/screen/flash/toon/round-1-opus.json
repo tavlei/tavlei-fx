@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:06:04.621Z",
+  "critic": "opus",
+  "fxHash": "9f70539600bdb86c8ba717cb35f9a57d029bb7e1af3b5c4aea10b419d8e13124",
+  "key": {
+    "id": "screen/flash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/flash",
+    "fixes": [
+      {
+        "change": "Pure grey neutral ramp (frames 3-8): use a cool slate ramp with a dark outline, a mid slate body and a thin near-white core.",
+        "criterion": "value_colour",
+        "layer": null
+      },
+      {
+        "change": "The full-screen grey ring field cuts out between frames 8 and 9: fade or expand it off-screen over 2-3 frames.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Sparkles in frames 6-12 nearly vanish on the light background: give them a dark outline band.",
+        "criterion": "layering_richness",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Strong anticipation star (1-2), full-screen burst (3) and expanding iris (4-8), but every layer is pure grey. The grey surround vanishes in one frame from 8 to 9, and the sparkles are near invisible on the light sheet (9-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

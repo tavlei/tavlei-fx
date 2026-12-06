@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:10:16.127Z",
+  "critic": "opus",
+  "fxHash": "9467c7f16947ce6cc9a425225793802c2313e68c3ab917917131b11cebc0b48b",
+  "key": {
+    "id": "slash/arc",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/arc",
+    "fixes": [
+      {
+        "change": "Make the crescent sweep: reveal it along its length over 2-3 frames instead of popping in whole at frame 3; frames 1-2 are an identical static leaf at the top.",
+        "criterion": "timing_weight",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Remove the sawtooth/jagged edges on the crescent (frames 3-7); use a clean alpha-clipped edge with a smooth outline.",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Give the arc more curvature and taper so it reads as a swing rather than a tall banana/leaf (frames 3-6); keep the flash and hit ring at the arc's leading tip.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Frames 1-2 are the same static leaf shape, then the full crescent pops in at frame 3, so there is no swing motion. The crescent is near-vertical with sawtooth edges (frames 3-7) and reads as a leaf; the stepped dissolve into brown fragments and dust (7-12) and the flash/ring (3-5) are good.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

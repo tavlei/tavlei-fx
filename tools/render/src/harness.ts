@@ -10,6 +10,8 @@ import { texturesReady } from '../../../runtimes/web/src/textures';
 import { createRenderer } from '../../../runtimes/web/src/renderer';
 import { startClock, type FxEvent, type Fxir } from '@tavlei-fx/spec';
 import { cameraFor, placementFor, type RigCamera, type RigView } from './view';
+import { DEFAULT_GROUND, makeGround, type Ground } from './ground';
+import { overdrawOf, type OverdrawSystem as LiveSystem } from './overdraw';
 
 export type Rig = {
   size: [number, number];
@@ -25,8 +27,8 @@ export type Rig = {
   point?: [number, number, number];
   /** Single-anchor one-shots (view.ts `isSingleAnchor`) play here: from = to = singleAnchor. Default centred on the ground. */
   singleAnchor?: [number, number, number];
-  /** Lit ground disc, drawn only when the effect has lights (and `whenLit` is not false). */
-  ground?: { y: number; radius: number; color: string; whenLit?: boolean };
+  /** Ground light receiver (ground.ts), drawn only when the effect has lights (and `whenLit` is not false). */
+  ground?: Ground;
   /** Background of the light pass (a guess, see spec/render-rig.json). */
   lightBackground?: string;
 };
@@ -59,34 +61,6 @@ export type RunResult = {
   seam?: string[];
 };
 
-const DEFAULT_GROUND = { y: 0, radius: 4, color: '#3a3a40', whenLit: true };
-
-type LiveSystem = {
-  particleNum: number;
-  particles: { position: THREE.Vector3; size: THREE.Vector3 }[];
-  worldSpace: boolean;
-  emitter: THREE.Object3D;
-};
-
-/** Sum of projected particle quad areas / screen area, every live particle, no clipping or overlap merging. */
-function overdrawOf(systems: LiveSystem[], camera: THREE.PerspectiveCamera, size: [number, number]): number {
-  const [w, h] = size;
-  const pxPerUnitAt1 = h / (2 * Math.tan((camera.fov * Math.PI) / 360));
-  const p = new THREE.Vector3();
-  let area = 0;
-  for (const sys of systems) {
-    for (let i = 0; i < sys.particleNum; i++) {
-      const part = sys.particles[i]!;
-      p.copy(part.position);
-      if (!sys.worldSpace) p.applyMatrix4(sys.emitter.matrixWorld);
-      const dist = -p.applyMatrix4(camera.matrixWorldInverse).z;
-      if (dist <= camera.near) continue;
-      const k = pxPerUnitAt1 / dist;
-      area += part.size.x * k * part.size.y * k;
-    }
-  }
-  return area / (w * h);
-}
 
 /**
  * Plays the effect with the rig (spec/render-rig.json v1) and returns frames, events, counts and metrics.
@@ -176,10 +150,7 @@ async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: Ha
   scene.add(inst.object);
   const ground = rig.ground ?? DEFAULT_GROUND;
   if ((fx.lights ?? []).length > 0 && ground.whenLit !== false) {
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(ground.radius, 48), new THREE.MeshStandardMaterial({ color: ground.color }));
-    disc.rotation.x = -Math.PI / 2;
-    disc.position.y = ground.y - 0.001;
-    scene.add(disc);
+    scene.add(makeGround(ground));
   }
   return { canvas, scene, camera, inst, batch, draw, drawCalls, dispose };
 }
@@ -215,7 +186,14 @@ async function seeded(fx: Fxir, rig: Rig, element: string, seed: number, kind: H
   return { stage, offStream };
 }
 
-async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl', view: RigView = 'side', background?: string, seam = false): Promise<RunResult> {
+/** Frame times of a preview video: 0, 1/fps, ... over the whole effect (a loop/compound effect: its start plus two loop cycles). */
+function videoTimes(fx: Fxir, fps: number): number[] {
+  const loop = fx.phases.find((p) => p.name === 'loop');
+  const seconds = fx.taxonomy.lifecycle !== 'one_shot' && loop ? loop.start + 2 * (loop.end - loop.start) : fx.duration;
+  return Array.from({ length: Math.ceil(seconds * fps - 1e-9) }, (_, i) => i / fps);
+}
+
+async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind: HarnessRenderer = 'webgl', view: RigView = 'side', background?: string, seam = false, video?: { fps: number }): Promise<RunResult> {
   const { stage, offStream } = await seeded(fx, rig, element, seed, kind, view, background);
   const { canvas, camera, inst, drawCalls, dispose } = stage;
   // Every frame renders off the simulation stream, on both renderers: a renderer may draw random numbers lazily on its
@@ -238,7 +216,7 @@ async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind
   const oneShot = fx.taxonomy.lifecycle === 'one_shot';
 
   const loop = fx.phases.find((p) => p.name === 'loop');
-  let stopped = oneShot || !loop;
+  let stopped = oneShot || !loop || !!video; // video: a loop plays on unstopped for its cycles
   const startCount = startClock(fx).events.length;
   const events: EventOut[] = [];
   let steps = 0;
@@ -257,8 +235,9 @@ async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind
   const frames: string[] = [];
   const counts: { particles: number; systems: number }[] = [];
   let peak = { particles: -1, drawCalls: 0, overdraw: 0 };
-  for (let i = 0; i < rig.frames; i++) {
-    const target = Math.floor((fx.duration * (i + 0.5)) / rig.frames / STEP + 1e-9); // rounded down to whole steps
+  const times = video ? videoTimes(fx, video.fps) : Array.from({ length: rig.frames }, (_, i) => (fx.duration * (i + 0.5)) / rig.frames);
+  for (const t of times) {
+    const target = Math.floor(t / STEP + 1e-9); // rounded down to whole steps
     while (steps < target) step();
     const particles = systems.reduce((n, s) => n + s.particleNum, 0);
     counts.push({ particles, systems: systems.length });
@@ -267,7 +246,7 @@ async function renderRun(fx: Fxir, rig: Rig, element: string, seed: number, kind
     if (particles > peak.particles) peak = { particles, drawCalls: drawCalls(), overdraw: overdrawOf(systems, camera, rig.size) };
   }
   const cap = Math.ceil(fx.duration * 60) + 600;
-  while (!inst.done && steps < cap) step();
+  while (!video && !inst.done && steps < cap) step();
   dispose();
   const metrics = { peakParticles: Math.max(0, peak.particles), drawCalls: peak.drawCalls, overdraw: Number(peak.overdraw.toFixed(4)) };
   const out: RunResult = { frames, events, counts: { frames: counts }, metrics };

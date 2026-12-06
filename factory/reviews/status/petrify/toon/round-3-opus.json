@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:49:06.357Z",
+  "critic": "opus",
+  "fxHash": "f279f8048a4a3d76d2e74c9aa3b561e5ff462ca6443cb9b68f1ee0de20eba1ae",
+  "key": {
+    "id": "status/petrify",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/petrify",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Readability 7: a stone column is clear on both sheets in frames 4-11 (still a lumpy hex stack). Value 7: a warm ochre outline band now sits on grey plates with no inner-hex honeycomb, and the onset ring keeps one warm hue as it fades over 1-3. Timing, layering, style and technical are all 7: onset 1, build 2-4, hold 5-9 and a crumble staged over 10-12 with chips and dust; flat bands and hard edges; no pops (light sheet faint but legible at 2-3 and 12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:20:36.066Z",
+  "critic": "opus",
+  "fxHash": "0647cfb48423352a930a361f50232af35f59a0b11e420044a9a4cf71d2b6d6e6",
+  "key": {
+    "id": "explosion/barrel",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/barrel",
+    "fixes": [
+      {
+        "change": "fading fire is still pink with a green-yellow core (frames 4-5): keep blackbody orange to deep red to dark",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "smoke is still dense in frame 12 so the one-shot does not end empty, and a flat horizontal flare bar shows in frames 1-2: finish the fade by the last frame and drop the bar",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "End pop is fixed and the side fireballs are no longer mirrored (frames 3-4). Fire still fades through pink with a green core (frames 4-5), a horizontal flare bar shows (frames 1-2), and smoke is still visible in frame 12.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

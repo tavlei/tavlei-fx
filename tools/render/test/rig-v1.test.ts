@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { PNG } from 'pngjs';
 import { createRunner, renderRun, type RunOutput, type Runner } from '../src/render';
 import { writeRun } from '../src/output';
-import { listJobs } from '../src/set';
+import { listJobs, withSeeds } from '../src/set';
 
 const fixtures = resolve(__dirname, '../../../spec/test/fixtures');
 const loopPath = join(fixtures, 'loop-min.json');
@@ -85,7 +85,23 @@ describe('rig v1', () => {
 describe('render:all set and renderers', () => {
   it('lists default element, overrides and the neutral fallback for each authored variant', () => {
     const jobs = listJobs(resolve(__dirname, '../../../effects'), 'projectile/orb');
-    expect(jobs.map((j) => j.rel).sort()).toEqual(['projectile/orb/toon/fire', 'projectile/orb/toon/ice', 'projectile/orb/toon/neutral']);
+    expect(jobs.map((j) => j.rel).sort()).toEqual([
+      'projectile/orb/realistic/lightning',
+      'projectile/orb/realistic/neutral',
+      'projectile/orb/toon/fire',
+      'projectile/orb/toon/ice',
+      'projectile/orb/toon/neutral',
+    ]);
+  });
+
+  it('--seeds N expands each job to seeds 1..N in <rel>/seed-<s> (the parity seed set)', () => {
+    const jobs = withSeeds(listJobs(resolve(__dirname, '../../../effects'), 'projectile/orb').filter((j) => j.element === 'fire'), 3);
+    expect(jobs.map((j) => [j.seed, j.rel])).toEqual([
+      [1, 'projectile/orb/toon/fire/seed-1'],
+      [2, 'projectile/orb/toon/fire/seed-2'],
+      [3, 'projectile/orb/toon/fire/seed-3'],
+    ]);
+    expect(() => withSeeds(jobs, 0)).toThrow();
   });
 
   it('--renderer webgpu renders the same dir layout as webgl', async () => {

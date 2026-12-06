@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:19:49.071Z",
+  "critic": "opus",
+  "fxHash": "5570230cd3131d9cf618b211fb28a6995bc0086ff6876848a1ef1ac0da1f7bc7",
+  "key": {
+    "id": "environment_loop/fireflies",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/fireflies",
+    "fixes": [
+      {
+        "change": "prewarm the emitter / random start offsets so frame 1 has the same count as frames 2-12 (frame 1 shows 5 flies vs ~25), hiding the loop seam",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "add a stepped blink: per-fly on/off brightness pulse with random phase and a 1-2 frame scale pop on light-up, instead of constant-brightness dots",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "remove or replace the green crescent particles (frames 3-12) that read as bites/moons, and give each fly a darker 1 px outer band so they read on the light bg instead of a soft grey halo",
+        "criterion": "readability",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "Frame 1 shows only 5 fireflies against ~20-30 in frames 2-12, so the loop visibly pops in. All flies sit at the same constant brightness with soft glow halos and no blink across frames 2-12, which reads as floating dots, not fireflies, and the crescent particles (3-12) add a shape that contradicts the round flies. On the light sheet the flies turn into pale grey-green smudges (1-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

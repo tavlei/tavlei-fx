@@ -90,7 +90,8 @@ namespace Tavlei.Fx.Core.Tests
                     var w = want[i];
                     var n = got.Nodes[i];
                     Assert.Equal(w["node"].Value<string>(), n.Node);
-                    if (n.Node != "ramp") { Assert.Same(src.Nodes[i], n); continue; }
+                    if (n.Node != "ramp") { Assert.Same(src.Nodes.Find(x => x.Node == n.Node), n); continue; }
+                    Assert.Equal(w["input"].Value<string>(), n.Input);
                     if (w["gradient"].Type == JTokenType.String) { Assert.True(n.ElementGradient); continue; }
                     var wg = Grad(w["gradient"]);
                     Assert.Equal(wg.Keys.Count, n.Gradient.Keys.Count);
@@ -100,7 +101,7 @@ namespace Tavlei.Fx.Core.Tests
                         Assert.Equal(wg.Keys[k].T, n.Gradient.Keys[k].T);
                         Assert.Equal(wg.Keys[k].A, n.Gradient.Keys[k].A);
                     }
-                    Assert.NotEqual(Hex(src.Nodes[i].Gradient.Keys[0]), Hex(n.Gradient.Keys[0])); // the source is not mutated
+                    Assert.NotEqual(Hex(src.Nodes.Find(x => x.Node == "ramp").Gradient.Keys[0]), Hex(n.Gradient.Keys[0])); // the source is not mutated
                 }
             }
             Assert.Null(Tint.Stack(null, ramp));

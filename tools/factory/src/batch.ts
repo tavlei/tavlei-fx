@@ -135,6 +135,15 @@ function elementDirs(base: string, first: string): string[] {
   return [...names.filter((n) => n === first), ...names.filter((n) => n !== first)];
 }
 
+/** Write back only the jobs this run changed onto a fresh read of the manifest, so a review recorded meanwhile survives. */
+function saveMerged(mPath: string, mine: BatchManifest, before: Map<string, string>): BatchManifest {
+  const fresh = readRecord(mPath, BatchManifest);
+  const changed = new Map(mine.jobs.filter((j) => before.get(kstr(j.key)) !== JSON.stringify(j)).map((j) => [kstr(j.key), j]));
+  const merged: BatchManifest = { ...fresh, jobs: fresh.jobs.map((j) => changed.get(kstr(j.key)) ?? j) };
+  writeRecord(mPath, merged);
+  return merged;
+}
+
 export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<RunResult> {
   const root = opts.root ?? repoRoot();
   const exec = opts.exec ?? realExec;
@@ -146,6 +155,8 @@ export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<
   const web = engineRoot(out, 'web');
   const rerun = engineRoot(out, 'web-rerun');
   const hasSrc = (j: BatchJob) => existsSync(join(root, variantPath(j.key).replace(/\.fx\.json$/, '.fx.ts')));
+  // Rebuild first, so a .fx.ts edited since the last run reaches .fx.json before staleness is judged and before rendering.
+  const built = m.jobs.some((j) => j.state !== 'skipped' && hasSrc(j)) ? exec('npm', ['run', 'fx:build'], { cwd: root }) : undefined;
   // A job is stale when its effect changed since its last render (or, for old manifests, since its last real review).
   const isStale = (j: BatchJob): boolean => {
     if (j.state === 'skipped' || !hasSrc(j)) return false;
@@ -154,15 +165,14 @@ export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<
     const last = j.renderedHash ?? loadReviews(root, j.key).filter((r) => !('error' in r.result)).pop()?.fxHash;
     return !!last && last !== fxHash(fxPath);
   };
+  // Snapshot to find which jobs this run changes: a `factory review` may write the manifest while we render.
+  const before = new Map(m.jobs.map((j) => [kstr(j.key), JSON.stringify(j)]));
   const work = m.jobs.filter((j) => ((j.state === 'briefed' || j.state === 'authored') && hasSrc(j)) || isStale(j));
 
-  if (work.length) {
-    const b = exec('npm', ['run', 'fx:build'], { cwd: root });
-    if (b.code !== 0) {
-      for (const j of work) Object.assign(j, { state: 'authored', note: `fix: fx:build failed: ${lastLines(b.out)}` });
-      writeRecord(mPath, m);
-      return { manifest: m, actions: work.map((j) => `${kstr(j.key)}: ${j.note}`) };
-    }
+  if (work.length && built && built.code !== 0) {
+    for (const j of work) Object.assign(j, { state: 'authored', note: `fix: fx:build failed: ${lastLines(built.out)}` });
+    m = saveMerged(mPath, m, before);
+    return { manifest: m, actions: work.map((j) => `${kstr(j.key)}: ${j.note}`) };
   }
   for (const j of work) {
     const fxPath = join(root, variantPath(j.key));
@@ -208,7 +218,7 @@ export async function runBatch(batch: string, opts: RunBatchOpts = {}): Promise<
       delete j.note;
     }
   }
-  writeRecord(mPath, m);
+  m = saveMerged(mPath, m, before);
 
   const filter = opts.filter ?? (m.localFilter === 'on' ? 'jev' : 'off');
   const filterLines: string[] = [];

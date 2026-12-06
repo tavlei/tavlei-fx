@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:51:16.932Z",
+  "critic": "opus",
+  "fxHash": "fe2e40eefedcda6827f0967fd3814de110b6a3ee27a9f74085249d6c18c9ded3",
+  "key": {
+    "id": "projectile/tracer",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/tracer",
+    "fixes": [
+      {
+        "change": "contact still has only 3-4 thin spark lines (frames 6-7): add a directional jet of 8-15 stretched streaks plus a 1-2 frame light",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "impact smoke is now a featureless round blur, esp. on light (frames 7-11): give it irregular turbulent edges and top-lit shading",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Round-1 scribble artefact is gone and the puff is darker (frames 7-11). The contact still has only a few spark lines (frames 6-7) and the puff is a round soft blob with no form (frames 8-11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T13:28:16.967Z",
+  "critic": "opus",
+  "fxHash": "2620d832735b4700fec215b45e42c6c528f4cb0e90b60828239c49dd2bd01760",
+  "key": {
+    "id": "zone/mine",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/mine",
+    "fixes": [
+      {
+        "change": "Drop the dark-brown interior fill on dark bg (f3-f12): it still reads as a plate; keep only rings, star and the dome.",
+        "criterion": "value_colour",
+        "layer": "tint/disc"
+      },
+      {
+        "change": "Add motion between blinks (f5-f6, f9-f10 are identical): a slow ring pulse or dash rotation.",
+        "criterion": "timing_weight",
+        "layer": "hold"
+      },
+      {
+        "change": "Get under the pc budget: 18 draw calls > 16 (budget check fails); merge the ring meshes or dash crescents.",
+        "criterion": "technical",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Better marker: dome with fuse spike, blink star with kick rings (f3, f7), and on light bg the interior is now clear (f3-f10 light). But on dark bg the inside is still a dark-brown plate with a star decal (f3-f12), the hold is static between blinks (f5-f6, f9-f10), and the light bg shows grey shadow rims (f5-f10 light). Budget check fails (18 draw calls).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

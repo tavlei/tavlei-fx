@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:34:52.777Z",
+  "critic": "opus",
+  "fxHash": "6a1e6e9ae5074cc1434e7d09e6e2569d221c90215d3bc1a8876b12fc8045262b",
+  "key": {
+    "id": "pickup/xp_orb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/xp_orb",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "All-7 reasons: R readable banded orb with core-first rings on both bgs but small (f5-f12); V one magenta crescent and a near-white core, but a single flat hue (f3-f12); T clear ring flash, settle and rising streaks (f1-f4) but crescent angle jumps between frames so spin is only half-read (f7-f8); L core, crescent, motes and streaks, no ground cue; S hard bands, streaks still slightly scratchy (f3-f4); Tc fixed: streaks now spawn above the rim (f2-f3) and the dark smudge is gone (f4, f9-f12), a faint pale crescent ghost remains on light bg (f10-f12 light).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

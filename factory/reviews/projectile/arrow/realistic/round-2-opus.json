@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:13:02.831Z",
+  "critic": "opus",
+  "fxHash": "ca0ca0d0dd6c4f2ae5674eb091c1a296b936299ac40fbe77ba87a174fd2fe7b0",
+  "key": {
+    "id": "projectile/arrow",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/arrow",
+    "fixes": [
+      {
+        "change": "The fire tint impact turns into a saturated red-orange blob (frames 7-8); pull it to desaturated blackbody and shorten it.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "The arrow head is tiny and dim in flight (frames 1-5); give the tip a little more value than the trail.",
+        "criterion": "readability",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The head is now a thin shaft, and the impact at frame 6 is the brightest frame, with sparks jetting down-left in frames 7-8. The fire tint impact becomes a saturated red-orange blob in frames 7-8. In flight the head is tiny and dimmer than its smoke trail (frames 1-5).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

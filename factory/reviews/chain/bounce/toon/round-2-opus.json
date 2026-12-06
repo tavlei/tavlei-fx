@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:15:29.724Z",
+  "critic": "opus",
+  "fxHash": "7bb3c8e1b7d61a4df3939c43419805e1d8f1e8774353bd96a45c7dcaf067c9e3",
+  "key": {
+    "id": "chain/bounce",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "chain/bounce",
+    "fixes": [
+      {
+        "change": "Taper each segment to a sharp point and vary width; the bolt is a constant-width tube with blunt square ends, reading as bent wire rather than lightning (f5-f9).",
+        "criterion": "style_fidelity",
+        "layer": "bolt"
+      },
+      {
+        "change": "Retract the bolt by shrinking or flickering segments out instead of leaving square-cut stubs (f10-f12), and remove the faint dark ground smudge under the end node (f6-f7).",
+        "criterion": "technical",
+        "layer": "bolt"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Improved: irregular segments, hit stars at nodes (f4-f6), thin forks (f5-f7), big end star (f7) and the white core now reads on the light bg. But each segment is a constant-width tube with blunt square ends (f5-f12), so it reads as bent wire, and the retract leaves square-cut stubs (f10-f12) plus a faint dark smudge under the end (f6-f7).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

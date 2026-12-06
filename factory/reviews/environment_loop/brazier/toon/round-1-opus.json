@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:59:55.860Z",
+  "critic": "opus",
+  "fxHash": "59532a5b5d4df35697aa14e03f1fdd3e1cada8634dd9a765df4d52f8b06beb6e",
+  "key": {
+    "id": "environment_loop/brazier",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/brazier",
+    "fixes": [
+      {
+        "change": "Dark-red upper flame licks: replace the thin vertical needle streaks with soft (blurred/stretched) edges by fat teardrop tongues with a hard alpha-clip edge; on the light sheet (frames 4, 6, 7, 11) they read as motion-blurred smears.",
+        "criterion": "style_fidelity",
+        "layer": null
+      },
+      {
+        "change": "Flat dark-red ellipse disc behind the base: shrink its width to about the flame width (it is ~1.5x wider in frames 2-9) or turn it into a readable bowl rim, so the silhouette reads as fire in a brazier rather than a fireball on a saucer.",
+        "criterion": "readability",
+        "layer": null
+      },
+      {
+        "change": "Intro ignite: give the cream blob of frame 1 a 2-3 band ramp and a short overshoot (scale up then settle by frame 2-3); in the outro keep the inner cream band one frame longer instead of the flat single-orange disc of frame 10.",
+        "criterion": "timing_weight",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The loop body (frames 2-9) is warm, banded and loops cleanly (seam IoU 0.94), with stars, lobed alpha smoke and a staggered outro (core gone by frame 10, licks frame 11, smoke last in frame 12). The upper licks are needle streaks with smeared edges (light frames 4, 6, 7), breaking the toon hard-edge rule, and the wide flat red disc (frames 2-9) dominates the base silhouette. Frame 1 is a flat cream blob with no band or overshoot, and frame 10 collapses to a flat orange disc.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits (ambient loop does not out-shine combat)",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

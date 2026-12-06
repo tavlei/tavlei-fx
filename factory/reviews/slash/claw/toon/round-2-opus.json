@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:04:49.331Z",
+  "critic": "opus",
+  "fxHash": "40418f37d907a42daf507bbf0a03588901d11301af173cf9ff22a93948c6c375",
+  "key": {
+    "id": "slash/claw",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/claw",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Three parallel rake marks read from frame 3 through frame 7 in one place, staggered like fingers, with flash and ring at frames 5-6 and puffs frames 8-12. The frame 2 wind-up previews the middle rake; the marks darken together at frame 7 as an outro. Light sheet keeps all three marks outlined.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

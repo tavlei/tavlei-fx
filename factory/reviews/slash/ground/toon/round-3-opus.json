@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:17:58.844Z",
+  "critic": "opus",
+  "fxHash": "f349c0c9a16968d85b7d7afc98d7145dd4422083043d712fa2c7b8059c891331",
+  "key": {
+    "id": "slash/ground",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/ground",
+    "fixes": [
+      {
+        "change": "End the cleave flat on a floor line under the contact; the blade is still an upright crescent in the air at frames 5-7.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Put the crack under the blade on the floor line and lead it forward; today the band trails back through the middle of the blade (frames 5-8).",
+        "criterion": "readability",
+        "layer": "crack"
+      },
+      {
+        "change": "Frame 1 is empty and frame 2 is a hairline; start the wind-up visibly on frame 1.",
+        "criterion": "timing_weight",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Frames 5-8 add a forward crack band, a ')' wave front and dust, which helps, but the blade at frames 5-7 stays an upright crescent and the crack runs at mid-blade height, so no floor contact reads. It still looks like a forward slash with a shock, not a ground slash.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

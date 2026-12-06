@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-05T15:56:23.813Z",
+  "critic": "opus",
+  "fxHash": "c890d7c15da04abad24a27eff0f64ce8e16b9434f1e1f4a0bead473ed03ee0ac",
+  "key": {
+    "id": "movement/jump",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/jump",
+    "fixes": [
+      {
+        "change": "Fade or shrink the ground ring out over 2-3 frames: full ring in frame 6, gone in frame 7.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Lift the telegraph ring above the dull dark teal of frames 1-2 and 5-6, or tie it to the burst; on light it reads as a grey plate outline.",
+        "criterion": "value_colour",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Anticipation ring shrinks (frames 1-2), then a crisp burst with speed lines and swirl crescents (3-5) and teardrop sparks fade last (9-12). The dull dark-teal ring is the same value as the body in frames 5-6 and drops out in frame 7; on light it is grey.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T14:18:35.494Z",
+  "critic": "opus",
+  "fxHash": "7ea545a0772dd85f9795d345c32e2a1beb0cc324d5aab4de2c61ad465c7985ed",
+  "key": {
+    "id": "pickup/heart",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/heart",
+    "fixes": [
+      {
+        "change": "the ring outro in frame 3 turns olive-brown; fade it in a lighter gold with lower opacity instead of darkening the hue",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "the idle hold (frames 6-12) is one heart plus hairline rays; add 3-5 small rising star sparks and a slow 2-band bob/squash on the heart",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The outlined gold heart reads clearly on both backgrounds in every frame, with a good white scale-pop in frame 1 and a ring in frames 2-3. The ring in frame 3 darkens to a muddy olive, and frames 6-12 are a near-static heart with thin rays that disappear on the light background.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

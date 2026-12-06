@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:20:32.168Z",
+  "critic": "opus",
+  "fxHash": "06e20696cd43b3a7195470c249d5c7245bcf88ed198256c0fa3cfbdda3908c21",
+  "key": {
+    "id": "impact_surface/bullet",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/bullet",
+    "fixes": [
+      {
+        "change": "still 2-3 spark lines (frames 2-3): add a 6-12 streak jet off the surface normal",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "the second puff is a featureless round blob (frames 5-11): merge it into the directional dust kick with turbulent edges",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Directional dust kick and chips read (frames 2-6). Sparks are still 2-3 lines (frames 2-3) and the second puff is a plain round blob (frames 5-11).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

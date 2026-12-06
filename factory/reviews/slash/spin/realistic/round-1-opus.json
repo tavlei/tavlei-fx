@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T22:25:19.188Z",
+  "critic": "opus",
+  "fxHash": "fc2f6e07e7b20c6e64c8802c8965ac4907e5010ee46ff352f59d1b20dcd80dd6",
+  "key": {
+    "id": "slash/spin",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/spin",
+    "fixes": [
+      {
+        "change": "Replace the closed crackled-brown elliptical disc (frames 3-5) with an open, tapered blade streak that erodes from the tail; the full ellipse reads as a gamey ring.",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Give the swing a near-white leading edge brighter than the dull grey-brown body at frames 3-4 so the peak is the brightest frame; drop the star-shaped flares in the lightning tint.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "Raise streak contrast on the light background (frames 3-5 nearly vanish) with darker alpha-blended body/dust and fewer dot-like sparks falling in frames 6-10.",
+        "criterion": "readability",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Frames 3-5 show a closed brown crackled ellipse that reads as a ring, not a blade, with the same crackle texture as slash/uppercut frame 4; no frame has a clear bright peak. On the light sheet frames 3-6 are washed out, and the lightning tint uses star-shaped flares (frames 2-5). Debris in frames 6-11 are dots, not streaks.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

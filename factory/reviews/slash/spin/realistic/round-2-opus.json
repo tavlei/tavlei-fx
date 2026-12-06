@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:12:54.868Z",
+  "critic": "opus",
+  "fxHash": "0dc73937046ac22a20416121eeffda9ad9a7f92c77992c03a7e638fe8e453af0",
+  "key": {
+    "id": "slash/spin",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/spin",
+    "fixes": [
+      {
+        "change": "The blade streak (frames 2-4) is small and lost in sparks and puffs; make one continuous swept streak the dominant shape and cut the spark count in frames 3-4.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "The dust puffs form an evenly spaced ring of round blobs (frames 5-8); vary their size and spacing and let them drift instead.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "The ring disc is gone, and the streak now has a white leading edge (frames 2-4); star flares are gone from the lightning tint. The streak is still small and buried under sparks and puffs in frames 3-4. The dust puffs form an even ring of round blobs in frames 5-8.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

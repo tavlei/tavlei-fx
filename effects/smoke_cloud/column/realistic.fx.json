@@ -1,0 +1,341 @@
+{
+  "defaultElement": "neutral",
+  "duration": 3,
+  "elements": {
+    "neutral": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.8,
+          "color": "#6b6b73",
+          "t": 0
+        },
+        {
+          "a": 0.5,
+          "color": "#6b6b73",
+          "t": 0.5
+        },
+        {
+          "a": 0,
+          "color": "#26262b",
+          "t": 1
+        }
+      ],
+      "id": "root",
+      "lifetime": [
+        0.9,
+        1.3
+      ],
+      "loop": false,
+      "maxParticles": 8,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": "soft_circle"
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 0.25,
+        "type": "circle"
+      },
+      "size": [
+        0.6,
+        0.8
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1,
+          1.4
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0.4,
+        0.8
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.05
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0.95,
+          "color": "#ffffff",
+          "t": 0.1
+        },
+        {
+          "a": 0.9,
+          "color": "#ffffff",
+          "t": 0.55
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 0.41152263374485587,
+      "id": "column",
+      "lifetime": 2.7,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "clip",
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/flipbooks/k6lite/smoke_column_r5_s704.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.8,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.55
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          1.2
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 28.981,
+        "mode": "fps",
+        "rows": 8
+      },
+      "velocity": [
+        0,
+        1.111111111111111,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#a8a8b0",
+          "t": 0
+        },
+        {
+          "a": 0.3,
+          "color": "#a8a8b0",
+          "t": 0.3
+        },
+        {
+          "a": 0,
+          "color": "#6b6b73",
+          "t": 1
+        }
+      ],
+      "id": "rolls",
+      "lifetime": [
+        1.1,
+        1.6
+      ],
+      "loop": false,
+      "maxParticles": 12,
+      "phase": "hold",
+      "rate": 6,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -1,
+        "texture": "soft_circle"
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 0.4,
+        "type": "circle"
+      },
+      "size": [
+        0.5,
+        0.7
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.6
+        ],
+        [
+          1,
+          1.5
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0.2,
+        0.4
+      ],
+      "velocity": [
+        0,
+        0.9,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.18,
+          "color": "#a8a8b0",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#a8a8b0",
+          "t": 1
+        }
+      ],
+      "id": "haze",
+      "lifetime": 1.6,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "dissipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.4,
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        0,
+        0.4,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "smoke_cloud/column",
+  "materials": {
+    "clip": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#1c1c20",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#6b6b73",
+              "t": 0.4
+            },
+            {
+              "a": 1,
+              "color": "#a8a8b0",
+              "t": 0.75
+            },
+            {
+              "a": 1,
+              "color": "#dcdce0",
+              "t": 1
+            }
+          ],
+          "input": "luma",
+          "node": "ramp"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.3,
+      "name": "release",
+      "start": 0
+    },
+    {
+      "end": 1.4,
+      "name": "hold",
+      "start": 0.3
+    },
+    {
+      "end": 3,
+      "name": "dissipation",
+      "start": 1.4
+    }
+  ],
+  "seed": 1,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "point"
+    ],
+    "intensity": "basic",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "smoke_cloud"
+  }
+}

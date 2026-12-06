@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T10:11:30.793Z",
+  "critic": "opus",
+  "fxHash": "87f15fc0201ebc694777e6cec3ac1fdcb9d5ae14c5119f258b362e4281e54491",
+  "key": {
+    "id": "slash/uppercut",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/uppercut",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "One wide blade rises from lower left to upper right over frames 3-7 with no crossing X; the flash at frame 5 and sparks shooting upward at frames 6-8 sell the upward cut. Frames 1-2 are empty and frame 4 shows a slight double blade, so timing is only acceptable; holy light sheet keeps the outlined blade.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

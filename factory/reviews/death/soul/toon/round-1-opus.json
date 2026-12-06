@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:19:47.525Z",
+  "critic": "opus",
+  "fxHash": "6761931e4fd635b293b393fd2c47ed23abfdbe4014aeaecaa46c79807971164c",
+  "key": {
+    "id": "death/soul",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/soul",
+    "fixes": [
+      {
+        "change": "replace the soft blurred ring edge and the grey dark halo it leaves on light bg (frames 3-4) with a hard-stepped 2-band ring mask, no dark under-shadow",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "make the soul read as a soul, not a rigid map-pin cone: add a slow sway/squash and a wavy tapered tail instead of the straight spike (frames 5-11), and raise the dark element's inner value so the brightest part is the head, not the rim",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "holy element: darken the outer band/outline so the pale-yellow cone keeps contrast on light bg (frames 5-11); dark element: lighten smoke band on light bg (frames 5-6 go grey)",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "Clear sequence: ring telegraph (1), white flash with scale pop (2), soul rises and shrinks to nothing (3-11), clean end (12). The ring is soft-edged and leaves a muddy grey halo on the light sheet (3-4), and the core is a stiff inverted spike that reads like a map pin rather than a soul (5-9), with the dark element's brightest value on the rim instead of the head (5-9). Holy element washes out on the light sheet (5-11, smoke 5-6 goes beige-grey).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

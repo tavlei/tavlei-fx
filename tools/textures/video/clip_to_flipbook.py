@@ -16,6 +16,11 @@ Alpha: the clip is read as "emission over black" (premultiplied colour). Each ch
 (c' / alpha). So the atlas looks the same alpha-blended as the clip looks added over black. The black level must
 be set from the clip's own border noise (see "border_luma_p99" in the sidecar stats).
 
+v2 (--key soft, see key_rgba): a soft key on a max/luma mix drops the dim dark-red glow video models paint around
+fire; low-alpha colour is a bright glow (no dark fringe on light backgrounds), --shade keeps the clip's greys in
+opaque smoke. --border-fade fades on a rounded square (the cell's shape, not a circle); --follow makes that fade eat
+thin wisps first so overflowing smoke ends in its own curls; --tail-fade fades the last frames out.
+
 Loop: --loop --crossfade K takes frames + K extra frames after --end and blends the tail into the head; the
 sidecar reports the seam error (mean abs diff of last->first frame) before and after, relative to the median
 step between neighbouring frames (1.0 = the seam is as smooth as an ordinary frame step).
@@ -82,6 +87,67 @@ def edge_fade(rgba: np.ndarray, start: float) -> np.ndarray:
     m = 1.0 - t * t * (3 - 2 * t)
     out = rgba.copy()
     out[..., 3] *= m
+    return out
+
+
+def _smoothstep(t: np.ndarray) -> np.ndarray:
+    t = np.clip(t, 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def key_rgba(frames: np.ndarray, black: float = 0.13, knee: float = 0.25, shade: float = 0.0, luma_mix: float = 0.5) -> np.ndarray:
+    """v2 key. frames uint8 [...,3] over black -> float32 straight-alpha RGBA in [0,1].
+
+    Alpha: a soft key on v = mix(max(r,g,b), luma, luma_mix): 0 below `black`, a smoothstep up to 1 at `black + knee`.
+    The luma share keys out the dim, saturated dark-red glow that video models paint around fire (max alone keeps it
+    as a red film); the knee gives a soft matte that follows the content instead of a hard threshold.
+    Colour: hue at full value (glow: lightens any background, so no dark fringe), blended towards the clip's own
+    shading (premultiplied colour / alpha) by `shade` where alpha is high and colour is unsaturated (smoke keeps its
+    greys, the red glow around fire never turns into a dark fringe)."""
+    c = frames.astype(np.float32) / 255.0
+    luma = 0.2126 * c[..., 0] + 0.7152 * c[..., 1] + 0.0722 * c[..., 2]
+    v = (1.0 - luma_mix) * c.max(axis=-1) + luma_mix * luma
+    a = _smoothstep((v - black) / max(1e-6, knee))
+    cp = np.clip((c - black) / max(1e-6, 1.0 - black), 0.0, 1.0)
+    hue = np.clip(cp / np.maximum(cp.max(axis=-1, keepdims=True), 1e-4), 0.0, 1.0)
+    shaded = np.clip(cp / np.maximum(a[..., None], 1e-4), 0.0, 1.0)
+    mx = cp.max(axis=-1)
+    sat = np.where(mx > 1e-4, (mx - cp.min(axis=-1)) / np.maximum(mx, 1e-4), 0.0)
+    u = (shade * _smoothstep((a - 0.1) / 0.4) * (1.0 - sat))[..., None]  # saturated glow stays bright
+    rgb = np.where(a[..., None] > 0.0, hue * (1.0 - u) + shaded * u, 0.0)
+    return np.concatenate([rgb, a[..., None]], axis=-1).astype(np.float32)
+
+
+def border_fade(rgba: np.ndarray, band: float, p: float = 8.0, follow: float = 0.0) -> np.ndarray:
+    """Fade alpha to 0 at the cell border over the outer `band` (fraction of the half-cell), on a rounded square
+    (superellipse |x|^p + |y|^p, the cell's own shape), so no circle is cut into the content.
+
+    `follow` (0..1) makes the fade follow the content: in the band, a density threshold rises towards the border
+    (alpha' = (alpha - t) / (1 - t), t = follow * (1 - m)), so thin wisps go first and the dense parts keep their own
+    outline; a clip whose smoke runs past the frame ends in its own curls, not along a straight line."""
+    h, w = rgba.shape[1:3]
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    nx, ny = np.abs((x + 0.5) / w * 2 - 1), np.abs((y + 0.5) / h * 2 - 1)
+    r = (nx**p + ny**p) ** (1.0 / p)
+    m = 1.0 - _smoothstep((r - (1.0 - band)) / max(1e-6, band))
+    out = rgba.copy()
+    a = out[..., 3]
+    if follow > 0:
+        t = follow * (1.0 - m)
+        a = np.clip((a - t) / np.maximum(1.0 - t, 1e-4), 0.0, 1.0) * m
+    else:
+        a = a * m
+    out[..., 3] = a
+    return out
+
+
+def tail_fade(rgba: np.ndarray, frac: float) -> np.ndarray:
+    """Ramp alpha to 0 over the last `frac` of the frames (a clip cut before its smoke has thinned out)."""
+    n = len(rgba)
+    k = int(round(frac * n))
+    out = rgba.copy()
+    for j in range(k):
+        out[n - k + j, ..., 3] *= float(_smoothstep(np.float32(1.0 - (j + 1) / k)))
     return out
 
 
@@ -179,6 +245,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cy", type=float, default=0.5)
     ap.add_argument("--black", type=float, default=0.04, help="black level clamp, 0-1")
     ap.add_argument("--alpha-gamma", type=float, default=1.0)
+    ap.add_argument("--key", choices=["max", "soft"], default="max", help="max: v1 (alpha = max channel); soft: key_rgba (v2)")
+    ap.add_argument("--knee", type=float, default=0.25, help="soft key: alpha ramps from --black to --black + knee")
+    ap.add_argument("--shade", type=float, default=0.0, help="soft key: 0 = glow colour, 1 = the clip's own shading")
+    ap.add_argument("--luma-mix", type=float, default=0.5, help="soft key: share of luma in the key value (rest: max channel)")
+    ap.add_argument("--border-fade", type=float, default=None, help="rounded-square alpha fade over this outer fraction of the half-cell")
+    ap.add_argument("--follow", type=float, default=0.0, help="border fade follows the content density (0..1), see border_fade")
+    ap.add_argument("--tail-fade", type=float, default=None, help="fade alpha out over this last fraction of the frames")
     ap.add_argument("--edge-fade", type=float, default=None, help="radial alpha fade from this fraction of the half-cell to the edge, e.g. 0.8")
     ap.add_argument("--loop", action="store_true")
     ap.add_argument("--crossfade", type=int, default=0, help="frames of loop crossfade (needs --loop)")
@@ -223,9 +296,16 @@ def main(argv: list[str] | None = None) -> int:
         work = seq[:n_src]
 
     idx = pick(len(work), n_cells)
-    rgba = to_rgba(work[idx], a.black, a.alpha_gamma)
+    if a.key == "soft":
+        rgba = key_rgba(work[idx], a.black, a.knee, a.shade, a.luma_mix)
+    else:
+        rgba = to_rgba(work[idx], a.black, a.alpha_gamma)
     if a.edge_fade is not None:
         rgba = edge_fade(rgba, a.edge_fade)
+    if a.border_fade is not None:
+        rgba = border_fade(rgba, a.border_fade, follow=a.follow)
+    if a.tail_fade is not None:
+        rgba = tail_fade(rgba, a.tail_fade)
     cells = resize_cells(rgba, a.cell)
     sheet = atlas(cells, a.cols, a.rows)
 
@@ -251,6 +331,11 @@ def main(argv: list[str] | None = None) -> int:
             "alpha_gamma": a.alpha_gamma,
             "crossfade": k,
             "edge_fade": a.edge_fade,
+            "key": a.key,
+            **({"knee": a.knee, "shade": a.shade, "luma_mix": a.luma_mix} if a.key == "soft" else {}),
+            "border_fade": a.border_fade,
+            "follow": a.follow,
+            "tail_fade": a.tail_fade,
         },
         "stats": stats,
     }
@@ -278,6 +363,8 @@ def main(argv: list[str] | None = None) -> int:
         "ai_generated": True,
         "date": dt.date.today().isoformat(),
     }
+    if meta.get("negative_prompt"):
+        prov["generator"]["negative_prompt"] = meta["negative_prompt"]
     a.out.with_suffix(".provenance.json").write_text(json.dumps(prov, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"atlas": str(png), "fps": out_fps, **stats}))
     return 0

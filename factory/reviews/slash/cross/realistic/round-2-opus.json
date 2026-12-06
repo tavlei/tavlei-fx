@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-05T23:12:56.835Z",
+  "critic": "opus",
+  "fxHash": "b7a0d9c7aa8213f26b3189982d9258994ebc1cae4d6a589ab07120464879ea74",
+  "key": {
+    "id": "slash/cross",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/cross",
+    "fixes": [
+      {
+        "change": "Both strokes are still ruler-straight with uniform width (frames 2-5); add a slight curve and taper toward the ends.",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "The two round debris dots drifting in frames 7-11 read as dots; make them short streaks that fall under gravity.",
+        "criterion": "style_fidelity",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The strokes are now offset in time (frames 2-4) and erode by frame 7, and the fire tint's red blob is gone. The strokes are still perfectly straight and uniform in width. Two round debris dots float slowly through frames 7-11.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T19:07:49.523Z",
+  "critic": "opus",
+  "fxHash": "bf6197a77d54e9efbd36f3654bff97c3c941ebcc7e8fe243b375deedf46f3bc1",
+  "key": {
+    "id": "status/madness",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/madness",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Readability 7: the swirl with an eye (frames 1-11) now reads as madness, not fire. Value 7: warm core, darker red crosses. Timing 7: flash at 1, ring 2-3, hold, collapse to smoke at 11-12. Layering 7: core, ring, crosses, sparks and smoke residue. Style 7: banded swirl, though the soft glow halo (frames 4-10) is a little smooth. Technical 7: the ring now steps dark over frames 2-3 and is gone at 4.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

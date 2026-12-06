@@ -1,0 +1,275 @@
+[
+ {
+  "id": "steam_jet_r4g2d",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a jet of pale grey-white steam shooting upward from one point, made of distinct rounded curls and tiny droplets. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a narrow jet shoots up, then it widens into separate rolling curls with dark gaps between them, finally the curls thin out and disappear completely into the black. Delicate translucent curls with a grey-blue tint, fine wispy edges, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0
+ },
+ {
+  "id": "steam_jet_r4g2n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a jet of pale grey-white steam shooting upward from one point, made of distinct rounded curls and tiny droplets. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a narrow jet shoots up, then it widens into separate rolling curls with dark gaps between them, finally the curls thin out and disappear completely into the black. Delicate translucent curls with a grey-blue tint, fine wispy edges, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "steam_jet_r4g3n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a jet of pale grey-white steam shooting upward from one point, made of distinct rounded curls and tiny droplets. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a narrow jet shoots up, then it widens into separate rolling curls with dark gaps between them, finally the curls thin out and disappear completely into the black. Delicate translucent curls with a grey-blue tint, fine wispy edges, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "steam_jet_r4g5n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a jet of pale grey-white steam shooting upward from one point, made of distinct rounded curls and tiny droplets. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a narrow jet shoots up, then it widens into separate rolling curls with dark gaps between them, finally the curls thin out and disappear completely into the black. Delicate translucent curls with a grey-blue tint, fine wispy edges, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 5.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "steam_puff_r4g2d",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single puff of pale grey steam made of several separate rounded curls, translucent, with a faint blue tint. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small puff leaves the centre, then it rises and unfolds in slow curls with dark gaps between them, finally it thins into wisps and disappears completely into the black. Delicate translucent curls, soft side light, fine wispy edges, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0
+ },
+ {
+  "id": "steam_puff_r4g2n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single puff of pale grey steam made of several separate rounded curls, translucent, with a faint blue tint. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small puff leaves the centre, then it rises and unfolds in slow curls with dark gaps between them, finally it thins into wisps and disappears completely into the black. Delicate translucent curls, soft side light, fine wispy edges, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "steam_puff_r4g3n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single puff of pale grey steam made of several separate rounded curls, translucent, with a faint blue tint. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small puff leaves the centre, then it rises and unfolds in slow curls with dark gaps between them, finally it thins into wisps and disappears completely into the black. Delicate translucent curls, soft side light, fine wispy edges, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "steam_puff_r4g5n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single puff of pale grey steam made of several separate rounded curls, translucent, with a faint blue tint. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small puff leaves the centre, then it rises and unfolds in slow curls with dark gaps between them, finally it thins into wisps and disappears completely into the black. Delicate translucent curls, soft side light, fine wispy edges, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 5.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "snow_puff_r4g2d",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a puff of fine white powder snow made of tiny separate glittering flakes with soft airy curls. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small puff leaves the centre, then it billows into soft curls of glittering snow, finally the flakes drift apart and disappear completely into the black. Tiny distinct flakes with dark gaps, soft cool light, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0
+ },
+ {
+  "id": "snow_puff_r4g2n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a puff of fine white powder snow made of tiny separate glittering flakes with soft airy curls. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small puff leaves the centre, then it billows into soft curls of glittering snow, finally the flakes drift apart and disappear completely into the black. Tiny distinct flakes with dark gaps, soft cool light, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "snow_puff_r4g3n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a puff of fine white powder snow made of tiny separate glittering flakes with soft airy curls. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small puff leaves the centre, then it billows into soft curls of glittering snow, finally the flakes drift apart and disappear completely into the black. Tiny distinct flakes with dark gaps, soft cool light, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "snow_puff_r4g5n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a puff of fine white powder snow made of tiny separate glittering flakes with soft airy curls. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small puff leaves the centre, then it billows into soft curls of glittering snow, finally the flakes drift apart and disappear completely into the black. Tiny distinct flakes with dark gaps, soft cool light, no bright core. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 5.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "leaves_gust_r4g2d",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: about thirty green and golden autumn leaves whirled up by wind from one point, each leaf a clearly shaped separate leaf. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First the leaves lift from the centre, then they swirl outward in a loose spiral, finally they drift away and disappear completely into the black. Each leaf shows its shape and veins, soft warm light, large dark gaps between the leaves. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0
+ },
+ {
+  "id": "leaves_gust_r4g2n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: about thirty green and golden autumn leaves whirled up by wind from one point, each leaf a clearly shaped separate leaf. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First the leaves lift from the centre, then they swirl outward in a loose spiral, finally they drift away and disappear completely into the black. Each leaf shows its shape and veins, soft warm light, large dark gaps between the leaves. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "leaves_gust_r4g3n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: about thirty green and golden autumn leaves whirled up by wind from one point, each leaf a clearly shaped separate leaf. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First the leaves lift from the centre, then they swirl outward in a loose spiral, finally they drift away and disappear completely into the black. Each leaf shows its shape and veins, soft warm light, large dark gaps between the leaves. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "leaves_gust_r4g5n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: about thirty green and golden autumn leaves whirled up by wind from one point, each leaf a clearly shaped separate leaf. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First the leaves lift from the centre, then they swirl outward in a loose spiral, finally they drift away and disappear completely into the black. Each leaf shows its shape and veins, soft warm light, large dark gaps between the leaves. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 5.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "shockwave_ring_r4g2d",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin flat ring of pale brown dust and fine grit racing outward along the ground, seen from directly above, empty circle inside. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a tiny bright point appears at the centre, then a ring of dust expands outward from it with a ragged outer edge, finally the ring thins out and disappears completely into the black. Fine grainy ring with dark gaps, soft light, nothing inside the ring. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0
+ },
+ {
+  "id": "shockwave_ring_r4g2n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin flat ring of pale brown dust and fine grit racing outward along the ground, seen from directly above, empty circle inside. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a tiny bright point appears at the centre, then a ring of dust expands outward from it with a ragged outer edge, finally the ring thins out and disappears completely into the black. Fine grainy ring with dark gaps, soft light, nothing inside the ring. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "shockwave_ring_r4g3n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin flat ring of pale brown dust and fine grit racing outward along the ground, seen from directly above, empty circle inside. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a tiny bright point appears at the centre, then a ring of dust expands outward from it with a ragged outer edge, finally the ring thins out and disappears completely into the black. Fine grainy ring with dark gaps, soft light, nothing inside the ring. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "shockwave_ring_r4g5n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin flat ring of pale brown dust and fine grit racing outward along the ground, seen from directly above, empty circle inside. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a tiny bright point appears at the centre, then a ring of dust expands outward from it with a ragged outer edge, finally the ring thins out and disappears completely into the black. Fine grainy ring with dark gaps, soft light, nothing inside the ring. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 5.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "dark_smoke_puff_r4g2d",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single puff of dark grey smoke built from many separate rolling curls, each curl with a lighter rim. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small dense puff leaves the centre, then it unfolds into slow turbulent curls with dark gaps between them, finally it thins into wisps and disappears completely into the black. Soft top light that picks out every curl, fine wispy edges, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0
+ },
+ {
+  "id": "dark_smoke_puff_r4g2n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single puff of dark grey smoke built from many separate rolling curls, each curl with a lighter rim. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small dense puff leaves the centre, then it unfolds into slow turbulent curls with dark gaps between them, finally it thins into wisps and disappears completely into the black. Soft top light that picks out every curl, fine wispy edges, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "dark_smoke_puff_r4g3n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single puff of dark grey smoke built from many separate rolling curls, each curl with a lighter rim. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small dense puff leaves the centre, then it unfolds into slow turbulent curls with dark gaps between them, finally it thins into wisps and disappears completely into the black. Soft top light that picks out every curl, fine wispy edges, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "dark_smoke_puff_r4g5n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single puff of dark grey smoke built from many separate rolling curls, each curl with a lighter rim. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small dense puff leaves the centre, then it unfolds into slow turbulent curls with dark gaps between them, finally it thins into wisps and disappears completely into the black. Soft top light that picks out every curl, fine wispy edges, empty dark centre. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 5.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "dark_smoke_column_loop_r4g2d",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin column of dark grey smoke rising straight up from one point, curling into separate slow wisps. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The smoke rises steadily and the wisps peel off to both sides and fade into the black before the top edge. The motion repeats steadily at constant size, the last second looks like the first. Soft top light, fine wispy edges, dark gaps between the wisps. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0
+ },
+ {
+  "id": "dark_smoke_column_loop_r4g2n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin column of dark grey smoke rising straight up from one point, curling into separate slow wisps. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The smoke rises steadily and the wisps peel off to both sides and fade into the black before the top edge. The motion repeats steadily at constant size, the last second looks like the first. Soft top light, fine wispy edges, dark gaps between the wisps. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "dark_smoke_column_loop_r4g3n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin column of dark grey smoke rising straight up from one point, curling into separate slow wisps. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The smoke rises steadily and the wisps peel off to both sides and fade into the black before the top edge. The motion repeats steadily at constant size, the last second looks like the first. Soft top light, fine wispy edges, dark gaps between the wisps. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ },
+ {
+  "id": "dark_smoke_column_loop_r4g5n",
+  "seeds": [
+   701,
+   702
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a thin column of dark grey smoke rising straight up from one point, curling into separate slow wisps. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The smoke rises steadily and the wisps peel off to both sides and fade into the black before the top edge. The motion repeats steadily at constant size, the last second looks like the first. Soft top light, fine wispy edges, dark gaps between the wisps. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 5.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed"
+ }
+]

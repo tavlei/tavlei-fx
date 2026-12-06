@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:51:17.559Z",
+  "critic": "opus",
+  "fxHash": "f88285411fe08f19b5ebad7cc31739889e2486c623a4a28cf7cfbf214589a7ce",
+  "key": {
+    "id": "cast/hand_flash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/hand_flash",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Audit faults are gone: f4 is a clean white 6-ray flash, the f5 star has a near-white core band and is the brightest frame, and the maroon blob is now a small light puff that dies before the ring (f8-f10). Value is held at 6 by the dark element, whose f5 star core and f8-f10 puff are near-black, so its peak is its darkest value. Technical 7 not higher: the ring is still full size at f10 and gone at f11, a hard cut at the end.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
