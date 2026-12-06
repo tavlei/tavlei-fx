@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:27:50.800Z",
+  "critic": "opus",
+  "fxHash": "c70fa1862f27850f50615896141ea4927825d9b68a1b9d107d891c5c6bb724d6",
+  "key": {
+    "id": "magic_circle/ground",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/ground",
+    "fixes": [
+      {
+        "change": "raise the centre fill value above the outer ring band so the brightest value sits in the middle, not on the white inner ring of frames 5, 7, 9",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "add a 2-3 frame size overshoot on spawn (frame 2 should be larger than frame 3 and then settle); today frames 2-3 are the same size",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "replace the soft feathered outer rim (visible on light bg frames 2-10) with a hard alpha-clipped edge",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Readable rune disc on both backgrounds and a clear grow-in (frame 1) and shrink-out (frames 11-12), but the outer rim stays feathered/soft on every frame (light sheet 2-10). The brightest element is the white inner ring that blinks on frames 5, 7, 9, while the centre square stays the same mid purple as the outer band, so focus is not at the centre. No scale overshoot: frames 2 and 3 are the same size, and the loop body (frames 2-10) has little motion beyond that ring blink and a few sparks.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
