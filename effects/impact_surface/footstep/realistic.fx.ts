@@ -1,8 +1,9 @@
 // impact_surface/footstep, realistic (basic, physical): a boot landing on dry ground. No flash, no light, no sparks:
 // the whole effect stays low and close to the ground. A flat skirt of grey-brown dust pushed out sideways from under the
 // sole and kicked back along the step (to the left), a low generated dust puff (Kandinsky 6 Lite video -> 4x4 flipbook,
-// textures/flipbooks/k6lite/smoke_puff_s21.png, white, over the plain dust body) rolling back and settling, a spray of
-// fine grit and a few small pebbles flicked back that drop within a hand's height and skip once, a faint haze that
+// textures/flipbooks/k6lite/smoke_puff_s21.png, white, over the plain dust body) rolling back and settling, a flat
+// dust sheet and low dust streaks skidding out in the first frames (no round blob), fine grit and a few angular chips
+// flicked back that hop, land and settle, a faint haze that
 // settles last, and a soft dark print pressed into the ground. Small, low saturation, no rings. Numbers are
 // art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -43,9 +44,9 @@ const emitters: Emitter[] = [
     // Skirt: the dust squeezed out from under the sole, a flat band of soft lumps rolling out low and backwards, with
     // a few going forward; gravity pulls it back down, so it stays flat and wide rather than a dome.
     id: 'skirt', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 14,
-    lifetime: [0.8, 1.05], speed: [0.15, 0.55], size: [0.36, 0.56], bursts: [{ time: 0, count: 9 }, { time: 0.04, count: 5 }], rotation: [0, 360],
+    lifetime: [0.8, 1.05], speed: [0.25, 0.65], size: [0.4, 0.6], bursts: [{ time: 0.02, count: 9 }, { time: 0.05, count: 5 }], rotation: [0, 360],
     shape: { type: 'circle', radius: 0.12 }, space: 'world', velocity: [BACK * 0.75, 0.25, 0], gravity: 0.6,
-    colorOverLifetime: [{ t: 0, color: DUST[1], a: 0.6 }, { t: 0.25, color: DUST[0], a: 0.45 }, { t: 0.7, color: DUST[0], a: 0.2 }, { t: 1, color: DUST[0], a: 0 }],
+    colorOverLifetime: [{ t: 0, color: DUST[1], a: 0.2 }, { t: 0.12, color: DUST[1], a: 0.62 }, { t: 0.3, color: DUST[0], a: 0.55 }, { t: 0.7, color: DUST[0], a: 0.26 }, { t: 1, color: DUST[0], a: 0 }],
     sizeOverLifetime: [[0, 0.5], [0.25, 0.9], [1, 1.35]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'soft' },
   },
@@ -55,37 +56,49 @@ const emitters: Emitter[] = [
     id: 'kick', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 3, bursts: [{ time: 0.01, count: 3 }],
     lifetime: [0.95, 1.15], speed: [0.1, 0.45], size: [0.7, 0.95], rotation: [-30, 30],
     shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [BACK * 0.85, 0.4, 0], gravity: 0.7,
-    colorOverLifetime: [{ t: 0, color: '#ffffff', a: 0.07 }, { t: 0.25, color: '#ffffff', a: 0.055 }, { t: 0.7, color: '#ffffff', a: 0.025 }, { t: 1, color: '#ffffff', a: 0 }],
+    colorOverLifetime: [{ t: 0, color: '#ffffff', a: 0.025 }, { t: 0.25, color: '#ffffff', a: 0.035 }, { t: 0.7, color: '#ffffff', a: 0.025 }, { t: 1, color: '#ffffff', a: 0 }],
     sizeOverLifetime: [[0, 0.3], [0.3, 0.85], [1, 1.15]],
     textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
     render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
   },
   {
-    // Lit tops: the light upper side of the fresh dust right at the kick, the lightest value, gone by mid-life.
-    id: 'lit', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
-    lifetime: [0.3, 0.42], speed: [0.2, 0.5], size: [0.22, 0.32], bursts: [{ time: 0, count: 4 }], rotation: [0, 360],
-    shape: { type: 'circle', radius: 0.06 }, space: 'world', velocity: [BACK * 0.7, 0.5, 0], gravity: 1.2,
-    colorOverLifetime: [{ t: 0, color: DUST[2], a: 0.7 }, { t: 0.4, color: DUST[2], a: 0.45 }, { t: 1, color: DUST[1], a: 0 }],
-    sizeOverLifetime: [[0, 0.75], [0.4, 0.95], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'soft' },
+    // Kick sheet: the first puff of dust squeezed flat out from under the sole, lying on the ground and spreading wide
+    // and low in the first frames (horizontal, so it reads as a low flat fan, never a round blob); it thins out as the
+    // skirt and the puff take over.
+    id: 'sheet', phase: 'impact', anchor: 'target', ...once, bursts: [{ time: 0, count: 1 }], space: 'world',
+    lifetime: 0.6, size: 1.0, rotation: 0, velocity: [BACK * 0.25, 0, 0],
+    colorOverLifetime: [{ t: 0, color: DUST[2], a: 0.4 }, { t: 0.12, color: DUST[1], a: 0.5 }, { t: 0.5, color: DUST[0], a: 0.22 }, { t: 1, color: DUST[0], a: 0 }],
+    sizeOverLifetime: [[0, 0.45], [0.25, 0.95], [1, 1.3]],
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
+  },
+  {
+    // Kick streaks: low tongues of dust shot out sideways along the ground (mostly back off the heel), drawn out along
+    // their motion so the first frames read as a flat skid of dust; the lit top of the fresh dust is the lightest value.
+    id: 'lit', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 6,
+    lifetime: [0.3, 0.42], speed: [0.4, 0.9], size: [0.26, 0.36], bursts: [{ time: 0, count: 6 }], rotation: [0, 360],
+    shape: { type: 'circle', radius: 0.08 }, space: 'world', velocity: [BACK * 1.3, 0.12, 0], gravity: 0.5,
+    colorOverLifetime: [{ t: 0, color: DUST[2], a: 0.28 }, { t: 0.25, color: DUST[1], a: 0.26 }, { t: 1, color: DUST[1], a: 0 }],
+    sizeOverLifetime: [[0, 0.7], [0.4, 1], [1, 1.25]],
+    render: { mode: 'stretched', stretch: 0.16, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'soft' },
   },
   {
     // Grit: fine sand flicked back off the heel in a low fan, dropping within a hand's height and skidding.
     id: 'grit', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 26,
-    lifetime: [0.4, 0.6], speed: [0.4, 1.3], size: [0.022, 0.034], bursts: [{ time: 0, count: 14 }, { time: 0.03, count: 8 }],
+    lifetime: [0.4, 0.6], speed: [0.4, 1.3], size: [0.024, 0.036], bursts: [{ time: 0.01, count: 14 }, { time: 0.04, count: 8 }],
     shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [BACK * 1.9, 1.5, 0], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.2, dampen: 0.7, lifetimeLoss: 0.3 },
-    colorOverLifetime: [{ t: 0, color: DUST[2], a: 1 }, { t: 0.3, color: DUST[1], a: 1 }, { t: 0.8, color: P[1], a: 1 }, { t: 1, color: P[0], a: 0 }],
+    colorOverLifetime: [{ t: 0, color: DUST[1], a: 0.9 }, { t: 0.3, color: DUST[1], a: 0.9 }, { t: 0.8, color: P[1], a: 0.8 }, { t: 1, color: P[1], a: 0 }],
     render: { mode: 'stretched', stretch: 0.035, texture: 'streak', blend: 'alpha', intensity: 1 },
   },
   {
-    // Pebbles: a few small angular stones flicked back, which skip once and stop.
-    id: 'pebbles', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.65, 0.85], speed: [0.3, 0.7], size: [0.06, 0.09], bursts: [{ time: 0, count: 5 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [BACK * 1.4, 1.8, 0], gravity: 9.8,
-    collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0.1 },
-    colorOverLifetime: [{ t: 0, color: DUST[1], a: 1 }, { t: 0.3, color: P[1], a: 1 }, { t: 0.85, color: P[0], a: 1 }, { t: 1, color: P[0], a: 0 }],
-    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1 },
+    // Chips: a handful of small angular grit chips flicked back and low off the heel; they hop, land, skid a little,
+    // settle and fade by frame 6. A mid value, so they read on both a dark and a light ground.
+    id: 'pebbles', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
+    lifetime: [0.6, 0.8], speed: [0.35, 0.9], size: [0.07, 0.1], bursts: [{ time: 0, count: 4 }, { time: 0.02, count: 3 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.06 }, space: 'world', velocity: [BACK * 1.2, 1.5, 0], gravity: 9.8,
+    collision: { plane: 'ground', bounce: 0.25, dampen: 0.75, lifetimeLoss: 0 },
+    colorOverLifetime: [{ t: 0, color: '#c4b098', a: 1 }, { t: 0.35, color: '#9a8670', a: 1 }, { t: 0.75, color: '#7a6654', a: 1 }, { t: 1, color: '#6a5848', a: 0 }],
+    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
   },
 ];
 

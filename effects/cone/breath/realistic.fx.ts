@@ -45,6 +45,7 @@ const LOOKS: Record<El, Record<string, Gradient>> = {
     flecks: g([0, '#f2fcff', 0], [0.1, '#f2fcff', 1], [0.6, '#b5ebf7', 0.9], [1, '#5ec4e6', 0]),
     drops: g([0, '#d0f0fa', 1], [0.3, '#5ec4e6', 1], [0.8, '#2a6f9c', 0.95], [1, '#2a6f9c', 0]),
     exhale: g([0, '#f8feff', 0.95], [0.3, '#c8e6f2', 0.85], [0.7, '#7aa4bc', 0.5], [1, '#5a7c92', 0]),
+    sheath: g([0, '#3a5c74', 0], [0.12, '#3a5c74', 0.3], [0.35, '#3a5c74', 0.55], [0.7, '#36546a', 0.42], [1, '#3a5468', 0]),
   },
   poison: {
     residue: g([0, '#5a6a2e', 0], [0.4, '#5a6a2e', 0], [0.55, '#5a6a2e', 0.55], [0.78, '#56622e', 0.4], [1, '#5a6238', 0]),
@@ -59,6 +60,7 @@ const LOOKS: Record<El, Record<string, Gradient>> = {
     core: g([0, '#ffffff', 0], [0.1, '#f4fcff', 0.9], [0.5, '#c8ecfc', 0.75], [1, '#8ed0f7', 0]),
     spray: g([0, '#eefaff', 0], [0.06, '#eefaff', 1], [0.3, '#a8dcf8', 1], [0.7, '#2f8fe6', 0.95], [1, '#1650b0', 0]),
     exhale: g([0, '#f4fcff', 0.9], [0.3, '#b8e2f8', 0.75], [0.7, '#5a98cc', 0.4], [1, '#3a6a98', 0]),
+    sheath: g([0, '#285684', 0], [0.12, '#285684', 0.3], [0.35, '#285684', 0.52], [0.7, '#24507a', 0.38], [1, '#2a5070', 0]),
   },
   wind: {
     residue: g([0, '#857f72', 0], [0.4, '#857f72', 0], [0.55, '#857f72', 0.4], [0.78, '#8a857a', 0.25], [1, '#8e8a80', 0]),
@@ -68,6 +70,7 @@ const LOOKS: Record<El, Record<string, Gradient>> = {
     debris: g([0, '#7a6a40', 1], [0.5, '#5e5a32', 1], [0.85, '#4a4628', 0.9], [1, '#4a4628', 0]),
     flecks: g([0, '#c8bca0', 0], [0.1, '#b8ac90', 0.9], [0.7, '#a09478', 0.7], [1, '#a09478', 0]),
     exhale: g([0, '#f6fffd', 0.6], [0.4, '#a8d0cc', 0.35], [1, '#7a9894', 0]),
+    sheath: g([0, '#3a5e60', 0], [0.12, '#3a5e60', 0.3], [0.35, '#3a5e60', 0.5], [0.7, '#36585a', 0.38], [1, '#3e5a5a', 0]),
   },
 };
 
@@ -196,6 +199,15 @@ const emitters: Layer[] = [
     lifetime: [0.24, 0.3], speed: [0.02, 0.06], size: [0.22, 0.26], shape: { type: 'point' }, velocity: [FWD * 1.3, 0, 0],
     sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.2]],
     render: { mode: 'stretched', stretch: 0.22, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'soft' },
+  },
+  // Sheath goes last, so the other layers keep their spawn order.
+  {
+    // Sheath (ice, water, wind): a darker, lower-value veil just behind the pale body, a little wider than it, so the
+    // vapour keeps a darker edge and its silhouette on a light ground while the body stays pale.
+    ...flow({}), id: 'sheath', look: 'sheath', maxParticles: 60, rate: 52, bursts: [{ time: 0, count: 6 }],
+    lifetime: [LIFE - 0.08, LIFE + 0.04], speed: [0.32, 0.56], size: [0.72, 0.84], shape: { type: 'sphere', radius: 0.04 },
+    noise: { strength: 0.4, frequency: 1.1, scrollSpeed: 0.6, octaves: 2 },
+    sizeOverLifetime: GROW, render: cloud(-1),
   },
 ];
 

@@ -4,8 +4,8 @@
 // lengths, with a few steeper ones, arcing down and skipping; angular stone chips knocked up and forward that arc
 // under gravity and bounce once; a low dust puff (Kandinsky 6 Lite video -> 4x4 flipbook,
 // textures/flipbooks/k6lite/smoke_puff_s22.png, white, over a plain grey-brown body) dragged along the cut; and a
-// gouge left in the floor: a dark tapered scratch with a hot line inside that cools over a few frames. Small, low
-// saturation, no rings. Numbers are art, tuned by eye on the factory renders; none is a target.
+// scuff left in the floor: a few short ragged dark scratches with a brief hot line that cools fast, fading with the
+// dust. Small, low saturation, no rings. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter } from '../../../spec/src/fxir';
 
@@ -39,25 +39,29 @@ const sparks = (id: string, count: number, dir: [number, number, number], spread
   lifetime: life, speed: spread, size, bursts: [{ time, count }],
   shape: { type: 'sphere', radius: 0.03 }, space: 'world', velocity: dir, gravity: 9.8,
   collision: { plane: 'ground', bounce: 0.35, dampen: 0.45, lifetimeLoss: 0.3 },
-  colorOverLifetime: [{ t: 0, color: HOT[0], a: 1 }, { t: 0.3, color: HOT[1], a: 1 }, { t: 0.6, color: HOT[2], a: 1 }, { t: 0.85, color: HOT[3], a: 0.75 }, { t: 1, color: HOT[3], a: 0 }],
+  colorOverLifetime: [{ t: 0, color: HOT[0], a: 1 }, { t: 0.15, color: HOT[1], a: 1 }, { t: 0.4, color: HOT[2], a: 1 }, { t: 0.8, color: HOT[3], a: 0.85 }, { t: 1, color: HOT[3], a: 0 }],
   sizeOverLifetime: [[0, 1], [1, 0.5]],
   render: { mode: 'stretched', stretch, texture: 'soft_circle', blend: 'alpha', intensity: 1.3 },
 });
 
 const emitters: Emitter[] = [
   {
-    // Gouge: the dark tapered scratch the edge cuts into the floor along the swing; under everything, the last to go.
-    id: 'gouge', phase: 'impact', anchor: 'target', ...one, space: 'world',
-    lifetime: 1.6, size: 0.11, velocity: [-0.02, 0, 0],
-    colorOverLifetime: [{ t: 0, color: GOUGE, a: 0 }, { t: 0.03, color: GOUGE, a: 0.6 }, { t: 0.7, color: GOUGE, a: 0.5 }, { t: 1, color: GOUGE, a: 0 }],
-    render: { mode: 'stretched', stretch: 45, texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
+    // Scuff: the floor scraped where the edge bit, a few short ragged dark scratches at slightly different angles and
+    // lengths along the swing (no single clean bar); under everything, fading out with the dust by about 1.1 s.
+    id: 'gouge', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4, bursts: [{ time: 0, count: 4 }],
+    lifetime: [0.9, 1.15], speed: [0.004, 0.014], size: [0.04, 0.08], shape: { type: 'sphere', radius: 0.06 }, space: 'world',
+    velocity: [0.1, 0, 0.012],
+    colorOverLifetime: [{ t: 0, color: GOUGE, a: 0 }, { t: 0.04, color: GOUGE, a: 0.5 }, { t: 0.45, color: GOUGE, a: 0.32 }, { t: 1, color: GOUGE, a: 0 }],
+    sizeOverLifetime: [[0, 1], [1, 0.7]],
+    render: { mode: 'stretched', stretch: 2.6, texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
   },
   {
-    // Scorch line: the hot metal smeared into the scratch, glowing dull orange and cooling over a few frames.
+    // Scorch: hot metal smeared into the scratch, a short dull-orange glow that cools to nothing within ~0.3 s.
     id: 'scorch', phase: 'impact', anchor: 'target', ...one, space: 'world',
-    lifetime: 0.5, size: 0.06, velocity: [-0.02, 0, 0],
-    colorOverLifetime: [{ t: 0, color: HOT[1], a: 1 }, { t: 0.2, color: HOT[2], a: 0.9 }, { t: 0.6, color: HOT[3], a: 0.5 }, { t: 1, color: HOT[3], a: 0 }],
-    render: { mode: 'stretched', stretch: 38, texture: 'soft_circle', blend: 'additive', intensity: 1.6, order: -1 },
+    lifetime: 0.3, size: 0.05, velocity: [0.03, 0, 0],
+    colorOverLifetime: [{ t: 0, color: HOT[1], a: 1 }, { t: 0.25, color: HOT[2], a: 0.8 }, { t: 0.6, color: HOT[3], a: 0.35 }, { t: 1, color: HOT[3], a: 0 }],
+    sizeOverLifetime: [[0, 1], [1, 0.6]],
+    render: { mode: 'stretched', stretch: 10, texture: 'soft_circle', blend: 'additive', intensity: 1.4, order: -1 },
   },
   {
     // Dust body: the grey-brown stone dust dragged along the cut, a few soft lumps pushed forward and low.

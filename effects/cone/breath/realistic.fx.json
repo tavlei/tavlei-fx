@@ -238,6 +238,18 @@
             "t": 1
           }
         ],
+        "sheath": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "spray": [
           {
             "a": 0,
@@ -495,6 +507,33 @@
             "t": 1
           }
         ],
+        "sheath": [
+          {
+            "a": 0,
+            "color": "#3a5c74",
+            "t": 0
+          },
+          {
+            "a": 0.3,
+            "color": "#3a5c74",
+            "t": 0.12
+          },
+          {
+            "a": 0.55,
+            "color": "#3a5c74",
+            "t": 0.35
+          },
+          {
+            "a": 0.42,
+            "color": "#36546a",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#3a5468",
+            "t": 1
+          }
+        ],
         "spray": [
           {
             "a": 0,
@@ -732,6 +771,18 @@
             "t": 1
           }
         ],
+        "sheath": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "spray": [
           {
             "a": 0,
@@ -956,6 +1007,33 @@
           {
             "a": 0,
             "color": "#90b4cc",
+            "t": 1
+          }
+        ],
+        "sheath": [
+          {
+            "a": 0,
+            "color": "#285684",
+            "t": 0
+          },
+          {
+            "a": 0.3,
+            "color": "#285684",
+            "t": 0.12
+          },
+          {
+            "a": 0.52,
+            "color": "#285684",
+            "t": 0.35
+          },
+          {
+            "a": 0.38,
+            "color": "#24507a",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#2a5070",
             "t": 1
           }
         ],
@@ -1218,6 +1296,33 @@
           {
             "a": 0,
             "color": "#8e8a80",
+            "t": 1
+          }
+        ],
+        "sheath": [
+          {
+            "a": 0,
+            "color": "#3a5e60",
+            "t": 0
+          },
+          {
+            "a": 0.3,
+            "color": "#3a5e60",
+            "t": 0.12
+          },
+          {
+            "a": 0.5,
+            "color": "#3a5e60",
+            "t": 0.35
+          },
+          {
+            "a": 0.38,
+            "color": "#36585a",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#3e5a5a",
             "t": 1
           }
         ],
@@ -2321,6 +2426,91 @@
       ],
       "velocity": [
         1.9500000000000002,
+        0,
+        0
+      ]
+    },
+    {
+      "aim": true,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 6,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "sheath",
+      "lifetime": [
+        0.8400000000000001,
+        0.9600000000000001
+      ],
+      "loop": true,
+      "maxParticles": 60,
+      "noise": {
+        "frequency": 1.1,
+        "octaves": 2,
+        "scrollSpeed": 0.6,
+        "strength": 0.4
+      },
+      "phase": "loop",
+      "rate": 52,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "cloud",
+        "mode": "billboard",
+        "order": -1,
+        "texture": "soft_circle"
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 0.04,
+        "type": "sphere"
+      },
+      "size": [
+        0.72,
+        0.84
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.22
+        ],
+        [
+          0.3,
+          0.58
+        ],
+        [
+          0.65,
+          1
+        ],
+        [
+          1,
+          1.28
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0.32,
+        0.56
+      ],
+      "velocity": [
+        1.5,
         0,
         0
       ]

@@ -15,12 +15,12 @@ const ELS: El[] = ['earth', 'fire', 'lightning', 'ice'];
 type V3 = [number, number, number];
 
 /** Per element (taxonomy/element.yaml ramps): hot..low glow, crack glow, dust (light, dark), mark, rock (hot, cold). */
-interface Pal { hot: string; light: string; mid: string; low: string; crack: [string, string, string]; dust: [string, string]; smoke: [string, string]; mark: string; rock: [string, string] }
+interface Pal { hot: string; light: string; mid: string; low: string; crack: [string, string, string]; dust: [string, string]; smoke: [string, string]; mark: string; ground: string; rock: [string, string] }
 const PAL: Record<El, Pal> = {
-  earth: { hot: '#f7ecc8', light: '#dcc07a', mid: '#b0803c', low: '#6b4a26', crack: ['#c89a58', '#8a6236', '#4e3620'], dust: ['#8e7a60', '#6a5846'], smoke: ['#857462', '#5e5246'], mark: '#24180e', rock: ['#8a7058', '#4e3e2e'] },
-  fire: { hot: '#fff2c8', light: '#ffb23a', mid: '#ee5a14', low: '#a3200c', crack: ['#ffb23a', '#ee5a14', '#a3200c'], dust: ['#7a6a5e', '#5a4c44'], smoke: ['#62564e', '#433a34'], mark: '#1e0e0a', rock: ['#ee5a14', '#3e302a'] },
-  lightning: { hot: '#fbfcff', light: '#cfe0ff', mid: '#8fa8ff', low: '#5148c8', crack: ['#cfe0ff', '#8fa8ff', '#5148c8'], dust: ['#7e8294', '#5c6072'], smoke: ['#6e7284', '#4c5062'], mark: '#16142a', rock: ['#8fa8ff', '#3e3e4c'] },
-  ice: { hot: '#f2fcff', light: '#b5ebf7', mid: '#5ec4e6', low: '#2a6f9c', crack: ['#f2fcff', '#b5ebf7', '#5ec4e6'], dust: ['#7e96a4', '#5e7686'], smoke: ['#748c9a', '#566c7c'], mark: '#0e2232', rock: ['#b5ebf7', '#3e5260'] },
+  earth: { hot: '#f7ecc8', light: '#dcc07a', mid: '#b0803c', low: '#6b4a26', crack: ['#c89a58', '#8a6236', '#4e3620'], dust: ['#8e7a60', '#6a5846'], smoke: ['#857462', '#5e5246'], mark: '#24180e', ground: '#a8927a', rock: ['#8a7058', '#4e3e2e'] },
+  fire: { hot: '#fff2c8', light: '#ffb23a', mid: '#ee5a14', low: '#a3200c', crack: ['#ffb23a', '#ee5a14', '#a3200c'], dust: ['#7a6a5e', '#5a4c44'], smoke: ['#62564e', '#433a34'], mark: '#1e0e0a', ground: '#8e7c70', rock: ['#ee5a14', '#3e302a'] },
+  lightning: { hot: '#fbfcff', light: '#cfe0ff', mid: '#8fa8ff', low: '#5148c8', crack: ['#cfe0ff', '#8fa8ff', '#5148c8'], dust: ['#7e8294', '#5c6072'], smoke: ['#6e7284', '#4c5062'], mark: '#16142a', ground: '#8e90a0', rock: ['#8fa8ff', '#3e3e4c'] },
+  ice: { hot: '#f2fcff', light: '#b5ebf7', mid: '#5ec4e6', low: '#2a6f9c', crack: ['#f2fcff', '#b5ebf7', '#5ec4e6'], dust: ['#7e96a4', '#5e7686'], smoke: ['#748c9a', '#566c7c'], mark: '#0e2232', ground: '#90a8b6', rock: ['#b5ebf7', '#3e5260'] },
 };
 
 const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
@@ -32,8 +32,9 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   fall: (p) => g([0, p.light, 0.2], [0.5, p.hot, 0.85], [1, p.hot, 1]),
   flash: (p) => g([0, '#ffffff', 1], [0.4, p.hot, 0.85], [1, p.light, 0]),
   glow: (p) => g([0, p.hot, 0.9], [0.2, p.light, 0.6], [0.55, p.mid, 0.25], [1, p.low, 0]),
-  mark: (p) => g([0, p.mark, 0], [0.02, p.mark, 0.92], [0.75, p.mark, 0.8], [1, p.mark, 0]),
-  crater: (p) => g([0, p.mark, 0], [0.02, p.mark, 0.85], [0.75, p.mark, 0.7], [1, p.mark, 0]),
+  // the crack decal carries its own value (black depth, light broken lip): tint it with the ground colour
+  mark: (p) => g([0, p.ground, 0], [0.02, p.ground, 1], [0.8, p.ground, 0.92], [1, p.ground, 0]),
+  crater: (p) => g([0, p.mark, 0], [0.02, p.mark, 0.5], [0.75, p.mark, 0.4], [1, p.mark, 0]),
   crack: (p) => g([0, p.crack[0], 0], [0.03, p.crack[0], 0.85], [0.25, p.crack[1], 0.6], [0.6, p.crack[2], 0.25], [1, p.crack[2], 0]),
   // Dust burst: lit pale top, settling darker; well under the flash in value and saturation.
   burst: (p) => g([0, p.dust[0], 0], [0.05, p.dust[0], 0.9], [0.4, p.dust[0], 0.7], [0.75, p.dust[1], 0.35], [1, p.dust[1], 0]),
@@ -77,8 +78,13 @@ const FALL_T = 0.08;
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
 /** Lightning arms: [direction deg] along the main crack runs; uneven, never a symmetric star. */
 const ARMS: [number][] = [[8], [74], [141], [206], [262]];
-/** Crack mask (tools/textures/crack.py, reused read-only): the thin fissure; the dark mark and the hot glow share it. */
-const CRACK = { file: 'textures/toon/crack_core.png' } as const;
+/** Realistic crack decal (tools/textures/procedural/ground_crack.py): crushed crater, 7 jagged fissures with a dark depth
+ *  and a light broken lip; the hot glow uses the thin inner seam of the same paths. */
+const CRACK = { file: 'textures/procedural/ground_crack_a.png' } as const;
+const SEAM = { file: 'textures/procedural/ground_crack_a_seam.png' } as const;
+/** Soft ragged ground flashes from the same script: a broad, b long and thin. */
+const FLASH_A = { file: 'textures/procedural/ground_flash_a.png' } as const;
+const FLASH_B = { file: 'textures/procedural/ground_flash_b.png' } as const;
 const CRACK_ROT = 23;
 /** Low-poly rock chunk (an irregular four-sided pyramid), ~0.5 m at size 1. */
 const ROCK = { procedural: 'cone' as const, radiusBottom: 0.42, radiusTop: 0.08, height: 0.5, segments: 4 };
@@ -93,7 +99,7 @@ const layers: Layer[] = [
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
   },
   {
-    id: 'crack_mark', look: 'mark', phase: 'impact', anchor: 'target', ...once(0.01), lifetime: 2.64, size: 3.2, rotation: CRACK_ROT,
+    id: 'crack_mark', look: 'mark', phase: 'impact', anchor: 'target', ...once(0.01), lifetime: 2.64, size: 3.6, rotation: CRACK_ROT,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.025, 1.04], [0.05, 1], [1, 1]],
     render: { mode: 'horizontal', texture: CRACK, blend: 'alpha', intensity: 1, order: -1 },
   },
@@ -104,9 +110,9 @@ const layers: Layer[] = [
   },
   {
     // the fissure glows hot as it rips open, then cools and erodes into a broken line (earth: no glow)
-    id: 'crack_glow', look: 'crack', not: 'earth', phase: 'impact', anchor: 'target', ...once(0.01), lifetime: 0.95, size: 3.2, rotation: CRACK_ROT,
+    id: 'crack_glow', look: 'crack', not: 'earth', phase: 'impact', anchor: 'target', ...once(0.01), lifetime: 0.95, size: 3.6, rotation: CRACK_ROT,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.02, 1.04], [0.05, 1], [1, 1]],
-    render: { mode: 'horizontal', texture: CRACK, blend: 'additive', intensity: 1, order: -1 },
+    render: { mode: 'horizontal', texture: SEAM, blend: 'additive', intensity: 1.3, order: -1 },
   },
   // ---- anticipation: the ground trembles (grit hops, dust stirs), then the blow drops straight down onto it ----
   {
@@ -225,7 +231,7 @@ const layers: Layer[] = [
   },
   {
     id: 'embers', look: 'embers', only: 'fire', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 22,
-    bursts: [{ time: 0.06, count: 20 }], lifetime: [1.0, 1.7], speed: [0.5, 1.4], size: [0.02, 0.035],
+    bursts: [{ time: 0.06, count: 20 }], lifetime: [0.8, 1.25], speed: [0.5, 1.2], size: [0.02, 0.035],
     shape: { type: 'sphere', radius: 0.5 }, space: 'world', colorOverLifetime: [], velocity: [0.1, 1.1, 0], gravity: -0.3,
     noise: { strength: 0.7, frequency: 1.5, scrollSpeed: 0.5, octaves: 2 },
     render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.2 },
@@ -286,16 +292,22 @@ const layers: Layer[] = [
     render: { mode: 'stretched', stretch: 0.08, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_soft' },
   },
   // ---- the flash on top: pressed flat along the ground, two frames ----
+  // the blow's light pressed flat on the ground: two soft ragged smears (tools/textures/procedural/ground_crack.py) lying
+  // across each other, never a disc; one frame white-hot, a second cooling
   {
-    // the ground under the blow lit white-hot for a frame or two: a ragged flash lying on the surface
-    id: 'flash_ground', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.14, size: 1.7, rotation: [0, 360],
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.15]],
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.5, order: 1, material: 'flash_warp' },
+    id: 'flash_ground', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.13, size: 2.5, rotation: 6,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 1.1]],
+    render: { mode: 'horizontal', texture: FLASH_A, blend: 'additive', intensity: 1.3, order: 1 },
   },
   {
-    id: 'flash_core', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.12, size: 0.9, rotation: [0, 360],
+    id: 'flash_cross', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.11, size: 1.7, rotation: 118,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.6, order: 1, material: 'burst_breakup' },
+    render: { mode: 'horizontal', texture: FLASH_B, blend: 'additive', intensity: 1.05, order: 1 },
+  },
+  {
+    id: 'flash_core', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.1, size: 0.55,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: [0, 0.4, 0], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.8]],
+    render: { mode: 'stretched', stretch: 0.6, texture: 'soft_circle', blend: 'additive', intensity: 1.6, order: 1, material: 'burst_breakup' },
   },
 ];
 
@@ -335,7 +347,6 @@ export default defineEffect({
       { node: 'dissolve', from: 0, to: 0.7, edge: 0.08, edgeColor: '#ffb060' },
     ] },
     // the flash: a soft glow with a warped, uneven edge (no dissolve, so no blocky holes)
-    flash_warp: { nodes: [{ node: 'distortion', strength: 0.3, scale: 1.3, scroll: [0, 0] }] },
     dust_soft: { nodes: [{ node: 'distortion', strength: 0.35, scale: 1.5, scroll: [0.02, 0.06] }, { node: 'soft', distance: 0.5 }] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.01, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
   },

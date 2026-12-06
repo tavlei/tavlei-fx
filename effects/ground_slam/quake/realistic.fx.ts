@@ -15,12 +15,12 @@ const ELS: El[] = ['earth', 'fire', 'lightning', 'ice'];
 type V3 = [number, number, number];
 
 /** Per element (taxonomy/element.yaml ramps): hot..low glow, dust (light, dark), smoke (light, dark), mark, rock (hot, cold). */
-interface Pal { hot: string; light: string; mid: string; low: string; dust: [string, string]; smoke: [string, string]; mark: string; rock: [string, string] }
+interface Pal { hot: string; light: string; mid: string; low: string; dust: [string, string]; smoke: [string, string]; mark: string; ground: string; rock: [string, string] }
 const PAL: Record<El, Pal> = {
-  earth: { hot: '#f7ecc8', light: '#dcc07a', mid: '#b0803c', low: '#6b4a26', dust: ['#8e7a60', '#6a5846'], smoke: ['#7e6e5c', '#5a4e42'], mark: '#24180e', rock: ['#8a7058', '#4e3e2e'] },
-  fire: { hot: '#fff2c8', light: '#ffb23a', mid: '#ee5a14', low: '#a3200c', dust: ['#76665a', '#564a42'], smoke: ['#5e544c', '#403833'], mark: '#1e0e0a', rock: ['#ee5a14', '#3e302a'] },
-  lightning: { hot: '#fbfcff', light: '#cfe0ff', mid: '#8fa8ff', low: '#5148c8', dust: ['#767a8c', '#565a6c'], smoke: ['#686c7e', '#4a4e60'], mark: '#16142a', rock: ['#8fa8ff', '#3e3e4c'] },
-  ice: { hot: '#f2fcff', light: '#b5ebf7', mid: '#5ec4e6', low: '#2a6f9c', dust: ['#587080', '#40586a'], smoke: ['#546c7c', '#3e5464'], mark: '#0e2232', rock: ['#b5ebf7', '#3e5260'] },
+  earth: { hot: '#f7ecc8', light: '#dcc07a', mid: '#b0803c', low: '#6b4a26', dust: ['#6c645a', '#4e4842'], smoke: ['#625c56', '#46423e'], mark: '#24180e', ground: '#9a8a78', rock: ['#8a7058', '#4e3e2e'] },
+  fire: { hot: '#fff2c8', light: '#ffb23a', mid: '#ee5a14', low: '#a3200c', dust: ['#625a54', '#46403c'], smoke: ['#56504a', '#3c3633'], mark: '#1e0e0a', ground: '#8a7a70', rock: ['#ee5a14', '#3e302a'] },
+  lightning: { hot: '#fbfcff', light: '#cfe0ff', mid: '#8fa8ff', low: '#5148c8', dust: ['#62646e', '#484a54'], smoke: ['#5a5c66', '#42444e'], mark: '#16142a', ground: '#8a8c98', rock: ['#8fa8ff', '#3e3e4c'] },
+  ice: { hot: '#f2fcff', light: '#b5ebf7', mid: '#5ec4e6', low: '#2a6f9c', dust: ['#56646e', '#404c56'], smoke: ['#52606a', '#3c4852'], mark: '#0e2232', ground: '#8ca0ac', rock: ['#b5ebf7', '#3e5260'] },
 };
 
 const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
@@ -32,11 +32,12 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   flash: (p) => g([0, '#ffffff', 1], [0.35, p.hot, 0.8], [1, p.light, 0]),
   pop: (p) => g([0, p.hot, 0.9], [0.3, p.light, 0.55], [1, p.mid, 0]),
   glow: (p) => g([0, p.light, 0.7], [0.3, p.mid, 0.35], [1, p.low, 0]),
-  mark: (p) => g([0, p.mark, 0], [0.04, p.mark, 0.85], [0.8, p.mark, 0.7], [1, p.mark, 0]),
+  // the crack decals carry their own value (black depth, light broken lip): tinted with the ground colour
+  mark: (p) => g([0, p.ground, 0], [0.04, p.ground, 1], [0.8, p.ground, 0.9], [1, p.ground, 0]),
   fissure: (p) => g([0, p.light, 0], [0.05, p.light, 0.8], [0.35, p.mid, 0.45], [1, p.low, 0]),
-  geyser: (p) => g([0, p.dust[0], 0], [0.06, p.dust[0], 0.9], [0.45, p.dust[0], 0.65], [0.8, p.dust[1], 0.3], [1, p.dust[1], 0]),
+  geyser: (p) => g([0, p.dust[0], 0], [0.06, p.dust[0], 0.78], [0.45, p.dust[1], 0.55], [0.8, p.dust[1], 0.25], [1, p.dust[1], 0]),
   crawl: (p) => g([0, p.dust[1], 0], [0.15, p.dust[1], 0.4], [0.6, p.dust[1], 0.25], [1, p.dust[1], 0]),
-  plume: (p) => g([0, p.smoke[0], 0], [0.12, p.smoke[0], 0.72], [0.55, p.smoke[0], 0.5], [0.85, p.smoke[1], 0.15], [1, p.smoke[1], 0]),
+  plume: (p) => g([0, p.smoke[0], 0], [0.12, p.smoke[0], 0.62], [0.55, p.smoke[1], 0.42], [0.85, p.smoke[1], 0.14], [1, p.smoke[1], 0]),
   rocks: (p) => g([0, p.rock[0], 1], [0.15, p.rock[1], 1], [0.9, p.rock[1], 1], [1, p.rock[1], 0]),
   grit: (p) => g([0, p.rock[1], 1], [0.8, p.rock[1], 0.95], [1, p.rock[1], 0]),
   haze: () => white([0, 0], [0.2, 0.7], [0.7, 0.4], [1, 0]),
@@ -47,7 +48,7 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   shards: () => g([0, '#f2fcff', 1], [0.5, '#b5ebf7', 0.95], [0.85, '#5ec4e6', 0.9], [1, '#2a6f9c', 0]),
   shard_edge: () => g([0, '#2a6f9c', 0.9], [0.85, '#1c4c6c', 0.85], [1, '#0c2438', 0]),
   mist: () => g([0, '#8aa8b8', 0], [0.15, '#84a2b2', 0.28], [0.6, '#7896a8', 0.16], [1, '#6e8ca0', 0]),
-  sand: () => g([0, '#b89a6a', 0], [0.1, '#a88a60', 0.7], [0.6, '#94785a', 0.4], [1, '#94785a', 0]),
+  sand: () => g([0, '#847662', 0], [0.1, '#786a58', 0.6], [0.6, '#6a5e50', 0.35], [1, '#6a5e50', 0]),
 };
 
 type Layer = Emitter & { look: string; only?: El; not?: El };
@@ -67,8 +68,15 @@ const held = (id: string, look: string, away: V3, len: number, size: number, lif
 const ERUPT: [x: number, z: number, t: number][] = [[1.0, -0.35, 0.27], [-0.95, 0.45, 0.55], [0.35, 1.05, 0.84], [-0.55, -1.15, 1.13], [1.3, 0.6, 1.43]];
 const N = ERUPT.length;
 /** Low-poly rock chunk (an irregular four-sided pyramid), ~0.5 m at size 1. */
-/** Crack mask (tools/textures/crack.py, reused read-only): a thin ragged fissure star, under each eruption. */
-const CRACK = { file: 'textures/toon/crack_core.png' } as const;
+/** Realistic crack decals (tools/textures/procedural/ground_crack.py): a lopsided crushed crater with five jagged
+ *  fissures (dark depth, light broken lip) under the first hit and each eruption; the fissures running out to the
+ *  eruptions use the strip of the same kind, the hot ones its thin seam. */
+const CRACK = { file: 'textures/procedural/ground_crack_b.png' } as const;
+const FISSURE = { file: 'textures/procedural/ground_fissure.png' } as const;
+const FISSURE_SEAM = { file: 'textures/procedural/ground_fissure_seam.png' } as const;
+/** Soft ragged ground flashes from the same script: b long and thin, a broad. */
+const FLASH_B = { file: 'textures/procedural/ground_flash_b.png' } as const;
+const FLASH_A = { file: 'textures/procedural/ground_flash_a.png' } as const;
 const ROCK = { procedural: 'cone' as const, radiusBottom: 0.42, radiusTop: 0.08, height: 0.5, segments: 4 };
 
 /** What every eruption spawns where its carrier dies (sub emitters, shared by all eruptions). */
@@ -85,11 +93,11 @@ const layers: Layer[] = [
   },
   ...ERUPT.map(([x, z, t], i): Layer => {
     const d = Math.hypot(x, z);
-    return held(`fissure_${i}`, 'mark', [x / d, 0, z / d], d * 1.02, 0.12, 3.05 - t, Math.max(0, t - 0.12), 'alpha', 1, { order: -1 });
+    return held(`fissure_${i}`, 'mark', [x / d, 0, z / d], d * 1.04, 0.26, 3.05 - t, Math.max(0, t - 0.12), 'alpha', 1, { order: -1, texture: FISSURE });
   }),
   ...ERUPT.map(([x, z, t], i): Layer => {
     const d = Math.hypot(x, z);
-    return { ...held(`fissure_glow_${i}`, 'fissure', [x / d, 0, z / d], d, 0.06, 0.7, Math.max(0, t - 0.1), 'additive', 1.4, { order: -1 }), not: 'earth' };
+    return { ...held(`fissure_glow_${i}`, 'fissure', [x / d, 0, z / d], d * 1.04, 0.26, 0.7, Math.max(0, t - 0.1), 'additive', 1.6, { order: -1, texture: FISSURE_SEAM }), not: 'earth' };
   }),
   // ---- anticipation: the rumble builds (grit hops on the spot over a wide patch, dust stirs) ----
   {
@@ -141,10 +149,17 @@ const layers: Layer[] = [
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [1, 1.2]], velocity: [0, 0.2, 0],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'heat_haze' },
   },
+  // the first hit's light lying flat on the ground, a long thin ragged smear toward where the quake runs (never a disc)
   {
-    id: 'flash', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.13, size: 1.3, rotation: [0, 360],
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.1]],
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.5, order: 1, material: 'flash_warp' },
+    id: 'flash', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.13, size: 2.1, rotation: -14,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
+    render: { mode: 'horizontal', texture: FLASH_B, blend: 'additive', intensity: 1.15, order: 1 },
+  },
+  {
+    // a shorter, broader lobe crossing it, so the flash never reads as one clean ellipse
+    id: 'flash_cross', look: 'flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.1, size: 1.1, rotation: 148,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
+    render: { mode: 'horizontal', texture: FLASH_A, blend: 'additive', intensity: 0.9, order: 1 },
   },
   // ---- the eruptions: an invisible carrier slides out along the ground to each spot and dies there ----
   ...ERUPT.map(([x, z, t], i): Layer => ({
@@ -184,9 +199,10 @@ const layers: Layer[] = [
     render: { mode: 'stretched', stretch: 0.03, texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   sub({
-    id: 'er_flash', look: 'pop', maxParticles: N, bursts: [{ time: 0, count: 1 }], lifetime: 0.16, speed: 0, size: 0.85, rotation: [0, 360],
-    shape: { type: 'point' }, sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.1]],
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.3, order: 1 },
+    // a small hot flash smeared along the ground over each eruption, not a disc
+    id: 'er_flash', look: 'pop', maxParticles: N, bursts: [{ time: 0, count: 1 }], lifetime: 0.14, speed: 0, size: 1.0, rotation: [0, 360],
+    shape: { type: 'point' }, sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.9]],
+    render: { mode: 'horizontal', texture: FLASH_B, blend: 'additive', intensity: 1.3, order: 1 },
   }),
   sub({
     id: 'er_licks', look: 'lick', only: 'fire', maxParticles: 8 * N, bursts: [{ time: 0, count: 8 }], lifetime: [0.25, 0.45], speed: [0.2, 0.6], size: [0.06, 0.09],
@@ -261,7 +277,6 @@ export default defineEffect({
       { node: 'dissolve', from: 0, to: 0.35, edge: 0.15, edgeColor: '#4a423c' },
       { node: 'soft', distance: 0.5 },
     ] },
-    flash_warp: { nodes: [{ node: 'distortion', strength: 0.12, scale: 1.0, scroll: [0, 0] }] },
     dust_soft: { nodes: [{ node: 'distortion', strength: 0.35, scale: 1.5, scroll: [0.02, 0.06] }, { node: 'soft', distance: 0.5 }] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.008, scale: 3, scroll: [0, 0.5], source: 'noise' }] },
   },

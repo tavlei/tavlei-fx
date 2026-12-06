@@ -51,6 +51,8 @@ const LOOKS: Record<El, Record<string, Gradient>> = {
     drops: g([0, '#d0f0fa', 1], [0.3, '#5ec4e6', 1], [0.8, '#2a6f9c', 0.95], [1, '#2a6f9c', 0]),
     needle: g([0, '#ffffff', 0], [0.08, '#ffffff', 1], [0.6, '#e6f8fd', 0.9], [1, '#b5ebf7', 0]),
     flare: g([0, '#ffffff', 0.9], [0.4, '#d8f2fa', 0.7], [1, '#b5ebf7', 0]),
+    sheath: bloom([['#3a5e78', 0.5], ['#30526c', 0.5], ['#2e4a60', 0.3]]),
+    rod: g([0, '#3a5e78', 0], [0.1, '#3a5e78', 0.4], [0.5, '#34586e', 0.5], [0.85, '#2e4a60', 0.35], [1, '#2e4a60', 0]),
   },
   poison: {
     residue: linger(['#5a6a2e', '#56622e'], 0.5),
@@ -67,6 +69,8 @@ const LOOKS: Record<El, Record<string, Gradient>> = {
     drops: g([0, '#eefaff', 1], [0.25, '#a8dcf8', 1], [0.7, '#2f8fe6', 0.95], [1, '#1650b0', 0]),
     needle: g([0, '#ffffff', 0], [0.08, '#ffffff', 1], [0.6, '#eefaff', 0.9], [1, '#8ed0f7', 0]),
     flare: g([0, '#ffffff', 0.85], [0.4, '#d8f0fc', 0.6], [1, '#8ed0f7', 0]),
+    sheath: bloom([['#2a5682', 0.7], ['#244e78', 0.66], ['#22466a', 0.4]]),
+    rod: g([0, '#2a5682', 0], [0.1, '#2a5682', 0.48], [0.5, '#244e78', 0.58], [0.85, '#22466a', 0.35], [1, '#22466a', 0]),
   },
   wind: {
     residue: linger(['#857f72', '#8a857a'], 0.42),
@@ -75,6 +79,8 @@ const LOOKS: Record<El, Record<string, Gradient>> = {
     drops: g([0, '#8a7a56', 1], [0.5, '#6a5e40', 1], [0.85, '#4a4630', 0.9], [1, '#4a4630', 0]),
     needle: g([0, '#ffffff', 0], [0.08, '#f6fffd', 0.85], [0.6, '#cdf1ee', 0.6], [1, '#8fd3d4', 0]),
     flare: g([0, '#f6fffd', 0.6], [0.4, '#cdf1ee', 0.4], [1, '#8fd3d4', 0]),
+    sheath: bloom([['#3a5e60', 0.45], ['#36585a', 0.42], ['#3e5a5a', 0.26]]),
+    rod: g([0, '#3a5e60', 0], [0.1, '#3a5e60', 0.32], [0.5, '#36585a', 0.42], [0.85, '#3e5a5a', 0.3], [1, '#3e5a5a', 0]),
     gusts: g([0, '#f6fffd', 0], [0.1, '#dcf4f0', 0.9], [0.5, '#7fbcbe', 0.85], [0.85, '#3e7a7e', 0.6], [1, '#3a6e72', 0]),
   },
 };
@@ -163,9 +169,25 @@ const emitters: Layer[] = [
   {
     // Embers (fire): sparks thrown out of the bloom, riding the heat up and cooling.
     ...flow({}), id: 'embers', look: 'embers', maxParticles: 30, rate: 26, rotation: undefined,
-    lifetime: [0.6, 1.0], speed: [0.8, 1.6], size: [0.02, 0.035], velocity: [JET * 0.5, 0.5, 0], gravity: -0.8,
+    lifetime: [0.6, 0.85], speed: [0.8, 1.6], size: [0.02, 0.035], velocity: [JET * 0.5, 0.5, 0], gravity: -0.8,
     noise: { strength: 0.9, frequency: 2, scrollSpeed: 1, octaves: 2 },
     render: { mode: 'stretched', stretch: 0.04, texture: 'spark', blend: 'additive', intensity: 2, order: 1 },
+  },
+  // Sheaths go last, so the other layers keep their spawn order.
+  {
+    // Bloom sheath (ice, water, wind): a darker, lower-value veil just behind the pale bloom, a little wider than it,
+    // so the vapour keeps a darker edge and its silhouette on a light ground while the bloom stays pale.
+    ...flow({}), id: 'bloom_sheath', look: 'sheath', maxParticles: 48, rate: 70, bursts: [{ time: 0, count: 3 }],
+    lifetime: [0.5, 0.56], speed: [0.35, 0.65], size: [0.88, 1.02], velocity: [JET * 0.5, 0.12, 0],
+    noise: { strength: 0.6, frequency: 1.2, scrollSpeed: 0.7, octaves: 2 },
+    sizeOverLifetime: [[0, 0.3], [0.55, 0.62], [0.75, 0.95], [1, 1.15]], render: cloud(-1),
+  },
+  {
+    // Rod sheath (ice, water, wind): a darker, wider tongue under the pale jet, so the rod keeps its line on light.
+    ...flow({}), id: 'rod_sheath', look: 'rod', maxParticles: 44, rate: 100, bursts: [{ time: 0, count: 4 }], rotation: undefined,
+    lifetime: [LIFE - 0.03, LIFE + 0.03], speed: [0.15, 0.45], size: [0.34, 0.4],
+    sizeOverLifetime: [[0, 0.3], [0.45, 0.75], [0.8, 1.2], [1, 1.6]],
+    render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'tongue', order: -1 },
   },
 ];
 

@@ -123,22 +123,22 @@
         "crack_mark": [
           {
             "a": 0,
-            "color": "#24180e",
+            "color": "#a8927a",
             "t": 0
           },
           {
-            "a": 0.92,
-            "color": "#24180e",
+            "a": 1,
+            "color": "#a8927a",
             "t": 0.02
           },
           {
-            "a": 0.8,
-            "color": "#24180e",
-            "t": 0.75
+            "a": 0.92,
+            "color": "#a8927a",
+            "t": 0.8
           },
           {
             "a": 0,
-            "color": "#24180e",
+            "color": "#a8927a",
             "t": 1
           }
         ],
@@ -161,12 +161,12 @@
             "t": 0
           },
           {
-            "a": 0.85,
+            "a": 0.5,
             "color": "#24180e",
             "t": 0.02
           },
           {
-            "a": 0.7,
+            "a": 0.4,
             "color": "#24180e",
             "t": 0.75
           },
@@ -240,6 +240,23 @@
           }
         ],
         "flash_core": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#f7ecc8",
+            "t": 0.4
+          },
+          {
+            "a": 0,
+            "color": "#dcc07a",
+            "t": 1
+          }
+        ],
+        "flash_cross": [
           {
             "a": 1,
             "color": "#ffffff",
@@ -718,22 +735,22 @@
         "crack_mark": [
           {
             "a": 0,
-            "color": "#1e0e0a",
+            "color": "#8e7c70",
             "t": 0
           },
           {
-            "a": 0.92,
-            "color": "#1e0e0a",
+            "a": 1,
+            "color": "#8e7c70",
             "t": 0.02
           },
           {
-            "a": 0.8,
-            "color": "#1e0e0a",
-            "t": 0.75
+            "a": 0.92,
+            "color": "#8e7c70",
+            "t": 0.8
           },
           {
             "a": 0,
-            "color": "#1e0e0a",
+            "color": "#8e7c70",
             "t": 1
           }
         ],
@@ -756,12 +773,12 @@
             "t": 0
           },
           {
-            "a": 0.85,
+            "a": 0.5,
             "color": "#1e0e0a",
             "t": 0.02
           },
           {
-            "a": 0.7,
+            "a": 0.4,
             "color": "#1e0e0a",
             "t": 0.75
           },
@@ -860,6 +877,23 @@
           }
         ],
         "flash_core": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#fff2c8",
+            "t": 0.4
+          },
+          {
+            "a": 0,
+            "color": "#ffb23a",
+            "t": 1
+          }
+        ],
+        "flash_cross": [
           {
             "a": 1,
             "color": "#ffffff",
@@ -1328,22 +1362,22 @@
         "crack_mark": [
           {
             "a": 0,
-            "color": "#0e2232",
+            "color": "#90a8b6",
             "t": 0
           },
           {
-            "a": 0.92,
-            "color": "#0e2232",
+            "a": 1,
+            "color": "#90a8b6",
             "t": 0.02
           },
           {
-            "a": 0.8,
-            "color": "#0e2232",
-            "t": 0.75
+            "a": 0.92,
+            "color": "#90a8b6",
+            "t": 0.8
           },
           {
             "a": 0,
-            "color": "#0e2232",
+            "color": "#90a8b6",
             "t": 1
           }
         ],
@@ -1366,12 +1400,12 @@
             "t": 0
           },
           {
-            "a": 0.85,
+            "a": 0.5,
             "color": "#0e2232",
             "t": 0.02
           },
           {
-            "a": 0.7,
+            "a": 0.4,
             "color": "#0e2232",
             "t": 0.75
           },
@@ -1445,6 +1479,23 @@
           }
         ],
         "flash_core": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#f2fcff",
+            "t": 0.4
+          },
+          {
+            "a": 0,
+            "color": "#b5ebf7",
+            "t": 1
+          }
+        ],
+        "flash_cross": [
           {
             "a": 1,
             "color": "#ffffff",
@@ -1978,22 +2029,22 @@
         "crack_mark": [
           {
             "a": 0,
-            "color": "#16142a",
+            "color": "#8e90a0",
             "t": 0
           },
           {
-            "a": 0.92,
-            "color": "#16142a",
+            "a": 1,
+            "color": "#8e90a0",
             "t": 0.02
           },
           {
-            "a": 0.8,
-            "color": "#16142a",
-            "t": 0.75
+            "a": 0.92,
+            "color": "#8e90a0",
+            "t": 0.8
           },
           {
             "a": 0,
-            "color": "#16142a",
+            "color": "#8e90a0",
             "t": 1
           }
         ],
@@ -2021,12 +2072,12 @@
             "t": 0
           },
           {
-            "a": 0.85,
+            "a": 0.5,
             "color": "#16142a",
             "t": 0.02
           },
           {
-            "a": 0.7,
+            "a": 0.4,
             "color": "#16142a",
             "t": 0.75
           },
@@ -2100,6 +2151,23 @@
           }
         ],
         "flash_core": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#fbfcff",
+            "t": 0.4
+          },
+          {
+            "a": 0,
+            "color": "#cfe0ff",
+            "t": 1
+          }
+        ],
+        "flash_cross": [
           {
             "a": 1,
             "color": "#ffffff",
@@ -2439,12 +2507,12 @@
           "t": 0
         },
         {
-          "a": 0.85,
+          "a": 0.5,
           "color": "#24180e",
           "t": 0.02
         },
         {
-          "a": 0.7,
+          "a": 0.4,
           "color": "#24180e",
           "t": 0.75
         },
@@ -2503,22 +2571,22 @@
       "colorOverLifetime": [
         {
           "a": 0,
-          "color": "#24180e",
+          "color": "#a8927a",
           "t": 0
         },
         {
-          "a": 0.92,
-          "color": "#24180e",
+          "a": 1,
+          "color": "#a8927a",
           "t": 0.02
         },
         {
-          "a": 0.8,
-          "color": "#24180e",
-          "t": 0.75
+          "a": 0.92,
+          "color": "#a8927a",
+          "t": 0.8
         },
         {
           "a": 0,
-          "color": "#24180e",
+          "color": "#a8927a",
           "t": 1
         }
       ],
@@ -2534,14 +2602,14 @@
         "mode": "horizontal",
         "order": -1,
         "texture": {
-          "file": "textures/toon/crack_core.png"
+          "file": "textures/procedural/ground_crack_a.png"
         }
       },
       "rotation": 23,
       "shape": {
         "type": "point"
       },
-      "size": 3.2,
+      "size": 3.6,
       "sizeOverLifetime": [
         [
           0,
@@ -2655,18 +2723,18 @@
       "rate": 0,
       "render": {
         "blend": "additive",
-        "intensity": 1,
+        "intensity": 1.3,
         "mode": "horizontal",
         "order": -1,
         "texture": {
-          "file": "textures/toon/crack_core.png"
+          "file": "textures/procedural/ground_crack_a_seam.png"
         }
       },
       "rotation": 23,
       "shape": {
         "type": "point"
       },
-      "size": 3.2,
+      "size": 3.6,
       "sizeOverLifetime": [
         [
           0,
@@ -3905,8 +3973,8 @@
       "gravity": -0.3,
       "id": "embers",
       "lifetime": [
-        1,
-        1.7
+        0.8,
+        1.25
       ],
       "loop": false,
       "maxParticles": 22,
@@ -3936,7 +4004,7 @@
       "space": "world",
       "speed": [
         0.5,
-        1.4
+        1.2
       ],
       "velocity": [
         0.1,
@@ -4830,31 +4898,29 @@
         }
       ],
       "id": "flash_ground",
-      "lifetime": 0.14,
+      "lifetime": 0.13,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
       "rate": 0,
       "render": {
         "blend": "additive",
-        "intensity": 1.5,
-        "material": "flash_warp",
+        "intensity": 1.3,
         "mode": "horizontal",
         "order": 1,
-        "texture": "soft_circle"
+        "texture": {
+          "file": "textures/procedural/ground_flash_a.png"
+        }
       },
-      "rotation": [
-        0,
-        360
-      ],
+      "rotation": 6,
       "shape": {
         "type": "point"
       },
-      "size": 1.7,
+      "size": 2.5,
       "sizeOverLifetime": [
         [
           0,
-          0.6
+          0.75
         ],
         [
           0.3,
@@ -4862,7 +4928,69 @@
         ],
         [
           1,
-          1.15
+          1.1
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0.85,
+          "color": "#f7ecc8",
+          "t": 0.4
+        },
+        {
+          "a": 0,
+          "color": "#dcc07a",
+          "t": 1
+        }
+      ],
+      "id": "flash_cross",
+      "lifetime": 0.11,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.05,
+        "mode": "horizontal",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/ground_flash_b.png"
+        }
+      },
+      "rotation": 118,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.7,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.7
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          1.1
         ]
       ],
       "space": "world",
@@ -4894,7 +5022,7 @@
         }
       ],
       "id": "flash_core",
-      "lifetime": 0.12,
+      "lifetime": 0.1,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
@@ -4903,18 +5031,15 @@
         "blend": "additive",
         "intensity": 1.6,
         "material": "burst_breakup",
-        "mode": "billboard",
+        "mode": "stretched",
         "order": 1,
+        "stretch": 0.6,
         "texture": "soft_circle"
       },
-      "rotation": [
-        0,
-        360
-      ],
       "shape": {
         "type": "point"
       },
-      "size": 0.9,
+      "size": 0.55,
       "sizeOverLifetime": [
         [
           0,
@@ -4926,11 +5051,16 @@
         ],
         [
           1,
-          1.1
+          0.8
         ]
       ],
       "space": "world",
-      "speed": 0
+      "speed": 0,
+      "velocity": [
+        0,
+        0.4,
+        0
+      ]
     }
   ],
   "feel": {
@@ -5054,19 +5184,6 @@
         {
           "distance": 0.5,
           "node": "soft"
-        }
-      ]
-    },
-    "flash_warp": {
-      "nodes": [
-        {
-          "node": "distortion",
-          "scale": 1.3,
-          "scroll": [
-            0,
-            0
-          ],
-          "strength": 0.3
         }
       ]
     },
