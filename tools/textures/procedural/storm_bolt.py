@@ -43,7 +43,7 @@ def bolt(seed: int, rim: bool = False) -> Image.Image:
     for _ in range(4):
         i = rng.randrange(len(main) // 5, len(main) * 4 // 5)
         x0, y0 = main[i]
-        length = rng.uniform(70, 150)
+        length = rng.uniform(100, 190)
         ang = rng.choice((-1, 1)) * rng.uniform(0.35, 0.75)
         end = (min(W - 4, x0 + length * math.cos(ang)), min(H - 20.0, max(20.0, y0 + length * math.sin(ang))))
         br = jag(rng, (x0, y0), end, 12, 5)
@@ -51,7 +51,7 @@ def bolt(seed: int, rim: bool = False) -> Image.Image:
         n = len(br) - 1
         for k in range(n):
             f = 1 - k / n
-            line(br[k:k + 2], 0.8 + 1.4 * f, round(120 + 120 * f))
+            line(br[k:k + 2], 1.4 + 2.2 * f, round(150 + 105 * f))
     core = core.resize((W, H), Image.LANCZOS)
     glow = core.filter(ImageFilter.GaussianBlur(3.5))
     halo = core.filter(ImageFilter.GaussianBlur(14))

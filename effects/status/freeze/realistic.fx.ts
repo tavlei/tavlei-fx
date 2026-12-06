@@ -1,13 +1,15 @@
 // status/freeze, realistic (ice, basic): a unit frozen solid. Proc (freeze-in): frost crackles over the body (a dense
-// burst of short white-blue streaks), a cold bloom over the ice, a puff of frost vapour, and the ice grows in:
-// three jagged hexagonal bipyramids of uneven size and lean swell from the body's centre into a faceted cocoon. Loop:
-// the ice holds: each facet is thick blue-teal ice (denser where it turns edge-on, a fresnel falloff) with a thin cold
-// rim on the edges; glints run up the facets, cold vapour pours off the ice, sinks to the ground and creeps out, and a
-// few frost motes drift. Outro (broken): the cocoon shatters into angular ice chips (code-drawn faceted sprite,
-// tools/textures/procedural/freeze_chip.py) that are thrown out, fall, bounce once and die, with fine ice dust, a
-// short pale flash and a last puff of vapour. Low saturation, small. The loop layers emit through the seam and are
-// prewarmed; the loop ice is a steady copy handed over at the wrap. Numbers are art, tuned by eye on the renders; none
-// is a target.
+// burst of short white-blue streaks), a cold bloom over the ice, a puff of frost vapour, and the ice grows in: three
+// jagged hexagonal bipyramids of uneven size and lean (each a pair of cones mirrored about one shared waist, so no
+// seam) swell from the body's centre into a faceted cocoon. Loop: the ice holds: thick blue-teal ice (denser edge-on, a
+// fresnel falloff) under a patchy rime crust (noise over a fresnel rim); glints run up the facets, thin cold vapour
+// slides down off the ice, pours to the ground and creeps out, and a few frost motes drift. Outro: a 0.3 s crack
+// build-up (white fracture lines spread in three waves, the ice clouds over, small chips spit off, the light flickers
+// up), then the cocoon shatters into angular ice chips (code-drawn faceted sprite,
+// tools/textures/procedural/freeze_chip.py) thrown up and out; they arc under gravity, land, skid and fade, with fine
+// ice dust, a short pale flash and a last puff of vapour. Low saturation, small. The loop layers emit through the seam
+// and are prewarmed; the ice is a steady copy handed over at each phase edge. Numbers are art, tuned by eye on the
+// renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -18,46 +20,57 @@ const I = ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'] as const;
 const CHIP = { file: 'textures/procedural/freeze_chip.png' } as const;
 
 const GROW = 0.35;
-const LOOP_END = 4.4;
+const LOOP_END = 3.3;
+/** Crack build-up before the shatter: the ice holds while white cracks spread and small chips spit out. */
+const CRACK = 0.3;
 const END = 5;
 const PERIOD = LOOP_END - GROW;
 /** One sim step: copies hand over within it, so a shard never doubles up in a sampled frame. */
 const STEP = 0.02;
 
-/** A half of a bipyramid: a hexagonal cone from the body's centre, `tilt` in degrees, `s` its scale. */
-type Half = { tilt: [number, number, number]; s: number; rim: boolean };
+/** A half of a bipyramid: a hexagonal cone from the body's centre, `tilt` in degrees (XYZ), `s` its scale, `h` its
+ * height. Halves come in pairs mirrored about their shared base (the second tilt is the first turned 180 degrees about
+ * its own X), so each crystal's waist is one closed hexagon, not two offset rims. */
+type Half = { tilt: [number, number, number]; s: number; h: number };
 const HALVES: Half[] = [
-  { tilt: [12, 0, 15], s: 1, rim: true },
-  { tilt: [158, 20, -22], s: 1, rim: true },
-  { tilt: [18, 40, -28], s: 0.8, rim: true },
-  { tilt: [208, 70, 26], s: 0.78, rim: true },
-  { tilt: [-20, -35, 34], s: 0.72, rim: true },
-  { tilt: [160, -50, -30], s: 0.74, rim: true },
+  { tilt: [12, 0, 15], s: 1, h: 0.92 },
+  { tilt: [-168, 0, -15], s: 1, h: 0.62 },
+  { tilt: [18, 40, -28], s: 0.8, h: 0.92 },
+  { tilt: [-162, -40, 28], s: 0.8, h: 0.7 },
+  { tilt: [-20, -35, 34], s: 0.73, h: 0.92 },
+  { tilt: [160, 35, -34], s: 0.73, h: 0.66 },
 ];
 const cone = (r: number, h: number) => ({ procedural: 'cone' as const, radiusBottom: r, radiusTop: 0, height: h, segments: 6 });
-const BODY = cone(0.42, 0.92);
-const RIM = cone(0.424, 0.925);
 
 const ICE_BODY = '#1d4a66';
+const ICE_CRACKED = '#3f7c9c';
 const RIM_C = '#cdeef8';
 
-function shards(phase: 'proc' | 'loop'): Emitter[] {
+type IcePhase = 'proc' | 'loop' | 'outro';
+function shards(phase: IcePhase): Emitter[] {
   const timing = phase === 'proc'
     ? { loop: false, lifetime: GROW + STEP, bursts: [{ time: 0.04, count: 1 }] }
-    : { loop: true, lifetime: PERIOD + STEP, bursts: [{ time: 0, count: 1 }] };
+    : phase === 'loop'
+      ? { loop: true, lifetime: PERIOD + STEP, bursts: [{ time: 0, count: 1 }] }
+      : { loop: false, lifetime: CRACK + STEP, bursts: [{ time: 0, count: 1 }] };
   // The ice grows in fast, with a small overshoot settling back.
   const grow = phase === 'proc' ? { sizeOverLifetime: [[0, 0.15], [0.55, 1.04], [0.8, 0.99], [1, 1]] as [number, number][] } : {};
   const base = { anchor: 'source' as const, speed: 0, rate: 0, shape: { type: 'point' as const }, space: 'local' as const, maxParticles: 2 };
+  const bodyColor = phase === 'proc' ? g([0, I[3], 0.9], [0.5, ICE_BODY, 0.8], [1, ICE_BODY, 0.8])
+    : phase === 'loop' ? flat(ICE_BODY, 0.8)
+      // Cracking: the ice clouds over, paler as the fractures fill it.
+      : g([0, ICE_BODY, 0.8], [1, ICE_CRACKED, 0.85]);
   const body = HALVES.map((h, i): Emitter => ({
     ...base, ...timing, ...grow, id: `ice_${phase}_${i}`, phase, size: h.s, rotation3d: h.tilt,
-    colorOverLifetime: phase === 'proc' ? g([0, I[3], 0.9], [0.5, ICE_BODY, 0.8], [1, ICE_BODY, 0.8]) : flat(ICE_BODY, 0.8),
-    render: { mode: 'mesh', mesh: BODY, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', material: 'ice' },
+    colorOverLifetime: bodyColor,
+    render: { mode: 'mesh', mesh: cone(0.42, h.h), texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', material: 'ice' },
   }));
-  const rim = phase === 'proc' ? [] : HALVES.flatMap((h, i): Emitter[] => h.rim ? [{
+  // Rime: a noisy frost crust over the faces, thickest where they turn edge-on.
+  const rim = phase === 'proc' ? [] : HALVES.map((h, i): Emitter => ({
     ...base, ...timing, id: `rim_${phase}_${i}`, phase, size: h.s, rotation3d: h.tilt,
-    colorOverLifetime: flat(RIM_C, 0.85),
-    render: { mode: 'mesh', mesh: RIM, texture: 'disc', blend: 'additive', intensity: 1, cull: 'back', material: 'rim', order: 1 },
-  }] : []);
+    colorOverLifetime: phase === 'loop' ? flat(RIM_C, 0.7) : g([0, RIM_C, 0.7], [1, '#eaf8fc', 0.9]),
+    render: { mode: 'mesh', mesh: cone(0.424, h.h + 0.005), texture: 'disc', blend: 'additive', intensity: 1, cull: 'back', material: 'rime', order: 1 },
+  }));
   return [...body, ...rim];
 }
 
@@ -73,14 +86,14 @@ const vapour: Emitter = {
   shape: { type: 'sphere', radius: 0.35 }, space: 'world', velocity: [0, -0.7, 0], gravity: 0.3,
   collision: { plane: 'ground', bounce: 0, dampen: 0.3, lifetimeLoss: 0 },
   noise: { strength: 0.1, frequency: 0.7, scrollSpeed: 0.25, octaves: 2 },
-  colorOverLifetime: g([0, '#d4ecf4', 0], [0.2, '#c8e4ee', 0.07], [0.6, '#bcdae6', 0.05], [1, '#b0d2e2', 0]),
+  colorOverLifetime: g([0, '#d4ecf4', 0], [0.2, '#c8e4ee', 0.058], [0.6, '#bcdae6', 0.042], [1, '#b0d2e2', 0]),
   sizeOverLifetime: [[0, 0.7], [0.5, 1.3], [1, 1.9]],
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'mist', order: -1 },
 };
 // Under it, a denser cold-blue tongue of falling air, stretched along its fall: the vapour's shape on a light ground.
 const pour: Emitter = {
   ...vapour, id: 'pour', rate: 3, maxParticles: 10, size: [0.45, 0.6],
-  colorOverLifetime: g([0, '#1a4058', 0], [0.15, '#1a4058', 0.34], [0.6, '#183a50', 0.2], [1, '#183a50', 0]),
+  colorOverLifetime: g([0, '#1a4058', 0], [0.15, '#1a4058', 0.42], [0.6, '#183a50', 0.26], [1, '#183a50', 0]),
   render: { mode: 'stretched', stretch: 0.4, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'pour', order: -2 },
 };
 // Glints running up the facets.
@@ -98,8 +111,21 @@ const motes: Emitter = {
   colorOverLifetime: g([0, '#e4f6fb', 0], [0.15, '#e4f6fb', 0.9], [0.75, I[3], 0.7], [1, I[3], 0]),
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.2, order: 2 },
 };
+// Cold vapour sliding down off the cocoon itself: thin wisps born on the ice that run down its faces and drop off.
+const slide: Emitter = {
+  id: 'slide', phase: 'loop', anchor: 'source', loop: true, maxParticles: 14, rate: 7, bursts: [],
+  lifetime: [0.9, 1.3], speed: [0.02, 0.06], size: [0.16, 0.26], rotation: [0, 360],
+  shape: { type: 'sphere', radius: 0.34 }, space: 'world', velocity: [0, -0.42, 0], gravity: 0.2,
+  noise: { strength: 0.08, frequency: 1, scrollSpeed: 0.3, octaves: 2 },
+  colorOverLifetime: g([0, '#5f8aa0', 0], [0.25, '#5f8aa0', 0.2], [0.7, '#5f8aa0', 0.1], [1, '#5f8aa0', 0]),
+  sizeOverLifetime: [[0, 0.6], [1, 1.5]],
+  render: { mode: 'stretched', stretch: 0.5, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'mist', order: 2 },
+};
 /** Outro copies of the steady layers: they keep emitting a little while the ice breaks. */
 const out = (e: Emitter, rate: number): Emitter => ({ ...e, id: `${e.id}_out`, phase: 'outro', loop: false, rate });
+/** Shatter layers fire when the crack build-up ends. */
+const AT = [{ time: CRACK, count: 1 }];
+const at = (count: number) => [{ time: CRACK, count }];
 
 const emitters: Emitter[] = [
   pour, pre(pour, 4, [0.5, 1.8]),
@@ -112,12 +138,14 @@ const emitters: Emitter[] = [
   },
   {
     // Shatter: a last puff of vapour out of the breaking ice.
-    ...vapour, id: 'break_puff', phase: 'outro', loop: false, rate: 0, bursts: [{ time: 0, count: 4 }], maxParticles: 6,
+    ...vapour, id: 'break_puff', phase: 'outro', loop: false, rate: 0, bursts: at(4), maxParticles: 6,
     lifetime: [0.5, 0.6], speed: [0.3, 0.5], velocity: [0, 0, 0], gravity: 0, collision: undefined, size: [0.7, 0.85],
     colorOverLifetime: g([0, '#e2f4fa', 0.12], [0.3, '#cfe8f2', 0.07], [1, '#b8d6e4', 0]),
   },
   ...shards('proc'),
   ...shards('loop'),
+  ...shards('outro'),
+  slide, pre(slide, 7, [0.2, 1.2]), out(slide, 3),
   {
     // Proc: a cold bloom over the growing ice, warped by noise (never a clean disc), the brightest moment.
     id: 'flash', phase: 'proc', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 1,
@@ -133,27 +161,43 @@ const emitters: Emitter[] = [
     colorOverLifetime: g([0, '#ffffff', 1], [0.4, I[3], 1], [1, I[2], 0]),
     render: { mode: 'stretched', stretch: 0.06, texture: 'spark', blend: 'additive', intensity: 2, order: 3 },
   },
+  {
+    // Crack build-up: white fracture lines spread over the ice in three growing waves, slow, held on the faces.
+    id: 'cracks', phase: 'outro', anchor: 'source', loop: false, rate: 0,
+    bursts: [{ time: 0, count: 5 }, { time: 0.1, count: 9 }, { time: 0.19, count: 15 }], maxParticles: 32,
+    lifetime: [0.2, 0.32], speed: [0.35, 0.7], size: [0.012, 0.02], shape: { type: 'sphere', radius: 0.3 }, space: 'local',
+    colorOverLifetime: g([0, '#ffffff', 1], [0.7, '#e8f7fc', 0.9], [1, I[3], 0]),
+    render: { mode: 'stretched', stretch: 0.32, texture: 'spark', blend: 'additive', intensity: 2.2, order: 3 },
+  },
+  {
+    // Crack build-up: small chips spit off the cracking ice, fall and are gone before the break.
+    id: 'spit', phase: 'outro', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0.1, count: 3 }, { time: 0.2, count: 5 }], maxParticles: 10,
+    lifetime: [0.45, 0.6], speed: [0.6, 1.2], size: [0.04, 0.07], rotation: [0, 360], shape: { type: 'sphere', radius: 0.32 },
+    space: 'world', velocity: [0, 0.9, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.5 },
+    colorOverLifetime: g([0, I[3], 1], [0.8, '#7cbfdc', 1], [1, '#7cbfdc', 0]),
+    render: { mode: 'billboard', texture: CHIP, blend: 'alpha', intensity: 1.1, order: 1 },
+  },
   glints, pre(glints, 1, [0.1, 0.3]),
   motes, pre(motes, 7, [0.3, 2.2]), out(motes, 2),
   {
-    // Shatter: angular ice chips thrown out of the cocoon, falling, bouncing once on the ground and dying.
-    id: 'chips', phase: 'outro', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0, count: 34 }], maxParticles: 36,
-    lifetime: [0.45, 0.6], speed: [1.4, 3.2], size: [0.1, 0.18], rotation: [0, 360], shape: { type: 'sphere', radius: 0.35 },
-    space: 'world', velocity: [0, 1.4, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.4 },
-    colorOverLifetime: g([0, I[3], 1], [0.5, '#8ccfe6', 1], [0.85, '#5e9fbe', 0.9], [1, '#5e9fbe', 0]),
+    // Shatter: angular ice chips thrown up and out of the cocoon; they arc under gravity, land, skid and melt away.
+    id: 'chips', phase: 'outro', anchor: 'source', loop: false, rate: 0, bursts: at(30), maxParticles: 32,
+    lifetime: [1.15, 1.35], speed: [0.9, 2], size: [0.1, 0.18], rotation: [0, 360], shape: { type: 'sphere', radius: 0.35 },
+    space: 'world', velocity: [0, 2.6, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0 },
+    colorOverLifetime: g([0, I[3], 1], [0.4, '#8ccfe6', 1], [0.8, '#5e9fbe', 0.9], [1, '#5e9fbe', 0]),
     render: { mode: 'billboard', texture: CHIP, blend: 'alpha', intensity: 1.1, order: 1 },
   },
   {
-    // Shatter: heavier dark chips (the thick ice of the cocoon) that read on a light ground.
-    id: 'chips_dark', phase: 'outro', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0, count: 22 }], maxParticles: 24,
-    lifetime: [0.5, 0.6], speed: [1, 2.4], size: [0.12, 0.2], rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 },
-    space: 'world', velocity: [0, 0.9, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.25, dampen: 0.5, lifetimeLoss: 0.4 },
-    colorOverLifetime: g([0, '#2f6a8c', 1], [0.85, '#24526e', 0.95], [1, '#24526e', 0]),
+    // Shatter: heavier dark chips (the thick ice of the cocoon) that read on a light ground; lower, shorter arcs.
+    id: 'chips_dark', phase: 'outro', anchor: 'source', loop: false, rate: 0, bursts: at(20), maxParticles: 22,
+    lifetime: [1.15, 1.35], speed: [0.7, 1.6], size: [0.12, 0.2], rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 },
+    space: 'world', velocity: [0, 1.8, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.25, dampen: 0.6, lifetimeLoss: 0 },
+    colorOverLifetime: g([0, '#2f6a8c', 1], [0.8, '#24526e', 0.95], [1, '#24526e', 0]),
     render: { mode: 'billboard', texture: CHIP, blend: 'alpha', intensity: 1, order: 1 },
   },
   {
     // Shatter: fine ice dust, short glittering streaks.
-    id: 'dust', phase: 'outro', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0, count: 30 }], maxParticles: 32,
+    id: 'dust', phase: 'outro', anchor: 'source', loop: false, rate: 0, bursts: at(30), maxParticles: 32,
     lifetime: [0.25, 0.5], speed: [1.5, 3.5], size: [0.014, 0.022], shape: { type: 'sphere', radius: 0.3 }, space: 'world',
     velocity: [0, 0.8, 0], gravity: 4,
     colorOverLifetime: g([0, '#ffffff', 1], [0.4, I[3], 0.9], [1, I[2], 0]),
@@ -161,7 +205,7 @@ const emitters: Emitter[] = [
   },
   {
     // Shatter: a short pale flash where the ice breaks, torn by noise.
-    id: 'break_flash', phase: 'outro', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 1,
+    id: 'break_flash', phase: 'outro', anchor: 'source', loop: false, rate: 0, bursts: AT, maxParticles: 1,
     lifetime: 0.15, speed: 0, size: 0.8, rotation: [0, 360], shape: { type: 'point' }, space: 'local',
     colorOverLifetime: g([0, I[4], 0.8], [0.4, I[3], 0.45], [1, I[2], 0]),
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.3, material: 'torn', order: 3 },
@@ -185,8 +229,8 @@ export default defineEffect({
   materials: {
     // Thick ice: faces seen edge-on are denser than faces turned to the camera.
     ice: { nodes: [{ node: 'fresnel', power: 1.5, bias: 0.45 }] },
-    // Rim: only the edge-on facets light up, a thin cold line along the ice edges.
-    rim: { nodes: [{ node: 'fresnel', power: 3, bias: 0 }] },
+    // Rime: patchy frost broken up by noise, brightest on the edge-on facets, a thin trace over the faces.
+    rime: { nodes: [{ node: 'noise', scale: 4, scroll: [0, 0], octaves: 3, seed: 5 }, { node: 'fresnel', power: 2.6, bias: 0.05 }] },
     // Vapour: softly warped edges, depth-faded.
     mist: { nodes: [{ node: 'distortion', strength: 0.12, scale: 0.7, scroll: [0.04, 0.06] }, { node: 'soft', distance: 0.4 }] },
     // The pour: smooth and depth-faded, no warp, so it never breaks into spots.
@@ -204,6 +248,7 @@ export default defineEffect({
   lights: [
     { id: 'freeze', anchor: 'source', phase: 'proc', color: '#d4eef8', intensity: [[0, 1.6], [1, 0.5]], range: 2 },
     { id: 'cold', anchor: 'source', phase: 'loop', color: '#bfe2f0', intensity: [[0, 0.5], [1, 0.5]], range: 2 },
-    { id: 'break', anchor: 'source', phase: 'outro', color: '#d4eef8', intensity: [[0, 1.2], [0.3, 0.4], [1, 0]], range: 2 },
+    // Outro: the cold light flickers up as the cracks spread, peaks at the break, then dies.
+    { id: 'break', anchor: 'source', phase: 'outro', color: '#d4eef8', intensity: [[0, 0.5], [0.08, 0.75], [0.17, 1.2], [0.35, 0.4], [1, 0]], range: 2 },
   ],
 });

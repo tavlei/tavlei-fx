@@ -18,7 +18,10 @@ const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as con
 
 /** taxonomy/element.yaml water ramp, dark to light: #08224a #1650b0 #2f8fe6 #8ed0f7 #eefaff. Steam is that ramp
  * washed almost to grey: the clip's shaded folds a cool slate, its lit tops near white. */
-const STEAM_RAMP: Gradient = g([0, '#2a3c4e', 1], [0.5, '#5c7489', 1], [0.85, '#9cb2c4', 1], [1, '#d8e6f0', 1]);
+// The atlas puffs keep a white tint (the atlas rule); the ramp alone carries the colour, so its light end is a cool
+// off-white rather than pure white.
+const STEAM_RAMP: Gradient = g([0, '#283644', 1], [0.45, '#566a7e', 1], [0.8, '#a6bacb', 1], [1, '#e8f0f6', 1]);
+const W = '#ffffff';
 
 const INTRO = 0.6;
 const LOOP_END = 4.6;
@@ -85,25 +88,47 @@ const hazePre: Emitter = {
 
 // Plume: the generated puffs, born small and dense at the mouth, swelling and thinning as they rise.
 const PLUME_LIFE: [number, number] = [2.5, 2.9];
-const plumeColor = (a: number) => landed(PLUME_LIFE[0], [[0, '#ffffff', 0.1 * a], [0.2, '#ffffff', a], [0.45, '#ffffff', 0.7 * a], [0.75, '#ffffff', 0.28 * a], [1, '#ffffff', 0]]);
+const plumeColor = (a: number) => landed(PLUME_LIFE[0], [[0, W, 0], [0.18, W, a], [0.42, W, 0.8 * a], [0.7, W, 0.4 * a], [1, W, 0]]);
 const plume: Emitter = {
-  id: 'plume', phase: 'loop', anchor: 'source', loop: true, maxParticles: 40, rate: 11, bursts: [],
-  lifetime: PLUME_LIFE, speed: [0, 0.15], size: [0.42, 0.52], rotation: [0, 360], shape: { type: 'sphere', radius: 0.06 },
+  id: 'plume', phase: 'loop', anchor: 'source', loop: true, maxParticles: 56, rate: 16, bursts: [],
+  lifetime: PLUME_LIFE, speed: [0, 0.1], size: [0.5, 0.58], rotation: [0, 360], shape: { type: 'sphere', radius: 0.06 },
   space: 'world', velocity: SINK_V, gravity: -0.05, collision: rise(0.5, 0.3),
-  noise: { strength: 0.22, frequency: 0.8, scrollSpeed: 0.35, octaves: 2 },
-  colorOverLifetime: plumeColor(0.56), sizeOverLifetime: [[0, 0.45], [0.35, 1], [1, 2.2]],
+  noise: { strength: 0.12, frequency: 0.6, scrollSpeed: 0.35, octaves: 2 },
+  colorOverLifetime: plumeColor(0.46), sizeOverLifetime: [[0, 0.8], [0.35, 1.15], [1, 2.3]],
   textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
   render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'steam' },
 };
-// Prewarm: puffs already up the column at frame 1 (born mid-plume, at mixed ages, rising with the drift).
-const plumePre: Emitter = {
-  ...plume, id: 'plume_pre', phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0, count: 14 }], lifetime: [0.5, 1.5],
-  shape: { type: 'sphere', radius: 0.3 }, velocity: [0, 0.4, 0], collision: undefined, size: [0.55, 0.75],
-  colorOverLifetime: g([0, '#ffffff', 0.3], [0.35, '#ffffff', 0.18], [1, '#ffffff', 0]), sizeOverLifetime: [[0, 1], [1, 1.3]],
+// Prewarm: the standing column at frame 1, as puffs already part-way up it. A hidden seed carries each group to its
+// height (death sub emitters spawn there); each group starts at the age, size and fade a loop puff has at that height.
+const PRE_SEED_S = 0.1;
+const preGroup = (id: string, y: number, age: number, count: number): Emitter[] => {
+  const f = age / PLUME_LIFE[1];
+  const grow = f < 0.35 ? 0.8 + (f / 0.35) * 0.35 : 1.15 + ((f - 0.35) / 0.65) * 1.15;
+  const life = PLUME_LIFE[1] - age;
+  const a0 = f < 0.45 ? 0.46 * 0.75 : f < 0.75 ? 0.46 * 0.5 : 0.46 * 0.2;
+  const puffs: Emitter = {
+    ...plume, id: `${id}_puffs`, sub: true, phase: undefined, loop: false, maxParticles: count, rate: 0, bursts: [{ time: 0, count }],
+    lifetime: [life - 0.2, life], size: [0.5 * grow, 0.58 * grow], shape: { type: 'sphere', radius: 0.14 + 0.16 * f },
+    velocity: [0, 0.5 - 0.05 * age, 0], collision: undefined,
+    colorOverLifetime: g([0, W, a0], [Math.min(0.5, (0.7 - f) / (1 - f)), W, 0.46 * 0.4], [1, W, 0]),
+    sizeOverLifetime: [[0, 1], [1, 2.3 / grow]],
+    // The clip is a one-shot atlas, so it plays from its first frame over the puff's remaining life (atlas rule).
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
+  };
+  const seed: Emitter = {
+    id, phase: 'intro', anchor: 'source', loop: false, maxParticles: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
+    lifetime: PRE_SEED_S, speed: 0, size: 0.01, shape: { type: 'point' }, space: 'world', velocity: [0, (y - 1) / PRE_SEED_S, 0],
+    colorOverLifetime: g([0, '#000000', 0], [1, '#000000', 0]), subEmitters: [{ trigger: 'death', emitter: puffs.id }],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+  };
+  return [seed, puffs];
 };
+const plumePre: Emitter[] = [
+  ...preGroup('pre_a', 0.25, 0.4, 5), ...preGroup('pre_b', 0.55, 0.9, 5), ...preGroup('pre_c', 0.9, 1.4, 5), ...preGroup('pre_d', 1.25, 1.9, 5),
+];
 const surgePuffs: Emitter = {
-  ...plume, id: 'surge_puffs', rate: 0, maxParticles: 14, bursts: [{ time: SURGE, count: 5 }, { time: SURGE + 0.1, count: 4 }, { time: SURGE + 0.22, count: 3 }],
-  lifetime: [1.8, 2.2], size: [0.5, 0.62], collision: rise(0.75, 0.3), colorOverLifetime: plumeColor(0.6),
+  ...plume, id: 'surge_puffs', rate: 0, maxParticles: 20, bursts: [{ time: SURGE, count: 7 }, { time: SURGE + 0.1, count: 6 }, { time: SURGE + 0.22, count: 4 }],
+  lifetime: [1.8, 2.2], size: [0.6, 0.72], collision: rise(0.95, 0.3), colorOverLifetime: plumeColor(0.62),
 };
 
 // Jet: short fast vapour streaks hissing out of the mouth, slowing as they climb.
@@ -144,9 +169,7 @@ const shimmer: Emitter = {
 const emitters: Emitter[] = [
   ...held(wet),
   ...held(mouth),
-  hazePre,
-  ...steady(haze),
-  plumePre,
+  ...plumePre,
   ...steady(plume),
   surgePuffs,
   ...steady(jet),
@@ -158,7 +181,7 @@ const emitters: Emitter[] = [
 
 /** Faint cool light off the steam: steady, swelling a little with the surge; same value at both ends of the loop. */
 const s = SURGE / PERIOD;
-const lightLoop: [number, number][] = [[0, 0.5], [s - 0.05, 0.5], [s + 0.04, 0.85], [s + 0.25, 0.6], [s + 0.45, 0.5], [1, 0.5]];
+const lightLoop: [number, number][] = [[0, 0.45], [s - 0.03, 0.45], [s + 0.04, 1.2], [s + 0.25, 0.65], [s + 0.45, 0.45], [1, 0.45]];
 
 export default defineEffect({
   id: 'environment_loop/steam_vent',

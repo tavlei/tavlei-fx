@@ -5,7 +5,8 @@
 // tools/textures/procedural/poison_bubble.py), and heavy drops of venom run off, fall under gravity and splat on the
 // ground. Proc (applied): a green puff bursts off the body with a short pale-lime flash and a spray of droplets, the
 // brightest moment. Outro: no new gas; what is there thins and drifts off, a last few drops fall. The loop layers emit through the seam
-// and are prewarmed, so the loop has no start or pop. Numbers are art, tuned by eye on the renders; none is a target.
+// and are prewarmed, so the loop has no start or pop. The cloud drifts and wisps peel off and sink; its lit top is
+// a paler yellow-green layer riding over the gas; drops leave flat splats on the ground; bubbles have dark film rims. Numbers are art, tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -18,8 +19,8 @@ const LOOP_END = 4.4;
 const END = 5;
 
 /** Gas tones: desaturated olive greens, never as bright or saturated as the bubbles and drops. */
-const GAS = '#5e7c40';
-const GAS_DARK = '#2f5a16';
+const GAS = '#5a8a30';
+const GAS_DARK = '#2c6612';
 
 /** Slow uneven breathing of the green light; equal ends, so the loop has no seam. */
 const breath: [number, number][] = [[0, 0.3], [0.2, 0.42], [0.45, 0.28], [0.7, 0.45], [1, 0.3]];
@@ -28,11 +29,30 @@ const gas: Emitter = {
   // Gas clinging to the body and creeping up off it.
   id: 'gas', phase: 'loop', anchor: 'source', loop: true, maxParticles: 16, rate: 8, bursts: [],
   lifetime: [1.0, 1.3], speed: [0.03, 0.1], size: [0.6, 0.8], rotation: [0, 360],
-  shape: { type: 'sphere', radius: 0.32 }, space: 'world', velocity: [0, 0.22, 0],
-  noise: { strength: 0.12, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 },
+  shape: { type: 'sphere', radius: 0.32 }, space: 'world', velocity: [0.14, 0.2, 0],
+  noise: { strength: 0.3, frequency: 0.7, scrollSpeed: 0.4, octaves: 2 },
   colorOverLifetime: g([0, GAS, 0], [0.15, GAS, 0.42], [0.6, GAS, 0.3], [1, GAS, 0]),
   sizeOverLifetime: [[0, 0.6], [0.5, 1], [1, 1.35]],
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'gas', order: -1 },
+};
+const top: Emitter = {
+  // The lit top of the cloud: a paler yellow-green layer riding up over the gas.
+  id: 'top', phase: 'loop', anchor: 'source', loop: true, maxParticles: 10, rate: 5, bursts: [],
+  lifetime: [0.9, 1.2], speed: [0.03, 0.08], size: [0.4, 0.55], rotation: [0, 360],
+  shape: { type: 'sphere', radius: 0.22 }, space: 'world', velocity: [0.12, 0.5, 0],
+  noise: { strength: 0.3, frequency: 0.7, scrollSpeed: 0.4, octaves: 2 },
+  colorOverLifetime: g([0, '#a6cc4a', 0], [0.25, '#a6cc4a', 0.3], [0.7, '#94bc48', 0.18], [1, '#94bc48', 0]),
+  sizeOverLifetime: [[0, 0.6], [0.5, 1], [1, 1.3]],
+  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'haze' },
+};
+const wisps: Emitter = {
+  // Wisps peel off the cloud, drift out and sink toward the ground, stretched along their path.
+  id: 'wisps', phase: 'loop', anchor: 'source', loop: true, maxParticles: 8, rate: 3, bursts: [],
+  lifetime: [1.3, 1.7], speed: [0.1, 0.2], size: [0.22, 0.3], shape: { type: 'sphere', radius: 0.3 }, space: 'world',
+  velocity: [0.3, -0.12, 0.05], gravity: 0.35, noise: { strength: 0.2, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 },
+  colorOverLifetime: g([0, GAS, 0], [0.2, GAS, 0.3], [0.7, GAS, 0.16], [1, GAS, 0]),
+  sizeOverLifetime: [[0, 0.6], [1, 1.4]],
+  render: { mode: 'stretched', stretch: 0.5, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'haze', order: -1 },
 };
 const haze: Emitter = {
   // The dense low haze: dark olive, close on the body, the cloud's silhouette on a light ground.
@@ -55,10 +75,19 @@ const bubbles: Emitter = {
 const drops: Emitter = {
   // Venom runs off the body: drops fall, splat on the ground and are gone.
   id: 'drops', phase: 'loop', anchor: 'source', loop: true, maxParticles: 10, rate: 5, bursts: [],
-  lifetime: [0.55, 0.75], speed: [0.02, 0.1], size: [0.034, 0.048], shape: { type: 'sphere', radius: 0.3 }, space: 'world',
-  velocity: [0, -0.2, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.05, dampen: 0.9, lifetimeLoss: 0.8 },
+  lifetime: [0.75, 0.9], speed: [0.02, 0.1], size: [0.034, 0.048], shape: { type: 'sphere', radius: 0.3 }, space: 'world',
+  velocity: [0.12, -0.2, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 },
+  subEmitters: [{ trigger: 'death', emitter: 'splat' }],
   colorOverLifetime: g([0, P[1], 0], [0.1, '#6aa81c', 1], [0.8, P[1], 1], [1, P[1], 0]),
   render: { mode: 'stretched', stretch: 0.035, texture: 'soft_circle', blend: 'alpha', intensity: 1.15 },
+};
+const splat: Emitter = {
+  // Where a drop lands: a small dark-green splat that spreads flat on the ground and soaks away.
+  id: 'splat', sub: true, anchor: 'source', loop: false, maxParticles: 24, rate: 0, bursts: [{ time: 0, count: 1 }],
+  lifetime: [0.5, 0.7], speed: 0, size: [0.24, 0.32], rotation: [0, 360], shape: { type: 'point' }, space: 'world',
+  colorOverLifetime: g([0, '#4a8a1c', 0.9], [0.4, P[1], 0.7], [1, P[1], 0]),
+  sizeOverLifetime: [[0, 0.4], [0.2, 1], [1, 1.15]],
+  render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'haze' },
 };
 const glow: Emitter = {
   // A faint sickly glow under the gas.
@@ -78,7 +107,9 @@ const out = (e: Emitter, rate: number): Emitter => ({ ...e, id: `${e.id}_out`, p
 const emitters: Emitter[] = [
   glow, pre(glow, 2, [0.5, 1.4]),
   haze, pre(haze, 5, [0.4, 1.4]),
+  wisps, pre(wisps, 3, [0.4, 1.4]),
   gas, pre(gas, 9, [0.3, 1.25]),
+  top, pre(top, 4, [0.3, 1.1]),
   {
     // Proc: the dense dark-green heart of the puff behind it, so the burst keeps its shape on a light ground.
     id: 'puff_back', phase: 'proc', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0, count: 5 }], maxParticles: 6,
@@ -98,14 +129,15 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'gas' },
   },
   bubbles, pre(bubbles, 5, [0.2, 1]),
-  drops, pre(drops, 2, [0.3, 0.6]), out(drops, 1.5),
+  drops, pre(drops, 2, [0.3, 0.6]), out(drops, 1.5), splat,
   {
-    // Proc: droplets flung off with the puff, arcing down to the ground.
-    id: 'spray', phase: 'proc', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0.02, count: 22 }], maxParticles: 24,
-    lifetime: [0.5, 0.8], speed: [1.2, 2.4], size: [0.022, 0.034], shape: { type: 'sphere', radius: 0.2 }, space: 'world',
-    velocity: [0, 1.2, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.1, dampen: 0.8, lifetimeLoss: 0.7 },
+    // Proc: a few heavy droplets flung off to one side with the puff, arcing down to the ground and splatting.
+    id: 'spray', phase: 'proc', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0.02, count: 6 }, { time: 0.07, count: 4 }], maxParticles: 12,
+    lifetime: [0.6, 0.9], speed: [0.3, 0.9], size: [0.03, 0.045], shape: { type: 'sphere', radius: 0.2 }, space: 'world',
+    velocity: [0.9, 0.9, 0.25], gravity: 9.8, collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 },
+    subEmitters: [{ trigger: 'death', emitter: 'splat' }],
     colorOverLifetime: g([0, P[3], 1], [0.2, P[2], 1], [0.8, P[1], 1], [1, P[1], 0]),
-    render: { mode: 'stretched', stretch: 0.045, texture: 'soft_circle', blend: 'alpha', intensity: 1.15 },
+    render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'alpha', intensity: 1.15 },
   },
   {
     // Proc: a short pale-lime flash at the heart of the puff, torn by noise (never a clean disc).

@@ -3,10 +3,9 @@
 // from inside (a dim cool glow, high at the left), and later the strike: a big branching bolt (procedural jagged
 // channel with forks, textures/procedural/storm_bolt.png, white value, over a violet rim of the same channel,
 // storm_bolt_rim.png, so it reads on a bright sky too) cracks from the cloud to the ground right of the target and
-// burns for two to three frames (strike, dim, re-strike, a weaker re-strike, gone). With it the sky above flashes and
-// the rain all over the view catches the light (pale blue streaks pulsing with the bolt), and sparks crackle where it
-// lands. The sky flash is alpha-blended in a mid blue-grey, so it reads on dark and light ground alike; the rain is a
-// dark blue-grey for the same reason. The bolt core is the brightest thing in the effect (the peak).
+// burns for two to three frames (strike, dim, re-strike, a weaker re-strike, gone). With it the rain all over the view catches the light (pale blue streaks pulsing with the bolt), and sparks crackle where it
+// lands. No sky-flash quad: a big soft glow reads as a grey smudge on a light ground. The rain is a dark blue-grey
+// in thick streaks, so it reads on dark and light ground alike. The bolt core is the brightest thing in the effect (the peak).
 // Loop: steady rates whose count per loop period is a whole number, random start positions; the lightning is bursts
 // inside the loop phase, which repeat every period. Intro: a prewarm burst of the steady layers, so frame 1 already
 // shows the storm; frame 12 (outro, still raining at the loop rate) matches it. Numbers are art, tuned by eye on the
@@ -48,7 +47,7 @@ const rain = (id: string, o: Pick<Emitter, 'rate' | 'size' | 'shape' | 'maxParti
   return {
     id, anchor: 'source', loop: true, lifetime: [0.7, 0.8], speed: 0, bursts: [], space: 'world', velocity: FALL,
     collision: HIT, ...rest,
-    render: { mode: 'stretched', stretch, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+    render: { mode: 'stretched', stretch, texture: 'streak', blend: 'alpha', intensity: 1 },
   };
 };
 
@@ -74,13 +73,13 @@ const flash = (id: string, o: Partial<Emitter> & Pick<Emitter, 'lifetime' | 'siz
 const FLICKER_POS: [number, number, number] = [-1.3, 1.7, -2.5];
 const BOLT_POS: [number, number, number] = [0.9, -0.97, -0.4];
 const BOLT_FOOT: [number, number, number] = [0.9, -1, -0.4];
-const BOLT_SKY: [number, number, number] = [0.9, 2.6, -1.6];
 /** How long the bolt burns (s): two to three rendered frames. Its width and length (stretch, m per m/s). */
 const STRIKE = 1.2;
-const BOLT_W = 1.0;
+const BOLT_W = 1.3;
 const BOLT_LEN = 3.8;
-/** Sky flash colour: a mid blue-grey; lit rain: the lightning ramp's pale blue, a touch deeper. */
-const SKY = '#46526e';
+/** Lit rain: the lightning ramp's pale blue, a touch deeper so it reads on a light ground too. */
+/** Bolt rim: the lightning ramp's deep indigo, a step lighter than its darkest key. */
+const RIM = '#2c2678';
 const LIT = '#6078c8';
 /** The bolt's alpha rhythm, scaled to a peak: strike, dim, re-strike, dim, a weaker re-strike, gone. */
 const pulses = (color: string, peak: number): Gradient => g(
@@ -101,30 +100,22 @@ const emitters: Emitter[] = [
     rate: 700, maxParticles: 720, size: [0.02, 0.024], shape: { type: 'circle', radius: 3.6 },
     colorOverLifetime: fadeLine(RAIN_FAR, 0.65), stretch: 0.06,
   }), 160),
-  // Sky flash: the sky above the strike lights up with the bolt, pulsing with its re-strikes. Alpha-blended in a mid
-  // blue-grey (its value sits between the two grounds), so it brightens a dark sky and darkens a bright one alike.
-  carrier('bolt_sky', BOLT_AT, BOLT_SKY, ['sky']),
-  flash('sky', {
-    lifetime: STRIKE, size: 4.6, rotation: [0, 360],
-    colorOverLifetime: pulses(SKY, 0.6),
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -2 },
-  }),
   // Lit rain: while the bolt burns, the rain all over the view catches its light (pale blue streaks, pulsing with it).
   {
     id: 'lit_rain', phase: 'loop', anchor: 'source', loop: true, rate: 0, speed: 0, maxParticles: 900,
     bursts: [{ time: BOLT_AT, count: 380 }, { time: BOLT_AT + 0.45, count: 300 }, { time: BOLT_AT + 0.85, count: 200 }],
-    lifetime: [0.6, 0.7], size: [0.034, 0.04], shape: { type: 'sphere', radius: 3.2 }, space: 'world', velocity: FALL,
+    lifetime: [0.6, 0.7], size: [0.05, 0.06], shape: { type: 'sphere', radius: 3.2 }, space: 'world', velocity: FALL,
     collision: HIT, colorOverLifetime: g([0, LIT, 0.95], [0.25, LIT, 0.55], [0.45, LIT, 0.9], [0.75, LIT, 0.5], [1, LIT, 0]),
     render: { mode: 'stretched', stretch: 0.07, texture: 'streak', blend: 'alpha', intensity: 1 },
   },
   // The bolt: a big jagged forked channel from the cloud to the ground right of the target, burning for two to three
   // frames: strike, dim, re-strike, dim, a last weaker re-strike, gone.
   carrier('bolt_at', BOLT_AT, BOLT_POS, ['bolt_rim', 'bolt']),
-  // Rim: the same channel a little wider (storm_bolt_rim.png), alpha-blended in the ramp's violet under the white core:
+  // Rim: the same channel a little wider (storm_bolt_rim.png), alpha-blended in the ramp's deep indigo under the white core:
   // a violet fringe on a dark sky, an edge that keeps the bolt readable on a bright one.
   flash('bolt_rim', {
     lifetime: STRIKE, size: BOLT_W, velocity: [0.08, -1, 0],
-    colorOverLifetime: pulses(L[1], 0.9),
+    colorOverLifetime: pulses(RIM, 0.95),
     textureSheet: { cols: 1, rows: 2, mode: 'fps', fps: 0.001 },
     render: { mode: 'stretched', stretch: BOLT_LEN, texture: BOLT_RIM, blend: 'alpha', intensity: 1 },
   }),
@@ -146,7 +137,7 @@ const emitters: Emitter[] = [
   },
   // Mid volume: the body of the driving rain, around the target.
   ...both(rain('mid', {
-    rate: 1000, maxParticles: 1020, size: [0.036, 0.044], shape: { type: 'sphere', radius: 3.2 },
+    rate: 900, maxParticles: 920, size: [0.05, 0.06], shape: { type: 'sphere', radius: 3.2 },
     colorOverLifetime: fadeLine(RAIN, 0.92), stretch: 0.07,
   }), 150),
 ];
@@ -165,7 +156,7 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'lightning',
   elements: { lightning: { gradients: {} } },
-  // Draw order: sky flash (-2), cloud flicker (-1), rain, lit rain and the bolt rim, the bolt and crackle on top (1).
+  // Draw order: cloud flicker (-1), rain, lit rain and the bolt rim, the bolt and crackle on top (1).
   materials: {
     // Glows: softly warped, depth-faded.
     cloud: { nodes: [

@@ -1,16 +1,14 @@
 // beam/tether, realistic (nature, damage): a living vine of green force drawn from the caster's hand to the target.
 // Anticipation: spores gather at the hand in a growing green glow. Release: a pale sap-bright head shoots across, the
-// tether growing behind it, with torn leaves shed off its path. Impact: a short pale flash stretched along the beam on
-// the target, a burst of leaf shreds and a puff of spores. Hold: the tether is a stack of tubes from source to target,
-// broken up by scrolling noise so it is never a flat cylinder (a dark green sleeve that keeps its shape on a light
-// ground, a saturated green body, a thin pale core); spores stream down it with a wobble, leaves (code-drawn torn-leaf
-// sprite, tools/textures/procedural/tether_leaf.py) ride along it and peel off, tumbling and falling under gravity;
-// the target repeats the hit three times a second (leaf shreds thrown back and falling, a spore puff, a flicker of
-// pale green at the contact point) while a soft green spore haze builds up there. Dissipation: the tether thins and
-// fades from source to target in half a second; the last leaves fall and the spore haze drifts up and thins for about
-// a second. No rings, no discs. Numbers are art, tuned by eye on the factory renders; none is a target.
-//
-// The tether is a stack of cylinder meshes from the source along the aimed +X axis (the rig's from/to span).
+// strand growing behind it, a few torn leaves shed off its path. Impact: a short pale flash on the target, a few leaf
+// shreds and a puff of spores. Hold: the tether is a stream, not a tube: dense stretched pieces of random width flow
+// from hand to target along a shallow sag (thrown slightly down and pulled back up), wobbled by noise: a desaturated
+// sap-green body with thin lit fibres that run white-hot only at the two anchors. Spores stream down it; a few leaves
+// (code-drawn torn-leaf sprite, tools/textures/procedural/tether_leaf.py) drift along it and fall; the target repeats
+// the hit three times a second (two shreds, spray, a flicker of pale green) while a soft spore haze builds up there.
+// Dissipation: the stream stops at the hand and its tail is drawn into the target over half a second; the last leaves
+// fall and are gone before the end, and the spore haze drifts up and thins. No rings, no discs. Numbers are art, tuned
+// by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -19,9 +17,8 @@ const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.m
 const N = ['#0c2810', '#2a6a22', '#5ab83a', '#b4e68a', '#f0ffd8'] as const;
 const LEAF = { file: 'textures/procedural/tether_leaf.png' } as const;
 
-/** Tube length (m): the rig's 2 m from/to span. */
-const SPAN = 1.96;
-const SPEED = 9;
+/** The strand flows from the hand to the target at SPEED; a piece takes REACH seconds to cross the 2 m span. */
+const SPEED = 4;
 const REACH = 2 / SPEED;
 const T_REL = 0.3;
 const T_HIT = T_REL + REACH;
@@ -29,29 +26,31 @@ const T_HOLD = T_HIT + 0.04;
 const T_OFF = 1.95;
 const T_LINGER = T_OFF + 0.45;
 const END = 3.2;
+/** Sag (m) at the strand's middle. Each piece is thrown slightly down and pulled back up (negative gravity), so the
+ * stream hangs in a shallow curve between the anchors and still lands on the target. */
+const SAG = 0.09;
+const LIFT = (8 * SAG) / (REACH * REACH);
+const DIP = -(LIFT * REACH) / 2;
 
 /** Spore haze: desaturated moss green, darker and greyer than the tether. */
 const HAZE = '#4f6e40';
+/** The strand: desaturated sap green; only its ends, at the anchors, run white-hot. */
+const SAP = '#4c6e34';
+const SAP_LIT = '#9cb87c';
+const HOT = '#f4ffe2';
 
-const tube = (radius: number) => ({ procedural: 'cone' as const, radiusBottom: radius, radiusTop: radius, height: SPAN, segments: 16 });
-const along = { anchor: 'source' as const, aim: true, rotation3d: [90, 0, -90] as [number, number, number], shape: { type: 'point' as const }, space: 'local' as const };
-
-/** A held band of the tether: a new tube every 1/30 s that lives one step, so its noise and width shimmer. */
-const held = (id: string, r: number, blend: 'alpha' | 'additive', intensity: number, color: Gradient, material?: string, order?: number): Emitter => ({
-  id, phase: 'hold', ...along, loop: true, maxParticles: 4, lifetime: 1 / 30 + 0.012, speed: 0, size: 1, rate: 30,
-  bursts: [{ time: 0, count: 1 }], colorOverLifetime: color,
-  render: { mode: 'mesh', mesh: tube(r), texture: 'disc', blend, intensity, ...(material ? { material } : {}), ...(order ? { order } : {}) },
+const flow = { anchor: 'source' as const, aim: true, shape: { type: 'sphere' as const, radius: 0.012 }, space: 'local' as const };
+/** One strand layer: a dense stream of stretched pieces along the sag, each a random width, wobbled by noise. */
+const strand = (id: string, phase: 'release' | 'impact' | 'hold', o: { rate: number; size: [number, number]; stretch: number; color: Gradient; blend: 'alpha' | 'additive'; intensity: number; noise: number; order?: number }): Emitter => ({
+  id, phase, ...flow, loop: phase === 'hold', maxParticles: Math.ceil(o.rate * REACH * 1.3) + 4, lifetime: REACH, speed: 0,
+  size: o.size, rate: o.rate, bursts: [], velocity: [SPEED, DIP, 0], gravity: -LIFT,
+  noise: { strength: o.noise, frequency: 2.2, scrollSpeed: 1.6, octaves: 2 },
+  colorOverLifetime: o.color, sizeOverLifetime: [[0, 1.15], [0.3, 0.8], [0.55, 1], [0.8, 0.75], [1, 1.1]],
+  render: { mode: 'stretched', stretch: o.stretch, texture: 'soft_circle', blend: o.blend, intensity: o.intensity, ...(o.order ? { order: o.order } : {}) },
 });
-/** The same band fading out over the dissipation. */
-const fade = (id: string, r: number, blend: 'alpha' | 'additive', intensity: number, color: Gradient, lifetime: number, material?: string, order?: number): Emitter => ({
-  id, phase: 'dissipation', ...along, loop: false, maxParticles: 1, lifetime, speed: 0, size: 1, rate: 0,
-  bursts: [{ time: 0, count: 1 }], colorOverLifetime: color,
-  render: { mode: 'mesh', mesh: tube(r), texture: 'disc', blend, intensity, ...(material ? { material } : {}), ...(order ? { order } : {}) },
-});
-
-const SLEEVE = g([0, '#1e4a1a', 0.85], [1, '#1e4a1a', 0.85]);
-const BODY = g([0, '#4fae32', 0.9], [1, '#4fae32', 0.9]);
-const CORE = g([0, N[4], 1], [1, N[4], 1]);
+const BODY = { rate: 360, size: [0.05, 0.095] as [number, number], stretch: 0.035, color: g([0, SAP, 0.62], [1, SAP, 0.62]), blend: 'alpha' as const, intensity: 1, noise: 0.05 };
+/** Lit fibres over the body: pale and desaturated mid-span, white-hot at both anchors (lifetime runs hand to target). */
+const FIBRE = { rate: 260, size: [0.012, 0.026] as [number, number], stretch: 0.03, color: g([0, HOT, 0.95], [0.14, SAP_LIT, 0.4], [0.86, SAP_LIT, 0.4], [1, HOT, 0.95]), blend: 'additive' as const, intensity: 1.3, noise: 0.07, order: 1 };
 
 /** The repeating hit at the target: three times a second. */
 const HIT_RATE = 3.3;
@@ -93,43 +92,33 @@ const emitters: Emitter[] = [
   // Release: the head shoots across, the tether growing behind it.
   {
     id: 'head', phase: 'release', anchor: 'source', aim: true, loop: false, maxParticles: 1, lifetime: REACH, speed: 0, size: 0.07,
-    rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', velocity: [SPEED, 0, 0],
+    rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', velocity: [SPEED, DIP, 0], gravity: -LIFT,
     colorOverLifetime: g([0, '#ffffff', 1], [1, N[4], 1]),
-    render: { mode: 'stretched', stretch: 0.025, texture: 'spark', blend: 'additive', intensity: 2.6, order: 2 },
+    render: { mode: 'stretched', stretch: 0.03, texture: 'spark', blend: 'additive', intensity: 2.6, order: 2 },
   },
-  {
-    // The growing tether: short sleeve and body pieces left behind the head, held until the full tether takes over.
-    id: 'grow_sleeve', phase: 'release', anchor: 'source', aim: true, loop: false, maxParticles: 40, lifetime: REACH, speed: 0,
-    size: 0.12, rate: 150, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', velocity: [SPEED, 0, 0],
-    colorOverLifetime: g([0, '#1e4a1a', 0.85], [1, '#1e4a1a', 0.85]),
-    render: { mode: 'stretched', stretch: 0.02, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
-  },
-  {
-    id: 'grow_body', phase: 'release', anchor: 'source', aim: true, loop: false, maxParticles: 40, lifetime: REACH, speed: 0,
-    size: 0.06, rate: 150, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', velocity: [SPEED, 0, 0],
-    colorOverLifetime: g([0, N[3], 1], [0.4, '#4fae32', 0.9], [1, '#4fae32', 0.9]),
-    render: { mode: 'stretched', stretch: 0.02, texture: 'soft_circle', blend: 'additive', intensity: 1.4, order: 1 },
-  },
-  // The held tether, outside in: dark sleeve (alpha), green body, pale core; all broken by noise.
-  held('sleeve', 0.068, 'alpha', 1, SLEEVE, 'vine'),
-  held('body', 0.034, 'additive', 1.3, BODY, 'vine_hot'),
-  held('core', 0.011, 'additive', 2.2, CORE, undefined, 1),
-  fade('sleeve_off', 0.068, 'alpha', 1, g([0, '#1e4a1a', 0.85], [0.5, '#1e4a1a', 0.4], [1, '#1e4a1a', 0]), 0.45, 'vine'),
-  fade('body_off', 0.034, 'additive', 1.3, g([0, '#4fae32', 0.9], [0.4, '#4fae32', 0.4], [1, N[1], 0]), 0.4, 'vine_hot'),
-  fade('core_off', 0.011, 'additive', 2, g([0, N[4], 1], [0.3, N[3], 0.5], [1, N[2], 0]), 0.32, undefined, 1),
+  // The strand grows behind the head: the same stream, started at release.
+  strand('grow_body', 'release', BODY),
+  strand('grow_fibre', 'release', FIBRE),
+  strand('hit_body', 'impact', BODY),
+  strand('hit_fibre', 'impact', FIBRE),
+  // The held strand. When the hold ends the stream stops at the hand and its tail runs into the target over REACH:
+  // the tether lets go of the caster and is drawn in, no snap.
+  strand('body', 'hold', BODY),
+  strand('fibre', 'hold', FIBRE),
   {
     // Spores streaming down the tether with a wobble.
     id: 'spores', phase: 'hold', anchor: 'source', aim: true, loop: true, maxParticles: 40, lifetime: REACH * 2, speed: 0,
-    size: [0.018, 0.03], rate: 70, bursts: [], shape: { type: 'sphere', radius: 0.03 }, space: 'local', velocity: [SPEED / 2, 0, 0],
+    size: [0.018, 0.03], rate: 40, bursts: [], shape: { type: 'sphere', radius: 0.03 }, space: 'local', velocity: [SPEED / 2, DIP / 2, 0],
+    gravity: -LIFT / 4,
     noise: { strength: 0.12, frequency: 3, scrollSpeed: 2, octaves: 1 },
     colorOverLifetime: g([0, N[4], 0], [0.1, N[4], 0.9], [0.8, N[3], 0.8], [1, N[3], 0]),
     render: { mode: 'stretched', stretch: 0.012, texture: 'spark', blend: 'additive', intensity: 1.6, order: 1 },
   },
   {
     // Leaves riding along the tether and peeling off: they drift along, tumble and fall.
-    id: 'leaves', phase: 'hold', anchor: 'source', aim: true, loop: true, maxParticles: 20, lifetime: [0.7, 1.0], speed: [0.2, 0.5],
-    size: [0.1, 0.14], rotation: [0, 360], rate: 8, bursts: [{ time: 0, count: 3 }],
-    shape: { type: 'cone', angle: 4, radius: 0.02 }, space: 'world', velocity: [1.6, 0.2, 0], gravity: 1.6,
+    id: 'leaves', phase: 'hold', anchor: 'source', aim: true, loop: true, maxParticles: 8, lifetime: [0.6, 0.8], speed: [0.1, 0.3],
+    size: [0.09, 0.13], rotation: [0, 360], rate: 3.5, bursts: [],
+    shape: { type: 'cone', angle: 4, radius: 0.02 }, space: 'world', velocity: [1.8, 0, 0], gravity: 2.4,
     noise: { strength: 0.5, frequency: 1.5, scrollSpeed: 1, octaves: 2 },
     colorOverLifetime: g([0, N[2], 0], [0.1, '#58b03a', 1], [0.6, '#3e8a2a', 1], [1, '#2e6a22', 0]),
     sizeOverLifetime: [[0, 0.5], [0.2, 1], [1, 0.9]],
@@ -137,9 +126,9 @@ const emitters: Emitter[] = [
   },
   {
     // Release: torn leaves shed off the head's path.
-    id: 'shed', phase: 'release', anchor: 'source', aim: true, loop: false, maxParticles: 16, lifetime: [0.6, 0.9], speed: [0.3, 0.8],
-    size: [0.1, 0.14], rotation: [0, 360], rate: 0, bursts: [{ time: 0.02, count: 4 }, { time: 0.08, count: 4 }, { time: 0.15, count: 4 }],
-    shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [3, 0.6, 0], gravity: 2,
+    id: 'shed', phase: 'release', anchor: 'source', aim: true, loop: false, maxParticles: 8, lifetime: [0.6, 0.9], speed: [0.3, 0.8],
+    size: [0.1, 0.14], rotation: [0, 360], rate: 0, bursts: [{ time: 0.05, count: 2 }, { time: 0.2, count: 2 }, { time: 0.35, count: 2 }],
+    shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [1.8, 0.3, 0], gravity: 2.4,
     noise: { strength: 0.5, frequency: 1.5, scrollSpeed: 1, octaves: 2 },
     colorOverLifetime: g([0, N[3], 1], [0.3, '#58b03a', 1], [1, '#2e6a22', 0]),
     render: { mode: 'billboard', texture: LEAF, blend: 'alpha', intensity: 1.1 },
@@ -165,7 +154,7 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.6, material: 'torn', order: 2 },
   },
   {
-    id: 'hit_burst', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 14 }], maxParticles: 16,
+    id: 'hit_burst', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 6 }], maxParticles: 8,
     lifetime: [0.6, 0.9], speed: [0.6, 1.6], size: [0.1, 0.14], rotation: [0, 360], shape: { type: 'sphere', radius: 0.05 },
     space: 'world', velocity: [-1.6, 0.6, 0], gravity: 5, noise: { strength: 0.4, frequency: 1.5, scrollSpeed: 1, octaves: 2 },
     collision: { plane: 'ground', bounce: 0.1, dampen: 0.8, lifetimeLoss: 0.5 },
@@ -174,8 +163,8 @@ const emitters: Emitter[] = [
   },
   // Target, hold: the hit repeats: leaf shreds thrown back, a spore puff and a flicker at the contact point.
   {
-    id: 'shreds', phase: 'hold', anchor: 'target', loop: true, rate: 0, bursts: [0, 1, 2, 3, 4].map((k) => ({ time: k / HIT_RATE, count: 5 })), maxParticles: 24,
-    lifetime: [0.6, 0.9], speed: [0.8, 1.8], size: [0.08, 0.12], rotation: [0, 360], shape: { type: 'sphere', radius: 0.05 },
+    id: 'shreds', phase: 'hold', anchor: 'target', loop: true, rate: 0, bursts: [0, 1, 2, 3, 4].map((k) => ({ time: k / HIT_RATE, count: 2 })), maxParticles: 12,
+    lifetime: [0.5, 0.7], speed: [0.8, 1.8], size: [0.08, 0.12], rotation: [0, 360], shape: { type: 'sphere', radius: 0.05 },
     space: 'world', velocity: [-1.2, 1, 0], gravity: 4, noise: { strength: 0.4, frequency: 1.5, scrollSpeed: 1, octaves: 2 },
     collision: { plane: 'ground', bounce: 0.1, dampen: 0.8, lifetimeLoss: 0.5 },
     colorOverLifetime: g([0, '#7ac850', 1], [0.4, '#4a9a30', 1], [0.85, '#2e6a22', 1], [1, '#2e6a22', 0]),
@@ -202,9 +191,9 @@ const emitters: Emitter[] = [
   },
   {
     // Dissipation: the last leaves let go of the tether and fall.
-    id: 'last_leaves', phase: 'dissipation', anchor: 'source', aim: true, loop: false, maxParticles: 10, lifetime: [0.8, 1.1],
-    speed: [0.1, 0.3], size: [0.1, 0.14], rotation: [0, 360], rate: 0, bursts: [{ time: 0, count: 8 }],
-    shape: { type: 'cone', angle: 4, radius: 0.02 }, space: 'world', velocity: [1.2, 0.1, 0], gravity: 1.6,
+    id: 'last_leaves', phase: 'dissipation', anchor: 'source', aim: true, loop: false, maxParticles: 4, lifetime: [0.6, 0.75],
+    speed: [0.1, 0.3], size: [0.09, 0.13], rotation: [0, 360], rate: 0, bursts: [{ time: 0, count: 3 }],
+    shape: { type: 'cone', angle: 4, radius: 0.02 }, space: 'world', velocity: [1.4, 0, 0], gravity: 2.4,
     noise: { strength: 0.5, frequency: 1.5, scrollSpeed: 1, octaves: 2 },
     colorOverLifetime: g([0, '#58b03a', 1], [0.6, '#3e8a2a', 1], [1, '#2e6a22', 0]),
     render: { mode: 'billboard', texture: LEAF, blend: 'alpha', intensity: 1.1 },
@@ -234,18 +223,6 @@ export default defineEffect({
       { node: 'distortion', strength: 0.14, scale: 0.9, scroll: [0, 0.1] },
       { node: 'noise', scale: 0.7, scroll: [0, 0.05], octaves: 3, seed: 5 },
       { node: 'soft', distance: 0.3 },
-    ] },
-    // The tether's sleeve: wobbling and broken up by fast-scrolling noise, a twisted fibrous band.
-    vine: { nodes: [
-      { node: 'distortion', strength: 0.06, scale: 3, scroll: [0, 2] },
-      { node: 'noise', scale: 1.6, scroll: [0.4, 2.5], octaves: 3, seed: 3 },
-      { node: 'ramp', input: 'mask', gradient: g([0, '#143a12', 0.35], [0.5, '#1e4a1a', 0.85], [1, '#2a5e22', 1]) },
-    ] },
-    // The body: the same fibres, brighter green.
-    vine_hot: { nodes: [
-      { node: 'distortion', strength: 0.05, scale: 3, scroll: [0, 3] },
-      { node: 'noise', scale: 1.8, scroll: [0.6, 3.2], octaves: 2, seed: 8 },
-      { node: 'ramp', input: 'mask', gradient: g([0, '#2a6a22', 0.4], [0.6, '#4fae32', 0.9], [1, '#8ad65a', 1]) },
     ] },
     // A flash torn by noise, so it never reads as a disc.
     torn: { nodes: [

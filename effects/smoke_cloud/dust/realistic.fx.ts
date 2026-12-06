@@ -1,7 +1,7 @@
 // smoke_cloud/dust, realistic (earth, neutral; basic): a small dust cloud kicked up off the ground, the kind a landing
 // or a scuffle leaves. A lobed dust puff swells and rises slowly (generated smoke puff atlases,
-// textures/flipbooks/k6lite/smoke_puff_s21.png and s22), two copies stretched flat along their motion roll out low along
-// the ground either side, a soft skirt spreads on the ground, grit chips
+// textures/flipbooks/k6lite/smoke_puff_s21.png, one atlas so every lobe shares one tone), two low lobes roll out from its base along
+// the ground either side, a soft skirt spreads on the ground, angular grit chips
 // arc out under gravity and skip once, and thin haze hangs on and fades over the last two seconds. The atlases stay
 // white: their brightness picks a dull dust ramp (luma ramp); the other layers carry dull tan-brown or warm grey. No flash, no rings. Numbers are art, tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -9,7 +9,6 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 // Generated puffs (Kandinsky 6 Lite, 4x4 at 256 px). Not the r6 puff: its late frames are cut flat at the top.
 const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_s21.png' } as const;
-const PUFF_B = { file: 'textures/flipbooks/k6lite/smoke_puff_s22.png' } as const;
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const once = { loop: false, rate: 0, speed: 0 } as const;
 
@@ -22,13 +21,13 @@ const TONES: Record<'earth' | 'neutral', Tones> = {
 
 const W = '#ffffff';
 /** Dust body by the clip's brightness: shaded folds a dark warm grey, lit tops a pale sand-grey (low saturation). */
-const DUST_RAMP: Gradient = g([[0, '#2a241e', 1], [0.35, '#544a3e', 1], [0.7, '#786c5a', 1], [1, '#a09380', 1]]);
+const DUST_RAMP: Gradient = g([[0, '#40372d', 1], [0.35, '#584c3e', 1], [0.7, '#6c5f4e', 1], [1, '#807261', 1]]);
 const look = (c: Tones): Record<string, Gradient> => ({
   skirt: g([[0, c.shade, 0], [0.1, c.shade, 0.5], [0.5, c.haze, 0.32], [1, c.haze, 0]]),
-  roll_r: g([[0, W, 0], [0.07, W, 0], [0.13, W, 0.9], [0.5, W, 0.75], [0.93, W, 0], [1, W, 0]]),
-  roll_l: g([[0, W, 0], [0.07, W, 0], [0.13, W, 0.85], [0.5, W, 0.7], [0.93, W, 0], [1, W, 0]]),
-  puff: g([[0, W, 0], [0.04, W, 0.5], [0.09, W, 1], [0.45, W, 0.92], [0.7, W, 0.65], [0.85, W, 0.3], [0.96, W, 0], [1, W, 0]]),
-  puff_b: g([[0, W, 0], [0.08, W, 0.8], [0.5, W, 0.75], [0.75, W, 0.45], [0.88, W, 0.18], [0.96, W, 0], [1, W, 0]]),
+  roll_r: g([[0, W, 0], [0.07, W, 0], [0.13, W, 0.8], [0.45, W, 0.55], [0.85, W, 0], [1, W, 0]]),
+  roll_l: g([[0, W, 0], [0.07, W, 0], [0.13, W, 0.75], [0.45, W, 0.5], [0.85, W, 0], [1, W, 0]]),
+  puff: g([[0, W, 0], [0.04, W, 0.5], [0.09, W, 1], [0.45, W, 0.94], [0.7, W, 0.72], [0.85, W, 0.3], [0.96, W, 0], [1, W, 0]]),
+  puff_b: g([[0, W, 0], [0.06, W, 0.6], [0.11, W, 0.9], [0.45, W, 0.88], [0.7, W, 0.62], [0.85, W, 0.28], [0.96, W, 0], [1, W, 0]]),
   grit: g([[0, c.grit, 1], [0.7, c.gritDark, 1], [1, c.gritDark, 0]]),
   sand: g([[0, c.body, 0], [0.1, c.body, 0.9], [0.7, c.shade, 0.7], [1, c.shade, 0]]),
   haze: g([[0, c.haze, 0], [0.25, c.haze, 0.3], [0.65, c.haze, 0.2], [1, c.haze, 0]]),
@@ -39,46 +38,46 @@ const emitters: Emitter[] = [
   {
     // Skirt: a soft, noise-eroded ground layer of dust that spreads out under the cloud.
     id: 'skirt', phase: 'impact', anchor: 'target', ...once, maxParticles: 3,
-    lifetime: [2.4, 2.8], size: [1.8, 2.2], bursts: [{ time: 0.02, count: 3 }], rotation: [0, 360],
+    lifetime: [1.8, 2.1], size: [1.6, 2.0], bursts: [{ time: 0.02, count: 3 }], rotation: [0, 360],
     shape: { type: 'circle', radius: 0.25 }, space: 'world', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.3, 0.85], [1, 1.15]],
+    sizeOverLifetime: [[0, 0.35], [0.25, 0.9], [1, 1.35]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'ground', order: -1 },
   },
   {
     // Lobed puff, back: a second, later puff behind the main one, so the cloud is not one round blob.
     id: 'puff_b', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
     lifetime: 3.4, size: 1.35, bursts: [{ time: 0.1, count: 1 }], rotation: [-30, -10],
-    shape: { type: 'point' }, space: 'world', velocity: [-0.3, 0.42, -0.2], colorOverLifetime: [],
+    shape: { type: 'point' }, space: 'world', velocity: [-0.3, 0.3, -0.2], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [1, 1.3]],
     textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: PUFF_B, blend: 'alpha', intensity: 1, material: 'clip' },
+    render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
   },
   {
     // Main puff: the lobed dust cloud swelling and drifting up and a little to the right.
     id: 'puff', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
     lifetime: 3.5, size: 1.9, bursts: [{ time: 0.03, count: 1 }], rotation: [-12, 12],
-    shape: { type: 'point' }, space: 'world', velocity: [0.1, 0.62, 0], gravity: 0.12, colorOverLifetime: [],
+    shape: { type: 'point' }, space: 'world', velocity: [0.1, 0.42, 0], gravity: 0.08, colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.85], [1, 1.35]],
     textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
     render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
   },
   {
-    // Roll r: a lobed puff stretched flat along its motion, rolling out low along the ground.
+    // Roll r: a low lobe rolling out from the base of the cloud along the ground.
     id: 'roll_r', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 2.2, size: 0.75, bursts: [{ time: 0, count: 1 }],
-    shape: { type: 'point' }, space: 'world', velocity: [0.62, 0.12, 0.05], colorOverLifetime: [],
+    lifetime: 1.7, size: 0.85, bursts: [{ time: 0, count: 1 }],
+    shape: { type: 'point' }, space: 'world', velocity: [0.45, 0.03, 0.05], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.6], [1, 1.3]],
     textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
-    render: { mode: 'stretched', stretch: 1.7, texture: PUFF_B, blend: 'alpha', intensity: 1, material: 'clip' },
+    render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
   },
   {
-    // Roll l: a lobed puff stretched flat along its motion, rolling out low along the ground.
+    // Roll l: a low lobe rolling out from the base of the cloud along the ground.
     id: 'roll_l', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 2.2, size: 0.75, bursts: [{ time: 0.03, count: 1 }],
-    shape: { type: 'point' }, space: 'world', velocity: [-0.5, 0.12, 0.05], colorOverLifetime: [],
+    lifetime: 1.7, size: 0.85, bursts: [{ time: 0.03, count: 1 }],
+    shape: { type: 'point' }, space: 'world', velocity: [-0.4, 0.03, 0.05], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.6], [1, 1.3]],
     textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
-    render: { mode: 'stretched', stretch: 1.7, texture: PUFF_B, blend: 'alpha', intensity: 1, material: 'clip' },
+    render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
   },
   {
     // Grit: dark angular chips thrown out at about 45 degrees, falling, skipping once, then gone.
@@ -126,7 +125,7 @@ export default defineEffect({
   materials: {
     // The atlases stay white (white tint); the clip's brightness picks a dull warm-grey dust ramp shared by both
     // elements (dust is dust; the skirt, grit and haze carry the element tone), soft against the ground.
-    clip: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST_RAMP }, { node: 'soft', distance: 0.7 }] },
+    clip: { nodes: [{ node: 'flipbook', blend: true }, { node: 'distortion', strength: 0.04, scale: 1.2, scroll: [0.02, 0.04] }, { node: 'ramp', input: 'luma', gradient: DUST_RAMP }, { node: 'soft', distance: 0.7 }] },
     // Ground skirt: a soft blob with warped edges, no erosion (holes read as dirt patches on the floor).
     ground: { nodes: [{ node: 'distortion', strength: 0.05, scale: 0.9, scroll: [0.03, 0.03] }, { node: 'soft', distance: 0.2 }] },
     // Haze: a soft blob with slightly warped edges (no erosion: holes read as dark chips).

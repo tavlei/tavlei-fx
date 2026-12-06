@@ -16,9 +16,10 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** taxonomy/element.yaml ice ramp (#0c2438 #2a6f9c #5ec4e6 #b5ebf7 #f2fcff) as a cool cast on snow seen against the
  * sky: blue-greys, never white, so the flakes read on dark and light ground alike. */
-const FLAKE = '#8ea6ba';
+const FLAKE = '#8aa2b8';
 const FAR = '#5e7488';
-const NEAR = '#5e7488';
+const GUST = '#5a7290';
+const NEAR = '#4a5e72';
 const FLAKE_TEX = { file: 'textures/procedural/snow_flake.png' } as const;
 const SOFT_TEX = { file: 'textures/procedural/snow_flake_soft.png' } as const;
 
@@ -31,7 +32,7 @@ const FALL: [number, number, number] = [0.22, -0.75, 0];
 const SWAY = { strength: 0.35, frequency: 0.6, scrollSpeed: 0.3, octaves: 2 as const };
 const MELT = { plane: 'ground' as const, bounce: 0, dampen: 1, lifetimeLoss: 1 };
 /** Gust times inside the 4 s loop period (s from the loop start). */
-const GUSTS = [0.7, 2.6];
+const GUSTS = [0.2, 2.3];
 
 /** Fade in over the first tenth of life, fade out over the last (no flake pops in or out of thin air). */
 const fadeLine = (color: string, a: number): Gradient => [
@@ -43,7 +44,10 @@ const prewarmed = (g: Gradient): Gradient => g.map((k, i) => (i === 0 ? { ...k, 
 
 /** A loop layer, its intro copy (a prewarm burst, then the loop rate) and its outro copy (keeps falling at the loop rate). */
 const both = (e: Emitter, introBurst: number): Emitter[] => [
-  { ...e, id: `${e.id}_in`, phase: 'intro', bursts: [{ time: 0, count: introBurst }], colorOverLifetime: prewarmed(e.colorOverLifetime) },
+  // The prewarm flakes are caught at every point of their fall, so their remaining lives spread from almost nothing to a
+  // full life: the intro cohort thins out evenly while the loop rate fills in (no density bump at the seam).
+  { ...e, id: `${e.id}_in`, phase: 'intro', bursts: [{ time: 0, count: introBurst }], colorOverLifetime: prewarmed(e.colorOverLifetime),
+    lifetime: [0.2, Array.isArray(e.lifetime) ? e.lifetime[1] : e.lifetime] },
   { ...e, phase: 'loop' },
   { ...e, id: `${e.id}_out`, phase: 'outro', loop: false },
 ];
@@ -57,37 +61,37 @@ const gustBursts = (scale: number) => GUSTS.flatMap((t) => [
 const emitters: Emitter[] = [
   // Far sheet: fine faint flakes across the whole frame, behind the action.
   ...both({
-    id: 'far', anchor: 'source', loop: true, rate: 160, bursts: [], maxParticles: 900,
+    id: 'far', anchor: 'source', loop: true, rate: 120, bursts: [], maxParticles: 700,
     lifetime: [3.5, 5.5], speed: [0, 0.05], size: [0.03, 0.04],
     shape: { type: 'circle', radius: 3.6 }, space: 'world', velocity: FALL, noise: SWAY, collision: MELT,
     colorOverLifetime: fadeLine(FAR, 0.8),
     render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
-  }, 660),
+  }, 320),
   // Mid volume: the body of the snowfall, clump flakes tumbling through the space around the target.
   ...both({
-    id: 'mid', anchor: 'source', loop: true, rate: 80, bursts: [], maxParticles: 480,
-    lifetime: [3.5, 5.5], speed: [0, 0.08], size: [0.085, 0.12], rotation: [0, 360],
+    id: 'mid', anchor: 'source', loop: true, rate: 72, bursts: [], maxParticles: 450,
+    lifetime: [3.5, 5.5], speed: [0, 0.08], size: [0.13, 0.19], rotation: [0, 360],
     shape: { type: 'sphere', radius: 3.1 }, space: 'world', velocity: [0.2, -0.6, 0], noise: SWAY, collision: MELT,
     colorOverLifetime: fadeLine(FLAKE, 0.88),
     render: { mode: 'billboard', texture: FLAKE_TEX, blend: 'alpha', intensity: 1 },
-  }, 340),
+  }, 190),
   // Gusts: a sheet of flakes blown hard to the right, twice per loop.
   {
-    id: 'gust', phase: 'loop', anchor: 'source', loop: true, rate: 0, bursts: gustBursts(1), maxParticles: 520,
-    lifetime: [0.9, 1.3], speed: [0, 0.1], size: [0.045, 0.07], rotation: [0, 360],
+    id: 'gust', phase: 'loop', anchor: 'source', loop: true, rate: 0, bursts: gustBursts(1.6), maxParticles: 800,
+    lifetime: [0.9, 1.3], speed: [0, 0.1], size: [0.06, 0.09], rotation: [0, 360],
     shape: { type: 'circle', radius: 3.4 }, space: 'world', velocity: [3.2, -1.2, 0], collision: MELT,
     noise: { strength: 0.6, frequency: 0.8, scrollSpeed: 0.8, octaves: 2 },
-    colorOverLifetime: fadeLine(FLAKE, 0.9),
-    render: { mode: 'stretched', stretch: 0.06, texture: FLAKE_TEX, blend: 'alpha', intensity: 1 },
+    colorOverLifetime: fadeLine(GUST, 0.9),
+    render: { mode: 'stretched', stretch: 0.1, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   // Near: a few big out-of-focus flakes falling faster past the camera (parallax), faint so they never hide the view.
   ...both({
-    id: 'near', anchor: 'source', loop: true, rate: 40, bursts: [], maxParticles: 200,
-    lifetime: [2.4, 3.4], speed: [0, 0.1], size: [0.28, 0.42], rotation: [0, 360],
+    id: 'near', anchor: 'source', loop: true, rate: 24, bursts: [], maxParticles: 120,
+    lifetime: [2.4, 3.4], speed: [0, 0.1], size: [0.45, 0.7], rotation: [0, 360],
     shape: { type: 'sphere', radius: 4.6 }, space: 'world', velocity: [0.4, -1.3, 0], noise: SWAY, collision: MELT,
-    colorOverLifetime: fadeLine(NEAR, 0.36),
+    colorOverLifetime: fadeLine(NEAR, 0.5),
     render: { mode: 'billboard', texture: SOFT_TEX, blend: 'alpha', intensity: 1, order: 1 },
-  }, 110),
+  }, 45),
 ];
 
 export default defineEffect({

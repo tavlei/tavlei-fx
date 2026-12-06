@@ -1,7 +1,7 @@
 """Procedural bubble sprite for status/poison realistic (no AI, deterministic).
 
-One 64 x 64 sprite: a gas bubble seen as a thin film. Value + alpha: a faint film inside, denser toward the rim (the
-film seen edge-on), a soft darker band just inside the rim, a bright crescent highlight at the top left and a small
+One 64 x 64 sprite: a gas bubble seen as a thin film. Value + alpha: a faint light film inside, denser and darker toward
+the rim (the film seen edge-on, so the bubble keeps a dark outline on a light ground), a bright crescent highlight at the top left and a small
 reflection at the bottom right. Greyscale, so the particle colour gives the hue.
 
   python tools/textures/procedural/poison_bubble.py   # writes textures/procedural/poison_bubble.png
@@ -31,8 +31,8 @@ def main() -> None:
                     if d > 1:
                         continue
                     edge = d ** 6  # film seen edge-on
-                    a = 0.12 + 0.6 * edge
-                    val = 0.7 + 0.2 * edge
+                    a = 0.15 + 0.8 * edge
+                    val = 0.85 - 0.6 * edge  # the edge-on film is dark: a dark rim that reads on light ground
                     # highlight: a crescent at the top left
                     hl = math.hypot(u + 0.17, v + 0.17)
                     h = max(0.0, 1 - abs(hl - 0.12) / 0.03) * min(1.0, max(0.0, -(u + v + 0.34)) / 0.1)
