@@ -11,7 +11,11 @@ import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** taxonomy/element.yaml ramp of ice, dark to light. */
-const P = ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'] as const;
+const ICE = ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'] as const;
+/** Neutral: a cool slate ramp (dark outline, mid body, pale and a thin near-white core), so the grey variant keeps its
+ * value steps and reads on light ground; a pure-grey copy of the ice would wash out there. */
+const SLATE = ['#1e2733', '#46586c', '#7d90a5', '#aebdcc', '#f3f6f9'] as const;
+type Ramp = typeof ICE | typeof SLATE;
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -59,7 +63,7 @@ const flakes = (id: string, size: Emitter['size'], gradient: Gradient, order: nu
   render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order },
 });
 
-const emitters: Emitter[] = [
+const build = (P: Ramp): Emitter[] => [
   // Frost patch on the ground: slate outline disc under a pale ice disc.
   held('patch_back', 1.25, bandsAt([[0, P[1], 0.9]]), 'disc', -3),
   held('patch', 1.12, bandsAt([[0, P[3], 0.75]]), 'disc', -2),
@@ -91,11 +95,11 @@ const emitters: Emitter[] = [
 
   // Proc: the chill lands.
   {
-    // A mid-cyan star behind the white flash, so the peak frame reads on light ground too.
+    // A dark outline star behind the white flash, so the peak frame reads on light ground too.
     id: 'proc_flash_back', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1,
     lifetime: 0.22, speed: 0, size: 1.3, rate: 0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: bandsAt([[0, P[2], 1]]),
+    colorOverLifetime: bandsAt([[0, P[1], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.6, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 5 },
   },
@@ -168,6 +172,8 @@ const emitters: Emitter[] = [
   },
 ];
 
+const grads = (P: Ramp): Record<string, Gradient> => Object.fromEntries(build(P).map((e) => [e.id, e.colorOverLifetime]));
+
 export default defineEffect({
   id: 'status/chill',
   style: 'toon',
@@ -181,6 +187,9 @@ export default defineEffect({
   ],
   motion: { kind: 'none' },
   defaultElement: 'ice',
-  elements: { ice: { gradients: {} } },
-  emitters,
+  elements: {
+    ice: { gradients: grads(ICE) },
+    neutral: { gradients: grads(SLATE) },
+  },
+  emitters: build(ICE),
 });

@@ -1,11 +1,11 @@
 // environment_loop/waterfall, toon (water; idle): a small waterfall pouring from a ledge at the placement point to the
-// ground about 1 m below. A flat lip of water (a horizontal disc, outline under a pale top) marks the ledge; the wide
-// falling sheet is three flat bands of stretched discs (deep blue back, mid blue body, pale streaks running down), so
-// it reads as banded water on dark and light backgrounds; at the bottom, a steady bed of foam puffs and small ripple
-// rings pops where the water lands, droplets hop out, and a little mist hangs. Foam, ripples and droplets start with
-// the falling water and stay hidden until they reach the ground (collision stops them there), so no sub-emitter is
-// needed. Every loop layer is a steady stream, so the loop has no seam. Numbers are art, tuned by eye on the factory
-// renders; none is a target.
+// ground about 1 m below. A flat lip of water (a horizontal disc, outline under a pale top) marks the ledge; the
+// curtain is an open cone hanging from the lip, flat at the top and a little wider below, with hard vertical water
+// stripes (deep, mid, light, foam white) whose edges ripple downward. On a steady beat a pale wave band slides down the
+// curtain and lands with a splash pop and a spreading ripple ring, so the fall has a visible rhythm. At the bottom a
+// steady bed of foam puffs, hopping droplets and a little mist. Ground layers fall with the water unseen and show when
+// they land (collision stops them). Every loop layer is a steady stream or a beat that divides the loop period, so the
+// loop has no seam. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -35,8 +35,6 @@ const gradients: Record<string, Gradient> = {
   lip: bandsAt([[0, W[3], 1]]),
   back: bandsAt([[0, W[1], 1]]),
   sheet: bandsAt([[0, '#ffffff', 1]]),
-  shine: bandsAt([[0, W[4], 1], [0.5, W[3], 1]]),
-  ripples: bandsAt([[0, W[3], 1], [0.6, W[2], 1]]),
   foam_back: bandsAt([[0, W[2], 1]]),
   foam: bandsAt([[0, W[4], 1], [0.7, W[3], 1]]),
   wave_back: bandsAt([[0, W[3], 1]]),
@@ -63,19 +61,6 @@ const curtain = (id: string, top: number, bottom: number, order: number, materia
   rotation3d: [[180, 180], [0, 0], [0, 0]],
   shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
   render: { mode: 'mesh', mesh: curtainMesh(top, bottom), texture: material ? STRIPES : SOLID, blend: 'alpha', intensity: 1, order, ...(material ? { material } : {}) },
-});
-
-/** Falling streaks over the curtain: born hidden at the lip (so the stretched tail never pokes above it), then long
- * pale dashes racing down. */
-const fall = (
-  id: string, size: Emitter['size'], rate: number, spread: number, order: number, stretch: number,
-): Emitter => ({
-  id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 80,
-  lifetime: FALL, speed: 0, size, rate, bursts: [{ time: 0, count: 6 }],
-  shape: { type: 'cone', angle: 0, radius: spread }, space: 'world', ...DROP,
-  colorOverLifetime: [],
-  sizeOverLifetime: [[0, 0], [0.5, 0], [0.52, 1], [1, 1]],
-  render: { mode: 'stretched', stretch, texture: 'disc', blend: 'alpha', intensity: 1, order },
 });
 
 /** Something that falls with the water, hidden until it lands, then pops on the ground. */
@@ -126,11 +111,6 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0], [landAt(1.3), 0], [landAt(1.3) + 0.06, 0.5], [0.8, 1.15], [1, 0.4]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
   }),
-  landing('ripples', [0.9, 1.0], {
-    size: [0.6, 0.8], rate: 4, shape: { type: 'sphere', radius: 0.12 },
-    sizeOverLifetime: [[0, 0], [landAt(0.9), 0], [landAt(0.9) + 0.02, 0.3], [1, 1.2]],
-    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
-  }),
   {
     // The lip: a flat ledge of water seen slightly from above (a horizontal disc reads as a thin lens), outline under
     // a pale top, where the sheet tips over. Renewed steadily, constant look.
@@ -147,7 +127,6 @@ const emitters: Emitter[] = [
   },
   curtain('back', 0.33, 0.37, 0),
   curtain('sheet', 0.3, 0.335, 1, 'flow'),
-  fall('shine', [0.045, 0.06], 60, 0.27, 3, 0.08),
   // The beat: every BEAT s a pale wave band slides down the curtain (a short ring of the cone, white over light blue)
   // and lands with a splash pop and a ripple at the base, on the same frame.
   wave('wave_back', 0.12, W[3], 2, 0.318),
@@ -172,7 +151,7 @@ const emitters: Emitter[] = [
   },
 ];
 
-const CURTAIN = ['lip_back', 'lip', 'back', 'sheet', 'shine'];
+const CURTAIN = ['lip_back', 'lip', 'back', 'sheet'];
 /** Intro: the first rush comes over the ledge fast (4 m/s down, ~0.2 s to the ground), so the curtain is whole almost
  * at once. */
 const RUSH = 0.2;
@@ -182,8 +161,8 @@ const intro: Emitter[] = emitters
     ? { ...e, id: `${e.id}_in`, phase: 'intro' }
     : { ...e, id: `${e.id}_in`, phase: 'intro', velocity: [0, -4, 0], lifetime: RUSH });
 /** Intro splash: the first water hits the ground at once (thrown down at 8 m/s, ~0.115 s to the ground), so the foam,
- * ripples and mist are there from the first frame, as in every frame of the loop. */
-const SPLASH = ['mist', 'ripples', 'foam_back', 'foam', 'drops'];
+ * droplets and mist are there from the first frame, as in every frame of the loop. */
+const SPLASH = ['mist', 'foam_back', 'foam', 'drops'];
 const RUSH_FALL = 0.115;
 const shiftLanding = (c: Emitter['sizeOverLifetime'], life: number): Emitter['sizeOverLifetime'] => {
   const d = landAt(life) - Math.round((RUSH_FALL / life) * 100) / 100;
