@@ -32,12 +32,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: aoe/spikes
       style: realistic
     renderedHash: 7856a7853d97e1f93115ecff53979b45e12db864115e25d51f28dd096b24793e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - ground_slam/crack:fire:realistic:damage
       - ground_slam/crack:lightning:realistic:damage
@@ -66,12 +67,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: ground_slam/crack
       style: realistic
     renderedHash: e6e0aa413495a8a8f88bdc6a86a3d5bb16cb2237b1e6392394e2771ddce34201
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - ground_slam/quake:fire:realistic:damage
       - ground_slam/quake:lightning:realistic:damage
@@ -100,12 +102,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: ground_slam/quake
       style: realistic
     renderedHash: f66b0c6bc0beebeeb89bdf0efa11e4a5d0fd37103fb2833be9e159ce0ce782bf
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - ground_slam/slam:fire:realistic:damage
       - ground_slam/slam:lightning:realistic:damage
@@ -134,12 +137,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: ground_slam/slam
       style: realistic
     renderedHash: d209e08e6095db2d9ac9907709f5035d5b92f210c92d90e085b9ef7bc3bd46fb
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - ground_slam/spikes:fire:realistic:damage
       - ground_slam/spikes:lightning:realistic:damage
@@ -168,12 +172,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: ground_slam/spikes
       style: realistic
     renderedHash: 945727468b7d92ad948d7eb7e3485b807f2c8ad7a01682e1e3a9063fbd57949d
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - environment_loop/crystals:ice:realistic:idle
     checks:
@@ -232,12 +237,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact_surface/footstep
       style: realistic
     renderedHash: 143a84e5a39beeb59b44f8ffb14646984e9c428a2d9023adb133a91193cbbabf
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact_surface/melee:physical:realistic:basic
     checks:
@@ -263,12 +269,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact_surface/melee
       style: realistic
     renderedHash: 1ce3c6cf8c2596ab9a1bff5fbf8ed213d7dbb41bc94781f8ff6582d8a685c908
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - cone/breath:fire:realistic:damage
       - cone/breath:ice:realistic:damage

@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:00:50.325Z",
+  "critic": "opus",
+  "fxHash": "d209e08e6095db2d9ac9907709f5035d5b92f210c92d90e085b9ef7bc3bd46fb",
+  "key": {
+    "id": "ground_slam/slam",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/slam",
+    "fixes": [
+      {
+        "change": "replace the clean white elliptical disc flash of frame 2 with a soft irregular flash stretched along the ground, 1-2 frames",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "replace the toon/crack_core.png vein-like crack decal (a dark clean stencil on the light background, frames 3-12) with an irregular realistic crack/scorch texture",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Frame 2 is a clean white ellipse disc flash, the shape the realistic guide forbids. Debris chips in frames 3-5 are angular and arc well, and the dust fades smoothly through frames 9-12. The crack decal is the toon crack_core texture and reads as a tidy dark vein graphic on the light background in frames 3-12.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "toon texture not reused (toon/crack_core.png)",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:00:47.317Z",
+  "critic": "opus",
+  "fxHash": "7856a7853d97e1f93115ecff53979b45e12db864115e25d51f28dd096b24793e",
+  "key": {
+    "id": "aoe/spikes",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/spikes",
+    "fixes": [
+      {
+        "change": "replace the toon/spike_band.png and toon/leaf.png spikes with rock/ice spikes that have lit, noisy shading (no hard two-tone band) and grow up out of the ground over 2-3 frames instead of appearing full height in frame 3",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "make the impact frame 3 clearly the brightest (soft ground flash stretched along the surface, 1-2 frames) and replace the round orange star blobs of frames 1-2 with a faint ground glow or cracks",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "add debris chips that arc and fall from each spike base and darken the dust so frames 9-11 on the light background are not a flat grey smudge",
+        "criterion": "layering_richness",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.3,
+    "notes": "Spikes appear full height in frame 3 with no emergence and are flat cones with hard two-tone toon bands (toon/spike_band.png, toon/leaf.png reused), frames 3-8. Telegraph markers in frames 1-2 are round star blobs and the impact frame 3 is not brighter than frames 4-5. On the light background frames 9-11 are a grey smudge; fire tips are saturated flat orange, not blackbody.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 4,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "toon texture not reused (toon/spike_band.png, toon/leaf.png)",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
