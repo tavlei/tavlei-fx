@@ -1,0 +1,262 @@
+// ground_slam/spikes, realistic: the caster drives a fist into the ground and a cluster of stone spikes rams up out of
+// it right at the caster. Anticipation: the ground bulges, a dark pressure patch spreads and grit hops on it. Impact:
+// a white-hot flash stretched upward along the thrust (one or two frames), then the spikes punch up in two quick waves:
+// three tall near-upright ones, a leaning ring around them and short stubs at their feet, each overshooting a little and
+// settling. The spikes are cone meshes with a noise-mottled rock material, one rock look per element: earth sandstone,
+// fire basalt with glowing veins, lightning slate with charged veins, ice blue-white crystal. Rock chunks blast out
+// and fall, bounce once and settle; a dust skirt rolls out along the ground and lingers. The element adds its own
+// layer: fire a heat burst and embers, lightning arcs snapping between the spike tips, ice frost vapour rolling off
+// the spikes, earth a heavier dust and grit. Hold: the spikes stand. Then they crack and crumble: their surface is eaten
+// by noise, chips break off and fall, and they sink back into the ground while the dust settles. Elevated rig view.
+// Numbers are art, tuned by eye on the rig sheets; none is a target.
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter, Gradient } from '../../../spec/src/fxir';
+import type { MaterialStack } from '../../../spec/src/material';
+
+type El = 'earth' | 'fire' | 'lightning' | 'ice';
+const ELS: El[] = ['earth', 'fire', 'lightning', 'ice'];
+
+const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
+const HIDDEN: Gradient = g([0, '#ffffff', 0], [1, '#ffffff', 0]);
+
+/** Rock look per element: a ramp over brightness. The strip is darker at the foot and lit toward the tip, and the
+ * spike's grey over life scales both, so a fresh spike reads hot at the top end of the ramp and cools down it. */
+const ROCK: Record<El, Gradient> = {
+  earth: g([0, '#24180e', 1], [0.3, '#4a3624', 1], [0.48, '#6e5436', 1], [0.7, '#a08058', 1], [1, '#e8d6a8', 1]),
+  fire: g([0, '#1a100c', 1], [0.3, '#3a2a22', 1], [0.45, '#5a3e30', 1], [0.6, '#8a3a18', 1], [0.8, '#ee5a14', 1], [0.92, '#ffb23a', 1], [1, '#fff2c8', 1]),
+  lightning: g([0, '#16161f', 1], [0.3, '#363849', 1], [0.48, '#555a70', 1], [0.68, '#7c84a6', 1], [0.85, '#b8c8ff', 1], [1, '#f4f7ff', 1]),
+  ice: g([0, '#0c2438', 1], [0.3, '#245e86', 1], [0.48, '#4aa6cc', 1], [0.68, '#8ed6ee', 1], [0.85, '#c8f0fa', 1], [1, '#f6fdff', 1]),
+};
+/** Element light and smoke: hot, light, mid; dust (light, dark). */
+interface Pal { hot: string; light: string; mid: string; dust: [string, string]; mark: string }
+const PAL: Record<El, Pal> = {
+  earth: { hot: '#f7ecc8', light: '#dcc07a', mid: '#b0803c', dust: ['#7c6a54', '#5a4a3a'], mark: '#1c140c' },
+  fire: { hot: '#fff2c8', light: '#ffb23a', mid: '#ee5a14', dust: ['#5c524c', '#3c3430'], mark: '#1e0e0a' },
+  lightning: { hot: '#fbfcff', light: '#cfe0ff', mid: '#8fa8ff', dust: ['#6e7284', '#505466'], mark: '#14122a' },
+  ice: { hot: '#f2fcff', light: '#b5ebf7', mid: '#5ec4e6', dust: ['#7890a2', '#566e80'], mark: '#0c1e2e' },
+};
+
+/** Spike mesh: a six-sided cone along +Y from the ground, 1 m tall at size 1 (origin at the base). */
+const SPIKE = { procedural: 'cone' as const, radiusBottom: 0.13, radiusTop: 0, height: 1, segments: 6 };
+/** Rock chunk: a squat four-sided lump. */
+const CHUNK = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0.15, height: 0.7, segments: 4 };
+/** An opaque value strip (alpha 1): darker foot, lit upper part; the rock material maps its brightness onto the rock ramp. */
+const SOLID = { file: 'textures/toon/spike_band.png' };
+
+type Layer = Emitter & { look: (p: Pal, el: El) => Gradient };
+/** Spike alpha over life: hidden until the thrust, solid, then gone as it sinks (the dissolve eats it first). */
+const spikeAlpha = (el: El, only: El) => (el === only ? g([0, '#ffffff', 1], [0.12, '#ffffff', 1], [0.3, '#c4c4c4', 1], [0.9, '#b4b4b4', 1], [1, '#b4b4b4', 0]) : HIDDEN);
+/** Thrust out of the ground at `t0` (share of life), overshoot a hair, settle, then sink from `t1`. */
+const thrust = (t0: number, t1: number): [number, number][] => [[0, 0], [t0, 0], [t0 + 0.035, 1.1], [t0 + 0.08, 0.97], [t0 + 0.12, 1], [t1, 1], [1, 0.35]];
+
+/** One set of spikes per element (each with its own rock material); the other elements' sets are fully transparent. */
+const spikesFor = (el: El): Layer[] => [
+  {
+    // three tall spikes, nearly upright, splayed a little around the caster
+    id: `tall_${el}`, look: (_p, e) => spikeAlpha(e, el), phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 4,
+    bursts: [{ time: 0, count: 3 }], lifetime: [1.35, 1.5], size: [1.25, 1.7], rotation3d: [[-10, 10], [0, 360], [-10, 10]],
+    shape: { type: 'sphere', radius: 0.22 }, space: 'world', colorOverLifetime: [], gravity: 200,
+    collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 }, sizeOverLifetime: thrust(0.01, 0.72),
+    render: { mode: 'mesh', mesh: SPIKE, texture: SOLID, blend: 'alpha', intensity: 1, material: `rock_${el}` },
+  },
+  {
+    // a leaning ring around them, a beat later, down to short stubs at the edge (the broken ground heaved up)
+    id: `ring_${el}`, look: (_p, e) => spikeAlpha(e, el), phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 12,
+    bursts: [{ time: 0.03, count: 6 }, { time: 0.05, count: 5 }], lifetime: [1.25, 1.4], size: [0.4, 1.15], rotation3d: [[-24, 24], [0, 360], [-24, 24]],
+    shape: { type: 'sphere', radius: 0.8 }, space: 'world', colorOverLifetime: [], gravity: 200,
+    collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 }, sizeOverLifetime: thrust(0.015, 0.7),
+    render: { mode: 'mesh', mesh: SPIKE, texture: SOLID, blend: 'alpha', intensity: 1, material: `rock_${el}` },
+  },
+];
+
+const layers: Layer[] = [
+  {
+    // the scar under the cluster: dark, lumpy, stays to the end
+    id: 'scar', look: (p) => g([0, p.mark, 0.6], [0.03, p.mark, 0.88], [0.8, p.mark, 0.75], [1, p.mark, 0]),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
+    lifetime: 2.2, size: 1.9, rotation: [0, 360], shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: [0, 0.015, 0], sizeOverLifetime: [[0, 0.7], [0.03, 1], [1, 1.03]],
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1, material: 'scar' },
+  },
+  {
+    // anticipation: a dark pressure patch spreads as the ground bulges
+    id: 'press', look: (p) => g([0, p.mark, 0], [0.6, p.mark, 0.4], [1, p.mark, 0.65]),
+    phase: 'anticipation', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.15, size: 1.5, rotation: [0, 360], shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [1, 1]],
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1, material: 'scar' },
+  },
+  {
+    // anticipation: grit hops on the bulging ground
+    id: 'hop', look: () => g([0, '#6e5e50', 1], [0.85, '#5a4c40', 1], [1, '#5a4c40', 0]),
+    phase: 'anticipation', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
+    bursts: [{ time: 0.01, count: 5 }, { time: 0.07, count: 4 }], lifetime: [0.1, 0.14], speed: [0.3, 0.6], size: [0.03, 0.05],
+    shape: { type: 'sphere', radius: 0.6 }, space: 'world', colorOverLifetime: [], velocity: [0, 1.0, 0], gravity: 14,
+    collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0 },
+    render: { mode: 'stretched', stretch: 0.03, texture: 'spark', blend: 'alpha', intensity: 1 },
+  },
+  ...ELS.flatMap(spikesFor),
+  {
+    // dust skirt: shoved out along the ground by the spikes, rolling and slowing, lingering longest
+    id: 'skirt', look: (p) => g([0, p.dust[1], 0], [0.08, p.dust[1], 0.55], [0.5, p.dust[0], 0.3], [1, p.dust[0], 0]),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 20,
+    bursts: [{ time: 0.02, count: 12 }, { time: 0.08, count: 6 }], lifetime: [1.3, 1.8], speed: [0.45, 0.85], size: [0.34, 0.5], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.4 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.15, 0],
+    collision: { plane: 'ground', bounce: 0, dampen: 0.25, lifetimeLoss: 0 }, sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.6]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust' },
+  },
+  {
+    // dust thrown up with the spikes, hanging between them and sinking
+    id: 'plume', look: (p) => g([0, p.dust[0], 0], [0.1, p.dust[0], 0.42], [0.5, p.dust[1], 0.24], [1, p.dust[1], 0]),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
+    bursts: [{ time: 0.03, count: 7 }], lifetime: [1.2, 1.6], speed: [0.3, 0.7], size: [0.45, 0.65], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.35 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.9, 0], gravity: 0.6,
+    sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.4]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust' },
+  },
+  {
+    // rock chunks blasted out by the thrust: arc, bounce once, settle
+    id: 'chunks', look: () => g([0, '#7a6a5c', 1], [0.85, '#5c4e42', 1], [1, '#5c4e42', 0]),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
+    bursts: [{ time: 0, count: 10 }, { time: 0.05, count: 6 }], lifetime: [0.8, 1.2], speed: [2.0, 3.4], size: [0.07, 0.14],
+    rotation3d: [[0, 360], [0, 360], [0, 360]], shape: { type: 'cone', angle: 50, radius: 0.25 }, space: 'world', colorOverLifetime: [],
+    velocity: [0, 1.2, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.55, lifetimeLoss: 0.35 },
+    render: { mode: 'mesh', mesh: CHUNK, texture: 'disc', blend: 'alpha', intensity: 1 },
+  },
+  {
+    // the crumble: chips break off the spikes as they crack and fall down their flanks
+    id: 'crumble', look: () => g([0, '#6e5e50', 1], [0.85, '#54473c', 1], [1, '#54473c', 0]),
+    phase: 'hold', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
+    bursts: [{ time: 0.45, count: 7 }, { time: 0.6, count: 6 }, { time: 0.75, count: 4 }], lifetime: [0.45, 0.7], speed: [0.6, 1.4], size: [0.035, 0.06],
+    shape: { type: 'cone', angle: 35, radius: 0.35 }, space: 'world', colorOverLifetime: [],
+    velocity: [0, 1.5, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.2, dampen: 0.6, lifetimeLoss: 0.5 },
+    render: { mode: 'stretched', stretch: 0.03, texture: 'spark', blend: 'alpha', intensity: 1 },
+  },
+  {
+    // the crumble dust: puffs off the spikes' flanks as they break, sinking
+    id: 'crumble_dust', look: (p) => g([0, p.dust[0], 0], [0.15, p.dust[0], 0.34], [1, p.dust[1], 0]),
+    phase: 'hold', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
+    bursts: [{ time: 0.5, count: 5 }, { time: 0.7, count: 4 }], lifetime: [0.9, 1.2], speed: [0.2, 0.5], size: [0.3, 0.45], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.5 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.5, 0],
+    sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.5]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust' },
+  },
+  ...([[0, 0.5, 0.55], [0.18, 0.32, 0.4], [-0.2, 0.26, 0.32]] as const).map(([vx, size, t], i): Layer => ({
+    // the flash: white-hot, stretched up along the thrust, one or two frames (three uneven tongues, never a disc)
+    id: `thrust_${i}`, look: (p) => g([0, '#ffffff', 1], [0.3, p.hot, 0.85], [0.7, p.light, 0.3], [1, p.mid, 0]),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.1 + i * 0.015, size, shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: [vx, 4.5 - i, 0],
+    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.8]],
+    render: { mode: 'stretched', stretch: 0.22 + t * 0.1, texture: 'soft_circle', blend: 'additive', intensity: 2, order: 1 },
+  })),
+  {
+    // sparks off the breaking stone, in a few jets, falling and skipping
+    id: 'sparks', look: (p) => g([0, '#ffffff', 1], [0.25, p.hot, 1], [0.65, p.light, 0.85], [1, p.mid, 0]),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 26,
+    bursts: [{ time: 0, count: 14 }, { time: 0.04, count: 8 }], lifetime: [0.3, 0.6], speed: [2.5, 4.5], size: [0.016, 0.028],
+    shape: { type: 'cone', angle: 40, radius: 0.2 }, space: 'world', colorOverLifetime: [], velocity: [0, 1.5, 0], gravity: 9.8,
+    collision: { plane: 'ground', bounce: 0.35, dampen: 0.5, lifetimeLoss: 0.6 },
+    render: { mode: 'stretched', stretch: 0.035, texture: 'spark', blend: 'additive', intensity: 2.4, order: 1 },
+  },
+  // ---- element layers ----
+  {
+    // fire: a blackbody heat burst out of the broken ground, cooling to soot within a few frames
+    id: 'heat', look: (_p, el) => (el === 'fire' ? g([0, '#fff6e0', 1], [0.2, '#ffd27a', 0.85], [0.5, '#e8742a', 0.45], [1, '#5a2a18', 0]) : HIDDEN),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 5,
+    bursts: [{ time: 0, count: 4 }], lifetime: [0.25, 0.4], speed: [0.3, 0.8], size: [0.45, 0.7], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.25 }, space: 'world', colorOverLifetime: [], velocity: [0, 1.0, 0], sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.25]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.3, order: 1 },
+  },
+  {
+    // fire embers and lightning crackle share one additive streak emitter: embers drift up, crackle is fast and short
+    id: 'embers', look: (_p, el) => (el === 'fire' ? g([0, '#fff2c8', 0], [0.1, '#ffb23a', 1], [0.6, '#ee5a14', 0.9], [1, '#a3200c', 0]) : HIDDEN),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 24,
+    bursts: [{ time: 0.05, count: 12 }, { time: 0.3, count: 8 }], lifetime: [0.9, 1.5], speed: [0.3, 0.7], size: [0.018, 0.03],
+    shape: { type: 'sphere', radius: 0.35 }, space: 'world', colorOverLifetime: [], velocity: [0.1, 1.0, 0], gravity: -0.3,
+    noise: { strength: 0.7, frequency: 1.5, scrollSpeed: 0.6, octaves: 2 },
+    render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.2, order: 1 },
+  },
+  {
+    // lightning: arcs snapping between the spike tips, in flickering bursts
+    id: 'arcs', look: (_p, el) => (el === 'lightning' ? g([0, '#fbfcff', 1], [0.4, '#cfe0ff', 1], [1, '#8fa8ff', 0]) : HIDDEN),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 40,
+    bursts: [{ time: 0.06, count: 10 }, { time: 0.16, count: 8 }, { time: 0.3, count: 8 }, { time: 0.48, count: 6 }, { time: 0.7, count: 5 }],
+    lifetime: [0.05, 0.11], speed: [3, 6], size: [0.02, 0.035], shape: { type: 'sphere', radius: 0.5 }, space: 'world', colorOverLifetime: [],
+    velocity: [0, 1.2, 0], render: { mode: 'stretched', stretch: 0.03, texture: 'spark', blend: 'additive', intensity: 2.6, order: 1 },
+  },
+  {
+    // ice: frost vapour rolling down off the spikes and spreading low
+    id: 'frost', look: (_p, el) => (el === 'ice' ? g([0, '#c8e4ee', 0], [0.15, '#a8c8d8', 0.36], [0.6, '#88a8ba', 0.2], [1, '#88a8ba', 0]) : HIDDEN),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
+    bursts: [{ time: 0.08, count: 5 }, { time: 0.3, count: 4 }], lifetime: [1.3, 1.8], speed: [0.3, 0.6], size: [0.4, 0.6], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.5 }, space: 'world', colorOverLifetime: [], velocity: [0, 0.05, 0],
+    collision: { plane: 'ground', bounce: 0, dampen: 0.3, lifetimeLoss: 0 }, sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.5]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust' },
+  },
+  {
+    // ice glints on the crystal faces; earth grit kicked high (alpha, so it reads on light ground)
+    id: 'grit', look: (_p, el) => (el === 'earth' ? g([0, '#5a4632', 1], [0.7, '#3e3022', 1], [1, '#2a1c10', 0])
+      : el === 'ice' ? g([0, '#eaf8fc', 0.95], [0.6, '#9ad4ea', 0.85], [1, '#5ec4e6', 0]) : HIDDEN),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 20,
+    bursts: [{ time: 0, count: 12 }, { time: 0.05, count: 6 }], lifetime: [0.5, 0.8], speed: [2.5, 4.0], size: [0.025, 0.045],
+    shape: { type: 'cone', angle: 30, radius: 0.3 }, space: 'world', colorOverLifetime: [], gravity: 9.8,
+    collision: { plane: 'ground', bounce: 0.25, dampen: 0.6, lifetimeLoss: 0.4 },
+    render: { mode: 'stretched', stretch: 0.03, texture: 'spark', blend: 'alpha', intensity: 1 },
+  },
+  {
+    id: 'haze', look: () => g([0, '#ffffff', 0], [0.15, '#ffffff', 0.8], [0.6, '#ffffff', 0.45], [1, '#ffffff', 0]),
+    phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0.02, count: 1 }],
+    lifetime: 0.8, size: 1.8, shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: [0, 0.5, 0], sizeOverLifetime: [[0, 0.7], [1, 1.2]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'heat_haze' },
+  },
+];
+
+const gradientsFor = (el: El): Record<string, Gradient> => Object.fromEntries(layers.map((l) => [l.id, l.look(PAL[el], el)]));
+const emitters: Emitter[] = layers.map(({ look: _look, ...e }) => ({ ...e, colorOverLifetime: gradientsFor('earth')[e.id]! }));
+
+/** Rock: noise picks the ramp (crevices to faces to veins); the surface cracks and is eaten late in life. */
+const rock = (el: El): MaterialStack => ({
+  nodes: [
+    { node: 'distortion', strength: 0.16, scale: 2.5, scroll: [0, 0] },
+    { node: 'noise', scale: 2.2, scroll: [0, 0], octaves: 3, seed: 13 },
+    { node: 'ramp', input: 'luma', gradient: ROCK[el] },
+    { node: 'dissolve', from: 0, to: 0.42, edge: 0.04, edgeColor: '#1a1410' },
+  ],
+});
+
+export default defineEffect({
+  id: 'ground_slam/spikes',
+  style: 'realistic',
+  taxonomy: { role: 'ground_slam', attach: ['point'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
+  rigView: 'elevated',
+  duration: 2.4,
+  seed: 1,
+  phases: [
+    { name: 'anticipation', start: 0, end: 0.15 },
+    { name: 'impact', start: 0.15, end: 0.4 },
+    { name: 'hold', start: 0.4, end: 1.2 },
+    { name: 'dissipation', start: 1.2, end: 2.4 },
+  ],
+  motion: { kind: 'none' },
+  defaultElement: 'earth',
+  elements: Object.fromEntries(ELS.map((el) => [el, { gradients: gradientsFor(el) }])),
+  emitters,
+  materials: {
+    ...Object.fromEntries(ELS.map((el) => [`rock_${el}`, rock(el)])),
+    scar: {
+      nodes: [
+        { node: 'distortion', strength: 0.16, scale: 1.1, scroll: [0, 0] },
+        { node: 'soft', distance: 0.1 },
+      ],
+    },
+    dust: {
+      nodes: [
+        { node: 'distortion', strength: 0.14, scale: 0.9, scroll: [0, 0.1] },
+        { node: 'noise', scale: 0.7, scroll: [0, 0.05], octaves: 3, seed: 5 },
+        { node: 'dissolve', from: 0, to: 0.22, edge: 0.45, edgeColor: '#4a4038' },
+        { node: 'soft', distance: 0.4 },
+      ],
+    },
+    heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.01, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
+  },
+  lights: [{ id: 'thrust', anchor: 'target', phase: 'impact', color: 'element', range: 3, intensity: [[0, 3.5], [0.25, 1.5], [1, 0.4]] }],
+  feel: { shake: [{ phase: 'impact', amplitude: 0.14, frequency: 22, seconds: 0.3 }], hitstop: { seconds: 0.07 } },
+});
