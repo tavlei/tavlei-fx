@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:50:22.464Z",
+  "critic": "opus",
+  "fxHash": "7e583c2a32a3125106e4939d6a47e5c12a7f9573a2ed53a4429f1aad54414c3d",
+  "key": {
+    "id": "impact/headshot",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/headshot",
+    "fixes": [
+      {
+        "change": "add a directional back-spray burst (8-12 short streaks plus 3-4 chunks) on f2-5, off the hit axis, so the hit reads as a head shot and not a pickup",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "break the reticle look: drop the four X-ticks inside the ring on f3-4, make the ring thinner and faster and let it die by f4; it now reads as a crosshair badge",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "make the star pop bigger on f2 than f1 (it shrinks now) and grow the smoke to 3-5 puffs so f6-11 are not almost empty",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "f1-2 star shrinks inside a ring with cross ticks, and f3-4 the ring plus X-ticks read as a crosshair/badge icon rather than a hit. After f5 only one tiny smoke puff remains f6-11, so the hit has little weight. Distinct from critical, but by looking like UI, not like an impact.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

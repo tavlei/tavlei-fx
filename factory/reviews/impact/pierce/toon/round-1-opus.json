@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:50:23.852Z",
+  "critic": "opus",
+  "fxHash": "cb3562668b9433d5a60e9dc4132c8a4044b90963614d971dc119688ab8d2e19e",
+  "key": {
+    "id": "impact/pierce",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/pierce",
+    "fixes": [
+      {
+        "change": "scale the entry streak and exit burst up about 2x and thicken the streak; it covers about a quarter of the frame and is a hairline on light f1-4",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "add an exit-wound burst: a cone of 6-10 streaks plus a small flash on the far side on f2-3, so the pass-through reads",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "add a 1-2 frame near-white flash at the entry point with a dark outline so it holds on the light background",
+        "criterion": "value_colour",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "The effect is a thin streak f1 and a small splinter f2-4, then a small smoke pair f5-11; it is small and thin on both backgrounds and very weak on light f2-6. No flash and no exit burst, so the pierce idea is only told by drift. Lightning element is the same size issue.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

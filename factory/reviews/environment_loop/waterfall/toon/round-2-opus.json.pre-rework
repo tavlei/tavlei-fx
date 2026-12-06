@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T12:34:19.986Z",
+  "critic": "opus",
+  "fxHash": "97c1e10a83ba491c75d7db88691881077e452ad87745ee63ec4f003789cbe50c",
+  "key": {
+    "id": "environment_loop/waterfall",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/waterfall",
+    "fixes": [
+      {
+        "change": "keep the water curtain continuously alive across the loop: it vanishes in frame 12 and regrows from a stub in frame 1, so the loop visibly restarts; prewarm/offset start times so every frame shows the full curtain",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "clip the curtain at the lip: the dark-blue lobes bulge above the ledge line in frames 2-11, making it read as a blue flame or jellyfish; start the sheet at the lip and taper/straighten it downward",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "lengthen and speed up the white falling streaks (short static dashes in frames 4-11) so the downward flow reads on stills",
+        "criterion": "timing_weight",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "The loop breaks: the whole curtain is gone in frame 12 (only splash) and is a small stub in frame 1, then full from frame 4, a visible pulse each cycle. The column's rounded top rises above the lip line in frames 2-11, so the silhouette reads as a blue flame more than falling water, though bands are hard and few and it holds on the light bg (frames 5-11). Splash puffs and mist at the base (frames 4-12) are a good secondary layer.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:34:41.699Z",
+  "critic": "opus",
+  "fxHash": "c2adb36de424dd65efed27a2bbf3c4a52823b953848f151874c1111b474dd47f",
+  "key": {
+    "id": "beam/tether",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/tether",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 fixes landed: the strand now sags and is noisy along its length, with white-hot points only at the anchors (frames 4-8), and the grey tube outline is gone on the light sheet (frames 3-9). Timing 8: a seed at frame 1, the strand reaches the target over frames 2-4, holds, retracts in frames 9-10, and smoke lingers and fades to frame 12. The rest are 7: the strand is thin and a little faint on light (frames 4-8), and the leaves are fewer and drift but are still the same chip shape (frames 3-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "element tint restrained",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturated screen: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:50:35.003Z",
+  "critic": "opus",
+  "fxHash": "479479fb3bfbcf8df06644187d83bee76b7db957ceca07d71e8690885e2f08dc",
+  "key": {
+    "id": "slash/flurry",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/flurry",
+    "fixes": [
+      {
+        "change": "thicken the outer wind arcs 2-3x and give them a dark band on light; on the wind light sheet they are hairlines f2-7",
+        "criterion": "readability",
+        "layer": "trail"
+      },
+      {
+        "change": "randomize the puff positions and sizes f9-12; they sit in an even dotted grid that reads as a pattern, not as dust",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "make 2-3 of the inner crescents larger per frame f3-7 so the cuts read at game size",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "Many small crescents swirling f3-7 and a finisher star f8 read as a flurry, but the cuts are small and the wind arcs are hairlines that fade on light (wind f2-7). The smoke f9-12 is an evenly spaced dot grid. f1 opens with a heavy arc that thins out on f2, a small pop.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
