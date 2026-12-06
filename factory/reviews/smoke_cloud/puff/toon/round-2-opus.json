@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:28:05.107Z",
+  "critic": "opus",
+  "fxHash": "f546d173c293cd8edfc14f92a6599a71245d34f7af2691376fe7ae96cbd98241",
+  "key": {
+    "id": "smoke_cloud/puff",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/puff",
+    "fixes": [
+      {
+        "change": "as the puffs fade (frames 8-11) the overlapping translucent discs show their circle edges through each other; fade puffs by a stepped dissolve or shrink instead of lowering alpha",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "keep 2-3 flat bands: the overlaps in frames 7-10 produce 5+ greys",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "add a short low dust ring or a few debris specks that die before the smoke (frames 2-5); today the ground ring is the only secondary",
+        "criterion": "layering_richness",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Lobed alpha puffs with a light top and darker bottom read well on both backgrounds, with a scale pop from frame 1 to 2 and a ground ring (frames 2-3). From frame 7 the overlapping translucent puffs show many grey steps and visible circle edges through each other (frames 8-11), and frames 11-12 are empty. Secondary layers are thin: one ring and a few sparks only (frames 1-2).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

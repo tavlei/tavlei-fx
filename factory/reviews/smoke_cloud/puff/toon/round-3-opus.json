@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:39:20.206Z",
+  "critic": "opus",
+  "fxHash": "8af4339b8f73c2f8e4139e15b9df7c2f5769abbd590bef9718ee3fd7c3ca778f",
+  "key": {
+    "id": "smoke_cloud/puff",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/puff",
+    "fixes": [
+      {
+        "change": "Remove the thin dark horizontal line that cuts across the light core in frames 2-3 (looks like the ring seen edge-on drawn over the core) and give the ring a hard edge instead of the fuzzy rim.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Puffs go from medium size in frame 10 to one dot in frame 11; slow the shrink or add a stepped dissolve over frames 9-12 so the smoke outlives everything without popping.",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      },
+      {
+        "change": "The light core vanishes between frames 7 and 8 leaving two tiny puffs; fade it over 2 frames.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Strong lobed two-band toon smoke with a light core and a clear pop (frames 1-4), readable on both sheets. A dark horizontal line cuts through the light core in frames 2-3 and the ring rim is fuzzy. The core drops out between frames 7 and 8 and the puffs collapse from medium size to a dot between frames 10 and 11.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

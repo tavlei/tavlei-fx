@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:27:57.263Z",
+  "critic": "opus",
+  "fxHash": "836a7e0cc9d129fe7733c4ed45aa307d88b723fdf67f7ce44f0eb8146329bd81",
+  "key": {
+    "id": "chain/lightning",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "chain/lightning",
+    "fixes": [
+      {
+        "change": "thin the bolt: drop most of the dark-purple lobed blobs around the zigzag (frames 4-6) so a crisp white/blue jagged line is the silhouette",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "the hit star on frame 8 is soft and blurred (light sheet frame 8 neutral shows a grey smear); make it hard-edged and shorter-lived",
+        "criterion": "technical",
+        "layer": "flash"
+      },
+      {
+        "change": "the hit ring on frame 7 is brighter and larger than the bolt; lower its value so the bolt and contact point lead",
+        "criterion": "value_colour",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Timing reads well: muzzle ring (frames 1-2), the bolt travels right (frames 3-6), a hit burst on the target (frames 7-9) and sparks dying (frames 10-12). The bolt body is a fuzzy caterpillar of dark-purple lobed blobs around a thin white zigzag (frames 4-6), which reads more as a smoke trail than lightning, and only one hop is shown. The frame 8 hit star is soft/blurred and on the light sheet frame 1 is nearly invisible.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

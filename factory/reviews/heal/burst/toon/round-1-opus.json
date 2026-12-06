@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:08:00.062Z",
+  "critic": "opus",
+  "fxHash": "2d0772286059004832c958a6f7e79216a94d29801e878138a660e7102297d629",
+  "key": {
+    "id": "heal/burst",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "heal/burst",
+    "fixes": [
+      {
+        "change": "Add a bright warm-white focal shape (rising cross, plus or column) at the centre; frames 3-7 are a lumpy clump of gold and brown balls that reads as coins or bubbles, not a heal.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Fade the ground ring out over 2-3 frames; it is present in frame 6 and gone in frame 7. Also keep dying particles from fading to grey/black (grey balls on light in frames 7-9).",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "Remove the dark brown fill inside the ground ring (frames 2-6) and lift the dark ochre balls; the darkest values currently sit at the centre.",
+        "criterion": "value_colour",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Phases are present (ring telegraph frame 1, rise frames 2-6, lingering motes 9-12) but the primary is a cluster of overlapping gold and dark ochre circles with no brightest point (frames 3-7). The ground ring disappears in one frame between 6 and 7 and has a feathered stair-stepped edge (frames 2-5). On light, fading particles turn into grey and near-black dots (frames 7-9) and the dark disc fill becomes beige.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

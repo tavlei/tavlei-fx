@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-12-06T09:41:22.025Z",
+  "critic": "opus",
+  "fxHash": "42e8db9afc90840413b6cb88ddb042d1fc28b697d77327570397f50cf911343c",
+  "key": {
+    "id": "status/stun",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/stun",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "A tilted, outlined orbit ring with bright four-point stars reads as dizzy stars on both sheets (frames 2-10), and the white burst in frame 1 is a proper scale pop that clears by frame 2, along with its small sparks. Layering is thin for the status recipe: only the ring, the stars and the frame 1-2 pop, with no banded tint or linger wisps (frames 3-10). In frames 11-12 two stars leave the ring and float off to the sides, which breaks the orbit. The loop seam itself is clean.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
