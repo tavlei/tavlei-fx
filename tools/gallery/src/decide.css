@@ -1,0 +1,13 @@
+/* Decision page: on top of escalated.css. Options are columns; rows are effect x background. */
+.differs { color: var(--dim); margin: 0 0 8px; }
+.grid { display: grid; gap: 4px; align-items: start; }
+.opt { padding: 8px 4px; font: inherit; font-size: 14px; line-height: 1.2; color: var(--text); border-radius: 10px; border: 1px solid var(--line); background: var(--card2); cursor: pointer; min-height: 48px; }
+.opt small { display: block; color: var(--dim); font-size: 11px; margin-top: 2px; }
+.opt.on { border-color: var(--green); background: rgba(70, 209, 154, .3); }
+.opt:disabled { opacity: .5; cursor: default; }
+.rowname { grid-column: 1 / -1; color: var(--dim); font-size: 13px; margin-top: 6px; }
+.cell { position: relative; cursor: pointer; }
+.cell.on video { outline: 3px solid var(--green); outline-offset: -3px; }
+.pending { display: grid; place-items: center; aspect-ratio: 1; border: 1px dashed var(--line); border-radius: 8px; color: var(--dim); font-size: 12px; text-align: center; padding: 4px; }
+.none-row { grid-template-columns: 1fr; }
+.none-row button.on { background: rgba(255, 77, 94, .3); border-color: var(--red); }
