@@ -168008,7 +168008,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "target",
         "bursts": [
           {
-            "count": 11,
+            "count": 13,
             "time": 0.13
           }
         ],
@@ -168021,17 +168021,17 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#6c7889",
+            "color": "#aeb9c8",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#46505f",
+            "color": "#6c7889",
             "t": 0.85
           },
           {
             "a": 0,
-            "color": "#46505f",
+            "color": "#6c7889",
             "t": 1
           }
         ],
@@ -168042,53 +168042,134 @@ export const effects: Record<string, unknown> = {
           1.1
         ],
         "loop": false,
-        "maxParticles": 12,
+        "maxParticles": 14,
         "phase": "impact",
         "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "mesh": {
-            "height": 0.9,
-            "procedural": "cone",
-            "radiusBottom": 0.5,
-            "radiusTop": 0,
-            "segments": 3
-          },
-          "mode": "mesh",
-          "texture": "disc"
+          "mode": "billboard",
+          "texture": {
+            "file": "textures/procedural/rock_chips.png"
+          }
         },
-        "rotation3d": [
-          [
-            0,
-            360
-          ],
-          [
-            0,
-            360
-          ],
-          [
-            0,
-            360
-          ]
+        "rotation": [
+          0,
+          360
         ],
         "shape": {
           "radius": 0.05,
           "type": "sphere"
         },
         "size": [
-          0.07,
-          0.12
+          0.09,
+          0.17
         ],
         "space": "world",
         "speed": [
           0.6,
           1.8
         ],
+        "textureSheet": {
+          "cols": 4,
+          "fps": 0.001,
+          "mode": "fps",
+          "rows": 4,
+          "startFrame": [
+            0,
+            15.99
+          ]
+        },
         "velocity": [
           1.7,
           2,
           0.4
+        ]
+      },
+      {
+        "anchor": "target",
+        "bursts": [
+          {
+            "count": 3,
+            "time": 0.13
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#aeb9c8",
+            "t": 0
+          },
+          {
+            "a": 0.9,
+            "color": "#aeb9c8",
+            "t": 0.08
+          },
+          {
+            "a": 0.6,
+            "color": "#6c7889",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#6c7889",
+            "t": 1
+          }
+        ],
+        "gravity": 2.5,
+        "id": "grit",
+        "lifetime": [
+          0.55,
+          0.8
+        ],
+        "loop": false,
+        "maxParticles": 4,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 0,
+          "texture": {
+            "file": "textures/procedural/rock_grit.png"
+          }
+        },
+        "rotation": [
+          0,
+          360
+        ],
+        "shape": {
+          "radius": 0.12,
+          "type": "sphere"
+        },
+        "size": [
+          0.45,
+          0.7
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0.6
+          ],
+          [
+            0.4,
+            1
+          ],
+          [
+            1,
+            1.2
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.2,
+          0.6
+        ],
+        "velocity": [
+          1.4,
+          0.7,
+          0.3
         ]
       },
       {
