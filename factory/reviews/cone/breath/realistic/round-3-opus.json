@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:15:57.736Z",
+  "critic": "opus",
+  "fxHash": "15852a7b2d64bb0fa99c4c7df60103d987c2da5af11c24c027224dd67c0cc12f",
+  "key": {
+    "id": "cone/breath",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/breath",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "A narrow-to-wide flame cone with turbulent blackbody fire (white-yellow core, orange, dark red edges) holds through frames 2-11. One stretched soot sheet now rolls off the top of the jet (frames 4-11) and fades out alone in frame 12, with no round blobs. Ice, poison, water and wind read as tinted cones on both backgrounds.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

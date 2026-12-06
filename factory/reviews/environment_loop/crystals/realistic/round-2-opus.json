@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:39:26.790Z",
+  "critic": "opus",
+  "fxHash": "ae846b05473c74ed0fcaf1dc09a9d20e80540bb68f14f1e7b4bc14b6bc744537",
+  "key": {
+    "id": "environment_loop/crystals",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/crystals",
+    "fixes": [
+      {
+        "change": "the wide ground mist ellipse still sits well below the crystal in every frame, so the crystal floats; move the pool up to the crystal base or remove it",
+        "criterion": "technical",
+        "layer": "linger"
+      },
+      {
+        "change": "add visible cold vapour that sinks and spreads from the base; on the light background (frames 1-12) only the crystal shows",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The grey shadow tongue is gone and a small vapour wisp now hugs the crystal base (frames 1-12), with a clean pulse in frames 5-7 and a seamless loop. The large ground mist ellipse still sits far below the crystal, so it reads as floating. On the light background nothing but the crystal is visible.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:00:53.183Z",
+  "critic": "opus",
+  "fxHash": "1ce3c6cf8c2596ab9a1bff5fbf8ed213d7dbb41bc94781f8ff6582d8a685c908",
+  "key": {
+    "id": "impact_surface/melee",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/melee",
+    "fixes": [
+      {
+        "change": "remove or break up the flat horizontal glowing bar that stays from frame 7 to frame 12 after everything else is gone; use an irregular scuff decal or fade it with the smoke",
+        "criterion": "technical",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Frame 1 flash is stretched along the motion and frames 2-4 give dense directional sparks of varied length that stay visible on the light background. Smoke is darker than the hit and fades smoothly in frames 5-9. A flat horizontal bar lingers alone in frames 9-12, a visible artefact.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

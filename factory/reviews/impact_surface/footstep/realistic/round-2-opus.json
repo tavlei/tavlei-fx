@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "at": "2026-12-06T20:25:45.626Z",
+  "critic": "opus",
+  "fxHash": "01db6b6cd4f72e4a1eff6bc8012db142fa8d1b75b8a674a7323c4459f1eabd57",
+  "key": {
+    "id": "impact_surface/footstep",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/footstep",
+    "fixes": [
+      {
+        "change": "make the grit chips visible: 4-8 angular chips that hop out low and settle in frames 2-5; on both backgrounds only faint flecks show",
+        "criterion": "layering_richness",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Frame 1 is now a low stretched kick rather than a round dot, and the dust spreads and fades smoothly to frame 12 on both backgrounds. Grit is still barely visible (frames 2-3), so the step reads as dust only.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
