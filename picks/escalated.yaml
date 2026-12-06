@@ -1,0 +1,334 @@
+v: 1
+batch: escalated
+picker: owner
+picks:
+  - at: 2026-12-06T00:00:00Z
+    effect: aura/power
+    fxHash: 755c2967917dfca53cfe66436662dab0fcdc0ccfd74df4da00ec7e5d43e68735
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: beam/tether
+    fxHash: 2108cbfe4e277d692bcc019f2e9ff55c6516d45a4f5ac7c4fe66772167f71d6a
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: celebration/confetti
+    fxHash: 4c7bb1cbcd3227c6b6363327bb7a3e5a94395149e845a3c4421bb27d001a0277
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: chain/bounce
+    fxHash: 1f78b2e9fee6bb235b914c4b09a1ee85f2c8c8d3a6f8fd6292bc8b0527453ba8
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: chain/lightning
+    fxHash: 607544fedb9f0f7dd2c3804f9646507e4a349bc97caf5126c91011106a5ed226
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: cone/spray
+    fxHash: 3ac47e9a4191b89cdf02711b6c6bdb7e4355e451a99d568a34061686fdcee269
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: death/soul
+    fxHash: c325fff39dbf4d6daeaf0ac6353e74b61ad9ccdd27a9b7b224ba9d69fec41510
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: environment_loop/fireflies
+    fxHash: 99ac86d887a98203eb33fa3e3c55f27de27d606527d7a79b0c1957f20ed64bf1
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: environment_loop/steam_vent
+    fxHash: 247234fcc5a955774481d40c2562ae57cc29df0d557822a51e57cad57bc85da0
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: environment_loop/waterfall
+    fxHash: d08f9cf2a676fdde94a75f390a203214fed321b6b8a3f42b1e7ed8f8f49b7cd6
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: explosion/barrel
+    fxHash: 0647cfb48423352a930a361f50232af35f59a0b11e420044a9a4cf71d2b6d6e6
+    note: owner approved on the escalation page 06.12
+    style: realistic
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: explosion/nuke
+    fxHash: 359e52f04f408f8b5c2a403d976dcb375ad925a9e8d66d268ba37fb3f3fd970d
+    note: owner approved on the escalation page 06.12
+    style: realistic
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: ground_slam/crack
+    fxHash: 9f1c4736f6353fb3a7bdf392fb324aa4e5f5c362d06115308831bfa6f727f95f
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: ground_slam/quake
+    fxHash: 2b7afaf2d3f4e97eb41cdd32681eec9f00690e47f7f006da1bbbaeaee709f667
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: heal/burst
+    fxHash: 3c43fdf185f80739cffa7d255092acd15e6d049e1584950949dbe9d914c65116
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: heal/ring
+    fxHash: ec96dc82a9fe66fd05f4e916adbf0d9f8c6d99328a3643200cc8ca1a5ff6702b
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: impact/parry
+    fxHash: 542d97e4a2a4a39c658abd5f5f6711fed11573596eeac50a596efeeea332e251
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: impact_surface/bullet
+    fxHash: 06e20696cd43b3a7195470c249d5c7245bcf88ed198256c0fa3cfbdda3908c21
+    note: owner approved on the escalation page 06.12
+    style: realistic
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: muzzle/gun
+    fxHash: 6f369f06ebebe6e8a856922ce468e31d09423332ba5a5919cf31c027ad6ef996
+    note: owner approved on the escalation page 06.12
+    style: realistic
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: muzzle/magic
+    fxHash: 7753315a3d95b10a00095fc2b4181dd6d6cac2214b9dc8dac510f25d2c52d29d
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: nova/ring
+    fxHash: 38b1ddb0b4554175e5933be008b0c1ad564026f2c7d7925a29953e4eaa8fa3b5
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: nova/shockwave
+    fxHash: 72f3e41345dac1a796fc5493e892b934e8326d7c999f61c4db2cff0c58bb20d5
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: portal/rift
+    fxHash: bc7f10970fb40103e425bdb44386b166a837cb333a7d150bafc4f03a0cf09d62
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: projectile/bolt
+    fxHash: df242904b3b3373cd73c756a4343faeadd974fbf84e81e4c98ac645160c9907d
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: projectile/bouncing
+    fxHash: 7692bc9d40851de235f16d9bbebfe5cf4525869aba0d9c4e4f493e17900d2813
+    note: owner approved on the escalation page 06.12
+    style: realistic
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: projectile/tracer
+    fxHash: b9645a930a93b6785a9c074fce4af67282c411274c002878ea0351932e38f7d7
+    note: owner approved on the escalation page 06.12
+    style: realistic
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: screen/vignette
+    fxHash: e9713874537213849ad968ee1c0377c6dbd8e76b485ee6efd0b318dfed23850f
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: shield/break
+    fxHash: d3383f8e4c295784fefc3ae392ede24035e3d26228685aa6d40c21f59c32c245
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: sky_strike/lightning_strike
+    fxHash: 2ed9316bdde1806d9926a0b7b3c040329eceaf4d7c7cceb005a3cf3e8275700c
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: slash/arc
+    fxHash: 99d787ff78ae04a30ffd5ec9b7cbad82ecf423ecc7f88e8e5453310f3f48f1aa
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: slash/combo
+    fxHash: 1f5fb5f77427bba407d1c09f2a417e77b0909cbcb1a1d84a6ab7ca79247cc562
+    note: owner approved on the escalation page 06.12
+    style: realistic
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: slash/ground
+    fxHash: f349c0c9a16968d85b7d7afc98d7145dd4422083043d712fa2c7b8059c891331
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: slash/spin
+    fxHash: f4bbcae2a2f532c8f20821b407942d4b801df5f7827e82147e76ce7aa0dedd60
+    note: owner approved on the escalation page 06.12
+    style: realistic
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: slash/uppercut
+    fxHash: 5058968c5408861ade83b7a5b623892564c49bb7372026d9c7dacc20964be5bd
+    note: owner approved on the escalation page 06.12
+    style: realistic
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: smoke_cloud/dust
+    fxHash: 149c9c90b9ea38711d9172d9a52f472e6f58fa09a89411b919e53dfea9ebd16f
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: smoke_cloud/puff
+    fxHash: 8af4339b8f73c2f8e4139e15b9df7c2f5769abbd590bef9718ee3fd7c3ca778f
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: smoke_cloud/steam
+    fxHash: c191092097f4c3149cab85a1820614d32b30c3002962143e6a937b1f6405b8d1
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: spawn/beam_in
+    fxHash: 588029e649d4089f26f660767b5707b2f8b9991b4b726bc2b239025a028ea2d5
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: splash/splatter
+    fxHash: f05412b56db9b8838f4ddae6ead1e16901d03d50a71f99586819c0ae040b1b0e
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: status/airborne
+    fxHash: a498cb1441453f516935dff386d8197a5cc2f0e2a9a569337d1a0ac119c59110
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: status/bleed
+    fxHash: d37d2fa07f906bdb952ea69710e6e0dfede462c2c0e787c3ed8f4279148c1c61
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: status/bless
+    fxHash: cee36597936292225946e1d07645b427e7a9786492027a25e71dc0dab4a91ace
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: status/chill
+    fxHash: f8ccef5dad2d54212003b3b87ed992b45240956a4d8c4fb3bf960775f7248c50
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: status/curse
+    fxHash: 2ac892071dad5b98a4f9b79a5467023c0548f5fc532771d80ce570d9f54c32d0
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: status/poison
+    fxHash: 1c12ba0ae6349795e079aa5245fed15a6d8bc8beca6414db74c80c0a33d8b069
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: status/regen
+    fxHash: e8f7fca8586ec7d4d62805db6e39befc1f7093301572c6b1c90c7b21ebe82a67
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: status/shock
+    fxHash: 8b4d25f09b7a898ac44bd77ee9174086709655e6305c6a4c061b3ee7a855097a
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: teleport/out
+    fxHash: a689bc45cf218c6d8d190a31e04c90491dd4f1bb398398e6ce81ffbe7656a54f
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: vortex/tornado
+    fxHash: 863f4d87f59c597724ad8a0922f9f6102e7697bbcea2454a43ac1a45a02d8bad
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: weather/ash
+    fxHash: 0097f3e118b419f05865e51b8291a1ec2d06cbe7565c81b9d77e90272efd9ecd
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: weather/sandstorm
+    fxHash: 24073f5515ead1c1edcc38a20edfb00bf54014a637644652d57f79de615aab15
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: weather/snow
+    fxHash: 8a1e5513de02c46f42c218941dbbe433862330abc7761d5c5544a3474a88700a
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: zone/surface
+    fxHash: b69674a867f82f62be54956e553009ebc987f899464b0b984af8657333a8ddb9
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: zone/trap
+    fxHash: f676054beea0276bf593c94263f004d6c21fa2a2960266f4beff2cd39e729995
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
+  - at: 2026-12-06T00:00:00Z
+    effect: zone/wall
+    fxHash: d0b314e72fff7f741bf63574b6048498c09845b8b722f09662a89783e54acbf0
+    note: owner approved on the escalation page 06.12
+    style: toon
+    verdict: yes
