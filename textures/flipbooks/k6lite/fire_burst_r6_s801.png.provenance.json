@@ -1,0 +1,39 @@
+{
+  "asset": "fire_burst_r6_s801.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Photorealistic volumetric simulation, high-speed footage: a small fireball from a gas explosion in mid-air, a compact ball of rolling flame. Seen from very far away: the fireball is small, about one fifth of the frame height, and floats in the centre of a large empty black frame; it never grows near the edges. First a small white-yellow ball of fire swells quickly, then its surface cools to dull orange and dark red while it rolls upward, finally the fire goes out and the ball turns into a dark grey-brown cloud of soot smoke that rises slowly and fades completely into the black. Blackbody colours: white-yellow core, orange, dark red, then grey-brown soot; sharp turbulent edges, the black around it stays completely dark. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+    "seed": 801,
+    "steps": 10,
+    "guidance": 3.0,
+    "resolution": [
+      576,
+      320
+    ],
+    "num_frames": 65,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04",
+    "negative_prompt": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:\\tavlei-gen\\raw\\k6_v6\\fire_burst_r6c_s801\\frames --out C:\\tavlei-gen\\atlases\\v6\\k6wide\\fire_burst_r6c_s801 --meta C:\\tavlei-gen\\raw\\k6_v6\\fire_burst_r6c_s801\\meta.json --name kandinsky6-lite_fire_burst_r6c_s801 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --tail-fade 0.5 --start 0 --end 65 --crop 576",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-06",
+  "derived_from": {
+    "file": "fire_burst_r6c_s801.png",
+    "sha256": "506467c8145b871827aae35da0de7366591668d6f73390770d6e15f55849dd70"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py fire_burst_r6c_s801.png textures/flipbooks/k6lite/fire_burst_r6_s801.png --cols 8 --rows 8 --cell 128 --rgb-bits 6 --grey",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 23.631,
+    "loop": false,
+    "alpha": "straight"
+  }
+}

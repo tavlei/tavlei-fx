@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:27:59.318Z",
+  "critic": "opus",
+  "fxHash": "98acffd3809496898355c90dd33509ed63dca2ab58fa4bdec4857df3c0ebcf47",
+  "key": {
+    "id": "heal/burst",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "heal/burst",
+    "fixes": [
+      {
+        "change": "the rising bubbles are dark ochre-brown and dominate frames 4-8; raise their value toward pale gold so the column reads as light, not mud (worst on light sheet frames 5-7)",
+        "criterion": "value_colour",
+        "layer": "sparks"
+      },
+      {
+        "change": "harden the blurred edges of the big star flash (frames 2-4)",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "replace part of the plain circles with star/cross sparkles and stagger their death so frames 9-12 are not a uniform dot scatter",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "Good fast-in: the star flash pops on frame 2 and the ground ring holds through frame 7 before the column dissipates (frames 8-12). The rising column is made of dark ochre-brown discs (frames 4-7) that are darker than the ring and read as dirt or bubbles, not holy light; on the light sheet they turn muddy brown. The star flash has feathered edges (frames 2-4).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

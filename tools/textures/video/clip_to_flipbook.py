@@ -153,6 +153,10 @@ def tail_fade(rgba: np.ndarray, frac: float) -> np.ndarray:
 
 def centre_crop(frames: np.ndarray, size: int | None, cx: float = 0.5, cy: float = 0.5) -> np.ndarray:
     h, w = frames.shape[1:3]
+    if size is not None and size > min(h, w):  # larger than the short side: pad with black (transparent after the key)
+        ph, pw = max(0, size - h), max(0, size - w)
+        frames = np.pad(frames, ((0, 0), (ph // 2, ph - ph // 2), (pw // 2, pw - pw // 2), (0, 0)))
+        h, w = frames.shape[1:3]
     s = min(h, w) if size is None else min(size, h, w)
     x0 = int(round(cx * w - s / 2))
     y0 = int(round(cy * h - s / 2))
@@ -240,7 +244,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cols", type=int, default=8)
     ap.add_argument("--rows", type=int, default=8)
     ap.add_argument("--cell", type=int, default=256)
-    ap.add_argument("--crop", type=int, default=None, help="square crop size in source px (default: min side)")
+    ap.add_argument("--crop", type=int, default=None, help="square crop size in source px (default: min side; larger pads with black, e.g. the long side keeps a wide clip whole)")
     ap.add_argument("--cx", type=float, default=0.5)
     ap.add_argument("--cy", type=float, default=0.5)
     ap.add_argument("--black", type=float, default=0.04, help="black level clamp, 0-1")

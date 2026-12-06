@@ -158,3 +158,14 @@ def test_border_fade_follow_keeps_dense_content_longer_than_wisps():
     assert follow[0, y, xr, 3] < 0.5 * plain[0, y, xr, 3]  # wisps fade sooner
     assert follow[0, y, xl, 3] >= plain[0, y, xl, 3]  # dense part keeps more
     assert follow[0, y, 0, 3] < 0.05 and follow[0, 0, 0, 3] == 0.0  # border still clear
+
+
+def test_crop_larger_than_the_short_side_pads_with_black_and_keeps_wide_content():
+    f = np.zeros((2, 4, 8, 3), dtype=np.uint8)
+    f[:, :, 0] = 200  # content at the left edge of a wide clip
+    f[:, :, 7] = 100  # and at the right edge
+    out = cf.centre_crop(f, 8)
+    assert out.shape == (2, 8, 8, 3)
+    assert out[0, 2:6, 0].min() == 200 and out[0, 2:6, 7].min() == 100  # both edges kept, centred vertically
+    assert out[0, :2].max() == 0 and out[0, 6:].max() == 0  # padding is black (transparent after the key)
+    assert cf.centre_crop(f, None).shape == (2, 4, 4, 3)  # default unchanged: the short side

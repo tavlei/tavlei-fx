@@ -1,0 +1,134 @@
+[
+ {
+  "id": "fire_burst_r6a",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a burst of real fire from a fuel explosion, dense rolling flame with sharp edges. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small white-yellow fireball swells from the centre, then it rolls outward in turbulent curls and cools to dull orange, finally the flame dies and leaves grey-brown soot smoke that thins out and disappears completely into the black. Blackbody colours only: white-yellow, then orange, then dark red edges, then grey-brown soot. The black around the fire stays completely dark right up to its edge. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+ },
+ {
+  "id": "fire_burst_r6b",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a short explosion of fire, a cluster of separate rolling flame curls. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The flames burst out from one point white-hot and yellow, within a second they turn deep orange and then dark red, then they turn into brown-grey sooty smoke which drifts up a little and fades completely into the black. Sharp turbulent flame edges, no light spilling into the background, the dark gaps between the curls stay pure black. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+ },
+ {
+  "id": "spark_spray_r6a",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a dense spray of hundreds of tiny bright metal sparks shooting from the left side towards the right, like sparks from an angle grinder. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The sparks stream out from one point on the left in a narrow cone, fly fast to the right as thin straight streaks, then arc slightly downward, and finally the spray stops and the last sparks fade completely into the black. Thin sharp streaks, each spark separate, dark gaps between them. Monochrome black-and-white footage, neutral grey tones only, no colour. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+ },
+ {
+  "id": "spark_spray_r6b",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a burst of many small white-hot sparks thrown in one direction, a fan of thin bright streaks. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a dense jet of sparks leaves one point and fans out to the right, the streaks stretch with speed and some bounce and split, finally they slow down, fall and disappear completely into the black. Pin-sharp thin streaks of light, separate sparks, dark gaps between them, no smoke. Monochrome black-and-white footage, neutral grey tones only, no colour. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+ },
+ {
+  "id": "smoke_puff_r6a",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a single small puff of dark grey smoke made of separate rolling curls, each curl with a lighter rim. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small dense puff leaves the centre, then it unfolds slowly into soft turbulent curls with dark gaps between them, finally it thins evenly into faint wisps that slowly dissolve and fade completely into the black. Soft top light that picks out every curl, fine wispy edges, the smoke fades gradually, the last wisps dissolve smoothly. Monochrome black-and-white footage, neutral grey tones only, no colour. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+ },
+ {
+  "id": "smoke_puff_r6b",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a small round cloud of thick dark smoke, like smoke from a gunshot, with billowing lumps. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The smoke billows out from one point, expands a little and slows down, then it grows thinner and more transparent second by second until nothing is left. Grainy dark grey smoke with soft lit edges, no hard outline, slow even fade. Monochrome black-and-white footage, neutral grey tones only, no colour. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+ },
+ {
+  "id": "water_splash_r6a",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a splash of water thrown up from one point, a crown of separate droplets and thin streams, floating in empty space. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small splash jumps up from the centre, then it opens into a crown of droplets that fly outward and arc down, finally the droplets fall and disappear completely into the black. Glossy grey water with bright highlights, separate drops, dark gaps between them, no water surface. Monochrome black-and-white footage, neutral grey tones only, no colour. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+ },
+ {
+  "id": "water_splash_r6b",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a burst of water droplets and thin sheets of water bursting outward from one point, like a stone dropped into water but floating in empty space. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The water bursts up and outward in thin sheets that break into droplets, the drops arc and fall, then they disappear completely into the black. Realistic glossy water, grey with white highlights, small separate drops, no water surface, nothing below. Monochrome black-and-white footage, neutral grey tones only, no colour. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+ },
+ {
+  "id": "dust_kick_r6a",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a low wide cloud of dust and small grit kicked up sideways along a flat line, seen from the side. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The dust bursts out from one point and rolls sideways in both directions in a low flat band, small pebbles and grit fly out and fall, finally the dust settles, thins out and disappears completely into the black. Grainy dust with fine grit, low and wide, much wider than tall, soft top light, dark gaps. Monochrome black-and-white footage, neutral grey tones only, no colour. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+ },
+ {
+  "id": "dust_kick_r6b",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: dust and debris kicked up by a heavy footstep, a low flat ring of dust spreading outward, seen from a low side angle. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a short puff of dust and small stones leaves the centre, then the dust spreads outward close to the bottom in a flat rolling wave, finally it thins and fades completely into the black. Grainy rolling dust, flying grit, low and wide, the top of the frame stays empty. Monochrome black-and-white footage, neutral grey tones only, no colour. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 2.5,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+ },
+ {
+  "id": "flame_stream_loop_r6a",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a steady stream of fire shot from a flamethrower, a long horizontal jet of flame from the left side to the right. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The jet pours out steadily from the left, the flame rolls and swirls as it travels right and widens into turbulent curls that break up into dark smoke at its far end. The motion repeats steadily at constant size, the last second looks like the first. Bright yellow-white near the nozzle, orange in the middle, dark red and sooty at the end, sharp turbulent edges, the black around it stays dark. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+ },
+ {
+  "id": "flame_stream_loop_r6b",
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "prompt": "Photorealistic volumetric simulation, high-speed footage: a dragon's fire breath, a continuous cone of rolling flame blowing from left to right. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The fire streams out steadily from a point on the left and widens to the right, flame curls roll along the stream and tear off at its end, the stream keeps the same length and shape. The motion repeats steadily at constant size, the last second looks like the first. Realistic blackbody fire, yellow-white core, orange body, dark red tips, no light spilling into the background. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+  "guidance": 3.0,
+  "negative": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+ }
+]
