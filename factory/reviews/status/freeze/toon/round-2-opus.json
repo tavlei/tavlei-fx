@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:28:03.934Z",
+  "critic": "opus",
+  "fxHash": "b875dae4c5bd3239fe8d5f0c3986d3b4501f55bd3c2cf95b92534b406c7abc8a",
+  "key": {
+    "id": "status/freeze",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/freeze",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Clear 4-band crystal star with a near-white core reads on both backgrounds and both elements (frames 3-10), the frame 1 burst is a good onset and the shatter into shards and smoke on frames 10-12 is a real ending. The hold (frames 3-9) is almost static, so the status has little life, and the star tips are feathered rather than hard (frames 3-10). Frame 11 shows the star as a soft translucent ghost on the light sheet.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

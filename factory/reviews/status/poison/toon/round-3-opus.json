@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:39:19.174Z",
+  "critic": "opus",
+  "fxHash": "1c12ba0ae6349795e079aa5245fed15a6d8bc8beca6414db74c80c0a33d8b069",
+  "key": {
+    "id": "status/poison",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/poison",
+    "fixes": [
+      {
+        "change": "The onset ring is full size in frame 2 and gone in frame 3; shrink/fade it over 2 frames. Remove the detached vertical drip streak below the cloud in frame 8.",
+        "criterion": "technical",
+        "layer": "anticipation"
+      },
+      {
+        "change": "Keep the loop silhouette stable: the cloud jumps from a mixed cluster (frame 10) to a single big dark lobe (11) to three small separate puffs (12); use fewer, slower-changing puffs with steady overall size.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Dark green puffs dominate frames 3-12 with no light focus after frame 1; raise the share of the light lime band near the centre so the brightest value stays on the target.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Flat lobed puffs, bubbles and two greens read clearly as toon poison on both backgrounds. But the onset ring pops out between frames 2 and 3, a stray vertical streak hangs under the cloud in frame 8, and the loop's shape and size jump frame to frame (10 to 11 to 12). After frame 1 dark green dominates and no bright focus is left (frames 3-12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 8,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
