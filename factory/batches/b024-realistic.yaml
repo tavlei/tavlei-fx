@@ -137,13 +137,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: ground_slam/slam
       style: realistic
     renderedHash: 68a288b80d575cd80bd7514cfd6c207dff6e08e7a97014ff1d9de5ae5c7613bc
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - ground_slam/spikes:fire:realistic:damage
       - ground_slam/spikes:lightning:realistic:damage
@@ -209,8 +209,8 @@ jobs:
       id: environment_loop/crystals
       style: realistic
     renderedHash: 321f1d47974954dfcad19d6ca3852393c46e581c2e80d21700b7cd53c5862e2e
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - impact_surface/footstep:physical:realistic:basic
     checks:
@@ -236,13 +236,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: impact_surface/footstep
       style: realistic
     renderedHash: f26907e060de5d32a01beb0d1ec9f9ccffcfd7f63e506da0539f606fc9dac354
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - impact_surface/melee:physical:realistic:basic
     checks:
@@ -309,8 +309,8 @@ jobs:
       id: cone/breath
       style: realistic
     renderedHash: 15852a7b2d64bb0fa99c4c7df60103d987c2da5af11c24c027224dd67c0cc12f
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - cone/flamethrower:fire:realistic:damage
       - cone/flamethrower:ice:realistic:damage
