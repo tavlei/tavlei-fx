@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CRITERIA, filterVerdict } from '../src/critic-common';
 import { DEFAULT_KEY_FILE, gateHits, jevCritique, mapAnswers, jevFilterVerdict, loadJevCfg, readJevKey, type JevCfg } from '../src/critic-jev';
-import { buildSetQuestions, combineScores, DEFAULT_QUESTION_SET, levelValue, QUESTION_SETS, questionSet, type QuestionSet } from '../src/jev-question-sets';
+import { buildSetQuestions, combineScores, DEFAULT_QUESTION_SET, forLifecycle, levelValue, QUESTION_SETS, questionSet, type QuestionSet } from '../src/jev-question-sets';
 import { downscale, fitSize } from '../src/image';
 import { ANCHORS, buildQuestions, levels, styleChecks } from '../src/jev-questions';
 import { nextStep } from '../src/critic';
@@ -334,5 +334,62 @@ describe('score vs position (value_colour 2 while the position was 4.4)', () => 
     const r = run(0);
     expect(r.detail?.scoreFinal?.value_colour).toBeCloseTo(r.detail!.scorePositions!.value_colour!, 3);
     expect((r.result as { scores: Record<string, number> }).scores.value_colour).toBe(4);
+  });
+});
+
+describe('loop-aware rubric (ambient loops have no build-up, peak or fade)', () => {
+  const tuned = questionSet(DEFAULT_QUESTION_SET);
+  const q = (set: QuestionSet, style = 'realistic') => buildSetQuestions(set, style) as Record<string, any>;
+
+  it('a loop gets its own timing and value questions; one-shot, compound and unknown keep the old set (negative control)', () => {
+    const loop = q(forLifecycle(tuned, 'loop'));
+    const shot = q(tuned);
+    expect(loop.score_timing_weight).not.toEqual(shot.score_timing_weight);
+    expect(loop.score_value_colour).not.toEqual(shot.score_value_colour);
+    const timing = JSON.stringify(loop.score_timing_weight);
+    expect(timing).toMatch(/loop/i);
+    expect(timing).toMatch(/rhythm|variation/i);
+    expect(timing).not.toMatch(/anticipation|impact|build-up|peak|fade-out/i);
+    expect(JSON.stringify(loop.score_value_colour)).not.toMatch(/bcoreb/i);
+    for (const v of [loop.score_timing_weight, loop.score_value_colour]) {
+      expect(v.criteria).toHaveLength(5);
+      for (const t of v.criteria) expect(t).not.toMatch(/\d/);
+    }
+    // the other questions are the same
+    for (const id of ['score_readability', 'score_layering_richness', 'score_style_fidelity', 'score_technical']) expect(loop[id]).toEqual(shot[id]);
+    for (const lc of ['one_shot', 'compound', undefined]) expect(q(forLifecycle(tuned, lc))).toEqual(shot);
+    expect(forLifecycle(tuned, 'loop').id).toBe(tuned.id); // the filter thresholds of the set still apply
+  });
+
+  it('white fog or snow is no defect in a loop: the white-mass flag is asked but neither penalises nor gates (negative control: one-shot still gates)', () => {
+    const loop = forLifecycle(tuned, 'loop');
+    const vals = Object.fromEntries(loop.scores('realistic').map((s) => [s.id, 7.5]));
+    const white = combineScores(loop, 'realistic', vals, { defect_white_mass: 1 });
+    expect(white.value_colour).toBe(7.5);
+    expect(q(loop)).toHaveProperty('defect_white_mass');
+    expect(gateHits(loop, 'realistic', { defect_white_mass: 0.95 })).toEqual([]);
+    expect(gateHits(tuned, 'realistic', { defect_white_mass: 0.95 })).toEqual(['defect_white_mass']);
+    expect(combineScores(tuned, 'realistic', vals, { defect_white_mass: 1 }).value_colour).toBeLessThan(7.5);
+  });
+
+  it('jevCritique reads the lifecycle from the .fx.json: a loop gets the loop questions and a loop note in state', async () => {
+    const send = async (lifecycle: string) => {
+      const f = fixture();
+      writeFileSync(join(f.root, `effects/${key.id}/${key.style}.fx.json`), JSON.stringify({ taxonomy: { lifecycle } }));
+      const set = forLifecycle(tuned, lifecycle);
+      const answers: Record<string, unknown> = {};
+      for (const s of set.scores('toon')) answers[s.id] = { type: 'score', score: 3, probabilities: { '3': 1 } };
+      for (const [id, v] of Object.entries(buildSetQuestions(set, 'toon'))) if ((v as { type: string }).type === 'noul') answers[id] = { type: 'noul', noul: 0.1 };
+      const s = await serve(() => [200, { answers }]);
+      const r = await jevCritique({ key, round: 1, darkSheet: f.darkSheet, lightSheet: f.lightSheet }, { ...base, endpoint: `${s.url}/api/alpha/decisions` }, { root: f.root, env: f.env });
+      return { body: s.seen[0]!.body, r };
+    };
+    const loop = await send('loop');
+    const shot = await send('one_shot');
+    expect(loop.body.questions.score_timing_weight).toEqual(q(forLifecycle(tuned, 'loop'), 'toon').score_timing_weight);
+    expect(shot.body.questions.score_timing_weight).toEqual(q(tuned, 'toon').score_timing_weight);
+    expect(JSON.stringify(loop.body.state)).toMatch(/seamless loop/);
+    expect(JSON.stringify(shot.body.state)).not.toMatch(/seamless loop/);
+    expect(loop.r.result).toMatchObject({ verdict: 'pass' });
   });
 });

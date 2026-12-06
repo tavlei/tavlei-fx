@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:39:24.696Z",
+  "critic": "opus",
+  "fxHash": "9e66fe9be9d9ebb0f5fefacc437187f77d9e150061440f179c5df23808f10cfa",
+  "key": {
+    "id": "ground_slam/spikes",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/spikes",
+    "fixes": [
+      {
+        "change": "throw 10-20 angular chips from the spike bases at ~45 deg in frames 2-4 that land and settle; only 2-3 chips show (frames 4-5)",
+        "criterion": "layering_richness",
+        "layer": "debris"
+      },
+      {
+        "change": "replace the symmetric radial streak halo at the spike base (frames 5-8) with irregular ground-hugging dust; it reads as a gamey ring",
+        "criterion": "style_fidelity",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Lit rock spikes erupt over frames 3-4 and erode by frame 10, and the fire and lightning elements now show embers and arcs on the spikes. The new base dust is a symmetric radial streak halo in frames 5-8 that reads as a gamey ring. Debris is still only 2-3 chips (frames 4-5).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

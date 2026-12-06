@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:34:43.046Z",
+  "critic": "opus",
+  "fxHash": "3a90735cbf1a54ff3b03276ee8e08fa44c4b02cacc50d0ca75c49a4ab4907f91",
+  "key": {
+    "id": "status/freeze",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/freeze",
+    "fixes": [
+      {
+        "change": "the cocoon is still clean flat-shaded glass planes (frames 2-9): add rime/frost crust noise and refraction on the faces and break the silhouette with a few small crystal spikes, so it reads as ice rather than low-poly crystal",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "frames 2-8 are a still hold; add cold vapour sliding down the cocoon and slow crack-line growth from frame 6 so the build-up to the frame 9 crack is visible",
+        "criterion": "timing_weight",
+        "layer": "linger"
+      },
+      {
+        "change": "frame 10 shards burst as a near-round shell; bias them sideways and downward with varied sizes, and have the larger shards tumble",
+        "criterion": "layering_richness",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The seam is fixed: the halves overlap and no step shows on either sheet (frames 2-9). A crack flash at frame 9 now leads into the shatter, and shards fall and settle on the ground in frames 10-12. It still reads as stylised faceted glass with no frost texture (frames 2-9), and the hold in frames 2-8 is static.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "element tint restrained (cold blue-white vapour)",
+        "ok": true
+      },
+      {
+        "check": "no hard geometric seams",
+        "ok": true
+      },
+      {
+        "check": "frost crust / natural irregular forms",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
