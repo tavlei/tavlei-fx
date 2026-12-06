@@ -60,13 +60,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 3
+    filterRejects: 0
     key:
       id: weather/sandstorm
       style: realistic
     renderedHash: 449e871fbb835cbf073452b33295d23062d73422455e3f8df9933d2b8c82d216
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/leaves:nature:realistic:idle
     checks:
@@ -92,13 +92,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 0
     key:
       id: weather/leaves
       style: realistic
     renderedHash: f9986925df5177860ba3df3bd2969ed9fd00d1078b87acf13d29b06d62e2a849
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - splash/drip:poison:realistic:basic
       - splash/drip:water:realistic:basic
