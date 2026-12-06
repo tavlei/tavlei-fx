@@ -103,8 +103,8 @@ jobs:
       id: ground_slam/crack
       style: toon
     renderedHash: 752fc27a6611ff684e14d59bbc73bfc590dd62eab96c0858f7be3f5bc0751d27
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - impact/parry:physical:toon:basic
     checks:
@@ -135,8 +135,8 @@ jobs:
       id: impact/parry
       style: toon
     renderedHash: ffe602f28d3d2f06ebcbf0b766481932c40dfd38e44b89d69f40b157cc331661
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - pickup/collect_burst:neutral:toon:basic
     checks:
@@ -167,8 +167,8 @@ jobs:
       id: pickup/collect_burst
       style: toon
     renderedHash: ce0d7cb35e5854b821eaeda3faa658a567b246f8b9a1df15449b918baa9c310b
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - portal/rift:arcane:toon:idle
       - portal/rift:dark:toon:idle
@@ -203,8 +203,8 @@ jobs:
       id: portal/rift
       style: toon
     renderedHash: 9136f0c44ab48f727264bbafd016c0f9eb366601ee1305f35c004afdfbd5a1d4
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - sky_strike/lightning_strike:lightning:toon:damage
     checks:
@@ -271,8 +271,8 @@ jobs:
       id: smoke_cloud/steam
       style: toon
     renderedHash: aee59d1b86df8646ab4c4faeabdd7011a3230de381596393da44422d01a2e6d9
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - status/chill:ice:toon:basic
     checks:
@@ -336,8 +336,8 @@ jobs:
       id: status/poison
       style: toon
     renderedHash: 897aab7569187595135e30a01a5c9544656d270737b12629459f4f9d383d2b7f
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - status/regen:nature:toon:basic
     checks:
@@ -368,8 +368,8 @@ jobs:
       id: status/regen
       style: toon
     renderedHash: 7d9b3a5f440fee2fc0e48ef2ca1e37a096f342556892053770419d6bb75f2628
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - vortex/tornado:wind:toon:damage
       - vortex/tornado:fire:toon:game_changer
@@ -447,7 +447,7 @@ jobs:
       id: vortex/whirlwind
       style: toon
     renderedHash: 1059f4dbd404e87fd1415697220fbd5b16d0732441e40b2e39d60aab5b237ee6
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon

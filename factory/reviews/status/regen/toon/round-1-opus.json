@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:50:51.225Z",
+  "critic": "opus",
+  "fxHash": "7d9b3a5f440fee2fc0e48ef2ca1e37a096f342556892053770419d6bb75f2628",
+  "key": {
+    "id": "status/regen",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/regen",
+    "fixes": [
+      {
+        "change": "Replace the frame-2 onset halo (soft-edged pale disc, a grey blur on light) with a hard-stepped ring band; it is the one soft-gradient layer left.",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "Keep the base ring outline crisp as it fades at 11; on light it becomes a blurred grey rim.",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Old faults mostly fixed: rising rings are now hard-edged on light (3, 7, 8), the pale ring pulse returns at 1, 6 and 10, and the streak particles are mid green, not grey (4, 5, 9). The onset halo at 2 is still a soft-edged pale disc that turns into a grey blur on light, and the base ring outline goes soft and grey at 11 on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

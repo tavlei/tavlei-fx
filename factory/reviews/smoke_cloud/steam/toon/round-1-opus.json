@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:50:46.961Z",
+  "critic": "opus",
+  "fxHash": "aee59d1b86df8646ab4c4faeabdd7011a3230de381596393da44422d01a2e6d9",
+  "key": {
+    "id": "smoke_cloud/steam",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/steam",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Old faults fixed: the puffs are pale near-white with blue only as a bottom shadow band (2-7), the column rises and breaks into small detached wisps that thin out (8-11) and is gone at 12. It still does not spread as it rises (largest at 5, then shrinks 7-10), the big pale mass at 5-6 is close to white everywhere, and the frame-3 ring is a pale ghost on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

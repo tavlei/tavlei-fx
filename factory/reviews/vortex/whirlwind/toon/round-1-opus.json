@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:50:40.666Z",
+  "critic": "opus",
+  "fxHash": "1059f4dbd404e87fd1415697220fbd5b16d0732441e40b2e39d60aab5b237ee6",
+  "key": {
+    "id": "vortex/whirlwind",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/whirlwind",
+    "fixes": [
+      {
+        "change": "Remove the dashed plaid/stair-step pattern where the back bands show through the gaps (dark checkered hatching in frames 2-10, clearly visible in 5-6); clip the band mask cleanly or draw back bands as one flat colour.",
+        "criterion": "technical",
+        "layer": "whirl bands"
+      },
+      {
+        "change": "Break the flat horizontal cut at the top lip and the base (frames 2-10 read as a striped paper cone); give the lip a ragged or flared edge and a few wisps.",
+        "criterion": "style_fidelity",
+        "layer": "body"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The solid party-hat cone is gone: hard-edged helical bands with open gaps now read as wind on both backgrounds (2-10), with dust puffs and sparks at the base and a clean shrinking outro (11-12). But the gaps show a dashed checkered hatching of the back bands (2-10), and the top and bottom of the funnel are cut flat like a paper cone (2-10). Fire is no worse than wind.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

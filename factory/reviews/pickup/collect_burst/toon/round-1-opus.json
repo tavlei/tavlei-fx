@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:50:44.763Z",
+  "critic": "opus",
+  "fxHash": "ce0d7cb35e5854b821eaeda3faa658a567b246f8b9a1df15449b918baa9c310b",
+  "key": {
+    "id": "pickup/collect_burst",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/collect_burst",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Old faults fixed: the sparks are now mid blue, no dark stars on either background (1, 4, 5), the peak disc is clean (3), and no sub-pixel specks linger (6-7). Idle ring (1, 6-12), flash star (2), fat ring and inner star (3-4) and spark spray (5) read clearly; the outer ring at 4 turns into a grey ghost on light, and the idle state (8-12) is a plain ring with a few dots.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

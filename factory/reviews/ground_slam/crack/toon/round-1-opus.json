@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:50:35.671Z",
+  "critic": "opus",
+  "fxHash": "752fc27a6611ff684e14d59bbc73bfc590dd62eab96c0858f7be3f5bc0751d27",
+  "key": {
+    "id": "ground_slam/crack",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/crack",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Old faults fixed: the crack is now tapered, jagged and outlined (3-10) and steps down to a flat ghost at 11 and nothing at 12; the ring telegraph (1), star flash (2) and ring/smoke/sparks (3-7) are staggered. It still appears full size at 3 instead of growing, and the earth smoke is a low-contrast muddy brown on dark (5-7) with soft translucent overlaps on light (5-7). Fire, ice and lightning share the shape and are no worse than earth.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
