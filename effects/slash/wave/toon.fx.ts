@@ -1,6 +1,6 @@
 // slash/wave, toon: a cutting wave thrown off the blade. A quick dark swipe at the attacker, then a fat banded crescent
-// (outline, element body, hot edge on its leading curve) leaves the blade and flies forward along the aim, two thinner
-// echoes of it trailing a step behind and wind lines fanning out after it. At the target the crescent splits: its two
+// (outline shell, element body, hot edge on its leading curve) leaves the blade and flies forward along the aim, a
+// tapered ribbon trail (ink, body, light inner band) streaming off its back edge. At the target the crescent splits: its two
 // horns peel away up and down, a small star pops, sparks (physical) or curled leaves (wind) burst out, and dust or swirl
 // lines are carried on past the target and left drifting.
 // Elements: physical and wind. Element-only layers draw at alpha 0 in the other element.
@@ -8,7 +8,7 @@
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
-import { carry, reachSteps, STEP, type Vec3 } from '../../../spec/src/bands';
+import { carry, type Vec3 } from '../../../spec/src/bands';
 
 type Palette = readonly [string, string, string, string, string];
 /** taxonomy/element.yaml ramps, dark to light. */
@@ -35,10 +35,9 @@ const look = (p: Palette, wind: boolean): Record<string, Gradient> => {
     outline: bandsAt([[0, ink, 1]]),
     body: bandsAt([[0, warm, 1], [0.2, sat, 1]]),
     edge: bandsAt([[0, hot, 1], [0.7, warm, 1]]),
-    echo_outline: bandsAt([[0, ink, 0.8], [0.6, ink, 0.55]]),
-    echo: bandsAt([[0, sat, 0.9], [0.6, mid, 0.8]]),
-    echo2: bandsAt([[0, mid, 0.85], [0.6, mid, 0.55]]),
-    lines: bandsAt([[0, sat, 1], [0.6, mid, 0.9]]),
+    trail_outline: bandsAt([[0, ink, 0], [TRAIL_HIDE, ink, 1], [TRAIL_GONE, ink, 0]]),
+    trail: bandsAt([[0, sat, 0], [TRAIL_HIDE, sat, 1], [TRAIL_GONE, mid, 0]]),
+    trail_inner: bandsAt([[0, warm, 0], [TRAIL_HIDE, warm, 1], [TRAIL_GONE, sat, 0]]),
     horn_outline: bandsAt([[0, ink, 1], [0.6, ink, 0.7]]),
     horn: bandsAt([[0, hot, 1], [0.2, warm, 1], [0.45, sat, 1], [0.75, mid, 1]]),
     flash_outline: bandsAt([[0, ink, 1]]),
@@ -51,8 +50,6 @@ const look = (p: Palette, wind: boolean): Record<string, Gradient> => {
     swirl: wind ? bandsAt([[0, warm, 1], [0.35, sat, 1], [0.7, mid, 0.8]]) : off,
   };
 };
-const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k === 'wind')]));
-const BASE = ELEMENTS.physical!;
 const keyOf = (id: string) => (id.endsWith('_carrier') ? 'hidden' : id.replace(/(_\d+)+$/, ''));
 const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
 
@@ -69,26 +66,23 @@ const RADIUS = 0.8;
 const T_FLY = 0.065;
 /** When the leading curve reaches the target (2 m from the attacker). */
 const T_HIT = T_FLY + (2 - RADIUS) / SPEED;
-/** The crescent ends just as it reaches the target, where it splits; echoes end a step before it, one after another. */
+/** The crescent ends just as it reaches the target, where it splits. */
 const FLY_LIFE = T_HIT - T_FLY + 0.015;
 const FLY_POP: [number, number][] = [[0, 0.55], [0.14, 1.12], [0.3, 1], [0.85, 1], [1, 0.82]];
 const LEAN = 88;
 
 interface Band { id: string; dr: number; width: number; arc: number; delay: number; pop?: [number, number][] }
-/** Back to front: echo shells, echoes, main outline, body, hot edge on the leading (outer) curve. */
+/** Back to front: outline shell (one ink rim all round: out past the body's outer curve, in past its inner curve, past
+ * both tips), body, hot edge on the leading (outer) curve. */
 const FLY: Band[] = [
-  { id: 'echo_outline_2', dr: 0.02, width: 0.21, arc: 122, delay: 0.09 },
-  { id: 'echo2', dr: 0, width: 0.14, arc: 114, delay: 0.09 },
-  { id: 'echo_outline_1', dr: 0.025, width: 0.3, arc: 134, delay: 0.045 },
-  { id: 'echo', dr: 0, width: 0.21, arc: 126, delay: 0.045 },
-  { id: 'outline', dr: 0.035, width: 0.56, arc: 152, delay: 0 },
+  { id: 'outline', dr: 0.035, width: 0.52, arc: 150, delay: 0 },
   { id: 'body', dr: 0, width: 0.45, arc: 144, delay: 0 },
   { id: 'edge', dr: -0.01, width: 0.14, arc: 122, delay: 0 },
 ];
 const flight: Emitter[] = FLY.map((b) => {
   const t = at(T_FLY + b.delay);
   return {
-    id: b.id, phase: t.phase, anchor: 'source', aim: true, ...once(t.time), lifetime: FLY_LIFE - b.delay - (b.delay > 0.05 ? 0.035 : 0.015), size: 1,
+    id: b.id, phase: t.phase, anchor: 'source', aim: true, ...once(t.time), lifetime: FLY_LIFE - 0.015, size: 1,
     rotation3d: [LEAN, 0, 0], shape: { type: 'point' }, space: 'local', velocity: [SPEED, 0, 0], colorOverLifetime: [],
     sizeOverLifetime: b.pop ?? FLY_POP,
     render: { mode: 'mesh', mesh: crescent(RADIUS + b.dr, b.width, b.arc), texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
@@ -98,7 +92,6 @@ const flight: Emitter[] = FLY.map((b) => {
 /** Carrier flight time; a carried part shows up about LEAD after its carrier's burst. */
 const CARRY = 0.035;
 const LEAD = 0.08;
-const STEPS_S = reachSteps(CARRY) * STEP;
 /** A part born where an unseen carrier, launched at `t` from `anchor`, lands at `offset`. */
 const carried = (id: string, t: number, anchor: 'source' | 'target', offset: Vec3, sub: Emitter): Emitter[] => {
   const c = at(t);
@@ -113,15 +106,31 @@ const carried = (id: string, t: number, anchor: 'source' | 'target', offset: Vec
   ];
 };
 
-/** Speed lines just behind the crescent's horns, riding along with it: thin stretched discs, one above, one below. */
-const lines: Emitter[] = ([0.52, -0.5] as const).flatMap((y, i) =>
-  carried(`lines_${i}`, T_FLY + 0.005 * i, 'source', [SPEED * STEPS_S + 0.3, y, 0], {
-    id: `lines_${i}`, sub: true, anchor: 'source', aim: true, loop: false, rate: 0, maxParticles: 1, speed: 0,
-    lifetime: T_HIT - T_FLY - LEAD + 0.01, size: 0.075, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' },
-    space: 'local', velocity: [SPEED, 0, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.5], [0.2, 1], [0.75, 0.9], [1, 0.4]],
-    render: { mode: 'stretched', stretch: 0.13, texture: 'disc', blend: 'alpha', intensity: 1 },
-  }));
+/**
+ * The trail: one tapered ribbon per band (FXIR `trail`) streaming off the crescent's back edge, drawn under it
+ * (order -1), so the ribbon's head hides under the body and only the wedge tapering away behind it shows: wide at the
+ * crescent, a point at the tail. Its particle flies with the crescent but TRAIL_LEAD earlier from the same point, so it
+ * rides TRAIL_LEAD * SPEED ahead of the crescent's centre, in the hollow of its back curve; it stays clear (alpha 0) until
+ * the crescent is out.
+ */
+const TRAIL_LEAD = 0.05;
+const T_TRAIL = T_FLY - TRAIL_LEAD;
+const TRAIL_LIFE = T_HIT - T_TRAIL + 0.03;
+/** Share of the trail particle's life before the crescent has popped to full size (its colour bands start clear). */
+const TRAIL_HIDE = (TRAIL_LEAD + 0.03) / TRAIL_LIFE;
+/** Share of its life at which the trail goes clear again, as the crescent splits (a dead ribbon keeps its last look). */
+const TRAIL_GONE = (T_HIT - T_TRAIL) / TRAIL_LIFE;
+const trail = (id: string, width: number): Emitter => ({
+  id, phase: at(T_TRAIL).phase, anchor: 'source', aim: true, ...once(at(T_TRAIL).time), lifetime: TRAIL_LIFE, size: width,
+  // world space: the ribbon records the particle's own flight (a local trail would ride the still anchor)
+  shape: { type: 'point' }, space: 'world', velocity: [SPEED, 0, 0], colorOverLifetime: [],
+  trail: {
+    lifetime: 0.85, width: [[0, 1], [0.2, 0.72], [0.6, 0.3], [1, 0.02]],
+    colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0,
+  },
+  render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -1 },
+});
+const trails: Emitter[] = [trail('trail_outline', 0.9), trail('trail', 0.7), trail('trail_inner', 0.3)];
 
 /** The split: the crescent's two horns peel off up and down where it meets the target, still flying forward. */
 const horn = (id: string, sign: 1 | -1, width: number, dr: number, arc: number): Emitter[] =>
@@ -133,6 +142,10 @@ const horn = (id: string, sign: 1 | -1, width: number, dr: number, arc: number):
     colorOverLifetime: [], sizeOverLifetime: [[0, 1.04], [0.3, 0.97], [1, 0.5]],
     render: { mode: 'mesh', mesh: crescent(RADIUS + dr, width, arc), texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
   });
+
+// (after the timing constants: the trail's colour bands read TRAIL_HIDE)
+const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k === 'wind')]));
+const BASE = ELEMENTS.physical!;
 
 const emitters: Emitter[] = [
   {
@@ -153,7 +166,7 @@ const emitters: Emitter[] = [
       texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none',
     },
   }))),
-  ...lines,
+  ...trails,
   ...flight,
   ...horn('horn_outline_0', 1, 0.4, 0.03, 76), ...horn('horn_outline_1', -1, 0.4, 0.03, 76),
   ...horn('horn_0', 1, 0.3, 0, 68), ...horn('horn_1', -1, 0.3, 0, 68),

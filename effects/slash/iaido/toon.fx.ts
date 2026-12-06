@@ -1,9 +1,11 @@
 // slash/iaido, toon: a quick-draw cut. A tiny glint winks at the attacker's hip, then ONE thin horizontal line flashes across
-// the target (outline, element body, hot core), and everything holds still for a beat. Then the cut bursts open: the line
-// pops into a fat banded lens with a dark slit through its middle, a six-ray flash, sparks and shards flung out of the cut,
-// and dust left hanging along the cut line while a thin scar of the line steps away last.
-// Every line is a stretched disc (an ellipse) placed by an unseen carrier (spec/src/bands.ts `carry`, `capsule`), so the
-// outline, body and core bands share one stroke. Elements: physical and lightning (lightning flickers its line bands).
+// the target (outline, element body, hot core), and everything holds still for a beat. Then the cut bursts open: a
+// white-hot streak flashes along the cut line itself, the line swells into a thin tapered sliver (pointed tips, a slight
+// bow, ink shell, element body, hot core) that steps thinner over two key poses, sparks and shards fly out of the cut,
+// and dust is left hanging along it while a thin scar of the line steps away last.
+// Lines are stretched discs placed by an unseen carrier (spec/src/bands.ts `carry`, `capsule`), so the outline, body and
+// core bands share one stroke; the sliver is a wide flat crescent mesh hung below its carrier so all its shells share
+// one arc centre. Elements: physical and lightning (lightning flickers its line bands).
 // Light-background read: alpha-blended flat bands with the element's darkest stop as the outline band; no additive layer.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -39,14 +41,16 @@ const look = (p: Palette, flicker: boolean): Record<string, Gradient> => {
     line_outline: bandsAt([[0, ink, 1]]),
     line_body: flicker ? bandsAt([[0, sat, 1], [0.45, mid, 1], [0.6, sat, 1]]) : bandsAt([[0, sat, 1], [0.5, sat, 1]]),
     line_core: line,
-    lens_outline: bandsAt([[0, ink, 1], [0.65, ink, 0.85]]),
-    lens_body: bandsAt([[0, sat, 1], [0.6, mid, 1]]),
-    lens_core: bandsAt([[0, hot, 1], [0.4, warm, 1], [0.7, sat, 1]]),
-    slit: bandsAt([[0, ink, 1], [0.6, ink, 0.8]]),
+    sliver_outline: bandsAt([[0, ink, 1]]),
+    sliver_body: flicker ? bandsAt([[0, sat, 1], [0.5, warm, 1]]) : bandsAt([[0, warm, 1], [0.5, sat, 1]]),
+    sliver_core: bandsAt([[0, hot, 1], [0.6, warm, 1]]),
+    settle_outline: bandsAt([[0, ink, 1], [0.6, ink, 0.85]]),
+    settle_body: bandsAt([[0, sat, 1], [0.55, mid, 1]]),
+    settle_core: bandsAt([[0, warm, 1], [0.5, sat, 1]]),
+    streak_outline: bandsAt([[0, ink, 1]]),
+    streak: bandsAt([[0, hot, 1]]),
     scar_outline: bandsAt([[0, ink, 0.9], [0.45, ink, 0.6], [0.75, ink, 0.3]]),
     scar: bandsAt([[0, sat, 1], [0.45, mid, 0.85], [0.75, mid, 0.45]]),
-    flash_outline: bandsAt([[0, ink, 1]]),
-    flash: bandsAt([[0, hot, 1], [0.5, warm, 1]]),
     sparks: bandsAt([[0, hot, 1], [0.3, warm, 1], [0.65, sat, 1]]),
     shards: bandsAt([[0, sat, 1], [0.5, mid, 1], [0.8, mid, 0.6]]),
     dust: flicker
@@ -102,10 +106,40 @@ const T_LINE = 0.08;
 const T_OPEN = 0.215;
 const LINE_LIFE = T_OPEN - T_LINE + 0.01;
 const LINE_POP: Curve = [[0, 0.7], [0.1, 1.4], [0.25, 1], [1, 1]];
-// The lens: the same cut, shorter and fat; it pops open past full size, holds, then closes back to a slit.
-const LENS_A: Vec3 = [-1.35, 0.05, 0];
-const LENS_B: Vec3 = [0.8, -0.02, 0];
-const LENS_POP: Curve = [[0, 0.35], [0.12, 1.12], [0.3, 1], [0.6, 0.55], [1, 0.12]];
+// The sliver: a wide, flat crescent (radius R, so its tips taper to points and it bows up a hair): a near-flat top edge
+// on the cut, its belly hanging under it. Its arc centre hangs R below; yaw 90 stands the arc above that centre, and
+// yaw 88 tilts it down toward the attack like the line (the arc's direction is (cos yaw, sin yaw)).
+// CUT_MID is the middle of its top edge, raised half a body width so the cut line (the streak) runs through its middle.
+const R = 5;
+const YAW = 88;
+const CUT_MID: Vec3 = [-0.4, 0.12, 0];
+const DIR: Vec3 = [Math.cos((YAW * Math.PI) / 180), Math.sin((YAW * Math.PI) / 180), 0];
+/** Arc (degrees) for a chord of `len` metres at radius `r`. */
+const arcFor = (len: number, r: number) => (2 * Math.asin(len / 2 / r) * 180) / Math.PI;
+const CENTRE: Vec3 = [CUT_MID[0] - DIR[0] * R, CUT_MID[1] - DIR[1] * R, 0];
+/** One shell of the sliver: `dr` outward, `width` across at the middle, `len` chord; shown at about `t` for `life`. */
+const sliver = (id: string, t: number, dr: number, width: number, len: number, life: number, order?: number): Emitter[] => {
+  const c = at(t - LEAD);
+  return [
+    {
+      id: `${id}_carrier`, phase: c.phase, anchor: 'target', aim: true, ...once(c.time), lifetime: CARRY, size: 0.02,
+      shape: { type: 'point' }, space: 'local', velocity: carry(CENTRE, CARRY), colorOverLifetime: [],
+      subEmitters: [{ trigger: 'death', emitter: id }],
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    },
+    {
+      id, sub: true, anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 1, lifetime: life, speed: 0, size: 1,
+      bursts: [{ time: 0, count: 1 }], rotation3d: [90, YAW, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+      render: {
+        mode: 'mesh', mesh: { procedural: 'crescent', radius: R + dr, width, arc: arcFor(len, R + dr), segments: 96 },
+        texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', ...(order ? { order } : {}),
+      },
+    },
+  ];
+};
+/** Pose 1 (open, ~2 frames): widest, longest. Pose 2 (settle, ~3 frames): thinner, as the cut closes to the scar. */
+const OPEN_LIFE = 0.08;
+const SETTLE_LIFE = 0.11;
 const SCAR_A: Vec3 = [-1.6, 0.06, 0];
 const SCAR_B: Vec3 = [0.85, -0.02, 0];
 
@@ -143,37 +177,28 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   // The draw: one thin line across the target, held still until the cut opens.
-  ...band('line_outline', 'target', T_LINE, LINE_A, LINE_B, 0.16, LINE_LIFE, LINE_POP),
-  ...band('line_body', 'target', T_LINE, LINE_A, LINE_B, 0.11, LINE_LIFE, LINE_POP),
-  ...band('line_core', 'target', T_LINE, LINE_A, LINE_B, 0.05, LINE_LIFE, LINE_POP),
+  ...band('line_outline', 'target', T_LINE, LINE_A, LINE_B, 0.12, LINE_LIFE, LINE_POP),
+  ...band('line_body', 'target', T_LINE, LINE_A, LINE_B, 0.08, LINE_LIFE, LINE_POP),
+  ...band('line_core', 'target', T_LINE, LINE_A, LINE_B, 0.035, LINE_LIFE, LINE_POP),
   // The scar: a thin line left where the lens closes, stepping away last.
-  ...band('scar_outline', 'target', T_OPEN + 0.16, SCAR_A, SCAR_B, 0.11, 0.32, [[0, 1], [0.6, 0.85], [1, 0.4]]),
-  ...band('scar', 'target', T_OPEN + 0.16, SCAR_A, SCAR_B, 0.06, 0.32, [[0, 1], [0.6, 0.85], [1, 0.4]]),
-  // The cut bursts open: outline, element body, hot core, and the dark slit of the cut through the middle.
-  ...band('lens_outline', 'target', T_OPEN, LENS_A, LENS_B, 0.5, 0.24, LENS_POP),
-  ...band('lens_body', 'target', T_OPEN, LENS_A, LENS_B, 0.38, 0.235, LENS_POP),
-  ...band('lens_core', 'target', T_OPEN, [-1.2, 0.09, 0], [0.7, 0.025, 0], 0.19, 0.2, LENS_POP),
-  ...band('slit', 'target', T_OPEN + 0.03, [-1.15, 0.02, 0], [0.62, -0.035, 0], 0.07, 0.17,
-    [[0, 0.4], [0.2, 1], [0.7, 0.8], [1, 0.3]]),
+  ...band('scar_outline', 'target', T_OPEN + 0.19, SCAR_A, SCAR_B, 0.1, 0.32, [[0, 1], [0.6, 0.85], [1, 0.4]]),
+  ...band('scar', 'target', T_OPEN + 0.19, SCAR_A, SCAR_B, 0.05, 0.32, [[0, 1], [0.6, 0.85], [1, 0.4]]),
+  // The cut bursts open. Pose 1: the sliver at its widest, a white-hot streak flashing along the cut line over it.
+  ...sliver('sliver_outline', T_OPEN, 0.035, 0.32, 2.75, OPEN_LIFE),
+  ...sliver('sliver_body', T_OPEN, 0, 0.25, 2.6, OPEN_LIFE),
+  ...sliver('sliver_core', T_OPEN, -0.02, 0.12, 2.1, OPEN_LIFE),
+  ...band('streak_outline', 'target', T_OPEN, [-2.3, 0.08, 0], [1.2, -0.04, 0], 0.11, 0.07, [[0, 0.8], [0.4, 1.1], [1, 0.9]], 1),
+  ...band('streak', 'target', T_OPEN, [-2.3, 0.08, 0], [1.2, -0.04, 0], 0.055, 0.07, [[0, 0.8], [0.4, 1.1], [1, 0.9]], 1),
+  // Pose 2: thinner and a little shorter, the hot core gone to warm; then the scar takes over.
+  ...sliver('settle_outline', T_OPEN + OPEN_LIFE, 0.03, 0.2, 2.5, SETTLE_LIFE),
+  ...sliver('settle_body', T_OPEN + OPEN_LIFE, 0, 0.14, 2.35, SETTLE_LIFE),
+  ...sliver('settle_core', T_OPEN + OPEN_LIFE, -0.015, 0.05, 1.8, SETTLE_LIFE),
   ...bolts,
   {
-    // Flash: a six-ray burst on the cut, outlined, pops past full size, ~2 frames.
-    id: 'flash_outline', phase: 'impact', anchor: 'target', aim: true, ...once(T_OPEN - T_IMPACT), lifetime: 0.11, size: 1.5,
-    rotation: 8, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [0.25, 1.2], [0.6, 0.9], [1, 0.2]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
-  },
-  {
-    id: 'flash', phase: 'impact', anchor: 'target', aim: true, ...once(T_OPEN - T_IMPACT), lifetime: 0.11, size: 1.25,
-    rotation: 8, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [0.25, 1.2], [0.6, 0.9], [1, 0.2]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1 },
-  },
-  {
-    // Sparks burst out of the opened cut, forward-biased, falling and skipping off the ground.
+    // Sparks burst out of the opened cut, mostly up (the target sits near the frame's attack-side edge), falling and skipping.
     id: 'sparks', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 18,
-    lifetime: [0.25, 0.42], speed: [2.2, 4], size: [0.05, 0.075], bursts: [{ time: T_OPEN + 0.01 - T_IMPACT, count: 14 }],
-    shape: { type: 'sphere', radius: 0.25 }, space: 'local', velocity: [1.6, 0.6, 0], gravity: 9,
+    lifetime: [0.25, 0.4], speed: [2, 3.6], size: [0.05, 0.075], bursts: [{ time: T_OPEN + 0.01 - T_IMPACT, count: 14 }],
+    shape: { type: 'sphere', radius: 0.25 }, space: 'local', velocity: [-0.3, 1.1, 0], gravity: 9,
     collision: { plane: 'ground', bounce: 0.4, dampen: 0.4, lifetimeLoss: 0.4 }, colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 },

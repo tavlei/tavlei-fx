@@ -1,10 +1,10 @@
-// projectile/needle, toon: a volley of seven thin fast needles thrown from `from` at `to` (damage intensity).
+// projectile/needle, toon: a volley of four thin fast needles in a steady stagger thrown from `from` at `to` (damage intensity).
 // Anticipation: a fan of outlined needles snaps out at the hand, points toward the target, with a glint on the hand.
 // Travel: the needles leave one after another on almost parallel straight lines: each is a long pointed sliver (a
 // stretched disc: dark outline band, saturated body, a short near-white core at its point), no trail; outlined
 // four-point glints flash on them in turn as they fly. Impact (its own: no ring, no fireball): each needle thunks in
 // with a small outlined glint and element bits (physical: sparks; ice: shards; poison: drips), stays stuck in the
-// target as a short stub, and the last one sets off an outlined six-ray burst. Linger: the stubs shrink away and a few
+// target as a short stub at its own tilt, and the last one sets off a pin-prick (thin outlined cross, tiny hard ring). Linger: the stubs shrink away and a few
 // flat puffs (physical dust, ice frost, poison gas) drift up. One look, recoloured per element.
 // Light-background read: every shape is alpha with the ramp's darkest stop as its outline band; the only additive layer
 // is a small glow at the hand. Numbers are art, tuned by eye on the factory renders; none is a target.
@@ -42,20 +42,20 @@ const FLIGHT = 0.26;
 
 /**
  * The needles: `dy` is where it lands off `to` (m, + above), `dx` how far past it (m: stuck deeper or shallower),
- * `at` the launch time into the travel phase (s), `glint`
- * the share of its flight where its glint flashes.
+ * `at` the launch time into the travel phase (s, a steady 0.03 s stagger), `glint` the share of its flight where its
+ * glint flashes, `tilt` the angle (degrees) its stub sticks out at once it is in, `life` how long the stub stays.
  */
 const NEEDLES = [
-  { dy: 0.08, dx: 0, at: 0, glint: 0.3 },
-  { dy: -0.3, dx: 0.09, at: 0.02, glint: 0.55 },
-  { dy: 0.36, dx: -0.07, at: 0.035, glint: 0.2 },
-  { dy: -0.1, dx: 0.12, at: 0.055, glint: 0.65 },
-  { dy: 0.22, dx: -0.03, at: 0.07, glint: 0.4 },
-  { dy: -0.42, dx: 0.06, at: 0.09, glint: 0.25 },
-  { dy: 0.0, dx: -0.1, at: 0.105, glint: 0.5 },
+  { dy: 0.36, dx: -0.14, at: 0, glint: 0.3, tilt: 22, life: 0.42 },
+  { dy: -0.02, dx: 0.14, at: 0.03, glint: 0.55, tilt: -14, life: 0.3 },
+  { dy: 0.14, dx: 0.02, at: 0.06, glint: 0.25, tilt: 38, life: 0.36 },
+  { dy: -0.34, dx: -0.06, at: 0.09, glint: 0.45, tilt: -30, life: 0.26 },
 ] as const;
-/** Anticipation fan: angles (degrees) of the needles that snap out at the hand, pointing at the target. */
-const FAN = [-24, -12, 0, 12, 24] as const;
+/** Anticipation fan, one per needle (same index): angles (degrees) of the loaded needles that snap out at the hand,
+ * pointing at the target; each stays until its needle leaves, so the volley visibly empties the hand one by one. */
+const FAN = [18, -4, 8, -16] as const;
+/** Pin-prick arms: name, direction, length (m). */
+const PRICK = [['r', 1, 0, 0.36], ['l', -1, 0, 0.36], ['u', 0, 1, 0.24], ['d', 0, -1, 0.24]] as const;
 
 /** Velocity that lands a needle `dy` off `to` after `life` s (death fires after reachSteps(life) steps). */
 function lineOf(dy: number, life: number, dx = 0): [number, number, number] {
@@ -74,8 +74,7 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     clink: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
     hand_back: bandsAt([[0, p[0], 1]]),
     hand: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-    burst_back: bandsAt([[0, p[0], 1]]),
-    burst: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
+    prick_ring: bandsAt([[0, p[4], 1], [0.6, p[3], 1]]),
     fl_sparks: only(el, ['physical'], bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]])),
     fl_shards: only(el, ['ice'], bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]])),
     fl_drips: only(el, ['poison'], bandsAt([[0, p[3], 1], [0.45, p[2], 1], [0.8, p[1], 1]])),
@@ -88,6 +87,10 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     out[`glint_${i}`] = bandsAt([[0, p[4], 1]]);
     out[`stub_outline_${i}`] = bandsAt([[0, p[0], 1], [0.75, p[0], 0.6]]);
     out[`stub_${i}`] = bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[2], 0.6]]);
+  });
+  PRICK.forEach(([k]) => {
+    out[`prick_back_${k}`] = bandsAt([[0, p[0], 1]]);
+    out[`prick_${k}`] = bandsAt([[0, p[4], 1], [0.7, p[3], 1]]);
   });
   FAN.forEach((_, i) => {
     out[`fan_outline_${i}`] = bandsAt([[0, p[0], 1]]);
@@ -135,7 +138,7 @@ const hitSubs = (i: number) => [`stub_outline_${i}`, `stub_${i}`, 'clink_back', 
 const sub = { sub: true, anchor: 'target' as const, loop: false, rate: 0, space: 'world' as const, colorOverLifetime: [] };
 
 // Draw order: glow, puffs and stretched stubs and fan at order 0 (behind), the needles at order 1, the glints, clinks and
-// the burst at order 2 (stars and flash bursts over everything).
+// the pin-prick at order 2 (stars and flash bursts over everything).
 const emitters: Emitter[] = [
   {
     id: 'glow', phase: 'anticipation', anchor: 'source', ...once(0), lifetime: 0.24, size: 0.8,
@@ -150,26 +153,26 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 0.6]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
-  // A stub stuck in the target per needle, along its line: still for a beat, then it shrinks away.
+  // A stub stuck in the target per needle, each at its own tilt (scattered, not a ladder): still for a beat, then it
+  // shrinks away, each at its own time.
   ...NEEDLES.flatMap((n, i): Emitter[] => {
-    const v = lineOf(n.dy, FLIGHT, n.dx);
-    const k = 0.05 / Math.hypot(v[0], v[1]);
-    const base = { ...sub, maxParticles: 2, lifetime: 0.34 + 0.012 * i, speed: 0, bursts: [{ time: 0, count: 1 }],
-      shape: { type: 'point' as const }, velocity: [v[0] * k, v[1] * k, 0] as [number, number, number],
-      sizeOverLifetime: [[0, 1], [0.6, 1], [1, 0.2]] as [number, number][] };
-    const len = 0.3 + 0.05 * (i % 3);
+    const t = (n.tilt * Math.PI) / 180;
+    const base = { ...sub, maxParticles: 2, lifetime: n.life, speed: 0, bursts: [{ time: 0, count: 1 }],
+      shape: { type: 'point' as const }, velocity: [0.05 * Math.cos(t), 0.05 * Math.sin(t), 0] as [number, number, number],
+      sizeOverLifetime: [[0, 1.15], [0.1, 1], [0.65, 1], [1, 0.15]] as [number, number][] };
+    const len = 0.36 + 0.05 * (i % 2);
     return [
       { id: `stub_outline_${i}`, ...base, size: 0.095, render: { mode: 'stretched', stretch: (len + 0.04 - 0.095) / 0.05, texture: 'disc', blend: 'alpha', intensity: 1 } },
       { id: `stub_${i}`, ...base, size: 0.055, render: { mode: 'stretched', stretch: (len - 0.055) / 0.05, texture: 'disc', blend: 'alpha', intensity: 1 } },
     ];
   }),
-  // Anticipation: a fan of outlined needles snaps out at the hand, points converging toward the target.
+  // Anticipation: a fan of outlined needles snaps out at the hand, points toward the target; each goes as its needle flies.
   ...FAN.flatMap((a, i): Emitter[] => {
     const r = (a * Math.PI) / 180;
     const drift: [number, number, number] = [0.2 * Math.cos(r), 0.2 * Math.sin(r), 0];
     const base = { phase: 'anticipation' as const, anchor: 'source' as const, aim: true, ...once(0.015 * i),
-      lifetime: ANTIC - 0.015 * i + 0.02, shape: { type: 'point' as const }, space: 'world' as const, velocity: drift,
-      colorOverLifetime: [], sizeOverLifetime: [[0, 0.2], [0.25, 1.15], [0.4, 1], [0.85, 1], [1, 0.3]] as [number, number][] };
+      lifetime: ANTIC + NEEDLES[i]!.at - 0.015 * i + 0.005, shape: { type: 'point' as const }, space: 'world' as const, velocity: drift,
+      colorOverLifetime: [], sizeOverLifetime: [[0, 0.2], [0.12, 1.15], [0.2, 1], [0.9, 1], [1, 0.4]] as [number, number][] };
     return [
       { id: `fan_outline_${i}`, ...base, size: 0.095, render: { mode: 'stretched', stretch: 3.2, texture: 'disc', blend: 'alpha', intensity: 1 } },
       { id: `fan_${i}`, ...base, size: 0.055, render: { mode: 'stretched', stretch: 2.9, texture: 'disc', blend: 'alpha', intensity: 1 } },
@@ -217,25 +220,32 @@ const emitters: Emitter[] = [
   },
   {
     // Each needle's thunk: a small outlined glint at the point, gone in ~3 frames.
-    id: 'clink_back', ...sub, maxParticles: 8, lifetime: 0.09, speed: 0, size: 0.46, rotation: 45,
+    id: 'clink_back', ...sub, maxParticles: 8, lifetime: 0.09, speed: 0, size: 0.32, rotation: 45,
     bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, sizeOverLifetime: [[0, 0.5], [0.3, 1.15], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
   },
   {
-    id: 'clink', ...sub, maxParticles: 8, lifetime: 0.09, speed: 0, size: 0.34, rotation: 45,
+    id: 'clink', ...sub, maxParticles: 8, lifetime: 0.09, speed: 0, size: 0.24, rotation: 45,
     bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, sizeOverLifetime: [[0, 0.5], [0.3, 1.15], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
   },
+  // The last needle's pin-prick: a thin outlined cross (four hard pointed arms out of the hit point, the vertical ones
+  // shorter) with a tiny hard ring at its middle; the arms reach well past the ring, so it reads as a glint, not a
+  // badge. A stretched sliver trails behind its velocity, so each arm moves against the way it points. Outlines first.
+  ...(['prick_back', 'prick'] as const).flatMap((kind): Emitter[] => PRICK.map(([k, x, y, len]): Emitter => {
+    const w = kind === 'prick' ? 0.065 : 0.12;
+    const l = kind === 'prick' ? len : len + 0.05;
+    return {
+      id: `${kind}_${k}`, phase: 'impact', anchor: 'target', ...once(0.08), lifetime: 0.12, size: w,
+      shape: { type: 'point' }, space: 'world', velocity: [-0.05 * x, -0.05 * y, 0], colorOverLifetime: [],
+      sizeOverLifetime: [[0, 0.5], [0.3, 1.15], [0.6, 0.9], [1, 0.2]],
+      render: { mode: 'stretched', stretch: (l - w / 2) / 0.05, texture: 'disc', blend: 'alpha', intensity: 1, order: 2 },
+    };
+  })),
   {
-    // The last needle sets off an outlined six-ray burst: past full size, then shrinking over ~3 frames.
-    id: 'burst_back', phase: 'impact', anchor: 'target', ...once(0.1), lifetime: 0.14, size: 1.45, rotation: 8,
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.25, 1.2], [0.5, 1], [1, 0.2]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 2 },
-  },
-  {
-    id: 'burst', phase: 'impact', anchor: 'target', ...once(0.1), lifetime: 0.14, size: 1.15, rotation: 8,
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.25, 1.2], [0.5, 1], [1, 0.2]],
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 2 },
+    id: 'prick_ring', phase: 'impact', anchor: 'target', ...once(0.08), lifetime: 0.12, size: 0.34,
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.3, 0.9], [1, 1.1]],
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 2 },
   },
 ];
 
