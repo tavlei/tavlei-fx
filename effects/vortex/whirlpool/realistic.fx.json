@@ -131,9 +131,14 @@
           "t": 0
         },
         {
-          "a": 0.5,
+          "a": 0.45,
           "color": "#2f6db0",
-          "t": 0.45
+          "t": 0.3
+        },
+        {
+          "a": 0,
+          "color": "#4a88c8",
+          "t": 0.55
         },
         {
           "a": 0,
@@ -334,14 +339,14 @@
           "t": 0
         },
         {
-          "a": 0.45,
+          "a": 0.7,
           "color": "#2f6db0",
-          "t": 0.3
+          "t": 0.35
         },
         {
           "a": 0,
           "color": "#4a88c8",
-          "t": 0.7
+          "t": 0.75
         },
         {
           "a": 0,
@@ -359,7 +364,7 @@
         "blend": "alpha",
         "cull": "none",
         "intensity": 1,
-        "material": "water",
+        "material": "calm",
         "mesh": {
           "inner": 1.1,
           "outer": 2.05,
@@ -568,18 +573,18 @@
           "t": 0
         },
         {
-          "a": 0.35,
-          "color": "#164a92",
+          "a": 0.5,
+          "color": "#2f6db0",
           "t": 0.25
         },
         {
           "a": 0,
-          "color": "#164a92",
+          "color": "#4a88c8",
           "t": 0.5
         },
         {
           "a": 0,
-          "color": "#164a92",
+          "color": "#4a88c8",
           "t": 1
         }
       ],
@@ -803,18 +808,18 @@
           "t": 0
         },
         {
-          "a": 0.35,
-          "color": "#eefaff",
+          "a": 0.5,
+          "color": "#2f6db0",
           "t": 0.25
         },
         {
           "a": 0,
-          "color": "#eefaff",
+          "color": "#4a88c8",
           "t": 0.5
         },
         {
           "a": 0,
-          "color": "#eefaff",
+          "color": "#4a88c8",
           "t": 1
         }
       ],
@@ -1036,18 +1041,18 @@
           "t": 0
         },
         {
-          "a": 0.26249999999999996,
-          "color": "#cfeaf8",
+          "a": 0.375,
+          "color": "#2f6db0",
           "t": 0.25
         },
         {
           "a": 0,
-          "color": "#cfeaf8",
+          "color": "#4a88c8",
           "t": 0.5
         },
         {
           "a": 0,
-          "color": "#cfeaf8",
+          "color": "#4a88c8",
           "t": 1
         }
       ],
@@ -1115,17 +1120,17 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.32,
-          "color": "#d8ecf8",
+          "a": 0.9,
+          "color": "#d4ebfa",
           "t": 0
         },
         {
-          "a": 0.32,
-          "color": "#d8ecf8",
+          "a": 0.9,
+          "color": "#d4ebfa",
           "t": 1
         }
       ],
-      "id": "mist_open",
+      "id": "rim_open",
       "lifetime": 0.53,
       "loop": false,
       "maxParticles": 2,
@@ -1135,21 +1140,22 @@
         "blend": "alpha",
         "cull": "none",
         "intensity": 1,
-        "material": "mist",
+        "material": "water",
         "mesh": {
-          "inner": 1.5,
-          "outer": 2.2,
-          "procedural": "ring",
+          "height": 0.3,
+          "procedural": "cone",
+          "radiusBottom": 1.12,
+          "radiusTop": 2,
           "segments": 64
         },
         "mode": "mesh",
         "texture": {
-          "file": "textures/procedural/swirl_surface_foam.png"
+          "file": "textures/procedural/swirl_rim_spray.png"
         }
       },
       "rotation3d": [
         0,
-        160,
+        70,
         0
       ],
       "shape": {
@@ -1193,17 +1199,17 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.32,
-          "color": "#d8ecf8",
+          "a": 0.9,
+          "color": "#d4ebfa",
           "t": 0
         },
         {
-          "a": 0.32,
-          "color": "#d8ecf8",
+          "a": 0.9,
+          "color": "#d4ebfa",
           "t": 1
         }
       ],
-      "id": "mist",
+      "id": "rim",
       "lifetime": 2.4499999999999997,
       "loop": true,
       "maxParticles": 2,
@@ -1213,21 +1219,22 @@
         "blend": "alpha",
         "cull": "none",
         "intensity": 1,
-        "material": "mist",
+        "material": "water",
         "mesh": {
-          "inner": 1.5,
-          "outer": 2.2,
-          "procedural": "ring",
+          "height": 0.3,
+          "procedural": "cone",
+          "radiusBottom": 1.12,
+          "radiusTop": 2,
           "segments": 64
         },
         "mode": "mesh",
         "texture": {
-          "file": "textures/procedural/swirl_surface_foam.png"
+          "file": "textures/procedural/swirl_rim_spray.png"
         }
       },
       "rotation3d": [
         0,
-        160,
+        70,
         0
       ],
       "shape": {
@@ -1263,27 +1270,27 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.32,
-          "color": "#d8ecf8",
+          "a": 0.9,
+          "color": "#d4ebfa",
           "t": 0
         },
         {
-          "a": 0.11199999999999999,
-          "color": "#d8ecf8",
+          "a": 0.45,
+          "color": "#2f6db0",
           "t": 0.25
         },
         {
           "a": 0,
-          "color": "#d8ecf8",
+          "color": "#4a88c8",
           "t": 0.5
         },
         {
           "a": 0,
-          "color": "#d8ecf8",
+          "color": "#4a88c8",
           "t": 1
         }
       ],
-      "id": "mist_fill",
+      "id": "rim_fill",
       "lifetime": 0.7800000000000002,
       "loop": false,
       "maxParticles": 2,
@@ -1293,21 +1300,22 @@
         "blend": "alpha",
         "cull": "none",
         "intensity": 1,
-        "material": "mist",
+        "material": "water",
         "mesh": {
-          "inner": 1.5,
-          "outer": 2.2,
-          "procedural": "ring",
+          "height": 0.3,
+          "procedural": "cone",
+          "radiusBottom": 1.12,
+          "radiusTop": 2,
           "segments": 64
         },
         "mode": "mesh",
         "texture": {
-          "file": "textures/procedural/swirl_surface_foam.png"
+          "file": "textures/procedural/swirl_rim_spray.png"
         }
       },
       "rotation3d": [
         0,
-        160,
+        70,
         0
       ],
       "shape": {
@@ -1449,9 +1457,9 @@
         0.85
       ],
       "loop": true,
-      "maxParticles": 80,
+      "maxParticles": 40,
       "phase": "loop",
-      "rate": 45,
+      "rate": 22,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1518,9 +1526,9 @@
         0.85
       ],
       "loop": true,
-      "maxParticles": 40,
+      "maxParticles": 20,
       "phase": "loop",
-      "rate": 25,
+      "rate": 12,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1553,8 +1561,8 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 45,
-          "time": 0.25
+          "count": 40,
+          "time": 0.04
         }
       ],
       "collision": {
@@ -1588,8 +1596,8 @@
       "gravity": 9.8,
       "id": "drops_close",
       "lifetime": [
-        0.6,
-        0.85
+        0.4,
+        0.6
       ],
       "loop": false,
       "maxParticles": 80,
@@ -1614,8 +1622,8 @@
       ],
       "space": "world",
       "speed": [
-        2.6,
-        4.2
+        2,
+        3
       ],
       "velocity": [
         0,
@@ -1627,15 +1635,28 @@
   "fxir": "1.0",
   "id": "vortex/whirlpool",
   "materials": {
-    "mist": {
+    "calm": {
       "nodes": [
         {
           "blend": true,
           "node": "flipbook"
         },
         {
-          "distance": 0.4,
-          "node": "soft"
+          "node": "noise",
+          "octaves": 3,
+          "scale": 16,
+          "scroll": [
+            0,
+            0
+          ],
+          "seed": 4
+        },
+        {
+          "edge": 0.08,
+          "edgeColor": "#6fa6dc",
+          "from": 0,
+          "node": "dissolve",
+          "to": 0.95
         }
       ]
     },

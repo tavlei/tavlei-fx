@@ -1,14 +1,20 @@
 // splash/drip, realistic (water, poison): three heavy drops let go one after another from the same point overhead.
 // Each one first gathers as a clear bead that swells and sags (anticipation), lets go and falls under real gravity,
 // stretching with speed: a see-through body with a dark edge and a small specular glint, never a glowing dot. Where it
-// lands: a crown of droplets thrown up in a ring that arc out, fall back and bounce once, a rebound jet that pops
-// straight up a beat later and falls back, and a soft ripple running out on the wet surface (no flat flash). A wet spot
-// darkens the ground and grows a little with every drop; poison also lets a thin sickly vapour creep off the spot. The
-// crown is built from droplets (the generated splash clips all have a flat tray at the base). Side rig view. Numbers are
-// art, tuned by eye on the renders; none is a target.
+// lands: a connected crown sheet of water (the generated clip textures/flipbooks/k6lite/water_splash_r6_s802.png, kept
+// white, its brightness mapped onto the element's ramp, its base eaten by noise and faded into the ground) with
+// droplets thrown off its rim that arc out, fall back and bounce once, a rebound jet that pops straight up a beat later
+// and falls back, and a soft, noise-warped ripple running out on the wet surface (no flat flash). A wet spot darkens the
+// ground and grows a little with every drop; poison also lets a thin sickly vapour creep off the spot. Side rig view.
+// Numbers are art, tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
+const SPLASH = { file: 'textures/flipbooks/k6lite/water_splash_r6_s802.png' } as const;
+/** Crown sheet: size, life (shorter than the gap between landings, so two sheets never overlap), and the lift that sets its base on the ground (the clip's base sits 0.24 of it below centre). */
+const CROWN = 1.0;
+const CROWN_LIFE = 0.45;
+const LIFT = 0.02;
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 
 /** Drop height over the ground, gravity, and the beat of the three drops. */
@@ -30,25 +36,35 @@ const LOOKS: Record<'water' | 'poison', Look> = {
   poison: { deep: '#26341a', body: '#62803a', light: '#b4c88a', glint: '#f4f8e2', spot: '#46582a', sheen: '#b4c68c', fume: 0.1, fumeC: '#62803a' },
 };
 
-const look = (l: Look): Record<string, Gradient> => ({
+/** Crown clip brightness -> each element's ramp, dark edge to pale rim (separate emitters: a ramp replaces the colour). */
+const RAMPS: Record<'water' | 'poison', Gradient> = {
+  water: g([[0, '#0e2a46', 1], [0.35, '#2f6a9e', 1], [0.75, '#86b8de', 1], [1, '#e2f2fc', 1]]),
+  poison: g([[0, '#1c2810', 1], [0.35, '#4a6428', 1], [0.75, '#86a058', 1], [1, '#d2deb0', 1]]),
+};
+const sheet = (on: boolean): Gradient => g([[0, '#ffffff', 0], [0.08, '#ffffff', on ? 0.95 : 0], [0.6, '#ffffff', on ? 0.85 : 0], [1, '#ffffff', 0]]);
+
+const look = (l: Look, el: 'water' | 'poison'): Record<string, Gradient> => ({
+  crown_lift: g([[0, l.body, 0], [1, l.body, 0]]),
+  crown_water: sheet(el === 'water'),
+  crown_poison: sheet(el === 'poison'),
   carrier: g([[0, l.body, 0], [1, l.body, 0]]),
   carrier_drop: g([[0, l.body, 0], [1, l.body, 0]]),
   wet_spot: g([[0, l.spot, 0], [0.04, l.spot, 0.5], [0.8, l.spot, 0.45], [1, l.spot, 0]]),
-  ripple: g([[0, l.body, 0.8], [0.4, l.body, 0.5], [1, l.body, 0]]),
+  ripple: g([[0, l.body, 0.75], [0.4, l.body, 0.45], [1, l.body, 0]]),
   fume: g([[0, l.fumeC, 0], [0.25, l.fumeC, l.fume], [0.6, l.fumeC, l.fume * 0.6], [1, l.fumeC, 0]]),
   // Clear bead and drop: a dark edge, a see-through body, a small glint.
-  bead_rim: g([[0, l.deep, 0.4], [0.4, l.deep, 0.85], [1, l.deep, 0.9]]),
-  bead: g([[0, l.body, 0.3], [0.4, l.body, 0.55], [1, l.body, 0.6]]),
-  bead_glint: g([[0, l.glint, 0.2], [0.5, l.glint, 0.8], [1, l.glint, 0.95]]),
-  drop_rim: g([[0, l.deep, 0.9], [1, l.deep, 0.9]]),
-  drop: g([[0, l.body, 0.6], [1, l.body, 0.6]]),
+  bead_rim: g([[0, l.deep, 0.4], [0.4, l.deep, 0.9], [1, l.deep, 0.95]]),
+  bead: g([[0, l.body, 0.2], [0.4, l.body, 0.3], [1, l.body, 0.3]]),
+  bead_glint: g([[0, l.glint, 0.2], [0.5, l.glint, 0.85], [1, l.glint, 0.95]]),
+  drop_rim: g([[0, l.deep, 0.95], [1, l.deep, 0.95]]),
+  drop: g([[0, l.body, 0.3], [1, l.body, 0.3]]),
   drop_glint: g([[0, l.glint, 0.95], [1, l.glint, 0.95]]),
   // The impact is the brightest moment: pale crown droplets that darken as they fall back.
   crown: g([[0, l.body, 0.6], [0.2, l.body, 0.95], [0.8, l.spot, 0.95], [1, l.spot, 0]]),
   jet: g([[0, l.body, 0.7], [0.4, l.light, 0.75], [1, l.body, 0]]),
   flecks: g([[0, l.light, 1], [0.3, l.body, 1], [0.85, l.deep, 0.9], [1, l.deep, 0]]),
 });
-const ELEMENTS = { water: look(LOOKS.water), poison: look(LOOKS.poison) };
+const ELEMENTS = { water: look(LOOKS.water, 'water'), poison: look(LOOKS.poison, 'poison') };
 
 const sub = { sub: true, phase: undefined, anchor: 'target' as const, loop: false, rate: 0 };
 /** Ground layers run on the impact phase, which spans the three landings, bursting at each one. */
@@ -74,11 +90,20 @@ const drop = (id: string, size: number, stretch: number, order?: number): Omit<E
   render: { mode: 'stretched', stretch, texture: 'soft_circle', blend: 'alpha', intensity: 1, ...(order === undefined ? {} : { order }) },
 });
 
+/** The crown sheet clip for one element (the other element's copy has zero alpha). */
+const crownSheet = (id: 'crown_water' | 'crown_poison'): Omit<Emitter, 'colorOverLifetime'> => ({
+  id, ...sub, maxParticles: 3, speed: 0, lifetime: CROWN_LIFE, size: CROWN,
+  bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
+  sizeOverLifetime: [[0, 0.55], [0.3, 0.95], [1, 1.05]],
+  textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
+  render: { mode: 'billboard', texture: SPLASH, blend: 'alpha', intensity: 1, material: id },
+});
+
 // Draw order: the wet spot, ripple and vapour under everything (-1); glints over the bead and drop (1).
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
     // Wet spot: the ground darkens where the drops land, growing a step with every drop, staying to the end.
-    id: 'wet_spot', ...hit, maxParticles: 1, speed: 0, lifetime: END - T0 - 0.02, size: 1.1, rotation: [0, 360],
+    id: 'wet_spot', ...hit, maxParticles: 1, speed: 0, lifetime: END - T0 - 0.02, size: 1.6, rotation: [0, 360],
     bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
     sizeOverLifetime: [[0, 0.3], [0.06, 0.62], [(AT[1]! + 0.05) / (END - T0), 0.66], [(AT[1]! + 0.12) / (END - T0), 0.84],
       [(AT[2]! + 0.05) / (END - T0), 0.87], [(AT[2]! + 0.12) / (END - T0), 1], [1, 1.04]],
@@ -86,7 +111,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   },
   {
     // Ripple: a soft ring running out on the wet surface from each contact, thinning as it goes.
-    id: 'ripple', ...hit, maxParticles: 3, speed: 0, lifetime: 0.5, size: 0.75, rotation: [0, 360],
+    id: 'ripple', ...hit, maxParticles: 3, speed: 0, lifetime: 0.7, size: 1.4, rotation: [0, 360],
     bursts: landings(1, 0.02), shape: { type: 'point' }, space: 'world',
     sizeOverLifetime: [[0, 0.12], [1, 1]],
     render: { mode: 'horizontal', texture: 'ring', blend: 'alpha', intensity: 1, material: 'ripple', order: -1 },
@@ -102,20 +127,28 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   carrier('carrier', START, ['bead_rim', 'bead', 'bead_glint']),
   carrier('carrier_drop', START.map((s, i) => s + HANG[i]!), ['drop_rim', 'drop', 'drop_glint']),
   // Bead: gathers, swells and sags, then lets go (the drop takes over where it vanishes).
-  bead('bead_rim', 0.26, 'alpha'),
-  bead('bead', 0.2, 'alpha'),
-  bead('bead_glint', 0.05, 'alpha', 1),
+  bead('bead_rim', 0.11, 'alpha'),
+  bead('bead', 0.095, 'alpha'),
+  bead('bead_glint', 0.03, 'alpha', 1),
   // The drop: falls under gravity, stretching with speed; it dies on the ground as the crown starts.
-  drop('drop_rim', 0.2, 0.03),
-  drop('drop', 0.15, 0.03),
-  drop('drop_glint', 0.045, 0.025, 1),
+  drop('drop_rim', 0.1, 0.03),
+  drop('drop', 0.085, 0.03),
+  drop('drop_glint', 0.03, 0.02, 1),
   {
-    // Crown: droplets thrown up and out in a ring, arcing over, falling back and bouncing once.
-    id: 'crown', ...hit, maxParticles: 70, speed: [0.6, 1.1], lifetime: [0.5, 0.7], size: [0.055, 0.085],
-    bursts: landings(22), shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [0, 1.9, 0], gravity: G,
+    // Crown droplets: thrown off the sheet's rim, arcing over, falling back and bouncing once.
+    id: 'crown', ...hit, maxParticles: 50, speed: [0.9, 1.5], lifetime: [0.6, 0.8], size: [0.04, 0.065],
+    bursts: landings(14), shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [0, 2.6, 0], gravity: G,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.4 },
     render: { mode: 'stretched', stretch: 0.06, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
+  {
+    // Crown sheet: an invisible lift sets the clip's base on the ground at each landing.
+    id: 'crown_lift', ...hit, maxParticles: 3, speed: 0, lifetime: LIFT, size: 0.01, velocity: [0, (0.24 * CROWN) / LIFT, 0],
+    bursts: landings(1), shape: { type: 'point' }, space: 'world', subEmitters: deathOf('crown_water', 'crown_poison'),
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+  },
+  crownSheet('crown_water'),
+  crownSheet('crown_poison'),
   {
     // Rebound jet: a short column pops straight up a beat after the contact and falls back.
     id: 'jet', ...hit, maxParticles: 3, speed: 0, lifetime: 0.36, size: 0.05,
@@ -148,16 +181,20 @@ export default defineEffect({
   defaultElement: 'water',
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, v]) => [k, { gradients: v }])),
   materials: {
+    // Crown sheets: the clip's brightness picks the element ramp; noise eats its base and it fades into the ground.
+    crown_water: { nodes: [{ node: 'flipbook', blend: true }, { node: 'noise', scale: 1.4, scroll: [0, 0], octaves: 2, seed: 9 },
+      { node: 'ramp', input: 'luma', gradient: RAMPS.water }, { node: 'dissolve', from: 0.08, to: 0.45, edge: 0.15, edgeColor: '#0e2a46' }, { node: 'soft', distance: 0.25 }] },
+    crown_poison: { nodes: [{ node: 'flipbook', blend: true }, { node: 'noise', scale: 1.4, scroll: [0, 0], octaves: 2, seed: 9 },
+      { node: 'ramp', input: 'luma', gradient: RAMPS.poison }, { node: 'dissolve', from: 0.08, to: 0.45, edge: 0.15, edgeColor: '#1c2810' }, { node: 'soft', distance: 0.25 }] },
     // Wet ground: a soft spot with a noise-broken, irregular edge.
     stain: { nodes: [
       { node: 'distortion', strength: 0.2, scale: 1.4, scroll: [0, 0] },
       { node: 'noise', scale: 1.1, scroll: [0, 0], octaves: 3, seed: 11 },
     ] },
-    // Ripple: the ring broken up by noise so it reads as a disturbed surface, not a clean ring.
+    // Ripple: a soft ring warped by noise so it reads as a disturbed surface, not a clean ring.
     ripple: { nodes: [
-      { node: 'distortion', strength: 0.08, scale: 2.5, scroll: [0, 0] },
-      { node: 'noise', scale: 2.2, scroll: [0, 0], octaves: 2, seed: 5 },
-      { node: 'dissolve', from: 0.15, to: 0.5, edge: 0.15, edgeColor: '#5a7f9e' },
+      { node: 'distortion', strength: 0.14, scale: 1.6, scroll: [0, 0] },
+      { node: 'soft', distance: 0.15 },
     ] },
     // Vapour: soft and warped, thinning out by alpha.
     vapour: { nodes: [

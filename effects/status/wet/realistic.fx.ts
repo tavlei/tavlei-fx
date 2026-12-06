@@ -1,11 +1,12 @@
 // status/wet, realistic (water): a soaked unit. Loop: water runs down the body in thin tapered rivulets (stretched,
-// mid-blue, with pale glints catching the light), and now and then a heavy drop lets go from under the body, stretches
-// as it speeds up and lands on the ground with a small ripple and a few flecks. Under the feet a wet puddle spreads and
-// holds: a dark blue edge, a lighter wet sheen inside and a soft specular highlight. Proc (wet starts): water bursts off
-// the body in a few torn sheets that break up as they fly, with a spray of droplets thrown off that arcs down and
-// skips. Outro: a last few drops shake off sideways and the puddle dries away. Every loop layer emits at a steady rate
-// and is prewarmed at t = 0, so the loop shows no seam. Basic tier: small, low saturation. Numbers are art, tuned by
-// eye on the renders; none is a target.
+// mid-blue, with pale glints catching the light), and now and then a heavy drop beads on the body's front (a disc the
+// size of the unit: shoulders, arms, hem), lets go, stretches as it speeds up and lands with a tiny splash: a soft
+// ripple, a short rebound and a few flecks. Under the feet a wet puddle spreads and holds: a dark blue edge, a lighter
+// wet sheen inside and a small, dim highlight off to one side. Proc (wet starts): a mass of water is dumped onto the
+// unit and sheets down over it: long, thick, noise-eroded sheets pour down the body's front and break up as they fall,
+// shedding drops below. (The generated splash clips were tried here: upside down their flat base reads as a lid.) Outro: a last few drops shake off sideways and the puddle dries away. Every loop layer emits at a steady
+// rate and is prewarmed at t = 0, so the loop shows no seam. Basic tier: small, low saturation. Numbers are art, tuned
+// by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -28,13 +29,16 @@ const GRADIENTS: Record<string, Gradient> = {
   // Each puddle copy fades in and out over two beats (triangle), so overlapping copies hold a steady level.
   patch: g([[0, C.patch, 0], [0.5, C.patch, 0.6], [1, C.patch, 0]]),
   patch_sheen: g([[0, C.sheen, 0], [0.5, C.sheen, 0.45], [1, C.sheen, 0]]),
-  patch_spec: g([[0, C.spec, 0], [0.5, C.spec, 0.35], [1, C.spec, 0]]),
+  spec_carrier: g([[0, C.body, 0], [1, C.body, 0]]),
+  // A dim highlight, never brighter than the falling drops.
+  patch_spec: g([[0, C.light, 0], [0.5, C.light, 0.4], [1, C.light, 0]]),
   runs: g([[0, C.light, 0], [0.15, C.mid, 0.9], [0.8, C.body, 0.8], [1, C.body, 0]]),
   glints: g([[0, C.glint, 0], [0.2, C.glint, 0.9], [0.8, C.light, 0.7], [1, C.light, 0]]),
-  drips: g([[0, C.body, 0], [0.3, C.body, 0], [0.38, C.mid, 0.95], [1, C.body, 0.95]]),
-  patter: g([[0, C.light, 0.7], [0.4, C.sheen, 0.4], [1, C.sheen, 0]]),
+  drips: g([[0, C.mid, 0], [0.08, C.mid, 0.9], [1, C.body, 0.95]]),
+  patter: g([[0, C.mid, 0.6], [0.4, C.sheen, 0.35], [1, C.sheen, 0]]),
+  patter_jet: g([[0, C.light, 0.9], [0.5, C.mid, 0.9], [1, C.body, 0]]),
   patter_flecks: g([[0, C.light, 1], [0.6, C.mid, 0.9], [1, C.mid, 0]]),
-  proc_sheet: g([[0, C.body, 0.5], [0.15, C.body, 0.95], [0.6, C.deep, 0.9], [1, C.deep, 0]]),
+  proc_dump: g([[0, C.mid, 0.6], [0.12, C.body, 0.95], [0.6, C.body, 0.9], [1, C.deep, 0]]),
   proc_spray: g([[0, C.body, 1], [0.3, C.deep, 1], [1, C.deep, 0]]),
   shake: g([[0, C.light, 1], [0.4, C.mid, 0.95], [1, C.body, 0]]),
 };
@@ -58,11 +62,17 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     // as the wet starts, holds steady through the loop (no seam) and dries away in the outro.
     id: 'patch_carrier', phase: 'loop', anchor: 'source', loop: true, rate: 1 / PATCH, maxParticles: 3, speed: 0, lifetime: CARRY,
     size: 0.01, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', velocity: [0, (GROUND + 0.01) / CARRY, 0],
-    subEmitters: deathOf('patch', 'patch_sheen', 'patch_spec'), render: hidden,
+    subEmitters: deathOf('patch', 'patch_sheen'), render: hidden,
   },
   puddle('patch', [1.4, 1.6], 'alpha', 'patch', -3),
   puddle('patch_sheen', [0.95, 1.1], 'alpha', 'patch', -2),
-  puddle('patch_spec', [0.3, 0.4], 'additive', undefined, -1),
+  {
+    // The puddle's highlight: carried to the ground off to one side on the same beat (no seam).
+    id: 'spec_carrier', phase: 'loop', anchor: 'source', loop: true, rate: 1 / PATCH, maxParticles: 3, speed: 0, lifetime: CARRY,
+    size: 0.01, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
+    velocity: [-0.22 / CARRY, (GROUND + 0.012) / CARRY, 0.18 / CARRY], subEmitters: deathOf('patch_spec'), render: hidden,
+  },
+  puddle('patch_spec', [0.14, 0.18], 'alpha', undefined, -1),
   {
     // Rivulets: thin runs of water sliding down the body, speeding up as they go.
     id: 'runs', phase: 'loop', anchor: 'source', loop: true, maxParticles: 24, speed: 0, lifetime: [0.6, 0.95],
@@ -82,34 +92,42 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     // land on the ground.
     id: 'drips', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6, speed: 0, lifetime: FALL + 0.3,
     size: [0.065, 0.085], rate: 2, bursts: [{ time: 0, count: 1 }, { time: 0.3, count: 1 }],
-    shape: { type: 'sphere', radius: 0.3 }, space: 'world', gravity: G,
-    collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 }, subEmitters: deathOf('patter', 'patter_flecks'),
+    shape: { type: 'circle', radius: 0.42 }, space: 'world', gravity: G,
+    sizeOverLifetime: [[0, 0.4], [0.15, 1], [1, 1]],
+    collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 }, subEmitters: deathOf('patter', 'patter_jet', 'patter_flecks'),
     render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
-    // Patter: a small ripple spreading where a drip lands.
-    id: 'patter', ...sub, maxParticles: 6, speed: 0, lifetime: 0.45, size: [0.3, 0.38], rotation: [0, 360],
+    // Patter: a small wet mark spreading where a drip lands.
+    id: 'patter', ...sub, maxParticles: 6, speed: 0, lifetime: 0.45, size: [0.26, 0.32], rotation: [0, 360],
     bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
     sizeOverLifetime: [[0, 0.15], [1, 1]],
-    render: { mode: 'horizontal', texture: 'ring', blend: 'alpha', intensity: 1, material: 'ripple' },
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'ripple' },
+  },
+  {
+    // A short rebound popping up off the landing.
+    id: 'patter_jet', ...sub, maxParticles: 6, speed: 0, lifetime: 0.22, size: 0.035,
+    bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', velocity: [0, 1.1, 0], gravity: G,
+    render: { mode: 'stretched', stretch: 0.06, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'patter_flecks', ...sub, maxParticles: 24, speed: [0.6, 1.2], lifetime: [0.25, 0.4], size: [0.018, 0.03],
-    bursts: [{ time: 0, count: 5 }], shape: { type: 'cone', angle: 40, radius: 0.02 }, space: 'world', gravity: G,
+    bursts: [{ time: 0, count: 6 }], shape: { type: 'cone', angle: 40, radius: 0.02 }, space: 'world', gravity: G,
     collision: { plane: 'ground', bounce: 0.2, dampen: 0.6, lifetimeLoss: 0.5 },
     render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
-    // Proc: water bursts off the body in a few torn sheets that break up as they fly.
-    id: 'proc_sheet', phase: 'proc', ...once, maxParticles: 8, speed: [1.2, 2.2], lifetime: [0.35, 0.5], size: [0.1, 0.16],
-    bursts: [{ time: 0, count: 7 }], shape: { type: 'sphere', radius: 0.35 }, space: 'world', velocity: [0, 1.2, 0], gravity: G * 0.6,
-    sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.2]],
-    render: { mode: 'stretched', stretch: 0.12, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'sheet' },
+    // Proc: a mass of water dumped onto the unit, pouring down the body in long sheets that break up as they fall.
+    id: 'proc_dump', phase: 'proc', ...once, maxParticles: 18, speed: [0.1, 0.4], lifetime: [0.45, 0.6], size: [0.12, 0.2],
+    bursts: [{ time: 0, count: 10 }, { time: 0.08, count: 6 }], shape: { type: 'circle', radius: 0.4 }, space: 'world',
+    velocity: [0, -1.2, 0], gravity: G * 0.5,
+    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.15]],
+    render: { mode: 'stretched', stretch: 0.22, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dump' },
   },
   {
-    // Proc: droplets thrown off the body, arcing down and skipping on the ground.
-    id: 'proc_spray', phase: 'proc', ...once, maxParticles: 30, speed: [1.4, 2.8], lifetime: [0.7, 1.0], size: [0.035, 0.065],
-    bursts: [{ time: 0.02, count: 26 }], shape: { type: 'sphere', radius: 0.35 }, space: 'world', velocity: [0, 1.6, 0], gravity: G,
+    // Proc: drops shed off the falling water, raining down past the body and skipping on the ground.
+    id: 'proc_spray', phase: 'proc', ...once, maxParticles: 30, speed: [0.3, 0.9], lifetime: [0.7, 1.0], size: [0.035, 0.065],
+    bursts: [{ time: 0.06, count: 26 }], shape: { type: 'circle', radius: 0.45 }, space: 'world', velocity: [0, -0.8, 0], gravity: G,
     collision: { plane: 'ground', bounce: 0.2, dampen: 0.6, lifetimeLoss: 0.6 },
     render: { mode: 'stretched', stretch: 0.045, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
@@ -137,17 +155,16 @@ export default defineEffect({
   defaultElement: 'water',
   elements: { water: { gradients: GRADIENTS } },
   materials: {
-    // Torn sheets: warped, their edges eaten away more and more over the flight.
-    sheet: { nodes: [
+    // The dumped water: warped sheets whose edges are eaten away as they fall apart.
+    dump: { nodes: [
       { node: 'distortion', strength: 0.15, scale: 1.2, scroll: [0, 0] },
-      { node: 'noise', scale: 0.6, scroll: [0, 0], octaves: 1, seed: 23 },
+      { node: 'noise', scale: 0.7, scroll: [0, 0], octaves: 1, seed: 23 },
       { node: 'dissolve', from: 0, to: 0.45, edge: 0.2, edgeColor: C.deep },
     ] },
-    // Ripple: the ring broken up by noise, a disturbed surface rather than a clean ring.
+    // Ripple: a soft ring warped by noise, a disturbed surface rather than a clean ring.
     ripple: { nodes: [
-      { node: 'distortion', strength: 0.08, scale: 2.5, scroll: [0, 0] },
-      { node: 'noise', scale: 2.2, scroll: [0, 0], octaves: 2, seed: 7 },
-      { node: 'dissolve', from: 0.15, to: 0.5, edge: 0.15, edgeColor: C.body },
+      { node: 'distortion', strength: 0.14, scale: 1.6, scroll: [0, 0] },
+      { node: 'soft', distance: 0.15 },
     ] },
     // Wet puddle: soft layers with a noise-broken, irregular edge.
     patch: { nodes: [

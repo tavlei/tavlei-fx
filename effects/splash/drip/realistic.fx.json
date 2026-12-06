@@ -6,17 +6,17 @@
       "gradients": {
         "bead": [
           {
-            "a": 0.3,
+            "a": 0.2,
             "color": "#62803a",
             "t": 0
           },
           {
-            "a": 0.55,
+            "a": 0.3,
             "color": "#62803a",
             "t": 0.4
           },
           {
-            "a": 0.6,
+            "a": 0.3,
             "color": "#62803a",
             "t": 1
           }
@@ -28,7 +28,7 @@
             "t": 0
           },
           {
-            "a": 0.8,
+            "a": 0.85,
             "color": "#f4f8e2",
             "t": 0.5
           },
@@ -45,12 +45,12 @@
             "t": 0
           },
           {
-            "a": 0.85,
+            "a": 0.9,
             "color": "#26341a",
             "t": 0.4
           },
           {
-            "a": 0.9,
+            "a": 0.95,
             "color": "#26341a",
             "t": 1
           }
@@ -101,14 +101,70 @@
             "t": 1
           }
         ],
-        "drop": [
+        "crown_lift": [
           {
-            "a": 0.6,
+            "a": 0,
             "color": "#62803a",
             "t": 0
           },
           {
-            "a": 0.6,
+            "a": 0,
+            "color": "#62803a",
+            "t": 1
+          }
+        ],
+        "crown_poison": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.95,
+            "color": "#ffffff",
+            "t": 0.08
+          },
+          {
+            "a": 0.85,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "crown_water": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.08
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "drop": [
+          {
+            "a": 0.3,
+            "color": "#62803a",
+            "t": 0
+          },
+          {
+            "a": 0.3,
             "color": "#62803a",
             "t": 1
           }
@@ -127,12 +183,12 @@
         ],
         "drop_rim": [
           {
-            "a": 0.9,
+            "a": 0.95,
             "color": "#26341a",
             "t": 0
           },
           {
-            "a": 0.9,
+            "a": 0.95,
             "color": "#26341a",
             "t": 1
           }
@@ -200,12 +256,12 @@
         ],
         "ripple": [
           {
-            "a": 0.8,
+            "a": 0.75,
             "color": "#62803a",
             "t": 0
           },
           {
-            "a": 0.5,
+            "a": 0.45,
             "color": "#62803a",
             "t": 0.4
           },
@@ -243,17 +299,17 @@
       "gradients": {
         "bead": [
           {
-            "a": 0.3,
+            "a": 0.2,
             "color": "#4f8cc0",
             "t": 0
           },
           {
-            "a": 0.55,
+            "a": 0.3,
             "color": "#4f8cc0",
             "t": 0.4
           },
           {
-            "a": 0.6,
+            "a": 0.3,
             "color": "#4f8cc0",
             "t": 1
           }
@@ -265,7 +321,7 @@
             "t": 0
           },
           {
-            "a": 0.8,
+            "a": 0.85,
             "color": "#f4fbff",
             "t": 0.5
           },
@@ -282,12 +338,12 @@
             "t": 0
           },
           {
-            "a": 0.85,
+            "a": 0.9,
             "color": "#123150",
             "t": 0.4
           },
           {
-            "a": 0.9,
+            "a": 0.95,
             "color": "#123150",
             "t": 1
           }
@@ -338,14 +394,70 @@
             "t": 1
           }
         ],
-        "drop": [
+        "crown_lift": [
           {
-            "a": 0.6,
+            "a": 0,
             "color": "#4f8cc0",
             "t": 0
           },
           {
-            "a": 0.6,
+            "a": 0,
+            "color": "#4f8cc0",
+            "t": 1
+          }
+        ],
+        "crown_poison": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.08
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "crown_water": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.95,
+            "color": "#ffffff",
+            "t": 0.08
+          },
+          {
+            "a": 0.85,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "drop": [
+          {
+            "a": 0.3,
+            "color": "#4f8cc0",
+            "t": 0
+          },
+          {
+            "a": 0.3,
             "color": "#4f8cc0",
             "t": 1
           }
@@ -364,12 +476,12 @@
         ],
         "drop_rim": [
           {
-            "a": 0.9,
+            "a": 0.95,
             "color": "#123150",
             "t": 0
           },
           {
-            "a": 0.9,
+            "a": 0.95,
             "color": "#123150",
             "t": 1
           }
@@ -437,12 +549,12 @@
         ],
         "ripple": [
           {
-            "a": 0.8,
+            "a": 0.75,
             "color": "#4f8cc0",
             "t": 0
           },
           {
-            "a": 0.5,
+            "a": 0.45,
             "color": "#4f8cc0",
             "t": 0.4
           },
@@ -529,7 +641,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.1,
+      "size": 1.6,
       "sizeOverLifetime": [
         [
           0,
@@ -581,12 +693,12 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.8,
+          "a": 0.75,
           "color": "#4f8cc0",
           "t": 0
         },
         {
-          "a": 0.5,
+          "a": 0.45,
           "color": "#4f8cc0",
           "t": 0.4
         },
@@ -597,7 +709,7 @@
         }
       ],
       "id": "ripple",
-      "lifetime": 0.5,
+      "lifetime": 0.7,
       "loop": false,
       "maxParticles": 3,
       "phase": "impact",
@@ -617,7 +729,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.75,
+      "size": 1.4,
       "sizeOverLifetime": [
         [
           0,
@@ -870,12 +982,12 @@
           "t": 0
         },
         {
-          "a": 0.85,
+          "a": 0.9,
           "color": "#123150",
           "t": 0.4
         },
         {
-          "a": 0.9,
+          "a": 0.95,
           "color": "#123150",
           "t": 1
         }
@@ -897,7 +1009,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.26,
+      "size": 0.11,
       "sizeOverLifetime": [
         [
           0,
@@ -930,17 +1042,17 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.3,
+          "a": 0.2,
           "color": "#4f8cc0",
           "t": 0
         },
         {
-          "a": 0.55,
+          "a": 0.3,
           "color": "#4f8cc0",
           "t": 0.4
         },
         {
-          "a": 0.6,
+          "a": 0.3,
           "color": "#4f8cc0",
           "t": 1
         }
@@ -962,7 +1074,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.2,
+      "size": 0.095,
       "sizeOverLifetime": [
         [
           0,
@@ -1000,7 +1112,7 @@
           "t": 0
         },
         {
-          "a": 0.8,
+          "a": 0.85,
           "color": "#f4fbff",
           "t": 0.5
         },
@@ -1028,7 +1140,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.05,
+      "size": 0.03,
       "sizeOverLifetime": [
         [
           0,
@@ -1061,12 +1173,12 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.9,
+          "a": 0.95,
           "color": "#123150",
           "t": 0
         },
         {
-          "a": 0.9,
+          "a": 0.95,
           "color": "#123150",
           "t": 1
         }
@@ -1087,7 +1199,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.2,
+      "size": 0.1,
       "space": "world",
       "speed": 0,
       "sub": true
@@ -1102,12 +1214,12 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.6,
+          "a": 0.3,
           "color": "#4f8cc0",
           "t": 0
         },
         {
-          "a": 0.6,
+          "a": 0.3,
           "color": "#4f8cc0",
           "t": 1
         }
@@ -1128,7 +1240,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.15,
+      "size": 0.085,
       "space": "world",
       "speed": 0,
       "sub": true
@@ -1164,13 +1276,13 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 0.025,
+        "stretch": 0.02,
         "texture": "soft_circle"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.045,
+      "size": 0.03,
       "space": "world",
       "speed": 0,
       "sub": true
@@ -1179,15 +1291,15 @@
       "anchor": "target",
       "bursts": [
         {
-          "count": 22,
+          "count": 14,
           "time": 0
         },
         {
-          "count": 22,
+          "count": 14,
           "time": 0.5
         },
         {
-          "count": 22,
+          "count": 14,
           "time": 1.1
         }
       ],
@@ -1222,11 +1334,11 @@
       "gravity": 9.8,
       "id": "crown",
       "lifetime": [
-        0.5,
-        0.7
+        0.6,
+        0.8
       ],
       "loop": false,
-      "maxParticles": 70,
+      "maxParticles": 50,
       "phase": "impact",
       "rate": 0,
       "render": {
@@ -1237,23 +1349,227 @@
         "texture": "soft_circle"
       },
       "shape": {
-        "radius": 0.05,
+        "radius": 0.08,
         "type": "sphere"
       },
       "size": [
-        0.055,
-        0.085
+        0.04,
+        0.065
       ],
       "space": "world",
       "speed": [
-        0.6,
-        1.1
+        0.9,
+        1.5
       ],
       "velocity": [
         0,
-        1.9,
+        2.6,
         0
       ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        },
+        {
+          "count": 1,
+          "time": 0.5
+        },
+        {
+          "count": 1,
+          "time": 1.1
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#4f8cc0",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#4f8cc0",
+          "t": 1
+        }
+      ],
+      "id": "crown_lift",
+      "lifetime": 0.02,
+      "loop": false,
+      "maxParticles": 3,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "crown_water",
+          "trigger": "death"
+        },
+        {
+          "emitter": "crown_poison",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0.95,
+          "color": "#ffffff",
+          "t": 0.08
+        },
+        {
+          "a": 0.85,
+          "color": "#ffffff",
+          "t": 0.6
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "crown_water",
+      "lifetime": 0.45,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "crown_water",
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/flipbooks/k6lite/water_splash_r6_s802.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.55
+        ],
+        [
+          0.3,
+          0.95
+        ],
+        [
+          1,
+          1.05
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0.08
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0.6
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "crown_poison",
+      "lifetime": 0.45,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "crown_poison",
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/flipbooks/k6lite/water_splash_r6_s802.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.55
+        ],
+        [
+          0.3,
+          0.95
+        ],
+        [
+          1,
+          1.05
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      }
     },
     {
       "anchor": "target",
@@ -1412,33 +1728,130 @@
   "fxir": "1.0",
   "id": "splash/drip",
   "materials": {
-    "ripple": {
+    "crown_poison": {
       "nodes": [
         {
-          "node": "distortion",
-          "scale": 2.5,
-          "scroll": [
-            0,
-            0
-          ],
-          "strength": 0.08
+          "blend": true,
+          "node": "flipbook"
         },
         {
           "node": "noise",
           "octaves": 2,
-          "scale": 2.2,
+          "scale": 1.4,
           "scroll": [
             0,
             0
           ],
-          "seed": 5
+          "seed": 9
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#1c2810",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#4a6428",
+              "t": 0.35
+            },
+            {
+              "a": 1,
+              "color": "#86a058",
+              "t": 0.75
+            },
+            {
+              "a": 1,
+              "color": "#d2deb0",
+              "t": 1
+            }
+          ],
+          "input": "luma",
+          "node": "ramp"
         },
         {
           "edge": 0.15,
-          "edgeColor": "#5a7f9e",
-          "from": 0.15,
+          "edgeColor": "#1c2810",
+          "from": 0.08,
           "node": "dissolve",
-          "to": 0.5
+          "to": 0.45
+        },
+        {
+          "distance": 0.25,
+          "node": "soft"
+        }
+      ]
+    },
+    "crown_water": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
+          "node": "noise",
+          "octaves": 2,
+          "scale": 1.4,
+          "scroll": [
+            0,
+            0
+          ],
+          "seed": 9
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#0e2a46",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#2f6a9e",
+              "t": 0.35
+            },
+            {
+              "a": 1,
+              "color": "#86b8de",
+              "t": 0.75
+            },
+            {
+              "a": 1,
+              "color": "#e2f2fc",
+              "t": 1
+            }
+          ],
+          "input": "luma",
+          "node": "ramp"
+        },
+        {
+          "edge": 0.15,
+          "edgeColor": "#0e2a46",
+          "from": 0.08,
+          "node": "dissolve",
+          "to": 0.45
+        },
+        {
+          "distance": 0.25,
+          "node": "soft"
+        }
+      ]
+    },
+    "ripple": {
+      "nodes": [
+        {
+          "node": "distortion",
+          "scale": 1.6,
+          "scroll": [
+            0,
+            0
+          ],
+          "strength": 0.14
+        },
+        {
+          "distance": 0.15,
+          "node": "soft"
         }
       ]
     },
