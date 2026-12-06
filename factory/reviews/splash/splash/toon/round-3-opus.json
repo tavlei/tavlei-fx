@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:40:46.039Z",
+  "critic": "opus",
+  "fxHash": "7882a29e779d286a6e9de4a62563d6da3d18d8837bc862c46d972cff6a30af5f",
+  "key": {
+    "id": "splash/splash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/splash",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Crown of teardrops (1-3) with a white-highlight ring at impact (3-4), puddle with blobs (5-7) and a puddle that darkens and shrinks away (8-11), clean end (12), readable on the light sheet through dark outlines (1-11). Secondary spray is thin: drops stay in a cluster (1-3) and only a few blobs leave the puddle (5-7). Dark navy teardrops nearly vanish on dark in frame 1, also on blood and poison.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

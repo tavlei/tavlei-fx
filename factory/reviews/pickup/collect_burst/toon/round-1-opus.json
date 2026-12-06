@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:40:48.071Z",
+  "critic": "opus",
+  "fxHash": "e18ffb040b920be9354bf14c8b53f2ed00f2e716a97c323b9b53d37344cadde9",
+  "key": {
+    "id": "pickup/collect_burst",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/collect_burst",
+    "fixes": [
+      {
+        "change": "give the burst a dominant hue with a near-white core and a saturated mid band; frames 1-12 are mid grey with no colour and the sparks are dark grey on dark (3-4)",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "make the burst ring and star bigger and brighter on frames 1-2 and let the sparks fly further, so the collect moment reads at game size",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "add a second, smaller spark layer that lasts past frame 4 and fades, instead of an unchanging small ring (5-12)",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.3,
+    "notes": "A star flash (1), a ring burst (2) and sparks flying out (3-4) give a snappy start, but everything is mid grey with no hue, and the sparks are dark grey that barely reads on dark (3-4). From 5 to 12 only a small grey ring stays, with the inner star blinking on and off (off in 5, 9, 10). On the light sheet it reads by outline only (1-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 4
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

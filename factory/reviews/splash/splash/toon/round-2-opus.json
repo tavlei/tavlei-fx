@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:22:31.619Z",
+  "critic": "opus",
+  "fxHash": "097a761af50c310a65338ef28cc2accb77e22d706fae7ce01a987a0d8669fef7",
+  "key": {
+    "id": "splash/splash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/splash",
+    "fixes": [
+      {
+        "change": "replace the blurred, smeared crown sheet (frames 1-4) with a hard-edged 2-3 band crown, e.g. stepped dissolve and constant ramp stops",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "remove the soft grey halo around the puddle that shows as a muddy grey ring on the light sheet (frames 7-11)",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "shape droplets as teardrops stretched along velocity, not flat discs (frames 5-9)",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Beat order works: the crown rises (frames 1-2), collapses (frames 3-5), droplets scatter (frames 5-9) and the puddle fades (frames 9-11). But the crown sheet in frames 1-4 is blurred and smeared, which reads as realistic, not toon. The puddle has a soft grey halo that turns muddy on the light sheet (frames 7-11), and droplets are plain discs.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 4,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
