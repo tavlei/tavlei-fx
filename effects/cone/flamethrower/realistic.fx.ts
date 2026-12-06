@@ -38,7 +38,21 @@ const STREAM_SHEET = { cols: 8, rows: 8, mode: 'fps' as const, fps: 29, startFra
 const ONCE = { cols: 8, rows: 8, mode: 'lifetime' as const, cycles: 1 };
 
 /** Soot and residue: a neutral grey-brown ramp (smoke is darker and less saturated than the jet). */
-const SOOT = ramp([0, '#181513'], [0.3, '#2a2522'], [0.6, '#3e3833'], [1, '#625a52']);
+const SOOT = ramp([0, '#1c1814'], [0.3, '#2e2824'], [0.6, '#463e38'], [1, '#6a6058']);
+/** Per element: the luma ramp of the jet body (dark edge, body, hot core), each with a clear value range. Fire is a
+ * blackbody: deep red edges, orange body, white-yellow core. */
+const BODY: Record<El, Gradient> = {
+  fire: ramp([0, '#2e1610'], [0.14, '#5a1c0e'], [0.28, '#9a2e10'], [0.42, '#d0561a'], [0.56, '#ee8a2e'], [0.7, '#fbbe5e'], [0.84, '#ffe8b4'], [1, '#fffaf0']),
+  ice: ramp([0, '#1a3044'], [0.25, '#2e5a7a'], [0.5, '#6c9ec0'], [0.7, '#b8dcee'], [0.85, '#e6f6fc'], [1, '#fbfeff']),
+  poison: ramp([0, '#1e2810'], [0.25, '#3c521a'], [0.5, '#76962e'], [0.7, '#b6d064'], [0.85, '#e2f0a8'], [1, '#f8fce6']),
+  water: ramp([0, '#102844'], [0.25, '#23508a'], [0.5, '#4e8ec8'], [0.7, '#9ccaee'], [0.85, '#dcf0fc'], [1, '#f8fcff']),
+  wind: ramp([0, '#34342c'], [0.3, '#5c5e52'], [0.55, '#8e9488'], [0.75, '#c2c8be'], [1, '#f0f4ee']),
+};
+/** Hot core (additive): only the brightest part of the stream adds light, near white. */
+const CORE = ramp([0, '#000000'], [0.45, '#140e08'], [0.7, '#806450'], [0.88, '#e8dccc'], [1, '#fffcf4']);
+/** Fire bloom: rolling flame that cools to dull red and grey-brown soot (no near-black). */
+const BLOOM = ramp([0, '#4a3a32'], [0.2, '#5e3a2a'], [0.38, '#9a4a22'], [0.55, '#d4782e'], [0.72, '#f6b45a'], [0.88, '#ffe2a8'], [1, '#fff6e0']);
+const MATTER: El[] = ['ice', 'poison', 'water', 'wind'];
 
 const INTRO = 0.15;
 const LOOP_END = 2.15;
@@ -60,7 +74,7 @@ const tongue = (material: string, order?: number) => ({
 });
 
 // Alpha of the atlas layers per element (white tint; wind is an almost clear air jet).
-const A: Record<El, number> = { fire: 1, ice: 0.95, poison: 0.95, water: 0.95, wind: 0.72 };
+const A: Record<El, number> = { fire: 1, ice: 0.95, poison: 0.95, water: 0.95, wind: 0.8 };
 const only = (els: El[], gr: (el: El) => Gradient): Partial<Record<El, Gradient>> => Object.fromEntries(els.map((el) => [el, gr(el)]));
 
 const emitters: Layer[] = [
@@ -79,34 +93,34 @@ const emitters: Layer[] = [
     sub: true, id: 'bloom_fire', ...at, loop: false, rate: 0, maxParticles: 30, bursts: [{ time: 0, count: 2 }],
     lifetime: [0.55, 0.7], speed: [0.2, 0.5], size: [0.55, 0.68], rotation: [0, 360], shape: { type: 'cone', angle: 25, radius: 0.04 },
     velocity: [0.45, 0.18, 0], sizeOverLifetime: [[0, 0.55], [0.35, 1], [1, 1.2]], textureSheet: ONCE,
-    looks: { fire: w([0, 0], [0.08, 0.85], [0.6, 0.7], [1, 0]) },
+    looks: { fire: w([0, 0], [0.08, 0.7], [0.6, 0.55], [1, 0]) },
     render: { mode: 'stretched', stretch: 0.45, texture: BURST, blend: 'alpha', intensity: 1, material: 'bloom' },
   },
-  {
-    // Mist bloom (spawned where the jet dies): frost vapour, toxic mist, spray mist or dust opening up at the reach,
-    // drawn out along the flow and lingering a little as it slows.
-    sub: true, id: 'bloom_mist', ...at, loop: false, rate: 0, maxParticles: 36, bursts: [{ time: 0, count: 2 }],
-    lifetime: [0.7, 0.9], speed: [0.25, 0.6], size: [0.4, 0.5], rotation: [0, 360], shape: { type: 'cone', angle: 35, radius: 0.04 },
-    velocity: [0.5, -0.04, 0], sizeOverLifetime: [[0, 0.5], [0.35, 1], [1, 1.35]], textureSheet: ONCE,
-    looks: only(['ice', 'poison', 'water', 'wind'], (el) => w([0, 0], [0.1, 0.62 * A[el]], [0.45, 0.4 * A[el]], [1, 0])),
-    render: { mode: 'stretched', stretch: 0.9, texture: SMOKE, blend: 'alpha', intensity: 1, material: 'bloom' },
-  },
-  {
+  ...MATTER.map((el): Layer => ({
+    // Mist bloom (spawned where the jet dies): frost vapour, toxic mist, spray or dust opening up at the reach: wide,
+    // slow stream tongues fanned out along the flow (same atlas and ramp as the element's jet, one batch).
+    sub: true, id: `bloom_${el}`, ...at, loop: false, rate: 0, maxParticles: 30, bursts: [{ time: 0, count: 2 }],
+    lifetime: [0.4, 0.5], speed: [0.2, 0.4], size: [0.8, 0.9], shape: { type: 'cone', angle: 30, radius: 0.04 },
+    velocity: [0.6, -0.04, 0], sizeOverLifetime: [[0, 0.7], [0.5, 1], [1, 1.2]], textureSheet: STREAM_SHEET,
+    looks: { [el]: w([0, 0], [0.15, 0.55 * A[el]], [0.55, 0.4 * A[el]], [1, 0]) },
+    render: tongue(`body_${el}`),
+  })),
+  ...ELS.map((el): Layer => ({
     // Jet body: stream tongues that leave the nozzle small and swell as they fly, so the jet stays tight and opens
-    // only at the reach.
-    ...flow({}), id: 'jet', maxParticles: 40, rate: 60, bursts: [{ time: 0, count: 4 }],
-    lifetime: [LIFE - 0.03, LIFE + 0.03], speed: [0, 0.3], size: [1.05, 1.15], velocity: [JET, 0, 0],
+    // only at the reach. Each element has its own copy, for its own ramp.
+    ...flow({}), id: `jet_${el}`, maxParticles: 30, rate: 44, bursts: [{ time: 0, count: 4 }],
+    lifetime: [LIFE - 0.03, LIFE + 0.03], speed: [0, 0.3], size: [1.1, 1.2], velocity: [JET, 0, 0],
     sizeOverLifetime: [[0, 0.22], [0.4, 0.6], [0.8, 0.95], [1, 1.1]], textureSheet: STREAM_SHEET,
-    looks: only(ELS, (el) => w([0, 0], [0.12, 0.92 * A[el]], [0.7, 0.8 * A[el]], [1, 0])),
-    render: tongue('stream'),
-  },
+    looks: { [el]: w([0, 0], [0.1, A[el]], [0.7, 0.9 * A[el]], [1, 0]) },
+    render: tongue(`body_${el}`),
+  })),
   {
     // Hot core: short, young tongues added in the first third of the jet: the brightest value, cooling into the body.
     ...flow({}), id: 'core', maxParticles: 16, rate: 44, bursts: [{ time: 0, count: 3 }],
     lifetime: [0.16, 0.2], speed: [0, 0.12], size: [0.5, 0.56], velocity: [JET * 1.05, 0, 0],
     sizeOverLifetime: [[0, 0.35], [0.5, 0.75], [1, 1]], textureSheet: STREAM_SHEET,
-    looks: only(ELS, (el) => w([0, 0], [0.12, 0.8 * A[el]], [0.6, 0.6 * A[el]], [1, 0])),
-    render: { ...tongue('stream', 1), blend: 'additive' as const, intensity: 1.3 },
+    looks: only(ELS, (el) => w([0, 0], [0.12, (el === 'wind' ? 0.5 : 0.85) * A[el]], [0.6, 0.6 * A[el]], [1, 0])),
+    render: { ...tongue('core', 1), blend: 'additive' as const, intensity: 1.3 },
   },
 ];
 
@@ -115,8 +129,9 @@ emitters.push(
     // Carrier: an unseen slug riding the jet; where it dies (the reach) it spawns the bloom and the residue.
     ...flow({}), id: 'carrier', maxParticles: 10, rate: 11, bursts: [], lifetime: [LIFE - 0.02, LIFE + 0.04], speed: [0, 0.4],
     size: 0.05, velocity: [JET * 0.98, 0.05, 0], looks: {},
-    subEmitters: ['bloom_fire', 'bloom_mist', 'residue'].map((emitter) => ({ trigger: 'death' as const, emitter })),
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+    subEmitters: ['bloom_fire', ...MATTER.map((el) => `bloom_${el}`), 'residue'].map((emitter) => ({ trigger: 'death' as const, emitter })),
+    // Streak texture: it batches with the drops (it draws nothing anyway).
+    render: { mode: 'stretched', stretch: 0.03, texture: 'streak', blend: 'alpha', intensity: 1 },
   },
   {
     // Heat haze (fire): one long subtle refraction quad over the jet.
@@ -195,9 +210,10 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: ELEMENTS,
   materials: {
-    // The stream and the bloom: the clip's brightness picks the element's ramp (dark edge, body, hot core).
-    stream: clip('element', 0.2),
-    bloom: clip('element', 0.4),
+    // The stream: the clip's brightness picks the element's ramp (dark edge, body, hot core).
+    ...Object.fromEntries(ELS.map((el) => [`body_${el}`, clip(BODY[el], 0.2)])),
+    core: clip(CORE, 0.2),
+    bloom: clip(BLOOM, 0.4),
     soot: clip(SOOT, 0.4),
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.01, scale: 3, scroll: [0.6, 0.3], source: 'noise' }] },
   },

@@ -7,8 +7,8 @@
 // stream widens and seems to slow as it spreads; a slower outer plume of broader tongues fans wider still and loosens
 // into cloud at the far end. The colour comes from the material: the clip's brightness picks the element's ramp (the
 // atlas is never tinted). A short-lived hot core sits at the mouth and cools along the stream.
-// - fire: blackbody breath (white-yellow at the mouth, orange, deep red), embers riding the heat up, grey-brown soot
-//   rolling up off the reach, a heat-haze quad;
+// - fire: blackbody breath (white-yellow at the mouth, orange, deep red), embers riding the heat up, a grey-brown soot
+//   sheet rolling up off the flame length, a heat-haze quad;
 // - ice: a frost vapour exhale (white at the mouth, blue-grey body) carrying ice crystals that drift down;
 // - poison: a toxic mist exhale (yellow-green core, olive body) with acid droplets falling out of it;
 // - water: a spray exhale (white core, blue body) with spray droplets arcing down and bouncing;
@@ -30,11 +30,8 @@ const HIDDEN: Gradient = w([0, 0], [1, 0]);
 const ramp = (...keys: [t: number, color: string][]): Gradient => keys.map(([t, color]) => ({ t, color, a: 1 }));
 
 const STREAM = { file: 'textures/flipbooks/k6lite/flame_stream_r6_s801.png' } as const;
-const SMOKE = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as const;
 /** The stream loop: all 64 frames, slowed to a lazy roll; each tongue from a random frame (a loop: any start is seamless). */
 const STREAM_SHEET = { cols: 8, rows: 8, mode: 'fps' as const, fps: 18, startFrame: [0, 63] as [number, number] };
-/** One-shot atlas: every frame once over the particle's life. */
-const ONCE = { cols: 8, rows: 8, mode: 'lifetime' as const, cycles: 1 };
 /** Soot: a neutral grey-brown ramp (smoke darker and less saturated than the breath). */
 const SOOT = ramp([0, '#181513'], [0.3, '#2a2522'], [0.6, '#3e3833'], [1, '#625a52']);
 
@@ -62,19 +59,14 @@ const tongue = (material: string, order?: number) => ({
 
 const emitters: Layer[] = [
   {
-    // Soot (fire, spawned where the carrier dies at the reach): grey-brown smoke rolling up off the far end.
-    sub: true, id: 'residue', ...at, loop: false, rate: 0, maxParticles: 20, bursts: [{ time: 0, count: 1 }],
-    lifetime: [1.8, 2.1], speed: [0.05, 0.15], size: [0.65, 0.75], rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 },
-    velocity: [-0.08, 0.3, 0], sizeOverLifetime: [[0, 0.6], [0.5, 1.05], [1, 1.3]], textureSheet: ONCE,
-    looks: { fire: w([0, 0], [0.2, 0.55], [0.7, 0.38], [1, 0]) },
-    render: { mode: 'billboard', texture: SMOKE, blend: 'alpha', intensity: 1, material: 'soot', order: -1 },
-  },
-  {
-    // Carrier: an unseen slug drifting to the reach; where it dies it spawns the soot.
-    ...flow({}), id: 'carrier', maxParticles: 8, rate: 3, lifetime: [0.7, 0.8], speed: [0, 0.2], size: 0.05,
-    velocity: [FWD * 0.85, 0.15, 0], looks: {},
-    subEmitters: [{ trigger: 'death', emitter: 'residue' }],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+    // Soot (fire): a soft sheet of grey-brown smoke rolling up off the whole flame length. Broad stream tongues
+    // (the same torn, stretched clip, read through the soot ramp) leave the mouth hidden under the flame, show from
+    // its middle on, rise and spread along the flow, overlapping into one wide sheet that thins smoothly to nothing.
+    ...flow({}), id: 'soot', maxParticles: 18, rate: 11, bursts: [],
+    lifetime: [1.25, 1.45], speed: [0.1, 0.3], size: [1.25, 1.4], shape: { type: 'cone', angle: 14, radius: 0.06 },
+    velocity: [FWD * 0.62, 0.5, 0], sizeOverLifetime: [[0, 0.15], [0.45, 0.7], [1, 1.2]], textureSheet: STREAM_SHEET,
+    looks: { fire: w([0, 0], [0.3, 0], [0.5, 0.5], [0.7, 0.38], [0.88, 0.14], [1, 0]) },
+    render: tongue('soot', -2),
   },
   {
     // Heat haze (fire): one large subtle refraction quad over the near half of the stream.
@@ -86,7 +78,7 @@ const emitters: Layer[] = [
   {
     // Plume: the outer, slower envelope of the exhale: broad stream tongues fanned wider than the body, swelling to
     // a loose cloud at the far end, so the wedge widens and the breath seems to slow as it spreads.
-    ...flow({}), id: 'plume', maxParticles: 44, rate: 34, bursts: [{ time: 0, count: 4 }],
+    ...flow({}), id: 'plume', maxParticles: 38, rate: 29, bursts: [{ time: 0, count: 4 }],
     lifetime: [0.9, 1.05], speed: [0.3, 0.7], size: [1.45, 1.65],
     shape: { type: 'cone', angle: 24, radius: 0.05 }, velocity: [FWD * 0.7, 0.06, 0],
     sizeOverLifetime: [[0, 0.15], [0.35, 0.55], [0.7, 0.9], [1, 1.1]], textureSheet: STREAM_SHEET,
