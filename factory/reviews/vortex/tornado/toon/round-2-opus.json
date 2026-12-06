@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:52:25.620Z",
+  "critic": "opus",
+  "fxHash": "4e78a91ae8ce22bfa89002ac081e7a40429da3a161df22b14fceb15d6b4e4abc",
+  "key": {
+    "id": "vortex/tornado",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/tornado",
+    "fixes": [
+      {
+        "change": "The band edges and white stripes have scratchy, feathered grey hatching on light (frames 5-12, clear in 6); use clean hard mask edges like whirlwind round 3.",
+        "criterion": "technical",
+        "layer": "body"
+      },
+      {
+        "change": "The new core column shows notched crossbars and reads as a post or a plus sign (frames 5, 7, 8); make it one continuous tapered pale column with no cross notches.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Thin out the crescents and puffs inside the funnel (frames 3-10) so the bands and the core read; keep most crescents outside the body.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Round-1 fixes landed: the bands are open with gaps, the ground glow is now hard rings, and the funnel shrinks steadily over 10-12. New faults: the band and stripe edges are scratchy and feathered on light (5-12), and the core column has crossbars that read as a post or plus (5, 7, 8). The inside is crowded with crescents and puffs (3-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

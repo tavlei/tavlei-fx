@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:52:24.583Z",
+  "critic": "opus",
+  "fxHash": "f6b8dbf8aee39cc0fccdb9ae51ce92edfc6c874fc3fc40435ee6858a395c45cf",
+  "key": {
+    "id": "vortex/whirlwind",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/whirlwind",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The stair-stepped back-band edges are gone on both backgrounds (2-10), and crescent wisps now peel off above the rim (5, 8, 9, 11), which breaks up the cut top. The lip itself is still a fairly straight horizontal edge (2-10), so it keeps a hint of a paper cone, but it reads as wind bands with dust and sparks and has a clean outro (11-12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
