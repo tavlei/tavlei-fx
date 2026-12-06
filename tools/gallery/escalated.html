@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tavlei-fx: спорные эффекты</title>
+    <link rel="stylesheet" href="/src/escalated.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Спорные эффекты</h1>
+      <span id="counter"></span>
+      <label><input type="checkbox" id="open-only" /> только без решения</label>
+    </header>
+    <p id="intro">
+      Эти эффекты не прошли критика Opus за 3 раунда. Посмотрите, как они двигаются на тёмном и светлом фоне, и решите:
+      <b>Да</b> — берём как есть, <b>Нет</b> — выбрасываем, <b>Переделать</b> — напишите, что поправить. Решение можно
+      поменять.
+    </p>
+    <div id="empty" hidden>Нет эффектов, ожидающих решения.</div>
+    <main id="list"></main>
+    <template id="card">
+      <section class="card">
+        <div class="head"><b class="name"></b><span class="meta"></span><span class="verdict"></span></div>
+        <div class="videos">
+          <figure><video muted loop playsinline preload="none" data-bg="dark"></video><figcaption>Тёмный фон</figcaption></figure>
+          <figure><video muted loop playsinline preload="none" data-bg="light"></video><figcaption>Светлый фон</figcaption></figure>
+        </div>
+        <div class="scores"></div>
+        <details class="critic" open>
+          <summary></summary>
+          <p class="notes"></p>
+          <ul class="fixes"></ul>
+        </details>
+        <textarea class="note" maxlength="1000" rows="2" placeholder="Заметка (для «Переделать» обязательна)"></textarea>
+        <div class="votes">
+          <button data-v="yes">Да</button>
+          <button data-v="no">Нет</button>
+          <button data-v="rework">Переделать</button>
+        </div>
+        <div class="error" hidden></div>
+      </section>
+    </template>
+    <script type="module" src="/src/escalated-page.ts"></script>
+  </body>
+</html>

@@ -19,3 +19,8 @@
 #note { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font: inherit; }
 #error { color: var(--red); margin-top: 8px; }
 [hidden] { display: none !important; }
+.tier { display: inline-block; font-size: 13px; font-weight: 700; min-width: 22px; text-align: center; padding: 0 6px; margin-right: 8px; border-radius: 5px; border: 1px solid var(--line); color: var(--dim); }
+.tier[data-tier="S"] { color: #1b1300; background: #f2c14e; border-color: #f2c14e; }
+.tier[data-tier="A"] { color: #08210f; background: #5fd08a; border-color: #5fd08a; }
+.tier[data-tier="B"] { color: var(--text); background: #3a4f7a; border-color: var(--blue); }
+.tier[data-tier="C"] { color: #ffb3b3; border-color: var(--red); }

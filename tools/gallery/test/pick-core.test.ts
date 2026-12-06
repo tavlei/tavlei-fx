@@ -95,6 +95,7 @@ describe('candidates', () => {
     expect(cand!.unitySheet).toBeNull();
     expect(cand!.webSheet).toBe('web/impact/spark/toon/basic/sheet.png');
     expect(cand!.scores.readability).toBe(8);
+    expect(cand!.tier).toBe('S'); // all 8s: mean 8.0, none below 7
   });
 });
 

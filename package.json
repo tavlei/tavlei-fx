@@ -39,7 +39,8 @@
     "shaders:gen": "tsx compiler/bin/gen-shaders.ts && tsx compiler/bin/gen-glsl.ts",
     "site:build": "npm run build -w @tavlei-fx/site",
     "gallery": "npm run dev -w @tavlei-fx/gallery --",
-    "factory": "tsx tools/factory/src/cli.ts"
+    "factory": "tsx tools/factory/src/cli.ts",
+    "pick:escalated": "tsx tools/gallery/src/escalated-serve.ts"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

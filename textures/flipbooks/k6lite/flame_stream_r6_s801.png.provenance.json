@@ -1,0 +1,39 @@
+{
+  "asset": "flame_stream_r6_s801.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Photorealistic volumetric simulation, high-speed footage: a dragon's fire breath, a continuous cone of rolling flame blowing from left to right. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The fire streams out steadily from a point on the left and widens to the right, flame curls roll along the stream and tear off at its end, the stream keeps the same length and shape. The motion repeats steadily at constant size, the last second looks like the first. Realistic blackbody fire, yellow-white core, orange body, dark red tips, no light spilling into the background. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+    "seed": 801,
+    "steps": 10,
+    "guidance": 3.0,
+    "resolution": [
+      576,
+      320
+    ],
+    "num_frames": 65,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04",
+    "negative_prompt": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:\\tavlei-gen\\raw\\k6_v6\\flame_stream_loop_r6b_s801\\frames --out C:\\tavlei-gen\\atlases\\v6\\k6wide\\flame_stream_loop_r6b_s801 --meta C:\\tavlei-gen\\raw\\k6_v6\\flame_stream_loop_r6b_s801\\meta.json --name kandinsky6-lite_flame_stream_loop_r6b_s801 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --start 2 --end 55 --loop --crossfade 8 --crop 576",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-06",
+  "derived_from": {
+    "file": "flame_stream_loop_r6b_s801.png",
+    "sha256": "b5f64537e4266b2174896fb009cefaeb5d749d24766c9ca57a92f0ce6b0f0e02"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py flame_stream_loop_r6b_s801.png textures/flipbooks/k6lite/flame_stream_r6_s801.png --cols 8 --rows 8 --cell 128 --rgb-bits 6 --grey",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 28.981,
+    "loop": true,
+    "alpha": "straight"
+  }
+}

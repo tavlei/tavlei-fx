@@ -1,9 +1,10 @@
-import { createReadStream, existsSync } from 'node:fs';
+import { createReadStream, existsSync, statSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { Pick, PickFile, readRecord, writeRecord } from '../../factory/src/records';
 import { fxHash, variantPath } from '../../factory/src/repo';
 import { applyVerdict, isFile, pickCandidates } from './pick-core';
+import { escalatedList } from './escalated-core';
 
 export interface PickOptions {
   repo: string;
@@ -17,13 +18,17 @@ export interface PickOptions {
   batch: string;
   /** Who is picking (`PICKER` env, set by whoever O2 names). */
   picker: string;
+  /** `critic` (default): critic-passed variants waiting for a human. `escalated`: jobs the factory escalated after 3 Opus rounds. */
+  source?: 'critic' | 'escalated';
 }
 
 export function pickOptionsFromEnv(repo: string, env: NodeJS.ProcessEnv = process.env): PickOptions {
-  return { repo, outRoot: env.PICK_OUT_ROOT ? resolve(env.PICK_OUT_ROOT) : join(repo, 'out', 'factory', 'parity'), batch: env.PICK_BATCH || 'manual', picker: env.PICKER || '' };
+  const source = env.PICK_SOURCE === 'escalated' ? 'escalated' : 'critic';
+  const defRoot = source === 'escalated' ? join(repo, 'out', 'escalated') : join(repo, 'out', 'factory', 'parity');
+  return { repo, outRoot: env.PICK_OUT_ROOT ? resolve(env.PICK_OUT_ROOT) : defRoot, batch: env.PICK_BATCH || (source === 'escalated' ? 'escalated' : 'manual'), picker: env.PICKER || '', source };
 }
 
-const MIME: Record<string, string> = { '.png': 'image/png', '.gif': 'image/gif' };
+const MIME: Record<string, string> = { '.png': 'image/png', '.gif': 'image/gif', '.mp4': 'video/mp4' };
 const json = (res: ServerResponse, code: number, body: unknown): void => {
   res.statusCode = code;
   res.setHeader('content-type', 'application/json');
@@ -49,7 +54,11 @@ export function createPickHandler(opts: PickOptions): (req: IncomingMessage, res
     const p = url.pathname;
     if (!p.startsWith('/api/pick/')) return next();
 
-    if (p === '/api/pick/list') return json(res, 200, { batch: opts.batch, picker: opts.picker, candidates: pickCandidates(opts.repo, opts.outRoot) });
+    if (p === '/api/pick/list') {
+      const source = opts.source ?? 'critic';
+      const candidates = source === 'escalated' ? escalatedList(opts.repo, opts.outRoot, opts.batch) : pickCandidates(opts.repo, opts.outRoot);
+      return json(res, 200, { source, batch: opts.batch, picker: opts.picker, candidates });
+    }
 
     const media = /^\/api\/pick\/media\/(.+)$/.exec(p);
     if (media) {
@@ -67,6 +76,24 @@ export function createPickHandler(opts: PickOptions): (req: IncomingMessage, res
       }
       res.setHeader('content-type', MIME[ext]!);
       res.setHeader('cache-control', 'no-store');
+      res.setHeader('accept-ranges', 'bytes');
+      // Byte ranges: Safari (iPhone) plays an mp4 only when the server answers them.
+      const size = statSync(abs).size;
+      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+      if (range && (range[1] || range[2])) {
+        const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+        const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+        if (start > end || start >= size) {
+          res.statusCode = 416;
+          res.setHeader('content-range', `bytes */${size}`);
+          return void res.end();
+        }
+        res.statusCode = 206;
+        res.setHeader('content-range', `bytes ${start}-${end}/${size}`);
+        res.setHeader('content-length', String(end - start + 1));
+        return void createReadStream(abs, { start, end }).pipe(res);
+      }
+      res.setHeader('content-length', String(size));
       return void createReadStream(abs).pipe(res);
     }
 
