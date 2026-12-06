@@ -75,3 +75,71 @@ def test_brief_grammar_has_no_in_play_it_noun(cells):
     bad = [c["key"] for c in cells if re.search(r"In play it an? ", c["brief"])]
     assert bad == []
     assert any("In play, a " in c["brief"] or "In play, an " in c["brief"] for c in cells)
+
+
+# ---- launch target (owner 07.12.2026: about 500 S+A effects in toon and realistic) ----
+LAUNCH_STYLES = ("toon", "realistic")
+
+
+def launch_jobs(cells):
+    """Factory jobs (id + style) in the launch styles."""
+    return {(c["id"], c["style"]) for c in cells if c["style"] in LAUNCH_STYLES}
+
+
+def two_style_gaps(cells, ids):
+    """Ids from `ids` that miss a toon or a realistic job."""
+    jobs = launch_jobs(cells)
+    return sorted(i for i in ids if not all((i, s) in jobs for s in LAUNCH_STYLES))
+
+
+def batch2_ids(tax):
+    return sorted({f"{r}/{v}" for r, v in bc.TWO_STYLE} | {f"status/{s}" for s in bc.BATCH2_STATUSES})
+
+
+def test_catalog_has_450_launch_jobs_and_240_two_style_ids(cells):
+    jobs = launch_jobs(cells)
+    assert len(jobs) >= 450
+    ids = {i for i, _ in jobs}
+    assert len(two_style_gaps(cells, ids)) <= len(ids) - 240
+
+
+def test_batch2_ids_have_both_styles(cells, tax):
+    ids = batch2_ids(tax)
+    assert len(ids) >= 150
+    assert two_style_gaps(cells, ids) == []
+
+
+def test_batch2_negative_control_toon_only_fails(cells, tax):
+    toon_only = [c for c in cells if c["style"] != "realistic"]
+    assert two_style_gaps(toon_only, batch2_ids(tax)) == batch2_ids(tax)
+    old = [c for c in cells if f"{c['id']}" not in set(batch2_ids(tax))]
+    assert len(launch_jobs(old)) < 450
+
+
+def test_batch2_ids_are_new_and_briefed(cells, tax):
+    for (role, v), (elems, _, _) in bc.TWO_STYLE.items():
+        assert tax["roles"][role]["variants"].count(v) == 1
+        brief = tax["roles"][role]["variant_briefs"][v]
+        mine = [c for c in cells if c["id"] == f"{role}/{v}"]
+        assert mine and all(brief[:20].lower() in c["brief"].lower() for c in mine)
+        assert any(e in bc.REAL_ELEMENTS for e in elems)
+    for role, r in tax["roles"].items():
+        vs = r.get("variants", [])
+        assert len(vs) == len(set(vs)), role
+        assert set(r.get("variant_briefs", {})) <= set(vs), role
+
+
+def test_batch2_flipbook_flags(cells):
+    by = {(c["id"], c["style"]): c for c in cells}
+    assert by[("muzzle/shotgun", "realistic")].get("needs") == ["flipbook"]
+    assert by[("cast/ground_gather", "realistic")].get("needs") == ["flipbook"]
+    assert "needs" not in by[("slash/whip", "realistic")]
+    assert "needs" not in by[("world_ui/range_ring", "realistic")]
+
+
+def test_batch2_ranks_after_established_ids_at_equal_demand(cells):
+    rest = cells[60:]
+    new_ids = {f"{r}/{v}" for r, v in bc.TWO_STYLE} | {f"status/{s}" for s in bc.BATCH2_STATUSES}
+    for a, b in zip(rest, rest[1:]):
+        if a["demand"] == b["demand"]:
+            assert not (a["id"] in new_ids and b["id"] not in new_ids), (a["key"], b["key"])

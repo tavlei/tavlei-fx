@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:10:17.555Z",
+  "critic": "opus",
+  "fxHash": "1d04bbf2d21a0c9fec2c92b5a284317600db957ecc9853f0651f474f14a0d27b",
+  "key": {
+    "id": "environment_loop/campfire",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/campfire",
+    "fixes": [
+      {
+        "change": "Move the flame toward blackbody: white-yellow base, dull orange tips, grey-brown soot; frames 2-12 are saturated red-orange and wash to pink on the light sheet (frame 3).",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Use a steady flame loop flipbook instead of the spiky burst sprite, ground the flame base on the glow decal (it floats above it in frames 5-12), and add a few rising embers plus a subtle heat-haze quad.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "The flame is a spiky saturated red-orange sprite that reads like a burst rather than a campfire (frames 2-12), and goes pinkish on the light sheet (frame 3). The flame floats above the ground glow and shrinks in frames 11-12; smoke above is broken into round blobs (frames 4-8).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": false
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

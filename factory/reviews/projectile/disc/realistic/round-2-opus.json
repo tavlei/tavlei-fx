@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:46:32.923Z",
+  "critic": "opus",
+  "fxHash": "e28d9625e3f2e5b4ea730e58c835c8f687b16347aceb4d846657e73735d3a021",
+  "key": {
+    "id": "projectile/disc",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/disc",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The ring is gone: frames 2-5 show an ember/tracer core brighter than its smoke trail, readable on the light sheet, and the static vertical bar from round 1 is gone (frames 5-8). Impact flash (frame 5), directional sparks (frames 6-7) and smoke that outlives the burst and fades smoothly (frames 8-12) give a full layer set; the remaining weakness is the clumpy round trail puffs in frames 3-6.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

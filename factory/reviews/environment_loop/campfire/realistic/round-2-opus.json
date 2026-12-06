@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:46:38.037Z",
+  "critic": "opus",
+  "fxHash": "2378b45d45dcb68864a36e053a1a95c66b2dcdd995f1338a07cc522806871cbd",
+  "key": {
+    "id": "environment_loop/campfire",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/campfire",
+    "fixes": [
+      {
+        "change": "Ground the flame base on the glow decal; in all frames the flame floats well above the glow.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Add a visible stream of rising embers and a subtle heat-haze quad, and keep the flame size steady across the loop instead of starting tiny in frame 1.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The flame is now blackbody (yellow-orange with soot smoke) and reads on the light sheet (frames 2-12). It floats above the ground glow in every frame and starts as a tiny clump in frame 1. Embers are barely visible and there is no heat haze.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": false
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tavlei-fx: решения</title>
+    <link rel="stylesheet" href="/src/escalated.css" />
+    <link rel="stylesheet" href="/src/decide.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Решения</h1>
+      <span id="counter"></span>
+      <a href="/escalated">Спорные эффекты →</a>
+    </header>
+    <p id="intro">
+      Варианты рядом: сверху тёмный фон, снизу светлый. Первый — то, что в main сейчас. Нажмите на вариант, который
+      лучше. Если не подходит ни один — «Ни один» и пара слов в заметке. Выбор можно поменять.
+    </p>
+    <main id="list"></main>
+    <template id="card">
+      <section class="card">
+        <div class="head"><b class="name"></b><span class="verdict"></span></div>
+        <p class="differs"></p>
+        <div class="grid"></div>
+        <textarea class="note" maxlength="1000" rows="2" placeholder="Заметка (для «Ни один» обязательна)"></textarea>
+        <div class="votes none-row"><button data-none>Ни один</button></div>
+        <div class="error" hidden></div>
+      </section>
+    </template>
+    <script type="module" src="/src/decide-page.ts"></script>
+  </body>
+</html>

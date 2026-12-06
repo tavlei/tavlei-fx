@@ -5,6 +5,7 @@ html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.
 header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; padding: 10px 14px; background: var(--bg); border-bottom: 1px solid var(--line); }
 h1 { font-size: 18px; margin: 0; }
 #counter, header label { color: var(--dim); }
+header a { margin-left: auto; color: var(--blue); }
 #intro { color: var(--dim); margin: 12px 14px 0; max-width: 880px; }
 #empty { color: var(--dim); padding: 30px 14px; }
 main { padding: 12px 14px 60px; display: grid; gap: 16px; max-width: 880px; }

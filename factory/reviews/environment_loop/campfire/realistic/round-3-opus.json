@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-06T11:18:11.915Z",
+  "critic": "opus",
+  "fxHash": "e747d4e803b1255870d0cfafd4d95f0ef0071c0cd52db7c9ca18b2060a707c43",
+  "key": {
+    "id": "environment_loop/campfire",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/campfire",
+    "fixes": [
+      {
+        "change": "Make the embers visible: a steady stream of bright rising streaks; they are barely visible specks in frames 1-12. Add a subtle heat-haze quad over the flame.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Enlarge the flame and give it more vertical tongue motion; it reads as a small static clump in frames 1-12 and dims in frame 12.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The flame is blackbody and now sits on its warm base glow (frames 1-11), with soft rising smoke. The embers are barely visible specks, there is no heat haze, and the flame is a small static clump that dims in frame 12.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": false
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
