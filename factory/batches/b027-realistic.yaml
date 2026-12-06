@@ -33,8 +33,8 @@ jobs:
       id: vortex/whirlpool
       style: realistic
     renderedHash: f23d025da3ec95c5a564224e0c285422a60cdb09382cea2acd392eb3b88ac7ae
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - weather/sandstorm:earth:realistic:idle
     checks:
@@ -130,8 +130,8 @@ jobs:
       id: splash/drip
       style: realistic
     renderedHash: a4783532fe924f1192d3eb85f4ffd2c1d082980bb6dd7835e605b85b4fbf054b
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - splash/splatter:poison:realistic:basic
     checks:
@@ -162,8 +162,8 @@ jobs:
       id: splash/splatter
       style: realistic
     renderedHash: 4dbfd2c3e2c873f6a2c4ced67805d8f0959fd3c7f6ecc363b6f9d3bf5efe6112
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - weather/fog:neutral:realistic:idle
     checks:
@@ -226,7 +226,7 @@ jobs:
       id: status/wet
       style: realistic
     renderedHash: 17da3e7d87d86fd8c7a7eb3d32a49885073b218a2c44a3d087e10f6a407d3b6b
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: realistic

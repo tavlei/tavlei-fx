@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:19:52.708Z",
+  "critic": "opus",
+  "fxHash": "a4783532fe924f1192d3eb85f4ffd2c1d082980bb6dd7835e605b85b4fbf054b",
+  "key": {
+    "id": "splash/drip",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/drip",
+    "fixes": [
+      {
+        "change": "The r6 sheet crown sits on a straight, flat, box-shaped base (f5, f7, f10 on both sheets), the same tray look as round 1. Crop or mask the bottom rows of the atlas with a noise-eroded gradient, or sink the sprite below the surface with depth fade.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "The crown is a bright white-blue mass on dark (f5, f7, f10), and on light its fading sheet turns into grey smudges (f6, f8). Ramp the luma to translucent blue with only a bright rim, so the fade stays blue.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "The falling bead is now very small and faint (f2-f5); make it about 2x larger, with a visible specular, so the drip reads before the splash.",
+        "criterion": "readability",
+        "layer": "projectile"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "The crown now reads as real water and the drop-splash-ripple rhythm is clear (f4-f11). But the flat box base is back under the crown in f5, f7 and f10, and the sheet fades to grey on light (f6, f8). The bead is barely visible (f2-f5).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no flat horizontal bar flash",
+        "ok": true
+      },
+      {
+        "check": "no round-dot elements",
+        "ok": true
+      },
+      {
+        "check": "no hard sprite edges",
+        "ok": false
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
