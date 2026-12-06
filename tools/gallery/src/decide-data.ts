@@ -32,8 +32,7 @@ export const DECISIONS: DecisionDef[] = [
     rows: ['weather/fog'],
     options: [
       { id: 'wall', label: `стена (${NOW})`, shots: [{ fx: 'effects/weather/fog/toon.fx.json' }] },
-      // Another agent is making the haze as a new variant; put its effect file here once it is in main.
-      { id: 'haze', label: 'дымка', pending: 'в работе: дымку делает другой агент' },
+      { id: 'haze', label: 'дымка', note: 'отдельный вариант weather/haze (#237)', shots: [{ fx: 'effects/weather/haze/toon.fx.json' }] },
     ],
   },
   {
@@ -65,26 +64,6 @@ export const DECISIONS: DecisionDef[] = [
       { id: 'a', label: 'A подложка', note: 'черновик сделан на монете с утра 06.12, до её правок в main', shots: lightbgShots('a-body') },
       { id: 'b', label: 'B контур', note: 'совет автора черновика', shots: lightbgShots('b-ink') },
       { id: 'c', label: 'C плоские плашки', shots: lightbgShots('c-alpha') },
-    ],
-  },
-  {
-    id: 'heal-colour',
-    title: 'Цвет лечения (heal/burst, realistic)',
-    differs: 'Ядовито-зелёные искры против золотых.',
-    rows: ['heal/burst'],
-    options: [
-      { id: 'green', label: `зелёный (${NOW})`, shots: [{ fx: 'effects/heal/burst/realistic.fx.json' }] },
-      { id: 'gold', label: 'золото', note: 'превью: тот же эффект в элементе holy', shots: [{ fx: 'effects/heal/burst/realistic.fx.json', element: 'holy' }] },
-    ],
-  },
-  {
-    id: 'black-hole-star',
-    title: 'Звезда в конце чёрной дыры (vortex/black_hole, realistic)',
-    differs: 'Дыра закрывается со вспышкой-звездой или просто гаснет.',
-    rows: ['vortex/black_hole'],
-    options: [
-      { id: 'star', label: `со звездой (${NOW})`, shots: [{ fx: 'effects/vortex/black_hole/realistic.fx.json' }] },
-      { id: 'no-star', label: 'без звезды', note: 'превью: убран слой close_flash', shots: [{ fx: 'effects/vortex/black_hole/realistic.fx.json', transform: { dropEmitters: ['close_flash'] } }] },
     ],
   },
 ];
