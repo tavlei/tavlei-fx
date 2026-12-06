@@ -5,6 +5,7 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { Pick, PickFile, ParityRecord, Review, readRecord, type CriticScores } from '../../factory/src/records';
 import { fxHash, parityPath, variantPath } from '../../factory/src/repo';
+import { computeTiers, type Tier } from '../../factory/src/tiers';
 
 export type Candidate = {
   key: { id: string; style: string };
@@ -18,6 +19,8 @@ export type Candidate = {
   notes: string;
   fixes: string[];
   parity: 'pass' | 'fail' | 'pending';
+  /** Quality tier (`npm run factory -- tiers` rules, guesses); the audit or an owner override may put a passed variant below A. */
+  tier: Tier;
 };
 
 const dirs = (p: string): string[] => (existsSync(p) ? readdirSync(p, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : []);
@@ -64,6 +67,7 @@ const firstFile = (dir: string, name: string): string | null => {
 /** Variants a human has not judged yet: critic-passed at the current hash, with no pick at the current hash. */
 export function pickCandidates(repo: string, outRoot: string): Candidate[] {
   const picks = readPicks(repo);
+  const tiers = new Map(computeTiers(repo).entries.map((t) => [`${t.id}/${t.style}`, t.tier]));
   const out: Candidate[] = [];
   const eff = join(repo, 'effects');
   for (const role of dirs(eff)) {
@@ -101,6 +105,7 @@ export function pickCandidates(repo: string, outRoot: string): Candidate[] {
           notes: rev.result.notes,
           fixes: rev.result.fixes.map((f) => `${f.criterion}: ${f.change}`),
           parity,
+          tier: tiers.get(`${id}/${style}`) ?? 'unrated',
         });
       }
     }
