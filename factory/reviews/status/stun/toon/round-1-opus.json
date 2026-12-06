@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-05T03:56:44.612Z",
+  "critic": "opus",
+  "fxHash": "1bdc29cb964951cddd2cf8960b2a84c5390b6265ec317bf36df8cdfe3782df37",
+  "key": {
+    "id": "status/stun",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/stun",
+    "fixes": [
+      {
+        "change": "Arrange the looping stars on a visible orbit (fixed radius, even spacing, 4-6 stars) instead of a shifting clump, so the stun reads as circling stars (frames 3-11)",
+        "criterion": "readability",
+        "layer": "sparks"
+      },
+      {
+        "change": "Raise the value of the dark navy stars toward the steel/pale blue band; most stars sit near the background value on dark and only a few pale ones carry the read (frames 3-11)",
+        "criterion": "value_colour",
+        "layer": "sparks"
+      },
+      {
+        "change": "Keep a banded ring/halo or rim under the stars through the loop instead of letting the ring die at frame 2, and fade the stars out over the outro rather than vanishing between frames 11 and 12",
+        "criterion": "layering_richness",
+        "layer": "fresnel_rim"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "The onset is clear and toon-clean: a steel-blue ring with an 8-point star pops in frame 1 and the ring dims out in frame 2. From frames 3-11 the effect is only a clump of four-point stars that shifts position (top right in 3-4, centre in 5-11) with no orbit path or halo, so it reads as a spark cluster rather than stun, and most stars are dark navy near the background value on the dark sheet (frames 3-11). The stars are still dense in frame 11 and gone in frame 12, an abrupt end.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

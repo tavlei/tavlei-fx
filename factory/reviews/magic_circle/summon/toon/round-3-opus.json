@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:58:47.693Z",
+  "critic": "opus",
+  "fxHash": "39e4fef729bc8a6569715b005ee048550b3fd8cdc1698db6efe327bede213db0",
+  "key": {
+    "id": "magic_circle/summon",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/summon",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Reads instantly as a summoning circle: small scale-in (1), overshoot with a flash rim (2), settle (3-4), then a banded ground circle with a bright 6-point hub while lilac halo rings rise and shrink and star sparks drift up (5-10), shrinking out in 11-12; neutral reads the same in grey. The near-white hub is a large constant area through the loop (5-10), slightly flattening the value focus, and on the light background the outro (11-12) shows translucent overlapping bands turning muddy grey.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

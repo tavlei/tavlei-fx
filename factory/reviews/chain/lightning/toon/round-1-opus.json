@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:07:58.638Z",
+  "critic": "opus",
+  "fxHash": "018147a70997b6984d118884c03b17f29ee0f831d00ed0cef1cbeb2ca7fad73d",
+  "key": {
+    "id": "chain/lightning",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "chain/lightning",
+    "fixes": [
+      {
+        "change": "Make the arc a thin jagged bolt between source and target instead of a puffy cloud body; frames 4-7 read as a comet with smoke trailing, not chain lightning.",
+        "criterion": "readability",
+        "layer": "trail"
+      },
+      {
+        "change": "Drop the dark outer ring on the source charge (frame 2) and the dark violet impact ring (frame 9); both go muddy on dark and grey on light (frame 2).",
+        "criterion": "value_colour",
+        "layer": "glow"
+      },
+      {
+        "change": "Add a short arc-flicker or fork at the hit point in frames 6-8 so the contact reads as electric.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Clear travel left to right with charge (frames 1-2), travel (3-6), hit star and ring (6-8) and clean dissipation (9-12). But the bolt body is a horizontal stack of lumpy blue puffs with white streaks (frames 4-7), so it reads as a fireball/comet rather than an electric arc. The dark ring in frame 2 shows as a grey ring on the light sheet.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
