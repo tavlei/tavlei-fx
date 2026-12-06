@@ -34,8 +34,8 @@ jobs:
       id: slash/iaido
       style: toon
     renderedHash: 8fa11643b3d4f18d014b83cd73335c2e97092b45bd6dc295f8f284eb022161fd
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - slash/scythe:physical:toon:damage
       - slash/scythe:dark:toon:damage
@@ -100,8 +100,8 @@ jobs:
       id: slash/wave
       style: toon
     renderedHash: 66a9b8ffdd8341e4ed0ba7070f361d734caf51340ee750f701e37b09c975548a
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - projectile/cannonball:fire:toon:damage
       - projectile/cannonball:physical:toon:damage
@@ -165,8 +165,8 @@ jobs:
       id: projectile/flare
       style: toon
     renderedHash: 91341d3d24b2c6b24d09377439029e664c1b7b4cacb8a66925d361c4e8467515
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - projectile/homing_swarm:fire:toon:damage
       - projectile/homing_swarm:arcane:toon:damage
@@ -230,8 +230,8 @@ jobs:
       id: projectile/grenade
       style: toon
     renderedHash: d1f115760ae77bf623ec88c340d78e4bbc69e5e7edd648928f5eb5997c674c72
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - projectile/needle:physical:toon:damage
       - projectile/needle:ice:toon:damage
@@ -264,8 +264,8 @@ jobs:
       id: projectile/needle
       style: toon
     renderedHash: 7690605453cb71c57728a82ff93943a761e54f61f69302f89880fdc7b4a34642
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - projectile/sniper_trail:physical:toon:damage
     checks:
@@ -296,8 +296,8 @@ jobs:
       id: projectile/sniper_trail
       style: toon
     renderedHash: d18d7a66df7a92fdd8140065e67e46b97c74eada60fff18ec41e1139bd5abe93
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - explosion/emp:lightning:toon:damage
       - explosion/emp:tech:toon:damage
