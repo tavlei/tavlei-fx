@@ -2,7 +2,7 @@
 // Anticipation: a thin cool glint pinches in on the contact. Peak: one bold silhouette, a white-hot flash stretched
 // along the line of the blow (down to the right) with a white core, on a solid dark slate backing that bulges back up
 // the blow, so it reads the same on dark and light ground; a dense jet of streaks thrown out the far side that arcs
-// over and skips, a short spray kicked back up the other way, and angular slate chips that bounce once and settle.
+// over and skips, a short spray kicked back up the other way, angular stone chips and grit that bounce once and settle.
 // Residue: a blue-slate dust plume blown along the blow that thins out slowly. No rings, no round flash.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -31,8 +31,11 @@ const jet = (id: string, count: number, v: Vec3, spread: [number, number], life:
   render: { mode: 'stretched', stretch, texture: 'soft_circle', blend: 'alpha', intensity: 1.25, order: 1 },
 });
 
-/** Chip mesh: a small three-sided pyramid, so each chip shows hard facets. */
-const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, height: 0.9, segments: 3 };
+/** Procedural rock textures (tools/textures/procedural/rock_chips.py): grey luma, the colour keys give the hue. */
+const ROCK = {
+  chips: { file: 'textures/procedural/rock_chips.png' },
+  grit: { file: 'textures/procedural/rock_grit.png' },
+};
 
 const emitters: Emitter[] = [
   {
@@ -45,13 +48,24 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
   },
   {
-    // Chips: angular slate chips knocked out along the blow, arcing over, bouncing once and settling.
-    id: 'chips', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 12,
-    lifetime: [0.8, 1.1], speed: [0.6, 1.8], size: [0.07, 0.12], bursts: [{ time: AT + 0.01, count: 11 }], rotation3d: [[0, 360], [0, 360], [0, 360]],
+    // Chips: angular slate chips (a 4x4 atlas, one random chip each) knocked out along the blow, arcing over,
+    // bouncing once and settling.
+    id: 'chips', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 14,
+    lifetime: [0.8, 1.1], speed: [0.6, 1.8], size: [0.09, 0.17], bursts: [{ time: AT + 0.01, count: 13 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [1.7, 2.0, 0.4], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.7, lifetimeLoss: 0.05 },
-    colorOverLifetime: [{ t: 0, color: S.mid, a: 1 }, { t: 0.85, color: S.deep, a: 1 }, { t: 1, color: S.deep, a: 0 }],
-    render: { mode: 'mesh', mesh: CHIP, texture: 'disc', blend: 'alpha', intensity: 1 },
+    colorOverLifetime: [{ t: 0, color: S.light, a: 1 }, { t: 0.85, color: S.mid, a: 1 }, { t: 1, color: S.mid, a: 0 }],
+    textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
+    render: { mode: 'billboard', texture: ROCK.chips, blend: 'alpha', intensity: 1 },
+  },
+  {
+    // Grit: a few puffs of fine stone grit thrown along the blow, falling out of the plume.
+    id: 'grit', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
+    lifetime: [0.55, 0.8], speed: [0.2, 0.6], size: [0.45, 0.7], bursts: [{ time: AT + 0.01, count: 3 }], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.12 }, space: 'world', velocity: [1.4, 0.7, 0.3], gravity: 2.5,
+    colorOverLifetime: [{ t: 0, color: S.light, a: 0 }, { t: 0.08, color: S.light, a: 0.9 }, { t: 0.6, color: S.mid, a: 0.6 }, { t: 1, color: S.mid, a: 0 }],
+    sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.2]],
+    render: { mode: 'billboard', texture: ROCK.grit, blend: 'alpha', intensity: 1, order: 0 },
   },
   {
     // Pinch (anticipation): a cool glint that tightens on the contact for a few frames before the blow lands.
