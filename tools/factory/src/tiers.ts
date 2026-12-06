@@ -2,17 +2,18 @@
 // Score source: the latest Opus critic review of a variant (round-<n>-opus.json, legacy round-<n>.json, and
 // audit-critic.json, a fresh critic written after the round limit); the independent audit
 // (docs/reports/2026-12-06-quality-audit.md) replaces it where the audit is newer, or is lower on the same version.
-// Escalated variants (latest batch manifest state) ship as B (C below the B mean). The owner's
+// Escalated variants (latest batch manifest state) ship as B (C below the B mean) unless the owner approved them
+// (yes in picks/escalated.yaml at the current fxHash): then the tier comes from the scores. The owner's
 // factory/tier-overrides.yaml wins over everything. Thresholds: rules.json "tiers", all guesses (Claude).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { BatchManifest, CriticScores, Review, criticPasses, readRecord, type Rules, type VariantKey } from './records';
+import { BatchManifest, CriticScores, PickFile, Review, criticPasses, readRecord, type Rules, type VariantKey } from './records';
 import { fxHash, variantPath } from './repo';
 
 export const TIERS = ['S', 'A', 'B', 'C', 'unrated'] as const;
 export type Tier = (typeof TIERS)[number];
-export type TierRules = { S: { minMean: number; minEach: number }; B: { minMean: number }; hiddenByDefault: Tier[] };
+export type TierRules = { S: { minMean: number; minEach: number }; B: { minMean: number }; approvedA?: { minMean: number }; hiddenByDefault: Tier[] };
 export type RulesWithTiers = Pick<Rules, 'critic'> & { tiers: TierRules };
 
 /** The tier thresholds (rules.json "tiers"; guesses by Claude, nobody set them). A repo without one uses this package's. */
@@ -37,11 +38,24 @@ export function scoreTier(s: CriticScores, rules: RulesWithTiers): 'S' | 'A' | '
   return mean >= rules.tiers.B.minMean ? 'B' : 'C';
 }
 
-/** Escalated variants never rank above B: B when the mean reaches B, else C. */
-export function tierOf(s: CriticScores, escalated: boolean, rules: RulesWithTiers): 'S' | 'A' | 'B' | 'C' {
+/** Default for rules.json "tiers.approvedA" (guess, Claude): the A floor of an owner-approved escalated variant. */
+const APPROVED_A_MIN_MEAN = 6.5;
+
+/**
+ * Escalated variants never rank above B (B when the mean reaches B, else C), unless the owner approved them: then no cap.
+ * Approved: S if mean >= S.minMean and every criterion >= S.minEach; A if mean >= approvedA.minMean (6.5, guess);
+ * B if mean >= B.minMean; else C.
+ */
+export function tierOf(s: CriticScores, escalated: boolean, rules: RulesWithTiers, approved = false): 'S' | 'A' | 'B' | 'C' {
+  const mean = meanOf(s);
+  if (escalated && approved) {
+    if (mean >= rules.tiers.S.minMean && Object.values(s).every((v) => v >= rules.tiers.S.minEach)) return 'S';
+    if (mean >= (rules.tiers.approvedA?.minMean ?? APPROVED_A_MIN_MEAN)) return 'A';
+    return mean >= rules.tiers.B.minMean ? 'B' : 'C';
+  }
   const t = scoreTier(s, rules);
   if (!escalated) return t;
-  return meanOf(s) >= rules.tiers.B.minMean ? 'B' : 'C';
+  return mean >= rules.tiers.B.minMean ? 'B' : 'C';
 }
 
 // ---------- score sources ----------
@@ -163,6 +177,17 @@ export function inboxEscalations(root: string): Set<string> {
   return out;
 }
 
+export const ESCALATED_PICKS = 'picks/escalated.yaml';
+
+/** Variants the owner approved on the escalation page: `yes` in picks/escalated.yaml (`id/style` -> fxHash judged). */
+export function approvedEscalated(root: string): Map<string, string> {
+  const p = join(root, ESCALATED_PICKS);
+  const out = new Map<string, string>();
+  if (!existsSync(p)) return out;
+  for (const k of readRecord(p, PickFile).picks) if (k.verdict === 'yes') out.set(`${k.effect}/${k.style}`, k.fxHash);
+  return out;
+}
+
 export const OVERRIDES = 'factory/tier-overrides.yaml';
 export const TierOverride = z.object({
   effect: z.string().regex(/^[a-z][a-z0-9_]*\/[a-z][a-z0-9_]*$/),
@@ -193,6 +218,8 @@ export type TierEntry = {
   source: Score['source'] | null;
   file: string | null;
   escalated: boolean;
+  /** Escalated and approved by the owner on the escalation page (yes at the current fxHash): not capped at B. */
+  approved: boolean;
   /** The score's review was written for another version of the effect (fxHash differs). */
   stale: boolean;
   override?: { by: string; note: string };
@@ -206,6 +233,7 @@ export function computeTiers(root: string, rules: RulesWithTiers = loadTierRules
   const audit = new Map(existsSync(auditPath) ? parseAudit(readFileSync(auditPath, 'utf8')).map((r) => [r.id, r]) : []);
   const states = batchStates(root);
   const inbox = inboxEscalations(root);
+  const approvals = approvedEscalated(root);
   const overrides = new Map(readOverrides(root).map((o) => [`${o.effect}/${o.style}`, o]));
   const entries: TierEntry[] = [];
   const eff = join(root, 'effects');
@@ -217,7 +245,8 @@ export function computeTiers(root: string, rules: RulesWithTiers = loadTierRules
         const score = withAudit(root, key, latestOpus(root, key), key.style === 'toon' ? audit.get(key.id) : undefined);
         const state = states.get(k);
         const escalated = state === 'escalated' || (state === undefined && inbox.has(k));
-        const computed: Tier = score ? tierOf(score.scores, escalated, rules) : 'unrated';
+        const approved = escalated && approvals.get(k) === fxHash(join(root, variantPath(key)));
+        const computed: Tier = score ? tierOf(score.scores, escalated, rules, approved) : 'unrated';
         const o = overrides.get(k);
         const e: TierEntry = {
           id: key.id,
@@ -228,6 +257,7 @@ export function computeTiers(root: string, rules: RulesWithTiers = loadTierRules
           source: score?.source ?? null,
           file: score?.file ?? null,
           escalated,
+          approved,
           stale: !!score?.fxHash && score.fxHash !== fxHash(join(root, variantPath(key))),
         };
         if (o && o.tier !== computed) e.computed = computed;
@@ -252,7 +282,8 @@ export function tiersJson(lib: TierLibrary, rules: RulesWithTiers): string {
       source: 'Claude, 06.12: nobody set these thresholds (tools/factory/rules.json "tiers")',
       S: `mean >= ${rules.tiers.S.minMean.toFixed(1)} and no criterion below ${rules.tiers.S.minEach}`,
       A: `the critic pass rule: mean >= ${rules.critic.minMean.toFixed(1)}, each >= ${rules.critic.minEach}, readability and technical >= ${rules.critic.minReadabilityTechnical}`,
-      B: `not A (failed or escalated), mean >= ${rules.tiers.B.minMean.toFixed(1)}; ships marked B`,
+      B: `not A (failed, or escalated and not owner-approved), mean >= ${rules.tiers.B.minMean.toFixed(1)}; ships marked B`,
+      escalatedApproved: `owner-approved escalated (picks/escalated.yaml): S as above; A mean >= ${(rules.tiers.approvedA?.minMean ?? APPROVED_A_MIN_MEAN).toFixed(1)} (guess, Claude); B mean >= ${rules.tiers.B.minMean.toFixed(1)}; else C`,
       C: `mean below ${rules.tiers.B.minMean.toFixed(1)}; hidden by default`,
       unrated: 'no Opus critic review',
     },

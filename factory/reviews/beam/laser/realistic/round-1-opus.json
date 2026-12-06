@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:10:18.841Z",
+  "critic": "opus",
+  "fxHash": "6a48e5455fa5f6b996c8e74990c1466c6b6ca6da6c1548190828b70e84213a52",
+  "key": {
+    "id": "beam/laser",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/laser",
+    "fixes": [
+      {
+        "change": "Replace the uniform saturated red tube (frames 3-7) with a white-hot thin core and a narrower desaturated falloff with noise breakup, so it is not a flat cylinder.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Remove the vertical white ellipse hanging below the hit point in frame 2 (wrong axis, detached) and fade the beam instead of leaving a thin flat line in frame 7.",
+        "criterion": "technical",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Frame 2 has a vertical white ellipse detached below the hit point. The beam in frames 3-6 is a uniform saturated red tube, then collapses to a thin flat line in frame 7. Contact sparks and rising smoke (frames 3-11) work well.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

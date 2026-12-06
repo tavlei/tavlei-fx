@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-06T11:18:08.240Z",
+  "critic": "opus",
+  "fxHash": "d6089f8783c8770f5e7e9db5549041cbcf3853339732994b038c314bdd54c247",
+  "key": {
+    "id": "projectile/missile",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/missile",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The fireball in frames 6-7 is now a turbulent flipbook with soot and ember cracks instead of a smooth orange ball, and the frame 5 flash is short and sits at the contact point. Trail, sparks, fireball and smoke that fades to empty by frame 12 make a full layer set; the fireball is somewhat dim on the dark sheet (frame 6).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
