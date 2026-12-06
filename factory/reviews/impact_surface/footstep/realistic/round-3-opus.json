@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:15:54.990Z",
+  "critic": "opus",
+  "fxHash": "f26907e060de5d32a01beb0d1ec9f9ccffcfd7f63e506da0539f606fc9dac354",
+  "key": {
+    "id": "impact_surface/footstep",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/footstep",
+    "fixes": [
+      {
+        "change": "the v6 dust kick shows a hard flat bottom cut and sprite edges in frames 1-8; add depth fade and a soft-masked lower edge",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "scale the kick down and darken it: the cream dust is as bright and as large as a ground slam (frames 3-7), out of tier for a basic footstep",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "The new dust kick is far bigger and brighter than a basic footstep warrants and fills a large area in bright cream (frames 3-7). Its lower edge is cut by a hard flat line, with visible sprite edges, in frames 1-8. The dark chips are now visible (frames 2-7), but the dust leaves a blurry smudge with a faint ring at its right end in frames 9-12.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
