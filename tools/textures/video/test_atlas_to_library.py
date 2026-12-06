@@ -78,3 +78,12 @@ def test_shrink_keeps_alpha_and_coarsens_colour():
     assert out[0, 1, :3].tolist() == [202, 6, 254]  # 64 levels, centred in each step
     assert all(abs(int(a) - int(b)) <= 2 for a, b in zip(out[0, 1, :3], px[0, 1, :3]))
     assert al.shrink(px, rgb_bits=8)[0, 1].tolist() == [201, 7, 255, 200]
+
+
+def test_grey_keeps_luma_and_alpha_and_drops_hue():
+    px = np.array([[[200, 220, 255, 128], [10, 20, 40, 255], [0, 0, 0, 0]]], dtype=np.uint8)
+    g = al.grey(px)
+    assert (g[..., 0] == g[..., 1]).all() and (g[..., 1] == g[..., 2]).all()  # no hue left
+    assert (g[..., 3] == px[..., 3]).all()  # alpha untouched
+    luma = 0.2126 * px[..., 0] + 0.7152 * px[..., 1] + 0.0722 * px[..., 2]
+    assert np.abs(g[..., 0].astype(float) - luma).max() <= 1.0  # brightness kept
