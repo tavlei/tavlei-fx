@@ -46,6 +46,36 @@ const readBody = (req: IncomingMessage): Promise<string> =>
     req.on('error', fail);
   });
 
+/** Sends a png/gif/mp4 under `root` (404 outside it), with byte ranges: Safari (iPhone) plays an mp4 only when the server answers them. */
+export function sendMedia(req: IncomingMessage, res: ServerResponse, root: string, rel: string): void {
+  const abs = resolve(root, rel);
+  const ext = abs.slice(abs.lastIndexOf('.')).toLowerCase();
+  if (!abs.startsWith(resolve(root) + sep) || !MIME[ext] || !isFile(abs)) {
+    res.statusCode = 404;
+    return void res.end('not found');
+  }
+  res.setHeader('content-type', MIME[ext]!);
+  res.setHeader('cache-control', 'no-store');
+  res.setHeader('accept-ranges', 'bytes');
+  const size = statSync(abs).size;
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+  if (range && (range[1] || range[2])) {
+    const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start > end || start >= size) {
+      res.statusCode = 416;
+      res.setHeader('content-range', `bytes */${size}`);
+      return void res.end();
+    }
+    res.statusCode = 206;
+    res.setHeader('content-range', `bytes ${start}-${end}/${size}`);
+    res.setHeader('content-length', String(end - start + 1));
+    return void createReadStream(abs, { start, end }).pipe(res);
+  }
+  res.setHeader('content-length', String(size));
+  return void createReadStream(abs).pipe(res);
+}
+
 /** `/api/pick/list` (candidates + counts), `/api/pick/verdict` (POST), `/api/pick/media/<rel>` (png/gif under outRoot). */
 export function createPickHandler(opts: PickOptions): (req: IncomingMessage, res: ServerResponse, next: () => void) => void {
   const file = join(opts.repo, 'picks', `${opts.batch}.yaml`);
@@ -68,33 +98,7 @@ export function createPickHandler(opts: PickOptions): (req: IncomingMessage, res
       } catch {
         return json(res, 400, { error: 'bad path' });
       }
-      const abs = resolve(opts.outRoot, rel);
-      const ext = abs.slice(abs.lastIndexOf('.')).toLowerCase();
-      if (!abs.startsWith(resolve(opts.outRoot) + sep) || !MIME[ext] || !isFile(abs)) {
-        res.statusCode = 404;
-        return void res.end('not found');
-      }
-      res.setHeader('content-type', MIME[ext]!);
-      res.setHeader('cache-control', 'no-store');
-      res.setHeader('accept-ranges', 'bytes');
-      // Byte ranges: Safari (iPhone) plays an mp4 only when the server answers them.
-      const size = statSync(abs).size;
-      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
-      if (range && (range[1] || range[2])) {
-        const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
-        const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
-        if (start > end || start >= size) {
-          res.statusCode = 416;
-          res.setHeader('content-range', `bytes */${size}`);
-          return void res.end();
-        }
-        res.statusCode = 206;
-        res.setHeader('content-range', `bytes ${start}-${end}/${size}`);
-        res.setHeader('content-length', String(end - start + 1));
-        return void createReadStream(abs, { start, end }).pipe(res);
-      }
-      res.setHeader('content-length', String(size));
-      return void createReadStream(abs).pipe(res);
+      return sendMedia(req, res, opts.outRoot, rel);
     }
 
     if (p === '/api/pick/verdict' && req.method === 'POST') {
