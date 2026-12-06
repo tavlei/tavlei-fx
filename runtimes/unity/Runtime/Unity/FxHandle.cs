@@ -183,8 +183,19 @@ namespace Tavlei.Fx
             for (var i = 0; i < systems.Length; i++)
                 if (fx.Emitters[i].Collision != null) particles = Modules.Collision.KeepAboveGround(systems[i], fx.Emitters[i], particles);
             for (var i = 0; i < systems.Length; i++) particles = lifeValues[i].Apply(step, particles);
+            var fired = false;
             for (var i = 0; i < systems.Length; i++)
-                if (deaths[i] != null) particles = deaths[i].After(particles);
+                if (deaths[i] != null)
+                {
+                    particles = deaths[i].After(particles);
+                    fired |= deaths[i].Fired;
+                }
+            // death sub particles are born after this step's over-life values were written, and Unity's colour / size
+            // modules are off while the handle drives: without their values now they draw one frame at the start colour
+            // (white x intensity, alpha 1). Apply is idempotent for the sub's older particles.
+            if (fired)
+                for (var i = 0; i < systems.Length; i++)
+                    if (fx.Emitters[i].Sub) particles = lifeValues[i].Apply(step, particles);
             for (var i = 0; i < systems.Length; i++)
                 if (drawOrder[i] != null) particles = drawOrder[i].Apply(particles);
             var events = play.Advance(step);

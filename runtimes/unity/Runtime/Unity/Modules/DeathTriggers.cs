@@ -19,6 +19,9 @@ namespace Tavlei.Fx.Modules
         ParticleSystem.Particle[] kept;
         int count;
 
+        /// <summary>The last <see cref="After"/> fired at least one death sub emitter.</summary>
+        public bool Fired { get; private set; }
+
         DeathTriggers(ParticleSystem ps, int[] entries, bool ground)
         {
             this.ps = ps;
@@ -52,6 +55,7 @@ namespace Tavlei.Fx.Modules
         /// that are gone. <paramref name="buf"/> is scratch; returns it, grown when needed.</summary>
         public ParticleSystem.Particle[] After(ParticleSystem.Particle[] buf)
         {
+            Fired = false;
             if (count == 0) return buf;
             if (buf == null || buf.Length < ps.main.maxParticles) buf = new ParticleSystem.Particle[ps.main.maxParticles];
             var n = ps.GetParticles(buf);
@@ -73,6 +77,7 @@ namespace Tavlei.Fx.Modules
                     }
                 }
                 foreach (var k in entries) ps.TriggerSubEmitter(k, ref p);
+                Fired = true;
             }
             count = 0;
             return buf;

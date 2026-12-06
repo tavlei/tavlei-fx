@@ -102,5 +102,49 @@ namespace Tavlei.Fx.Testbed.Tests
         {
             Assert.AreEqual(0, Pops(Drops(0.1, 0.5, 0), new Vector3(0, 1, 0), 40, out _));
         }
+
+        /// <summary>A death-spawned "pop" is drawn with its own ramp from its first frame, not white: the handle fires death
+        /// sub emitters after it wrote the step's over-life colours, and Unity's colour module is off while it drives,
+        /// so a new sub particle kept its start colour (white x intensity, alpha 1) for one frame (web: the same,
+        /// sub-emitters.ts lookAtSpawn). Pop ramp: constant dark red at alpha 0.5.</summary>
+        [Test]
+        public void A_death_spawned_particle_has_its_ramp_colour_on_its_first_frame()
+        {
+            var json = DropsJson(0, 0, 0, 0.25, 1);
+            var drop = (JObject)json["emitters"][0];
+            drop["loop"] = true;
+            drop["rate"] = 20;
+            drop["bursts"] = new JArray();
+            drop["velocity"] = JArray.Parse("[0,0,0]");
+            drop.Remove("collision");
+            var pop = (JObject)json["emitters"][1];
+            pop["bursts"] = JArray.Parse("[{\"time\":0,\"count\":2}]");
+            pop["colorOverLifetime"] = JArray.Parse("[{\"t\":0,\"color\":\"#800000\",\"a\":0.5},{\"t\":1,\"color\":\"#800000\",\"a\":0.5}]");
+            var fx = FxirParser.Parse(json.ToString());
+            var at = new Vector3(0, 5, 0);
+            var h = FxPlayer.Play(fx, at, at);
+            try
+            {
+                ParticleSystem ps = null;
+                foreach (var s in h.GameObject.GetComponentsInChildren<ParticleSystem>(true)) if (s.name == "pop") ps = s;
+                Assert.IsNotNull(ps);
+                var buf = new ParticleSystem.Particle[64];
+                var seen = 0;
+                for (var i = 0; i < 60; i++)
+                {
+                    h.Step(OrbFixture.Dt);
+                    var n = ps.GetParticles(buf);
+                    for (var k = 0; k < n; k++)
+                    {
+                        Color c = buf[k].GetCurrentColor(ps);
+                        Assert.Less(c.g, 0.01f, $"step {i}: pop {k} is white ({c})");
+                        Assert.AreEqual(0.5f, c.a, 0.01f, $"step {i}: pop {k} alpha");
+                        seen++;
+                    }
+                }
+                Assert.Greater(seen, 20);
+            }
+            finally { Object.DestroyImmediate(h.GameObject); }
+        }
     }
 }
