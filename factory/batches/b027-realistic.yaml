@@ -194,8 +194,8 @@ jobs:
       id: weather/fog
       style: realistic
     renderedHash: 45b2b40a8cfd43a5020d2100be5c4bc74671c50ac6c53be1102bbeaaa9569006
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - status/wet:water:realistic:basic
     checks:
