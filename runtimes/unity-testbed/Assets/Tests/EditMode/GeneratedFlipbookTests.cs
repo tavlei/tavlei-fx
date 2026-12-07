@@ -5,7 +5,8 @@ using UnityEngine;
 
 namespace Tavlei.Fx.Testbed.Tests
 {
-    /// <summary>The published effects that play generated flipbooks (textures/flipbooks/, copied into Resources by
+    /// <summary>The published effects that play generated flipbooks (textures/flipbooks/ at 1024, or the procedural burst
+    /// atlases in textures/procedural/ at 2048, copied into Resources by
     /// <c>npm run fx:build</c>): they load from Resources, build, bind the atlas and the sheet grid, and play.</summary>
     public class GeneratedFlipbookTests
     {
@@ -69,7 +70,10 @@ namespace Tavlei.Fx.Testbed.Tests
             var sheets = 0;
             foreach (var em in fx.Emitters)
             {
-                if (em.Render.Texture == null || !em.Render.Texture.IsFile || !em.Render.Texture.File.StartsWith("textures/flipbooks/")) continue;
+                if (em.Render.Texture == null || !em.Render.Texture.IsFile) continue;
+                var file = em.Render.Texture.File;
+                var procedural = file.StartsWith("textures/procedural/");
+                if (!file.StartsWith("textures/flipbooks/") && !procedural) continue;
                 sheets++;
                 ParticleSystem ps = null;
                 foreach (var p in go.GetComponentsInChildren<ParticleSystem>(true)) if (p.name == em.Id) ps = p;
@@ -80,7 +84,7 @@ namespace Tavlei.Fx.Testbed.Tests
                 Assert.AreEqual(em.TextureSheet.Rows, tsa.numTilesY, em.Id + " rows");
                 var tex = ps.GetComponent<ParticleSystemRenderer>().sharedMaterial.GetTexture("_BaseMap");
                 Assert.IsNotNull(tex, em.Id + " atlas");
-                Assert.AreEqual(1024, tex.width, em.Id + " atlas size");
+                Assert.AreEqual(procedural ? 2048 : 1024, tex.width, em.Id + " atlas size");
             }
             Assert.Greater(sheets, 0, "uses a generated flipbook");
 
