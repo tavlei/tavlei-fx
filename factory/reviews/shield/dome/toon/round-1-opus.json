@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T16:49:42.423Z",
+  "at": "2026-12-07T13:44:02.672Z",
   "critic": "opus",
-  "fxHash": "a621c10c98ecffa0bdb1a5ad21c52d2084bd3910238eb7d30e4dbbb6cca56e61",
+  "fxHash": "158de6462258a8200c99f359dd452df99bb9380f9bfb40ea3165d1c7f23464df",
   "key": {
     "id": "shield/dome",
     "style": "toon"
@@ -12,30 +12,30 @@
     "effect_id": "shield/dome",
     "fixes": [
       {
-        "change": "Intro (frames 1-2) and break (frames 9-10) use a streaky noise dissolve with soft horizontal smears, and the body has a glossy specular highlight (frames 3-8): replace the intro with a scale pop (0.6 -> 1.1 -> 1.0 over 3 frames) and the break with shards plus shrink-out, no dissolve; make the highlight a flat 1-band crescent.",
-        "criterion": "style_fidelity",
-        "layer": "fresnel_rim"
-      },
-      {
-        "change": "Dissolve leaves soft stripe fragments floating (frame 10) and the dome vanishes between 11 and 12 as shards only: remove the stripe pieces; let the shards shrink to 0 over frames 10-12.",
-        "criterion": "technical",
-        "layer": "dome"
-      },
-      {
-        "change": "Soft ground glow and inner gradient are smooth (frames 1-8 dark): step the ground glow into 2 bands at low alpha and keep the interior a single flat band so the rim is the brightest part.",
+        "change": "Give the rim a darker outer band so it holds on the light bg, where the dome is a faint lilac outline (f3-f11)",
         "criterion": "value_colour",
-        "layer": "glow"
+        "layer": "ring"
+      },
+      {
+        "change": "Add a soft inner fill band or hex pattern so the hold (f3-f9) is not just an empty ring",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Hold the shatter (f11-f12) a beat longer with shards falling under gravity",
+        "criterion": "timing_weight",
+        "layer": "core"
       }
     ],
     "light_bg_ok": true,
-    "mean": 6.2,
-    "notes": "Hold phase reads as a bubble shield with a bold rim on both backgrounds (frames 3-8). The intro uses the streaky dissolve (frames 1-2) and the break leaves dissolve stripes (frame 10); glossy highlight and smooth glow push it away from toon.",
+    "mean": 6.8,
+    "notes": "A banded purple dome pops on with a flash (f1-f2), holds as a hard-rimmed bubble with drifting motes (f3-f10), flickers (f10) and shatters into shards (f11-f12); the lifecycle is clear and on-style. On the light bg the dome is a faint lilac outline (f3-f11), and the hold is mostly an empty ring.",
     "round": 1,
     "scores": {
       "layering_richness": 7,
       "readability": 7,
-      "style_fidelity": 5,
-      "technical": 5,
+      "style_fidelity": 7,
+      "technical": 7,
       "timing_weight": 7,
       "value_colour": 6
     },
@@ -47,7 +47,7 @@
       },
       {
         "check": "hard edges",
-        "ok": false
+        "ok": true
       },
       {
         "check": "smoke is alpha and flat-banded",
@@ -55,10 +55,18 @@
       },
       {
         "check": "no smooth gradient cores",
-        "ok": false
+        "ok": true
       },
       {
         "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
         "ok": true
       }
     ],

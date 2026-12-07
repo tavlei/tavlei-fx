@@ -132,38 +132,6 @@ jobs:
     rounds: 2
     state: passed
   - cells:
-      - shield/dome:arcane:toon:defensive
-    checks:
-      - detail: valid FXIR
-        name: schema
-        status: pass
-      - detail: within the pc budget (guess)
-        name: budget
-        status: pass
-      - detail: all phases entered; hit n/a (compound)
-        name: phases
-        status: pass
-      - detail: 12 frames byte-identical
-        name: determinism
-        status: pass
-      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.002
-        name: seam
-        status: pass
-      - detail: 12 frames clear of the 2 px edge margin (guess)
-        name: bounds
-        status: pass
-      - detail: "peak frame_01.png: coverage 21.00% on light vs 21.06% on dark (need >=
-          0.5 x, guess)"
-        name: silhouette
-        status: pass
-    filterRejects: 0
-    key:
-      id: shield/dome
-      style: toon
-    renderedHash: 9218e8845c68eeefc5fbe42393b121989eefc7bf2e2a4615fb75d6e94e311a34
-    rounds: 3
-    state: escalated
-  - cells:
       - weapon_trail/motion_blur:physical:toon:basic
     checks:
       - detail: valid FXIR
