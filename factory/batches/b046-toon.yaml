@@ -1,0 +1,69 @@
+v: 1
+batch: b046-toon
+branch: fx/b046-toon
+created: 2026-12-07T12:47:34.064Z
+jobs:
+  - cells:
+      - world_ui/range_ring:neutral:toon:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.000
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_04.png: coverage 3.79% on light vs 6.81% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: world_ui/range_ring
+      style: toon
+    renderedHash: 475e582f1e614deb80e55f6966d683784db3e135a30492d85ad01e898b6ac4d6
+    rounds: 0
+    state: critic
+  - cells:
+      - celebration/streamers:neutral:toon:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_03.png: coverage 2.38% on light vs 2.38% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: celebration/streamers
+      style: toon
+    renderedHash: 993ee60a8eb9a3361d38e2b9e542cdb1e8f780f967195a79bb9e939af907263f
+    rounds: 0
+    state: critic
+localFilter: on
+style: toon
