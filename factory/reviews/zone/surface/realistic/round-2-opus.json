@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:57:52.280Z",
+  "critic": "opus",
+  "fxHash": "89ea37547d083be89a9bc2bc5e43ec20c8e1d4fb244c8be818d3d43b599f000b",
+  "key": {
+    "id": "zone/surface",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/surface",
+    "fixes": [
+      {
+        "change": "vary the crack glow (hot near the flames, dim and broken further out), and replace the grey alpha patch with textured scorch so it does not read as a smudge on the light background",
+        "criterion": "value_colour",
+        "layer": "decal"
+      },
+      {
+        "change": "scatter the flames asymmetrically at varied sizes and lifetimes so they appear and die in different places",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "elements: give each one its own surface motion (frost creep, bubbling, ripples, drifting vapour) instead of a static tinted stain",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "The burning-ground decal with lava cracks is a big step up (frames 2-11), but the cracks are thin, evenly bright neon lines, and the three flames sit in the same near-symmetric triangle in every frame (frames 3-10). On the light sheet the decal is a flat grey patch with hard-edged white holes (frames 2-11). The ice, poison, nature and water variants are the same stain shape, only tinted, with almost no motion (frames 2-11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

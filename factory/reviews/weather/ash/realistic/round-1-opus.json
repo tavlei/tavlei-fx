@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:57:54.236Z",
+  "critic": "opus",
+  "fxHash": "a34321a76765951e4512ad08417ecf1484f1e5008d5bee213aeaf4ac5b8ccd22",
+  "key": {
+    "id": "weather/ash",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/ash",
+    "fixes": [
+      {
+        "change": "make the flakes soft-edged, mostly light grey to grey-brown with only a few dark ones, and vary their size and aspect; add flutter (sideways sway) in place of a straight fall",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "lower the opacity of the far flakes so value falls with depth; dark flakes only near the camera",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "replace the horizontal haze bands with one large, slowly panning noise quad of warm smoke haze",
+        "criterion": "layering_richness",
+        "layer": "distortion"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The steady screen-wide fall reads as ash: depth from a few large blurred flakes, small ember streaks and drifting haze (frames 1-12), and the loop holds. But the flakes are hard-edged dark blots that are almost all the same tone and shape, so on the light sheet they look like ink spatter (frames 1-12). The haze is rigid horizontal bands that repeat (frames 2-9).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

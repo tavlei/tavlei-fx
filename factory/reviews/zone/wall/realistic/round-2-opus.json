@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:57:53.271Z",
+  "critic": "opus",
+  "fxHash": "6c485aa6a0dad893b55d9875959d40f82b428ceb343170ab2e9a4aecd9f4433d",
+  "key": {
+    "id": "zone/wall",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/wall",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The ring now has a white-yellow root inside the flames, rising dark soot and embers (frames 2-11), and it reads clearly on both backgrounds. Minor issues: some soot wisps above the ring have flat, hard edges on the light sheet (frames 3-7), and the poison and nature elements are a near-neon green (frames 2-11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
