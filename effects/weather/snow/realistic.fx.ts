@@ -1,7 +1,7 @@
 // weather/snow, realistic (ice; idle): a steady snowfall over the whole view, in three depths, with a gust rhythm.
 // Far: a sheet of fine faint flakes across the whole frame (circle shape, a vertical disc wider than the view). Mid: the
 // body of the snowfall, clump flakes (procedural textures/procedural/snow_flake.png: one soft white body with a faint
-// faint edge, no ring, tinted pale ice blue so they read on a dark and a light ground) on a slow noise sway,
+// soft near-white fleck, slightly darker cool core, no rim, so they read on a dark and a light ground) on a slow noise sway,
 // filling the view top to bottom. Near: a few big out-of-focus flakes falling faster past the camera
 // (snow_flake_soft.png, the same clump blurred), faint so they frame the view and never hide it. Gusts: twice per loop
 // the wind builds over a few frames, blows thin streaks of flakes sideways in the same direction the snow drifts, and
@@ -15,9 +15,9 @@ import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** taxonomy/element.yaml ice ramp (#0c2438 #2a6f9c #5ec4e6 #b5ebf7 #f2fcff) as a cool cast on snow: the flake body a
- * pale ice blue (between the ramp's two pale keys), a soft dot with no ring: near-white on a dark ground, a cool blue
- * fleck on a light one, never grey ash. The far sheet and gust streaks a step cooler and deeper. */
-const FLAKE = '#7c9cc4';
+ * near-white with a faint cool tint, a small soft fleck with no rim: bright on a dark ground, a faint grey-blue fleck
+ * on a light one (the texture's slightly darker core), never a blue disc or grey ash. The far sheet and gust streaks a step cooler and deeper. */
+const FLAKE = '#a4b6c9';
 const FAR = '#7c96b0';
 const GUST = '#6e88a4';
 const NEAR = '#7a8c9e';
@@ -65,15 +65,15 @@ const emitters: Emitter[] = [
     shape: { type: 'circle', radius: 4.2 }, space: 'world', velocity: FALL, noise: SWAY,
     colorOverLifetime: fadeLine(FAR, 0.8),
     render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
-  }, 520),
+  }, 480),
   // Mid volume: the body of the snowfall, clump flakes tumbling through the space around the target.
   ...both({
-    id: 'mid', anchor: 'source', loop: true, rate: 260, bursts: [], maxParticles: 1700,
+    id: 'mid', anchor: 'source', loop: true, rate: 240, bursts: [], maxParticles: 1500,
     lifetime: [3.5, 5.5], speed: [0, 0.08], size: [0.1, 0.14], rotation: [0, 360],
     shape: { type: 'sphere', radius: 3.8 }, space: 'world', velocity: [0.2, -0.6, 0], noise: SWAY,
     colorOverLifetime: fadeLine(FLAKE, 0.88),
     render: { mode: 'billboard', texture: FLAKE_TEX, blend: 'alpha', intensity: 1 },
-  }, 520),
+  }, 480),
   // Gusts: thin streaks of flakes blown to the right, twice per loop, building and dying over a few frames.
   {
     id: 'gust', phase: 'loop', anchor: 'source', loop: true, rate: 0, bursts: gustBursts(1.2), maxParticles: 500,

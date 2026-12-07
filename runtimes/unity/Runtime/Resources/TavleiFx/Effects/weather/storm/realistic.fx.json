@@ -72,22 +72,22 @@
           "t": 0
         },
         {
-          "a": 0.22,
+          "a": 0.34,
           "color": "#cfe0ff",
           "t": 0.08
         },
         {
-          "a": 0.06,
+          "a": 0.1,
           "color": "#8fa8ff",
           "t": 0.25
         },
         {
-          "a": 0.18,
+          "a": 0.28,
           "color": "#cfe0ff",
           "t": 0.4
         },
         {
-          "a": 0.04,
+          "a": 0.06,
           "color": "#8fa8ff",
           "t": 0.6
         },
@@ -1038,6 +1038,60 @@
         -6.8,
         -3.92,
         -12.8
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7000000000000001
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "flicker_bolt_at",
+      "lifetime": 0.25,
+      "loop": true,
+      "maxParticles": 1,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "far_bolt_rim",
+          "trigger": "death"
+        },
+        {
+          "emitter": "far_bolt",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -2.4,
+        -3.92,
+        -16.8
       ]
     },
     {

@@ -98,7 +98,7 @@ const emitters: Emitter[] = [
   carrier('flicker_at', FLICKER_AT, FLICKER_POS, ['glow']),
   flash('glow', {
     lifetime: 0.5, size: 2.0, rotation: [0, 360],
-    colorOverLifetime: g([0, L[2], 0], [0.08, L[3], 0.22], [0.25, L[2], 0.06], [0.4, L[3], 0.18], [0.6, L[2], 0.04], [1, L[1], 0]),
+    colorOverLifetime: g([0, L[2], 0], [0.08, L[3], 0.34], [0.25, L[2], 0.1], [0.4, L[3], 0.28], [0.6, L[2], 0.06], [1, L[1], 0]),
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, material: 'cloud', order: -1 },
   }),
   // Far sheet: faint short streaks across the whole frame.
@@ -158,6 +158,9 @@ const emitters: Emitter[] = [
   }),
   // Far strike: a smaller, fainter bolt far back at the left, one flicker, so the two strikes differ in scale and place.
   carrier('far_bolt_at', FAR_BOLT_AT, FAR_BOLT_POS, ['far_bolt_rim', 'far_bolt']),
+  // Early in the loop the cloud flicker also drops a thin far strike, so the loop has three beats: a far flicker, the
+  // big near crack, a far echo.
+  carrier('flicker_bolt_at', FLICKER_AT + 0.05, [-0.6, -0.98, -4.2], ['far_bolt_rim', 'far_bolt']),
   flash('far_bolt_rim', {
     lifetime: 0.7, size: 0.6, velocity: [-0.02, -0.3, 0],
     colorOverLifetime: g([0, RIM, 0.85], [0.2, RIM, 0.35], [0.35, RIM, 0.8], [1, RIM, 0]),

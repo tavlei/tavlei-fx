@@ -82,13 +82,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.851, coverageRatio 0.942, histDistance 0.167
+      - detail: gridIou 0.860, coverageRatio 0.939, histDistance 0.090
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 7.26% on light vs 13.67% on dark (need >=
+      - detail: "peak frame_08.png: coverage 5.52% on light vs 8.14% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -96,9 +96,9 @@ jobs:
     key:
       id: environment_loop/steam_vent
       style: realistic
-    renderedHash: bbc34531297de59ed01f075d00afeb37e8e1e148946217332d0d20f87a2c71aa
+    renderedHash: 9fd1b5ba7367fecb5c292cf006fa4f7eea786fbb31805afc42b83d1e5a44a4da
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - environment_loop/waterfall:water:realistic:idle
     checks:
@@ -217,15 +217,15 @@ jobs:
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_06.png: coverage 9.63% on light vs 16.13% on dark (need >=
+      - detail: "peak frame_06.png: coverage 9.55% on light vs 16.07% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 3
+    filterRejects: 4
     key:
       id: weather/storm
       style: realistic
-    renderedHash: be49fa63f17431fa8b6085396b6657daceac9857a1c6effbfdcc457e5e2daede
+    renderedHash: 29d1c2e36339cd34a4d4139f63edd8ee3989dc86817781551c98b0c2f20826d0
     rounds: 1
     state: briefed
   - cells:
@@ -307,13 +307,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.578, coverageRatio 0.844, histDistance 0.029
+      - detail: gridIou 0.506, coverageRatio 0.899, histDistance 0.031
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_09.png: coverage 10.43% on light vs 15.96% on dark (need >=
+      - detail: "peak frame_10.png: coverage 9.48% on light vs 16.15% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -321,8 +321,8 @@ jobs:
     key:
       id: weather/snow
       style: realistic
-    renderedHash: df67f4a4c1a64bc5066b14d3fe084d2d09af33c427c982115792ed64732dde7d
+    renderedHash: ebbbf551563dc91d84ab0af2fd3b60087060c8db78e88a4321b77d25962fc0df
     rounds: 2
-    state: briefed
+    state: critic
 localFilter: on
 style: realistic

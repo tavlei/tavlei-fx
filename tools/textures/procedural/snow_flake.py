@@ -2,8 +2,8 @@
 
 Two 64 x 64 sprites: a soft, slightly irregular clump of snow as a falling flake reads at game distance (a few fused
 crystals, not a six-pointed star): several overlapping soft lobes around an off-centre heart. Value only (greyscale
-RGB, straight alpha): one soft white body with a faint darker edge band (no ring), so the particle colour gives the
-hue and the flake keeps a thin edge that still reads on a light background. The second sprite (snow_flake_soft.png) is the same clump out
+RGB, straight alpha): one soft near-white body, a little darker at its core and softer at its edge (no rim), so the
+particle colour gives the hue and the flake reads as a faint grey-blue fleck on a light background. The second sprite (snow_flake_soft.png) is the same clump out
 of focus, for flakes close to the camera: the outline blurred into a soft lump of one mid value.
 
   python tools/textures/procedural/snow_flake.py   # writes textures/procedural/snow_flake.png and snow_flake_soft.png
@@ -31,17 +31,15 @@ def main() -> None:
             r, th = math.hypot(u, v), math.atan2(v, u)
             edge = 0.3 * (1 + sum(amp * math.sin(k * th + ph) for k, amp, ph in harm))
             # Density: 1 inside, a soft falloff across the outline.
-            dens = min(1.0, max(0.0, (edge - r) / 0.06 + 0.45))
+            dens = min(1.0, max(0.0, (edge - r) / 0.04 + 0.5))
             if dens < 0.01:
                 px[x, y] = (255, 255, 255, 0)
                 continue
-            # One soft white body (no bright heart inside a darker halo: that reads as a ring) with a faint darker edge
-            # only in the outermost band, so the flake is white on a dark ground and keeps a thin cool edge on a light one.
+            # One soft near-white body with no rim: a slightly darker cool core fading out to a lighter, softer edge, so
+            # the flake is a soft bright fleck on a dark ground and a faint grey-blue fleck on a light one (no outline).
             depth = min(1.0, max(0.0, (edge - r) / edge))
-            rim = min(1.0, max(0.0, 1 - depth / 0.5))
-            rim = rim * rim * (3 - 2 * rim)
-            a = min(1.0, dens * 1.25)
-            val = 1.0 - 0.45 * rim + 0.04 * (-u - v)
+            a = min(1.0, dens * 1.1)
+            val = 1.0 - 0.12 * depth * depth
             g = round(255 * min(1.0, max(0.0, val)))
             px[x, y] = (g, g, g, round(255 * a))
     OUT.mkdir(parents=True, exist_ok=True)
