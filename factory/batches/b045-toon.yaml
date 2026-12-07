@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: screen/poison_haze
       style: toon
     renderedHash: a5a9bace5b085c03f6a34e4a627a40548f24e791133901b6f40379ca2adc7bde
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - screen/rain_lens:water:toon:basic
     checks:
@@ -59,12 +60,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: screen/rain_lens
       style: toon
     renderedHash: 2e21392dd2f5cc43e930ba15e6e33e9a57b7cdc4f73ba0efbf00613533e60d18
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - telegraph/charge_path:neutral:toon:idle
     checks:
@@ -90,12 +92,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: telegraph/charge_path
       style: toon
     renderedHash: c103a18bf2568c0a91320cc8ef15d7c627000b7875b9a1e4268888e73b30d2e1
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - telegraph/donut:neutral:toon:idle
     checks:
@@ -121,12 +124,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: telegraph/donut
       style: toon
     renderedHash: 182e611f6cb3a3b5d9f67625b93c8cced89c8de16f323122c5b07cdc9dc96d14
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - status/empower:neutral:toon:basic
     checks:
@@ -152,12 +156,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/empower
       style: toon
     renderedHash: 114fbf9259324986995c428408de3eebc7a2f1471f87973dfad93e9fc3ac85d7
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/marked:neutral:toon:basic
     checks:
@@ -183,12 +188,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/marked
       style: toon
     renderedHash: 33068f3f76f2b18c42ac9135930d2e4ed5d33f632a6bf10dda330697feca89ef
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/taunt:neutral:toon:basic
     checks:
@@ -214,12 +220,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/taunt
       style: toon
     renderedHash: 755233c8d49c94be88246b9a43a50cc137b4a5ff55f389dfb98b18776fe51d58
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - world_ui/capture_point:neutral:toon:idle
     checks:
@@ -245,12 +252,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: world_ui/capture_point
       style: toon
     renderedHash: 5b553f0146926c50b9f8704b434eab8cd82058b76fa99d8b2c060662ecf4f521
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - world_ui/interact_glint:neutral:toon:idle
     checks:
@@ -276,12 +284,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: world_ui/interact_glint
       style: toon
     renderedHash: 05e647838aefa5895894c5376f4f24285f719a8aac9716fc2f7fd47fca2d95e6
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - world_ui/move_order:neutral:toon:idle
     checks:
@@ -307,11 +316,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: world_ui/move_order
       style: toon
     renderedHash: 148c26099fb8900c9e500caa99f0856030d0b37992f0959d8c22d18c03103536
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon

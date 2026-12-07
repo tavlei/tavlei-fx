@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:22:39.370Z",
+  "critic": "opus",
+  "fxHash": "5b553f0146926c50b9f8704b434eab8cd82058b76fa99d8b2c060662ecf4f521",
+  "key": {
+    "id": "world_ui/capture_point",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/capture_point",
+    "fixes": [
+      {
+        "change": "In frame 8 a fill wedge sticks out past the outer ring at the lower right, and frame 12 shows a tiny dot speck at the centre: clamp the fill segments to the ring band and remove the centre speck.",
+        "criterion": "technical",
+        "layer": "fill_segments"
+      },
+      {
+        "change": "The fill wedges are a dull grey-blue close to the ring band (frames 2-8), so progress is hard to read; make the filled segments clearly lighter (near-white core band) and the empty ones darker.",
+        "criterion": "value_colour",
+        "layer": "fill_segments"
+      },
+      {
+        "change": "After the capture flash (frames 9-10) the ring jumps through a scalloped inner shape in frame 11 to empty in frame 12: make the reset a clean 2-3 frame drain instead.",
+        "criterion": "timing_weight",
+        "layer": "reset"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The ring and sweeping fill read as a capture zone on both backgrounds, and the completion flash in frame 9 with ripple in frame 10 has punch. A wedge escapes the ring in frame 8 and the centre has a speck in frame 12; the fill contrast in frames 2-8 is low.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

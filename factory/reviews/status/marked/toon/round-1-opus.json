@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:22:35.319Z",
+  "critic": "opus",
+  "fxHash": "33068f3f76f2b18c42ac9135930d2e4ed5d33f632a6bf10dda330697feca89ef",
+  "key": {
+    "id": "status/marked",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/marked",
+    "fixes": [
+      {
+        "change": "The ring periodically goes semi-transparent and doubles: frames 7 and 12 show a washed-out ring with ghost pips, frame 8 a bigger ring over faded pips; on the light background this shows as a grey muddy halo. Keep one opaque ring and pulse it with a hard 1-2 frame scale bump instead of crossfading two instances.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Between the intro (frames 1-2) and the end there is no secondary motion besides the pulse: add 2-3 small hard stars orbiting or ticking on the pips every loop.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "The pointer arrow is static in frames 3-12: give it a small bob (2-4 px) in step with the ring pulse.",
+        "criterion": "timing_weight",
+        "layer": "pointer"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "The reticle with pointer reads clearly as 'marked' on both backgrounds and the intro flash in frame 1 is strong. The loop crossfades two ring instances (frames 7, 8, 12), giving ghost pips and a grey halo on the light sheet.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
