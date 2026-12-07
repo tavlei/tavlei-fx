@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:11.417Z",
+  "critic": "opus",
+  "fxHash": "be3ee8a543dfbaaea4f760595b3aa522421c7e1503dadbdc962cd87ba27282d8",
+  "key": {
+    "id": "explosion/concussion",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/concussion",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Round-1 brief met: the shock ring now exits by thinning at full opacity with its outline (4, 5, light 5) and is gone at 6, and the flash needles are replaced by small droplets (3). Smoke steps down a value band from 7 and shrinks out into puffs (9-11). The thinned ring at 5 is narrow but outlined, not a hairline.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

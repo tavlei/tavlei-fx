@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:38:40.974Z",
+  "critic": "opus",
+  "fxHash": "9fe7a19aa01958e5ac94817ce5436a63cc4ce69518a5609b11ea853f3483b887",
+  "key": {
+    "id": "explosion/concussion",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/concussion",
+    "fixes": [
+      {
+        "change": "The shock ring exits by alpha: it dims at 4, goes half-transparent pastel with a grey outline at 5 (light 4-5) and is gone at 6; exit with a shrink of band width (thin to 0) over 2-3 frames at full opacity, outline included",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "The flash star spikes at 2-3 are thin hairline needles (3 top spike); widen them to fat 4-6-point star lobes or drop them",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "Smoke ring holds the same pale value 5-9; step its value down one band at 7 so the outro is clearly lower than the impact",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Strong anticipation dot (1), white core flash with outline (2) and a fat ring plus lobed smoke ring (3-6) read well on both backgrounds, with a good shrink-out of puffs (9-11). The shock ring fades by alpha instead of shrinking: dimmer with a grey outline at 4, washed and see-through at 5 (light 5), then gone at 6. The flash spikes are thin needles (3).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

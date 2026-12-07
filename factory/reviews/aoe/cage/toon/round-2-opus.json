@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:16.625Z",
+  "critic": "opus",
+  "fxHash": "b8f1b54d3d443c9e4be7b73c169a3e82e3f9ca746ae1cdf3fb5a130843283941",
+  "key": {
+    "id": "aoe/cage",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/cage",
+    "fixes": [
+      {
+        "change": "At 12 the floor ring is a 2-3 px line and the bars are hairline stubs; end the shrink one frame earlier or keep a minimum band width of ~6 px until the last visible frame",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "At 11 the lid shrinks to a small floating ring with its own short wall inside the cage, reading as a second little drum; sink the lid and wall straight down into the floor (keep radius) or shrink the lid band width in place",
+        "criterion": "style_fidelity",
+        "layer": "lid"
+      },
+      {
+        "change": "Bar rise is still 1 bar at 3 then all at 4; stagger so 4-6 bars are mid-rise at 3",
+        "criterion": "timing_weight",
+        "layer": "bars"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-1 alpha exits are fixed: lid, wall and decal now leave at full opacity (10-12). But at 11 the lid becomes a smaller ring with a short inner wall floating inside the cage (light 11), and at 12 the floor ring and bar stubs are hairlines (12, light 12). The bar build still jumps from 1 bar (3) to all bars (4).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
