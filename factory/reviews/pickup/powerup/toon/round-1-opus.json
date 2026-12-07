@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:47:15.518Z",
+  "critic": "opus",
+  "fxHash": "bd115946ba5017ad5b32b266cb7072d199eb44282613c67e553c8301d52cb177",
+  "key": {
+    "id": "pickup/powerup",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/powerup",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "A star flash (frame 1) and ring (frame 2) give a snappy spawn, then a banded gem with an orbiting cyan comet and glints loops cleanly through frames 3-12 on both backgrounds. The lightning identity is light: only small sparks (frames 4, 11) hint at it. The neutral grey version reads the same.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

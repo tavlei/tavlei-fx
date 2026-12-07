@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:47:20.606Z",
+  "critic": "opus",
+  "fxHash": "348bb1de494095d4c35e79bd68297e46442e0d452eaae6c7dbcfca45bfe6b0e2",
+  "key": {
+    "id": "heal/potion",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "heal/potion",
+    "fixes": [
+      {
+        "change": "Light bg frames 6-12: the central heal puffs wash out to near invisible and only the dark green outline bubbles read, so the darkest element dominates. Give the core puffs a near-white-green inner band at high alpha (a = 1 - (1 - k)^2.4, k ~0.7). Make the bubble rings lighter mid green, thinner and lower opacity than the core.",
+        "criterion": "value_colour",
+        "layer": "core puffs + glow"
+      },
+      {
+        "change": "Frames 3-11 dark bg: a soft round green halo sits behind the effect, a smooth gradient in a toon effect. Replace it with a hard-edged 2-band disc at low alpha (~0.03) or remove it.",
+        "criterion": "style_fidelity",
+        "layer": "glow"
+      },
+      {
+        "change": "Frames 6-11: 20+ bubble rings, dots and stars form a cluttered cloud with no clear shape. Halve the bubble count and make them rise in a column above the rings (upward velocity, spawn inside the ring radius), so the heal reads as rising from the target.",
+        "criterion": "readability",
+        "layer": "bubbles/sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Frames 1-5 read well: a potion puff and two rings with sparkles. From frame 6 the effect becomes a cluttered cloud of outline bubbles around a soft smooth green halo. On the light bg (frames 6-12) the core puffs disappear and only dark bubble outlines remain.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
