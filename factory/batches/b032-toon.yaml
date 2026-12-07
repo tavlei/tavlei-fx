@@ -100,8 +100,8 @@ jobs:
       id: aura/steam
       style: toon
     renderedHash: b085e4623b3c3e883931c3e1cf28c1103524e52819a287caa8df923959bb31be
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - aura/wings:fire:toon:defensive
       - aura/wings:holy:toon:defensive
@@ -199,8 +199,8 @@ jobs:
       id: death/melt
       style: toon
     renderedHash: 46312251eb83fb2e2462a486dabff57742e0729b011acf8744cb9f876bccb5b6
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - environment_loop/burning_wreck:fire:toon:idle
     checks:
@@ -263,8 +263,8 @@ jobs:
       id: environment_loop/embers
       style: toon
     renderedHash: 79839ff9a64918e5632d1961c1f34209828716b8ffd9b828addbc49d0dc9b1c5
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - environment_loop/lava_flow:fire:toon:idle
     checks:
