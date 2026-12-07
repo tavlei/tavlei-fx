@@ -1,0 +1,140 @@
+// muzzle/minigun, toon: the firing flash of a minigun at the barrel cluster (basic intensity, physical), pointing at
+// `to`. A loop: it spins up (intro), fires a steady flickering stream (loop) and winds down (outro). Silhouette: a
+// LOOPING, FLICKERING STREAM, small four-point stars that pop one per shot from three barrels in turn (each barrel a
+// little above or below the axis and its star turned a further 30 degrees, so the flash seems to rotate), over a
+// stream of hot streaks shot forward and a steady haze of smoke rolling off the barrels. Layers:
+// - star_a/b/c: an outlined four-point star per barrel (dark shell, near-white core), ~4 steps each, shots 0.04 s
+//   apart, so one or two turned stars overlap (one loop period = 12 shots, so the seam repeats the same pattern);
+// - stream: hot streaks shot down the firing line (no outline: sparks);
+// - casings: brass casings kicked up and back, tumbling down;
+// - haze: flat banded puffs, emitted all the time, drifting forward and up and thinning (prewarmed in the intro so the
+//   loop starts full and the seam holds); in the outro nothing new is emitted, the haze drifts off and a last puff
+//   leaks from the barrels.
+// Smoke is low value and saturation, so the stars stay the hottest thing; the only additive layer is a small glow per
+// shot. One look, recoloured per element (physical: warm amber; neutral: cool slate). Numbers are art, tuned by eye on
+// the factory renders; none is a target.
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter, Gradient } from '../../../spec/src/fxir';
+
+type Palette = readonly [string, string, string, string, string];
+type Smoke = readonly [string, string, string];
+/** taxonomy/element.yaml ramps, dark to light, with the smoke greys that go with each (low saturation). */
+const RAMPS: Record<string, { p: Palette; smoke: Smoke }> = {
+  physical: { p: ['#2a2420', '#6e5a4a', '#c88a4a', '#f2c98a', '#fff4e0'], smoke: ['#4a443f', '#6e6760', '#9a928a'] },
+  neutral: { p: ['#1c2430', '#46566c', '#8496ae', '#c6d3e3', '#f4f8fc'], smoke: ['#3e4654', '#606b7c', '#8f9aab'] },
+};
+
+/** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
+function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
+  return stops.flatMap(([t, color, a], i) => [
+    { t, color, a },
+    { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
+  ]);
+}
+
+const look = ({ p, smoke: s }: { p: Palette; smoke: Smoke }): Record<string, Gradient> => {
+  const haze = bandsAt([[0, s[2], 0.6], [0.3, s[1], 0.48], [0.7, s[1], 0.26]]);
+  const g: Record<string, Gradient> = {
+    haze_in: haze, haze, last_puff: haze,
+    casings_in: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
+    casings: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
+    stream_in: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+    stream: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+    glow_in: [{ t: 0, color: p[2], a: 0.25 }, { t: 1, color: p[1], a: 0 }],
+    glow: [{ t: 0, color: p[2], a: 0.25 }, { t: 1, color: p[1], a: 0 }],
+  };
+  for (const id of ['star_in', 'star_a', 'star_b', 'star_c', 'star_out']) {
+    g[`${id}_outline`] = bandsAt([[0, p[0], 1]]);
+    g[id] = bandsAt([[0, p[4], 1], [0.6, p[3], 1]]);
+  }
+  return g;
+};
+
+const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, r]) => [k, look(r)]));
+const BASE = ELEMENTS.physical!;
+/** Every emitter is aimed: local +X points at `to`, so "forward" is +X. */
+const at = { anchor: 'source' as const, aim: true };
+
+const INTRO = 0.12;
+const SHOT = 0.04; // seconds between shots
+const PERIOD = 12 * SHOT; // one loop period: 12 shots, 4 per barrel
+const OUTRO = 0.34;
+const LOOP_END = INTRO + PERIOD;
+const END = LOOP_END + OUTRO;
+const POP: [number, number][] = [[0, 0.8], [0.35, 1.15], [1, 0.35]];
+
+type Phase = 'intro' | 'loop' | 'outro';
+/** One barrel's outlined star: fires at `times` (phase-relative), `dy` off the axis, turned by `rot` degrees. */
+const star = (id: string, phase: Phase, times: number[], size: number, rot: number, dy: number): Emitter[] =>
+  [[`${id}_outline`, 1.27], [id, 1]].map(([eid, k]) => ({
+    id: eid as string, phase, ...at, loop: phase === 'loop', rate: 0, maxParticles: 4, speed: 0,
+    bursts: times.map((time) => ({ time, count: 1 })),
+    lifetime: 0.075, size: size * (k as number), rotation: rot, velocity: [1.5, dy * 6, 0],
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: POP,
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+  }) as Emitter);
+const shots = (barrel: number) => [0, 1, 2, 3].map((j) => (barrel + 3 * j) * SHOT);
+
+const haze = (id: string, phase: Phase, rate: number, bursts: { time: number; count: number }[]): Emitter => ({
+  id, phase, ...at, loop: phase === 'loop', rate, maxParticles: 16, bursts,
+  lifetime: [0.36, 0.44], speed: [0.1, 0.3], size: [0.36, 0.5], rotation: [0, 360],
+  shape: { type: 'sphere', radius: 0.08 }, space: 'local', velocity: [1.8, 0.7, 0],
+  colorOverLifetime: [], sizeOverLifetime: [[0, 0.35], [0.25, 1], [0.7, 1.2], [1, 0.7]],
+  render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+});
+const stream = (id: string, phase: Phase, rate: number): Emitter => ({
+  id, phase, ...at, loop: phase === 'loop', rate, maxParticles: 8, bursts: [],
+  lifetime: [0.07, 0.09], speed: [0.2, 0.4], size: [0.05, 0.06], shape: { type: 'sphere', radius: 0.05 },
+  space: 'local', velocity: [11, 0, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 1], [1, 0]],
+  render: { mode: 'stretched', stretch: 0.03, texture: 'disc', blend: 'alpha', intensity: 1 },
+});
+const casings = (id: string, phase: Phase, rate: number): Emitter => ({
+  id, phase, ...at, loop: phase === 'loop', rate, maxParticles: 12, bursts: [],
+  lifetime: [0.24, 0.3], speed: [0.2, 0.5], size: 0.07, shape: { type: 'point' }, space: 'local',
+  velocity: [-1.4, 3.2, 0], gravity: 16, colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.85, 1], [1, 0]],
+  render: { mode: 'stretched', stretch: 0.03, texture: 'disc', blend: 'alpha', intensity: 1 },
+});
+const glow = (id: string, phase: Phase, times: number[]): Emitter => ({
+  id, phase, ...at, loop: phase === 'loop', rate: 0, maxParticles: 2, speed: 0,
+  bursts: times.map((time) => ({ time, count: 1 })), lifetime: 0.045, size: 0.7,
+  shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.4, 1], [1, 1]],
+  render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.5 },
+});
+
+// Draw order: glow, haze, casings, stream; order 1 the stars.
+const emitters: Emitter[] = [
+  // Intro (spin-up): two slower shots, the haze prewarmed with a burst, the stream starting.
+  glow('glow_in', 'intro', [0, 0.07]),
+  haze('haze_in', 'intro', 22, [{ time: 0, count: 3 }]),
+  casings('casings_in', 'intro', 14),
+  stream('stream_in', 'intro', 20),
+  ...star('star_in', 'intro', [0, 0.07], 0.62, 15, 0),
+  // Loop: one shot every SHOT seconds from three barrels in turn.
+  glow('glow', 'loop', Array.from({ length: 12 }, (_, i) => i * SHOT)),
+  haze('haze', 'loop', 24, []),
+  casings('casings', 'loop', 25),
+  stream('stream', 'loop', 40),
+  ...star('star_a', 'loop', shots(0), 0.72, 0, 0.05),
+  ...star('star_b', 'loop', shots(1), 0.6, 30, -0.05),
+  ...star('star_c', 'loop', shots(2), 0.66, 60, 0),
+  // Outro (wind-down): one last weak shot and a puff leaking out of the barrels; the haze drifts off.
+  haze('last_puff', 'outro', 0, [{ time: 0.03, count: 3 }]),
+  ...star('star_out', 'outro', [0.0], 0.5, 45, 0),
+];
+
+export default defineEffect({
+  id: 'muzzle/minigun',
+  style: 'toon',
+  taxonomy: { role: 'muzzle', attach: ['caster'], lifecycle: 'loop', intensity: 'basic', perf: 'pc' },
+  duration: END,
+  seed: 1,
+  phases: [
+    { name: 'intro', start: 0, end: INTRO },
+    { name: 'loop', start: INTRO, end: LOOP_END },
+    { name: 'outro', start: LOOP_END, end: END },
+  ],
+  motion: { kind: 'none' },
+  defaultElement: 'physical',
+  elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, g]) => [k, { gradients: g }])),
+  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! })),
+});
