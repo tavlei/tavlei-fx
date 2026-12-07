@@ -162,8 +162,8 @@ jobs:
       id: environment_loop/dust_motes
       style: toon
     renderedHash: 9372aba8ebd1d9b91e284f5c4f023ed8e1dbc057776bb4285ef2681ef2c53997
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - smoke_cloud/exhaust:neutral:toon:basic
     checks:
@@ -226,8 +226,8 @@ jobs:
       id: screen/heat_distortion
       style: toon
     renderedHash: 17069fd1e069836f6fc07a11f6ee61cac8c4462905a8487b74dd14cffe3e5a6f
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - beam/drain:dark:toon:damage
       - beam/drain:poison:toon:damage
