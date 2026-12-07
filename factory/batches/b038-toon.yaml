@@ -264,8 +264,8 @@ jobs:
       id: heal/potion
       style: toon
     renderedHash: 313feb53a56cf0bc345aec6cdefa9e7788984286e7e93697f6fd456f8b2f27ab
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - spawn/dig_out:earth:toon:basic
     checks:
@@ -329,7 +329,7 @@ jobs:
       id: death/crumble
       style: toon
     renderedHash: 7e7e9cbcc18f7d64e189cfdefec214188aa33c621c3c2234c5eed4b079cafe66
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
 localFilter: on
 style: toon
