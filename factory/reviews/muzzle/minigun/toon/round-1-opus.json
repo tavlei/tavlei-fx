@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:47:53.564Z",
+  "critic": "opus",
+  "fxHash": "7512f7c12d4bcdaf9a281bf07712d5c199eac47a1663834f8b6a8d1a3c0a9265",
+  "key": {
+    "id": "muzzle/minigun",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/minigun",
+    "fixes": [
+      {
+        "change": "Keep a steady smoke bank and flash through all 12 frames with random start offsets so f12 flows into f1 (no empty f1, no flash-less f11-f12)",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Alternate flash size per shot (big/small) with a 1-frame scale pop so each round reads",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      },
+      {
+        "change": "Add a short forward tongue on alternate shots so it is not one repeated star",
+        "criterion": "layering_richness",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Rotating star flashes with casings and a growing smoke bank read as sustained fire (f1-f9), but the flash stops at f10, f11-f12 are only smoke, and f1 is a lone star with no smoke, so the loop jumps from a full smoke bank (f12) to an empty frame (f1). The star is the same size in every frame (f2-f9, only f3 bigger), so there is no per-shot pop.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

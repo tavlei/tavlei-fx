@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T02:53:35.009Z",
+  "critic": "opus",
+  "fxHash": "a83bdc8b5944aa9103bd114d6204f5606e0af0c4817a2cf53604c25b0f9b26cd",
+  "key": {
+    "id": "muzzle/pistol",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/pistol",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Fixed: the flash now points out of the muzzle, a lobed puff with a cream core and a short forward tongue (f1) that throws a spray of forward streaks (f2), then casing, a small puff and cooling embers carry the hold (f3-f11). The f1-f2 lobed flash is compact and round for a pistol, but it reads on both backgrounds and no longer copies smg.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

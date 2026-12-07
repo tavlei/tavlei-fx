@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:47:56.086Z",
+  "critic": "opus",
+  "fxHash": "437d57dea0fbd6c6d985f5976148875532c7d1a989d8bd6537ecfdcfca2e7ebb",
+  "key": {
+    "id": "muzzle/sniper",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/sniper",
+    "fixes": [
+      {
+        "change": "Make the ring expand fast (f3-f5) and thin out to nothing by f7, with a 2-band edge, instead of a fixed ellipse held to f12",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "Vent the smoke sideways from the brake (two side jets matching f2) and let it drift, instead of three puffs placed around the ring",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add 2-3 hot sparks or a short muzzle tongue in f3-f4 so the drop from f2 to f3 is not abrupt",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Long needle with a muzzle-brake cross (f1-f2) is a strong, distinct peak. Then the grey ring (f3-f12) is a flat outlined ellipse that barely grows and stays for ten frames, darkening to a dark-brown hoop on the dark bg (f11-f12), so it reads as a graphic 'O' rather than a pressure wave; the smoke splits into three detached puffs placed around it (f5-f10).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": false
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

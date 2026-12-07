@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:21:45.633Z",
+  "critic": "opus",
+  "fxHash": "83c99c5f246e6a3b684820e2d8c599eba4ca24421f37c01eb2023b3ecce8c21a",
+  "key": {
+    "id": "muzzle/sniper",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/sniper",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The flat ring is gone. The needle with a brake cross (f1-f2) now drops into brake smoke venting in a ring of puffs, with sparks flying forward (f3-f4), then puffs that drift and fade (f5-f12), all readable on light. The puffs drift apart diagonally into three or four loose clumps (f6-f11) rather than two side plumes, which is a little random.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

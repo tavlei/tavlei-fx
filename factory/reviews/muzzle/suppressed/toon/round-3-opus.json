@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-12-07T02:53:41.954Z",
+  "critic": "opus",
+  "fxHash": "e1f2c97a2376613f373ccc4cf12682a27b109495164c6a95ee9548e7af414773",
+  "key": {
+    "id": "muzzle/suppressed",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/suppressed",
+    "fixes": [
+      {
+        "change": "Add one suppressor cue: e.g. 2-3 tiny side-venting gas puffs from the can at f2-f4, low value and opacity",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The crescents are gone and the shot is quiet and forward: a small white needle (f1), a small orange puff with a gas jet (f2-f4), then one grey puff that fades (f4-f12). It now reads as a plain small pistol shot with a puff: there is nothing that says 'suppressor' (no venting, no gas ripple) after f4.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
