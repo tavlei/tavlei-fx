@@ -29,12 +29,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/iaido
       style: realistic
     renderedHash: 00f6daf809e88c219a970661e08d4f0174f8b4b9aed1c57bac4c0b13ced70f43
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/scythe:physical:realistic:damage
     checks:
@@ -60,12 +61,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/scythe
       style: realistic
     renderedHash: 9592dab146e547780d2a9706e852fe155ccef9888e3e10c556e2cda70198f03c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - slash/wave:physical:realistic:damage
       - slash/wave:wind:realistic:damage
@@ -92,12 +94,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/wave
       style: realistic
     renderedHash: fcc76b35c04755aadf617334cb5a7fbd8e8b657102fb77c17670fe97639458ec
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/cannonball:fire:realistic:damage
       - projectile/cannonball:physical:realistic:damage
@@ -124,12 +127,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/cannonball
       style: realistic
     renderedHash: b921b91746012273506929ee28e3695e51899db31bd7b9e63f0066a06c8d8d5f
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/flare:fire:realistic:damage
     checks:
@@ -155,12 +159,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/flare
       style: realistic
     renderedHash: 81cedd5cd3e7a0e0219084dfc8a50cc070cdb46f1073f3cc467c49ee1e232937
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - projectile/homing_swarm:fire:realistic:damage
     checks:
@@ -186,12 +191,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/homing_swarm
       style: realistic
     renderedHash: f9c4f8834ad3be96cabf1ee98172c0acaf91ed8e28649cbfaff976c8f57f48e1
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/grenade:physical:realistic:damage
     checks:
@@ -217,12 +223,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/grenade
       style: realistic
     renderedHash: 5d56c2e6ea11999e73d61692377d14aee4710966b21c79f851f94b1b93332942
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/needle:physical:realistic:damage
       - projectile/needle:ice:realistic:damage
@@ -250,12 +257,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/needle
       style: realistic
     renderedHash: 538ebe9a781569cd8f6411d4a38b375382c9e3abaa4bece8239b4535904fe59e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/sniper_trail:physical:realistic:damage
     checks:
@@ -313,11 +321,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/emp
       style: realistic
     renderedHash: df9ed6e348e340fce08686363f812a7faaecf1a2f3135d7333d7fe45503f4740
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: realistic

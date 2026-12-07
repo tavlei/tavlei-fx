@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:21:10.833Z",
+  "critic": "opus",
+  "fxHash": "538ebe9a781569cd8f6411d4a38b375382c9e3abaa4bece8239b4535904fe59e",
+  "key": {
+    "id": "projectile/needle",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/needle",
+    "fixes": [
+      {
+        "change": "Give the needles body width and a darker edge; frames 1-3 are white hairlines that vanish on the light background.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Poison element shows hollow square sprites frames 6-9; replace with droplets or stretched streaks.",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      },
+      {
+        "change": "Frame 4 landings are two small round white discs; use a hot core inside an irregular burst, and scale each landing so it reads (currently ~1% of frame).",
+        "criterion": "value_colour",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "Needles are white hairlines in frames 1-3 and disappear on the light sheet. Landings at frame 4 are two small round white discs and the splash frames 5-8 is small. The poison element (scored as worst) shows gamey hollow squares frames 6-9.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
