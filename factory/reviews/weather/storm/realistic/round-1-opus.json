@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:45:43.124Z",
+  "critic": "opus",
+  "fxHash": "69373b7434928da4eaf2e5a1a74509546429bc26f43811490bd71f9134b37f1c",
+  "key": {
+    "id": "weather/storm",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/storm",
+    "fixes": [
+      {
+        "change": "The main bolt holds at full brightness for three frames (7-9) and changes shape between them like a sliding sprite; flash it 1-2 frames, then flicker once at lower value before it dies.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "The ground flash in frame 7 is a clean hard-edged white ellipse; replace it with a soft, irregular light pool that fades with distance, plus a short brightening of the nearby rain only.",
+        "criterion": "style_fidelity",
+        "layer": "environment_interaction"
+      },
+      {
+        "change": "On light the bolt is a white tube with a grey outline that barely reads (frames 7-11); give the core a cold blue-violet edge and thinner, more numerous forks that taper to points.",
+        "criterion": "readability",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "Rain with splashes is consistent and the frame 12 to frame 1 seam is clean, but the bolt is a uniform-width white tube that stays at full value for frames 7-9 and changes its path between them. The ground flash in frame 7 is a hard white ellipse, a gamey disc. On light the bolt and the far strike almost vanish (frames 7-11), though the rain reads well (frames 1-6).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

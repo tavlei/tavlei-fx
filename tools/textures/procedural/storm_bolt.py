@@ -1,8 +1,8 @@
 """Procedural lightning-bolt sprites for weather/storm realistic (no AI, deterministic).
 
 A 512 x 128 sprite per bolt, drawn along +u (u = 0 the cloud end, u = 1 the far end), for `stretched` particles that
-run the bolt along their velocity: one jagged main channel (recursive midpoint displacement) with a few thinner forked
-branches that split off toward the far end and die out. Value only (greyscale RGB, straight alpha): a near-white core
+run the bolt along their velocity: one jagged main channel (recursive midpoint displacement) that tapers from the cloud end,
+with many thin forked branches (some forking again) that split off and taper to points. Value only (greyscale RGB, straight alpha): a near-white core
 a few pixels wide and a soft glow around it, so the particle colour gives the hue. Two variants (different seeds) in
 one 1 x 2 sheet, so two bolts in one loop are not the same shape.
 
@@ -38,20 +38,31 @@ def bolt(seed: int, rim: bool = False) -> Image.Image:
     def line(pts: list[tuple[float, float]], width: float, value: int) -> None:
         d.line([(x * SS, y * SS) for x, y in pts], fill=value, width=max(1, round(width * SS)), joint="curve")
 
-    line(main, 4.6, 255)
-    # Branches: fork off the main channel past its first fifth, angle away and thin out.
-    for _ in range(4):
-        i = rng.randrange(len(main) // 5, len(main) * 4 // 5)
+    # Main channel: tapers from the cloud end (u = 0) to a thinner strike end, never an even-width tube.
+    n = len(main) - 1
+    for k in range(n):
+        f = 1 - k / n
+        line(main[k:k + 2], 2.2 + 2.8 * f, 255)
+    # Branches: many thin forks off the main channel past its first tenth; each angles away, may fork again, and
+    # tapers to a point (thinner and dimmer toward its tip).
+    def branch(x0: float, y0: float, length: float, ang: float, w0: float, depth: int) -> None:
+        end = (min(W - 4, x0 + length * math.cos(ang)), min(H - 10.0, max(10.0, y0 + length * math.sin(ang))))
+        br = jag(rng, (x0, y0), end, 0.09 * length, 5)
+        m = len(br) - 1
+        for k in range(m):
+            f = 1 - k / m
+            line(br[k:k + 2], 0.4 + w0 * f, round(110 + 145 * f))
+        if depth > 0:
+            for _ in range(rng.randint(0, 2)):
+                j = rng.randrange(m // 4, max(m // 4 + 1, m * 3 // 4))
+                bx, by = br[j]
+                branch(bx, by, length * rng.uniform(0.3, 0.55), ang + rng.choice((-1, 1)) * rng.uniform(0.25, 0.6),
+                       w0 * 0.55, depth - 1)
+
+    for _ in range(7):
+        i = rng.randrange(len(main) // 10, len(main) * 17 // 20)
         x0, y0 = main[i]
-        length = rng.uniform(100, 190)
-        ang = rng.choice((-1, 1)) * rng.uniform(0.35, 0.75)
-        end = (min(W - 4, x0 + length * math.cos(ang)), min(H - 20.0, max(20.0, y0 + length * math.sin(ang))))
-        br = jag(rng, (x0, y0), end, 12, 5)
-        # Taper: draw the branch in pieces, thinner and dimmer toward its tip.
-        n = len(br) - 1
-        for k in range(n):
-            f = 1 - k / n
-            line(br[k:k + 2], 1.4 + 2.2 * f, round(150 + 105 * f))
+        branch(x0, y0, rng.uniform(60, 170), rng.choice((-1, 1)) * rng.uniform(0.3, 0.8), rng.uniform(1.2, 2.2), 1)
     core = core.resize((W, H), Image.LANCZOS)
     glow = core.filter(ImageFilter.GaussianBlur(3.5))
     halo = core.filter(ImageFilter.GaussianBlur(14))

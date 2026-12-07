@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T02:14:27.515Z",
+  "critic": "opus",
+  "fxHash": "bbc34531297de59ed01f075d00afeb37e8e1e148946217332d0d20f87a2c71aa",
+  "key": {
+    "id": "environment_loop/steam_vent",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/steam_vent",
+    "fixes": [
+      {
+        "change": "The upper plume still shows hard circular sprite edges on its crown and right side; erode the sprite alpha with noise across the whole fade instead of a dissolve that cuts a hard edge, and add some rotation per sprite.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Bright droplet streaks still fall below the vent mouth; send fewer, smaller condensate drops up and sideways out of the jet, lower value than the steam.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Frame 1 is a narrow column without the wind-blown upper lobe that frame 12 trails; match the upper plume at the seam.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Much better: a dense jet at the vent thins and leans into a wind-blown upper plume (frames 2-8), and it reads on light as blue-grey steam (frames 3-9). The crown still shows hard round sprite edges (frames 2, 3, 5, 9), and droplet streaks still fall below the vent (frames 2, 6). Frame 1 is narrower and lacks the upper lobe frame 12 trails, a small seam jump.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

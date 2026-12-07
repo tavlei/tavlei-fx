@@ -1,59 +1,59 @@
 {
   "v": 1,
-  "at": "2026-12-06T22:22:07.709Z",
+  "at": "2026-12-07T00:15:40.931Z",
   "critic": "jev",
   "detail": {
-    "latencyMs": 428,
+    "latencyMs": 383,
     "noul": {
-      "all_primary_brightest": 0.67,
+      "all_primary_brightest": 0.73,
       "defect_frame_edge": 0.07,
-      "defect_light_vanishes": 0.79,
+      "defect_light_vanishes": 0.77,
       "defect_white_mass": 0.87,
-      "light_bg_ok": 0.34,
-      "real_blackbody": 0.37,
-      "real_haze_subtle": 0.46,
-      "real_no_gamey_ring": 0.41,
-      "real_smoke_lit_soft": 0.67,
-      "real_smoke_outlives": 0.45
+      "light_bg_ok": 0.32,
+      "real_blackbody": 0.4,
+      "real_haze_subtle": 0.54,
+      "real_no_gamey_ring": 0.45,
+      "real_smoke_lit_soft": 0.71,
+      "real_smoke_outlives": 0.46
     },
     "scoreConfidence": {
-      "layering_richness": 0.8,
-      "readability": 0.68,
+      "layering_richness": 0.81,
+      "readability": 0.7,
       "style_fidelity": 0.22,
-      "technical": 0.22,
-      "timing_weight": 0.22,
-      "value_colour": 0.46
+      "technical": 0.26,
+      "timing_weight": 0.46,
+      "value_colour": 0.58
     },
     "scoreFinal": {
-      "layering_richness": 7.285,
-      "readability": 6.21,
+      "layering_richness": 7.3,
+      "readability": 6.305,
       "style_fidelity": 5.64,
-      "technical": 6.815,
-      "timing_weight": 3.755,
-      "value_colour": 2.365
+      "technical": 6.9,
+      "timing_weight": 5.855,
+      "value_colour": 7.205
     },
     "scorePositions": {
-      "layering_richness": 7.285,
-      "readability": 7.395,
+      "layering_richness": 7.3,
+      "readability": 7.46,
       "style_fidelity": 5.64,
-      "technical": 6.815,
-      "timing_weight": 3.755,
-      "value_colour": 4.975
+      "technical": 6.9,
+      "timing_weight": 5.855,
+      "value_colour": 7.205
     },
     "scoreProbabilities": {
       "layering_richness": {
         "2": 0,
         "4": 0.01,
-        "6": 0.17,
+        "6": 0.16,
         "9": 0.05,
-        "7.5": 0.77
+        "7.5": 0.78
       },
       "readability": {
         "2": 0,
-        "4": 0.03,
-        "6": 0.16,
-        "9": 0.16,
-        "7.5": 0.65
+        "4": 0.02,
+        "6": 0.15,
+        "9": 0.17,
+        "7.5": 0.66
       },
       "style_fidelity": {
         "2": 0.02,
@@ -64,29 +64,29 @@
       },
       "technical": {
         "2": 0.02,
-        "4": 0.19,
-        "6": 0.22,
+        "4": 0.17,
+        "6": 0.21,
         "9": 0.28,
-        "7.5": 0.29
+        "7.5": 0.32
       },
       "timing_weight": {
-        "2": 0.58,
-        "4": 0.12,
-        "6": 0.16,
-        "9": 0.07,
-        "7.5": 0.07
+        "2": 0.08,
+        "4": 0.16,
+        "6": 0.47,
+        "9": 0.04,
+        "7.5": 0.25
       },
       "value_colour": {
-        "2": 0.04,
-        "4": 0.68,
-        "6": 0.09,
-        "9": 0.14,
-        "7.5": 0.05
+        "2": 0,
+        "4": 0.05,
+        "6": 0.24,
+        "9": 0.16,
+        "7.5": 0.55
       }
     },
     "usage": {
-      "costUsd": 0.000268758,
-      "inputTokens": 6399,
+      "costUsd": 0.000271824,
+      "inputTokens": 6472,
       "outputTokens": 311
     }
   },
@@ -98,34 +98,18 @@
   "model": "typesafe/jev-1.14",
   "result": {
     "effect_id": "environment_loop/waterfall",
-    "fixes": [
-      {
-        "change": "Jev scored value_colour 2 of 10: review the frames for that criterion and raise it",
-        "criterion": "value_colour",
-        "layer": null
-      },
-      {
-        "change": "Jev scored timing_weight 4 of 10: review the frames for that criterion and raise it",
-        "criterion": "timing_weight",
-        "layer": null
-      },
-      {
-        "change": "Jev scored readability 6 of 10: review the frames for that criterion and raise it",
-        "criterion": "readability",
-        "layer": null
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": false,
-    "mean": 5.3,
-    "notes": "Jev first filter (questions visual-tuned-light2-1024): rejected by the filter rule (low mean or a criterion too low). Jev gives probabilities, no text; see detail.",
+    "mean": 6.5,
+    "notes": "Jev first filter (questions visual-tuned-light2-1024, loop rubric): handed to the Opus critic. Jev gives probabilities, no text; see detail.",
     "round": 2,
     "scores": {
       "layering_richness": 7,
       "readability": 6,
       "style_fidelity": 6,
       "technical": 7,
-      "timing_weight": 4,
-      "value_colour": 2
+      "timing_weight": 6,
+      "value_colour": 7
     },
     "style": "realistic",
     "style_checks": [
@@ -147,14 +131,14 @@
       },
       {
         "check": "real_haze_subtle",
-        "ok": false
+        "ok": true
       },
       {
         "check": "all_primary_brightest",
         "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 2
 }

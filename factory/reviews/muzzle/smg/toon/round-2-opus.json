@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:21:42.838Z",
+  "critic": "opus",
+  "fxHash": "0a298a4061be1a766c331ea2439a58a939a0285ef01ad9be373903109cc08682",
+  "key": {
+    "id": "muzzle/smg",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/smg",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Now reads as a burst: small star (f1), big star with tongue and hot core (f3), then f4-f5 follow-up shots, with a stream of tracer streaks and ejected casings carrying the hold (f6-f11), clean on both backgrounds. The shots are uneven in size (f3 much larger than f1 and f4), and the smoke is only a few small dots (f6-f10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
