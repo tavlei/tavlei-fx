@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:15:35.594Z",
+  "critic": "opus",
+  "fxHash": "97997a14d1e29052a5098c1c1d5e023e82b3c4c4adf01590fdbd53d317004cbd",
+  "key": {
+    "id": "explosion/shrapnel",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/shrapnel",
+    "fixes": [
+      {
+        "change": "Frame 2: dark debris shards are drawn over the fireball centre, leaving a dark hole where the brightest value should be, and the ring is as bright as the core. Draw debris behind the core for the first 2 frames, or spawn it at the core edge; keep the core's warm-white band the brightest thing in frames 2-3 and drop the ring one value step.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Frames 5-9: the shrapnel (the effect's namesake) are tiny near-black slivers that vanish on the dark rig. Make debris chunks 2-3x larger, give them a light top band (warm grey/metal) plus the dark outline, and let 4-6 of them fly clearly outward past the smoke before they fall.",
+        "criterion": "readability",
+        "layer": "debris"
+      },
+      {
+        "change": "Frames 3-4: the fat ring goes from full size and full value to gone in one sampled frame. Shrink its band width to 0 (or step its value down) over its last 2-3 frames instead of cutting it.",
+        "criterion": "technical",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Frames 2-3 read as a toon explosion with a fat ring and lobed fireball, and the smoke column 8-11 shrinks out well. But frame 2 has dark debris punching a hole in the core and the ring competes with the core for value, and the shrapnel chips in frames 5-9 are near-invisible slivers on dark. The ring cuts out between frames 3 and 4.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

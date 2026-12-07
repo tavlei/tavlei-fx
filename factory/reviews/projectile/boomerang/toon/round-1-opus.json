@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:15:47.454Z",
+  "critic": "opus",
+  "fxHash": "8f4eb722ffa057b6bdcf6f596c3fb608bd68bf0e9dc158b302c4a09ce4b18127",
+  "key": {
+    "id": "projectile/boomerang",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/boomerang",
+    "fixes": [
+      {
+        "change": "Frames 1-12: the projectile never holds one shape; it is a ring (1), two leaf pieces (2), a blob (3), two separate arcs (4-6) and leaf/banana fragments (9-12), so it reads as leaves, not a spinning boomerang. Use one consistent V/crescent boomerang body that rotates in place (steady size), with a separate curved trail behind it.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Frames 2-3 and 9-12: parts of the body split off and pop between frames (frame 2 small piece below, frame 12 a single chip). Keep the body as one particle with stable size and end it with a shrink after the return.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Frame 7: the hit is one disc-and-star flash; the return arc (9-12) has no weight. Add a short spark burst on hit and let the boomerang visibly turn back along a curve before shrinking out.",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "The frame-7 flash is the only clear beat; the body changes shape every frame (1-6, 9-12) and reads as leaf or banana pieces, not a boomerang. Smoke puffs in 9-12 are unoutlined grey fading by alpha on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:18:39.493Z",
+  "critic": "opus",
+  "fxHash": "fb7bb6fa6baaf3ea7ee5d3cbc2b7ff00ff66b57ab2dbe82a18bf59baaa6764fc",
+  "key": {
+    "id": "projectile/spread",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/spread",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-2 fix met: in frame 6 every head is either still flying or has turned into its hit star at the same place, so no shot vanishes before its hit. Shots read separately (4-5), and the outlined smoke shrinks out (8-12) on both rigs.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

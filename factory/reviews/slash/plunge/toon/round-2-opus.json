@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:59:15.825Z",
+  "critic": "opus",
+  "fxHash": "3547801fad50dd83ad962373eeebdb7088d361a10e920250596c4ff2c4f17802",
+  "key": {
+    "id": "slash/plunge",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/plunge",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 fixes met: the blade is now a pointed teardrop spear (3-5) inside the frame, and the dust row (6-11) is opaque, outlined on light and shrinks out. Minor: the dark shell is thicker at the blade's round top in frame 3 on dark.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
