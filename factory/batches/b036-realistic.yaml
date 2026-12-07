@@ -29,12 +29,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/musket
       style: realistic
     renderedHash: 1c7b5817f6927206ae60fabcc48b37dc386fe1fad0c7df8bb0b67e99795a7230
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/rocket:fire:realistic:basic
       - muzzle/rocket:physical:realistic:basic
@@ -61,12 +62,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/rocket
       style: realistic
     renderedHash: 2384799f2b32e0aae32fe78308a5736796744dee2019dcba72e0086e5ae40d25
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/grenade_launcher:physical:realistic:basic
     checks:
@@ -92,12 +94,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/grenade_launcher
       style: realistic
     renderedHash: e0abe752e2f46b09625cbb95b8464be74268bb5dc09745a9eadadf5f310be7aa
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/minigun:physical:realistic:basic
     checks:
@@ -123,12 +126,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/minigun
       style: realistic
     renderedHash: d2e738634e496715e764d7eb2be8eb5007297dd9810b96eac44eb65cb56ce4f6
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/pistol:physical:realistic:basic
     checks:
@@ -154,12 +158,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/pistol
       style: realistic
     renderedHash: 79596bb020971778a94937fb104764743eba8a80cff9d24b4cdebcba5a9e4d8e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/rifle:physical:realistic:basic
     checks:
@@ -185,12 +190,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/rifle
       style: realistic
     renderedHash: 119f456c355a5972624c21cfaa3386ab901213e90729b28bf17ba13f64ed6e2c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/shotgun:physical:realistic:basic
     checks:
@@ -216,12 +222,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/shotgun
       style: realistic
     renderedHash: 7935e466201f4aa9c368e9c192dca89b0e66d9a3b6d78b1e444f264387a5ceef
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/smg:physical:realistic:basic
     checks:
@@ -247,12 +254,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/smg
       style: realistic
     renderedHash: 7d53cd2baf705322e36e31e1a6d6a5582538f961478b83bb880665b36d6e73b9
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/sniper:physical:realistic:basic
     checks:
@@ -278,12 +286,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/sniper
       style: realistic
     renderedHash: bd3aadcf51ca9ff694da3ed1e6d332135ed62ee7ba77f861b8a8416ff3e8da07
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/suppressed:physical:realistic:basic
     checks:
@@ -309,11 +318,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/suppressed
       style: realistic
     renderedHash: adc5ef90a7105c5867e4febefbff2de1eb96692d9272d3f92336848a110f0b4d
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: realistic
