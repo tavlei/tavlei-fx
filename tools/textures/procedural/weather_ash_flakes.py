@@ -1,6 +1,6 @@
 """Procedural ash-flake flipbook for realistic weather/ash (no AI, deterministic, numpy + Pillow).
 
-64 frames (8x8, 64 px cells) of one curled ash flake tumbling: an irregular outline (a sum of whole-number harmonics
+64 frames (8x8, 64 px cells) of one curled, soft-edged ash flake tumbling (three flips per loop, the face toward the light lighter than the back, so its value flickers): an irregular outline (a sum of whole-number harmonics
 whose phases turn once over the 64 frames, so the sheet loops with no seam) foreshortened along a slowly turning axis
 as the flake flips. Frame f and f+k look like different flakes, so a random start frame gives varied flakes. The body
 is a mid grey with a lit side; the rim is near white (a thin lighter edge, curled ash catching light); a darker crease
@@ -31,7 +31,9 @@ def frame(f: int, rng_phases: np.ndarray, scale: float = 1.0) -> np.ndarray:
     y, x = ((np.mgrid[0:n, 0:n] + 0.5) / n * 2 - 1) / scale
     # Tumble: flip about an axis that turns slowly; the flake shrinks across it (never to a line).
     ax = 0.6 + t
-    flip = 0.3 + 0.7 * abs(np.cos(2 * t))
+    # Three flips per 64 frames: the flake turns its face to the light and away (value flickers as it tumbles).
+    face = np.cos(3 * t)
+    flip = 0.22 + 0.78 * abs(face)
     u = x * np.cos(ax) + y * np.sin(ax)
     v = (-x * np.sin(ax) + y * np.cos(ax)) / flip
     r = np.hypot(u, v)
@@ -44,12 +46,14 @@ def frame(f: int, rng_phases: np.ndarray, scale: float = 1.0) -> np.ndarray:
         edge = edge + a * np.cos(k * th + 1.3 * k + (k % 3 - 1) * t)
     edge = edge * (0.9 + 0.1 * np.cos(3 * t))
     d = edge - r  # > 0 inside
-    alpha = np.clip(d / 0.04, 0, 1)
-    # Value: lit side, light rim, dark crease (a bent line across the flake).
-    lit = 0.5 + 0.18 * (u * np.cos(1.0) + v * np.sin(1.0)) * flip
-    rim = np.clip(1 - d / 0.09, 0, 1) ** 1.5
-    crease = np.exp(-((v * flip - 0.18 * u * u + 0.05) / 0.06) ** 2)
-    val = np.clip(lit + 0.55 * rim - 0.22 * crease, 0, 1)
+    # Soft, feathered edge (ash is fluffy, not a cut-out).
+    alpha = np.clip(d / 0.12, 0, 1) ** 0.8
+    # Value: the face toward the light is lighter than the back (flicker as it flips), a lit side, a faint rim,
+    # a dark crease (a bent line across the flake).
+    lit = 0.5 + 0.2 * face + 0.14 * (u * np.cos(1.0) + v * np.sin(1.0)) * flip
+    rim = np.clip(1 - d / 0.12, 0, 1) ** 2
+    crease = np.exp(-((v * flip - 0.18 * u * u + 0.05) / 0.07) ** 2)
+    val = np.clip(lit + 0.22 * rim - 0.08 * crease, 0, 1)
     a = alpha.reshape(CELL, s, CELL, s).mean(axis=(1, 3))
     c = (val * alpha).reshape(CELL, s, CELL, s).mean(axis=(1, 3)) / np.maximum(a, 1e-6)
     img = np.zeros((CELL, CELL, 4), np.uint8)

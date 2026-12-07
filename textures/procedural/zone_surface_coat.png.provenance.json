@@ -1,6 +1,6 @@
 {
   "asset": "zone_surface_coat.png",
-  "kind": "procedural texture (broad thin ground coat, noise-eroded outline with holes)",
+  "kind": "procedural texture (broad thin ground coat, noise-eroded outline with soft-edged holes)",
   "generator": {
     "script": "tools/textures/procedural/zone_ground_sheets.py",
     "tool": "Python + numpy + Pillow, deterministic, no inputs"

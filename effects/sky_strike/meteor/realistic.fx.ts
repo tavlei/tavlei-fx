@@ -48,14 +48,14 @@ const FROST: Gradient = [
 ];
 /** Plume brightness -> warm soot greys (fire) or cold slate (ice); darker than the fireball. */
 const SOOT: Gradient = [
-  { t: 0, color: '#1a1716', a: 1 },
-  { t: 0.45, color: '#332d2a', a: 1 },
-  { t: 1, color: '#5c5450', a: 1 },
+  { t: 0, color: '#2a2522', a: 1 },
+  { t: 0.45, color: '#4a423e', a: 1 },
+  { t: 1, color: '#847a74', a: 1 },
 ];
 const COLD_SMOKE: Gradient = [
-  { t: 0, color: '#1a222a', a: 1 },
-  { t: 0.45, color: '#33424e', a: 1 },
-  { t: 1, color: '#62788a', a: 1 },
+  { t: 0, color: '#1e2a34', a: 1 },
+  { t: 0.45, color: '#3a4c5c', a: 1 },
+  { t: 1, color: '#6a8296', a: 1 },
 ];
 /** Debris-burst brightness -> brown earth dust (fire) or blue-grey frost dust (ice). */
 const DUST: Gradient = [
@@ -69,7 +69,7 @@ const FROST_DUST: Gradient = [
   { t: 1, color: '#9ab8c8', a: 1 },
 ];
 /** Chip mesh: a small three-sided pyramid, so each chunk shows hard facets and turns a different face to the camera. */
-const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, height: 0.8, segments: 3 };
+const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, height: 0.55, segments: 5 };
 
 // Timing (s). The carrier rises for CARRY, the meteor falls for FALL and hits at HIT.
 const T_TRAVEL = 0.45;
@@ -111,13 +111,15 @@ const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
       : g([[0, p[1], 0], [0.02, p[1], 0.7], [0.8, '#5a88a8', 0.6], [1, '#5a88a8', 0]]),
     crater: fire
       ? g([[0, p[4], 1], [0.1, p[3], 0.9], [0.4, p[2], 0.6], [0.75, p[1], 0.3], [1, p[0], 0]])
-      : g([[0, '#ffffff', 1], [0.1, p[4], 0.8], [0.4, p[3], 0.5], [0.75, p[2], 0.25], [1, p[2], 0]]),
-    kick: only(fire, w([[0, 0.9], [0.7, 0.75], [1, 0]])),
-    kick_ice: only(!fire, w([[0, 0.9], [0.7, 0.75], [1, 0]])),
-    soot: only(fire, w([[0, 0], [0.1, 0.85], [0.7, 0.7], [1, 0]])),
-    soot_ice: only(!fire, w([[0, 0], [0.1, 0.8], [0.7, 0.6], [1, 0]])),
-    fireball: only(fire, w([[0, 1], [0.9, 1], [1, 0]])),
-    frostball: only(!fire, w([[0, 1], [0.9, 0.95], [1, 0]])),
+      : g([[0, '#ffffff', 1], [0.1, p[4], 0.8], [0.4, p[3], 0.45], [0.7, p[2], 0.1], [0.85, p[2], 0]]),
+    kick: only(fire, w([[0, 0.9], [0.35, 0.7], [0.6, 0]])),
+    skirt: only(fire, w([[0, 0], [0.15, 0.6], [0.5, 0.45], [0.75, 0]])),
+    kick_ice: only(!fire, w([[0, 0.9], [0.35, 0.7], [0.6, 0]])),
+    skirt_ice: only(!fire, w([[0, 0], [0.15, 0.6], [0.5, 0.45], [0.75, 0]])),
+    soot: only(fire, w([[0, 0], [0.15, 0.7], [0.5, 0.6], [0.72, 0.2], [0.8, 0]])),
+    soot_ice: only(!fire, w([[0, 0], [0.15, 0.75], [0.55, 0.65], [0.78, 0.3], [0.88, 0]])),
+    fireball: only(fire, w([[0, 1], [0.3, 1], [0.48, 0.4], [0.62, 0]])),
+    frostball: only(!fire, w([[0, 1], [0.3, 0.95], [0.48, 0.4], [0.62, 0]])),
     flash: g([[0, '#ffffff', 1], [0.35, p[4], 0.8], [1, p[3], 0]]),
     flash_wide: g([[0, p[4], 0.85], [0.3, p[3], 0.6], [1, p[2], 0]]),
     flash_ground: g([[0, '#ffffff', 1], [0.25, p[4], 0.8], [1, p[3], 0]]),
@@ -154,7 +156,7 @@ const jet = (id: string, count: number, v: Vec3, spread: [number, number], life:
 const lobes = (id: string, material: string): Emitter => ({
   id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
   bursts: [{ time: 0, count: 2 }, { time: 0.14, count: 1 }],
-  lifetime: [1.9, 2.2], speed: [0.1, 0.35], size: [1.9, 2.4], rotation: [-18, 18], shape: { type: 'sphere', radius: 0.3 },
+  lifetime: [1.5, 1.7], speed: [0.1, 0.35], size: [1.9, 2.4], rotation: [-18, 18], shape: { type: 'sphere', radius: 0.3 },
   space: 'world', velocity: [0, 0.7, 0], gravity: 0, colorOverLifetime: [],
   sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 1.15]], textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material, order: 2 },
@@ -162,17 +164,25 @@ const lobes = (id: string, material: string): Emitter => ({
 /** The ground kick: the procedural debris burst (ridged dust jets and chips thrown up, sagging into a settling haze). */
 const kick = (id: string, material: string): Emitter => ({
   id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4, bursts: [{ time: 0.01, count: 2 }, { time: 0.08, count: 1 }],
-  lifetime: [1.6, 2.0], speed: [0.2, 0.5], size: [1.7, 2.3], rotation: [-8, 8], shape: { type: 'sphere', radius: 0.4 },
+  lifetime: [1.3, 1.6], speed: [0.2, 0.5], size: [1.5, 2.0], rotation: [-8, 8], shape: { type: 'sphere', radius: 0.4 },
   space: 'world', velocity: [0, 0.15, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.9], [1, 1.1]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: KICK, blend: 'alpha', intensity: 1, material, order: -1 },
 });
+/** The dust skirt: soft plume puffs mapped to dust that roll out low along the ground from the crater and thin out. */
+const skirt = (id: string, material: string): Emitter => ({
+  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10, bursts: [{ time: 0.03, count: 8 }],
+  lifetime: [1.3, 1.7], speed: [0.7, 1.1], size: [0.9, 1.2], rotation: [-30, 30], shape: { type: 'circle', radius: 0.35 },
+  space: 'world', velocity: [0, 0.12, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.4]],
+  textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+  render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
+});
 /** The soot column: the procedural plume climbing out of the fireball and outliving it by seconds. */
 const column = (id: string, material: string): Emitter => ({
-  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
-  bursts: [{ time: 0.2, count: 1 }, { time: 0.32, count: 1 }, { time: 0.5, count: 1 }],
-  lifetime: [2.0, 2.2], speed: [0.05, 0.2], size: [2.4, 3.0], rotation: [-12, 12], shape: { type: 'sphere', radius: 0.3 },
-  space: 'world', velocity: [0.15, 0.85, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.75], [0.4, 1], [1, 1.2]],
+  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
+  bursts: [{ time: 0.12, count: 3 }, { time: 0.3, count: 2 }, { time: 0.5, count: 2 }, { time: 0.75, count: 2 }],
+  lifetime: [2.0, 2.4], speed: [0.08, 0.25], size: [1.6, 2.1], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.35 },
+  space: 'world', velocity: [0.15, 0.75, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
 });
@@ -200,6 +210,8 @@ const emitters: Emitter[] = [
   column('soot_ice', 'cold_plume'),
   kick('kick', 'dustburst'),
   kick('kick_ice', 'frostkick'),
+  skirt('skirt', 'dustburst'),
+  skirt('skirt_ice', 'frostkick'),
   // ---- the fall ----
   {
     // Hidden carrier: thrown up to the start point; on its death it releases the meteor.
@@ -259,12 +271,11 @@ const emitters: Emitter[] = [
   jet('sparks_b', 22, [-2.4, 3.2, -0.6], [0.9, 2.0], [0.45, 0.85], [0.028, 0.045]),
   jet('sparks_c', 14, [0.4, 2.2, 0.6], [0.8, 1.8], [0.4, 0.7], [0.025, 0.04]),
   {
-    // Heavy chunks thrown out at about 45 degrees, trailing smoke, falling and bouncing once.
+    // Heavy chunky rocks thrown out at about 45 degrees, falling back and bouncing once.
     id: 'chunks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 20, bursts: [{ time: 0.01, count: 16 }],
-    lifetime: [1.3, 1.8], speed: [1.6, 2.8], size: [0.12, 0.2], rotation3d: [[0, 360], [0, 360], [0, 360]], shape: { type: 'sphere', radius: 0.25 },
+    lifetime: [1.3, 1.8], speed: [1.6, 2.8], size: [0.16, 0.28], rotation3d: [[0, 360], [0, 360], [0, 360]], shape: { type: 'sphere', radius: 0.25 },
     space: 'world', velocity: [0.3, 3.4, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.55, lifetimeLoss: 0.4 },
     colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.85, 0.9], [1, 0.4]],
-    trail: { lifetime: 0.3, width: [[0, 0], [0.4, 0.5], [1, 0.8]], colorOverTrail: [{ t: 0, color: '#6a625c', a: 0 }, { t: 0.5, color: '#6a625c', a: 0.25 }, { t: 1, color: '#6a625c', a: 0.45 }], minVertexDistance: 0 },
     render: { mode: 'mesh', mesh: CHIP, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
@@ -318,8 +329,8 @@ export default defineEffect({
     // The plume and debris clips: brightness picks soot or dust greys.
     plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
     cold_plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: COLD_SMOKE }, { node: 'soft', distance: 0.3 }] },
-    dustburst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST }, { node: 'soft', distance: 0.3 }] },
-    frostkick: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: FROST_DUST }, { node: 'soft', distance: 0.3 }] },
+    dustburst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'noise', scale: 0.9, scroll: [0, 0.08], octaves: 3, seed: 5 }, { node: 'ramp', input: 'luma', gradient: DUST }, { node: 'dissolve', from: 0, to: 0.55, edge: 0.25, edgeColor: '#2c261f' }, { node: 'soft', distance: 0.3 }] },
+    frostkick: { nodes: [{ node: 'flipbook', blend: true }, { node: 'noise', scale: 0.9, scroll: [0, 0.08], octaves: 3, seed: 5 }, { node: 'ramp', input: 'luma', gradient: FROST_DUST }, { node: 'dissolve', from: 0, to: 0.55, edge: 0.25, edgeColor: '#46606e' }, { node: 'soft', distance: 0.3 }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: ELEMENTS.fire[e.id]! })),
   lights: [

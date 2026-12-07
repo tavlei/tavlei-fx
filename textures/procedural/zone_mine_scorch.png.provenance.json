@@ -1,6 +1,6 @@
 {
   "asset": "zone_mine_scorch.png",
-  "kind": "procedural texture (blast-scorched ground patch, noise-eroded outline)",
+  "kind": "procedural texture (blast-scorched ground patch, noise-eroded outline, scorched edge)",
   "generator": {
     "script": "tools/textures/procedural/zone_ground_sheets.py",
     "tool": "Python + numpy + Pillow, deterministic, no inputs"

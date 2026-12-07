@@ -1,6 +1,6 @@
 {
   "asset": "zone_puddle_pool.png",
-  "kind": "procedural texture (liquid pool, lobed noise outline with a wet meniscus)",
+  "kind": "procedural texture (liquid pool, irregular lobed noise outline with a wet meniscus and ripple bands)",
   "generator": {
     "script": "tools/textures/procedural/zone_ground_sheets.py",
     "tool": "Python + numpy + Pillow, deterministic, no inputs"

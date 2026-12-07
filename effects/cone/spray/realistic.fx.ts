@@ -21,14 +21,13 @@ const RAMPS: Record<string, Palette> = {
   water: ['#08224a', '#1650b0', '#2f8fe6', '#8ed0f7', '#eefaff'],
   wind: ['#1a3a3c', '#4a8f94', '#8fd3d4', '#cdf1ee', '#f6fffd'],
 };
-/** Anticipation (nozzle gathers), then the peak burst opens the loop. */
+/** The valve opens (a fast front wave), then the held stream. */
 const INTRO = 0.2;
-const PEAK = 0.15;
 const LOOP_END = 2.25;
 const END = 3.6;
 /** Forward speed (m/s) and the spread speed that sets the wedge's half-angle (about atan(SPREAD / FWD)). */
-const FWD = 3.0;
-const SPREAD = 1.1;
+const FWD = 3.6;
+const SPREAD = 1.7;
 
 type G = Record<string, Gradient>;
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
@@ -39,15 +38,15 @@ const w = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ 
 const look = (el: string): G => {
   const p = RAMPS[el]!;
   const fire = el === 'fire';
-  const residue = w([[0, 0], [0.2, 0.42], [0.5, 0.3], [0.8, 0.08], [1, 0]]);
+  const residue = w([[0, 0], [0.3, 0.55], [0.6, 0.45], [0.85, 0.15], [1, 0]]);
   const out: G = {
     // Residue smoke: white; dimmed vertex colour makes its material pick the dark end of the element ramp.
     smoke: residue,
     // Gas body: long soft velocity-stretched wisps that fan out into the wedge. Fire runs blackbody (white-yellow at
     // the nozzle, orange, dull red, soot at the far end); other elements run light to dark along their ramp.
     body: g(fire
-      ? [[0, '#fff2c8', 0], [0.06, '#ffd27a', 0.75], [0.25, '#f07a1e', 0.7], [0.55, '#a3300e', 0.5], [0.8, '#3a1a10', 0.3], [1, '#1c1210', 0]]
-      : [[0, p[4], 0], [0.06, p[3], 0.7], [0.35, p[2], 0.6], [0.7, p[1], 0.4], [1, p[0], 0]]),
+      ? [[0, '#fff2c8', 0], [0.05, '#ffc860', 0.9], [0.22, '#ee6a14', 0.9], [0.5, '#b0340c', 0.75], [0.78, '#4a1c10', 0.5], [1, '#1c1210', 0]]
+      : [[0, p[4], 0], [0.06, p[3], 0.85], [0.35, p[2], 0.8], [0.7, p[1], 0.55], [1, p[0], 0]]),
     // Streaks: a dark band (reads on light ground) and a bright band on top.
     streaks_dark: g(fire
       ? [[0, '#a3200c', 0], [0.06, '#c8401a', 1], [0.5, '#7a1a0c', 0.85], [1, '#3a0a08', 0]]
@@ -83,24 +82,24 @@ const loop: E[] = [
     // Residue smoke: puffs that roll out past the wedge, widen, rise a little and linger. Intensity below 1 dims the
     // white so the luma ramp lands on the element's dark stops (soot, deep blue, dark green).
     id: 'smoke', ...at, loop: true, maxParticles: 40, rate: 12, bursts: [],
-    lifetime: [1.0, 1.3], speed: [SPREAD * 0.2, SPREAD * 0.35], size: [0.8, 0.95], rotation: [-20, 20],
-    shape: { type: 'sphere', radius: 0.15 }, velocity: [FWD * 0.32, 0.18, 0], noise: { ...TURB, strength: 0.3 },
-    sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.25]],
+    lifetime: [1.1, 1.4], speed: [SPREAD * 0.15, SPREAD * 0.3], size: [0.7, 0.85], rotation: [-20, 20],
+    shape: { type: 'sphere', radius: 0.15 }, velocity: [FWD * 0.3, 0.25, 0], noise: { ...TURB, strength: 0.3 },
+    sizeOverLifetime: [[0, 0.45], [0.4, 1], [1, 1.4]],
     textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1, startFrame: 0 },
-    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 0.38, material: 'body', order: -2 },
+    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 0.4, material: 'body', order: -2 },
   },
   {
     // Gas body: many long soft wisps stretched along their velocity, thin at the nozzle, widening downstream.
     id: 'body', ...at, loop: true, maxParticles: 160, rate: 190, bursts: [],
-    lifetime: [0.5, 0.65], speed: [SPREAD * 0.35, SPREAD * 0.8], size: [0.09, 0.13],
+    lifetime: [0.42, 0.5], speed: [SPREAD * 0.35, SPREAD * 0.85], size: [0.1, 0.14],
     shape: { type: 'sphere', radius: 0.04 }, velocity: [FWD * 1.0, 0.05, 0], noise: { ...TURB, strength: 0.35 },
-    sizeOverLifetime: [[0, 0.4], [0.4, 1.4], [1, 2.6]],
+    sizeOverLifetime: [[0, 0.4], [0.4, 1.8], [1, 3.6]],
     render: { mode: 'stretched', stretch: 0.11, texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
   },
   {
     // Streaks, dark band: the jet's body, long and tapered, varied length.
     id: 'streaks_dark', ...at, loop: true, maxParticles: 200, rate: 300, bursts: [],
-    lifetime: [0.4, 0.5], speed: [SPREAD * 0.2, SPREAD * 0.9], size: [0.07, 0.1],
+    lifetime: [0.38, 0.46], speed: [SPREAD * 0.2, SPREAD * 0.9], size: [0.07, 0.1],
     shape: { type: 'sphere', radius: 0.04 }, velocity: [FWD * 1.1, 0, 0], gravity: 0.8, noise: { ...TURB, strength: 0.3 },
     sizeOverLifetime: [[0, 0.6], [0.2, 1], [1, 0.8]],
     render: { mode: 'stretched', stretch: 0.1, texture: 'spark', blend: 'alpha', intensity: 1 },
@@ -108,7 +107,7 @@ const loop: E[] = [
   {
     // Streaks, bright band: embers / chips / droplets / gas specks / wind lines, drawn over the dark band.
     id: 'streaks', ...at, loop: true, maxParticles: 260, rate: 420, bursts: [],
-    lifetime: [0.35, 0.46], speed: [SPREAD * 0.1, SPREAD * 0.9], size: [0.035, 0.06],
+    lifetime: [0.34, 0.42], speed: [SPREAD * 0.1, SPREAD * 0.9], size: [0.035, 0.06],
     shape: { type: 'sphere', radius: 0.04 }, velocity: [FWD * 1.15, 0, 0], gravity: 0.8, noise: { ...TURB, strength: 0.3 },
     sizeOverLifetime: [[0, 0.6], [0.15, 1], [1, 0.5]],
     render: { mode: 'stretched', stretch: 0.12, texture: 'spark', blend: 'additive', intensity: 1.7 },
@@ -125,7 +124,7 @@ const loop: E[] = [
   {
     // Nozzle jet, alpha: a tight element-coloured stream that opens into the wedge.
     id: 'jet', ...at, loop: true, maxParticles: 70, rate: 150, bursts: [],
-    lifetime: [0.2, 0.28], speed: [SPREAD * 0.05, SPREAD * 0.2], size: [0.1, 0.13],
+    lifetime: [0.2, 0.26], speed: [SPREAD * 0.05, SPREAD * 0.2], size: [0.11, 0.14],
     shape: { type: 'point' }, velocity: [FWD * 1.2, 0, 0], noise: { ...TURB, strength: 0.2 },
     sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 2.2]],
     render: { mode: 'stretched', stretch: 0.07, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
@@ -148,20 +147,25 @@ const loop: E[] = [
   },
 ];
 
-/** The nozzle gathers before the jet opens: the hot core alone, small and growing (anticipation). */
-const GATHER = new Set(['core', 'jet']);
-const intro = (e: E): E => GATHER.has(e.id)
-  ? { ...e, id: `${e.id}_in`, phase: 'intro', rate: e.rate * 0.35, speed: [0, 0.15], velocity: [FWD * 0.25, 0, 0],
-      sizeOverLifetime: [[0, 0.3], [1, 1.3]], bursts: [] }
-  // Everything else waits, then opens with a peak burst a little bigger and faster than the held stream.
-  : { ...e, id: `${e.id}_in`, phase: 'intro', rate: 0, maxParticles: e.maxParticles + Math.round(e.rate * 0.25),
-      velocity: e.velocity ? [e.velocity[0] * 1.05, e.velocity[1], e.velocity[2]] : undefined,
-      bursts: [{ time: PEAK, count: Math.max(1, Math.round(e.rate * 0.22)) }] };
+/** The valve opens: every layer starts at once with a fast front wave (twice the speed, half the life, so it reaches
+ * the same length), so the very first frame already holds the whole wedge and the loop has no empty start. */
+const intro = (e: E): E => e.id === 'smoke' || e.id === 'haze'
+  // Slow layers just start with the stream.
+  ? { ...e, id: `${e.id}_in`, phase: 'intro' }
+  : ({
+  ...e, id: `${e.id}_in`, phase: 'intro', rate: e.rate * 1.3,
+  lifetime: [e.lifetime[0] * 0.55, e.lifetime[1] * 0.5],
+  velocity: e.velocity ? [e.velocity[0] * 1.7, e.velocity[1], e.velocity[2]] : undefined,
+  speed: [e.speed[0] * 1.5, e.speed[1] * 1.5],
+  bursts: [{ time: 0, count: Math.max(1, Math.round(e.rate * 0.05)) }],
+  // Stretch scales with speed: keep the streaks the held stream's length (no tail behind the nozzle).
+  render: e.render.stretch ? { ...e.render, stretch: e.render.stretch / 1.7 } : e.render,
+});
 
 const emitters: E[] = loop.flatMap((e) => [
   intro(e),
   { ...e, phase: 'loop' as const },
-  { ...e, id: `${e.id}_out`, phase: 'outro' as const, loop: false, rate: e.rate * 0.4, bursts: [] },
+  { ...e, id: `${e.id}_out`, phase: 'outro' as const, loop: false, rate: e.rate * 0.75, bursts: [] },
 ]);
 
 export default defineEffect({

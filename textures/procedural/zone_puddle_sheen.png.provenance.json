@@ -1,6 +1,6 @@
 {
   "asset": "zone_puddle_sheen.png",
-  "kind": "procedural texture (soft reflection streaks clipped to the pool outline)",
+  "kind": "procedural texture (broken sky-reflection patches clipped to the pool outline)",
   "generator": {
     "script": "tools/textures/procedural/zone_ground_sheets.py",
     "tool": "Python + numpy + Pillow, deterministic, no inputs"

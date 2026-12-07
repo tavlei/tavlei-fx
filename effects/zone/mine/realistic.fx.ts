@@ -1,8 +1,9 @@
 // zone/mine, realistic (fire, ice, nature, poison, water): a small armed mine half-buried in the ground, with a tell.
-// A squat dark casing (dome mesh, cold rim light) with a sensor stub sits in a scorched patch of ground that marks its
-// trigger area: one code-drawn sheet (tools/textures/procedural/zone_ground_sheets.py) with a dark burnt heart, cracks,
-// blast streaks, grit and a ragged edge that breaks into flecks, tinted per element (char, frost crust, moss, acid
-// burn, wet earth); no disc, no ring. Its tell: a small sensor light blinks four times per cycle, each blink throwing a
+// A squat grimy casing (dome mesh, noise-mapped dull metal and dirt, cold rim light) with a sensor stub sits in a
+// scorched patch of ground that marks its trigger area: one code-drawn sheet (tools/textures/procedural/
+// zone_ground_sheets.py) with a black char heart, cracks, blast streaks, grit and a dark sooty scorched edge that
+// breaks into flecks, the same burnt earth for every element; the element's colour sits only in the cracks (a second
+// sheet: embers, frost, moss, acid, wet), the light, the wisp and the flecks; no disc, no ring. Its tell: a small sensor light blinks four times per cycle, each blink throwing a
 // short glow on the ground and the light, while smoke billows up off the casing in soft lobes (procedural
 // smoke-plume clip; soot, cold vapour, spores, toxic gas) and a few flecks spit up and fall back under gravity (sparks,
 // ice chips, spores, acid drips, droplets). Intro: the mine is pushed up out of the ground with a small kick of dirt and
@@ -22,6 +23,12 @@ const ONE_SHOT = { cols: 8, rows: 8, mode: 'lifetime' as const, cycles: 1, start
 /** Code-drawn scorched ground (tools/textures/procedural/zone_ground_sheets.py): char heart, cracks, blast streaks,
  * grit and a ragged soot fringe that breaks into flecks; grey, tinted by the element. */
 const SCORCH = { file: 'textures/procedural/zone_mine_scorch.png' } as const;
+/** The scorch's crack lines alone (same script, same layout): the only part of the ground the element tints. */
+const CRACKS = { file: 'textures/procedural/zone_mine_cracks.png' } as const;
+/** Scorched earth, the same for every element (the element shows in the cracks, the light and the wisp). */
+const EARTH: [string, number] = ['#9a8670', 0.97];
+/** Casing tint over its grey skin. */
+const METAL = '#9a9088';
 /** Ground copies swap every cycle for an identical one; the old one fades over this tail (s), so there is no seam. */
 const TAIL = 0.08;
 
@@ -59,10 +66,10 @@ const swapped = (c: string, a: number) => g([[0, c, a], [P / (P + TAIL), c, a], 
 const rise = (c: string, a: number) => g([[0, c, 0], [0.7 * INTRO / (INTRO + TAIL), c, a], [INTRO / (INTRO + TAIL), c, a], [1, c, 0]]);
 
 type Look = {
-  /** Casing, rim light, sensor stub. */
-  casing: string; rim: string; stub: string;
-  /** Trigger-area scorch tint (multiplies the code-drawn sheet's grey) and alpha. */
-  stain: [string, number];
+  /** Rim light, sensor stub. */
+  rim: string; stub: string;
+  /** Crack tint (embers, frost, moss, acid, wet) and alpha. */
+  cracks: [string, number];
   /** Sensor light: hot core and bloom. */
   led: string; bloom: string;
   wisp: G | null;
@@ -73,31 +80,31 @@ type Look = {
 
 const LOOKS: Record<string, Look> = {
   fire: {
-    casing: '#3a302c', rim: '#c08a60', stub: '#2a2220', stain: ['#6a5444', 0.95],
+    rim: '#c08a60', stub: '#2a2220', cracks: ['#d8601c', 0.9],
     led: '#ffd8a0', bloom: '#ee5a14',
     wisp: [[0, '#5a4c44', 0], [0.2, '#5e5450', 0.4], [0.7, '#6a6260', 0.22], [1, '#706c6a', 0]],
     flecks: [[0, '#fff2c8', 1], [0.3, '#ffb23a', 1], [0.75, '#ee5a14', 0.9], [1, '#a3200c', 0]], hotFlecks: true,
   },
   ice: {
-    casing: '#465664', rim: '#c8e8f4', stub: '#2e3c48', stain: ['#b4d0e2', 0.9],
+    rim: '#c8e8f4', stub: '#2e3c48', cracks: ['#c4e2f4', 0.55],
     led: '#f2fcff', bloom: '#5ec4e6',
     wisp: [[0, '#d0e4ee', 0], [0.2, '#d0e4ee', 0.35], [0.7, '#c0d6e2', 0.2], [1, '#c0d6e2', 0]],
     flecks: [[0, '#f2fcff', 1], [0.5, '#b5ebf7', 1], [0.85, '#8ac8e0', 0.9], [1, '#8ac8e0', 0]], hotFlecks: false,
   },
   nature: {
-    casing: '#3c3a2c', rim: '#b4c890', stub: '#2a2a1e', stain: ['#6e7a4c', 0.9],
+    rim: '#b4c890', stub: '#2a2a1e', cracks: ['#78a640', 0.85],
     led: '#f0ffd8', bloom: '#8cc850',
     wisp: [[0, '#b0c490', 0], [0.2, '#b0c490', 0.25], [0.7, '#a4b48a', 0.14], [1, '#a4b48a', 0]],
     flecks: [[0, '#f0ffd8', 1], [0.5, '#d8ecb0', 1], [0.85, '#b4e68a', 0.8], [1, '#b4e68a', 0]], hotFlecks: false,
   },
   poison: {
-    casing: '#383c2e', rim: '#c8dc80', stub: '#262a1c', stain: ['#8a9440', 0.9],
+    rim: '#c8dc80', stub: '#262a1c', cracks: ['#b4d43c', 0.85],
     led: '#fafde0', bloom: '#a8d830',
     wisp: [[0, '#8a9a52', 0], [0.2, '#8a9a5a', 0.4], [0.7, '#94a06e', 0.22], [1, '#94a06e', 0]],
     flecks: [[0, '#d2f060', 1], [0.5, '#a8c84a', 1], [0.85, '#6a8a2a', 0.9], [1, '#6a8a2a', 0]], hotFlecks: false,
   },
   water: {
-    casing: '#384452', rim: '#b8dcf0', stub: '#262e38', stain: ['#5a7e9c', 0.9],
+    rim: '#b8dcf0', stub: '#262e38', cracks: ['#3c80bc', 0.8],
     led: '#eefaff', bloom: '#3a90e6',
     wisp: null,
     flecks: [[0, '#eefaff', 1], [0.5, '#b8def4', 1], [0.85, '#8ed0f7', 0.9], [1, '#8ed0f7', 0]], hotFlecks: false,
@@ -106,9 +113,11 @@ const LOOKS: Record<string, Look> = {
 
 const blinkLed = (l: Look) => g([[0, l.led, 0], [0.08, l.led, 1], [0.35, l.bloom, 0.8], [1, l.bloom, 0]]);
 const look = (l: Look, el: string): Record<string, Gradient> => ({
-  stain_in: rise(...l.stain), stain: swapped(...l.stain),
+  stain_in: rise(...EARTH), stain: swapped(...EARTH),
+  cracks_in: rise(...l.cracks), cracks: swapped(...l.cracks),
   pulse: g([[0, l.bloom, 0], [0.08, l.bloom, 0.4], [1, l.bloom, 0]]),
-  casing_in: solid(l.casing), casing: solid(l.casing), casing_out: solid(l.casing),
+  // The casing takes its grimy metal from its skin and one neutral tint; only the rim light and the sensor carry hue.
+  casing_in: solid(METAL), casing: solid(METAL), casing_out: solid(METAL),
   rim_in: solid(l.rim), rim: solid(l.rim), rim_out: g([[0, l.rim, 1], [1, l.rim, 0]]),
   stub: solid(l.stub), stub_in: solid(l.stub),
   dirt: white([[0, '', 0], [0.15, '', 0.4], [1, '', 0]]),
@@ -118,7 +127,8 @@ const look = (l: Look, el: string): Record<string, Gradient> => ({
   ...Object.fromEntries(WISPS.map((k) => [`wisp_${k}`, k === el && l.wisp ? white(l.wisp) : hide])),
   sparks: l.hotFlecks ? g(l.flecks) : none,
   chips: l.hotFlecks ? none : g(l.flecks),
-  stain_out: g([[0, l.stain[0], l.stain[1]], [1, l.stain[0], 0]]),
+  stain_out: g([[0, EARTH[0], EARTH[1]], [1, EARTH[0], 0]]),
+  cracks_out: g([[0, l.cracks[0], l.cracks[1]], [1, l.cracks[0], 0]]),
 });
 
 const ELEMENTS = Object.fromEntries(Object.entries(LOOKS).map(([k, l]) => [k, look(l, k)]));
@@ -134,11 +144,18 @@ const mesh = (m: NonNullable<Emitter['render']['mesh']>, blend: 'alpha' | 'addit
   size: 1, textureSheet: FLAT, rotation3d: [0, 23, 0] as [number, number, number],
   render: { mode: 'mesh' as const, mesh: m, texture: 'disc' as const, blend, intensity: 1, ...(material ? { material } : {}) },
 });
-const DOME = { procedural: 'dome' as const, radius: 0.24, segments: 28 };
-const RIM = { procedural: 'dome' as const, radius: 0.245, segments: 28 };
+/** The casing: the dome mesh skinned with code-drawn grimy metal (same script): grime blotches, rust streaks, a dirt
+ * band at its foot, scratches; one neutral tint for every element. */
+const CASING = { file: 'textures/procedural/zone_mine_casing.png' } as const;
+const DOME = { procedural: 'dome' as const, radius: 0.28, segments: 28 };
+const shell = {
+  size: 1, rotation3d: [0, 23, 0] as [number, number, number],
+  render: { mode: 'mesh' as const, mesh: DOME, texture: CASING, blend: 'alpha' as const, intensity: 1 },
+};
+const RIM = { procedural: 'dome' as const, radius: 0.285, segments: 28 };
 /** The sensor stub stands on the dome's top; the light sits on its tip at TIP m. */
-const STUB = { procedural: 'cone' as const, radiusBottom: 0.05, radiusTop: 0.04, height: 0.32, segments: 12 };
-const TIP = 0.33;
+const STUB = { procedural: 'cone' as const, radiusBottom: 0.055, radiusTop: 0.045, height: 0.36, segments: 12 };
+const TIP = 0.37;
 /** Seed life (s): a seed rises to the sensor tip in this time, dies and starts the light there. */
 const SEED = 0.05;
 const lift = {
@@ -147,8 +164,8 @@ const lift = {
   render: { mode: 'billboard' as const, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 },
 };
 const tipSub = { anchor: 'source' as const, space: 'world' as const, shape: { type: 'point' as const }, loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], speed: 0 };
-const ground = (order: number) =>
-  ({ mode: 'horizontal' as const, texture: SCORCH, blend: 'alpha' as const, intensity: 1, order, material: 'stain' });
+const ground = (order: number, texture: typeof SCORCH | typeof CRACKS = SCORCH) =>
+  ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1, order, material: 'stain' });
 /** Ground layers: an intro copy, a loop copy swapped every cycle, an outro copy. */
 const groundIn = { ...once(), maxParticles: 1, lifetime: INTRO + TAIL };
 const groundLoop = { loop: true, rate: 0, bursts: [{ time: 0, count: 1 }], speed: 0, maxParticles: 2, lifetime: P + TAIL };
@@ -164,6 +181,9 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   // streaks and cracks, a ragged edge breaking into flecks.
   { id: 'stain_in', phase: 'intro', ...at, ...groundIn, size: R * 2.4, rotation: 17, sizeOverLifetime: SOAK, render: ground(-2) },
   { id: 'stain', phase: 'loop', ...at, ...groundLoop, size: R * 2.4, rotation: 17, render: ground(-2) },
+  // The cracks in it, tinted by the element: embers, frost, moss, acid, water (same transform as the scorch).
+  { id: 'cracks_in', phase: 'intro', ...at, ...groundIn, size: R * 2.4, rotation: 17, sizeOverLifetime: SOAK, render: ground(-2, CRACKS) },
+  { id: 'cracks', phase: 'loop', ...at, ...groundLoop, size: R * 2.4, rotation: 17, render: ground(-2, CRACKS) },
   {
     // Each blink throws a soft glow on the ground round the mine.
     id: 'pulse', phase: 'loop', ...at, ...blinks, maxParticles: 3, lifetime: 0.4, size: R * 1.1,
@@ -172,10 +192,10 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   // The mine: the sensor stub (drawn first, so the casing hides its foot), the casing and a cold rim light round it;
   // pushed up in the intro.
   { id: 'stub_in', phase: 'intro', ...at, ...once(), maxParticles: 1, lifetime: INTRO + 0.03, sizeOverLifetime: [[0, 0], [0.5, 0], [1, 1]], ...mesh(STUB) },
-  { id: 'casing_in', phase: 'intro', ...at, ...once(), maxParticles: 1, lifetime: INTRO + 0.03, sizeOverLifetime: RISE, ...mesh(DOME) },
+  { id: 'casing_in', phase: 'intro', ...at, ...once(), maxParticles: 1, lifetime: INTRO + 0.03, sizeOverLifetime: RISE, ...shell },
   { id: 'rim_in', phase: 'intro', ...at, ...once(), maxParticles: 1, lifetime: INTRO + 0.03, sizeOverLifetime: RISE, ...mesh(RIM, 'additive', 'rim') },
   { id: 'stub', phase: 'loop', ...at, ...swap, ...mesh(STUB) },
-  { id: 'casing', phase: 'loop', ...at, ...swap, ...mesh(DOME) },
+  { id: 'casing', phase: 'loop', ...at, ...swap, ...shell },
   { id: 'rim', phase: 'loop', ...at, ...swap, ...mesh(RIM, 'additive', 'rim') },
   // The tell: seeds shoot up to the sensor tip and start the light there (a point shape sits on the ground).
   { id: 'tip_idle', phase: 'loop', ...lift, ...swap, subEmitters: [{ trigger: 'death', emitter: 'idle' }] },
@@ -234,9 +254,10 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     render: { mode: 'billboard', texture: DEBRIS, blend: 'alpha', intensity: 1, material: 'dirt' },
   },
   // Outro: the light dies, the mine sinks back into the ground, the stain fades.
-  { id: 'casing_out', phase: 'outro', ...at, ...once(), maxParticles: 1, lifetime: OUT * 0.8, sizeOverLifetime: SINK, ...mesh(DOME) },
+  { id: 'casing_out', phase: 'outro', ...at, ...once(), maxParticles: 1, lifetime: OUT * 0.8, sizeOverLifetime: SINK, ...shell },
   { id: 'rim_out', phase: 'outro', ...at, ...once(), maxParticles: 1, lifetime: OUT * 0.8, sizeOverLifetime: SINK, ...mesh(RIM, 'additive', 'rim') },
   { id: 'stain_out', phase: 'outro', ...at, ...once(), maxParticles: 1, lifetime: OUT, size: R * 2.4, rotation: 17, render: ground(-2) },
+  { id: 'cracks_out', phase: 'outro', ...at, ...once(), maxParticles: 1, lifetime: OUT, size: R * 2.4, rotation: 17, render: ground(-2, CRACKS) },
 ];
 
 export default defineEffect({

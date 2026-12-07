@@ -3,7 +3,7 @@
 // code-drawn sheet (tools/textures/procedural/zone_ground_sheets.py): a wide ragged outline with holes eaten into it
 // (more towards the rim), mottled and streaked inside, so it reads as a thin coating over the ground, never as a disc,
 // a ring or a dot pattern. Over it the surface lives: fire is smouldering char (glowing crack veins breathing in it,
-// a few knots of flame still burning (the generated torch clip on a blackbody ramp), embers, thin soot columns from the
+// flames catching at varied spots, sizes and times (the generated torch clip on a blackbody ramp), embers, thin soot columns from the
 // generated smoke-column clip); ice is a frost sheet (glints twinkling in the crust); nature is a mossy carpet (pollen
 // glints, spores drifting low); poison is an acid film (fizzing glints, a low sickly gas sheet creeping sideways);
 // water is a shallow wet film (glints, drips splashing up in small droplets). The coat spreads out in the intro, is
@@ -33,8 +33,9 @@ const COAT_SIZE = R * 2.3;
 const COAT_TURN = 30;
 /** A loop copy fades over this tail (s) while the next identical copy is already there: no seam, no dip. */
 const TAIL = 0.08;
-/** Glowing vein colour (fire). */
-const VEIN = '#f07a1e';
+/** Glowing veins (fire): a white tint; the material's ramp maps the sheet's heat (dull red hairlines, orange cracks,
+ * yellow-white wide fissures). */
+const VEIN = '#ffffff';
 
 type G = [t: number, color: string, a: number][];
 const g = (keys: G): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
@@ -61,14 +62,14 @@ type Look = {
 const LOOKS: Record<string, Look> = {
   fire: {
     // Char: dark burnt ground, with glowing veins and embers on top.
-    coat: ['#4a3a32', 0.95],
+    coat: ['#342a26', 0.97],
     glints: [[0, '#ffb23a', 0], [0.15, '#ffb23a', 0.9], [0.6, '#ee5a14', 0.6], [1, '#a3200c', 0]],
     mist: null,
     motes: [[0, '#fff2c8', 0], [0.1, '#ffb23a', 1], [0.6, '#ee5a14', 0.9], [1, '#a3200c', 0]],
     drips: null, fire: true,
   },
   ice: {
-    coat: ['#b4d8f0', 0.92],
+    coat: ['#a8d0ee', 0.92],
     glints: [[0, '#f2fcff', 0], [0.12, '#f2fcff', 1], [0.3, '#b5ebf7', 0.25], [0.5, '#f2fcff', 0.9], [1, '#5ec4e6', 0]],
     mist: null, motes: null, drips: null, fire: false,
   },
@@ -101,17 +102,19 @@ const LOOKS: Record<string, Look> = {
 
 /** Surface-event rays (deg): uneven, so the events never form a pattern. */
 const SPOTS = [17, 71, 126, 178, 233, 287, 334];
-/** Fire: spots where the char still burns [ground angle (deg), distance (m)]. */
-const LICKS: [number, number][] = [[40, 1.0], [165, 1.15], [285, 0.7]];
+/** Fire: rays where the char still burns [ground angle (deg), farthest distance (m), rate (/s)]: uneven angles, reach
+ * and rates, so the flames catch at varied spots and times and their count keeps changing. */
+const LICKS: [number, number, number][] = [[12, 1.2, 0.9], [58, 0.8, 0.5], [101, 1.25, 0.7], [149, 0.6, 1.1], [203, 1.1, 0.6], [247, 0.9, 0.8], [311, 1.3, 0.55]];
 /** Seed life (s): seeds slide at full speed for at most this long, then die and start what they carry. */
 const SEED = 0.45;
 
 const look = (l: Look): Record<string, Gradient> => {
   const out: Record<string, Gradient> = {
     coat_in: spread(...l.coat), coat: swapped(...l.coat), coat_out: fadeOut(...l.coat),
-    // Fire: the crack veins breathe (two copies half a cycle apart at different turns, each swelling and fading).
-    veins_a: l.fire ? g([[0, VEIN, 0], [0.5, VEIN, 0.9], [1, VEIN, 0]]) : none,
-    veins_b: l.fire ? g([[0, VEIN, 0], [0.5, VEIN, 0.9], [1, VEIN, 0]]) : none,
+    // Fire: the crack veins pulse (two copies half a cycle apart at different turns, each throbbing twice over its life
+    // with uneven peaks), so the glow wanders and breathes rather than holding still.
+    veins_a: l.fire ? g([[0, VEIN, 0], [0.25, VEIN, 0.95], [0.45, VEIN, 0.4], [0.7, VEIN, 0.75], [1, VEIN, 0]]) : none,
+    veins_b: l.fire ? g([[0, VEIN, 0], [0.3, VEIN, 0.7], [0.5, VEIN, 0.35], [0.75, VEIN, 0.95], [1, VEIN, 0]]) : none,
     veins_in: l.fire ? g([[0, VEIN, 0], [INTRO / (INTRO + P / 2), VEIN, 0.9], [1, VEIN, 0]]) : none,
     glints: g(l.glints),
     flames: l.fire ? white([[0, '', 0], [0.2, '', 0.9], [0.7, '', 0.75], [1, '', 0]]) : hide,
@@ -131,7 +134,7 @@ const at = { anchor: 'source' as const, space: 'local' as const, shape: { type: 
 const once = { loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], speed: 0 };
 const SPREAD: [number, number][] = [[0, 0.35], [INTRO / (INTRO + TAIL), 1], [1, 1]];
 const coatRender = { mode: 'horizontal' as const, texture: COAT, blend: 'alpha' as const, intensity: 1, order: -2, material: 'coat' };
-const veinRender = { mode: 'horizontal' as const, texture: VEINS, blend: 'additive' as const, intensity: 1.4, order: -1, material: 'coat' };
+const veinRender = { mode: 'horizontal' as const, texture: VEINS, blend: 'additive' as const, intensity: 1.2, order: -1, material: 'veins' };
 /** An invisible seed that slides at most `dist` m along ground angle `deg` and starts its subs where it dies. */
 const seed = (deg: number, dist: number, life: [number, number]) => {
   const a = (deg * Math.PI) / 180;
@@ -165,14 +168,14 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     bursts: [{ time: (k * 0.29) % 1, count: 1 }], maxParticles: 6, subEmitters: subs('glints', 'drips'),
   })),
   // Fire: three spots where the char still burns; each keeps a small knot of overlapping flame tongues going.
-  ...LICKS.map(([deg, d], k) => ({
-    id: `lick_${k}`, phase: 'loop' as const, ...seed(deg, d, [0.05, 0.05]), loop: true, rate: 3,
-    bursts: [{ time: 0, count: 2 }], maxParticles: 4, subEmitters: subs('flames'),
+  ...LICKS.map(([deg, d, rate], k) => ({
+    id: `lick_${k}`, phase: 'loop' as const, ...seed(deg, d, [0.12, SEED]), loop: true, rate,
+    bursts: [{ time: (k * 0.47) % 1.4, count: 1 }], maxParticles: 3, subEmitters: subs('flames'),
   })),
   {
     // Fire: a flame tongue in one of the burning knots (generated torch clip on a blackbody ramp).
     id: 'flames', sub: true, anchor: 'source', space: 'world', shape: { type: 'sphere', radius: 0.12 }, loop: false, rate: 0,
-    bursts: [{ time: 0, count: 1 }], maxParticles: 30, speed: 0, lifetime: [0.8, 1.1], size: [0.5, 0.7], rotation: [-6, 6],
+    bursts: [{ time: 0, count: 1 }], maxParticles: 30, speed: 0, lifetime: [0.6, 1.4], size: [0.3, 0.75], rotation: [-6, 6],
     velocity: [0, 0.06, 0], sizeOverLifetime: [[0, 0.3], [0.3, 1], [1, 0.6]],
     textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS, startFrame: [0, 63] },
     render: { mode: 'billboard', texture: FLAME, blend: 'alpha', intensity: 1.15, material: 'flame' },
@@ -235,6 +238,8 @@ export default defineEffect({
   materials: {
     // Coat: the sheet's edge creeps very slightly, like a living surface.
     coat: { nodes: [{ node: 'distortion', strength: 0.01, scale: 1.4, scroll: [0.01, 0.015] }] },
+    // Veins: the coat's creep, then the sheet's heat mapped onto glow colours (hot wide fissures, dim hairlines).
+    veins: { nodes: [{ node: 'distortion', strength: 0.01, scale: 1.4, scroll: [0.01, 0.015] }, { node: 'ramp', input: 'luma', gradient: g([[0, '#3a0802', 1], [0.3, '#7a1a06', 1], [0.5, '#c43c0e', 1], [0.7, '#ee7a1e', 1], [0.88, '#ffb44a', 1], [1, '#ffdc90', 1]]) }] },
     flame: { nodes: [{ node: 'flipbook', blend: true }, { node: 'distortion', strength: 0.035, scale: 3.5, scroll: [0, -0.4] }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.2 }] },
     soot: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: g([[0, '#0c0a0a', 1], [0.5, '#2e2826', 1], [1, '#5a5048', 1]]) }, { node: 'soft', distance: 0.4 }] },
     mist: { nodes: [{ node: 'distortion', strength: 0.05, scale: 1.5, scroll: [0.05, 0.02] }, { node: 'soft', distance: 0.5 }] },

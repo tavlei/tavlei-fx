@@ -1,0 +1,19 @@
+{
+  "asset": "zone_mine_cracks.png",
+  "kind": "procedural texture (the mine scorch's crack lines alone, for an element tint)",
+  "generator": {
+    "script": "tools/textures/procedural/zone_ground_sheets.py",
+    "tool": "Python + numpy + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07",
+  "image": {
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "straight",
+    "rgb": "grey value only; the emitter colour gives the hue"
+  }
+}

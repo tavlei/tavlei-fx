@@ -8,10 +8,10 @@
 // on the left; real smoke (the procedural smoke_plume clip) pulled down the rope; and a dark debris skirt of the same dust rolling out
 // along the ground, so the value runs from dark dust at the foot to the lighter funnel. Chips are flung out of the
 // funnel, fall under gravity, skip and settle; flecks are drawn up it in noise. Elements: wind (tan dust, grit), fire
-// (soot funnel lit warm by its fire, flame streaks wrapping the helix (the wisps, additive), a hot glow in the dust,
-// embers),
-// ice (frosted grey-brown dust, pale chips, snow), lightning (storm-dust funnel, jagged arcs: fast particles shaken by
-// fine noise, their trails the bolts). Intro: the funnel spins up from its waist; outro: it narrows to its axis and
+// (soot funnel with a burning core: flame tongues licking up from the waist, white-yellow low, cooling through orange
+// and deep red to soot higher up; flame streaks wrapping the helix (the wisps, additive), a hot glow in the dust,
+// embers), ice (frosted grey-brown dust, pale chips, snow), lightning (storm-dust funnel, short forked bolts crackling
+// over it at random angles: code-drawn branching channels, white with an indigo halo). Intro: the funnel spins up from its waist; outro: it narrows to its axis and
 // lets the dust go. Numbers are art, tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -30,10 +30,10 @@ const RAMPS: Record<string, Palette> = {
  * firelight for fire). The value range runs from the shadowed dust at the foot to the lit funnel, so the column reads as
  * a lit volume on both backgrounds: dark mass on light, lit rim and core on dark. */
 const BODY: Record<string, [string, string, string, string, string, string]> = {
-  wind: ['#2c251e', '#cdb48a', '#5a4630', '#c4a880', '#2e241a', '#fff4dc'],
-  fire: ['#160e0a', '#d88c50', '#2a1c14', '#a86a46', '#1c1410', '#ffd890'],
-  ice: ['#1c2228', '#c2c8c4', '#4a4440', '#b0b4ae', '#3a4a56', '#f6feff'],
-  lightning: ['#15141c', '#b0a8a2', '#3e3631', '#99938f', '#1c1c24', '#eef2ff'],
+  wind: ['#2c251e', '#a88e68', '#5a4630', '#c4a880', '#2e241a', '#fff4dc'],
+  fire: ['#120c0a', '#3e2c22', '#1e1612', '#6a4a36', '#1c1410', '#ffd890'],
+  ice: ['#1c2228', '#9ea4a2', '#4a4440', '#b0b4ae', '#3a4a56', '#f6feff'],
+  lightning: ['#15141c', '#8a827d', '#3e3631', '#99938f', '#1c1c24', '#eef2ff'],
 };
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const off = (c: string): Gradient => g([[0, c, 0], [1, c, 0]]);
@@ -60,8 +60,13 @@ const look = (el: string): Record<string, Gradient> => {
     far_up: wall(far, FA), far_down: wall(far, FA * 0.45),
     near_up: wall(near, NU), near_down: wall(near, ND),
     // Fire: flame streaks wrapping the funnel along its helix (the wisps again, additive, blackbody).
-    hot_up: fire ? g([[0, p[2], 0.55], [1, p[2], 0.55]]) : off(p[2]),
-    hot_down: fire ? g([[0, p[2], 0.6], [1, p[2], 0.6]]) : off(p[2]),
+    hot_up: fire ? g([[0, p[2], 0.4], [1, p[2], 0.4]]) : off(p[2]),
+    hot_down: fire ? g([[0, p[3], 0.42], [1, p[3], 0.42]]) : off(p[2]),
+    // Fire: the burning core, flame tongues born white-hot low in the funnel, cooling through orange and deep red to
+    // soot as they climb (alpha-blended: the hot core and the dark smoke read on dark and light ground alike).
+    core: fire
+      ? g([[0, '#fff2c8', 0], [0.08, '#ffe6a0', 0.8], [0.25, p[3], 0.85], [0.45, p[2], 0.8], [0.65, '#8a240c', 0.65], [0.84, '#2c1e18', 0.45], [1, '#1c1612', 0]])
+      : off(p[2]),
     // Fire: the fire's glow caught in the swept dust (additive), cooling from orange to a deep red.
     glow: fire ? g([[0, p[3], 0], [0.2, p[2], 0.5], [0.6, p[1], 0.25], [1, p[1], 0]]) : off(p[2]),
     intro_far: grow(far, FA), intro_up: grow(near, NU), intro_down: grow(near, ND),
@@ -86,7 +91,8 @@ const look = (el: string): Record<string, Gradient> => {
         : el === 'lightning'
           ? g([[0, p[4], 0], [0.1, p[4], 1], [0.5, p[3], 0.9], [1, p[2], 0]])
           : g([[0, core, 0], [0.1, core, 1], [0.7, lit, 0.9], [1, lit, 0]]),
-    arcs: el === 'lightning' ? g([[0, p[4], 1], [0.5, p[3], 1], [1, p[2], 0]]) : off(p[3]),
+    // Lightning: forked bolts (the ramp makes the channel white and its halo indigo); a flicker, then gone.
+    arcs: el === 'lightning' ? w([[0, 1], [0.3, 0.5], [0.5, 1], [0.75, 0.35], [1, 0]]) : w([[0, 0], [1, 0]]),
   };
 };
 const ELEMENTS = Object.fromEntries(Object.keys(RAMPS).map((k) => [k, look(k)]));
@@ -103,6 +109,13 @@ const WISPS = (down: boolean) => ({ file: `textures/procedural/vortex_tornado_wi
  * disperses into wisps, played once per life, tilted along the helix. */
 const DUST = { file: 'textures/procedural/vortex_dust_streaks.png' } as const;
 const BANDS = { cols: 8, rows: 8, mode: 'lifetime' as const, cycles: 1 };
+/** Code-drawn forked lightning channels (tools/textures/procedural/storm_bolt.py), two bolts, value + alpha. */
+const BOLT = { file: 'textures/procedural/storm_bolt.png' } as const;
+/** Bolt by luma: its soft halo deep indigo (an edge on a bright ground), the channel near white. */
+const BOLT_RAMP: Gradient = [
+  { t: 0, color: '#24187a', a: 1 }, { t: 0.3, color: '#4a40c0', a: 1 }, { t: 0.55, color: '#8f9cff', a: 1 },
+  { t: 0.8, color: '#e8eeff', a: 1 },
+];
 
 const INTRO = 0.4;
 const PERIOD = 2;
@@ -146,7 +159,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     // Debris skirt: low torn tufts of dark dust swept out along the ground at the foot. Wide and flat, never a stack
     // of round puffs.
     id: 'skirt', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 11, bursts: [{ time: 0, count: 10 }],
-    maxParticles: 30, lifetime: [1.6, 2.2], speed: [0.3, 0.7], size: [0.7, 1.0], rotation: [-10, 10],
+    maxParticles: 30, lifetime: [1.6, 2.2], speed: [0.3, 0.7], size: [0.5, 1.05], rotation: [-35, 35],
     shape: { type: 'sphere', radius: 0.12 }, velocity: [0.2, -2.6, 0],
     collision: { plane: 'ground', bounce: 0, dampen: 0.3, lifetimeLoss: 0 },
     noise: { strength: 0.3, frequency: 0.7, scrollSpeed: 0.4, octaves: 2 },
@@ -170,7 +183,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     // Shadowed dust swept up inside the funnel and spilling out of its top: torn tufts tilted both ways along the
     // helix behind the near wall, giving the column depth, drifting to the shadowed right.
     id: 'column', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 26, bursts: [{ time: 0, count: 22 }],
-    maxParticles: 40, lifetime: [1.3, 1.6], speed: [0.15, 0.3], size: [0.7, 0.95], rotation: [-24, 24],
+    maxParticles: 40, lifetime: [1.3, 1.6], speed: [0.15, 0.3], size: [0.5, 1.0], rotation: [-55, 55],
     shape: { type: 'cone', angle: 16, radius: 0.1 }, velocity: [0.22, 1.0, -0.1],
     noise: { strength: 0.35, frequency: 0.7, scrollSpeed: 0.8, octaves: 2 },
     sizeOverLifetime: [[0, 0.5], [0.5, 1.25], [1, 1.8]],
@@ -180,7 +193,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
     // Lit dust on the sunward (left) flank, in front of the shadowed tufts, so the body has a lit rim.
     id: 'lit', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 20, bursts: [{ time: 0, count: 14 }],
-    maxParticles: 30, lifetime: [1.1, 1.4], speed: [0.15, 0.3], size: [0.5, 0.75], rotation: [-26, 16],
+    maxParticles: 30, lifetime: [1.1, 1.4], speed: [0.15, 0.3], size: [0.4, 0.8], rotation: [-60, 40],
     shape: { type: 'cone', angle: 14, radius: 0.1 }, velocity: [-0.1, 1.05, 0.25],
     noise: { strength: 0.35, frequency: 0.7, scrollSpeed: 0.8, octaves: 2 },
     sizeOverLifetime: [[0, 0.5], [0.5, 1.2], [1, 1.6]],
@@ -190,9 +203,20 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   ...pair('near', NEAR),
   ...pair('hot', { scale: 0.99, turns: 5, side: 'near' }).map((e) => ({ ...e, render: { ...e.render, blend: 'additive' as const, intensity: 1.1, order: 1 } })),
   {
+    // Fire: the burning core, a stream of flame tongues licking up the rope and the waist, drawn out along the
+    // updraft and warped by noise (never round), hot below and sooty above.
+    id: 'core', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 64, bursts: [{ time: 0, count: 28 }],
+    maxParticles: 84, lifetime: [0.8, 1.1], speed: [0.05, 0.2], size: [0.07, 0.13],
+    shape: { type: 'cone', angle: 14, radius: 0.12 }, velocity: [0.1, 1.3, 0],
+    noise: { strength: 0.4, frequency: 1.2, scrollSpeed: 1.2, octaves: 2 },
+    sizeOverLifetime: [[0, 0.6], [0.3, 1.1], [1, 1.6]],
+    render: { mode: 'stretched', stretch: 0.3, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'flame', order: 1 },
+  },
+
+  {
     // Fire: the fire's light caught in the swept dust, torn glowing tufts riding the helix (additive).
     id: 'glow', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 22, bursts: [{ time: 0, count: 14 }],
-    maxParticles: 28, lifetime: [0.8, 1.1], speed: [0.2, 0.4], size: [0.6, 0.8], rotation: [-24, 24],
+    maxParticles: 28, lifetime: [0.8, 1.1], speed: [0.2, 0.4], size: [0.45, 0.85], rotation: [-55, 55],
     shape: { type: 'cone', angle: 22, radius: 0.12 }, velocity: [0.15, 1.2, 0.1],
     noise: { strength: 0.45, frequency: 0.8, scrollSpeed: 0.9, octaves: 2 },
     sizeOverLifetime: [[0, 0.6], [0.5, 1.2], [1, 1.5]],
@@ -217,14 +241,15 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     render: { mode: 'stretched', stretch: 0.035, texture: 'spark', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
-    // Lightning: jagged arcs crawling over the funnel (a fast particle thrown about by fine noise, its trail the bolt).
+    // Lightning: short forked bolts crackling over the funnel at random angles (code-drawn branching channels, laid
+    // along a slow random drift), each a quick flicker.
     id: 'arcs', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 30, bursts: [{ time: 0.05, count: 4 }],
-    maxParticles: 18, lifetime: [0.16, 0.22], speed: [6, 8], size: [0.22, 0.3],
-    shape: { type: 'cone', angle: 40, radius: 0.3 }, velocity: [0, 0.8, 0],
-    noise: { strength: 0.2, frequency: 22, scrollSpeed: 4, octaves: 2 },
-    trail: { lifetime: 1, width: [[0, 0.5], [0.5, 1.4], [1, 0.4]], colorOverTrail: g([[0, '#ffffff', 0.2], [0.5, '#ffffff', 1], [1, '#ffffff', 1]]), minVertexDistance: 0 },
-    render: { mode: 'billboard', texture: 'spark', blend: 'additive', intensity: 3, order: 1 },
+    maxParticles: 18, lifetime: [0.12, 0.2], speed: [0.35, 0.6], size: [0.18, 0.26],
+    shape: { type: 'sphere', radius: 0.32 }, velocity: [0, 0.35, 0],
+    textureSheet: { cols: 1, rows: 2, mode: 'fps', fps: 0.001, startFrame: [0, 1] },
+    render: { mode: 'stretched', stretch: 1.3, texture: BOLT, blend: 'alpha', intensity: 1, material: 'bolt', order: 1 },
   },
+
 
   {
     // Intro: the first dust is swept up the funnel as it spins up, outliving the intro into the loop, so the column is
@@ -288,6 +313,10 @@ export default defineEffect({
     shade: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: times(DUST_SHADE) }, { node: 'soft', distance: 0.4 }] },
     // Swept-dust tufts (value only): the emitter colours give each element its dust tint.
     tuft: { nodes: [{ node: 'flipbook', blend: true }, { node: 'soft', distance: 0.4 }] },
+    // Fire core: the flame tongues' outlines warped and licking upward.
+    flame: { nodes: [{ node: 'distortion', strength: 0.14, scale: 0.9, scroll: [0, -1.2] }, { node: 'soft', distance: 0.3 }] },
+    // Lightning bolts: white channel, indigo halo.
+    bolt: { nodes: [{ node: 'ramp', input: 'luma', gradient: BOLT_RAMP }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! }) as Emitter),
   lights: [{ id: 'steady', anchor: 'source', phase: 'loop', color: 'element', intensity: [[0, 1.2], [0.5, 1.6], [1, 1.2]], range: 4 }],

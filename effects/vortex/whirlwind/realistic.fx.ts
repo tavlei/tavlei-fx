@@ -1,18 +1,18 @@
-// vortex/whirlwind, realistic: a low, wide, fast gust swirl at body height (ground to about 1.3 m, about 2.4 m
-// across), not a tall funnel: a squat bowl of air (two cone meshes wrapped in code-drawn noise dust wisps,
-// tools/textures/procedural/vortex_wisps.py, turning four times a second, soft-edged and depth faded; a dark shadowed
-// far wall behind, lit pale wisps in front, a fixed left light baked into the sheets, the sides eroded by a ragged
-// noise edge, so it is a semi-transparent swirl of air, not a solid bowl) round a churning core of torn swept-dust
-// tufts (code-drawn, tools/textures/procedural/vortex_dust_streaks.py, value only, each element's own dust tint through
-// its colours; dark on the right, lit on the left), with blade-like gusts slicing round it:
-// tapered streaks on horizontal crescent meshes at three heights and off-centre radii, each lasting a few frames with
-// a soft dark smear behind it. Caught in it: leaves and wood chips (wind) or embers and char (fire) whirled up, flung
-// out and falling under gravity, skipping and settling; low flat tufts of dark dust dragged round the foot. Fire: hot
-// embers and glowing licks (the wisps again, additive) only low in the bowl, sooty desaturated dust above, hot gust
-// blades. The loop dust is emitted in bursts at the loop start and the intro dust outlives the intro, so the swirl is
-// full from the first frames on. Intro: a first
-// gust kicks the dust and the bowl spins up from the ground; outro: the bowl sinks and the last scraps drop. Numbers
-// are art, tuned by eye on the renders; none is a target.
+// vortex/whirlwind, realistic: a low, fast gust swirl at body height (ground to about 1.4 m), a squat tapered funnel:
+// narrow at the foot, flaring wide at the mouth. Its walls are two cone meshes (a narrow lower cone to the ground and a
+// flaring lip) wrapped in the tornado's code-drawn eroded dust wisps (tools/textures/procedural/vortex_wisps.py: torn
+// scraps, no regular stripes), a dark far wall behind and a darker dust near wall in front, so the funnel keeps a
+// silhouette on a light ground. Round and through it churn torn swept-dust tufts (code-drawn,
+// tools/textures/procedural/vortex_dust_streaks.py, value only, each element's dust tint through its colours) tilted
+// every way: dark dust in the bowl, its lit flank, and a mouth of dense dust flung up and out round the rim; low flat
+// tufts dragged round the foot. Blade-like gusts slice round it: tapered streaks on horizontal crescent meshes at
+// three heights, their radii following the taper. Caught in it: leaves and wood chips (wind) or embers and char (fire)
+// whirled up, flung out and falling under gravity, skipping and settling. Fire: the heat is low, ember-lit dust
+// glowing orange at the foot and cooling to soot as it rolls out, a faint warm glow in the lower funnel, hot embers;
+// desaturated sooty dust above. The loop dust is emitted in bursts at the loop start and the intro dust outlives the
+// intro, so the swirl is full from the first frames on. Intro: a first gust kicks the dust and the funnel spins up
+// from the ground; outro: it sinks and the last scraps drop. Numbers are art, tuned by eye on the renders; none is a
+// target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -31,13 +31,14 @@ const look = (el: string): Record<string, Gradient> => {
   // lit near wisps (pale grey-teal dust for wind, fire-lit soot for fire). The gap between them reads on both backgrounds.
   // Warm neutral dust (no green cast); the wisp sheets carry a baked left light, so `sheet` is the lit value.
   // Fire: desaturated soot-dust walls; the heat is only in the licks, embers and blades low in the bowl.
-  const sheet = fire ? '#8c766a' : '#cdb48e';
+  const sheet = fire ? '#4e4038' : '#7e6a52';
   const back = fire ? '#1c120e' : '#2a241e';
   const dustLit = fire ? '#9a765e' : '#b0a28a';
   // The swept-dust tufts (value-only clip): shadowed and lit dust, each element's own dust tint.
   const dustShade = fire ? '#2e1e16' : '#6a4a2c';
-  const dustTuft = fire ? '#8a6a56' : '#d0aa78';
+  const dustTuft = fire ? '#7a6a60' : '#c4a274';
   const bright = fire ? p[4] : '#f6eedc';
+  const rimDust = fire ? '#5a4a42' : '#8a6e4c';
   const wall = (c: string, a: number) => g([[0, c, a], [1, c, a]]);
   const blade = fire
     ? g([[0, p[4], 0], [0.15, p[4], 0.55], [0.45, p[3], 0.45], [0.8, p[2], 0.25], [1, p[1], 0]])
@@ -45,19 +46,25 @@ const look = (el: string): Record<string, Gradient> => {
   const smear = g([[0, back, 0], [0.15, back, 0.6], [0.6, back, 0.35], [1, back, 0]]);
   return {
     // Swept-dust tufts: dark dust dragged round the foot, the shadowed mass churning in the bowl, its lit flank.
-    skirt: g([[0, dustShade, 0], [0.15, dustShade, 0.6], [0.6, dustShade, 0.35], [1, dustShade, 0]]),
-    core: g([[0, dustShade, 0], [0.15, dustShade, 0.6], [0.7, dustShade, 0.4], [1, dustShade, 0]]),
-    core_lit: g([[0, dustTuft, 0], [0.15, dustTuft, 0.5], [0.7, dustTuft, 0.3], [1, dustTuft, 0]]),
-    far_low: wall(back, 0.5), far_lip: wall(back, 0.35),
-    near_low: wall(sheet, 0.5), near_lip: wall(sheet, 0.4),
-    intro_low: g([[0, sheet, 0.4], [0.6, sheet, 0.48], [1, sheet, 0.5]]),
-    outro_low: g([[0, sheet, 0.5], [0.6, sheet, 0.3], [1, sheet, 0]]),
-    outro_far: g([[0, back, 0.6], [0.6, back, 0.4], [1, back, 0]]),
-    outro_hot: fire ? g([[0, p[2], 0.25], [0.5, p[2], 0.18], [1, p[1], 0]]) : g([[0, p[3], 0], [1, p[3], 0]]),
+    // Fire: the foot is where the heat is, ember-lit dust glowing orange low and cooling to soot as it rolls out.
+    skirt: fire
+      ? g([[0, p[3], 0], [0.12, p[2], 0.7], [0.4, p[1], 0.55], [0.75, dustShade, 0.4], [1, dustShade, 0]])
+      : g([[0, dustShade, 0], [0.15, dustShade, 0.6], [0.6, dustShade, 0.35], [1, dustShade, 0]]),
+    core: g([[0, dustShade, 0], [0.15, dustShade, 0.75], [0.7, dustShade, 0.5], [1, dustShade, 0]]),
+    // The funnel mouth: dense dust thrown up and out round the rim, so the swirl flares wide at the top over a narrow
+    // foot (its silhouette on a light ground).
+    rim: g([[0, rimDust, 0], [0.15, rimDust, 0.75], [0.6, rimDust, 0.5], [1, rimDust, 0]]),
+    core_lit: g([[0, dustTuft, 0], [0.15, dustTuft, 0.65], [0.7, dustTuft, 0.4], [1, dustTuft, 0]]),
+    far_low: wall(back, 0.7), far_lip: wall(back, 0.55),
+    near_low: wall(sheet, 0.95), near_lip: wall(sheet, 0.8),
+    intro_low: g([[0, sheet, 0.7], [0.6, sheet, 0.9], [1, sheet, 0.95]]),
+    outro_low: g([[0, sheet, 0.95], [0.6, sheet, 0.55], [1, sheet, 0]]),
+    outro_far: g([[0, back, 0.7], [0.6, back, 0.45], [1, back, 0]]),
+    outro_hot: fire ? g([[0, p[2], 0.14], [0.5, p[2], 0.08], [1, p[1], 0]]) : g([[0, p[3], 0], [1, p[3], 0]]),
     smear_low: smear, smear_mid: smear, smear_high: smear,
     blade_low: blade, blade_mid: blade, blade_high: blade,
     // Fire only: hot licks swirling in the bowl.
-    hot_low: fire ? g([[0, p[2], 0.25], [1, p[2], 0.25]]) : g([[0, p[3], 0], [1, p[3], 0]]),
+    hot_low: fire ? g([[0, p[2], 0.14], [1, p[2], 0.14]]) : g([[0, p[3], 0], [1, p[3], 0]]),
     // Leaves and wood chips (wind) or glowing char cooling to black (fire), tumbling and falling.
     chips: fire
       ? g([[0, p[3], 1], [0.3, p[2], 1], [0.55, '#3a2418', 1], [0.9, '#2a1c16', 1], [1, '#2a1c16', 0]])
@@ -71,7 +78,9 @@ const look = (el: string): Record<string, Gradient> => {
 };
 const ELEMENTS = Object.fromEntries(Object.keys(RAMPS).map((k) => [k, look(k)]));
 
-const WISPS = (down: boolean) => ({ file: `textures/procedural/vortex_whirlwind_wisps_${down ? 'down' : 'up'}.png` });
+/** Code-drawn eroded noise dust wisps wrapped round the funnel (tools/textures/procedural/vortex_wisps.py, the tornado's
+ * sheets: torn scraps, no regular stripes). */
+const WISPS = (down: boolean) => ({ file: `textures/procedural/vortex_tornado_wisps_${down ? 'down' : 'up'}.png` });
 /** Code-drawn swept-dust tufts (tools/textures/procedural/vortex_dust_streaks.py), value only. */
 const DUST = { file: 'textures/procedural/vortex_dust_streaks.png' } as const;
 /** The tuft clip (one-shot, dispersing) played once over each particle's life, from its first frame. */
@@ -84,9 +93,9 @@ const END = LOOP_END + 0.45;
 
 /** The anchor is 1 m above the ground. The bowl: a flipped cone from the anchor down to the ground (wide at the top,
  * narrow at the foot) and a short lip flaring above it. */
-const RIM = 0.95;
-const low = { procedural: 'cone' as const, radiusBottom: RIM, radiusTop: 0.3, height: 1.0, segments: 48 };
-const lip = { procedural: 'cone' as const, radiusBottom: RIM, radiusTop: 1.12, height: 0.28, segments: 48 };
+const RIM = 0.58;
+const low = { procedural: 'cone' as const, radiusBottom: RIM, radiusTop: 0.1, height: 1.0, segments: 48 };
+const lip = { procedural: 'cone' as const, radiusBottom: RIM, radiusTop: 1.0, height: 0.42, segments: 48 };
 /** Wisp sheets: one row of 64 cells, 63 frames per turn (the last cell repeats the first, so a fractional frame never
  * samples off the atlas); a whole number of turns per period keeps the loop seamless. */
 const turn = (turns: number) => ({ cols: 64, rows: 1, frames: 63, mode: 'fps' as const, fps: (63 * turns) / PERIOD, startFrame: 0 });
@@ -129,7 +138,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     // Dust dragged round the foot: low flat tufts of dark swept dust rolling out and slowing; never a pile of round
     // puffs.
     id: 'skirt', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 9, bursts: [{ time: 0, count: 10 }],
-    maxParticles: 22, lifetime: [1.5, 2.0], speed: [0.3, 0.7], size: [1.2, 1.6], rotation: [-8, 8],
+    maxParticles: 22, lifetime: [1.5, 2.0], speed: [0.3, 0.7], size: [0.8, 1.3], rotation: [-35, 35],
     shape: { type: 'sphere', radius: 0.2 }, velocity: [0.15, -3.6, -0.1],
     collision: { plane: 'ground', bounce: 0, dampen: 0.3, lifetimeLoss: 0 },
     noise: { strength: 0.25, frequency: 0.8, scrollSpeed: 0.5, octaves: 2 },
@@ -143,31 +152,41 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
     // Dust churning in the bowl, dragged round in noise, sinking towards the narrow foot.
     id: 'core', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 18, bursts: [{ time: 0, count: 18 }],
-    maxParticles: 30, lifetime: [1.0, 1.4], speed: [0.1, 0.3], size: [0.85, 1.1], rotation: [-22, 22],
-    shape: { type: 'circle', radius: 0.35 }, velocity: [0.25, -0.45, -0.1],
+    maxParticles: 30, lifetime: [1.0, 1.4], speed: [0.1, 0.3], size: [0.5, 0.95], rotation: [-55, 55],
+    shape: { type: 'circle', radius: 0.3 }, velocity: [0.25, -0.45, -0.1],
     noise: { strength: 0.3, frequency: 0.9, scrollSpeed: 1, octaves: 2 },
     sizeOverLifetime: [[0, 0.7], [0.5, 1], [1, 1.2]],
     textureSheet: BANDS,
     render: { mode: 'billboard', texture: DUST, blend: 'alpha', intensity: 1, material: 'tuft' },
   },
   {
+    // The funnel mouth: tufts flung up and out from the waist, flaring the swirl wide at the top.
+    id: 'rim', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 16, bursts: [{ time: 0, count: 12 }],
+    maxParticles: 24, lifetime: [0.7, 1.0], speed: [0.6, 0.9], size: [0.45, 0.75], rotation: [-60, 60],
+    shape: { type: 'cone', angle: 62, radius: 0.35 }, velocity: [0.15, 0.15, 0],
+    noise: { strength: 0.3, frequency: 0.9, scrollSpeed: 1, octaves: 2 },
+    sizeOverLifetime: [[0, 0.6], [0.5, 1], [1, 1.3]],
+    textureSheet: BANDS,
+    render: { mode: 'billboard', texture: DUST, blend: 'alpha', intensity: 1, material: 'tuft' },
+  },
+  {
     // The lit flank of the churning dust: paler tufts on the left, over the dark core.
     id: 'core_lit', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 13, bursts: [{ time: 0, count: 12 }],
-    maxParticles: 22, lifetime: [0.9, 1.3], speed: [0.1, 0.3], size: [0.7, 0.9], rotation: [-22, 16],
+    maxParticles: 22, lifetime: [0.9, 1.3], speed: [0.1, 0.3], size: [0.45, 0.85], rotation: [-55, 40],
     shape: { type: 'circle', radius: 0.3 }, velocity: [-0.2, -0.3, 0.2],
     noise: { strength: 0.3, frequency: 0.9, scrollSpeed: 1, octaves: 2 },
     sizeOverLifetime: [[0, 0.7], [0.5, 1], [1, 1.2]],
     textureSheet: BANDS,
     render: { mode: 'billboard', texture: DUST, blend: 'alpha', intensity: 1, material: 'tuft' },
   },
-  ...gust('low', 0.62, -3.4, 5).slice(0, 1),
-  ...gust('mid', 0.86, -1.4, 6).slice(0, 1),
-  ...gust('high', 1.04, 0.5, 5).slice(0, 1),
+  ...gust('low', 0.36, -3.4, 5).slice(0, 1),
+  ...gust('mid', 0.6, -1.4, 6).slice(0, 1),
+  ...gust('high', 0.9, 0.5, 5).slice(0, 1),
   bowl('near_low', true, 'near', 1, 4),
   bowl('near_lip', false, 'near', 1, 4),
-  ...gust('low', 0.62, -3.4, 5).slice(1),
-  ...gust('mid', 0.86, -1.4, 6).slice(1),
-  ...gust('high', 1.04, 0.5, 5).slice(1),
+  ...gust('low', 0.36, -3.4, 5).slice(1),
+  ...gust('mid', 0.6, -1.4, 6).slice(1),
+  ...gust('high', 0.9, 0.5, 5).slice(1),
   // Fire only: hot licks, the wisps again (additive), glowing inside the bowl.
   { ...bowl('hot_low', true, 'near', 0.99, 5), render: { ...bowl('hot_low', true, 'near', 0.99, 5).render, blend: 'additive', intensity: 1.5, material: 'licks', order: 1 } },
   {
@@ -190,7 +209,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   // Intro: the first gust kicks up dust and the bowl spins up out of the ground.
   {
     id: 'kick', phase: 'intro', anchor: 'source', space: 'world', loop: false, rate: 0, bursts: [{ time: 0, count: 10 }],
-    maxParticles: 10, lifetime: [1.0, 1.3], speed: [0.5, 1.0], size: [0.8, 1.1], rotation: [-10, 10],
+    maxParticles: 10, lifetime: [1.0, 1.3], speed: [0.5, 1.0], size: [0.7, 1.1], rotation: [-35, 35],
     shape: { type: 'sphere', radius: 0.4 }, velocity: [0.2, -1.2, 0],
     collision: { plane: 'ground', bounce: 0, dampen: 0.35, lifetimeLoss: 0 },
     sizeOverLifetime: [[0, 0.7], [0.15, 0.9], [1, 1.5]],

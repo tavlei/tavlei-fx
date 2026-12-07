@@ -1,10 +1,11 @@
 // zone/puddle, realistic (fire, ice, nature, poison, water): a liquid pool lying on the ground. The pool is one
 // code-drawn sheet (tools/textures/procedural/zone_ground_sheets.py): a few big lobes with satellite drops, a fairly crisp
-// edge with a darker wet meniscus line, deeper (darker) towards the middle, faint swirls; no ring, no circle. Over it
-// lies a sheen sheet with the same transform (soft sky-reflection streaks clipped to the pool), shimmering slowly. The
+// edge with a darker wet meniscus line, a little deeper towards the middle, swirls and ripple bands that the material
+// wobbles and drifts; no ring, no circle. Over it lies a sheen sheet with the same transform (broken patches of sky
+// reflection clipped to the pool) that a stronger scrolling distortion keeps moving. The
 // pool seeps out in the intro, holds through the loop (the copy is swapped every cycle for an identical one; the old
 // one fades over a short tail) and drains in the outro. Each element adds its own surface life: fire is a burning oil
-// slick (low licking flame tongues from the generated torch clip on a blackbody ramp: yellow-white roots, orange body,
+// slick (flame tongues of varied size flickering up all over it from the generated torch clip on a blackbody ramp: yellow-white roots, orange body,
 // dull red tips; soot rising in columns from the generated smoke-column clip; embers; heat haze); ice is a frozen pool
 // with low frost mist sheets creeping over it and glints; nature is a murky swamp pool with slow bubbles and spores;
 // poison is a toxic pool whose bubbles swell and pop under a low sickly gas sheet; water is a clear puddle where drips
@@ -75,12 +76,12 @@ const LOOKS: Record<string, Look> = {
     bubbles: null, drips: null, fire: false,
   },
   nature: {
-    pool: ['#646440', 0.92], sheen: ['#d0d8b0', 0.5], mist: null,
+    pool: ['#8a9660', 0.9], sheen: ['#e4ecc8', 0.6], mist: null,
     motes: [[0, '#f0ffd8', 0], [0.15, '#d8ecb0', 1], [0.7, '#b4e68a', 0.8], [1, '#5ab83a', 0]],
     bubbles: [[0, '#8a9a64', 0.8], [0.85, '#a4b47a', 0.9], [1, '#c8d4a0', 0]], drips: null, fire: false,
   },
   poison: {
-    pool: ['#8aa632', 0.92], sheen: ['#eef8a0', 0.55],
+    pool: ['#a6c444', 0.9], sheen: ['#f4fcc0', 0.6],
     mist: [[0, '#a8b86a', 0], [0.25, '#a8b86a', 0.42], [0.7, '#b0bc80', 0.3], [1, '#b0bc80', 0]],
     motes: [[0, '#fafde0', 0], [0.2, '#d2f060', 0.9], [1, '#8cd41f', 0]],
     bubbles: [[0, '#b4d050', 0.85], [0.85, '#d2f060', 0.95], [1, '#eaf8a0', 0]], drips: null, fire: false,
@@ -94,6 +95,8 @@ const LOOKS: Record<string, Look> = {
 
 /** Surface-event rays (deg): uneven, so the events never form a pattern. */
 const RAYS = [8, 63, 117, 172, 214, 266, 323];
+/** Fire: more, denser rays, so tongues catch all over the slick at varied distances, not in one clump. */
+const FIRE_RAYS = [21, 49, 88, 131, 156, 197, 238, 251, 292, 307, 344];
 /** Seed life (s): seeds move at full speed for this long, then die and start what they carry. */
 const SEED = 0.05;
 
@@ -111,6 +114,7 @@ const look = (l: Look): Record<string, Gradient> => {
     motes: l.motes ? g(l.motes) : none,
   };
   for (const k of RAYS.keys()) out[`spot_${k}`] = none;
+  for (const k of FIRE_RAYS.keys()) out[`burn_${k}`] = none;
   return out;
 };
 
@@ -150,7 +154,14 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   ...RAYS.map((deg, k) => ({
     id: `spot_${k}`, phase: 'loop' as const, ...seed(deg, R * 0.58, [0.08, 0.6]),
     loop: true, rate: 1.5, bursts: [{ time: (k * 0.53) % 1.6, count: 1 }], maxParticles: 5,
-    subEmitters: subs('bubbles', 'drips', 'flames'),
+    subEmitters: subs('bubbles', 'drips'),
+  })),
+  // Fire: seeds along many uneven rays, each at its own rate and phase, dying anywhere from the middle to near the
+  // edge, light a flame tongue there, so the fire flickers up all over the slick.
+  ...FIRE_RAYS.map((deg, k) => ({
+    id: `burn_${k}`, phase: 'loop' as const, ...seed(deg, R * 0.62, [0.03, 0.6]),
+    loop: true, rate: 0.9 + ((k * 0.37) % 0.8), bursts: [{ time: (k * 0.41) % 1.3, count: 1 }], maxParticles: 4,
+    subEmitters: subs('flames'),
   })),
   {
     // Bubbles (nature, poison): swell slowly on the surface, then pop.
@@ -174,7 +185,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
     // Fire: low flame tongues licking up off the slick (generated torch clip on a blackbody ramp).
     id: 'flames', sub: true, anchor: 'source', space: 'world', shape: { type: 'point' }, loop: false, rate: 0,
-    bursts: [{ time: 0, count: 1 }], maxParticles: 30, speed: 0, lifetime: [1, 1.4], size: [0.7, 0.95], rotation: [-6, 6],
+    bursts: [{ time: 0, count: 1 }], maxParticles: 40, speed: 0, lifetime: [0.7, 1.4], size: [0.35, 0.8], rotation: [-6, 6],
     velocity: [0, 0.08, 0], sizeOverLifetime: [[0, 0.4], [0.25, 1], [1, 0.8]],
     textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS, startFrame: [0, 63] },
     render: { mode: 'billboard', texture: FLAME, blend: 'alpha', intensity: 1.2, material: 'flame' },
@@ -229,9 +240,10 @@ export default defineEffect({
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, v]) => [k, { gradients: v }])),
   materials: {
     // Liquid: the pool's edge creeps very slightly (no ring, no clean circle).
-    liquid: { nodes: [{ node: 'distortion', strength: 0.012, scale: 1.2, scroll: [0.01, 0.02] }] },
+    // Liquid: the ripple bands in the sheet wobble and drift (rippling surface); the edge creeps a little.
+    liquid: { nodes: [{ node: 'distortion', strength: 0.018, scale: 2.4, scroll: [0.03, 0.045] }] },
     // Sheen: the reflection streaks shimmer as the surface moves.
-    sheen: { nodes: [{ node: 'distortion', strength: 0.04, scale: 2, scroll: [0.03, 0.05] }] },
+    sheen: { nodes: [{ node: 'distortion', strength: 0.06, scale: 2.2, scroll: [0.05, 0.07] }] },
     flame: { nodes: [{ node: 'flipbook', blend: true }, { node: 'distortion', strength: 0.035, scale: 3.5, scroll: [0, -0.4] }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.25 }] },
     soot: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: g([[0, '#0c0a0a', 1], [0.5, '#2e2826', 1], [1, '#5a5048', 1]]) }, { node: 'soft', distance: 0.4 }] },
     mist: { nodes: [{ node: 'distortion', strength: 0.05, scale: 1.5, scroll: [0.05, 0.02] }, { node: 'soft', distance: 0.5 }] },
