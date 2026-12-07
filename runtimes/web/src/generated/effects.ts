@@ -1051152,9 +1051152,9 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "velocity": [
-          -4.375,
+          -18.125,
           1.6,
-          0
+          6.875
         ]
       },
       {
@@ -1051207,9 +1051207,9 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "velocity": [
-          12.5,
+          -5,
           1.6,
-          0
+          -8.125
         ]
       },
       {
@@ -1051262,9 +1051262,9 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "velocity": [
-          -12.5,
+          6.875,
           1.6,
-          0
+          4.375
         ]
       },
       {
@@ -1051317,9 +1051317,9 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "velocity": [
-          4.375,
+          18.75,
           1.6,
-          0
+          -6.25
         ]
       },
       {
@@ -1051769,9 +1051769,9 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          -0.35,
+          -1.45,
           10.8,
-          0
+          0.55
         ]
       },
       {
@@ -1051903,9 +1051903,9 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "velocity": [
-          -0.35,
+          -1.45,
           10.8,
-          0
+          0.55
         ]
       },
       {
@@ -1051977,9 +1051977,9 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          1,
+          -0.4,
           10.8,
-          0
+          -0.65
         ]
       },
       {
@@ -1052111,9 +1052111,9 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "velocity": [
-          1,
+          -0.4,
           10.8,
-          0
+          -0.65
         ]
       },
       {
@@ -1052185,9 +1052185,9 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          -1,
+          0.55,
           10.8,
-          0
+          0.35
         ]
       },
       {
@@ -1052319,9 +1052319,9 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "velocity": [
-          -1,
+          0.55,
           10.8,
-          0
+          0.35
         ]
       },
       {
@@ -1052393,9 +1052393,9 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.35,
+          1.5,
           10.8,
-          0
+          -0.5
         ]
       },
       {
@@ -1052527,9 +1052527,9 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "velocity": [
-          0.35,
+          1.5,
           10.8,
-          0
+          -0.5
         ]
       },
       {

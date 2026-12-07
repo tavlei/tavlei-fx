@@ -1,6 +1,6 @@
 // sky_strike/artillery, toon (fire, physical): four heavy shells land one after another (game_changer). Telegraph: at
 // each landing spot a dark-backed target ring lies flat on the ground and pulses in steps while its shell is on the
-// way (the four rings come in turn, each long before its hit, all on one ground line); travel: each shell is a long
+// way (the four rings come in turn, each long before its hit, scattered apart so they never overlap); travel: each shell is a long
 // dark-backed tracer that streaks steeply down out of the top of the view onto its ring (one tracer per ring, all four
 // in the air together just before the first hit); impact: a six-ray flash, then a huge mushroom: a column of lobed puffs
 // climbs out of the hit and a fat lobed cap boils up and spreads on top of it (dark rim, body, hot core), a low dust
@@ -59,10 +59,10 @@ const streak = (stretch: number) => ({ mode: 'stretched' as const, stretch, text
 
 /** Shells: landing spots (m) and hit times (s). */
 const SHELLS = [
-  { x: -0.35, z: 0, hit: 1.25 },
-  { x: 1.0, z: 0, hit: 1.3 },
-  { x: -1.0, z: 0, hit: 1.35 },
-  { x: 0.35, z: 0, hit: 1.4 },
+  { x: -1.45, z: 0.55, hit: 1.25 },
+  { x: -0.4, z: -0.65, hit: 1.3 },
+  { x: 0.55, z: 0.35, hit: 1.35 },
+  { x: 1.5, z: -0.5, hit: 1.4 },
 ];
 /** Shell flight: thrown up from the target and pulled back by G, it lands T later at its spot, after an apex well
  * above the view; it shows from SHOW of its flight, once it is low enough to be inside the view. */
