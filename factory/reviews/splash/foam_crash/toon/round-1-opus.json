@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:58:15.345Z",
+  "critic": "opus",
+  "fxHash": "539ff4253f24f24f6dcf785fee940017f480f18904baa59cebf04c4e53297455",
+  "key": {
+    "id": "splash/foam_crash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/foam_crash",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Frames 4-7 give a bold lobed foam mass with the brightest near-white core and dark outlines that hold on the light sheet; frame 3 star flash and frame 4 scale pop sell the hit. Frames 9-11 the mass breaks into separate puffs that shrink and darken in order, and only two tiny specks remain in frame 12, which is acceptable as the end of a one-shot.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
