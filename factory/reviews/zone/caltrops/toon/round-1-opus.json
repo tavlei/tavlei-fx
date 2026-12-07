@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:47:08.674Z",
+  "critic": "opus",
+  "fxHash": "fbed08144bbdead73d669150117ce91f68cec83547f373c667e2a8ea06c6eead",
+  "key": {
+    "id": "zone/caltrops",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/caltrops",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Ring, rim studs and spikes read clearly on both backgrounds from frame 3 to 11, with a grow-in at frames 1-2 and a fade at 12. The brightest values are the random white glint stars and white rim blobs (frames 4-10) rather than the spikes, a minor value-order slip. Smoke puffs at frames 3 and 11 are flat and banded.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

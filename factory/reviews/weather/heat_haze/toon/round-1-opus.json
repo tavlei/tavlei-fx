@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:47:13.831Z",
+  "critic": "opus",
+  "fxHash": "e6ed3b91a8cdef809c4688e47cda80beff621af3a71e5a8e7276b49c8fb2be20",
+  "key": {
+    "id": "weather/heat_haze",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/heat_haze",
+    "fixes": [
+      {
+        "change": "Frames 3-12: dozens of thin wiggling ribbons read as worms or noodles, not shimmering heat. Halve the ribbon count, make them wider S-shaped wave bands (3-4x the current width, 2 colour bands) and rise them slowly. Drop the hairline ribbons in frames 6, 8, 11 and 12 entirely; at that width they are specks.",
+        "criterion": "readability",
+        "layer": "distortion squiggles (haze ribbons)"
+      },
+      {
+        "change": "Loop seam: frame 1 is nearly empty (faint band, no ribbons) while frame 12 has ~15 ribbons. Pre-warm the emitters / randomise start offsets so frame 1 has the same density as frame 12.",
+        "criterion": "technical",
+        "layer": "ground haze band + ribbons"
+      },
+      {
+        "change": "Light bg: the whole effect turns pale pink/grey with no bright core (frames 2-12). Give the base band a warm near-white-orange core stripe (brightest value) over a saturated orange mid band. Raise the ribbons' alpha toward 1 - (1 - k)^2.4 so they hold on the light bg.",
+        "criterion": "value_colour",
+        "layer": "ground haze band"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Frames 3-12 show a ground band covered in thin squiggly ribbons that read as worms; hairline ribbons in frames 6, 8 and 11 break into specks. Frame 1 is almost empty against a full frame 12, a visible loop pop. On the light bg the effect washes to pale pink/grey with no bright core.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:15:58.787Z",
+  "critic": "opus",
+  "fxHash": "c7a8d9c1a0c27a548f899176cdf1d71499c4a4d466463fadaf903207e387d3f0",
+  "key": {
+    "id": "death/crumble",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/crumble",
+    "fixes": [
+      {
+        "change": "Frames 11->12: four full-size opaque smoke puffs (frame 11) vanish in one frame (frame 12 empty) on both backgrounds. Shrink the puffs to ~40% and step their alpha down over frames 10-12, or end the smoke life 1-2 frames earlier with a size-over-life taper, so frame 12 holds only remnants.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Frame 8: the outer chips shrink to 2-4 px squares that read as specks. Clamp the minimum debris size near the current mid size, or kill the far chips at frame 7.",
+        "criterion": "technical",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round 1 fixes landed: the body visibly breaks apart at frame 3, the chunks carry a cream top band at frames 4-6, and the smoke is fewer puffs in 2 flat values. Frame 11 still ends on four opaque smoke puffs that vanish in one frame at 12. Tiny chips at frame 8 read as specks.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

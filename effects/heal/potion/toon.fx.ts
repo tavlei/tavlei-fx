@@ -1,0 +1,159 @@
+// heal/potion, toon (nature, water; defensive tier): the drink pop of a healing potion on a unit. Anticipation: a
+// small lobed cork pop at the chest (a light puff over a darker backing). Impact: sparkles burst out of the pop, a
+// flat ring rings out on the ground and a second ring lifts from the waist. Hold: a column rises from inside the rings:
+// core puffs (near-white-green over mid green, the brightest value), light thin bubble rings, four-point sparkles and
+// the element's flavour (nature leaves and spores, water droplets and ground ripples). Dissipation: the last bubbles
+// pop. Medium size, low saturation (light bands of the ramp, the dark band only on rims); no soft glow. Numbers are
+// art, tuned by eye on the factory renders; none is a target.
+import { carry } from '../../../spec/src/bands';
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter, Gradient } from '../../../spec/src/fxir';
+
+type Palette = readonly [string, string, string, string, string];
+type El = 'nature' | 'water';
+/** taxonomy/element.yaml ramps, dark to light. */
+const RAMPS: Record<El, Palette> = {
+  nature: ['#0c2810', '#2a6a22', '#5ab83a', '#b4e68a', '#f0ffd8'],
+  water: ['#08224a', '#1650b0', '#2f8fe6', '#8ed0f7', '#eefaff'],
+};
+
+/** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
+function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
+  return stops.flatMap(([t, color, a], i) => [
+    { t, color, a },
+    { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
+  ]);
+}
+const HIDDEN = bandsAt([[0, '#ffffff', 0]]);
+/** A flavour layer: shown only for its element, zero alpha for the rest. */
+const only = (el: El, mine: El, g: Gradient): Gradient => (el === mine ? g : g.map((k) => ({ ...k, a: 0 })));
+
+const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Emitter>): Emitter => ({
+  anchor: 'source', loop: false, maxParticles: 2, speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' },
+  space: 'world', colorOverLifetime: HIDDEN, ...o,
+});
+type Tex = 'disc' | 'ring_hard' | 'star' | 'crescent' | 'puff';
+const R = (texture: Tex, order?: number) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, ...(order === undefined ? {} : { order }) });
+const FLATR = (texture: Tex, order?: number) => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1, ...(order === undefined ? {} : { order }) });
+
+const DUR = 1.6;
+const POP_T = 0.12;
+const CHEST = 1.3;
+const CL = 0.04; // carrier life (two steps)
+
+/** An invisible carrier that rises to `at` and fires `subs` there, once per burst time (phase-relative). */
+const carrier = (id: string, phase: Emitter['phase'], times: number[], at: [number, number], subs: string[]): Emitter => em({
+  id, phase, lifetime: CL, size: 0.01, maxParticles: 3, bursts: times.map((time) => ({ time, count: 1 })),
+  velocity: carry([at[0], at[1], 0], CL), subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })),
+  render: R('disc'),
+});
+
+/** A bubble: swells in, wobbles up, pops (a quick swell then gone). */
+const BUBBLE: [number, number][] = [[0, 0.2], [0.15, 1], [0.8, 1.05], [0.9, 1.35], [1, 0]];
+
+const build = (el: El): Emitter[] => {
+  const p = RAMPS[el];
+  const ol = p[1];
+  const HOLD_TIMES = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6];
+  return [
+    // ---- Ground ring and waist ring.
+    // The ground ring outlives the waist ring: it keeps expanding (~15%) while its alpha steps down over ~3 frames.
+    ...([['ground_back', 2.7, bandsAt([[0, ol, 1], [0.55, ol, 0.7], [0.72, ol, 0.4], [0.86, ol, 0.15]])], ['ground', 2.55, bandsAt([[0, p[3], 1], [0.25, p[2], 1], [0.6, p[2], 0.55], [0.8, p[2], 0.2]])]] as const).map(
+      ([id, size, c]) => em({
+        id, phase: 'impact', lifetime: 0.82, size, colorOverLifetime: c, sizeOverLifetime: [[0, 0.3], [0.25, 0.85], [0.55, 1], [1, 1.15]],
+        render: FLATR('ring_hard', -1),
+      })),
+    carrier('waist_seed', 'impact', [0.02], [0, 0.7], ['waist_back', 'waist']),
+    ...([['waist_back', 1.75, bandsAt([[0, ol, 1], [0.6, ol, 0.5]]), 1], ['waist', 1.62, bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[2], 0.7]]), 2]] as const).map(
+      ([id, size, c, order]) => em({
+        id, sub: true, lifetime: 0.6, size, velocity: [0, 1.3, 0], colorOverLifetime: c,
+        sizeOverLifetime: [[0, 0.3], [0.15, 1.12], [0.3, 1], [0.75, 0.85], [1, 0]], render: FLATR('ring_hard', order),
+      })),
+    // ---- Anticipation: the cork pop at the chest.
+    carrier('pop_seed', 'anticipation', [0.0], [0.05, CHEST], ['pop_back', 'pop']),
+    ...([['pop_back', 0.95, bandsAt([[0, p[2], 1], [0.5, ol, 0.8]]), 7], ['pop', 0.72, bandsAt([[0, p[4], 1], [0.45, p[3], 1]]), 8]] as const).map(
+      ([id, size, c, order]) => em({
+        id, sub: true, lifetime: 0.2, size, rotation: 25, colorOverLifetime: c,
+        sizeOverLifetime: [[0, 0.3], [0.3, 1.15], [0.6, 0.9], [1, 0]], render: R('puff', order),
+      })),
+    // Impact: sparkles burst out of the pop.
+    carrier('burst_seed', 'impact', [0], [0.05, CHEST], ['burst_star']),
+    em({
+      id: 'burst_star', sub: true, maxParticles: 10, lifetime: [0.35, 0.45], size: [0.26, 0.32], speed: [2.0, 2.6], rotation: 45,
+      bursts: [{ time: 0, count: 7 }], shape: { type: 'circle', radius: 0.1 },
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+      sizeOverLifetime: [[0, 0.3], [0.2, 1.15], [0.6, 0.8], [1, 0]], render: R('star', 8),
+    }),
+    // ---- Hold: bubbles and sparkles rise round the body, with the flavour.
+    carrier('rise_seed', 'hold', HOLD_TIMES, [0, 0.35], ['wisp_o', 'wisp_back', 'wisp', 'bubble', 'sparkle', 'nature_leaf', 'nature_spore', 'water_drop']),
+    // The core of the heal: lobed puffs rise up the body in one column, three concentric bands on one point (a dark
+    // green outline, a saturated mid green, a near-white-green core) so the cluster keeps its silhouette on light
+    // ground. The core band is the brightest value of the effect.
+    ...([['wisp_o', 0.7, bandsAt([[0, ol, 1], [0.6, ol, 0.8], [0.85, ol, 0.35]]), 3],
+      ['wisp_back', 0.6, bandsAt([[0, p[2], 1], [0.6, p[2], 0.85], [0.85, p[2], 0.4]]), 4],
+      ['wisp', 0.44, bandsAt([[0, p[4], 1], [0.6, p[3], 1], [0.85, p[3], 0.5]]), 5]] as const).map(([id, size, c, order]) => em({
+      id, sub: true, maxParticles: 16, lifetime: 0.62, size, rotation: 30, bursts: [{ time: 0, count: 1 }],
+      velocity: [0, 1.2, 0], colorOverLifetime: c, sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 0.4]], render: R('puff', order),
+    })),
+    em({
+      id: 'bubble', sub: true, maxParticles: 10, lifetime: [0.55, 0.75], size: [0.2, 0.28], speed: [0.05, 0.1],
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.35 }, velocity: [0, 1.9, 0],
+      noise: { strength: 0.15, frequency: 2, scrollSpeed: 1, octaves: 1 },
+      colorOverLifetime: bandsAt([[0, p[4], 0.42], [0.55, p[3], 0.33]]), sizeOverLifetime: BUBBLE, render: R('ring_hard', 6),
+    }),
+    em({
+      id: 'sparkle', sub: true, maxParticles: 8, lifetime: [0.45, 0.6], size: [0.28, 0.36], speed: [0.05, 0.15], rotation: 45,
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.35 }, velocity: [0, 1.6, 0],
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+      sizeOverLifetime: [[0, 0], [0.2, 1.15], [0.4, 0.65], [0.6, 1.0], [1, 0]], render: R('star', 8),
+    }),
+    em({
+      id: 'nature_leaf', sub: true, maxParticles: 12, lifetime: [0.6, 0.8], size: [0.2, 0.26], speed: [0.2, 0.5], rotation: [0, 360],
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.35 }, velocity: [0.15, 1.5, 0],
+      colorOverLifetime: only(el, 'nature', bandsAt([[0, p[3], 1], [0.5, p[2], 1]])),
+      sizeOverLifetime: [[0, 0.3], [0.2, 1.05], [0.75, 0.9], [1, 0]], render: R('crescent', 7),
+    }),
+    em({
+      id: 'nature_spore', sub: true, maxParticles: 20, lifetime: [0.6, 0.8], size: [0.08, 0.11], speed: [0.2, 0.4],
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.35 }, velocity: [0, 1.3, 0],
+      noise: { strength: 0.5, frequency: 1.5, scrollSpeed: 1, octaves: 1 },
+      colorOverLifetime: only(el, 'nature', bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),
+      sizeOverLifetime: [[0, 0.3], [0.2, 1.05], [0.8, 0.9], [1, 0]], render: R('disc', 7),
+    }),
+    em({
+      id: 'water_drop', sub: true, maxParticles: 16, lifetime: [0.5, 0.65], size: [0.12, 0.16], speed: [0.2, 0.4],
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.35 }, velocity: [0, 1.8, 0],
+      colorOverLifetime: only(el, 'water', bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
+      sizeOverLifetime: [[0, 0.3], [0.2, 1.05], [0.8, 0.9], [1, 0]],
+      render: { mode: 'stretched', stretch: 0.06, texture: 'disc', blend: 'alpha', intensity: 1, order: 7 },
+    }),
+    em({
+      id: 'water_ripple', phase: 'hold', maxParticles: 4, lifetime: 0.55, size: 2.2,
+      bursts: [{ time: 0, count: 1 }, { time: 0.28, count: 1 }, { time: 0.56, count: 1 }],
+      colorOverLifetime: only(el, 'water', bandsAt([[0, p[3], 1], [0.45, p[2], 0.75], [0.75, p[2], 0.4]])),
+      sizeOverLifetime: [[0, 0.3], [1, 1]], render: FLATR('ring_hard', -1),
+    }),
+  ];
+};
+
+const ELS: El[] = ['nature', 'water'];
+const grads = (el: El) => Object.fromEntries(build(el).map((e) => [e.id, e.colorOverLifetime])) as Record<string, Gradient>;
+
+export default defineEffect({
+  id: 'heal/potion',
+  style: 'toon',
+  taxonomy: { role: 'heal', attach: ['unit'], lifecycle: 'one_shot', intensity: 'defensive', perf: 'pc' },
+  duration: DUR,
+  seed: 1,
+  phases: [
+    { name: 'anticipation', start: 0, end: POP_T },
+    { name: 'impact', start: POP_T, end: POP_T + 0.18 },
+    { name: 'hold', start: POP_T + 0.18, end: 1.05 },
+    { name: 'dissipation', start: 1.05, end: DUR },
+  ],
+  motion: { kind: 'none' },
+  defaultElement: 'nature',
+  elements: Object.fromEntries(ELS.map((el) => [el, { gradients: grads(el) }])),
+  emitters: build('nature'),
+  rigView: 'elevated',
+});
