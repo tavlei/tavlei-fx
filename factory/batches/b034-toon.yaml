@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/gas
       style: toon
     renderedHash: 517c334e72a7b76143d11fde5a5a807f45105666bf7f5fb175c6357f7804da93
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - explosion/underwater:water:toon:damage
     checks:
@@ -59,12 +60,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/underwater
       style: toon
     renderedHash: f8557b8799a5f1db80688adf0e745b26e2bbaa7ec61aa53c86bed34206b71d3a
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/boulder:earth:toon:damage
     checks:
@@ -90,12 +92,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/boulder
       style: toon
     renderedHash: 83cec9a8e757ba50135783931975e45d87d866dfdf148d64e7bd43e35df1a92c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - beam/cutting:fire:toon:damage
     checks:
@@ -121,12 +124,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: beam/cutting
       style: toon
     renderedHash: faba27db76db14fa6595117664a7e5a021b0fed52832a57fb1ca552202161dd0
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - beam/sweep:fire:toon:damage
       - beam/sweep:tech:toon:damage
@@ -153,12 +157,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: beam/sweep
       style: toon
     renderedHash: 991fd7d033f7775fd4db8e0dee0be7d162cf89c6888d42fde1ff22d35a54b45f
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - aoe/firestorm:fire:toon:game_changer
     checks:
@@ -184,12 +189,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: aoe/firestorm
       style: toon
     renderedHash: d1f9a400d52e43cb401f09cc7758e70ce886cc4a350691ef1a611e9e18b3b3d0
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - pickup/ammo:physical:toon:idle
     checks:
@@ -215,12 +221,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: pickup/ammo
       style: toon
     renderedHash: c107ba6cbdeb048904612ad92ad48b28629bc0c0e3881a22bcef74d86e0fd7a7
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - pickup/crate_break:physical:toon:basic
     checks:
@@ -246,12 +253,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: pickup/crate_break
       style: toon
     renderedHash: ab259366df791e885667029368070e812c3308ce9d920bc8c740e2daf013b2ef
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/plasma:lightning:toon:basic
       - muzzle/plasma:tech:toon:basic
@@ -278,12 +286,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/plasma
       style: toon
     renderedHash: bb971ab55e3535eb4992e80c2d1570e5497db1930de1478ea1842c2203a734c3
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - shield/recharge:lightning:toon:defensive
       - shield/recharge:tech:toon:defensive
@@ -310,11 +319,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: shield/recharge
       style: toon
     renderedHash: a9a360ccc8d589873ab512f1d1ddfa7ecd9c491222a1f5bc5cecaa4c5ea72bca
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon
