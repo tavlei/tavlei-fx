@@ -1,9 +1,11 @@
-// sky_strike/arrow_rain, toon (fire, physical): a volley of arrows rains into a circle (damage). Telegraph: the
-// volley's dappled shadow pops in as lobed blots over the target circle; travel: a dense cloud of thin dark-outlined arrows slants
+// sky_strike/arrow_rain, toon (fire, physical): a volley of arrows rains into a circle (damage). Telegraph: a thick
+// saturated ring (dark outline, bright amber body) drops onto the ground around the target circle, closing in a little
+// as it lands, and a thinner inner ring closes in from the edge to the centre twice; travel: a dense cloud of thin dark-outlined arrows slants
 // in from the upper left and behind, wave after wave; impact: each arrow strikes and sticks in the ground at its slant, a small
 // dust kick with a dark rim pops where the arrows land and a few hot chips (fire: embers, physical: grit) jump;
-// linger: the stuck shafts stand a moment and shrink out one after another, a low dust haze hangs over the circle;
-// dissipation: the haze shrinks out last.
+// the shafts sink into the ground to short stubs as they hit (none hangs in the air), the ring fades as the last ones
+// land; linger: the stubs stand a moment and shrink out one after another, a low dust haze hugs the ground over the
+// circle and darkens; dissipation: the haze thins out (alpha) where it lies, so nothing ends as loose puffs.
 // Each arrow is a sub emitter of its own unseen carrier, thrown from the target to the arrow's start point high over
 // the left (no emitter offset in FXIR); all arrows share one slanted velocity and land on even spots over a disc centred
 // on the target. Every arrow falls the same height, so each lands at the same share of its life (LAND_AT); ground
@@ -29,6 +31,12 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
     { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
   ]);
 }
+/** Flat bands whose last band holds full until `at`, then fades smoothly to nothing at the end of life. */
+function cooling(stops: [t: number, color: string, a: number][], at: number): Gradient {
+  const g = bandsAt(stops);
+  const last = g[g.length - 1]!;
+  return [...g.slice(0, -1), { t: at, color: last.color, a: last.a }, { t: 1, color: last.color, a: 0 }];
+}
 /** Mixes two colours, `k` of the way from `a` to `b` (sRGB). */
 function mix(a: string, b: string, k: number): string {
   const c = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -45,7 +53,12 @@ function em(o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Em
 }
 type Tex = 'disc' | 'star' | 'ring_hard' | 'puff' | 'flash' | 'streak' | 'crescent';
 const sprite = (texture: Tex, rotationOrder?: number) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, ...(rotationOrder === undefined ? {} : { order: rotationOrder }) });
-const flat = (texture: Tex, order = -1) => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1, order });
+/** Flat ground rings: ring meshes in the ground plane filled with a held full-alpha cell of `disc`. */
+const SOLID = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
+const flatRing = (inner: number, outer: number) => ({
+  mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner, outer, segments: 64 }, texture: 'disc' as const,
+  blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order: -1,
+});
 
 /** Each arrow starts at height H, AX to the left of and AZ behind its landing spot, with one velocity (VX, -VY0, VZ)
  * and gravity G; it lands FALL later. FALL solves H = VY0 t + G t^2 / 2. It shows from SHOW of its fall (growing in),
@@ -76,29 +89,29 @@ const GC = 120;
 const VCY = Math.sqrt(2 * GC * H);
 const TC = VCY / GC;
 const VOLLEY_AT = 0.34;
-/** Shadow dapples: spots over the circle and their pop-in times (s); the hop to each takes HOP. */
-const HOP = 0.08;
-const DAPPLES = Array.from({ length: 11 }, (_, k) => {
-  const r = R * 0.95 * Math.sqrt((k + 0.5) / 11);
-  const a = k * 2.39996 + 0.7;
-  return { x: r * Math.cos(a) * 0.9, z: r * Math.sin(a) * 0.85, t: 0.025 * ((k * 4) % 11) };
-});
+/** Telegraph ring: radius (m), life (s; it fades out over f7-f8 as the last arrows land). */
+const RING = R * 0.98;
+const RING_LIFE = 1.4;
 /** Screen slant of the arrows (degrees, billboard rotation): the streak's pointed end leads, down and to the right. */
 const SLANT = 118;
 const SUBS = ['kick_back', 'kick', 'arrow_back', 'arrow', 'chips'];
 
 const look = (p: Palette): Record<string, Gradient> => {
-  const dust = mix(mix(p[2], ASH, 0.45), ASH, 0.3);
+  // Dust in one hue, a step under the element's body, darkening as it settles.
+  const dust = mix(p[2], ASH, 0.5);
+  const dustDark = mix(p[1], ASH, 0.45);
+  const ringFade = (c: string, a: number): Gradient => [
+    { t: 0, color: c, a: 0 }, { t: 0.05, color: c, a }, { t: 0.68, color: c, a }, { t: 0.8, color: c, a: a * 0.5 }, { t: 0.9, color: c, a: a * 0.18 },
+    { t: 1, color: c, a: 0 },
+  ];
   return {
-    ...Object.fromEntries(DAPPLES.map((_, i) => [`dapple_carrier${i}`, bandsAt([[0, p[0], 0]])])),
-    dapple: [
-      { t: 0, color: p[1], a: 0 }, { t: 0.1, color: p[1], a: 0.38 }, { t: 0.6, color: p[1], a: 0.42 }, { t: 0.72, color: p[1], a: 0.25 },
-      { t: 0.86, color: p[1], a: 0.1 }, { t: 1, color: p[1], a: 0 },
-    ],
+    ring_back: ringFade(p[0], 1),
+    ring: ringFade(p[3], 1),
+    ring_close: [{ t: 0, color: p[2], a: 0 }, { t: 0.15, color: p[2], a: 1 }, { t: 0.75, color: p[2], a: 1 }, { t: 1, color: p[2], a: 0 }],
     ...Object.fromEntries(SPOTS.map((_, i) => [`carrier${i}`, bandsAt([[0, p[0], 0]])])),
-    haze_back: bandsAt([[0, mix(p[1], ASH, 0.3), 1]]),
-    haze: bandsAt([[0, dust, 1], [0.5, mix(dust, ASH, 0.4), 1]]),
-    kick_back: bandsAt([[0, p[0], 0], [LAND_AT, p[1], 1], [0.8, mix(p[1], ASH, 0.3), 1]]),
+    haze_back: cooling([[0, mix(p[0], ASH, 0.3), 1]], 0.55),
+    haze: cooling([[0, dust, 1], [0.4, dustDark, 1]], 0.55),
+    kick_back: bandsAt([[0, p[0], 0], [LAND_AT, p[1], 1], [0.7, mix(p[0], ASH, 0.3), 1]]),
     kick: bandsAt([[0, p[3], 0], [LAND_AT, p[3], 1], [0.68, dust, 1]]),
     arrow_back: bandsAt([[0, p[0], 1]]),
     arrow: bandsAt([[0, p[3], 1], [LAND_AT, p[2], 1], [0.85, p[1], 1]]),
@@ -118,20 +131,25 @@ const arrowSub = {
 const opens = (peak: number, end: number) => [[0, 0], [LAND_AT - 0.005, 0], [LAND_AT, 0.5 * peak], [LAND_AT + 0.05, peak], [end, 0]] as [number, number][];
 /** Arrow: full length in flight, stuck at its slant after landing, then shrinking out. */
 const SHOW_AT = SHOW * (LAND_AT - 0.02);
-const shaft: [number, number][] = [[0, 0], [SHOW_AT, 0], [SHOW_AT + 0.07, 1], [0.8, 0.95], [1, 0]];
+/** On landing the shaft sinks to a short stub (half its length sits in the ground), so no arrow hangs above the dust. */
+const shaft: [number, number][] = [[0, 0], [SHOW_AT, 0], [SHOW_AT + 0.07, 1], [LAND_AT - 0.02, 1], [LAND_AT + 0.04, 0.4], [0.82, 0.38], [1, 0]];
 
-// Draw order: the shadow dapples (order -1), carriers (unseen), haze, kicks, arrows (back then front), chips on top.
+// Draw order: the ground rings (order -1), carriers (unseen), haze, kicks, arrows (back then front), chips on top.
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
-  // Telegraph: the volley's dappled shadow, small lobed blots that pop in one after another over the target circle and
-  // spread, then fade as the arrows land. Each is the death sub emitter of a quick unseen hop from the target.
-  ...DAPPLES.map(({ x, z, t }, i) => em({
-    id: `dapple_carrier${i}`, phase: 'telegraph', lifetime: HOP, size: 0.01, space: 'world', maxParticles: 1,
-    velocity: [x / HOP, (GC * HOP) / 2, z / HOP], gravity: GC, bursts: [{ time: t, count: 1 }],
-    subEmitters: [{ trigger: 'death', emitter: 'dapple' }], render: sprite('disc'),
-  })),
+  // Telegraph: a thick outlined ring lands on the ground around the circle (closing in a touch), and a thin inner ring
+  // closes from the edge to the centre twice; the ring fades as the last arrows land.
   em({
-    id: 'dapple', sub: true, space: 'world', lifetime: [1.05, 1.15], size: [0.75, 0.95], rotation: [0, 360], maxParticles: 12,
-    sizeOverLifetime: [[0, 0.3], [0.1, 0.8], [0.6, 1], [1, 1.05]], render: flat('puff', -1),
+    id: 'ring_back', phase: 'telegraph', lifetime: RING_LIFE, size: 1, textureSheet: SOLID,
+    sizeOverLifetime: [[0, 1.25], [0.08, 0.97], [0.12, 1], [1, 1]], render: flatRing(RING * 0.88, RING * 1.04),
+  }),
+  em({
+    id: 'ring', phase: 'telegraph', lifetime: RING_LIFE, size: 1, textureSheet: SOLID,
+    sizeOverLifetime: [[0, 1.25], [0.08, 0.97], [0.12, 1], [1, 1]], render: flatRing(RING * 0.91, RING * 1.01),
+  }),
+  em({
+    id: 'ring_close', phase: 'telegraph', lifetime: 0.3, size: 1, textureSheet: SOLID, maxParticles: 2,
+    bursts: [{ time: 0.05, count: 1 }, { time: 0.3, count: 1 }],
+    sizeOverLifetime: [[0, 0.95], [1, 0.25]], render: flatRing(RING * 0.8, RING * 0.87),
   }),
   // Carriers: unseen, each climbs to its arrow's start point high over the left and releases the arrow there.
   ...SPOTS.map(({ x, z, t }, i) => em({
@@ -139,20 +157,20 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     velocity: [(x + AX) / TC, VCY, (z + AZ) / TC], gravity: GC, bursts: [{ time: VOLLEY_AT - TC + t, count: 1 }],
     subEmitters: SUBS.map((emitter) => ({ trigger: 'death' as const, emitter })), render: sprite('disc'),
   })),
-  // Linger: a low dust haze over the circle, dark-rimmed, shrinking out last.
+  // Linger: a low dust haze hugging the ground over the circle, dark-rimmed, darkening, thinning out (alpha) last.
   em({
-    id: 'haze_back', phase: 'impact', lifetime: [0.95, 1.15], size: [0.66, 0.8], maxParticles: 12, speed: [0.2, 0.5],
-    bursts: [{ time: 0.12, count: 6 }, { time: 0.26, count: 5 }], shape: { type: 'sphere', radius: R * 0.75 }, space: 'world', velocity: [0.3, 0.35, 0], rotation: [0, 360],
-    sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.7, 1], [1, 0]], render: sprite('puff'),
+    id: 'haze_back', phase: 'impact', lifetime: [0.95, 1.1], size: [0.82, 0.98], maxParticles: 20, speed: [0.2, 0.5],
+    bursts: [{ time: 0.12, count: 9 }, { time: 0.26, count: 8 }], shape: { type: 'circle', radius: R * 0.7 }, space: 'world', velocity: [0.25, 0.1, 0], rotation: [0, 360],
+    sizeOverLifetime: [[0, 0.3], [0.3, 1], [1, 1.15]], render: sprite('puff'),
   }),
   em({
-    id: 'haze', phase: 'impact', lifetime: [0.95, 1.15], size: [0.55, 0.68], maxParticles: 12, speed: [0.2, 0.5],
-    bursts: [{ time: 0.12, count: 6 }, { time: 0.26, count: 5 }], shape: { type: 'sphere', radius: R * 0.75 }, space: 'world', velocity: [0.3, 0.35, 0], rotation: [0, 360],
-    sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.7, 1], [1, 0]], render: sprite('puff'),
+    id: 'haze', phase: 'impact', lifetime: [0.95, 1.1], size: [0.66, 0.8], maxParticles: 20, speed: [0.2, 0.5],
+    bursts: [{ time: 0.12, count: 9 }, { time: 0.26, count: 8 }], shape: { type: 'circle', radius: R * 0.7 }, space: 'world', velocity: [0.25, 0.1, 0], rotation: [0, 360],
+    sizeOverLifetime: [[0, 0.3], [0.3, 1], [1, 1.15]], render: sprite('puff'),
   }),
   // Dust kicks: fall unseen with their arrow and open as small lobed puffs where it lands.
-  em({ id: 'kick_back', ...arrowSub, size: 0.42, rotation: 30, sizeOverLifetime: opens(1, 0.9), render: sprite('puff') }),
-  em({ id: 'kick', ...arrowSub, size: 0.32, rotation: 30, sizeOverLifetime: opens(1, 0.9), render: sprite('puff') }),
+  em({ id: 'kick_back', ...arrowSub, size: 0.42, rotation: 30, sizeOverLifetime: opens(1, 0.8), render: sprite('puff') }),
+  em({ id: 'kick', ...arrowSub, size: 0.32, rotation: 30, sizeOverLifetime: opens(1, 0.8), render: sprite('puff') }),
   // Arrows: thin streaks with a dark outline at the fall's slant; they stop stuck in the ground and shrink out.
   em({ id: 'arrow_back', ...arrowSub, size: 0.6, rotation: SLANT, sizeOverLifetime: shaft, render: sprite('streak') }),
   em({ id: 'arrow', ...arrowSub, size: 0.48, rotation: SLANT, sizeOverLifetime: shaft, render: sprite('streak') }),

@@ -1,11 +1,11 @@
 // cast/ground_gather, toon (fire, earth, neutral): the ground around the caster wakes before a heavy skill.
-// Anticipation: an outlined gather ring pops onto the ground around the caster's feet; low-poly rocks in two tones lift
-// off the ground on that ring, slowing as they rise until they hover and wobble at about knee to waist height, while
-// small pebbles hop up, fall back and bounce, and lobed dust puffs (dark-edged) rise off the ring. Release: the ring
-// snaps inward to the feet and turns hot, the hovering rocks collapse into it, and a geyser of hot shards and a
-// six-ray flash shoot straight up from the caster (the brightest, biggest frame, the hand-off); a flat dust wave rolls
-// out along the ground. Dissipation: the dust shrinks out last, a few sparks drift up. Rocks are placed on the ground
-// by unseen carriers (they drop under the ground and the rocks' ground collision snaps them up onto it). Elevated rig
+// Anticipation: an outlined gather ring pops onto the ground around the caster's feet; low-poly rocks in two tones rise
+// around it and are pulled inward (negative radial speed), so the cloud of rocks visibly converges on the feet, while
+// small pebbles hop on the ring and lobed dust puffs (dark-edged) rise off it. The ring holds, then shrinks steadily into
+// the feet over the last half of the gather. Release: the shrunken ring turns hot, the rocks collapse into it, and a
+// short geyser of hot shards and a six-ray flash shoot up from the caster (the brightest, biggest frame); a flat dust
+// wave rolls out along the ground. Dissipation: the dust shrinks out last, a few sparks drift up. Dust and pebbles are
+// placed on the ring by unseen carriers (they drop under the ground and ground collision snaps them up). Elevated rig
 // view so the ground ring reads. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -64,10 +64,15 @@ const carrier = (id: string, speed: number, count: number, time: number, subs: s
     subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })), render: HIDDEN,
   });
 
-/** Ring pop in, slow breathing, then the snap inward at the release (life fraction 0.9 = the release). */
+/** Ring pop in, a short hold, then a steady shrink into the feet that lands with the release flash (life fraction of
+ * the release = RING_SNAP); no jump between frames. */
 const RING_LIFE = ANTIC + 0.3;
 const RING_SNAP = ANTIC / RING_LIFE;
-const ringCurve: [number, number][] = [[0, 0.2], [0.08, 1.08], [0.14, 0.97], [0.45, 1.01], [RING_SNAP, 0.98], [RING_SNAP + 0.1, 0.62], [1, 0.06]];
+const ringAt = (t: number) => t / RING_LIFE;
+const ringCurve: [number, number][] = [
+  [0, 0.2], [ringAt(0.09), 1.08], [ringAt(0.16), 0.97], [ringAt(0.5), 1], [ringAt(0.8), 0.78], [ringAt(1.0), 0.48],
+  [ringAt(1.12), 0.26], [ringAt(1.24), 0.1], [1, 0],
+];
 
 const look = (p: Palette): Record<string, Gradient> => {
   const dust = [grey(p[3], 0.55), grey(p[2], 0.55), grey(p[1], 0.4)] as const;
@@ -94,15 +99,18 @@ const look = (p: Palette): Record<string, Gradient> => {
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p)]));
 const BASE = ELEMENTS.earth!;
 
-/** Rocks rise at V0 against G and slow to a hover near the top of the lift (apex V0 / G after birth). */
-const V0 = 1.55;
-const G = 1.75;
-const rock = (id: string, size: [number, number]) =>
+/** Rocks spawn over the ring disc and slide inward: a cone of angle 90 tilts each start velocity toward the radial by
+ * the spawn radius, so with a negative speed the horizontal pull grows with the distance from the feet and every rock
+ * reaches the centre near the release. V0 lifts them off the ground against G; they peak at about knee height mid-gather
+ * and slam into the feet with the ring. */
+const V0 = 0.55;
+const G = 1.1;
+const rock = (id: string, size: [number, number], time: number, life: [number, number]) =>
   em({
-    id, sub: true, lifetime: [1.2, 1.26], size, maxParticles: 14, velocity: [0, V0, 0], gravity: G,
-    rotation3d: [[0, 360], [0, 360], [0, 360]], collision: ground(0.2, 0.6),
-    noise: { strength: 0.35, frequency: 1.4, scrollSpeed: 1.2, octaves: 1 },
-    sizeOverLifetime: [[0, 0.3], [0.08, 1.1], [0.16, 1], [0.8, 1], [0.9, 0.55], [1, 0]],
+    id, phase: 'anticipation', lifetime: life, size, speed: [-1.35, -1.2], maxParticles: 14, velocity: [0, V0, 0],
+    gravity: G, bursts: [{ time, count: 12 }], shape: { type: 'sphere', radius: R * 1.05 },
+    rotation3d: [[0, 360], [0, 360], [0, 360]], collision: ground(0.15, 0.2),
+    sizeOverLifetime: [[0, 0.3], [0.08, 1.1], [0.16, 1], [0.78, 0.95], [0.92, 0.5], [1, 0]],
     render: { mode: 'mesh', mesh: ROCK, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
   });
 const liftDust = (id: string, size: number) =>
@@ -130,12 +138,12 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     id: 'ring', phase: 'anticipation', lifetime: RING_LIFE, size: 1, textureSheet: SOLID, sizeOverLifetime: ringCurve,
     render: flatRing(R * 0.94, R * 1.03, -1),
   }),
-  carrier('carrier_rocks', 22, 12, 0.02, ['lift_dust_back', 'lift_dust', 'rocks']),
-  carrier('carrier_pebbles', 26, 10, 0.1, ['pebbles', 'rocks_dark']),
+  carrier('carrier_rocks', 22, 12, 0.02, ['lift_dust_back', 'lift_dust']),
+  carrier('carrier_pebbles', 26, 10, 0.1, ['pebbles']),
   liftDust('lift_dust_back', 0.66),
   liftDust('lift_dust', 0.54),
-  rock('rocks', [0.46, 0.6]),
-  rock('rocks_dark', [0.34, 0.44]),
+  rock('rocks', [0.46, 0.6], 0.04, [0.98, 1.06]),
+  rock('rocks_dark', [0.34, 0.44], 0.12, [0.9, 0.98]),
   // Pebbles hop off the ring, fall back and bounce.
   em({
     id: 'pebbles', sub: true, lifetime: [0.85, 0.95], size: [0.1, 0.15], speed: [0.3, 0.7], maxParticles: 12,
@@ -148,15 +156,15 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   waveDust('wave_dust', 0.42),
   // Release: hot shards shoot straight up from the feet (dark-backed), arc over and fall.
   em({
-    id: 'geyser_back', phase: 'release', lifetime: [0.42, 0.52], size: [0.3, 0.36], speed: [0.6, 1.3], maxParticles: 12,
-    bursts: [{ time: 0.13, count: 10 }], shape: { type: 'sphere', radius: 0.2 }, velocity: [0, 8.5, 0], gravity: 11,
-    sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.6, 1], [1, 0]],
+    id: 'geyser_back', phase: 'release', lifetime: [0.3, 0.36], size: [0.3, 0.36], speed: [0.6, 1.3], maxParticles: 12,
+    bursts: [{ time: 0.13, count: 10 }], shape: { type: 'sphere', radius: 0.2 }, velocity: [0, 7, 0], gravity: 11,
+    sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.45, 1], [1, 0]],
     render: { mode: 'stretched', stretch: 0.07, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'geyser', phase: 'release', lifetime: [0.4, 0.5], size: [0.18, 0.22], speed: [0.6, 1.3], maxParticles: 12,
-    bursts: [{ time: 0.13, count: 10 }], shape: { type: 'sphere', radius: 0.2 }, velocity: [0, 8.5, 0], gravity: 11,
-    sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.6, 1], [1, 0]],
+    id: 'geyser', phase: 'release', lifetime: [0.28, 0.34], size: [0.18, 0.22], speed: [0.6, 1.3], maxParticles: 12,
+    bursts: [{ time: 0.13, count: 10 }], shape: { type: 'sphere', radius: 0.2 }, velocity: [0, 7, 0], gravity: 11,
+    sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.45, 1], [1, 0]],
     render: { mode: 'stretched', stretch: 0.07, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
   // Release: a six-ray flash at the feet as the ring arrives.

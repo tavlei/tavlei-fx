@@ -1,14 +1,11 @@
-// weapon_trail/motion_blur, toon: the smear of a very fast swing, drawn as cartoon speed lines, not as an element.
-// Anticipation: a small glint winks on the tip. Travel: the tip rides the rig's arc from `from` to `to` in a quarter of a
-// second and a fan of thin banded arcs sweeps behind it: a bright edge line on the tip path (a dark band under a
-// near-white core) and speed lines scattered across a band around it (each one particle riding the tip at a fixed
-// spawn offset and drawing a ribbon, FXIR trail, so the lines are parallel arcs, dark ones and light ones, so the fan
-// is banded on either background). Wider translucent haze bands fill the gaps, so the fan reads as one blurred sheet with crisp speed lines in
-// it, thin and pointed at the tip, widest a third of the way back, thinning to the tail, the
-// edge line on the tip path the brightest and longest-lived. Small flecks (dust, debris) / leaf scraps (wind) are
-// flung off the outer edge. Impact: as the swing stops a few short dashes overshoot past the tip. Dissipation: the
-// whole fan collapses thin in a few frames, outer lines first, and the flecks tumble out last. Physical and wind from
-// their ramps. Basic tier. Numbers are art, tuned by eye on the factory renders; none is a target.
+// weapon_trail/motion_blur, toon: the smear of a very fast swing, drawn as one solid cartoon crescent, not as an
+// element. Anticipation: a glint pops on the tip from frame 1. Travel: the tip rides the rig's arc from `from` to `to` in
+// a quarter of a second and a crescent ribbon (FXIR trail) sweeps behind it: nested opaque bands on the tip path, a dark
+// outline band, the mid body, a light inner band and a near-white edge;
+// a full blunt blade edge at the head, widest a third back, tapered at the tail. Impact: as the swing stops a few short dashes shoot
+// straight out of the tip. Dissipation: the tip has stopped, so the ribbon retracts into it tail first at full width
+// (no thinning into hairlines) and the head shrinks out last. Physical and wind from their ramps, neutral as a cool
+// slate ramp. Basic tier. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -50,55 +47,49 @@ function em(o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Em
 const sprite = (texture: 'star' | 'disc', order = 0) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, order });
 const streak = (stretch: number, order = 0) => ({ mode: 'stretched' as const, stretch, texture: 'streak' as const, blend: 'alpha' as const, intensity: 1, order });
 
-/** A smear ribbon: particles riding the tip (a local trail keeps the spawn offset from the shape, so a `circle` spawn
- * gives parallel arcs beside the tip path) drawing a ribbon of `len` s, pointed at the head, widest a third back, thin
- * at the tail. It collapses to nothing from `fade` (life fraction) on, after the swing. */
-const LIFE = SWING + 0.1;
-function smear(id: string, o: { size: number; len: number; fade: number; order: number; count?: number; spread?: number }, look: Look): Emitter {
+/** A smear ribbon: one particle riding the tip (local space) drawing a ribbon of `len` s, full width at the head (the
+ * newest record always draws at the particle's size, so a narrow head twists into a flap), widest a third back,
+ * tapered at the tail. After the swing the tip stops, so the ribbon retracts into it (oldest records
+ * expire): the crescent wipes away tail first at full width and never thins into hairlines; it shrinks only at the end.
+ */
+const LEN = 0.24;
+const LIFE = SWING + LEN;
+function smear(id: string, o: { size: number; len?: number; order: number }, look: Look): Emitter {
+  const len = o.len ?? LEN;
   return em({
-    id, phase: 'travel', lifetime: LIFE, size: o.size, maxParticles: o.count ?? 1, bursts: [{ time: 0, count: o.count ?? 1 }],
-    shape: o.spread ? { type: 'circle', radius: o.spread } : { type: 'point' },
-    trail: { lifetime: o.len / LIFE, width: [[0, 0.1], [0.2, 0.7], [0.4, 1], [0.75, 0.6], [1, 0.08]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0 },
-    sizeOverLifetime: [[0, 1], [o.fade, 1], [Math.min(0.97, o.fade + 0.12), 0.35], [1, 0]],
+    id, phase: 'travel', lifetime: LIFE, size: o.size,
+    trail: { lifetime: len / LIFE, width: [[0, 0.9], [0.3, 1], [0.75, 0.75], [1, 0.12]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0 },
+    sizeOverLifetime: [[0, 0.7], [0.1, 1], [(SWING + LEN * 0.55) / LIFE, 1], [1, 0]],
     render: sprite('disc', o.order),
   }, look);
 }
-/** Hidden for the first ~0.03 s of the ribbon (a ribbon of a few records folds), then one flat band. */
-const shown = (color: string, a: number): Gradient => bandsAt([[0, color, 0], [0.06, color, a]]);
+/** Hidden for the first ~0.02 s of the ribbon (a ribbon of a few records folds), then one flat opaque band. */
+const shown = (color: string): Gradient => bandsAt([[0, color, 0], [0.05, color, 1]]);
 
-/** The fan, back to front: translucent haze bands (alpha is linear-light coverage) that blur into one sheet, thin
- * speed lines scattered across it (dark ones and light ones, so the sheet is banded on either background), and the
- * bright edge line on the tip path itself (dark band, near-white core), which lives longest. */
+/** The crescent, back to front: a dark outline band (reads on the light background), the mid body, a light inner band,
+ * a near-white edge, all on the tip path so they nest as one solid toon crescent. Every band is opaque (no translucent haze), so edges stay hard. */
 const fan = [
-  smear('haze', { size: 0.13, len: 0.2, fade: 0.68, order: 0, count: 5, spread: 0.4 }, (p) => shown(p[2], 0.3)),
-  smear('lines_dark', { size: 0.045, len: 0.2, fade: 0.66, order: 1, count: 5, spread: 0.42 }, (p) => shown(p[1], 1)),
-  smear('lines_light', { size: 0.04, len: 0.21, fade: 0.7, order: 1, count: 5, spread: 0.36 }, (p) => shown(p[3], 1)),
-  smear('edge_back', { size: 0.16, len: 0.23, fade: 0.78, order: 2 }, (p) => shown(p[1], 1)),
-  smear('edge', { size: 0.08, len: 0.23, fade: 0.78, order: 2 }, (p) => shown(p[4], 1)),
+  smear('rim', { size: 0.78, order: 0 }, (p) => shown(p[0])),
+  smear('body', { size: 0.64, order: 1 }, (p) => shown(p[2])),
+  smear('inner', { size: 0.4, order: 2, len: LEN * 0.9 }, (p) => shown(p[3])),
+  smear('edge', { size: 0.16, order: 4, len: LEN * 0.8 }, (p) => shown(p[4])),
 ];
 
 const emitters: Emitter[] = [
   ...fan,
-  // Flecks flung off the outer edge: short tumbling streaks carried along the swing, slowing, falling a little.
+  // Anticipation: a glint pops on the tip at once (frame 1) and shrinks into the crescent head.
+  em({ id: 'glint_back', phase: 'anticipation', lifetime: 0.12, size: 0.8, rotation: 0, sizeOverLifetime: [[0, 0.7], [0.25, 1.25], [0.6, 0.9], [1, 0]], render: sprite('star', 5) }, (p) => bandsAt([[0, p[0], 1]])),
+  em({ id: 'glint', phase: 'anticipation', lifetime: 0.12, size: 0.6, rotation: 0, sizeOverLifetime: [[0, 0.7], [0.25, 1.25], [0.6, 0.9], [1, 0]], render: sprite('star', 6) }, (p) => bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),
+  // Impact: short dashes overshoot straight out of the tip in the swing direction (aimed: local +X), shrinking out.
   em({
-    id: 'flecks', phase: 'travel', loop: true, lifetime: [0.25, 0.36], size: [0.06, 0.09], speed: [0.3, 0.8], rate: 34, maxParticles: 16, bursts: [],
-    shape: { type: 'sphere', radius: 0.25 }, space: 'world', velocity: [1.6, 0.6, 0], gravity: 4,
-    noise: { strength: 1.2, frequency: 1.5, scrollSpeed: 1, octaves: 1 },
-    sizeOverLifetime: [[0, 0.4], [0.15, 1.2], [0.6, 1], [1, 0]], render: streak(0.06, 3),
-  }, (p) => bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.65, p[1], 1]])),
-  // Anticipation: a small glint winks on the tip.
-  em({ id: 'glint_back', phase: 'anticipation', lifetime: 0.15, size: 0.32, rotation: 0, sizeOverLifetime: [[0, 0.2], [0.3, 1.3], [0.6, 0.9], [1, 0]], render: sprite('star', 3) }, (p) => bandsAt([[0, p[1], 1]])),
-  em({ id: 'glint', phase: 'anticipation', lifetime: 0.15, size: 0.22, rotation: 0, sizeOverLifetime: [[0, 0.2], [0.3, 1.3], [0.6, 0.9], [1, 0]], render: sprite('star', 4) }, (p) => bandsAt([[0, p[4], 1]])),
-  // Impact: short dashes overshoot past the tip in the swing direction (aimed: local +X), shrinking out.
+    id: 'dash_back', phase: 'impact', aim: true, lifetime: 0.14, size: 0.14, speed: [0.2, 0.5], maxParticles: 5, bursts: [{ time: 0, count: 4 }],
+    shape: { type: 'sphere', radius: 0.06 }, space: 'world', velocity: [3.4, -1.6, 0],
+    sizeOverLifetime: [[0, 1], [0.5, 0.8], [1, 0]], render: streak(0.09, 5),
+  }, (p) => bandsAt([[0, p[0], 1]])),
   em({
-    id: 'dash_back', phase: 'impact', aim: true, lifetime: 0.14, size: 0.12, speed: [0.4, 1], maxParticles: 5, bursts: [{ time: 0, count: 4 }],
-    shape: { type: 'sphere', radius: 0.18 }, space: 'world', velocity: [3.4, -1.6, 0],
-    sizeOverLifetime: [[0, 1], [0.5, 0.8], [1, 0]], render: streak(0.09, 3),
-  }, (p) => bandsAt([[0, p[1], 1]])),
-  em({
-    id: 'dash', phase: 'impact', aim: true, lifetime: 0.14, size: 0.06, speed: [0.4, 1], maxParticles: 5, bursts: [{ time: 0, count: 4 }],
-    shape: { type: 'sphere', radius: 0.18 }, space: 'world', velocity: [3.4, -1.6, 0],
-    sizeOverLifetime: [[0, 1], [0.5, 0.8], [1, 0]], render: streak(0.09, 4),
+    id: 'dash', phase: 'impact', aim: true, lifetime: 0.14, size: 0.07, speed: [0.2, 0.5], maxParticles: 5, bursts: [{ time: 0, count: 4 }],
+    shape: { type: 'sphere', radius: 0.06 }, space: 'world', velocity: [3.4, -1.6, 0],
+    sizeOverLifetime: [[0, 1], [0.5, 0.8], [1, 0]], render: streak(0.09, 6),
   }, (p) => bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),
 ];
 

@@ -1,11 +1,13 @@
 // sky_strike/artillery, toon (fire, physical): four heavy shells land one after another (game_changer). Telegraph: at
-// each landing spot a dark-backed eight-point target mark pops in and pulses bigger in steps while its shell is on
-// the way (the four marks come in turn, each long before its hit); travel: each shell is a long dark-backed tracer
-// dropping steeply out of the sky onto its mark; impact: a six-ray flash, then a huge mushroom: a column of lobed puffs
+// each landing spot a dark-backed target ring lies flat on the ground and pulses in steps while its shell is on the
+// way (the four rings come in turn, each long before its hit); travel: each shell is a long dark-backed tracer that
+// streaks steeply down out of the top of the view onto its ring (each tracer is in view for a few frames, so the
+// shells overlap in the air); impact: a six-ray flash, then a huge mushroom: a column of lobed puffs
 // climbs out of the hit and a fat lobed cap boils up and spreads on top of it (dark rim, body, hot core), a low dust
 // skirt rolls out at the base, dark rock chunks are thrown high and tumble back to bounce on the ground, and a jagged
 // two-star crater stays under it; the four mushrooms overlap into a wall that fills the view at the peak; linger: the
-// caps cool into greyed smoke and drift; dissipation: the smoke shrinks out last, the craters fade in steps.
+// caps cool into greyed smoke and drift; dissipation: the smoke thins out in alpha steps where it hangs (no lone puffs),
+// the craters fade in steps. The rock chunks fly low around the base, so no dark specks sit over the fireballs.
 // Each shell is a ballistic particle thrown from the target to its spot (hidden until it is low enough to be in view);
 // its blast layers are death sub emitters, so each mushroom sits where its shell hit. The marks are death sub emitters of
 // quick unseen hops to each spot (no emitter offset in FXIR). Elevated rig view. Numbers are art, tuned by eye on the
@@ -29,6 +31,12 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
     { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
   ]);
 }
+/** Flat bands whose last band holds full until `at`, then fades smoothly to nothing at the end of life. */
+function cooling(stops: [t: number, color: string, a: number][], at: number): Gradient {
+  const g = bandsAt(stops);
+  const last = g[g.length - 1]!;
+  return [...g.slice(0, -1), { t: at, color: last.color, a: last.a }, { t: 1, color: last.color, a: 0 }];
+}
 /** Mixes two colours, `k` of the way from `a` to `b` (sRGB). */
 function mix(a: string, b: string, k: number): string {
   const c = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -47,20 +55,26 @@ function em(o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Em
 type Tex = 'disc' | 'star' | 'ring_hard' | 'puff' | 'flash' | 'streak' | 'crescent';
 const sprite = (texture: Tex, order?: number) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, ...(order === undefined ? {} : { order }) });
 const flat = (texture: Tex, order = -1) => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1, order });
+/** Flat ground rings: ring meshes in the ground plane filled with a held full-alpha cell of `disc` (as barrage). */
+const SOLID = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
+const flatRing = (inner: number, outer: number) => ({
+  mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner, outer, segments: 48 }, texture: 'disc' as const,
+  blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order: -1,
+});
 const streak = (stretch: number) => ({ mode: 'stretched' as const, stretch, texture: 'streak' as const, blend: 'alpha' as const, intensity: 1 });
 
 /** Shells: landing spots (m) and hit times (s). */
 const SHELLS = [
-  { x: -0.75, z: -0.35, hit: 0.95 },
-  { x: 0.72, z: -0.6, hit: 1.2 },
-  { x: 0.05, z: 0.45, hit: 1.45 },
-  { x: -0.25, z: -1.2, hit: 1.7 },
+  { x: -0.9, z: -0.05, hit: 0.95 },
+  { x: 0.8, z: -0.3, hit: 1.2 },
+  { x: 0.0, z: 0.2, hit: 1.45 },
+  { x: -0.3, z: -0.45, hit: 1.7 },
 ];
 /** Shell flight: thrown up from the target and pulled back by G, it lands T later at its spot, after an apex well
  * above the view; it shows from SHOW of its flight, once it is low enough to be inside the view. */
-const T = 0.9;
-const G = 49;
-const SHOW = 0.86;
+const T = 0.95;
+const G = 32;
+const SHOW = 0.76;
 /** Marks: each pops in MARK_LEAD before its hit (a hop of HOP from the target), and holds a little past it. */
 const MARK_LEAD = 0.85;
 const MARK_LIFE = 1.0;
@@ -80,18 +94,20 @@ const look = (p: Palette): Record<string, Gradient> => {
       [`shell_back${i}`, bandsAt([[0, p[0], 0], [SHOW, p[0], 1]])],
       [`shell${i}`, bandsAt([[0, p[3], 0], [SHOW, p[3], 1], [0.94, p[4], 1]])],
     ])),
-    mark_back: mark(p[0], 0.85),
-    mark: mark(p[2], 1),
+    mark_back: mark(p[0], 0.9),
+    mark: mark(p[3], 1),
     crater_rim: bandsAt([[0, mix(p[1], GROUND, 0.3), 0.9], [0.5, mix(p[1], GROUND, 0.5), 0.6], [0.8, mix(p[1], GROUND, 0.5), 0.3]]),
     crater: bandsAt([[0, scar, 0.95], [0.55, scar, 0.7], [0.8, scar, 0.35]]),
-    skirt_back: bandsAt([[0, p[1], 1], [0.5, smokeDark, 1]]),
-    skirt: bandsAt([[0, p[2], 1], [0.35, smoke, 1]]),
+    skirt_back: cooling([[0, p[1], 1], [0.5, smokeDark, 1]], 0.72),
+    skirt: cooling([[0, p[2], 1], [0.35, smoke, 1]], 0.72),
     rocks: bandsAt([[0, p[1], 1], [0.5, mix(p[0], p[1], 0.5), 1]]),
-    stem_back: bandsAt([[0, p[1], 1], [0.4, mix(p[0], p[1], 0.5), 1], [0.7, smokeDark, 1]]),
-    stem: bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.45, mix(p[1], p[2], 0.4), 1], [0.7, smoke, 1]]),
-    cap_back: bandsAt([[0, p[1], 1], [0.35, mix(p[0], p[1], 0.5), 1], [0.62, smokeDark, 1]]),
-    cap: bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.42, mix(p[1], p[2], 0.4), 1], [0.62, smoke, 1]]),
-    cap_core: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]]),
+    // Fire lobes: a dark rim (the darkest band) around a bright body; the body cools straight to greyed smoke (no
+    // dark-red mud), and the smoke thins out where it hangs.
+    stem_back: cooling([[0, p[0], 1], [0.45, smokeDark, 1]], 0.75),
+    stem: cooling([[0, p[3], 1], [0.22, p[2], 1], [0.45, smoke, 1]], 0.75),
+    cap_back: cooling([[0, p[0], 1], [0.45, smokeDark, 1]], 0.75),
+    cap: cooling([[0, p[3], 1], [0.22, p[2], 1], [0.45, smoke, 1]], 0.75),
+    cap_core: cooling([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]], 0.7),
     flash_back: bandsAt([[0, p[1], 1]]),
     flash: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   };
@@ -118,12 +134,12 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     subEmitters: [{ trigger: 'death', emitter: 'mark_back' }, { trigger: 'death', emitter: 'mark' }], render: sprite('disc'),
   })),
   em({
-    id: 'mark_back', sub: true, space: 'world', lifetime: MARK_LIFE, size: 1.05, rotation: 45, maxParticles: 4,
-    sizeOverLifetime: [[0, 0.3], [0.08, 0.75], [0.3, 0.75], [0.31, 0.9], [0.55, 0.9], [0.56, 1.05], [0.8, 1.05], [1, 1.2]], render: flat('star', -1),
+    id: 'mark_back', sub: true, space: 'world', lifetime: MARK_LIFE, size: 1, maxParticles: 4, textureSheet: SOLID,
+    sizeOverLifetime: [[0, 0.3], [0.08, 1.1], [0.3, 1.1], [0.31, 0.95], [0.55, 0.95], [0.56, 0.8], [0.8, 0.8], [1, 0.7]], render: flatRing(0.3, 0.5),
   }),
   em({
-    id: 'mark', sub: true, space: 'world', lifetime: MARK_LIFE, size: 0.8, rotation: 45, maxParticles: 4,
-    sizeOverLifetime: [[0, 0.3], [0.08, 0.75], [0.3, 0.75], [0.31, 0.9], [0.55, 0.9], [0.56, 1.05], [0.8, 1.05], [1, 1.2]], render: flat('star', -1),
+    id: 'mark', sub: true, space: 'world', lifetime: MARK_LIFE, size: 1, maxParticles: 4, textureSheet: SOLID,
+    sizeOverLifetime: [[0, 0.3], [0.08, 1.1], [0.3, 1.1], [0.31, 0.95], [0.55, 0.95], [0.56, 0.8], [0.8, 0.8], [1, 0.7]], render: flatRing(0.34, 0.46),
   }),
   // Residue: a jagged crater of two crossed stars, dark core over a mid rim, fading in steps.
   em({
@@ -142,34 +158,34 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
       sizeOverLifetime: [[0, 0], [SHOW - 0.01, 0], [SHOW + 0.04, 1], [1, 1]] as [number, number][],
     };
     return [
-      em({ id: `shell_back${i}`, ...shell, size: 0.34, render: streak(0.075) }),
-      em({ id: `shell${i}`, ...shell, size: 0.2, render: streak(0.065), subEmitters: BLAST.map((emitter) => ({ trigger: 'death' as const, emitter })) }),
+      em({ id: `shell_back${i}`, ...shell, size: 0.34, render: streak(0.1) }),
+      em({ id: `shell${i}`, ...shell, size: 0.2, render: streak(0.09), subEmitters: BLAST.map((emitter) => ({ trigger: 'death' as const, emitter })) }),
     ];
   }),
   // Skirt: a low ring of dust lobes rolling out at the base.
   em({
     id: 'skirt_back', ...puffs, lifetime: [0.6, 0.75], size: [0.62, 0.74], maxParticles: 32, bursts: [{ time: 0.03, count: 6 }],
     shape: { type: 'sphere', radius: 0.15 }, speed: [1.2, 1.7], velocity: [0, 0.5, 0], gravity: 1.5,
-    sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.7, 1], [1, 0]],
+    sizeOverLifetime: [[0, 0.3], [0.2, 1], [1, 1.1]],
   }),
   em({
     id: 'skirt', ...puffs, lifetime: [0.6, 0.75], size: [0.5, 0.6], maxParticles: 32, bursts: [{ time: 0.03, count: 6 }],
     shape: { type: 'sphere', radius: 0.15 }, speed: [1.2, 1.7], velocity: [0, 0.5, 0], gravity: 1.5,
-    sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.7, 1], [1, 0]],
+    sizeOverLifetime: [[0, 0.3], [0.2, 1], [1, 1.1]],
   }),
-  // Rocks: chunks thrown high, tumbling back down and bouncing, shrinking away.
+  // Rocks: a few lumpy chunks flung out low around the base, tumbling, bouncing on the ground and shrinking away.
   em({
-    id: 'rocks', sub: true, space: 'world', lifetime: [1.0, 1.25], size: [0.18, 0.28], maxParticles: 32, rotation: [0, 360],
-    bursts: [{ time: 0, count: 7 }], shape: { type: 'sphere', radius: 0.12 }, speed: [0.6, 1.3], velocity: [0, 6.4, 0], gravity: 14,
-    collision: { plane: 'ground', bounce: 0.35, dampen: 0.7, lifetimeLoss: 0.1 },
-    sizeOverLifetime: [[0, 1], [0.82, 1], [1, 0]], render: sprite('star'),
+    id: 'rocks', sub: true, space: 'world', lifetime: [0.7, 0.85], size: [0.2, 0.28], maxParticles: 24, rotation: [0, 360],
+    bursts: [{ time: 0, count: 5 }], shape: { type: 'sphere', radius: 0.3 }, speed: [1.6, 2.2], velocity: [0, 2.6, 0], gravity: 12,
+    collision: { plane: 'ground', bounce: 0.35, dampen: 0.6, lifetimeLoss: 0.1 },
+    sizeOverLifetime: [[0, 1], [0.75, 1], [1, 0]], render: sprite('puff'),
   }),
   // Mushroom: the stem column, then the cap (dark rim, body, hot core) boiling up on top; both cool into greyed smoke.
-  em({ id: 'stem_back', ...stemMotion, lifetime: [1.05, 1.2], size: [0.78, 0.9], sizeOverLifetime: [[0, 0.4], [0.15, 1.1], [0.4, 1], [0.8, 0.9], [1, 0]] }),
-  em({ id: 'stem', ...stemMotion, lifetime: [1.03, 1.18], size: [0.62, 0.72], sizeOverLifetime: [[0, 0.4], [0.15, 1.1], [0.4, 1], [0.8, 0.9], [1, 0]] }),
-  em({ id: 'cap_back', ...capMotion, lifetime: [1.25, 1.4], size: [1.05, 1.2], sizeOverLifetime: [[0, 0.3], [0.12, 1.15], [0.35, 1.05], [0.8, 1], [1, 0]] }),
-  em({ id: 'cap', ...capMotion, lifetime: [1.23, 1.38], size: [0.88, 1.0], sizeOverLifetime: [[0, 0.3], [0.12, 1.15], [0.35, 1.05], [0.8, 0.95], [1, 0]] }),
-  em({ id: 'cap_core', ...capMotion, lifetime: [0.55, 0.65], size: [0.52, 0.62], sizeOverLifetime: [[0, 0.3], [0.15, 1.1], [0.6, 0.85], [1, 0]] }),
+  em({ id: 'stem_back', ...stemMotion, lifetime: [0.95, 1.05], size: [0.8, 0.92], sizeOverLifetime: [[0, 0.4], [0.15, 1.1], [0.4, 1], [0.7, 0.9], [1, 0.5]] }),
+  em({ id: 'stem', ...stemMotion, lifetime: [0.95, 1.05], size: [0.66, 0.76], sizeOverLifetime: [[0, 0.4], [0.15, 1.1], [0.4, 1], [0.7, 0.9], [1, 0.5]] }),
+  em({ id: 'cap_back', ...capMotion, lifetime: [1.1, 1.2], size: [1.06, 1.2], sizeOverLifetime: [[0, 0.3], [0.12, 1.15], [0.35, 1.05], [0.7, 1], [1, 0.55]] }),
+  em({ id: 'cap', ...capMotion, lifetime: [1.1, 1.2], size: [0.9, 1.02], sizeOverLifetime: [[0, 0.3], [0.12, 1.15], [0.35, 1.05], [0.7, 1], [1, 0.55]] }),
+  em({ id: 'cap_core', ...capMotion, lifetime: [0.55, 0.65], size: [0.52, 0.62], sizeOverLifetime: [[0, 0.3], [0.15, 1.1], [0.6, 0.85], [1, 0.55]] }),
   // The hit: a six-ray flash with a dark rim for a few frames, on top.
   em({
     id: 'flash_back', sub: true, space: 'world', lifetime: 0.13, size: 2.3, rotation: 12, maxParticles: 4,

@@ -3,8 +3,9 @@
 // from left to right (it grows in and shrinks out inside the view); travel: the jet drops a stick of bombs one after another, each a small dark teardrop that arcs
 // forward and down; impact: the bombs land in a line, left to right, each a lobed fireball (dark rim, body, hot core)
 // that pops and climbs, so the blasts march along the strip and fill the frame; dark chunks are thrown up and bounce on
-// the ground; linger: greyed smoke puffs rise off the line, a row of lobed scorch blots stays under it; dissipation:
-// the smoke shrinks out last, the scorch fades in steps.
+// the ground; linger: each fireball cools straight into greyed smoke (no dark-red mud) that rises off the line, a row of
+// lobed scorch blots stays under it; dissipation: the smoke thins out over the last three frames, left to right, the
+// scorch fades in steps. The fireball lobes carry the darkest band as a rim, so the blasts keep a dark outline.
 // The jet is a sub emitter of an unseen carrier thrown from the target to its apex above the left edge (no emitter
 // offset in FXIR); the bombs are birth sub emitters of the jet (released along its path), the blasts are death sub
 // emitters of the bombs, so every blast sits where its bomb hit. Elevated rig view. Numbers are art, tuned by eye on the
@@ -29,6 +30,12 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
+/** Flat bands whose last band holds full until `at`, then fades smoothly to nothing at the end of life. */
+function cooling(stops: [t: number, color: string, a: number][], at: number): Gradient {
+  const g = bandsAt(stops);
+  const last = g[g.length - 1]!;
+  return [...g.slice(0, -1), { t: at, color: last.color, a: last.a }, { t: 1, color: last.color, a: 0 }];
+}
 /** Mixes two colours, `k` of the way from `a` to `b` (sRGB). */
 function mix(a: string, b: string, k: number): string {
   const c = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -92,11 +99,11 @@ const look = (p: Palette): Record<string, Gradient> => {
       [`bomb${i}`, bandsAt([[0, p[2], 0], [BHIDE, p[3], 1], [0.85, p[2], 1]])],
     ])),
     debris: bandsAt([[0, p[1], 1], [0.35, p[0], 1]]),
-    smoke_back: bandsAt([[0, smokeDark, 1]]),
-    smoke: bandsAt([[0, smoke, 1], [0.55, mix(smoke, ASH, 0.5), 1]]),
-    fireball_back: bandsAt([[0, p[1], 1], [0.65, mix(p[0], p[1], 0.5), 1]]),
-    fireball: bandsAt([[0, p[3], 1], [0.25, p[2], 1], [0.65, mix(p[1], p[2], 0.45), 1]]),
-    fireball_core: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
+    smoke_back: cooling([[0, smokeDark, 1]], 0.62),
+    smoke: cooling([[0, smoke, 1], [0.45, mix(smoke, ASH, 0.5), 1]], 0.62),
+    fireball_back: cooling([[0, p[0], 1], [0.6, smokeDark, 1]], 0.75),
+    fireball: cooling([[0, p[3], 1], [0.25, p[2], 1], [0.6, smoke, 1]], 0.75),
+    fireball_core: cooling([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]], 0.7),
     pop: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   };
 };
@@ -158,34 +165,35 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   ]),
   // Debris: dark chunks thrown up and out; they fall, bounce on the ground and shrink away.
   em({
-    id: 'debris', sub: true, space: 'world', lifetime: [0.8, 1.05], size: [0.16, 0.26], maxParticles: 48,
-    bursts: [{ time: 0, count: 6 }], shape: { type: 'sphere', radius: 0.1 }, speed: [0.5, 1.0], velocity: [0, 5.6, 0], gravity: 13,
+    id: 'debris', sub: true, space: 'world', lifetime: [0.62, 0.75], size: [0.16, 0.26], maxParticles: 48,
+    bursts: [{ time: 0, count: 6 }], shape: { type: 'sphere', radius: 0.1 }, speed: [0.6, 1.1], velocity: [0, 4.2, 0], gravity: 14,
     rotation: [0, 360], collision: { plane: 'ground', bounce: 0.35, dampen: 0.7, lifetimeLoss: 0.15 },
     sizeOverLifetime: [[0, 1], [0.8, 1], [1, 0]], render: sprite('puff'),
   }),
-  // Smoke: greyed lobes that rise off each blast after the fire, dark-rimmed, shrinking out last.
+  // Smoke: greyed lobes that rise off each blast after the fire, dark-rimmed; they hold, then thin out (alpha) where they
+  // hang instead of shrinking into loose puffs.
   em({
-    id: 'smoke_back', sub: true, space: 'world', lifetime: [0.85, 1.02], size: [0.95, 1.15], maxParticles: 24,
-    bursts: [{ time: 0.22, count: 2 }], shape: { type: 'sphere', radius: 0.25 }, speed: [0.1, 0.3], velocity: [0, 1.6, 0],
-    rotation: [0, 360], sizeOverLifetime: [[0, 0.4], [0.25, 1], [0.7, 1], [1, 0]], render: sprite('puff'),
+    id: 'smoke_back', sub: true, space: 'world', lifetime: [1.08, 1.15], size: [0.95, 1.15], maxParticles: 24,
+    bursts: [{ time: 0.15, count: 2 }], shape: { type: 'sphere', radius: 0.25 }, speed: [0.1, 0.3], velocity: [0, 1.3, 0],
+    rotation: [0, 360], sizeOverLifetime: [[0, 0.4], [0.25, 1], [0.62, 1], [1, 0.7]], render: sprite('puff'),
   }),
   em({
-    id: 'smoke', sub: true, space: 'world', lifetime: [0.85, 1.02], size: [0.82, 1.0], maxParticles: 24,
-    bursts: [{ time: 0.22, count: 2 }], shape: { type: 'sphere', radius: 0.25 }, speed: [0.1, 0.3], velocity: [0, 1.6, 0],
-    rotation: [0, 360], sizeOverLifetime: [[0, 0.4], [0.25, 1], [0.7, 1], [1, 0]], render: sprite('puff'),
+    id: 'smoke', sub: true, space: 'world', lifetime: [1.08, 1.15], size: [0.82, 1.0], maxParticles: 24,
+    bursts: [{ time: 0.15, count: 2 }], shape: { type: 'sphere', radius: 0.25 }, speed: [0.1, 0.3], velocity: [0, 1.3, 0],
+    rotation: [0, 360], sizeOverLifetime: [[0, 0.4], [0.25, 1], [0.62, 1], [1, 0.7]], render: sprite('puff'),
   }),
-  // Fireball: lobed cluster, dark rim, body, hot core; pops big, climbs, shrinks out.
+  // Fireball: lobed cluster, dark rim, body, hot core; pops big, climbs, cools to smoke and thins out inside the smoke.
   em({
-    id: 'fireball_back', ...lobes, lifetime: [0.62, 0.74], size: [1.1, 1.3],
-    sizeOverLifetime: [[0, 0.35], [0.12, 1.15], [0.35, 1], [0.8, 0.75], [1, 0]], render: sprite('puff'),
+    id: 'fireball_back', ...lobes, lifetime: [0.62, 0.74], size: [1.12, 1.32],
+    sizeOverLifetime: [[0, 0.35], [0.12, 1.15], [0.35, 1], [0.75, 0.8], [1, 0.55]], render: sprite('puff'),
   }),
   em({
     id: 'fireball', ...lobes, lifetime: [0.6, 0.72], size: [0.94, 1.1],
-    sizeOverLifetime: [[0, 0.35], [0.12, 1.15], [0.35, 1], [0.8, 0.7], [1, 0]], render: sprite('puff'),
+    sizeOverLifetime: [[0, 0.35], [0.12, 1.15], [0.35, 1], [0.75, 0.75], [1, 0.5]], render: sprite('puff'),
   }),
   em({
     id: 'fireball_core', ...lobes, lifetime: [0.4, 0.5], size: [0.56, 0.7],
-    sizeOverLifetime: [[0, 0.35], [0.15, 1.1], [0.5, 0.8], [1, 0]], render: sprite('puff'),
+    sizeOverLifetime: [[0, 0.35], [0.15, 1.1], [0.5, 0.8], [1, 0.5]], render: sprite('puff'),
   }),
   // The hit: a hot round pop at the ground for a few frames, on top.
   em({

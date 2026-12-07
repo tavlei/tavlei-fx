@@ -1,8 +1,8 @@
 // impact_surface/wood, toon (physical, neutral): a shot hitting a wooden floor. Impact: a pale six-ray crack burst pops
-// over a dark outline for three frames and a flat sawdust ring snaps out low over the boards. Splinters: long tapered
-// shards (dark-backed, warm wood bands) are flung up and out, arc over and fall back, skid and bounce on the floor and
+// over a dark outline for three frames and a flat sawdust ring snaps out low over the boards. Splinters: wide tapered
+// slats in wood bands (pale cut face, red-brown body) are flung up and out, arc over and fall back, skid and bounce on the floor and
 // shrink out. Chips: small crescent flakes tumble up (random spin per flake), fall and bounce. Sawdust: a low cluster of
-// lobed, outlined puffs blooms, drifts up a little and shrinks away last. Decal: a ragged dark hole inside a lobed rim of
+// lobed, outlined puffs blooms, drifts up a little and shrinks away last. Decal: a dark round hole inside a lobed rim of
 // torn fibres stays on the boards and fades in steps. Basic tier: small, quick, a few layers. Elevated rig view so the
 // hole reads. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -36,19 +36,22 @@ const shard = (stretch: number) => ({ mode: 'stretched' as const, stretch, textu
 /** Splinters skid: low bounce, high friction. */
 const floor = { plane: 'ground' as const, bounce: 0.25, dampen: 0.6, lifetimeLoss: 0.1 };
 
-const look = (p: Palette): Record<string, Gradient> => ({
-  hole_rim: bandsAt([[0, p[2], 1], [0.4, p[1], 0.85], [0.7, p[1], 0.5], [0.85, p[1], 0.25]]),
-  hole: bandsAt([[0, p[0], 1], [0.72, p[0], 0.6], [0.86, p[0], 0.3]]),
-  dust_ring: bandsAt([[0, p[3], 0.9], [0.3, p[2], 0.75], [0.55, p[2], 0.45], [0.8, p[1], 0.2]]),
-  dust_back: bandsAt([[0, p[1], 1], [0.6, p[1], 0.85]]),
-  dust: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.6, p[2], 1]]),
-  splinters_back: bandsAt([[0, p[0], 1]]),
-  splinters: bandsAt([[0, p[4], 1], [0.15, p[3], 1], [0.55, p[2], 1]]),
-  chips: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.7, p[1], 1]]),
+/** Wood tones for the debris of the physical look (dark grain, red-brown body, pale fresh-cut face); `neutral` keeps
+ * its slate ramp. */
+const WOOD: Palette = ['#2e1a0e', '#6a3c1c', '#a8652e', '#dca464', '#f6dcae'];
+const look = (p: Palette, w: Palette = p): Record<string, Gradient> => ({
+  hole_rim: bandsAt([[0, w[3], 1], [0.3, w[2], 1], [0.6, w[2], 0.6], [0.8, w[2], 0.25]]),
+  hole: bandsAt([[0, w[0], 1], [0.5, w[1], 0.9], [0.7, w[1], 0.5], [0.85, w[1], 0.2]]),
+  dust_ring_back: bandsAt([[0, w[1], 1], [0.45, w[1], 0.8], [0.7, w[1], 0.45], [0.85, w[1], 0.2]]),
+  dust_ring: bandsAt([[0, w[3], 1], [0.3, w[2], 1], [0.6, w[2], 0.6], [0.8, w[2], 0.25]]),
+  dust_back: bandsAt([[0, w[1], 1], [0.6, w[1], 0.85]]),
+  dust: bandsAt([[0, w[4], 1], [0.2, w[3], 1], [0.6, w[2], 1]]),
+  splinters: bandsAt([[0, w[3], 1], [0.3, w[2], 1], [0.7, w[1], 1]]),
+  chips: bandsAt([[0, w[2], 1], [0.4, w[1], 1]]),
   crack_back: bandsAt([[0, p[0], 1]]),
   crack: bandsAt([[0, p[4], 1], [0.55, p[3], 1]]),
 });
-const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p)]));
+const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k === 'physical' ? WOOD : p)]));
 const BASE = ELEMENTS.physical!;
 
 /** Splinter flight shared by the shard and its dark backing, so the pair stays together (same seed stream per id is not
@@ -61,18 +64,22 @@ const fling = {
 };
 
 const emitters: Emitter[] = [
-  // Decal: a ragged dark hole inside a lobed rim of torn fibres; under everything, outlasting the rest.
+  // Decal: a dark round hole inside a lobed rim of torn fibres; under everything, outlasting the rest.
   em({
     id: 'hole_rim', phase: 'impact', lifetime: 1.1, size: 1.5, rotation: [0, 360],
     sizeOverLifetime: [[0, 0.3], [0.06, 1.15], [0.14, 1], [0.8, 1], [1, 0.3]], render: flat('puff', -2),
   }),
   em({
-    id: 'hole', phase: 'impact', lifetime: 1.1, size: 0.95, rotation: [0, 360],
-    sizeOverLifetime: [[0, 0.3], [0.06, 1.15], [0.14, 1], [0.8, 1], [1, 0.25]], render: flat('star', -1),
+    id: 'hole', phase: 'impact', lifetime: 1.0, size: 0.7, rotation: [0, 360],
+    sizeOverLifetime: [[0, 0.3], [0.06, 1.15], [0.14, 1], [0.8, 1], [1, 0.25]], render: flat('disc', -1),
   }),
   // A flat sawdust ring snaps out low over the boards and thins away.
   em({
-    id: 'dust_ring', phase: 'impact', lifetime: 0.42, size: 2.8,
+    id: 'dust_ring_back', phase: 'impact', lifetime: 0.42, size: 2.95,
+    sizeOverLifetime: [[0, 0.2], [0.25, 0.8], [1, 1.1]], render: flat('ring_hard', -1),
+  }),
+  em({
+    id: 'dust_ring', phase: 'impact', lifetime: 0.42, size: 2.75,
     sizeOverLifetime: [[0, 0.2], [0.25, 0.8], [1, 1.1]], render: flat('ring_hard', -1),
   }),
   // Sawdust: a low cluster of lobed puffs with a darker outline, drifting up a little; last to go.
@@ -94,8 +101,8 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.6], [0.1, 1.1], [0.75, 1], [1, 0]], render: sprite('crescent', 1),
   }),
   // Splinters: long tapered shards; the stretched quad follows the velocity, so they swing over as they arc and land.
-  em({ id: 'splinters_back', phase: 'impact', size: [0.32, 0.38], ...fling, render: { ...shard(0.09), order: 1 } }),
-  em({ id: 'splinters', phase: 'impact', size: [0.19, 0.23], ...fling, render: { ...shard(0.085), order: 1 } }),
+  // Wider, shorter shards than a spark: slats of board.
+  em({ id: 'splinters', phase: 'impact', size: [0.24, 0.3], ...fling, render: { ...shard(0.055), order: 1 } }),
   // Crack burst: a pale six-ray pop over a dark outline, three frames, the brightest and biggest moment.
   em({
     id: 'crack_back', phase: 'impact', lifetime: 0.13, size: 2.2, rotation: 20,

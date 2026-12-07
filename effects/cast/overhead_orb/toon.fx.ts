@@ -72,11 +72,11 @@ const look = (p: Palette): Record<string, Gradient> => ({
   orb: bandsAt([[0, p[2], 1]]),
   orb_band: bandsAt([[0, p[3], 1]]),
   orb_hot: bandsAt([[0, p[4], 1]]),
-  shock: bandsAt([[0, p[3], 1], [0.4, p[2], 0.85], [0.75, p[1], 0.5]]),
+  shock: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 0.8]]),
   spray_back: bandsAt([[0, p[1], 1], [0.6, p[0], 0.8]]),
   spray: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
   pop_back: bandsAt([[0, p[1], 1]]),
-  pop: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
+  pop: bandsAt([[0, p[4], 1], [0.18, p[3], 1], [0.32, p[2], 1]]),
   drops: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.6, p[2], 1]]),
 });
 
@@ -91,17 +91,21 @@ const flatRing = (inner: number, outer: number) => ({
   blend: 'alpha' as const, intensity: 1, cull: 'none' as const,
 });
 
+/** The pop star: snaps up, holds a beat, then shrinks out over the next two to three frames (no one-frame vanish). */
+const POP_CURVE: [number, number][] = [[0, 0.45], [0.12, 1.12], [0.35, 1], [0.7, 0.55], [1, 0]];
+
 /** Pop burst at the orb, `at` s after the pop carrier dies. */
 const popBurst = (time = 0) => [{ time, count: 1 }];
 
 // One order; emitters back to front: streams, equator ring outline and ring, the orb bands, the pop on top.
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   carrier('carrier_orb', 'anticipation', 0, ['equator_back', 'equator', 'orb_back', 'orb', 'orb_band', 'orb_hot']),
-  // Rising streams: from the caster's body, straight up and narrowing into the orb; hidden until above the waist.
+  // Rising streams: from the caster's body, straight up into the orb; hidden until just under it, so every visible
+  // streak runs into the orb (heads end at H) instead of floating detached below it.
   em({
-    id: 'streams', phase: 'anticipation', lifetime: [0.36, 0.4], size: [0.17, 0.22], speed: -0.9, rate: 34,
+    id: 'streams', phase: 'anticipation', lifetime: [0.37, 0.39], size: [0.17, 0.22], speed: -0.9, rate: 34,
     maxParticles: 20, bursts: [], shape: { type: 'circle', radius: 0.55 }, velocity: [0, 4.3, 0],
-    sizeOverLifetime: [[0, 0], [0.3, 0], [0.45, 1], [0.85, 1], [1, 0.4]],
+    sizeOverLifetime: [[0, 0], [0.55, 0], [0.68, 1], [0.92, 1], [1, 0.5]],
     render: { mode: 'stretched', stretch: 0.09, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
   em({
@@ -120,7 +124,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   carrier('carrier_pop', 'release', 0, ['shock', 'spray_back', 'spray', 'pop_back', 'pop', 'drops']),
   em({
     id: 'shock', sub: true, lifetime: 0.34, size: 1, bursts: popBurst(), textureSheet: SOLID, rotation3d: TILT,
-    sizeOverLifetime: [[0, 0.9], [0.3, 1.5], [1, 1.75]], render: flatRing(0.88, 1.0),
+    sizeOverLifetime: [[0, 0.9], [0.3, 1.2], [0.8, 1.32], [1, 1.36]], render: flatRing(0.86, 1.0),
   }),
   em({
     id: 'spray_back', sub: true, lifetime: [0.26, 0.32], size: [0.3, 0.36], speed: [4.5, 6], maxParticles: 14,
@@ -135,12 +139,12 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'pop_back', sub: true, lifetime: 0.24, size: 3.1, rotation: 8, bursts: popBurst(),
-    sizeOverLifetime: [[0, 0.45], [0.25, 1.12], [0.6, 1], [1, 0]], render: sprite('flash'),
+    id: 'pop_back', sub: true, lifetime: 0.46, size: 3.1, rotation: 8, bursts: popBurst(), sizeOverLifetime: POP_CURVE,
+    render: sprite('flash'),
   }),
   em({
-    id: 'pop', sub: true, lifetime: 0.22, size: 2.6, rotation: 8, bursts: popBurst(),
-    sizeOverLifetime: [[0, 0.45], [0.25, 1.12], [0.6, 1], [1, 0]], render: sprite('flash'),
+    id: 'pop', sub: true, lifetime: 0.44, size: 2.6, rotation: 8, bursts: popBurst(), sizeOverLifetime: POP_CURVE,
+    render: sprite('flash'),
   }),
   // Dissipation: hot drops rain down from the pop, bounce on the ground and shrink out.
   em({
