@@ -32,6 +32,8 @@ const look = ({ p, smoke: s }: { p: Palette; smoke: Smoke }): Record<string, Gra
     smoke: bandsAt([[0, p[3], 0.95], [0.1, s[2], 0.9], [0.4, s[1], 0.75], [0.72, s[0], 0.45]]),
     // Shade under the puff: the same puffs a little lower and darker, so the cloud reads two-tone (lit top, shade).
     smoke_shade: bandsAt([[0, p[2], 0.9], [0.1, s[1], 0.85], [0.4, s[0], 0.7], [0.72, s[0], 0.4]]),
+    vent: bandsAt([[0, s[2], 0.55], [0.5, s[1], 0.4]]),
+    vent2: bandsAt([[0, s[2], 0.55], [0.5, s[1], 0.4]]),
     flecks: bandsAt([[0, p[4], 1], [0.45, p[3], 1], [0.8, p[2], 1]]),
     // Late residue: a thin pale thread of smoke left hanging at the barrel.
     linger: bandsAt([[0, s[2], 0.5], [0.45, s[1], 0.35], [0.75, s[1], 0.18]]),
@@ -54,6 +56,24 @@ const emitters: Emitter[] = [
     bursts: [0.1, 0.14].map((time) => ({ time, count: 1 })),
     rotation: [0, 360], shape: { type: 'sphere', radius: 0.03 }, space: 'local', velocity: [0.5, 0.7, 0],
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.3]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+  },
+  {
+    // Suppressor cue: tiny gas puffs vent sideways out of the can (up and down across the aim), low and faint.
+    id: 'vent', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 2,
+    lifetime: [0.2, 0.26], speed: [0.1, 0.2], size: [0.2, 0.24],
+    bursts: [0.03, 0.06].map((time) => ({ time, count: 1 })),
+    rotation: [0, 360], shape: { type: 'sphere', radius: 0.03 }, space: 'local', velocity: [0.3, 1.1, 0],
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.2]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+  },
+  {
+    // Second side vent, the other way.
+    id: 'vent2', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 2,
+    lifetime: [0.2, 0.26], speed: [0.1, 0.2], size: [0.2, 0.24],
+    bursts: [0.03, 0.06].map((time) => ({ time, count: 1 })),
+    rotation: [0, 360], shape: { type: 'sphere', radius: 0.03 }, space: 'local', velocity: [0.3, -1.1, 0],
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {

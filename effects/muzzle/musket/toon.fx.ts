@@ -1,8 +1,8 @@
 // muzzle/musket, toon: the firing of a black-powder musket at the barrel (basic intensity), pointing at `to`. A short
 // dirty pop thrown forward: an outlined flame tongue (teardrop, head forward) with ragged flame lobes blown ahead of
-// it, burning down to dark red in ~2 frames (no star, no ring); a few embers fly forward and fall; then the hero: a
-// large slow cloud of flat banded powder smoke rolls out forward, swells, drifts up and on, and is still there, thinning,
-// at the end. The cloud is two-tone toon shading: a lower layer of mid slate-grey puffs under a lit top layer that is
+// it, held two frames with a scale pop, then burning down to dark red (no star, no ring); a few embers fly forward and fall; then the hero: a
+// large slow cloud of flat banded powder smoke rolls out forward, swells until about two thirds of the way, then holds
+// and drifts up and on, thinning and shrinking away at the end. The cloud is two-tone toon shading: a lower layer of mid slate-grey puffs under a lit top layer that is
 // a light grey only in its first band and then greys down, so the smoke stays well below the pop in value and saturation.
 // One look, recoloured per element (fire, physical, neutral slate); the cloud greys are shared except neutral's.
 // Light-background read: the pop is alpha with the ramp's darkest stop as the outline, the cloud's shade layer carries
@@ -41,13 +41,15 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     cloud: bandsAt([[0, warm ? p[2] : c[3], 0.85], [0.12, c[3], 0.8], [0.32, c[2], 0.7], [0.68, c[1], 0.4]]),
     embers: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.6, p[2], 1]]),
     tongue_outline: bandsAt([[0, p[0], 1]]),
-    tongue: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
+    tongue: bandsAt([[0, p[4], 1], [0.6, p[3], 1], [0.85, p[2], 1]]),
     lobes: bandsAt([[0, p[3], 1], [0.45, p[2], 1], [0.8, p[1], 1]]),
   };
 };
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k)]));
 const BASE = ELEMENTS.fire!;
+/** The pop holds two frames: a scale pop past full size, a short settle, then it burns down. */
+const TONGUE: [number, number][] = [[0, 0.6], [0.12, 1.2], [0.3, 1.0], [0.65, 0.9], [1, 0.3]];
 const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
 /** Every emitter is aimed: local +X points at `to`, so "forward" is +X. */
 const at = { anchor: 'source' as const, aim: true };
@@ -67,7 +69,7 @@ const emitters: Emitter[] = [
     id: 'shade', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 12,
     lifetime: [1.3, 1.45], speed: [0.2, 0.55], size: [0.62, 0.76], bursts: [{ time: 0.01, count: 10 }],
     rotation: [0, 360], shape: { type: 'sphere', radius: 0.16 }, space: 'local', velocity: [0.7, 0.16, 0],
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.1, 0.9], [0.5, 1.25], [1, 1.4]],
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.1, 0.9], [0.4, 1.25], [0.62, 1.34], [0.86, 1.26], [1, 0.7]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
@@ -75,7 +77,7 @@ const emitters: Emitter[] = [
     id: 'cloud', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 12,
     lifetime: [1.3, 1.45], speed: [0.15, 0.45], size: [0.5, 0.64], bursts: [{ time: 0.02, count: 10 }],
     rotation: [0, 360], shape: { type: 'sphere', radius: 0.14 }, space: 'local', velocity: [0.85, 0.24, 0],
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.1, 0.9], [0.5, 1.2], [1, 1.3]],
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.1, 0.9], [0.4, 1.2], [0.62, 1.28], [0.86, 1.2], [1, 0.65]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
@@ -90,23 +92,23 @@ const emitters: Emitter[] = [
     // The pop: a flame tongue stabbing forward out of the muzzle (streak, round head leading at +X, tail at the
     // barrel), outlined, stretching and burning down in ~2 frames.
     id: 'tongue_outline', phase: 'impact', ...at, ...once(),
-    lifetime: 0.16, size: 1.63, velocity: [3.5, 0, 0], shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.55], [0.25, 1.05], [1, 0.35]],
+    lifetime: 0.3, size: 1.63, velocity: [1.6, 0, 0], shape: { type: 'point' }, space: 'local',
+    colorOverLifetime: [], sizeOverLifetime: TONGUE,
     render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
     id: 'tongue', phase: 'impact', ...at, ...once(),
-    lifetime: 0.16, size: 1.55, velocity: [3.5, 0, 0], shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.55], [0.25, 1.05], [1, 0.35]],
+    lifetime: 0.3, size: 1.55, velocity: [1.6, 0, 0], shape: { type: 'point' }, space: 'local',
+    colorOverLifetime: [], sizeOverLifetime: TONGUE,
     render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 2 },
   },
   {
     // Lobes: four ragged flame puffs blown forward ahead of the tongue, a dirty irregular front instead of a
     // star; no outline (they burn out dark red instead).
     id: 'lobes', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 4,
-    lifetime: 0.14, speed: [0.8, 1.6], size: 0.5, rotation: [0, 360], bursts: [{ time: 0, count: 4 }],
-    shape: { type: 'sphere', radius: 0.1 }, space: 'local', velocity: [6.5, 0.2, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.5], [0.3, 1.05], [1, 0.25]],
+    lifetime: 0.24, speed: [0.8, 1.6], size: 0.5, rotation: [0, 360], bursts: [{ time: 0, count: 4 }],
+    shape: { type: 'sphere', radius: 0.1 }, space: 'local', velocity: [3.2, 0.2, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.5], [0.2, 1.1], [0.6, 0.9], [1, 0.25]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 2 },
   },
 ];

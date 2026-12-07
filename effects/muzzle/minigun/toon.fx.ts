@@ -111,7 +111,11 @@ const emitters: Emitter[] = [
   // Intro (one step): the first shot, and the haze bed started at once with puffs that die at staggered times, so
   // the first frame already looks like the loop.
   glow('glow_in', 'intro', [0]),
-  haze('haze_in', 'intro', 0, [{ time: 0, count: 12 }], [0.04, 0.24]),
+  // The bed is seeded at its loop size: puffs born already grown on a wider sphere (as if mid-life), so frame 1 holds
+  // the same smoke bank as frame 12 (no spin-up at the seam).
+  { ...haze('haze_in', 'intro', 0, [{ time: 0, count: 14 }], [0.06, 0.25]), maxParticles: 14,
+    shape: { type: 'sphere', radius: 0.36 }, size: [0.44, 0.56], speed: [0.2, 0.4],
+    sizeOverLifetime: [[0, 1.0], [0.6, 1.1], [1, 0.8]] },
   casings('casings_in', 'intro', 25),
   stream('stream_in', 'intro', 40),
   ...star('star_in', 'intro', [0], 0.7, -10, 0.03),

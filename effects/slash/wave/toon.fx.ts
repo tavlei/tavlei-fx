@@ -32,6 +32,7 @@ const look = (p: Palette, wind: boolean): Record<string, Gradient> => {
     hidden: off,
     swipe_outline: bandsAt([[0, ink, 0.9]]),
     swipe: bandsAt([[0, sat, 0.9], [0.5, mid, 0.9]]),
+    speed: bandsAt([[0, mid, 1]]),
     outline: bandsAt([[0, ink, 1]]),
     body: bandsAt([[0, warm, 1], [0.2, sat, 1]]),
     edge: bandsAt([[0, hot, 1], [0.7, warm, 1]]),
@@ -166,7 +167,6 @@ const emitters: Emitter[] = [
       texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none',
     },
   }))),
-  ...trails,
   ...flight,
   ...horn('horn_outline_0', 1, 0.4, 0.03, 76), ...horn('horn_outline_1', -1, 0.4, 0.03, 76),
   ...horn('horn_0', 1, 0.3, 0, 68), ...horn('horn_1', -1, 0.3, 0, 68),
@@ -195,9 +195,9 @@ const emitters: Emitter[] = [
   {
     // Wind: leaves tumbling forward out of the split.
     id: 'leaves', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 10,
-    lifetime: [0.45, 0.6], speed: [1, 2], size: [0.09, 0.12], bursts: [{ time: T_HIT - T_IMPACT + 0.01, count: 7 }],
-    shape: { type: 'sphere', radius: 0.2 }, space: 'local', velocity: [0.9, 0.5, 0], gravity: 1.5,
-    noise: { strength: 1.2, frequency: 1.5, scrollSpeed: 0.5, octaves: 1 }, colorOverLifetime: [],
+    lifetime: [0.45, 0.6], speed: [0.5, 1.0], size: [0.09, 0.12], bursts: [{ time: T_HIT - T_IMPACT + 0.01, count: 7 }],
+    shape: { type: 'sphere', radius: 0.2 }, space: 'local', velocity: [0, 0.5, 0], gravity: 1.5,
+    noise: { strength: 0.8, frequency: 1.5, scrollSpeed: 0.5, octaves: 1 }, colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.6], [0.2, 1], [1, 0.7]],
     render: { mode: 'stretched', stretch: 0.06, texture: 'disc', blend: 'alpha', intensity: 1 },
   },

@@ -895,7 +895,7 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 12,
+          "count": 14,
           "time": 0
         }
       ],
@@ -933,11 +933,11 @@
       ],
       "id": "haze_in",
       "lifetime": [
-        0.04,
-        0.24
+        0.06,
+        0.25
       ],
       "loop": false,
-      "maxParticles": 20,
+      "maxParticles": 14,
       "phase": "intro",
       "rate": 0,
       "render": {
@@ -951,25 +951,21 @@
         360
       ],
       "shape": {
-        "radius": 0.3,
+        "radius": 0.36,
         "type": "sphere"
       },
       "size": [
-        0.4,
-        0.55
+        0.44,
+        0.56
       ],
       "sizeOverLifetime": [
         [
           0,
-          0.75
-        ],
-        [
-          0.25,
           1
         ],
         [
-          0.7,
-          1.15
+          0.6,
+          1.1
         ],
         [
           1,
@@ -978,8 +974,8 @@
       ],
       "space": "local",
       "speed": [
-        0.1,
-        0.3
+        0.2,
+        0.4
       ],
       "velocity": [
         0.9,

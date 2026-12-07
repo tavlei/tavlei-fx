@@ -188,7 +188,8 @@ const emitters: Emitter[] = [
   ...sliver('sliver_outline', T_OPEN, 0.05, 0.62, 2.9, OPEN_LIFE),
   ...sliver('sliver_body', T_OPEN, 0, 0.5, 2.75, OPEN_LIFE),
   ...sliver('sliver_core', T_OPEN, -0.05, 0.28, 2.4, OPEN_LIFE),
-  ...band('streak_outline', 'target', T_OPEN, [-2.3, 0.08, 0], [1.2, -0.04, 0], 0.14, 0.07, [[0, 0.8], [0.4, 1.1], [1, 0.9]], 1),
+  // the outline sits UNDER the sliver (order -1), so it rims only the streak's ends past the tips, never crossing the core
+  ...band('streak_outline', 'target', T_OPEN, [-2.3, 0.08, 0], [1.2, -0.04, 0], 0.27, 0.07, [[0, 0.8], [0.4, 1.1], [1, 0.9]], -1),
   ...band('streak', 'target', T_OPEN, [-2.3, 0.08, 0], [1.2, -0.04, 0], 0.08, 0.07, [[0, 0.8], [0.4, 1.1], [1, 0.9]], 1),
   // Pose 2: thinner and a little shorter, the hot core gone to warm; then the scar takes over.
   ...sliver('settle_outline', T_OPEN + OPEN_LIFE, 0.03, 0.2, 2.5, SETTLE_LIFE),
@@ -217,7 +218,7 @@ const emitters: Emitter[] = [
     // Shards: a few slivers knocked off the cut, tumbling down.
     id: 'shards', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 8,
     lifetime: [0.4, 0.55], speed: [1, 2.2], size: [0.08, 0.11], bursts: [{ time: T_OPEN + 0.02 - T_IMPACT, count: 6 }],
-    shape: { type: 'sphere', radius: 0.2 }, space: 'local', velocity: [0.9, 1.2, 0], gravity: 8,
+    shape: { type: 'sphere', radius: 0.2 }, space: 'local', velocity: [0.5, 1.2, 0], gravity: 8,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.3 }, colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [0.8, 0.9], [1, 0.3]],
     render: { mode: 'stretched', stretch: 0.07, texture: 'disc', blend: 'alpha', intensity: 1 },
