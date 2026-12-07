@@ -2,8 +2,8 @@
 
 Two 64 x 64 sprites: a soft, slightly irregular clump of snow as a falling flake reads at game distance (a few fused
 crystals, not a six-pointed star): several overlapping soft lobes around an off-centre heart. Value only (greyscale
-RGB, straight alpha): a near-white heart and a mid-grey rim, so the particle colour gives the hue and the flake keeps
-a darker edge that still reads on a light background. The second sprite (snow_flake_soft.png) is the same clump out
+RGB, straight alpha): one soft near-white body, a little darker at its core and softer at its edge (no rim), so the
+particle colour gives the hue and the flake reads as a faint grey-blue fleck on a light background. The second sprite (snow_flake_soft.png) is the same clump out
 of focus, for flakes close to the camera: the outline blurred into a soft lump of one mid value.
 
   python tools/textures/procedural/snow_flake.py   # writes textures/procedural/snow_flake.png and snow_flake_soft.png
@@ -31,30 +31,28 @@ def main() -> None:
             r, th = math.hypot(u, v), math.atan2(v, u)
             edge = 0.3 * (1 + sum(amp * math.sin(k * th + ph) for k, amp, ph in harm))
             # Density: 1 inside, a soft falloff across the outline.
-            dens = min(1.0, max(0.0, (edge - r) / 0.13 + 0.45))
+            dens = min(1.0, max(0.0, (edge - r) / 0.04 + 0.5))
             if dens < 0.01:
                 px[x, y] = (255, 255, 255, 0)
                 continue
-            # Two parts: a thin translucent body of fused crystals (mid-dark value, half alpha: a soft cool-grey lump on a
-            # light ground, a faint halo on a dark one) round a small dense bright heart (what glints on a dark ground).
+            # One soft near-white body with no rim: a slightly darker cool core fading out to a lighter, softer edge, so
+            # the flake is a soft bright fleck on a dark ground and a faint grey-blue fleck on a light one (no outline).
             depth = min(1.0, max(0.0, (edge - r) / edge))
-            k = min(1.0, max(0.0, (depth - 0.55) / 0.3 + 0.15 * (-u - v)))
-            k = k * k * (3 - 2 * k)
-            a = min(1.0, dens * 1.4) * (0.45 + 0.55 * k)
-            val = 0.24 + 0.76 * k
-            g = round(255 * val)
+            a = min(1.0, dens * 1.1)
+            val = 1.0 - 0.12 * depth * depth
+            g = round(255 * min(1.0, max(0.0, val)))
             px[x, y] = (g, g, g, round(255 * a))
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / "snow_flake.png"
     img.save(path, optimize=True)
     print(path)
-    # Out of focus: the clump outline blurred into a soft lump of one mid value (no dark rim: blurred, a rim would turn
+    # Out of focus: the clump outline blurred into a soft lump of one light value (no dark rim: blurred, a rim would turn
     # into a ring).
     alpha = img.getchannel("A")
     pad = Image.new("L", (SIZE * 2, SIZE * 2), 0)
     pad.paste(alpha.resize((SIZE, SIZE)), (SIZE // 2, SIZE // 2))
     blur = pad.filter(ImageFilter.GaussianBlur(9)).resize((SIZE, SIZE), Image.LANCZOS)
-    soft = Image.merge("RGBA", (Image.new("L", (SIZE, SIZE), 110),) * 3 + (blur.point(lambda v: min(255, round(v * 1.3))),))
+    soft = Image.merge("RGBA", (Image.new("L", (SIZE, SIZE), 170),) * 3 + (blur.point(lambda v: min(255, round(v * 1.3))),))
     path = OUT / "snow_flake_soft.png"
     soft.save(path, optimize=True)
     print(path)

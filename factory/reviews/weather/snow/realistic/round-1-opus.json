@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:45:41.926Z",
+  "critic": "opus",
+  "fxHash": "bc3e11dee59f7dba987fbd713d6752243d7d2d05a4d063e60e07b9f9cb61e978",
+  "key": {
+    "id": "weather/snow",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/snow",
+    "fixes": [
+      {
+        "change": "Each flake is a bright dot inside a visible ring halo; use soft irregular flake sprites with no ring, and on light give them a white body with a faint dark edge so they do not read as grey ash.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "The flake field stops at a horizontal line about two thirds down (frames 1-4, 6, 8); extend the spawn volume or lifetime so flakes fill the whole frame to the bottom.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Gust streaks switch on and off as whole sheets (on in 3-5, 8-9, off in 6-7, 11-12); fade gusts in and out over several frames, fewer and thinner, and drift the flakes with the same wind.",
+        "criterion": "timing_weight",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Every flake carries a ring halo, a gamey dot-in-ring look on dark (frames 1, 7, 12), and on light the flakes turn into grey ash spots (frames 1, 7, 12). The flake field ends in a straight line near the lower third in frames 1-4, 6 and 8. Blurry gust dashes appear as whole sheets in frames 3-5 and 8-9 and are gone in 6-7 and 11-12, and they read as rain rather than wind-driven snow.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
