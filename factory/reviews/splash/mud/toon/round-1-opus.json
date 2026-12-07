@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:55:57.901Z",
+  "critic": "opus",
+  "fxHash": "9588d5541bc1ef7777df38e9f82cb7c75175028eca382929035b1315df6a15dd",
+  "key": {
+    "id": "splash/mud",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/mud",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear falling blob (frames 1-3), cream flash (4), lobed splat with outline (5-8) and a settling puddle (9-12), reads well on light thanks to dark outlines. Layering is thin: no upward crown or droplets arcing above the splat. Last frame puddle goes grey on light (12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

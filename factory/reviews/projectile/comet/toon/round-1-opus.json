@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:15:42.197Z",
+  "critic": "opus",
+  "fxHash": "2b18c4f91e3af7ad40eb48c7155584a5138e29eb0e07dfa5d09ce6f9b11b989a",
+  "key": {
+    "id": "projectile/comet",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/comet",
+    "fixes": [
+      {
+        "change": "Frame 8: the impact fireball is a flat dark-orange flower inside a ring; its core is not the brightest value and the shape reads as a flower or button. Give the fireball a warm-white inner band and an irregular lobed outline (not a symmetric 6-petal flower), and drop the ring one value step below it.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Frames 8-9: the large fireball and ring go from full size to gone in one frame (only a small orange blob is left in 9). Shrink the fireball and ring over 2-3 frames before smoke takes over.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Frames 10-12 on light: the smoke is flat pale grey without outline and fades by opacity. Outline the puffs on light and shrink them out; the decal also fades by alpha there, which is fine, but the smoke must not.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Frames 2-6 are a strong banded comet with a bright core and tapered trail, and the frame-7 star flash is the brightest moment. But frame 8 is a flat orange symmetric flower that reads as an object and is darker than it should be, it vanishes in one frame (8 to 9), and the smoke in 10-12 is unoutlined grey fading by alpha on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:49:30.771Z",
+  "critic": "opus",
+  "fxHash": "59eba0e58cd970c3f31a18e78c7153006f39050923a49842d330615f16c6b120",
+  "key": {
+    "id": "movement/skid",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/skid",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Skid marks now grow from the contact point (frames 2-5), the puff stays lobed and shrinks (frames 5-9), and the marks keep their brown on light until the final fade (frame 12). The flash (frames 1-2) is the brightest value. Small basic cue; the puff fades out between frames 9 and 10, acceptable.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

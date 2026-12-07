@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:39:57.015Z",
+  "critic": "opus",
+  "fxHash": "7200e28071f845135ff06250e60afe5b41584da7ecb92dabae369bfc2e19a90d",
+  "key": {
+    "id": "impact/bite",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/bite",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-2 briefs met. The jaws stay one colour and shape from frame 1 to 3 with no horn tips, and the clamp flash is a jagged burst spilling past the jaw edge (frames 4-6). The droplets in frames 7-11 are outlined teardrops at 4 draw calls. The closed almond jaw in frames 4-6 still has a slight badge feel, but the teeth keep it reading as a bite.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

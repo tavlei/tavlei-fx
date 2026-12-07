@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:20:38.354Z",
+  "critic": "opus",
+  "fxHash": "c13b726a1cb5125dc8821848721cfe537bbf824e626c90afe091d623608e4863",
+  "key": {
+    "id": "impact/multi_hit",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/multi_hit",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 briefs met: the hits now stay clustered at one contact point (frames 1-6) and build to a larger finisher with a spiked flower and white core (frames 7-8). It reads as a rhythm, distinct from punch and counter. The flower-puff shape remains, but the jab/finisher sizing separates it.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

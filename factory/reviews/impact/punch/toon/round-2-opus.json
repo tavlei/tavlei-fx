@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:20:39.406Z",
+  "critic": "opus",
+  "fxHash": "0868dc9e8f44a6b0ff03fef44dc556856a3ff8cf269c15fc28f8e2e3c5b28950",
+  "key": {
+    "id": "impact/punch",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/punch",
+    "fixes": [
+      {
+        "change": "Frames 3-5 are a spiked 8-point star inside a closed ring with a long N needle, a compass rose on both backgrounds; remove the ring or break it into 2-3 arcs, and make the star an uneven 5-7 spike burst without a dominant vertical spike.",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "Frame 2 white disc with a ring of spikes reads as a sun icon; replace the disc with a jagged burst so the centre is a hit, not a symbol.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Punch is now distinct from counter and multi_hit, and the smoke has an outline on light (frames 7-11), so those round-1 briefs are met. The new core makes a new problem: frames 3-5 read as a compass rose, a star in a ring with a needle, worst on light. The sun-like white disc in frame 2 adds to the icon read.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:34:02.326Z",
+  "critic": "opus",
+  "fxHash": "362b33444fe5a0bd71b0429b16b9254131181acfc22328a2205939483bd5c813",
+  "key": {
+    "id": "aura/runes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/runes",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-2 fixes met: 13 emitters instead of 125, with three bold runes on a rotating disc plus a dashed inner ring as a second layer, and continuous across the seam (frames 1-12). The ring is the same orange as the rune rims, so the runes stand out mainly through their pale centres (frames 1-12); the disc tilts slightly as it turns (frames 4, 9). The outline on light is a little grainy at the edges (frames 1-12), a minor artefact.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

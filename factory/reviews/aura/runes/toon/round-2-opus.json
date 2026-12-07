@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:14:45.674Z",
+  "critic": "opus",
+  "fxHash": "c039d4e578c65bb31d0b7a9db5ac1cc39b13560292ba878b78eae68cfa6392c1",
+  "key": {
+    "id": "aura/runes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/runes",
+    "fixes": [
+      {
+        "change": "125 emitters for 3 visible runes plus an orbit: each rune uses 24 run_* carrier emitters to step its orbit. Drive each rune with one emitter using orbital velocity (or one carrier with rotation over lifetime) so the effect is about 15-25 emitters.",
+        "criterion": "technical",
+        "layer": "run_dagaz / run_othala / run_thurs carriers"
+      },
+      {
+        "change": "Only an orbit line, 3 runes and rare motes (frames 1-12); add a low flat 2-band ground disc or a slow counter-rotating inner ring to give the aura a base.",
+        "criterion": "layering_richness",
+        "layer": "ground / secondary"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-1 look fixes met: the runes are real bold glyphs (dagaz, othala, thurs) with pale bodies and dark outlines, readable on dark and light, and the orbit no longer collapses (frames 1-12). The cost is not met: 125 emitters for what frames 1-12 show as 3 sprites and one ring. Layering is thin under the runes (frames 1-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

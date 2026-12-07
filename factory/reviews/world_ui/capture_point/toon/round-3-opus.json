@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:26:16.246Z",
+  "critic": "opus",
+  "fxHash": "bd496dae75c3be6914b5fc16680b2c2b41b02ac56d9a499229be23c0f9ce52b0",
+  "key": {
+    "id": "world_ui/capture_point",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/capture_point",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "The fill wedges are now bright cyan against a dark track (frames 2-8 on both sheets), so progress reads at a glance. The completion flash (frame 9) and the drain (frame 11) are clean.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T00:47:53.564Z",
+  "at": "2026-12-07T14:19:41.363Z",
   "critic": "opus",
-  "fxHash": "7512f7c12d4bcdaf9a281bf07712d5c199eac47a1663834f8b6a8d1a3c0a9265",
+  "fxHash": "3eab253a1b27a8adbd1e1f11370d04ef606058e9d4c1b4310942102baa04c3d2",
   "key": {
     "id": "muzzle/minigun",
     "style": "toon"
@@ -12,37 +12,37 @@
     "effect_id": "muzzle/minigun",
     "fixes": [
       {
-        "change": "Keep a steady smoke bank and flash through all 12 frames with random start offsets so f12 flows into f1 (no empty f1, no flash-less f11-f12)",
+        "change": "Loop seam: frame 12 has a large smoke ring and an 8-point flash, frame 1 a small 4-point flash with less smoke (coverage drops by about a third); keep the smoke puff count and size steady across frames 11-12-1-2 by staggering spawns.",
         "criterion": "technical",
         "layer": "smoke"
       },
       {
-        "change": "Alternate flash size per shot (big/small) with a 1-frame scale pop so each round reads",
-        "criterion": "timing_weight",
-        "layer": "flash"
+        "change": "The smoke behind the flash (frames 1-12) is soft overlapping grey translucent blobs that read muddy on the dark sheet; use 2 flat bands (warm grey and dark grey) with a dark outline, alpha, no soft edges.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
       },
       {
-        "change": "Add a short forward tongue on alternate shots so it is not one repeated star",
+        "change": "Only flash, a short tracer and a few orange flecks; add 2-4 small ejected sparks or brass casings per shot on twos so the minigun reads as rapid fire.",
         "criterion": "layering_richness",
-        "layer": "flash"
+        "layer": "sparks / casings"
       }
     ],
     "light_bg_ok": true,
-    "mean": 6.5,
-    "notes": "Rotating star flashes with casings and a growing smoke bank read as sustained fire (f1-f9), but the flash stops at f10, f11-f12 are only smoke, and f1 is a lone star with no smoke, so the loop jumps from a full smoke bank (f12) to an empty frame (f1). The star is the same size in every frame (f2-f9, only f3 bigger), so there is no per-shot pop.",
+    "mean": 6.2,
+    "notes": "The alternating 4-point and 8-point flashes with a short tracer read as rapid fire on both sheets (frames 1-12). The smoke is soft grey overlapping blobs, muddy on dark, and frame 1 drops to a smaller flash and less smoke than frame 12.",
     "round": 1,
     "scores": {
-      "layering_richness": 7,
+      "layering_richness": 6,
       "readability": 7,
-      "style_fidelity": 7,
-      "technical": 5,
+      "style_fidelity": 6,
+      "technical": 6,
       "timing_weight": 6,
-      "value_colour": 7
+      "value_colour": 6
     },
     "style": "toon",
     "style_checks": [
       {
-        "check": "<= 4 colour bands",
+        "check": "toon <= 4 colour bands",
         "ok": true
       },
       {
@@ -51,7 +51,7 @@
       },
       {
         "check": "smoke is alpha and flat-banded",
-        "ok": true
+        "ok": false
       },
       {
         "check": "no smooth gradient cores",
@@ -62,11 +62,11 @@
         "ok": true
       },
       {
-        "check": "all: intensity tier fits gameplay impact",
+        "check": "idle/basic does not out-shine damage",
         "ok": true
       },
       {
-        "check": "all: desaturated, primary still brightest",
+        "check": "primary brightest when desaturated",
         "ok": true
       }
     ],

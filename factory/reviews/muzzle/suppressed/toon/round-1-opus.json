@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T00:48:01.016Z",
+  "at": "2026-12-07T14:19:44.726Z",
   "critic": "opus",
-  "fxHash": "03009de2f4a9c8d9bbea1daad0182d318da619464b1b66355710e2304b895138",
+  "fxHash": "c4f56d5f77aabd0a9bda8519da9a84c701accdecf4d1a4386b1d6ca48176ef89",
   "key": {
     "id": "muzzle/suppressed",
     "style": "toon"
@@ -12,24 +12,24 @@
     "effect_id": "muzzle/suppressed",
     "fixes": [
       {
-        "change": "Cut the smoke to a small, low-opacity wisp that stays smaller than the flash; a suppressor should look quiet",
+        "change": "The flash in frames 1-3 is a tiny sliver and a small orange burst, about a tenth of the frame; make the frame 2 flash a bold small star or cone at least twice the size, with a near-white core and a dark outline, still smaller than the musket's.",
         "criterion": "readability",
-        "layer": "smoke"
-      },
-      {
-        "change": "Add a small directional flash or a short forward gas jet in f1-f2 so there is a primary to read",
-        "criterion": "layering_richness",
         "layer": "flash"
       },
       {
-        "change": "Give the shimmer crescents a 2-band mid-value fill (light core plus mid edge) so they read on both backgrounds, or drop them",
+        "change": "The smoke puff in frames 4-9 is a mid grey with no outline and on the light sheet frames 10-12 fade to a near-invisible ghost; give it 2 flat bands and a dark outline, and shrink it out over frames 9-11.",
         "criterion": "value_colour",
-        "layer": "shimmer"
+        "layer": "smoke"
+      },
+      {
+        "change": "Frames 10-12 a single small puff sits nearly unchanged for three frames; end it with a scale-down to zero by frame 11.",
+        "criterion": "technical",
+        "layer": "smoke"
       }
     ],
-    "light_bg_ok": false,
+    "light_bg_ok": true,
     "mean": 5.5,
-    "notes": "After a tiny orange flower (f1) the effect is only a grey smoke ball that grows to the largest mass (f4-f8), which is the opposite of a suppressed shot, and the smoke is brighter than any flash after f1. The shimmer crescents are dark grey hairlines on the dark bg (f2-f8) and near-white hairlines that vanish on the light bg (f2-f8).",
+    "notes": "The effect is very small: a sliver and a small burst in frames 1-3, then a soft grey puff (frames 4-9) with no outline. On the light sheet the puff fades to a ghost in frames 10-12 and a lone static puff lingers.",
     "round": 1,
     "scores": {
       "layering_richness": 5,
@@ -42,7 +42,7 @@
     "style": "toon",
     "style_checks": [
       {
-        "check": "<= 4 colour bands",
+        "check": "toon <= 4 colour bands",
         "ok": true
       },
       {
@@ -51,7 +51,7 @@
       },
       {
         "check": "smoke is alpha and flat-banded",
-        "ok": true
+        "ok": false
       },
       {
         "check": "no smooth gradient cores",
@@ -59,15 +59,15 @@
       },
       {
         "check": "scale pop present",
-        "ok": false
+        "ok": true
       },
       {
-        "check": "all: intensity tier fits gameplay impact",
-        "ok": false
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
       },
       {
-        "check": "all: desaturated, primary still brightest",
-        "ok": false
+        "check": "primary brightest when desaturated",
+        "ok": true
       }
     ],
     "verdict": "revise"

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-06T20:59:58.697Z",
+  "critic": "opus",
+  "fxHash": "199c9aef9ba058a26d66589319e042002d371b4d4921dbdd38ba28163b85f327",
+  "key": {
+    "id": "beam/pillar",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/pillar",
+    "fixes": [
+      {
+        "change": "Remove the thin horizontal seam line across the column at target height (frames 5-11): overlap or merge the two column segments so no edge is drawn there; also keep the whole column (sleeve and ground glow) at least ~15% of frame width from the right edge or centre it (frames 3-12 sit at x~0.6-0.85).",
+        "criterion": "technical",
+        "layer": "core / column shells"
+      },
+      {
+        "change": "Replace the smeared ghost-copy crown with soft vertical streaks and grey/black stains (frames 3-11, worst on dark) by one hard-stepped flame/tooth mask cut in 2 bands; no stacked semi-transparent copies.",
+        "criterion": "style_fidelity",
+        "layer": "column crown (top ragged edge)"
+      },
+      {
+        "change": "On light bg the outer sleeve turns a grey-brown haze (light frames 10-11) and the white core and fading remnants vanish (light frames 1-2 beam, 11-12 near invisible): give the dissolving sleeve a saturated gold band (not desaturated grey) and keep the dark 1-2 px outline on the core through the dissolve so it reads on light until the last frame.",
+        "criterion": "readability",
+        "layer": "outer sleeve + core on light bg"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "Dark read is strong: thin telegraph beam and ring (frames 1-2), full-white flash (3), gold column with rings and sparks (4-5), stepped noise dissolve (9-12) with layers dying at different times. Faults: a seam line crosses the column at target height (frames 5-11), the crown is a smeared ghost-copy gradient with grey/black streaks (frames 3-11), the column sits near the right edge with a detached orb far left (frames 1-2), and on light the sleeve goes grey-brown and the white parts disappear (light frames 1-2, 10-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

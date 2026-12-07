@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:49:34.829Z",
+  "critic": "opus",
+  "fxHash": "fe5d28841664bab8e43e2be99218dbafed9e80d489b92b0402ffbb1c4df9e170",
+  "key": {
+    "id": "splash/slime",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/slime",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Crown at frame 3, droplets now fall back to the puddle (frames 4-7), and the pale puddle centre is the brightest value. The puddle shrinks over frames 8-12 with no hollow ring specks. Small, but clean on both backgrounds.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
