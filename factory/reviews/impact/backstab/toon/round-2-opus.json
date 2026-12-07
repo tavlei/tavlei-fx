@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:20:35.193Z",
+  "critic": "opus",
+  "fxHash": "b0459ac93c02e1c17b076ac72ce2243c09bf2d44a68455b94f87653950d3bea4",
+  "key": {
+    "id": "impact/backstab",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/backstab",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Round-1 briefs met: the stab is now diagonal and asymmetric (frames 1-4), so the compass read is gone. The smoke is a mid brown with a dark outline on light (frames 6-11) instead of a black blot. The core is brightest at frames 1-2 and the smoke shrinks out over frames 8-11.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

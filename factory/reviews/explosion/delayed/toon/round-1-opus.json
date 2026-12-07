@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:45:03.815Z",
+  "critic": "opus",
+  "fxHash": "7d3d37b3d779ec9433aa5e16d484eab5d35e8edf57e4c02c9d483f1336564fd7",
+  "key": {
+    "id": "explosion/delayed",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/delayed",
+    "fixes": [
+      {
+        "change": "Frames 1, 3, 4 (and 5 under the flash) are nested concentric rings = a bullseye/target. Replace with one solid core that pulses (scale 0.8-1.2) plus at most one thin outer ring, or a fuse spark.",
+        "criterion": "readability",
+        "layer": "anticipation"
+      },
+      {
+        "change": "Debris in frames 7-10 are 1-2 px specks and hairline streaks that flicker; make them >= 4 px chunks or remove them.",
+        "criterion": "technical",
+        "layer": "debris"
+      },
+      {
+        "change": "Fireball in frame 6 has a soft glow halo and no outline band; drop the glow to the toon alpha guide (a 0.02-0.04) and add a dark outline shell.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The nested rings in frames 1, 3 and 4 read as a target, and the bullseye is still visible under the flash in frame 5. The blink to a dark disc in frame 2 sells the delay, and the blast and smoke in frames 5-11 are solid. Debris in frames 7-10 is hairline specks.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

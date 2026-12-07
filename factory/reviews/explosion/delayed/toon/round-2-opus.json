@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:20:40.459Z",
+  "critic": "opus",
+  "fxHash": "e806dac5d5d1b212b2b84a9378c63d3c43d06fae052d710b33e966ac89ea6923",
+  "key": {
+    "id": "explosion/delayed",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/delayed",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The bullseye is gone: frames 1-4 are a pulsing puff core with a dark blink at frame 2, and they read as a fuse. The fireball in frame 6 has an outline, and debris in frames 7-9 is now readable chunks. The blast flash at frame 5 is the clear peak.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

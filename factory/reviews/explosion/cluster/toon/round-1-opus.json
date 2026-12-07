@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:45:02.710Z",
+  "critic": "opus",
+  "fxHash": "8ee6afb15074371db121e80a466b7ab2964798ec1c5fe3e4f435b320dca95687",
+  "key": {
+    "id": "explosion/cluster",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/cluster",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Staggered bomblets (frames 2-5) with lobed fireballs, bright starburst flashes and banded smoke read clearly as a cluster blast on both backgrounds. Smoke in frames 9-11 on light thins to pale outline-less puffs, and the bomblet dots in frames 2-3 look a little like eyeballs. Smoke outlives fire, layers die at different times.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

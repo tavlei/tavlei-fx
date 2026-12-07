@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:20:34.106Z",
+  "critic": "opus",
+  "fxHash": "2d60288fa66ba6482e60af18ea0d79f93d2986b6b51dfe0d7b121d12ffff44c3",
+  "key": {
+    "id": "impact/armored",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/armored",
+    "fixes": [
+      {
+        "change": "Smoke in frames 6-8 is a light cream-tan as bright as the core mid band (on dark it outshines the grey core of frame 5); drop the smoke to a mid grey-brown, lower saturation, so outros are lower value than the primary.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "The core is again a 5-lobe flower puff (frames 1-4), the same motif as punch/multi_hit; give armored a hard angular clang shape (faceted shield-chip burst or hex shards), keeping the new pentagon chips.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Sparks in frames 4-8 are still single hairline slivers; widen to >= 3 px or remove them in favour of the chips.",
+        "criterion": "technical",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The ring is gone and the pentagon chips (frames 3-9) are a good armour cue, met from round 1. But the smoke in frames 6-8 is cream-tan and reads brighter than the dulled core of frame 5, and the core is still the 5-lobe flower puff. The sparks in frames 4-8 are still hairline slivers.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
