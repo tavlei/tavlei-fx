@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:58:54.251Z",
+  "critic": "opus",
+  "fxHash": "d38b2aa8253d5600eeeacdb26c92c5763efbf8cdb84cbacf43e2df6deb274d93",
+  "key": {
+    "id": "explosion/underwater",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/underwater",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "The phallic column is gone: crown splash (3-4), burst with spray (5), foam pancake (6-8) and an expanding ring (9-10) read as an underwater blast. The pancake frames 6-8 is a flat blob with little internal shape, and the effect ends at frame 10 so frames 11-12 are empty. Ring on light (10) is a washed lilac.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

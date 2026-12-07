@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:50:51.190Z",
+  "critic": "opus",
+  "fxHash": "6c27f292c54f3dccc091a2852686c3a989cbf74396f21d67c0b98e2b804fd9a8",
+  "key": {
+    "id": "weather/ash",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/ash",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The flakes now vary in tone and depth, light on dark and mid-grey on the light sheet (frames 1-12). The haze is soft, drifting patches instead of bands, and the embers are thin streaks (frames 1-12). Minor issue: many flakes repeat the same clump shape with crisp edges (frames 1-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

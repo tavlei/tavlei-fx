@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:58:57.979Z",
+  "critic": "opus",
+  "fxHash": "9b81c0e38d8ed5c1b06e0d5bcf4515519e9ee545771daf363dc7bf62e8616af8",
+  "key": {
+    "id": "beam/sweep",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/sweep",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Haze removed, beam stays attached to its origin (3-8) and the burn line dies out by frame 12; ring at frame 3 is now a clean yellow band. The burn trail goes pale pink on light (frames 7-11) and the beam is thin; tech element matches.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

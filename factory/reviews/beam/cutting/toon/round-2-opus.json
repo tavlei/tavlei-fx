@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:58:56.662Z",
+  "critic": "opus",
+  "fxHash": "480a9748b305b7bc0229bb04f941cc52ae466575dc5d086310cab36fb4f31eb3",
+  "key": {
+    "id": "beam/cutting",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/cutting",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Soft ground glow removed and the cut slit now grows frames 5-9, so cutting progresses. Anticipation (1-2), flash (3), sparks and smoke (4-10) and slit afterglow (11-12) are well staggered. The beam is still thin and occupies a narrow band of the cell (frames 4-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

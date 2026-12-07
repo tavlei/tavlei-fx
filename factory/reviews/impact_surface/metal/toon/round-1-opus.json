@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:12:32.107Z",
+  "critic": "opus",
+  "fxHash": "48d5c3db1998394e6c2f3bda8e4430ad36a614bac86c2f1facc72febe9077f7a",
+  "key": {
+    "id": "impact_surface/metal",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/metal",
+    "fixes": [
+      {
+        "change": "The grey decal and the hot spot drop from full size in frame 10 to a dot in frame 11 and are gone in 12; shrink the hot spot over 3-4 frames and fade the decal with a stepped dissolve.",
+        "criterion": "technical",
+        "layer": "decal/hot spot"
+      },
+      {
+        "change": "After frame 6 the sparks thin to a few dim slivers; add a second, smaller wave of bright short sparks or bounce sparks off the ground (frames 6-9).",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "The grey lobed flower decal (frames 2-10) is the same shape as the dirt and flesh decals; use a ring or dented-crater shape for metal.",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 7.3,
+    "notes": "Reads clearly as metal: bright four-point flash (1), a spark fountain (2-6) and a hot spot cooling from yellow to red (3-10). The decal and hot spot pop off from full size between frames 10 and 11, and the sparks get thin and dim after frame 6.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

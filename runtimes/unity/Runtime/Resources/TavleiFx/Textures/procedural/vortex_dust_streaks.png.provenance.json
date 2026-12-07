@@ -1,0 +1,19 @@
+{
+  "asset": "vortex_dust_streaks.png",
+  "kind": "procedural flipbook (code-drawn swept dust tuft dispersing into wisps, value only)",
+  "generator": {
+    "script": "tools/textures/procedural/vortex_dust_streaks.py",
+    "tool": "Python + numpy + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 64,
+    "loop": false,
+    "alpha": "straight"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:26:39.843Z",
+  "critic": "opus",
+  "fxHash": "68d26513d9275db4e251f7206df1d87a663c6ce9cb602228e5274eb479a55f12",
+  "key": {
+    "id": "muzzle/plasma",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/plasma",
+    "fixes": [
+      {
+        "change": "kill the sparks by frame 8; a row of tiny specks hangs on frames 6-12, half the clip",
+        "criterion": "timing_weight",
+        "layer": "sparks"
+      },
+      {
+        "change": "drop the second dark lobe behind the orb (frames 3-4, reads as a snowman/pushpin) and add 3-5 forward streaks at the peak",
+        "criterion": "layering_richness",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The cone is now pointed and the ring dies by frame 6, peak at frame 3. The orb with a second lobe behind it plus a thin spike (frames 3-4) reads as a pushpin. Frames 6-12 are only a row of tiny sparks, very pale on light (7-8), so half the clip is near-empty.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

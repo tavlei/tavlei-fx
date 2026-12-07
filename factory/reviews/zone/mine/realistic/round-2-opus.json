@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:57:50.304Z",
+  "critic": "opus",
+  "fxHash": "15899352e4de23e6e08d4b5f9d262b400b9fa691d398cd339b465b8c1c7530bb",
+  "key": {
+    "id": "zone/mine",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/mine",
+    "fixes": [
+      {
+        "change": "darken and texture the decal with real dirt value variation (dark cracks, lighter grit) instead of a uniform grey alpha, so it is not a smudge on the light background; tint only the cracks per element",
+        "criterion": "value_colour",
+        "layer": "decal"
+      },
+      {
+        "change": "let the blink light up the dirt around the mine and add one or two tiny sparks or vapour wisps on each blink",
+        "criterion": "layering_richness",
+        "layer": "light"
+      },
+      {
+        "change": "give the dome a rough metal or dirt-covered look (rim highlight, grime) rather than a smooth gradient",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "The decal is now a scorched, chipped dirt patch, and the red blink is the one bright point (frames 3, 5, 7, 9), which works. But on the light sheet the decal is a flat grey smudge (frames 2-11), and the mine is small and dim on dark, with a smooth plastic-looking dome (frames 2-11). The element variants just flood-tint the whole decal (ice, poison, nature, water, frames 2-11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

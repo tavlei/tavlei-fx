@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:57:45.911Z",
+  "critic": "opus",
+  "fxHash": "fcf766665125cb0ea01800c0ebb0d3a6758a4e789d78bf2db62f0b8305d709c4",
+  "key": {
+    "id": "sky_strike/barrage",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/barrage",
+    "fixes": [
+      {
+        "change": "give each hit a short blackbody fireball burst (fire_burst_r6) with a flash stretched along the ground at the contact point, so frames 5-6 are clearly the brightest",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "merge the round dark puffs into one rising, lit smoke mass per hit, mid-grey rather than black; no separate round balls",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "remove the square-cut smoke edges in frame 10 with noise erosion, and start the ground smoke only after the first shell lands",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.5,
+    "notes": "The hits are now dark, round, cotton-ball smoke puffs: on the light sheet they read as black blobs (frames 5-7), and the hits have almost no fire or flash, so no frame reads as a peak (frames 5-6). The smoke then stays a cluster of round puffs (frames 7-10) and breaks into flat, square-cut chunks (frame 10). A smoke column still rises from the ground before any shell lands (frames 2-4).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:50:42.666Z",
+  "critic": "opus",
+  "fxHash": "72765de9e4b5c743ba617c59edd16a33a42c29d5d1de694784062f93f00c5fbc",
+  "key": {
+    "id": "cone/spray",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/spray",
+    "fixes": [
+      {
+        "change": "make the body more opaque and less additive so the colour holds on the light background",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "widen the jet with distance and add a longer-lived dark smoke tail at the far end",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "The loop is fixed: the jet is full from frame 1, and on dark it reads as a hot white nozzle with orange streaks (frames 1-12). It is still a short, narrow lump that barely widens into a cone (frames 3-12), with only small smoke puffs as a tail (frames 7-12). On the light sheet the fire stays pale pink-orange with grey smudges, and the ice, water and wind elements are faint (frames 2-12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

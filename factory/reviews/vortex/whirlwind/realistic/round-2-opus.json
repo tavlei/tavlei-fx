@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:57:49.272Z",
+  "critic": "opus",
+  "fxHash": "f9f27ed1b45bad119176215c1021e7111a74f233440de98d946779232ab5a834",
+  "key": {
+    "id": "vortex/whirlwind",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/whirlwind",
+    "fixes": [
+      {
+        "change": "give the vortex a readable funnel silhouette: denser dust at the rim, tapering to the ground, with alpha-blended (not additive) dust so it stays visible on the light background",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "drop the smooth striped cone surface; build the rotation from orbiting dust and leaf sprites with noise erosion, plus a few velocity-stretched streaks",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "fire: put hot embers low and desaturated dust above, instead of a uniform orange band",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "The flat slabs are gone, but the core is still a smooth, orange-striped bowl surface that reads as a solid shape, not air (frames 2-11). On the light sheet the whole vortex becomes a grey stack of squiggle bands with a pink haze and no vortex silhouette (frames 2-11). The wind element is better (frames 3-11), but its funnel shape is lost on the light sheet too.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
