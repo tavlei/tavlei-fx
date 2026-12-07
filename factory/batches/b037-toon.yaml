@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact_surface/wood
       style: toon
     renderedHash: b625a9ff9f429dab7de1504f881413638cce4a9733dd1b9c6ad347ad74dae5ab
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - weapon_trail/smoke_trail:fire:toon:basic
       - weapon_trail/smoke_trail:neutral:toon:basic
@@ -60,12 +61,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weapon_trail/smoke_trail
       style: toon
     renderedHash: ef2ac332196229b4c75c34507385631c9bb12863f47221cd9deb84162799d9ac
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weapon_trail/spark_drag:fire:toon:basic
       - weapon_trail/spark_drag:physical:toon:basic
@@ -92,12 +94,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weapon_trail/spark_drag
       style: toon
     renderedHash: b619852cc73fb21fa878839038b098b4a9fabd07a188629dd913fb03931c2db5
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weapon_trail/motion_blur:physical:toon:basic
       - weapon_trail/motion_blur:wind:toon:basic
@@ -124,12 +127,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weapon_trail/motion_blur
       style: toon
     renderedHash: 491fae5fa8fa2f7f224fe5f7bbd364032ef517e4c98b1672bf7830a90ad14d19
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - cast/ground_gather:fire:toon:basic
       - cast/ground_gather:earth:toon:basic
@@ -156,12 +160,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: cast/ground_gather
       style: toon
     renderedHash: 12d455f6787698f00e70d82af3eecae1f961f27f0fe4d2e0aed2ed3012713f7a
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - cast/overhead_orb:fire:toon:basic
       - cast/overhead_orb:lightning:toon:basic
@@ -189,12 +194,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: cast/overhead_orb
       style: toon
     renderedHash: 6aa5b01029d0da586a035506c043cac5b9b1f28f73dfccb09fa9089738e41436
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - cast/weapon_charge:fire:toon:basic
       - cast/weapon_charge:physical:toon:basic
@@ -222,12 +228,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: cast/weapon_charge
       style: toon
     renderedHash: c39f8c613a279724737a738d875ce23e23fcf3dfd125c6667a6c671f5fad4aa1
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - sky_strike/airstrike:fire:toon:ultimate
       - sky_strike/airstrike:physical:toon:ultimate
@@ -254,12 +261,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: sky_strike/airstrike
       style: toon
     renderedHash: 977173786dafaa8fa7caf22f25d55c1b902d806b044693d81b3c6889c1e9dbd3
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - sky_strike/arrow_rain:fire:toon:damage
       - sky_strike/arrow_rain:physical:toon:damage
@@ -286,12 +294,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: sky_strike/arrow_rain
       style: toon
     renderedHash: 5d383d78536aa7908ce81038339d464074a3ce87968d5b7c517d0a5237016795
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - sky_strike/artillery:fire:toon:game_changer
       - sky_strike/artillery:physical:toon:game_changer
@@ -318,11 +327,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: sky_strike/artillery
       style: toon
     renderedHash: 759ac7532eda6f7c5cf6f8017763a7a80046c914d05e4eac616e9b2de9acde93
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon

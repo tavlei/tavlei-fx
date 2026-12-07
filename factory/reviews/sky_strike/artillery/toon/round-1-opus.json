@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:01:42.978Z",
+  "critic": "opus",
+  "fxHash": "759ac7532eda6f7c5cf6f8017763a7a80046c914d05e4eac616e9b2de9acde93",
+  "key": {
+    "id": "sky_strike/artillery",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/artillery",
+    "fixes": [
+      {
+        "change": "target markers are 4-point stars floating in the air (frames 2-4) and only one shell streak is seen (frame 4); lay them flat on the ground and show a shell per marker",
+        "criterion": "technical",
+        "layer": "anticipation"
+      },
+      {
+        "change": "add a dark outline to the fireball lobes; frames 7-10 are outline-less clumps with scattered dark 4-point specks that read as noise",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "the scorch decals stack at different heights (frames 11-12) and puffs float loose on frame 12; keep decals on one ground plane",
+        "criterion": "technical",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Big shells-in fireballs fill the frame and peak clearly (frames 6-8) on both backgrounds. Target markers float in the air (frames 2-4) with only one shell streak (frame 4), the fireball lobes have no outline and are peppered with dark star specks (frames 7-10), and the scorch decals stack at different heights while puffs float loose (frames 11-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

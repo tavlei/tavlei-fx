@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:01:45.671Z",
+  "critic": "opus",
+  "fxHash": "ef2ac332196229b4c75c34507385631c9bb12863f47221cd9deb84162799d9ac",
+  "key": {
+    "id": "weapon_trail/smoke_trail",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/smoke_trail",
+    "fixes": [
+      {
+        "change": "keep the head star attached to the trail tip: it hangs detached ahead of the flame on frames 3 and 6",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "give the trail smoke a second shape beat (puffs that swell and break up into lobes) instead of one uniform sausage on frames 5-8",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "frame 1 is a lone tiny star; start the flame head on frame 1-2 so the swing reads at once",
+        "criterion": "timing_weight",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clear arc with lobed outlined smoke on both backgrounds (frames 4-10), flame head with dark outline reads well. The head star floats free of the trail on frames 3 and 6 (parts hanging in the air), and frame 1 is just a tiny star. The smoke is one uniform sausage of identical puffs (frames 5-8), so the trail lacks a beat.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:01:38.320Z",
+  "critic": "opus",
+  "fxHash": "b625a9ff9f429dab7de1504f881413638cce4a9733dd1b9c6ad347ad74dae5ab",
+  "key": {
+    "id": "impact_surface/wood",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/wood",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Frame 1 star flash and frames 2-5 ring + lobed puff read well on both backgrounds and the dissipation is staggered (ring dies frame 6, smoke last). But nothing says wood: only black slivers (frames 3-6), and the lingering smoke carries an odd dark concave diamond (frames 9-12). Ring on light bg is a faint grey ghost by frames 4-5.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
