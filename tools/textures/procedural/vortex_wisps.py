@@ -37,10 +37,11 @@ FINE = [(3, 0, 1.0), (4, 1, 0.8), (5, -1, 0.7), (7, 1, 0.5), (9, -2, 0.35), (6, 
 BROAD = [(2, 0, 1.0), (3, 1, 0.8), (4, -1, 0.6), (5, 1, 0.4), (6, -2, 0.3), (7, 2, 0.2)]
 # name: (K turns around, M helix periods up the upper cone, lower/upper height ratio, coverage, fade start, seed, freqs,
 # knee: the width of the soft edge; wide = hazy sheets, narrow = crisp wisps; haze: the alpha of the dusty body between
-# the wisps; dark: the value of the shadow flank, 1 = no shading)
+# the wisps; dark: the value of the shadow flank, 1 = no shading; edge: the width of the eroded side edge, a fraction of
+# the projected radius)
 SHEETS = {
-    "vortex_tornado_wisps": (2, 2.2, 1.02 / 1.4, 0.42, 0.5, 7, FINE, 0.45, 0.1, 0.3),
-    "vortex_whirlwind_wisps": (2, 0.4, 1.0 / 0.28, 0.6, 0.45, 13, BROAD, 0.8, 0.14, 0.3),
+    "vortex_tornado_wisps": (2, 2.2, 1.02 / 1.4, 0.36, 0.5, 7, FINE, 0.6, 0.22, 0.3, 0.45),
+    "vortex_whirlwind_wisps": (2, 0.4, 1.0 / 0.28, 0.5, 0.45, 13, BROAD, 0.8, 0.2, 0.3, 0.5),
 }
 
 
@@ -87,7 +88,25 @@ def field(u, v, f, K, M, ratio, seed, down, freqs):
     return w * (0.45 + 0.85 * br) + 0.08 * gr / 2.2
 
 
-def sheet(K, M, ratio, cover, fade, seed, freqs, knee, haze, dark, down):
+def silhouette(u, v, f, seed, width):
+    """Eroded side edges. The cone mesh does not turn (only its texture does), so its silhouettes stay at u = 0 and 0.5
+    (+x and -x on the spec's cone, spec/src/semantics/meshes.ts, for the upright and the flipped cone alike). Near them the alpha fades out over `width` of the
+    projected radius, through a ragged noise edge that wobbles along the height and over the frames (whole frequencies,
+    so it loops), so the funnel has no clean straight side: a column of air thinning out, not a mesh rim."""
+    e = 1 - np.abs(np.cos(2 * np.pi * u))  # projected distance from the silhouette, 0 at the edge, 1 at the centre
+    rng = np.random.default_rng(seed + 202)
+    t = (f % PHASES) / PHASES
+    rag = np.zeros_like(u)
+    norm = 0.0
+    for n, m, k, a in [(2, 1, 1, 1.0), (3, -1, -2, 0.7), (5, 2, 3, 0.5), (8, -3, -4, 0.35), (13, 1, 5, 0.25)]:
+        rag += a * np.cos(2 * np.pi * (n * v + m * u + k * t) + rng.uniform(0, 2 * np.pi))
+        norm += a
+    rag = rag / norm
+    x = np.clip((e - 0.05 + 0.5 * width * rag) / width, 0, 1)
+    return x * x * (3 - 2 * x)
+
+
+def sheet(K, M, ratio, cover, fade, seed, freqs, knee, haze, dark, down, edge):
     ys, xs = np.mgrid[0:CELL_H, 0:CELL_W].astype(np.float64)
     u = (xs + 0.5) / CELL_W
     v = 1 - (ys + 0.5) / CELL_H
@@ -101,7 +120,7 @@ def sheet(K, M, ratio, cover, fade, seed, freqs, knee, haze, dark, down):
         a = np.clip((w - lo) / knee, 0, 1)
         a = a * a * (3 - 2 * a)
         h = haze_field(u, v, fr, K, M, ratio, seed, down)
-        a = np.clip(haze * (0.4 + 0.6 * h) + (1 - haze * 0.6) * a, 0, 1) * env
+        a = np.clip(haze * (0.4 + 0.6 * h) + (1 - haze * 0.6) * a, 0, 1) * env * silhouette(u, v, fr, seed, edge)
         alpha[r * CELL_H:(r + 1) * CELL_H, c * CELL_W:(c + 1) * CELL_W] = a
     value = np.tile(shading(u, dark), (ROWS, COLS))
     rgba = np.empty(alpha.shape + (4,), np.uint8)
@@ -112,10 +131,10 @@ def sheet(K, M, ratio, cover, fade, seed, freqs, knee, haze, dark, down):
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, (K, M, ratio, cover, fade, seed, freqs, knee, haze, dark) in SHEETS.items():
+    for name, (K, M, ratio, cover, fade, seed, freqs, knee, haze, dark, edge) in SHEETS.items():
         for down in (False, True):
             asset = f"{name}_{'down' if down else 'up'}.png"
-            sheet(K, M, ratio, cover, fade, seed, freqs, knee, haze, dark, down).save(OUT / asset, optimize=True)
+            sheet(K, M, ratio, cover, fade, seed, freqs, knee, haze, dark, down, edge).save(OUT / asset, optimize=True)
             prov = {
                 "asset": asset,
                 "kind": "procedural flipbook (code-drawn noise dust haze and wisps, fixed left light baked in grey)",

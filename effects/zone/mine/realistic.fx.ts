@@ -1,17 +1,27 @@
 // zone/mine, realistic (fire, ice, nature, poison, water): a small armed mine half-buried in the ground, with a tell.
-// A squat dark casing (dome mesh, cold rim light) with a sensor stub sits on a patch of churned soil inside a wider,
-// soft-edged stain that marks its trigger area (scorch, frost crust, moss, acid burn or wet earth); no ring. Its tell:
-// a small sensor light blinks four times per cycle, each blink throwing a soft glow on the ground and the light,
-// while a thin wisp leaks from the casing (soot smoke, cold vapour, spores, toxic gas) and a few flecks spit up and
-// fall back under gravity (sparks, ice chips, spores, acid drips, droplets). Intro: the mine is pushed up out of the
-// ground with a small kick of dirt and the stain soaks out; outro: the light dies, the mine sinks back and the stain
-// fades. Persistent layers are renewed every cycle; opaque ones are swapped for an identical copy, translucent ones
-// cross-fade slowly, so the loop has no seam. Defensive tier: small device, muted colours, soft area. Elevated rig
-// view. Numbers are art, tuned by eye on the renders; none is a target.
+// A squat dark casing (dome mesh, cold rim light) with a sensor stub sits in a scorched patch of ground that marks its
+// trigger area: one code-drawn sheet (tools/textures/procedural/zone_ground_sheets.py) with a dark burnt heart, cracks,
+// blast streaks, grit and a ragged edge that breaks into flecks, tinted per element (char, frost crust, moss, acid
+// burn, wet earth); no disc, no ring. Its tell: a small sensor light blinks four times per cycle, each blink throwing a
+// short glow on the ground and the light, while smoke billows up off the casing in thin curling columns (generated
+// smoke-column clip; soot, cold vapour, spores, toxic gas) and a few flecks spit up and fall back under gravity (sparks,
+// ice chips, spores, acid drips, droplets). Intro: the mine is pushed up out of the ground with a small kick of dirt and
+// the scorch soaks out; outro: the light dies, the mine sinks back and the scorch fades. Persistent layers are swapped
+// every cycle for an identical copy (translucent ones fade over a short tail), so the loop has no seam. Defensive
+// tier: small device, muted colours. Elevated rig view. Numbers are art, tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 const SMOKE = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as const;
+/** Generated rising smoke-column clip (a loop): the wisp billows up in tall curling columns, not round puffs. */
+const COLUMN = { file: 'textures/flipbooks/k6lite/smoke_column_r5_s704.png' } as const;
+/** The column clip: 64 frames at 28.981 fps (its provenance). */
+const FPS = 28.981;
+/** Code-drawn scorched ground (tools/textures/procedural/zone_ground_sheets.py): char heart, cracks, blast streaks,
+ * grit and a ragged soot fringe that breaks into flecks; grey, tinted by the element. */
+const SCORCH = { file: 'textures/procedural/zone_mine_scorch.png' } as const;
+/** Ground copies swap every cycle for an identical one; the old one fades over this tail (s), so there is no seam. */
+const TAIL = 0.08;
 
 const INTRO = 0.5;
 /** One loop cycle; the light blinks four times per cycle. */
@@ -41,16 +51,16 @@ const tintRamp = (c: string): Gradient => [0, 0.25, 0.5, 0.75, 1].map((t) => ({
 const peak = (keys: G) => keys.reduce((a, k) => (k[2] > a[2] ? k : a))[1];
 /** Elements with a wisp; each gets its own wisp layer whose material ramp carries the hue. */
 const WISPS = ['fire', 'ice', 'nature', 'poison'] as const;
-/** Translucent loop copies live 1.5 P (fade in over the first third, hold, fade out over the last; one every P). */
-const held = (c: string, a: number) => g([[0, c, 0], [1 / 3, c, a], [2 / 3, c, a], [1, c, 0]]);
-/** Translucent intro copies: soak in over the intro, hold, then fade while the first loop copy fades in. */
-const soak = (c: string, a: number) => g([[0, c, 0], [INTRO / (INTRO + P / 2), c, a], [1, c, 0]]);
+/** Ground loop copies: full for the cycle, then a short fade while the next identical copy is already there. */
+const swapped = (c: string, a: number) => g([[0, c, a], [P / (P + TAIL), c, a], [1, c, 0]]);
+/** Ground intro copies: soak in over the intro, then hand over to the first loop copy the same way. */
+const rise = (c: string, a: number) => g([[0, c, 0], [0.7 * INTRO / (INTRO + TAIL), c, a], [INTRO / (INTRO + TAIL), c, a], [1, c, 0]]);
 
 type Look = {
   /** Casing, rim light, sensor stub. */
   casing: string; rim: string; stub: string;
-  /** Trigger-area stain and the churned soil round the mine (colour, alpha). */
-  stain: [string, number]; soil: [string, number];
+  /** Trigger-area scorch tint (multiplies the code-drawn sheet's grey) and alpha. */
+  stain: [string, number];
   /** Sensor light: hot core and bloom. */
   led: string; bloom: string;
   wisp: G | null;
@@ -61,31 +71,31 @@ type Look = {
 
 const LOOKS: Record<string, Look> = {
   fire: {
-    casing: '#3a302c', rim: '#c08a60', stub: '#2a2220', stain: ['#5a4232', 0.6], soil: ['#2a1c14', 0.75],
+    casing: '#3a302c', rim: '#c08a60', stub: '#2a2220', stain: ['#6a5444', 0.95],
     led: '#ffd8a0', bloom: '#ee5a14',
     wisp: [[0, '#5a4c44', 0], [0.2, '#5e5450', 0.4], [0.7, '#6a6260', 0.22], [1, '#706c6a', 0]],
     flecks: [[0, '#fff2c8', 1], [0.3, '#ffb23a', 1], [0.75, '#ee5a14', 0.9], [1, '#a3200c', 0]], hotFlecks: true,
   },
   ice: {
-    casing: '#465664', rim: '#c8e8f4', stub: '#2e3c48', stain: ['#7e9eb4', 0.65], soil: ['#3e5668', 0.7],
+    casing: '#465664', rim: '#c8e8f4', stub: '#2e3c48', stain: ['#b4d0e2', 0.9],
     led: '#f2fcff', bloom: '#5ec4e6',
     wisp: [[0, '#d0e4ee', 0], [0.2, '#d0e4ee', 0.35], [0.7, '#c0d6e2', 0.2], [1, '#c0d6e2', 0]],
     flecks: [[0, '#f2fcff', 1], [0.5, '#b5ebf7', 1], [0.85, '#8ac8e0', 0.9], [1, '#8ac8e0', 0]], hotFlecks: false,
   },
   nature: {
-    casing: '#3c3a2c', rim: '#b4c890', stub: '#2a2a1e', stain: ['#4a5636', 0.6], soil: ['#30281c', 0.75],
+    casing: '#3c3a2c', rim: '#b4c890', stub: '#2a2a1e', stain: ['#6e7a4c', 0.9],
     led: '#f0ffd8', bloom: '#8cc850',
     wisp: [[0, '#b0c490', 0], [0.2, '#b0c490', 0.25], [0.7, '#a4b48a', 0.14], [1, '#a4b48a', 0]],
     flecks: [[0, '#f0ffd8', 1], [0.5, '#d8ecb0', 1], [0.85, '#b4e68a', 0.8], [1, '#b4e68a', 0]], hotFlecks: false,
   },
   poison: {
-    casing: '#383c2e', rim: '#c8dc80', stub: '#262a1c', stain: ['#5a6432', 0.6], soil: ['#2c2e18', 0.75],
+    casing: '#383c2e', rim: '#c8dc80', stub: '#262a1c', stain: ['#8a9440', 0.9],
     led: '#fafde0', bloom: '#a8d830',
     wisp: [[0, '#8a9a52', 0], [0.2, '#8a9a5a', 0.4], [0.7, '#94a06e', 0.22], [1, '#94a06e', 0]],
     flecks: [[0, '#d2f060', 1], [0.5, '#a8c84a', 1], [0.85, '#6a8a2a', 0.9], [1, '#6a8a2a', 0]], hotFlecks: false,
   },
   water: {
-    casing: '#384452', rim: '#b8dcf0', stub: '#262e38', stain: ['#3e6482', 0.6], soil: ['#1e2a36', 0.7],
+    casing: '#384452', rim: '#b8dcf0', stub: '#262e38', stain: ['#5a7e9c', 0.9],
     led: '#eefaff', bloom: '#3a90e6',
     wisp: null,
     flecks: [[0, '#eefaff', 1], [0.5, '#b8def4', 1], [0.85, '#8ed0f7', 0.9], [1, '#8ed0f7', 0]], hotFlecks: false,
@@ -94,10 +104,8 @@ const LOOKS: Record<string, Look> = {
 
 const blinkLed = (l: Look) => g([[0, l.led, 0], [0.08, l.led, 1], [0.35, l.bloom, 0.8], [1, l.bloom, 0]]);
 const look = (l: Look, el: string): Record<string, Gradient> => ({
-  halo_in: soak(l.stain[0], l.stain[1] * 0.6), halo: held(l.stain[0], l.stain[1] * 0.6),
-  stain_in: soak(l.stain[0], l.stain[1] * 0.55), stain: held(l.stain[0], l.stain[1] * 0.55),
-  soil_in: soak(...l.soil), soil: held(...l.soil),
-  pulse: g([[0, l.bloom, 0], [0.1, l.bloom, 0.35], [1, l.bloom, 0]]),
+  stain_in: rise(...l.stain), stain: swapped(...l.stain),
+  pulse: g([[0, l.bloom, 0], [0.08, l.bloom, 0.4], [1, l.bloom, 0]]),
   casing_in: solid(l.casing), casing: solid(l.casing), casing_out: solid(l.casing),
   rim_in: solid(l.rim), rim: solid(l.rim), rim_out: g([[0, l.rim, 1], [1, l.rim, 0]]),
   stub: solid(l.stub), stub_in: solid(l.stub),
@@ -108,7 +116,7 @@ const look = (l: Look, el: string): Record<string, Gradient> => ({
   ...Object.fromEntries(WISPS.map((k) => [`wisp_${k}`, k === el && l.wisp ? white(l.wisp) : hide])),
   sparks: l.hotFlecks ? g(l.flecks) : none,
   chips: l.hotFlecks ? none : g(l.flecks),
-  stain_out: g([[0, l.stain[0], l.stain[1] * 0.55], [1, l.stain[0], 0]]),
+  stain_out: g([[0, l.stain[0], l.stain[1]], [1, l.stain[0], 0]]),
 });
 
 const ELEMENTS = Object.fromEntries(Object.entries(LOOKS).map(([k, l]) => [k, look(l, k)]));
@@ -117,8 +125,6 @@ const at = { anchor: 'source' as const, space: 'local' as const, shape: { type: 
 const once = (time = 0) => ({ loop: false, rate: 0, bursts: [{ time, count: 1 }], speed: 0 });
 /** Opaque layers: one copy per cycle living a few frames into the next, swapped for an identical one. */
 const swap = { loop: true, rate: 0, bursts: [{ time: 0, count: 1 }], speed: 0, maxParticles: 2, lifetime: P + 0.05 };
-/** Translucent layers: one copy per cycle living 1.5 P, cross-faded. */
-const fade = { loop: true, rate: 0, bursts: [{ time: 0, count: 1 }], speed: 0, maxParticles: 2, lifetime: 1.5 * P };
 const blinks = { loop: true, rate: 0, bursts: BLINKS.map((time) => ({ time, count: 1 })), speed: 0 };
 /** Meshes are drawn flat: a full-alpha cell of `disc` held still (frame 5 of 4 x 4 lies inside the disc). */
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
@@ -139,27 +145,27 @@ const lift = {
   render: { mode: 'billboard' as const, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 },
 };
 const tipSub = { anchor: 'source' as const, space: 'world' as const, shape: { type: 'point' as const }, loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], speed: 0 };
-const ground = (texture: 'disc' | 'soft_circle', order: number) =>
-  ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1, order, material: 'stain' });
+const ground = (order: number) =>
+  ({ mode: 'horizontal' as const, texture: SCORCH, blend: 'alpha' as const, intensity: 1, order, material: 'stain' });
+/** Ground layers: an intro copy, a loop copy swapped every cycle, an outro copy. */
+const groundIn = { ...once(), maxParticles: 1, lifetime: INTRO + TAIL };
+const groundLoop = { loop: true, rate: 0, bursts: [{ time: 0, count: 1 }], speed: 0, maxParticles: 2, lifetime: P + TAIL };
 /** The mine rising out of the ground (intro) or sinking back (outro). */
 const RISE: [number, number][] = [[0, 0.1], [0.7, 1.06], [1, 1]];
 const SINK: [number, number][] = [[0, 1], [0.6, 0.6], [1, 0]];
-const SOAK: [number, number][] = [[0, 0.4], [INTRO / (INTRO + P / 2), 1], [1, 1]];
+const SOAK: [number, number][] = [[0, 0.45], [INTRO / (INTRO + TAIL), 1], [1, 1]];
 
-// Draw order: the stain and the soil on the ground (-2), the blink glow over them (-1), then the mine, its light,
+// Draw order: the scorched ground (-2), the blink glow over them (-1), then the mine, its light,
 // the wisp and the flecks (0, light on top at 1).
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
-  // Trigger area: a wide soft stain with a slowly warping edge, the churned soil round the mine inside it.
-  { id: 'halo_in', phase: 'intro', ...at, ...once(), maxParticles: 1, lifetime: INTRO + P / 2, size: R * 2.8, rotation: 17, sizeOverLifetime: SOAK, render: ground('soft_circle', -2) },
-  { id: 'halo', phase: 'loop', ...at, ...fade, size: R * 2.8, rotation: 17, render: ground('soft_circle', -2) },
-  { id: 'stain_in', phase: 'intro', ...at, ...once(), maxParticles: 1, lifetime: INTRO + P / 2, size: R * 2, rotation: 17, sizeOverLifetime: SOAK, render: ground('disc', -2) },
-  { id: 'stain', phase: 'loop', ...at, ...fade, size: R * 2, rotation: 17, render: ground('disc', -2) },
-  { id: 'soil_in', phase: 'intro', ...at, ...once(), maxParticles: 1, lifetime: INTRO + P / 2, size: 0.85, rotation: 64, sizeOverLifetime: SOAK, render: ground('disc', -2) },
-  { id: 'soil', phase: 'loop', ...at, ...fade, size: 0.9, rotation: 64, render: ground('disc', -2) },
+  // Trigger area: a scorched, cracked patch of ground (code-drawn sheet): a dark burnt heart round the mine, blast
+  // streaks and cracks, a ragged edge breaking into flecks.
+  { id: 'stain_in', phase: 'intro', ...at, ...groundIn, size: R * 2.4, rotation: 17, sizeOverLifetime: SOAK, render: ground(-2) },
+  { id: 'stain', phase: 'loop', ...at, ...groundLoop, size: R * 2.4, rotation: 17, render: ground(-2) },
   {
     // Each blink throws a soft glow on the ground round the mine.
-    id: 'pulse', phase: 'loop', ...at, ...blinks, maxParticles: 3, lifetime: 0.7, size: R * 1.6,
-    sizeOverLifetime: [[0, 0.7], [1, 1]], render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1, order: -1 },
+    id: 'pulse', phase: 'loop', ...at, ...blinks, maxParticles: 3, lifetime: 0.4, size: R * 1.1,
+    sizeOverLifetime: [[0, 0.8], [1, 1]], render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1, order: -1 },
   },
   // The mine: the sensor stub (drawn first, so the casing hides its foot), the casing and a cold rim light round it;
   // pushed up in the intro.
@@ -212,10 +218,10 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   // element, its material ramp mapping the clip's brightness onto that element's colour.
   ...WISPS.map((k): Omit<Emitter, 'colorOverLifetime'> => ({
     id: `wisp_${k}`, phase: 'loop', anchor: 'source', space: 'world', shape: { type: 'sphere', radius: 0.1 }, loop: true,
-    rate: 3, bursts: [{ time: 0, count: 3 }], maxParticles: 12, speed: [0.02, 0.06], lifetime: [2.4, 3], size: [0.22, 0.32],
-    rotation: [0, 360], velocity: [0.12, 0.3, 0.04], sizeOverLifetime: [[0, 0.5], [1, 2]], noise: { strength: 0.25, frequency: 1, scrollSpeed: 0.3, octaves: 2 },
-    textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: SMOKE, blend: 'alpha', intensity: 1, material: `smoke_${k}` },
+    rate: 1.6, bursts: [{ time: 0, count: 2 }], maxParticles: 8, speed: [0.02, 0.05], lifetime: [2.4, 3], size: [0.4, 0.5],
+    rotation: [-10, 10], velocity: [0.1, 0.32, 0.03], sizeOverLifetime: [[0, 0.45], [1, 1.5]], noise: { strength: 0.15, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 },
+    textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS, startFrame: [0, 63] },
+    render: { mode: 'billboard', texture: COLUMN, blend: 'alpha', intensity: 1, material: `smoke_${k}` },
   })),
   {
     // Intro: a small kick of dirt as the mine is pushed up.
@@ -228,7 +234,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   // Outro: the light dies, the mine sinks back into the ground, the stain fades.
   { id: 'casing_out', phase: 'outro', ...at, ...once(), maxParticles: 1, lifetime: OUT * 0.8, sizeOverLifetime: SINK, ...mesh(DOME) },
   { id: 'rim_out', phase: 'outro', ...at, ...once(), maxParticles: 1, lifetime: OUT * 0.8, sizeOverLifetime: SINK, ...mesh(RIM, 'additive', 'rim') },
-  { id: 'stain_out', phase: 'outro', ...at, ...once(), maxParticles: 1, lifetime: OUT, size: R * 2, rotation: 17, render: ground('disc', -2) },
+  { id: 'stain_out', phase: 'outro', ...at, ...once(), maxParticles: 1, lifetime: OUT, size: R * 2.4, rotation: 17, render: ground(-2) },
 ];
 
 export default defineEffect({
@@ -248,7 +254,7 @@ export default defineEffect({
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, v]) => [k, { gradients: v }])),
   materials: {
     // Stain: a soft patch whose edge warps slowly and irregularly (no ring).
-    stain: { nodes: [{ node: 'distortion', strength: 0.1, scale: 0.8, scroll: [0.005, 0.01] }] },
+    stain: { nodes: [{ node: 'distortion', strength: 0.015, scale: 1.5, scroll: [0, 0] }] },
     // Rim light: only the casing's silhouette edge catches the light.
     rim: { nodes: [{ node: 'fresnel', power: 5, bias: 0 }] },
     // The puff clip's brightness mapped onto each wisp's colour, and onto dry earth for the intro kick of dirt.

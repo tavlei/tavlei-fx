@@ -1,0 +1,19 @@
+{
+  "asset": "zone_bubble.png",
+  "kind": "procedural texture (one surface bubble with a highlight)",
+  "generator": {
+    "script": "tools/textures/procedural/zone_ground_sheets.py",
+    "tool": "Python + numpy + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07",
+  "image": {
+    "size": [
+      128,
+      128
+    ],
+    "alpha": "straight",
+    "rgb": "grey value only; the emitter colour gives the hue"
+  }
+}

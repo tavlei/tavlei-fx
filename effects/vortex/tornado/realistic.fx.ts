@@ -1,14 +1,16 @@
 // vortex/tornado, realistic: a tall standing tornado, ground to about 2.4 m. The funnel is two cone meshes meeting at
 // the anchor (a narrow rope at the ground, flaring to a wider top), leaning and bent (never a turntable), wrapped in
 // code-drawn noise dust wisps (tools/textures/procedural/vortex_wisps.py, soft, fading out at the rim) warped by noise,
-// depth faded, with a faint dusty haze and a fixed left light baked into the sheet (lit flank, shadow flank), the far
-// wall darker than the near one and turning slower. The body: long bands of kicked dust (k6lite dust_kick_r6_s802,
-// white, coloured by a luma ramp shared by all elements) tilted along the helix, dark on the shadowed right, lit on the left; real smoke
-// (smoke_puff_r6_s802) pulled down the rope; and a debris skirt rolling out along the ground. Chips are flung
-// out of the funnel, fall under gravity, skip and settle; flecks are drawn up it in noise. Elements: wind (grey-teal
-// dust, tan grit), fire (soot funnel lit warm by its fire, flame streaks wrapping the helix (the wisps, additive), a few flame tongues
-// from the k6lite fire_torch_a_s702 loop in its own colour, embers),
-// ice (blue-grey frost mist, pale chips, snow), lightning (storm-grey funnel, jagged arcs: fast particles shaken by
+// depth faded, with a dusty haze and a fixed left light baked into the sheet (lit flank, shadow flank), its sides
+// eroded by a ragged noise edge that wobbles (no straight cone rim), the far wall darker than the near one and turning
+// slower. The body: torn tufts of swept dust (code-drawn, tools/textures/procedural/vortex_dust_streaks.py, value only,
+// so each element keeps its own dust tint through its colours) tilted along the helix, dark on the shadowed right, lit
+// on the left; real smoke (smoke_puff_r6_s802) pulled down the rope; and a dark debris skirt of the same dust rolling out
+// along the ground, so the value runs from dark dust at the foot to the lighter funnel. Chips are flung out of the
+// funnel, fall under gravity, skip and settle; flecks are drawn up it in noise. Elements: wind (tan dust, grit), fire
+// (soot funnel lit warm by its fire, flame streaks wrapping the helix (the wisps, additive), a hot glow in the dust,
+// embers),
+// ice (frosted grey-brown dust, pale chips, snow), lightning (storm-dust funnel, jagged arcs: fast particles shaken by
 // fine noise, their trails the bolts). Intro: the funnel spins up from its waist; outro: it narrows to its axis and
 // lets the dust go. Numbers are art, tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -22,15 +24,16 @@ const RAMPS: Record<string, Palette> = {
   ice: ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'],
   lightning: ['#1e1a44', '#5148c8', '#8fa8ff', '#cfe0ff', '#fbfcff'],
 };
-/** Body colours per element, dark to light: [far wall (shadow), near wisps (motion streaks), shadow-side smoke (dense,
- * dark brown/slate), lit-side smoke (warm or cool rim), debris, core accent (the brightest thing in the column)].
- * Desaturated; the element is a tint. The value range runs from the shadowed side of the body to the lit core, so the
- * column reads as a lit volume on both backgrounds: dark mass on light, lit rim and core on dark. */
+/** Body colours per element, dark to light: [far wall (shadow), near wisps (motion streaks), shadow-side dust (dense),
+ * lit-side dust (its lit flank), debris, core accent (the brightest thing in the column)]. Every element is dust first:
+ * a brown-grey dust base with the element as a tint (frost-cool for ice, storm-violet grey for lightning, soot and
+ * firelight for fire). The value range runs from the shadowed dust at the foot to the lit funnel, so the column reads as
+ * a lit volume on both backgrounds: dark mass on light, lit rim and core on dark. */
 const BODY: Record<string, [string, string, string, string, string, string]> = {
-  wind: ['#2c251e', '#e6d6b6', '#3a322a', '#b9a888', '#2e241a', '#fff4dc'],
-  fire: ['#160e0a', '#e0904c', '#22160f', '#b8622e', '#1c1410', '#ffd890'],
-  ice: ['#16283c', '#dcf0fa', '#22405a', '#b4d8ea', '#3c7ea6', '#f6feff'],
-  lightning: ['#121322', '#b0b8e4', '#1a1c30', '#7a80aa', '#1c1c24', '#eef2ff'],
+  wind: ['#2c251e', '#cdb48a', '#5a4630', '#c4a880', '#2e241a', '#fff4dc'],
+  fire: ['#160e0a', '#d88c50', '#2a1c14', '#a86a46', '#1c1410', '#ffd890'],
+  ice: ['#1c2228', '#c2c8c4', '#4a4440', '#b0b4ae', '#3a4a56', '#f6feff'],
+  lightning: ['#15141c', '#b0a8a2', '#3e3631', '#99938f', '#1c1c24', '#eef2ff'],
 };
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const off = (c: string): Gradient => g([[0, c, 0], [1, c, 0]]);
@@ -51,27 +54,27 @@ const look = (el: string): Record<string, Gradient> => {
   const wall = (c: string, a: number) => g([[0, c, a], [1, c, a]]);
   const grow = (c: string, a: number) => g([[0, c, 0], [0.5, c, a * 0.8], [1, c, a]]);
   const shrink = (c: string, a: number) => g([[0, c, a], [0.6, c, a * 0.6], [1, c, 0]]);
-  // The wisp sheets are only faint motion streaks over the particle body.
-  const FA = 0.7, NU = 0.7, ND = 0.55;
+  // The wisp sheets: a semi-transparent column of air over the particle body.
+  const FA = 0.55, NU = 0.6, ND = 0.5;
   return {
-    far_up: wall(far, FA), far_down: wall(far, FA),
+    far_up: wall(far, FA), far_down: wall(far, FA * 0.45),
     near_up: wall(near, NU), near_down: wall(near, ND),
-    flames: fire ? w([[0, 0], [0.15, 0.9], [0.6, 0.75], [1, 0]]) : off('#ffffff'),
-    // Fire: the flames light the dust round them, a warm glow riding the column.
     // Fire: flame streaks wrapping the funnel along its helix (the wisps again, additive, blackbody).
     hot_up: fire ? g([[0, p[2], 0.55], [1, p[2], 0.55]]) : off(p[2]),
     hot_down: fire ? g([[0, p[2], 0.6], [1, p[2], 0.6]]) : off(p[2]),
-    // Additive, so its ramp is the fire glow colour; the late fade to a deeper red is now in the alpha.
-    glow: fire ? w([[0, 0], [0.2, 0.45], [0.6, 0.22], [1, 0]]) : off('#ffffff'),
+    // Fire: the fire's glow caught in the swept dust (additive), cooling from orange to a deep red.
+    glow: fire ? g([[0, p[3], 0], [0.2, p[2], 0.5], [0.6, p[1], 0.25], [1, p[1], 0]]) : off(p[2]),
     intro_far: grow(far, FA), intro_up: grow(near, NU), intro_down: grow(near, ND),
     outro_far: shrink(far, FA), outro_up: shrink(near, NU), outro_down: shrink(near, ND),
     // The skirt stays darker and flatter than the column: shadowed dust hugging the ground.
-    // Flipbook layers: white, alpha only; the shade/lit material ramps carry the colour.
-    skirt: w([[0, 0], [0.15, 0.22], [0.6, 0.12], [1, 0]]),
-    rope: w([[0, 0], [0.15, 0.85], [0.8, 0.7], [1, 0]]),
-    column: w([[0, 0], [0.15, 0.7], [0.6, 0.5], [1, 0]]),
-    lit: w([[0, 0], [0.2, 0.45], [0.6, 0.3], [1, 0]]),
-    release: w([[0, 0], [0.1, 0.55], [0.6, 0.3], [1, 0]]),
+    // Swept-dust tufts (a value-only procedural clip): the element's dust colours, so every element keeps a dust tint.
+    skirt: g([[0, chip, 0], [0.15, chip, 0.75], [0.6, smoke, 0.5], [1, smoke, 0]]),
+    column: g([[0, smoke, 0], [0.12, smoke, 0.55], [0.6, smoke, 0.35], [1, smoke, 0]]),
+    lit: g([[0, lit, 0], [0.15, lit, 0.45], [0.6, lit, 0.28], [1, lit, 0]]),
+    intro_dust: g([[0, smoke, 0], [0.1, smoke, 0.7], [0.6, smoke, 0.4], [1, smoke, 0]]),
+    release: g([[0, smoke, 0.5], [0.5, smoke, 0.3], [1, smoke, 0]]),
+    // Flipbook layer (k6lite smoke): white, alpha only; the shade material ramp carries the colour.
+    rope: w([[0, 0], [0.15, 0.5], [0.8, 0.4], [1, 0]]),
     chips: fire
       ? g([[0, p[3], 1], [0.25, '#4a2a1c', 1], [0.5, chip, 1], [0.9, chip, 1], [1, chip, 0]])
       : g([[0, chip, 1], [0.9, chip, 1], [1, chip, 0]]),
@@ -87,28 +90,23 @@ const look = (el: string): Record<string, Gradient> => {
   };
 };
 const ELEMENTS = Object.fromEntries(Object.keys(RAMPS).map((k) => [k, look(k)]));
-/** Dust and smoke atlas colours, shared by all elements (materials are effect-wide; one layer set per element would
- * double the draw calls): warm-neutral shadowed dust and its lit flank, between the elements' body colours. The element
- * hue rides on the wisp walls, flames, chips, flecks and the light. */
-const DUST_SHADE = '#322c27';
-const DUST_LIT = '#b4ada0';
+/** The rope's smoke atlas colour, shared by all elements (materials are effect-wide): warm-neutral shadowed dust. */
+const DUST_SHADE = '#5a4c3e';
 
 const SMOKE = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as const;
 /** The smoke clip played once over each particle's life (a one-shot clip: whole atlas, from its first frame). */
 const MIDLIFE = { cols: 8, rows: 8, mode: 'lifetime' as const, cycles: 1 };
-const FLAME = { file: 'textures/flipbooks/k6lite/fire_torch_a_s702.png' } as const;
-/** The flame atlas: 64 frames at 28.981 fps (its provenance). */
-const FLAME_FPS = 28.981;
 /** Code-drawn noise dust wisps wrapped round the cones (tools/textures/procedural/vortex_wisps.py), white. */
 const WISPS = (down: boolean) => ({ file: `textures/procedural/vortex_tornado_wisps_${down ? 'down' : 'up'}.png` });
-const DUST = { file: 'textures/flipbooks/k6lite/dust_kick_r6_s802.png' } as const;
-/** Kicked-dust bands tilted along the helix (the clip once per life): the body reads as dust wrapped round the funnel. */
+/** Code-drawn swept-dust tufts (tools/textures/procedural/vortex_dust_streaks.py), value only: a one-shot clip that
+ * disperses into wisps, played once per life, tilted along the helix. */
+const DUST = { file: 'textures/procedural/vortex_dust_streaks.png' } as const;
 const BANDS = { cols: 8, rows: 8, mode: 'lifetime' as const, cycles: 1 };
 
-const INTRO = 0.6;
+const INTRO = 0.4;
 const PERIOD = 2;
 const LOOP_END = INTRO + 2 * PERIOD;
-const END = LOOP_END + 0.7;
+const END = LOOP_END + 0.5;
 
 /** The anchor sits 1 m above the ground: the lower cone (flipped) is the rope to the ground, the upper the flaring
  * funnel. Radii in metres at the waist, the foot and the top. */
@@ -144,16 +142,16 @@ const NEAR: Wall = { scale: 1, turns: 4, side: 'near' };
 // flames and arcs over the funnel (1).
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
-    // Debris skirt: low flat bands of shadowed kicked dust (k6lite dust_kick) rolling out along the ground at the
-    // foot. Wide and flat, never a stack of round puffs.
-    id: 'skirt', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 9, bursts: [{ time: 0, count: 5 }],
-    maxParticles: 24, lifetime: [1.8, 2.4], speed: [0.2, 0.6], size: [0.8, 1.1], rotation: [-8, 8],
+    // Debris skirt: low torn tufts of dark dust swept out along the ground at the foot. Wide and flat, never a stack
+    // of round puffs.
+    id: 'skirt', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 11, bursts: [{ time: 0, count: 10 }],
+    maxParticles: 30, lifetime: [1.6, 2.2], speed: [0.3, 0.7], size: [0.7, 1.0], rotation: [-10, 10],
     shape: { type: 'sphere', radius: 0.12 }, velocity: [0.2, -2.6, 0],
     collision: { plane: 'ground', bounce: 0, dampen: 0.3, lifetimeLoss: 0 },
-    noise: { strength: 0.25, frequency: 0.7, scrollSpeed: 0.4, octaves: 2 },
-    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.5]],
+    noise: { strength: 0.3, frequency: 0.7, scrollSpeed: 0.4, octaves: 2 },
+    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.6]],
     textureSheet: BANDS,
-    render: { mode: 'billboard', texture: DUST, blend: 'alpha', intensity: 1, material: 'shade', order: -1 },
+    render: { mode: 'billboard', texture: DUST, blend: 'alpha', intensity: 1, material: 'tuft', order: -1 },
   },
   ...pair('far', FAR),
   {
@@ -168,37 +166,37 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     render: { mode: 'stretched', stretch: 0.5, texture: SMOKE, blend: 'alpha', intensity: 1, material: 'shade' },
   },
   {
-    // Shadowed dust inside the funnel and spilling out of its top: a few large soft puffs behind the near wall that
-    // give the shell depth, drifting to the shadowed right.
-    id: 'column', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 28, bursts: [{ time: 0, count: 10 }],
-    maxParticles: 36, lifetime: [1.3, 1.6], speed: [0.15, 0.3], size: [0.5, 0.68], rotation: [-20, -6],
-    shape: { type: 'cone', angle: 16, radius: 0.1 }, velocity: [0.3, 1.0, -0.1],
+    // Shadowed dust swept up inside the funnel and spilling out of its top: torn tufts tilted both ways along the
+    // helix behind the near wall, giving the column depth, drifting to the shadowed right.
+    id: 'column', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 26, bursts: [{ time: 0, count: 22 }],
+    maxParticles: 40, lifetime: [1.3, 1.6], speed: [0.15, 0.3], size: [0.7, 0.95], rotation: [-24, 24],
+    shape: { type: 'cone', angle: 16, radius: 0.1 }, velocity: [0.22, 1.0, -0.1],
     noise: { strength: 0.35, frequency: 0.7, scrollSpeed: 0.8, octaves: 2 },
-    sizeOverLifetime: [[0, 0.5], [0.5, 1.2], [1, 1.7]],
+    sizeOverLifetime: [[0, 0.5], [0.5, 1.25], [1, 1.8]],
     textureSheet: BANDS,
-    render: { mode: 'billboard', texture: DUST, blend: 'alpha', intensity: 1, material: 'shade' },
+    render: { mode: 'billboard', texture: DUST, blend: 'alpha', intensity: 1, material: 'tuft' },
   },
   {
-    // Lit dust on the sunward (left) flank, in front of the shadowed puffs, so the body has a lit rim.
-    id: 'lit', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 22, bursts: [{ time: 0, count: 6 }],
-    maxParticles: 28, lifetime: [1.1, 1.4], speed: [0.15, 0.3], size: [0.3, 0.6], rotation: [-30, 4],
-    shape: { type: 'cone', angle: 14, radius: 0.1 }, velocity: [-0.06, 1.05, 0.25],
+    // Lit dust on the sunward (left) flank, in front of the shadowed tufts, so the body has a lit rim.
+    id: 'lit', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 20, bursts: [{ time: 0, count: 14 }],
+    maxParticles: 30, lifetime: [1.1, 1.4], speed: [0.15, 0.3], size: [0.5, 0.75], rotation: [-26, 16],
+    shape: { type: 'cone', angle: 14, radius: 0.1 }, velocity: [-0.1, 1.05, 0.25],
     noise: { strength: 0.35, frequency: 0.7, scrollSpeed: 0.8, octaves: 2 },
     sizeOverLifetime: [[0, 0.5], [0.5, 1.2], [1, 1.6]],
     textureSheet: BANDS,
-    render: { mode: 'billboard', texture: DUST, blend: 'alpha', intensity: 1, material: 'lit' },
+    render: { mode: 'billboard', texture: DUST, blend: 'alpha', intensity: 1, material: 'tuft' },
   },
   ...pair('near', NEAR),
   ...pair('hot', { scale: 0.99, turns: 5, side: 'near' }).map((e) => ({ ...e, render: { ...e.render, blend: 'additive' as const, intensity: 1.1, order: 1 } })),
   {
-    // Fire: the flames' light on the dust round them, a dim warm glow riding the column (additive, soft).
-    id: 'glow', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 22, bursts: [{ time: 0, count: 8 }],
-    maxParticles: 28, lifetime: [0.8, 1.1], speed: [0.2, 0.4], size: [0.45, 0.6], rotation: [0, 360],
+    // Fire: the fire's light caught in the swept dust, torn glowing tufts riding the helix (additive).
+    id: 'glow', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 22, bursts: [{ time: 0, count: 14 }],
+    maxParticles: 28, lifetime: [0.8, 1.1], speed: [0.2, 0.4], size: [0.6, 0.8], rotation: [-24, 24],
     shape: { type: 'cone', angle: 22, radius: 0.12 }, velocity: [0.15, 1.2, 0.1],
     noise: { strength: 0.45, frequency: 0.8, scrollSpeed: 0.9, octaves: 2 },
     sizeOverLifetime: [[0, 0.6], [0.5, 1.2], [1, 1.5]],
-    textureSheet: MIDLIFE,
-    render: { mode: 'billboard', texture: SMOKE, blend: 'additive', intensity: 1, material: 'glow' },
+    textureSheet: BANDS,
+    render: { mode: 'billboard', texture: DUST, blend: 'additive', intensity: 1.3, material: 'tuft', order: 1 },
   },
   {
     // Chips and grit (leaves, char, ice) flung out of the funnel, falling, skipping once and settling.
@@ -218,31 +216,32 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     render: { mode: 'stretched', stretch: 0.035, texture: 'spark', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
-    // Fire: flame tongues (the generated torch loop, its own colour) licking up the funnel at random frames.
-    id: 'flames', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 16, bursts: [{ time: 0, count: 5 }],
-    maxParticles: 16, lifetime: [0.45, 0.75], speed: [0.3, 0.6], size: [0.26, 0.38], rotation: [-30, -5],
-    shape: { type: 'cone', angle: 34, radius: 0.2 }, velocity: [0.3, 1.5, 0],
-    noise: { strength: 0.7, frequency: 1.1, scrollSpeed: 1.3, octaves: 2 },
-    sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.2]],
-    textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FLAME_FPS, startFrame: [0, 63] },
-    render: { mode: 'billboard', texture: FLAME, blend: 'alpha', intensity: 1.1, material: 'clip', order: 1 },
-  },
-  {
     // Lightning: jagged arcs crawling over the funnel (a fast particle thrown about by fine noise, its trail the bolt).
     id: 'arcs', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 30, bursts: [{ time: 0.05, count: 4 }],
-    maxParticles: 18, lifetime: [0.16, 0.22], speed: [8, 11], size: [0.22, 0.3],
+    maxParticles: 18, lifetime: [0.16, 0.22], speed: [6, 8], size: [0.22, 0.3],
     shape: { type: 'cone', angle: 40, radius: 0.3 }, velocity: [0, 0.8, 0],
     noise: { strength: 0.2, frequency: 22, scrollSpeed: 4, octaves: 2 },
     trail: { lifetime: 1, width: [[0, 0.5], [0.5, 1.4], [1, 0.4]], colorOverTrail: g([[0, '#ffffff', 0.2], [0.5, '#ffffff', 1], [1, '#ffffff', 1]]), minVertexDistance: 0 },
     render: { mode: 'billboard', texture: 'spark', blend: 'additive', intensity: 3, order: 1 },
   },
 
+  {
+    // Intro: the first dust is swept up the funnel as it spins up, outliving the intro into the loop, so the column is
+    // already full when the loop dust takes over.
+    id: 'intro_dust', phase: 'intro', anchor: 'source', space: 'world', loop: false, rate: 0, bursts: [{ time: 0, count: 16 }],
+    maxParticles: 16, lifetime: [1.0, 1.4], speed: [0.3, 0.6], size: [0.65, 0.9], rotation: [-24, 24],
+    shape: { type: 'cone', angle: 24, radius: 0.15 }, velocity: [0.1, 0.9, 0],
+    noise: { strength: 0.35, frequency: 0.7, scrollSpeed: 0.8, octaves: 2 },
+    sizeOverLifetime: [[0, 0.6], [0.5, 1.2], [1, 1.7]],
+    textureSheet: BANDS,
+    render: { mode: 'billboard', texture: DUST, blend: 'alpha', intensity: 1, material: 'tuft' },
+  },
   // Intro: the funnel spins up from its waist and the rope drops to the ground.
   ...(['intro_far', 'intro_up', 'intro_down'] as const).map((id) => ({
     ...funnel(id, id === 'intro_down', id === 'intro_far' ? FAR : NEAR), phase: 'intro' as const, loop: false, rate: 0, maxParticles: 1, lifetime: INTRO + 0.04,
     // The far wall stays behind the body.
     ...(id === 'intro_far' ? { render: { ...funnel(id, false, FAR).render, order: -1 } } : {}),
-    sizeOverLifetime: [[0, 0.1], [0.7, 0.9], [1, 1]] as [number, number][],
+    sizeOverLifetime: [[0, 0.35], [0.7, 0.92], [1, 1]] as [number, number][],
   })),
   // Outro: the funnel narrows into its axis.
   ...(['outro_far', 'outro_up', 'outro_down'] as const).map((id) => ({
@@ -254,11 +253,11 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
     // Outro: the dust it held is let go and drifts off.
     id: 'release', phase: 'outro', anchor: 'source', space: 'world', loop: false, rate: 0, bursts: [{ time: 0, count: 8 }],
-    maxParticles: 8, lifetime: [0.6, 0.7], speed: [0.3, 0.8], size: [0.5, 0.75], rotation: [0, 360],
+    maxParticles: 8, lifetime: [0.45, 0.5], speed: [0.3, 0.8], size: [0.5, 0.75], rotation: [-24, 24],
     shape: { type: 'sphere', radius: 0.8 }, velocity: [-0.2, 0.5, 0],
-    sizeOverLifetime: [[0, 0.7], [1, 1.3]],
-    textureSheet: MIDLIFE,
-    render: { mode: 'billboard', texture: SMOKE, blend: 'alpha', intensity: 1, material: 'shade' },
+    sizeOverLifetime: [[0, 0.8], [1, 1.4]],
+    textureSheet: BANDS,
+    render: { mode: 'billboard', texture: DUST, blend: 'alpha', intensity: 1, material: 'tuft' },
   },
 ];
 
@@ -284,12 +283,10 @@ export default defineEffect({
       { node: 'distortion', strength: 0.0005, scale: 2, scroll: [0.15, 0.35] },
       { node: 'soft', distance: 0.35 },
     ] },
-    // Smoke and dust atlases: their brightness picks the element's body colour (shadowed dust or the lit flank).
+    // The rope's smoke atlas: its brightness picks the shadowed dust colour.
     shade: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: times(DUST_SHADE) }, { node: 'soft', distance: 0.4 }] },
-    lit: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: times(DUST_LIT) }, { node: 'soft', distance: 0.4 }] },
-    // Fire's glow: the flames' orange.
-    glow: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: times(RAMPS.fire![2]) }, { node: 'soft', distance: 0.4 }] },
-    clip: { nodes: [{ node: 'flipbook', blend: true }] },
+    // Swept-dust tufts (value only): the emitter colours give each element its dust tint.
+    tuft: { nodes: [{ node: 'flipbook', blend: true }, { node: 'soft', distance: 0.4 }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! }) as Emitter),
   lights: [{ id: 'steady', anchor: 'source', phase: 'loop', color: 'element', intensity: [[0, 1.2], [0.5, 1.6], [1, 1.2]], range: 4 }],

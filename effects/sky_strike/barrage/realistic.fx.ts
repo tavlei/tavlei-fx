@@ -1,9 +1,10 @@
 // sky_strike/barrage, realistic (ultimate; fire and ice): a rain of many small rounds, not one body. Telegraph: a
 // signal flare sputters on the marked spot and puts up a thin plume. Travel: about twenty rounds come down near vertically,
-// one after another at uneven times, each a small white-hot tracer with a short flame ribbon (fire) or a frost-vapour
-// ribbon (ice). Impact: every round lands at its own random spot in the area (never a pattern) with a short flash, a
-// small burst of flame licks (white-yellow, orange, dull red, soot) or frost-vapour licks, a spray of sparks or ice
-// splinters, dirt chips that arc and bounce, and a puff of smoke or frost mist; the hits run on for over a second and
+// one after another at uneven times, each a tracer: a bright tapered head and a thin fading trail. Impact: every round
+// lands at its own random spot in the area (never a pattern) with a sharp two-frame star of flash rays shot flat along
+// the ground over a short hot ground patch, a few stretched flame tongues (white-yellow, orange, dull red, soot) or
+// frost-vapour jets, a spray of sparks or glints, faceted debris chips that arc under gravity and bounce, low dust kicked
+// out along the ground, and smoke or frost mist; the hits run on for over a second and
 // their smoke merges into a low haze that hangs and drifts for seconds over a field of small scorch or frost marks.
 // How it lands where it falls: a hidden spotter particle is placed at a random point of the area; on birth it releases
 // the round, thrown straight up and hidden until the apex, falling back onto the spotter; on death (exactly the flight
@@ -26,7 +27,7 @@ const SHOW = 0.52;
 /** Launch times (s after T_TRAVEL): uneven, so the hits come as a ragged barrage. */
 const LAUNCH = [0, 0.07, 0.16, 0.22, 0.3, 0.41, 0.46, 0.55, 0.63, 0.7, 0.74, 0.83, 0.92, 1.0, 1.06, 1.15, 1.24, 1.35];
 /** Radius of the struck area (m). */
-const AREA = 1.3;
+const AREA = 1.15;
 
 const T_TRAVEL = 0.3;
 const T_IMPACT = T_TRAVEL + FLIGHT;
@@ -36,7 +37,7 @@ const END = 5.0;
 
 const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
   const fire = el === 'fire';
-  const smoke = fire ? '#5e5650' : '#5a7084';
+  const smoke = fire ? '#5e5650' : '#42566a';
   const fall = (c: Gradient): Gradient => [{ t: 0, color: c[0]!.color, a: 0 }, { t: SHOW - 0.01, color: c[0]!.color, a: 0 }, ...c.map((k) => ({ ...k, t: SHOW + k.t * (1 - SHOW) }))];
   return {
     spotter: g([[0, '#000000', 0], [1, '#000000', 0]]),
@@ -52,17 +53,21 @@ const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
       : g([[0, '#9ab8c8', 0], [0.08, '#8eacbe', 0.75], [0.6, '#8aa0ae', 0.45], [1, '#8aa0ae', 0]]),
     // The rounds.
     round: fall(fire ? g([[0, '#ffffff', 1], [1, p[4], 1]]) : g([[0, '#ffffff', 1], [1, p[4], 1]])),
-    round_trail: fall(fire ? g([[0, '#ff9a50', 0.95], [1, '#ff9a50', 0.95]]) : g([[0, '#4aa8d4', 0.95], [1, '#4aa8d4', 0.95]])),
+    round_trail: fall(fire ? g([[0, '#ffb070', 1], [1, '#ffb070', 1]]) : g([[0, '#8ad0f0', 1], [1, '#8ad0f0', 1]])),
     // The hits.
-    hit_flash: fire ? g([[0, '#ffffff', 1], [0.4, p[4], 0.85], [1, p[3], 0]]) : g([[0, '#ffffff', 1], [0.4, p[4], 0.85], [1, p[3], 0]]),
+    hit_flash: g([[0, '#ffffff', 1], [0.35, p[4], 1], [1, p[3], 0]]),
+    hit_glow: g([[0, p[3], 0.8], [0.3, p[2], 0.5], [1, p[1], 0]]),
     hit_fire: fire
-      ? g([[0, p[4], 0], [0.04, p[4], 1], [0.18, p[3], 1], [0.38, '#d07a38', 0.95], [0.58, '#8a3a1c', 0.8], [0.8, '#3e302a', 0.55], [1, '#3e302a', 0]])
-      : g([[0, '#ffffff', 0], [0.04, '#ffffff', 1], [0.2, p[4], 0.95], [0.42, p[3], 0.85], [0.65, '#8ab8d0', 0.65], [0.85, '#7890a0', 0.4], [1, '#7890a0', 0]]),
+      ? g([[0, p[4], 1], [0.15, p[3], 1], [0.4, '#e0702a', 0.95], [0.7, '#8a3a1c', 0.7], [1, '#3e302a', 0]])
+      : g([[0, '#ffffff', 1], [0.2, p[4], 0.95], [0.5, p[3], 0.8], [0.8, '#8ab8d0', 0.5], [1, '#7890a0', 0]]),
+    hit_dust: fire
+      ? g([[0, '#8a7666', 0], [0.05, '#7a685a', 0.8], [0.4, '#6a5e56', 0.5], [1, '#6a5e56', 0]])
+      : g([[0, '#8aa4b8', 0], [0.05, '#7a96ac', 0.85], [0.4, '#6a8498', 0.55], [1, '#6a8498', 0]]),
     hit_sparks: fire
       ? g([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]])
       : g([[0, '#ffffff', 1], [0.2, p[3], 1], [0.6, '#7ec4e0', 0.95], [1, p[2], 0]]),
     hit_chips: fire
-      ? g([[0, p[3], 1], [0.12, '#6a4030', 1], [0.35, '#3a2e28', 1], [0.85, '#3a2e28', 1], [1, '#3a2e28', 0]])
+      ? g([[0, '#d08040', 1], [0.12, '#6a4030', 1], [0.35, '#3a2e28', 1], [0.85, '#3a2e28', 1], [1, '#3a2e28', 0]])
       : g([[0, '#ffffff', 1], [0.2, '#c8ecf8', 1], [0.6, '#8cc6e0', 1], [0.9, p[2], 0.9], [1, p[2], 0]]),
     hit_smoke: g([[0, smoke, 0], [0.06, smoke, 0.7], [0.5, smoke, 0.5], [1, smoke, 0]]),
     hit_mark: fire
@@ -73,6 +78,8 @@ const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
 };
 const ELEMENTS = { fire: look(RAMPS.fire, 'fire'), ice: look(RAMPS.ice, 'ice') };
 
+/** Chip mesh: a small three-sided pyramid, so each chip shows hard facets and turns a different face to the camera. */
+const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, height: 0.8, segments: 3 };
 const once = { loop: false, rate: 0, speed: 0 } as const;
 /** A hit layer: released by the spotter where the round lands. */
 const hit = { sub: true, anchor: 'target' as const, loop: false, rate: 0, space: 'world' as const };
@@ -93,17 +100,17 @@ const emitters: Emitter[] = [
   },
   {
     // The flare's plume: a thin wisp leaning in the wind.
-    id: 'flare_smoke', phase: 'telegraph', anchor: 'target', loop: true, rate: 18, bursts: [], maxParticles: 50, speed: [0.05, 0.15],
-    lifetime: [1.8, 2.3], size: [0.28, 0.36], rotation: [0, 360], shape: { type: 'sphere', radius: 0.05 }, space: 'world',
+    id: 'flare_smoke', phase: 'telegraph', anchor: 'target', loop: true, rate: 10, bursts: [], maxParticles: 30, speed: [0.05, 0.15],
+    lifetime: [1.6, 2.0], size: [0.2, 0.26], rotation: [0, 360], shape: { type: 'sphere', radius: 0.05 }, space: 'world',
     velocity: [0.25, 0.9, 0], colorOverLifetime: [], noise: { strength: 0.15, frequency: 1, scrollSpeed: 0.4, octaves: 2 },
     sizeOverLifetime: [[0, 0.5], [1, 2.6]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
   },
   {
     // Smoke or frost mist off each hit; they merge into a low haze over the area.
-    id: 'hit_smoke', ...hit, maxParticles: 60, bursts: [{ time: 0.04, count: 3 }], speed: [0.3, 0.7],
-    lifetime: [2.0, 2.5], size: [0.6, 0.85], rotation: [0, 360], shape: { type: 'sphere', radius: 0.15 },
-    velocity: [0.15, 0.35, -0.15], colorOverLifetime: [], noise: { strength: 0.2, frequency: 0.7, scrollSpeed: 0.3, octaves: 2 },
+    id: 'hit_smoke', ...hit, maxParticles: 60, bursts: [{ time: 0.15, count: 2 }], speed: [0.3, 0.7],
+    lifetime: [2.0, 2.5], size: [0.5, 0.7], rotation: [0, 360], shape: { type: 'sphere', radius: 0.15 },
+    velocity: [0.15, 0.35, -0.2], colorOverLifetime: [], noise: { strength: 0.2, frequency: 0.7, scrollSpeed: 0.3, octaves: 2 },
     sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.5]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
   },
@@ -125,6 +132,8 @@ const emitters: Emitter[] = [
       { trigger: 'birth', emitter: 'round' },
       { trigger: 'death', emitter: 'hit_mark' },
       { trigger: 'death', emitter: 'hit_smoke' },
+      { trigger: 'death', emitter: 'hit_glow' },
+      { trigger: 'death', emitter: 'hit_dust' },
       { trigger: 'death', emitter: 'hit_fire' },
       { trigger: 'death', emitter: 'hit_chips' },
       { trigger: 'death', emitter: 'hit_sparks' },
@@ -135,15 +144,15 @@ const emitters: Emitter[] = [
   {
     // A short ribbon behind each round: flame (fire) or frost vapour (ice), cooling toward its tail.
     id: 'round_trail', ...hit, maxParticles: 24, bursts: [{ time: 0, count: 1 }], speed: 0,
-    lifetime: FLIGHT, size: 0.2, shape: { type: 'point' }, velocity: [0, V0, 0], gravity: G, colorOverLifetime: [],
-    trail: { lifetime: 0.12, width: [[0, 0.1], [0.2, 0.8], [0.6, 0.5], [1, 0]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 0.3, color: '#d0d0d0', a: 0.8 }, { t: 0.7, color: '#7a7a7a', a: 0.4 }, { t: 1, color: '#404040', a: 0 }], minVertexDistance: 0 },
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.2 },
+    lifetime: FLIGHT, size: 0.045, shape: { type: 'point' }, velocity: [0, V0, 0], gravity: G, colorOverLifetime: [],
+    trail: { lifetime: 0.1, width: [[0, 1], [0.3, 0.7], [1, 0]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 0.3, color: '#d0d0d0', a: 0.8 }, { t: 0.7, color: '#7a7a7a', a: 0.4 }, { t: 1, color: '#404040', a: 0 }], minVertexDistance: 0 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.6 },
   },
   {
     // The round: a white-hot tracer stretched along its fall, the brightest point in the air.
     id: 'round', ...hit, maxParticles: 24, bursts: [{ time: 0, count: 1 }], speed: 0,
-    lifetime: FLIGHT, size: 0.09, shape: { type: 'point' }, velocity: [0, V0, 0], gravity: G, colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'additive', intensity: 2.6, order: 2 },
+    lifetime: FLIGHT, size: 0.06, shape: { type: 'point' }, velocity: [0, V0, 0], gravity: G, colorOverLifetime: [],
+    render: { mode: 'stretched', stretch: 0.03, texture: 'spark', blend: 'additive', intensity: 3, order: 2 },
   },
   {
     // The flare itself: a small sputtering hot point on the ground.
@@ -154,34 +163,49 @@ const emitters: Emitter[] = [
   },
   // ---- the hits ----
   {
-    // A small burst per hit: a few flame licks (fire) or frost-vapour licks (ice) thrown up and out, cooling as they rise.
-    id: 'hit_fire', ...hit, maxParticles: 90, bursts: [{ time: 0, count: 2 }, { time: 0.05, count: 2 }], speed: [0.15, 0.45],
-    lifetime: [0.6, 0.9], size: [0.55, 0.8], rotation: [0, 360], shape: { type: 'sphere', radius: 0.12 },
-    velocity: [0.05, 0.8, 0], gravity: -0.4, colorOverLifetime: [], sizeOverLifetime: [[0, 0.45], [0.2, 1], [1, 1.4]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.15, material: 'flame', order: 1 },
+    // Ground glow under each hit: a short hot patch lying on the ground (never a disc in the air).
+    id: 'hit_glow', ...hit, maxParticles: 24, bursts: [{ time: 0, count: 1 }], speed: 0,
+    lifetime: 0.2, size: [0.55, 0.75], rotation: [0, 360], shape: { type: 'point' }, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.1]],
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.2, material: 'glow', order: -1 },
   },
   {
-    // Dirt chips (fire) or ice splinters (ice): short slivers thrown up, falling and bouncing once.
-    id: 'hit_chips', ...hit, maxParticles: 140, bursts: [{ time: 0, count: 6 }], speed: [0.8, 1.7],
-    lifetime: [0.8, 1.1], size: [0.05, 0.09], rotation: [0, 360], shape: { type: 'sphere', radius: 0.08 },
-    velocity: [0, 2.2, -0.4], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.55, lifetimeLoss: 0.4 },
+    // Flame tongues (fire) or vapour jets (ice): a few short licks thrown up and out, stretched along their flight.
+    id: 'hit_fire', ...hit, maxParticles: 120, bursts: [{ time: 0, count: 8 }], speed: [1.0, 2.2],
+    lifetime: [0.22, 0.4], size: [0.14, 0.22], shape: { type: 'sphere', radius: 0.05 },
+    velocity: [0, 1.6, 0], gravity: 4, colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.3]],
+    render: { mode: 'stretched', stretch: 0.09, texture: 'soft_circle', blend: 'alpha', intensity: 1.4, material: 'flame', order: 1 },
+  },
+  {
+    // Dust kicked out low along the ground around the hit, settling into the haze.
+    id: 'hit_dust', ...hit, maxParticles: 100, bursts: [{ time: 0.02, count: 4 }], speed: [0.45, 0.75],
+    lifetime: [0.6, 0.9], size: [0.26, 0.36], rotation: [0, 360], shape: { type: 'circle', radius: 0.08 },
+    velocity: [0, 0.25, 0], colorOverLifetime: [], noise: { strength: 0.2, frequency: 0.9, scrollSpeed: 0.3, octaves: 2 },
+    sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.5]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
+  },
+  {
+    // Debris (fire: dirt and stone; ice: ice chunks): small hard-faceted chips thrown up, arcing down and bouncing.
+    id: 'hit_chips', ...hit, maxParticles: 160, bursts: [{ time: 0, count: 7 }], speed: [1.0, 2.0],
+    lifetime: [0.8, 1.1], size: [0.05, 0.09], rotation3d: [[0, 360], [0, 360], [0, 360]], shape: { type: 'sphere', radius: 0.06 },
+    velocity: [0, 2.6, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0.3 },
     colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.85, 0.9], [1, 0.4]],
-    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'mesh', mesh: CHIP, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
     // Sparks (fire) or glints (ice): a dense, uneven spray of short streaks arcing down.
-    id: 'hit_sparks', ...hit, maxParticles: 300, bursts: [{ time: 0, count: 12 }], speed: [1.0, 2.5],
-    lifetime: [0.3, 0.6], size: [0.02, 0.035], shape: { type: 'sphere', radius: 0.05 },
-    velocity: [0.3, 2.2, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.35, dampen: 0.45, lifetimeLoss: 0.3 },
+    id: 'hit_sparks', ...hit, maxParticles: 300, bursts: [{ time: 0, count: 12 }], speed: [1.5, 3.2],
+    lifetime: [0.25, 0.5], size: [0.02, 0.035], shape: { type: 'sphere', radius: 0.05 },
+    velocity: [0, 2.0, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.35, dampen: 0.45, lifetimeLoss: 0.3 },
     colorOverLifetime: [], sizeOverLifetime: [[0, 1], [1, 0.5]],
-    render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1.3, order: 1 },
+    render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 1.8, order: 1 },
   },
   {
-    // Hit flash: a ragged one-to-two-frame flare at the contact point.
-    id: 'hit_flash', ...hit, maxParticles: 24, bursts: [{ time: 0, count: 1 }], speed: 0,
-    lifetime: 0.09, size: [0.45, 0.62], rotation: [0, 360], shape: { type: 'point' }, velocity: [0, 0.4, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.8]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.4, material: 'glow', order: 2 },
+    // Hit flash: a sharp star of short rays shot out flat along the ground, gone in two frames.
+    id: 'hit_flash', ...hit, maxParticles: 160, bursts: [{ time: 0, count: 11 }], speed: [3, 5.5],
+    lifetime: [0.05, 0.09], size: [0.07, 0.11], shape: { type: 'circle', radius: 0.02 }, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [1, 0.6]],
+    render: { mode: 'stretched', stretch: 0.06, texture: 'spark', blend: 'additive', intensity: 2.4, order: 2 },
   },
 ];
 

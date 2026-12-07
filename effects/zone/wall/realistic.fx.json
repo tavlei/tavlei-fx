@@ -731,6 +731,50 @@
             "t": 1
           }
         ],
+        "flame_a": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.95,
+            "color": "#ffffff",
+            "t": 0.18
+          },
+          {
+            "a": 0.95,
+            "color": "#ffffff",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "flame_b": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#ffffff",
+            "t": 0.18
+          },
+          {
+            "a": 0.85,
+            "color": "#ffffff",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "flecks": [
           {
             "a": 0,
@@ -782,28 +826,6 @@
           {
             "a": 0,
             "color": "#a3200c",
-            "t": 1
-          }
-        ],
-        "glow": [
-          {
-            "a": 0,
-            "color": "#ee5a14",
-            "t": 0
-          },
-          {
-            "a": 0.3,
-            "color": "#ee5a14",
-            "t": 0.2
-          },
-          {
-            "a": 0.3,
-            "color": "#ee5a14",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#ee5a14",
             "t": 1
           }
         ],
@@ -1057,6 +1079,28 @@
             "t": 1
           }
         ],
+        "soot": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.42,
+            "color": "#ffffff",
+            "t": 0.15
+          },
+          {
+            "a": 0.3,
+            "color": "#ffffff",
+            "t": 0.55
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "tongue_a": [
           {
             "a": 0,
@@ -1064,12 +1108,12 @@
             "t": 0
           },
           {
-            "a": 0.95,
+            "a": 0,
             "color": "#ffffff",
             "t": 0.18
           },
           {
-            "a": 0.95,
+            "a": 0,
             "color": "#ffffff",
             "t": 0.7
           },
@@ -1086,12 +1130,12 @@
             "t": 0
           },
           {
-            "a": 0.8,
+            "a": 0,
             "color": "#ffffff",
             "t": 0.18
           },
           {
-            "a": 0.8,
+            "a": 0,
             "color": "#ffffff",
             "t": 0.7
           },
@@ -1832,6 +1876,50 @@
             "t": 1
           }
         ],
+        "flame_a": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.18
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "flame_b": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.18
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "flecks": [
           {
             "a": 0,
@@ -1883,28 +1971,6 @@
           {
             "a": 0,
             "color": "#2a6f9c",
-            "t": 1
-          }
-        ],
-        "glow": [
-          {
-            "a": 0,
-            "color": "#5ec4e6",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#5ec4e6",
-            "t": 0.2
-          },
-          {
-            "a": 0,
-            "color": "#5ec4e6",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#5ec4e6",
             "t": 1
           }
         ],
@@ -2151,6 +2217,18 @@
             "a": 0,
             "color": "#ffffff",
             "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "soot": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
           },
           {
             "a": 0,
@@ -2933,6 +3011,50 @@
             "t": 1
           }
         ],
+        "flame_a": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.18
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "flame_b": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.18
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "flecks": [
           {
             "a": 0,
@@ -2984,28 +3106,6 @@
           {
             "a": 0,
             "color": "#2a6a22",
-            "t": 1
-          }
-        ],
-        "glow": [
-          {
-            "a": 0,
-            "color": "#5ab83a",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#5ab83a",
-            "t": 0.2
-          },
-          {
-            "a": 0,
-            "color": "#5ab83a",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#5ab83a",
             "t": 1
           }
         ],
@@ -3252,6 +3352,18 @@
             "a": 0,
             "color": "#ffffff",
             "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "soot": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
           },
           {
             "a": 0,
@@ -4034,6 +4146,50 @@
             "t": 1
           }
         ],
+        "flame_a": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.18
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "flame_b": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.18
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "flecks": [
           {
             "a": 0,
@@ -4085,28 +4241,6 @@
           {
             "a": 0,
             "color": "#3f7a14",
-            "t": 1
-          }
-        ],
-        "glow": [
-          {
-            "a": 0,
-            "color": "#8cd41f",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#8cd41f",
-            "t": 0.2
-          },
-          {
-            "a": 0,
-            "color": "#8cd41f",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#8cd41f",
             "t": 1
           }
         ],
@@ -4353,6 +4487,18 @@
             "a": 0,
             "color": "#ffffff",
             "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "soot": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
           },
           {
             "a": 0,
@@ -5135,6 +5281,50 @@
             "t": 1
           }
         ],
+        "flame_a": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.18
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "flame_b": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.18
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "flecks": [
           {
             "a": 0,
@@ -5186,28 +5376,6 @@
           {
             "a": 0,
             "color": "#1650b0",
-            "t": 1
-          }
-        ],
-        "glow": [
-          {
-            "a": 0,
-            "color": "#2f8fe6",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#2f8fe6",
-            "t": 0.2
-          },
-          {
-            "a": 0,
-            "color": "#2f8fe6",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#2f8fe6",
             "t": 1
           }
         ],
@@ -5461,6 +5629,18 @@
             "t": 1
           }
         ],
+        "soot": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "tongue_a": [
           {
             "a": 0,
@@ -5677,11 +5857,11 @@
       ],
       "subEmitters": [
         {
-          "emitter": "glow",
+          "emitter": "tongue_a",
           "trigger": "death"
         },
         {
-          "emitter": "tongue_a",
+          "emitter": "flame_a",
           "trigger": "death"
         }
       ],
@@ -5729,11 +5909,11 @@
       ],
       "subEmitters": [
         {
-          "emitter": "glow",
+          "emitter": "tongue_a",
           "trigger": "death"
         },
         {
-          "emitter": "tongue_a",
+          "emitter": "flame_a",
           "trigger": "death"
         }
       ],
@@ -5788,6 +5968,14 @@
         {
           "emitter": "tongue_a",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "soot",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -5835,6 +6023,14 @@
       "subEmitters": [
         {
           "emitter": "tongue_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "soot",
           "trigger": "death"
         }
       ],
@@ -5887,11 +6083,11 @@
       ],
       "subEmitters": [
         {
-          "emitter": "glow",
+          "emitter": "tongue_a",
           "trigger": "death"
         },
         {
-          "emitter": "tongue_a",
+          "emitter": "flame_a",
           "trigger": "death"
         }
       ],
@@ -5939,11 +6135,11 @@
       ],
       "subEmitters": [
         {
-          "emitter": "glow",
+          "emitter": "tongue_a",
           "trigger": "death"
         },
         {
-          "emitter": "tongue_a",
+          "emitter": "flame_a",
           "trigger": "death"
         }
       ],
@@ -5998,6 +6194,14 @@
         {
           "emitter": "tongue_a",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "soot",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -6045,6 +6249,14 @@
       "subEmitters": [
         {
           "emitter": "tongue_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "soot",
           "trigger": "death"
         }
       ],
@@ -6097,11 +6309,11 @@
       ],
       "subEmitters": [
         {
-          "emitter": "glow",
+          "emitter": "tongue_a",
           "trigger": "death"
         },
         {
-          "emitter": "tongue_a",
+          "emitter": "flame_a",
           "trigger": "death"
         }
       ],
@@ -6149,11 +6361,11 @@
       ],
       "subEmitters": [
         {
-          "emitter": "glow",
+          "emitter": "tongue_a",
           "trigger": "death"
         },
         {
-          "emitter": "tongue_a",
+          "emitter": "flame_a",
           "trigger": "death"
         }
       ],
@@ -6208,6 +6420,14 @@
         {
           "emitter": "tongue_a",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "soot",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -6255,6 +6475,14 @@
       "subEmitters": [
         {
           "emitter": "tongue_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "soot",
           "trigger": "death"
         }
       ],
@@ -6307,11 +6535,11 @@
       ],
       "subEmitters": [
         {
-          "emitter": "glow",
+          "emitter": "tongue_a",
           "trigger": "death"
         },
         {
-          "emitter": "tongue_a",
+          "emitter": "flame_a",
           "trigger": "death"
         }
       ],
@@ -6359,11 +6587,11 @@
       ],
       "subEmitters": [
         {
-          "emitter": "glow",
+          "emitter": "tongue_a",
           "trigger": "death"
         },
         {
-          "emitter": "tongue_a",
+          "emitter": "flame_a",
           "trigger": "death"
         }
       ],
@@ -6418,6 +6646,14 @@
         {
           "emitter": "tongue_a",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "soot",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -6465,6 +6701,14 @@
       "subEmitters": [
         {
           "emitter": "tongue_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "soot",
           "trigger": "death"
         }
       ],
@@ -6517,11 +6761,11 @@
       ],
       "subEmitters": [
         {
-          "emitter": "glow",
+          "emitter": "tongue_a",
           "trigger": "death"
         },
         {
-          "emitter": "tongue_a",
+          "emitter": "flame_a",
           "trigger": "death"
         }
       ],
@@ -6569,11 +6813,11 @@
       ],
       "subEmitters": [
         {
-          "emitter": "glow",
+          "emitter": "tongue_a",
           "trigger": "death"
         },
         {
-          "emitter": "tongue_a",
+          "emitter": "flame_a",
           "trigger": "death"
         }
       ],
@@ -6628,6 +6872,14 @@
         {
           "emitter": "tongue_a",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "soot",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -6675,6 +6927,14 @@
       "subEmitters": [
         {
           "emitter": "tongue_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_a",
+          "trigger": "death"
+        },
+        {
+          "emitter": "soot",
           "trigger": "death"
         }
       ],
@@ -6729,6 +6989,10 @@
         {
           "emitter": "tongue_b",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -6776,6 +7040,10 @@
       "subEmitters": [
         {
           "emitter": "tongue_b",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
           "trigger": "death"
         }
       ],
@@ -6830,6 +7098,10 @@
         {
           "emitter": "tongue_b",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -6877,6 +7149,10 @@
       "subEmitters": [
         {
           "emitter": "tongue_b",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
           "trigger": "death"
         }
       ],
@@ -6931,6 +7207,10 @@
         {
           "emitter": "tongue_b",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -6978,6 +7258,10 @@
       "subEmitters": [
         {
           "emitter": "tongue_b",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
           "trigger": "death"
         }
       ],
@@ -7032,6 +7316,10 @@
         {
           "emitter": "tongue_b",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -7079,6 +7367,10 @@
       "subEmitters": [
         {
           "emitter": "tongue_b",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
           "trigger": "death"
         }
       ],
@@ -7133,6 +7425,10 @@
         {
           "emitter": "tongue_b",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -7180,6 +7476,10 @@
       "subEmitters": [
         {
           "emitter": "tongue_b",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
           "trigger": "death"
         }
       ],
@@ -7234,6 +7534,10 @@
         {
           "emitter": "tongue_b",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -7281,6 +7585,10 @@
       "subEmitters": [
         {
           "emitter": "tongue_b",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
           "trigger": "death"
         }
       ],
@@ -7335,6 +7643,10 @@
         {
           "emitter": "tongue_b",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -7382,6 +7694,10 @@
       "subEmitters": [
         {
           "emitter": "tongue_b",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
           "trigger": "death"
         }
       ],
@@ -7436,6 +7752,10 @@
         {
           "emitter": "tongue_b",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -7483,6 +7803,10 @@
       "subEmitters": [
         {
           "emitter": "tongue_b",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
           "trigger": "death"
         }
       ],
@@ -7537,6 +7861,10 @@
         {
           "emitter": "tongue_b",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -7584,6 +7912,10 @@
       "subEmitters": [
         {
           "emitter": "tongue_b",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
           "trigger": "death"
         }
       ],
@@ -7638,6 +7970,10 @@
         {
           "emitter": "tongue_b",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -7686,6 +8022,10 @@
         {
           "emitter": "tongue_b",
           "trigger": "death"
+        },
+        {
+          "emitter": "flame_b",
+          "trigger": "death"
         }
       ],
       "velocity": [
@@ -7705,72 +8045,16 @@
       "colorOverLifetime": [
         {
           "a": 0,
-          "color": "#ee5a14",
-          "t": 0
-        },
-        {
-          "a": 0.3,
-          "color": "#ee5a14",
-          "t": 0.2
-        },
-        {
-          "a": 0.3,
-          "color": "#ee5a14",
-          "t": 0.7
-        },
-        {
-          "a": 0,
-          "color": "#ee5a14",
-          "t": 1
-        }
-      ],
-      "id": "glow",
-      "lifetime": [
-        1,
-        1.35
-      ],
-      "loop": false,
-      "maxParticles": 20,
-      "rate": 0,
-      "render": {
-        "blend": "additive",
-        "intensity": 1,
-        "mode": "billboard",
-        "order": -1,
-        "texture": "soft_circle"
-      },
-      "shape": {
-        "type": "point"
-      },
-      "size": [
-        0.85,
-        1
-      ],
-      "space": "world",
-      "speed": 0,
-      "sub": true
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
           "color": "#ffffff",
           "t": 0
         },
         {
-          "a": 0.95,
+          "a": 0,
           "color": "#ffffff",
           "t": 0.18
         },
         {
-          "a": 0.95,
+          "a": 0,
           "color": "#ffffff",
           "t": 0.7
         },
@@ -7857,12 +8141,12 @@
           "t": 0
         },
         {
-          "a": 0.8,
+          "a": 0,
           "color": "#ffffff",
           "t": 0.18
         },
         {
-          "a": 0.8,
+          "a": 0,
           "color": "#ffffff",
           "t": 0.7
         },
@@ -7931,6 +8215,284 @@
       "velocity": [
         0,
         0.08,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0.95,
+          "color": "#ffffff",
+          "t": 0.18
+        },
+        {
+          "a": 0.95,
+          "color": "#ffffff",
+          "t": 0.7
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "flame_a",
+      "lifetime": [
+        1,
+        1.35
+      ],
+      "loop": false,
+      "maxParticles": 40,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.35,
+        "material": "flame",
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/flipbooks/k6lite/fire_torch_a_s702.png"
+        }
+      },
+      "rotation": [
+        -5,
+        5
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": [
+        0.8,
+        0.95
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.55
+        ],
+        [
+          0.22,
+          1
+        ],
+        [
+          1,
+          1.06
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 28.981,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      },
+      "velocity": [
+        0,
+        0.08,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0.85,
+          "color": "#ffffff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ffffff",
+          "t": 0.7
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "flame_b",
+      "lifetime": [
+        1,
+        1.35
+      ],
+      "loop": false,
+      "maxParticles": 40,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.35,
+        "material": "flame",
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/flipbooks/k6lite/fire_torch_a_s702.png"
+        }
+      },
+      "rotation": [
+        -5,
+        5
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": [
+        0.68,
+        0.82
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.55
+        ],
+        [
+          0.22,
+          1
+        ],
+        [
+          1,
+          1.06
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 28.981,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      },
+      "velocity": [
+        0,
+        0.08,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0.42,
+          "color": "#ffffff",
+          "t": 0.15
+        },
+        {
+          "a": 0.3,
+          "color": "#ffffff",
+          "t": 0.55
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "soot",
+      "lifetime": [
+        2.2,
+        2.8
+      ],
+      "loop": false,
+      "maxParticles": 40,
+      "noise": {
+        "frequency": 0.6,
+        "octaves": 2,
+        "scrollSpeed": 0.3,
+        "strength": 0.2
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "soot",
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/flipbooks/k6lite/smoke_column_r5_s704.png"
+        }
+      },
+      "rotation": [
+        -8,
+        8
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": [
+        0.55,
+        0.7
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.6
+        ],
+        [
+          1,
+          1.5
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 28.981,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      },
+      "velocity": [
+        0,
+        0.7,
         0
       ]
     },
@@ -8600,7 +9162,7 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 8,
+          "count": 23,
           "time": 0
         }
       ],
@@ -8636,14 +9198,14 @@
           "t": 1
         }
       ],
-      "gravity": -0.3,
+      "gravity": -0.2,
       "id": "embers_in",
       "lifetime": [
-        1,
-        1.3
+        0.9,
+        1.2
       ],
       "loop": true,
-      "maxParticles": 40,
+      "maxParticles": 100,
       "noise": {
         "frequency": 1.4,
         "octaves": 2,
@@ -8651,7 +9213,7 @@
         "strength": 0.8
       },
       "phase": "intro",
-      "rate": 16,
+      "rate": 45,
       "render": {
         "blend": "additive",
         "intensity": 1.8,
@@ -8668,12 +9230,12 @@
       ],
       "space": "world",
       "speed": [
-        0.165,
-        1.1
+        0.18,
+        1.2
       ],
       "velocity": [
         0,
-        1,
+        0.95,
         0
       ]
     },
@@ -8712,14 +9274,14 @@
           "t": 1
         }
       ],
-      "gravity": -0.3,
+      "gravity": -0.2,
       "id": "embers",
       "lifetime": [
-        1,
-        1.3
+        0.9,
+        1.2
       ],
       "loop": true,
-      "maxParticles": 40,
+      "maxParticles": 100,
       "noise": {
         "frequency": 1.4,
         "octaves": 2,
@@ -8727,7 +9289,7 @@
         "strength": 0.8
       },
       "phase": "loop",
-      "rate": 16,
+      "rate": 45,
       "render": {
         "blend": "additive",
         "intensity": 1.8,
@@ -8744,12 +9306,12 @@
       ],
       "space": "world",
       "speed": [
-        0.165,
-        1.1
+        0.18,
+        1.2
       ],
       "velocity": [
         0,
-        1,
+        0.95,
         0
       ]
     },
@@ -9575,6 +10137,73 @@
     }
   ],
   "materials": {
+    "flame": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
+          "node": "distortion",
+          "scale": 3.5,
+          "scroll": [
+            0,
+            -0.35
+          ],
+          "strength": 0.03
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#1a0504",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#4e1006",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#8e220a",
+              "t": 0.48
+            },
+            {
+              "a": 1,
+              "color": "#c84212",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#ea7a1e",
+              "t": 0.68
+            },
+            {
+              "a": 1,
+              "color": "#fbb446",
+              "t": 0.75
+            },
+            {
+              "a": 1,
+              "color": "#ffe2a0",
+              "t": 0.81
+            },
+            {
+              "a": 1,
+              "color": "#fff8ec",
+              "t": 1
+            }
+          ],
+          "input": "luma",
+          "node": "ramp"
+        },
+        {
+          "distance": 0.18,
+          "node": "soft"
+        }
+      ]
+    },
     "haze": {
       "nodes": [
         {
@@ -9661,6 +10290,39 @@
             {
               "a": 1,
               "color": "#463c37",
+              "t": 1
+            }
+          ],
+          "input": "luma",
+          "node": "ramp"
+        },
+        {
+          "distance": 0.3,
+          "node": "soft"
+        }
+      ]
+    },
+    "soot": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#0c0a0a",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#2e2826",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#5a5048",
               "t": 1
             }
           ],
