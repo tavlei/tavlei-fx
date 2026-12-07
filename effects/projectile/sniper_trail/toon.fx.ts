@@ -77,11 +77,11 @@ const seg = (top: number, bottom: number, height = SEG) =>
  * life each segment shrinks and drifts (`lift`: a per-group gravity, so groups part up/down slowly, not from birth),
  * then dies into a lobed vapour wisp that rises and fades: the rod breaks into a string of soft bits, never a pipe. */
 const GROUPS = [
-  { steps: [0], life: 0.5, top: 0.12, bottom: 0.66, len: 0.36, lift: -0.15 },
-  { steps: [1, 2, 3], life: 0.58, top: 0.72, bottom: 0.72, len: SEG, lift: -0.2 },
-  { steps: [4, 5, 6], life: 0.68, top: 0.86, bottom: 0.86, len: SEG, lift: 0.1 },
-  { steps: [7, 8, 9], life: 0.78, top: 1, bottom: 1, len: SEG, lift: -0.18 },
-  { steps: [10], life: 0.86, top: 1, bottom: 0.15, len: 0.36, lift: 0.08 },
+  { steps: [0], life: 0.5, top: 0.12, bottom: 0.5, len: 0.36, lift: 0 },
+  { steps: [1, 2, 3], life: 0.58, top: 0.5, bottom: 0.75, len: SEG, lift: 0 },
+  { steps: [4, 5, 6], life: 0.68, top: 0.75, bottom: 1, len: SEG, lift: 0 },
+  { steps: [7, 8, 9], life: 0.78, top: 1, bottom: 1, len: SEG, lift: 0 },
+  { steps: [10], life: 0.86, top: 1, bottom: 0.15, len: 0.36, lift: 0 },
 ] as const;
 /** One band of one group: a world-space segment per step, left where the round was. It snaps in thin right behind the
  * round (so the ribbon tapers to the head), holds its width (neighbours stay joined), then shrinks and drifts apart. */

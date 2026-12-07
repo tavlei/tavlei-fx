@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:47:57.249Z",
+  "critic": "opus",
+  "fxHash": "f1b9e2b64c4603b8c01428a4305d13a9d1c1999d5dd043f048c7a8d8172df864",
+  "key": {
+    "id": "muzzle/musket",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/musket",
+    "fixes": [
+      {
+        "change": "Drop the smoke value to mid grey (below the flash) and darken over life; keep the near-white only in f1",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Give f1-f2 a forward-pointing flash (cone or tongue out of the muzzle plus a small pan flash) and remove the outlined brown flower in f2",
+        "criterion": "readability",
+        "layer": "flash"
+      },
+      {
+        "change": "Cap the smoke growth after f6 and let it thin out by f12 instead of filling the frame",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "f1 is a cream lobed blob with an outlined inner cluster and no direction, and f2 is a cream ring around an outlined brown flower, which reads as a badge or cookie, not a muzzle blast. The smoke (f3-f12) is huge, blue-white and nearly as bright as the flash (f3-f5), so the outro out-shines the primary, and it keeps growing until it fills the frame (f9-f11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": false
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

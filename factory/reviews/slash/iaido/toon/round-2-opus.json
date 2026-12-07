@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-06T23:43:23.360Z",
+  "at": "2026-12-07T14:47:32.675Z",
   "critic": "opus",
-  "fxHash": "8fa11643b3d4f18d014b83cd73335c2e97092b45bd6dc295f8f284eb022161fd",
+  "fxHash": "082e7fb9ae9a95b71ff8d879a9a5489c8b3f761abf846b3a8eac69dce481ed25",
   "key": {
     "id": "slash/iaido",
     "style": "toon"
@@ -10,34 +10,23 @@
   "model": "opus",
   "result": {
     "effect_id": "slash/iaido",
-    "fixes": [
-      {
-        "change": "Frames 2-4 are three near-identical thin lines, so the hit has no peak: at frame 4 pop the sliver to about 2x thickness for 1-2 frames with a hard white core across its full length, then snap thin.",
-        "criterion": "timing_weight",
-        "layer": "flash"
-      },
-      {
-        "change": "Spray the sparks and dust from the frame 4 peak along the whole cut instead of starting them at frame 5 at one point.",
-        "criterion": "layering_richness",
-        "layer": "sparks"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6.8,
-    "notes": "The plate is gone: frames 4-5 are a thin tapered sliver and read as a cut on both backgrounds. But frames 2-4 barely change, so the draw has no impact beat; frame 4 adds only a thin white line and tiny sparks. Dust and sparks frames 5-12 are clean and staggered.",
+    "mean": 7.3,
+    "notes": "The cut is now a bold tapered blade with a near-white core and dark outline in frames 2-3, so it reads before the frame 4 flash. Debris and dust follow in frames 5-10, and everything ends by frame 11, with no pale ghosts on the light sheet.",
     "round": 2,
     "scores": {
       "layering_richness": 7,
-      "readability": 7,
-      "style_fidelity": 7,
+      "readability": 8,
+      "style_fidelity": 8,
       "technical": 7,
-      "timing_weight": 6,
+      "timing_weight": 7,
       "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
       {
-        "check": "<= 4 colour bands",
+        "check": "toon <= 4 colour bands",
         "ok": true
       },
       {
@@ -54,10 +43,18 @@
       },
       {
         "check": "scale pop present",
-        "ok": false
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 2
 }

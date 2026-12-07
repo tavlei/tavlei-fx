@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:49:38.412Z",
+  "critic": "opus",
+  "fxHash": "07d7cccad5fabaebb7cc4ba72ba20a893c92a87dd72b627da4754960b9526f09",
+  "key": {
+    "id": "weather/petals",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/petals",
+    "fixes": [
+      {
+        "change": "Seam density jump: frame 1 has about 35 petals, frame 12 about 25 and lower; use a constant spawn rate with prewarm so frames 12 and 1 match in count and spread.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Petals stay inside a central oval (frames 1-12) although the effect is screen-attached; spawn across the full screen, with a few large foreground petals.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "The pink crescent bits (e.g. frames 2, 4, 7, 9) are a second shape that reads as rings, not petals; make them curled petals of the same silhouette or drop them.",
+        "criterion": "timing_weight",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Petals are now larger and two-tone, readable on light too (frames 1-12). The loop still jumps in density from frame 12 to frame 1, and everything stays in a central oval. The crescent bits read as small rings (frames 2, 4, 7).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

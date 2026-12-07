@@ -2458,7 +2458,7 @@
       ],
       "gravity": 14,
       "id": "plank_o_0",
-      "lifetime": 1,
+      "lifetime": 0.85,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -2500,8 +2500,12 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
+        ],
+        [
+          0.75,
+          0.5
         ],
         [
           1,
@@ -2552,7 +2556,7 @@
       ],
       "gravity": 14,
       "id": "plankd_o_1",
-      "lifetime": 1,
+      "lifetime": 1.05,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -2594,8 +2598,12 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
+        ],
+        [
+          0.75,
+          0.5
         ],
         [
           1,
@@ -2646,7 +2654,7 @@
       ],
       "gravity": 14,
       "id": "plankd_o_2",
-      "lifetime": 1,
+      "lifetime": 1.25,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -2688,8 +2696,12 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
+        ],
+        [
+          0.75,
+          0.5
         ],
         [
           1,
@@ -2740,7 +2752,7 @@
       ],
       "gravity": 14,
       "id": "plank_o_3",
-      "lifetime": 1,
+      "lifetime": 0.95,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -2782,8 +2794,12 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
+        ],
+        [
+          0.75,
+          0.5
         ],
         [
           1,
@@ -2834,7 +2850,7 @@
       ],
       "gravity": 14,
       "id": "plank_0",
-      "lifetime": 1,
+      "lifetime": 0.85,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -2876,8 +2892,12 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
+        ],
+        [
+          0.75,
+          0.5
         ],
         [
           1,
@@ -2928,7 +2948,7 @@
       ],
       "gravity": 14,
       "id": "plankd_1",
-      "lifetime": 1,
+      "lifetime": 1.05,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -2970,8 +2990,12 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
+        ],
+        [
+          0.75,
+          0.5
         ],
         [
           1,
@@ -3022,7 +3046,7 @@
       ],
       "gravity": 14,
       "id": "plankd_2",
-      "lifetime": 1,
+      "lifetime": 1.25,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -3064,8 +3088,12 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
+        ],
+        [
+          0.75,
+          0.5
         ],
         [
           1,
@@ -3116,7 +3144,7 @@
       ],
       "gravity": 14,
       "id": "plank_3",
-      "lifetime": 1,
+      "lifetime": 0.95,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -3158,8 +3186,12 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
+        ],
+        [
+          0.75,
+          0.5
         ],
         [
           1,
@@ -3210,7 +3242,7 @@
       ],
       "gravity": 14,
       "id": "plank_c_0",
-      "lifetime": 1,
+      "lifetime": 0.85,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -3252,8 +3284,12 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
+        ],
+        [
+          0.75,
+          0.5
         ],
         [
           1,
@@ -3304,7 +3340,7 @@
       ],
       "gravity": 14,
       "id": "plankd_c_1",
-      "lifetime": 1,
+      "lifetime": 1.05,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -3346,8 +3382,12 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
+        ],
+        [
+          0.75,
+          0.5
         ],
         [
           1,
@@ -3398,7 +3438,7 @@
       ],
       "gravity": 14,
       "id": "plankd_c_2",
-      "lifetime": 1,
+      "lifetime": 1.25,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -3440,8 +3480,12 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
+        ],
+        [
+          0.75,
+          0.5
         ],
         [
           1,
@@ -3492,7 +3536,7 @@
       ],
       "gravity": 14,
       "id": "plank_c_3",
-      "lifetime": 1,
+      "lifetime": 0.95,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -3534,8 +3578,12 @@
           1
         ],
         [
-          0.85,
+          0.5,
           1
+        ],
+        [
+          0.75,
+          0.5
         ],
         [
           1,

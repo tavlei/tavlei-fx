@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:49:32.884Z",
+  "critic": "opus",
+  "fxHash": "df44c4453d96ba889cd2e63e330fc57ee5c1426e34124f66ad9ee5a40dc68bfb",
+  "key": {
+    "id": "movement/wading",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/wading",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Rings are thicker with a dark blue band and now read on light (frames 5-11); the big ring fades over frames 9-12 instead of popping. The white splash puff (frames 1-2, 5) is the brightest value. The puff shrinks fast from frame 2 to 3, still within a splash's snap.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

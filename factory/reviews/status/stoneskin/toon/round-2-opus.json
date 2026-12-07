@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:37:20.663Z",
+  "critic": "opus",
+  "fxHash": "db7f58f81abc550ec4f68b98408181f2bcb82be8b70e9a8d40935fe4403367f6",
+  "key": {
+    "id": "status/stoneskin",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/stoneskin",
+    "fixes": [
+      {
+        "change": "Every loop frames 11-12 burst into dark shards and dust puffs and frame 1 pops a full-size star in a ring over the plates; that is a pop at the loop seam. Remove the burst and ring from the loop (keep them for the apply one-shot), or shrink them to a small glint that grows and fades over 2-3 frames.",
+        "criterion": "technical",
+        "layer": "shatter burst (debris, dust puffs, flash ring)"
+      },
+      {
+        "change": "The glint that sweeps across the plates in frames 3-10 works; let it carry the loop alone and spread it evenly so frames 11-2 look like frames 3-10.",
+        "criterion": "timing_weight",
+        "layer": "glint"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The plates now persist through the whole loop and a glint moves across them in frames 3-10, readable on both sheets. The seam still has a burst: shards and dust puffs in frames 11-12 and a full-size star in a ring covering the plates in frame 1.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

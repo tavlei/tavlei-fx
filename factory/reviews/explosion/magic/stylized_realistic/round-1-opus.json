@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.596Z",
+  "critic": "opus",
+  "fxHash": "a776b37fc05e68cacb2a1686d72978c93188c151308be3bcdca7a81e77b2054b",
+  "key": {
+    "id": "explosion/magic",
+    "style": "stylized_realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/magic",
+    "fixes": [
+      {
+        "change": "Desaturate the neon magenta-violet radial burst (f2-f5) and keep one bright core value; every layer sits at the same saturated hue",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Give the burst a solid shaded body so it holds on the light bg, where f2-f6 wash out to pale pink haze",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the flat glowing ground ring (f2-f4) with a shaded energy shockwave and add a lingering shaded magic smoke",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "A white flash (f1) blooms into a neon violet radial streak burst with a flat ground ring (f2-f5), then breaks into pink motes that fade by f10. The burst is all one saturated hue with no shaded mass, and on the light bg it washes out to a pale pink haze (f2-f7).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 5
+    },
+    "style": "stylized_realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

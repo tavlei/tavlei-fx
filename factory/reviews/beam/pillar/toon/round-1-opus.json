@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-06T20:59:58.697Z",
+  "at": "2026-12-07T14:19:36.099Z",
   "critic": "opus",
-  "fxHash": "199c9aef9ba058a26d66589319e042002d371b4d4921dbdd38ba28163b85f327",
+  "fxHash": "aaf47bb8fecc2a61dc0090572f815dc74036dcb7702afc66e33cd8f5eb77c3d7",
   "key": {
     "id": "beam/pillar",
     "style": "toon"
@@ -12,37 +12,37 @@
     "effect_id": "beam/pillar",
     "fixes": [
       {
-        "change": "Remove the thin horizontal seam line across the column at target height (frames 5-11): overlap or merge the two column segments so no edge is drawn there; also keep the whole column (sleeve and ground glow) at least ~15% of frame width from the right edge or centre it (frames 3-12 sit at x~0.6-0.85).",
+        "change": "Frames 6-12 the inner column fills with blotchy holes and frames 11-12 dissolve into a ragged column of specks; end the pillar by narrowing the cylinder to a line and retracting it upward over frames 10-12, no hole dissolve.",
         "criterion": "technical",
-        "layer": "core / column shells"
+        "layer": "pillar core"
       },
       {
-        "change": "Replace the smeared ghost-copy crown with soft vertical streaks and grey/black stains (frames 3-11, worst on dark) by one hard-stepped flame/tooth mask cut in 2 bands; no stacked semi-transparent copies.",
+        "change": "The ground ring in frames 1-2 and 4-6 has a soft blurred glow, white on the light sheet; make it a hard 2-band ring with a dark outline.",
         "criterion": "style_fidelity",
-        "layer": "column crown (top ragged edge)"
+        "layer": "ground ring glow"
       },
       {
-        "change": "On light bg the outer sleeve turns a grey-brown haze (light frames 10-11) and the white core and fading remnants vanish (light frames 1-2 beam, 11-12 near invisible): give the dissolving sleeve a saturated gold band (not desaturated grey) and keep the dark 1-2 px outline on the core through the dissolve so it reads on light until the last frame.",
-        "criterion": "readability",
-        "layer": "outer sleeve + core on light bg"
+        "change": "The frame 3 white cylinder is the right flash; keep the brightest value in the core band afterward and keep the outer shell a darker gold so the core stays brightest in frames 4-9.",
+        "criterion": "value_colour",
+        "layer": "flash"
       }
     ],
-    "light_bg_ok": false,
-    "mean": 6.2,
-    "notes": "Dark read is strong: thin telegraph beam and ring (frames 1-2), full-white flash (3), gold column with rings and sparks (4-5), stepped noise dissolve (9-12) with layers dying at different times. Faults: a seam line crosses the column at target height (frames 5-11), the crown is a smeared ghost-copy gradient with grey/black streaks (frames 3-11), the column sits near the right edge with a detached orb far left (frames 1-2), and on light the sleeve goes grey-brown and the white parts disappear (light frames 1-2, 10-12).",
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "A thin telegraph line (frames 1-2), a big white flash cylinder in frame 3 and a crowned gold pillar in frames 4-9 read well on both sheets. The core breaks into holes from frame 6 and the pillar ends as a speckled ragged column in frames 11-12; the ground ring glow is soft.",
     "round": 1,
     "scores": {
       "layering_richness": 7,
-      "readability": 6,
+      "readability": 8,
       "style_fidelity": 6,
       "technical": 5,
       "timing_weight": 7,
-      "value_colour": 6
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
       {
-        "check": "<= 4 colour bands",
+        "check": "toon <= 4 colour bands",
         "ok": true
       },
       {
@@ -55,18 +55,18 @@
       },
       {
         "check": "no smooth gradient cores",
-        "ok": false
+        "ok": true
       },
       {
         "check": "scale pop present",
         "ok": true
       },
       {
-        "check": "all: intensity tier fits gameplay impact",
+        "check": "idle/basic does not out-shine damage",
         "ok": true
       },
       {
-        "check": "all: desaturated, primary still brightest",
+        "check": "primary brightest when desaturated",
         "ok": true
       }
     ],

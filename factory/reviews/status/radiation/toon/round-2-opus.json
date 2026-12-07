@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:37:18.019Z",
+  "critic": "opus",
+  "fxHash": "8acbefd8e9732631f25dad5bdb4b1438dc9300865159e9fd05b93eed60152688",
+  "key": {
+    "id": "status/radiation",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/radiation",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "The disc keeps a constant size across frames 11-12-1-2, so the loop no longer collapses, and the outer bands stay saturated green with a dark outline on the light sheet. The pulse ring grows over frames 2-4; the small star in the core in frame 1 is a mild per-loop accent.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

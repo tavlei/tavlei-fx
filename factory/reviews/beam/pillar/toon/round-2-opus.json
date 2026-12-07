@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-06T21:40:09.970Z",
+  "at": "2026-12-07T14:47:26.330Z",
   "critic": "opus",
-  "fxHash": "2ee63144062116c747ed731ca3154608f9fe1431060affc8b424be85a8155b6f",
+  "fxHash": "94d5ad9cbdff456798359e974028738b91168cbcc68e0058377979778e6a2356",
   "key": {
     "id": "beam/pillar",
     "style": "toon"
@@ -10,34 +10,23 @@
   "model": "opus",
   "result": {
     "effect_id": "beam/pillar",
-    "fixes": [
-      {
-        "change": "The full-width gold sleeve and its crown vanish in one step between frames 10 and 11 (the column drops from full height/width to the thin core): give the sleeve and crown their own stepped dissolve or a 2-3 frame shrink that starts at frame 9-10, ahead of the core dissolve, so they leave before the core without a pop.",
-        "criterion": "technical",
-        "layer": "outer sleeve + crown"
-      },
-      {
-        "change": "The crown is a flat, rigid comb of straight rectangular strips cut square across the top of the sleeve and identical in frames 4-10 (reads as a barcode or organ pipes, not light): make the teeth taper to points or flame tongues along the cylinder's curved top edge, and step them up and down on twos during the hold.",
-        "criterion": "style_fidelity",
-        "layer": "crown"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6.7,
-    "notes": "All three round 1 faults are fixed: no seam across the column (frames 5-10), the column is centred with no stray orb (frames 1-2), and on light the sleeve stays flat gold with the dark core outline to the end (light frames 9-12). New and remaining faults: the sleeve and crown pop off in one step between frames 10 and 11, and the crown is a static square-cut comb of strips across frames 4-10 that does not read as toon light.",
+    "mean": 7.2,
+    "notes": "The hole dissolve is gone: the pillar narrows and retracts to a sliver over frames 10-12, and the ground ring is now hard-banded on both sheets. The frame 3 sleeve, half white and half pale gold, reads as the flash; a small soft glow spot at the base in frames 10-11 is minor.",
     "round": 2,
     "scores": {
       "layering_richness": 7,
-      "readability": 7,
-      "style_fidelity": 6,
-      "technical": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
       "timing_weight": 7,
       "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
       {
-        "check": "<= 4 colour bands",
+        "check": "toon <= 4 colour bands",
         "ok": true
       },
       {
@@ -57,15 +46,15 @@
         "ok": true
       },
       {
-        "check": "all: intensity tier fits gameplay impact",
+        "check": "idle/basic does not out-shine damage",
         "ok": true
       },
       {
-        "check": "all: desaturated, primary still brightest",
+        "check": "primary brightest when desaturated",
         "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 2
 }

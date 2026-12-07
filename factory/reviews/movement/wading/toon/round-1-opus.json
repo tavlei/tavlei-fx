@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:55:50.525Z",
+  "critic": "opus",
+  "fxHash": "b99c64c99d82c8012e39c98975361bd50848209ed1b25cfa6506498696e5bbc5",
+  "key": {
+    "id": "movement/wading",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/wading",
+    "fixes": [
+      {
+        "change": "Peak coverage is under 1% on light: ripple rings in frames 5-11 are thin pale blue and fade to near-invisible on the light sheet (frames 9-11); thicken the ring ~1.5x and add a darker blue outer band so it reads on light.",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "Frame 2->3: the big splash puff disappears in one step leaving loose blobs; shrink it over 2-3 frames. Same for the large left ring, frame 7 visible, frame 8 gone.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Add a small upward splash crown (3-5 teardrop droplets arcing up and falling back) on each step instead of tiny static dots in frames 3-4 and 6-7.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "Rings and crescent read on dark (frames 5-8) but are faint on light (frames 9-11). The splash puff of frame 2 is gone by frame 3 and the left ring of frame 7 vanishes by frame 8. Effect is very small for a movement cue.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

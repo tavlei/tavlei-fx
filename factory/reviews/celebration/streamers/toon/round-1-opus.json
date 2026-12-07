@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:37:51.877Z",
+  "critic": "opus",
+  "fxHash": "993ee60a8eb9a3361d38e2b9e542cdb1e8f780f967195a79bb9e939af907263f",
+  "key": {
+    "id": "celebration/streamers",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "celebration/streamers",
+    "fixes": [
+      {
+        "change": "Frames 3->4: the thin burst streaks vanish and the full set of curls appears at the top in one step, and frames 11->12 the whole set drops to one curl; spawn the curls out of the streak tips over frames 3-4 (streaks shorten as curls grow), and fade or shrink the curls over frames 10-12.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Frame 3 burst is hairline streaks, weaker than frame 2 and nearly invisible on light; make the launch streaks 2-3x thicker tapered ribbons with a dark outline band so the pop reads, and so they read as streamers (long wavy ribbons), not only C-curls.",
+        "criterion": "readability",
+        "layer": "trail"
+      },
+      {
+        "change": "Frames 5-11 the curls hang at nearly the same height; give them gravity with flutter (sway and slow fall over frames 5-12) and a spin so the celebration has motion; keep the yellow (warmest) piece the brightest and make cyan/pink one band lower so three hues do not compete.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6,
+    "notes": "Launch flash (frame 2) reads, but the burst streaks in frame 3 are thin and the curls pop in at frame 4 and nearly all vanish between frames 11 and 12. Curls hang in place over frames 5-11 instead of falling and fluttering. Cyan, pink and yellow compete at equal strength, and on light frame 3 is almost invisible.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

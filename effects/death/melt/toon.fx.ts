@@ -1,7 +1,8 @@
-// death/melt, toon (fire, poison; basic): a unit melts away. A humanoid stand-in (legs, a torso, broad shoulders, arms
-// and a round head over a neck gap; one dark outline under one body band) heats from the feet up (anticipation). Then
-// it sinks steadily: every part only goes down and spreads, the head drops into the shoulders, the arms slide down and
-// out, drips run down its sides and spatter flies (impact), while a lobed puddle grows out from its feet. The body ends
+// death/melt, toon (fire, poison; basic): a unit melts away. A humanoid stand-in built as one overlapping silhouette
+// (legs, a torso, shoulders, arms hugging the torso and a head sunk into the shoulders; one dark outline under one body
+// band of a single colour, so no inner seams) flares hot (anticipation). Then it sinks steadily into one mound: every
+// part only goes down, the head drops into the shoulders, the arms run down and in to melt into the torso, drips run
+// down its sides and spatter flies (impact), while a lobed puddle with a hot near-white edge grows out from its feet. The body ends
 // as lumps in the pool and steps out; the puddle steams (fire: light steam and embers; poison: pale gas and bubbles)
 // and shrinks away last (linger, dissipation). The stand-in is part of the preview: in a game the figure layers are
 // the fallback when the unit has no melt shader of its own. Basic tier: small, low saturation. Numbers are art, tuned
@@ -62,15 +63,16 @@ const sink = (d: number, r = 0.6): [number, number] => {
   return [-v0, -((1 - r) * v0) / PART_LIFE];
 };
 const PARTS: Part[] = [
-  ...([-1, 1] as const).map((sx): Part => ({ id: `leg_${sx > 0 ? 'r' : 'l'}`, at: [0.13 * sx, 0, 0], w: 0.2, v: [0, -DRIFT, 0], g: -DRIFT / PART_LIFE, stretch: 0.44 / DRIFT, spread: 1.7, heat: 0.02 })),
-  { id: 'torso', at: [0, 0.56, 0.01], w: 0.46, v: [0, sink(0.72)[0], 0], g: sink(0.72)[1], stretch: 0.3, spread: 1.05, heat: 0.12 },
-  ...([-1, 1] as const).map((sx): Part => ({ id: `shoulder_${sx > 0 ? 'r' : 'l'}`, at: [0.21 * sx, 1.22, 0.02], w: 0.34, v: [0.12 * sx, sink(1.12)[0], 0], g: sink(1.12)[1], spread: 1.3, heat: 0.24 })),
-  ...([-1, 1] as const).map((sx): Part => ({ id: `arm_${sx > 0 ? 'r' : 'l'}`, at: [0.4 * sx, 0.72, 0.03], w: 0.16, v: [0.16 * sx, sink(0.6)[0], 0], g: sink(0.6)[1], stretch: 0.3, spread: 1.4, heat: 0.24 })),
-  { id: 'head', at: [0, 1.68, 0.02], w: 0.36, v: [0, sink(1.55)[0], 0], g: sink(1.55)[1], spread: 1.1, heat: 0.34 },
+  ...([-1, 1] as const).map((sx): Part => ({ id: `leg_${sx > 0 ? 'r' : 'l'}`, at: [0.1 * sx, 0, 0], w: 0.22, v: [0, -DRIFT, 0], g: -DRIFT / PART_LIFE, stretch: 0.44 / DRIFT, spread: 1.8, heat: 0.08 })),
+  { id: 'torso', at: [0, 0.5, 0.01], w: 0.5, v: [0, sink(0.62)[0], 0], g: sink(0.62)[1], stretch: 0.32, spread: 1.25, heat: 0.08 },
+  ...([-1, 1] as const).map((sx): Part => ({ id: `shoulder_${sx > 0 ? 'r' : 'l'}`, at: [0.17 * sx, 1.18, 0.02], w: 0.34, v: [-0.08 * sx, sink(1.12)[0], 0], g: sink(1.12)[1], spread: 1.05, heat: 0.08 })),
+  ...([-1, 1] as const).map((sx): Part => ({ id: `arm_${sx > 0 ? 'r' : 'l'}`, at: [0.31 * sx, 0.62, 0.03], w: 0.15, v: [-0.12 * sx, sink(0.85)[0], 0], g: sink(0.85)[1], stretch: 0.3, spread: 0.6, heat: 0.08 })),
+  { id: 'head', at: [0, 1.58, 0.02], w: 0.34, v: [0, sink(1.6)[0], 0], g: sink(1.6)[1], spread: 0.9, heat: 0.08 },
 ];
-/** Drip carriers: [x, y, z, time] where a drip starts running down the side (lower as the body sags). */
+/** Drip carriers: [x, y, z, time in the impact phase] where a drip starts running down the side (lower as the body
+ * sags). */
 const DRIPS: [number, number, number, number][] = [
-  [-0.24, 1.05, 0.2, 0.14], [0.25, 0.92, 0.2, 0.22], [-0.3, 0.72, 0.2, 0.3], [0.32, 0.6, 0.2, 0.38], [-0.34, 0.42, 0.2, 0.46],
+  [-0.22, 0.85, 0.2, 0.0], [0.23, 0.74, 0.2, 0.06], [-0.25, 0.6, 0.2, 0.14], [0.26, 0.46, 0.2, 0.22], [-0.27, 0.36, 0.2, 0.3],
 ];
 
 /** Puddle lobes: [direction (rad, in the ground plane), size, spawn time in the impact phase, lifetime]. */
@@ -86,19 +88,22 @@ const build = (el: El): Emitter[] => {
     // The puddle under everything: six lobes that slide outward from the feet as the body slumps, so it spreads as an
     // irregular lobed pool (a glowing rim band under a darker molten body band; gaps between the lobes show the
     // ground), then each lobe shrinks away smoothly at its own pace; a small hot centre goes last.
-    ...(['rim', 'fill'] as const).flatMap((kind) => LOBES.map(([ang, sz, t, life], i) => em({
-      id: kind === 'rim' ? `lobe_rim_${i}` : `lobe_${i}`, phase: 'impact', lifetime: (kind === 'rim' ? life : life * 0.96) * 1.25,
-      size: kind === 'rim' ? sz * 1.16 : sz, rotation: i * 47, bursts: [{ time: t, count: 1 }], space: 'world',
+    ...(['shell', 'rim', 'fill'] as const).flatMap((kind) => LOBES.map(([ang, sz, t, life], i) => em({
+      id: kind === 'shell' ? `lobe_shell_${i}` : kind === 'rim' ? `lobe_rim_${i}` : `lobe_${i}`, phase: 'impact',
+      lifetime: life * 1.25,
+      size: sz * (kind === 'shell' ? 1.26 : kind === 'rim' ? 1.18 : 1), rotation: i * 47, bursts: [{ time: t, count: 1 }], space: 'world',
       velocity: [Math.cos(ang) * 0.4, 0, Math.sin(ang) * 0.4],
-      colorOverLifetime: kind === 'rim'
-        ? bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.6, p[2], 0.9], [0.8, p[2], 0.6]])
-        : bandsAt([[0, p[3], 1], [0.2, p[2], 0.95], [0.6, p[1], 0.85], [0.8, p[1], 0.55]]),
+      colorOverLifetime: kind === 'shell'
+        ? bandsAt([[0, edge, 1], [0.8, edge, 0.6]])
+        : kind === 'rim'
+          ? bandsAt([[0, p[4], 1], [0.72, p[4], 1], [0.82, p[3], 0.9]])
+          : bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.6, p[1], 1], [0.82, p[1], 0.8]]),
       sizeOverLifetime: [[0, 0.25], [0.35, 1], [0.7, 1.15], [1, 0]],
-      render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
+      render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: kind === 'shell' ? -2 : -1 },
     }))),
     em({
       id: 'pool_core', phase: 'impact', lifetime: 1.15, size: 0.5, rotation: 20, bursts: [{ time: 0.1, count: 1 }],
-      colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.85], [0.85, p[2], 0.5]]),
+      colorOverLifetime: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[2], 0.85], [0.85, p[2], 0.5]]),
       sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.6, 0.9], [1, 0]],
       render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
     }),
@@ -119,25 +124,26 @@ const build = (el: El): Emitter[] => {
         id: kind === 'back' ? `${q.id}_back` : q.id, sub: true, lifetime: PART_LIFE, size: w, space: 'world',
         velocity: q.v, gravity: q.g ?? 0,
         colorOverLifetime: kind === 'back'
-          ? bandsAt([[0, edge, 1], [0.9, edge, 0]])
-          : bandsAt([[0, p[2], 1], [d, p[3], 1], [d + 0.25, p[2], 1], [0.9, p[2], 0]]),
-        sizeOverLifetime: [[0, 1], [1, q.spread]],
+          ? bandsAt([[0, edge, 1], [0.94, edge, 0]])
+          : bandsAt([[0, p[2], 1], [d, p[3], 1], [d + 0.3, p[2], 1], [0.94, p[2], 0]]),
+        sizeOverLifetime: [[0, 1], [0.78, q.spread], [1, q.spread * 0.55]],
+        // Fixed draw order (all outlines, then all bodies) instead of depth sorting, so no outline crosses a body.
         render: q.stretch === undefined
-          ? { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 }
-          : { mode: 'stretched', stretch: q.stretch, texture: 'disc', blend: 'alpha', intensity: 1 },
+          ? { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: kind === 'back' ? 0 : 1 }
+          : { mode: 'stretched', stretch: q.stretch, texture: 'disc', blend: 'alpha', intensity: 1, order: kind === 'back' ? 0 : 1 },
       });
     })),
     // Drips: carriers put a drip on the side of the body; it runs down and falls onto the pool.
     ...DRIPS.map(([x, y, z, t], i) => em({
-      id: `drip_at_${i}`, phase: 'anticipation', lifetime: 0.05, size: 0.01, space: 'world', bursts: [{ time: t, count: 1 }],
+      id: `drip_at_${i}`, phase: 'impact', lifetime: 0.05, size: 0.01, space: 'world', bursts: [{ time: t, count: 1 }],
       velocity: carry([x, y, z], 0.05), subEmitters: [{ trigger: 'death', emitter: 'drip' }], colorOverLifetime: hidden,
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     })),
     em({
-      id: 'drip', sub: true, lifetime: 0.6, size: 0.11, space: 'world', velocity: [0, -0.5, 0], gravity: 3, maxParticles: 6,
+      id: 'drip', sub: true, lifetime: 0.6, size: 0.14, space: 'world', velocity: [0, -0.5, 0], gravity: 3, maxParticles: 6,
       collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 },
-      colorOverLifetime: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.6, p[2], 1]]),
-      render: { mode: 'stretched', stretch: 0.25, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.6, p[3], 1]]),
+      render: { mode: 'stretched', stretch: 0.1, texture: 'streak', blend: 'alpha', intensity: 1, order: 2 },
     }),
     // Molten drips spatter off the slumping body and fall back onto the pool.
     em({
