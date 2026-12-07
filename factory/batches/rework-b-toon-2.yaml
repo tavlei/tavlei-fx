@@ -193,8 +193,8 @@ jobs:
       id: projectile/orb
       style: toon
     renderedHash: dc6867a52a0ddba63e16c35873f60dd397731027c38e9265b14a60f39b7166e5
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - shield/dome:arcane:toon:defensive
     checks:
@@ -225,8 +225,8 @@ jobs:
       id: shield/dome
       style: toon
     renderedHash: 9218e8845c68eeefc5fbe42393b121989eefc7bf2e2a4615fb75d6e94e311a34
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - weapon_trail/motion_blur:physical:toon:basic
     checks:
@@ -257,8 +257,8 @@ jobs:
       id: weapon_trail/motion_blur
       style: toon
     renderedHash: ea162735c452584cec2d09f5f5f2fcdb10bcae515754ab69afad9e016735c7cb
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - weapon_trail/spark_drag:fire:toon:basic
     checks:
@@ -289,8 +289,8 @@ jobs:
       id: weapon_trail/spark_drag
       style: toon
     renderedHash: 5b58796836e2e88e105e9fe2493cce2842aba9338d6369903aeb69b373a2f2f5
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - weather/aurora:arcane:toon:idle
     checks:
@@ -321,8 +321,8 @@ jobs:
       id: weather/aurora
       style: toon
     renderedHash: 456ac43da69d6dc10e0b61a52f6231aca0428564f77f2a2bb246a0ba3f787471
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - zone/wall:fire:toon:defensive
     checks:
@@ -353,7 +353,7 @@ jobs:
       id: zone/wall
       style: toon
     renderedHash: 904e8e0ca03c640eca112109855164c0d9e13b076d807ccd5355348834710d85
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: toon

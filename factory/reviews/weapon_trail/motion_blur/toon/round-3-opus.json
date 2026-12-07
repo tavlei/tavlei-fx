@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:27:22.037Z",
+  "critic": "opus",
+  "fxHash": "ea162735c452584cec2d09f5f5f2fcdb10bcae515754ab69afad9e016735c7cb",
+  "key": {
+    "id": "weapon_trail/motion_blur",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/motion_blur",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-2 fixes met: the trail is a thin crescent from the start with no closed leaf (frames 3-6), and the tail collapses to a small tip over frames 10-12 instead of vanishing. Head edges are still slightly frayed (frames 8-9), minor.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

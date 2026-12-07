@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:27:25.098Z",
+  "critic": "opus",
+  "fxHash": "904e8e0ca03c640eca112109855164c0d9e13b076d807ccd5355348834710d85",
+  "key": {
+    "id": "zone/wall",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/wall",
+    "fixes": [
+      {
+        "change": "Five broad smooth tongues around a bright rim again read as a crown (frames 1-12): vary tongue count and heights much more and break the rim into a ground burn line.",
+        "criterion": "readability",
+        "layer": "wall"
+      },
+      {
+        "change": "Tongues barely change across the loop (frames 1 vs 6 vs 12): add per-tongue height flicker on twos and upward scroll.",
+        "criterion": "timing_weight",
+        "layer": "wall"
+      },
+      {
+        "change": "Stair-step edges remain on tongue sides (frames 1, 5, 9) and holes punch through the wall (frames 4, 7): smooth the threshold and remove the holes.",
+        "criterion": "technical",
+        "layer": "wall"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "Edges are smoother and the floor plate is gone, but the five broad tongues around a bright rim read as a crown again (frames 1-12) and the wall is nearly static across the loop (frames 1, 6, 12). Stair-step sides and holes in the wall remain (frames 1, 4, 7).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

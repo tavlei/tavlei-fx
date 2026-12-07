@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:27:19.987Z",
+  "critic": "opus",
+  "fxHash": "dc6867a52a0ddba63e16c35873f60dd397731027c38e9265b14a60f39b7166e5",
+  "key": {
+    "id": "projectile/orb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/orb",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-2 fix met: the impact core is a solid lobed white shape with no holes, so the skull face is gone (frame 8). Flight, trail, shrink-out and outlined smoke still read cleanly on dark and light (frames 1-11).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

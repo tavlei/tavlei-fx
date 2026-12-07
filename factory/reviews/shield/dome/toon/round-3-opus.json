@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:27:21.015Z",
+  "critic": "opus",
+  "fxHash": "9218e8845c68eeefc5fbe42393b121989eefc7bf2e2a4615fb75d6e94e311a34",
+  "key": {
+    "id": "shield/dome",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/dome",
+    "fixes": [
+      {
+        "change": "The dark solid ground disc under the sphere reads as a stand, so the shield looks like a crystal ball or snow globe (frames 2-9, strongest on light): make the ground ring a thin light stepped ring with no filled dark disc.",
+        "criterion": "readability",
+        "layer": "ground"
+      },
+      {
+        "change": "Interior fill is a near-opaque dark navy on dark (frames 2-9) that hides whatever it protects: lower the fill to a faint tint so the rim bands carry the shape.",
+        "criterion": "value_colour",
+        "layer": "dome"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Round-2 fixes met: an inner stepped band, a rising ripple ring and a ground ring give the hold life (frames 4-8). But the dark filled base disc reads as a stand, so it looks like a crystal ball on a base (frames 2-9 light), and the dark interior is near-opaque on dark (frames 2-9).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

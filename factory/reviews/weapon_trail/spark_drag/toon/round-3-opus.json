@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:27:23.065Z",
+  "critic": "opus",
+  "fxHash": "5b58796836e2e88e105e9fe2493cce2842aba9338d6369903aeb69b373a2f2f5",
+  "key": {
+    "id": "weapon_trail/spark_drag",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/spark_drag",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-2 fixes met: smoke now trails behind and above the contact point (frames 5-8), sparks are thick stars thrown back (frames 5-8), and the bright contact star stays the hottest shape (frames 5-6). The scorch streak shrinks out cleanly (frames 9-12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:27:24.033Z",
+  "critic": "opus",
+  "fxHash": "456ac43da69d6dc10e0b61a52f6231aca0428564f77f2a2bb246a0ba3f787471",
+  "key": {
+    "id": "weather/aurora",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/aurora",
+    "fixes": [
+      {
+        "change": "No cupcakes now, but the curtain is a flat horizontal lens with lumpy cloud top (frames 1-12), reading as a low purple cloud or a slug/boat hull, not an aurora: use tall vertical curtain folds (height > 2x the current) with vertical ray bands.",
+        "criterion": "readability",
+        "layer": "curtain"
+      },
+      {
+        "change": "Both curtains taper to hairline points at the ends (frames 1-12) and the back ribbon touches the top frame edge (frames 1-4): give ends a minimum width and keep the effect inside the frame margin.",
+        "criterion": "technical",
+        "layer": "curtain_back"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.5,
+    "notes": "Round-2 brief partly met: no cupcake caps and the back curtain spans the width (frames 1-12). But the result reads as a flat lens-shaped purple cloud rather than an aurora, both ribbons end in hairline points, and the back ribbon touches the top edge (frames 1-4).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
