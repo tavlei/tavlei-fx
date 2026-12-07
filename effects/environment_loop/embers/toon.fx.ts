@@ -1,6 +1,6 @@
 // environment_loop/embers, toon (fire; idle): a patch of smouldering ground breathing out embers. On the ground a
-// see-through deep-red under-glow and, over it, separate slate ash chunks with orange glowing seams (a static noise
-// cut, so nothing reshuffles); between the chunks hot coals slowly breathe up from orange to near-white and back.
+// bed of dark charcoal coals cut by cracks, under which molten seams glow orange to yellow and creep slowly (a noise
+// scrolling one whole tile per period); between the coals hot spots slowly breathe up from orange to near-white.
 // Out of it rise embers at three depths and speeds: small bright stars darting up close, mid sparks wobbling higher,
 // and bigger coals floating slowly; each one swells a touch and winks out. Tiny tongues of flame lick up now and then,
 // thin slate wisps of smoke drift off, and a warm light flickers. Seamless loop: one loop phase of P s; steady layers
@@ -97,18 +97,19 @@ function prewarm(base: Emitter, groups: number): Emitter[] {
 /** Loop period (s). */
 const P = 8;
 const WISP = ['#857e8b', '#958f9b'] as const;
-const ASH = ['#5e5052', '#6e5f60'] as const;
+const ASH = ['#2a2224', '#3d3334', '#5a4a48'] as const;
 
 const glow: Emitter = {
-  // Under-glow: a see-through lobed patch of deep ember red on the ground; reborn identical each period.
-  id: 'glow', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: P, speed: 0, size: 1.2, rate: 0,
-  bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', rotation: 40,
-  colorOverLifetime: bandsAt([[0, F[1]!, 0.42]]),
-  render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -3 },
+  // Molten seams under the coals: a slightly smaller lobed patch whose hot noise creeps slowly (one whole tile per
+  // period), so the cracks between the coals glow orange to yellow and swell and ebb with no per-frame jumps.
+  id: 'glow', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: P, speed: 0, size: 1.22, rate: 0,
+  bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', rotation: 15,
+  colorOverLifetime: bandsAt([[0, '#ffffff', 1]]),
+  render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, material: 'seams', order: -3 },
 };
 const chunks: Emitter = {
-  // Ash chunks: a static noise cut leaves separate slate chunks with orange glowing seams; between them the ground and
-  // the red under-glow show through. The pattern does not move, so nothing reshuffles from frame to frame.
+  // Charcoal coals: a static noise cut leaves separate coals with yellow-hot rims; through the cracks the seams
+  // glow through. The pattern does not move, so nothing reshuffles from frame to frame.
   id: 'chunks', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: P, speed: 0, size: 1.4, rate: 0,
   bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', rotation: 15,
   colorOverLifetime: bandsAt([[0, '#ffffff', 1]]),
@@ -198,13 +199,20 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: { fire: { gradients: {} } },
   materials: {
-    // The chunks: static coarse noise, cut away below 0.63 (the gaps), with an orange glowing seam at the cut and two
-    // slate bands above it.
+    // The coals: static coarse noise, cut away below 0.4 (the cracks), with a yellow-hot rim at the cut and two
+    // charcoal bands with a lit top step above it.
     coals: {
       nodes: [
         { node: 'noise', scale: 0.9, scroll: [0, 0], octaves: 2, seed: 7 },
-        { node: 'ramp', input: 'mask', gradient: bandsAt([[0, ASH[0], 1], [0.72, ASH[1], 1]]) },
-        { node: 'dissolve', from: 0.63, to: 0.63, edge: 0.04, edgeColor: F[2]! },
+        { node: 'ramp', input: 'mask', gradient: bandsAt([[0, ASH[0], 1], [0.66, ASH[1], 1], [0.8, ASH[2], 1]]) },
+        { node: 'dissolve', from: 0.4, to: 0.4, edge: 0.035, edgeColor: F[3]! },
+      ],
+    },
+    // The seams: hot noise in three hard bands, creeping one whole tile per period.
+    seams: {
+      nodes: [
+        { node: 'noise', scale: 1.4, scroll: [1 / P, 1 / P], octaves: 1, seed: 21 },
+        { node: 'ramp', input: 'mask', gradient: bandsAt([[0, F[2]!, 1], [0.5, F[3]!, 1], [0.68, F[4]!, 1]]) },
       ],
     },
     flame: { nodes: [{ node: 'soft', distance: 0.1 }] },

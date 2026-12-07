@@ -64,13 +64,13 @@ function tailGradient(g: Gradient, f: number): Gradient {
 /** Loop period (s). */
 const P = 2.0;
 
-/** Steam is white in every element: a white core, a pale cool body and a light blue-grey shade, fading out by alpha (not
- * by turning darker), so the tops never read as grey smoke. Water droplets spit from the vents. The element shows in
- * the vent glow (fire: warm; water: cool). */
+/** Steam in every element: each puff is three nested cool bands (a pale top lobe over a grey-blue body over a slate rim),
+ * so it reads on light without turning into warm grey smoke; puffs shrink away instead of darkening. Water droplets
+ * spit from the vents. The element shows in the vent glow (fire: warm; water: cool). */
 const roles = (p: Palette) => ({
-  core: '#fbfdff',
-  body: '#dde9f3',
-  shade: '#b8cde0',
+  core: '#f6f9fc',
+  body: '#a9bdd0',
+  shade: '#5f7590',
   drop: '#4f9ee0',
   dropHi: '#bfe4fa',
   glow: p[2],
@@ -114,7 +114,7 @@ function prewarm(src: Emitter, origin: Vec3, ages: number[], count: number, look
       lifetime: [Math.max(0.05, life * 0.85 - age), life - age], velocity: [v[0], v[1] - g * age, v[2]],
       sizeOverLifetime: tailCurve(src.sizeOverLifetime ?? [[0, 1], [1, 1]], f),
       // Older copies spread wider, as the stream's noise has spread its particles by then.
-      shape: { type: 'sphere', radius: spread(src) + 0.12 * f },
+      shape: src.shape.type === 'point' ? src.shape : { type: 'sphere', radius: spread(src) + 0.12 * f },
     } as Emitter;
     LOOKS[id] = (c) => tailGradient(look(c), f);
     const seed = carrier(`${id}_seed`, [origin[0] + off[0], origin[1] + off[1], origin[2] + off[2]], {
@@ -136,58 +136,73 @@ const VENTS: Vent[] = [
 
 // Toon dissipation: a puff swells, then shrinks away in its last quarter (it does not fade into grey).
 const PUFF_SIZE: Curve = [[0, 0.4], [0.08, 1.1], [0.2, 1], [0.62, 2.7], [0.82, 2.6], [1, 0.5]];
-const puffLook: Look = (c) => bandsAt([[0, c.core, 0.85], [0.14, c.body, 0.74], [0.5, c.shade, 0.6], [0.82, c.shade, 0.4]]);
+const HISS_SIZE: Curve = [[0, 0.3], [0.08, 1.3], [0.22, 1], [0.66, 2.5], [0.84, 2.4], [1, 0.5]];
 const puffRender = { mode: 'billboard' as const, texture: 'puff' as const, blend: 'alpha' as const, intensity: 1 };
-const jetLook: Look = (c) => bandsAt([[0, c.core, 0.9], [0.4, c.body, 0.75], [0.72, c.shade, 0.4]]);
+/** Nested puff bands `[part, size scale, extra rise (x velocity), look, order]`: the pale top lobe rises a little faster,
+ * so it rides the upper half of the body. All bands spawn at one point with no noise, so they stay nested. */
+const BANDS: [string, number, number, Look, number][] = [
+  ['rim', 1.16, 0, (c) => bandsAt([[0, c.shade, 0.8], [0.6, c.shade, 0.66]]), 0],
+  ['body', 1, 0, (c) => bandsAt([[0, c.body, 0.82], [0.6, c.body, 0.72]]), 1],
+  ['top', 0.52, 0.12, (c) => bandsAt([[0, c.core, 0.9], [0.6, c.core, 0.8]]), 2],
+];
+const jetLook: Look = (c) => bandsAt([[0, c.core, 0.9], [0.4, c.body, 0.8], [0.72, c.shade, 0.6]]);
 const spitLook: Look = (c) => bandsAt([[0, c.dropHi, 1], [0.3, c.drop, 1]]);
-const hissLook: Look = (c) => bandsAt([[0, c.core, 0.9], [0.18, c.body, 0.76], [0.5, c.shade, 0.6], [0.82, c.shade, 0.4]]);
 
-function vent(v: Vent): Emitter[] {
+function vent(v: Vent, n: number): Emitter[] {
   const s = (k: number): Vec3 => [v.dir[0] * k, v.dir[1] * k, v.dir[2] * k];
-  const puff = looked({
-    ...base, id: `puff_${v.id}`, sub: true, loop: false, maxParticles: 16, lifetime: [1.1, 1.25], size: [0.17, 0.21],
-    bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.05 }, velocity: s(0.75), gravity: -0.9, rotation: [0, 360],
-    noise: { strength: 0.15, frequency: 0.8, scrollSpeed: 0.45, octaves: 1 }, sizeOverLifetime: PUFF_SIZE, render: puffRender,
-  } as Emitter, puffLook);
+  // Steady rise: constant velocity (no gravity, no noise), so the puffs climb instead of shuffling in place.
+  const RISE = 1.15;
+  /** Direction `d` turned by `deg` in the screen plane (each stream of a vent fans a little). */
+  const turn = (d: Vec3, deg: number): Vec3 => {
+    const r = (deg * Math.PI) / 180;
+    return [d[0] * Math.cos(r) - d[1] * Math.sin(r), d[0] * Math.sin(r) + d[1] * Math.cos(r), d[2]];
+  };
+  const nested = (kind: string, o: { life: number; size: number; vel: number; curve: Curve; max: number; deg?: number }) =>
+    BANDS.map(([part, k, up, lk, order]) => looked({
+      ...base, id: `${kind}_${part}_${v.id}`, sub: true, loop: false, maxParticles: o.max, lifetime: o.life, size: o.size * k,
+      bursts: [{ time: 0, count: 1 }], velocity: turn(s(o.vel * (1 + up)), o.deg ?? 0), rotation: 40 * n + 15 * order + 3 * (o.deg ?? 0), sizeOverLifetime: o.curve,
+      render: { ...puffRender, order },
+    } as Emitter, lk));
+  // Three streams per vent, fanned and fed at different rates, so the plume is a loose column, not a bead chain.
+  const STREAMS: [string, number, number, number, number][] = [['a', -13, 0.19, 1.05, 0.3], ['b', 0, 0.22, 1, 0.4], ['c', 13, 0.18, 0.95, 0.33]];
+  const streams = STREAMS.map(([sid, deg, size, k, share]) => ({
+    sid, share, puffs: nested(`puff${sid}`, { life: 1.2, size, vel: RISE * k, curve: PUFF_SIZE, max: 8, deg }),
+  }));
+  const puffs = streams.flatMap((st) => st.puffs);
+  const hiss = nested('hiss', { life: 0.75, size: 0.24, vel: 1.6, curve: HISS_SIZE, max: 12 });
   const jet = looked({
     ...base, id: `jet_${v.id}`, sub: true, loop: false, maxParticles: 8, lifetime: 0.16, size: 0.1,
     bursts: [{ time: 0, count: 1 }], velocity: s(2.4), sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.6]],
-    render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1, order: 3 },
   } as Emitter, jetLook);
-  const hiss = looked({
-    ...base, id: `hiss_${v.id}`, sub: true, loop: false, maxParticles: 12, lifetime: [0.7, 0.8], size: [0.2, 0.25],
-    bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.05 }, speed: [0.05, 0.25], velocity: s(1.3), gravity: -0.8,
-    rotation: [0, 360], noise: { strength: 0.15, frequency: 1.1, scrollSpeed: 0.6, octaves: 1 },
-    sizeOverLifetime: [[0, 0.3], [0.08, 1.3], [0.22, 1], [0.66, 2.5], [0.84, 2.4], [1, 0.5]], render: puffRender,
-  } as Emitter, hissLook);
   const spit = looked({
     ...base, id: `spit_${v.id}`, sub: true, loop: false, maxParticles: 8, lifetime: [0.5, 0.6], size: [0.06, 0.08],
     bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.02 }, speed: [0.2, 0.5],
     velocity: [v.dir[0] * 1.6, 1.2, v.dir[2]], gravity: 4, sizeOverLifetime: [[0, 0.4], [0.12, 1.2], [0.4, 1], [1, 0.3]],
-    render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1, order: 3 },
   } as Emitter, spitLook);
   return [
-    carrier(`vent_${v.id}`, v.at, { rate: v.rate, maxParticles: 4 }, [puff.id]),
+    ...streams.map((st) => carrier(`vent${st.sid}_${v.id}`, v.at, { rate: v.rate * st.share, maxParticles: 3 }, st.puffs.map((e) => e.id))),
     carrier(`jet_${v.id}_seed`, v.at, { rate: 12, maxParticles: 4 }, [jet.id]),
     // The hiss: a quick run of fat puffs, one carrier per puff, all dead before the period ends.
-    carrier(`hiss_${v.id}_seed`, v.at, { bursts: [0, 0.08, 0.16].map((t) => ({ time: v.hiss + t, count: 1 })), maxParticles: 3 }, [hiss.id, jet.id]),
+    carrier(`hiss_${v.id}_seed`, v.at, { bursts: [0, 0.1, 0.2].map((t) => ({ time: v.hiss + t, count: 1 })), maxParticles: 3 }, [...hiss.map((e) => e.id), jet.id]),
     carrier(`spit_${v.id}_seed`, v.at, { rate: 2.5, maxParticles: 2 }, [spit.id]),
-    puff,
-    ...prewarm(puff, v.at, [0.1, 0.28, 0.46, 0.64, 0.82, 1.0], 1, puffLook),
+    ...puffs,
+    ...streams.flatMap((st, i) => st.puffs.flatMap((e) => prewarm(e, v.at, [0.1, 0.4, 0.7, 1.0].map((a) => a + 0.05 * i), 1, LOOKS[e.id]!))),
+    ...hiss,
     jet,
-    hiss,
     spit,
   ];
 }
 
 // Heat glow on the chest (additive, the only soft layer).
 const glow = looked({
-  ...base, id: 'glow', sub: true, loop: false, maxParticles: 2, lifetime: P, size: 1.0, bursts: [{ time: 0, count: 1 }],
+  ...base, id: 'glow', sub: true, loop: false, maxParticles: 2, lifetime: P, size: 0.6, bursts: [{ time: 0, count: 1 }],
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
 } as Emitter, (c) => bandsAt([[0, c.glow, 0.05]]));
 const glowSeed = carrier('glow_seed', [0, 0.32, -0.05], { bursts: [{ time: 0, count: 1 }], maxParticles: 1 }, ['glow']);
 
-const emitters: Emitter[] = [glowSeed, glow, ...VENTS.flatMap(vent)];
+const emitters: Emitter[] = [glowSeed, glow, ...VENTS.flatMap((v, n) => vent(v, n))];
 
 const look = (p: Palette): Record<string, Gradient> => {
   const c = roles(p);

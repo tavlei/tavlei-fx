@@ -17,13 +17,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.42,
-          "color": "#8b291a",
+          "a": 1,
+          "color": "#ffffff",
           "t": 0
         },
         {
-          "a": 0.42,
-          "color": "#8b291a",
+          "a": 1,
+          "color": "#ffffff",
           "t": 1
         }
       ],
@@ -36,15 +36,16 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
+        "material": "seams",
         "mode": "horizontal",
         "order": -3,
         "texture": "puff"
       },
-      "rotation": 40,
+      "rotation": 15,
       "shape": {
         "type": "point"
       },
-      "size": 1.2,
+      "size": 1.22,
       "space": "local",
       "speed": 0
     },
@@ -4297,22 +4298,32 @@
           "gradient": [
             {
               "a": 1,
-              "color": "#5e5052",
+              "color": "#2a2224",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#5e5052",
-              "t": 0.72
+              "color": "#2a2224",
+              "t": 0.66
             },
             {
               "a": 1,
-              "color": "#6e5f60",
-              "t": 0.72
+              "color": "#3d3334",
+              "t": 0.66
             },
             {
               "a": 1,
-              "color": "#6e5f60",
+              "color": "#3d3334",
+              "t": 0.8
+            },
+            {
+              "a": 1,
+              "color": "#5a4a48",
+              "t": 0.8
+            },
+            {
+              "a": 1,
+              "color": "#5a4a48",
               "t": 1
             }
           ],
@@ -4320,11 +4331,11 @@
           "node": "ramp"
         },
         {
-          "edge": 0.04,
-          "edgeColor": "#d2632f",
-          "from": 0.63,
+          "edge": 0.035,
+          "edgeColor": "#eeb45a",
+          "from": 0.4,
           "node": "dissolve",
-          "to": 0.63
+          "to": 0.4
         }
       ]
     },
@@ -4333,6 +4344,56 @@
         {
           "distance": 0.1,
           "node": "soft"
+        }
+      ]
+    },
+    "seams": {
+      "nodes": [
+        {
+          "node": "noise",
+          "octaves": 1,
+          "scale": 1.4,
+          "scroll": [
+            0.125,
+            0.125
+          ],
+          "seed": 21
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#d2632f",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d2632f",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#eeb45a",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#eeb45a",
+              "t": 0.68
+            },
+            {
+              "a": 1,
+              "color": "#fcf2d2",
+              "t": 0.68
+            },
+            {
+              "a": 1,
+              "color": "#fcf2d2",
+              "t": 1
+            }
+          ],
+          "input": "mask",
+          "node": "ramp"
         }
       ]
     },
