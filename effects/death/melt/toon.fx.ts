@@ -62,60 +62,66 @@ const column = (w: number, h: number, life: number, grow = -1) => {
 };
 /** Width over life: shiver, bulge as it sags, then sink into the puddle. */
 const SPREAD: [number, number][] = [[0, 1], [0.06, 1.1], [0.12, 0.96], [0.18, 1], [0.6, 1.35], [0.75, 1.5], [0.88, 1.2], [1, 0.15]];
-const HEAD_Y = 1.62;
+const HEAD_Y = 1.42;
 const HEAD_LIFT = 0.05;
 /** Drip carriers: [x, y, z, time] where a drip starts running down the side (lower as the body sags). */
 const DRIPS: [number, number, number, number][] = [
   [-0.27, 1.05, 0.2, 0.12], [0.26, 0.95, 0.2, 0.2], [-0.33, 0.75, 0.2, 0.3], [0.34, 0.62, 0.2, 0.38], [-0.38, 0.45, 0.2, 0.48],
 ];
 
+/** Puddle lobes: [direction (rad, in the ground plane), size, spawn time in the impact phase, lifetime]. */
+const LOBES: [number, number, number, number][] = [
+  [0.2, 0.95, 0.0, 1.05], [1.3, 0.78, 0.06, 0.95], [2.3, 0.9, 0.03, 1.1], [3.3, 0.74, 0.1, 0.9], [4.3, 0.86, 0.05, 1.0], [5.3, 0.7, 0.12, 0.85],
+];
+/** Arms: hands start at [x, y] and slide down and out (the arm hangs from the shoulder above its hand). */
+const ARM_LIFT = 0.05;
+const ARMS: [number, number, number][] = [[-0.36, 0.62, -1], [0.36, 0.62, 1]];
+
 const build = (el: El): Emitter[] => {
   const p = muted(RAMPS[el], 0.3);
   const v = VAPOUR[el];
   const fire = el === 'fire';
   const edge = mix(p[0], p[1]);
-  const steps: [number, number][] = [[0, 0.2], [0.35, 1], [0.55, 1.03], [0.62, 0.78], [0.72, 0.78], [0.73, 0.52], [0.83, 0.52], [0.84, 0.28], [0.93, 0.28], [0.94, 0.1], [1, 0.1]];
   return [
-    // The puddle under everything: an outline ring (dark band + element band), with a lobed hot centre that stays
-    // inside it, so the ground shows between them; all three shrink in steps.
+    // The puddle under everything: six lobes that slide outward from the feet as the body slumps, so it spreads as an
+    // irregular lobed pool (a glowing rim band under a darker molten body band; gaps between the lobes show the
+    // ground), then each lobe shrinks away smoothly at its own pace; a small hot centre goes last.
+    ...(['rim', 'fill'] as const).flatMap((kind) => LOBES.map(([ang, sz, t, life], i) => em({
+      id: kind === 'rim' ? `lobe_rim_${i}` : `lobe_${i}`, phase: 'impact', lifetime: kind === 'rim' ? life : life * 0.96,
+      size: kind === 'rim' ? sz * 1.16 : sz, rotation: i * 47, bursts: [{ time: t, count: 1 }], space: 'world',
+      velocity: [Math.cos(ang) * 0.4, 0, Math.sin(ang) * 0.4],
+      colorOverLifetime: kind === 'rim'
+        ? bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.6, p[2], 0.9], [0.8, p[2], 0.6]])
+        : bandsAt([[0, p[3], 1], [0.2, p[2], 0.95], [0.6, p[1], 0.85], [0.8, p[1], 0.55]]),
+      sizeOverLifetime: [[0, 0.25], [0.3, 1], [0.5, 1.04], [1, 0]],
+      render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
+    }))),
     em({
-      id: 'pool_edge', phase: 'impact', lifetime: 1.15, size: 1.5,
-      colorOverLifetime: bandsAt([[0, edge, 1], [0.6, edge, 0.8], [0.85, edge, 0.5]]),
-      sizeOverLifetime: steps,
-      render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
-    }),
-    em({
-      id: 'pool_rim', phase: 'impact', lifetime: 1.15, size: 1.4,
-      colorOverLifetime: bandsAt([[0, p[3], 1], [0.25, p[2], 1], [0.6, p[2], 0.8], [0.85, p[1], 0.6]]),
-      sizeOverLifetime: steps,
-      render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
-    }),
-    em({
-      id: 'pool_core', phase: 'impact', lifetime: 1.1, size: 0.82, rotation: 20, bursts: [{ time: 0.05, count: 1 }],
-      colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 0.85], [0.85, p[2], 0.5]]),
-      sizeOverLifetime: steps,
+      id: 'pool_core', phase: 'impact', lifetime: 1.15, size: 0.5, rotation: 20, bursts: [{ time: 0.1, count: 1 }],
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.85], [0.85, p[2], 0.5]]),
+      sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.6, 0.9], [1, 0]],
       render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
     }),
-    // The base lip: a low bulge that spreads sideways out of the foot of the body (two halves from the centre).
-    ...([['lip_back', 1, 0.4, 1.0], ['lip_back2', -1, 0.4, 1.0], ['lip', 1, 0.32, 0.9], ['lip2', -1, 0.32, 0.9]] as const).map(([id, sx, w, k]) => em({
-      id, phase: 'impact', lifetime: 0.6, size: w, bursts: [{ time: 0.12, count: 1 }], velocity: [0.01 * sx, 0.0001, 0],
-      colorOverLifetime: id.startsWith('lip_back') ? bandsAt([[0, edge, 1], [0.8, edge, 0.7]])
-        : bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.75, p[3], 1]]),
-      sizeOverLifetime: [[0, 0.3], [0.45, 1], [0.7, 1.15], [0.85, 0.7], [1, 0.2]],
-      render: { mode: 'stretched' as const, stretch: (0.3 * k) / 0.01, texture: 'disc', blend: 'alpha', intensity: 1 },
+    // The figure, one silhouette: a torso column, a head bump sunk into its top and two arms hanging off the
+    // shoulders (outline bands first, then the body bands). The arms slide down and out as it droops, the head sinks
+    // in, the torso sags and bulges.
+    ...ARMS.map(([x, y, sx], i) => em({
+      id: `arm_lift_${i}`, phase: 'anticipation', lifetime: ARM_LIFT, size: 0.01, space: 'world', velocity: carry([x, y, 0.05], ARM_LIFT),
+      subEmitters: [{ trigger: 'death', emitter: `arm_back_${i}` }, { trigger: 'death', emitter: `arm_${i}` }], colorOverLifetime: hidden,
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     })),
-    // The figure: a torso column and a head (outline band, mid body band); the head sinks into the shoulders and the
-    // torso sags and bulges.
     em({
       id: 'body_back', phase: 'anticipation', ...column(0.66, 1.42, BODY_LIFE),
       colorOverLifetime: bandsAt([[0, edge, 1], [0.85, edge, 0.85]]),
       sizeOverLifetime: SPREAD,
     }),
-    em({
-      id: 'body', phase: 'anticipation', ...column(0.56, 1.36, BODY_LIFE),
-      colorOverLifetime: bandsAt([[0, p[3], 1], [0.1, p[2], 1], [0.65, p[3], 1], [0.85, p[2], 1]]),
-      sizeOverLifetime: SPREAD,
-    }),
+    ...ARMS.map(([, , sx], i) => em({
+      id: `arm_back_${i}`, sub: true, lifetime: 0.62, size: 0.27, space: 'world', velocity: [0.22 * sx, -0.62, 0],
+      collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 },
+      colorOverLifetime: bandsAt([[0, edge, 1], [0.75, edge, 0.8]]),
+      sizeOverLifetime: [[0, 1], [0.5, 1.15], [1, 0.6]],
+      render: { mode: 'stretched', stretch: 1.0, texture: 'disc', blend: 'alpha', intensity: 1 },
+    })),
     em({
       id: 'head_lift', phase: 'anticipation', lifetime: HEAD_LIFT, size: 0.01, space: 'world', velocity: carry([0, HEAD_Y, 0], HEAD_LIFT),
       subEmitters: [{ trigger: 'death', emitter: 'head_back' }, { trigger: 'death', emitter: 'head' }], colorOverLifetime: hidden,
@@ -125,13 +131,25 @@ const build = (el: El): Emitter[] => {
       id: 'head_back', sub: true, lifetime: 0.36, size: 0.5, space: 'world', velocity: [0, -0.5, 0], gravity: 3.2,
       colorOverLifetime: bandsAt([[0, edge, 1]]),
       sizeOverLifetime: [[0, 1], [0.05, 1.08], [0.12, 1], [0.6, 0.85], [1, 0.25]],
-      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     }),
+    em({
+      id: 'body', phase: 'anticipation', ...column(0.56, 1.36, BODY_LIFE),
+      colorOverLifetime: bandsAt([[0, p[3], 1], [0.1, p[2], 1], [0.65, p[3], 1], [0.85, p[2], 1]]),
+      sizeOverLifetime: SPREAD,
+    }),
+    ...ARMS.map(([, , sx], i) => em({
+      id: `arm_${i}`, sub: true, lifetime: 0.6, size: 0.18, space: 'world', velocity: [0.22 * sx, -0.62, 0],
+      collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 },
+      colorOverLifetime: bandsAt([[0, p[3], 1], [0.1, p[2], 1], [0.78, p[3], 1]]),
+      sizeOverLifetime: [[0, 1], [0.5, 1.15], [1, 0.6]],
+      render: { mode: 'stretched', stretch: 1.0, texture: 'disc', blend: 'alpha', intensity: 1 },
+    })),
     em({
       id: 'head', sub: true, lifetime: 0.42, size: 0.41, space: 'world', velocity: [0, -0.5, 0], gravity: 3.2,
       colorOverLifetime: bandsAt([[0, p[3], 1], [0.15, p[2], 1]]),
       sizeOverLifetime: [[0, 1], [0.05, 1.08], [0.12, 1], [0.6, 0.85], [1, 0.3]],
-      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     }),
     // The hot band: glowing from the feet, it climbs the torso as it heats (grows), then sinks with it.
     em({

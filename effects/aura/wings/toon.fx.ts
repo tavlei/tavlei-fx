@@ -57,8 +57,8 @@ function tailGradient(g: Gradient, f: number): Gradient {
 const P = 2.4;
 
 const roles = (p: Palette) => ({
-  deep: mute(p[1], 0.25),
-  mid: mute(p[2], 0.3),
+  deep: mute(p[1], 0.1),
+  mid: mute(p[2], 0.25),
   hi: mute(p[3], 0.2),
   core: p[4],
   glow: p[2],
@@ -123,32 +123,58 @@ const FEATHERS: [t: number, deg: number, len: number][] = [
 /** The `streak` mask is a blade along +u with its round head at +u and its point at -u, about 0.9 of the quad long. */
 const BLADE = 0.9;
 
-function feather(side: 1 | -1, i: number): Emitter[] {
-  const [t, deg0, len] = FEATHERS[i]!;
-  const deg = side > 0 ? deg0 : 180 - deg0;
+/**
+ * The flap, drawn as four held poses (toon "on twos"): each pose is its own set of feathers, shown only in its window
+ * of the period (life fraction; a window may wrap past 1). Up (raised, stretched) -> down-stroke -> down (swept low,
+ * squashed) -> up-stroke. `arm`: leading-edge angle; `len`: blade length scale. Windows hold 2-4 rig frames each.
+ */
+type Pose = { id: string; arm: number; len: number; from: number; to: number };
+const POSES: Pose[] = [
+  { id: 'up', arm: 64, len: 1.05, from: 0.9, to: 0.24 },
+  { id: 'dn1', arm: 38, len: 0.97, from: 0.24, to: 0.4 },
+  { id: 'dn', arm: 12, len: 0.88, from: 0.4, to: 0.64 },
+  { id: 'up1', arm: 36, len: 1.02, from: 0.64, to: 0.9 },
+];
+/** A colour shown only inside a pose window, hidden outside it (3 hard bands at most). */
+function windowed(w: Pose, color: string, a: number): Gradient {
+  const off = (t: number): [number, string, number] => [t, color, 0];
+  const on = (t: number): [number, string, number] => [t, color, a];
+  return w.from < w.to ? bandsAt([off(0), on(w.from), off(w.to)]) : bandsAt([on(0), off(w.to), on(w.from)]);
+}
+
+function feather(side: 1 | -1, i: number, j: number): Emitter[] {
+  const pose = POSES[j]!;
+  const [t, deg0, len0] = FEATHERS[i]!;
+  // The tip feathers swing further than the ones at the shoulder.
+  const swing = (pose.arm - ARM_DEG) * (0.3 + 0.7 * t);
+  const len = len0 * pose.len;
+  const degR = deg0 + swing;
+  const deg = side > 0 ? degR : 180 - degR;
   const r = (deg * Math.PI) / 180;
   const dir: Vec3 = [Math.cos(r), Math.sin(r), 0];
-  const ar = (ARM_DEG * Math.PI) / 180;
+  const ar = (pose.arm * Math.PI) / 180;
   const root: Vec3 = [(ROOT[0] + Math.cos(ar) * ARM_LEN * t) * side, ROOT[1] + Math.sin(ar) * ARM_LEN * t, ROOT[2] - 0.02 * i];
-  const mid: Vec3 = [root[0] + dir[0] * len * 0.44, root[1] + dir[1] * len * 0.44, root[2]];
+  const at = (k: number): Vec3 => [root[0] + dir[0] * len * k, root[1] + dir[1] * len * k, root[2]];
   const size = len / BLADE;
   // The point faces out (-u along the feather), the round head sits at the root.
   const rot = deg + 180;
-  // Slow flap: the wing folds in a little and opens past its rest size, inner feathers first. Same value at 0 and 1.
-  const a = 0.1 + 0.04 * i;
-  const flap: Curve = [[0, 1], [a, 0.82], [a + 0.18, 1.12], [a + 0.36, 1], [1, 1]];
-  // Each feather flickers to its light band at its own moment.
-  const fl = (0.18 + 0.37 * i + (side > 0 ? 0 : 0.21)) % 0.86;
-  const id = `${side > 0 ? 'r' : 'l'}${i}`;
+  const id = `${side > 0 ? 'r' : 'l'}${i}_${pose.id}`;
   const blade = (part: string, k: number, order: number, look: Look): Emitter => looked({
     ...base, id: `${part}_${id}`, sub: true, loop: false, maxParticles: 2, lifetime: P, size: size * k,
-    bursts: [{ time: 0, count: 1 }], rotation: rot, sizeOverLifetime: flap,
+    bursts: [{ time: 0, count: 1 }], rotation: rot,
     render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order },
   } as Emitter, look);
-  const shell = blade('shell', 1.13, 0, (c) => bandsAt([[0, c.deep, 0.5]]));
-  const body = blade('body', 1, 1, (c) => bandsAt([[0, c.mid, 0.42], [fl, c.hi, 0.5], [fl + 0.07, c.mid, 0.42]]));
-  const core = blade('core', 0.58, 2, (c) => bandsAt([[0, c.hi, 0.55], [fl, c.core, 0.7], [fl + 0.05, c.hi, 0.55]]));
-  return [carrier(`seed_${id}`, mid, { bursts: [{ time: 0, count: 1 }], maxParticles: 1 }, [shell.id, body.id, core.id]), shell, body, core];
+  // Three bands: a dark outline shell, the body, and a hot near-white core toward the root. Feathers flicker from pose
+  // to pose: the core of every third feather drops to the light band.
+  const hot = (i + j + (side > 0 ? 0 : 1)) % 3 !== 0;
+  const shell = blade('shell', 1.13, 0, (c) => windowed(pose, c.deep, 0.85));
+  const body = blade('body', 1, 1, (c) => windowed(pose, c.mid, 0.8));
+  const core = blade('core', 0.55, 2, (c) => windowed(pose, hot ? c.core : c.hi, 0.85));
+  return [
+    carrier(`seed_${id}`, at(0.44), { bursts: [{ time: 0, count: 1 }], maxParticles: 1 }, [shell.id, body.id]),
+    carrier(`cseed_${id}`, at(0.3), { bursts: [{ time: 0, count: 1 }], maxParticles: 1 }, [core.id]),
+    shell, body, core,
+  ];
 }
 
 // Glow between the shoulders (additive, the only soft layer).
@@ -181,13 +207,13 @@ const licks = (side: 1 | -1, k: number, at: Vec3, rate: number): Emitter[] => {
     sizeOverLifetime: [[0, 0.4], [0.15, 1.15], [0.35, 1], [1, 0.3]],
     render: { mode: 'stretched', stretch: 0.12, texture: 'streak', blend: 'alpha', intensity: 1, order: 2 },
   } as Emitter, lickLook);
-  return [carrier(`${m.id}_seed`, pos, { rate, maxParticles: 3 }, [m.id]), m, ...prewarm(m, pos, [0.1, 0.22, 0.34], 1, lickLook)];
+  return [carrier(`${m.id}_seed`, pos, { rate, maxParticles: 3 }, [m.id]), m, ...prewarm(m, pos, [0.12, 0.3], 1, lickLook)];
 };
-const LICKS: [Vec3, number][] = [[[0.45, 0.62, -0.3], 3.5], [[0.78, 0.82, -0.3], 3], [[1.02, 1.02, -0.3], 2.5]];
+const LICKS: [Vec3, number][] = [[[0.3, 0.5, -0.3], 4]];
 
 const emitters: Emitter[] = [
   glowSeed, glow,
-  ...([1, -1] as const).flatMap((s) => FEATHERS.flatMap((_, i) => feather(s, i))),
+  ...([1, -1] as const).flatMap((s) => POSES.flatMap((_, j) => FEATHERS.flatMap((_f, i) => feather(s, i, j)))),
   ...motes(1), ...motes(-1),
   ...([1, -1] as const).flatMap((sd) => LICKS.flatMap(([at, rate], k) => licks(sd, k, at, rate))),
 ];

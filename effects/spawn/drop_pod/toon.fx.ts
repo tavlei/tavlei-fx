@@ -56,6 +56,7 @@ const FALL = 0.15; // pod flight time
 const FALL_V = H / (Math.round(FALL * 60 - 1) / 60); // covers H in the steps it lives
 const LAND = LIFT + FALL; // impact time
 const HOLD = 0.18; // the landed pod stands this long, then opens
+const POD_LIFE = HOLD + 0.24; // ... and steps out over the next 2-3 frames while it vents
 const POD_W = 0.5;
 const POD_H = 0.95;
 const SEAM_Y = 0.48;
@@ -69,7 +70,7 @@ const fan = (e: Emitter, n: number, v: number, turn = 0): Emitter[] =>
   });
 
 const DUST_N = 8;
-const OPEN_SUBS = ['half_l', 'half_r', 'vent_l', 'vent_r', 'vent_up'].map((emitter) => ({ trigger: 'death' as const, emitter }));
+const OPEN_SUBS = ['vent_l', 'vent_r', 'vent_up'].map((emitter) => ({ trigger: 'death' as const, emitter }));
 const FALL_SUBS = ['streak_back', 'streak', 'pod_fall_back', 'pod_fall'].map((emitter) => ({ trigger: 'death' as const, emitter }));
 
 const build = (el: El): Emitter[] => {
@@ -77,14 +78,15 @@ const build = (el: El): Emitter[] => {
   const v = VAPOUR[el];
   const d = DUST[el];
   return [
-    // Ground mark under everything: scorch (fire) / hard ring (tech); fades last.
+    // Ground mark under everything: a spiky splat where the pod struck (scorch for fire, plasma burn for tech); it
+    // pops out with the impact and fades in steps by the time the steam is gone.
     em({
-      id: 'mark', phase: 'impact', lifetime: 0.95, size: 1.25,
+      id: 'mark', phase: 'impact', lifetime: 0.7, size: 1.9, rotation: 15,
       colorOverLifetime: el === 'fire'
-        ? bandsAt([[0, p[1], 0.85], [0.15, p[0], 0.7], [0.55, p[0], 0.4], [0.8, p[0], 0.15]])
-        : bandsAt([[0, p[3], 0.9], [0.15, p[2], 0.75], [0.55, p[1], 0.45], [0.8, p[1], 0.15]]),
-      sizeOverLifetime: [[0, 0.5], [0.12, 1.05], [0.25, 1], [1, 1]],
-      render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
+        ? bandsAt([[0, p[2], 0.8], [0.15, p[1], 0.6], [0.5, p[1], 0.35], [0.75, p[1], 0.15]])
+        : bandsAt([[0, p[3], 0.8], [0.15, p[2], 0.6], [0.5, p[2], 0.35], [0.75, p[1], 0.15]]),
+      sizeOverLifetime: [[0, 0.4], [0.12, 1.08], [0.25, 1], [1, 1]],
+      render: { mode: 'horizontal', texture: 'flash', blend: 'alpha', intensity: 1, order: -1 },
     }),
     // Anticipation: a lock-on ring tightens where the pod will land (outline + light band).
     em({
@@ -113,7 +115,7 @@ const build = (el: El): Emitter[] => {
     }),
     sub({
       id: 'streak', lifetime: FALL, size: 0.38, velocity: [0, -FALL_V, 0],
-      colorOverLifetime: bandsAt([[0, p[2], 1], [0.5, p[3], 1]]),
+      colorOverLifetime: bandsAt([[0, p[2], 1]]),
       render: { mode: 'stretched', stretch: 1.75 / FALL_V, texture: 'streak', blend: 'alpha', intensity: 1 },
     }),
     sub({
@@ -123,44 +125,43 @@ const build = (el: El): Emitter[] => {
     }),
     sub({
       id: 'pod_fall', lifetime: FALL, size: POD_W * 0.85, velocity: [0, -FALL_V, 0],
-      colorOverLifetime: bandsAt([[0, p[4], 1]]),
+      colorOverLifetime: bandsAt([[0, p[3], 1]]),
       render: { mode: 'stretched', stretch: (POD_H - POD_W) / FALL_V, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
     }),
     // Impact: the landed pod (outline + body + hot top band) stands, squashed by the landing, then is gone.
     em({
-      id: 'pod_back', phase: 'impact', lifetime: HOLD, size: POD_W * 1.2, velocity: [0, -0.01, 0],
-      colorOverLifetime: bandsAt([[0, p[0], 1]]),
-      sizeOverLifetime: [[0, 1.3], [0.2, 0.92], [0.45, 1.02], [1, 1]],
+      id: 'pod_back', phase: 'impact', lifetime: POD_LIFE, size: POD_W * 1.2, velocity: [0, -0.01, 0],
+      colorOverLifetime: bandsAt([[0, p[0], 1], [0.45, p[0], 0.65], [0.62, p[0], 0.35], [0.8, p[0], 0.12]]),
+      sizeOverLifetime: [[0, 1.3], [0.09, 0.92], [0.2, 1.02], [0.45, 1], [1, 0.94]],
       render: { mode: 'stretched', stretch: (POD_H * 1.08 - POD_W * 1.2) / 0.01, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
     }),
     em({
-      id: 'pod', phase: 'impact', lifetime: HOLD, size: POD_W, velocity: [0, -0.01, 0],
-      colorOverLifetime: bandsAt([[0, p[3], 1], [0.25, p[2], 1], [0.6, p[1], 1]]),
-      sizeOverLifetime: [[0, 1.3], [0.2, 0.92], [0.45, 1.02], [1, 1]],
+      id: 'pod', phase: 'impact', lifetime: POD_LIFE, size: POD_W, velocity: [0, -0.01, 0],
+      colorOverLifetime: bandsAt([[0, p[3], 1], [0.15, p[2], 1], [0.45, p[2], 0.65], [0.62, p[1], 0.35]]),
+      sizeOverLifetime: [[0, 1.3], [0.09, 0.92], [0.2, 1.02], [0.45, 1], [1, 0.94]],
       render: { mode: 'stretched', stretch: (POD_H - POD_W) / 0.01, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
     }),
     // Hot base where the nose struck: a small light oval at the bottom of the pod, cooling.
     em({
-      id: 'pod_hot', phase: 'impact', lifetime: HOLD, size: POD_W * 0.62, velocity: [0, -0.01, 0],
-      colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
-      sizeOverLifetime: [[0, 1.3], [0.2, 0.92], [0.45, 1.02], [1, 0.9]],
+      id: 'pod_hot', phase: 'impact', lifetime: POD_LIFE, size: POD_W * 0.62, velocity: [0, -0.01, 0],
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.45, p[2], 0.6], [0.62, p[2], 0.25]]),
+      sizeOverLifetime: [[0, 1.3], [0.09, 0.92], [0.2, 1.02], [0.45, 1], [1, 0.9]],
       render: { mode: 'stretched', stretch: (POD_H * 0.42 - POD_W * 0.62) / 0.01, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
     }),
-    // Flat ground glint: two tapered halves split sideways from the landing point.
-    ...([1, -1] as const).flatMap((s) => [
-      em({
-        id: `glint_back_${s > 0 ? 'r' : 'l'}`, phase: 'impact', lifetime: 0.12, size: 0.26, velocity: [0.1 * s, 0.001, 0],
-        colorOverLifetime: bandsAt([[0, p[0], 0.9], [0.5, p[0], 0.5]]),
-        sizeOverLifetime: [[0, 1.2], [0.4, 1], [1, 0.5]],
-        render: { mode: 'stretched', stretch: 11, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
-      }),
-      em({
-        id: `glint_${s > 0 ? 'r' : 'l'}`, phase: 'impact', lifetime: 0.12, size: 0.17, velocity: [0.1 * s, 0.001, 0],
-        colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.35, p[4], 1], [0.7, p[3], 1]]),
-        sizeOverLifetime: [[0, 1.2], [0.4, 1], [1, 0.5]],
-        render: { mode: 'stretched', stretch: 10, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
-      }),
-    ]),
+    // Impact burst: a big near-white six-ray flash on a dark backing at the contact point, the brightest frame; it
+    // cools to the element colour and fades over three frames.
+    em({
+      id: 'burst_back', phase: 'impact', lifetime: 0.3, size: 2.0, rotation: 10,
+      colorOverLifetime: bandsAt([[0, p[1], 0.95], [0.35, p[0], 0.7], [0.65, p[0], 0.35]]),
+      sizeOverLifetime: [[0, 0.55], [0.12, 1.12], [0.4, 1], [1, 0.85]],
+      render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 2 },
+    }),
+    em({
+      id: 'burst', phase: 'impact', lifetime: 0.3, size: 1.75, rotation: 10,
+      colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.3, p[4], 1], [0.6, p[3], 0.85], [0.8, p[2], 0.6]]),
+      sizeOverLifetime: [[0, 0.55], [0.12, 1.12], [0.4, 1], [1, 0.8]],
+      render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 2 },
+    }),
     // Dust blast: a flat ring of low lobed puffs thrown out along the ground; it slows visually by growing and thinning.
     ...fan(em({
       id: 'dust', phase: 'impact', lifetime: [0.5, 0.65], size: [0.32, 0.42], speed: [0, 0.1], rotation: [0, 360], maxParticles: 2,
@@ -177,23 +178,11 @@ const build = (el: El): Emitter[] => {
       sizeOverLifetime: [[0, 1], [0.6, 1], [0.61, 0.6], [1, 0.6]],
       render: { mode: 'stretched', stretch: 0.04, texture: 'streak', blend: 'alpha', intensity: 1 },
     }),
-    // Open: a hidden carrier rises to the seam and fires the halves and the vents there when the pod is gone.
+    // Open: a hidden carrier rises to the seam and fires the vents there as the pod starts to step out.
     em({
       id: 'seam', phase: 'impact', lifetime: HOLD, size: 0.01, velocity: carry([0, SEAM_Y, 0], HOLD),
       subEmitters: OPEN_SUBS, colorOverLifetime: hidden,
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
-    }),
-    sub({
-      id: 'half_l', lifetime: 0.36, size: POD_H * 0.55, rotation: 118, velocity: [-2.9, 1.4, 0], gravity: 10,
-      colorOverLifetime: bandsAt([[0, p[2], 1], [0.3, p[1], 1], [0.6, p[0], 1], [0.8, p[0], 0.5]]),
-      sizeOverLifetime: [[0, 1.05], [0.15, 1], [0.6, 0.85], [0.61, 0.55], [1, 0.4]],
-      render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
-    }),
-    sub({
-      id: 'half_r', lifetime: 0.36, size: POD_H * 0.55, rotation: -62, velocity: [2.9, 1.4, 0], gravity: 10,
-      colorOverLifetime: bandsAt([[0, p[2], 1], [0.3, p[1], 1], [0.6, p[0], 1], [0.8, p[0], 0.5]]),
-      sizeOverLifetime: [[0, 1.05], [0.15, 1], [0.6, 0.85], [0.61, 0.55], [1, 0.4]],
-      render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
     }),
     // Vented steam: puffy jets out of the seam, sideways and up; they blow away from the spot and thin out in steps.
     ...([['vent_l', -1], ['vent_r', 1]] as const).map(([id, s]) => sub({

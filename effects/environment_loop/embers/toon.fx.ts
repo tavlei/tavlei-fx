@@ -1,12 +1,12 @@
-// environment_loop/embers, toon (fire; idle): a patch of smouldering ground breathing out embers. The ground is a flat,
-// lobed bed of warm slate ash cut by hard bands of deep-red coal, orange and a few yellow hot spots, whose pattern
-// slowly creeps (the coals shift and breathe). Out of it rise embers at three depths and speeds: small bright stars
-// darting up close, mid sparks wobbling higher, and big dim coals floating slowly; each one swells a touch and winks
-// out. Tiny tongues of flame lick up from the bed now and then, thin slate wisps of smoke drift off, and a warm light
-// flickers. Seamless loop: one loop phase of P s; steady layers emit by rate, the bed lives one period and is reborn
-// identical, its noise scrolls a whole tile per period, and frame 1 already shows embers of all ages (prewarm: hidden
-// carriers fly to the height a particle of each age would have reached and spawn it there with the tail of its colour
-// and size). Numbers are art, tuned by eye on the factory renders; none is a target.
+// environment_loop/embers, toon (fire; idle): a patch of smouldering ground breathing out embers. On the ground a
+// see-through deep-red under-glow and, over it, separate slate ash chunks with orange glowing seams (a static noise
+// cut, so nothing reshuffles); between the chunks hot coals slowly breathe up from orange to near-white and back.
+// Out of it rise embers at three depths and speeds: small bright stars darting up close, mid sparks wobbling higher,
+// and bigger coals floating slowly; each one swells a touch and winks out. Tiny tongues of flame lick up now and then,
+// thin slate wisps of smoke drift off, and a warm light flickers. Seamless loop: one loop phase of P s; steady layers
+// emit by rate, the ground layers live one period and are reborn identical, and frame 1 already shows embers of all
+// ages (prewarm: hidden carriers fly to the height a particle of each age would have reached and spawn it there with
+// the tail of its colour and size). Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import { carry } from '../../../spec/src/bands';
 import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
@@ -94,22 +94,33 @@ function prewarm(base: Emitter, groups: number): Emitter[] {
 
 
 
-/** Loop period (s); the bed's noise scrolls one whole tile per period. */
+/** Loop period (s). */
 const P = 8;
 const WISP = ['#857e8b', '#958f9b'] as const;
-const ASH = '#584a4d';
+const ASH = ['#5e5052', '#6e5f60'] as const;
 
-const bed: Emitter = {
-  // Smouldering bed: a flat lobed patch, ash with coal bands from the `coals` material; reborn identical each period.
-  id: 'bed', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: P, speed: 0, size: 1.35, rate: 0,
+const glow: Emitter = {
+  // Under-glow: a see-through lobed patch of deep ember red on the ground; reborn identical each period.
+  id: 'glow', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: P, speed: 0, size: 1.2, rate: 0,
+  bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', rotation: 40,
+  colorOverLifetime: bandsAt([[0, F[1]!, 0.42]]),
+  render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -3 },
+};
+const chunks: Emitter = {
+  // Ash chunks: a static noise cut leaves separate slate chunks with orange glowing seams; between them the ground and
+  // the red under-glow show through. The pattern does not move, so nothing reshuffles from frame to frame.
+  id: 'chunks', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: P, speed: 0, size: 1.4, rate: 0,
   bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', rotation: 15,
   colorOverLifetime: bandsAt([[0, '#ffffff', 1]]),
   render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, material: 'coals', order: -2 },
 };
-const rim: Emitter = {
-  // A thin warm-slate rim round the bed, so its edge reads on the light background too.
-  ...bed, id: 'rim', size: 1.47, colorOverLifetime: bandsAt([[0, '#3f3439', 0.7]]),
-  render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -3 },
+const hot: Emitter = {
+  // Hot spots: glowing coals on the bed that slowly breathe up from orange to near-white and back down.
+  id: 'hot', phase: 'loop', anchor: 'source', loop: true, maxParticles: 12, lifetime: [2.6, 3.4], speed: 0,
+  size: [0.1, 0.15], rate: 1.4, bursts: [], shape: { type: 'circle', radius: 0.42 }, space: 'world', rotation: [0, 360],
+  colorOverLifetime: bandsAt([[0, F[2]!, 1], [0.22, F[3]!, 1], [0.42, F[4]!, 1], [0.7, F[3]!, 1]]),
+  sizeOverLifetime: [[0, 0], [0.12, 0.7], [0.42, 1.15], [0.5, 1], [0.85, 0.75], [1, 0]],
+  render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
 };
 const wisps: Emitter = {
   // Thin slate wisps drifting off downwind, low and see-through.
@@ -123,38 +134,38 @@ const wisps: Emitter = {
 const licks: Emitter = {
   // Tiny tongues of flame licking up off the bed: orange with a red tip, quick and snappy.
   id: 'licks', phase: 'loop', anchor: 'source', loop: true, maxParticles: 24, lifetime: [0.26, 0.34], speed: 0,
-  size: [0.07, 0.09], rate: 30, bursts: [], shape: { type: 'circle', radius: 0.32 }, space: 'world',
+  size: [0.06, 0.08], rate: 12, bursts: [], shape: { type: 'circle', radius: 0.32 }, space: 'world',
   velocity: [0, 0.55, 0], gravity: -2,
-  colorOverLifetime: bandsAt([[0, F[3]!, 1], [0.35, F[2]!, 1], [0.75, F[1]!, 1]]),
+  colorOverLifetime: bandsAt([[0, F[3]!, 1], [0.5, F[2]!, 1]]),
   sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.4, 1], [1, 0.15]],
   render: { mode: 'stretched', stretch: 0.32, texture: 'disc', blend: 'alpha', intensity: 1, material: 'flame' },
 };
 /** Wink-out size curve: holds, swells a touch, then is gone in a blink. */
 const wink: Curve = [[0, 0.6], [0.08, 1], [0.8, 0.85], [0.88, 1.25], [0.94, 0.4], [1, 0]];
 const deep: Emitter = {
-  // Far, slow, big dim coals floating up: orange going red.
+  // Far, slow, bigger coals floating up with a short trail: cream going amber.
   id: 'deep', phase: 'loop', anchor: 'source', loop: true, maxParticles: 20, lifetime: [2.4, 3.0], speed: 0,
-  size: [0.075, 0.09], rate: 4.5, bursts: [], shape: { type: 'circle', radius: 0.5 }, space: 'world',
+  size: [0.06, 0.075], rate: 3, bursts: [], shape: { type: 'circle', radius: 0.5 }, space: 'world',
   velocity: [0.08, 0.4, 0], noise: { strength: 0.25, frequency: 0.8, scrollSpeed: 0.4, octaves: 1 },
-  colorOverLifetime: bandsAt([[0, F[2]!, 1], [0.55, F[1]!, 1]]),
+  colorOverLifetime: bandsAt([[0, F[4]!, 1], [0.4, F[3]!, 1]]),
   sizeOverLifetime: wink,
   render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
 };
 const mid: Emitter = {
-  // Mid sparks wobbling higher: yellow, then orange.
+  // Mid sparks wobbling higher with a short trail: near-white, then amber.
   id: 'mid', phase: 'loop', anchor: 'source', loop: true, maxParticles: 24, lifetime: [1.6, 2.1], speed: 0,
-  size: [0.06, 0.075], rate: 9, bursts: [], shape: { type: 'circle', radius: 0.42 }, space: 'world',
+  size: [0.06, 0.075], rate: 5, bursts: [], shape: { type: 'circle', radius: 0.42 }, space: 'world',
   velocity: [0.05, 0.62, 0], noise: { strength: 0.3, frequency: 1.5, scrollSpeed: 0.8, octaves: 1 },
-  colorOverLifetime: bandsAt([[0, F[3]!, 1], [0.5, F[2]!, 1], [0.85, F[1]!, 1]]),
+  colorOverLifetime: bandsAt([[0, F[4]!, 1], [0.35, F[3]!, 1]]),
   sizeOverLifetime: wink,
   render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
 };
 const near: Emitter = {
   // Near, fast bright stars darting up: cream, then yellow; the brightest value of the effect.
   id: 'near', phase: 'loop', anchor: 'source', loop: true, maxParticles: 16, lifetime: [0.85, 1.05], speed: 0,
-  size: [0.07, 0.085], rate: 6, bursts: [], shape: { type: 'circle', radius: 0.3 }, space: 'world',
+  size: [0.08, 0.095], rate: 4, bursts: [], shape: { type: 'circle', radius: 0.3 }, space: 'world',
   velocity: [0, 1.1, 0], gravity: 0.4, noise: { strength: 0.35, frequency: 2, scrollSpeed: 1, octaves: 1 },
-  colorOverLifetime: bandsAt([[0, F[4]!, 1], [0.4, F[3]!, 1], [0.8, F[2]!, 1]]),
+  colorOverLifetime: bandsAt([[0, F[4]!, 1], [0.5, F[3]!, 1]]),
   sizeOverLifetime: wink,
   render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
 };
@@ -166,7 +177,8 @@ const flicker: [number, number][] = [
 ];
 
 const emitters: Emitter[] = [
-  rim, bed,
+  glow, chunks,
+  ...prewarm(hot, 4), hot,
   ...prewarm(wisps, 6), wisps,
   ...prewarm(deep, 6), deep,
   ...prewarm(licks, 2), licks,
@@ -186,12 +198,13 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: { fire: { gradients: {} } },
   materials: {
-    // The bed: coarse noise cut into hard bands (ash, deep-red coal, orange, a few yellow hot spots), scrolling one
-    // whole tile per period so the coals creep and the loop has no seam.
+    // The chunks: static coarse noise, cut away below 0.63 (the gaps), with an orange glowing seam at the cut and two
+    // slate bands above it.
     coals: {
       nodes: [
-        { node: 'noise', scale: 0.75, scroll: [1 / P, 0], octaves: 2, seed: 7 },
-        { node: 'ramp', input: 'mask', gradient: bandsAt([[0, ASH, 1], [0.5, F[1]!, 1], [0.62, F[2]!, 1], [0.71, F[3]!, 1]]) },
+        { node: 'noise', scale: 0.9, scroll: [0, 0], octaves: 2, seed: 7 },
+        { node: 'ramp', input: 'mask', gradient: bandsAt([[0, ASH[0], 1], [0.72, ASH[1], 1]]) },
+        { node: 'dissolve', from: 0.63, to: 0.63, edge: 0.04, edgeColor: F[2]! },
       ],
     },
     flame: { nodes: [{ node: 'soft', distance: 0.1 }] },
