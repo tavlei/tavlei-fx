@@ -66,8 +66,8 @@ jobs:
       id: impact_surface/frozen
       style: toon
     renderedHash: 519f519c880d612ee4a833a5e785429634eddf44fd4d42a6b34b8c9ef42b451f
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - impact_surface/snow:ice:toon:basic
     checks:
@@ -98,8 +98,8 @@ jobs:
       id: impact_surface/snow
       style: toon
     renderedHash: 4cccbaa061326b69b726ea28a6a8306701ae944ff5b630d49f795ec99a11b673
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - sky_strike/hail:ice:toon:damage
     checks:
@@ -163,8 +163,8 @@ jobs:
       id: movement/double_jump
       style: toon
     renderedHash: 848332c470db1d4d113b697e618bd7ecaaf85eebd89d876d0f57a6344e416e11
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - level_up/skill_unlock:arcane:toon:damage
       - level_up/skill_unlock:neutral:toon:damage
@@ -196,8 +196,8 @@ jobs:
       id: level_up/skill_unlock
       style: toon
     renderedHash: 528cf85ff8bb5b15bbc4c2015c186c2649230d56f5b0da85052aa7dafc80fd5d
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - weather/aurora:arcane:toon:idle
       - weather/aurora:ice:toon:idle
@@ -229,8 +229,8 @@ jobs:
       id: weather/aurora
       style: toon
     renderedHash: 84689c1ecf589dd6a57f05c8301efdc8f5e62c076f8e87f80b41b304dcf263cf
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - nova/flashbang:neutral:toon:damage
     checks:
@@ -261,8 +261,8 @@ jobs:
       id: nova/flashbang
       style: toon
     renderedHash: 51a9c5be4b862a997b2f84f64c1197355c47c37e01ff8c2761d55b12b788eb93
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - pickup/magnet_trail:neutral:toon:basic
     checks:
@@ -325,7 +325,7 @@ jobs:
       id: pickup/medkit
       style: toon
     renderedHash: 5a3f74fc332cb533e64bb3a630d3cc3fd5b6c2c50354c43960775ad5ef87a1e6
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: toon
