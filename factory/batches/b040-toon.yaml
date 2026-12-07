@@ -33,8 +33,8 @@ jobs:
       id: status/overheat
       style: toon
     renderedHash: eb27c3f3b0bf82216d7b892b2e688ea43d789cda8dfeaa2c6933921da83961b9
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - status/armor_break:physical:toon:basic
     checks:
@@ -65,8 +65,8 @@ jobs:
       id: status/armor_break
       style: toon
     renderedHash: e396bc52fdf2697fcf626b21661d2ad85d8b3a5d057782e335ccd53c32861658
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - world_ui/alert:fire:toon:idle
       - world_ui/alert:neutral:toon:idle
@@ -130,8 +130,8 @@ jobs:
       id: environment_loop/chimney_smoke
       style: toon
     renderedHash: c06203d14eb79bf979328e5a93c4584736a2f7c1887e852c9064b01135ddefe1
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - environment_loop/dust_motes:neutral:toon:idle
     checks:
@@ -162,8 +162,8 @@ jobs:
       id: environment_loop/dust_motes
       style: toon
     renderedHash: 9c41fd0fb710bf0d8a1c6ad454954b1cfe4b77cd644061465b38c35116cc43eb
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - smoke_cloud/exhaust:neutral:toon:basic
     checks:
@@ -226,8 +226,8 @@ jobs:
       id: screen/heat_distortion
       style: toon
     renderedHash: 065d4c6c305f357a7b17d7fba3b81b53dcb30e91da4cd72e11420831b85f705d
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - beam/drain:dark:toon:damage
       - beam/drain:poison:toon:damage
@@ -259,8 +259,8 @@ jobs:
       id: beam/drain
       style: toon
     renderedHash: 3ac0947ccd2a97ddd39db399633c490c550e4f26701e20dd1da037fc9281c1b8
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - aoe/quicksand:earth:toon:damage
     checks:
@@ -291,8 +291,8 @@ jobs:
       id: aoe/quicksand
       style: toon
     renderedHash: 29d75d787c281c9d3436a8de87618561ca2a1b38be2470806f2edbf71054527a
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - aoe/acid_rain:poison:toon:damage
     checks:
@@ -323,7 +323,7 @@ jobs:
       id: aoe/acid_rain
       style: toon
     renderedHash: 3fd9988fff4ee1df0a23114830e1d9b536d46fd538b320a67a13e3ebaba9ffcb
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
 localFilter: on
 style: toon
