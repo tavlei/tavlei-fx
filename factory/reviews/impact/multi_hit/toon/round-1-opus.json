@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:45:00.550Z",
+  "critic": "opus",
+  "fxHash": "586ab2a6bfcc8c8940059ecd343c04a2f45f0e672b739bd3b188dbbf8f4140f5",
+  "key": {
+    "id": "impact/multi_hit",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/multi_hit",
+    "fixes": [
+      {
+        "change": "Each hit pop (frames 2-9) has the same size and life; ramp them (smaller jabs, last hit 1.5x with a ring) so the sequence builds to a finisher.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Keep hit positions within ~1 core-radius of one contact point; they scatter across the frame (frames 3-8) and read as popcorn, not repeated hits on one target.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Alternate the hit shape (star burst / crescent impact) so it is not the same flower-puff core used by punch and counter.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The staggered pops (frames 2-10) make multi_hit clearly distinct from punch and counter in rhythm. But every hit is the same flower-puff with a star at the same size, wandering across the frame (frames 3-8), so it reads as popcorn with no build to a final hit. Outlines on light are clean.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
