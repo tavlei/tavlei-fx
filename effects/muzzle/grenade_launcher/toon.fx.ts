@@ -1,7 +1,7 @@
 // muzzle/grenade_launcher, toon: the low THUMP of a grenade launcher at the barrel (basic intensity), pointing at `to`.
-// No spikes: a fat round lobed pop with a dark outline swells and squashes for ~2 frames, two side lobes squeezed out
-// up and down make it wider than long; a soft flat ring of air and dust expands round the barrel and fades over ~4
-// frames; a few dull chunks and sparks drop out of the barrel; then a fat ball of lobed smoke puffs rolls forward
+// No spikes: a fat round amber lobed pop with a near-white core and a dark outline swells for ~2 frames and breaks
+// into the smoke; two side lobes squeezed out up and down make it wider than long and a third is thrown forward along
+// the shot; a thick flat ring of air and dust with a dark rim expands round the barrel and fades over ~5 frames; a few dull chunks and sparks drop out of the barrel; then a fat ball of lobed smoke puffs rolls forward
 // slowly and thins out last. Slower and heavier than muzzle/gun. Smoke is low value and saturation: warm grey on
 // physical, cool slate on neutral, so the pop stays the brightest thing.
 // Light-background read: every shape is alpha with the ramp's darkest stop as the outline; the only additive layer is a
@@ -29,14 +29,16 @@ const look = ({ p, smoke: s }: { p: Palette; smoke: Smoke }): Record<string, Gra
   glow: [{ t: 0, color: p[2], a: 0.3 }, { t: 1, color: p[1], a: 0 }],
   // Lit by the pop for its first frame, then grey, darkening and thinning as it rolls.
   smoke: bandsAt([[0, p[3], 0.95], [0.1, s[2], 0.9], [0.4, s[1], 0.75], [0.72, s[0], 0.45]]),
-  ring: bandsAt([[0, p[3], 0.8], [0.25, s[2], 0.45], [0.5, s[2], 0.2], [0.75, s[1], 0.07]]),
+  ring_rim: bandsAt([[0, p[0], 0.75], [0.3, p[0], 0.55], [0.55, p[0], 0.38], [0.8, p[0], 0.2]]),
+  ring: bandsAt([[0, p[3], 0.9], [0.3, s[2], 0.75], [0.55, s[2], 0.5], [0.8, s[1], 0.3]]),
   chunks: bandsAt([[0, p[3], 1], [0.25, p[2], 1], [0.65, p[1], 1]]),
   sparks: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
-  lobes_outline: bandsAt([[0, p[0], 1]]),
+  lobes_outline: bandsAt([[0, p[0], 1], [0.7, p[0], 0.4]]),
   lobes: bandsAt([[0, p[3], 1], [0.6, p[2], 1]]),
-  pop_outline: bandsAt([[0, p[0], 1]]),
+  // The outline thins out after the peak, so the pop breaks into the smoke instead of holding as a badge.
+  pop_outline: bandsAt([[0, p[0], 1], [0.7, p[0], 0.4]]),
   pop: bandsAt([[0, p[3], 1], [0.7, p[2], 1]]),
-  pop_core: bandsAt([[0, p[4], 1], [0.6, p[3], 1]]),
+  pop_core: bandsAt([[0, p[4], 1], [0.85, p[3], 1]]),
 });
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, r]) => [k, look(r)]));
@@ -48,11 +50,11 @@ const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticle
 const at = { anchor: 'source' as const, aim: true };
 
 /** The pop: squash then swell past full size, hold a beat, and shrink away (no spikes, so it reads as a thump). */
-const POP_SIZE: [number, number][] = [[0, 0.55], [0.16, 1.15], [0.4, 1.05], [0.75, 0.55], [1, 0.3]];
-/** Side lobes squeezed out up and down off the pop, so the flash is wider than long. */
-const lobe = (id: string, size: number, dir: 1 | -1, order: number): Emitter => ({
+const POP_SIZE: [number, number][] = [[0, 0.55], [0.25, 1.15], [0.6, 1.05], [1, 0.45]];
+/** Lobes squeezed out of the pop: up and down (so it is wider than long) and one thrown forward along the shot. */
+const lobe = (id: string, size: number, v: [number, number], order: number): Emitter => ({
   id, phase: 'impact', ...at, ...once(0.005),
-  lifetime: 0.11, size, rotation: dir * 35, velocity: [1.4, dir * 7, 0], shape: { type: 'point' }, space: 'local',
+  lifetime: 0.1, size, rotation: v[1] * 5, velocity: [v[0], v[1], 0], shape: { type: 'point' }, space: 'local',
   colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1.1], [1, 0.3]],
   render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order },
 });
@@ -69,12 +71,20 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.5 },
   },
   {
+    // Dark rim shell under the ring, a touch wider on both sides, so the ring holds its edge on the light background.
+    id: 'ring_rim', phase: 'impact', ...at, ...once(0.03),
+    lifetime: 0.4, size: 1.95, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.3], [0.3, 0.75], [1, 1.15]], textureSheet: FLAT, rotation3d: [90, 0, 0],
+    render: { mode: 'mesh', mesh: { procedural: 'ring', inner: 0.35, outer: 0.53, segments: 48 }, texture: 'disc',
+      blend: 'alpha', intensity: 1, cull: 'none' },
+  },
+  {
     // Ring of air and dust: a fat flat ring (ring mesh facing the camera, one flat colour) pushed out round the
     // barrel by the blast, thinning and greying out over ~5 frames (alpha steps down, so it never vanishes in one frame).
     id: 'ring', phase: 'impact', ...at, ...once(0.03),
-    lifetime: 0.34, size: 1.95, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.4, size: 1.95, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.3, 0.75], [1, 1.15]], textureSheet: FLAT, rotation3d: [90, 0, 0],
-    render: { mode: 'mesh', mesh: { procedural: 'ring', inner: 0.44, outer: 0.5, segments: 48 }, texture: 'disc',
+    render: { mode: 'mesh', mesh: { procedural: 'ring', inner: 0.38, outer: 0.5, segments: 48 }, texture: 'disc',
       blend: 'alpha', intensity: 1, cull: 'none' },
   },
   {
@@ -101,35 +111,37 @@ const emitters: Emitter[] = [
     colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
-  lobe('lobes_outline', 1.25, 1, 1),
-  lobe('lobes_outline_dn', 1.25, -1, 1),
-  lobe('lobes', 1.05, 1, 2),
-  lobe('lobes_dn', 1.05, -1, 2),
+  lobe('lobes_outline', 1.25, [1.4, 7], 1),
+  lobe('lobes_outline_dn', 1.25, [1.4, -7], 1),
+  lobe('lobes_outline_fwd', 1.3, [9, 0], 1),
+  lobe('lobes', 1.05, [1.4, 7], 2),
+  lobe('lobes_dn', 1.05, [1.4, -7], 2),
+  lobe('lobes_fwd', 1.1, [9, 0], 2),
   {
     // The pop: one fat round lobed puff, outlined, a touch forward of the barrel; squashes, swells, gone in ~2 frames.
     id: 'pop_outline', phase: 'impact', ...at, ...once(),
-    lifetime: 0.17, size: 1.7, velocity: [1.4, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.1, size: 1.7, velocity: [2.4, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: POP_SIZE,
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
     id: 'pop', phase: 'impact', ...at, ...once(),
-    lifetime: 0.17, size: 1.46, velocity: [1.4, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.1, size: 1.46, velocity: [2.4, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: POP_SIZE,
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 2 },
   },
   {
     // Hot core of the pop: a smaller near-white puff over the amber body (the body keeps the shape on light ground).
     id: 'pop_core', phase: 'impact', ...at, ...once(),
-    lifetime: 0.17, size: 0.95, velocity: [1.4, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.1, size: 0.95, velocity: [2.4, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: POP_SIZE,
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 2 },
   },
 ];
 
-/** The down lobes share their up twin's ramp. */
+/** The down and forward lobes share the up lobe's ramp. */
 const grads = (g: Record<string, Gradient>): Record<string, Gradient> => ({
-  ...g, lobes_outline_dn: g.lobes_outline!, lobes_dn: g.lobes!,
+  ...g, lobes_outline_dn: g.lobes_outline!, lobes_dn: g.lobes!, lobes_outline_fwd: g.lobes_outline!, lobes_fwd: g.lobes!,
 });
 
 export default defineEffect({

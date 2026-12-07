@@ -5,9 +5,8 @@
 // - vents: the muzzle brake's two side jets, short flame tongues straight up and straight down at the barrel, outlined;
 // - sparks: a few fast hot flecks shot along the spear line (no outline: sparks);
 // - dust: low flat puffs kicked out sideways and down under the barrel by the brake blast, dusty and slow;
-// - ring: a thin smoke ring (a ring mesh across the barrel, seen at a slant) that rolls forward, expands slowly and
-//   lingers, thinning band by band over many frames;
-// - smoke: a few flat puffs left along the firing line, drifting up and thinning last.
+// - shock: a dust shock, small puffs blown out radially from the brake that thin out fast (gone by about frame 6);
+// - smoke: flat puffs left along the firing line, drifting up and thinning last; with the dust they carry the tail.
 // Smoke and dust are low value and saturation, so the flash stays the hottest thing; the only additive layer is a
 // small glow. One look, recoloured per element (physical: warm amber; neutral: cool slate). Numbers are art, tuned by
 // eye on the factory renders; none is a target.
@@ -34,7 +33,7 @@ const look = ({ p, smoke: s }: { p: Palette; smoke: Smoke }): Record<string, Gra
   glow: [{ t: 0, color: p[2], a: 0.3 }, { t: 1, color: p[1], a: 0 }],
   dust: bandsAt([[0, s[2], 0.75], [0.35, s[1], 0.55], [0.7, s[1], 0.3]]),
   dust_fwd: bandsAt([[0, s[2], 0.75], [0.35, s[1], 0.55], [0.7, s[1], 0.3]]),
-  ring: bandsAt([[0, s[2], 0.9], [0.3, s[2], 0.65], [0.55, s[1], 0.45], [0.8, s[1], 0.2]]),
+  shock: bandsAt([[0, p[3], 0.8], [0.15, s[2], 0.7], [0.45, s[1], 0.45], [0.75, s[1], 0.2]]),
   smoke: bandsAt([[0, p[3], 0.85], [0.12, s[2], 0.75], [0.45, s[1], 0.55], [0.75, s[0], 0.3]]),
   sparks: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
   spear_outline: bandsAt([[0, p[0], 1]]),
@@ -78,7 +77,7 @@ const vent = (id: string, dir: 1 | -1, size: number, life: number, order: number
   render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order },
 });
 
-// Draw order: order 0 holds glow, dust, ring mesh, smoke puffs, sparks (back to front); order 1 the outlines (spear
+// Draw order: order 0 holds glow, dust, dust shock, smoke puffs, sparks (back to front); order 1 the outlines (spear
 // shell and vents); order 2 the amber bodies; order 3 the white cores.
 const emitters: Emitter[] = [
   {
@@ -91,26 +90,26 @@ const emitters: Emitter[] = [
   ...([-1, 1] as const).map((side): Emitter => ({
     // Dust kick: low flat puffs pushed out sideways and down under the barrel, spreading and settling.
     id: 'dust', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 4,
-    lifetime: [0.5, 0.66], speed: [0.1, 0.35], size: [0.36, 0.5], bursts: [{ time: 0.02, count: 3 }],
+    lifetime: [0.62, 0.76], speed: [0.1, 0.35], size: [0.36, 0.5], bursts: [{ time: 0.02, count: 3 }],
     rotation: [0, 360], shape: { type: 'sphere', radius: 0.12 }, space: 'local', velocity: [1.6 * side + 0.4, -1.5, 0],
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.2, 0.9], [0.6, 1.15], [1, 1.25]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   })).map((e, i) => ({ ...e, id: i === 0 ? 'dust' : 'dust_fwd' })),
   {
-    // Smoke ring: a thin ring across the barrel (its axis on the firing line), seen at a slant, rolling forward and
-    // expanding slowly, lingering and thinning band by band.
-    id: 'ring', phase: 'impact', ...at, ...once(0.04),
-    lifetime: 0.72, size: 0.9, velocity: [0.8, 0.12, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.35], [0.12, 0.8], [0.5, 1.15], [1, 1.45]], textureSheet: FLAT, rotation3d: [0, 55, 90],
-    render: { mode: 'mesh', mesh: { procedural: 'ring', inner: 0.42, outer: 0.5, segments: 48 }, texture: 'disc',
-      blend: 'alpha', intensity: 1, cull: 'none' },
+    // Dust shock: a burst of small dusty puffs blown out radially from the brake, outrunning the flash and thinning
+    // fast (gone by about frame 6).
+    id: 'shock', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 14,
+    lifetime: [0.22, 0.32], speed: [4, 5.2], size: [0.26, 0.34], bursts: [{ time: 0.015, count: 14 }],
+    rotation: [0, 360], shape: { type: 'sphere', radius: 0.06 }, space: 'local', velocity: [0.5, 0, 0],
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.25, 1], [0.7, 1.2], [1, 0.6]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
     // Smoke: a few flat puffs left along the firing line, drifting up and thinning last.
-    id: 'smoke', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.45, 0.6], speed: [0.2, 0.5], size: [0.32, 0.44],
-    bursts: [0.02, 0.035, 0.05].map((time) => ({ time, count: 2 })),
-    rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 }, space: 'local', velocity: [2.2, 0.35, 0],
+    id: 'smoke', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 9,
+    lifetime: [0.6, 0.74], speed: [0.3, 0.8], size: [0.34, 0.46],
+    bursts: [0.02, 0.035, 0.05].map((time) => ({ time, count: 3 })),
+    rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 }, space: 'local', velocity: [2.6, 0.45, 0],
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.6, 1.15], [1, 0.6]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
