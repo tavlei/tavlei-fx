@@ -332,25 +332,26 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: "fire: loop frames one period apart differ (guess thresholds): gridIou
-          0.279 < 0.5; neutral: loop frames one period apart differ (guess
-          thresholds): gridIou 0.265 < 0.5"
+      - detail: "stochastic loop (in-loop median gridIou 0.230 < 0.5; guess thresholds):
+          coverage 0.156 (in-loop median 0.198, limit 0.317), value 0.056
+          (in-loop median 0.049, limit 0.093), spatial 0.470 (in-loop median
+          0.389, limit 0.603); gridIou 0.161, coverageRatio 0.684, histDistance
+          0.004"
         name: seam
-        status: fail
+        status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_02.png: coverage 5.51% on light vs 7.21% on dark (need >=
+      - detail: "peak frame_08.png: coverage 5.02% on light vs 6.66% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 2
     key:
       id: weather/ash
       style: realistic
-    note: "fix: seam"
-    renderedHash: cf99a773442f6afaba45cdc043913a0e89104b62a404dae0d12b5f1385a169ff
+    renderedHash: a34321a76765951e4512ad08417ecf1484f1e5008d5bee213aeaf4ac5b8ccd22
     rounds: 0
-    state: authored
+    state: critic
 localFilter: on
 style: realistic

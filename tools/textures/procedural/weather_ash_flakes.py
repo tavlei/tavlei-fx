@@ -6,6 +6,9 @@ as the flake flips. Frame f and f+k look like different flakes, so a random star
 is a mid grey with a lit side; the rim is near white (a thin lighter edge, curled ash catching light); a darker crease
 runs across. RGB carries value only: the emitter colour gives the hue. Straight alpha, soft 1-2 px edge.
 
+A second sheet, weather_ash_flakes_soft.png, holds the same frames drawn smaller in the cell and box-blurred
+(defocused near flakes): same grid, same loop.
+
   uv run --with numpy --with pillow python tools/textures/procedural/weather_ash_flakes.py
 """
 import json
@@ -21,11 +24,11 @@ OUT = Path(__file__).resolve().parents[3] / "textures" / "procedural"
 NAME = "weather_ash_flakes"
 
 
-def frame(f: int, rng_phases: np.ndarray) -> np.ndarray:
+def frame(f: int, rng_phases: np.ndarray, scale: float = 1.0) -> np.ndarray:
     t = 2 * np.pi * f / N
     s = 4  # supersample
     n = CELL * s
-    y, x = (np.mgrid[0:n, 0:n] + 0.5) / n * 2 - 1
+    y, x = ((np.mgrid[0:n, 0:n] + 0.5) / n * 2 - 1) / scale
     # Tumble: flip about an axis that turns slowly; the flake shrinks across it (never to a line).
     ax = 0.6 + t
     flip = 0.3 + 0.7 * abs(np.cos(2 * t))
@@ -55,6 +58,34 @@ def frame(f: int, rng_phases: np.ndarray) -> np.ndarray:
     return img
 
 
+def blur(img: np.ndarray, r: int) -> np.ndarray:
+    """Box blur (three passes ~ Gaussian) of a straight-alpha cell: blur premultiplied colour and alpha."""
+    a = img[..., 3].astype(np.float64) / 255
+    c = img[..., 0].astype(np.float64) / 255 * a
+    k = np.ones(2 * r + 1) / (2 * r + 1)
+    for _ in range(3):
+        for ax in (0, 1):
+            a = np.apply_along_axis(lambda m: np.convolve(m, k, "same"), ax, a)
+            c = np.apply_along_axis(lambda m: np.convolve(m, k, "same"), ax, c)
+    out = np.zeros_like(img)
+    out[..., 0:3] = (np.clip(c / np.maximum(a, 1e-6), 0, 1) * 255).astype(np.uint8)[..., None]
+    out[..., 3] = (np.clip(a, 0, 1) * 255).astype(np.uint8)
+    return out
+
+
+def save(sheet: np.ndarray, name: str, kind: str) -> None:
+    Image.fromarray(sheet, "RGBA").save(OUT / f"{name}.png")
+    prov = {
+        "asset": f"{name}.png",
+        "kind": kind,
+        "generator": {"script": "tools/textures/procedural/weather_ash_flakes.py", "tool": "Python + numpy + Pillow, deterministic, no inputs"},
+        "output_licence": "CC0-1.0",
+        "ai_generated": False,
+        "date": "2026-12-07",
+        "flipbook": {"cols": COLS, "rows": ROWS, "frames": N, "cell": CELL, "loop": True, "alpha": "straight"},
+    }
+    (OUT / f"{name}.png.provenance.json").write_text(json.dumps(prov, indent=2) + "\n")
+
 def main() -> None:
     rng = np.random.default_rng(11)
     phases = rng.uniform(0, 2 * np.pi, 5)
@@ -63,17 +94,12 @@ def main() -> None:
         r, c = divmod(f, COLS)
         sheet[r * CELL:(r + 1) * CELL, c * CELL:(c + 1) * CELL] = frame(f, phases)
     OUT.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(sheet, "RGBA").save(OUT / f"{NAME}.png")
-    prov = {
-        "asset": f"{NAME}.png",
-        "kind": "procedural flipbook (code-drawn tumbling ash flake)",
-        "generator": {"script": "tools/textures/procedural/weather_ash_flakes.py", "tool": "Python + numpy + Pillow, deterministic, no inputs"},
-        "output_licence": "CC0-1.0",
-        "ai_generated": False,
-        "date": "2026-12-07",
-        "flipbook": {"cols": COLS, "rows": ROWS, "frames": N, "cell": CELL, "loop": True, "alpha": "straight"},
-    }
-    (OUT / f"{NAME}.png.provenance.json").write_text(json.dumps(prov, indent=2) + "\n")
+    save(sheet, NAME, "procedural flipbook (code-drawn tumbling ash flake)")
+    soft = np.zeros_like(sheet)
+    for f in range(N):
+        r, c = divmod(f, COLS)
+        soft[r * CELL:(r + 1) * CELL, c * CELL:(c + 1) * CELL] = blur(frame(f, phases, 0.74), 3)
+    save(soft, f"{NAME}_soft", "procedural flipbook (code-drawn defocused tumbling ash flake)")
 
 
 if __name__ == "__main__":
