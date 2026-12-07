@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.674Z",
+  "critic": "opus",
+  "fxHash": "0f90bd3dd956f7095281c8c3962be7e7ad5f52fa3b8993d56d80c3f5d5380aa9",
+  "key": {
+    "id": "sky_strike/lightning_strike",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/lightning_strike",
+    "fixes": [
+      {
+        "change": "Replace the hard 8-point star flash (f1-f2) with a short white bloom and branch glare",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "Replace the glowing ellipse ring (f2-f3) with a dust and debris kick at the strike point",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "Fade the arcs over 2-3 more frames; from f7 to f8 they vanish at once",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "A vertical bolt hits (f1) with a hard star flash, branching blue arcs spread over the ground with a ring (f2-f7) and vanish at f8, leaving a faint scorch glow (f8-f12). The arc branches look good, but the star flash and ring are gamey, there is no dust or smoke, and on the light bg the first frames are a white blowout (f1-f2).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

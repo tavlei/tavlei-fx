@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:58:21.119Z",
+  "critic": "opus",
+  "fxHash": "617f802d43f48080114ed987c91809a5e9fee86994fd4bb4f03d5fd2a3512750",
+  "key": {
+    "id": "status/plague",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/plague",
+    "fixes": [
+      {
+        "change": "Frames 5-9 and 12 are a confetti of small dots and specks with no main shape; cut the dot count by about half, make the rest bigger and give the cluster a persistent cloud body (2-3 lobed puffs) that stays across the loop.",
+        "criterion": "readability",
+        "layer": "spore dots"
+      },
+      {
+        "change": "Many dots are 1-3 px and appear or vanish between single frames (frames 3, 7, 12); give every dot a minimum size and a life of several frames with a shrink-out instead of a pop.",
+        "criterion": "technical",
+        "layer": "spore dots"
+      },
+      {
+        "change": "The grey-green puffs in frames 2-3 and 11 are dull and the white bubbles outshine them; keep the brightest value on the central puff core and lower the bubble whites to a pale green band.",
+        "criterion": "value_colour",
+        "layer": "cloud puffs"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "Frames 1 and 10 have a readable bright pulse puff, but frames 3-9 and 12 dissolve into scattered specks without a silhouette on both sheets. Small dots pop in and out between frames.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

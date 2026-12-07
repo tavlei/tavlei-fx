@@ -531,3 +531,63 @@ statuses:
       en: [thorns]
     demand_note: "no research count; added for the launch batch 2 (07.12), demand is the guess default."
     verified: unverified
+  - id: doom
+    name: Doom
+    kind: debuff
+    element: dark
+    overlay: a ring of dark marks over the head ticking down one by one
+    proc: dark collapse burst when the count ends
+    synonyms:
+      en: [doom]
+    demand_note: "no research count; added for the launch batch 3 (07.12), demand is the guess default."
+    verified: unverified
+  - id: disarm
+    name: Disarm
+    kind: cc
+    element: physical
+    overlay: faint grey flicker around the hands and a broken glint on the weapon
+    proc: spark knock and small bits flung from the hands
+    synonyms:
+      en: [disarm]
+    demand_note: "no research count; added for the launch batch 3 (07.12), demand is the guess default."
+    verified: unverified
+  - id: levitate
+    name: Levitate
+    kind: cc
+    element: wind
+    overlay: soft updraft swirl under the feet and drifting dust specks
+    proc: puff ring under the body as it lifts
+    synonyms:
+      en: [levitate]
+    demand_note: "no research count; added for the launch batch 3 (07.12), demand is the guess default."
+    verified: unverified
+  - id: shrink
+    name: Shrink
+    kind: state
+    element: arcane
+    overlay: small sparkling rings tightening around a smaller body
+    proc: pop ring and a puff when the size changes
+    synonyms:
+      en: [shrink]
+    demand_note: "no research count; added for the launch batch 3 (07.12), demand is the guess default."
+    verified: unverified
+  - id: enlarge
+    name: Enlarge
+    kind: buff
+    element: arcane
+    overlay: body glows with rising light streaks around a bigger frame
+    proc: pop ring and a puff when the size changes
+    synonyms:
+      en: [enlarge]
+    demand_note: "no research count; added for the launch batch 3 (07.12), demand is the guess default."
+    verified: unverified
+  - id: focus
+    name: Focus
+    kind: buff
+    element: neutral
+    overlay: calm thin rings around the head and sharp glints at the eyes
+    proc: inward lines meeting in a crisp click flash
+    synonyms:
+      en: [focus]
+    demand_note: "no research count; added for the launch batch 3 (07.12), demand is the guess default."
+    verified: unverified

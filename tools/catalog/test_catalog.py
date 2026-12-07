@@ -109,10 +109,14 @@ def test_batch2_ids_have_both_styles(cells, tax):
     assert two_style_gaps(cells, ids) == []
 
 
+def batch3_ids():
+    return sorted({f"{r}/{v}" for r, v in bc.BATCH3} | {f"status/{s}" for s in bc.BATCH3_STATUSES})
+
+
 def test_batch2_negative_control_toon_only_fails(cells, tax):
     toon_only = [c for c in cells if c["style"] != "realistic"]
     assert two_style_gaps(toon_only, batch2_ids(tax)) == batch2_ids(tax)
-    old = [c for c in cells if f"{c['id']}" not in set(batch2_ids(tax))]
+    old = [c for c in cells if f"{c['id']}" not in set(batch2_ids(tax)) | set(batch3_ids())]
     assert len(launch_jobs(old)) < 450
 
 
@@ -139,7 +143,45 @@ def test_batch2_flipbook_flags(cells):
 
 def test_batch2_ranks_after_established_ids_at_equal_demand(cells):
     rest = cells[60:]
-    new_ids = {f"{r}/{v}" for r, v in bc.TWO_STYLE} | {f"status/{s}" for s in bc.BATCH2_STATUSES}
+    new_ids = {f"{r}/{v}" for r, v in bc.TWO_STYLE} | {f"status/{s}" for s in bc.BATCH2_STATUSES} | set(batch3_ids())
     for a, b in zip(rest, rest[1:]):
         if a["demand"] == b["demand"]:
             assert not (a["id"] in new_ids and b["id"] not in new_ids), (a["key"], b["key"])
+
+
+# ---- launch batch 3 (owner 07.12.2026: toon queue ran empty; expand toward ~500 S+A effects) ----
+def test_batch3_size_and_no_overlap_with_batch2(tax):
+    ids = batch3_ids()
+    assert 120 <= len(ids) <= 150
+    assert not set(ids) & set(batch2_ids(tax))
+    assert not set(bc.BATCH3_STATUSES) & set(bc.BATCH2_STATUSES)
+
+
+def test_batch3_ids_are_new_briefed_and_toon(cells, tax):
+    toon = {c["id"] for c in cells if c["style"] == "toon"}
+    assert set(batch3_ids()) <= toon
+    for (role, v), (elems, _, _) in bc.BATCH3.items():
+        assert tax["roles"][role]["variants"].count(v) == 1
+        brief = tax["roles"][role]["variant_briefs"][v]
+        mine = [c for c in cells if c["id"] == f"{role}/{v}"]
+        assert mine and all(brief[:20].lower() in c["brief"].lower() for c in mine)
+        assert [c["element"] for c in mine if c["style"] == "toon"] != []
+        assert {c["element"] for c in mine} <= set(elems)
+    for s in bc.BATCH3_STATUSES:
+        assert s in tax["statuses"] and s not in bc.REAL_STATUSES
+
+
+def test_batch3_role_ids_have_both_styles(cells):
+    ids = sorted(f"{r}/{v}" for r, v in bc.BATCH3)
+    assert two_style_gaps(cells, ids) == []
+    toon_only = [c for c in cells if c["style"] != "realistic"]
+    assert two_style_gaps(toon_only, ids) == ids  # negative control
+
+
+def test_batch3_ranks_after_batch2_at_equal_demand(cells, tax):
+    b2, b3 = set(batch2_ids(tax)), set(batch3_ids())
+    rest = cells[60:]
+    for a, b in zip(rest, rest[1:]):
+        if a["demand"] == b["demand"]:
+            assert not (a["id"] in b3 and b["id"] in b2), (a["key"], b["key"])
+    assert any(c["id"] in b3 for c in rest) and any(c["id"] in b2 for c in rest)

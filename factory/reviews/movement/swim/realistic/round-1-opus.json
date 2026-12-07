@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.637Z",
+  "critic": "opus",
+  "fxHash": "9cf591d8a00d117ddb813c738399487a77fd438dc4d477a808581f05dc3e1e9e",
+  "key": {
+    "id": "movement/swim",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/swim",
+    "fixes": [
+      {
+        "change": "Desaturate the electric blue spray (f2-f9) toward white-grey water with blue only in the thin parts",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Give the water body weight: droplets arcing down and a foam ring, instead of a glowing upward fountain",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Vary the spray height over time; it repeats the same column (f3-f9)",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "A spray of glowing blue water rises from a small ripple ring (f2-f9) and falls back by f11; the column reads as water, with a ground ripple. The blue is saturated and glows like energy, the spray keeps the same shape for most of the run, and on the light bg it stays readable (f2-f10).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
