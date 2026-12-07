@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:59:19.073Z",
+  "critic": "opus",
+  "fxHash": "bcda20840a81b79280de4e85543749d61703c5ea5cdd36b83990e3366723d0ff",
+  "key": {
+    "id": "projectile/fuse_bomb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/fuse_bomb",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Round-1 fixes met: the frame-8 fireball now has a warm-white centre and irregular lobes, it shrinks through 9-10 into red lobes and smoke, and the smoke is outlined on light and shrinks (11-12). Clear bomb read in 1-6.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
