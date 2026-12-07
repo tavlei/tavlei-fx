@@ -1,19 +1,21 @@
-// celebration/streamers, toon (neutral; damage tier): two party poppers go off on either side and shoot curled paper
-// streamers up and inward. Anticipation: a cream bulb swells at each popper mouth. Pop: a gold four-point flash over a
-// dark amber backing star at each mouth, a few gold spark streaks, and a fan of long paper tails shoots up (stretched
-// streaks in cyan, magenta and a yellow accent) that shrink as they slow. At the top the tails hand over to curled
-// ribbons (a 270 degree paper curl with a darker outline band) that pop open past their size, then fall, drift and
-// twist (the curl snaps thin and back, out of step) and fade in bands before the end. Paper has no drag in FXIR, so
-// the slow fall is the hand-over to a low-gravity curl. Sides come from unseen carriers (one level of sub emitters).
-// Numbers are art, tuned by eye on the factory renders; none is a target.
-import { carry } from '../../../spec/src/bands';
+// celebration/streamers, toon (neutral; damage tier): two party poppers go off on either side and shoot paper streamers
+// up and inward. Anticipation: a cream bulb swells at each popper mouth. Pop: a gold four-point flash over a dark amber
+// backing star at each mouth and a few gold spark streaks, and three bold paper ribbons shoot up from each mouth
+// (tapered streaks, a darker outline band under the face band) along arcs of their own. Each ribbon thins as it
+// slows, and at its tip its paper curls open, one curl after another (a 270 degree paper curl with a darker outline
+// band, popping past its size). The curls hop, then fall under gravity and twist (the curl snaps thin and
+// back, out of step: paper spinning edge-on) as they drift apart, and fade and shrink over the last frames. Yellow is the warm accent and
+// the brightest paper; cyan and magenta sit one band lower so the three hues do not compete. Every ribbon and curl has
+// fixed numbers (no randomness), so its outline band rides exactly under its face. Sides come from unseen carriers
+// (one level of sub emitters). Numbers are art, tuned by eye on the factory renders; none is a target.
+import { carried, carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
-import type { Emitter, Gradient } from '../../../spec/src/fxir';
+import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
 
-/** Paper hues: [face, back band]. Saturated toon colours; the back is the same hue two steps darker. */
+/** Paper hues: [face, back band]. Yellow is the brightest; cyan and magenta one band lower. */
 const HUES = {
-  cyan: ['#38c8f2', '#13568a'],
-  magenta: ['#f24ab4', '#78185e'],
+  cyan: ['#22a3d6', '#0f4a78'],
+  magenta: ['#d93a9e', '#6a1452'],
   yellow: ['#ffc21a', '#9a5c0c'],
 } as const;
 type Hue = keyof typeof HUES;
@@ -29,18 +31,15 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 const HIDDEN = bandsAt([[0, GOLD[3], 0]]);
 
-/** The pop (after the bulb anticipation), the hand-over to curls, the end. */
+/** The pop (after the bulb anticipation) and the end. */
 const POP = 0.12;
-const RISE = 0.42;
 const END = 2.4;
 /** Carrier life (s): an unseen particle that flies to a point and fires its sub emitters there on death. */
 const SEED = 0.05;
 /** Popper mouths sit SIDE m left and right of the source. */
 const SIDE = 0.95;
-const SIDES = [
-  { s: 'l', x: -SIDE },
-  { s: 'r', x: SIDE },
-] as const;
+/** Ribbon throw: gravity on the rising ribbons. */
+const THROW_G = 7;
 
 type V3 = [number, number, number];
 const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
@@ -54,26 +53,95 @@ const meshRender = (mesh: NonNullable<Emitter['render']['mesh']>) =>
   ({ mode: 'mesh' as const, mesh, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const });
 
 /** An unseen carrier: flies `to` from the source in SEED s and fires `subs` there, `time` s into `phase`. */
-const carrier = (id: string, phase: string, time: number, to: V3, subs: string[], count = 1, spread = 0): Emitter => em({
-  id, phase, lifetime: SEED, size: 0.001, maxParticles: count + 1, bursts: [{ time, count }],
-  shape: spread ? { type: 'sphere', radius: spread } : { type: 'point' }, velocity: carry(to, SEED),
+const carrier = (id: string, phase: string, time: number, to: V3, subs: string[]): Emitter => em({
+  id, phase, lifetime: SEED, size: 0.001, bursts: [{ time, count: 1 }], velocity: carry(to, SEED),
   colorOverLifetime: HIDDEN, subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })), render: sprite('disc'),
 });
 
-// ---- the poppers (per side) ----
-/** Mouth pieces fired by the side carriers: bulb (anticipation), then flash, sparks and paper tails on the pop. */
-function mouth(s: 'l' | 'r', x: number): Emitter[] {
-  const inward = -Math.sign(x);
-  const tail = (hue: Hue, count: number, size: [number, number]): Emitter => em({
-    id: `tail_${hue}_${s}`, sub: true, lifetime: [RISE - 0.04, RISE], size, maxParticles: count + 2, bursts: [{ time: 0, count }],
-    shape: { type: 'sphere', radius: 0.05 }, speed: [0.3, 1.1], velocity: [inward * 1.35, 5.7, 0], gravity: 9,
-    colorOverLifetime: bandsAt([[0, HUES[hue][0], 1], [0.55, HUES[hue][1], 1], [0.7, HUES[hue][0], 1], [0.9, HUES[hue][0], 0.75]]),
-    sizeOverLifetime: [[0, 0.4], [0.12, 1.25], [0.5, 1], [1, 0.6]],
-    render: sprite('streak', 'stretched', 0.07),
+// ---- the ribbons ----
+/** One ribbon thrown from a mouth: fixed launch velocity and life; its tip is where its curls open. */
+type Ribbon = { hue: Hue; vx: number; vy: number; life: number; curls: number };
+/** Per side, mirrored: inward is +vx on the left. */
+const RIBBONS: Ribbon[] = [
+  { hue: 'cyan', vx: 0.55, vy: 6.1, life: 0.42, curls: 3 },
+  { hue: 'magenta', vx: 1.45, vy: 5.5, life: 0.5, curls: 2 },
+  { hue: 'yellow', vx: -0.25, vy: 5.9, life: 0.58, curls: 2 },
+];
+/** Ribbon size over life: pops wide, holds, thins away as the curls take over at the tip. */
+const RIBBON_SIZE: Curve = [[0, 0.6], [0.1, 1.15], [0.25, 1], [0.8, 1], [0.92, 0.55], [1, 0.2]];
+/** A ribbon is a tapered stretched streak (length follows its speed, so it is long at the launch and shortens as it
+ * slows); the outline band is the same particle drawn wider, so it rims the face on every side and trails a little. */
+const ribbon = (id: string, r: Ribbon, side: number, colour: string, size: number): Emitter => em({
+  id, sub: true, lifetime: r.life, size, velocity: [-side * r.vx, r.vy, 0], gravity: THROW_G,
+  colorOverLifetime: bandsAt([[0, colour, 1], [0.86, colour, 0.75]]),
+  sizeOverLifetime: RIBBON_SIZE,
+  render: sprite('streak', 'stretched', 0.12),
+});
+
+// ---- the curls ----
+/** A curled paper ribbon: 270 degrees of a small circle, a darker outline band one step wider all round. */
+const CURL_R = 0.15;
+const CURL_W = 0.05;
+const PAD = 0.02;
+const CURL = { procedural: 'crescent' as const, radius: CURL_R, width: CURL_W, arc: 270, segments: 24 };
+const CURL_INK = { procedural: 'crescent' as const, radius: CURL_R + PAD, width: CURL_W + 2 * PAD, arc: 282, segments: 24 };
+/** Twist over a curl's life: pops open past its size, snaps thin and back four times at its own pace (paper spinning
+ * edge-on), then shrinks away over the last frames. */
+function twist(phase: number): Curve {
+  const c: Curve = [[0, 0.2], [0.06, 1.3], [0.12, 1]];
+  for (let k = 0; k < 4; k++) {
+    const t = 0.18 + phase + k * 0.17;
+    if (t + 0.08 > 0.84) break;
+    c.push([t, 1], [t + 0.04, 0.25], [t + 0.08, 1]);
+  }
+  c.push([0.84, 1], [0.92, 0.65], [1, 0.3]);
+  return c;
+}
+/** Fixed pseudo-random in [0, 1) (art spread, not physics): the same curls on every build. */
+const rnd = (i: number, k: number) => {
+  const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+const lerp = (a: number, b: number, t: number) => +(a + (b - a) * t).toFixed(3);
+const fade = (col: string) => bandsAt([[0, col, 1], [0.66, col, 0.75], [0.78, col, 0.5], [0.9, col, 0.25]]);
+
+type Built = { pop: Emitter[]; inks: Emitter[]; faces: Emitter[]; curls: Emitter[] };
+function side(s: 'l' | 'r', x: number, si: number): Built {
+  const out: Built = { pop: [], inks: [], faces: [], curls: [] };
+  const sgn = Math.sign(x);
+  const mouth: V3 = [x, 0, 0];
+  const tails: string[] = [];
+  let n = 0;
+  RIBBONS.forEach((r, ri) => {
+    const [face, back] = HUES[r.hue];
+    const id = `ribbon_${s}${ri}`;
+    out.inks.push(ribbon(`${id}_ink`, r, sgn, back, 0.3));
+    out.faces.push(ribbon(id, r, sgn, face, 0.19));
+    tails.push(`${id}_ink`, id);
+    // The ribbon's tip where it ends; its curls open there one after another, each a little apart.
+    const d = carried([-sgn * r.vx, r.vy, 0], r.life, THROW_G);
+    for (let j = 0; j < r.curls; j++, n++) {
+      const i = si * 10 + n;
+      const cid = `curl_${s}${ri}${j}`;
+      const born = r.life + j * 0.07;
+      const at: V3 = [mouth[0] + d[0] + lerp(-0.16, 0.16, rnd(i, 1)), d[1] + lerp(-0.1, 0.12, rnd(i, 2)), lerp(-0.2, 0.2, rnd(i, 3))];
+      const fall = {
+        sub: true, lifetime: +(END - POP - born - 0.03).toFixed(3), size: 1, rotation3d: [lerp(70, 110, rnd(i, 4)),
+          lerp(-35, 35, rnd(i, 5)) + (rnd(i, 6) < 0.5 ? 0 : 180), lerp(0, 360, rnd(i, 7))] as V3,
+        textureSheet: FLAT, velocity: [-sgn * lerp(-0.45, 0.45, rnd(i, 8)), lerp(0.3, 0.7, rnd(i, 9)), lerp(-0.2, 0.2, rnd(i, 12))] as V3,
+        gravity: lerp(1.15, 1.6, rnd(i, 10)), sizeOverLifetime: twist(lerp(0, 0.06, rnd(i, 11))),
+      };
+      out.curls.push(
+        carrier(`${cid}_seed`, 'impact', born - SEED, at, [`${cid}_ink`, cid]),
+        em({ id: `${cid}_ink`, ...fall, colorOverLifetime: fade(back), render: meshRender(CURL_INK) }),
+        em({ id: cid, ...fall, colorOverLifetime: fade(face), render: meshRender(CURL) }),
+      );
+    }
   });
-  return [
-    carrier(`bulb_seed_${s}`, 'anticipation', 0, [x, 0, 0], [`bulb_${s}`]),
-    carrier(`pop_seed_${s}`, 'anticipation', POP - SEED, [x, 0, 0], [`flash_back_${s}`, `tail_cyan_${s}`, `tail_magenta_${s}`, `tail_yellow_${s}`, `sparks_${s}`, `flash_${s}`]),
+  const inward = -sgn;
+  out.pop.push(
+    carrier(`bulb_seed_${s}`, 'anticipation', 0, mouth, [`bulb_${s}`]),
+    carrier(`pop_seed_${s}`, 'anticipation', POP - SEED, mouth, [`flash_back_${s}`, ...tails, `sparks_${s}`, `flash_${s}`]),
     em({
       id: `bulb_${s}`, sub: true, lifetime: POP - SEED + 0.05, size: 0.3,
       colorOverLifetime: bandsAt([[0, GOLD[1], 1], [0.5, GOLD[2], 1], [0.78, GOLD[3], 1]]),
@@ -86,9 +154,6 @@ function mouth(s: 'l' | 'r', x: number): Emitter[] {
       sizeOverLifetime: [[0, 0.4], [0.2, 1.2], [0.6, 0.7], [1, 0.15]],
       render: sprite('star'),
     }),
-    tail('cyan', 5, [0.13, 0.16]),
-    tail('magenta', 5, [0.13, 0.16]),
-    tail('yellow', 3, [0.11, 0.14]),
     em({
       id: `sparks_${s}`, sub: true, lifetime: [0.22, 0.3], size: [0.07, 0.09], maxParticles: 9, bursts: [{ time: 0, count: 7 }],
       shape: { type: 'sphere', radius: 0.04 }, speed: [0.8, 1.8], velocity: [inward * 1.2, 5.5, 0], gravity: 5,
@@ -102,66 +167,20 @@ function mouth(s: 'l' | 'r', x: number): Emitter[] {
       sizeOverLifetime: [[0, 0.4], [0.2, 1.2], [0.6, 0.7], [1, 0.15]],
       render: sprite('star'),
     }),
-  ];
+  );
+  return out;
 }
 
-// ---- the curls ----
-/** A curled paper ribbon: 270 degrees of a small circle, a darker outline band one step wider all round. */
-const CURL_R = 0.15;
-const CURL_W = 0.045;
-const PAD = 0.018;
-const CURL = { procedural: 'crescent' as const, radius: CURL_R, width: CURL_W, arc: 270, segments: 24 };
-const CURL_INK = { procedural: 'crescent' as const, radius: CURL_R + PAD, width: CURL_W + 2 * PAD, arc: 282, segments: 24 };
-/** Twist: the curl snaps thin and back (paper turning edge-on), at its own pace per group. */
-const TWISTS: [number, number][][] = [
-  [[0, 0.3], [0.08, 1.25], [0.16, 1], [0.34, 1], [0.42, 0.3], [0.5, 1], [0.72, 1], [0.8, 0.35], [0.88, 1], [1, 0.8]],
-  [[0, 0.3], [0.08, 1.2], [0.16, 1], [0.26, 0.35], [0.34, 1], [0.58, 1], [0.66, 0.3], [0.74, 1], [1, 0.9]],
-  [[0, 0.3], [0.08, 1.25], [0.16, 1], [0.48, 1], [0.56, 0.3], [0.64, 1], [0.86, 0.4], [0.94, 1], [1, 0.9]],
-];
-type Curl = { id: string; hue: Hue; top: V3; tilt: V3; drift: number; gravity: number; life: number; twist: number };
-/** Curls are born where the tails top out: one unseen carrier per curl flies there from the source just before the
- * hand-over. Face and outline are fired from the same carrier with fixed size, tilt, drift and life, so they stay one
- * shape; every curl has its own tilt, so no two read as copies. */
-function curl(k: Curl): Emitter[] {
-  const [face, back] = HUES[k.hue];
-  const fall = {
-    sub: true, lifetime: k.life, size: 1, maxParticles: 2, rotation3d: k.tilt, textureSheet: FLAT,
-    velocity: [k.drift, -0.3, 0] as V3, gravity: k.gravity, sizeOverLifetime: TWISTS[k.twist]!,
-  };
-  const fade = (col: string) => bandsAt([[0, col, 1], [0.72, col, 0.7], [0.86, col, 0.32]]);
-  return [
-    carrier(`${k.id}_seed`, 'impact', RISE - 0.04 - SEED, k.top, [`${k.id}_ink`, k.id]),
-    em({ id: `${k.id}_ink`, ...fall, colorOverLifetime: fade(back), render: meshRender(CURL_INK) }),
-    em({ id: k.id, ...fall, colorOverLifetime: fade(face), render: meshRender(CURL) }),
-  ];
-}
-/** Fixed pseudo-random in [0, 1) (art spread, not physics): the same curls on every build. */
-const rnd = (i: number, k: number) => {
-  const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
-  return x - Math.floor(x);
-};
-const lerp = (a: number, b: number, t: number) => +(a + (b - a) * t).toFixed(3);
-/** Seven curls per side: cyan and magenta lead, one yellow accent; spread across the side, high to low. */
-const CURL_HUES: Hue[] = ['cyan', 'magenta', 'cyan', 'yellow', 'magenta', 'cyan', 'magenta'];
-const CURLS: Curl[] = SIDES.flatMap(({ s, x }, si) => CURL_HUES.map((hue, j): Curl => {
-  const i = si * 7 + j;
-  const side = Math.sign(x);
-  return {
-    id: `curl_${s}${j}`, hue,
-    top: [side * lerp(0.15, 1.05, (j + rnd(i, 1)) / 7), lerp(1.3, 1.95, rnd(i, 2)), lerp(-0.25, 0.25, rnd(i, 3))],
-    tilt: [lerp(70, 110, rnd(i, 4)), lerp(-35, 35, rnd(i, 5)) + (rnd(i, 6) < 0.5 ? 0 : 180), lerp(0, 360, rnd(i, 7))],
-    drift: side * lerp(-0.2, 0.55, rnd(i, 8)), gravity: lerp(0.95, 1.6, rnd(i, 9)), life: lerp(1.62, 1.8, rnd(i, 10)),
-    twist: i % 3,
-  };
-}));
-
-// Draw order is emitter order (one order): bulbs, backing stars, tails, curls, sparks, flash on top.
-const pop = SIDES.flatMap(({ s, x }) => mouth(s, x));
-const at = (pre: string) => pop.filter((e) => e.id.startsWith(pre));
+const L = side('l', -SIDE, 0);
+const R = side('r', SIDE, 1);
+const pick = (pre: string) => [...L.pop, ...R.pop].filter((e) => e.id.startsWith(pre));
+// Draw order is emitter order (one order): carriers, bulbs, backing stars, ribbon outlines then faces, curls (outline
+// then face per curl), sparks, flashes on top.
 const emitters: Emitter[] = [
-  ...at('bulb_seed'), ...at('pop_seed'), ...pop.filter((e) => e.sub && e.id.startsWith('bulb_')), ...at('flash_back'), ...at('tail_'),
-  ...CURLS.flatMap(curl),
-  ...at('sparks_'), ...at('flash_r'), ...at('flash_l'),
+  ...pick('bulb_seed'), ...pick('pop_seed'), ...pick('bulb_l'), ...pick('bulb_r'), ...pick('flash_back'),
+  ...L.inks, ...R.inks, ...L.faces, ...R.faces,
+  ...L.curls, ...R.curls,
+  ...pick('sparks_'), ...pick('flash_l'), ...pick('flash_r'),
 ];
 
 export default defineEffect({
@@ -172,8 +191,8 @@ export default defineEffect({
   seed: 1,
   phases: [
     { name: 'anticipation', start: 0, end: POP },
-    { name: 'impact', start: POP, end: POP + RISE },
-    { name: 'linger', start: POP + RISE, end: END },
+    { name: 'impact', start: POP, end: POP + 0.75 },
+    { name: 'linger', start: POP + 0.75, end: END },
   ],
   motion: { kind: 'none' },
   defaultElement: 'neutral',
