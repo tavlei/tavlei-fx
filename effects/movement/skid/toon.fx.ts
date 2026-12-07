@@ -1,7 +1,8 @@
 // movement/skid, toon (earth; basic): a stop skid at the feet (attach to the unit; the body was moving along +X and
 // brakes). The feet bite: a near-white star pops at the toes and a flat bow of dirt (tan, stepping down to brown) piles
-// up in front of them; two scrape lines snap onto the ground behind the feet; a spray of lobed dust (a dark backing
-// under lighter puffs) and a few grit chips fly forward and up, fall and settle. The scrape lines fade last. Basic tier:
+// up in front of them; two tapered scrape marks grow backward from the feet over the first frames; a few big lobed
+// dust puffs (a dark backing under lighter puffs) fly forward and up, then shrink and fade. The scrape marks fade last,
+// staying brown (lower value) on a light ground. Basic tier:
 // small, low, pale; never over the body. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
@@ -39,24 +40,37 @@ const arc = (radius: number, width: number, deg: number, order: number) => ({
   texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, order,
 });
 const sprite = (texture: 'disc' | 'puff' | 'star', order = 0) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, order });
-/** Unseen carriers that fire the scrape lines behind the feet, one per foot. */
+/** Unseen carriers that fire the scrape marks behind the feet, one per foot and growth stage. */
 const CARRIER_LIFE = 0.05;
-const LINES = [['l', 0.14], ['r', -0.14]] as const;
+const LINES = [['l', 0.17], ['r', -0.17]] as const;
+/** Contact point of the toes (x): every stage keeps the mark's round head here (streak head tip at +0.425 size). */
+const CONTACT = -0.06;
+/** Growth stages: carrier burst time (seconds from the effect start) and mark size. Each longer stage covers the one before (same head, draws on top);
+ * the earlier stage dies hidden under it. The last stage holds and fades. */
+const STAGES = [[0, 0.45], [0.06, 0.7], [0.12, 0.92], [0.18, 1.1]] as const;
+const MARK_END = 0.76;
+/** The impact phase ends at 0.09 s: later carriers fire in the dissipation phase, times counted from its start. */
+const IMPACT_END = 0.09;
 
 const look = (p: Palette): Record<string, Gradient> => {
   const g: Record<string, Gradient> = {
     // Core: the toes bite, the one near-white beat.
     bite: bandsAt([[0, p[4], 1], [0.45, p[3], 0.9]]),
-    // Residue: the dirt bow ahead of the feet, a tan band stepping down to brown.
-    bow: bandsFade([[0, p[3], 1], [0.15, p[2], 1], [0.45, p[1], 0.8], [0.7, p[1], 0.5]]),
-    // Body: the forward spray, a darker under-band first so it reads on a light ground too.
-    spray_back: bandsAt([[0, p[1], 0.9], [0.45, p[1], 0.65], [0.75, p[1], 0.35]]),
-    spray: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.55, p[2], 0.8]]),
-    grit: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.8, p[2], 0.55]]),
+    // Residue: the dirt bow ahead of the feet, a tan band stepping down to brown (set below).
+    // Body: the forward spray, a darker under-band first so it reads on a light ground too; it steps down to brown at
+    // high alpha (no grey see-through) and fades only in its last band.
+    spray_back: bandsFade([[0, p[1], 1], [0.45, p[1], 0.95], [0.86, p[0], 0.9]]),
+    spray: bandsFade([[0, p[4], 1], [0.2, p[3], 1], [0.5, p[2], 1], [0.86, p[1], 0.95]]),
   };
+  g.bow = bandsFade([[0, p[3], 1], [0.15, p[2], 1], [0.45, p[1], 1], [0.88, p[1], 0.9]]);
   for (const [s] of LINES) {
-    g[`seed_${s}`] = bandsAt([[0, '#ffffff', 0]]);
-    g[`scrape_${s}`] = bandsFade([[0, p[2], 1], [0.3, p[1], 0.9], [0.6, p[1], 0.6]]);
+    STAGES.forEach((_, i) => {
+      g[`seed_${s}${i}`] = bandsAt([[0, '#ffffff', 0]]);
+      g[`scrape_${s}${i}`] = i < STAGES.length - 1
+        ? bandsAt([[0, p[2], 1]])
+        // Brown at a lower value, alpha kept high, so it stays brown (not grey) on a light ground until its last band.
+        : bandsFade([[0, p[2], 1], [0.3, p[1], 1], [0.6, '#5c3a14', 1], [0.9, '#5c3a14', 0.95]]);
+    });
   }
   return g;
 };
@@ -64,36 +78,39 @@ const look = (p: Palette): Record<string, Gradient> => {
 const build = (p: Palette): Emitter[] => {
   const g = look(p);
   return [
-    // Scrape lines behind the feet: carriers slide back along the ground and lay one flat streak each.
-    ...LINES.flatMap(([s, z]) => [
-      em({
-        id: `seed_${s}`, lifetime: CARRIER_LIFE, size: 0.01, space: 'world', velocity: carry([-0.42, 0.005, z], CARRIER_LIFE),
-        colorOverLifetime: g[`seed_${s}`]!, subEmitters: [{ trigger: 'death', emitter: `scrape_${s}` }], render: sprite('disc'),
-      }),
-      em({
-        id: `scrape_${s}`, sub: true, phase: undefined, lifetime: 0.62, size: 0.8, space: 'world', rotation: 0,
-        colorOverLifetime: g[`scrape_${s}`]!, sizeOverLifetime: [[0, 0.4], [0.1, 1.1], [0.25, 1], [1, 0.9]],
-        render: { mode: 'horizontal', texture: 'streak', blend: 'alpha', intensity: 1, order: -1 },
-      }),
-    ]),
+    // Scrape marks behind the feet: per stage, a carrier slides back so a longer flat streak lands with its head still
+    // at the toes; the stages grow the mark backward from the contact point and taper to its tail.
+    ...LINES.flatMap(([s, z]) => STAGES.flatMap(([time, size], i) => {
+      const last = i === STAGES.length - 1;
+      const born = time + CARRIER_LIFE;
+      return [
+        em({
+          id: `seed_${s}${i}`, lifetime: CARRIER_LIFE, size: 0.01, space: 'world',
+          phase: time < IMPACT_END ? 'impact' : 'dissipation',
+          bursts: [{ time: time < IMPACT_END ? time : time - IMPACT_END, count: 1 }],
+          velocity: carry([CONTACT - 0.425 * size, 0.005 + i * 0.001, z], CARRIER_LIFE),
+          colorOverLifetime: g[`seed_${s}${i}`]!, subEmitters: [{ trigger: 'death', emitter: `scrape_${s}${i}` }], render: sprite('disc'),
+        }),
+        em({
+          id: `scrape_${s}${i}`, sub: true, phase: undefined, lifetime: last ? MARK_END - born : 0.07, size, space: 'world',
+          rotation: 0, colorOverLifetime: g[`scrape_${s}${i}`]!,
+          render: { mode: 'horizontal', texture: 'streak', blend: 'alpha', intensity: 1, order: -1 },
+        }),
+      ];
+    })),
     // The dirt bow piled up in front of the feet (flat on the ground).
     ...([['bow', 0.42, 0.11, 120, -1]] as const).map(([id, r, w, deg, order]) => em({
-      id, lifetime: 0.5, size: 1, textureSheet: FLAT, colorOverLifetime: g[id]!,
-      sizeOverLifetime: [[0, 0.4], [0.15, 1.15], [0.3, 1], [1, 1.1]], render: arc(r, w, deg, order),
+      id, lifetime: 0.56, size: 1, textureSheet: FLAT, colorOverLifetime: g[id]!,
+      sizeOverLifetime: [[0, 0.4], [0.15, 1.15], [0.3, 1], [0.7, 1.05], [1, 0.45]], render: arc(r, w, deg, order),
     })),
     // The spray: lobed dust flung forward and up, then settling.
-    ...([['spray_back', [0.3, 0.38], -1, [0.45, 0.58]], ['spray', [0.2, 0.26], 0, [0.38, 0.48]]] as const).map(([id, size, order, life]) => em({
-      id, lifetime: life, size, maxParticles: 8, bursts: [{ time: 0.01, count: 4 }, { time: 0.05, count: 3 }],
-      shape: { type: 'sphere', radius: 0.06 }, space: 'world', speed: [0.3, 0.6], velocity: [2.1, 1.1, 0], gravity: 3.5,
+    // The spray: four big lobed puffs flung forward and up, then settling; they shrink to a third and fade (no specks).
+    ...([['spray_back', [0.36, 0.42], -1], ['spray', [0.26, 0.3], 0]] as const).map(([id, size, order]) => em({
+      id, lifetime: [0.5, 0.56], size, maxParticles: 4, bursts: [{ time: 0.01, count: 3 }, { time: 0.04, count: 1 }],
+      shape: { type: 'sphere', radius: 0.06 }, space: 'world', speed: [0.2, 0.4], velocity: [2, 1, 0], gravity: 3.5,
       rotation: [0, 360], colorOverLifetime: g[id]!,
-      sizeOverLifetime: [[0, 0.3], [0.15, 0.95], [0.6, 1.25], [1, 0]], render: sprite('puff', order),
+      sizeOverLifetime: [[0, 0.3], [0.15, 0.95], [0.45, 1.15], [0.86, 0.6], [1, 0.3]], render: sprite('puff', order),
     })),
-    em({
-      id: 'grit', lifetime: [0.4, 0.5], size: [0.06, 0.085], maxParticles: 6, bursts: [{ time: 0.02, count: 5 }],
-      space: 'world', speed: [0.8, 1.3], velocity: [3, 2.4, 0], gravity: 10, rotation: [0, 360],
-      collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0.3 },
-      colorOverLifetime: g.grit!, sizeOverLifetime: [[0, 1], [0.8, 0.9], [1, 0]], render: sprite('disc'),
-    }),
     // Core last in its draw order (own batch on top of the dust): the toes bite.
     em({
       id: 'bite', lifetime: 0.14, size: 0.4, rotation: 15, colorOverLifetime: g.bite!,

@@ -4,9 +4,10 @@
 // and a few soft lobed dust wisps (stretched puff) and small carried leaves-or-dust flecks show what the
 // wind carries. A dark teal band on the near lines keeps them readable on a light ground. Low opacity and small, so it
 // sets the mood and never hides gameplay (idle).
-// Spread over a flat sheet facing the view (circle shape). Intro: the wind rises. Loop: steady rates whose count per
-// loop period is a whole number, random start positions, so the loop has no seam. Outro: nothing new blows in; the
-// last lines thin and slide out. Numbers are art, tuned by eye on the factory renders; none is a target.
+// Spread over a flat sheet facing the view (circle shape). Intro: a seed burst fills the view at t = 0 as if the wind
+// had been blowing. Loop: steady rates whose count per loop period is a whole number, random start positions, so the
+// loop has no seam. Outro: short bursts keep the lines coming while each can still finish its life, so the view thins
+// out gradually. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -26,7 +27,7 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 
 const INTRO = 1.0;
 const LOOP_END = 5.0;
-const END = 5.6;
+const END = 6.2;
 /** A gust line snaps in long, holds, then thins away over several frames (no pop out). */
 const LINE: [number, number][] = [[0, 0], [0.12, 1.15], [0.22, 1], [0.7, 1], [1, 0]];
 /** Wisps grow in, hold, thin away. */
@@ -35,24 +36,34 @@ const POP: [number, number][] = [[0, 0], [0.08, 1.25], [0.18, 1], [0.8, 1], [1, 
 /** Gentle bend in the wind, so the lines curve a little. */
 const GUST = { strength: 0.05, frequency: 0.5, scrollSpeed: 0.4, octaves: 1 as const };
 
-/** Burst at the intro start that fills a layer to its steady count by the loop start. */
-const fill = (rate: number, life: Emitter['lifetime']): Emitter['bursts'] => {
-  const mean = Array.isArray(life) ? (life[0] + life[1]) / 2 : life;
-  const count = Math.round(rate * (mean - INTRO));
-  return count >= 1 ? [{ time: 0, count }] : [];
-};
+/** Seeded particles are already mid-flight at t = 0: full size at once, then thin away like the rest. */
+const SEEDED: [number, number][] = [[0, 0.9], [0.05, 1], [0.7, 1], [1, 0]];
+/** Outro taper: the layer keeps bursting every TAPER_STEP s while a particle still has time to finish its whole life
+ * before the end, so the view thins out over the outro instead of emptying at its start. */
+const TAPER_STEP = 0.1;
 
-/** A wind layer and its intro copy (same look, emitted only in the intro). */
+/** A wind layer: a seed burst, the intro copy, the loop copy and an outro taper (same look).
+ * The seed puts the steady count (rate x mean life) in at t = 0, spread over the whole area, with lifetimes spread
+ * from short to full (the remaining life of particles at steady-state ages), so the first frame is as dense as the
+ * loop. The intro (1 s) is longer than every life, so the seed is gone by the loop start and the loop seam is clean. */
 const blow = (id: string, o: Partial<Emitter> & Pick<Emitter, 'size' | 'colorOverLifetime' | 'render' | 'velocity' | 'lifetime'>, rate: number, max: number, radius = 1.2): Emitter[] => {
   const base: Omit<Emitter, 'id' | 'phase' | 'rate'> = {
     anchor: 'source', loop: true, maxParticles: max, speed: 0, shape: { type: 'circle', radius }, space: 'world',
     sizeOverLifetime: LINE, noise: GUST, bursts: [], ...o,
   };
+  const life = base.lifetime as [number, number];
+  const taper: Emitter['bursts'] = [];
+  for (let t = 0; t + life[1] <= END - LOOP_END + 1e-6; t += TAPER_STEP) {
+    taper.push({ time: Math.round(t * 100) / 100, count: Math.max(1, Math.round(rate * TAPER_STEP)) });
+  }
   return [
-    // The intro is as long as the longest life, so every layer is at its steady count and spread at the loop start;
-    // a burst would only top up a layer that lives longer (none now). No density pop at the seam.
-    { ...base, id: `${id}_in`, phase: 'intro', rate, bursts: fill(rate, base.lifetime) },
+    {
+      ...base, id: `${id}_seed`, phase: 'intro', loop: false, rate: 0, lifetime: [0.15, life[1]], sizeOverLifetime: SEEDED,
+      bursts: [{ time: 0, count: Math.round((rate * (life[0] + life[1])) / 2) }],
+    },
+    { ...base, id: `${id}_in`, phase: 'intro', rate },
     { ...base, id, phase: 'loop', rate },
+    ...(taper.length ? [{ ...base, id: `${id}_out`, phase: 'outro' as const, loop: false, rate: 0, bursts: taper }] : []),
   ];
 };
 
@@ -69,23 +80,23 @@ const layers = (W: Palette): Emitter[] => [
     }, 12, 14, 1.2),
     // Far gust lines: thin, slower, faint.
     ...blow('lines_far', {
-      size: [0.045, 0.05], lifetime: [0.5, 0.56], velocity: [1.8, 0, 0],
+      size: [0.07, 0.08], lifetime: [0.5, 0.56], velocity: [1.8, 0, 0],
       colorOverLifetime: bandsAt([[0, W[1], 0.75], [0.6, W[2], 0.65]]), render: stretched('streak', 0.5),
     }, 24, 18, 1.25),
     // Near gust line bodies: long teal strokes, dark enough to read on a light ground.
     ...blow('lines', {
-      size: [0.09, 0.1], lifetime: [0.42, 0.46], velocity: [2.8, 0.02, 0],
-      colorOverLifetime: bandsAt([[0, W[1], 0.95], [0.6, W[2], 0.85]]), render: stretched('streak', 0.5),
+      size: [0.17, 0.19], lifetime: [0.42, 0.46], velocity: [2.8, 0.02, 0],
+      colorOverLifetime: bandsAt([[0, W[1], 1], [0.6, W[2], 0.95]]), render: stretched('streak', 0.42),
     }, 14, 10, 1.15),
     // Near gust line heads: short white strokes, the brightest value.
     ...blow('heads', {
-      size: [0.055, 0.06], lifetime: [0.42, 0.46], velocity: [2.8, 0.02, 0],
+      size: [0.09, 0.1], lifetime: [0.42, 0.46], velocity: [2.8, 0.02, 0],
       colorOverLifetime: bandsAt([[0, W[4], 1], [0.6, W[3], 0.9]]), render: stretched('streak', 0.22),
     }, 14, 10, 1.15),
     // Swirl lines: curled crescents at any angle that bob along with the gust.
     ...blow('swirls', {
-      size: [0.14, 0.18], lifetime: [0.9, 1.0], velocity: [1.5, 0.05, 0], rotation: [0, 360],
-      noise: { strength: 0.25, frequency: 0.9, scrollSpeed: 0.6, octaves: 1 }, sizeOverLifetime: POP,
+      size: [0.16, 0.2], lifetime: [1.0, 1.1], velocity: [1.1, 0.03, 0], rotation: [0, 360],
+      noise: { strength: 0.12, frequency: 0.6, scrollSpeed: 0.4, octaves: 1 }, sizeOverLifetime: POP,
       colorOverLifetime: bandsAt([[0, W[3], 0.95], [0.55, W[1], 0.9]]),
       render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
     }, 4, 8, 1.2),

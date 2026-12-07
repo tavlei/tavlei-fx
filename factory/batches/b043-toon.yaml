@@ -58,15 +58,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 2.63% on light vs 2.82% on dark (need >=
+      - detail: "peak frame_03.png: coverage 3.01% on light vs 3.17% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 0
+    filterRejects: 1
     key:
       id: dash/roll
       style: toon
-    renderedHash: 48980f387820958fab531949fac95e611797430bde7469c17366e39a7ea43c65
+    renderedHash: 944d3eb9d19cd8f567c93dc9832fc49f1f1879f867fcf4822613eee30f750bbe
     rounds: 1
     state: briefed
   - cells:
@@ -90,7 +90,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 6.22% on light vs 6.77% on dark (need >=
+      - detail: "peak frame_08.png: coverage 6.26% on light vs 8.00% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -98,9 +98,9 @@ jobs:
     key:
       id: dash/air_dash
       style: toon
-    renderedHash: c89089be0e067673dccd8567b9aaa188d24fc4cad7c1306bd28a8c305102b9a1
+    renderedHash: 2027f4ea937290875cbf00a5da3f3efc90a09a24834472b5b82f34f9f657b7ab
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - movement/skid:earth:toon:basic
     checks:
@@ -122,7 +122,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 1.82% on light vs 1.87% on dark (need >=
+      - detail: "peak frame_04.png: coverage 1.87% on light vs 1.95% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -130,9 +130,9 @@ jobs:
     key:
       id: movement/skid
       style: toon
-    renderedHash: c7c9d0dd3ed3e2bcbff40a66b96a8f387619b69d2a355935098858b900a6a908
+    renderedHash: 59eba0e58cd970c3f31a18e78c7153006f39050923a49842d330615f16c6b120
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - movement/wading:water:toon:basic
     checks:
@@ -154,7 +154,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 0.88% on light vs 1.54% on dark (need >=
+      - detail: "peak frame_07.png: coverage 2.00% on light vs 2.25% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -162,9 +162,9 @@ jobs:
     key:
       id: movement/wading
       style: toon
-    renderedHash: b99c64c99d82c8012e39c98975361bd50848209ed1b25cfa6506498696e5bbc5
+    renderedHash: df44c4453d96ba889cd2e63e330fc57ee5c1426e34124f66ad9ee5a40dc68bfb
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - summon/swarm:nature:toon:damage
       - summon/swarm:poison:toon:damage
@@ -187,7 +187,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 15.32% on light vs 15.82% on dark (need >=
+      - detail: "peak frame_08.png: coverage 25.51% on light vs 28.88% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -195,9 +195,9 @@ jobs:
     key:
       id: summon/swarm
       style: toon
-    renderedHash: 29eb99696d22be1adac3abeed38ccbfc7b7f4b51a1e83e01979b0eaff17edb7d
+    renderedHash: bc91de69a06d0bfcc229d18d6c42a8701c11c0eef66a2ae7e7a6b5a4a21a2085
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - weather/petals:nature:toon:idle
     checks:
@@ -213,27 +213,27 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: "stochastic loop (in-loop median gridIou 0.457 < 0.5; guess thresholds):
-          coverage 0.100 (in-loop median 0.066, limit 0.118), value 0.038
-          (in-loop median 0.040, limit 0.080), spatial 0.334 (in-loop median
-          0.218, limit 0.347); gridIou 0.420, coverageRatio 0.988, histDistance
-          0.033"
+      - detail: "stochastic loop (in-loop median gridIou 0.474 < 0.5; guess thresholds):
+          coverage 0.061 (in-loop median 0.114, limit 0.191), value 0.051
+          (in-loop median 0.040, limit 0.079), spatial 0.474 (in-loop median
+          0.323, limit 0.504); gridIou 0.299, coverageRatio 0.944, histDistance
+          0.055"
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_04.png: coverage 1.04% on light vs 1.98% on dark (need >=
+      - detail: "peak frame_00.png: coverage 2.98% on light vs 4.13% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 0
+    filterRejects: 1
     key:
       id: weather/petals
       style: toon
-    renderedHash: 0d07fb93e1f7f1f67b31687ad0cc5dfa1b4be2f3de9aa46c512530220700b321
+    renderedHash: 07d7cccad5fabaebb7cc4ba72ba20a893c92a87dd72b627da4754960b9526f09
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - weather/wind_streaks:wind:toon:idle
     checks:
@@ -249,17 +249,17 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: "stochastic loop (in-loop median gridIou 0.326 < 0.5; guess thresholds):
-          coverage 0.001 (in-loop median 0.029, limit 0.063), value 0.104
-          (in-loop median 0.083, limit 0.145), spatial 0.409 (in-loop median
-          0.361, limit 0.562); gridIou 0.278, coverageRatio 0.987, histDistance
-          0.119"
+      - detail: "stochastic loop (in-loop median gridIou 0.453 < 0.5; guess thresholds):
+          coverage 0.024 (in-loop median 0.021, limit 0.051), value 0.033
+          (in-loop median 0.066, limit 0.119), spatial 0.272 (in-loop median
+          0.335, limit 0.522); gridIou 0.406, coverageRatio 0.894, histDistance
+          0.071"
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_07.png: coverage 4.24% on light vs 5.95% on dark (need >=
+      - detail: "peak frame_00.png: coverage 5.83% on light vs 7.80% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -267,9 +267,9 @@ jobs:
     key:
       id: weather/wind_streaks
       style: toon
-    renderedHash: 8a4cefef0d31bb42dfbb756875d3d04733d60cd28cecdda9c811d1331d373e33
+    renderedHash: c126462a268698809818791b684ea752cc3d88b1a284826fab48087a2bb601dc
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - splash/mud:earth:toon:basic
     checks:
@@ -324,7 +324,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 1.96% on light vs 2.01% on dark (need >=
+      - detail: "peak frame_03.png: coverage 1.75% on light vs 1.92% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -332,8 +332,8 @@ jobs:
     key:
       id: splash/slime
       style: toon
-    renderedHash: c7849ab8724e1f13e2ce058989732729b49725e9c168528a47182aeb6c27b5f2
+    renderedHash: fe5d28841664bab8e43e2be99218dbafed9e80d489b92b0402ffbb1c4df9e170
     rounds: 1
-    state: briefed
+    state: critic
 localFilter: on
 style: toon

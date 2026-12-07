@@ -1,6 +1,6 @@
 // movement/wading, toon, water: one stride through shallow water (two steps), the walker heading +X. A bow wave pushes
-// in front of the legs as a flat pale crescent; each step kicks a white foam crown (the one near-white beat) and a few
-// droplets that arc up and fall back; the water closes behind as ripple rings and flat foam bits drifting back (-X),
+// in front of the legs as a flat pale crescent; each step kicks a white foam crown (the one near-white beat) and a splash
+// crown of teardrop droplets that arc up and fall back; the water closes behind as outlined ripple rings drifting back (-X),
 // so the wake trails the legs although the rig stands still. Basic tier: small, pale, never over the body. Numbers are
 // art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -37,7 +37,7 @@ const arc = (radius: number, width: number, deg: number) => ({
   mode: 'mesh' as const, mesh: { procedural: 'crescent' as const, radius, width, arc: deg, segments: 32 },
   texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, order: -1,
 });
-const flat = (texture: 'puff' | 'ring_hard') => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1, order: -1 });
+const flat = (texture: 'ring_hard') => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1, order: -1 });
 const sprite = (texture: 'puff' | 'disc') => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1 });
 
 /** Step times (s): the stride's two footfalls. */
@@ -49,32 +49,27 @@ const DRIFT = -0.9;
 const look = (p: Palette): Record<string, Gradient> => ({
   bow_back: bandsFade([[0, p[2], 1], [0.5, p[2], 0.85], [0.8, p[2], 0.6]]),
   bow: bandsFade([[0, p[4], 0.95], [0.35, p[3], 0.9], [0.8, p[3], 0.55]]),
-  ripple: bandsFade([[0, p[3], 0.95], [0.2, p[2], 0.85], [0.55, p[2], 0.6]]),
-  foam: bandsFade([[0, p[4], 0.9], [0.25, p[3], 0.85], [0.6, p[2], 0.6]]),
-  crown_back: bandsAt([[0, p[2], 0.95], [0.5, p[2], 0.7]]),
-  crown: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
-  drops: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[2], 0.8]]),
+  ripple_back: bandsFade([[0, p[1], 0.95], [0.6, p[1], 0.85]]),
+  ripple: bandsFade([[0, p[3], 1], [0.25, p[2], 1], [0.6, p[2], 0.85]]),
+  crown_back: bandsFade([[0, p[2], 0.95], [0.5, p[2], 0.8]]),
+  crown: bandsFade([[0, p[4], 1], [0.4, p[3], 1]]),
+  drops: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
 });
 
 const bursts = (dt: number, count: number) => STEPS.map((s) => ({ time: s + dt, count }));
-/** Steps alternate legs: left then right, 0.14 m apart across the stride. */
-const legs = { type: 'sphere' as const, radius: 0.14 };
 
 const build = (p: Palette): Emitter[] => {
   const g = look(p);
   return [
-    em({
-      // Ripples: flat rings opened at each footfall, spreading as the water carries them back.
-      id: 'ripple', phase: 'impact', lifetime: [0.7, 0.8], size: [0.55, 0.65], maxParticles: 6,
+    // Ripples: flat rings opened at each footfall, spreading as the water carries them back. Each ring is a pale band
+    // over a wider dark-blue band (the outline that keeps it readable on light ground); fixed sizes and lifetimes keep the
+    // two bands in step. They fade and thin out over the last frames rather than cutting.
+    ...([['ripple_back', 0.7, -2], ['ripple', 0.6, -1]] as const).map(([id, size, order]) => em({
+      id, phase: 'impact', lifetime: 0.85, size, maxParticles: 6,
       bursts: [...bursts(0.02, 1), ...bursts(0.16, 1)], space: 'world', velocity: [DRIFT, 0, 0],
-      colorOverLifetime: g.ripple!, sizeOverLifetime: [[0, 0.3], [0.15, 0.8], [1, 1.7]], render: flat('ring_hard'),
-    }),
-    em({
-      // Residue: flat foam bits left on the surface, trailing back.
-      id: 'foam', phase: 'impact', lifetime: [0.6, 0.8], size: [0.16, 0.24], maxParticles: 12, shape: legs,
-      bursts: bursts(0.03, 4), space: 'world', speed: [0.1, 0.3], velocity: [DRIFT * 0.85, 0, 0], rotation: [0, 360],
-      colorOverLifetime: g.foam!, sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.6, 1], [1, 0.4]], render: flat('puff'),
-    }),
+      colorOverLifetime: g[id]!, sizeOverLifetime: [[0, 0.3], [0.15, 0.8], [0.8, 1.55], [1, 1.6]],
+      render: { ...flat('ring_hard'), order },
+    })),
     em({
       // Body: the bow wave, a flat crescent pushed ahead of the legs; it surges with each step.
       id: 'bow_back', phase: 'impact', lifetime: DUR - 0.2, size: 1.06, textureSheet: FLAT,
@@ -88,19 +83,21 @@ const build = (p: Palette): Emitter[] => {
     }),
     em({
       // Core: a white foam crown at each footfall, one fast pop.
-      id: 'crown_back', phase: 'impact', lifetime: 0.3, size: 0.54, maxParticles: 2, bursts: bursts(0, 1), rotation: [0, 40],
-      colorOverLifetime: g.crown_back!, sizeOverLifetime: [[0, 0.35], [0.2, 1.2], [0.5, 1], [1, 0]], render: sprite('puff'),
+      // It pops, then shrinks away over the next 2-3 frames instead of vanishing in one.
+      id: 'crown_back', phase: 'impact', lifetime: 0.4, size: 0.54, maxParticles: 2, bursts: bursts(0, 1), rotation: [0, 40],
+      colorOverLifetime: g.crown_back!, sizeOverLifetime: [[0, 0.35], [0.15, 1.2], [0.35, 1], [0.7, 0.55], [1, 0.2]], render: sprite('puff'),
     }),
     em({
-      id: 'crown', phase: 'impact', lifetime: 0.26, size: 0.4, maxParticles: 2, bursts: bursts(0, 1), rotation: [0, 40],
-      colorOverLifetime: g.crown!, sizeOverLifetime: [[0, 0.35], [0.2, 1.2], [0.5, 1], [1, 0]], render: sprite('puff'),
+      id: 'crown', phase: 'impact', lifetime: 0.36, size: 0.4, maxParticles: 2, bursts: bursts(0, 1), rotation: [0, 40],
+      colorOverLifetime: g.crown!, sizeOverLifetime: [[0, 0.35], [0.15, 1.2], [0.35, 1], [0.7, 0.5], [1, 0.15]], render: sprite('puff'),
     }),
     em({
-      // Secondary: droplets kicked up and back off each step, stretched along their arc.
-      id: 'drops', phase: 'impact', lifetime: [0.35, 0.45], size: [0.055, 0.075], maxParticles: 16, shape: { type: 'sphere', radius: 0.1 },
-      bursts: bursts(0.01, 7), space: 'world', speed: [0.5, 0.9], velocity: [-0.9, 2.8, 0], gravity: 11,
-      colorOverLifetime: g.drops!, sizeOverLifetime: [[0, 0.6], [0.15, 1], [0.8, 1], [1, 0.3]],
-      render: { mode: 'stretched', stretch: 0.04, texture: 'disc', blend: 'alpha', intensity: 1 },
+      // Secondary: a splash crown on each step, 4 teardrop droplets thrown up and out that arc and fall back into the
+      // water, stretched along their path (long while fast, round at the top).
+      id: 'drops', phase: 'impact', lifetime: [0.52, 0.58], size: [0.1, 0.13], maxParticles: 10, shape: { type: 'sphere', radius: 0.08 },
+      bursts: bursts(0.01, 4), space: 'world', speed: [0.6, 0.9], velocity: [DRIFT * 0.4, 3.3, 0], gravity: 11,
+      colorOverLifetime: g.drops!, sizeOverLifetime: [[0, 0.5], [0.12, 1.1], [0.3, 1], [0.8, 0.9], [1, 0.4]],
+      render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 },
     }),
   ];
 };

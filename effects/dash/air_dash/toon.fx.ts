@@ -48,16 +48,17 @@ const look = (p: Palette): Record<string, Gradient> => ({
   gather: bandsAt([[0, p[1], 1], [0.45, p[2], 1], [0.8, p[4], 1]]),
   launch_star_back: bandsAt([[0, p[0], 1], [0.6, p[1], 0.7]]),
   launch_star: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.8]]),
-  ring_back: bandsFade([[0, p[1], 1], [0.35, p[1], 0.8], [0.65, p[1], 0.45]]),
-  ring: bandsFade([[0, p[4], 1], [0.2, p[3], 1], [0.5, p[2], 0.75], [0.75, p[2], 0.4]]),
+  ring_rim: bandsFade([[0, p[0], 1], [0.7, p[0], 0.8]]),
+  ring_back: bandsFade([[0, p[1], 1], [0.25, p[1], 0.9], [0.5, p[1], 0.8], [0.7, p[1], 0.7]]),
+  ring: bandsFade([[0, p[4], 1], [0.15, p[3], 1], [0.4, p[2], 0.85], [0.7, p[2], 0.6]]),
   ring_puff_back: bandsAt([[0, p[1], 0.85], [0.45, p[1], 0.6], [0.75, p[1], 0.3]]),
   ring_puff: bandsAt([[0, p[3], 0.95], [0.4, p[2], 0.8], [0.7, p[2], 0.45]]),
   streaks_back: bandsAt([[0, p[1], 0.9], [0.5, p[0], 0.6], [0.8, p[0], 0.2]]),
-  streaks: bandsAt([[0, p[3], 1], [0.4, p[2], 0.95], [0.8, p[2], 0.55]]),
+  streaks: bandsAt([[0, p[2], 1], [0.4, p[2], 0.9], [0.8, p[1], 0.55]]),
   swirl_a: bandsFade([[0, p[3], 1], [0.35, p[2], 0.9], [0.7, p[1], 0.6]]),
   swirl_b: bandsFade([[0, p[3], 1], [0.35, p[2], 0.9], [0.7, p[1], 0.6]]),
   head_back: bandsAt([[0, p[0], 1], [0.6, p[1], 0.8]]),
-  head: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+  head: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
   land_ring: bandsFade([[0, p[3], 1], [0.3, p[2], 0.8], [0.6, p[1], 0.45]]),
   land_star_back: bandsAt([[0, p[0], 1], [0.6, p[1], 0.7]]),
   land_star: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 0.8]]),
@@ -74,9 +75,10 @@ const build = (p: Palette): Emitter[] => {
       colorOverLifetime: g.gather!, sizeOverLifetime: [[0, 0.6], [1, 1]], render: streak(0.05, 1),
     }),
     // Launch: the ring of air left behind (dark rim band under a pale band), swelling and thinning in place.
-    ...([['ring_back', 0.3, 0.52, -1], ['ring', 0.34, 0.47, 0]] as const).map(([id, inner, outer, order]) => em({
-      id, phase: 'travel', anchor: 'source', lifetime: 0.55, size: 1, maxParticles: 1, textureSheet: FLAT, rotation3d: RING_TURN,
-      colorOverLifetime: g[id]!, sizeOverLifetime: [[0, 0.3], [0.12, 1.15], [0.25, 1], [1, 1.45]], render: ring(inner, outer, order),
+    // A darkest outer rim keeps the ring's edge readable on light backgrounds; all three fade out over the last ~3 frames.
+    ...([['ring_rim', 0.49, 0.56, -2], ['ring_back', 0.3, 0.52, -1], ['ring', 0.34, 0.47, 0]] as const).map(([id, inner, outer, order]) => em({
+      id, phase: 'travel', anchor: 'source', lifetime: 0.8, size: 1, maxParticles: 1, textureSheet: FLAT, rotation3d: RING_TURN,
+      colorOverLifetime: g[id]!, sizeOverLifetime: [[0, 0.3], [0.08, 1.15], [0.17, 1], [0.7, 1.45], [1, 1.6]], render: ring(inner, outer, order),
     })),
     // Lobed puffs rolling off the ring.
     ...([['ring_puff_back', [0.26, 0.32], -1], ['ring_puff', [0.18, 0.23], 0]] as const).map(([id, size, order]) => em({

@@ -122,9 +122,12 @@ const build = ({ p, flavor }: Look): Emitter[] => {
     // ---- Ground: a shadow grows under the swarm, a ring snaps out when the thing appears.
     em({ id: 'shadow', phase: 'anticipation', lifetime: DUR - 0.05, size: 1.5, colorOverLifetime: fadeOut(bandsAt([[0, ol, 0.35], [0.2, ol, 0.5], [0.4, ol, 0.65], [0.7, ol, 0.45]])),
       sizeOverLifetime: [[0, 0.15], [0.2, 0.45], [0.4, 0.85], [0.45, 1.15], [0.5, 1], [0.7, 0.9], [1, 0.3]], render: flat('disc', -1) }),
-    em({ id: 'ground_ring', phase: 'impact', lifetime: 0.4, size: 3.4,
-      colorOverLifetime: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.55, p[2], 0.7], [0.8, p[2], 0.3]]),
-      sizeOverLifetime: [[0, 0.2], [0.3, 0.8], [1, 1]], render: flat('ring_hard', -1) }),
+    em({ id: 'ground_ring', phase: 'impact', lifetime: 0.75, size: 3.4,
+      colorOverLifetime: fadeOut(bandsAt([[0, p[4], 1], [0.15, p[3], 1], [0.35, p[2], 0.9], [0.6, p[2], 0.7]])),
+      sizeOverLifetime: [[0, 0.2], [0.2, 0.8], [1, 1.2]], render: flat('ring_hard', -1) }),
+    // A dark outline band behind each ring keeps it readable on light backgrounds.
+    em({ id: 'ground_ring_ol', phase: 'impact', lifetime: 0.75, size: 3.75, colorOverLifetime: fadeOut(bandsAt([[0, ol, 1], [0.6, ol, 0.85]])),
+      sizeOverLifetime: [[0, 0.2], [0.2, 0.8], [1, 1.2]], render: flat('ring_hard', -2) }),
     // ---- Anticipation: insects stream in from every side and pile into a buzzing ball.
     carrier('lift', 'anticipation', ['bugs_dark', 'ball_ol', 'ball', 'ball_core', 'bugs']),
     insects('bugs_dark', bandsAt([[0, p[0], 1], [0.5, ol, 1]]), 0.075, 2),
@@ -136,16 +139,19 @@ const build = ({ p, flavor }: Look): Emitter[] => {
     wingCarrier(-1), wingCarrier(1),
     wing(-1, '_ol', bandsAt([[0, ol, 1]])), wing(1, '_ol', bandsAt([[0, ol, 1]])),
     wing(-1, '', bandsAt([[0, p[4], 1], [0.06, p[3], 1], [0.5, p[2], 1]])), wing(1, '', bandsAt([[0, p[4], 1], [0.06, p[3], 1], [0.5, p[2], 1]])),
-    carrier('pop', 'impact', ['thing_ol', 'thing', 'thing_core', 'burst_ring', 'flash_back', 'flash']),
+    carrier('pop', 'impact', ['thing_ol', 'thing', 'thing_core', 'burst_ring_ol', 'burst_ring', 'flash_back', 'flash']),
     thing('thing_ol', 1.25, bandsAt([[0, ol, 1]]), 3),
     thing('thing', 1.06, bandsAt([[0, p[4], 1], [0.05, p[3], 1], [0.1, p[2], 1]]), 4),
     thing('thing_core', 0.5, bandsAt([[0, p[4], 1], [0.1, p[3], 1], [0.55, p[3], 1]]), 5, 40),
-    em({ id: 'burst_ring', ...sub, lifetime: 0.3, size: 2.4, colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 0.6]]),
-      sizeOverLifetime: [[0, 0.3], [0.35, 0.85], [1, 1.05]], render: sprite('ring_hard', 7) }),
-    em({ id: 'flash_back', ...sub, lifetime: 0.14, size: 2.2, rotation: 10, colorOverLifetime: bandsAt([[0, p[3], 1], [0.5, p[2], 0.8]]),
-      sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.6]], render: sprite('flash', 7) }),
-    em({ id: 'flash', ...sub, lifetime: 0.11, size: 1.6, rotation: 10, colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.45, p[4], 1], [0.8, p[3], 0.7]]),
-      sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.6]], render: sprite('flash', 7) }),
+    // Rings keep expanding and fade over ~3 frames; the flash pops, then shrinks over a second frame (pop, then settle).
+    em({ id: 'burst_ring_ol', ...sub, lifetime: 0.65, size: 2.65, colorOverLifetime: fadeOut(bandsAt([[0, ol, 1], [0.45, ol, 0.85]])),
+      sizeOverLifetime: [[0, 0.3], [0.2, 0.85], [1, 1.25]], render: sprite('ring_hard', 6) }),
+    em({ id: 'burst_ring', ...sub, lifetime: 0.65, size: 2.4, colorOverLifetime: fadeOut(bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.45, p[2], 0.85]])),
+      sizeOverLifetime: [[0, 0.3], [0.2, 0.85], [1, 1.25]], render: sprite('ring_hard', 7) }),
+    em({ id: 'flash_back', ...sub, lifetime: 0.32, size: 2.2, rotation: 10, colorOverLifetime: fadeOut(bandsAt([[0, p[3], 1], [0.4, p[2], 0.9], [0.75, p[2], 0.8]])),
+      sizeOverLifetime: [[0, 0.5], [0.25, 1.1], [0.55, 0.75], [1, 0.35]], render: sprite('flash', 7) }),
+    em({ id: 'flash', ...sub, lifetime: 0.3, size: 1.6, rotation: 10, colorOverLifetime: fadeOut(bandsAt([[0, '#ffffff', 1], [0.4, p[4], 1], [0.75, p[3], 0.85]])),
+      sizeOverLifetime: [[0, 0.5], [0.25, 1.1], [0.55, 0.75], [1, 0.35]], render: sprite('flash', 7) }),
     // ---- Dissipation: the leftover insects scatter, motes drift off.
     carrier('scatter_lift', 'dissipation', ['scatter_dark', 'scatter', 'motes_leaf', 'motes_bubble']),
     ...([['scatter_dark', bandsAt([[0, p[0], 1], [0.5, ol, 1]]), 0.075, 2], ['scatter', bandsAt([[0, p[3], 1], [0.4, p[2], 1]]), 0.065, 6]] as const).map(([id, c, size, order]) => em({
