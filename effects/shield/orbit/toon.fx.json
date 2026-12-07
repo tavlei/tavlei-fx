@@ -1,0 +1,3627 @@
+{
+  "defaultElement": "ice",
+  "duration": 1.6,
+  "elements": {
+    "earth": {
+      "gradients": {
+        "back_a_earth_ink": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_a_earth_rock": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_a_ice_ink": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_a_ice_rock": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_a_seed": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "back_b_earth_ink": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_earth_ink_pre": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_earth_rock": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_earth_rock_pre": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_ice_ink": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_ice_ink_pre": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_ice_rock": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_ice_rock_pre": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_seed": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "back_pre_seed": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "band_in": [
+          {
+            "a": 0.8,
+            "color": "#644b30",
+            "t": 0
+          },
+          {
+            "a": 0.8,
+            "color": "#644b30",
+            "t": 1
+          }
+        ],
+        "band_out": [
+          {
+            "a": 0.8,
+            "color": "#644b30",
+            "t": 0
+          },
+          {
+            "a": 0.8,
+            "color": "#644b30",
+            "t": 1
+          }
+        ],
+        "band_wide": [
+          {
+            "a": 0.45,
+            "color": "#634c33",
+            "t": 0
+          },
+          {
+            "a": 0.45,
+            "color": "#634c33",
+            "t": 1
+          }
+        ],
+        "front_a_earth_ink": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_a_earth_rock": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_a_ice_ink": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_a_ice_rock": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_a_seed": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "front_b_earth_ink": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_earth_ink_pre": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_earth_rock": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_earth_rock_pre": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_ice_ink": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_ice_ink_pre": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_ice_rock": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_ice_rock_pre": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_seed": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "front_pre_seed": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "frost": [
+          {
+            "a": 0,
+            "color": "#f7ecc8",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#f7ecc8",
+            "t": 0.35
+          },
+          {
+            "a": 0,
+            "color": "#d6c088",
+            "t": 0.35
+          },
+          {
+            "a": 0,
+            "color": "#d6c088",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#a8814b",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#a8814b",
+            "t": 1
+          }
+        ],
+        "grit": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ]
+      }
+    },
+    "ice": {
+      "gradients": {
+        "back_a_earth_ink": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_a_earth_rock": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_a_ice_ink": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_a_ice_rock": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_a_seed": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "back_b_earth_ink": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_earth_ink_pre": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_earth_rock": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_earth_rock_pre": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_ice_ink": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_ice_ink_pre": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_ice_rock": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_ice_rock_pre": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "back_b_seed": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "back_pre_seed": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "band_in": [
+          {
+            "a": 0.8,
+            "color": "#376b8d",
+            "t": 0
+          },
+          {
+            "a": 0.8,
+            "color": "#376b8d",
+            "t": 1
+          }
+        ],
+        "band_out": [
+          {
+            "a": 0.8,
+            "color": "#376b8d",
+            "t": 0
+          },
+          {
+            "a": 0.8,
+            "color": "#376b8d",
+            "t": 1
+          }
+        ],
+        "band_wide": [
+          {
+            "a": 0.45,
+            "color": "#3a6a8a",
+            "t": 0
+          },
+          {
+            "a": 0.45,
+            "color": "#3a6a8a",
+            "t": 1
+          }
+        ],
+        "front_a_earth_ink": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_a_earth_rock": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_a_ice_ink": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_a_ice_rock": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_a_seed": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "front_b_earth_ink": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_earth_ink_pre": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_earth_rock": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_earth_rock_pre": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_ice_ink": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_ice_ink_pre": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_ice_rock": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_ice_rock_pre": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "front_b_seed": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "front_pre_seed": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "frost": [
+          {
+            "a": 1,
+            "color": "#f2fcff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f2fcff",
+            "t": 0.35
+          },
+          {
+            "a": 1,
+            "color": "#bde8f2",
+            "t": 0.35
+          },
+          {
+            "a": 1,
+            "color": "#bde8f2",
+            "t": 0.7
+          },
+          {
+            "a": 1,
+            "color": "#6dbfda",
+            "t": 0.7
+          },
+          {
+            "a": 1,
+            "color": "#6dbfda",
+            "t": 1
+          }
+        ],
+        "grit": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ]
+      }
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.45,
+          "color": "#3a6a8a",
+          "t": 0
+        },
+        {
+          "a": 0.45,
+          "color": "#3a6a8a",
+          "t": 1
+        }
+      ],
+      "id": "band_wide",
+      "lifetime": 1.6,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "inner": 0.875,
+          "outer": 1.105,
+          "procedural": "ring",
+          "segments": 64
+        },
+        "mode": "mesh",
+        "order": -1,
+        "texture": {
+          "file": "textures/toon/pillar_solid.png"
+        }
+      },
+      "rotation3d": [
+        14,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.8,
+          "color": "#376b8d",
+          "t": 0
+        },
+        {
+          "a": 0.8,
+          "color": "#376b8d",
+          "t": 1
+        }
+      ],
+      "id": "band_in",
+      "lifetime": 1.6,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "inner": 0.85,
+          "outer": 0.875,
+          "procedural": "ring",
+          "segments": 64
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/toon/pillar_solid.png"
+        }
+      },
+      "rotation3d": [
+        14,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.8,
+          "color": "#376b8d",
+          "t": 0
+        },
+        {
+          "a": 0.8,
+          "color": "#376b8d",
+          "t": 1
+        }
+      ],
+      "id": "band_out",
+      "lifetime": 1.6,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "inner": 1.105,
+          "outer": 1.13,
+          "procedural": "ring",
+          "segments": 64
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/toon/pillar_solid.png"
+        }
+      },
+      "rotation3d": [
+        14,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#f2fcff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f2fcff",
+          "t": 0.35
+        },
+        {
+          "a": 1,
+          "color": "#bde8f2",
+          "t": 0.35
+        },
+        {
+          "a": 1,
+          "color": "#bde8f2",
+          "t": 0.7
+        },
+        {
+          "a": 1,
+          "color": "#6dbfda",
+          "t": 0.7
+        },
+        {
+          "a": 1,
+          "color": "#6dbfda",
+          "t": 1
+        }
+      ],
+      "id": "frost",
+      "lifetime": [
+        0.35,
+        0.5
+      ],
+      "loop": true,
+      "maxParticles": 10,
+      "phase": "loop",
+      "rate": 9,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "star"
+      },
+      "rotation": [
+        -15,
+        15
+      ],
+      "shape": {
+        "radius": 1.05,
+        "type": "circle"
+      },
+      "size": [
+        0.1,
+        0.15
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.2,
+          1.2
+        ],
+        [
+          0.45,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        0,
+        0.15,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 4,
+      "id": "grit",
+      "lifetime": [
+        0.4,
+        0.55
+      ],
+      "loop": true,
+      "maxParticles": 14,
+      "phase": "loop",
+      "rate": 14,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_ink",
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 1,
+        "type": "circle"
+      },
+      "size": [
+        0.07,
+        0.1
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.15,
+          1
+        ],
+        [
+          0.8,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": [
+          0,
+          15.99
+        ]
+      },
+      "velocity": [
+        0,
+        -0.2,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        },
+        {
+          "count": 1,
+          "time": 0.8
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "front_a_seed",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 3,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "front_a_ice_ink",
+          "trigger": "death"
+        },
+        {
+          "emitter": "front_a_ice_rock",
+          "trigger": "death"
+        },
+        {
+          "emitter": "front_a_earth_ink",
+          "trigger": "death"
+        },
+        {
+          "emitter": "front_a_earth_rock",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -30,
+        0,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": -3.749999999999999,
+      "id": "front_a_ice_ink",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "ice_ink",
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": 10,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.504,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          1.12
+        ],
+        [
+          0.5,
+          1.18
+        ],
+        [
+          0.75,
+          1.12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
+      "velocity": [
+        2.5,
+        -1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": -3.749999999999999,
+      "id": "front_a_ice_rock",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "ice_rock",
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": 10,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.42,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          1.12
+        ],
+        [
+          0.5,
+          1.18
+        ],
+        [
+          0.75,
+          1.12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
+      "velocity": [
+        2.5,
+        -1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": -3.749999999999999,
+      "id": "front_a_earth_ink",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_ink",
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": 10,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.504,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          1.12
+        ],
+        [
+          0.5,
+          1.18
+        ],
+        [
+          0.75,
+          1.12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
+      "velocity": [
+        2.5,
+        -1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": -3.749999999999999,
+      "id": "front_a_earth_rock",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_rock",
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": 10,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.42,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          1.12
+        ],
+        [
+          0.5,
+          1.18
+        ],
+        [
+          0.75,
+          1.12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
+      "velocity": [
+        2.5,
+        -1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        },
+        {
+          "count": 1,
+          "time": 0.8
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "back_a_seed",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 3,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "back_a_ice_ink",
+          "trigger": "death"
+        },
+        {
+          "emitter": "back_a_ice_rock",
+          "trigger": "death"
+        },
+        {
+          "emitter": "back_a_earth_ink",
+          "trigger": "death"
+        },
+        {
+          "emitter": "back_a_earth_rock",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.749999999999999,
+      "id": "back_a_ice_ink",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "ice_ink",
+        "mode": "billboard",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": 10,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.504,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          0.86
+        ],
+        [
+          0.5,
+          0.8
+        ],
+        [
+          0.75,
+          0.86
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
+      "velocity": [
+        -2.5,
+        1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.749999999999999,
+      "id": "back_a_ice_rock",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "ice_rock",
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": 10,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.42,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          0.86
+        ],
+        [
+          0.5,
+          0.8
+        ],
+        [
+          0.75,
+          0.86
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
+      "velocity": [
+        -2.5,
+        1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.749999999999999,
+      "id": "back_a_earth_ink",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_ink",
+        "mode": "billboard",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": 10,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.504,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          0.86
+        ],
+        [
+          0.5,
+          0.8
+        ],
+        [
+          0.75,
+          0.86
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
+      "velocity": [
+        -2.5,
+        1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.749999999999999,
+      "id": "back_a_earth_rock",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_rock",
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": 10,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.42,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          0.86
+        ],
+        [
+          0.5,
+          0.8
+        ],
+        [
+          0.75,
+          0.86
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
+      "velocity": [
+        -2.5,
+        1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4
+        },
+        {
+          "count": 1,
+          "time": 1.2000000000000002
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "front_b_seed",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 3,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "front_b_ice_ink",
+          "trigger": "death"
+        },
+        {
+          "emitter": "front_b_ice_rock",
+          "trigger": "death"
+        },
+        {
+          "emitter": "front_b_earth_ink",
+          "trigger": "death"
+        },
+        {
+          "emitter": "front_b_earth_rock",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -30,
+        0,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": -3.749999999999999,
+      "id": "front_b_ice_ink",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "ice_ink",
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.432,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          1.12
+        ],
+        [
+          0.5,
+          1.18
+        ],
+        [
+          0.75,
+          1.12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        2.5,
+        -1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": -3.749999999999999,
+      "id": "front_b_ice_rock",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "ice_rock",
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          1.12
+        ],
+        [
+          0.5,
+          1.18
+        ],
+        [
+          0.75,
+          1.12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        2.5,
+        -1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": -3.749999999999999,
+      "id": "front_b_earth_ink",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_ink",
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.432,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          1.12
+        ],
+        [
+          0.5,
+          1.18
+        ],
+        [
+          0.75,
+          1.12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        2.5,
+        -1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": -3.749999999999999,
+      "id": "front_b_earth_rock",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_rock",
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          1.12
+        ],
+        [
+          0.5,
+          1.18
+        ],
+        [
+          0.75,
+          1.12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        2.5,
+        -1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4
+        },
+        {
+          "count": 1,
+          "time": 1.2000000000000002
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "back_b_seed",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 3,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "back_b_ice_ink",
+          "trigger": "death"
+        },
+        {
+          "emitter": "back_b_ice_rock",
+          "trigger": "death"
+        },
+        {
+          "emitter": "back_b_earth_ink",
+          "trigger": "death"
+        },
+        {
+          "emitter": "back_b_earth_rock",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.749999999999999,
+      "id": "back_b_ice_ink",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "ice_ink",
+        "mode": "billboard",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.432,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          0.86
+        ],
+        [
+          0.5,
+          0.8
+        ],
+        [
+          0.75,
+          0.86
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        -2.5,
+        1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.749999999999999,
+      "id": "back_b_ice_rock",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "ice_rock",
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          0.86
+        ],
+        [
+          0.5,
+          0.8
+        ],
+        [
+          0.75,
+          0.86
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        -2.5,
+        1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.749999999999999,
+      "id": "back_b_earth_ink",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_ink",
+        "mode": "billboard",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.432,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          0.86
+        ],
+        [
+          0.5,
+          0.8
+        ],
+        [
+          0.75,
+          0.86
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        -2.5,
+        1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.749999999999999,
+      "id": "back_b_earth_rock",
+      "lifetime": 0.8166666666666668,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_rock",
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          0.86
+        ],
+        [
+          0.5,
+          0.8
+        ],
+        [
+          0.75,
+          0.86
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        -2.5,
+        1.5312499999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "front_pre_seed",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "front_b_ice_ink_pre",
+          "trigger": "death"
+        },
+        {
+          "emitter": "front_b_ice_rock_pre",
+          "trigger": "death"
+        },
+        {
+          "emitter": "front_b_earth_ink_pre",
+          "trigger": "death"
+        },
+        {
+          "emitter": "front_b_earth_rock_pre",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -1.3322676295501878e-14,
+        -8.999999999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": -3.749999999999999,
+      "id": "front_b_ice_ink_pre",
+      "lifetime": 0.41666666666666674,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "ice_ink",
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.432,
+      "sizeOverLifetime": [
+        [
+          0,
+          1.1775510204081632
+        ],
+        [
+          0.02000000000000002,
+          1.18
+        ],
+        [
+          0.51,
+          1.12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        2.5,
+        -0.031249999999999778,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": -3.749999999999999,
+      "id": "front_b_ice_rock_pre",
+      "lifetime": 0.41666666666666674,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "ice_rock",
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          1.1775510204081632
+        ],
+        [
+          0.02000000000000002,
+          1.18
+        ],
+        [
+          0.51,
+          1.12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        2.5,
+        -0.031249999999999778,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": -3.749999999999999,
+      "id": "front_b_earth_ink_pre",
+      "lifetime": 0.41666666666666674,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_ink",
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.432,
+      "sizeOverLifetime": [
+        [
+          0,
+          1.1775510204081632
+        ],
+        [
+          0.02000000000000002,
+          1.18
+        ],
+        [
+          0.51,
+          1.12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        2.5,
+        -0.031249999999999778,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": -3.749999999999999,
+      "id": "front_b_earth_rock_pre",
+      "lifetime": 0.41666666666666674,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_rock",
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          1.1775510204081632
+        ],
+        [
+          0.02000000000000002,
+          1.18
+        ],
+        [
+          0.51,
+          1.12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        2.5,
+        -0.031249999999999778,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "back_pre_seed",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "back_b_ice_ink_pre",
+          "trigger": "death"
+        },
+        {
+          "emitter": "back_b_ice_rock_pre",
+          "trigger": "death"
+        },
+        {
+          "emitter": "back_b_earth_ink_pre",
+          "trigger": "death"
+        },
+        {
+          "emitter": "back_b_earth_rock_pre",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.3322676295501878e-14,
+        8.999999999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.749999999999999,
+      "id": "back_b_ice_ink_pre",
+      "lifetime": 0.41666666666666674,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "ice_ink",
+        "mode": "billboard",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.432,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.8024489795918368
+        ],
+        [
+          0.02000000000000002,
+          0.8
+        ],
+        [
+          0.51,
+          0.86
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        -2.5,
+        0.031249999999999778,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.749999999999999,
+      "id": "back_b_ice_rock_pre",
+      "lifetime": 0.41666666666666674,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "ice_rock",
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.8024489795918368
+        ],
+        [
+          0.02000000000000002,
+          0.8
+        ],
+        [
+          0.51,
+          0.86
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        -2.5,
+        0.031249999999999778,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.749999999999999,
+      "id": "back_b_earth_ink_pre",
+      "lifetime": 0.41666666666666674,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_ink",
+        "mode": "billboard",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.432,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.8024489795918368
+        ],
+        [
+          0.02000000000000002,
+          0.8
+        ],
+        [
+          0.51,
+          0.86
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        -2.5,
+        0.031249999999999778,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.749999999999999,
+      "id": "back_b_earth_rock_pre",
+      "lifetime": 0.41666666666666674,
+      "loop": false,
+      "maxParticles": 3,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "earth_rock",
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": -35,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.8024489795918368
+        ],
+        [
+          0.02000000000000002,
+          0.8
+        ],
+        [
+          0.51,
+          0.86
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        -2.5,
+        0.031249999999999778,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "shield/orbit",
+  "materials": {
+    "earth_ink": {
+      "nodes": [
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#2a1c10",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#2a1c10",
+              "t": 1
+            }
+          ],
+          "input": "alpha",
+          "node": "ramp"
+        }
+      ]
+    },
+    "earth_rock": {
+      "nodes": [
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#664b2e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#664b2e",
+              "t": 0.13
+            },
+            {
+              "a": 1,
+              "color": "#a6824f",
+              "t": 0.13
+            },
+            {
+              "a": 1,
+              "color": "#a6824f",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#d6c088",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#d6c088",
+              "t": 1
+            }
+          ],
+          "input": "luma",
+          "node": "ramp"
+        }
+      ]
+    },
+    "ice_ink": {
+      "nodes": [
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#0c2438",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c2438",
+              "t": 1
+            }
+          ],
+          "input": "alpha",
+          "node": "ramp"
+        }
+      ]
+    },
+    "ice_rock": {
+      "nodes": [
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#356c90",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#356c90",
+              "t": 0.13
+            },
+            {
+              "a": 1,
+              "color": "#71bdd7",
+              "t": 0.13
+            },
+            {
+              "a": 1,
+              "color": "#71bdd7",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#f3fbfe",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#f3fbfe",
+              "t": 1
+            }
+          ],
+          "input": "luma",
+          "node": "ramp"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 1.6,
+      "name": "loop",
+      "start": 0
+    }
+  ],
+  "seed": 1,
+  "style": "toon",
+  "taxonomy": {
+    "attach": [
+      "unit"
+    ],
+    "intensity": "defensive",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "shield"
+  }
+}
