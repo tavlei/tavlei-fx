@@ -314,6 +314,42 @@
             "t": 1
           }
         ],
+        "seam_3": [
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 1
+          }
+        ],
+        "seam_4": [
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 1
+          }
+        ],
+        "seam_5": [
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 1
+          }
+        ],
         "seam_cool": [
           {
             "a": 1,
@@ -361,6 +397,42 @@
           }
         ],
         "seam_core_2": [
+          {
+            "a": 1,
+            "color": "#fff2c8",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fff2c8",
+            "t": 1
+          }
+        ],
+        "seam_core_3": [
+          {
+            "a": 1,
+            "color": "#fff2c8",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fff2c8",
+            "t": 1
+          }
+        ],
+        "seam_core_4": [
+          {
+            "a": 1,
+            "color": "#fff2c8",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fff2c8",
+            "t": 1
+          }
+        ],
+        "seam_core_5": [
           {
             "a": 1,
             "color": "#fff2c8",
@@ -431,6 +503,42 @@
           }
         ],
         "seam_edge_2": [
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 1
+          }
+        ],
+        "seam_edge_3": [
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 1
+          }
+        ],
+        "seam_edge_4": [
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 1
+          }
+        ],
+        "seam_edge_5": [
           {
             "a": 1,
             "color": "#a3200c",
@@ -1713,7 +1821,7 @@
         }
       ],
       "id": "seam_edge_0",
-      "lifetime": 0.32,
+      "lifetime": 0.16999999999999998,
       "loop": false,
       "maxParticles": 1,
       "phase": "hold",
@@ -1723,7 +1831,53 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 5.2,
+        "stretch": 2,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.15,
+      "space": "local",
+      "speed": 0,
+      "velocity": [
+        0,
+        -0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.15
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#a3200c",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#a3200c",
+          "t": 1
+        }
+      ],
+      "id": "seam_edge_1",
+      "lifetime": 0.16999999999999998,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "order": 1,
+        "stretch": 4.8,
         "texture": "disc"
       },
       "shape": {
@@ -1758,8 +1912,8 @@
           "t": 1
         }
       ],
-      "id": "seam_edge_1",
-      "lifetime": 0.32,
+      "id": "seam_edge_2",
+      "lifetime": 0.17,
       "loop": false,
       "maxParticles": 1,
       "phase": "hold",
@@ -1769,7 +1923,53 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 8.799999999999999,
+        "stretch": 7.6,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.15,
+      "space": "local",
+      "speed": 0,
+      "velocity": [
+        0,
+        -0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.45
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#a3200c",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#a3200c",
+          "t": 1
+        }
+      ],
+      "id": "seam_edge_3",
+      "lifetime": 0.16999999999999996,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "order": 1,
+        "stretch": 10.4,
         "texture": "disc"
       },
       "shape": {
@@ -1804,8 +2004,8 @@
           "t": 1
         }
       ],
-      "id": "seam_edge_2",
-      "lifetime": 0.32000000000000006,
+      "id": "seam_edge_4",
+      "lifetime": 0.17,
       "loop": false,
       "maxParticles": 1,
       "phase": "hold",
@@ -1815,7 +2015,53 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 12.399999999999999,
+        "stretch": 13.2,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.15,
+      "space": "local",
+      "speed": 0,
+      "velocity": [
+        0,
+        -0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.75
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#a3200c",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#a3200c",
+          "t": 1
+        }
+      ],
+      "id": "seam_edge_5",
+      "lifetime": 0.17,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "order": 1,
+        "stretch": 16,
         "texture": "disc"
       },
       "shape": {
@@ -1897,7 +2143,7 @@
         }
       ],
       "id": "seam_0",
-      "lifetime": 0.32,
+      "lifetime": 0.16999999999999998,
       "loop": false,
       "maxParticles": 1,
       "phase": "hold",
@@ -1907,7 +2153,53 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 4.784,
+        "stretch": 1.84,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.095,
+      "space": "local",
+      "speed": 0,
+      "velocity": [
+        0,
+        -0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.15
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 1
+        }
+      ],
+      "id": "seam_1",
+      "lifetime": 0.16999999999999998,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "order": 1,
+        "stretch": 4.4159999999999995,
         "texture": "disc"
       },
       "shape": {
@@ -1942,8 +2234,8 @@
           "t": 1
         }
       ],
-      "id": "seam_1",
-      "lifetime": 0.32,
+      "id": "seam_2",
+      "lifetime": 0.17,
       "loop": false,
       "maxParticles": 1,
       "phase": "hold",
@@ -1953,7 +2245,53 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 8.096,
+        "stretch": 6.992,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.095,
+      "space": "local",
+      "speed": 0,
+      "velocity": [
+        0,
+        -0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.45
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 1
+        }
+      ],
+      "id": "seam_3",
+      "lifetime": 0.16999999999999996,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "order": 1,
+        "stretch": 9.568,
         "texture": "disc"
       },
       "shape": {
@@ -1988,8 +2326,8 @@
           "t": 1
         }
       ],
-      "id": "seam_2",
-      "lifetime": 0.32000000000000006,
+      "id": "seam_4",
+      "lifetime": 0.17,
       "loop": false,
       "maxParticles": 1,
       "phase": "hold",
@@ -1999,7 +2337,53 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 11.408,
+        "stretch": 12.144,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.095,
+      "space": "local",
+      "speed": 0,
+      "velocity": [
+        0,
+        -0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.75
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ee5a14",
+          "t": 1
+        }
+      ],
+      "id": "seam_5",
+      "lifetime": 0.17,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "order": 1,
+        "stretch": 14.72,
         "texture": "disc"
       },
       "shape": {
@@ -2081,7 +2465,7 @@
         }
       ],
       "id": "seam_core_0",
-      "lifetime": 0.32,
+      "lifetime": 0.16999999999999998,
       "loop": false,
       "maxParticles": 1,
       "phase": "hold",
@@ -2091,7 +2475,53 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 2.6,
+        "stretch": 1,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.04,
+      "space": "local",
+      "speed": 0,
+      "velocity": [
+        0,
+        -0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.15
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff2c8",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff2c8",
+          "t": 1
+        }
+      ],
+      "id": "seam_core_1",
+      "lifetime": 0.16999999999999998,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "order": 1,
+        "stretch": 2.4,
         "texture": "disc"
       },
       "shape": {
@@ -2126,8 +2556,8 @@
           "t": 1
         }
       ],
-      "id": "seam_core_1",
-      "lifetime": 0.32,
+      "id": "seam_core_2",
+      "lifetime": 0.17,
       "loop": false,
       "maxParticles": 1,
       "phase": "hold",
@@ -2137,7 +2567,53 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 4.3999999999999995,
+        "stretch": 3.8,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.04,
+      "space": "local",
+      "speed": 0,
+      "velocity": [
+        0,
+        -0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.45
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff2c8",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff2c8",
+          "t": 1
+        }
+      ],
+      "id": "seam_core_3",
+      "lifetime": 0.16999999999999996,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "order": 1,
+        "stretch": 5.2,
         "texture": "disc"
       },
       "shape": {
@@ -2172,8 +2648,8 @@
           "t": 1
         }
       ],
-      "id": "seam_core_2",
-      "lifetime": 0.32000000000000006,
+      "id": "seam_core_4",
+      "lifetime": 0.17,
       "loop": false,
       "maxParticles": 1,
       "phase": "hold",
@@ -2183,7 +2659,53 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 6.199999999999999,
+        "stretch": 6.6,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.04,
+      "space": "local",
+      "speed": 0,
+      "velocity": [
+        0,
+        -0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.75
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff2c8",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff2c8",
+          "t": 1
+        }
+      ],
+      "id": "seam_core_5",
+      "lifetime": 0.17,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "order": 1,
+        "stretch": 8,
         "texture": "disc"
       },
       "shape": {
@@ -2295,7 +2817,7 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 12.399999999999999,
+        "stretch": 16,
         "texture": "disc"
       },
       "shape": {
@@ -2351,7 +2873,7 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 11.408,
+        "stretch": 14.72,
         "texture": "disc"
       },
       "shape": {
@@ -2407,7 +2929,7 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 6.199999999999999,
+        "stretch": 8,
         "texture": "disc"
       },
       "shape": {
@@ -2857,7 +3379,7 @@
       "id": "strike_sparks",
       "lifetime": [
         0.35,
-        0.55
+        0.5
       ],
       "loop": false,
       "maxParticles": 40,
@@ -2891,8 +3413,8 @@
       ],
       "space": "world",
       "speed": [
-        3.5,
-        5.5
+        3,
+        4.6
       ],
       "velocity": [
         -2.2,
@@ -2955,7 +3477,7 @@
       "id": "fountain",
       "lifetime": [
         0.3,
-        0.5
+        0.45
       ],
       "loop": true,
       "maxParticles": 60,
@@ -2989,8 +3511,8 @@
       ],
       "space": "world",
       "speed": [
-        2.4,
-        4.2
+        2.2,
+        3.8
       ],
       "velocity": [
         -1.9,
@@ -3209,25 +3731,6 @@
   ],
   "fxir": "1.0",
   "id": "beam/cutting",
-  "lights": [
-    {
-      "anchor": "target",
-      "color": "element",
-      "id": "cut_light",
-      "intensity": [
-        [
-          0,
-          2.4
-        ],
-        [
-          1,
-          2.4
-        ]
-      ],
-      "phase": "hold",
-      "range": 1.4
-    }
-  ],
   "motion": {
     "kind": "none"
   },

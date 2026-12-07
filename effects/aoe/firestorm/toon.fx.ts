@@ -18,7 +18,7 @@ import type { Emitter, Gradient, PhaseName, Vec3 } from '../../../spec/src/fxir'
 type Palette = readonly [string, string, string, string, string];
 /** taxonomy/element.yaml fire ramp, dark to light; warm grey smoke pair (light, dark). */
 const p: Palette = ['#3a0a08', '#a3200c', '#ee5a14', '#ffb23a', '#fff2c8'];
-const SMOKE = ['#9c8a90', '#75646b'] as const;
+const SMOKE = ['#85747a', '#5f5056'] as const;
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -106,12 +106,12 @@ const G: Record<string, Gradient> = {
   big_back: bandsAt([[0, p[1], 1]]),
   big: bandsAt([[0, p[2], 1], [0.5, p[3], 1]]),
   big_core: bandsAt([[0, p[4], 1]]),
-  splat: bandsAt([[0, p[2], 0.8], [0.15, p[1], 0.7], [0.6, p[1], 0.45], [0.85, p[1], 0.2]]),
+  splat: bandsAt([[0, p[2], 0.85], [0.15, p[1], 0.85], [0.6, p[0], 0.5], [0.85, p[0], 0.2]]),
   pop_back: bandsAt([[0, p[1], 1], [0.7, p[1], 0.7]]),
   pop: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
   pop_core: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   pop_flash: bandsAt([[0, '#ffffff', 1], [0.5, p[4], 1]]),
-  scorch: bandsAt([[0, p[2], 0.7], [0.12, p[1], 0.6], [0.55, p[1], 0.4], [0.8, p[1], 0.18]]),
+  scorch: bandsAt([[0, p[2], 0.85], [0.12, p[1], 0.85], [0.55, p[0], 0.55], [0.8, p[0], 0.22]]),
   shock_back: bandsAt([[0, p[1], 1], [0.6, p[1], 0.6], [0.85, p[1], 0.3]]),
   shock: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.6, p[2], 0.8], [0.85, p[2], 0.4]]),
   fire_back: bandsAt([[0, p[2], 1], [0.55, p[1], 0.9], [0.8, p[1], 0.6]]),
@@ -124,7 +124,7 @@ const G: Record<string, Gradient> = {
   edge_flame: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
   edge_core: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   embers: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 1]]),
-  smoke: bandsAt([[0, SMOKE[0], 0.7], [0.5, SMOKE[1], 0.5], [0.82, SMOKE[1], 0.25]]),
+  smoke: bandsAt([[0, SMOKE[0], 0.85], [0.45, SMOKE[1], 0.75], [0.8, SMOKE[1], 0.35]]),
 };
 
 /** Flame column at a ring point: lobed puffs born on a beat, each rising, swelling and burning out; three concentric
@@ -147,11 +147,11 @@ const emitters: Emitter[] = [
     lifetime: 1.7, bursts: [{ time: 0, count: 1 }], colorOverLifetime: [], sizeOverLifetime: POP_IN,
   },
   sub({
-    id: 'scorch', maxParticles: 1, lifetime: 2.1, size: R * 1.9, rotation: 20,
+    id: 'scorch', maxParticles: 1, lifetime: 1.85, size: R * 1.9, rotation: 20,
     sizeOverLifetime: [[0, 0.2], [0.08, 0.9], [0.2, 1], [1, 1]], render: hz('puff'),
   }),
   sub({
-    id: 'splat', maxParticles: 16, lifetime: [1.3, 1.5], size: [0.55, 0.65], rotation: [0, 360],
+    id: 'splat', maxParticles: 16, lifetime: [0.75, 0.85], size: [0.55, 0.65], rotation: [0, 360],
     sizeOverLifetime: [[0, 0.3], [0.1, 1.1], [0.25, 1], [1, 0.9]], render: hz('puff'),
   }),
   sub({
@@ -165,7 +165,7 @@ const emitters: Emitter[] = [
   // Smoke behind the fire: warm grey lobed puffs from the whole circle, late, rising slowly; outlives everything.
   {
     id: 'smoke', phase: 'linger', anchor: 'target', ...once, maxParticles: 24, rotation: [0, 360],
-    lifetime: [1.0, 1.2], speed: [0.1, 0.3], size: [0.6, 0.8], rate: 22, bursts: [{ time: 0, count: 5 }],
+    lifetime: [0.7, 0.85], speed: [0.1, 0.3], size: [0.6, 0.8], rate: 0, bursts: [{ time: 0, count: 7 }, { time: 0.12, count: 7 }, { time: 0.24, count: 6 }],
     shape: { type: 'sphere', radius: R * 0.75 }, velocity: [0, 0.75, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.25, 1], [0.7, 1.1], [1, 0.4]],
     render: bb('puff'),
@@ -249,5 +249,4 @@ export default defineEffect({
   elements: { fire: { gradients: Object.fromEntries(emitters.map((e) => [e.id, G[baseId(e.id)]!])) } },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: G[baseId(e.id)]! })),
   feel: { shake: [{ phase: 'impact', amplitude: 0.06, frequency: 20, seconds: 0.25 }] },
-  lights: [{ id: 'storm_light', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 3], [1, 1.5]], range: 4 }],
 });

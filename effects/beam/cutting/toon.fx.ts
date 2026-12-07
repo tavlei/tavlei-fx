@@ -65,9 +65,9 @@ const band = (id: string, r0: number, r1: number, order: number, g: Gradient, sn
 ];
 
 /** The cut seam: a vertical capsule through the contact point (stretched disc, head at the particle, growing backward
- * against a slow drift), three concentric widths. The cut line above grows in three stages over the hold; a short stub
+ * against a slow drift), three concentric widths. The cut line above grows in six steps over the hold; a short stub
  * hangs below the bead, where the drips fall from. */
-const SEAM_STAGES: [start: number, len: number][] = [[0, 0.26], [0.3, 0.44], [0.6, 0.62]];
+const SEAM_STAGES: [start: number, len: number][] = [[0, 0.1], [0.15, 0.24], [0.3, 0.38], [0.45, 0.52], [0.6, 0.66], [0.75, 0.8]];
 const DRIFT = 0.05;
 const STUB = 0.12;
 const UP: [number, number, number] = [0, -DRIFT, 0];
@@ -76,7 +76,7 @@ const seamRender = (len: number) => ({ mode: 'stretched' as const, stretch: len 
 const seamBand = (id: string, w: number, lenScale: number, g: Gradient): Emitter[] => [
   ...SEAM_STAGES.map(([start, len], i): Emitter => ({
     id: `${id}_${i}`, phase: 'hold', anchor: 'target', ...one, maxParticles: 1,
-    lifetime: (i < 2 ? SEAM_STAGES[i + 1]![0] - start : HOLD - start) + 0.02, size: w, bursts: [{ time: start, count: 1 }],
+    lifetime: (i < SEAM_STAGES.length - 1 ? SEAM_STAGES[i + 1]![0] - start : HOLD - start) + 0.02, size: w, bursts: [{ time: start, count: 1 }],
     velocity: UP, colorOverLifetime: g, render: seamRender(len * lenScale),
   })),
   {
@@ -88,7 +88,7 @@ const seamBand = (id: string, w: number, lenScale: number, g: Gradient): Emitter
 const seamCool = (id: string, w: number, lenScale: number, life: number, g: Gradient): Emitter[] => [
   {
     id: `${id}_cool`, phase: 'dissipation', anchor: 'target', ...one, maxParticles: 1,
-    lifetime: life, size: w, bursts: [{ time: 0, count: 1 }], velocity: UP, colorOverLifetime: g, render: seamRender(0.62 * lenScale),
+    lifetime: life, size: w, bursts: [{ time: 0, count: 1 }], velocity: UP, colorOverLifetime: g, render: seamRender(0.8 * lenScale),
   },
 ];
 
@@ -177,7 +177,7 @@ const emitters: Emitter[] = [
   },
   {
     id: 'strike_sparks', phase: 'release', anchor: 'target', ...one, maxParticles: 40, space: 'world',
-    lifetime: [0.35, 0.55], speed: [3.5, 5.5], size: [0.07, 0.1], bursts: [{ time: 0, count: 32 }],
+    lifetime: [0.35, 0.5], speed: [3, 4.6], size: [0.07, 0.1], bursts: [{ time: 0, count: 32 }],
     shape: { type: 'sphere', radius: 0.04 }, velocity: [-2.2, 1.8, 0], gravity: 9,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.4 }, colorOverLifetime: sparkG,
     sizeOverLifetime: [[0, 1], [1, 0.4]],
@@ -186,7 +186,7 @@ const emitters: Emitter[] = [
   // Hold: the spark fountain sprays back and up, falls and skips on the ground; molten drips fall from the seam.
   {
     id: 'fountain', phase: 'hold', anchor: 'target', ...one, loop: true, maxParticles: 60, space: 'world',
-    lifetime: [0.3, 0.5], speed: [2.4, 4.2], size: [0.055, 0.08], rate: 90, bursts: [],
+    lifetime: [0.3, 0.45], speed: [2.2, 3.8], size: [0.055, 0.08], rate: 90, bursts: [],
     shape: { type: 'sphere', radius: 0.04 }, velocity: [-1.9, 1.7, 0], gravity: 9,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.4 }, colorOverLifetime: sparkG,
     sizeOverLifetime: [[0, 1], [1, 0.4]],
@@ -234,5 +234,4 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: { fire: { gradients: Object.fromEntries(emitters.map((e) => [e.id, e.colorOverLifetime])) } },
   emitters,
-  lights: [{ id: 'cut_light', anchor: 'target', phase: 'hold', color: 'element', intensity: [[0, 2.4], [1, 2.4]], range: 1.4 }],
 });

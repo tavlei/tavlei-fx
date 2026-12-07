@@ -1,6 +1,7 @@
 // projectile/boulder, toon: a hurled rock (earth, damage intensity) thrown from `from` on a high arc onto `to`.
 // Anticipation: the heave: a kick of lobed dust at the thrower's feet and a pale four-point pop as the rock leaves.
-// Travel: an angular rock (a faceted chip sprite posterised to three flat earth bands, with a dark brown outline band)
+// Travel: a big angular rock (flat-shaded planes: a dark brown outline, a shadowed body, an ochre facet and a pale lit
+// facet, each a different angular silhouette)
 // that tumbles end over end in steps on twos (a new fixed angle every 1/15 s), shedding small pebbles that drop away,
 // and dragging a fat trail of lobed dust (pale sand lobes over a darker outline skirt, swelling and sinking behind it).
 // Impact (its own: a crunch, not a splash): the rock shatters: a four-point crunch star over a dark backing star,
@@ -26,10 +27,11 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
-/** Faceted rock chips (tools/textures/procedural/rock_chips.py, a 4x4 atlas of grey chips). The `rock` material
- * posterises its linear luma into flat earth bands: ink edges, shadow, body, lit facet. */
+/** Faceted rock chips (tools/textures/procedural/rock_chips.py, a 4x4 atlas of grey chips), used for their angular
+ * silhouette only: the `ink`, `rock` and `chip` materials ramp on alpha into one flat colour each, so the chip's grey
+ * grit never shows (flat toon fills). */
 const CHIPS = { file: 'textures/procedural/rock_chips.png' };
-const ROCK_RAMP = (p: Palette): Gradient => bandsAt([[0, p[0], 1], [0.035, p[1], 1], [0.16, p[2], 1], [0.32, p[3], 1]]);
+const FLAT = (c: string): Gradient => bandsAt([[0, c, 1]]);
 /** One chunky chip of the atlas for the boulder head. */
 const HEAD_FRAME = 3;
 
@@ -44,6 +46,8 @@ const look = ({ p, dust }: { p: Palette; dust: readonly [string, string, string]
   chunks: bandsAt([[0, '#ffffff', 1], [0.85, '#ffffff', 1]]),
   head_outline: bandsAt([[0, p[0], 1]]),
   head: bandsAt([[0, '#ffffff', 1]]),
+  head_mid: bandsAt([[0, '#ffffff', 1]]),
+  head_lit: bandsAt([[0, '#ffffff', 1]]),
   pop_back: bandsAt([[0, p[1], 1]]),
   pop: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   crunch_back: bandsAt([[0, p[1], 1], [0.6, p[1], 0.85]]),
@@ -59,18 +63,25 @@ const TRAVEL: [number, number] = [0.12, 0.72];
 const STEP = 1 / 15;
 const SLOTS = Math.ceil((TRAVEL[1] - TRAVEL[0]) / STEP);
 const TURN = -52;
-const HEAD = 0.62;
-const headSlot = (id: 'head_outline' | 'head', i: number): Emitter => ({
+const HEAD = 0.95;
+/** Rock bands, back to front: [id, size ratio, atlas frame, extra turn, material]. Stacked chip silhouettes of
+ * different shapes, each smaller and turned a little: an ink outline, a shadowed body, a mid facet and a lit facet, so
+ * the rock reads as flat-shaded planes, not a disc. */
+const BANDS: [id: string, scale: number, frame: number, turn: number, material: string][] = [
+  ['head_outline', 1.16, HEAD_FRAME, 0, 'ink'],
+  ['head', 1, HEAD_FRAME, 0, 'shade'],
+  ['head_mid', 0.8, 0, 18, 'rock'],
+  ['head_lit', 0.5, 7, -24, 'lit'],
+];
+const headSlot = ([id, scale, frame, turn, material]: (typeof BANDS)[number], i: number): Emitter => ({
   id: `${id}_${i}`, phase: 'travel', anchor: 'projectile', loop: false, rate: 0, speed: 0, maxParticles: 1,
   bursts: [{ time: i * STEP, count: 1 }], lifetime: STEP + 0.004,
-  size: id === 'head' ? HEAD : HEAD * 1.16, rotation: i * TURN,
+  size: HEAD * scale, rotation: i * TURN + turn,
   // launch scale pop on the first two steps
   ...(i < 2 ? { sizeOverLifetime: [[0, i === 0 ? 1.25 : 1.1], [1, i === 0 ? 1.15 : 1.05]] as [number, number][] } : {}),
   shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-  textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: HEAD_FRAME },
-  render: id === 'head'
-    ? { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, material: 'rock', order: 1 }
-    : { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, order: 1 },
+  textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: frame },
+  render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, material, order: 1 },
 });
 
 // Draw order (order 0, back to front): kick dust, trail outline then trail, crown outline then crown, linger, pebbles,
@@ -79,7 +90,7 @@ const emitters: Emitter[] = [
   {
     // Heave: lobed dust kicked out at the thrower's feet, rolling forward and sinking.
     id: 'kick', phase: 'anticipation', anchor: 'source', aim: true, loop: false, rate: 0, maxParticles: 7,
-    lifetime: [0.4, 0.5], speed: [0.6, 1.2], size: [0.34, 0.44], bursts: [{ time: 0, count: 6 }], rotation: [0, 360],
+    lifetime: [0.4, 0.5], speed: [0.6, 1.2], size: [0.48, 0.6], bursts: [{ time: 0, count: 6 }], rotation: [0, 360],
     shape: { type: 'cone', angle: 50, radius: 0.1 }, space: 'world', velocity: [0, -0.2, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.2, 1.05], [0.7, 1], [1, 0.25]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
@@ -87,14 +98,14 @@ const emitters: Emitter[] = [
   {
     // Dust trail, outline skirt: darker lobes shed behind the rock, swelling and sinking (fat and overlapping).
     id: 'trail_outline', phase: 'travel', anchor: 'projectile', loop: true, rate: 55, bursts: [], maxParticles: 30,
-    lifetime: [0.42, 0.55], speed: [0.05, 0.25], size: [0.36, 0.48], rotation: [0, 360],
+    lifetime: [0.42, 0.55], speed: [0.05, 0.3], size: [0.52, 0.68], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.12 }, space: 'world', velocity: [0, -0.25, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.55], [0.25, 1.1], [0.7, 1.15], [1, 0.3]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'trail', phase: 'travel', anchor: 'projectile', loop: true, rate: 55, bursts: [], maxParticles: 30,
-    lifetime: [0.36, 0.46], speed: [0.05, 0.2], size: [0.28, 0.36], rotation: [0, 360],
+    lifetime: [0.36, 0.46], speed: [0.05, 0.25], size: [0.4, 0.52], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [0, -0.2, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.5], [0.25, 1.1], [0.7, 1.1], [1, 0.2]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
@@ -102,14 +113,14 @@ const emitters: Emitter[] = [
   {
     // Dust crown: lobes blown out sideways round the hit (outline skirt behind, sand lobes in front).
     id: 'crown_outline', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 12,
-    lifetime: [0.5, 0.62], speed: [1.3, 1.8], size: [0.58, 0.7], bursts: [{ time: 0, count: 11 }], rotation: [0, 360],
+    lifetime: [0.4, 0.46], speed: [1.5, 2.0], size: [0.72, 0.86], bursts: [{ time: 0, count: 11 }], rotation: [0, 360],
     shape: { type: 'circle', radius: 0.12 }, space: 'world', velocity: [-0.25, 0.45, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.35], [0.2, 1.15], [0.6, 1.05], [1, 0.3]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'crown', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
-    lifetime: [0.44, 0.54], speed: [1.2, 1.7], size: [0.46, 0.56], bursts: [{ time: 0.01, count: 9 }], rotation: [0, 360],
+    lifetime: [0.36, 0.42], speed: [1.4, 1.9], size: [0.58, 0.7], bursts: [{ time: 0.01, count: 9 }], rotation: [0, 360],
     shape: { type: 'circle', radius: 0.1 }, space: 'world', velocity: [-0.25, 0.5, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.35], [0.2, 1.15], [0.6, 1.05], [1, 0.25]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
@@ -117,7 +128,7 @@ const emitters: Emitter[] = [
   {
     // Linger: dust lobes hanging over the hit, sinking slowly, the last to go.
     id: 'linger', phase: 'linger', anchor: 'target', loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.42, 0.5], speed: [0.1, 0.25], size: [0.5, 0.62], bursts: [{ time: 0, count: 5 }], rotation: [0, 360],
+    lifetime: [0.28, 0.32], speed: [0.1, 0.25], size: [0.62, 0.76], bursts: [{ time: 0, count: 5 }], rotation: [0, 360],
     shape: { type: 'circle', radius: 0.3 }, space: 'world', velocity: [-0.1, -0.1, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.3, 1.05], [1, 0.4]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
@@ -125,16 +136,16 @@ const emitters: Emitter[] = [
   {
     // Pebbles shed off the tumbling rock, dropping away behind it.
     id: 'pebbles', phase: 'travel', anchor: 'projectile', loop: true, rate: 22, bursts: [], maxParticles: 12,
-    lifetime: [0.35, 0.45], speed: [0.5, 1.1], size: [0.11, 0.16], rotation: [0, 360],
+    lifetime: [0.35, 0.45], speed: [0.5, 1.1], size: [0.16, 0.22], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.18 }, space: 'world', velocity: [-0.6, 0.6, 0], gravity: 9, colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [0.8, 0.9], [1, 0]],
     textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
-    render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, material: 'rock' },
+    render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, material: 'chip' },
   },
   {
     // The rock shatters: big angular chunks thrown up out of the hit and falling.
     id: 'chunks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
-    lifetime: [0.55, 0.7], speed: [1.8, 2.6], size: [0.22, 0.32], bursts: [{ time: 0, count: 9 }], rotation: [0, 360],
+    lifetime: [0.42, 0.5], speed: [1.8, 2.6], size: [0.3, 0.42], bursts: [{ time: 0, count: 9 }], rotation: [0, 360],
     shape: { type: 'cone', angle: 70, radius: 0.1 }, space: 'world', velocity: [-0.9, 1.8, 0], gravity: 11,
     colorOverLifetime: [],
     sizeOverLifetime: [[0, 1.1], [0.15, 1], [0.85, 0.95], [1, 0]],
@@ -142,8 +153,7 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, material: 'rock' },
   },
   // The rock: outline band then posterised body, one fixed angle per step.
-  ...Array.from({ length: SLOTS }, (_, i) => headSlot('head_outline', i)),
-  ...Array.from({ length: SLOTS }, (_, i) => headSlot('head', i)),
+  ...BANDS.flatMap((band) => Array.from({ length: SLOTS }, (_, i) => headSlot(band, i))),
   {
     // Launch pop: a pale four-point star at the hand as the rock leaves.
     id: 'pop_back', phase: 'anticipation', anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 1,
@@ -160,13 +170,13 @@ const emitters: Emitter[] = [
   {
     // Crunch: a wide four-point star over a dark backing star, popping past full size, two or three frames.
     id: 'crunch_back', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1,
-    lifetime: 0.13, size: 2.2, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
+    lifetime: 0.13, size: 1.75, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.25, 1.2], [0.6, 1], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
     id: 'crunch', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1,
-    lifetime: 0.13, size: 1.55, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
+    lifetime: 0.13, size: 1.3, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.25, 1.2], [0.6, 1], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
   },
@@ -186,7 +196,13 @@ export default defineEffect({
   ],
   motion: { kind: 'arc', height: 0.6 },
   defaultElement: 'earth',
-  materials: { rock: { nodes: [{ node: 'ramp', input: 'luma', gradient: ROCK_RAMP(EARTH.p) }] } },
+  materials: {
+    ink: { nodes: [{ node: 'ramp', input: 'alpha', gradient: FLAT(EARTH.p[0]) }] },
+    shade: { nodes: [{ node: 'ramp', input: 'alpha', gradient: FLAT(EARTH.p[1]) }] },
+    rock: { nodes: [{ node: 'ramp', input: 'alpha', gradient: FLAT(EARTH.p[2]) }] },
+    lit: { nodes: [{ node: 'ramp', input: 'alpha', gradient: FLAT(EARTH.p[3]) }] },
+    chip: { nodes: [{ node: 'ramp', input: 'alpha', gradient: FLAT(EARTH.p[1]) }] },
+  },
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, g]) => [k, { gradients: Object.fromEntries(emitters.map((e) => [e.id, g[baseId(e.id)]!])) }])),
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[baseId(e.id)]! })),
   feel: { hitstop: { seconds: 0.06 }, shake: [{ phase: 'impact', amplitude: 0.06, frequency: 20, seconds: 0.2 }] },

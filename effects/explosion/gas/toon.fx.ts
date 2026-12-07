@@ -34,8 +34,8 @@ const look = ({ p, dull }: { p: Palette; dull: readonly [string, string, string]
   roll_outline: bandsAt([[0, p[1], 1], [0.5, dull[0], 1], [0.85, dull[0], 0.85]]),
   roll: bandsAt([[0, p[3], 1], [0.1, p[2], 1], [0.5, dull[1], 1], [0.85, dull[1], 0.85]]),
   glow: [{ t: 0, color: p[3], a: 0.25 }, { t: 1, color: p[2], a: 0 }],
-  ring_outline: bandsAt([[0, p[0], 1], [0.4, p[0], 0.7], [0.7, p[0], 0.35]]),
-  ring: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 0.7]]),
+  ring_outline: bandsAt([[0, p[0], 1], [0.4, p[1], 1]]),
+  ring: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 1]]),
   flash_back: bandsAt([[0, p[1], 1], [0.6, p[1], 0.7]]),
   flash: bandsAt([[0, '#ffffff', 1], [0.4, p[4], 1]]),
   drips: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.75, p[1], 1]]),
@@ -65,8 +65,8 @@ const fan = (e: Emitter, n: number, v: number, turn = 0): Emitter[] =>
 
 /** Bubbles: fixed paths (no randomness), so the dark ring and its pale fill move as one. [x, z, vy, time, size]. */
 const BUBBLES: [number, number, number, number, number][] = [
-  [-0.7, 0.2, 0.9, 0.45, 0.34], [0.55, 0.3, 1.05, 0.6, 0.28], [-0.15, 0.4, 1.2, 0.8, 0.36], [0.95, -0.1, 0.8, 1.0, 0.26],
-  [-1.05, 0.0, 0.85, 1.15, 0.27], [0.25, 0.2, 1.0, 1.35, 0.3],
+  [-0.9, 0.2, 0.9, 1.0, 0.34], [0.85, 0.3, 1.05, 1.1, 0.28], [-0.4, 0.4, 1.2, 1.25, 0.36], [1.1, -0.1, 0.8, 1.35, 0.26],
+  [-1.2, 0.0, 0.85, 1.45, 0.27], [0.5, 0.2, 1.0, 1.55, 0.3],
 ];
 const bubble = (layer: 'bubble_fill' | 'bubble', texture: 'disc' | 'ring_hard'): Emitter[] =>
   BUBBLES.map(([x, z, vy, t, s], i) => ({

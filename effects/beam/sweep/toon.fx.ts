@@ -36,7 +36,7 @@ const hidden: Gradient = [{ t: 0, color: '#000000', a: 0 }, { t: 1, color: '#000
 const ANT = 0.33;
 const REL = 0.1;
 const HOLD = 1.0;
-const DIS = 0.75;
+const DIS = 1.0;
 const T_HOLD = ANT + REL;
 const T_DIS = T_HOLD + HOLD;
 const STEP = 1 / 12;
@@ -60,7 +60,7 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     hand: bandsAt([[0, p[3], 1]]),
     slam_back: bandsAt([[0, p[1], 1], [0.6, p[0], 0.7]]),
     slam: bandsAt([[0, '#ffffff', 1], [0.35, p[4], 1], [0.7, p[3], 0.9]]),
-    slam_ring: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 0.7]]),
+    slam_ring: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 1]]),
     carrier: hidden,
     slam_carrier: hidden,
     hit_back: bandsAt([[0, p[1], 1]]),
@@ -124,7 +124,7 @@ const emitters: Emitter[] = [
   {
     // Scorch: a lobed mark flat on the ground, hot at first, cooling to dark red and fading last.
     id: 'scorch', sub: true, anchor: 'source', ...one, space: 'world', maxParticles: 30, rotation: [0, 360],
-    lifetime: [1.4, 1.6], size: [0.42, 0.5], bursts: [{ time: 0, count: 1 }], colorOverLifetime: [],
+    lifetime: [0.82, 0.9], size: [0.42, 0.5], bursts: [{ time: 0, count: 1 }], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.5], [0.1, 1.1], [0.3, 1], [1, 0.85]],
     render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
   },
@@ -135,9 +135,9 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.2], [0.3, 0.8], [1, 1.1]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
   },
-  tongue('flame_back', [0.36, 0.44], 0.3, [0.85, 1.0], 0),
-  tongue('flame', [0.26, 0.31], 0.22, [0.75, 0.9], 0),
-  tongue('flame_core', [0.13, 0.16], 0.1, [0.45, 0.55], 0),
+  tongue('flame_back', [0.36, 0.44], 0.3, [0.68, 0.8], 0),
+  tongue('flame', [0.26, 0.31], 0.22, [0.6, 0.72], 0),
+  tongue('flame_core', [0.13, 0.16], 0.1, [0.38, 0.46], 0),
   {
     id: 'embers', sub: true, anchor: 'source', ...one, space: 'world', maxParticles: 50,
     lifetime: [0.45, 0.7], speed: [0.3, 0.7], size: [0.045, 0.065], bursts: [{ time: 0.05, count: 2 }],
@@ -210,6 +210,13 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 0.5]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
   },
+  {
+    // The origin star stays with the beam until it is gone, shrinking out.
+    id: 'hand_off', phase: 'dissipation', anchor: 'source', ...one, space: 'local', maxParticles: 1, rotation: 30,
+    lifetime: 0.2, size: 0.46, bursts: [{ time: 0, count: 1 }], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [0.3, 1.1], [1, 0]],
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
+  },
   // Dissipation: the beam's last stand at the end point thins out, outer band first.
   ...beamStep(STEPS - 1).map((e, k) => ({
     ...e, id: e.id.replace(/_\d+$/, '_off'), phase: 'dissipation' as const, lifetime: 0.14 - k * 0.035,
@@ -239,5 +246,4 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: Object.fromEntries(Object.entries(LOOKS).map(([k, L]) => [k, { gradients: Object.fromEntries(emitters.map((e) => [e.id, grad(L, e.id)])) }])),
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: grad(BASE, e.id) })),
-  lights: [{ id: 'line_light', anchor: 'source', phase: 'hold', color: 'element', intensity: [[0, 1.6], [1, 1.6]], range: 3 }],
 });

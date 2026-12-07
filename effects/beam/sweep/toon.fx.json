@@ -1,6 +1,6 @@
 {
   "defaultElement": "fire",
-  "duration": 2.18,
+  "duration": 2.43,
   "elements": {
     "fire": {
       "gradients": {
@@ -736,6 +736,18 @@
             "t": 1
           }
         ],
+        "hand_off": [
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 1
+          }
+        ],
         "hit": [
           {
             "a": 1,
@@ -968,12 +980,12 @@
             "t": 0.7
           },
           {
-            "a": 0.7,
+            "a": 1,
             "color": "#a3200c",
             "t": 0.7
           },
           {
-            "a": 0.7,
+            "a": 1,
             "color": "#a3200c",
             "t": 1
           }
@@ -1882,6 +1894,18 @@
             "t": 1
           }
         ],
+        "hand_off": [
+          {
+            "a": 1,
+            "color": "#8af0ff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#8af0ff",
+            "t": 1
+          }
+        ],
         "hit": [
           {
             "a": 1,
@@ -2144,12 +2168,12 @@
             "t": 0.7
           },
           {
-            "a": 0.7,
+            "a": 1,
             "color": "#0f60c0",
             "t": 0.7
           },
           {
-            "a": 0.7,
+            "a": 1,
             "color": "#0f60c0",
             "t": 1
           }
@@ -2378,8 +2402,8 @@
       ],
       "id": "scorch",
       "lifetime": [
-        1.4,
-        1.6
+        0.82,
+        0.9
       ],
       "loop": false,
       "maxParticles": 30,
@@ -2454,12 +2478,12 @@
           "t": 0.7
         },
         {
-          "a": 0.7,
+          "a": 1,
           "color": "#a3200c",
           "t": 0.7
         },
         {
-          "a": 0.7,
+          "a": 1,
           "color": "#a3200c",
           "t": 1
         }
@@ -2530,8 +2554,8 @@
       ],
       "id": "flame_back",
       "lifetime": [
-        0.85,
-        1
+        0.68,
+        0.8
       ],
       "loop": false,
       "maxParticles": 60,
@@ -2636,8 +2660,8 @@
       ],
       "id": "flame",
       "lifetime": [
-        0.75,
-        0.9
+        0.6,
+        0.72
       ],
       "loop": false,
       "maxParticles": 60,
@@ -2732,8 +2756,8 @@
       ],
       "id": "flame_core",
       "lifetime": [
-        0.45,
-        0.55
+        0.38,
+        0.46
       ],
       "loop": false,
       "maxParticles": 60,
@@ -7224,6 +7248,61 @@
       "sub": true
     },
     {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffb23a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffb23a",
+          "t": 1
+        }
+      ],
+      "id": "hand_off",
+      "lifetime": 0.2,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "dissipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "flash"
+      },
+      "rotation": 30,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.46,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.3,
+          1.1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
       "aim": true,
       "anchor": "source",
       "bursts": [
@@ -7367,25 +7446,6 @@
   ],
   "fxir": "1.0",
   "id": "beam/sweep",
-  "lights": [
-    {
-      "anchor": "source",
-      "color": "element",
-      "id": "line_light",
-      "intensity": [
-        [
-          0,
-          1.6
-        ],
-        [
-          1,
-          1.6
-        ]
-      ],
-      "phase": "hold",
-      "range": 3
-    }
-  ],
   "motion": {
     "kind": "none"
   },
@@ -7406,7 +7466,7 @@
       "start": 0.43000000000000005
     },
     {
-      "end": 2.18,
+      "end": 2.43,
       "name": "dissipation",
       "start": 1.4300000000000002
     }
