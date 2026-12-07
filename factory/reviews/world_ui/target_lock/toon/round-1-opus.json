@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:58:28.875Z",
+  "critic": "opus",
+  "fxHash": "7e76d0caddf6dacbd99029346e0ef5a0f4a7860e80c16f8d816b8f867bc36eef",
+  "key": {
+    "id": "world_ui/target_lock",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/target_lock",
+    "fixes": [
+      {
+        "change": "The brightest element is the white hexagon flash in frame 3, which disappears on the light sheet (white on light, no outline); give it a dark outline, and make the centre pip the brightest held value (larger, near-white core with a cyan band) through frames 6-11.",
+        "criterion": "value_colour",
+        "layer": "lock flash / centre pip"
+      },
+      {
+        "change": "The outer hexagon in frames 4-5 is dark navy on dark and a pale lavender on light, so it barely reads; draw it in the cyan family with a dark outline and let it snap inward onto the brackets over 2 frames.",
+        "criterion": "layering_richness",
+        "layer": "outer hexagon"
+      },
+      {
+        "change": "Frame 12 the brackets drop to about half size in one step; ease them out over 2-3 frames (shrink plus alpha), and add a small idle pulse to the hold in frames 6-11.",
+        "criterion": "technical",
+        "layer": "brackets"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Frames 2-5 show a clear bracket lock-on with a hexagon flash in frame 3, but the flash is white on the light sheet and vanishes, and the outer hexagon in frames 4-5 is too dark or too pale to read. Frames 6-11 are a static hold with a small pip, and frame 12 shrinks in one step.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

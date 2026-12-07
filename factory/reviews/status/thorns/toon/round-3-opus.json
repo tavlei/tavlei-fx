@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:52:17.540Z",
+  "critic": "opus",
+  "fxHash": "f9b3e8bf58c1ebf8938f5d40b2f934e37506642bdaa67a48f95c0326dcf2012d",
+  "key": {
+    "id": "status/thorns",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/thorns",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "The vine is now a clean 3-band tapered silhouette with a dark outline that holds on both sheets, and the seam flash is gone (frames 12-1 match). Thorns extend in a staggered way (frames 2, 4, 8, 9, 12) with small tip glints in frames 1-2 and 6, so the hold stays alive without pops.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

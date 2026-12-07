@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:58:25.168Z",
+  "critic": "opus",
+  "fxHash": "2e0501e36c5a21157d94a0f913eb5c82c4dc5dce498b3933b59115ae164715e5",
+  "key": {
+    "id": "status/stoneskin",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/stoneskin",
+    "fixes": [
+      {
+        "change": "The loop seam is a full collapse: frame 12 the plates break into puffs, frame 1 shows only a star in a ring, frame 2 the plates are back. Keep the plates present across frames 11-12-1-2 (constant count and size) and move the shatter/reform out of the loop (apply/remove one-shots).",
+        "criterion": "technical",
+        "layer": "plates (hex stone)"
+      },
+      {
+        "change": "Frames 4-10 the plates are frozen; add slow secondary motion (a small bob or orbit, or a glint band sweeping across the plates on twos) so the status feels alive.",
+        "criterion": "timing_weight",
+        "layer": "plates"
+      },
+      {
+        "change": "The ring in frames 2 and 11 is a soft grey on the light sheet and a dull brown on dark; make it a hard 2-band earth ring with a dark outline, or remove it from the loop.",
+        "criterion": "value_colour",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Frames 4-10 show outlined hex stone plates that read on both sheets but are static. Frames 11-12-1-2 the whole effect bursts, empties to a lone star (frame 1) and rebuilds, a pop at the loop seam; the ring in frames 2 and 11 is grey and soft on the light sheet.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

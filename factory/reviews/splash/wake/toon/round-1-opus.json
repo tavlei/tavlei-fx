@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:58:17.233Z",
+  "critic": "opus",
+  "fxHash": "eb5129bb0ad3d92b7839156c1a134382ab623738b789459006fa62c95f999d34",
+  "key": {
+    "id": "splash/wake",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/wake",
+    "fixes": [
+      {
+        "change": "The large ring appears at full size in frame 2 and is gone by frame 3 (one-frame pop); keep it 2-3 frames and shrink its width/alpha out, or spawn it smaller and let it expand over frames 2-4.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Trailing ripple rings in frames 5-10 turn pale lavender on the light sheet and nearly vanish; give them a darker blue band or a 1-2 px dark outline like the wake arms.",
+        "criterion": "value_colour",
+        "layer": "ring (trailing ripples)"
+      },
+      {
+        "change": "Frames 11-12 the V arms collapse to two detached slivers and then two specks; shorten their tail inward (shrink length toward the bow) over frames 10-12 instead of leaving isolated fragments.",
+        "criterion": "timing_weight",
+        "layer": "wake arms"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Frames 4-9 read clearly as a V wake with a white bow foam and outlined arms on both sheets. Frame 2 big ring pops in and is gone by frame 3; ripple rings in frames 7-10 wash out on the light sheet; frames 11-12 leave disconnected slivers and specks.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
