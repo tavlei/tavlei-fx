@@ -3,7 +3,10 @@
 // hit (proc) and breaks into flat shards that fall and shrink to nothing (outro).
 // No dissolve anywhere and no light (its smooth ground pool is not toon; FXIR cannot offset a flat band down to the
 // ground), critic round 2; the rim line is the brightest value. Numbers are art, tuned by eye on the
-// render sheets (T17, rework, rework-b-toon-2).
+// render sheets (T17, rework, rework-b-toon-2). Critic round 3: a thin lighter fresnel band inside the rim band and a fainter,
+// darker interior (a hemisphere, not a plate), a light latitude band rising over the shell once per loop, and a
+// two-band ground contact disc under the bubble.
+import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient, MaterialStack } from '../../../spec/src/fxir';
 
@@ -18,6 +21,13 @@ function mute(hex: string, k: number): string {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const g = 0.299 * c[0]! + 0.587 * c[1]! + 0.114 * c[2]!;
   return '#' + c.map((v) => Math.round(v + (g - v) * k).toString(16).padStart(2, '0')).join('');
+}
+
+/** `k` of the way from colour `a` to colour `b`. */
+function mix(a: string, b: string, k: number): string {
+  const c = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [c(a), c(b)];
+  return '#' + x.map((v, i) => Math.round(v + (y[i]! - v) * k).toString(16).padStart(2, '0')).join('');
 }
 
 /** Hard-stop ramp: one flat band per entry, equal widths, no blending between bands (toon). */
@@ -62,7 +72,7 @@ const materials = (p: Palette): Record<string, MaterialStack> => ({
 });
 
 /** `fill` is the interior band colour; neutral passes a darker one so the interior reads on a light ground too. */
-const gradients = (p: Palette, fill = mute(p[2], 0.4), fillA = 0.27): Record<string, Gradient> => ({
+const gradients = (p: Palette, fill = mix(p[0], p[1], 0.6), fillA = 0.26, fres = mute(p[3], 0.35), fresA = 0.5): Record<string, Gradient> => ({
   rim_in: flat(p[3], 1),
   rim: flat(p[3], 1),
   motes: bands([[p[3], 1], [p[2], 1], [mute(p[1], 0.2), 1]]),
@@ -74,6 +84,15 @@ const gradients = (p: Palette, fill = mute(p[2], 0.4), fillA = 0.27): Record<str
   ...trioGradients('rim_ol', flat(mute(p[0], 0.1), 1), flat(mute(p[0], 0.1), 1)),
   ...trioGradients('rim_band', flat(mute(p[1], 0.25), 1), flat(mute(p[1], 0.25), 1)),
   ...trioGradients('fill', flat(fill, fillA), flat(fill, fillA)),
+  // Critic round 2: a thin lighter fresnel step inside the rim band (the interior fill is fainter), so the shell
+  // reads as a hemisphere, not a plate.
+  ...trioGradients('fres', flat(fres, fresA), flat(fres, fresA)),
+  // Hold life: a latitude band that rises over the shell once per loop (thin, light).
+  shimmer: flat(mute(p[3], 0.25), 0.75),
+  // Ground contact: a dark outer ring with a lighter inner ring on the ground under the bubble.
+  ...trioGradients('ground_ol', flat(mute(p[0], 0.1), 1), flat(mute(p[0], 0.1), 1)),
+  ...trioGradients('ground', flat(mute(p[1], 0.3), 1), flat(mute(p[1], 0.3), 1)),
+  ground_c_in: hidden, ground_c: hidden, ground_c_out: hidden, shimmer_c: hidden,
   ...trioGradients('shine', flat(mute(p[3], 0.3), 0.7), flat(mute(p[3], 0.3), 0.7)),
   hit_flash: bands([[p[4], 1], [p[3], 0.8]]),
   hit_ring: bands([[mute(p[2], 0.2), 1], [mute(p[2], 0.2), 0.8], [p[1], 0.5]]),
@@ -81,6 +100,7 @@ const gradients = (p: Palette, fill = mute(p[2], 0.4), fillA = 0.27): Record<str
 });
 
 const flat = (color: string, a: number): Gradient => [{ t: 0, color, a }, { t: 1, color, a }];
+const hidden: Gradient = [{ t: 0, color: '#000000', a: 0 }, { t: 1, color: '#000000', a: 0 }];
 function trioGradients(id: string, hold: Gradient, out: Gradient): Record<string, Gradient> {
   return { [`${id}_in`]: hold, [id]: hold, [`${id}_out`]: out };
 }
@@ -102,6 +122,7 @@ const FLAT_BANDS: { id: string; mesh: Emitter['render']['mesh']; rot: number; or
   { id: 'fill', mesh: { procedural: 'ring', inner: 0, outer: R * 0.95, segments: 64 }, rot: 0, order: -3, out: 0.2 },
   { id: 'rim_ol', mesh: { procedural: 'ring', inner: R * 0.985, outer: R * 1.06, segments: 64 }, rot: 0, order: -2, out: 0.2 },
   { id: 'rim_band', mesh: { procedural: 'ring', inner: R * 0.93, outer: R * 0.99, segments: 64 }, rot: 0, order: -1, out: 0.2 },
+  { id: 'fres', mesh: { procedural: 'ring', inner: R * 0.86, outer: R * 0.93, segments: 64 }, rot: 0, order: -2, out: 0.2 },
   { id: 'shine', mesh: { procedural: 'crescent', radius: R * 0.78, width: R * 0.11, arc: 46, segments: 16 }, rot: 120, order: 1, out: 0.2 },
 ];
 const flatBands = (): Emitter[] => FLAT_BANDS.flatMap(({ id, mesh, rot, order, out }): Emitter[] => {
@@ -122,6 +143,53 @@ const flatBands = (): Emitter[] => FLAT_BANDS.flatMap(({ id, mesh, rot, order, o
       lifetime: out, sizeOverLifetime: [[0, 1], [0.3, 0.96], [1, 1.06]] },
   ];
 });
+
+/** Unseen carriers fly to a point and fire their sub emitters there on death (FXIR has no spawn offset). */
+const CARRIER = 0.04;
+const carrier = (id: string, phase: 'intro' | 'loop' | 'outro', times: number[], to: number, subs: string[]): Emitter => ({
+  id, phase, anchor: 'source', loop: phase === 'loop', maxParticles: 2, rate: 0,
+  bursts: times.map((time) => ({ time, count: 1 })), lifetime: CARRIER, speed: 0, size: 0.01,
+  shape: { type: 'point' }, space: 'world', velocity: carry([0, to, 0], CARRIER), colorOverLifetime: [],
+  subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })),
+  render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+});
+const solidMesh = (mesh: Emitter['render']['mesh'], rot: [number, number, number], order: number) => ({
+  anchor: 'source' as const, sub: true, speed: 0, size: 1, shape: { type: 'point' as const }, space: 'world' as const,
+  colorOverLifetime: [], rotation3d: rot, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 2,
+  textureSheet: { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 },
+  render: { mode: 'mesh' as const, mesh, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order },
+});
+
+/** Ground contact (critic round 2): two flat discs on the ground under the bubble (the rig point stands 1 m up), a dark
+ * outer band round a lighter violet one. Opaque, so the back-to-back copies never stack visibly. */
+const GROUND_Y = -0.98;
+const groundDisc = (id: string, r: number, order: number) => solidMesh({ procedural: 'ring', inner: 0, outer: r, segments: 48 }, [0, 0, 0], order);
+const groundCopies = (suffix: string, life: number, sizeOverLifetime?: [number, number][]): Emitter[] =>
+  ([['ground_ol', 0.82, -6], ['ground', 0.6, -5]] as const).map(([id, r, order]) => ({
+    ...groundDisc(id, r, order), id: `${id}${suffix}`, loop: false, lifetime: life, ...(sizeOverLifetime ? { sizeOverLifetime } : {}),
+  }));
+const ground: Emitter[] = [
+  carrier('ground_c_in', 'intro', [0], GROUND_Y, ['ground_ol_in', 'ground_in']),
+  carrier('ground_c', 'loop', [0, 1, 2, 3, 4].map((k) => k * BAND_STEP), GROUND_Y, ['ground_ol', 'ground']),
+  carrier('ground_c_out', 'outro', [0], GROUND_Y, ['ground_ol_out', 'ground_out']),
+  ...groundCopies('_in', LOOP.start + 0.06, POP),
+  ...groundCopies('', BAND_STEP + 0.04),
+  ...groundCopies('_out', 0.34, [[0, 1], [0.35, 1], [1, 0]]),
+];
+
+/** Hold life (critic round 2): a thin light latitude band that rises over the shell once per loop. It is born at the
+ * bottom (a carrier takes it there), tilted toward the camera so it reads as a ring round a hemisphere, and its size
+ * follows the sphere's chord, so it grows out of the bottom point and shrinks into the top: no pop at either end. */
+const SHIMMER_LIFE = LOOP.end - LOOP.start - 0.06;
+const chord: [number, number][] = [0, 0.06, 0.15, 0.3, 0.5, 0.7, 0.85, 0.94, 1].map((u) => [u, Math.round(0.93 * Math.sqrt(Math.max(0, 1 - (2 * u - 1) ** 2)) * 1e3) / 1e3]);
+const shimmer: Emitter[] = [
+  carrier('shimmer_c', 'loop', [0], -R * 0.98, ['shimmer']),
+  {
+    ...solidMesh({ procedural: 'ring', inner: R * 0.83, outer: R * 0.97, segments: 64 }, [22, 0, 0], 0),
+    id: 'shimmer', loop: false, lifetime: SHIMMER_LIFE, sizeOverLifetime: chord,
+    velocity: [0, (2 * R * 0.98) / SHIMMER_LIFE, 0],
+  },
+];
 
 const emitters: Emitter[] = [
   // Intro: the rim line pops in on the same scale curve as the flat bands.
@@ -150,6 +218,8 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 2 },
   },
   ...flatBands(),
+  ...ground,
+  ...shimmer,
   // Outro: the rim flashes and the bubble breaks into flat shards that fly out, fall and shrink to nothing.
   {
     id: 'break_flash', phase: 'outro', anchor: 'source', loop: false, maxParticles: 2,
@@ -215,7 +285,7 @@ export default defineEffect({
   ],
   motion: { kind: 'none' },
   defaultElement: 'arcane',
-  elements: { arcane: { gradients: arcane }, neutral: { gradients: gradients(NEUTRAL, NEUTRAL[1], 0.42) } },
+  elements: { arcane: { gradients: arcane }, neutral: { gradients: gradients(NEUTRAL, NEUTRAL[1], 0.3, NEUTRAL[2], 0.6) } },
   materials: materials(ARCANE),
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: arcane[e.id]! })),
 });

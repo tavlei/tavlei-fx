@@ -8,7 +8,9 @@
 // cadence going, then the last copies burn away and the base shrinks out after the last sampled frame), so f12 -> f1
 // does not jump. Critic round 2 (rework-b-toon-2): a coarser noise that repeats only 3 times round the wall (tongue
 // heights and gaps vary, no crown), 70 copies per loop (small copy-to-copy steps: smooth edges, no stair steps), a uv
-// wobble that climbs the wall once per loop (the tips lick up and down, seamless) and a thin base band. Light-background read: alpha-blended bands with the element's darkest stop as the outline; no additive
+// wobble that climbs the wall once per loop (the tips lick up and down, seamless) and a thin base band. Critic round 3:
+// one noise octave, a low-frequency wobble and 100 shorter copies per loop (smooth curved band edges, no pixel
+// steps); the floor disc is gone (it read as a pink-beige plate on light). Light-background read: alpha-blended bands with the element's darkest stop as the outline; no additive
 // layers. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry, type Vec3 } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
@@ -43,7 +45,7 @@ const LOOP_END = 2.92;
 const END = 3.32;
 /** Wall radius and height (m). */
 const R = 1.15;
-const H = 0.46;
+const H = 0.32;
 
 /** Curtain bands: copies of one short cylinder rise off the ground and are eaten by the same scrolling noise as they
  * go (dissolve threshold climbs over age), so the lower wall is solid and the top breaks into lobed tongues. A lower
@@ -58,16 +60,17 @@ const BANDS: Band[] = ['outline', 'fill', 'inner', 'core'];
  * distortion that climbs the wall exactly one noise period per loop period (so the loop stays seamless) and lifts and
  * drops the tongue tips as it passes. */
 const PERIOD = LOOP_END - INTRO;
-const wobble = { node: 'distortion' as const, strength: 0.02, scale: 12.4, scroll: [0, -1 / PERIOD] as [number, number] };
-const noise = { node: 'noise' as const, scale: 3, scroll: [0, 0] as [number, number], octaves: 2 as const, seed: 3 };
+const wobble = { node: 'distortion' as const, strength: 0.014, scale: 4, scroll: [0, -1 / PERIOD] as [number, number] };
+const noise = { node: 'noise' as const, scale: 3, scroll: [0, 0] as [number, number], octaves: 1 as const, seed: 3 };
 /** Curtain copy life and rise speed; the seeds stand in for copies already this old when the loop starts. */
 const CURTAIN_LIFE = 0.5;
 const RISE = 1;
 /** 70 copies per loop period (a whole number, so the seam frames match); short steps keep the copy-to-copy offset of
  * the noise small (smooth edges, no ledges). */
-const COPY_STEP = (LOOP_END - INTRO) / 70;
+const N_COPIES = 100;
+const COPY_STEP = (LOOP_END - INTRO) / N_COPIES;
 const SEED_LIFE = 0.04;
-const SEED_AGES = Array.from({ length: 11 }, (_, i) => i + 1).map((k) => SEED_LIFE + k * COPY_STEP);
+const SEED_AGES = Array.from({ length: Math.floor((CURTAIN_LIFE - SEED_LIFE) / COPY_STEP) }, (_, i) => i + 1).map((k) => SEED_LIFE + k * COPY_STEP);
 const cut = (b: Band, age = 0) => {
   const [from, to] = CUTS[b];
   return { nodes: [wobble, noise, { node: 'dissolve' as const, from: from + ((to - from) * age) / CURTAIN_LIFE, to, edge: 0, edgeColor: '#000000' }] };
@@ -84,12 +87,7 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     core: flatC(p[3], 1),
   };
   const g: Record<string, Gradient> = {
-    // Rework: a faint warm floor (the dark translucent floor went grey and muddy on the light background).
-    // Two held loop copies are always up, so the single outro copy carries their summed coverage, 1 - (1 - a)^2.
-    floor: flatC(p[2], 0.22),
-    floor_out: flatC(p[2], 0.39),
-    floor_core: flatC(p[3], 0.3),
-    floor_core_out: flatC(p[3], 0.51),
+    // Critic round 2 (rework-b-toon-2): no floor disc (it read as a flat pink-beige plate on light).
     base_outline: flatC(p[0], 0.95),
     base: flatC(p[4], 1),
     fl_embers: only(el, ['fire', 'holy'], bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]])),
@@ -139,7 +137,7 @@ const solid = (r: number, h: number, order: number) => ({
 // loop would have; the outro keeps the cadence for a few more copies, then the last ones rise and burn away.
 const RADIUS: Record<Band, number> = { outline: R + 0.025, fill: R, inner: R - 0.012, core: R - 0.022 };
 const rise = (b: Band, mat = `cut_${b}`) => ({
-  ...at, space: 'world' as const, velocity: [0, RISE, 0] as [number, number, number], lifetime: CURTAIN_LIFE, maxParticles: 14,
+  ...at, space: 'world' as const, velocity: [0, RISE, 0] as [number, number, number], lifetime: CURTAIN_LIFE, maxParticles: Math.ceil(CURTAIN_LIFE / COPY_STEP) + 2,
   ...wall(RADIUS[b], H, mat),
 });
 const OUT_COPIES = Array.from({ length: 12 }, (_, k) => k).map((k) => ({ time: k * COPY_STEP, count: 1 }));
@@ -161,15 +159,6 @@ const seeds: Emitter[] = SEED_AGES.map((a, k) => ({
 }));
 
 const emitters: Emitter[] = [
-  // The floor inside the wall: two flat hard-edged discs (warm outer band, lighter inner band), faint alpha.
-  ...(['floor', 'floor_core'] as const).flatMap((id): Emitter[] => {
-    const size = id === 'floor' ? 2.25 : 1.4;
-    const render = { mode: 'horizontal' as const, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, order: id === 'floor' ? -5 : -4 };
-    return [
-      { id, phase: 'loop', ...at, ...held, size, render },
-      { id: `${id}_out`, phase: 'outro', ...at, ...once(OUT_LIFE), size, sizeOverLifetime: SHRINK, render },
-    ];
-  }),
   ...seeds,
   ...curtain,
   // The base band: short solid cylinder at the foot of the wall, the near-white-warm boundary, outlined below and above.

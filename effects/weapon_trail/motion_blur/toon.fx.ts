@@ -54,20 +54,38 @@ const LEN = 0.36;
 /** The newest record always draws at the particle's own size, so the particle is small (the pointed head) and the
  * width curve rises to PEAK times it a third back: `size` below is the crescent's widest width. */
 const PEAK = 10;
-const LIFE = SWING;
+/** The ribbon particle outlives the swing (past the effect's end), so the ribbon is never cut by the particle's death:
+ * after the tip stops, its tail collapses toward the head while the whole swoosh shrinks out (frames 10-12). */
+const LIFE = DURATION - PHASES[1].start + 0.05;
+/** Size keys in seconds since the travel start, mapped to the particle's life. */
+const at = (keys: [number, number][]): [number, number][] => keys.map(([t, v]) => [Math.min(1, t / LIFE), v]);
 /** Width over the ribbon (head u = 0 to tail u = 1), in units of the particle size: a sharp tip, a fat belly a quarter
  * back and a long taper to a point at the tail: one clean crescent swoosh. */
-const SWOOSH: [number, number][] = [[0, 2.4], [0.05, 4.6], [0.14, 8], [0.26, PEAK], [0.44, 8.4], [0.66, 4.8], [0.86, 1.8], [1, 0]];
-function smear(id: string, o: { size: number; len?: number; order: number }, look: Look): Emitter {
+/** The head tapers over several records (a smooth, rounded point: no hairline spike, no stepped fray). */
+const SWOOSH: [number, number][] = [[0, 1.8], [0.04, 3.4], [0.1, 5.6], [0.2, 8.2], [0.3, PEAK], [0.48, 8.6], [0.68, 5.2], [0.86, 2], [1, 0]];
+/** Early frames: a thin open sliver that fattens into the crescent (frames 2-7), full width frames 8-9. */
+// Rendered frame centres in these keys (tuned on the renders): frame 9 ~0.34, 10 ~0.375, 11 ~0.41, 12 ~0.45; each
+// longer copy goes between two frames (a ~0.01 s cut, never caught as a thin hairline).
+const GROW: [number, number][] = [[0, 0.2], [0.18, 0.28], [0.23, 0.5], [0.27, 0.85], [0.3, 1]];
+/** The tail collapses to the head over frames 10-12: three nested copies of the ribbon, each shorter one hidden under
+ * the longer, and each longer one shrinks away between two frames, so frame 9 shows the full crescent, frame 10 a
+ * half-length one, frame 11 a short one and frame 12 a small tip (no hairline arc, no one-frame vanish). */
+const MAIN_SIZE = at([...GROW, [0.352, 1], [0.362, 0], [LIFE, 0]]);
+const MID_SIZE = at([...GROW, [0.39, 1], [0.4, 0], [LIFE, 0]]);
+const TIP_SIZE = at([...GROW, [0.43, 1], [0.47, 0.6], [0.5, 0], [LIFE, 0]]);
+const TIP_W: [number, number][] = [[0, 1.4], [0.15, 3], [0.45, 3.6], [0.75, 2.4], [1, 0]];
+function smear(id: string, o: { size: number; len?: number; order: number; part?: 'mid' | 'tip' }, look: Look): Emitter {
   const len = o.len ?? LEN;
   return em({
     id, phase: 'travel', lifetime: LIFE, size: o.size / PEAK,
-    trail: { lifetime: len / LIFE, width: SWOOSH, colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0 },
+    trail: { lifetime: len / LIFE, width: o.part === 'tip' ? TIP_W : SWOOSH, colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0 },
     // The width curve spans the ribbon's current length, so a young short ribbon at full width is a fat leaf: the width
     // grows with the ribbon's length (a thin sliver that fattens into the crescent). Full width to frame 9, then the
     // whole swoosh shrinks out over frames 9-11. It must reach 0 before the particle dies: a dead trail keeps its last
     // widths (a hairline arc).
-    sizeOverLifetime: [[0, 0.3], [0.25, 0.55], [0.5, 0.85], [0.7, 1], [0.8, 1], [0.88, 0.62], [0.95, 0], [1, 0]],
+    // Frames (centres, s since travel start): 4 0.143, 6 0.231, 9 0.363, 10 0.408, 11 0.452, 12 0.496. A thin open
+    // sliver early (frames 2-6), full width by frame 8, then shrinks out over frames 10-12 to a small tip in 12.
+    sizeOverLifetime: o.part === 'tip' ? TIP_SIZE : o.part === 'mid' ? MID_SIZE : MAIN_SIZE,
     render: sprite('disc', o.order),
   }, look);
 }
@@ -81,22 +99,29 @@ const fan = [
   smear('rim', { size: 0.7, order: 0 }, (p) => shown(p[0])),
   smear('body', { size: 0.58, order: 1 }, (p) => shown(p[2])),
   smear('inner', { size: 0.4, order: 2, len: LEN * 0.9 }, (p) => shown(p[4])),
+  smear('mid_rim', { size: 0.7 * 0.72, order: 0, len: LEN * 0.5, part: 'mid' }, (p) => shown(p[0])),
+  smear('mid_body', { size: 0.58 * 0.72, order: 1, len: LEN * 0.5, part: 'mid' }, (p) => shown(p[2])),
+  smear('mid_inner', { size: 0.4 * 0.72, order: 2, len: LEN * 0.45, part: 'mid' }, (p) => shown(p[4])),
+  smear('tip_rim', { size: 0.7 * 1.2, order: 0, len: 0.1, part: 'tip' }, (p) => shown(p[0])),
+  smear('tip_body', { size: 0.58 * 1.2, order: 1, len: 0.1, part: 'tip' }, (p) => shown(p[2])),
+  smear('tip_inner', { size: 0.4 * 1.2, order: 2, len: 0.09, part: 'tip' }, (p) => shown(p[4])),
 ];
 
 /** Tip sparks: one fat four-point star shed from the tip on each of frames 6-10 (burst times from the travel start),
  * thrown off the arc and shrinking out. Each star spawns (on birth) a dark star under it with the same point, motion,
- * life and size curve, so it reads on the light background. [id, velocity, burst times]. */
+ * life and size curve, so it reads on the light background. Drawn under the crescent: a newborn star at the head
+ * hides inside it (no frayed head) and shows once thrown clear. [id, velocity, burst times]. */
 const SPARKS: [string, [number, number, number], number[]][] = [
-  ['tip_a', [-0.9, 1.0, 0.2], [0.231, 0.32, 0.408]],
-  ['tip_b', [-0.7, -0.9, -0.2], [0.276, 0.364]],
+  ['tip_a', [-1.8, 2.0, 0.2], [0.231, 0.32, 0.408]],
+  ['tip_b', [-1.4, -1.8, -0.2], [0.276, 0.364]],
 ];
 const SPARK_CURVE: [number, number][] = [[0, 0.5], [0.15, 1.2], [0.5, 1], [1, 0]];
 const sparkFx = SPARKS.flatMap(([id, velocity, times]): Emitter[] => [
   em({ id: `${id}_back`, sub: true, space: 'world', maxParticles: 3, lifetime: 0.15, size: 0.3, velocity, gravity: 2,
-    sizeOverLifetime: SPARK_CURVE, render: sprite('star', 5) }, (p) => bandsAt([[0, p[1], 1]])),
+    sizeOverLifetime: SPARK_CURVE, render: sprite('star', -2) }, (p) => bandsAt([[0, p[1], 1]])),
   em({ id, phase: 'travel', space: 'world', maxParticles: 3, lifetime: 0.15, size: 0.21, velocity, gravity: 2,
     bursts: times.map((time) => ({ time, count: 1 })), subEmitters: [{ trigger: 'birth', emitter: `${id}_back` }],
-    sizeOverLifetime: SPARK_CURVE, render: sprite('star', 6) }, (p) => bandsAt([[0, p[4], 1], [0.35, p[3], 1]])),
+    sizeOverLifetime: SPARK_CURVE, render: sprite('star', -1) }, (p) => bandsAt([[0, p[4], 1], [0.35, p[3], 1]])),
 ]);
 
 const emitters: Emitter[] = [

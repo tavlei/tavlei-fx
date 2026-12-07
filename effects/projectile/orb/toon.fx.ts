@@ -51,6 +51,7 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     burst_o: bandsAt([[0, p[0], 1]]),
     burst: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 1]]),
     burst_hot: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+    burst_fill: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
     streaks: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
   };
 };
@@ -77,7 +78,10 @@ const ORB: [string, number, 'disc' | 'puff', [number, number] | number, number][
   ['orb_hot', 0.5, 'disc', 0, 3], ['orb_core', 0.32, 'disc', 0, 4.6],
 ];
 /** Impact fireball: [id, size, life, rotation]. */
-const BURST: [string, number, number, number][] = [['burst_o', 2.0, 0.5, 25], ['burst', 1.76, 0.5, 25], ['burst_hot', 0.95, 0.34, 70]];
+const BURST: [string, number, number, number, 'disc' | 'puff'][] = [['burst_o', 2.0, 0.5, 25, 'puff'], ['burst', 1.76, 0.5, 25, 'puff'],
+  ['burst_hot', 0.95, 0.34, 70, 'puff'], ['burst_fill', 0.6, 0.34, 0, 'disc']];
+/** burst_fill: a disc in the hot core's colours that plugs the small gaps between the puff's lobes, so the hot core is
+ * one solid blob (the gaps read as two eyes and a mouth). */
 /** Pops past full size, holds, then shrinks out over its last ~3 frames (no one-frame vanish) while the smoke grows
  * underneath it. */
 const BURST_POP: [number, number][] = [[0, 0.45], [0.08, 1.2], [0.3, 1], [0.5, 0.85], [1, 0]];
@@ -129,19 +133,20 @@ const emitters: Emitter[] = [
   ...ORB.map(([id, size, texture, rotation, drift], i): Emitter => ({ id, ...head, aim: true, size, rotation,
     velocity: [drift, 0, 0],
     render: { ...disc(i + 1), texture } })),
-  ...BURST.map(([id, size, life, rot]): Emitter => ({
+  ...BURST.map(([id, size, life, rot, texture]): Emitter => ({
     id, phase: 'impact', anchor: 'target', ...once(),
     lifetime: life, size, rotation: rot, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: BURST_POP,
-    render: puff(1),
+    render: { ...puff(1), texture },
   })),
   {
-    // Hot streaks thrown out of the burst, arcing down (no outline: sparks).
+    // Hot streaks thrown out of the burst, arcing down (no outline: sparks). Drawn under the fireball so none crosses
+    // the white core; they show once they leave it.
     id: 'streaks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
     lifetime: [0.24, 0.32], speed: [2.8, 3.8], size: [0.1, 0.13], bursts: [{ time: 0.02, count: 9 }],
     shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 1.2, 0], gravity: 9, colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0]],
-    render: { mode: 'stretched', stretch: 0.04, texture: 'disc', blend: 'alpha', intensity: 1, order: 2 },
+    render: { mode: 'stretched', stretch: 0.04, texture: 'disc', blend: 'alpha', intensity: 1, order: 0 },
   },
 ];
 
