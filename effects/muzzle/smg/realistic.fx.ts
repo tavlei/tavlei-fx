@@ -1,15 +1,15 @@
 // muzzle/smg, realistic (basic, physical): a short four-round burst from a submachine gun at the barrel, pointing at
 // `to`. Built to repeat fast without stacking: every round lives about one frame and the next one replaces it. Every
 // round has its own flash shape, never an oval: a forward cone with side prongs (round 1), a long narrow spear with one
-// prong up (2), a short wide cone with three prongs and a back stub (3), a tilted cone with one long prong down (4). Each
-// is built from noise-eroded petals in a saturated warm orange alpha body that reads on a light background, a pale
-// inner tongue down the longest petal and a white-hot additive slit core; a petal drifts slowly back so its stretched
-// tail lies forward along the bore. Per round a pinch of hot metal sparks is spat ahead and arcs down, and a brass
-// casing (a short brass streak) is kicked up and back, falls and skips once. Minimal smoke: a thin jet of plume sprites
-// (textures/procedural/smoke_plume.png on a top-lit smoke ramp) streamed ahead down the bore through the burst plus a
-// fainter wisp climbing off the barrel; they curl (noise), rise and thin out softly over a second. A small heat-haze
-// quad wobbles over the barrel. Physical palette. Numbers are art, tuned by eye on the factory renders; none is a
-// target.
+// prong up (2), a short wide cone with three prongs and a back stub (3), a tilted cone with one long prong down (4).
+// Each is built from a soft hot-gas body and noise-warped petals in a saturated warm orange alpha body that reads on a
+// light background, a pale inner tongue down the longest petal and a white-hot additive slit core; a petal drifts
+// slowly back so its stretched tail lies forward along the bore. Per round a pinch of hot metal sparks is spat ahead
+// and arcs down, and a brass casing (a short brass streak) is kicked up and back, falls and skips once. Minimal smoke:
+// a thin jet of plume sprites (textures/procedural/smoke_plume.png) lit from above: a darker base streamed ahead down
+// the bore through the burst and sinking, and a paler layer rising off it; they curl (noise) and thin out softly over a
+// second. A small heat-haze quad wobbles over the barrel. Physical palette. Numbers are art, tuned by eye on the
+// factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -17,8 +17,12 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 const P = ['#2a2420', '#6e5a4a', '#c88a4a', '#f2c98a', '#fff4e0'] as const;
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
-/** Plume brightness -> warm smoke: a dark grey-brown underside and a lit, paler top. */
-const SMOKE: Gradient = g([[0, '#2e2925', 1], [0.45, '#544b43', 1], [1, '#968b80', 1]]);
+/** Plume brightness -> smoke, lit from above: the sinking base layer is darker, the rising top layer paler; the darkest
+ * value stays a mid grey-brown, so no dark line detail shows on a light background. */
+const SMOKE_BASE: Gradient = g([[0, '#403a35', 1], [1, '#5e5750', 1]]);
+const SMOKE_TOP: Gradient = g([[0, '#746c64', 1], [1, '#9a928a', 1]]);
+/** Hot-gas body: a soft orange glow behind the petals, cooling. */
+const GAS = g([[0, '#f5b040', 0.95], [0.5, '#e07a1c', 0.75], [1, '#9a4a1c', 0]]);
 /** Every emitter is aimed: local +X points at `to`, so "forward" is +X. */
 const at = { anchor: 'source' as const, aim: true };
 /** Shot times: one round every 0.1 s (600 rpm). */
@@ -43,15 +47,21 @@ const SHAPES: Petal[][] = [
   [[-1.2, -0.12, 0.2, 0.5], [-0.65, 0.5, 0.13, 0.5]], // tilted cone, one long prong down
 ];
 
-/** Round i's flash: orange petal bodies (two coincident sprites each, so they hold on light), a pale inner tongue down the
- * longest petal, and a white-hot additive slit core. */
+/** Round i's flash: a soft hot-gas body, orange petal bodies (two coincident sprites each, so they hold on light, each
+ * with a small random jitter), a pale inner tongue down the longest petal, and a white-hot additive slit core. */
 const round = (i: number): Emitter[] => {
   const t = SHOTS[i]!;
   const base = { phase: 'impact' as const, ...at, loop: false, rate: 0, speed: 0, shape: { type: 'point' as const }, space: 'local' as const };
   const [lead] = SHAPES[i]!;
   return [
+    {
+      ...base, id: `r${i + 1}_gas`, maxParticles: 1, bursts: [{ time: t, count: 1 }], lifetime: FLASH, size: 0.28,
+      rotation: [0, 360], velocity: [1.2, 0, 0], colorOverLifetime: GAS, sizeOverLifetime: SHRINK,
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'lick', order: 1 },
+    },
     ...SHAPES[i]!.map(([vx, vy, size, stretch], j): Emitter => ({
       ...base, id: `r${i + 1}_petal${j + 1}`, maxParticles: 2, bursts: [{ time: t, count: 2 }], lifetime: FLASH, size: size * 1.25,
+      speed: [0, 0.3],
       velocity: [vx * 1.2, vy * 1.2, 0], colorOverLifetime: BODY, sizeOverLifetime: SHRINK,
       render: { mode: 'stretched', stretch, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'lick', order: 1 },
     })),
@@ -61,31 +71,31 @@ const round = (i: number): Emitter[] => {
       render: { mode: 'stretched', stretch: lead![3], texture: 'soft_circle', blend: 'alpha', intensity: 1.2, material: 'lick', order: 1 },
     },
     {
-      ...base, id: `r${i + 1}_core`, maxParticles: 1, bursts: [{ time: t, count: 1 }], lifetime: FLASH, size: 0.1,
+      ...base, id: `r${i + 1}_core`, maxParticles: 1, bursts: [{ time: t, count: 1 }], lifetime: FLASH, size: 0.15,
       velocity: [-0.6, 0, 0], colorOverLifetime: g([[0, P[4], 1], [0.5, P[4], 0.85], [1, P[3], 0]]), sizeOverLifetime: SHRINK,
       render: { mode: 'stretched', stretch: 0.4, texture: 'soft_circle', blend: 'additive', intensity: 2.3, order: 2 },
     },
   ];
 };
 
-/** Smoke jet: plume sprites streamed out through the burst at `v`, curling with noise; the stretched tail fills the line
- * back to the barrel, so it reads as a thin forward jet, not lumps. */
-const smoke = (id: string, v: [number, number, number], rate: number, size: [number, number], a: number): Emitter => ({
-  id, phase: 'impact', ...at, loop: false, rate, maxParticles: 16, bursts: [],
-  lifetime: [0.7, 0.9], speed: [0.05, 0.15], size, rotation: [0, 360],
-  shape: { type: 'sphere', radius: 0.03 }, space: 'world', velocity: v, gravity: -0.35,
+/** Smoke layer: plume billboards streamed out through the burst at `v`, curling with noise. `low` is the darker base that
+ * sinks; otherwise the paler top layer that rises off it. */
+const smoke = (id: string, v: [number, number, number], rate: number, size: [number, number], a: number, low: boolean): Emitter => ({
+  id, phase: 'impact', ...at, loop: false, rate, maxParticles: 20, bursts: [],
+  lifetime: [0.7, 0.9], speed: [0.05, 0.2], size, rotation: [0, 360],
+  shape: { type: 'sphere', radius: 0.04 }, space: 'world', velocity: v, gravity: low ? 0.2 : -0.35,
   noise: { strength: 0.1, frequency: 1.4, scrollSpeed: 0.4, octaves: 2 },
   colorOverLifetime: white([[0, 0], [0.08, a], [0.5, a * 0.7], [1, 0]]),
   sizeOverLifetime: [[0, 0.8], [0.3, 1.1], [1, 2.2]],
   textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
-  render: { mode: 'stretched', stretch: 0.15, texture: PLUME, blend: 'alpha', intensity: 1, material: 'smoke', order: -1 },
+  render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: low ? 'smoke_base' : 'smoke_top', order: -1 },
 });
 
-// Draw order: smoke and haze (-1); casings and sparks; petals and tongues (1); cores on top (2).
+// Draw order: smoke and haze (-1); casings and sparks; gas, petals and tongues (1); cores on top (2).
 const emitters: Emitter[] = [
-  // Smoke: a thin jet carried ahead down the bore through the burst, and a fainter wisp climbing off the barrel.
-  smoke('smoke_jet', [2.4, 0.3, 0], 30, [0.2, 0.3], 0.3),
-  smoke('smoke_rise', [0.7, 0.7, 0], 18, [0.2, 0.28], 0.26),
+  // Smoke, lit from above: a darker base jet carried ahead down the bore and sinking, and a paler layer rising off it.
+  smoke('smoke_base', [2.4, 0.1, 0], 45, [0.22, 0.3], 0.45, true),
+  smoke('smoke_top', [1.8, 0.45, 0], 28, [0.24, 0.34], 0.38, false),
   {
     // Heat haze: one subtle quad over the barrel for the burst.
     id: 'haze', phase: 'impact', ...at, loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0.01, count: 1 }],
@@ -130,18 +140,23 @@ export default defineEffect({
   defaultElement: 'physical',
   elements: { physical: { gradients: {} } },
   materials: {
-    // Flame tongue: a soft blob warped and noise-eroded so its edge is ragged, never a clean ellipse.
+    // Flame petal and gas: a soft blob warped by noise so its edge is ragged, never a clean ellipse; no dissolve, so no
+    // dark knotted lines.
     lick: { nodes: [
       { node: 'distortion', strength: 0.14, scale: 1.1, scroll: [0.4, 0] },
-      { node: 'noise', scale: 0.5, scroll: [0.3, 0], octaves: 2, seed: 5 },
-      { node: 'dissolve', from: 0, to: 0.14, edge: 0.2, edgeColor: '#9a4a1c' },
       { node: 'soft', distance: 0.2 },
     ] },
-    // The plume atlas is white: its brightness picks the smoke ramp.
-    smoke: { nodes: [
+    // The plume atlas is white: its brightness picks the layer's smoke ramp; a light warp softens the cell edges.
+    smoke_base: { nodes: [
       { node: 'flipbook', blend: true },
-      { node: 'distortion', strength: 0.06, scale: 1.5, scroll: [0.1, 0.2] },
-      { node: 'ramp', input: 'luma', gradient: SMOKE },
+      { node: 'distortion', strength: 0.03, scale: 1.2, scroll: [0.1, 0.2] },
+      { node: 'ramp', input: 'luma', gradient: SMOKE_BASE },
+      { node: 'soft', distance: 0.3 },
+    ] },
+    smoke_top: { nodes: [
+      { node: 'flipbook', blend: true },
+      { node: 'distortion', strength: 0.03, scale: 1.2, scroll: [0.1, 0.2] },
+      { node: 'ramp', input: 'luma', gradient: SMOKE_TOP },
       { node: 'soft', distance: 0.3 },
     ] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.006, scale: 4, scroll: [0, 0.6], source: 'noise' }] },

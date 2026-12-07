@@ -1,13 +1,13 @@
 // muzzle/suppressed, realistic (basic, physical): the firing of a suppressed gun at the can, pointing at `to`. Almost
 // no flash; the signature is the gas. Layers:
 // - slit: a tiny sharp star-like flash at the can's tip: a short forward slit with two shorter side spikes, an
-//   alpha-blended saturated orange body that reads on a light background, held over two frames, with a pinpoint
-//   additive white core (the brightest value);
+//   alpha-blended saturated orange body that reads on a light background, with a small additive white core (the
+//   brightest value); by the second frame it has shrunk and cooled;
 // - flecks: three or four tiny hot grains spat forward, arcing down;
 // - gas cone: a short, pale cone of gas jetting out of the can along the bore for a frame or two, slowing and spreading;
 // - shimmer: a heat-shimmer streak along the bore in front of the can (refraction) with a faint warm tint so it reads;
-// - wisp: a thin thread of smoke leaking from the can, emitted over a short window, curling and rising slowly, a lit
-//   strand over a darker one, thinning out last.
+// - wisp: a thin thread of soft vapour leaking from the can over a short window, rising and curling up, a lit strand
+//   above a darker one (soft erosion, no dark edge), thinning out last.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -26,25 +26,25 @@ const SLIT: Gradient = g([[0, '#f8c060', 1], [0.5, '#f5b040', 1], [0.8, '#e88a2a
 const spike = (id: string, vx: number, vy: number, size: number): Emitter => ({
   id, phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
   lifetime: 0.24, speed: 0, size, shape: { type: 'point' }, space: 'local', velocity: [vx, vy, 0],
-  colorOverLifetime: SLIT, sizeOverLifetime: [[0, 0.8], [0.2, 1], [0.75, 0.9], [1, 0.5]],
+  colorOverLifetime: SLIT, sizeOverLifetime: [[0, 0.8], [0.2, 1], [0.45, 0.85], [0.75, 0.5], [1, 0.3]],
   render: { mode: 'stretched', stretch: 0.32, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'flash', order: 1 },
 });
 
-/** One wisp strand: small soft wisps leaking over the window, stretched along their drift, curling up. */
+/** One wisp strand: small soft vapour puffs leaking over the window, overlapping into a thread that rises and curls. */
 const strand = (id: string, vx: number, vy: number, color: string, a: number): Emitter => ({
-  id, phase: 'linger', ...at, loop: false, rate: 14, bursts: [], maxParticles: 9,
-  lifetime: [0.8, 1.0], speed: [0.02, 0.08], size: [0.1, 0.16], rotation: [-10, 10],
-  shape: { type: 'sphere', radius: 0.02 }, space: 'world', velocity: [vx, vy, 0], gravity: -0.4,
-  noise: { strength: 0.18, frequency: 1.6, scrollSpeed: 0.6, octaves: 2 },
+  id, phase: 'linger', ...at, loop: false, rate: 34, bursts: [], maxParticles: 20,
+  lifetime: [0.8, 1.0], speed: [0.02, 0.05], size: [0.15, 0.2], rotation: [-10, 10],
+  shape: { type: 'sphere', radius: 0.015 }, space: 'world', velocity: [vx, vy, 0], gravity: -0.8,
+  noise: { strength: 0.1, frequency: 1.2, scrollSpeed: 0.4, octaves: 2 },
   colorOverLifetime: g([[0, color, 0], [0.1, color, a], [0.5, color, a * 0.65], [0.8, color, a * 0.25], [1, color, 0]]),
-  sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 2.2]],
-  render: { mode: 'stretched', stretch: 0.35, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
+  sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 2.2]],
+  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
 });
 
 const emitters: Emitter[] = [
   // Wisp: a darker strand under a lighter, lit one, leaking and curling up from the can.
-  strand('wisp_shade', 0.18, 0.4, '#3e352e', 0.8),
-  strand('wisp', 0.22, 0.5, '#5e554c', 0.75),
+  strand('wisp_shade', 0.2, 0.75, '#5a524a', 0.4),
+  strand('wisp', 0.24, 0.95, '#8a8178', 0.42),
   {
     // Gas cone: a short pale cone of gas jetting out of the can, slowing and spreading.
     id: 'gas', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 7,
@@ -80,14 +80,14 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.025, texture: 'soft_circle', blend: 'alpha', intensity: 1.4, order: 1 },
   },
   // Slit: a short forward tongue and two shorter, uneven side spikes (a small sharp star at the tip).
-  spike('slit', 0.9, 0, 0.11),
-  spike('spike_up', 0.15, 0.4, 0.06),
-  spike('spike_down', 0.2, -0.32, 0.05),
+  spike('slit', 0.9, 0, 0.14),
+  spike('spike_up', 0.15, 0.4, 0.075),
+  spike('spike_down', 0.2, -0.32, 0.065),
   {
     // Core: a pinpoint white-hot core at the tip, the brightest value, held over two frames.
     id: 'core', phase: 'impact', ...at, loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-    lifetime: 0.24, size: 0.06, shape: { type: 'point' }, space: 'local', velocity: [0.4, 0, 0],
-    colorOverLifetime: g([[0, P[4], 1], [0.7, P[4], 0.9], [0.9, P[3], 0.5], [1, P[2], 0]]), sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0.5]],
+    lifetime: 0.24, size: 0.1, shape: { type: 'point' }, space: 'local', velocity: [0.4, 0, 0],
+    colorOverLifetime: g([[0, P[4], 1], [0.4, P[4], 0.9], [0.8, P[3], 0.5], [1, P[2], 0]]), sizeOverLifetime: [[0, 1], [0.4, 0.85], [0.8, 0.45], [1, 0.3]],
     render: { mode: 'stretched', stretch: 0.2, texture: 'soft_circle', blend: 'additive', intensity: 2.2, order: 2 },
   },
 ];
@@ -114,9 +114,8 @@ export default defineEffect({
     ] },
     // Soft, warped, noise-eroded wisps; the edge colour matches the smoke so no dark specks appear.
     cloud: { nodes: [
-      { node: 'distortion', strength: 0.2, scale: 0.9, scroll: [0, 0.12] },
-      { node: 'noise', scale: 0.45, scroll: [0, 0.06], octaves: 2, seed: 17 },
-      { node: 'dissolve', from: 0, to: 0.3, edge: 0.3, edgeColor: '#5e554c' },
+      { node: 'distortion', strength: 0.12, scale: 0.7, scroll: [0, 0.12] },
+      { node: 'noise', scale: 0.3, scroll: [0, 0.06], octaves: 2, seed: 17 },
       { node: 'soft', distance: 0.3 },
     ] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.014, scale: 4, scroll: [0.6, 0.3], source: 'noise' }] },

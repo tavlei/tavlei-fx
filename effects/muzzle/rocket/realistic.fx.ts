@@ -1,12 +1,12 @@
 // muzzle/rocket, realistic (basic; fire and physical): the launch of a shoulder rocket tube, pointing at `to`. The hero
-// is the BACKBLAST out of the rear of the tube (-X, tilted up so it stays in frame): a long exhaust jet, built as a short
+// is the BACKBLAST out of the rear of the tube (-X, tilted up so it stays in frame): a long jet of flame, built as a short
 // continuous stream of stretched flame petals (pale yellow at the core, orange only at the rim, alpha so it reads on
 // white) around an additive white-hot core streak that is the brightest value, held into the second rendered frame by a
-// thinner tail. Out of it a long, low smoke sheet trails back and spreads: soft noise-eroded wisps (no sprite edges)
-// thrown back at two speeds and stretched along the blast, a darker shade layer sinking under a lighter top that rises,
-// so it is lit from above; under it a low dust kick rolls back and settles. Fire throws burning propellant flecks back;
-// physical throws metal sparks and short dark grit streaks; both arc down and skip. In front (+X), separate from the
-// backblast: a small, short petal flash where the rocket leaves and a thin exhaust wisp that fades out smoothly.
+// thinner tail that comes back smaller, cooler and broken in the second frame. Out of it a long, low smoke sheet trails
+// back along the ground and spreads: smoke plume puffs (a rolling clip, no noise lines) thrown back at rising
+// speeds, a darker base layer low under a lighter top that rises a little, so it is lit from above; under it a low dust
+// kick rolls back and settles. Fire throws burning propellant flecks back; physical throws metal sparks and short dark
+// grit streaks; both arc down and skip. In front (+X): only a small, short petal flash where the rocket leaves.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -23,9 +23,11 @@ const only = (el: string, els: string[], gr: Gradient): Gradient => (els.include
 const stream = (t0: number, step: number, n: number, count: number) =>
   Array.from({ length: n }, (_, i) => ({ time: +(t0 + i * step).toFixed(3), count }));
 
-/** Noise -> smoke shading inside each wisp (hue and fade from the particle colour over it). */
-const WISP_LIT: Gradient = g([[0, '#6e6964', 1], [0.5, '#918b84', 1], [1, '#bcb6ad', 1]]);
-const WISP_SHADE: Gradient = g([[0, '#45403b', 1], [0.5, '#5a544e', 1], [1, '#736d66', 1]]);
+/** Procedural smoke plume flipbook (textures/procedural/smoke_plume.png, white): the clip's
+ * brightness picks a smoke shade, a lighter ramp for the rising top, a darker one for the low base. No noise lines. */
+const PUFF = { file: 'textures/procedural/smoke_plume.png' } as const;
+const TOP_RAMP: Gradient = g([[0, '#857d75', 1], [0.5, '#a49c94', 1], [1, '#c6bfb6', 1]]);
+const BASE_RAMP: Gradient = g([[0, '#4a443e', 1], [0.5, '#555049', 1], [1, '#686159', 1]]);
 
 const look = (p: Palette, el: string): Record<string, Gradient> => {
   const fire = el === 'fire';
@@ -39,17 +41,18 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     shade: g([[0, hot, 0], [0.05, tint, 0.78], [0.35, tint, 0.66], [0.7, tint, 0.36], [1, tint, 0]]),
     sheet_near: g([[0, hot, 0], [0.04, hot, 0.78], [0.15, tint, 0.72], [0.45, tint, 0.58], [0.8, tint, 0.26], [1, tint, 0]]),
     sheet_mid: g([[0, hot, 0], [0.04, hot, 0.75], [0.15, tint, 0.7], [0.45, tint, 0.55], [0.8, tint, 0.24], [1, tint, 0]]),
+    shade_fwd: g([[0, hot, 0], [0.05, tint, 0.72], [0.35, tint, 0.6], [0.7, tint, 0.32], [1, tint, 0]]),
+    sheet_fwd: g([[0, hot, 0], [0.05, hot, 0.7], [0.15, tint, 0.64], [0.45, tint, 0.48], [0.8, tint, 0.18], [1, tint, 0]]),
     shade_far: g([[0, hot, 0], [0.05, tint, 0.75], [0.35, tint, 0.62], [0.7, tint, 0.34], [1, tint, 0]]),
     sheet_up: g([[0, hot, 0], [0.05, hot, 0.72], [0.15, tint, 0.66], [0.45, tint, 0.5], [0.8, tint, 0.2], [1, tint, 0]]),
-    sheet_far: g([[0, hot, 0], [0.05, hot, 0.7], [0.15, tint, 0.62], [0.45, tint, 0.44], [0.8, tint, 0.15], [1, tint, 0]]),
     dust: g([[0, dust, 0], [0.08, dust, 0.7], [0.4, dust, 0.5], [0.8, dust, 0.18], [1, dust, 0]]),
-    exhaust: g([[0, tint, 0], [0.1, tint, 0.55], [0.45, tint, 0.32], [1, tint, 0]]),
     haze: g([[0, '#ffffff', 0], [0.12, '#ffffff', 0.8], [1, '#ffffff', 0]]),
     jet: petal(1),
-    jet_tail: petal(0.85),
+    // The remnant: cooler, deeper orange, thinner.
+    jet_tail: g([[0, '#f09040', 0.85], [0.4, '#d86a24', 0.75], [1, '#8a3a18', 0]]),
     front: petal(1),
     core: g([[0, '#ffffff', 1], [0.4, p[4], 0.95], [1, p[3], 0]]),
-    core_tail: g([[0, '#ffffff', 0.9], [0.5, p[4], 0.7], [1, p[3], 0]]),
+    core_tail: g([[0, p[3], 0.8], [0.5, p[2], 0.6], [1, p[2], 0]]),
     front_core: g([[0, '#ffffff', 1], [0.5, p[4], 0.8], [1, p[3], 0]]),
     embers: only(el, ['fire'], g([[0, p[4], 1], [0.15, p[3], 1], [0.45, p[2], 1], [0.75, '#9a2c0e', 1], [1, '#5a1a0a', 0]])),
     sparks: only(el, ['physical'], g([[0, '#fffaf0', 1], [0.12, p[3], 1], [0.35, '#d88a3a', 1], [0.65, '#9a5424', 1], [1, '#5a3a24', 0]])),
@@ -67,41 +70,36 @@ const once = (time = 0) => ({ loop: false, rate: 0, speed: 0, maxParticles: 1, b
 /** Ignition. */
 const T = 0.01;
 
-/** One band of the smoke sheet: soft eroded wisps thrown back-and-up at (vx, vy); bands at rising speeds line up into a
- * long diagonal sheet behind the tube. */
+/** One band of the low smoke sheet: smoke plume puffs thrown back at (vx, vy), played from the clip's swelling frames;
+ * bands at rising speeds line up into a long low sheet along the ground behind the tube. */
 const sheet = (id: string, vx: number, vy: number, size: [number, number], n: number, life: [number, number], gravity: number,
-  order: number, material = 'wisp'): Emitter => ({
+  order: number, material = 'smoke_top'): Emitter => ({
   id, phase: 'impact', ...at, loop: false, rate: 0, maxParticles: n * 2,
-  lifetime: life, speed: [0.05, 0.3], size, rotation: [-30, 30], bursts: stream(T + 0.01, 0.025, n, 2),
+  lifetime: life, speed: [0.05, 0.25], size, rotation: [-25, 25], bursts: stream(T + 0.01, 0.025, n, 2),
   shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [-vx, vy, 0], gravity, colorOverLifetime: [],
   noise: { strength: 0.04, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 },
-  sizeOverLifetime: [[0, 0.35], [0.12, 0.85], [0.5, 1.25], [1, 1.55]],
-  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material, order },
+  sizeOverLifetime: [[0, 0.4], [0.15, 0.85], [0.5, 1.15], [1, 1.35]],
+  textureSheet: { cols: 8, rows: 8, mode: 'lifetime', startFrame: [16, 24] },
+  render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material, order },
 });
 
-// Draw order: shade and dust (-2) under the lit sheet (-1); exhaust and haze at 0; petals and grains at 1; the cores on
+// Draw order: shade and dust (-2) under the lit sheet (-1); haze at 0; petals and grains at 1; the cores on
 // top (2).
 const emitters: Emitter[] = [
-  sheet('shade', 0.21, 0.08, [0.6, 0.8], 5, [1.6, 1.85], -0.1, -2, 'wisp_shade'),
-  sheet('shade_far', 0.39, 0.4, [0.45, 0.62], 4, [1.35, 1.55], -0.1, -2, 'wisp_shade'),
+  // Base: the darker underside of the sheet, blown down and out along the ground both ways from under the tube.
+  sheet('shade', 0.08, -0.58, [0.94, 1.22], 5, [1.6, 1.85], -0.36, -2, 'smoke_base'),
+  sheet('shade_far', 0.3, -0.5, [0.81, 1.08], 4, [1.35, 1.55], -0.32, -2, 'smoke_base'),
+  sheet('shade_fwd', -0.4, -0.55, [0.81, 1.08], 4, [1.35, 1.55], -0.34, -2, 'smoke_base'),
   {
-    // Dust kick: low tan dust rolled back under the blast, spreading and settling.
-    ...sheet('dust', 0.35, -0.25, [0.45, 0.65], 4, [1.1, 1.35], 0.1, -2, 'wisp_shade'),
-    sizeOverLifetime: [[0, 0.3], [0.15, 0.9], [1, 1.7]],
+    // Dust kick: low tan dust rolled along the ground under the blast, spreading and settling.
+    ...sheet('dust', 0.2, -0.75, [0.74, 1.01], 4, [1.1, 1.35], -0.3, -2, 'smoke_base'),
+    sizeOverLifetime: [[0, 0.3], [0.15, 0.9], [1, 1.5]],
   },
-  sheet('sheet_near', 0.08, 0.18, [0.6, 0.8], 5, [1.65, 1.9], -0.2, -1),
-  sheet('sheet_mid', 0.29, 0.38, [0.55, 0.75], 5, [1.5, 1.75], -0.2, -1),
-  sheet('sheet_up', 0.35, 0.7, [0.45, 0.6], 4, [1.35, 1.55], -0.2, -1),
-  sheet('sheet_far', 0.49, 0.35, [0.4, 0.55], 4, [1.15, 1.35], -0.15, -1),
-  {
-    // Exhaust: a thin wisp left in front by the departing rocket, fading out smoothly.
-    id: 'exhaust', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.7, 0.9], speed: [0.02, 0.1], size: [0.16, 0.22], rotation: [-30, 30],
-    bursts: stream(T + 0.02, 0.02, 3, 2), shape: { type: 'sphere', radius: 0.03 }, space: 'world',
-    velocity: [2.2, 0.08, 0], gravity: -0.15, colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.8]],
-    render: { mode: 'stretched', stretch: 0.25, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'wisp' },
-  },
+  // Lit top: lighter puffs a little higher over the base, rising slowly, so the sheet is lit from above.
+  sheet('sheet_near', 0.04, -0.42, [0.88, 1.15], 5, [1.65, 1.9], -0.3, -1),
+  sheet('sheet_mid', 0.26, -0.36, [0.74, 1.01], 5, [1.5, 1.75], -0.28, -1),
+  sheet('sheet_up', 0.12, -0.05, [0.61, 0.81], 4, [1.35, 1.55], -0.14, -1),
+  sheet('sheet_fwd', -0.34, -0.38, [0.68, 0.88], 4, [1.3, 1.5], -0.28, -1),
   {
     id: 'haze', phase: 'impact', ...at, ...once(T), space: 'world',
     lifetime: 0.6, size: 1.4, velocity: back(0.6, 0.1), colorOverLifetime: [],
@@ -119,8 +117,8 @@ const emitters: Emitter[] = [
   {
     // Jet tail: thinner petals that carry the blast into the second rendered frame and die out.
     id: 'jet_tail', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 12,
-    lifetime: [0.05, 0.07], speed: [0.3, 1.2], size: [0.2, 0.28], bursts: stream(T + 0.16, 0.025, 6, 2),
-    shape: { type: 'sphere', radius: 0.03 }, space: 'local', velocity: back(7), colorOverLifetime: [],
+    lifetime: [0.04, 0.06], speed: [0.6, 2.2], size: [0.14, 0.22], bursts: stream(T + 0.16, 0.025, 6, 1),
+    shape: { type: 'sphere', radius: 0.06 }, space: 'local', velocity: back(5), colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.5]],
     render: { mode: 'stretched', stretch: 0.06, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'flame', order: 1 },
   },
@@ -175,9 +173,9 @@ const emitters: Emitter[] = [
   },
   {
     id: 'core_tail', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 3,
-    lifetime: 0.05, speed: 0, size: 0.14, bursts: stream(T + 0.17, 0.03, 5, 1), shape: { type: 'point' }, space: 'local',
-    velocity: back(6), colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.4, 1], [1, 0.5]],
-    render: { mode: 'stretched', stretch: 0.07, texture: 'soft_circle', blend: 'additive', intensity: 2.0, order: 2 },
+    lifetime: 0.04, speed: 0, size: 0.09, bursts: stream(T + 0.17, 0.03, 5, 1), shape: { type: 'point' }, space: 'local',
+    velocity: back(4), colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.4, 1], [1, 0.5]],
+    render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'additive', intensity: 1.3, order: 2 },
   },
 ];
 
@@ -194,23 +192,10 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'fire',
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, gr]) => [k, { gradients: gr }])),
-  // Smoke wisps: a soft blob warped and noise-eroded with a wide soft edge (no hard sprite edge); the noise picks a
-  // lighter or darker smoke shade inside each wisp. The particle colour tints and fades it.
+  // Smoke: the plume flipbook, its brightness mapped onto a lit-top or a shaded-base smoke ramp, depth-faded.
   materials: {
-    wisp: { nodes: [
-      { node: 'distortion', strength: 0.22, scale: 1.1, scroll: [0.05, 0.12] },
-      { node: 'noise', scale: 0.9, scroll: [0.04, 0.08], octaves: 3, seed: 31 },
-      { node: 'ramp', input: 'mask', gradient: WISP_LIT },
-      { node: 'dissolve', from: 0, to: 0.22, edge: 0.6, edgeColor: '#9c968e' },
-      { node: 'soft', distance: 0.3 },
-    ] },
-    wisp_shade: { nodes: [
-      { node: 'distortion', strength: 0.2, scale: 1.0, scroll: [0.04, 0.1] },
-      { node: 'noise', scale: 0.8, scroll: [0.04, 0.06], octaves: 3, seed: 33 },
-      { node: 'ramp', input: 'mask', gradient: WISP_SHADE },
-      { node: 'dissolve', from: 0, to: 0.22, edge: 0.6, edgeColor: '#5a544e' },
-      { node: 'soft', distance: 0.3 },
-    ] },
+    smoke_top: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: TOP_RAMP }, { node: 'soft', distance: 0.3 }] },
+    smoke_base: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BASE_RAMP }, { node: 'soft', distance: 0.3 }] },
     flame: { nodes: [
       { node: 'distortion', strength: 0.14, scale: 1.1, scroll: [0, 0.4] },
       { node: 'noise', scale: 0.7, scroll: [0, 0.3], octaves: 2, seed: 9 },

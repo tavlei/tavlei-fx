@@ -25,7 +25,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_08.png: coverage 8.47% on light vs 15.99% on dark (need >=
+      - detail: "peak frame_09.png: coverage 10.23% on light vs 14.97% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -33,9 +33,9 @@ jobs:
     key:
       id: muzzle/musket
       style: realistic
-    renderedHash: 46f34b439502adec455fe381c7f9352a22edaae6c0d6e3379fc52de2b379c868
+    renderedHash: c20029f8ed0751dddd08bcd92fc5e7eb3194e4837b269bd658496072e4d7b45d
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - muzzle/rocket:fire:realistic:basic
       - muzzle/rocket:physical:realistic:basic
@@ -58,7 +58,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 5.25% on light vs 9.61% on dark (need >=
+      - detail: "peak frame_08.png: coverage 3.45% on light vs 6.39% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -66,9 +66,9 @@ jobs:
     key:
       id: muzzle/rocket
       style: realistic
-    renderedHash: bf0903e44b134f03d652e899748032ec72cd737e938c3a9547f61e07988bbf0a
+    renderedHash: ab3fea77fee2402596c6cf6e84ecd9ce336bceebe4973fdab6cbe8435a4f41ff
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - muzzle/grenade_launcher:physical:realistic:basic
     checks:
@@ -90,15 +90,15 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_08.png: coverage 6.89% on light vs 12.69% on dark (need >=
+      - detail: "peak frame_10.png: coverage 5.95% on light vs 9.32% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 0
+    filterRejects: 1
     key:
       id: muzzle/grenade_launcher
       style: realistic
-    renderedHash: b5f0ce0f6bb8a6bda0a2f0143d2b5c0f4ecbc87cf9ddf6112bdeb605e6f6f54c
+    renderedHash: 67153e23e2e1c7144d3ff62b1006eae133cba159af41ce3d13f30122331915a1
     rounds: 2
     state: briefed
   - cells:
@@ -116,13 +116,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.797, coverageRatio 0.943, histDistance 0.111
+      - detail: gridIou 0.724, coverageRatio 0.966, histDistance 0.110
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 1.78% on light vs 3.02% on dark (need >=
+      - detail: "peak frame_09.png: coverage 2.65% on light vs 4.74% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -130,9 +130,9 @@ jobs:
     key:
       id: muzzle/minigun
       style: realistic
-    renderedHash: a9198739b3481ca6bbc075a053aa7cbf4385f46d0a0da9a4d82ae5f548785883
+    renderedHash: 3cc0617b063dff418043c45f9123344389358091b3837a764c189e29df956a27
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - muzzle/pistol:physical:realistic:basic
     checks:
@@ -154,7 +154,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 1.59% on light vs 2.89% on dark (need >=
+      - detail: "peak frame_06.png: coverage 2.06% on light vs 3.13% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -162,9 +162,9 @@ jobs:
     key:
       id: muzzle/pistol
       style: realistic
-    renderedHash: 6b7313f422bf59746ce40354f63f6f5b2ebde90a502a0df783dd43dbb6571cda
+    renderedHash: d35e9021efea73943bc8495013746b4e82639a3edc9dde0cf17073fc1c37d858
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - muzzle/rifle:physical:realistic:basic
     checks:
@@ -186,7 +186,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 3.00% on light vs 4.95% on dark (need >=
+      - detail: "peak frame_06.png: coverage 3.10% on light vs 5.34% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -194,9 +194,9 @@ jobs:
     key:
       id: muzzle/rifle
       style: realistic
-    renderedHash: 85ecc5a44473635e2dbebc15a4892a83f57529919ba820bdb24688d3d7cee30e
+    renderedHash: 303e5b1a3bbd0c76dca4262b76800603f5a77f37dd3f0e9f1279aca8ec6985c8
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - muzzle/shotgun:physical:realistic:basic
     checks:
@@ -218,7 +218,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 3.12% on light vs 5.35% on dark (need >=
+      - detail: "peak frame_07.png: coverage 3.15% on light vs 5.30% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -226,9 +226,9 @@ jobs:
     key:
       id: muzzle/shotgun
       style: realistic
-    renderedHash: 2a952a191e8eb984c01c4c1a2122add2824cd77e12f8cc6d12c11cb243667035
+    renderedHash: fb83b262da8ef6c927f143c7cc83afac71ed9e0b9e4a76a28d298a55615fd3f5
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - muzzle/smg:physical:realistic:basic
     checks:
@@ -250,7 +250,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 0.89% on light vs 1.69% on dark (need >=
+      - detail: "peak frame_06.png: coverage 1.14% on light vs 1.79% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -258,9 +258,9 @@ jobs:
     key:
       id: muzzle/smg
       style: realistic
-    renderedHash: 71724930e34945764adefa885344f95e65618b77f4b0976ed19750943dfa4fdb
+    renderedHash: e7adfeb243a531b1c4a938523db2ae76de7726ab3989e9461f3e1c61f6fa2ab5
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - muzzle/sniper:physical:realistic:basic
     checks:
@@ -282,7 +282,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 6.16% on light vs 9.61% on dark (need >=
+      - detail: "peak frame_03.png: coverage 3.30% on light vs 5.24% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -290,9 +290,9 @@ jobs:
     key:
       id: muzzle/sniper
       style: realistic
-    renderedHash: c1b0dc99aeea6807cf0c31c3b438f039a52d6eee78bc17807c6722ea0fe30ea4
+    renderedHash: 4b1bdd5376530b55578b19888c90c6e7c44e88871722d1ed381801c9b2e9263b
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - muzzle/suppressed:physical:realistic:basic
     checks:
@@ -314,7 +314,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 0.42% on light vs 0.79% on dark (need >=
+      - detail: "peak frame_02.png: coverage 0.56% on light vs 0.93% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -322,8 +322,8 @@ jobs:
     key:
       id: muzzle/suppressed
       style: realistic
-    renderedHash: 54d68644931d5acdc5925f428e91fb5ca897dd3bc339a36d0b4ecdd6606e56bc
+    renderedHash: 4ee1d3d395dd67533c43e2994e8bae3bef49225555eaa8eb9f6dbf4cda61f63d
     rounds: 2
-    state: briefed
+    state: critic
 localFilter: on
 style: realistic
