@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: world_ui/range_ring
       style: toon
     renderedHash: 475e582f1e614deb80e55f6966d683784db3e135a30492d85ad01e898b6ac4d6
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - celebration/streamers:neutral:toon:damage
     checks:
@@ -59,11 +60,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: celebration/streamers
       style: toon
     renderedHash: 993ee60a8eb9a3361d38e2b9e542cdb1e8f780f967195a79bb9e939af907263f
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon
