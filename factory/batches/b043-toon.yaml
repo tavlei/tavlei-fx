@@ -268,8 +268,8 @@ jobs:
       id: weather/wind_streaks
       style: toon
     renderedHash: 6e3c2c476dcd98e1a66128c8f0ee2d1ea548ffa90e23c403a3a943e94df78769
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - splash/mud:earth:toon:basic
     checks:
