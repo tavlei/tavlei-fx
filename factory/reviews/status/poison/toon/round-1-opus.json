@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T02:08:01.490Z",
+  "at": "2026-12-06T21:50:49.138Z",
   "critic": "opus",
-  "fxHash": "18bbb72dc5ba3bbb7df142d63c6bbb73b939e7c3ccd79089e20c6621cca1c62c",
+  "fxHash": "897aab7569187595135e30a01a5c9544656d270737b12629459f4f9d383d2b7f",
   "key": {
     "id": "status/poison",
     "style": "toon"
@@ -10,34 +10,18 @@
   "model": "opus",
   "result": {
     "effect_id": "status/poison",
-    "fixes": [
-      {
-        "change": "Lift the smoke bands: the dark olive puffs dominate frames 3-12 and go dead grey on light (frames 3, 12); keep 2-3 saturated green bands and let bubbles/drips carry the accent.",
-        "criterion": "value_colour",
-        "layer": "smoke"
-      },
-      {
-        "change": "Cut clutter: fewer, larger bubbles and one drip at a time; frames 5-11 stack 6-10 rings, dots and drips over the cloud.",
-        "criterion": "layering_richness",
-        "layer": "sparks"
-      },
-      {
-        "change": "Hard-edge the onset ring in frames 1-2; frame 2 is a soft dark-green halo.",
-        "criterion": "style_fidelity",
-        "layer": "ring"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 5.8,
-    "notes": "Onset is clear (bright ring and blob in frame 1) and the loop reads as a toxic cloud with bubbles and drips (frames 4-11). The mass is mostly dark muddy olive, so the darkest layer dominates and on light it turns grey (frames 3, 12). Frames 5-11 are cluttered with many small rings and dots of the same weight.",
+    "mean": 7.3,
+    "notes": "Old faults fixed: the onset ring fades over 2-3 instead of popping, the drip streak is gone (8), lime highlights now sit on the top lobes of every frame (4-12) and the cloud size stays steady through 4-11. Remaining: the fading ring at 3 has a soft glow edge on dark and a grey ghost on light, and the cluster shrinks a little at 12.",
     "round": 1,
     "scores": {
-      "layering_richness": 6,
-      "readability": 6,
-      "style_fidelity": 6,
-      "technical": 6,
-      "timing_weight": 6,
-      "value_colour": 5
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -47,11 +31,11 @@
       },
       {
         "check": "hard edges",
-        "ok": false
+        "ok": true
       },
       {
         "check": "smoke is alpha and flat-banded",
-        "ok": false
+        "ok": true
       },
       {
         "check": "no smooth gradient cores",
@@ -60,17 +44,9 @@
       {
         "check": "scale pop present",
         "ok": true
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
-        "ok": true
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
-        "ok": false
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 1
 }

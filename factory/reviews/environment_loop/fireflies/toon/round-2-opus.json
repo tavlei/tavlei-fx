@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T12:59:54.882Z",
+  "at": "2026-12-06T22:52:27.846Z",
   "critic": "opus",
-  "fxHash": "0d124db2b09d74a04ac662922d6bec1a86ded0d3983eb820e3274d9fd6e26227",
+  "fxHash": "0679ff10f2404585aa979cf287e049939a1f024146c268794be92c223a89214b",
   "key": {
     "id": "environment_loop/fireflies",
     "style": "toon"
@@ -12,31 +12,31 @@
     "effect_id": "environment_loop/fireflies",
     "fixes": [
       {
-        "change": "add a per-firefly blink: stepped on/off alpha and size pulse with random phase so only ~1/3 are lit in any frame; today every orb shows the same size and brightness in frames 1-12",
+        "change": "The halos turn into grey discs on light (frames 2-12); keep the halo a light green tint band, not a darkening, so the bugs do not look like buttons on light.",
+        "criterion": "value_colour",
+        "layer": "glow"
+      },
+      {
+        "change": "Give each bug a visible wandering path (about one body width every 2-3 frames, curving) and a short 2-frame trail; from 5 to 12 most bugs hold their positions and only blink.",
         "criterion": "timing_weight",
         "layer": "core"
       },
       {
-        "change": "cut the count by about half and widen the spawn volume so they drift as separate dots, not a 30-orb clump (frames 1, 3, 5, 9); shrink the saturated outer green band to about half its radius so the warm core dominates",
+        "change": "Add a second layer that moves, such as rising specks or glints in the grass; the ground sparkles (5, 9-12) are too few to count.",
         "criterion": "layering_richness",
-        "layer": "core"
-      },
-      {
-        "change": "remove the soft dark grey halo on the light background (light frames 1, 4, 8, 9) or make it a hard-stepped band; keep spawn distribution even so frame 12 (sparse) cuts into frame 1 (dense clump) without a visible density jump",
-        "criterion": "technical",
-        "layer": "glow"
+        "layer": "sparks"
       }
     ],
-    "light_bg_ok": false,
-    "mean": 5.8,
-    "notes": "Each orb is cleanly banded (pale core, mid green, dark green rim) and reads on dark in frames 1-12, but 25-35 orbs clump into one bubbly mass (frames 1, 3, 5, 9) that reads as spores or bubbles more than fireflies, with no visible blink or pulse in any frame. On the light sheet every cluster sits in a soft smudgy grey halo (frames 1, 4, 8, 9) that breaks the toon hard-edge rule and muddies the silhouette. Frame 12 is sparse and spread while frame 1 is a dense clump, so the loop cut shows a density jump.",
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Round-1 fixes partly landed: the blink is now random (5-12 have mixed sizes) and the black outlines are gone. But the bugs barely move between frames (5-12), each has a grey halo disc on light (2-12), and apart from a few ground sparkles (5, 9-12) it is still one layer of dots.",
     "round": 2,
     "scores": {
-      "layering_richness": 5,
-      "readability": 6,
+      "layering_richness": 6,
+      "readability": 7,
       "style_fidelity": 7,
-      "technical": 6,
-      "timing_weight": 5,
+      "technical": 7,
+      "timing_weight": 6,
       "value_colour": 6
     },
     "style": "toon",
@@ -47,10 +47,10 @@
       },
       {
         "check": "hard edges",
-        "ok": false
+        "ok": true
       },
       {
-        "check": "smoke is alpha and flat-banded (n/a, no smoke)",
+        "check": "smoke is alpha and flat-banded",
         "ok": true
       },
       {
@@ -58,15 +58,7 @@
         "ok": true
       },
       {
-        "check": "scale pop present (blink/pulse per firefly)",
-        "ok": false
-      },
-      {
-        "check": "intensity tier fits (ambient loop not out-shining gameplay)",
-        "ok": false
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
+        "check": "scale pop present",
         "ok": true
       }
     ],

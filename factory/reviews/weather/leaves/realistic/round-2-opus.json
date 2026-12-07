@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:12:47.122Z",
+  "critic": "opus",
+  "fxHash": "6b3674abfbac16b06f5f44dd649981780da1b3508cb6d0c944fe119b661c3855",
+  "key": {
+    "id": "weather/leaves",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/leaves",
+    "fixes": [
+      {
+        "change": "The blurred far leaves are a pale mint green, brighter than the sharp near leaves on dark (f1-f12), so depth reads backwards and the field looks flat. Darken and desaturate the far layer toward the haze, and give near leaves the brightest highlights; add more yellow/brown leaves for hue variation.",
+        "criterion": "value_colour",
+        "layer": "linger"
+      },
+      {
+        "change": "Outside the single gust in f4-f5 (wind streaks, denser cluster), the field is an even uniform scatter (f6-f12). Add a second smaller gust mid-loop, or a band of leaves skittering low across the bottom, so the density moves across the frame.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The gust with wind streaks in f4-f5 adds rhythm, the loop density is now level from f12 into f1, and the pale fringe on light is mostly gone. But the far leaves are brighter than the near ones on dark (f1-f12), and outside the gust it is still an even field (f6-f12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "natural irregular forms, asymmetry",
+        "ok": true
+      },
+      {
+        "check": "no sprite edges",
+        "ok": true
+      },
+      {
+        "check": "loop seamless",
+        "ok": true
+      },
+      {
+        "check": "depth value order (far leaves dimmer)",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:50:29.781Z",
+  "critic": "opus",
+  "fxHash": "9c1dbe237f1e1a96e4315883b47a12d9ef7c7502771676cdc6ee51e016828b5e",
+  "key": {
+    "id": "explosion/mine",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/mine",
+    "fixes": [
+      {
+        "change": "keep the column connected f6-9: overlap the stacked puffs more (smaller vertical spacing or larger puff size) so it does not split into floating blobs at f7-8",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "make the fireball last 2-3 frames at the base (f3-5) and add a hot band up the lower column f4-5; fire shows only on f3",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "add 4-6 dark dirt chunks thrown up and falling back f3-8 to give the column weight",
+        "criterion": "timing_weight",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Strong vertical dirt column with ground skirt is distinct from the other explosions f4-6, but at f7-8 the column breaks into stacked disconnected blobs. The fire layer is one frame (f3) and the column is one flat brown value. Earth element is the same shape.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

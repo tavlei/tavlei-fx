@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:06:17.744Z",
+  "critic": "opus",
+  "fxHash": "931e235a3c1352859b4c79fa74f89925949d2946448126f92b360ce47b6c8ac4",
+  "key": {
+    "id": "slash/iaido",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/iaido",
+    "fixes": [
+      {
+        "change": "At the frame 4 peak the dark outline of the thin cut line runs straight through the white core of the popped lens, on both backgrounds: draw the cut line above the lens without its outline, or clip the outline to the lens edge.",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Frame 4 now has a real peak (the lens pops thick, then snaps thin at frame 5), so the draw finally has an impact beat. But a dark outline line crosses the white core at frame 4 and reads as a drawing error, clearest on light bg. Dust and sparks frames 5-12 remain clean.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 3
+}

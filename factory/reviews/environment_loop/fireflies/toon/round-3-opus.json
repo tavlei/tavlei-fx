@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T13:09:15.153Z",
+  "at": "2026-12-06T23:08:37.450Z",
   "critic": "opus",
-  "fxHash": "99ac86d887a98203eb33fa3e3c55f27de27d606527d7a79b0c1957f20ed64bf1",
+  "fxHash": "c890e627fbb56698fb510ab6ed71a9d76391035896f1cb84d1a96525c1169457",
   "key": {
     "id": "environment_loop/fireflies",
     "style": "toon"
@@ -12,31 +12,26 @@
     "effect_id": "environment_loop/fireflies",
     "fixes": [
       {
-        "change": "give each firefly a staggered on/off blink (stepped alpha/scale, most off at any time) instead of every orb lit at full value in every frame",
+        "change": "The halos read as dull olive discs on dark (frames 2-12) and are larger than the bugs; use a smaller, lighter green halo band at low alpha so the bright core stays the focus.",
+        "criterion": "value_colour",
+        "layer": "glow"
+      },
+      {
+        "change": "Drift is still only a few pixels per frame (compare 9 and 10) and the trails are tiny commas; double the wander speed and lengthen the trails to 2-3 body widths.",
         "criterion": "timing_weight",
         "layer": "core"
-      },
-      {
-        "change": "cut count to roughly a third, shrink orb size and its spread, spread them wider over the volume so they read as separate drifting fireflies, not a dense clump",
-        "criterion": "layering_richness",
-        "layer": "core"
-      },
-      {
-        "change": "remove the soft dark halo behind each orb on the light background and raise the outer band value contrast there",
-        "criterion": "readability",
-        "layer": "glow"
       }
     ],
-    "light_bg_ok": false,
-    "mean": 6,
-    "notes": "Each orb is a clean 3-band hard-stepped disc (crop of frame 2), but ~30 large, equally bright orbs stay lit in every frame 1-12 with no blink or stagger, so the cluster reads as green bubbles or spores rather than fireflies, and it is bright enough to compete with gameplay effects. On the light sheet every orb carries a soft grey shadow halo (frames 2, 4, 9) and the pale outer band nearly vanishes, so the silhouette goes muddy. Loop is plausible (frame 12 to 1 shows no jump in density) but the whole effect has no rhythm beyond drift.",
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Round-2 fixes partly landed: the halos are light green on light (2-12), rising specks add a second layer (2-12), and the blink is random. On dark the halos are dull olive discs bigger than the bugs (2-12), and the bugs still barely move between frames (9-10) with trails too small to see.",
     "round": 3,
     "scores": {
-      "layering_richness": 5,
-      "readability": 6,
+      "layering_richness": 7,
+      "readability": 7,
       "style_fidelity": 7,
       "technical": 7,
-      "timing_weight": 5,
+      "timing_weight": 6,
       "value_colour": 6
     },
     "style": "toon",
@@ -59,14 +54,6 @@
       },
       {
         "check": "scale pop present",
-        "ok": false
-      },
-      {
-        "check": "intensity tier fits (ambient must not out-shine gameplay)",
-        "ok": false
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
         "ok": true
       }
     ],

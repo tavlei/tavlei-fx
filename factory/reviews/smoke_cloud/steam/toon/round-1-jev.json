@@ -1,97 +1,97 @@
 {
   "v": 1,
-  "at": "2026-12-05T12:16:59.702Z",
+  "at": "2026-12-06T21:41:22.453Z",
   "critic": "jev",
   "detail": {
-    "latencyMs": 330,
+    "latencyMs": 471,
     "noul": {
-      "all_primary_brightest": 0.39,
-      "defect_frame_edge": 0.11,
-      "defect_light_vanishes": 0.53,
-      "defect_soft_blob": 0.09,
-      "defect_white_mass": 0.11,
-      "light_bg_ok": 0.48,
-      "toon_bands": 0.72,
-      "toon_hard_edges": 0.74,
-      "toon_no_gradient_core": 0.8,
-      "toon_scale_pop": 0.48,
-      "toon_smoke_flat": 0.65
+      "all_primary_brightest": 0.72,
+      "defect_frame_edge": 0.1,
+      "defect_light_vanishes": 0.67,
+      "defect_soft_blob": 0.12,
+      "defect_white_mass": 0.52,
+      "light_bg_ok": 0.65,
+      "toon_bands": 0.73,
+      "toon_hard_edges": 0.68,
+      "toon_no_gradient_core": 0.75,
+      "toon_scale_pop": 0.58,
+      "toon_smoke_flat": 0.61
     },
     "scoreConfidence": {
-      "layering_richness": 0.77,
-      "readability": 0.54,
-      "style_fidelity": 0.7,
-      "technical": 0,
-      "timing_weight": 0.5,
-      "value_colour": 0.21
+      "layering_richness": 0.79,
+      "readability": 0.59,
+      "style_fidelity": 0.2,
+      "technical": 0.12,
+      "timing_weight": 0.48,
+      "value_colour": 0.24
     },
     "scoreFinal": {
-      "layering_richness": 7.525,
-      "readability": 6.95,
-      "style_fidelity": 7.245,
-      "technical": 5.84,
-      "timing_weight": 7.12,
-      "value_colour": 7.22
+      "layering_richness": 7.6,
+      "readability": 6.53,
+      "style_fidelity": 7.16,
+      "technical": 6.395,
+      "timing_weight": 7.5,
+      "value_colour": 5.42
     },
     "scorePositions": {
-      "layering_richness": 7.525,
-      "readability": 7.745,
-      "style_fidelity": 7.515,
-      "technical": 5.84,
-      "timing_weight": 7.12,
-      "value_colour": 7.55
+      "layering_richness": 7.6,
+      "readability": 7.535,
+      "style_fidelity": 7.52,
+      "technical": 6.395,
+      "timing_weight": 7.5,
+      "value_colour": 6.98
     },
     "scoreProbabilities": {
       "layering_richness": {
         "2": 0,
         "4": 0.01,
-        "6": 0.11,
-        "9": 0.15,
-        "7.5": 0.73
+        "6": 0.07,
+        "9": 0.16,
+        "7.5": 0.76
       },
       "readability": {
         "2": 0,
         "4": 0.02,
-        "6": 0.15,
-        "9": 0.36,
-        "7.5": 0.47
+        "6": 0.19,
+        "9": 0.26,
+        "7.5": 0.53
       },
       "style_fidelity": {
-        "2": 0,
-        "4": 0.03,
-        "6": 0.11,
-        "9": 0.19,
-        "7.5": 0.67
+        "2": 0.01,
+        "4": 0.06,
+        "6": 0.2,
+        "9": 0.39,
+        "7.5": 0.34
       },
       "technical": {
-        "2": 0.09,
-        "4": 0.29,
-        "6": 0.25,
-        "9": 0.15,
-        "7.5": 0.22
+        "2": 0.04,
+        "4": 0.24,
+        "6": 0.24,
+        "9": 0.21,
+        "7.5": 0.27
       },
       "timing_weight": {
         "2": 0,
-        "4": 0.04,
-        "6": 0.34,
-        "9": 0.18,
-        "7.5": 0.44
+        "4": 0.03,
+        "6": 0.25,
+        "9": 0.32,
+        "7.5": 0.4
       },
       "value_colour": {
         "2": 0,
-        "4": 0.05,
-        "6": 0.25,
-        "9": 0.4,
+        "4": 0.11,
+        "6": 0.34,
+        "9": 0.25,
         "7.5": 0.3
       }
     },
     "usage": {
-      "costUsd": 0.000273546,
-      "inputTokens": 6513,
+      "costUsd": 0.000273504,
+      "inputTokens": 6512,
       "outputTokens": 325
     }
   },
-  "fxHash": "c2668b38c0c270ab490e4daaa2aa91be745685dfd0325bb9f42d39b2a1b8b7d4",
+  "fxHash": "aee59d1b86df8646ab4c4faeabdd7011a3230de381596393da44422d01a2e6d9",
   "key": {
     "id": "smoke_cloud/steam",
     "style": "toon"
@@ -100,8 +100,8 @@
   "result": {
     "effect_id": "smoke_cloud/steam",
     "fixes": [],
-    "light_bg_ok": false,
-    "mean": 7,
+    "light_bg_ok": true,
+    "mean": 6.8,
     "notes": "Jev first filter (questions visual-tuned-light2-1024): handed to the Opus critic. Jev gives probabilities, no text; see detail.",
     "round": 1,
     "scores": {
@@ -109,8 +109,8 @@
       "readability": 7,
       "style_fidelity": 7,
       "technical": 6,
-      "timing_weight": 7,
-      "value_colour": 7
+      "timing_weight": 8,
+      "value_colour": 5
     },
     "style": "toon",
     "style_checks": [
@@ -132,11 +132,11 @@
       },
       {
         "check": "toon_scale_pop",
-        "ok": false
+        "ok": true
       },
       {
         "check": "all_primary_brightest",
-        "ok": false
+        "ok": true
       }
     ],
     "verdict": "pass"

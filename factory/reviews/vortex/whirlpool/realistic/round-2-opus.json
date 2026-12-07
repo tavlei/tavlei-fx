@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:53:13.908Z",
+  "critic": "opus",
+  "fxHash": "3cbe56e4bc64d25ecd05c83cf05e5c7df086d17a7e21585565218508cf7e66a1",
+  "key": {
+    "id": "vortex/whirlpool",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/whirlpool",
+    "fixes": [
+      {
+        "change": "The outro at f11 shows a hard-edged elliptical cut-out: an empty clean ellipse with a grey rim on light, a dark plate on dark. Fade the surface with noise erosion from the centre outward instead of an alpha-clipped ellipse, and drop the faint thin concentric grey rings outside the disc (f6-f10 dark, f10-f11 light).",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "In f12 the droplet spray still hangs in a static arch under a floating blue blob; let those drops fall under gravity and die over 2-3 frames, and remove the blob.",
+        "criterion": "timing_weight",
+        "layer": "linger"
+      },
+      {
+        "change": "Add droplets flung off the rim tangentially along the spin (none yet; the vertical streaks in f2-f10 ignore the rotation), plus a low mist over the rim.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6,
+    "notes": "Foam is now irregular and the funnel is darker (f2-f10), so the spiral reads more as water than a galaxy. On light the disc has a crisp dark rim, so it looks like a bowl (f2-f10). The outro ellipse cut-out (f11) and the hanging spray (f12) are new technical faults.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "natural irregular forms, no perfect symmetry",
+        "ok": true
+      },
+      {
+        "check": "smoke/mist lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

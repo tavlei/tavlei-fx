@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:19:51.803Z",
+  "critic": "opus",
+  "fxHash": "f23d025da3ec95c5a564224e0c285422a60cdb09382cea2acd392eb3b88ac7ae",
+  "key": {
+    "id": "vortex/whirlpool",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/whirlpool",
+    "fixes": [
+      {
+        "change": "The f11 dissolve breaks into concentric hard-edged rings with near-black gaps darker than the background (dark sheet) and white/grey rings (light sheet). Use a smooth 2D noise erosion with a soft edge, and fix the premultiplied/alpha output so eroded texels never go darker than the background.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "On light the disc keeps a crisp dark-blue rim and a grey interior, so it reads as a bowl (f2-f10); feather the outer edge and keep the interior water-blue, not grey.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "The intro is a small disc that pops to full size between f1 and f2; grow the surface over 2-3 frames.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "f2-f10 are the best yet: irregular foam, a dark funnel, and rim spray flung along the spin. The outro (f11) is a set of hard concentric rings with black gaps on dark and white rings on light, a gamey-ring artefact. On light the disc still has a crisp bowl rim (f2-f10).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "natural irregular forms, no perfect symmetry",
+        "ok": true
+      },
+      {
+        "check": "smoke/mist lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
