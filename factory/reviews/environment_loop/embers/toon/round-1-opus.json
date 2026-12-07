@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:00:15.813Z",
+  "critic": "opus",
+  "fxHash": "1eff680e7b7c476d0a8f02ac5af8824c31420f0d11d66f10f0fbd1cc6d05b6e4",
+  "key": {
+    "id": "environment_loop/embers",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/embers",
+    "fixes": [
+      {
+        "change": "Break up the ember bed: make the dark lobed plate (f1-f12) mostly transparent, keep only cracked dark chunks with glowing seams, so it stops reading as an opaque pizza or camo patch",
+        "criterion": "readability",
+        "layer": "decal"
+      },
+      {
+        "change": "Add a few near-white hot spots that pulse slowly across the bed; now the mottled orange blotches change shape at random every frame (f1-f12) and nothing is clearly hottest",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Make the rising embers fewer and brighter with short trails and drift; the dots and dark red specks above (f1-f12) read as dirt on the light bg",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "A small rising stream of sparks and grey puffs over an ember bed (f1-f12), seam f12->f1 clean, but the bed is an opaque dark lobed plate with random orange camouflage blotches that reshuffle each frame. On the light bg the plate is a dark brown-grey stain and the dark red specks read as dirt (light f1-f12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
