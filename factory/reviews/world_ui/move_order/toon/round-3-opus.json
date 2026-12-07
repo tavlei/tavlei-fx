@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:26:17.748Z",
+  "critic": "opus",
+  "fxHash": "23a7a3da9ded6f865d40390638d17878f8ffbabae414b81ca72b8ccf78741cb9",
+  "key": {
+    "id": "world_ui/move_order",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/move_order",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The ring now shrinks and darkens over frames 9-10 with hard outlined edges on the light sheet, and the pin shrinks out in frame 11 instead of popping. The spawn ring in frame 3 is still a thin double hairline on the light sheet; it is minor.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

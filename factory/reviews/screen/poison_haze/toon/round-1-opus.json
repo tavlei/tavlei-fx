@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:22:26.619Z",
+  "critic": "opus",
+  "fxHash": "a5a9bace5b085c03f6a34e4a627a40548f24e791133901b6f40379ca2adc7bde",
+  "key": {
+    "id": "screen/poison_haze",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/poison_haze",
+    "fixes": [
+      {
+        "change": "All four bubbles vanish together in frame 6 leaving 1-2 px white specks, then return at full size in frame 7: desync the bubble lifetimes/start offsets so at most one or two bubbles pop per frame, and pop each one with a hard scale-down to 0 instead of leaving dissolve specks.",
+        "criterion": "technical",
+        "layer": "bubbles"
+      },
+      {
+        "change": "Bubbles sit at the same four fixed screen spots in every frame (1-11) like rivets: randomize spawn positions along the vignette band and add a slow drift/rise so the haze breathes.",
+        "criterion": "timing_weight",
+        "layer": "bubbles"
+      },
+      {
+        "change": "The lobed leaves are one flat mid-light band over a darker band with no clear brightest focus besides the bubbles (frames 1-11): add a lighter inner edge band on the leaf tips so value steps up toward the screen edge, and keep the neutral element visibly tinted rather than plain grey.",
+        "criterion": "value_colour",
+        "layer": "vignette"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "Clear toon vignette on both backgrounds, but in frame 6 every bubble disappears at once leaving tiny specks and returns in frame 7. Bubbles stay at identical positions in frames 1-11, so the loop reads static. Frame 12 is the outro end (empty), not a loop artefact.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

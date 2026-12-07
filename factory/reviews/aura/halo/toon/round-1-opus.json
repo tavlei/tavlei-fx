@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:40:25.831Z",
+  "critic": "opus",
+  "fxHash": "f61a54a30a6531def7dcc898ca1c2e24fcc99ddebdbfde2b21e3248f0f4e5563",
+  "key": {
+    "id": "aura/halo",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/halo",
+    "fixes": [
+      {
+        "change": "Each cycle the halo collapses to a tiny ring (frame 12) and pops back (frame 1); for a looping aura keep the ring at steady size and pulse scale within about +-15% so nothing vanishes at the seam.",
+        "criterion": "timing_weight",
+        "layer": "halo ring (loop)"
+      },
+      {
+        "change": "The ground glow (frames 2-11) is a smooth, almost invisible gradient blob; replace it with a flat 2-band ground disc at low alpha, or remove it and add a second slow-rotating thin ring or orbiting motes.",
+        "criterion": "layering_richness",
+        "layer": "ground glow"
+      },
+      {
+        "change": "Frame 12 to 1 is a collapse-and-reappear jump in size; make the loop continuous (see the timing fix).",
+        "criterion": "technical",
+        "layer": "halo ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The halo ring with stacked echo rings and sparkles reads clearly on dark and light (frames 2-11). The loop collapses to a tiny ring in frame 12 and restarts small in frame 1, so the aura vanishes each cycle. The ground glow under it is a smooth gradient that barely shows (frames 2-11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

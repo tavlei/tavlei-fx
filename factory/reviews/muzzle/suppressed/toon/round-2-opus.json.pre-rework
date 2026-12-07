@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:21:51.166Z",
+  "critic": "opus",
+  "fxHash": "ec43375371b39708c86f45c722f197ff6384fb9acce3c8585cd081385605e519",
+  "key": {
+    "id": "muzzle/suppressed",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/suppressed",
+    "fixes": [
+      {
+        "change": "Replace the crescents with short wavy heat lines or a small 2-band ripple near the muzzle that fade by f5",
+        "criterion": "style_fidelity",
+        "layer": "shimmer"
+      },
+      {
+        "change": "Give f1 a small forward-pointing flash (short cone) instead of the round flower",
+        "criterion": "readability",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Quiet now: tiny flash (f1-f2) and a small puff (f3-f8). But the gas wisps are two thin crescents that rise and hold (f3-f8), reading as moons or claws, not shimmer, and they are the largest shapes from f6 on. The flash is a 30 px flower with no direction (f1), so the shot itself barely reads.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

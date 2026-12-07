@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:40:21.802Z",
+  "critic": "opus",
+  "fxHash": "8133d10d1992b627d6e0b259e738d62a47a1b4c075561ff7f9a07206140128c1",
+  "key": {
+    "id": "muzzle/laser",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/laser",
+    "fixes": [
+      {
+        "change": "After the flash the disc turns into a flat orange plate (frame 5) and on light becomes a grey translucent disc (frame 6), i.e. an alpha fade on a soft disc; shrink-out the disc over frames 5-6 at full opacity instead of fading alpha.",
+        "criterion": "technical",
+        "layer": "muzzle disc (frames 5-6)"
+      },
+      {
+        "change": "Frame 5 the disc loses its pale core and becomes one mid-orange band that outweighs the beam; keep a 2-band core (pale centre, orange rim) until it shrinks, and drop the disc's value below the beam.",
+        "criterion": "value_colour",
+        "layer": "muzzle disc"
+      },
+      {
+        "change": "The laser beam is only a short cone in frames 3-4 and is gone by frame 5; lengthen it about 2x and hold it 1-2 frames longer as a hard-banded beam so the effect reads as a laser rather than a generic muzzle pop.",
+        "criterion": "layering_richness",
+        "layer": "beam cone"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Frames 2-4 read well: star flash in a ringed disc with a cone, outlined on light. Frame 5 drops to a flat orange plate plus side ring and frame 6 on light shows a grey see-through disc, a soft-alpha fade. Embers in frames 7-10 are fine; lightning variant matches.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

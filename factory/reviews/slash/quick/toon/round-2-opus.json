@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:59:16.886Z",
+  "critic": "opus",
+  "fxHash": "207dfedfbc21c84e30926d4d00c0a03acbee37468ae4f409691cb91bc65fbcfa",
+  "key": {
+    "id": "slash/quick",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/quick",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-1 fixes met: the impact now has a small ring, star burst and sparks (5-8), the telegraph arc (1-2) reads on both rigs, and the puff is outlined and shrinks out (9-12). Minor: the ring-with-star in 5-6 is a little badge-like but lasts 2 frames.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

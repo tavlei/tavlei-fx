@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:56:01.537Z",
+  "critic": "opus",
+  "fxHash": "48980f387820958fab531949fac95e611797430bde7469c17366e39a7ea43c65",
+  "key": {
+    "id": "dash/roll",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "dash/roll",
+    "fixes": [
+      {
+        "change": "Frames 8->9: the crescent and star at full shape in frame 8 are gone in frame 9; shrink and fade them over 2 frames. The white-mass problem is fixed: values now read as cream/ochre bands.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Frame 7 and 12: the dust trail breaks into scattered small dots; use fewer, larger lobed puffs that fade in place, no single-pixel specks.",
+        "criterion": "technical",
+        "layer": "dust"
+      },
+      {
+        "change": "The speed lines on the crescents (frames 3-7) are hairline and vanish on light; thicken them to 2-3 px equivalent bands or drop them.",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 7,
+    "notes": "No longer a white mass: tumbling crescents (frames 3-7) and the star flash (7) read on both backgrounds with good value order. The crescent and star vanish between frames 8 and 9, and the dust trail turns to specks (frames 7, 12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

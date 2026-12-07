@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:59:14.503Z",
+  "critic": "opus",
+  "fxHash": "ae7cbd2f27aa3ce030cef60777fed6ac6cfbf190d6b8470fecb24ad7b68033f7",
+  "key": {
+    "id": "slash/chop",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/chop",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 fixes met: the blade is a clean tapered crescent (3-6) with no kink, the frame-4 flash is a plain warm-white star, and the slash stays inside the frame. Dust in 7-11 is outlined on light and shrinks to specks, and the blade drops to brown as an outro (7-9).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:22:49.915Z",
+  "critic": "opus",
+  "fxHash": "148c26099fb8900c9e500caa99f0856030d0b37992f0959d8c22d18c03103536",
+  "key": {
+    "id": "world_ui/move_order",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/move_order",
+    "fixes": [
+      {
+        "change": "The large ring disappears completely between frames 8 and 9 in one step: fade it by stepped bands or shrink it over 2-3 frames; on the light sheet frame 8 also shows a soft blurred ring edge.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "The pin outlives the ring by four frames (9-12) and shrinks to a speck in frame 12: end the pin with a short squash then hard scale to 0 within 2 frames, closer to the ring's end.",
+        "criterion": "timing_weight",
+        "layer": "pin"
+      },
+      {
+        "change": "The spawn ring in frame 3 is a hairline double ring on the light sheet: thicken it to a bold band matching the toon outline.",
+        "criterion": "layering_richness",
+        "layer": "impact_ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The drop pin and expanding ring read clearly as a move order on both backgrounds with a good land beat in frames 3-4. The big ring vanishes in one frame (8 to 9) and the pin dwindles to a speck in frame 12.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

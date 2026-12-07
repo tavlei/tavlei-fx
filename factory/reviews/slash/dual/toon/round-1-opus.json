@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:15:37.852Z",
+  "critic": "opus",
+  "fxHash": "00ad3c2b39a632482932c5fbcde917df7d9ab4685ae77fd14e3ea44e30d2bd60",
+  "key": {
+    "id": "slash/dual",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/dual",
+    "fixes": [
+      {
+        "change": "Frames 2-3: the upper slash is present in frame 2 and gone in frame 3, then a full upper crescent is back in frame 4: a one-frame vanish. Keep the first swing alive (shrinking its tail) until the second crescent overlaps it, or offset the second swing's spawn so the upper arc is continuous.",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Frame 5: the second flash is a flat orange-yellow disc with a dark outline and busy shapes inside; it reads as a badge or coin, and its centre is not the brightest value. Make the second flash a warm-white star (like frame 3) with at most one thin ring, no filled disc, and keep it 1-2 frames.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "Frame 4-5: the circle-plus-four-point-star flash repeats on both hits and reads as a compass/emblem logo. Drop the enclosing ring on the flash or replace it with an open burst of 4-6 spikes.",
+        "criterion": "readability",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The X-shaped double crescent (frames 4-7) reads as a dual slash and shrinks out well into lobed smoke (8-12). But the upper slash vanishes for one frame (2 to 3), and the frame-5 flash is a filled orange disc with an outline that reads as a badge and is not the brightest value.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
