@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:15:55.712Z",
+  "critic": "opus",
+  "fxHash": "001805066ef170fc31b33d5b3a0385d0a832555f89be9de7c22127c843125401",
+  "key": {
+    "id": "dash/charge",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "dash/charge",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Round 1 fix landed: the crescent and fireball now shrink and darken over frames 9-10 instead of popping, and the smoke is gone by frame 11. The white-hot crescent at frame 6 is the brightest value on both backgrounds. On the light bg the dying crescent and fireball turn grey-pink at frame 10, and frames 11-12 are empty, both minor.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -66,8 +66,8 @@ jobs:
       id: dash/charge
       style: toon
     renderedHash: 001805066ef170fc31b33d5b3a0385d0a832555f89be9de7c22127c843125401
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - summon/elemental_form:fire:toon:damage
       - summon/elemental_form:earth:toon:damage
@@ -132,8 +132,8 @@ jobs:
       id: weather/heat_haze
       style: toon
     renderedHash: 1373b37b784c82f34e55a0bd9081bd15aaad62f1db26ae1af434afa2b69657e7
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - pickup/powerup:lightning:toon:idle
       - pickup/powerup:neutral:toon:idle
@@ -198,8 +198,8 @@ jobs:
       id: aura/wisps
       style: toon
     renderedHash: a7745d3a568acbbb8dc95186829401cbf598609afa9d59c2fa4bbc9608d328bb
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - heal/revive:holy:toon:game_changer
       - heal/revive:nature:toon:game_changer
@@ -264,8 +264,8 @@ jobs:
       id: heal/potion
       style: toon
     renderedHash: 1460431385677afeb8f53d36e7e090ea9eb67eb7232b5af46b4df3df9fe6d963
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - spawn/dig_out:earth:toon:basic
     checks:
@@ -296,8 +296,8 @@ jobs:
       id: spawn/dig_out
       style: toon
     renderedHash: 75a70eb28e1e78c4a17951a8f833c5714f51655d5298931ca9460d6402a33cc5
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - death/crumble:earth:toon:basic
       - death/crumble:neutral:toon:basic
@@ -329,7 +329,7 @@ jobs:
       id: death/crumble
       style: toon
     renderedHash: c7a8d9c1a0c27a548f899176cdf1d71499c4a4d466463fadaf903207e387d3f0
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: toon
