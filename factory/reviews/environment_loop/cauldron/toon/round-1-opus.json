@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:31:24.849Z",
+  "critic": "opus",
+  "fxHash": "0e8d7995cd98fd3237d6cc6eda1192c688cd4a249fa98f328afdf075384ebed3",
+  "key": {
+    "id": "environment_loop/cauldron",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/cauldron",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Bowl, banded liquid, ring bubbles and lobed puffs read on both backgrounds (frames 3, 7, 12); poison and water match. Frame 1 is a cold start (pale flat liquid, no smoke) that never recurs, and the pastel smoke is low-contrast on the light sheet (frames 4, 9), but nothing pops or vanishes in one frame.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

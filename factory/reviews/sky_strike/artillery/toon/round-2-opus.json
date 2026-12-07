@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:17:18.756Z",
+  "critic": "opus",
+  "fxHash": "d4ea25351f79e1ad4004f88e10d3a56c066cad66ad5f096228a32c5e21b4dee4",
+  "key": {
+    "id": "sky_strike/artillery",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/artillery",
+    "fixes": [
+      {
+        "change": "the large smoke cloud on frame 11 is gone by frame 12; fade it over the last 2 frames",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "the scorch decals still sit at different heights (frames 11-12, two stacked vertically); place them on one ground line",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "only 2 shell streaks for 4 markers (frames 4-5); one streak per marker",
+        "criterion": "layering_richness",
+        "layer": "anticipation"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Ground ring markers (frames 2-4) and outlined fireballs (frames 5-8) now read on both backgrounds and fill the frame. But the big smoke cloud on frame 11 is gone by frame 12, and the scorch decals still stack at different heights (frames 11-12). Only 2 shell streaks for 4 markers (frames 4-5).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

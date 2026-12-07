@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:01:30.262Z",
+  "critic": "opus",
+  "fxHash": "12d455f6787698f00e70d82af3eecae1f961f27f0fe4d2e0aed2ed3012713f7a",
+  "key": {
+    "id": "cast/ground_gather",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/ground_gather",
+    "fixes": [
+      {
+        "change": "make the debris visibly converge to the centre: on frames 2-8 rocks drift up and outward, so nothing gathers",
+        "criterion": "timing_weight",
+        "layer": null
+      },
+      {
+        "change": "the large ring collapses to the small central burst between frames 8 and 9 (jump); shrink it over 2-3 frames",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "the spike cluster on frame 11 hangs ~150 px above the smoke with nothing under it; anchor it to the burst or kill it earlier",
+        "criterion": "technical",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Ring, rocks and puffs read on both backgrounds (frames 2-8) and the frame 9-10 star burst peaks clearly. But the rocks scatter outward instead of gathering (frames 2-8), the ring jumps from full size to the small burst between frames 8 and 9, and the spike cluster on frame 11 hangs in the air above the smoke.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

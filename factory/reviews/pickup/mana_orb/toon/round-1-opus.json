@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:31:32.114Z",
+  "critic": "opus",
+  "fxHash": "77da62f31b7f68a53b3fd05a712392877eaefcdc054fedab2c9b5210131a0641",
+  "key": {
+    "id": "pickup/mana_orb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/mana_orb",
+    "fixes": [
+      {
+        "change": "In frames 2-3 a teardrop and a cluster of streaks hang far above the orb (about 1.5 orb heights away), detached from it, so they read as a separate object. Spawn them on the orb (falling into it or rising from its top edge) or drop them.",
+        "criterion": "technical",
+        "layer": "spawn streaks"
+      },
+      {
+        "change": "The idle loop (frames 4-12) is a small orb with a swirl and 1-3 tiny sparkles; add a slow orbiting ring or 3-5 larger rising stars so the pickup reads at gameplay distance and invites a grab.",
+        "criterion": "layering_richness",
+        "layer": "sparks / glow"
+      },
+      {
+        "change": "Frame 1 is a large flat disc with no core band that snaps down to a smaller orb in frame 2; keep the scale pop but with the same banded core (bright centre) so it reads as the same orb.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Frames 4-12 hold a clean banded orb with a bright core and swirl on both sheets (arcane and water), and the loop seam is seamless. The spawn is odd: a flat oversized disc in frame 1 and streaks floating detached above the orb in frames 2-3; the idle orb is small and sparse.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

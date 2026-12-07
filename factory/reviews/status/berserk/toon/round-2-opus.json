@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:06:04.809Z",
+  "critic": "opus",
+  "fxHash": "5f4387299128246376f8a18c49a7fe725bc1cea26595a253dd65268099f88a8d",
+  "key": {
+    "id": "status/berserk",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/berserk",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Now reads as a flame aura around an empty body slot (frames 2-10) with onset burst and ground ring (1-2) and a gradual thinning outro (11-12), on both sheets; the maroon band is down to an outline. Minor: flames read as separate beaded teardrops, the interior has a soft dark-red glow (frames 4-10), and a smoke puff appears inside the top in frame 12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

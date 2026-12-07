@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:17:20.903Z",
+  "critic": "opus",
+  "fxHash": "ea5891104ff3c7c9d8d2c8d63ea39f34761cd5afa852422bcdb93b63f1df41cb",
+  "key": {
+    "id": "weapon_trail/smoke_trail",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/smoke_trail",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The head star now stays on the flame tip (frames 2-7) and frame 1 opens with an outlined star, so nothing hangs in the air. Lobed outlined smoke arc reads on both backgrounds (frames 5-11) and dissipates last. The trail smoke is still one even sausage of identical puffs (frames 6-9).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
