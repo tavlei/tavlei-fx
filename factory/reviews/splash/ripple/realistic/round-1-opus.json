@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.691Z",
+  "critic": "opus",
+  "fxHash": "404b7d5e068f213bd12c939c35447052f03f49cc5ed9be4cad67e219b8c654cc",
+  "key": {
+    "id": "splash/ripple",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/ripple",
+    "fixes": [
+      {
+        "change": "Desaturate the electric blue ripple fill (f2-f8) toward dark water with white highlight crests",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the bright white glowing ring (f2-f6) with thin specular crests on each ripple",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "Add a few small droplets that splash up at the centre (f1-f3)",
+        "criterion": "layering_richness",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "Concentric blue ripples spread with a white glowing ring riding over them (f1-f7) and fade by f10; the ripple motion reads. The fill is a saturated glowing blue, the white ring is gamey, there are no droplets, and on the light bg the ripples are pale blue lines (f2-f8).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
