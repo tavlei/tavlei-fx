@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:17:17.697Z",
+  "critic": "opus",
+  "fxHash": "d7d8b1f2afed7084df14ef59612c7845b5cbeeba6cafdcd09affd6f2c6f88e61",
+  "key": {
+    "id": "sky_strike/arrow_rain",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/arrow_rain",
+    "fixes": [
+      {
+        "change": "the smoke fades as overlapping translucent circles (frames 10-12, very visible on light); dissolve it with a stepped mask, keep each puff flat",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "the inner telegraph ring is a pale pink ghost on light on frame 1, and the outer ring fades to near-invisible on light by frame 8",
+        "criterion": "readability",
+        "layer": "anticipation"
+      },
+      {
+        "change": "the arrows vanish under the smoke on frame 9; leave a few stuck shafts in the ground through frame 10",
+        "criterion": "layering_richness",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Much better: a bright ground ring telegraph (frames 1-5), the volley landing inside it (frames 6-8), and a smoke column (frames 8-9). The smoke then fades as overlapping translucent circles (frames 10-12), which breaks the toon flat-band look, very visible on light. The inner ring on frame 1 and the outer ring by frame 8 are near-invisible on light.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

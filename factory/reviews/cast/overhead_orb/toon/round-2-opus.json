@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:17:13.350Z",
+  "critic": "opus",
+  "fxHash": "4e1d32ac3983e33372bad3915f37d9d3be55970f74c7c31e6121d38203667a09",
+  "key": {
+    "id": "cast/overhead_orb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/overhead_orb",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Fixed: the release star now shrinks over frames 10-12, the ring keeps its tilt through frames 10-11, and drips start at the orb (frames 3-8). The banded orb with ring grows clearly (frames 2-8) and reads on both backgrounds. On light the frame 11 ring is still a washed grey-pink.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

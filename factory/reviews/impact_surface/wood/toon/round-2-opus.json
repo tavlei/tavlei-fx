@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:17:15.551Z",
+  "critic": "opus",
+  "fxHash": "f4bda89808fb930d85f90541555e1213f9adec008bc5d37f32e8b73e73296f69",
+  "key": {
+    "id": "impact_surface/wood",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/wood",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Changed since round 1: the smoke diamond is gone (frames 9-12) and the ring keeps a dark band on light up to frame 3. Star flash (frame 1), ring + lobed puff (frames 2-5) and staggered dissipation read on both backgrounds. Still weak on wood identity (only brown slivers, frames 3-6) and the ring is a faint ghost on light by frame 5.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
