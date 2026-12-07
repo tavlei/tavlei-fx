@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:15:23.210Z",
+  "critic": "opus",
+  "fxHash": "2b603a4e9061f935b43cb61804f54841c15f28f81fc7f703a55f4e68396ebe06",
+  "key": {
+    "id": "impact_surface/sand",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/sand",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "Earth element: clear flash (frame 1), spray spikes and lobed puffs (frames 3-6), ring of puffs and a shrinking decal (frames 7-12); reads on both backgrounds. Puff rims look slightly soft on the dark neutral render (frames 4-6) but the earth default is hard-edged.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

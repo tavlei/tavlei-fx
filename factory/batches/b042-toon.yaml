@@ -28,13 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: pickup/weapon_drop
       style: toon
     renderedHash: daf45555980e4e3080720b406cfd43a845b242f0ae4f39de76c4a0d17d80ad2d
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - celebration/sparkler:fire:toon:damage
     checks:
@@ -60,12 +60,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: celebration/sparkler
       style: toon
     renderedHash: 00088b330bdae184eb6aa5822aa19767008bb71fa5bd3821bfc23bb3e0c64661
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - screen/static:lightning:toon:basic
       - screen/static:tech:toon:basic
@@ -92,12 +93,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: screen/static
       style: toon
     renderedHash: aab1519297cec30e512c37b2af3c43d2b0171c7cebf6d4d9015c40247e981ea8
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact_surface/mud:earth:toon:basic
       - impact_surface/mud:water:toon:basic
@@ -124,12 +126,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact_surface/mud
       style: toon
     renderedHash: f930dcad6799cfd3e7e6e6a70af4a5cea3b9289cfbcdc5116936438d3bcf8877
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - impact_surface/sand:earth:toon:basic
     checks:
@@ -155,12 +158,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact_surface/sand
       style: toon
     renderedHash: 2b603a4e9061f935b43cb61804f54841c15f28f81fc7f703a55f4e68396ebe06
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - impact_surface/foliage:nature:toon:basic
     checks:
@@ -186,12 +190,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact_surface/foliage
       style: toon
     renderedHash: 48966bdabc0d1a7ee8b88a9952c46aed8b065d3308d88ea4a3bb9bf20c2cd955
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact_surface/liquid:water:toon:basic
     checks:
@@ -217,12 +222,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact_surface/liquid
       style: toon
     renderedHash: 75364ed8dfc4c2b640472e4cecb0f2f774b929a819020b871825d05eb1efc239
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - cast/whirl:water:toon:basic
       - cast/whirl:wind:toon:basic
@@ -249,12 +255,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: cast/whirl
       style: toon
     renderedHash: ee19565f1e104718faefae5cbe87ce23958bd63d48941d320b15d712b3b54b7e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - cone/spore:nature:toon:damage
       - cone/spore:poison:toon:damage
@@ -281,12 +288,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: cone/spore
       style: toon
     renderedHash: f2ac1ce3db388e7f8bdba9efcabffbe8bab82a6c6947bf610d1597ff81beb497
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - cone/steam_jet:water:toon:damage
     checks:
@@ -312,11 +320,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: cone/steam_jet
       style: toon
     renderedHash: d4acae3a9a34ef22dad09f7fe93aa7d8217a3c63e35628aaccc09b30fa60efee
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon
