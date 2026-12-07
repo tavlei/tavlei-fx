@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:13:12.967Z",
+  "critic": "opus",
+  "fxHash": "a2858ef2a9b134e14090cf4077aa252b7ed5fb06301a0cf55ccd53c2f3e88227",
+  "key": {
+    "id": "smoke_cloud/exhaust",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/exhaust",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Lobed puffs with flat bands and outline read on both backgrounds; burst in 2-3, stretch in 5-8 and shrink-out in 9-12 give clear timing. Minor: the dark outline is heavy on new puffs in 2,5,6 and absent in 4,7, and the star in 1 is barely visible on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

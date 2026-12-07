@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:59:03.178Z",
+  "critic": "opus",
+  "fxHash": "9372aba8ebd1d9b91e284f5c4f023ed8e1dbc057776bb4285ef2681ef2c53997",
+  "key": {
+    "id": "environment_loop/dust_motes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/dust_motes",
+    "fixes": [
+      {
+        "change": "Dark sheet, frames 1-12: the shaft is now a near-opaque tan/brown slab, so the amber motes have little contrast against it. Lower the shaft's look on dark (about 0.2 instead of the current heavy fill) while keeping the light-background band, so the motes are clearly the brightest values.",
+        "criterion": "value_colour",
+        "layer": "glow"
+      },
+      {
+        "change": "Frames 1-12: the mote fill (amber) is close to the shaft band value; raise the mote core one band toward warm white so the motes read as the focal points.",
+        "criterion": "value_colour",
+        "layer": "sparks"
+      },
+      {
+        "change": "Frames 1-12: a hard pale-grey line runs down both shaft edges; drop the edge line or make it a dark band so it does not read as a wireframe edge.",
+        "criterion": "technical",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "On light the shaft now reads as a banded cone and the motes have an amber fill (1-12), which fixes round 2. On dark the shaft became a heavy brown slab and the motes lose contrast against it (1-12). Pale edge lines along the shaft show in every frame.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

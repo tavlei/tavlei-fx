@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:41:29.183Z",
+  "critic": "opus",
+  "fxHash": "e396bc52fdf2697fcf626b21661d2ad85d8b3a5d057782e335ccd53c32861658",
+  "key": {
+    "id": "status/armor_break",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/armor_break",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Larger lobed smoke in 3-5 and the crack closing with a scale-out in 10-11 fix round 1. Plates with a dark outline read on both backgrounds. Minor: a few small shards still drift as 4-8 px triangles in 6-7 and 12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

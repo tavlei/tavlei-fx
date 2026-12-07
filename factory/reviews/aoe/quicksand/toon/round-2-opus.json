@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:41:20.770Z",
+  "critic": "opus",
+  "fxHash": "29d75d787c281c9d3436a8de87618561ca2a1b38be2470806f2edbf71054527a",
+  "key": {
+    "id": "aoe/quicksand",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/quicksand",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Spiral bands are flat now and the pit collapses over 10-12 instead of one frame. Telegraph 1-2, burst 3 and lobed sand puffs 4-10 read on both backgrounds. Minor: a few-pixel hole shows the background at the spiral centre in 4-9 (white dot on light), and the spiral appears at full size in 4.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

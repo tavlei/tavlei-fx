@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:41:27.539Z",
+  "critic": "opus",
+  "fxHash": "065d4c6c305f357a7b17d7fba3b81b53dcb30e91da4cd72e11420831b85f705d",
+  "key": {
+    "id": "screen/heat_distortion",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/heat_distortion",
+    "fixes": [
+      {
+        "change": "Frame 11 to 12: the flame frame still drops from almost full (11) to a few tongue tips (12) in one frame. Retract the corners and bottom tongues over frames 10-12 (scale toward the screen edge in steps), so 11 is at most about two thirds.",
+        "criterion": "technical",
+        "layer": "vignette"
+      },
+      {
+        "change": "Light sheet, frames 6-12: the older heat lines turn pale pink and nearly vanish; keep their outro one band darker (a muted rust, not pink) so they still read on light.",
+        "criterion": "readability",
+        "layer": "heat_lines"
+      },
+      {
+        "change": "Frames 1-2: tongues grow in, but the corner flames appear at full size in 2; give the corners the same short grow-in with overshoot.",
+        "criterion": "timing_weight",
+        "layer": "flames"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Thicker heat lines and a grow-in of the bottom tongues in 1 improve on round 1. The flame frame still vanishes in one step from 11 to 12. On light, the outro heat lines are pale pink and near-invisible in 6-12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
