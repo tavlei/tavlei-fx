@@ -1,12 +1,13 @@
 // slash/overhead, realistic (physical, fire): one vertical top-down chop that ends in the ground. The blade sweeps a
 // wide arc round the attacker's shoulder: from high above and behind, over the front and down into the ground at the
-// strike point. The sweep is a motion-blur smear with body width (crescent meshes with a procedural smear texture: a
-// white-hot blade edge on the outer rim, a streaky body fading inward, brighter toward the head), laid in three
-// overlapping pieces born one after another so the arc travels down, then held for a beat as one full smear that
-// erodes. Under it a darker element body a little wider than the smear keeps it readable on a light background; behind
-// it an air-distortion wake (heat-haze refraction on the arc). At contact a flash stretched flat along the ground
-// (never a disc), a dust kick of stretched, noise-eroded dust thrown forward and back, angular rock chips (procedural
-// chip atlas) arcing out under gravity and bouncing, a dark bite in the ground and one eroded dust plume that rises,
+// strike point. The sweep is a motion-blurred arc with body width (crescent meshes with a procedural tapered smear: a
+// white-hot blade edge on the outer rim over a streaky, noise-eroded body, the band thinning and fading toward both
+// tips, brighter toward the head; never a filled lens), laid in three overlapping pieces born one after another so the
+// arc travels down, then held for a beat as one full smear that erodes. Under it a darker tapered body a little wider
+// than the smear keeps it readable on a light background; behind it an air-distortion wake (heat-haze refraction on
+// the arc). At contact an irregular burst (hot core, ragged tongues longer along the ground; never a bar or a disc), a
+// dust kick of stretched, noise-eroded dust thrown forward and back, angular rock chips (procedural chip atlas) arcing
+// out under gravity and bouncing, a dark bite in the ground and one eroded dust plume that rises,
 // spreads and drifts off. Physical adds metal sparks skidding low along the ground. Fire adds a blackbody flame lick
 // spread along the ground at the bite, embers that rise and drift, a glowing scorch that cools and grey-brown soot.
 // A layer that belongs to the other element is fully transparent. All emitters sit on the target (the arc on a carrier
@@ -44,7 +45,7 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   sparks: (p) => g([0, p.spark[0], 1], [0.25, p.spark[1], 1], [0.6, p.spark[2], 1], [1, p.spark[3], 0]),
   chips: () => g([0, '#b8a898', 1], [0.85, '#8a7a6a', 1], [1, '#8a7a6a', 0]),
   kick: (p) => g([0, p.smoke[1], 0.8], [0.2, p.smoke[1], 0.7], [0.55, p.smoke[0], 0.4], [1, p.smoke[0], 0]),
-  plume: (p) => g([0, p.smoke[1], 0], [0.12, p.smoke[1], 0.75], [0.5, p.smoke[0], 0.5], [1, p.smoke[0], 0]),
+  plume: (p) => g([0, p.smoke[1], 0], [0.12, p.smoke[1], 0.9], [0.5, p.smoke[0], 0.7], [1, p.smoke[0], 0]),
   lick: () => g([0, '#fff6e0', 1], [0.2, '#ffd27a', 0.9], [0.5, '#e8742a', 0.6], [1, '#7a2a14', 0]),
   embers: () => g([0, '#fff6e0', 1], [0.2, '#ffd27a', 1], [0.5, '#e8742a', 1], [0.8, '#8a3014', 0.9], [1, '#4a1a0c', 0]),
   glow_scorch: () => g([0, '#ffe2a8', 0], [0.05, '#ffb050', 0.8], [0.35, '#d0561a', 0.5], [1, '#5a1c0e', 0]),
@@ -62,14 +63,19 @@ const R = r3(Math.hypot(PIVOT[0], PIVOT[1]));
  * strike point, so the smear is still wide where it bites the ground). */
 const START = 108;
 const END = r3((Math.atan2(-PIVOT[1], -PIVOT[0]) * 180) / Math.PI - 6);
-const SMEAR = { file: 'textures/procedural/slash_smear.png' } as const;
+/** Tapered smear and its darker body (tools/textures/procedural/slash_taper.py): a band along the crescent's outer edge
+ * that thins and fades toward both tips, so the sweep is a motion-blurred arc, never a filled lens. */
+const SMEAR = { file: 'textures/procedural/slash_taper.png' } as const;
+const BODY = { file: 'textures/procedural/slash_taper_body.png' } as const;
 const BAND = { file: 'textures/procedural/slash_band.png' } as const;
+/** Contact flash: a hot core inside an irregular burst of ragged tongues, longer along x (slash_taper.py). */
+const BURST = { file: 'textures/procedural/contact_burst.png' } as const;
 /** A narrow soft band near a crescent's outer edge (tools/textures/procedural/lash_band.py). */
 const LASH = { file: 'textures/procedural/lash_band.png' } as const;
 
 /** A crescent on the pivot spanning screen angles from a down to b (clockwise). The mesh's u runs clockwise in this
  * rotation, so its u = 1 end (the smear's bright head) is the leading end of the sweep. */
-const arc = (id: string, look: string, a: number, b: number, t: number, life: number, radius: number, width: number, tex: typeof SMEAR | typeof BAND | typeof LASH, blend: 'additive' | 'alpha', intensity: number, material?: string, order?: number): Layer => ({
+const arc = (id: string, look: string, a: number, b: number, t: number, life: number, radius: number, width: number, tex: typeof SMEAR | typeof BODY | typeof BAND | typeof LASH, blend: 'additive' | 'alpha', intensity: number, material?: string, order?: number): Layer => ({
   sub: true, at: t, id, look, anchor: 'target', ...once(0), lifetime: life, size: 1,
   rotation3d: [90, r3((a + b) / 2), 0], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
   sizeOverLifetime: [[0, 1], [1, 1.02]],
@@ -89,8 +95,8 @@ const ARC_SUBS: Layer[] = [
   // the air-distortion wake: a wide band on the inside of the arc, refracting
   arc('wake', 'haze', START, END, 0.12, 0.5, R - 0.08, 0.95, BAND, 'alpha', 1, 'heat_haze'),
   // the dark body, a little wider than the smear on both sides: a dark outer rim on light backgrounds
-  arc('body_a', 'body', START, 40, 0.02, 0.17, R + 0.05, W + 0.12, BAND, 'alpha', 1),
-  arc('body', 'body', START, END, 0.12, 0.29, R + 0.05, W + 0.16, BAND, 'alpha', 1),
+  arc('body_a', 'body', START, 40, 0.02, 0.17, R + 0.03, W * 0.85, BODY, 'alpha', 1),
+  arc('body', 'body', START, END, 0.12, 0.27, R + 0.03, W * 0.95, BODY, 'alpha', 1),
   // the sweep in three overlapping pieces, each born as the blade passes, each brightest at its head, then the full
   // smear held a beat as it fades (the element's ramp on the texture's alpha gives the value)
   arc('piece_a', 'piece', START, 48, 0.02, 0.14, R, W * 0.8, SMEAR, 'alpha', 1.2, 'smear'),
@@ -104,15 +110,6 @@ const ARC_SUBS: Layer[] = [
 ];
 
 const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
-const GFLASH = { file: 'textures/procedural/ground_flash_a.png' } as const;
-/** Held streaks drift this slowly (units/s) with a long stretch: FXIR length = size + speed x stretch. */
-const CREEP = 0.06;
-const held = (id: string, look: string, away: V3, len: number, size: number, life: number, t: number, intensity: number): Layer => ({
-  id, look, phase: 'impact', anchor: 'target', ...once(t), lifetime: life, size, shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-  velocity: [r3(-away[0] * CREEP), r3(-away[1] * CREEP), r3(-away[2] * CREEP)],
-  render: { mode: 'stretched', stretch: r3((len - size) / CREEP), texture: 'soft_circle', blend: 'additive', intensity },
-});
-
 const layers: Layer[] = [
   // ---- the bite in the ground: drawn under everything ----
   {
@@ -124,11 +121,6 @@ const layers: Layer[] = [
     id: 'scorch_glow', look: 'glow_scorch', only: 'fire', phase: 'impact', anchor: 'target', ...once(0.01), lifetime: 1.1, size: 0.55, rotation: [0, 360],
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.2, order: -1, material: 'bite' },
-  },
-  {
-    id: 'ground_flash', look: 'ground_flash', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.14, size: 1.5, rotation: [-8, 8],
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
-    render: { mode: 'horizontal', texture: GFLASH, blend: 'additive', intensity: 1.1, order: -1 },
   },
   // ---- the swing: a carrier flies to the pivot and drops the arc pieces there ----
   ...[...new Set(ARC_SUBS.map((l) => l.at!))].map((t, i): Layer => ({
@@ -155,9 +147,23 @@ const layers: Layer[] = [
     sizeOverLifetime: [[0, 0.45], [0.3, 1], [1, 1.7]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
   },
-  // ---- contact: a flash stretched flat along the ground, longer forward than back ----
-  held('flash_f', 'flash', [1, 0.02, 0], 1.1, 0.13, 0.08, 0, 1.8),
-  held('flash_b', 'flash', [-1, 0.03, 0], 0.7, 0.11, 0.07, 0, 1.6),
+  // ---- contact: an irregular burst (hot core, ragged tongues stretched along the ground) just above the bite ----
+  {
+    id: 'carrier_burst', look: 'carrier', phase: 'anticipation', anchor: 'target', ...once(r3(IMPACT - CARRY)), lifetime: CARRY, size: 0.01,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: [0, r3(0.1 / CARRY), 0],
+    subEmitters: ['burst', 'burst_core'].map((emitter) => ({ trigger: 'death' as const, emitter })),
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0 },
+  },
+  {
+    sub: true, id: 'burst', look: 'flash', anchor: 'target', ...once(0), lifetime: 0.1, size: 1.6, rotation: [-12, 12],
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.55], [0.25, 1], [1, 1.15]],
+    render: { mode: 'billboard', texture: BURST, blend: 'additive', intensity: 1.4 },
+  },
+  {
+    sub: true, id: 'burst_core', look: 'flash', anchor: 'target', ...once(0), lifetime: 0.07, size: 0.9, rotation: [150, 210],
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.9]],
+    render: { mode: 'billboard', texture: BURST, blend: 'additive', intensity: 2.4 },
+  },
   // ---- angular chips arcing out under gravity, bouncing and going ----
   ...([[1.6, 2.9, 0.2, 10, 0, 'chips_f'], [-1.2, 2.4, -0.2, 7, 0.01, 'chips_b']] as const).map(([vx, vy, vz, n, t, id]): Layer => ({
     id, look: 'chips', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: n + 2,
@@ -236,9 +242,9 @@ export default defineEffect({
     },
     dust_breakup: {
       nodes: [
-        { node: 'distortion', strength: 0.2, scale: 1.2, scroll: [0.02, 0.06] },
-        { node: 'noise', scale: 1.1, scroll: [0, 0.04], octaves: 2, seed: 3 },
-        { node: 'dissolve', from: 0, to: 0.5, edge: 0.01, edgeColor: '#5a4e42' },
+        { node: 'distortion', strength: 0.08, scale: 1.2, scroll: [0.02, 0.06] },
+        { node: 'noise', scale: 1.3, scroll: [0, 0.04], octaves: 3, seed: 3 },
+        { node: 'dissolve', from: 0, to: 0.4, edge: 0.03, edgeColor: '#5a4e42' },
         { node: 'soft', distance: 0.5 },
       ],
     },

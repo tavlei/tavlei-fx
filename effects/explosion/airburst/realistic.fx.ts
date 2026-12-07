@@ -23,7 +23,7 @@ const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
 /** Fire bits, alpha -> blackbody: thin rim soot, dark red, orange body, yellow, white-hot in the dense middle. */
 const FIRE_RAMP: Gradient = g([[0, '#100a08', 1], [0.08, '#2a140e', 1], [0.16, '#6e2410', 1], [0.26, '#c64c16', 1], [0.38, '#ff8a26', 1], [0.52, '#ffc256', 1], [0.68, '#ffeaa8', 1], [0.85, '#ffffff', 1]]);
 /** Smoke bits, noise -> grey-brown smoke: dark soot in the folds, lighter lit curls. */
-const SMOKE_RAMP: Gradient = g([[0, '#141110', 1], [0.3, '#2a2522', 1], [0.5, '#46403b', 1], [0.7, '#6a625a', 1], [0.9, '#948a80', 1], [1, '#aaa096', 1]]);
+const SMOKE_RAMP: Gradient = g([[0, '#2e2926', 1], [0.35, '#3c3631', 1], [0.6, '#544c46', 1], [0.85, '#6e655d', 1], [1, '#7e746b', 1]]);
 
 /** Burst height and the shell's flight: it darts up and fires the burst where it dies. */
 const H = 1.7;
@@ -36,6 +36,7 @@ const look = (p: Palette, el: 'fire' | 'physical'): Record<string, Gradient> => 
     tracer: g([[0, p[3], 0], [0.15, p[4], 0.9], [1, p[4], 1]]),
     // Fire bits: the material ramps on alpha, so alpha is the temperature: dense and hot at birth, cooling to soot.
     fireball: only(fire, g([[0, '#ffffff', 0], [0.05, '#ffffff', 1], [0.3, '#ffffff', 0.9], [0.6, '#ffffff', 0.62], [0.85, '#ffffff', 0.35], [1, '#ffffff', 0]])),
+    burst: only(fire, g([[0, '#fff2c8', 1], [0.3, p[3], 0.85], [0.7, p[2], 0.4], [1, p[1], 0]])),
     lobes: only(fire, g([[0, '#ffffff', 0], [0.06, '#ffffff', 0.95], [0.45, '#ffffff', 0.7], [0.8, '#ffffff', 0.35], [1, '#ffffff', 0]])),
     core: g([[0, '#ffffff', 1], [0.4, '#ffffff', 1], [0.75, '#ffffff', 0.85], [1, '#ffffff', 0]]),
     flash: g([[0, '#ffffff', 1], [0.4, p[4], 0.9], [1, p[3], 0]]),
@@ -87,28 +88,37 @@ const emitters: Emitter[] = [
   // Smoke mass: one lopsided boiling cloud that grows out of the fireball (the bits are born over 0.35 s, from the
   // middle out, so there is never a hole or a ring), drifts and shears downwind (+x) and sags, hanging for seconds.
   cloudBit('smoke', {
-    lifetime: [2.4, 3.1], speed: [0.05, 0.5], size: [0.5, 0.85], velocity: [0.25, -0.06, 0],
-    bursts: [{ time: 0.04, count: 7 }, { time: 0.14, count: 7 }, { time: 0.26, count: 6 }, { time: 0.38, count: 5 }],
-    shape: { type: 'sphere', radius: 0.35 }, sizeOverLifetime: [[0, 0.35], [0.2, 1], [1, 1.2]],
+    lifetime: [2.4, 3.1], speed: [0.05, 0.4], size: [0.95, 1.3], velocity: [0.32, 0.04, 0],
+    bursts: [{ time: 0.04, count: 5 }, { time: 0.14, count: 4 }, { time: 0.26, count: 3 }, { time: 0.38, count: 3 }],
+    shape: { type: 'sphere', radius: 0.3 }, sizeOverLifetime: [[0, 0.45], [0.2, 1], [1, 1.45]],
     noise: { strength: 0.12, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 },
   }, 'smoke', -1, 28),
   // A lower, darker tongue of smoke dragged down and back by the falling debris, so the mass is not symmetric.
   cloudBit('smoke_b', {
-    lifetime: [2.2, 2.8], speed: [0.1, 0.3], size: [0.4, 0.65], velocity: [-0.22, -0.25, 0.1],
-    bursts: [{ time: 0.1, count: 5 }, { time: 0.24, count: 4 }],
-    shape: { type: 'sphere', radius: 0.3 }, sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.6]],
-  }, 'smoke', -1, 10),
+    lifetime: [2.2, 2.8], speed: [0.05, 0.2], size: [1.0, 1.3], velocity: [-0.14, -0.14, 0.1],
+    bursts: [{ time: 0.1, count: 3 }, { time: 0.24, count: 3 }],
+    shape: { type: 'sphere', radius: 0.3 }, sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.5]],
+  }, 'smoke_b', -1, 8),
   // Fire: the fireball body, a dozen overlapping warped bits thrown out unevenly; each is white-yellow where it is dense
   // and soot at its eroded rim, and cools (its alpha falls) through orange to soot as it ages.
   cloudBit('fireball', {
-    lifetime: [0.6, 1.0], speed: [0.4, 1.4], size: [0.65, 1.05], velocity: [0.25, 0.3, 0],
-    bursts: [{ time: 0, count: 12 }, { time: 0.05, count: 6 }], shape: { type: 'sphere', radius: 0.3 },
-    sizeOverLifetime: [[0, 0.8], [0.12, 1], [1, 1.3]],
+    lifetime: [0.6, 1.0], speed: [0.3, 0.9], size: [1.35, 1.75], velocity: [0.2, 0.05, 0],
+    bursts: [{ time: 0, count: 8 }, { time: 0.04, count: 5 }], shape: { type: 'sphere', radius: 0.42 },
+    sizeOverLifetime: [[0, 0.9], [0.1, 1], [1, 1.25]],
   }, 'fire', 0, 20),
+  // Fire: the first burst, a few big hot bodies born at full size around the flash, so the fireball is large and
+  // ragged from its first frame; they cool fast and hand over to the fireball body.
+  {
+    id: 'burst', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 6, rotation: [0, 360],
+    lifetime: [0.2, 0.3], speed: [0.6, 1.3], size: [1.5, 2.0], bursts: [{ time: 0, count: 5 }],
+    shape: { type: 'sphere', radius: 0.35 }, space: 'world', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.75], [0.35, 1], [1, 1.1]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.2, material: 'burst', order: 1 },
+  },
   // Fire: a few tongues flung further out on one side, so the burst silhouette is ragged, not a ball.
   cloudBit('lobes', {
-    lifetime: [0.4, 0.7], speed: [1.6, 2.6], size: [0.3, 0.5], velocity: [0.6, 0.1, 0],
-    bursts: [{ time: 0, count: 5 }], shape: { type: 'sphere', radius: 0.15 },
+    lifetime: [0.4, 0.7], speed: [1.8, 2.8], size: [0.5, 0.8], velocity: [0.6, 0.1, 0],
+    bursts: [{ time: 0, count: 6 }], shape: { type: 'sphere', radius: 0.15 },
     sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.2]],
   }, 'fire', 0, 6),
   // Physical: the flak cloud, dense dark grey-tan bits punched out by the shell.
@@ -126,8 +136,8 @@ const emitters: Emitter[] = [
   },
   // Hot cores: small white-yellow knots inside the body, dying first (same alpha-ramped fire material, drawn on top).
   cloudBit('core', {
-    lifetime: [0.3, 0.55], speed: [0.2, 0.8], size: [0.45, 0.7], bursts: [{ time: 0, count: 7 }],
-    shape: { type: 'sphere', radius: 0.15 }, sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.7]],
+    lifetime: [0.3, 0.55], speed: [0.3, 0.9], size: [0.7, 1.0], bursts: [{ time: 0, count: 6 }],
+    shape: { type: 'sphere', radius: 0.2 }, sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.7]],
   }, 'fire', 1, 8),
   {
     // Flash: a few small noise-broken white-hot shards for one or two frames, not a disc.
@@ -200,28 +210,43 @@ export default defineEffect({
   elements: Object.fromEntries(Object.entries(GRADS).map(([k, v]) => [k, { gradients: v }])),
   materials: {
     cloud: { nodes: [
-      { node: 'distortion', strength: 0.14, scale: 0.9, scroll: [0, 0.1] },
-      { node: 'noise', scale: 0.7, scroll: [0, 0.05], octaves: 3, seed: 5 },
-      { node: 'dissolve', from: 0, to: 0.3, edge: 0.3, edgeColor: '#2a2220' },
+      { node: 'distortion', strength: 0.1, scale: 0.6, scroll: [0, 0.1] },
+      { node: 'noise', scale: 0.4, scroll: [0, 0.05], octaves: 2, seed: 5 },
+      { node: 'dissolve', from: 0, to: 0.3, edge: 0.3, edgeColor: '#ffd9a0' },
       { node: 'soft', distance: 0.4 },
     ] },
     // Fire bits: warped soft quads; the ramp reads their alpha (dense middle hot, thin rim soot), noise erodes the rim.
     fire: { nodes: [
-      { node: 'distortion', strength: 0.22, scale: 0.8, scroll: [0.05, 0.35] },
-      { node: 'noise', scale: 0.55, scroll: [0, 0.25], octaves: 3, seed: 11 },
+      { node: 'distortion', strength: 0.09, scale: 0.6, scroll: [0.05, 0.35] },
+      { node: 'noise', scale: 0.35, scroll: [0, 0.25], octaves: 2, seed: 11 },
       { node: 'ramp', input: 'alpha', gradient: FIRE_RAMP },
-      { node: 'dissolve', from: 0.02, to: 0.5, edge: 0.15, edgeColor: '#1c1410' },
+      { node: 'dissolve', from: 0.03, to: 0.28, edge: 0.22, edgeColor: '#5a1e0c' },
+      { node: 'soft', distance: 0.3 },
+    ] },
+    // Burst: additive hot light torn by coarse noise, so the first frames are a ragged hot core, never a disc.
+    burst: { nodes: [
+      { node: 'distortion', strength: 0.08, scale: 0.6, scroll: [0, 0.2] },
+      { node: 'noise', scale: 0.4, scroll: [0, 0.3], octaves: 3, seed: 41 },
+      { node: 'dissolve', from: 0.2, to: 0.55, edge: 0.25, edgeColor: '#ff8a26' },
       { node: 'soft', distance: 0.3 },
     ] },
     // Smoke bits: warped soft quads; the ramp reads the noise (lit curls and dark folds), the same noise eats the edges.
+    // Broad noise (about two folds per bit), a low-contrast ramp and an edge colour inside the ramp: no stamped detail.
     smoke: { nodes: [
-      { node: 'distortion', strength: 0.13, scale: 1.0, scroll: [0.04, 0.12] },
-      { node: 'noise', scale: 0.4, scroll: [0.02, 0.06], octaves: 3, seed: 7 },
+      { node: 'distortion', strength: 0.07, scale: 0.5, scroll: [0.04, 0.1] },
+      { node: 'noise', scale: 0.2, scroll: [0.02, 0.05], octaves: 2, seed: 7 },
       { node: 'ramp', input: 'mask', gradient: SMOKE_RAMP },
-      { node: 'dissolve', from: 0, to: 0.3, edge: 0.3, edgeColor: '#2e2925' },
+      { node: 'dissolve', from: 0, to: 0.22, edge: 0.35, edgeColor: '#544c46' },
       { node: 'soft', distance: 0.5 },
     ] },
-    heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.012, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
+    smoke_b: { nodes: [
+      { node: 'distortion', strength: 0.06, scale: 0.45, scroll: [-0.03, 0.08] },
+      { node: 'noise', scale: 0.27, scroll: [-0.02, 0.04], octaves: 2, seed: 29 },
+      { node: 'ramp', input: 'mask', gradient: SMOKE_RAMP },
+      { node: 'dissolve', from: 0, to: 0.22, edge: 0.35, edgeColor: '#544c46' },
+      { node: 'soft', distance: 0.5 },
+    ] },
+    heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.006, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
   },
   emitters: ALL.map((e) => ({ ...e, colorOverLifetime: GRADS.fire[e.id]! })),
   lights: [{ id: 'burst', anchor: 'target', phase: 'impact', color: '#ffc27a', intensity: [[0, 6], [0.4, 3], [1, 0.5]], range: 6 }],

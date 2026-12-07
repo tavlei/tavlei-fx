@@ -42,11 +42,14 @@ const look = (p: Palette, el: 'fire' | 'earth'): Record<string, Gradient> => {
       : g([[0, p[0], 0], [0.03, p[0], 0.9], [0.8, p[0], 0.8], [1, p[0], 0]]),
     // Fire: the crack keeps a dull smoulder for a moment.
     smoulder: only(fire, g([[0, p[3], 0], [0.05, p[2], 0.8], [0.4, p[1], 0.45], [1, p[0], 0]])),
-    heave: g([[0, d, 0], [0.3, d, 0.8], [1, d, 0.6]]),
+    heave: g([[0, d, 0], [0.4, d, 0.25], [1, d, 0.4]]),
     flash: fire
       ? g([[0, '#ffffff', 1], [0.35, p[4], 0.9], [1, p[3], 0]])
       : g([[0, '#fffaf0', 0.9], [0.35, p[4], 0.7], [1, p[3], 0]]),
     // Fire jet: the material ramps on alpha, so alpha is the temperature (white-hot, cooling to soot); earth: none.
+    burst: fire
+      ? g([[0, '#ffffff', 1], [0.3, p[4], 0.9], [0.7, p[3], 0.45], [1, p[2], 0]])
+      : g([[0, '#fffaf0', 0.8], [0.3, p[4], 0.6], [1, p[3], 0]]),
     kick: only(fire, g([[0, '#ffffff', 1], [0.25, '#ffffff', 0.92], [0.6, '#ffffff', 0.55], [0.85, '#ffffff', 0.28], [1, '#ffffff', 0]])),
     column: g([[0, d, 0], [0.04, d, 1], [0.5, d, 0.95], [0.8, d, 0.6], [1, d, 0]]),
     // Dirt bits (dirt material: the ramp carries the value; alpha is the density).
@@ -149,28 +152,37 @@ const emitters: Emitter[] = [
   },
   // Fire jet: a short hot spurt punching up out of the ground flash, cooling to soot in a few frames.
   bit('kick', {
-    lifetime: [0.3, 0.5], speed: [0.3, 1.0], size: [0.4, 0.7], bursts: [{ time: 0, count: 10 }],
-    shape: { type: 'sphere', radius: 0.12 }, velocity: [0, 2.6, 0], sizeOverLifetime: [[0, 0.7], [0.25, 1], [1, 1.25]],
+    lifetime: [0.3, 0.5], speed: [0.4, 1.2], size: [0.7, 1.0], bursts: [{ time: 0, count: 10 }],
+    shape: { type: 'sphere', radius: 0.15 }, velocity: [0, 2.6, 0], sizeOverLifetime: [[0, 0.7], [0.25, 1], [1, 1.25]],
   }, 'fire', 1, 11),
+  // Hot core: a ragged burst of hot light just above the ground, torn by coarse noise (never a disc), with the fire
+  // jet punching up through it; the brightest thing for two frames.
+  {
+    id: 'burst', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 5, rotation: [0, 360],
+    lifetime: [0.12, 0.2], speed: [0.3, 0.9], size: [0.7, 0.95], bursts: [{ time: 0, count: 4 }],
+    shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 1.0, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.7], [0.35, 1], [1, 1.1]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.85, material: 'burst', order: 1 },
+  },
   // Flash: hard and brief, smeared flat along the ground both ways, two frames; the brightest thing.
   ...[1, -1].map((side): Emitter => ({
     id: side > 0 ? 'flash' : 'flash_b', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 2,
-    bursts: [{ time: 0, count: 2 }], lifetime: [0.1, 0.14], speed: [0, 0.4], size: [0.4, 0.55], shape: { type: 'point' },
-    space: 'world', velocity: [side * 2.6, 0.15, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.8]],
-    render: { mode: 'stretched', stretch: 0.3, texture: 'soft_circle', blend: 'additive', intensity: 2.4, material: 'cloud', order: 1 },
+    bursts: [{ time: 0, count: 2 }], lifetime: [0.1, 0.14], speed: [0.2, 0.6], size: [0.45, 0.6], shape: { type: 'sphere', radius: 0.08 },
+    space: 'world', velocity: [side * 1.3, 0.5, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.8]],
+    render: { mode: 'stretched', stretch: 0.2, texture: 'soft_circle', blend: 'additive', intensity: 1.0, material: 'burst', order: 1 },
   })),
   {
     // The flash spread over the ground: ragged lobes lit along the surface for two frames.
     id: 'flash_ground', phase: 'impact', anchor: 'target', ...once, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-    lifetime: 0.18, size: 2.4, rotation: [0, 360], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
+    lifetime: 0.16, size: 1.7, rotation: [0, 360], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.05]],
-    render: { mode: 'horizontal', texture: GFLASH, blend: 'additive', intensity: 2, order: -1 },
+    render: { mode: 'horizontal', texture: GFLASH, blend: 'additive', intensity: 0.9, order: -1 },
   },
   // Heave (anticipation): the ground bulges, a low dark bulge of dirt lifting; no stones before the blast.
   bit('heave', {
-    phase: 'anticipation', lifetime: [0.38, 0.42], speed: [0.1, 0.3], size: [0.22, 0.32], bursts: [{ time: 0.06, count: 5 }],
-    shape: { type: 'sphere', radius: 0.1 }, velocity: [0, 0.3, 0], sizeOverLifetime: [[0, 0.3], [1, 1]],
-  }, 'dirt', -1, 6),
+    phase: 'anticipation', lifetime: [0.36, 0.42], speed: [0.05, 0.15], size: [0.6, 0.8], bursts: [{ time: 0.08, count: 3 }],
+    shape: { type: 'sphere', radius: 0.12 }, velocity: [0, 0.2, 0], sizeOverLifetime: [[0, 0.4], [1, 1]],
+  }, 'dust', -1, 4),
   stones('rocks', 12, [0.7, 5.6, 0.1], [0.4, 1.8], 0.01),
   stones('rocks_b', 9, [-0.9, 4.6, -0.2], [0.4, 1.6], 0.03),
   {
@@ -216,10 +228,17 @@ export default defineEffect({
     ] },
     // Fire bits: warped soft quads; the ramp reads their alpha (dense middle hot, thin rim soot), noise erodes the rim.
     fire: { nodes: [
-      { node: 'distortion', strength: 0.22, scale: 0.8, scroll: [0.05, 0.35] },
-      { node: 'noise', scale: 0.55, scroll: [0, 0.25], octaves: 3, seed: 11 },
+      { node: 'distortion', strength: 0.1, scale: 0.6, scroll: [0.05, 0.35] },
+      { node: 'noise', scale: 0.4, scroll: [0, 0.25], octaves: 2, seed: 11 },
       { node: 'ramp', input: 'alpha', gradient: FIRE_RAMP },
-      { node: 'dissolve', from: 0.02, to: 0.5, edge: 0.15, edgeColor: '#1c1410' },
+      { node: 'dissolve', from: 0.03, to: 0.28, edge: 0.22, edgeColor: '#5a1e0c' },
+      { node: 'soft', distance: 0.3 },
+    ] },
+    // Burst: additive hot light torn by coarse noise, so the peak is a ragged hot core, never a flat disc.
+    burst: { nodes: [
+      { node: 'distortion', strength: 0.08, scale: 0.6, scroll: [0, 0.2] },
+      { node: 'noise', scale: 0.4, scroll: [0, 0.3], octaves: 3, seed: 41 },
+      { node: 'dissolve', from: 0.25, to: 0.55, edge: 0.25, edgeColor: '#ffb23a' },
       { node: 'soft', distance: 0.3 },
     ] },
     // Dirt and dust bits: warped soft quads; the ramp reads the noise (lit clods and dark folds), the same noise eats

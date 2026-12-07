@@ -21,7 +21,7 @@ const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(
 const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
 const GFLASH = { file: 'textures/procedural/ground_flash_a.png' } as const;
 /** Soot bits, noise -> heavy fuel soot: near-black folds, dark grey-brown curls, a little lighter where lit. */
-const SOOT_RAMP: Gradient = g([[0, '#0e0c0b', 1], [0.3, '#1e1a18', 1], [0.5, '#332d29', 1], [0.7, '#4e4640', 1], [0.9, '#6c635b', 1], [1, '#7c7269', 1]]);
+const SOOT_RAMP: Gradient = g([[0, '#1e1a18', 1], [0.35, '#2a2522', 1], [0.55, '#38322e', 1], [0.75, '#4c4540', 1], [1, '#625952', 1]]);
 /** Fire bits, alpha -> blackbody: thin rim soot, dark red, orange body, yellow, white-hot in the dense middle. */
 const FIRE_RAMP: Gradient = g([[0, '#100a08', 1], [0.08, '#2a140e', 1], [0.16, '#6e2410', 1], [0.26, '#c64c16', 1], [0.38, '#ff8a26', 1], [0.52, '#ffc256', 1], [0.68, '#ffeaa8', 1], [0.85, '#ffffff', 1]]);
 const W = '#ffffff';
@@ -50,7 +50,8 @@ const FIRE: Record<string, Gradient> = {
   embers: g([[0, F[4], 0], [0.1, F[3], 1], [0.6, F[2], 0.9], [1, F[1], 0]]),
   // Wreck fire: small flame tongues, white-yellow at the root to dull orange, then soot at the tips.
   // Wreck fire: alpha-ramped fire bits, hot at the root (yellow-orange), red and soot at the tips.
-  wreck_fire: g([[0, W, 0], [0.08, W, 0.9], [0.35, W, 0.72], [0.7, W, 0.4], [1, W, 0]]),
+  wreck_fire: g([[0, W, 0], [0.08, W, 0.78], [0.35, W, 0.6], [0.7, W, 0.32], [1, W, 0]]),
+  wreck_bed: g([[0, W, 0], [0.15, W, 0.5], [0.6, W, 0.42], [1, W, 0]]),
   wreck_smoke: g([[0, W, 0], [0.12, W, 0.7], [0.6, W, 0.5], [1, W, 0]]),
 };
 
@@ -68,19 +69,26 @@ const jet = (id: string, count: number, v: Vec3, spread: [number, number], life:
  * as they burn out (one emitter per phase it burns in). */
 const wreckFire = (id: string, phase: 'linger' | 'dissipation', rate: number): Emitter => ({
   id, phase, anchor: 'target', loop: true, rate, maxParticles: 60, bursts: [],
-  lifetime: [0.3, 0.55], speed: [0.05, 0.3], size: [0.34, 0.6], rotation: [0, 360], shape: { type: 'sphere', radius: 0.28 },
-  space: 'world', velocity: [0.08, 1.2, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.25, 1], [1, 0.45]],
-  noise: { strength: 0.6, frequency: 2.2, scrollSpeed: 1.5, octaves: 2 },
+  lifetime: [0.4, 0.65], speed: [0.05, 0.2], size: [0.8, 1.2], rotation: [0, 360], shape: { type: 'sphere', radius: 0.18 },
+  space: 'world', velocity: [0.08, 1.4, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.35], [0.3, 1], [1, 0.5]],
+  noise: { strength: 0.35, frequency: 1.4, scrollSpeed: 1.2, octaves: 2 },
   collision: { plane: 'ground', bounce: 0, dampen: 0, lifetimeLoss: 0 },
-  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'fire', order: 1 },
+  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'wreck', order: 1 },
+});
+/** The body of the wreck fire: a few big, dim flame bodies under the licks that join them into one fire. */
+const wreckBed = (id: string, phase: 'linger' | 'dissipation', rate: number): Emitter => ({
+  id, phase, anchor: 'target', loop: true, rate, maxParticles: 12, bursts: [],
+  lifetime: [0.7, 0.9], speed: [0.02, 0.1], size: [1.25, 1.5], rotation: [0, 360], shape: { type: 'sphere', radius: 0.12 },
+  space: 'world', velocity: [0.05, 1.2, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.25], [0.45, 1], [1, 0.7]],
+  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'wreck', order: 0 },
 });
 /** A thin column of smoke off the burning wreck. */
 const wreckSmoke = (id: string, phase: 'linger' | 'dissipation', rate: number): Emitter => ({
   id, phase, anchor: 'target', loop: true, rate, maxParticles: 24, bursts: [],
-  lifetime: [1.6, 2.0], speed: [0.05, 0.2], size: [0.4, 0.6], rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 },
+  lifetime: [1.6, 2.0], speed: [0.05, 0.2], size: [0.7, 1.0], rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 },
   space: 'world', velocity: [0.15, 0.8, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.9]],
   noise: { strength: 0.15, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 },
-  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'soot', order: -1 },
+  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'soot_b', order: -1 },
 });
 
 // Draw order: scorch and flash on the ground (-2); smoke, soot and dust (-1); blast and fireball (0); core, flash,
@@ -108,22 +116,22 @@ const emitters: Emitter[] = [
   {
     // Soot: rolls up behind the fireball as it lifts, the dark mass of the cloud.
     id: 'soot', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 30,
-    bursts: [{ time: 0.06, count: 8 }, { time: 0.16, count: 8 }, { time: 0.28, count: 7 }, { time: 0.4, count: 5 }],
-    lifetime: [2.7, 3.3], speed: [0.1, 0.55], size: [0.7, 1.05], rotation: [0, 360], shape: { type: 'sphere', radius: 0.55 },
+    bursts: [{ time: 0.06, count: 5 }, { time: 0.16, count: 5 }, { time: 0.28, count: 4 }, { time: 0.4, count: 3 }],
+    lifetime: [2.7, 3.3], speed: [0.1, 0.5], size: [1.15, 1.6], rotation: [0, 360], shape: { type: 'sphere', radius: 0.55 },
     space: 'world', velocity: [0.08, 0.55, 0], gravity: 0.08, colorOverLifetime: [], sizeOverLifetime: [[0, 0.45], [0.3, 1], [1, 1.45]],
     noise: { strength: 0.12, frequency: 0.7, scrollSpeed: 0.3, octaves: 2 },
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'soot', order: -1 },
   },
   {
     // Soot column: fed from the burning base behind the fireball, climbing and leaning downwind.
-    id: 'column', phase: 'hold', anchor: 'target', loop: true, rate: 14, maxParticles: 40, bursts: [],
-    lifetime: [2.4, 2.8], speed: [0.05, 0.25], size: [0.6, 0.85], rotation: [0, 360], shape: { type: 'sphere', radius: 0.4 },
+    id: 'column', phase: 'hold', anchor: 'target', loop: true, rate: 8, maxParticles: 30, bursts: [],
+    lifetime: [2.4, 2.8], speed: [0.05, 0.25], size: [0.95, 1.3], rotation: [0, 360], shape: { type: 'sphere', radius: 0.4 },
     space: 'world', velocity: [0.12, 0.85, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.5]],
     noise: { strength: 0.12, frequency: 0.7, scrollSpeed: 0.3, octaves: 2 },
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'soot', order: -1 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'soot_b', order: -1 },
   },
-  wreckSmoke('wreck_smoke', 'linger', 12),
-  wreckSmoke('wreck_smoke_b', 'dissipation', 9),
+  wreckSmoke('wreck_smoke', 'linger', 7),
+  wreckSmoke('wreck_smoke_b', 'dissipation', 5),
   {
     // Dust skirt: low dust rolling out along the ground from the base, slowing (no ring).
     id: 'dust', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 14, bursts: [{ time: 0.04, count: 12 }],
@@ -143,8 +151,8 @@ const emitters: Emitter[] = [
   {
     // The fireball: many overlapping flame rolls lifting off the blast and climbing, swelling, cooling to soot.
     id: 'fireball', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 32,
-    bursts: [{ time: 0.02, count: 14 }, { time: 0.1, count: 10 }, { time: 0.2, count: 6 }],
-    lifetime: [0.9, 1.3], speed: [0.2, 0.9], size: [0.85, 1.25], rotation: [0, 360], shape: { type: 'sphere', radius: 0.5 },
+    bursts: [{ time: 0.02, count: 10 }, { time: 0.1, count: 7 }, { time: 0.2, count: 4 }],
+    lifetime: [0.9, 1.3], speed: [0.15, 0.55], size: [1.35, 1.8], rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 },
     space: 'world', velocity: [0.08, 1.0, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.2, 1], [1, 1.3]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'fire' },
   },
@@ -169,8 +177,8 @@ const emitters: Emitter[] = [
   },
   {
     // Hot core: the white-yellow heart of the blast, over the fireball, dying first.
-    id: 'core', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10, bursts: [{ time: 0, count: 6 }, { time: 0.1, count: 3 }],
-    lifetime: [0.4, 0.7], speed: [0.3, 1.0], size: [0.5, 0.8], rotation: [0, 360], shape: { type: 'sphere', radius: 0.35 },
+    id: 'core', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10, bursts: [{ time: 0, count: 4 }, { time: 0.1, count: 2 }],
+    lifetime: [0.4, 0.7], speed: [0.2, 0.6], size: [0.9, 1.25], rotation: [0, 360], shape: { type: 'sphere', radius: 0.2 },
     space: 'world', velocity: [0, 1.3, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.7]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'fire', order: 1 },
   },
@@ -181,14 +189,14 @@ const emitters: Emitter[] = [
     space: 'world', velocity: [0, 0.5, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.9]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.2, material: 'cloud', order: 1 },
   },
-  jet('sparks', 30, [1.1, 3.4, 0.2], [0.9, 2.2], [0.7, 1.1], [0.03, 0.045]),
+  jet('sparks', 30, [0.9, 3.4, 0.2], [0.8, 1.9], [0.7, 1.1], [0.03, 0.045]),
   jet('sparks_b', 24, [-2.2, 2.6, -0.3], [1.0, 2.8], [0.6, 1.0], [0.028, 0.042]),
   jet('sparks_c', 16, [0.3, 5.2, 0.3], [1.0, 2.5], [0.8, 1.2], [0.026, 0.038]),
   jet('sparks_d', 12, [-0.8, 1.4, 0.6], [1.0, 2.5], [0.5, 0.8], [0.026, 0.038]),
   {
     // Debris: dark angular wreck pieces thrown high, arcing down under gravity, bouncing once and settling.
     id: 'debris', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 26, bursts: [{ time: 0.01, count: 24 }],
-    lifetime: [1.6, 2.2], speed: [1.5, 4.0], size: [0.09, 0.18], rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 },
+    lifetime: [1.6, 2.2], speed: [1.4, 3.4], size: [0.09, 0.18], rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 },
     space: 'world', velocity: [0.2, 5.0, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0.15 },
     colorOverLifetime: [], textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
     render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, order: 1 },
@@ -202,8 +210,10 @@ const emitters: Emitter[] = [
     trail: { lifetime: 0.4, width: [[0, 0.3], [0.5, 1], [1, 1.6]], colorOverTrail: g([[0, '#4e4642', 0], [0.4, '#4e4642', 0.5], [1, '#5a524c', 0.85]]), minVertexDistance: 0.03 },
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.3, order: 1 },
   },
-  wreckFire('wreck_fire', 'linger', 40),
-  wreckFire('wreck_fire_b', 'dissipation', 24),
+  wreckFire('wreck_fire', 'linger', 24),
+  wreckFire('wreck_fire_b', 'dissipation', 16),
+  wreckBed('wreck_bed', 'linger', 9),
+  wreckBed('wreck_bed_b', 'dissipation', 7),
   {
     id: 'embers', phase: 'hold', anchor: 'target', loop: false, rate: 0, maxParticles: 22, bursts: [{ time: 0, count: 20 }],
     lifetime: [1.4, 2.0], speed: [0.2, 0.6], size: [0.025, 0.04], shape: { type: 'sphere', radius: 0.6 }, space: 'world',
@@ -215,7 +225,7 @@ const emitters: Emitter[] = [
 const GRADS: Record<string, Gradient> = {
   ...FIRE,
   sparks_b: FIRE.sparks!, sparks_c: FIRE.sparks!, sparks_d: FIRE.sparks!,
-  wreck_fire_b: FIRE.wreck_fire!, wreck_smoke_b: FIRE.wreck_smoke!,
+  wreck_fire_b: FIRE.wreck_fire!, wreck_smoke_b: FIRE.wreck_smoke!, wreck_bed_b: FIRE.wreck_bed!,
 };
 
 export default defineEffect({
@@ -236,17 +246,25 @@ export default defineEffect({
   elements: { fire: { gradients: GRADS } },
   materials: {
     cloud: { nodes: [
-      { node: 'distortion', strength: 0.14, scale: 0.9, scroll: [0, 0.1] },
-      { node: 'noise', scale: 0.7, scroll: [0, 0.05], octaves: 3, seed: 5 },
-      { node: 'dissolve', from: 0, to: 0.3, edge: 0.3, edgeColor: '#2a2220' },
+      { node: 'distortion', strength: 0.1, scale: 0.6, scroll: [0, 0.1] },
+      { node: 'noise', scale: 0.35, scroll: [0, 0.05], octaves: 2, seed: 5 },
+      { node: 'dissolve', from: 0, to: 0.18, edge: 0.3, edgeColor: '#5e5650' },
       { node: 'soft', distance: 0.4 },
     ] },
     // Fire bits: warped soft quads; the ramp reads their alpha (dense middle hot, thin rim soot), noise erodes the rim.
     fire: { nodes: [
-      { node: 'distortion', strength: 0.22, scale: 0.8, scroll: [0.05, 0.35] },
-      { node: 'noise', scale: 0.55, scroll: [0, 0.25], octaves: 3, seed: 11 },
+      { node: 'distortion', strength: 0.07, scale: 0.5, scroll: [0.05, 0.3] },
+      { node: 'noise', scale: 0.3, scroll: [0, 0.22], octaves: 2, seed: 11 },
       { node: 'ramp', input: 'alpha', gradient: FIRE_RAMP },
-      { node: 'dissolve', from: 0.02, to: 0.5, edge: 0.15, edgeColor: '#1c1410' },
+      { node: 'dissolve', from: 0.02, to: 0.28, edge: 0.25, edgeColor: '#5a1e0c' },
+      { node: 'soft', distance: 0.3 },
+    ] },
+    // Wreck fire: the fire stack with a light erosion that never hollows a lick into a ring.
+    wreck: { nodes: [
+      { node: 'distortion', strength: 0.06, scale: 0.6, scroll: [0, 0.45] },
+      { node: 'noise', scale: 0.35, scroll: [0, 0.4], octaves: 2, seed: 17 },
+      { node: 'ramp', input: 'alpha', gradient: FIRE_RAMP },
+      { node: 'dissolve', from: 0.04, to: 0.26, edge: 0.18, edgeColor: '#7a2a0e' },
       { node: 'soft', distance: 0.3 },
     ] },
     flame: { nodes: [
@@ -255,11 +273,19 @@ export default defineEffect({
       { node: 'soft', distance: 0.3 },
     ] },
     // Soot bits: warped soft quads; the ramp reads the noise (lit curls, near-black folds), the same noise eats them.
+    // Broad noise (about two folds per bit), a low-contrast ramp and an edge colour inside the ramp: no stamped detail.
     soot: { nodes: [
-      { node: 'distortion', strength: 0.13, scale: 1.0, scroll: [0.04, 0.12] },
-      { node: 'noise', scale: 0.4, scroll: [0.02, 0.06], octaves: 3, seed: 7 },
+      { node: 'distortion', strength: 0.07, scale: 0.5, scroll: [0.03, 0.1] },
+      { node: 'noise', scale: 0.2, scroll: [0.02, 0.05], octaves: 2, seed: 7 },
       { node: 'ramp', input: 'mask', gradient: SOOT_RAMP },
-      { node: 'dissolve', from: 0, to: 0.3, edge: 0.3, edgeColor: '#24201d' },
+      { node: 'dissolve', from: 0, to: 0.22, edge: 0.35, edgeColor: '#38322e' },
+      { node: 'soft', distance: 0.6 },
+    ] },
+    soot_b: { nodes: [
+      { node: 'distortion', strength: 0.06, scale: 0.45, scroll: [-0.03, 0.12] },
+      { node: 'noise', scale: 0.26, scroll: [-0.02, 0.07], octaves: 2, seed: 23 },
+      { node: 'ramp', input: 'mask', gradient: SOOT_RAMP },
+      { node: 'dissolve', from: 0, to: 0.22, edge: 0.35, edgeColor: '#38322e' },
       { node: 'soft', distance: 0.6 },
     ] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.014, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
@@ -267,7 +293,7 @@ export default defineEffect({
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: GRADS[e.id]! })),
   lights: [
     { id: 'blast', anchor: 'target', phase: 'impact', color: '#ffb870', intensity: [[0, 9], [0.4, 5], [1, 3]], range: 9 },
-    { id: 'wreck', anchor: 'target', phase: 'linger', color: '#ffa860', intensity: [[0, 2.5], [0.5, 2], [1, 1.5]], range: 3 },
+    { id: 'wreck', anchor: 'target', phase: 'linger', color: '#ffa860', intensity: [[0, 3.5], [0.5, 3], [1, 2.2]], range: 4 },
   ],
   feel: { shake: [{ phase: 'impact', amplitude: 0.09, frequency: 20, seconds: 0.4 }] },
 });

@@ -1,14 +1,15 @@
-// slash/flurry, realistic (physical, wind): four fast, strong sword cuts through the target in quick succession, each
-// at its own angle and sweep direction, the last one the biggest. Every cut is a wide motion-blur arc through the
-// target (crescent meshes with a procedural smear texture: a white-hot blade edge on the outer rim and a streaky body
-// fading inward, brighter toward the leading end; the element's ramp on the texture's alpha gives the value), over a
-// darker element body a little wider than the smear, so it reads on a light background. Each cut lands with a short
-// flash stretched along its line at the target, a spray of hot sparks thrown along the cut that fall under gravity and
-// skip on the ground (physical) and a thin eroded dust wisp that drifts off. The cuts quicken and the last one is the
-// brightest frame, then the residue settles. Wind: thin swirl lines (soft bands on tilted circles, procedural
-// lash_band) whip round the target, dust streaks and torn leaves (procedural leaf_torn sprite) are carried off in the
-// swirl by curl noise. A layer that belongs to the other element is fully transparent. Numbers are art, tuned by eye
-// on the rig sheets; none is a target.
+// slash/flurry, realistic (physical, wind): four fast, strong sword cuts in quick succession, each at its own angle and
+// sweep direction, each through its own spot near the target, the last one the biggest. The cuts are staggered: each
+// lands about one frame after the previous one and is mostly gone before the next one peaks, so no two read as an X.
+// Every cut is a motion-blurred arc (crescent meshes with a procedural tapered smear: a white-hot blade edge on the
+// outer rim over a streaky, noise-eroded body that thins and fades toward both tips; the element's ramp on the
+// texture's alpha gives the value) over a darker tapered body a little wider than the smear, so it reads on a light
+// background. Each cut lands with its own small contact flash at its own spot (an irregular burst: hot core, ragged
+// tongues, long axis along the cut) and a spray of hot sparks thrown along the cut that fall under gravity and skip on
+// the ground (physical). The last cut is the brightest frame. Wind: thin swirl lines (soft bands on tilted circles,
+// procedural lash_band) whip round the target, dust streaks and torn leaves (procedural leaf_torn sprite) are carried
+// off in the swirl by curl noise. A layer that belongs to the other element is fully transparent. Numbers are art,
+// tuned by eye on the rig sheets; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -36,7 +37,6 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   flash: (p) => g([0, '#ffffff', 1], [0.35, p.hot, 0.8], [1, p.light, 0]),
   swirl: () => white([0, 0], [0.15, 0.9], [0.5, 0.6], [1, 0]),
   sparks: (p) => g([0, p.spark[0], 1], [0.2, p.spark[1], 1], [0.6, p.spark[2], 1], [1, p.spark[3], 0]),
-  dust: (p) => g([0, p.dust[1], 0], [0.1, p.dust[1], 0.65], [0.5, p.dust[0], 0.35], [1, p.dust[0], 0]),
   streaks: (p) => g([0, p.dust[0], 0], [0.1, p.dust[1], 0.85], [0.6, p.dust[1], 0.55], [1, p.dust[0], 0]),
   leaves: () => g([0, '#8a8a5a', 0], [0.08, '#7a7a4c', 1], [0.8, '#6a6440', 0.9], [1, '#6a6440', 0]),
   glint: (p) => g([0, '#ffffff', 1], [0.5, p.spark[1], 0.7], [1, p.spark[2], 0]),
@@ -48,44 +48,50 @@ const r3 = (x: number) => Math.round(x * 1000) / 1000;
 const DEG = 180 / Math.PI;
 const dir = (deg: number): V3 => [r3(Math.cos(deg / DEG)), r3(Math.sin(deg / DEG)), 0];
 
-const SMEAR = { file: 'textures/procedural/slash_smear.png' } as const;
-const BAND = { file: 'textures/procedural/slash_band.png' } as const;
+/** Tapered smear and its darker body (tools/textures/procedural/slash_taper.py): a band along the crescent's outer edge
+ * that thins and fades toward both tips, so a cut is a tapered stroke, never a filled lens. */
+const SMEAR = { file: 'textures/procedural/slash_taper.png' } as const;
+const BODY = { file: 'textures/procedural/slash_taper_body.png' } as const;
+/** Contact flash: a hot core inside an irregular burst of ragged tongues (slash_taper.py). */
+const BURST = { file: 'textures/procedural/contact_burst.png' } as const;
 const LASH = { file: 'textures/procedural/lash_band.png' } as const;
 const LEAF = { file: 'textures/procedural/leaf_torn.png' } as const;
 
 /** One cut: an arc round a pivot that passes through the target. `phi` is the screen angle (deg) of the target seen
  * from the pivot, `cw` the sweep direction, `t` the impact-phase time it lands. */
-interface Cut { k: string; t: number; phi: number; cw: boolean; r: number; w: number; span: number; power: number }
+interface Cut { k: string; t: number; phi: number; cw: boolean; r: number; w: number; span: number; power: number; life: number; at: V3 }
+/** Each cut lands about one rig frame after the previous one and is mostly gone before the next one peaks; each passes
+ * through its own spot near the target (`at`), so no two cuts overlap as an X and every hit lands somewhere new. */
 const CUTS: Cut[] = [
-  { k: 'a', t: 0.03, phi: 125, cw: true, r: 1.25, w: 0.5, span: 100, power: 1 },
-  { k: 'b', t: 0.15, phi: 240, cw: false, r: 1.2, w: 0.52, span: 100, power: 1.05 },
-  { k: 'c', t: 0.26, phi: 345, cw: true, r: 1.15, w: 0.55, span: 105, power: 1.1 },
-  { k: 'd', t: 0.37, phi: 50, cw: true, r: 1.5, w: 0.7, span: 110, power: 1.3 },
+  { k: 'a', t: 0.02, phi: 125, cw: true, r: 1.25, w: 0.62, span: 100, power: 1, life: 0.1, at: [-0.36, 0.22, 0] },
+  { k: 'b', t: 0.135, phi: 240, cw: false, r: 1.2, w: 0.64, span: 100, power: 1.05, life: 0.1, at: [0.16, 0.08, 0] },
+  { k: 'c', t: 0.25, phi: 345, cw: true, r: 1.15, w: 0.66, span: 105, power: 1.1, life: 0.1, at: [-0.2, -0.24, 0] },
+  { k: 'd', t: 0.365, phi: 50, cw: true, r: 1.5, w: 0.85, span: 110, power: 1.3, life: 0.125, at: [0.0, 0.06, 0] },
 ];
 /** Impact phase start (effect seconds). */
 const IMPACT = 0.1;
 /** Carrier flight to a cut's pivot (s). */
 const CARRY = 0.02;
+/** The hit sits this far out from `at` toward the cut's outer rim, on the bright blade edge (art, by eye). */
+const EDGE = 0.12;
 /** Tangent of a cut at the target (its direction of travel there). */
 const tangent = (c: Cut): V3 => dir(c.cw ? c.phi - 90 : c.phi + 90);
 
 /** A crescent on the cut's pivot, centred on the target's angle: u runs along the sweep (rotation [90, a, 0] lays u
  * clockwise on screen, [270, -a, 0] counter-clockwise), so the smear's bright head leads. */
-const arc = (c: Cut, id: string, look: string, life: number, radius: number, width: number, tex: typeof SMEAR | typeof BAND | typeof LASH, blend: 'additive' | 'alpha', intensity: number, material?: string): Layer => ({
+const arc = (c: Cut, id: string, look: string, life: number, radius: number, width: number, tex: typeof SMEAR | typeof BODY | typeof LASH, blend: 'additive' | 'alpha', intensity: number, material?: string): Layer => ({
   sub: true, at: c.t, id, look, anchor: 'target', ...once(0), lifetime: life, size: 1,
   rotation3d: c.cw ? [90, c.phi, 0] : [270, -c.phi, 0], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
   render: { mode: 'mesh', mesh: { procedural: 'crescent', radius: r3(radius), width: r3(width), arc: c.span, segments: 36 }, texture: tex, blend, intensity, cull: 'none', ...(material ? { material } : {}) },
 });
 
 const ARCS: Layer[] = CUTS.flatMap((c) => [
-  arc(c, `body_${c.k}`, 'body', 0.2, c.r + 0.04, c.w + 0.12, BAND, 'alpha', 1),
-  arc(c, `cut_${c.k}`, 'cut', 0.16, c.r, c.w, SMEAR, 'alpha', 1.5 * c.power, 'smear'),
+  arc(c, `body_${c.k}`, 'body', r3(c.life * 1.1), c.r + 0.03, c.w * 0.95, BODY, 'alpha', 1),
+  arc(c, `cut_${c.k}`, 'cut', c.life, c.r, c.w, SMEAR, 'alpha', 1.5 * c.power, 'smear'),
   // the white-hot blade edge riding the outer rim (additive, shorter than the smear)
-  arc(c, `edge_${c.k}`, 'edge', 0.09, c.r + 0.012, c.w * 0.45, LASH, 'additive', 2 * c.power),
+  arc(c, `edge_${c.k}`, 'edge', r3(c.life * 0.6), c.r + 0.012, c.w * 0.4, LASH, 'additive', 2 * c.power),
 ]);
 
-/** Held streaks drift this slowly (units/s) with a long stretch: FXIR length = size + speed x stretch. */
-const CREEP = 0.06;
 
 const layers: Layer[] = [
   {
@@ -93,14 +99,6 @@ const layers: Layer[] = [
     id: 'glint', look: 'glint', phase: 'anticipation', anchor: 'target', aim: true, ...once(0.01), lifetime: 0.08, size: 0.05,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: [-0.4, 0.25, 0],
     render: { mode: 'stretched', stretch: 1.3, texture: 'spark', blend: 'additive', intensity: 1.6 },
-  },
-  // ---- dust wisps under everything: thin, eroded, drifting off along each cut ----
-  {
-    id: 'dust', look: 'dust', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 16,
-    bursts: CUTS.map((c) => ({ time: r3(c.t + 0.01), count: 2 })), lifetime: [0.9, 1.2], speed: [0.4, 0.8], size: [0.3, 0.5], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.15 }, space: 'world', colorOverLifetime: [], velocity: [0.25, 0.15, 0],
-    noise: { strength: 0.3, frequency: 1.2, scrollSpeed: 0.4, octaves: 2 }, sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.8]],
-    render: { mode: 'stretched', stretch: 0.45, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
   },
   // ---- wind: swirl lines whipping round the target ----
   ...([[0.08, 0.62, 80, [78, 40, 12]], [0.3, 0.7, 95, [70, 300, 30]]] as [number, number, number, V3][]).map(([t, r, a, rot], i): Layer => ({
@@ -110,7 +108,7 @@ const layers: Layer[] = [
   })),
   // ---- the cuts: one carrier per cut flies to its pivot and drops the arc there ----
   ...CUTS.map((c): Layer => {
-    const p = dir(c.phi).map((v) => -v * c.r) as V3;
+    const p = dir(c.phi).map((v, i) => c.at[i]! - v * c.r) as V3;
     return {
       id: `carrier_${c.k}`, look: 'carrier', phase: 'impact', anchor: 'target', ...once(r3(c.t - CARRY)), lifetime: CARRY, size: 0.01,
       shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: p.map((v) => r3(v / CARRY)) as V3,
@@ -119,22 +117,27 @@ const layers: Layer[] = [
     };
   }),
   ...ARCS,
-  // ---- contact: a short flash stretched along each cut's line at the target ----
+  // ---- contact: each cut's own hit carrier flies to its spot and drops an irregular flash and a spark spray there ----
+  ...CUTS.map((c): Layer => ({
+    id: `carrier_hit_${c.k}`, look: 'carrier', phase: 'impact', anchor: 'target', ...once(r3(c.t - CARRY)), lifetime: CARRY, size: 0.01,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: c.at.map((v, i) => r3((v + dir(c.phi)[i]! * EDGE) / CARRY)) as V3,
+    subEmitters: [`flash_${c.k}`, `sparks_${c.k}`].map((emitter) => ({ trigger: 'death' as const, emitter })),
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0 },
+  })),
   ...CUTS.map((c): Layer => {
     const d = tangent(c);
-    const len = 0.7 * c.power;
-    const size = 0.1 * c.power;
+    const ang = r3(Math.atan2(d[1], d[0]) * DEG);
     return {
-      id: `flash_${c.k}`, look: 'flash', phase: 'impact', anchor: 'target', ...once(r3(c.t + 0.005)), lifetime: 0.07, size,
-      shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: d.map((v) => r3(v * CREEP)) as V3,
-      render: { mode: 'stretched', stretch: r3((len - size) / CREEP), texture: 'soft_circle', blend: 'additive', intensity: 1.8 },
+      sub: true, id: `flash_${c.k}`, look: 'flash', anchor: 'target', ...once(0), lifetime: 0.075, size: r3(0.42 * c.power), rotation: [ang - 12, ang + 12],
+      shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.1]],
+      render: { mode: 'billboard', texture: BURST, blend: 'additive', intensity: r3(1.9 * c.power) },
     };
   }),
-  // ---- physical: hot sparks thrown along each cut, falling and skipping ----
+  // ---- physical: a small directional spray of hot sparks thrown along each cut, falling and skipping ----
   ...CUTS.map((c): Layer => ({
-    id: `sparks_${c.k}`, look: 'sparks', only: 'physical', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 16,
-    bursts: [{ time: r3(c.t + 0.005), count: c.k === 'd' ? 14 : 9 }], lifetime: [0.25, 0.5], speed: [0.4, 1.4], size: [0.016, 0.03],
-    shape: { type: 'sphere', radius: 0.08 }, space: 'world', colorOverLifetime: [], velocity: tangent(c).map((v) => r3(v * 2.2)) as V3, gravity: 9.8,
+    sub: true, id: `sparks_${c.k}`, look: 'sparks', only: 'physical', anchor: 'target', loop: false, rate: 0, maxParticles: 16,
+    bursts: [{ time: 0, count: c.k === 'd' ? 14 : 9 }], lifetime: [0.25, 0.5], speed: [0.4, 1.4], size: [0.016, 0.03],
+    shape: { type: 'sphere', radius: 0.05 }, space: 'world', colorOverLifetime: [], velocity: tangent(c).map((v) => r3(v * 1.8)) as V3, gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.6 },
     render: { mode: 'stretched', stretch: 0.04, texture: 'spark', blend: 'alpha', intensity: 1.4, order: 1 },
   })),
@@ -176,16 +179,8 @@ export default defineEffect({
   emitters,
   materials: {
     smear: { nodes: [{ node: 'ramp', input: 'alpha', gradient: 'element' }] },
-    dust_breakup: {
-      nodes: [
-        { node: 'distortion', strength: 0.2, scale: 1.2, scroll: [0.02, 0.06] },
-        { node: 'noise', scale: 1.1, scroll: [0, 0.04], octaves: 2, seed: 3 },
-        { node: 'dissolve', from: 0, to: 0.35, edge: 0.01, edgeColor: '#5a4e42' },
-        { node: 'soft', distance: 0.5 },
-      ],
-    },
   },
   lights: [{ id: 'contacts', anchor: 'target', phase: 'impact', color: 'element', range: 1.2,
-    intensity: [[0, 0.3], [0.08, 0.7], [0.2, 0.3], [0.3, 0.8], [0.4, 0.3], [0.5, 0.9], [0.6, 0.3], [0.7, 1.3], [0.85, 0.4], [1, 0]] }],
+    intensity: [[0, 0.2], [0.07, 0.7], [0.17, 0.2], [0.28, 0.8], [0.38, 0.2], [0.49, 0.9], [0.59, 0.3], [0.7, 1.3], [0.85, 0.3], [1, 0]] }],
   feel: { shake: [{ phase: 'impact', amplitude: 0.02, frequency: 30, seconds: 0.45 }], hitstop: { seconds: 0.02 } },
 });
