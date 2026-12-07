@@ -1,0 +1,39 @@
+v: 1
+batch: fix-toon-pillar
+branch: fix/toon-beam-pillar
+created: 2026-12-06T00:00:00.000Z
+jobs:
+  - cells:
+      - beam/pillar:holy:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_04.png: coverage 9.61% on light vs 13.69% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    filterRejects: 0
+    key:
+      id: beam/pillar
+      style: toon
+    renderedHash: 789327c6acc67595bb3506b28e61e3a488aa7cee3e3ccc4cc168f6030e4f0d64
+    rounds: 3
+    state: escalated
+localFilter: on
+style: toon

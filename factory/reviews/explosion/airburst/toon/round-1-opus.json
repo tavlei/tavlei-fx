@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:50:27.877Z",
+  "critic": "opus",
+  "fxHash": "4ff4dc12380339a31a454961a40a5800ce84db9ca356d2751d12ebce8c50d009",
+  "key": {
+    "id": "explosion/airburst",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/airburst",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Clear incoming streak as anticipation f1, white star flash f2, lobed fireball with ring f3, then a cloud spreading flat with fallout puffs falling below f5-9: distinct from small/large ground explosions. The fireball is gone by f5 and the smoke cluster reshuffles shape f7-8, minor. Fire and physical both hold on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

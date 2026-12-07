@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T03:40:48.071Z",
+  "at": "2026-12-06T21:50:44.763Z",
   "critic": "opus",
-  "fxHash": "e18ffb040b920be9354bf14c8b53f2ed00f2e716a97c323b9b53d37344cadde9",
+  "fxHash": "ce0d7cb35e5854b821eaeda3faa658a567b246f8b9a1df15449b918baa9c310b",
   "key": {
     "id": "pickup/collect_burst",
     "style": "toon"
@@ -10,34 +10,18 @@
   "model": "opus",
   "result": {
     "effect_id": "pickup/collect_burst",
-    "fixes": [
-      {
-        "change": "give the burst a dominant hue with a near-white core and a saturated mid band; frames 1-12 are mid grey with no colour and the sparks are dark grey on dark (3-4)",
-        "criterion": "value_colour",
-        "layer": "core"
-      },
-      {
-        "change": "make the burst ring and star bigger and brighter on frames 1-2 and let the sparks fly further, so the collect moment reads at game size",
-        "criterion": "readability",
-        "layer": "ring"
-      },
-      {
-        "change": "add a second, smaller spark layer that lasts past frame 4 and fades, instead of an unchanging small ring (5-12)",
-        "criterion": "layering_richness",
-        "layer": "sparks"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 5.3,
-    "notes": "A star flash (1), a ring burst (2) and sparks flying out (3-4) give a snappy start, but everything is mid grey with no hue, and the sparks are dark grey that barely reads on dark (3-4). From 5 to 12 only a small grey ring stays, with the inner star blinking on and off (off in 5, 9, 10). On the light sheet it reads by outline only (1-12).",
+    "mean": 7.2,
+    "notes": "Old faults fixed: the sparks are now mid blue, no dark stars on either background (1, 4, 5), the peak disc is clean (3), and no sub-pixel specks linger (6-7). Idle ring (1, 6-12), flash star (2), fat ring and inner star (3-4) and spark spray (5) read clearly; the outer ring at 4 turns into a grey ghost on light, and the idle state (8-12) is a plain ring with a few dots.",
     "round": 1,
     "scores": {
-      "layering_richness": 5,
-      "readability": 5,
-      "style_fidelity": 6,
-      "technical": 6,
-      "timing_weight": 6,
-      "value_colour": 4
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -60,17 +44,9 @@
       {
         "check": "scale pop present",
         "ok": true
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
-        "ok": true
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
-        "ok": false
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 1
 }

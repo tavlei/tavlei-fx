@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T12:20:02.855Z",
+  "at": "2026-12-06T21:50:42.801Z",
   "critic": "opus",
-  "fxHash": "7b581877eed658a0b900b2862754749aa48763c67b6510a39daef04765221603",
+  "fxHash": "9136f0c44ab48f727264bbafd016c0f9eb366601ee1305f35c004afdfbd5a1d4",
   "key": {
     "id": "portal/rift",
     "style": "toon"
@@ -12,32 +12,32 @@
     "effect_id": "portal/rift",
     "fixes": [
       {
-        "change": "make the shape a tear, not a smooth ellipse: jagged/zigzag edge mask on the rim and a dark pit inside for every element; holy has a solid pale-yellow fill (frames 1-12) and reads as a candle flame or seed, not an opening",
-        "criterion": "readability",
-        "layer": "core"
+        "change": "Prewarm the corona spikes so frame 1 has the full ring like 2-12; now frame 1 shows spikes on the lower half only, so the silhouette jumps at the loop point (12 to 1).",
+        "criterion": "technical",
+        "layer": "sparks"
       },
       {
-        "change": "add a secondary layer that sells a rip in space: crackle lines or shard flecks spilling from the edges, inward-drifting banded wisps; the current small sparkles inside (frames 4-11) are too tiny to read at game scale",
-        "criterion": "layering_richness",
-        "layer": "linger"
-      },
-      {
-        "change": "add an opening beat with scale overshoot (snap wide then settle) and a visible edge wobble during the hold; frames 2-11 are almost identical in size and shape",
+        "change": "Remove the one-frame horizontal white glint at frame 1 or repeat it at a steady period; as is it fires once per loop and pops.",
         "criterion": "timing_weight",
+        "layer": "flash"
+      },
+      {
+        "change": "Add a slow stepped pulse or swirl to the rim/inner band; frames 2-12 are the same static oval with flickering spikes.",
+        "criterion": "layering_richness",
         "layer": "core"
       }
     ],
     "light_bg_ok": true,
-    "mean": 5.3,
-    "notes": "Scored the holy element, clearly worse than arcane: the oval is filled solid pale yellow with no dark pit, so in frames 2-11 it reads as a flame or seed rather than a portal. In every element the shape is a clean smooth ellipse with no tear edges (frames 1-12), and a soft gradient haze floats far below it, disconnected from the portal (frames 1-12). Size and shape barely change from frame 2 to 11, with no scale pop on open (frames 1-2), so the loop feels static.",
+    "mean": 6.8,
+    "notes": "Old faults fixed: the rim is hard-banded with an outline on light (1-12), spikes are spread all around in 2-12, and the interior has an inner band with rising sparks. Frame 1 still has spikes only on the lower half plus a one-off white horizontal glint, so the loop jumps at 12 to 1, and frames 2-12 are an otherwise static oval. Dark, holy, tech and void are no worse than arcane.",
     "round": 1,
     "scores": {
-      "layering_richness": 5,
-      "readability": 5,
-      "style_fidelity": 6,
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
       "technical": 6,
-      "timing_weight": 5,
-      "value_colour": 5
+      "timing_weight": 6,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -51,7 +51,7 @@
       },
       {
         "check": "smoke is alpha and flat-banded",
-        "ok": false
+        "ok": true
       },
       {
         "check": "no smooth gradient cores",
@@ -59,15 +59,7 @@
       },
       {
         "check": "scale pop present",
-        "ok": false
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
         "ok": true
-      },
-      {
-        "check": "desaturated: primary still brightest",
-        "ok": false
       }
     ],
     "verdict": "revise"

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:13:47.198Z",
+  "critic": "opus",
+  "fxHash": "b1cef4c26ded12aa6957279cb474e3826b7a1dbfa77e69f6842d5aa72f01fe4a",
+  "key": {
+    "id": "slash/scythe",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/scythe",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Hooked crescent sweeps and pops clearly frames 3-6, flash star at the tip frames 5-6, lobed dust lingers frames 7-12, also on light bg. Inner edge of the sweep at frame 5 shows a smooth grey gradient ghost (most visible on light bg), and the ribbon folds over itself at frame 3. Dark element is as good as physical.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T12:19:49.071Z",
+  "at": "2026-12-06T22:31:20.124Z",
   "critic": "opus",
-  "fxHash": "5570230cd3131d9cf618b211fb28a6995bc0086ff6876848a1ef1ac0da1f7bc7",
+  "fxHash": "a683bad7793248f9a2de6680bfd424fcfe7c65b6ae746d10b77e84f33e9cb0e0",
   "key": {
     "id": "environment_loop/fireflies",
     "style": "toon"
@@ -12,30 +12,30 @@
     "effect_id": "environment_loop/fireflies",
     "fixes": [
       {
-        "change": "prewarm the emitter / random start offsets so frame 1 has the same count as frames 2-12 (frame 1 shows 5 flies vs ~25), hiding the loop seam",
-        "criterion": "technical",
-        "layer": "core"
-      },
-      {
-        "change": "add a stepped blink: per-fly on/off brightness pulse with random phase and a 1-2 frame scale pop on light-up, instead of constant-brightness dots",
+        "change": "Desync the blink: frame 1 has every bug at full size and 2-4 all small together, which reads as a pulse. Give each bug a random phase and a slow wandering drift instead of the near-static positions (1-12).",
         "criterion": "timing_weight",
         "layer": "core"
       },
       {
-        "change": "remove or replace the green crescent particles (frames 3-12) that read as bites/moons, and give each fly a darker 1 px outer band so they read on the light bg instead of a soft grey halo",
-        "criterion": "readability",
-        "layer": "sparks"
+        "change": "Replace the black outline on each bug with a low-alpha hard-stepped halo band, and add a second layer (short light trails or glints in the grass); on light they read as green buttons or peas (1-12).",
+        "criterion": "layering_richness",
+        "layer": "glow"
+      },
+      {
+        "change": "Remove the soft smooth ground glow (frames 1-12, dark sheet) or make it a hard-stepped band.",
+        "criterion": "style_fidelity",
+        "layer": "glow"
       }
     ],
-    "light_bg_ok": false,
-    "mean": 5.7,
-    "notes": "Frame 1 shows only 5 fireflies against ~20-30 in frames 2-12, so the loop visibly pops in. All flies sit at the same constant brightness with soft glow halos and no blink across frames 2-12, which reads as floating dots, not fireflies, and the crescent particles (3-12) add a shape that contradicts the round flies. On the light sheet the flies turn into pale grey-green smudges (1-12).",
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "A field of green glowing dots on both backgrounds (1-12), but they blink in sync (all large at 1, all small at 2-4) and barely move, so it reads as a pulse, not wandering fireflies. Each dot has a black outline that turns it into a green button on light (1-12), and the only other layer is a faint smooth ground glow (1-12).",
     "round": 1,
     "scores": {
-      "layering_richness": 6,
+      "layering_richness": 5,
       "readability": 6,
       "style_fidelity": 6,
-      "technical": 5,
+      "technical": 7,
       "timing_weight": 5,
       "value_colour": 6
     },
@@ -60,14 +60,6 @@
       {
         "check": "scale pop present",
         "ok": false
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
-        "ok": true
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
-        "ok": true
       }
     ],
     "verdict": "revise"

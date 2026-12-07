@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:43:23.360Z",
+  "critic": "opus",
+  "fxHash": "8fa11643b3d4f18d014b83cd73335c2e97092b45bd6dc295f8f284eb022161fd",
+  "key": {
+    "id": "slash/iaido",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/iaido",
+    "fixes": [
+      {
+        "change": "Frames 2-4 are three near-identical thin lines, so the hit has no peak: at frame 4 pop the sliver to about 2x thickness for 1-2 frames with a hard white core across its full length, then snap thin.",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      },
+      {
+        "change": "Spray the sparks and dust from the frame 4 peak along the whole cut instead of starting them at frame 5 at one point.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The plate is gone: frames 4-5 are a thin tapered sliver and read as a cut on both backgrounds. But frames 2-4 barely change, so the draw has no impact beat; frame 4 adds only a thin white line and tiny sparks. Dust and sparks frames 5-12 are clean and staggered.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:14:00.073Z",
+  "critic": "opus",
+  "fxHash": "cc3c8c391e9a939b727d2cc1483e5414b27261780e67130668c2e8d9d089db98",
+  "key": {
+    "id": "projectile/needle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/needle",
+    "fixes": [
+      {
+        "change": "The stuck stubs stack into a vertical ladder (frames 7, 9-12): scatter them in depth and angle around the hit point, fewer (3-4), and let them fall out at different times.",
+        "criterion": "readability",
+        "layer": "sparks"
+      },
+      {
+        "change": "Peak frame 8 is a generic six-ray burst: replace with a small pin-prick flash (thin cross plus tiny ring) sized to a needle hit.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "The volley changes count each frame (fan frame 2, one needle frame 3, crossing three frame 4): fire 3-5 needles in a readable stagger.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Needles fan in frames 1-6 but the count jumps frame to frame; stubs at the target stack into a ladder frames 7 and 9-12; peak frame 8 is a large six-ray star out of scale with a needle. Ice and poison same issues.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

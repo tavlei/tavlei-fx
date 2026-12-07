@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:13:50.736Z",
+  "critic": "opus",
+  "fxHash": "ced2953cb99e0ea655b8a127439966fd2e7238424eb5a26ceaf1245932b69b6e",
+  "key": {
+    "id": "projectile/flare",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/flare",
+    "fixes": [
+      {
+        "change": "The ground glow ellipse is smooth and huge (frames 2-3, 7-8) and is cut by the frame edge at frame 7: make it a 2-band hard ellipse about half the width, a = 0.02-0.04, kept inside the frame.",
+        "criterion": "technical",
+        "layer": "glow"
+      },
+      {
+        "change": "Make it read as a flare, not a lob: today it repeats projectile/lob (orange lobed orb on an arc, grey smoke, lobed fireball, frames 2-9). Give the head a hard white-pink magnesium star with sputtering sparks and end on a hanging bright light, not a fireball.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Arc with lobed smoke trail frames 3-7, lobed burst frame 8-9, smoke settles frames 10-12, clear on light bg. Ground glow is a smooth blurred ellipse and clips at the right edge in frame 7. Silhouette and timing are close to projectile/lob in main.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

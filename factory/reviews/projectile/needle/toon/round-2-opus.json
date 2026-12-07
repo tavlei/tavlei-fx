@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:43:27.723Z",
+  "critic": "opus",
+  "fxHash": "7690605453cb71c57728a82ff93943a761e54f61f69302f89880fdc7b4a34642",
+  "key": {
+    "id": "projectile/needle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/needle",
+    "fixes": [
+      {
+        "change": "The frame 8 pin-prick flash (cross plus ring) reads as a targeting crosshair: drop the ring and use an asymmetric short spark burst angled along the needle path.",
+        "criterion": "readability",
+        "layer": "flash"
+      },
+      {
+        "change": "The needle count still jumps between frames 2-4 (fan of five, then two, then three): fire 3-5 needles in a steady stagger so each frame shows the same volley.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The ladder is gone: stubs scatter at different angles and fall at different times (frames 9-12). The peak in frame 8 is a cross inside a ring and reads as a crosshair or UI target, not a hit. The volley still changes count between frames 2-4.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
