@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:26:06.166Z",
+  "critic": "opus",
+  "fxHash": "d100268ce8f324da5f55e1e72dba74f66f443d4998f54a5c1792ef64e67ef97b",
+  "key": {
+    "id": "environment_loop/force_field",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/force_field",
+    "fixes": [
+      {
+        "change": "The field is now five straight static vertical stripes in a flat rectangle and reads as a striped curtain or flag (frames 2-12), and frames 10-12 are identical with no motion. Give the membrane a wavy or hex-banded edge and scroll the band boundaries (sine offset or upward-scrolling chevrons, stepped at 12 fps) so every frame differs and it reads as energy.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "The only secondary layer is a few small horizontal streaks (frames 3-9) and a corner sparkle (frames 2, 7); frames 10-12 have nothing. Add sparse rising sparks or crackles along the pylons and a hard-banded ground decal under the field, with random start offsets so the loop always has life; drop the remaining soft ground halo (frames 3-9).",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "On light the outer stripe is a greyish lilac that looks dirty next to the blue bands (frames 2-12): use a saturated blue for the outer band and keep the 3-band order white, light blue, saturated blue.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The core is now the brightest part as a banded membrane, the lintel is gone and the field stays on through the loop (frames 2-12), so the round-1 value and loop briefs are met. But the static straight stripes read as a striped curtain, and frames 10-12 are identical with no shimmer. Frame 1 still shows thin posts and a narrower field (spawn).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

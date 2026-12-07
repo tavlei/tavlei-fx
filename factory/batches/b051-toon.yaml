@@ -67,8 +67,8 @@ jobs:
       id: nova/star
       style: toon
     renderedHash: 90e971126f20671fb381aa65f68a7734b2d38cc54198e2745177a8c88a79a388
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - nova/knockback:physical:toon:damage
       - nova/knockback:wind:toon:damage
@@ -100,8 +100,8 @@ jobs:
       id: nova/knockback
       style: toon
     renderedHash: 2c540d2e1e71bd25333b4a101b566c9902ef630805714e74595d4cfbd7e6cbe5
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - ground_slam/crater:fire:toon:ultimate
       - ground_slam/crater:earth:toon:ultimate
@@ -166,8 +166,8 @@ jobs:
       id: shield/handheld
       style: toon
     renderedHash: 0c0bb3eccde1a81607e8d212c5c23b8448747f949ed5cb3fa15920215b291e2a
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - environment_loop/force_field:lightning:toon:idle
     checks:
@@ -198,7 +198,7 @@ jobs:
       id: environment_loop/force_field
       style: toon
     renderedHash: d100268ce8f324da5f55e1e72dba74f66f443d4998f54a5c1792ef64e67ef97b
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: toon

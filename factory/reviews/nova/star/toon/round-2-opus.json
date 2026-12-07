@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:26:03.070Z",
+  "critic": "opus",
+  "fxHash": "90e971126f20671fb381aa65f68a7734b2d38cc54198e2745177a8c88a79a388",
+  "key": {
+    "id": "nova/star",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "nova/star",
+    "fixes": [
+      {
+        "change": "On the light sheet the centre smoke is soft unoutlined grey blobs with overlapping translucent tones (frames 4-10): give it the dark outline band and 2 flat bands like the other layers, and shrink it out instead of fading it.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "In fire, frame 4 shows the centre orb joined to 5 shaded balls by spokes and reads as a molecule (ball-and-stick) model; lightning (frame 4) reads as a star. Make the fire satellites 4-point sparkles from frame 4 like lightning, or detach them from the spokes, so frames 4-6 read as a star burst, not round balls.",
+        "criterion": "readability",
+        "layer": "satellites"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.8,
+    "notes": "Round-1 briefs mostly met: sharp star burst at frame 3, satellites cool and turn into stars by frame 7 and are gone by frame 11, and the ring now shrinks inward with a hard outline (frames 4-8). Left: unoutlined soft grey smoke on light (frames 4-10), and fire frame 4 reads as a ball-and-stick molecule with round shaded balls through frame 6.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

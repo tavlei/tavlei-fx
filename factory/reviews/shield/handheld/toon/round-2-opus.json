@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:26:05.118Z",
+  "critic": "opus",
+  "fxHash": "0c0bb3eccde1a81607e8d212c5c23b8448747f949ed5cb3fa15920215b291e2a",
+  "key": {
+    "id": "shield/handheld",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/handheld",
+    "fixes": [
+      {
+        "change": "Round-1 brief not met: the crescent is still the same size and the same dark navy in frames 2-10 and never reacts to a hit, and the summon (frames 1-2) has no overshoot. On each hit give the body a 1-frame squash (about 10% narrower) and flash the inner rim band to near white for 1-2 frames, and overshoot the crescent size by about 15% in frame 2 before it settles.",
+        "criterion": "timing_weight",
+        "layer": "shield_body"
+      },
+      {
+        "change": "The new hit flashes are small and some are almost invisible (frame 4: a few dots; frame 7: nothing readable; frame 8: a faint sliver), and on light they are pale, unoutlined slivers (frames 4, 8). Make every hit the same size as the frame 6 star (about a third of the shield height), with a dark outline band so it reads on light, then shrink it out over 2 frames.",
+        "criterion": "value_colour",
+        "layer": "hit_flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Ring ripples replaced by crescent flashes and sparks (frames 3-8), and the break puff is now outlined lavender (frame 11), so 2 of 3 briefs met. The body still never reacts to hits (frames 2-10) and some hits barely show (frames 4, 7, 8), most of all on light.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

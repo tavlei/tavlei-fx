@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:26:04.095Z",
+  "critic": "opus",
+  "fxHash": "2c540d2e1e71bd25333b4a101b566c9902ef630805714e74595d4cfbd7e6cbe5",
+  "key": {
+    "id": "nova/knockback",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "nova/knockback",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "All three round-1 briefs met: the telegraph is an outlined pale disc that shrinks into the hit (frames 1-2), the impact is a big white outlined puff (frame 3), and the ring thins out with its outline kept, with no grey ghost on light (frames 8-9). Minor: the darker puff lobes get soft grey edges on light in frames 10-11.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
