@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: aura/steam
       style: toon
     renderedHash: d5140d973be94c131b3e1f2768b08e464193ab18e4c984a7c748a6bbff0a0db1
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - environment_loop/dust_motes:neutral:toon:idle
     checks:
@@ -59,12 +60,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/dust_motes
       style: toon
     renderedHash: 502afbbc2716005e77fa8a8aa2f96877cea4f64dfc11ffa7c82ad542009fdd2a
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - environment_loop/torch:fire:toon:idle
     checks:
@@ -90,12 +92,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/torch
       style: toon
     renderedHash: 3cd990f755ff0ee4fc346a47843856ba891b79ec35ecc8006363c816dd52e687
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - muzzle/plasma:lightning:toon:basic
     checks:
@@ -121,12 +124,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/plasma
       style: toon
     renderedHash: 4f57597993ecd8f52c4afaeb3d83a0bc45d3340e61a728e3f718b5a9536a57ad
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - pickup/coin:neutral:toon:idle
     checks:
@@ -152,12 +156,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: pickup/coin
       style: toon
     renderedHash: e95d0fa13f33b69eb285a862a7e9160716fd247206f95c713e39b55e0a086171
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/orb:fire:toon:damage
     checks:
@@ -183,12 +188,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/orb
       style: toon
     renderedHash: dacf1ed11de7e729adc2a65bd5b7c2853faf385cb43304cc67103c7b73314930
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - shield/dome:arcane:toon:defensive
     checks:
@@ -214,12 +220,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: shield/dome
       style: toon
     renderedHash: a621c10c98ecffa0bdb1a5ad21c52d2084bd3910238eb7d30e4dbbb6cca56e61
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weapon_trail/motion_blur:physical:toon:basic
     checks:
@@ -245,12 +252,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weapon_trail/motion_blur
       style: toon
     renderedHash: 58ebc74809e2f052057aefe5ea7816a32f6a850eaca0a246887f6dfe756ef14c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weapon_trail/spark_drag:fire:toon:basic
     checks:
@@ -276,12 +284,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weapon_trail/spark_drag
       style: toon
     renderedHash: d68f11ba3dfd0c6479da86261fd3dfa0a8f471c25c655309d0e0afccaa20c3e0
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/aurora:arcane:toon:idle
     checks:
@@ -307,12 +316,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weather/aurora
       style: toon
     renderedHash: 41b51574755d9c346a35f7567887f669d549875ea557d1013284fae86e2e83f6
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - zone/wall:fire:toon:defensive
     checks:
@@ -338,11 +348,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: zone/wall
       style: toon
     renderedHash: f32e80c7bf7c838897cda1ddd5145637c9feeb59c28a0803b75174ffffbaf756
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon

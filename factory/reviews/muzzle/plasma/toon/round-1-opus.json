@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:49:39.319Z",
+  "critic": "opus",
+  "fxHash": "4f57597993ecd8f52c4afaeb3d83a0bc45d3340e61a728e3f718b5a9536a57ad",
+  "key": {
+    "id": "muzzle/plasma",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/plasma",
+    "fixes": [
+      {
+        "change": "The core is 4 perfectly concentric circles (white, pale, blue, dark rim) and reads as a target/eyeball (frames 4-7): break the circle into a lobed or star-burst flash (4-6 uneven lobes), offset the white centre toward the muzzle direction, and drop one band.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Core is larger than the cone and dominates the muzzle read (frames 4-6): shrink core radius ~40% and make the forward cone the largest shape, with the core living only frames 2-5.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "After the flash the core lingers as a flat lilac disc beside the ring (frames 8-11) reading as a second object: shrink it out by frame 9 with scale-to-0 rather than holding size.",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Strong flash-and-cone silhouette (frames 3-6) and good light-bg outline, but the concentric-ring core reads as a bullseye/target (frames 4-7) and outweighs the cone. The lingering flat disc next to the ring (frames 8-11) reads as a separate ball.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

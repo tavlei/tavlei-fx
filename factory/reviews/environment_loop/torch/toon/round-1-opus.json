@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:49:38.311Z",
+  "critic": "opus",
+  "fxHash": "3cd990f755ff0ee4fc346a47843856ba891b79ec35ecc8006363c816dd52e687",
+  "key": {
+    "id": "environment_loop/torch",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/torch",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Bold 3-band teardrop flame with a warm near-white core, dark-red tips and outlined smoke puffs reads on dark and light (frames 1-12); loop has no pops. Minor: occasional thin red hairline tongues (frames 3, 11), square pixel embers instead of star sparks (frames 5-12), detached dark-red oval tips (frames 4, 12); neutral element is a clean grey version.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

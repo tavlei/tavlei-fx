@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:49:41.343Z",
+  "critic": "opus",
+  "fxHash": "dacf1ed11de7e729adc2a65bd5b7c2853faf385cb43304cc67103c7b73314930",
+  "key": {
+    "id": "projectile/orb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/orb",
+    "fixes": [
+      {
+        "change": "The impact fireball is full size in frame 8 and gone in frame 9 (only smoke left): shrink-out the fireball over 2-3 frames (8-10) and let the smoke grow underneath it so layers overlap.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Orb core is 4 perfectly concentric circles and reads as a target (frames 2-7): make the outer band lobed/flickering (3-5 lobes, stepped) and offset the white centre forward along travel.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Impact smoke on light has no outline and reads as flat grey blobs (frames 9-11 light): add the dark outline shell via spec/src/bands.ts and shrink-out puffs instead of fading.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Flight, trail and impact read clearly (frames 1-8) with good outlines on light, but the concentric-ring core looks like a target (frames 2-7). The fireball disappears in one frame between 8 and 9, and the smoke puffs lack outlines on light (frames 9-11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

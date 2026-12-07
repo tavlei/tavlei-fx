@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:49:36.174Z",
+  "critic": "opus",
+  "fxHash": "d5140d973be94c131b3e1f2768b08e464193ab18e4c984a7c748a6bbff0a0db1",
+  "key": {
+    "id": "aura/steam",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/steam",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Lobed outlined puffs read as steam on dark and light (frames 1-12), loop is continuous with no one-frame pops. Minor: thin hairline droplet streaks at the base (frames 3, 6, 11); the fire element renders identical blue-grey puffs and blue drops to water, so its palette is not applied.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

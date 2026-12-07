@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:49:46.291Z",
+  "critic": "opus",
+  "fxHash": "f32e80c7bf7c838897cda1ddd5145637c9feeb59c28a0803b75174ffffbaf756",
+  "key": {
+    "id": "zone/wall",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/wall",
+    "fixes": [
+      {
+        "change": "Evenly spaced flame tongues around a bright rim read as a crown or bucket (frames 1-12): vary tongue heights 0.6-1.4x, break the regular spacing, and thin the white rim band so it reads as a burning line on the ground.",
+        "criterion": "readability",
+        "layer": "wall"
+      },
+      {
+        "change": "Flame edges show stair-stepped noise artefacts and jagged pixel ridges (frames 1, 5, 9): smooth the threshold noise scale so edges are clean hard curves.",
+        "criterion": "technical",
+        "layer": "wall"
+      },
+      {
+        "change": "Flames are almost static across the loop (frames 1 vs 7 vs 12): add upward scroll and per-tongue height flicker on twos so the wall licks visibly.",
+        "criterion": "timing_weight",
+        "layer": "wall"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "A banded fire ring with embers reads on both backgrounds (frames 1-12), but the regular tongues and bright rim read as a crown (frames 1, 5, 9). Edges show stair-step noise and the flames barely move through the loop.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

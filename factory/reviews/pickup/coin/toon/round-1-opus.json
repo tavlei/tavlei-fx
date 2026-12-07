@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:49:40.320Z",
+  "critic": "opus",
+  "fxHash": "e95d0fa13f33b69eb285a862a7e9160716fd247206f95c713e39b55e0a086171",
+  "key": {
+    "id": "pickup/coin",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/coin",
+    "fixes": [
+      {
+        "change": "Coin edge-on renders as a 1-2 px hairline sliver (frames 5, 11): give the coin a minimum thickness (rim band >= 4 px) or limit the spin so it never goes fully edge-on.",
+        "criterion": "technical",
+        "layer": "coin"
+      },
+      {
+        "change": "Coin is full size in frame 3 and gone in frame 4: on collect scale it up 1.2x then shrink to 0 over 2-3 frames (frames 3-5) instead of vanishing in one frame; same for its respawn, scale in from 0.",
+        "criterion": "timing_weight",
+        "layer": "coin"
+      },
+      {
+        "change": "Orange disc above the coin in frame 3 and the dark-orange ring in frame 2 compete with the coin: drop the stray disc and lift the ring to the light-gold band so the coin stays the brightest shape.",
+        "criterion": "readability",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Collect burst (frames 1-4) and idle spin (frames 6-12) read as a coin pickup on both backgrounds. But the coin vanishes in one frame (3 to 4) and spins to a hairline sliver (frames 5, 11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
