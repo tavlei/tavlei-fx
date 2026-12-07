@@ -1,25 +1,25 @@
 // environment_loop/dust_motes, toon (neutral; idle): dust motes floating slowly in a slanted shaft of light, one
-// seamless loop. The shaft is two hard-edged bands of warm amber tint (a wide faint outer cone and a narrower, a little
-// stronger inner cone) leaning in from the upper left down to a faint pool on the ground; the amber is a mid-dark value
-// at low coverage, so the shaft stays a faint veil on dark and still shows as a warm band on light. Motes are one sprite
-// (textures/toon/orb.png) cut by a ramp into flat bands: a dark grey rim, a light amber body and a warm-white core
-// (pure white only on the glints), so they are the brightest values of the effect on dark and filled dots on light.
-// Motes pop in with a small scale pop, drift and waver slowly down the shaft, then shrink away; now and then one
-// catches the light: a small four-point glint pops (dark-rimmed) and shrinks. Motes and glints are fired by unseen
-// carriers at fixed spots along the shaft as steady streams; at t = 0 each spot also gets aged motes (the rest of a
-// steady mote's life and size), so frame 1 already shows the steady state and matches frame 12. The shaft is one
-// particle that lives exactly one period. Numbers are art, tuned by eye on the factory renders; none is a target.
+// seamless loop. The shaft is light added to the scene, never a dark shape: three nested open cones of a faint warm
+// additive tint (wide outer, mid, narrow inner, so it steps brighter toward the middle in three flat bands), each cut
+// into soft vertical rays by a stepped stripe texture that a slow scrolling warp sways sideways, so its edges read as
+// light, not geometry; a faint warm pool of the same light lies on the ground. On a light background the shaft only
+// lightens (almost nothing shows); the motes carry the read there. Motes are one sprite (textures/toon/orb.png) cut by
+// a ramp into flat bands: many small dim motes (a dark grey rim and a pale amber body) and a few large bright ones
+// that add a warm-white core, so there is a clear size and value hierarchy. Motes pop in with a small scale pop,
+// drift and waver slowly down the shaft, then shrink away; rarely one catches the light: a larger four-point glint
+// pops (dark-rimmed) and shrinks. Motes and glints are fired by unseen carriers at fixed spots along the shaft as
+// steady streams; at t = 0 each spot also gets aged motes (the rest of a steady mote's life and size), so frame 1
+// already shows the steady state and matches frame 12. The shaft lives exactly one period and its warp scrolls a whole
+// tile per period. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import { carry } from '../../../spec/src/bands';
 import type { Curve, Emitter, Gradient, Vec3 } from '../../../spec/src/fxir';
 
 /** Neutral ramp of taxonomy/element.yaml, dark to light. */
 const N = ['#26262b', '#6b6b73', '#a8a8b0', '#dcdce0', '#fafafc'] as const;
-/** Warm light: the shaft's outer and inner bands (mid values, so the cone reads on dark and on light), the motes' fill
- * and their core (a pale amber, below pure white; pure white is kept for the glints). */
-const SHAFT = ['#84561e', '#a27234'] as const;
-/** The inner band: a dark amber, so a light-enough coverage on dark still shows as a band on light. */
-const SHAFT_CORE = '#5c3a12';
+/** Warm light added by the shaft and its pool (additive, low coverage: it only ever lightens the scene), the motes'
+ * fill and their core (a pale amber, below pure white; pure white is kept for the glints). */
+const LIGHT = '#ffd08a';
 const MOTE_FILL = '#ecd096';
 const MOTE_CORE = '#fff6e2';
 
@@ -34,7 +34,7 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 /** Loop period (s). */
 const P = 4.3;
 
-const SOLID = { file: 'textures/toon/solid.png' } as const;
+const STRIPES = { file: 'textures/toon/stripes.png' } as const;
 const ORB = { file: 'textures/toon/orb.png' } as const;
 
 /** The shaft leans this many degrees from vertical, its top to the upper left (light from a high window). */
@@ -61,26 +61,27 @@ const carrier = (id: string, to: Vec3, subs: string[], rate: number, bursts: Emi
 });
 
 /** A shaft band: an open cone standing on the ground, narrow at the top, tilted by LEAN; only its near side draws. */
-const cone = (id: string, bottom: number, top: number, life: number, order: number, curve: Emitter['sizeOverLifetime']): Emitter => ({
+const cone = (id: string, bottom: number, top: number, life: number, order: number, curve: Emitter['sizeOverLifetime'], material: string): Emitter => ({
   id, sub: true, anchor: 'source', loop: false, maxParticles: 2,
   lifetime: life, speed: 0, size: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
   rotation3d: [[0, 0], [0, 0], [LEAN, LEAN]],
   shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: curve,
-  render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: bottom, radiusTop: top, height: SHAFT_H, segments: 32 }, texture: SOLID, blend: 'alpha', intensity: 1, order },
+  render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: bottom, radiusTop: top, height: SHAFT_H, segments: 32 }, texture: STRIPES, blend: 'additive', intensity: 1, order, material },
 });
 /** The pool of light on the ground under the shaft: a flat disc, faint. */
 const pool = (id: string, life: number, curve: Emitter['sizeOverLifetime']): Emitter => ({
   id, sub: true, anchor: 'source', loop: false, maxParticles: 2,
   lifetime: life, speed: 0, size: 1.6, rate: 0, bursts: [{ time: 0, count: 1 }],
   shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: curve,
-  render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1, order: -3 },
+  render: { mode: 'horizontal', texture: 'disc', blend: 'additive', intensity: 1, order: -3 },
 });
 /** The shaft: cones and pool fired from the ground once, living exactly one period (reborn identical). */
 const shaft: Emitter[] = [
   pool('pool', P, [[0, 1], [1, 1]]),
-  cone('shaft_rim', R_BOTTOM, R_TOP, P, -2, [[0, 1], [1, 1]]),
-  cone('shaft_core', 0.42, 0.17, P, -1, [[0, 1], [1, 1]]),
-  carrier('light', [0, -1, 0], ['pool', 'shaft_rim', 'shaft_core'], 0, [{ time: 0, count: 1 }]),
+  cone('shaft_rim', R_BOTTOM, R_TOP, P, -2, [[0, 1], [1, 1]], 'rays_a'),
+  cone('shaft_mid', 0.6, 0.26, P, -2, [[0, 1], [1, 1]], 'rays_b'),
+  cone('shaft_core', 0.36, 0.14, P, -1, [[0, 1], [1, 1]], 'rays_a'),
+  carrier('light', [0, -1, 0], ['pool', 'shaft_rim', 'shaft_mid', 'shaft_core'], 0, [{ time: 0, count: 1 }]),
 ];
 
 /** A mote: pops in, holds, shrinks away. */
@@ -88,11 +89,16 @@ const MOTE: Curve = [[0, 0.5], [0.06, 1.3], [0.12, 1], [0.9, 1], [0.96, 0.6], [1
 const MOTE_LIFE: [number, number] = [2.0, 2.5];
 const mote: Emitter = {
   id: 'mote', sub: true, anchor: 'source', loop: false, maxParticles: 48,
-  lifetime: MOTE_LIFE, speed: [0, 0.04], size: [0.1, 0.13], rate: 0, bursts: [{ time: 0, count: 1 }],
+  lifetime: MOTE_LIFE, speed: [0, 0.04], size: [0.065, 0.1], rate: 0, bursts: [{ time: 0, count: 1 }],
   shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0.05, -0.06, 0],
   noise: { strength: 0.1, frequency: 0.9, scrollSpeed: 0.3, octaves: 1 },
   colorOverLifetime: [], sizeOverLifetime: MOTE,
   render: { mode: 'billboard', texture: ORB, blend: 'alpha', intensity: 1, material: 'mote', order: 1 },
+};
+/** A bright mote: larger, rarer, with a warm-white core (the focal points). */
+const moteHi: Emitter = {
+  ...mote, id: 'mote_hi', maxParticles: 16, size: [0.15, 0.18], speed: [0, 0.03],
+  render: { ...mote.render, material: 'mote_hi', order: 2 },
 };
 /** The tail of a curve from life fraction `f` on, re-timed to 0..1 (an aged mote's size curve). */
 function tailCurve(c: Curve, f: number): Curve {
@@ -109,12 +115,15 @@ function tailCurve(c: Curve, f: number): Curve {
 /** Aged motes for frame 1: a steady spot holds motes of every age; these start at ages `PRE_AGES` (s). */
 const PRE_AGES = [0.45, 1.25, 1.95];
 const moteLife = (MOTE_LIFE[0] + MOTE_LIFE[1]) / 2;
-const moteAged: Emitter[] = PRE_AGES.map((age, k) => ({
-  ...mote, id: `mote_pre${k}`, maxParticles: 8,
+const aged = (src: Emitter, ages: number[]): Emitter[] => ages.map((age, k) => ({
+  ...src, id: `${src.id}_pre${k}`, maxParticles: 8,
   lifetime: [MOTE_LIFE[0] - age, MOTE_LIFE[1] - age],
   shape: { type: 'sphere', radius: 0.3 + 0.06 * age },
   sizeOverLifetime: tailCurve(MOTE, age / moteLife),
 }));
+const moteAged = aged(mote, PRE_AGES);
+/** Bright motes are rarer (one spot in two), so a spot holds fewer of them; one aged copy per spot at t = 0. */
+const moteHiAged = aged(moteHi, [1.1]);
 
 /** A glint: a mote catches the light; a four-point star pops and shrinks, dark star behind the light one. */
 const glint = (id: string, size: number, order: number): Emitter => ({
@@ -127,19 +136,26 @@ const glint = (id: string, size: number, order: number): Emitter => ({
 
 /** Spots along the shaft (height above the ground), where the motes are fired. */
 const SPOTS = [0.45, 1.0, 1.55, 2.1, 2.55];
-const GLINT_AT = [[0.3, 2.4], [1.1, 3.3], [1.8, 3.85]];
+const GLINT_AT = [[0.3], [2.4], [3.6]];
 const GLINTS: Vec3[] = [onAxis(0.8, 0.12), onAxis(1.8, -0.1), onAxis(2.4, 0.08)];
 
 const emitters: Emitter[] = [
   ...shaft,
   mote,
   ...moteAged,
-  glint('glint_back', 0.26, 2),
-  glint('glint', 0.18, 3),
+  moteHi,
+  ...moteHiAged,
+  glint('glint_back', 0.36, 3),
+  glint('glint', 0.26, 4),
   // Motes: a steady stream at each spot, plus the aged motes of the steady state at t = 0.
   ...SPOTS.flatMap((h, i) => [
     carrier(`dust${i}`, onAxis(h), ['mote'], 1.25, []),
     { ...carrier(`dust${i}_pre`, onAxis(h), moteAged.map((e) => e.id), 0, [{ time: 0, count: 1 }]), loop: false },
+  ]),
+  // Bright motes: a slower stream at every other spot, a little off the axis.
+  ...SPOTS.filter((_, i) => i % 2 === 0).flatMap((h, i) => [
+    carrier(`glow${i}`, onAxis(h + 0.2, 0.06 * (i - 1)), ['mote_hi'], 0.5, []),
+    { ...carrier(`glow${i}_pre`, onAxis(h + 0.2, 0.06 * (i - 1)), moteHiAged.map((e) => e.id), 0, [{ time: 0, count: 1 }]), loop: false },
   ]),
   // Glints: two per spot per period, at staggered times (never two at once).
   ...GLINTS.map((p, i) => carrier(`spark${i}`, p, ['glint_back', 'glint'], 0, GLINT_AT[i]!.map((time) => ({ time, count: 1 })))),
@@ -148,14 +164,14 @@ const emitters: Emitter[] = [
 const MOTE_GRAD = bandsAt([[0, '#ffffff', 1]]);
 const gradients: Record<string, Gradient> = {
   mote: MOTE_GRAD,
-  ...Object.fromEntries(moteAged.map((e) => [e.id, MOTE_GRAD])),
+  ...Object.fromEntries([...moteAged, moteHi, ...moteHiAged].map((e) => [e.id, MOTE_GRAD])),
   glint_back: bandsAt([[0, N[1], 1]]),
   glint: bandsAt([[0, '#ffffff', 1]]),
-  // A dark amber at partial coverage: a faint warm veil on dark, a warm-brown band on light (the inner band and the
-  // pool read on both); the outer band is only a hint.
-  shaft_rim: bandsAt([[0, SHAFT[0], 0.065]]),
-  shaft_core: bandsAt([[0, SHAFT_CORE, 0.26]]),
-  pool: bandsAt([[0, SHAFT_CORE, 0.3]]),
+  // Added warm light at a few per cent: the bands sum toward the middle (outer, outer + mid, all three).
+  shaft_rim: bandsAt([[0, LIGHT, 0.0058]]),
+  shaft_mid: bandsAt([[0, LIGHT, 0.0058]]),
+  shaft_core: bandsAt([[0, LIGHT, 0.0072]]),
+  pool: bandsAt([[0, LIGHT, 0.008]]),
 };
 const grads: Record<string, Gradient> = Object.fromEntries(emitters.map((e) => [e.id, gradients[e.id] ?? hidden]));
 
@@ -171,7 +187,11 @@ export default defineEffect({
   elements: { neutral: { gradients: grads } },
   materials: {
     // The orb's value cut into hard bands: dark grey rim, pale amber body, cream core.
-    mote: { nodes: [{ node: 'ramp', input: 'luma', gradient: bandsAt([[0, N[1], 1], [0.15, MOTE_FILL, 1], [0.68, MOTE_CORE, 1]]) }] },
+    mote: { nodes: [{ node: 'ramp', input: 'luma', gradient: bandsAt([[0, N[1], 1], [0.2, MOTE_FILL, 1]]) }] },
+    mote_hi: { nodes: [{ node: 'ramp', input: 'luma', gradient: bandsAt([[0, N[1], 1], [0.13, MOTE_FILL, 1], [0.5, MOTE_CORE, 1]]) }] },
+    // The shaft's rays sway: a slow warp of the stripe texture that scrolls a whole tile per period (seamless).
+    rays_a: { nodes: [{ node: 'distortion', strength: 0.06, scale: 0.5, scroll: [1 / P, 0] }] },
+    rays_b: { nodes: [{ node: 'distortion', strength: 0.06, scale: 0.5, scroll: [-1 / P, 0] }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: grads[e.id]! })),
 });

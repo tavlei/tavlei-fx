@@ -43,66 +43,66 @@
         "hiss_body_b": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
         "hiss_body_l": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
         "hiss_body_r": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -133,164 +133,164 @@
         "hiss_rim_b": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
         "hiss_rim_l": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
         "hiss_rim_r": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
         "hiss_top_b": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
         "hiss_top_l": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
         "hiss_top_r": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
         "jet_b": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.4
           },
           {
             "a": 0.8,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.4
           },
           {
             "a": 0.8,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.72
           },
           {
             "a": 0.6,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.72
           },
           {
             "a": 0.6,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -309,32 +309,32 @@
         "jet_l": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.4
           },
           {
             "a": 0.8,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.4
           },
           {
             "a": 0.8,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.72
           },
           {
             "a": 0.6,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.72
           },
           {
             "a": 0.6,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -353,32 +353,32 @@
         "jet_r": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.4
           },
           {
             "a": 0.8,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.4
           },
           {
             "a": 0.8,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.72
           },
           {
             "a": 0.6,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.72
           },
           {
             "a": 0.6,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -397,44 +397,44 @@
         "puffa_body_b": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
         "puffa_body_b_pre0": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.5403508771929825
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.5403508771929825
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -453,22 +453,22 @@
         "puffa_body_b_pre1": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.01861520998864952
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.01861520998864952
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -487,44 +487,44 @@
         "puffa_body_l": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
         "puffa_body_l_pre0": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.5254237288135593
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.5254237288135593
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -543,22 +543,22 @@
         "puffa_body_l_pre1": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.20174601009412071
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.20174601009412071
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -577,12 +577,12 @@
         "puffa_body_l_pre2": [
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -601,44 +601,44 @@
         "puffa_body_r": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
         "puffa_body_r_pre0": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.5563636363636364
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.5563636363636364
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -657,22 +657,22 @@
         "puffa_body_r_pre1": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.28943441636582434
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.28943441636582434
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -691,12 +691,12 @@
         "puffa_body_r_pre2": [
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -715,44 +715,44 @@
         "puffa_rim_b": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
         "puffa_rim_b_pre0": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.5403508771929825
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.5403508771929825
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -771,22 +771,22 @@
         "puffa_rim_b_pre1": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.01861520998864952
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.01861520998864952
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -805,44 +805,44 @@
         "puffa_rim_l": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
         "puffa_rim_l_pre0": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.5254237288135593
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.5254237288135593
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -861,22 +861,22 @@
         "puffa_rim_l_pre1": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.20174601009412071
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.20174601009412071
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -895,12 +895,12 @@
         "puffa_rim_l_pre2": [
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -919,44 +919,44 @@
         "puffa_rim_r": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
         "puffa_rim_r_pre0": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.5563636363636364
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.5563636363636364
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -975,22 +975,22 @@
         "puffa_rim_r_pre1": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.28943441636582434
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.28943441636582434
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -1009,12 +1009,12 @@
         "puffa_rim_r_pre2": [
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -1033,44 +1033,44 @@
         "puffa_top_b": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
         "puffa_top_b_pre0": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.5403508771929825
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.5403508771929825
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -1089,22 +1089,22 @@
         "puffa_top_b_pre1": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.01861520998864952
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.01861520998864952
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -1123,44 +1123,44 @@
         "puffa_top_l": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
         "puffa_top_l_pre0": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.5254237288135593
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.5254237288135593
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -1179,22 +1179,22 @@
         "puffa_top_l_pre1": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.20174601009412071
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.20174601009412071
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -1213,12 +1213,12 @@
         "puffa_top_l_pre2": [
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -1237,44 +1237,44 @@
         "puffa_top_r": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
         "puffa_top_r_pre0": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.5563636363636364
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.5563636363636364
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -1293,22 +1293,22 @@
         "puffa_top_r_pre1": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.28943441636582434
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.28943441636582434
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -1327,12 +1327,12 @@
         "puffa_top_r_pre2": [
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -1351,44 +1351,44 @@
         "puffc_body_b": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
         "puffc_body_b_pre0": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.47747747747747743
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.47747747747747743
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -1407,12 +1407,12 @@
         "puffc_body_b_pre1": [
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -1431,44 +1431,44 @@
         "puffc_body_l": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
         "puffc_body_l_pre0": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.46434782608695646
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.46434782608695646
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -1487,12 +1487,12 @@
         "puffc_body_l_pre1": [
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -1511,44 +1511,44 @@
         "puffc_body_r": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
         "puffc_body_r_pre0": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.4915887850467289
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.4915887850467289
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -1567,22 +1567,22 @@
         "puffc_body_r_pre1": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.03708206686930069
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 0.03708206686930069
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#ceb48c",
             "t": 1
           }
         ],
@@ -1601,44 +1601,44 @@
         "puffc_rim_b": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
         "puffc_rim_b_pre0": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.47747747747747743
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.47747747747747743
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -1657,12 +1657,12 @@
         "puffc_rim_b_pre1": [
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -1681,44 +1681,44 @@
         "puffc_rim_l": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
         "puffc_rim_l_pre0": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.46434782608695646
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.46434782608695646
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -1737,12 +1737,12 @@
         "puffc_rim_l_pre1": [
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -1761,44 +1761,44 @@
         "puffc_rim_r": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
         "puffc_rim_r_pre0": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.4915887850467289
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.4915887850467289
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -1817,22 +1817,22 @@
         "puffc_rim_r_pre1": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.03708206686930069
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 0.03708206686930069
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#7e4941",
             "t": 1
           }
         ],
@@ -1851,44 +1851,44 @@
         "puffc_top_b": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
         "puffc_top_b_pre0": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.47747747747747743
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.47747747747747743
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -1907,12 +1907,12 @@
         "puffc_top_b_pre1": [
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -1931,44 +1931,44 @@
         "puffc_top_l": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
         "puffc_top_l_pre0": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.46434782608695646
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.46434782608695646
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -1987,12 +1987,12 @@
         "puffc_top_l_pre1": [
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -2011,44 +2011,44 @@
         "puffc_top_r": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
         "puffc_top_r_pre0": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.4915887850467289
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.4915887850467289
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -2067,22 +2067,22 @@
         "puffc_top_r_pre1": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.03708206686930069
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 0.03708206686930069
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#faf5e3",
             "t": 1
           }
         ],
@@ -2101,22 +2101,22 @@
         "spit_b": [
           {
             "a": 1,
-            "color": "#bfe4fa",
+            "color": "#fff2c8",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#bfe4fa",
+            "color": "#fff2c8",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4f9ee0",
+            "color": "#ee5a14",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4f9ee0",
+            "color": "#ee5a14",
             "t": 1
           }
         ],
@@ -2135,22 +2135,22 @@
         "spit_l": [
           {
             "a": 1,
-            "color": "#bfe4fa",
+            "color": "#fff2c8",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#bfe4fa",
+            "color": "#fff2c8",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4f9ee0",
+            "color": "#ee5a14",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4f9ee0",
+            "color": "#ee5a14",
             "t": 1
           }
         ],
@@ -2169,22 +2169,22 @@
         "spit_r": [
           {
             "a": 1,
-            "color": "#bfe4fa",
+            "color": "#fff2c8",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#bfe4fa",
+            "color": "#fff2c8",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4f9ee0",
+            "color": "#ee5a14",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4f9ee0",
+            "color": "#ee5a14",
             "t": 1
           }
         ],
@@ -2315,66 +2315,66 @@
         "hiss_body_b": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
         "hiss_body_l": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
         "hiss_body_r": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -2405,164 +2405,164 @@
         "hiss_rim_b": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
         "hiss_rim_l": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
         "hiss_rim_r": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
         "hiss_top_b": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
         "hiss_top_l": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
         "hiss_top_r": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
         "jet_b": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.4
           },
           {
             "a": 0.8,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.4
           },
           {
             "a": 0.8,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.72
           },
           {
             "a": 0.6,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.72
           },
           {
             "a": 0.6,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -2581,32 +2581,32 @@
         "jet_l": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.4
           },
           {
             "a": 0.8,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.4
           },
           {
             "a": 0.8,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.72
           },
           {
             "a": 0.6,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.72
           },
           {
             "a": 0.6,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -2625,32 +2625,32 @@
         "jet_r": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.4
           },
           {
             "a": 0.8,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.4
           },
           {
             "a": 0.8,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.72
           },
           {
             "a": 0.6,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.72
           },
           {
             "a": 0.6,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -2669,44 +2669,44 @@
         "puffa_body_b": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
         "puffa_body_b_pre0": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.5403508771929825
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.5403508771929825
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -2725,22 +2725,22 @@
         "puffa_body_b_pre1": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.01861520998864952
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.01861520998864952
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -2759,44 +2759,44 @@
         "puffa_body_l": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
         "puffa_body_l_pre0": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.5254237288135593
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.5254237288135593
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -2815,22 +2815,22 @@
         "puffa_body_l_pre1": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.20174601009412071
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.20174601009412071
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -2849,12 +2849,12 @@
         "puffa_body_l_pre2": [
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -2873,44 +2873,44 @@
         "puffa_body_r": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
         "puffa_body_r_pre0": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.5563636363636364
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.5563636363636364
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -2929,22 +2929,22 @@
         "puffa_body_r_pre1": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.28943441636582434
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.28943441636582434
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -2963,12 +2963,12 @@
         "puffa_body_r_pre2": [
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -2987,44 +2987,44 @@
         "puffa_rim_b": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
         "puffa_rim_b_pre0": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.5403508771929825
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.5403508771929825
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -3043,22 +3043,22 @@
         "puffa_rim_b_pre1": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.01861520998864952
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.01861520998864952
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -3077,44 +3077,44 @@
         "puffa_rim_l": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
         "puffa_rim_l_pre0": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.5254237288135593
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.5254237288135593
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -3133,22 +3133,22 @@
         "puffa_rim_l_pre1": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.20174601009412071
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.20174601009412071
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -3167,12 +3167,12 @@
         "puffa_rim_l_pre2": [
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -3191,44 +3191,44 @@
         "puffa_rim_r": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
         "puffa_rim_r_pre0": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.5563636363636364
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.5563636363636364
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -3247,22 +3247,22 @@
         "puffa_rim_r_pre1": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.28943441636582434
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.28943441636582434
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -3281,12 +3281,12 @@
         "puffa_rim_r_pre2": [
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -3305,44 +3305,44 @@
         "puffa_top_b": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
         "puffa_top_b_pre0": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.5403508771929825
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.5403508771929825
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -3361,22 +3361,22 @@
         "puffa_top_b_pre1": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.01861520998864952
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.01861520998864952
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -3395,44 +3395,44 @@
         "puffa_top_l": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
         "puffa_top_l_pre0": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.5254237288135593
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.5254237288135593
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -3451,22 +3451,22 @@
         "puffa_top_l_pre1": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.20174601009412071
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.20174601009412071
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -3485,12 +3485,12 @@
         "puffa_top_l_pre2": [
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -3509,44 +3509,44 @@
         "puffa_top_r": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
         "puffa_top_r_pre0": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.5563636363636364
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.5563636363636364
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -3565,22 +3565,22 @@
         "puffa_top_r_pre1": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.28943441636582434
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.28943441636582434
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -3599,12 +3599,12 @@
         "puffa_top_r_pre2": [
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -3623,44 +3623,44 @@
         "puffc_body_b": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
         "puffc_body_b_pre0": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.47747747747747743
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.47747747747747743
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -3679,12 +3679,12 @@
         "puffc_body_b_pre1": [
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -3703,44 +3703,44 @@
         "puffc_body_l": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
         "puffc_body_l_pre0": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.46434782608695646
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.46434782608695646
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -3759,12 +3759,12 @@
         "puffc_body_l_pre1": [
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -3783,44 +3783,44 @@
         "puffc_body_r": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.6
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
         "puffc_body_r_pre0": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.4915887850467289
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.4915887850467289
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -3839,22 +3839,22 @@
         "puffc_body_r_pre1": [
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0
           },
           {
             "a": 0.82,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.03708206686930069
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 0.03708206686930069
           },
           {
             "a": 0.72,
-            "color": "#a9bdd0",
+            "color": "#adb2b9",
             "t": 1
           }
         ],
@@ -3873,44 +3873,44 @@
         "puffc_rim_b": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
         "puffc_rim_b_pre0": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.47747747747747743
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.47747747747747743
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -3929,12 +3929,12 @@
         "puffc_rim_b_pre1": [
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -3953,44 +3953,44 @@
         "puffc_rim_l": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
         "puffc_rim_l_pre0": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.46434782608695646
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.46434782608695646
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -4009,12 +4009,12 @@
         "puffc_rim_l_pre1": [
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -4033,44 +4033,44 @@
         "puffc_rim_r": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.6
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
         "puffc_rim_r_pre0": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.4915887850467289
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.4915887850467289
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -4089,22 +4089,22 @@
         "puffc_rim_r_pre1": [
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.03708206686930069
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 0.03708206686930069
           },
           {
             "a": 0.66,
-            "color": "#5f7590",
+            "color": "#51555b",
             "t": 1
           }
         ],
@@ -4123,44 +4123,44 @@
         "puffc_top_b": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
         "puffc_top_b_pre0": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.47747747747747743
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.47747747747747743
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -4179,12 +4179,12 @@
         "puffc_top_b_pre1": [
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -4203,44 +4203,44 @@
         "puffc_top_l": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
         "puffc_top_l_pre0": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.46434782608695646
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.46434782608695646
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -4259,12 +4259,12 @@
         "puffc_top_l_pre1": [
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -4283,44 +4283,44 @@
         "puffc_top_r": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.6
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
         "puffc_top_r_pre0": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.4915887850467289
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.4915887850467289
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -4339,22 +4339,22 @@
         "puffc_top_r_pre1": [
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0
           },
           {
             "a": 0.9,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.03708206686930069
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 0.03708206686930069
           },
           {
             "a": 0.8,
-            "color": "#f6f9fc",
+            "color": "#f1f2f2",
             "t": 1
           }
         ],
@@ -4373,22 +4373,22 @@
         "spit_b": [
           {
             "a": 1,
-            "color": "#bfe4fa",
+            "color": "#e4eaf2",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#bfe4fa",
+            "color": "#e4eaf2",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4f9ee0",
+            "color": "#5a6880",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4f9ee0",
+            "color": "#5a6880",
             "t": 1
           }
         ],
@@ -4407,22 +4407,22 @@
         "spit_l": [
           {
             "a": 1,
-            "color": "#bfe4fa",
+            "color": "#e4eaf2",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#bfe4fa",
+            "color": "#e4eaf2",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4f9ee0",
+            "color": "#5a6880",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4f9ee0",
+            "color": "#5a6880",
             "t": 1
           }
         ],
@@ -4441,22 +4441,22 @@
         "spit_r": [
           {
             "a": 1,
-            "color": "#bfe4fa",
+            "color": "#e4eaf2",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#bfe4fa",
+            "color": "#e4eaf2",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4f9ee0",
+            "color": "#5a6880",
             "t": 0.3
           },
           {
             "a": 1,
-            "color": "#4f9ee0",
+            "color": "#5a6880",
             "t": 1
           }
         ],

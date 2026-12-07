@@ -67,14 +67,19 @@ const P = 2.0;
 /** Steam in every element: each puff is three nested cool bands (a pale top lobe over a grey-blue body over a slate rim),
  * so it reads on light without turning into warm grey smoke; puffs shrink away instead of darkening. Water droplets
  * spit from the vents. The element shows in the vent glow (fire: warm; water: cool). */
-const roles = (p: Palette) => ({
-  core: '#f6f9fc',
-  body: '#a9bdd0',
-  shade: '#5f7590',
-  drop: '#4f9ee0',
-  dropHi: '#bfe4fa',
-  glow: p[2],
-});
+const roles = (p: Palette, el = 'water') =>
+  el === 'water'
+    ? { core: '#f6f9fc', body: '#a9bdd0', shade: '#5f7590', drop: '#4f9ee0', dropHi: '#bfe4fa', glow: p[2] }
+    : {
+        // Other elements tint the same three steam bands toward their ramp (muted, so it stays steam, not smoke),
+        // and spit their own hot drops (fire: embers).
+        core: mix('#f8f6f2', p[4], 0.35),
+        body: mute(mix('#b4b4b4', p[3], 0.45), 0.25),
+        shade: mute(mix('#6a6a6a', p[1], 0.5), 0.2),
+        drop: p[2],
+        dropHi: p[4],
+        glow: p[2],
+      };
 type Roles = ReturnType<typeof roles>;
 type Look = (c: Roles) => Gradient;
 const LOOKS: Record<string, Look> = {};
@@ -212,12 +217,12 @@ const glowSeed = carrier('glow_seed', [0, 0.32, -0.05], { bursts: [{ time: 0, co
 
 const emitters: Emitter[] = [glowSeed, glow, ...VENTS.flatMap((v, n) => vent(v, n))];
 
-const look = (p: Palette): Record<string, Gradient> => {
-  const c = roles(p);
+const look = (p: Palette, el: string): Record<string, Gradient> => {
+  const c = roles(p, el);
   return Object.fromEntries(emitters.map((e) => [e.id, LOOKS[e.id]!(c)]));
 };
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => {
-  return [k, look(p)];
+  return [k, look(p, k)];
 }));
 
 export default defineEffect({

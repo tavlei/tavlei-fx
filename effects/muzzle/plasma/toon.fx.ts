@@ -1,10 +1,10 @@
 // muzzle/plasma, toon, lightning (and tech): the firing flash of a plasma gun at the barrel (basic intensity), pointing at
 // `to`. No smoke. Very short. Charge (frame 1): a small bright plasma bead already sits at the muzzle. Burst (frames
-// 2-3, the peak): the bead swells into a big banded plasma orb (indigo outline, blue body, pale band, near-white heart)
-// and a long banded plasma flare tapers forward out of it to a point (one bolt shape with the orb as its head), hot
-// streaks shoot forward, with three short crackle rays snapping out round the orb.
-// Falloff: the heart goes first, the teardrop next, then the orb shrinks and fades out over three frames; an outlined
-// plasma ring is thrown forward and gone by frame 6, and crackle sparks spit out and step down in value. Tech swaps
+// 2-4, the peak): the bead swells into a lobed plasma flash (indigo outline, pale-blue body, a four-point white heart
+// pushed forward off its centre) and a long banded plasma flare, the largest shape, tapers forward out of it to a point;
+// hot streaks shoot forward, with short crackle rays snapping out round the flash.
+// Falloff: the heart goes first, the flare next, then the flash shrinks out over three frames; an outlined plasma ring is
+// thrown forward and shrinks out, and crackle sparks spit out and step down in value. Tech swaps
 // the ramp for the tech one (cyan body on a deep-blue outline). Light-background read: every shape is alpha with the
 // ramp's second stop as its outline; the only additive layer is a small low glow. Numbers are art, tuned by eye on the
 // factory renders; none is a target.
@@ -32,20 +32,22 @@ const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 
   shape: { type: 'point' }, ...o,
 });
 
-/** Orb pop: a bead at birth (frame 1), past full size at the peak, then shrinking away. */
-const ORB_POP: [number, number][] = [[0, 0.32], [0.25, 1.15], [0.45, 1], [0.75, 0.6], [1, 0]];
-/** Orb bands, back to front: [id, size, life, colours]. The heart dies first, the outline and body last, fading. */
-const ORB: [string, number, number, (p: Palette) => Gradient][] = [
-  ['orb_o', 1.3, 0.37, (p) => bandsAt([[0, p[1], 1], [0.65, p[1], 0.75], [0.82, p[1], 0.45]])],
-  ['orb', 1.12, 0.37, (p) => bandsAt([[0, p[2], 1], [0.65, p[2], 0.75], [0.82, p[2], 0.45]])],
-  ['orb_band', 0.84, 0.3, (p) => bandsAt([[0, p[3], 1], [0.7, p[2], 1]])],
-  ['heart', 0.52, 0.24, (p) => bandsAt([[0, '#ffffff', 1], [0.45, p[4], 1]])],
+/** Core pop: a bead at birth (frame 1), past full size at the peak (frames 3-4), then it shrinks to nothing over three
+ * frames (no alpha fade, no lingering disc). */
+const CORE_POP: [number, number][] = [[0, 0.35], [0.2, 1.15], [0.4, 1], [0.65, 0.55], [1, 0]];
+/** Core bands, back to front: [id, texture, size, life, rotation, forward drift m/s, colours]. A lobed puff outline and
+ * body (one rotation, so the outline rings every lobe) and a four-point white-hot heart that drifts forward off the
+ * centre toward the barrel direction: a lobed flash, not a bullseye. */
+const CORE: [string, 'puff' | 'star', number, number, number, number, (p: Palette) => Gradient][] = [
+  ['core_o', 'puff', 0.86, 0.24, 17, 0, (p) => bandsAt([[0, p[1], 1]])],
+  ['core', 'puff', 0.72, 0.24, 17, 0.4, (p) => bandsAt([[0, p[3], 1], [0.3, p[2], 1]])],
+  ['heart', 'star', 0.5, 0.17, 0, 1.6, (p) => bandsAt([[0, '#ffffff', 1], [0.5, p[4], 1]])],
 ];
 /** Flare bands: a streak billboard turned round, so its round end sits in the orb and its point leads forward. */
 const DROP: [string, number, (p: Palette) => Gradient][] = [
   ['drop_o', 3.4, (p) => bandsAt([[0, p[1], 1]])],
-  ['drop', 3.05, (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 1]])],
-  ['drop_c', 2.2, (p) => bandsAt([[0, p[4], 1]])],
+  ['drop', 3.05, (p) => bandsAt([[0, p[2], 1]])],
+  ['drop_c', 1.7, (p) => bandsAt([[0, p[4], 1], [0.4, p[3], 1]])],
 ];
 /** Crackle rays: [angle degrees from forward, length]. */
 const RAYS: [number, number][] = [[18, 1.5], [-22, 1.35], [44, 1.0], [-48, 0.95]];
@@ -61,14 +63,15 @@ const build = (p: Palette): Emitter[] => [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
   }),
   // Plasma ring thrown forward along the firing line: an outlined thin ring on the barrel axis (an ellipse).
-  ...([['ring_o', 0.72, (q: Palette) => bandsAt([[0, q[1], 1], [0.55, q[1], 0.6], [0.8, q[1], 0.25]])],
-    ['ring', 0.82, (q: Palette) => bandsAt([[0, q[4], 1], [0.25, q[2], 1], [0.55, q[2], 0.6], [0.8, q[2], 0.25]])]] as const)
+  // It steps down in value and shrinks out over its last frames (no alpha fade, no one-frame vanish).
+  ...([['ring_o', 0.72, (q: Palette) => bandsAt([[0, q[1], 1]])],
+    ['ring', 0.82, (q: Palette) => bandsAt([[0, q[3], 1], [0.25, q[2], 1], [0.6, q[1], 1]])]] as const)
     .map(([id, inner, c]) => em({
-      id, lifetime: 0.27, size: 0.55, bursts: [{ time: 0.07, count: 1 }], velocity: [3.4, 0, 0],
+      id, lifetime: 0.26, size: 0.55, bursts: [{ time: 0.07, count: 1 }], velocity: [3.4, 0, 0],
       rotation3d: [0, 25, 90],
       textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: 5 },
       colorOverLifetime: c(p),
-      sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.3]],
+      sizeOverLifetime: [[0, 0.4], [0.3, 1], [0.6, 1.2], [1, 0]],
       render: { mode: 'mesh', mesh: { procedural: 'ring', inner, outer: 1, segments: 40 }, texture: 'disc', blend: 'alpha',
         intensity: 1, cull: 'none', order: 1 },
     })),
@@ -105,15 +108,15 @@ const build = (p: Palette): Emitter[] => [
   })),
   // Flare: a long banded plasma flare tapering forward from the orb to a point, ~3 frames.
   ...DROP.map(([id, size, c]) => em({
-    id, lifetime: 0.17, size: size * 0.88, bursts: [{ time: 0.03, count: 1 }], velocity: [8, 0, 0], rotation: 180,
+    id, lifetime: 0.17, size, bursts: [{ time: 0.03, count: 1 }], velocity: [8, 0, 0], rotation: 180,
     colorOverLifetime: c(p), sizeOverLifetime: [[0, 0.3], [0.35, 1.1], [0.65, 0.85], [1, 0]],
     render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 4 },
   })),
-  // Orb: a bead on frame 1, a big banded orb at the peak, then it shrinks and fades out over three frames.
-  ...ORB.map(([id, size, life, c]) => em({
-    id, lifetime: life, size, aim: false,
-    colorOverLifetime: c(p), sizeOverLifetime: ORB_POP,
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 5 },
+  // Core: a bead on frame 1, a lobed flash at the peak, then it shrinks out over three frames.
+  ...CORE.map(([id, texture, size, life, rot, drift, c]) => em({
+    id, lifetime: life, size, rotation: rot, velocity: [drift, 0, 0],
+    colorOverLifetime: c(p), sizeOverLifetime: CORE_POP,
+    render: { mode: 'billboard', texture, blend: 'alpha', intensity: 1, order: 5 },
   })),
 ];
 
