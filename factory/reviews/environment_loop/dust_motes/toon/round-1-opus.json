@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T10:13:08.235Z",
+  "at": "2026-12-07T16:49:37.247Z",
   "critic": "opus",
-  "fxHash": "1ecb768d0187a701e69cd7a189f3be35d3d908c50610c032e500cd55e9963638",
+  "fxHash": "502afbbc2716005e77fa8a8aa2f96877cea4f64dfc11ffa7c82ad542009fdd2a",
   "key": {
     "id": "environment_loop/dust_motes",
     "style": "toon"
@@ -12,32 +12,32 @@
     "effect_id": "environment_loop/dust_motes",
     "fixes": [
       {
-        "change": "Light sheet, all frames: the light shaft disappears completely and only the mote outlines remain; give the shaft a visible flat band on light (warm tint at higher alpha per the light-bg alpha rule) or a dark edge band.",
-        "criterion": "readability",
-        "layer": "glow"
+        "change": "The light shaft renders as a darker grey solid cone on the light background (frames 1-12 light): make the shaft a lighter-than-background warm tint (additive or low-a warm colour, a ~0.02-0.04) so it never darkens the scene, and drop the dark floor ellipse to the same treatment.",
+        "criterion": "value_colour",
+        "layer": "shaft"
       },
       {
-        "change": "Light sheet, all frames: motes read as hollow grey circles because their white fill vanishes; give motes a warm mid-value fill so they read as filled dots on both backgrounds.",
-        "criterion": "readability",
-        "layer": "sparks"
+        "change": "Two hard-edged nested cones plus a filled floor ellipse read as a solid lampshade/cone object (frames 1, 5, 9): break the shaft edges with 2-3 stepped bands or scrolling stepped noise stripes so it reads as light, not geometry.",
+        "criterion": "style_fidelity",
+        "layer": "shaft"
       },
       {
-        "change": "Frames 1,5,6,11: many 1-2 px dots read as specks; set a minimum mote size near the current small motes and drop the tiniest ones.",
-        "criterion": "technical",
-        "layer": "sparks"
+        "change": "All motes are the same outlined disc at near-equal size (frames 1-12): vary size 0.5-1.5x, give the brightest motes a 2-band core and keep the 4-point glint star rarer but larger so there is a clear value hierarchy.",
+        "criterion": "layering_richness",
+        "layer": "motes"
       }
     ],
     "light_bg_ok": false,
-    "mean": 6,
-    "notes": "On dark the shaft and motes read, with sparkles in 2 and 7. On light the shaft is gone and the motes are hollow circles in every frame. Many 1-2 px specks (1,5,6,11).",
+    "mean": 6.3,
+    "notes": "On dark the beam and motes read (frames 1-12), but on light the shaft becomes a dark grey cone with a dark floor disc (frames 1, 5, 9 light), which inverts the value of a light beam. Motes are uniform outlined discs with little hierarchy (frames 2-8).",
     "round": 1,
     "scores": {
       "layering_richness": 6,
-      "readability": 5,
+      "readability": 7,
       "style_fidelity": 6,
-      "technical": 6,
+      "technical": 7,
       "timing_weight": 7,
-      "value_colour": 6
+      "value_colour": 5
     },
     "style": "toon",
     "style_checks": [
@@ -55,7 +55,7 @@
       },
       {
         "check": "no smooth gradient cores",
-        "ok": true
+        "ok": false
       },
       {
         "check": "scale pop present",

@@ -1,23 +1,20 @@
-// weather/aurora, toon (arcane, ice; idle): slow curtains of coloured light high in the sky, over the top of the view,
-// behind gameplay. Two hanging ribbon curtains: a big near one and a smaller, muted one further back and higher, offset
-// so the two fold over each other. Each curtain is one continuous ribbon (a shallow arc that tapers to points at both
-// ends) built from opaque flat-colour bands that share its lower edge, back to front: a dark outline band that shows
-// just under the lower edge (it keeps the bright edge readable on a light sky), a tall dark back band, a mid band, and
-// a thin bright edge band on the lower edge, the brightest value. A ragged fringe of vertical streaks of two heights
-// rises off the top edge, so the silhouette reads as a hanging curtain, and a few pale rays shimmer over the mid band.
-// In front, the element's flavour: an arcane sparkle field (twinkling stars) or ice snowflakes that drift down out of
-// the curtain. Idle tier: muted colours, nothing in the play space below the top third of the view.
+// weather/aurora, toon (arcane, ice; idle): slow ribbons of coloured light high in the sky, over the top of the view,
+// behind gameplay. Two long horizontal ribbons: a near one across the view and a longer, thinner, darker one further
+// back, higher on screen and tilted the other way, across the full width. A ribbon is a soft sheet of light: its lower edge is a thin bright band
+// (the brightest value), over it a mid band, and on top a dark band, so the sheet fades upward; every band narrows to
+// a point at both ends of a fold, so the ribbon ends fade by shrinking width, not alpha. The near ribbon is one long base
+// fold with a row of shorter overlapping folds on top (crescent meshes: one smooth arc for the lower edge, a soft swell
+// for the top); each top fold rises and sinks on a slow sine a quarter period after its left neighbour, so a wave runs sideways along the ribbon and the
+// folds slide over each other. The back ribbon sways against it. One sparse star emitter twinkles over the ribbons.
+// Idle tier: muted colours, nothing below the top third of the view.
 //
-// Seamless loop: the curtain bands and the fringe hold one particle per loop period (born at the loop start, living
-// the period plus the outro, so the next one is born under it at the same place); the intro holds the same shapes from
-// the first frame. Rays and flavour are steady rates with whole counts per loop period. Numbers are art, tuned by eye
-// on the factory renders; none is a target.
-//
-// The curtains sit where invisible carriers die (`carry`): a carrier per curtain at the ribbon arc's centre, and one per
-// fringe streak at its foot on the top edge.
+// Seamless loop, no prewarm: every fold lives exactly one period and is reborn on the same spot on the same beat (an
+// unseen carrier per fold flies there each period and fires it), and every size curve ends where it starts, so frame 1
+// matches frame 12. A fold's mesh hangs from a centre high above it, so its size curve moves it up and down. Numbers
+// are art, tuned by eye on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
-import type { Emitter, Gradient } from '../../../spec/src/fxir';
+import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
 
 type Palette = readonly [string, string, string, string, string];
 type El = 'arcane' | 'ice';
@@ -33,7 +30,12 @@ function mute(hex: string, k: number): string {
   const g = 0.299 * c[0]! + 0.587 * c[1]! + 0.114 * c[2]!;
   return '#' + c.map((v) => Math.round(v + (g - v) * k).toString(16).padStart(2, '0')).join('');
 }
-
+/** Mixes two colours, `k` of the way from `a` to `b`. */
+function mix(a: string, b: string, k: number): string {
+  const c = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [c(a), c(b)];
+  return '#' + x.map((v, i) => Math.round(v + (y[i]! - v) * k).toString(16).padStart(2, '0')).join('');
+}
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   return stops.flatMap(([t, color, a], i) => [
@@ -42,156 +44,139 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 const HIDDEN = bandsAt([[0, '#ffffff', 0]]);
-/** A flavour layer: shown only for its element, zero alpha for the rest. */
-const only = (el: El, mine: El, g: Gradient): Gradient => (el === mine ? g : g.map((k) => ({ ...k, a: 0 })));
 
-const INTRO = 0.6;
-const P = 4; // loop period
-const LOOP_END = INTRO + P;
-const OUTRO = 0.3;
-const END = LOOP_END + OUTRO;
+/** Loop period (s): slow, so the travelling wave reads as drift, not flicker. */
+const P = 6;
 const SRC = [0, 1, 0] as const; // rig `point`
-const CL = 0.05; // carrier life
-/** One solid colour: a fixed cell of the `disc` sheet. */
-const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
+const CL = 0.034; // carrier life: two steps
 
-/** A curtain: the ribbon is a crescent of radius `r` over `arc` degrees hanging as a smile, its lowest point at
- * (`x`, `y`, `z`); `h` is the band height at the middle. `mute` lowers the saturation of the far curtain. */
-type Curtain = { id: string; x: number; y: number; z: number; r: number; arc: number; h: number; mute: number; order: number };
-const CURTAINS: Curtain[] = [
-  { id: 'far', x: 0.7, y: 1.95, z: -2.5, r: 5.5, arc: 30, h: 0.5, mute: 0.45, order: -9 },
-  { id: 'near', x: -0.3, y: 1.5, z: -0.5, r: 6.5, arc: 34, h: 0.72, mute: 0.15, order: -5 },
-];
-/** The crescent lies in XZ centred on +X; stood up and turned so it hangs as a smile under its centre. */
-const HANG: [number, number, number] = [-90, 90, 0];
-
-/** Bands of one curtain, back to front: [key, outer radius offset, height share, order offset]. */
-const BANDS: [key: 'shell' | 'back' | 'mid' | 'edge', dr: number, h: number, dorder: number][] = [
-  ['shell', 0.05, 0.22, 0],
-  ['back', 0, 1, 1],
-  ['mid', 0, 0.5, 2],
-  ['edge', 0, 0.12, 3],
-];
-
-const still = (id: string, phase: 'intro' | 'loop', o: Partial<Emitter> & Pick<Emitter, 'size' | 'render'>): Emitter => ({
-  id, sub: true, anchor: 'source', loop: false, maxParticles: 2, lifetime: phase === 'intro' ? INTRO + 0.02 : P + OUTRO,
-  speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', colorOverLifetime: HIDDEN, ...o,
-});
-const carrier = (id: string, phase: 'intro' | 'loop', at: [number, number, number], subs: string[], o: Partial<Emitter> = {}): Emitter => ({
-  id, phase, anchor: 'source', loop: phase === 'loop', maxParticles: 8, lifetime: CL, speed: 0, size: 0.01, rate: 0,
-  bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
-  velocity: carry([at[0] - SRC[0], at[1] - SRC[1], at[2] - SRC[2]], CL), colorOverLifetime: HIDDEN,
-  subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })),
-  render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 }, ...o,
-});
-
-/** Top edge of a curtain's back band at share `u` (0..1) along the ribbon: [x, y]. */
-function topAt(c: Curtain, u: number): [number, number] {
-  const a = (c.arc * Math.PI) / 180;
-  const th = -a / 2 + a * u;
-  const rIn = c.r - c.h * Math.sin(Math.PI * u);
-  return [c.x + rIn * Math.sin(th), c.y + c.r - rIn * Math.cos(th)];
-}
-
-/** Fringe: vertical streaks of two heights standing on the top edge (heads just inside the band, tails up). */
-const FRINGE_N = 13;
-const DRIFT = 0.002;
+/** Periodic size curve: 1 + m sin(2 pi (u + phase)), sampled in 12 steps (ends equal). */
+const pulse = (m: number, phase: number): Curve =>
+  Array.from({ length: 13 }, (_, i): [number, number] => [i / 12, 1 + m * Math.sin(2 * Math.PI * (i / 12 + phase))]);
 
 type Keyed = { e: Emitter; key: string };
+const out: Keyed[] = [];
+const push = (key: string, e: Emitter) => (out.push({ key, e }), e);
 
-function curtain(c: Curtain): Keyed[] {
-  const out: Keyed[] = [];
-  const centre: [number, number, number] = [c.x, c.y + c.r, c.z];
-  for (const phase of ['intro', 'loop'] as const) {
-    const ids = BANDS.map(([key]) => `${c.id}_${key}_${phase}`);
-    out.push({ e: carrier(`${c.id}_${phase}`, phase, centre, ids), key: 'hidden' });
-    BANDS.forEach(([key, dr, h, dorder], i) => out.push({
-      key: `${c.id}_${key}`,
-      e: still(ids[i]!, phase, {
-        size: 1, rotation3d: HANG, textureSheet: FLAT,
-        render: {
-          mode: 'mesh', mesh: { procedural: 'crescent', radius: c.r + dr, width: c.h * h + dr, arc: c.arc + (dr > 0 ? 0.6 : 0), segments: 64 },
-          texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: c.order + dorder,
-        },
-      }),
-    }));
-    // The fringe: streaks along the top edge, alternating tall and short, skipping the thin tips.
-    for (let k = 0; k < FRINGE_N; k++) {
-      const u = 0.12 + (0.76 * k) / (FRINGE_N - 1);
-      const [x, y] = topAt(c, u);
-      const len = c.h * (k % 2 ? 0.22 : 0.42) * Math.sin(Math.PI * u);
-      const id = `${c.id}_fr${k}_${phase}`;
-      out.push({ e: carrier(`${id}_seed`, phase, [x, y - 0.05, c.z + 0.01], [id]), key: 'hidden' });
-      out.push({
-        key: `${c.id}_back`,
-        e: still(id, phase, {
-          size: 0.09 * (c.h / 0.8), velocity: [0, -DRIFT, 0], sizeOverLifetime: [[0, 1], [1, 1]],
-          render: { mode: 'stretched', stretch: (len + 0.05) / DRIFT, texture: 'disc', blend: 'alpha', intensity: 1, order: c.order + 1 },
-        }),
-      });
-    }
-  }
-  return out;
+/** Unseen carrier: flies from the rig point to `to` each period and fires `subs` there. */
+function carrier(id: string, to: [number, number, number], subs: string[]): void {
+  push('hidden', {
+    id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: CL, speed: 0, size: 0.01, rate: 0,
+    bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
+    velocity: carry([to[0] - SRC[0], to[1] - SRC[1], to[2] - SRC[2]], CL), colorOverLifetime: HIDDEN,
+    subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })),
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  });
 }
 
-/** Shimmer rays over the near curtain's mid band, and the element flavour, fired from a few slots on the ribbon. */
-function extras(): Keyed[] {
-  const c = CURTAINS[1]!;
-  const out: Keyed[] = [];
-  const subs = ['ray', 'twinkle', 'flake'];
-  for (const u of [0.2, 0.35, 0.5, 0.65, 0.8]) {
-    const [x, yTop] = topAt(c, u);
-    const at: [number, number, number] = [x, yTop - c.h * 0.35 * Math.sin(Math.PI * u), c.z + 0.05];
-    const shape = { type: 'circle' as const, radius: 0.25 };
-    out.push({ e: carrier(`fx${Math.round(u * 100)}_in`, 'intro', at, subs, { bursts: [{ time: 0, count: 1 }, { time: 0.3, count: 1 }], rate: 2, shape }), key: 'hidden' });
-    out.push({ e: carrier(`fx${Math.round(u * 100)}`, 'loop', at, subs, { bursts: [], rate: 2, shape }), key: 'hidden' });
-  }
-  out.push({
-    key: 'ray',
-    e: {
-      id: 'ray', sub: true, anchor: 'source', loop: false, maxParticles: 30, lifetime: [0.7, 0.9], speed: 0, size: 0.045, rate: 0,
-      bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', velocity: [0, -0.1, 0],
-      colorOverLifetime: HIDDEN, sizeOverLifetime: [[0, 0.2], [0.15, 1.2], [0.3, 1], [0.75, 1], [1, 0.2]],
-      render: { mode: 'stretched', stretch: 0.3 / 0.1, texture: 'disc', blend: 'alpha', intensity: 1, order: 0 },
+const SOLID = { file: 'textures/toon/pillar_solid.png' } as const;
+/** One band of a fold: a crescent mesh stood up facing the camera with its arc hanging below the particle (the centre
+ * of its circle): the lower edge is the circle (`radius` from the centre), the upper edge swells up to `width` in the
+ * middle and meets it at both tips. rotation3d (XYZ): y 90 turns the arc from +X to -Z, x -90 stands it up, arc down;
+ * `90 - tilt` on y instead turns the stood-up fold `tilt` degrees counter-clockwise on screen. */
+function band(
+  id: string, key: string,
+  o: { radius: number; width: number; arc: number; curve: Curve; order: number; max: number; tilt: number },
+): string {
+  push(key, {
+    id, sub: true, anchor: 'source', loop: false, maxParticles: o.max, lifetime: P, speed: 0, size: 1, rate: 0,
+    bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', colorOverLifetime: HIDDEN,
+    rotation3d: [-90, 90 - o.tilt, 0], sizeOverLifetime: o.curve,
+    render: {
+      mode: 'mesh', mesh: { procedural: 'crescent', radius: o.radius, width: o.width, arc: o.arc, segments: 40 },
+      texture: SOLID, blend: 'alpha', intensity: 1, order: o.order, cull: 'none',
     },
   });
-  out.push({
-    key: 'twinkle',
-    e: {
-      id: 'twinkle', sub: true, anchor: 'source', loop: false, maxParticles: 30, lifetime: [0.5, 0.8], speed: 0, size: [0.07, 0.1],
-      rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.2 }, space: 'world', rotation: [0, 45],
-      velocity: [0, 0.4, 0], colorOverLifetime: HIDDEN, sizeOverLifetime: [[0, 0], [0.15, 1.3], [0.3, 1], [0.8, 0.8], [1, 0]],
-      render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
-    },
-  });
-  out.push({
-    key: 'flake',
-    e: {
-      id: 'flake', sub: true, anchor: 'source', loop: false, maxParticles: 30, lifetime: [1.2, 1.5], speed: 0, size: [0.08, 0.11],
-      rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.2 }, space: 'world', rotation: [0, 360],
-      velocity: [0, -0.25, 0], noise: { strength: 0.08, frequency: 0.8, scrollSpeed: 0.4, octaves: 1 },
-      colorOverLifetime: HIDDEN, sizeOverLifetime: [[0, 0], [0.12, 1.2], [0.25, 1], [0.85, 1], [1, 0]],
-      render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
-    },
-  });
-  return out;
+  return id;
 }
 
-const KEYED: Keyed[] = [...CURTAINS.flatMap(curtain), ...extras()];
+/** Unit vector pointing down, turned `deg` degrees counter-clockwise (the hanging direction of a tilted fold). */
+const down = (deg: number): [number, number] => [Math.sin((deg * Math.PI) / 180), -Math.cos((deg * Math.PI) / 180)];
+
+// ---- Near ribbon, tilted so it rises gently to the left. The base is one long fold across the view: the thin bright
+// lower edge (the brightest value, on a dark outline rim so it reads on a light sky) under a mid band, both narrowing to points at the ends, so the lower edge is one
+// continuous arc. Over it, eight shorter folds side by side, each overlapping its neighbours: a mid fold that grows out
+// of the base and a dark fold behind it that rises above, so the top edge is a row of soft swells, dark over mid (the
+// sheet fades upward). Their lower edges sit inside the base. Phase groups by position (k mod G): each fold rises and
+// sinks a quarter period after its left neighbour, so a wave runs sideways along the top of the ribbon.
+const NZ = -0.8;
+const TILT = -8; // degrees, counter-clockwise on screen
+const RB = 9; // base fold circle radius (m): the centre sits this far from the lower edge
+const LOW: [number, number] = [0.1, 1.5 + (6 - NZ) * 0.112]; // middle of the lower edge
+const BASE_ARC = 2 * Math.asin(2.05 / RB) * (180 / Math.PI); // tip to tip about 4.1 m
+const CB: [number, number] = [LOW[0] - RB * down(TILT)[0], LOW[1] - RB * down(TILT)[1]]; // base circle centre
+{
+  const c = pulse(0.004, 0);
+  const base = [
+    band('near_base', 'near_mid', { radius: RB - 0.06, width: 0.3, arc: BASE_ARC * 0.97, curve: c, order: -3, max: 2, tilt: TILT }),
+    band('near_rim', 'near_rim', { radius: RB + 0.035, width: 0.17, arc: BASE_ARC * 1.01, curve: c, order: -2, max: 2, tilt: TILT }),
+    band('near_edge', 'near_edge', { radius: RB, width: 0.13, arc: BASE_ARC, curve: c, order: -1, max: 2, tilt: TILT }),
+  ];
+  carrier('near_b', [CB[0], CB[1], NZ], base);
+}
+const R = 4; // fold circle radius (m)
+const ARC = 16; // degrees: a fold is about 1.1 m long
+const G = 4;
+const LIFT = 0.024; // size swing: a fold moves up and down by R * LIFT
+const groups = Array.from({ length: G }, (_, g) => {
+  const c = pulse(LIFT, -g / G);
+  return [
+    band(`near_top_${g}`, 'near_top', { radius: R - 0.16, width: 0.3, arc: ARC * 0.9, curve: c, order: -5, max: 6, tilt: TILT }),
+    band(`near_mid_${g}`, 'near_mid', { radius: R, width: 0.25, arc: ARC, curve: c, order: -4, max: 6, tilt: TILT }),
+  ];
+});
+const NN = 8;
+for (let k = 0; k < NN; k++) {
+  const phi = -7 + (13 * k) / (NN - 1); // degrees along the base arc
+  const [dx, dy] = down(TILT + phi);
+  const lift = 0.16 + 0.02 * Math.sin(2.2 * k + 0.5); // fold bottoms sit inside the base, at uneven heights
+  const [hx, hy] = down(TILT);
+  const bottom = [CB[0] + (RB - lift) * dx, CB[1] + (RB - lift) * dy];
+  carrier(`near_f${k}`, [bottom[0] - R * hx, bottom[1] - R * hy, NZ - 0.02], groups[k % G]!);
+}
+
+// ---- Back ribbon: one long, thin, darker fold further back across the full width, over a slightly brighter lower
+// edge, higher on screen and tilted against the near ribbon, so it crosses behind the near ribbon's raised left end. It sways half a period against the near ribbon.
+{
+  const RF = 20;
+  const tilt = 4;
+  const c = pulse(0.008, 0.5);
+  const f = [
+    band('far_body', 'far_body', { radius: RF - 0.05, width: 0.3, arc: 17, curve: c, order: -7, max: 2, tilt }),
+    band('far_edge', 'far_edge', { radius: RF, width: 0.1, arc: 17.6, curve: c, order: -6, max: 2, tilt }),
+  ];
+  const z = -3.4;
+  const low: [number, number] = [0.1, 1.5 + (6 - z) * 0.2];
+  carrier('far_f', [low[0] - RF * down(tilt)[0], low[1] - RF * down(tilt)[1], z], f);
+}
+
+// ---- Stars: one sparse twinkle emitter, fired over the ribbons by two unseen carriers; a steady rate plus a seed
+// burst and a late burst that keeps each emission alive for the whole period.
+{
+  push('star', {
+    id: 'star', sub: true, anchor: 'source', loop: false, maxParticles: 20, lifetime: [1.4, 2], speed: 0, size: [0.08, 0.11],
+    rate: 1.2, bursts: [{ time: 0, count: 1 }, { time: P - 0.1, count: 1 }], shape: { type: 'circle', radius: 0.45 },
+    space: 'world', rotation: [0, 45], colorOverLifetime: HIDDEN, sizeOverLifetime: [[0, 0], [0.2, 1.25], [0.35, 1], [0.75, 0.9], [1, 0]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
+  });
+  carrier('star_l', [-1.5, 2.15, -3.4], ['star']);
+  carrier('star_r', [1.6, 2.2, -3.4], ['star']);
+}
 
 function look(el: El): Record<string, Gradient> {
   const p = RAMPS[el];
-  const g: Record<string, Gradient> = { hidden: HIDDEN };
-  for (const c of CURTAINS) {
-    g[`${c.id}_shell`] = bandsAt([[0, p[0], 1]]);
-    g[`${c.id}_back`] = bandsAt([[0, mute(p[1], c.mute), 1]]);
-    g[`${c.id}_mid`] = bandsAt([[0, mute(p[2], c.mute), 1]]);
-    g[`${c.id}_edge`] = bandsAt([[0, c.id === 'near' ? p[4] : mute(p[3], c.mute), 1]]);
-  }
-  g.ray = bandsAt([[0, p[3], 0.5], [0.15, p[3], 1], [0.7, p[3], 0.5]]);
-  g.twinkle = only(el, 'arcane', bandsAt([[0, p[3], 1], [0.15, p[4], 1], [0.6, p[3], 1]]));
-  g.flake = only(el, 'ice', bandsAt([[0, p[3], 1], [0.12, p[4], 1], [0.7, p[3], 1]]));
-  return Object.fromEntries(KEYED.map(({ e, key }) => [e.id, g[key]!]));
+  const flat = (c: string) => bandsAt([[0, c, 1]]);
+  const g: Record<string, Gradient> = {
+    hidden: HIDDEN,
+    near_rim: flat(mute(p[0], 0.1)),
+    near_edge: flat(mute(mix(p[3], p[4], 0.5), 0.05)),
+    near_mid: flat(mute(p[2], 0.12)),
+    near_top: flat(mute(mix(p[1], p[0], 0.2), 0.25)),
+    far_edge: flat(mute(p[2], 0.5)),
+    far_body: flat(mute(mix(p[1], p[0], 0.45), 0.4)),
+    star: bandsAt([[0, p[3], 1], [0.2, p[4], 1], [0.7, p[3], 1]]),
+  };
+  return Object.fromEntries(out.map(({ e, key }) => [e.id, g[key]!]));
 }
 
 const ELS: El[] = ['arcane', 'ice'];
@@ -201,15 +186,11 @@ export default defineEffect({
   id: 'weather/aurora',
   style: 'toon',
   taxonomy: { role: 'weather', attach: ['area', 'screen'], lifecycle: 'loop', intensity: 'idle', perf: 'pc' },
-  duration: END,
+  duration: P,
   seed: 1,
-  phases: [
-    { name: 'intro', start: 0, end: INTRO },
-    { name: 'loop', start: INTRO, end: LOOP_END },
-    { name: 'outro', start: LOOP_END, end: END },
-  ],
+  phases: [{ name: 'loop', start: 0, end: P }],
   motion: { kind: 'none' },
   defaultElement: 'arcane',
   elements: Object.fromEntries(ELS.map((el) => [el, { gradients: LOOKS[el] }])),
-  emitters: KEYED.map(({ e }) => ({ ...e, colorOverLifetime: LOOKS.arcane[e.id]! })),
+  emitters: out.map(({ e }) => ({ ...e, colorOverLifetime: LOOKS.arcane[e.id]! })),
 });

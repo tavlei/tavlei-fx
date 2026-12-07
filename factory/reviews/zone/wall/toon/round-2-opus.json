@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T12:37:48.486Z",
+  "at": "2026-12-07T17:46:24.535Z",
   "critic": "opus",
-  "fxHash": "856004571cd277ef07eaf4a43720779e17791fe8a7c586a272f5fc012d6a93c8",
+  "fxHash": "1cdb92e55524743ba8e5fb1cbb78342c1061caee5ccc6c974ac5c6f885ea45c3",
   "key": {
     "id": "zone/wall",
     "style": "toon"
@@ -12,32 +12,27 @@
     "effect_id": "zone/wall",
     "fixes": [
       {
-        "change": "frame 12 collapses the wall into torn fragments and a floating ring while frame 1 is a whole clean ring: keep the wall body at full height through the loop end (or start frame 1 in the same broken state) so the loop does not jump",
+        "change": "Stair-stepped jagged edges are still on every flame (frames 1-12, worst 1, 5, 9): raise the noise texture resolution or lower its frequency and use a single clean threshold so band edges are smooth hard curves, not pixel steps.",
         "criterion": "technical",
-        "layer": "core"
+        "layer": "wall"
       },
       {
-        "change": "the back ring ghost (frames 5-12) and the floor disc are semi-transparent grey on the light sheet: make them opaque hard-banded or drop the ghost ring; also add a scale overshoot on the first 2-3 frames (frame 1 to 2 only grows, no pop)",
-        "criterion": "style_fidelity",
-        "layer": "ring"
-      },
-      {
-        "change": "wall surface is random cow-spot blotches with round holes and no value focus: replace with vertical flame-tongue bands, lightest band at the base/top edge, so the wall reads as fire and the primary is the brightest element (now the inner crescent highlight wins)",
+        "change": "The interior floor disc is a flat pink-beige on light (frames 1-12 light): make it a lighter warm tint or drop it so it doesn't read as a solid plate.",
         "criterion": "value_colour",
-        "layer": "core"
+        "layer": "floor"
       }
     ],
     "light_bg_ok": true,
-    "mean": 6,
-    "notes": "The ring wall silhouette reads in every element and on light bg (frames 2-11), but the surface is camo blotches with cheese holes (frames 1-4) rather than flame shapes, and the brightest part is the pale crescent inside, not the wall (frames 3-10). Frame 12 shows the wall torn apart vs. a clean ring in frame 1, a visible loop jump. On the light sheet the back ring ghost and floor disc turn into soft translucent grey (frames 5-12), breaking toon hard edges; all elements are recolours with the same issues, dark/poison smoke puffs read as grey blobs on light (frames 4-12).",
+    "mean": 6.7,
+    "notes": "Round-1 fixes mostly met: tongue heights vary so it no longer reads as a crown (frames 1-12), and the flames visibly change shape across the loop. The stair-step noise edges are still present on every tongue (frames 1, 5, 9) and the floor disc reads as a pink plate on light.",
     "round": 2,
     "scores": {
-      "layering_richness": 6,
+      "layering_richness": 7,
       "readability": 7,
-      "style_fidelity": 6,
+      "style_fidelity": 7,
       "technical": 5,
-      "timing_weight": 6,
-      "value_colour": 6
+      "timing_weight": 7,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -47,7 +42,7 @@
       },
       {
         "check": "hard edges",
-        "ok": false
+        "ok": true
       },
       {
         "check": "smoke is alpha and flat-banded",
@@ -59,15 +54,7 @@
       },
       {
         "check": "scale pop present",
-        "ok": false
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
         "ok": true
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
-        "ok": false
       }
     ],
     "verdict": "revise"

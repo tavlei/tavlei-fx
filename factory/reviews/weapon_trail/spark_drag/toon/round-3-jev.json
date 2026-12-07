@@ -1,97 +1,97 @@
 {
   "v": 1,
-  "at": "2026-12-07T09:54:36.797Z",
+  "at": "2026-12-07T18:19:49.442Z",
   "critic": "jev",
   "detail": {
-    "latencyMs": 1341,
+    "latencyMs": 2569,
     "noul": {
-      "all_primary_brightest": 0.38,
-      "defect_frame_edge": 0.2,
-      "defect_light_vanishes": 0.12,
-      "defect_soft_blob": 0.07,
-      "defect_white_mass": 0.07,
-      "light_bg_ok": 0.86,
+      "all_primary_brightest": 0.54,
+      "defect_frame_edge": 0.18,
+      "defect_light_vanishes": 0.21,
+      "defect_soft_blob": 0.05,
+      "defect_white_mass": 0.09,
+      "light_bg_ok": 0.85,
       "toon_bands": 0.73,
-      "toon_hard_edges": 0.79,
-      "toon_no_gradient_core": 0.87,
-      "toon_scale_pop": 0.55,
+      "toon_hard_edges": 0.84,
+      "toon_no_gradient_core": 0.9,
+      "toon_scale_pop": 0.63,
       "toon_smoke_flat": 0.78
     },
     "scoreConfidence": {
-      "layering_richness": 0.66,
-      "readability": 0.67,
-      "style_fidelity": 0.62,
-      "technical": 0.11,
-      "timing_weight": 0.22,
-      "value_colour": 0.58
+      "layering_richness": 0.68,
+      "readability": 0.57,
+      "style_fidelity": 0.69,
+      "technical": 0.17,
+      "timing_weight": 0.3,
+      "value_colour": 0.48
     },
     "scoreFinal": {
-      "layering_richness": 8.385,
-      "readability": 8.215,
-      "style_fidelity": 8.11,
-      "technical": 6.17,
-      "timing_weight": 7.565,
-      "value_colour": 8.035
+      "layering_richness": 8.415,
+      "readability": 7.905,
+      "style_fidelity": 8.29,
+      "technical": 6.595,
+      "timing_weight": 7.71,
+      "value_colour": 7.78
     },
     "scorePositions": {
-      "layering_richness": 8.385,
-      "readability": 8.395,
-      "style_fidelity": 8.32,
-      "technical": 6.17,
-      "timing_weight": 7.565,
-      "value_colour": 8.245
+      "layering_richness": 8.415,
+      "readability": 8.22,
+      "style_fidelity": 8.44,
+      "technical": 6.595,
+      "timing_weight": 7.71,
+      "value_colour": 8.05
     },
     "scoreProbabilities": {
       "layering_richness": {
         "2": 0,
         "4": 0,
         "6": 0.01,
-        "9": 0.6,
-        "7.5": 0.39
+        "9": 0.62,
+        "7.5": 0.37
       },
       "readability": {
         "2": 0,
-        "4": 0.01,
-        "6": 0.04,
-        "9": 0.66,
-        "7.5": 0.29
+        "4": 0,
+        "6": 0.06,
+        "9": 0.54,
+        "7.5": 0.4
       },
       "style_fidelity": {
         "2": 0,
         "4": 0.01,
-        "6": 0.06,
-        "9": 0.63,
-        "7.5": 0.3
+        "6": 0.05,
+        "9": 0.7,
+        "7.5": 0.24
       },
       "technical": {
-        "2": 0.05,
-        "4": 0.25,
-        "6": 0.27,
-        "9": 0.15,
-        "7.5": 0.28
+        "2": 0.04,
+        "4": 0.2,
+        "6": 0.23,
+        "9": 0.24,
+        "7.5": 0.29
       },
       "timing_weight": {
         "2": 0.01,
-        "4": 0.06,
+        "4": 0.04,
         "6": 0.2,
-        "9": 0.42,
-        "7.5": 0.31
+        "9": 0.47,
+        "7.5": 0.28
       },
       "value_colour": {
         "2": 0,
         "4": 0.01,
-        "6": 0.08,
-        "9": 0.6,
-        "7.5": 0.31
+        "6": 0.1,
+        "9": 0.49,
+        "7.5": 0.4
       }
     },
     "usage": {
-      "costUsd": 0.000273462,
-      "inputTokens": 6511,
+      "costUsd": 0.00027363,
+      "inputTokens": 6515,
       "outputTokens": 325
     }
   },
-  "fxHash": "d7530385224f69b801b130608caffd9913440d012c99e925effce957d701ddf7",
+  "fxHash": "5b58796836e2e88e105e9fe2493cce2842aba9338d6369903aeb69b373a2f2f5",
   "key": {
     "id": "weapon_trail/spark_drag",
     "style": "toon"
@@ -101,14 +101,14 @@
     "effect_id": "weapon_trail/spark_drag",
     "fixes": [],
     "light_bg_ok": true,
-    "mean": 7.7,
-    "notes": "Judged 2 elements (fire: 7.7 pass, physical: 7.8 pass); this is the worst, fire. Jev first filter (questions visual-tuned-light2-1024): handed to the Opus critic. Jev gives probabilities, no text; see detail.",
+    "mean": 7.8,
+    "notes": "Judged 2 elements (fire: 7.8 pass, physical: 7.8 pass); this is the worst, fire. Jev first filter (questions visual-tuned-light2-1024): handed to the Opus critic. Jev gives probabilities, no text; see detail.",
     "round": 3,
     "scores": {
       "layering_richness": 8,
       "readability": 8,
       "style_fidelity": 8,
-      "technical": 6,
+      "technical": 7,
       "timing_weight": 8,
       "value_colour": 8
     },
@@ -136,7 +136,7 @@
       },
       {
         "check": "all_primary_brightest",
-        "ok": false
+        "ok": true
       }
     ],
     "verdict": "pass"

@@ -67,14 +67,19 @@ const P = 2.0;
 /** Steam in every element: each puff is three nested cool bands (a pale top lobe over a grey-blue body over a slate rim),
  * so it reads on light without turning into warm grey smoke; puffs shrink away instead of darkening. Water droplets
  * spit from the vents. The element shows in the vent glow (fire: warm; water: cool). */
-const roles = (p: Palette) => ({
-  core: '#f6f9fc',
-  body: '#a9bdd0',
-  shade: '#5f7590',
-  drop: '#4f9ee0',
-  dropHi: '#bfe4fa',
-  glow: p[2],
-});
+const roles = (p: Palette, el = 'water') =>
+  el === 'water'
+    ? { core: '#f6f9fc', body: '#a9bdd0', shade: '#5f7590', drop: '#4f9ee0', dropHi: '#bfe4fa', glow: p[2] }
+    : {
+        // Other elements tint the same three steam bands toward their ramp (muted, so it stays steam, not smoke),
+        // and spit their own hot drops (fire: embers).
+        core: mix('#f8f6f2', p[4], 0.35),
+        body: mute(mix('#b4b4b4', p[3], 0.45), 0.25),
+        shade: mute(mix('#6a6a6a', p[1], 0.5), 0.2),
+        drop: p[2],
+        dropHi: p[4],
+        glow: p[2],
+      };
 type Roles = ReturnType<typeof roles>;
 type Look = (c: Roles) => Gradient;
 const LOOKS: Record<string, Look> = {};
@@ -129,14 +134,14 @@ const spread = (e: Emitter) => (e.shape.type === 'point' ? 0 : e.shape.radius);
 type Vent = { id: string; at: Vec3; dir: Vec3; rate: number; hiss: number };
 /** Vent mouths (local to the unit's waist anchor) and the way their steam leaves; `hiss` is when the vent blows off. */
 const VENTS: Vent[] = [
-  { id: 'r', at: [0.2, 0.42, -0.04], dir: [0.36, 0.62, -0.05], rate: 5.5, hiss: 0.2 },
-  { id: 'b', at: [-0.04, 0.22, -0.26], dir: [-0.04, 0.75, -0.2], rate: 5, hiss: 0.62 },
-  { id: 'l', at: [-0.2, 0.42, -0.04], dir: [-0.34, 0.62, -0.05], rate: 5, hiss: 1.0 },
+  { id: 'r', at: [0.2, 0.42, -0.04], dir: [0.42, 0.8, -0.05], rate: 4.4, hiss: 0.2 },
+  { id: 'b', at: [-0.06, 0.22, -0.26], dir: [-0.08, 0.95, -0.2], rate: 3, hiss: 0.62 },
+  { id: 'l', at: [-0.2, 0.42, -0.04], dir: [-0.46, 0.74, -0.05], rate: 3.8, hiss: 1.0 },
 ];
 
 // Toon dissipation: a puff swells, then shrinks away in its last quarter (it does not fade into grey).
-const PUFF_SIZE: Curve = [[0, 0.4], [0.08, 1.1], [0.2, 1], [0.62, 2.7], [0.82, 2.6], [1, 0.5]];
-const HISS_SIZE: Curve = [[0, 0.3], [0.08, 1.3], [0.22, 1], [0.66, 2.5], [0.84, 2.4], [1, 0.5]];
+const PUFF_SIZE: Curve = [[0, 0.35], [0.08, 1.1], [0.2, 1], [0.6, 2.3], [0.8, 2.2], [1, 0]];
+const HISS_SIZE: Curve = [[0, 0.3], [0.08, 1.3], [0.22, 1], [0.66, 1.9], [0.8, 1.7], [1, 0]];
 const puffRender = { mode: 'billboard' as const, texture: 'puff' as const, blend: 'alpha' as const, intensity: 1 };
 /** Nested puff bands `[part, size scale, extra rise (x velocity), look, order]`: the pale top lobe rises a little faster,
  * so it rides the upper half of the body. All bands spawn at one point with no noise, so they stay nested. */
@@ -151,7 +156,7 @@ const spitLook: Look = (c) => bandsAt([[0, c.dropHi, 1], [0.3, c.drop, 1]]);
 function vent(v: Vent, n: number): Emitter[] {
   const s = (k: number): Vec3 => [v.dir[0] * k, v.dir[1] * k, v.dir[2] * k];
   // Steady rise: constant velocity (no gravity, no noise), so the puffs climb instead of shuffling in place.
-  const RISE = 1.15;
+  const RISE = 1.1;
   /** Direction `d` turned by `deg` in the screen plane (each stream of a vent fans a little). */
   const turn = (d: Vec3, deg: number): Vec3 => {
     const r = (deg * Math.PI) / 180;
@@ -164,12 +169,14 @@ function vent(v: Vent, n: number): Emitter[] {
       render: { ...puffRender, order },
     } as Emitter, lk));
   // Three streams per vent, fanned and fed at different rates, so the plume is a loose column, not a bead chain.
-  const STREAMS: [string, number, number, number, number][] = [['a', -13, 0.19, 1.05, 0.3], ['b', 0, 0.22, 1, 0.4], ['c', 13, 0.18, 0.95, 0.33]];
-  const streams = STREAMS.map(([sid, deg, size, k, share]) => ({
-    sid, share, puffs: nested(`puff${sid}`, { life: 1.2, size, vel: RISE * k, curve: PUFF_SIZE, max: 8, deg }),
+  const STREAMS: [string, number, number, number, number][] = [['a', -10, 0.17, 1.08, 0.55], ['c', 11, 0.15, 0.9, 0.45]];
+  // Each stream lives a little differently, so the first puffs of all streams (born together at t = 0) do not shrink
+  // away together.
+  const streams = STREAMS.map(([sid, deg, size, k, share], i) => ({
+    sid, share, life: 1.22 + 0.09 * n + 0.14 * i, puffs: nested(`puff${sid}`, { life: 1.22 + 0.09 * n + 0.14 * i, size, vel: RISE * k, curve: PUFF_SIZE, max: 8, deg }),
   }));
   const puffs = streams.flatMap((st) => st.puffs);
-  const hiss = nested('hiss', { life: 0.75, size: 0.24, vel: 1.6, curve: HISS_SIZE, max: 12 });
+  const hiss = nested('hiss', { life: 0.75, size: 0.2, vel: 1.9, curve: HISS_SIZE, max: 12 });
   const jet = looked({
     ...base, id: `jet_${v.id}`, sub: true, loop: false, maxParticles: 8, lifetime: 0.16, size: 0.1,
     bursts: [{ time: 0, count: 1 }], velocity: s(2.4), sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.6]],
@@ -188,7 +195,13 @@ function vent(v: Vent, n: number): Emitter[] {
     carrier(`hiss_${v.id}_seed`, v.at, { bursts: [0, 0.1, 0.2].map((t) => ({ time: v.hiss + t, count: 1 })), maxParticles: 3 }, [...hiss.map((e) => e.id), jet.id]),
     carrier(`spit_${v.id}_seed`, v.at, { rate: 2.5, maxParticles: 2 }, [spit.id]),
     ...puffs,
-    ...streams.flatMap((st, i) => st.puffs.flatMap((e) => prewarm(e, v.at, [0.1, 0.4, 0.7, 1.0].map((a) => a + 0.05 * i), 1, LOOKS[e.id]!))),
+    // Steady-state ages for frame 1: one aged copy per emission interval along the whole life.
+    ...streams.flatMap((st, i) => {
+      const dt = 1 / (v.rate * st.share);
+      const ages: number[] = [];
+      for (let a = 0.12 + 0.17 * i + 0.05 * n; a < st.life - 0.1; a += dt) ages.push(a);
+      return st.puffs.flatMap((e) => prewarm(e, v.at, ages, 1, LOOKS[e.id]!));
+    }),
     ...hiss,
     jet,
     spit,
@@ -204,12 +217,12 @@ const glowSeed = carrier('glow_seed', [0, 0.32, -0.05], { bursts: [{ time: 0, co
 
 const emitters: Emitter[] = [glowSeed, glow, ...VENTS.flatMap((v, n) => vent(v, n))];
 
-const look = (p: Palette): Record<string, Gradient> => {
-  const c = roles(p);
+const look = (p: Palette, el: string): Record<string, Gradient> => {
+  const c = roles(p, el);
   return Object.fromEntries(emitters.map((e) => [e.id, LOOKS[e.id]!(c)]));
 };
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => {
-  return [k, look(p)];
+  return [k, look(p, k)];
 }));
 
 export default defineEffect({

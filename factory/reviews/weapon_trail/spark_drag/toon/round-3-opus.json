@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T09:56:56.901Z",
+  "at": "2026-12-07T18:27:23.065Z",
   "critic": "opus",
-  "fxHash": "d7530385224f69b801b130608caffd9913440d012c99e925effce957d701ddf7",
+  "fxHash": "5b58796836e2e88e105e9fe2493cce2842aba9338d6369903aeb69b373a2f2f5",
   "key": {
     "id": "weapon_trail/spark_drag",
     "style": "toon"
@@ -10,32 +10,16 @@
   "model": "opus",
   "result": {
     "effect_id": "weapon_trail/spark_drag",
-    "fixes": [
-      {
-        "change": "the smoke cloud is full size on frame 8 and only one small puff remains on frame 9; shrink/break it over frames 8-10",
-        "criterion": "technical",
-        "layer": "smoke"
-      },
-      {
-        "change": "scale the whole effect up: at peak (frames 6-8) it covers under 15% of the frame",
-        "criterion": "readability",
-        "layer": null
-      },
-      {
-        "change": "the spark fan is now mostly hidden inside the smoke (frames 6-8); let 4-6 streaks trail clearly behind the scrape",
-        "criterion": "layering_richness",
-        "layer": "sparks"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6.8,
-    "notes": "Floating parts are fixed: no lone stars or hanging streaks, and the ground lick holds and fades (frames 9-12) on both backgrounds. But the smoke cloud drops from full size on frame 8 to one small puff on frame 9. The effect stays small (under 15% of the frame at peak, frames 6-8), and the sparks are mostly hidden in the smoke.",
+    "mean": 7,
+    "notes": "Round-2 fixes met: smoke now trails behind and above the contact point (frames 5-8), sparks are thick stars thrown back (frames 5-8), and the bright contact star stays the hottest shape (frames 5-6). The scorch streak shrinks out cleanly (frames 9-12).",
     "round": 3,
     "scores": {
       "layering_richness": 7,
       "readability": 7,
       "style_fidelity": 7,
-      "technical": 6,
+      "technical": 7,
       "timing_weight": 7,
       "value_colour": 7
     },
@@ -62,7 +46,7 @@
         "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 3
 }

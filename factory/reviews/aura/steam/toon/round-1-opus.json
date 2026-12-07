@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T03:00:07.304Z",
+  "at": "2026-12-07T16:49:36.174Z",
   "critic": "opus",
-  "fxHash": "d101a1cd1dac62df98ef80b7d5a659941eebdefe64bc5e826c8998c8b4accc41",
+  "fxHash": "d5140d973be94c131b3e1f2768b08e464193ab18e4c984a7c748a6bbff0a0db1",
   "key": {
     "id": "aura/steam",
     "style": "toon"
@@ -10,34 +10,18 @@
   "model": "opus",
   "result": {
     "effect_id": "aura/steam",
-    "fixes": [
-      {
-        "change": "Make the plume puffs near-white with a pale blue-grey shade band (no mid grey), fading in opacity toward the top, so the tops read as steam not grey smoke (f1-f12, worst f5-f9)",
-        "criterion": "value_colour",
-        "layer": "smoke"
-      },
-      {
-        "change": "Widen and soften the V of three columns into one billowing rising plume around the body; the narrow V sits like horns at the top of the frame (f1-f12)",
-        "criterion": "readability",
-        "layer": "smoke"
-      },
-      {
-        "change": "Replace the orange sparks (f2-f11) with small white vapour wisps or condensation drops; orange embers say fire, not steam",
-        "criterion": "layering_richness",
-        "layer": "sparks"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6,
-    "notes": "The plume is a V of three puff columns whose upper puffs are mid grey (f1-f12, darkest f5-f9), so it reads as chimney smoke, not steam; on the light bg the grey tops become dirty grey blobs (f5-f10). Orange sparks (f2-f11) add a fire cue that fights the steam idea; seam f12->f1 holds.",
+    "mean": 7.2,
+    "notes": "Lobed outlined puffs read as steam on dark and light (frames 1-12), loop is continuous with no one-frame pops. Minor: thin hairline droplet streaks at the base (frames 3, 6, 11); the fire element renders identical blue-grey puffs and blue drops to water, so its palette is not applied.",
     "round": 1,
     "scores": {
-      "layering_richness": 6,
-      "readability": 6,
-      "style_fidelity": 6,
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
       "technical": 7,
-      "timing_weight": 6,
-      "value_colour": 5
+      "timing_weight": 7,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -51,7 +35,7 @@
       },
       {
         "check": "smoke is alpha and flat-banded",
-        "ok": false
+        "ok": true
       },
       {
         "check": "no smooth gradient cores",
@@ -59,18 +43,10 @@
       },
       {
         "check": "scale pop present",
-        "ok": false
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
         "ok": true
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
-        "ok": false
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 1
 }

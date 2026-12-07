@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T08:01:44.361Z",
+  "at": "2026-12-07T16:49:43.428Z",
   "critic": "opus",
-  "fxHash": "491fae5fa8fa2f7f224fe5f7bbd364032ef517e4c98b1672bf7830a90ad14d19",
+  "fxHash": "58ebc74809e2f052057aefe5ea7816a32f6a850eaca0a246887f6dfe756ef14c",
   "key": {
     "id": "weapon_trail/motion_blur",
     "style": "toon"
@@ -12,32 +12,32 @@
     "effect_id": "weapon_trail/motion_blur",
     "fixes": [
       {
-        "change": "thicken the arc bands and add a solid crescent body: frames 9-11 are hairlines and on the light bg the beige streaks nearly vanish (frames 8-10)",
+        "change": "The fat tapered blade with whisker streaks at its head reads as a feather/leaf or insect (frames 4-8): widen it into a clean crescent swoosh with a sharp tip and remove the 3-4 thin streaks at the head.",
         "criterion": "readability",
-        "layer": null
+        "layer": "trail"
       },
       {
-        "change": "remove the stippled, dotted hairlines on frames 9-11 (broken sprite look); dissolve with a stepped mask instead",
+        "change": "Tail thins to hairlines (frames 10-11) and a lone sliver remains (frame 12): keep a minimum width of ~4 px and shrink-out the whole ribbon from tail to head instead of thinning.",
         "criterion": "technical",
-        "layer": null
+        "layer": "trail"
       },
       {
-        "change": "stray tick particles float around the arc (frames 7-10) with no source; drop them or tie them to the blade tip",
-        "criterion": "technical",
+        "change": "Only the start star (frames 1-6) supports the trail: add 3-5 small star sparks shed from the tip along the arc during frames 6-10.",
+        "criterion": "layering_richness",
         "layer": "sparks"
       }
     ],
-    "light_bg_ok": false,
-    "mean": 5.7,
-    "notes": "A sharp swoosh arc reads on frames 5-7, but frame 1 is empty, the arc is a bundle of thin strands with no solid crescent, and frames 9-11 break into dotted hairlines. On the light bg the beige streaks are near invisible on frames 8-10. Stray ticks float unattached on frames 7-10.",
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Star anticipation then a banded arc reads as a swing (frames 1-11), clear on light. The head with whisker streaks reads as a feather or bug (frames 4-8), and the tail ends in hairlines and a stray sliver (frames 10-12).",
     "round": 1,
     "scores": {
       "layering_richness": 6,
-      "readability": 5,
-      "style_fidelity": 6,
-      "technical": 5,
-      "timing_weight": 6,
-      "value_colour": 6
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -47,7 +47,7 @@
       },
       {
         "check": "hard edges",
-        "ok": false
+        "ok": true
       },
       {
         "check": "smoke is alpha and flat-banded",

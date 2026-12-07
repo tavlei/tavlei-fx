@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T13:44:02.585Z",
+  "at": "2026-12-07T16:49:38.311Z",
   "critic": "opus",
-  "fxHash": "0e79b00fe6ca5983de46b83fb4802bcb6db0130626a5564d1d25195aa090026b",
+  "fxHash": "3cd990f755ff0ee4fc346a47843856ba891b79ec35ecc8006363c816dd52e687",
   "key": {
     "id": "environment_loop/torch",
     "style": "toon"
@@ -10,34 +10,18 @@
   "model": "opus",
   "result": {
     "effect_id": "environment_loop/torch",
-    "fixes": [
-      {
-        "change": "Give the flat grey smoke puffs (f5-f11) a two-band shade and let them rise in a steady trail instead of single popping blobs",
-        "criterion": "layering_richness",
-        "layer": "smoke"
-      },
-      {
-        "change": "Widen the flame body a little so it reads at gameplay distance; it is a thin sliver (f4-f11)",
-        "criterion": "readability",
-        "layer": "core"
-      },
-      {
-        "change": "Add a sway or flicker beat to the flame tips so the loop reads alive",
-        "criterion": "timing_weight",
-        "layer": "core"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6.8,
-    "notes": "A banded toon flame (cream core, orange body, dark red tips) with hard edges burns with sparks and small grey smoke puffs (f3-f11), clear on both backgrounds. It is thin and nearly static, the smoke pops in as isolated blobs (f5, f10), and the sheet ends with the flame gone and two smoke puffs (f12).",
+    "mean": 7.5,
+    "notes": "Bold 3-band teardrop flame with a warm near-white core, dark-red tips and outlined smoke puffs reads on dark and light (frames 1-12); loop has no pops. Minor: occasional thin red hairline tongues (frames 3, 11), square pixel embers instead of star sparks (frames 5-12), detached dark-red oval tips (frames 4, 12); neutral element is a clean grey version.",
     "round": 1,
     "scores": {
-      "layering_richness": 6,
-      "readability": 7,
-      "style_fidelity": 7,
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
       "technical": 7,
       "timing_weight": 7,
-      "value_colour": 7
+      "value_colour": 8
     },
     "style": "toon",
     "style_checks": [
@@ -60,17 +44,9 @@
       {
         "check": "scale pop present",
         "ok": true
-      },
-      {
-        "check": "all: intensity tier fits gameplay impact",
-        "ok": true
-      },
-      {
-        "check": "all: desaturated, primary still brightest",
-        "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 1
 }

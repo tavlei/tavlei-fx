@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T03:46:01.154Z",
+  "at": "2026-12-07T17:46:14.189Z",
   "critic": "opus",
-  "fxHash": "cf11617a6ed381fd72c8cace53fca4c4d47b0dfeb7ee9845f79d7961b7a6803d",
+  "fxHash": "86377d9f6613b5be890dd3ddad1a1ee54e81de78a80eb919af49ec1a53e91918",
   "key": {
     "id": "aura/steam",
     "style": "toon"
@@ -10,33 +10,17 @@
   "model": "opus",
   "result": {
     "effect_id": "aura/steam",
-    "fixes": [
-      {
-        "change": "Raise the plume alpha or add a darker blue-grey shade band on the light bg; the puffs fade into pale blue haze and the silhouette nearly vanishes (light f1-f12, worst f7-f9)",
-        "criterion": "readability",
-        "layer": "smoke"
-      },
-      {
-        "change": "Make the plume rise in a steady rhythm (puffs born small at the base, growing and thinning as they climb); now the cluster reshuffles in place and the top puffs pop in at random spots (f6-f8, f11-f12)",
-        "criterion": "timing_weight",
-        "layer": "smoke"
-      },
-      {
-        "change": "Merge the narrow V of three columns into one plume that wraps the body; it still sits like horns at the top of the frame (f1-f12)",
-        "criterion": "layering_richness",
-        "layer": "smoke"
-      }
-    ],
-    "light_bg_ok": false,
-    "mean": 6.7,
-    "notes": "The steam now reads as steam on dark: near-white base puffs with pale blue-grey tops and blue droplets (f1-f12), and the seam f12->f1 holds. On the light bg it fades to a weak pale blue haze with little silhouette (light f5-f12). The plume shape is still a narrow V of columns that reshuffles in place rather than rising (f6-f8).",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 note met: the fire element now renders warm tan puffs with orange drops (frames 1-12 dark and light), distinct from water. Outlined lobed puffs still read as steam with a continuous loop (frames 1-12); thin base streaks remain minor (frames 3, 6, 11).",
     "round": 2,
     "scores": {
-      "layering_richness": 6,
+      "layering_richness": 7,
       "readability": 7,
-      "style_fidelity": 7,
+      "style_fidelity": 8,
       "technical": 7,
-      "timing_weight": 6,
+      "timing_weight": 7,
       "value_colour": 7
     },
     "style": "toon",
@@ -59,18 +43,10 @@
       },
       {
         "check": "scale pop present",
-        "ok": false
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
-        "ok": true
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
         "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 2
 }

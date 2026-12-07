@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T05:59:02.686Z",
+  "at": "2026-12-07T17:46:16.745Z",
   "critic": "opus",
-  "fxHash": "8e06acfddb25f7e22784d8a5b39e593969ff9e2af2b77b5951e893ba41f520ef",
+  "fxHash": "6a2a8d3b316d6485f1507f916e58db0edbde092d5f6c19310a16fa6e0c24a088",
   "key": {
     "id": "muzzle/plasma",
     "style": "toon"
@@ -10,33 +10,17 @@
   "model": "opus",
   "result": {
     "effect_id": "muzzle/plasma",
-    "fixes": [
-      {
-        "change": "make the forward cone pointed and longer (now a blunt rounded capsule, frames 3-4) so the orb+capsule stops reading as a dumbbell/key",
-        "criterion": "readability",
-        "layer": "core"
-      },
-      {
-        "change": "kill the ring by frame 7; it lingers frames 6-10, too long for a muzzle flash",
-        "criterion": "timing_weight",
-        "layer": "ring"
-      },
-      {
-        "change": "add 3-5 short forward sparks at frames 3-5; the peak has no energy streaks",
-        "criterion": "layering_richness",
-        "layer": "sparks"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6.5,
-    "notes": "Bigger and cleaner than round 1, peak at frame 3. But orb plus blunt rounded capsule (3-4) reads as a dumbbell, not a plasma blast; the ring hangs on frames 6-10, long for a muzzle; no sparks at the peak.",
+    "mean": 7,
+    "notes": "Round-1 fixes met: the core is now a lobed flash with a star centre, no bullseye (frames 2-5), the forward cone is the dominant shape (frames 4-6), and the core shrinks out by frame 8 instead of lingering. White sparks are faint on light (frame 7 light), minor.",
     "round": 2,
     "scores": {
-      "layering_richness": 6,
-      "readability": 6,
+      "layering_richness": 7,
+      "readability": 7,
       "style_fidelity": 7,
       "technical": 7,
-      "timing_weight": 6,
+      "timing_weight": 7,
       "value_colour": 7
     },
     "style": "toon",
@@ -62,7 +46,7 @@
         "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 2
 }

@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T08:01:47.221Z",
+  "at": "2026-12-07T16:49:44.404Z",
   "critic": "opus",
-  "fxHash": "b619852cc73fb21fa878839038b098b4a9fabd07a188629dd913fb03931c2db5",
+  "fxHash": "d68f11ba3dfd0c6479da86261fd3dfa0a8f471c25c655309d0e0afccaa20c3e0",
   "key": {
     "id": "weapon_trail/spark_drag",
     "style": "toon"
@@ -12,32 +12,32 @@
     "effect_id": "weapon_trail/spark_drag",
     "fixes": [
       {
-        "change": "spark streak clusters hang mid-air after the drag passes (frames 10-11, clusters at upper left with nothing below); let them fall under gravity and die before frame 10",
+        "change": "The large filled scorch ellipse dominates (frames 4-12) and reads as a fried egg/sausage, not a dragged blade: make the decal a long thin tapered streak along the drag path (width ~1/4 current) and fade it by shrinking width.",
+        "criterion": "readability",
+        "layer": "decal"
+      },
+      {
+        "change": "Brown smoke sits on top of the hottest point and mutes the core (frames 5-8): move smoke behind and above the contact point, and keep the white-hot contact spark the brightest shape.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Sparks are clusters of thin hairline streaks (frames 5-8): use 4-8 thick star or teardrop sparks (>= 4 px) thrown backward from the contact point.",
         "criterion": "technical",
         "layer": "sparks"
-      },
-      {
-        "change": "frames 1-2 are a single small star; start the ground scrape and spark fan by frame 2 and make the scrape contact line larger",
-        "criterion": "readability",
-        "layer": null
-      },
-      {
-        "change": "the leaf-shaped flame on frames 3 and 7 pops in and out for one frame; hold it 2-3 frames or drop it",
-        "criterion": "timing_weight",
-        "layer": "core"
       }
     ],
     "light_bg_ok": true,
-    "mean": 6.3,
-    "notes": "Spark fan and ground lick read on both backgrounds at peak (frames 6-8). But frames 1-2 are just a small star, the leaf flame pops in for single frames (3, 7), and spark streak clusters hang in mid-air after the drag (frames 10-11). The effect stays small in the frame and the drag has no sense of contact weight.",
+    "mean": 6,
+    "notes": "Initial flash reads (frames 1-3), but from frame 4 the oval scorch blob takes over and the last frames (9-12) read as a sausage/egg shape, not a drag. Sparks are hairline clusters (frames 5-8) and smoke covers the contact point.",
     "round": 1,
     "scores": {
       "layering_richness": 6,
-      "readability": 6,
+      "readability": 5,
       "style_fidelity": 7,
       "technical": 6,
       "timing_weight": 6,
-      "value_colour": 7
+      "value_colour": 6
     },
     "style": "toon",
     "style_checks": [

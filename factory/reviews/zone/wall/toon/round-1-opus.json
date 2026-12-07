@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T12:21:11.410Z",
+  "at": "2026-12-07T16:49:46.291Z",
   "critic": "opus",
-  "fxHash": "f4396e71656299a2033d25f9ba96096739d63645fa8ced969e6c3d55a98cca08",
+  "fxHash": "f32e80c7bf7c838897cda1ddd5145637c9feeb59c28a0803b75174ffffbaf756",
   "key": {
     "id": "zone/wall",
     "style": "toon"
@@ -12,32 +12,32 @@
     "effect_id": "zone/wall",
     "fixes": [
       {
-        "change": "the flat ground disc exists only in frame 2 and pops off by frame 3; fade it out over 3-4 stepped frames or drop it, and keep wall height/coverage steady in the loop (frame 12 collapses to a thin broken ring while frames 1 and 11 are full)",
-        "criterion": "technical",
-        "layer": "decal"
-      },
-      {
-        "change": "replace the smooth radial gradient on the inner floor disc (frames 2-12) with 2-3 hard-stop bands, and lower its centre value so the wall band stays the brightest element",
-        "criterion": "style_fidelity",
-        "layer": "core"
-      },
-      {
-        "change": "the inner translucent ring turns into a grey-mauve smear on the light bg (frames 5-12, all elements); make it opaque banded or drop it, and give the wall's top edge taller flame-lick/spike silhouettes so it reads as a wall rather than a low bracelet band",
+        "change": "Evenly spaced flame tongues around a bright rim read as a crown or bucket (frames 1-12): vary tongue heights 0.6-1.4x, break the regular spacing, and thin the white rim band so it reads as a burning line on the ground.",
         "criterion": "readability",
-        "layer": "ring"
+        "layer": "wall"
+      },
+      {
+        "change": "Flame edges show stair-stepped noise artefacts and jagged pixel ridges (frames 1, 5, 9): smooth the threshold noise scale so edges are clean hard curves.",
+        "criterion": "technical",
+        "layer": "wall"
+      },
+      {
+        "change": "Flames are almost static across the loop (frames 1 vs 7 vs 12): add upward scroll and per-tongue height flicker on twos so the wall licks visibly.",
+        "criterion": "timing_weight",
+        "layer": "wall"
       }
     ],
-    "light_bg_ok": false,
-    "mean": 5.8,
-    "notes": "The wall reads as a low banded bracelet ring with camouflage-like blotches rather than a barrier wall (frames 3-11, all elements; holy reads as a gold ring), and the inner floor disc is a smooth radial gradient (frames 2-12). A big flat ground disc pops in only in frame 2, and the wall shrinks to a thin broken ring in frame 12 against the full wall in frames 1 and 11. On the light background the inner ring becomes a muddy grey translucent band (frames 5-12), worst on ice/water/nature.",
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "A banded fire ring with embers reads on both backgrounds (frames 1-12), but the regular tongues and bright rim read as a crown (frames 1, 5, 9). Edges show stair-step noise and the flames barely move through the loop.",
     "round": 1,
     "scores": {
-      "layering_richness": 6,
+      "layering_richness": 7,
       "readability": 6,
-      "style_fidelity": 6,
-      "technical": 5,
+      "style_fidelity": 7,
+      "technical": 6,
       "timing_weight": 6,
-      "value_colour": 6
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -55,19 +55,11 @@
       },
       {
         "check": "no smooth gradient cores",
-        "ok": false
+        "ok": true
       },
       {
         "check": "scale pop present",
         "ok": true
-      },
-      {
-        "check": "intensity tier fits gameplay",
-        "ok": true
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
-        "ok": false
       }
     ],
     "verdict": "revise"

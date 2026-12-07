@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T09:17:19.819Z",
+  "at": "2026-12-07T17:46:21.093Z",
   "critic": "opus",
-  "fxHash": "61269a364e76896870548a682dd7f40959d5a3a9b5e0cb765f22259abd98c84e",
+  "fxHash": "1f67268b48ece4befe8f5a61971a9315cdd5f3ae2af7b2d504a6cbdab6915e9f",
   "key": {
     "id": "weapon_trail/motion_blur",
     "style": "toon"
@@ -12,29 +12,24 @@
     "effect_id": "weapon_trail/motion_blur",
     "fixes": [
       {
-        "change": "the crescent tail is cut off square (frames 4, 5, 9, 10); taper both ends to points",
+        "change": "The arc is still clearly visible in frame 11 and gone in frame 12 (only sparks left): extend the ribbon shrink-out so the tail collapses to the head over frames 10-12 and a small tip remains in frame 12.",
         "criterion": "technical",
-        "layer": null
+        "layer": "trail"
       },
       {
-        "change": "add a secondary layer (thin speed lines or 3-5 end sparks) so it is more than one crescent; frames 5-8 have a single shape",
-        "criterion": "layering_richness",
-        "layer": null
-      },
-      {
-        "change": "frames 1-2 are only a star; start the crescent on frame 2 so the swing starts sooner",
-        "criterion": "timing_weight",
-        "layer": null
+        "change": "Frames 4-6 show a closed almond/leaf shape: open it into a crescent from the start (thinner leading edge, concave inner side) and smooth the frayed pixel edge at the head (frames 7-9).",
+        "criterion": "readability",
+        "layer": "trail"
       }
     ],
     "light_bg_ok": true,
     "mean": 6.8,
-    "notes": "Big improvement: a solid 3-band crescent with dark outline reads on both backgrounds (frames 4-10), no stippling. But the crescent tail is cut square (frames 4, 5, 9, 10), which reads as a sprite edge. It is a single shape with no secondary layer, and frames 1-2 are a lone star.",
+    "notes": "Round-1 fixes met: head whiskers removed, sparks now shed along the arc (frames 9-12), no hairline tail. The arc still vanishes in one frame (11 to 12), and frames 4-6 still read as a closed leaf with a frayed head (frames 7-9).",
     "round": 2,
     "scores": {
-      "layering_richness": 6,
+      "layering_richness": 7,
       "readability": 7,
-      "style_fidelity": 8,
+      "style_fidelity": 7,
       "technical": 6,
       "timing_weight": 7,
       "value_colour": 7

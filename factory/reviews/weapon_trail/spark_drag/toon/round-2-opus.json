@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T09:17:21.988Z",
+  "at": "2026-12-07T17:46:22.177Z",
   "critic": "opus",
-  "fxHash": "9fec9a40d4db647d99fa9d7d83d221199d09fd0feb99d0e32d03dce280f40666",
+  "fxHash": "df6c23708609638da0a412cbac0a1a7bea841f5e32e54bbd3b85a98357aa719b",
   "key": {
     "id": "weapon_trail/spark_drag",
     "style": "toon"
@@ -12,32 +12,32 @@
     "effect_id": "weapon_trail/spark_drag",
     "fixes": [
       {
-        "change": "remove the lone star floating right of the cloud on frame 7 and the streak cluster hanging above the smoke on frame 9; let sparks fall and die by frame 9",
+        "change": "Smoke still covers the contact point and the hottest sparks (frames 5-7): spawn smoke behind and above the contact (offset back along drag, +y), so the white-hot contact spark stays the brightest unobstructed shape.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Sparks are still thin streak clusters in frames 7-8: replace them with 4-8 thick teardrop/star sparks (>= 4 px wide) thrown backward from the contact point.",
         "criterion": "technical",
         "layer": "sparks"
       },
       {
-        "change": "the small puff on frames 10-11 floats detached above the ground lick; keep it attached to the lick or fade it with the cloud",
-        "criterion": "technical",
-        "layer": "smoke"
-      },
-      {
-        "change": "frame 3 sparks spray across the top of the frame far from the contact point; keep the spark fan near the scrape and make the scrape body larger (it fills under 15% at peak, frames 6-8)",
+        "change": "No blade or drag line reads (frames 4-8); add a short bright stepped streak at the contact point that stretches along the drag direction so the effect reads as metal scraping.",
         "criterion": "readability",
-        "layer": null
+        "layer": "contact"
       }
     ],
     "light_bg_ok": true,
-    "mean": 6.3,
-    "notes": "Frame 1 now opens with a burst, and the scrape + ground lick read on both backgrounds at peak (frames 6-8). But parts still hang in the air: a lone star on frame 7, a streak cluster above the smoke on frame 9, a detached puff on frames 10-11. Frame 3 sparks spray far from the contact, and the whole effect stays small.",
+    "mean": 6.5,
+    "notes": "Round-1 decal fix met: the scorch is a thin streak that shrinks out (frames 8-12), no more egg/sausage. Smoke still sits over the contact point (frames 5-7) and sparks are still thin streak clusters (frames 7-8), so it reads as a skidding burst more than a dragged blade.",
     "round": 2,
     "scores": {
-      "layering_richness": 6,
+      "layering_richness": 7,
       "readability": 6,
       "style_fidelity": 7,
       "technical": 6,
-      "timing_weight": 6,
-      "value_colour": 7
+      "timing_weight": 7,
+      "value_colour": 6
     },
     "style": "toon",
     "style_checks": [

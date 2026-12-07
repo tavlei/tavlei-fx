@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T05:14:34.608Z",
+  "at": "2026-12-07T16:49:39.319Z",
   "critic": "opus",
-  "fxHash": "bb971ab55e3535eb4992e80c2d1570e5497db1930de1478ea1842c2203a734c3",
+  "fxHash": "4f57597993ecd8f52c4afaeb3d83a0bc45d3340e61a728e3f718b5a9536a57ad",
   "key": {
     "id": "muzzle/plasma",
     "style": "toon"
@@ -12,32 +12,32 @@
     "effect_id": "muzzle/plasma",
     "fixes": [
       {
-        "change": "replace the thin spindly spikes (frames 5-8, spider-like) with a fat banded forward cone/teardrop plus 2-3 short rays",
+        "change": "The core is 4 perfectly concentric circles (white, pale, blue, dark rim) and reads as a target/eyeball (frames 4-7): break the circle into a lobed or star-burst flash (4-6 uneven lobes), offset the white centre toward the muzzle direction, and drop one band.",
         "criterion": "readability",
         "layer": "core"
       },
       {
-        "change": "keep the orb into frame 5 and shrink it; it pops off between frames 4 and 5",
-        "criterion": "technical",
-        "layer": "flash"
+        "change": "Core is larger than the cone and dominates the muzzle read (frames 4-6): shrink core radius ~40% and make the forward cone the largest shape, with the core living only frames 2-5.",
+        "criterion": "style_fidelity",
+        "layer": "core"
       },
       {
-        "change": "make the outro sparks larger; frames 11-12 specks are invisible on light",
-        "criterion": "layering_richness",
-        "layer": "sparks"
+        "change": "After the flash the core lingers as a flat lilac disc beside the ring (frames 8-11) reading as a second object: shrink it out by frame 9 with scale-to-0 rather than holding size.",
+        "criterion": "technical",
+        "layer": "core"
       }
     ],
     "light_bg_ok": true,
-    "mean": 5.8,
-    "notes": "Frame 1 is empty and the peak (3-4) is a small orb with three stubs; frames 5-8 are thin spiky lines that read as a spider, not a plasma blast. The orb pops off between 4 and 5. Very small in the cell; outro specks (11-12) vanish on light.",
+    "mean": 6.7,
+    "notes": "Strong flash-and-cone silhouette (frames 3-6) and good light-bg outline, but the concentric-ring core reads as a bullseye/target (frames 4-7) and outweighs the cone. The lingering flat disc next to the ring (frames 8-11) reads as a separate ball.",
     "round": 1,
     "scores": {
-      "layering_richness": 6,
-      "readability": 5,
+      "layering_richness": 7,
+      "readability": 6,
       "style_fidelity": 6,
-      "technical": 6,
-      "timing_weight": 6,
-      "value_colour": 6
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -59,7 +59,7 @@
       },
       {
         "check": "scale pop present",
-        "ok": false
+        "ok": true
       }
     ],
     "verdict": "revise"

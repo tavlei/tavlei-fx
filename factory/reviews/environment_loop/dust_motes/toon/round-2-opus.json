@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T10:41:25.863Z",
+  "at": "2026-12-07T17:46:15.683Z",
   "critic": "opus",
-  "fxHash": "9c41fd0fb710bf0d8a1c6ad454954b1cfe4b77cd644061465b38c35116cc43eb",
+  "fxHash": "d157b0b94023afc0a9dc7e2fa28ecd00db4863575b443f1fd68864006fb2e6e3",
   "key": {
     "id": "environment_loop/dust_motes",
     "style": "toon"
@@ -10,34 +10,18 @@
   "model": "opus",
   "result": {
     "effect_id": "environment_loop/dust_motes",
-    "fixes": [
-      {
-        "change": "Light sheet, all frames 1-12: the shaft fill still disappears and only its two edge lines show. Give the shaft body a visible flat warm band on light (author its alpha per the light-bg rule, about a 0.3 look) so a cone reads, not two lines.",
-        "criterion": "readability",
-        "layer": "glow"
-      },
-      {
-        "change": "Light sheet, frames 1-12: motes still read as hollow grey rings because their white fill matches the background. Fill the motes with a warm mid value (e.g. pale amber) and keep the outline, so they read as filled dots on both backgrounds.",
-        "criterion": "readability",
-        "layer": "sparks"
-      },
-      {
-        "change": "Dark sheet, frames 1-12: motes and sparkles are pure white with grey rings; drop the mote core below pure white and keep pure white only on the 1-2 frame sparkles (2, 7).",
-        "criterion": "value_colour",
-        "layer": "sparks"
-      }
-    ],
-    "light_bg_ok": false,
-    "mean": 6.2,
-    "notes": "On dark the shaft and motes read and specks are gone. On light, frames 1-12 show only the shaft's two edge lines and hollow ring motes. The light-background fix from round 1 did not land.",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-1 fixes met: on light the shaft no longer darkens the scene and only the motes read (frames 1-12 light), and motes now vary in size with rare larger glints (frames 2, 8, 11). The shaft is very faint on dark and the floor ellipse is a flat disc (frames 1, 5, 9), minor.",
     "round": 2,
     "scores": {
-      "layering_richness": 6,
-      "readability": 5,
-      "style_fidelity": 6,
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
       "technical": 7,
       "timing_weight": 7,
-      "value_colour": 6
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -62,7 +46,7 @@
         "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 2
 }

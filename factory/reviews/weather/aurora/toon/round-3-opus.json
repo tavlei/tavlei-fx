@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T11:47:31.872Z",
+  "at": "2026-12-07T18:27:24.033Z",
   "critic": "opus",
-  "fxHash": "2de0681378c4e15e966c639153beb829f7db8e8e5f0b43ebd4505ab3189ae5b2",
+  "fxHash": "456ac43da69d6dc10e0b61a52f6231aca0428564f77f2a2bb246a0ba3f787471",
   "key": {
     "id": "weather/aurora",
     "style": "toon"
@@ -12,32 +12,27 @@
     "effect_id": "weather/aurora",
     "fixes": [
       {
-        "change": "Frames 1-12 read as a flat lens or disc with a row of grass spikes on top, not as a hanging curtain; the ribbon needs vertical height with streaks that hang downward from a wavy top edge.",
+        "change": "No cupcakes now, but the curtain is a flat horizontal lens with lumpy cloud top (frames 1-12), reading as a low purple cloud or a slug/boat hull, not an aurora: use tall vertical curtain folds (height > 2x the current) with vertical ray bands.",
         "criterion": "readability",
-        "layer": "core"
+        "layer": "curtain"
       },
       {
-        "change": "The ribbon barely changes between frames 1-12; add a slow fold or travelling wave along the ribbon so the loop shows motion.",
-        "criterion": "timing_weight",
-        "layer": "core"
-      },
-      {
-        "change": "Only the two lens bands plus spikes carry the look in frames 1-12; add a second, dimmer, offset curtain behind for depth.",
-        "criterion": "layering_richness",
-        "layer": "linger"
+        "change": "Both curtains taper to hairline points at the ends (frames 1-12) and the back ribbon touches the top frame edge (frames 1-4): give ends a minimum width and keep the effect inside the frame margin.",
+        "criterion": "technical",
+        "layer": "curtain_back"
       }
     ],
     "light_bg_ok": true,
-    "mean": 6.7,
-    "notes": "Hard-banded ribbons with a dark outline now read on both backgrounds, and loop coverage is steady (frames 1-12). The shape reads as a spiky lens or disc rather than an aurora curtain and hardly moves across frames 1-12.",
+    "mean": 5.5,
+    "notes": "Round-2 brief partly met: no cupcake caps and the back curtain spans the width (frames 1-12). But the result reads as a flat lens-shaped purple cloud rather than an aurora, both ribbons end in hairline points, and the back ribbon touches the top edge (frames 1-4).",
     "round": 3,
     "scores": {
-      "layering_richness": 6,
-      "readability": 6,
-      "style_fidelity": 7,
-      "technical": 8,
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 5,
       "timing_weight": 6,
-      "value_colour": 7
+      "value_colour": 6
     },
     "style": "toon",
     "style_checks": [
@@ -55,7 +50,7 @@
       },
       {
         "check": "no smooth gradient cores",
-        "ok": true
+        "ok": false
       },
       {
         "check": "scale pop present",
