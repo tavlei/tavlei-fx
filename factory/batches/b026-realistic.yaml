@@ -97,8 +97,8 @@ jobs:
       id: environment_loop/steam_vent
       style: realistic
     renderedHash: 9fd1b5ba7367fecb5c292cf006fa4f7eea786fbb31805afc42b83d1e5a44a4da
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - environment_loop/waterfall:water:realistic:idle
     checks:
@@ -322,7 +322,7 @@ jobs:
       id: weather/snow
       style: realistic
     renderedHash: ebbbf551563dc91d84ab0af2fd3b60087060c8db78e88a4321b77d25962fc0df
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: realistic
