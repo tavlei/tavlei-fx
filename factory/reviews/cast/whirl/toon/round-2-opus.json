@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:40:10.043Z",
+  "critic": "opus",
+  "fxHash": "04f3dffc90628ac34ff45b9e2f0fb256cee32b0d035506224683c5727452a1d0",
+  "key": {
+    "id": "cast/whirl",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/whirl",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Water element: the spiral now sits inside a solid outer band with no clipped arm tips (frames 2-9), and orbiting specks add a second layer. The release burst and ring (frames 11-12) read on both sheets.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

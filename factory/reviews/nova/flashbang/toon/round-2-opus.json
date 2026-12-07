@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:30:41.490Z",
+  "critic": "opus",
+  "fxHash": "51a9c5be4b862a997b2f84f64c1197355c47c37e01ff8c2761d55b12b788eb93",
+  "key": {
+    "id": "nova/flashbang",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "nova/flashbang",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Canister telegraph (frames 1-2), star burst with white core (3), rings that hold through frames 4-6 and fade in 7, then outlined smoke (8-11) and the decal (12) read on both backgrounds.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

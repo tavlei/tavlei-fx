@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:06:08.905Z",
+  "critic": "opus",
+  "fxHash": "cb24846a423463a432e795501eab98e6cc38cf4ee9d1e4d6c0f19f4d5218f92d",
+  "key": {
+    "id": "screen/static",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/static",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Lightning element: the corner band is now a darker fill with a coloured rim on both sheets and is present in every frame, including 1 and 12, so the loop no longer blinks. Static density and outlined bolts hold up on the light sheet (frames 3, 5, 8).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:07:02.568Z",
+  "critic": "opus",
+  "fxHash": "81a9e9159bf9f39345332eca6a56ee6062b75d28326f9dcbbd0fffa7aceca87f",
+  "key": {
+    "id": "movement/double_jump",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/double_jump",
+    "fixes": [
+      {
+        "change": "The ground ring is full size and full opacity in frame 9 and gone in frame 10 (only 4 specks left) in all three elements; fade or shrink it over frames 9-11 instead of killing it in one step.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Frames 10-12 are near-empty, so the effect ends with a gap after the ring pops; shorten the tail or let the puffs and ring dissipate across frames 9-12 at staggered times.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "Frame 2 core is a lumpy heart-like blob; make it a clean ring or star so the launch frame reads as a toon shape.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Clear small ring under the feet with puffs in frames 3-9 on both backgrounds. The ring vanishes within one frame between frames 9 and 10, and frames 10-12 are almost empty.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
