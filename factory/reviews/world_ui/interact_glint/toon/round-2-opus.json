@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:05:01.964Z",
+  "critic": "opus",
+  "fxHash": "817e7d674db6a77510f23750d75b00c608a01865fcf6f3714078f8c7a2c751d3",
+  "key": {
+    "id": "world_ui/interact_glint",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/interact_glint",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "A gold star base now stays visible in all 12 frames, and the glint with ring and mini sparkle plays in frames 4-6 with a clear scale-up. On the light sheet the star has a dark outline but sits on a soft grey backing disc (frames 1-12); that is acceptable.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:49:40.144Z",
+  "critic": "opus",
+  "fxHash": "944d3eb9d19cd8f567c93dc9832fc49f1f1879f867fcf4822613eee30f750bbe",
+  "key": {
+    "id": "dash/roll",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "dash/roll",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "No white mass: crescents are cream and ochre with a dark outline, and the star at frame 7 is the single brightest point, good value order on both backgrounds. The crescent and star now shrink across frames 8-10 instead of vanishing, and the dust is lobed puffs. Anticipation is light (frames 1-2), acceptable for a roll.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

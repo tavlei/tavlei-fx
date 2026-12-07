@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:55:56.013Z",
+  "critic": "opus",
+  "fxHash": "8a4cefef0d31bb42dfbb756875d3d04733d60cd28cecdda9c811d1331d373e33",
+  "key": {
+    "id": "weather/wind_streaks",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/wind_streaks",
+    "fixes": [
+      {
+        "change": "Density breathes at the loop seam: frame 12 and frame 1 are nearly empty while frames 2-11 are dense, so the loop sputters; use a constant spawn rate with prewarm/random start offsets so every frame carries about the same number of streaks.",
+        "criterion": "technical",
+        "layer": "trail"
+      },
+      {
+        "change": "Streaks are hairline and low-contrast; widen the main streaks ~2x with a hard-stop 2-band ramp (bright core line, teal edge) and add a darker teal band so they read on the light sheet (frames 4, 8, 12 nearly vanish).",
+        "criterion": "readability",
+        "layer": "trail"
+      },
+      {
+        "change": "Small crescent swirls pop in and out per frame (frames 2-11); give them a longer life and let them travel with the streaks so motion reads as wind flow.",
+        "criterion": "timing_weight",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "Loop is uneven: frames 1 and 12 are sparse while frames 2-11 are dense, a visible sputter at the seam. Hairline streaks and small crescents fade out on the light sheet (frames 4, 8, 12). Hue control is fine but nothing reads as a bold toon shape.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

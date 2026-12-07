@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:14:01.987Z",
+  "critic": "opus",
+  "fxHash": "5d04212812178fb62a4329e08705087250a66aa8d00ab2a49d1cd3b0266cb3b4",
+  "key": {
+    "id": "projectile/sniper_trail",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/sniper_trail",
+    "fixes": [
+      {
+        "change": "Ribbon is built from overlapping puffs (scalloped sausage frames 2-10, stacked circles visible frame 6): replace with one tapered ribbon, 3 hard bands, thin like a tracer line, that thins and breaks into a few puffs only at the end.",
+        "criterion": "style_fidelity",
+        "layer": "trail"
+      },
+      {
+        "change": "Frames 11-12 are empty while the trail cuts off between 10 and 11; stagger the fade so smoke outlives the line and nothing pops.",
+        "criterion": "technical",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "Muzzle cone frame 1, fat trail of puffs frames 2-8, impact star frame 3, grey decay frames 7-10, nothing frames 11-12. The trail reads as a caterpillar of puffs, not a sniper streak; it is distinct from projectile/tracer in main but for the wrong reason.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T05:14:33.445Z",
+  "at": "2026-12-07T14:19:46.382Z",
   "critic": "opus",
-  "fxHash": "ab259366df791e885667029368070e812c3308ce9d920bc8c740e2daf013b2ef",
+  "fxHash": "65b2cd4a9d0a099b07fa19f530fdb743c228c7a7a1e3eba8555b788b03047f1e",
   "key": {
     "id": "pickup/crate_break",
     "style": "toon"
@@ -10,39 +10,23 @@
   "model": "opus",
   "result": {
     "effect_id": "pickup/crate_break",
-    "fixes": [
-      {
-        "change": "use plank-shaped debris (rectangles with a dark edge band) instead of leaf slivers; frames 3-8 do not read as a crate",
-        "criterion": "readability",
-        "layer": "debris"
-      },
-      {
-        "change": "darken the dust bands on light bg; frames 7-11 wash out to pale beige",
-        "criterion": "value_colour",
-        "layer": "smoke"
-      },
-      {
-        "change": "scale the whole break ~1.4x and add a short ring at frame 2-3; it fills a small part of the cell",
-        "criterion": "layering_richness",
-        "layer": "flash"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6.5,
-    "notes": "Flash puff (2) and the hanging sparkle (4-8) work, smoke clears by 12. Debris are thin leaf-like slivers, so nothing reads as a breaking crate (frames 3-8). All beige/tan with low contrast; dust vanishes on light frames 7-11.",
+    "mean": 7.5,
+    "notes": "Frame 2 pops a bold white burst with planks, frame 3 a fat ring, then planks fly and outlined dust puffs settle while the pickup glint holds above (frames 4-9). Layers die in order (flash, ring, planks, dust) and everything reads on the light sheet; frame 12 ends clean.",
     "round": 1,
     "scores": {
-      "layering_richness": 6,
-      "readability": 6,
+      "layering_richness": 8,
+      "readability": 8,
       "style_fidelity": 7,
       "technical": 7,
-      "timing_weight": 7,
-      "value_colour": 6
+      "timing_weight": 8,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
       {
-        "check": "<= 4 colour bands",
+        "check": "toon <= 4 colour bands",
         "ok": true
       },
       {
@@ -60,9 +44,17 @@
       {
         "check": "scale pop present",
         "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 1
 }

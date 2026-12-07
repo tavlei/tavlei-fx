@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:04:52.124Z",
+  "critic": "opus",
+  "fxHash": "ba39c7aedef3c877360e2fa29b10ef483e147a1124fa14849613fe591d3b8421",
+  "key": {
+    "id": "screen/rain_lens",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/rain_lens",
+    "fixes": [
+      {
+        "change": "Dying drops still shrink to 2-4 px specks before they vanish (frame 4 lower left, frame 7 centre, frame 10 right, frame 11 lower middle): end each drop with a short squash and a hard scale to 0 within 1-2 frames, or slide it off the bottom, so no dot smaller than about 8 px is ever drawn.",
+        "criterion": "technical",
+        "layer": "drops"
+      },
+      {
+        "change": "Still only round drops with short tails (frames 1-12): add a rare long run-down streak or a small splash ring when a drop spawns, as a second layer.",
+        "criterion": "layering_richness",
+        "layer": "streaks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Drop lifetimes are staggered now, so 4-7 drops are always on screen (frames 1-12) and the strobe is gone. Dying drops still leave tiny specks (frames 4, 7, 10, 11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

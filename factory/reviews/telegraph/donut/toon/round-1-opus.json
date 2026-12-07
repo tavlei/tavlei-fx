@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:22:31.785Z",
+  "critic": "opus",
+  "fxHash": "182e611f6cb3a3b5d9f67625b93c8cced89c8de16f323122c5b07cdc9dc96d14",
+  "key": {
+    "id": "telegraph/donut",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/donut",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Inner safe ring and outer band read clearly on both backgrounds; the fill sweeps inward in frames 3-9 and the hit flash in frame 10 is the brightest value, fading by frames 11-12. Spark slivers in frame 11 are thin but short-lived.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

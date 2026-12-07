@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:05:03.600Z",
+  "critic": "opus",
+  "fxHash": "51b209f393f4fb38e4f349a263280dc383ef5505336255ac2d565e0d795c9426",
+  "key": {
+    "id": "world_ui/move_order",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/move_order",
+    "fixes": [
+      {
+        "change": "The ring now fades over frames 7-10, but between frames 10 and 11 the full-size ring disappears and the pin drops to a quarter of its size, so it still pops out in one frame: shrink or step the ring down over frames 10-12 and end the pin with a 2-frame squash to 0.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "On the light sheet the fading ring in frames 8-10 turns grey with a soft blurred edge: fade with hard-stepped bands or a scale-down, not a soft alpha falloff.",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The pin drop and ring burst read clearly (frames 2-6). The ring and pin still vanish in one step (frame 10 to 11), and the fading ring is soft and grey on the light sheet (frames 8-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

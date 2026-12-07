@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:26:14.603Z",
+  "critic": "opus",
+  "fxHash": "b991064a9e4e67c7290d80867c629f1bb2655e72819f8e57862d55f7ec5fde71",
+  "key": {
+    "id": "status/taunt",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/taunt",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The specks between the puffs are gone (frames 4-12), the puffs are now a darker, less saturated red under the bright mark, and the intro rings in frame 3 are hard-edged on the light sheet. On the dark sheet the puffs are low in contrast but outlined.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

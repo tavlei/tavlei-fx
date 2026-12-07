@@ -70,14 +70,16 @@ const PLANKS: [number, number, number, [number, number, number], boolean][] = [
   [-0.7, 3.6, -0.1, [60, 0, 15], true],
   [1.0, 3.4, 0.4, [10, 40, 105], false],
 ];
+/** Board lifetimes, staggered so the boards shrink away one after another, not all at once. */
+const LIFE = [0.85, 1.05, 1.25, 0.95];
 /** `[id suffix, prism radius, prism height, draw order]`: edge, wood, core. */
 const PLANK_LAYERS = [['_o', 0.21, 1.08, 1], ['', 0.15, 1, 2], ['_c', 0.07, 0.86, 3]] as const;
 const PLANK_IDS = PLANK_LAYERS.flatMap(([suf]) => PLANKS.map(([, , , , dark], i) => `plank${dark ? 'd' : ''}${suf}_${i}`));
 const planks: Emitter[] = PLANK_LAYERS.flatMap(([suf, radius, height, order]) => PLANKS.map(([vx, vy, vz, rot, dark], i): Emitter => ({
   id: `plank${dark ? 'd' : ''}${suf}_${i}`, sub: true, anchor: 'source', ...once, maxParticles: 1,
-  lifetime: 1.0, size: 0.62, bursts: [{ time: 0, count: 1 }], rotation3d: rot,
+  lifetime: LIFE[i]!, size: 0.62, bursts: [{ time: 0, count: 1 }], rotation3d: rot,
   shape: { type: 'point' }, space: 'world', velocity: [vx, vy, vz], gravity: 14, collision: ground,
-  colorOverLifetime: [], textureSheet: FLAT, sizeOverLifetime: [[0, 0.6], [0.06, 1.1], [0.16, 1], [0.85, 1], [1, 0]],
+  colorOverLifetime: [], textureSheet: FLAT, sizeOverLifetime: [[0, 0.6], [0.06, 1.1], [0.16, 1], [0.5, 1], [0.75, 0.5], [1, 0]],
   render: { ...prism(radius, height), order },
 })));
 
