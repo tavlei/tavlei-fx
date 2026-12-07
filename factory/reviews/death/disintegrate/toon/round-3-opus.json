@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:34:04.434Z",
+  "critic": "opus",
+  "fxHash": "7dc4f29b466136aaa27918fafe733e43e42db485be0147ffa2c1fc100cd7ebbd",
+  "key": {
+    "id": "death/disintegrate",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/disintegrate",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-2 fixes met: frame 1 is a solid outlined body that cracks into angular triangle and quad shards with pale rims in frame 2, bright on dark and outlined on light (frames 2-6). Shards shrink out and drift (frames 6-10) and the effect is distinct from death/ash. The body in frame 1 is a plain capsule, close to a bowling-pin read, and frames 10-11 leave a few specks.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

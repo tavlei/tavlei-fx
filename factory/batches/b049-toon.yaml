@@ -265,8 +265,8 @@ jobs:
       id: aura/runes
       style: toon
     renderedHash: 362b33444fe5a0bd71b0429b16b9254131181acfc22328a2205939483bd5c813
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - death/disintegrate:fire:toon:basic
       - death/disintegrate:lightning:toon:basic
@@ -298,8 +298,8 @@ jobs:
       id: death/disintegrate
       style: toon
     renderedHash: 7dc4f29b466136aaa27918fafe733e43e42db485be0147ffa2c1fc100cd7ebbd
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - environment_loop/glyphs:fire:toon:idle
       - environment_loop/glyphs:ice:toon:idle
