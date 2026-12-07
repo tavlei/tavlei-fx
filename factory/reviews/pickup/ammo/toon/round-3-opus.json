@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:26:37.682Z",
+  "critic": "opus",
+  "fxHash": "7d1fd48b08ef1acfe268b69b1359d4a0904fa5bf9d352f39a3fffd58f8fb976a",
+  "key": {
+    "id": "pickup/ammo",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/ammo",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Box is larger, the crescent fans are gone, and the idle now hops (frames 6-8) with glints every few frames (3, 6, 8, 9, 12). The ground ring vanishes in frames 6 and 12 and is half-gone in 7, so it blinks rather than pulses. Ring stays readable on light (5, 10-11).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

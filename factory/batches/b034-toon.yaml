@@ -226,8 +226,8 @@ jobs:
       id: pickup/ammo
       style: toon
     renderedHash: 7d1fd48b08ef1acfe268b69b1359d4a0904fa5bf9d352f39a3fffd58f8fb976a
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - pickup/crate_break:physical:toon:basic
     checks:
@@ -258,8 +258,8 @@ jobs:
       id: pickup/crate_break
       style: toon
     renderedHash: 6691dc083213d2241f765d6b480277c955746b66146b4204e93410a9610155e1
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/plasma:lightning:toon:basic
       - muzzle/plasma:tech:toon:basic
@@ -291,8 +291,8 @@ jobs:
       id: muzzle/plasma
       style: toon
     renderedHash: 68d26513d9275db4e251f7206df1d87a663c6ce9cb602228e5274eb479a55f12
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - shield/recharge:lightning:toon:defensive
       - shield/recharge:tech:toon:defensive
