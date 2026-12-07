@@ -32,14 +32,19 @@ const off = (g: Gradient): Gradient => g.map((k) => ({ ...k, a: 0 }));
 const look = (p: Palette, q: readonly [string, string], wind: boolean): Record<string, Gradient> => {
   const [ink, mid, sat, warm, hot] = p;
   return {
-    puffs_outline: bandsAt([[0, ink, 0.6], [0.5, ink, 0.4]]),
-    puffs: bandsAt([[0, q[0], 0.8], [0.5, q[1], 0.6]]),
+    puffs_outline: bandsAt([[0, ink, 1]]),
+    puffs: bandsAt([[0, q[0], 1], [0.5, q[1], 1]]),
     outline: bandsAt([[0, ink, 1]]),
     body: bandsAt([[0, sat, 1], [0.6, mid, 1]]),
     lead: bandsAt([[0, hot, 1], [0.5, warm, 1]]),
     thin_outline: bandsAt([[0, ink, 1]]),
     thin: bandsAt([[0, sat, 1]]),
-    windup: bandsAt([[0, ink, 0.85]]),
+    windup_outline: bandsAt([[0, ink, 1]]),
+    windup: bandsAt([[0, mid, 1], [0.5, sat, 1]]),
+    ring_outline: bandsAt([[0, ink, 1]]),
+    ring: bandsAt([[0, hot, 1], [0.4, warm, 1]]),
+    stars_outline: bandsAt([[0, ink, 1]]),
+    stars: bandsAt([[0, hot, 1], [0.35, warm, 1], [0.7, sat, 1]]),
     tick_outline: bandsAt([[0, ink, 1]]),
     tick: bandsAt([[0, hot, 1], [0.5, warm, 1]]),
     sparks: wind ? off(bandsAt([[0, hot, 1]])) : bandsAt([[0, hot, 1], [0.3, warm, 1], [0.65, sat, 1]]),
@@ -90,7 +95,7 @@ const thin: Emitter[] = THIN.flatMap(([w, arc], k) => [['thin_outline', w + 0.07
   })));
 const T_HIT = STEP_DT;
 /** A deterministic billboard (fixed point, angle, drift) with its outline shell: a same-path copy `shell` larger. */
-const pair = (key: string, k: number, t: number, life: number, size: number, shell: number, texture: 'puff' | 'crescent',
+const pair = (key: string, k: number, t: number, life: number, size: number, shell: number, texture: 'puff' | 'crescent' | 'ring_hard' | 'star',
   velocity: [number, number, number], rotation: number, sol: [number, number][]): Emitter[] =>
   ([[`${key}_outline_${k}`, size + shell], [`${key}_${k}`, size]] as const).map(([id, sz]) => ({
     id, phase: 'impact', anchor: 'target', aim: true, ...once(t), lifetime: life, size: sz, rotation,
@@ -100,15 +105,22 @@ const pair = (key: string, k: number, t: number, life: number, size: number, she
 
 const emitters: Emitter[] = [
   // Two small lobed puffs left where the cut ends (outline shell behind), the last layer to go.
-  ...pair('puffs', 0, T_HIT + 0.03, 0.4, 0.34, 0.06, 'puff', [-0.7, 0.45, 0], 30, [[0, 0.3], [0.2, 1], [1, 0.45]]),
-  ...pair('puffs', 1, T_HIT + 0.05, 0.4, 0.28, 0.06, 'puff', [-0.35, 0.7, 0], 110, [[0, 0.3], [0.2, 1], [1, 0.45]]),
-  {
-    // Wind-up: a thin dark crescent cocked above the swing for one beat.
-    id: 'windup', phase: 'anticipation', anchor: 'source', aim: true, ...once(0),
+  // Shrink-out (alpha held at 1): the outline shell and the body both go to zero together.
+  ...pair('puffs', 0, T_HIT + 0.03, 0.4, 0.34, 0.08, 'puff', [-0.7, 0.45, 0], 30, [[0, 0.3], [0.2, 1], [0.6, 0.75], [1, 0]]),
+  ...pair('puffs', 1, T_HIT + 0.05, 0.38, 0.28, 0.08, 'puff', [-0.35, 0.7, 0], 110, [[0, 0.3], [0.2, 1], [0.6, 0.75], [1, 0]]),
+  // Wind-up: a thin crescent cocked above the swing for one beat, a mid-value body on a dark outline so it reads on both rigs.
+  ...([['windup_outline', 0.17, 86, REACH + 0.03], ['windup', 0.1, 78, REACH]] as const).map(([id, w, a, r]): Emitter => ({
+    id, phase: 'anticipation', anchor: 'source', aim: true, ...once(0),
     lifetime: 0.072, size: 1, rotation3d: [LEAN, YAW_FROM + 18, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.6, 1], [1, 1.02]],
-    render: { mode: 'mesh', mesh: arcMesh(0.12, 80, REACH), texture: 'disc', blend: 'alpha', intensity: 1 },
-  },
+    render: { mode: 'mesh', mesh: arcMesh(w, a, r), texture: 'disc', blend: 'alpha', intensity: 1 },
+  })),
+  // Contact flash ring: pops wide over ~1 frame, then shrinks out over the next two.
+  ...pair('ring', 0, T_HIT, 0.14, 0.62, 0.1, 'ring_hard', [0, 0, 0], 0, [[0, 0.45], [0.3, 1.1], [0.65, 0.85], [1, 0]]),
+  // Star sparks thrown along the swing (toward -x, up), shrinking out; smaller than the heavy slashes' bursts.
+  ...([[-2.0, 1.2, 0.3, 15], [-2.4, 0.3, 0.25, 50], [-1.4, 1.8, 0.24, 80], [-1.8, -0.6, 0.22, 35], [-1.0, 0.8, 0.27, 65]] as const)
+    .flatMap(([vx, vy, sz, rot], k) => pair('stars', k, T_HIT + 0.005 * k, 0.26 - 0.015 * k, sz, 0.08, 'star', [vx, vy, 0], rot,
+      [[0, 0.6], [0.2, 1.15], [0.6, 0.8], [1, 0]])),
   ...Array.from({ length: STEPS }, (_, i) => blade(i)).flat(),
   ...thin,
   {

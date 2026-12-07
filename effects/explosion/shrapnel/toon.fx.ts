@@ -29,8 +29,8 @@ const look = ({ p, dust }: { p: Palette; dust: readonly [string, string] }): Rec
   ground_dust: bandsAt([[0, dust[0], 1], [0.55, dust[1], 1]]),
   smoke_shell: bandsAt([[0, p[1], 1], [0.6, '#4a3c32', 1]]),
   smoke: bandsAt([[0, p[2], 1], [0.12, dust[0], 1], [0.55, dust[1], 1]]),
-  ring_outline: bandsAt([[0, p[0], 1], [0.35, p[0], 0.7], [0.7, p[0], 0.4]]),
-  ring: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 0.8]]),
+  ring_outline: bandsAt([[0, p[0], 1]]),
+  ring: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 1]]),
   fireball: bandsAt([[0, p[2], 1], [0.4, p[1], 1]]),
   fire_mid: bandsAt([[0, p[3], 1], [0.45, p[2], 1]]),
   fire_core: bandsAt([[0, '#ffffff', 1], [0.3, p[4], 1]]),
@@ -38,7 +38,7 @@ const look = ({ p, dust }: { p: Palette; dust: readonly [string, string] }): Rec
   flash: bandsAt([[0, '#ffffff', 1], [0.4, p[4], 1]]),
   fragments: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.5, p[2], 1], [0.8, p[1], 1]]),
   sparks: bandsAt([[0, '#ffffff', 1], [0.3, p[4], 1], [0.65, p[3], 1]]),
-  chunks: bandsAt([[0, p[1], 1], [0.4, p[0], 1]]),
+  chunks: bandsAt([[0, '#e0d4c4', 1], [0.35, '#b0a294', 1], [0.75, p[1], 1]]),
 });
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, r]) => [k, look(r)]));
@@ -97,17 +97,29 @@ const emitters: Emitter[] = [
   {
     // Shock ring, dark outline band behind: snaps out fast.
     id: 'ring_outline', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 0.22, size: 2.0, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.36, size: 2.0, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.2], [0.3, 0.8], [1, 1.1]],
+    sizeOverLifetime: [[0, 0.2], [0.2, 0.8], [0.6, 1.05], [1, 0.95]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'ring', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 0.22, size: 1.88, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.36, size: 1.88, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.2], [0.3, 0.8], [1, 1.1]],
+    sizeOverLifetime: [[0, 0.2], [0.2, 0.8], [0.6, 1.05], [1, 0.95]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+  },
+  {
+    // Chunks: big jagged metal pieces (light top band, darkening as they cool) flung clear of the smoke, drawn behind the
+    // fireball so the core stays the brightest value.
+    id: 'chunks', phase: 'impact', anchor: 'target', ...once, maxParticles: 10,
+    lifetime: [0.95, 1.1], speed: [2.2, 2.8], size: [0.42, 0.52], bursts: [{ time: 0, count: 6 }],
+    rotation3d: [[0, 180], [0, 180], [0, 180]],
+    shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 2.4, 0], gravity: 6,
+    collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0 },
+    colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [0.85, 1], [1, 0]],
+    render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'star', blend: 'alpha', intensity: 1, cull: 'none' },
   },
   {
     // Fireball, outer band: a small lobed ball (little fire), popping past full size and shrinking out.
@@ -153,7 +165,7 @@ const emitters: Emitter[] = [
   {
     // Fragments: the hard spray. Fat tapered hot streaks fired fast in a wide cone, raining down and skipping.
     id: 'fragments', phase: 'impact', anchor: 'target', ...once, maxParticles: 30,
-    lifetime: [0.85, 1.0], speed: [3.0, 4.4], size: [0.2, 0.24], bursts: [{ time: 0, count: 26 }],
+    lifetime: [0.85, 1.0], speed: [2.8, 4.0], size: [0.2, 0.24], bursts: [{ time: 0, count: 26 }],
     shape: { type: 'cone', angle: 68, radius: 0.12 }, space: 'world', gravity: 6,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.4 },
     colorOverLifetime: [],
@@ -168,17 +180,6 @@ const emitters: Emitter[] = [
     colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0]],
     render: { mode: 'stretched', stretch: 0.035, texture: 'streak', blend: 'alpha', intensity: 1 },
-  },
-  {
-    // Chunks: dark jagged metal pieces tumbling out and bouncing.
-    id: 'chunks', phase: 'impact', anchor: 'target', ...once, maxParticles: 10,
-    lifetime: [0.95, 1.1], speed: [2.0, 3.0], size: [0.24, 0.3], bursts: [{ time: 0, count: 8 }],
-    rotation3d: [[0, 180], [0, 180], [0, 180]],
-    shape: { type: 'cone', angle: 60, radius: 0.12 }, space: 'world', gravity: 6,
-    collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0 },
-    colorOverLifetime: [],
-    sizeOverLifetime: [[0, 1], [0.85, 1], [1, 0]],
-    render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'star', blend: 'alpha', intensity: 1, cull: 'none' },
   },
 ];
 

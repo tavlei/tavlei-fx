@@ -1,7 +1,6 @@
 // projectile/boomerang, toon (physical, wind; damage): one curved blade thrown on a rising arc that hits and flies back.
 // Anticipation: a banded crescent snaps in at the hand. Travel: a single fat crescent blade (outline, saturated body,
-// hot edge on its outer rim), tilted toward the camera and redrawn at a new spin angle every step (one blade at a time,
-// never a fan of them), with a tapered two-band ribbon trail drawing the arc of its path and a few dust motes (physical)
+// hot heart), facing the camera and redrawn at a new spin angle every step (one blade at a time, never a fan of them), with a tapered two-band ribbon trail drawing the arc of its path and a few dust motes (physical)
 // or swirl ticks (wind) shed behind. Impact: an outlined crescent cut and a star tick, sparks or swirl ticks thrown back.
 // Return: the blade bounces off and flies back up toward the caster on a curve, still spinning (each spin step its own
 // blade, set down on the path by an unseen carrier), with its own ribbon, shrinking away.
@@ -27,14 +26,20 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 const off = (g: Gradient): Gradient => g.map((k) => ({ ...k, a: 0 }));
 
-const look = (p: Palette, wind: boolean): Record<string, Gradient> => {
+/** Puffs: the ramp's hue pulled toward grey, opaque, on an ink outline shell. */
+const PUFF: Record<string, readonly [string, string]> = {
+  physical: ['#9a8572', '#685a4e'],
+  wind: ['#9cbcbc', '#6a8c8e'],
+};
+
+const look = (p: Palette, q: readonly [string, string], wind: boolean): Record<string, Gradient> => {
   const [ink, mid, sat, warm, hot] = p;
   const layer = { outline: ink, body: sat, edge: wind ? warm : hot };
   return {
     spinup_outline: bandsAt([[0, ink, 1]]),
     spinup: bandsAt([[0, warm, 1], [0.5, sat, 1]]),
     trail_outline: bandsAt([[0, ink, 1]]),
-    trail: bandsAt([[0, sat, 1]]),
+    trail: bandsAt([[0, warm, 1]]),
     outline: bandsAt([[0, layer.outline, 1]]),
     body: bandsAt([[0, layer.body, 1]]),
     edge: bandsAt([[0, layer.edge, 1]]),
@@ -47,15 +52,18 @@ const look = (p: Palette, wind: boolean): Record<string, Gradient> => {
     sparks: wind ? off(bandsAt([[0, hot, 1]])) : bandsAt([[0, hot, 1], [0.3, warm, 1], [0.65, sat, 1]]),
     gust: wind ? bandsAt([[0, warm, 1], [0.35, sat, 1], [0.7, mid, 1]]) : off(bandsAt([[0, warm, 1]])),
     ret_trail_outline: bandsAt([[0, ink, 1]]),
-    ret_trail: bandsAt([[0, sat, 1]]),
-    puffs: wind ? bandsAt([[0, mid, 0.7], [0.45, mid, 0.5], [0.8, ink, 0.3]]) : bandsAt([[0, mid, 0.75], [0.45, mid, 0.55], [0.8, ink, 0.3]]),
+    ret_trail: bandsAt([[0, warm, 1]]),
+    puffs_outline: bandsAt([[0, ink, 1]]),
+    puffs: bandsAt([[0, q[0], 1], [0.5, q[1], 1]]),
+    stars_outline: bandsAt([[0, ink, 1]]),
+    stars: bandsAt([[0, hot, 1], [0.35, warm, 1], [0.7, sat, 1]]),
     hidden: bandsAt([[0, mid, 0]]),
     ret_outline: bandsAt([[0, layer.outline, 1]]),
     ret_body: bandsAt([[0, layer.body, 1]]),
     ret_edge: bandsAt([[0, layer.edge, 1]]),
   };
 };
-const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k === 'wind')]));
+const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, PUFF[k]!, k === 'wind')]));
 const BASE = ELEMENTS.physical!;
 /** Emitter id -> gradient key: travel blade steps share their layer's gradient; return windows are per emitter. */
 const keyOf = (id: string) => (id.startsWith('ret_carrier') || id.startsWith('carrier') ? 'hidden' : id.replace(/(_\d+)+$/, ''));
@@ -67,18 +75,15 @@ const T_IMPACT = T_TRAVEL + TRAVEL;
 const T_LINGER = 0.68;
 const DURATION = 1.1;
 
-/** A procedural crescent spans `width` inward from `radius`: shells add half their extra width to the radius.
- * The blade: a crescent tilted toward the camera (X 65: nearly facing it), spun about its own normal (Y, applied
- * before X). It turns about its arc centre, which sits between its arms like a real boomerang's. */
-const TILT = 65;
-const blade = { radius: 0.4, width: 0.25, arc: 135 };
+/** The blade: one camera-facing crescent sprite (outline, saturated body, hot heart: three nested copies), turned to a
+ * new in-plane angle every step, so it keeps one steady boomerang silhouette and only its angle changes (a tilted 3D
+ * crescent mesh foreshortened into a different leaf shape at every spin angle). */
 const LAYERS = [
-  { id: 'outline', radius: blade.radius + 0.04, width: blade.width + 0.08, arc: blade.arc + 12 },
-  { id: 'body', radius: blade.radius, width: blade.width, arc: blade.arc },
-  { id: 'edge', radius: blade.radius - 0.035, width: 0.065, arc: blade.arc - 34 },
+  { id: 'outline', size: 0.7 },
+  { id: 'body', size: 0.58 },
+  { id: 'edge', size: 0.4 },
 ] as const;
-const mesh = (l: (typeof LAYERS)[number]) =>
-  ({ procedural: 'crescent' as const, radius: l.radius, width: l.width, arc: l.arc, segments: 48 });
+const bladeRender = { mode: 'billboard' as const, texture: 'crescent' as const, blend: 'alpha' as const, intensity: 1, order: 1 };
 /** Spin: a new angle every DT (one blade alive at a time), SPIN degrees per step (not a divisor of 360: no strobing). */
 const DT = 1 / 30;
 const SPIN = 77;
@@ -108,9 +113,8 @@ const travelBlade: Emitter[] = Array.from({ length: STEPS }, (_, i): Emitter[] =
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     },
     ...LAYERS.map((l): Emitter => ({
-      id: `${l.id}_${i}`, sub: true, anchor: 'source', aim: true, ...once(0), lifetime: DT + 0.004, size: 1,
-      rotation3d: [TILT, (i * SPIN) % 360, 0], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-      render: { mode: 'mesh', mesh: mesh(l), texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 1 },
+      id: `${l.id}_${i}`, sub: true, anchor: 'source', aim: true, ...once(0), lifetime: DT + 0.001, size: l.size,
+      rotation: (i * SPIN) % 360, shape: { type: 'point' }, space: 'world', colorOverLifetime: [], render: bladeRender,
     })),
   ];
 }).flat();
@@ -120,12 +124,12 @@ const travelBlade: Emitter[] = Array.from({ length: STEPS }, (_, i): Emitter[] =
  * carrier that flies the same curve and fires it on death (spec/src/bands.ts), and shown for one step. */
 const RET_T = 0.03;
 const RET_LIFE = 0.36;
-const RET_V: [number, number, number] = [-3.9, 2.6, 0];
-const RET_G = 5;
-const RET_SOL: [number, number][] = [[0, 1], [0.55, 0.95], [1, 0.35]];
+const RET_V: [number, number, number] = [-3.6, 3.4, 0];
+const RET_G = 9;
+const RET_SOL: [number, number][] = [[0, 1], [0.55, 0.9], [1, 0.1]];
 const RN = Math.round((RET_LIFE - 0.04) / DT);
 const returnBlade: Emitter[] = Array.from({ length: RN }, (_, i): Emitter[] => {
-  const k = 1 - 0.6 * (i / (RN - 1)) ** 2;
+  const k = 1 - 0.85 * (i / (RN - 1)) ** 2;
   return [
     {
       id: `ret_carrier_${i}`, phase: 'impact', anchor: 'target', aim: true, ...once(RET_T), lifetime: 0.035 + i * DT, size: 0.01,
@@ -134,9 +138,8 @@ const returnBlade: Emitter[] = Array.from({ length: RN }, (_, i): Emitter[] => {
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     },
     ...LAYERS.map((l): Emitter => ({
-      id: `ret_${l.id}_${i}`, sub: true, anchor: 'target', aim: true, ...once(0), lifetime: DT + 0.004, size: k,
-      rotation3d: [TILT, (200 + i * SPIN) % 360, 0], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-      render: { mode: 'mesh', mesh: mesh(l), texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 1 },
+      id: `ret_${l.id}_${i}`, sub: true, anchor: 'target', aim: true, ...once(0), lifetime: DT + 0.001, size: k * l.size,
+      rotation: (200 + i * SPIN) % 360, shape: { type: 'point' }, space: 'world', colorOverLifetime: [], render: bladeRender,
     })),
   ];
 }).flat();
@@ -156,22 +159,26 @@ const hit = (id: string, t: number, life: number, size: number, texture: 'cresce
   shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: sol,
   render: { mode: 'billboard', texture, blend: 'alpha', intensity: 1 },
 });
-const POP: [number, number][] = [[0, 0.6], [0.25, 1.15], [0.6, 1], [1, 0.3]];
+const POP: [number, number][] = [[0, 0.6], [0.25, 1.15], [0.6, 0.8], [1, 0]];
+/** A deterministic billboard at the target with its outline shell (a same-path copy `shell` larger). */
+const pair = (key: string, k: number, phase: 'impact' | 'linger', t: number, life: number, size: number, shell: number,
+  texture: 'puff' | 'star', velocity: [number, number, number], rotation: number, sol: [number, number][]): Emitter[] =>
+  ([[`${key}_outline_${k}`, size + shell], [`${key}_${k}`, size]] as const).map(([id, sz]) => ({
+    id, phase, anchor: 'target', aim: true, ...once(t), lifetime: life, size: sz, rotation,
+    shape: { type: 'point' }, space: 'world', velocity, colorOverLifetime: [], sizeOverLifetime: sol,
+    render: { mode: 'billboard', texture, blend: 'alpha', intensity: 1 },
+  }));
 
 // Draw order: puffs, ribbons, motes / swirls, hit pieces, sparks; the blade meshes (order 1) over all of them.
 const emitters: Emitter[] = [
-  {
-    // Linger: a few flat puffs where it hit.
-    id: 'puffs', phase: 'linger', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
-    lifetime: [0.3, 0.4], speed: [0.3, 0.5], size: [0.24, 0.32], bursts: [{ time: 0, count: 3 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [-0.3, 0.5, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.25, 1], [1, 0.4]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  },
-  { id: 'trail_outline', ...travelTrail, size: 0.3, trail: ribbon(0.75), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
-  { id: 'trail', ...travelTrail, size: 0.2, trail: ribbon(0.7), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
-  { id: 'ret_trail_outline', ...returnTrail, size: 0.26, trail: ribbon(0.6), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
-  { id: 'ret_trail', ...returnTrail, size: 0.17, trail: ribbon(0.55), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
+  // Linger: three opaque outlined puffs where it hit, ending by shrinking to nothing (alpha held at 1).
+  ...([[-0.3, 0.5, 0.3, 20], [0.25, 0.35, 0.24, 140], [-0.05, 0.7, 0.2, 260]] as const).flatMap(([vx, vy, sz, rot], k) =>
+    pair('puffs', k, 'linger', 0.02 * k, 0.4 - 0.04 * k, sz, 0.07, 'puff', [vx, vy, 0], rot, [[0, 0.4], [0.25, 1], [0.6, 0.75], [1, 0]])),
+  // Thin pale ribbons: they draw the path and never read as a second blade.
+  { id: 'trail_outline', ...travelTrail, size: 0.17, trail: ribbon(0.5), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
+  { id: 'trail', ...travelTrail, size: 0.1, trail: ribbon(0.46), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
+  { id: 'ret_trail_outline', ...returnTrail, size: 0.15, trail: ribbon(0.45), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
+  { id: 'ret_trail', ...returnTrail, size: 0.09, trail: ribbon(0.42), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } },
   {
     // Physical: dust motes shed off the blade, hanging and shrinking behind it.
     id: 'motes', phase: 'travel', anchor: 'projectile', loop: true, rate: 22, bursts: [], maxParticles: 9,
@@ -193,10 +200,14 @@ const emitters: Emitter[] = [
   hit('cut', 0, 0.14, 1.05, 'crescent', 30, POP),
   hit('tick_outline', 0, 0.11, 0.8, 'star', 0, POP),
   hit('tick', 0, 0.11, 0.64, 'star', 0, POP),
+  // Star sparks thrown back off the hit along the bounce, shrinking out over ~3 frames.
+  ...([[-2.4, 1.6, 0.18, 15], [-1.4, 2.4, 0.15, 50], [-2.8, 0.5, 0.14, 80], [0.6, 1.8, 0.13, 35]] as const)
+    .flatMap(([vx, vy, sz, rot], k) => pair('stars', k, 'impact', 0.01 * k, 0.26, sz, 0.06, 'star', [vx, vy, 0], rot,
+      [[0, 0.6], [0.2, 1.15], [0.6, 0.8], [1, 0]])),
   {
     // Physical: short sparks thrown back off the hit, falling.
-    id: 'sparks', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 10,
-    lifetime: [0.2, 0.3], speed: [2, 3.2], size: [0.05, 0.07], bursts: [{ time: 0, count: 8 }],
+    id: 'sparks', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 14,
+    lifetime: [0.2, 0.3], speed: [2, 3.4], size: [0.06, 0.08], bursts: [{ time: 0, count: 12 }],
     shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [-1.2, 1.3, 0], gravity: 8,
     colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 0.8], [1, 0]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 },

@@ -4,9 +4,11 @@
 // tapered tail (four nested bands of sprites left on the path that shrink as they age: a lobed dark rim and
 // saturated body, a light band and a near-white core), lobed puffs shed off the head that hang on the path and shrink
 // away (flame licks on fire, frost mist on ice) and shed sparks (embers on fire, snowflake stars on ice). Impact: an
-// outlined six-ray flash, a lobed burst in three bands, a hard ring, sparks thrown back and a flavour layer (a spiky
-// scorch on the ground for fire, crystal shards flung out for ice). Linger: puffs rising (warm grey smoke on fire,
-// pale frost mist on ice) and a few falling embers or snowflakes. One look, recoloured per element.
+// outlined six-ray flash, a fireball of six lobed puffs in four bands (dark shell, saturated body, light band and a
+// warm-white heart; the inner bands die first, then the lobes shrink out over three frames), a hard ring one value step
+// below it that steps down to the outline colour, sparks thrown back and a flavour layer (a spiky scorch on the ground
+// for fire, crystal shards flung out for ice). Linger: outlined, opaque two-band puffs rising (warm grey smoke on fire,
+// frost mist on ice) that end by shrinking, and a few falling embers or snowflakes. One look, recoloured per element.
 // Light-background read: every shape is alpha with the ramp's darkest stop as its outline band; no additive layer.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -20,6 +22,8 @@ const RAMPS: Record<string, Palette> = {
 };
 /** Fire's outro smoke: warm greys, below the flame in value and saturation. */
 const ASH = ['#3e3634', '#5e5450', '#8a7e78'] as const;
+/** Fire smoke's outline shell: darker than the darkest ash. */
+const ASH_RIM = '#241e1c';
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -37,12 +41,12 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     scorch: only(el, ['fire'], bandsAt([[0, p[0], 0], [0.05, p[0], 0.85], [0.6, p[0], 0.6], [0.85, p[0], 0.3]])),
     licks_outline: bandsAt([[0, p[0], 1], [0.5, p[0], 0.9]]),
     licks: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.65, p[1], 1]]),
-    linger: fire
-      ? bandsAt([[0, ASH[2], 0.8], [0.4, ASH[1], 0.65], [0.75, ASH[0], 0.35]])
-      : bandsAt([[0, p[2], 0.85], [0.4, p[1], 0.7], [0.75, p[1], 0.4]]),
-    burst_outline: bandsAt([[0, p[0], 1]]),
-    burst: bandsAt([[0, p[3], 1], [0.45, p[2], 1], [0.8, p[1], 1]]),
-    burst_hot: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+    smoke_outline: bandsAt([[0, fire ? ASH_RIM : p[0], 1]]),
+    smoke: fire ? bandsAt([[0, ASH[2], 1], [0.5, ASH[1], 1]]) : bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
+    fb_outline: bandsAt([[0, p[0], 1]]),
+    fb: bandsAt([[0, p[2], 1], [0.62, p[1], 1]]),
+    fb_light: bandsAt([[0, p[3], 1], [0.6, p[2], 1]]),
+    fb_hot: bandsAt([[0, p[4], 1], [0.6, p[3], 1]]),
     tail_outline: bandsAt([[0, p[0], 1]]),
     tail: bandsAt([[0, p[2], 1]]),
     tail_light: bandsAt([[0, p[3], 1]]),
@@ -60,8 +64,8 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     fl_embers: only(el, ['fire'], bandsAt([[0, p[3], 1], [0.45, p[2], 1], [0.8, p[1], 1]])),
     fl_flakes: only(el, ['ice'], bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),
     fl_shards: only(el, ['ice'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
-    ring_outline: bandsAt([[0, p[0], 1], [0.5, p[0], 0.7]]),
-    ring: bandsAt([[0, p[3], 1], [0.45, p[2], 1]]),
+    ring_outline: bandsAt([[0, p[0], 1]]),
+    ring: bandsAt([[0, p[2], 1], [0.5, p[1], 1], [0.8, p[0], 1]]),
     flash_outline: bandsAt([[0, p[0], 1]]),
     flash: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
   };
@@ -69,6 +73,8 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k)]));
 const BASE = ELEMENTS.fire!;
+/** Emitters that share a look: `fb@3` takes `fb`. */
+const key = (id: string) => id.split('@')[0]!;
 const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
 /** Riding the head, re-spawned every frame. */
 const ride = { phase: 'travel' as const, anchor: 'projectile' as const, loop: true, rate: 60, bursts: [{ time: 0, count: 1 }],
@@ -91,15 +97,39 @@ const charge = (id: string, size: number): Emitter => ({
   shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
   sizeOverLifetime: [[0, 0.45], [0.55, 0.85], [0.75, 1.2], [1, 0.9]], render: disc(4),
 });
-const burst = (id: string, size: number, life: number, rotation: number): Emitter => ({
-  id, phase: 'impact', anchor: 'target', ...once(0.01), lifetime: life, size, rotation,
-  shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-  sizeOverLifetime: [[0, 0.4], [0.2, 1.15], [0.5, 1], [1, 0.15]],
-  render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 4 },
-});
+/** One lobe of a puff cluster: drift (m/s in the screen plane), size (m) and a fixed spin. */
+type Lobe = readonly [vx: number, vy: number, size: number, rot: number];
+/**
+ * A puff cluster at the target, one emitter per lobe on a fixed path (the sim shares one random stream, so only fixed
+ * paths let a band's lobes sit exactly on their shell's): `grow` widens every lobe (the shell behind the fill).
+ */
+const cluster = (id: string, time: (i: number) => number, life: (i: number) => number, list: Lobe[], grow: number,
+  curve: [number, number][], order: number): Emitter[] =>
+  list.map(([vx, vy, s, rot], i) => ({
+    id: `${id}@${i}`, phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: time(i), count: 1 }],
+    maxParticles: 1, lifetime: life(i), speed: 0, size: s + grow, rotation: rot, shape: { type: 'point' }, space: 'world',
+    velocity: [vx, vy, 0], colorOverLifetime: [], sizeOverLifetime: curve,
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order },
+  }));
+/** Fireball lobes: a big centre lobe and five uneven ones drifting out (irregular, not a symmetric flower). */
+const FB: Lobe[] = [[0, 0, 0.95, 10], [0.75, 0.4, 0.68, 40], [-0.7, 0.55, 0.72, 75], [0.5, -0.6, 0.58, 20],
+  [-0.6, -0.45, 0.6, 55], [0.1, 0.85, 0.6, 5]];
+/** The light band rides the centre lobe and two side lobes; the heart the centre and one side. */
+const FB_LIGHT: Lobe[] = [[0, 0.05, 0.62, 30], [0.68, 0.38, 0.36, 60], [-0.62, 0.5, 0.4, 15]];
+const FB_HOT: Lobe[] = [[0, 0.05, 0.38, 50], [-0.62, 0.5, 0.2, 0]];
+/** Pop past full size on the first sampled frame, then shrink out over three frames. */
+const FB_POP: [number, number][] = [[0, 0.35], [0.2, 1.1], [0.33, 1.2], [0.5, 1], [0.7, 0.65], [0.88, 0.3], [1, 0]];
+/** Smoke lobes: rising out from under the fireball as it shrinks. */
+const SMOKE: Lobe[] = [[-0.45, 0.9, 0.5, 10], [0.4, 1, 0.46, 50], [0, 1.25, 0.42, 80], [-0.85, 0.5, 0.4, 30],
+  [0.8, 0.6, 0.44, 65]];
+const SMOKE_CURVE: [number, number][] = [[0, 0.3], [0.2, 1], [0.55, 0.9], [0.8, 0.5], [1, 0]];
+/** The ring snaps out round the fireball, then darkens and tightens back behind it over two frames (no one-frame cut). */
+const RING: [number, number][] = [[0, 0.3], [0.3, 0.95], [0.45, 1.05], [0.7, 0.7], [0.88, 0.3], [1, 0]];
+const smokeAt = (i: number) => (i % 2 ? 0.16 : 0.09);
+const smokeLife = (i: number) => (i % 2 ? 0.44 : 0.5);
 
 // Draw order: -1 the scorch; 0 linger puffs, lick outlines, sparks and flavour; 1 lick fills and the tail's outline;
-// 2 the tail body; 3 its light band and core; 4 the head, charge and burst; 5 the flash and ring.
+// 2 the tail body; 3 its light band and core, and the ring (under the fireball); 4 the head, charge and fireball; 5 the flash.
 const emitters: Emitter[] = [
   {
     // Fire flavour: a spiky scorch left on the ground under the hit.
@@ -109,14 +139,9 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.6], [0.15, 1], [0.8, 1], [1, 0.6]],
     render: { mode: 'horizontal', texture: 'star', blend: 'alpha', intensity: 1, order: -1 },
   },
-  {
-    // Linger: puffs rising off the hit, last to go (smoke on fire, frost mist on ice).
-    id: 'linger', phase: 'linger', anchor: 'target', loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.36, 0.44], speed: [0.15, 0.35], size: [0.36, 0.46], bursts: [{ time: 0, count: 5 }], rotation: [0, 360],
-    shape: { type: 'circle', radius: 0.25 }, space: 'world', velocity: [-0.2, 0.7, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.4]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  },
+  // Linger: outlined puffs rising off the hit as the fireball shrinks, last to go (smoke on fire, frost mist on ice).
+  ...cluster('smoke_outline', smokeAt, smokeLife, SMOKE, 0.12, SMOKE_CURVE, 0),
+  ...cluster('smoke', smokeAt, smokeLife, SMOKE, 0, SMOKE_CURVE, 1),
   {
     // Lobed puffs shed off the head, hanging on the path and shrinking away: outline shell behind the fill.
     id: 'licks_outline', phase: 'travel', anchor: 'projectile', loop: true, rate: 40, bursts: [], maxParticles: 20,
@@ -190,10 +215,11 @@ const emitters: Emitter[] = [
   { id: 'head', ...ride, size: HEAD * 0.84, render: disc(4) },
   { id: 'head_light', ...ride, size: [HEAD * 0.56, HEAD * 0.64], render: disc(4) },
   { id: 'head_core', ...ride, size: [HEAD * 0.3, HEAD * 0.36], render: disc(4) },
-  // Impact burst: an outlined lobed burst in three bands around a hot heart.
-  burst('burst_outline', 1.4, 0.2, 20),
-  burst('burst', 1.2, 0.2, 20),
-  burst('burst_hot', 0.66, 0.14, 70),
+  // Impact fireball: six lobes in four bands; the inner bands die first.
+  ...cluster('fb_outline', () => 0.01, () => 0.42, FB, 0.16, FB_POP, 4),
+  ...cluster('fb', () => 0.01, () => 0.42, FB, 0, FB_POP, 4),
+  ...cluster('fb_light', () => 0.01, () => 0.36, FB_LIGHT, 0, FB_POP, 4),
+  ...cluster('fb_hot', () => 0.01, () => 0.3, FB_HOT, 0, FB_POP, 4),
   {
     // Outlined six-ray flash, popping past full size, ~2 frames.
     id: 'flash_outline', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.1, size: 1.9, rotation: 15,
@@ -206,15 +232,15 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 5 },
   },
   {
-    // A hard ring snapping out behind the flash.
-    id: 'ring_outline', phase: 'impact', anchor: 'target', ...once(0.02), lifetime: 0.18, size: 1.5,
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.15]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 5 },
+    // A hard ring snapping out round the fireball, one value step below it, stepping down to the outline colour.
+    id: 'ring_outline', phase: 'impact', anchor: 'target', ...once(0.02), lifetime: 0.4, size: 1.75,
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: RING,
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 3 },
   },
   {
-    id: 'ring', phase: 'impact', anchor: 'target', ...once(0.02), lifetime: 0.18, size: 1.38,
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [1, 1.15]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 5 },
+    id: 'ring', phase: 'impact', anchor: 'target', ...once(0.02), lifetime: 0.4, size: 1.63,
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: RING,
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 3 },
   },
 ];
 
@@ -232,7 +258,7 @@ export default defineEffect({
   ],
   motion: { kind: 'straight' },
   defaultElement: 'fire',
-  elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, g]) => [k, { gradients: g }])),
-  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! })),
+  elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, g]) => [k, { gradients: Object.fromEntries(emitters.map((e) => [e.id, g[key(e.id)]!])) }])),
+  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[key(e.id)]! })),
   feel: { hitstop: { seconds: 0.05 }, shake: [{ phase: 'impact', amplitude: 0.04, frequency: 22, seconds: 0.14 }] },
 });

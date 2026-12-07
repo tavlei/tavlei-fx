@@ -3,7 +3,7 @@
 // rises from low left through the target to upper right), the second is its mirror (it dips from high left through the
 // target to lower right), one beat later. Each arc is one smear that grows frame by frame from a fixed tail (nested
 // crescents, only the newest shows) in flat bands: dark outline shell, saturated body, near-white leading edge. Each
-// pass pops a banded star and a hard ring at the target and throws sparks / embers along its swing; the second hit is
+// pass pops an open warm-white star at the target and throws sparks / embers along its swing; the second hit is
 // the bigger one. Lobed puffs roll off the crossing; each held arc then thins away in two ever thinner crescents.
 // Light-background read: alpha-blended flat bands with the element's darkest stop as the outline band; no additive layer.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
@@ -42,12 +42,10 @@ const look = (p: Palette, s: readonly [string, string, string]): Record<string, 
   end_lead: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
   thin_outline: bandsAt([[0, p[0], 1]]),
   thin: bandsAt([[0, p[1], 1]]),
-  ring_outline: bandsAt([[0, p[0], 1], [0.5, p[0], 0.6]]),
-  ring: bandsAt([[0, p[3], 1], [0.5, p[2], 0.85]]),
   flash_outline: bandsAt([[0, p[0], 1]]),
-  flash: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+  flash: bandsAt([[0, p[4], 1]]),
   sparks: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
-  puff_outline: bandsAt([[0, s[2], 0.85], [0.6, s[2], 0.55]]),
+  puff_outline: bandsAt([[0, s[2], 1]]),
   puff: bandsAt([[0, s[0], 1], [0.35, s[1], 1]]),
 });
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, SMOKE[k]!)]));
@@ -116,12 +114,12 @@ const at = (id: string, t: number, life: number, size: number, texture: 'ring_ha
   shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: sol,
   render: { mode: 'billboard', texture, blend: 'alpha', intensity: 1 }, ...extra,
 });
-/** Contact hit n at impact time t: ring and banded star, sparks flung on along the swing (vy = up or down). */
+/** Contact hit n at impact time t: an open warm-white star (no ring, so it never reads as a badge) that pops and steps
+ * down over two frames, sparks flung on along the swing (vy = up or down). */
+const FLASH_SOL: [number, number][] = [[0, 0.8], [0.15, 1.25], [0.4, 1], [0.7, 0.6], [1, 0.1]];
 const hit = (n: number, t: number, sc: number, rot: number, vy: number, count: number): Emitter[] => [
-  at(`ring_outline_${n}`, t + 0.01, 0.11, 1.3 * sc, 'ring_hard', [[0, 0.4], [0.5, 1], [1, 1.2]]),
-  at(`ring_${n}`, t + 0.01, 0.11, 1.18 * sc, 'ring_hard', [[0, 0.4], [0.5, 1], [1, 1.2]]),
-  at(`flash_outline_${n}`, t, 0.12, 1.15 * sc, 'star', [[0, 0.8], [0.2, 1.25], [0.55, 1], [1, 0.15]], { rotation: rot }),
-  at(`flash_${n}`, t, 0.12, 0.96 * sc, 'star', [[0, 0.8], [0.2, 1.25], [0.55, 1], [1, 0.15]], { rotation: rot }),
+  at(`flash_outline_${n}`, t, 0.13, 1.15 * sc, 'star', FLASH_SOL, { rotation: rot, render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 } }),
+  at(`flash_${n}`, t, 0.13, 0.96 * sc, 'star', FLASH_SOL, { rotation: rot, render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 } }),
   {
     id: `sparks_${n}`, phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: count + 4,
     lifetime: [0.24, 0.38], speed: [1.3, 2.6], size: [0.05, 0.07], bursts: [{ time: t + 0.01, count }],
@@ -132,27 +130,31 @@ const hit = (n: number, t: number, sc: number, rot: number, vy: number, count: n
   },
 ];
 
-/** Lobed puffs rolling off the crossing; outline shell first (a larger darker copy behind). */
-const puffs = (id: string, t: number, size: [number, number]): Emitter => ({
-  id, phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 6,
-  lifetime: [0.46, 0.56], speed: [0.2, 0.45], size, bursts: [{ time: t, count: 5 }], rotation: [0, 360],
-  shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0.8, 0.35, -0.4], colorOverLifetime: [],
-  sizeOverLifetime: [[0, 0.3], [0.18, 1.05], [0.6, 0.95], [1, 0.15]],
-  render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-});
+/** Lobed puffs rolling off the crossing on fixed paths: each lobe a darker outline shell (larger copy, drawn under every
+ * body) and an opaque banded body; they pop, drift and end by shrinking to nothing, alpha held at 1. */
+const LOBES: [vx: number, vy: number, vz: number, size: number, dt: number][] = [
+  [0.9, 0.45, -0.2, 0.38, 0], [1.2, 0.1, 0.2, 0.32, 0.01], [0.55, 0.7, 0.1, 0.34, 0.02], [1.0, -0.15, -0.3, 0.3, 0.02], [0.4, 0.25, 0.3, 0.3, 0.03],
+];
+const PUFF_SOL: [number, number][] = [[0, 0.3], [0.15, 1.1], [0.3, 1], [0.65, 0.85], [1, 0]];
+const puffs = (t: number): Emitter[] => LOBES.flatMap(([vx, vy, vz, sz, dt], i) =>
+  ([['puff_outline', sz + 0.1, -2], ['puff', sz, -1]] as const).map(([key, size, order]): Emitter => ({
+    id: `${key}_${i}`, phase: 'impact', anchor: 'target', aim: true, ...once(t + dt), lifetime: 0.5, size, rotation: i * 67,
+    shape: { type: 'point' }, space: 'world', velocity: [vx, vy, vz], colorOverLifetime: [], sizeOverLifetime: PUFF_SOL,
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order },
+  })));
 
 const [[, T1], [, T2]] = BLADES as [[number, number], [number, number]];
 const emitters: Emitter[] = [
   // Wind-up: both blades cocked behind on the near-left, a dim banded pair (one per plane) for one beat.
+  // The second blade's cock is held until its own swing has started, so the upper arc never drops out for a frame.
   ...BLADES.flatMap(([tilt], n) => ([['windup_outline', 0.17, 34, R + 0.04], ['windup', 0.1, 28, R]] as const).map(([id, w, arc, r]): Emitter => ({
     id: `${id}_${n}`, phase: 'anticipation', anchor: 'source', aim: true, ...once(0.0),
-    lifetime: 0.1, size: 1, rotation3d: flatAt(tilt, -70), shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.88], [0.6, 1.02], [1, 1]],
+    lifetime: n === 0 ? 0.1 : 0.19, size: 1, rotation3d: flatAt(tilt, -70), shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: n === 0 ? [[0, 0.88], [0.6, 1.02], [1, 1]] : [[0, 0.88], [0.3, 1.02], [0.8, 1], [1, 0.75]],
     render: { mode: 'mesh', mesh: mesh(w, arc, r), texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
   }))),
   // Puffs: smoke / dust off the crossing after the second pass, the last layer to go.
-  puffs('puff_outline', T2 + HIT_AT + 0.04, [0.4, 0.5]),
-  puffs('puff', T2 + HIT_AT + 0.04, [0.32, 0.4]),
+  ...puffs(T2 + HIT_AT + 0.04),
   ...BLADES.flatMap(([tilt, t0], n) => [...smear(n, tilt, t0), ...thin(n, tilt, t0)]),
   ...hit(0, T1 + HIT_AT, 0.85, 15, 1.6, 8),
   ...hit(1, T2 + HIT_AT, 1.05, -15, -0.2, 10),

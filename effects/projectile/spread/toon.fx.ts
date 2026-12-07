@@ -32,21 +32,20 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 // Timeline (seconds).
 const ANTIC = 0.12;
 const FLIGHT = 0.36;
-const TRAVEL = 0.4; // the last pellet lands at its launch time + FLIGHT
+const TRAVEL = 0.42; // the last pellet lands at its launch time + FLIGHT
 const IMPACT_END = 0.7;
 const DURATION = 1.15;
 /** Rig throw (spec/render-rig.json from -> to): the pellets reach the target's plane after FLIGHT. */
 const THROW = 2;
 
 /** The pellets: `deg` the angle off the line to `to` (+ up), `at` the launch time into the travel phase, `s` a size factor. */
+/** Five pellets on a wide, evenly spaced fan, so each head and its streak read apart by the second travel frame. */
 const PELLETS = [
-  { deg: 1, at: 0, s: 1.05 },
-  { deg: -9, at: 0.01, s: 0.95 },
-  { deg: 11, at: 0.005, s: 1 },
-  { deg: -19, at: 0.02, s: 0.9 },
-  { deg: 20, at: 0.015, s: 0.9 },
-  { deg: 6, at: 0.03, s: 0.85 },
-  { deg: -4, at: 0.025, s: 0.9 },
+  { deg: 0, at: 0, s: 1.05 },
+  { deg: -13, at: 0.025, s: 0.95 },
+  { deg: 13, at: 0.012, s: 0.95 },
+  { deg: -26, at: 0.05, s: 0.9 },
+  { deg: 26, at: 0.038, s: 0.9 },
 ] as const;
 
 /** Launch velocity (aimed frame, +X at `to`) of a pellet that reaches the target's plane after FLIGHT. */
@@ -59,11 +58,12 @@ function velocityOf(deg: number): [number, number, number] {
 const look = (p: Palette, el: string): Record<string, Gradient> => {
   const fire = el === 'fire';
   const out: Record<string, Gradient> = {
-    muzzle_smoke: bandsAt([[0, p[3], 0.9], [0.1, SMOKE[2], 0.85], [0.4, SMOKE[1], 0.7], [0.75, SMOKE[0], 0.4]]),
+    smoke_outline: bandsAt([[0, p[0], 1]]),
+    muzzle_smoke: bandsAt([[0, p[3], 1], [0.12, SMOKE[2], 1], [0.5, SMOKE[1], 1]]),
     hit_puff: fire
-      ? bandsAt([[0, p[3], 1], [0.2, p[2], 0.95], [0.5, SMOKE[1], 0.75], [0.8, SMOKE[0], 0.4]])
-      : bandsAt([[0, p[3], 0.95], [0.2, SMOKE[2], 0.9], [0.5, SMOKE[1], 0.75], [0.8, SMOKE[0], 0.4]]),
-    linger: bandsAt([[0, SMOKE[1], 0.75], [0.45, SMOKE[0], 0.55], [0.8, SMOKE[0], 0.25]]),
+      ? bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.55, SMOKE[2], 1]])
+      : bandsAt([[0, p[3], 1], [0.2, SMOKE[2], 1], [0.6, SMOKE[1], 1]]),
+    linger: bandsAt([[0, SMOKE[2], 1], [0.5, SMOKE[1], 1]]),
     flecks: bandsAt([[0, p[3], 1], [0.45, p[2], 1], [0.8, p[1], 1]]),
     hit_sparks: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
     muzzle_outline: bandsAt([[0, p[0], 1]]),
@@ -78,9 +78,18 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     out[`pellet_${i}`] = bandsAt([[0, p[3], 1]]);
     out[`pellet_hot_${i}`] = bandsAt([[0, p[4], 1]]);
   });
+  // Every puff has an outline shell (`<name>_outline_<k>`): ink, same path, a size step larger.
+  for (const id of PUFF_IDS) out[id.replace(/_(\d+)$/, '_outline_$1')] = out.smoke_outline!;
+  for (const id of PUFF_IDS) out[id] = out[id.replace(/_\d+$/, '')]!;
+  for (const k of ['smoke_outline', 'muzzle_smoke', 'hit_puff', 'linger']) delete out[k];
   return out;
 };
 
+const PUFF_IDS = [
+  ...[0, 1, 2, 3, 4].map((k) => `muzzle_smoke_${k}`),
+  ...[0, 1].map((k) => `hit_puff_${k}`),
+  ...[0, 1].map((k) => `linger_${k}`),
+];
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k)]));
 const BASE = ELEMENTS.fire!;
 const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
@@ -96,40 +105,43 @@ function pelletBand(i: number, id: string, size: number, render: Emitter['render
     render, ...extra,
   };
 }
+/** A streak band: dies a few frames before its head lands and tapers to nothing first, so no streak outlives its head. */
+function streakBand(i: number, id: string, size: number, trailLife: number): Emitter {
+  return {
+    ...pelletBand(i, id, size, disc(1), streak(trailLife)), lifetime: FLIGHT - 0.06,
+    sizeOverLifetime: [[0, 0.5], [0.08, 1.2], [0.18, 1], [0.7, 0.8], [1, 0]],
+  };
+}
 const WHITE: Gradient = [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }];
 /** A ribbon streak behind a pellet: fat at the pellet, a point at the tail; `lifetime` is its share of the flight. */
 const streak = (lifetime: number) => ({ trail: { lifetime, width: [[0, 1], [0.5, 0.6], [1, 0.08]] as [number, number][],
   colorOverTrail: WHITE, minVertexDistance: 0 } });
 const disc = (order: number): Emitter['render'] => ({ mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order });
-const HIT_SUBS = ['hit_puff', 'hit_sparks', 'hit_back', 'hit'].map((emitter) => ({ trigger: 'death' as const, emitter }));
+const HIT_SUBS = ['hit_puff_outline_0', 'hit_puff_0', 'hit_puff_outline_1', 'hit_puff_1', 'linger_outline_0', 'linger_0',
+  'linger_outline_1', 'linger_1', 'hit_sparks', 'hit_back', 'hit'].map((emitter) => ({ trigger: 'death' as const, emitter }));
+/** A puff and its outline shell on one deterministic path (fixed velocity, angle), alpha held at 1, shrinking to zero. */
+const SHRINK: [number, number][] = [[0, 0.4], [0.2, 1.05], [0.6, 0.8], [1, 0]];
+const puffPair = (id: string, base: Partial<Emitter>, size: number, shell: number, velocity: [number, number, number],
+  rotation: number, life: number, t = 0): Emitter[] =>
+  ([[`${id.replace(/_(\d+)$/, '_outline_$1')}`, size + shell, -1], [id, size, 0]] as const).map(([pid, sz, order]) => ({
+    id: pid, ...base, ...once(t), ...(base.sub ? { maxParticles: 6 } : {}), lifetime: life, size: sz, rotation, shape: { type: 'point' }, space: 'world', velocity,
+    colorOverLifetime: [], sizeOverLifetime: SHRINK,
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order },
+  }) as Emitter);
+const MUZZLE: [vx: number, vy: number, size: number, rot: number][] =
+  [[1.9, 0.25, 0.34, 20], [1.5, 0.9, 0.28, 110], [1.6, -0.5, 0.3, 200], [1.0, 0.45, 0.26, 290], [2.2, -0.05, 0.24, 60]];
 
 // Draw order: 0 the puffs (muzzle smoke, hit puffs, linger) and small stretched sparks; 1 the pellet streaks (outline
 // pass, then body pass); 2 the pellet heads; 3 the muzzle star and the hit sparks' stars.
 const emitters: Emitter[] = [
-  {
-    // Muzzle smoke: a cone of puffs blown forward out of the mouth, slowing and hanging there.
-    id: 'muzzle_smoke', phase: 'anticipation', anchor: 'source', aim: true, loop: false, rate: 0, maxParticles: 7,
-    lifetime: [0.4, 0.5], speed: [1.4, 2.2], size: [0.28, 0.36], bursts: [{ time: 0.02, count: 6 }], rotation: [0, 360],
-    shape: { type: 'cone', angle: 30, radius: 0.05 }, space: 'world', velocity: [0, 0.3, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.2, 1], [0.7, 1.05], [1, 0.25]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  },
-  {
-    // Each pellet's landing: a puff knocked back off the hit.
-    id: 'hit_puff', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 16, lifetime: [0.26, 0.34],
-    speed: [0.3, 0.6], size: [0.26, 0.32], bursts: [{ time: 0, count: 2 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [-0.6, 0.4, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.2, 1.1], [0.6, 1], [1, 0.25]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  },
-  {
-    // Linger: puffs rising off the peppered spot, last to go.
-    id: 'linger', phase: 'linger', anchor: 'target', loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.36, 0.44], speed: [0.1, 0.25], size: [0.3, 0.4], bursts: [{ time: 0, count: 5 }], rotation: [0, 360],
-    shape: { type: 'circle', radius: 0.32 }, space: 'world', velocity: [-0.2, 0.6, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.4]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  },
+  // Muzzle smoke: puffs blown forward out of the mouth (a fixed fan), slowing visually and shrinking out.
+  ...MUZZLE.flatMap(([vx, vy, sz, rot], k) => puffPair(`muzzle_smoke_${k}`, { phase: 'anticipation', anchor: 'source', aim: true },
+    sz, 0.07, [vx * 0.55, vy * 0.55, 0], rot, 0.42 - 0.03 * k, 0.02 + 0.01 * k)),
+  // Each pellet's landing: two puffs knocked back off the hit, then (later) two rising off it, the last layer to go.
+  ...puffPair('hit_puff_0', { sub: true, anchor: 'target' }, 0.28, 0.07, [-0.6, 0.35, 0], 30, 0.3),
+  ...puffPair('hit_puff_1', { sub: true, anchor: 'target' }, 0.22, 0.06, [-0.35, -0.3, 0], 150, 0.26),
+  ...puffPair('linger_0', { sub: true, anchor: 'target' }, 0.24, 0.06, [-0.15, 0.6, 0], 80, 0.4, 0.14),
+  ...puffPair('linger_1', { sub: true, anchor: 'target' }, 0.18, 0.05, [-0.4, 0.45, 0], 220, 0.36, 0.2),
   {
     // Linger: embers or metal flecks dropping off the hits.
     id: 'flecks', phase: 'linger', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
@@ -147,8 +159,8 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.04, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   // Pellet streaks: an outline pass under a body pass.
-  ...PELLETS.map((_, i) => pelletBand(i, `streak_outline_${i}`, 0.27, disc(1), streak(0.3))),
-  ...PELLETS.map((_, i) => pelletBand(i, `streak_${i}`, 0.19, disc(1), streak(0.26))),
+  ...PELLETS.map((_, i) => streakBand(i, `streak_outline_${i}`, 0.27, 0.2)),
+  ...PELLETS.map((_, i) => streakBand(i, `streak_${i}`, 0.19, 0.17)),
   // Pellet heads: outline disc, saturated body, near-white heart (the heart carries the landing).
   ...PELLETS.flatMap((_, i) => [
     pelletBand(i, `pellet_outline_${i}`, 0.27, disc(2)),
@@ -158,25 +170,25 @@ const emitters: Emitter[] = [
   {
     // Muzzle blast: an outlined four-point star at the hand, popping past full size.
     id: 'muzzle_outline', phase: 'anticipation', anchor: 'source', ...once(0), lifetime: 0.13, size: 1.25, rotation: 45,
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.35, 1.15], [1, 0.3]],
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [0.7, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
   },
   {
     id: 'muzzle', phase: 'anticipation', anchor: 'source', ...once(0), lifetime: 0.13, size: 0.98, rotation: 45,
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.35, 1.15], [1, 0.3]],
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [0.7, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
   },
   {
     // Each pellet's landing: a small outlined four-point spark, past full size and gone in ~3 frames.
-    id: 'hit_back', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 8, lifetime: 0.1, speed: 0, size: 0.5,
+    id: 'hit_back', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 8, lifetime: 0.16, speed: 0, size: 0.5,
     rotation: 15, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 0.3]],
+    sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.65, 0.85], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
   },
   {
-    id: 'hit', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 8, lifetime: 0.1, speed: 0, size: 0.37,
+    id: 'hit', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 8, lifetime: 0.16, speed: 0, size: 0.37,
     rotation: 15, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 0.3]],
+    sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.65, 0.85], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
   },
 ];

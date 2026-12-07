@@ -1,15 +1,16 @@
 // slash/plunge, toon (physical, lightning; damage): a downward stab from the air onto the target. Anticipation: a flat
 // banded ring tightens on the floor of the target (where it will land) and a star glints high above it. Impact: one
-// straight streak drives down from that glint to the target, fatter every step (outline, saturated body, hot core),
-// lands with a scale pop, holds, then thins and retracts into the hit from the top. Ground burst at the contact: an
+// straight spear-tip streak (round top, tapering to a sharp point at the bottom; built-in `streak` mask) drives down
+// from that glint to the target, fatter every step (outline, saturated body, hot core on the leading half), lands with
+// a scale pop, holds, then thins and retracts into the hit from the top. Ground burst at the contact: an
 // upright outlined star, a flat shock ring, a flat floor crack, chips kicked up in a V, sparks sprayed up and dust
-// rolling out both ways. Lightning adds a flickering bolt along the streak, bolts forking out of the contact and
+// rolling out both ways (outlined lobes that shrink away). Lightning adds a flickering bolt along the streak, bolts forking out of the contact and
 // crackle stars; physical draws those at alpha 0.
 // Light-background read: alpha-blended flat bands with the element's darkest stop as the outline band; no additive layer.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
-import { capsule, carry, type Vec3 } from '../../../spec/src/bands';
+import { carry, type Vec3 } from '../../../spec/src/bands';
 
 type Palette = readonly [string, string, string, string, string];
 /** taxonomy/element.yaml ramps, dark to light. */
@@ -53,7 +54,8 @@ const look = (p: Palette, d: readonly [string, string], lit: boolean): Record<st
     crack: bandsAt([[0, hot, 1], [0.3, warm, 1], [0.6, sat, 0.8]]),
     flash_outline: bandsAt([[0, ink, 1]]),
     flash: bandsAt([[0, hot, 1], [0.6, warm, 1]]),
-    dust: bandsAt([[0, d[0], 0.8], [0.3, d[1], 0.6], [0.7, d[1], 0.32]]),
+    dust_outline: bandsAt([[0, ink, 1]]),
+    dust: bandsAt([[0, d[0], 1], [0.4, d[1], 1]]),
     chips: bandsAt([[0, sat, 1], [0.5, mid, 1]]),
     sparks: lit ? bandsAt([[0, warm, 1], [0.3, sat, 1], [0.65, mid, 1]]) : bandsAt([[0, hot, 1], [0.3, warm, 1], [0.65, sat, 1]]),
     bolt_out: zap(bandsAt([[0, ink, 1]])),
@@ -79,32 +81,42 @@ const CARRY = 0.035;
 const LEAD = 0.08;
 type Curve = [number, number][];
 
-/** One stretched band of a straight stroke a -> b (metres from the target, +x along the attack), shown at about `t`. */
-const band = (key: string, id: string, t: number, a: Vec3, b: Vec3, width: number, life: number, sol: Curve): Emitter[] => {
-  const c = capsule(a, b, width, { drift: 0.1 });
+/** Spear band: the built-in `streak` mask (round head, linear taper to a point; its visible thickness is a quarter of
+ * the quad size; the point sits at the quad's leading end) laid with the point at `tip` and the round end at `top`.
+ * The particle drifts toward the tip, so the quad trails back up the stroke. */
+const SPEAR_T = 0.25;
+const spear = (key: string, id: string, t: number, tip: Vec3, top: Vec3, width: number, life: number, sol: Curve): Emitter[] => {
+  const d: Vec3 = [top[0] - tip[0], top[1] - tip[1], 0];
+  const len = Math.hypot(d[0], d[1]);
+  const u: Vec3 = [d[0] / len, d[1] / len, 0];
+  const size = width / SPEAR_T;
+  const quad = len / 0.9; // the mask spans u = -0.95 .. 0.85 of the quad's -1..1
+  const head: Vec3 = [tip[0] - u[0] * 0.025 * quad, tip[1] - u[1] * 0.025 * quad, 0];
+  const drift = 0.1;
+  const stretch = Math.max(0, (quad - size) / drift);
   const s = at(t - LEAD);
   return [
     keyed('hidden', {
       id: `${id}_carrier`, phase: s.phase, anchor: 'target', aim: true, ...once(s.time), lifetime: CARRY, size: 0.02,
-      shape: { type: 'point' }, space: 'local', velocity: carry(c.head, CARRY), colorOverLifetime: [],
+      shape: { type: 'point' }, space: 'local', velocity: carry(head, CARRY), colorOverLifetime: [],
       subEmitters: [{ trigger: 'death', emitter: id }],
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     }),
     keyed(key, {
-      id, sub: true, anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 1, lifetime: life, speed: 0, size: width,
-      bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', velocity: c.velocity, colorOverLifetime: [],
+      id, sub: true, anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 1, lifetime: life, speed: 0, size,
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', velocity: [-u[0] * drift, -u[1] * drift, 0], colorOverLifetime: [],
       sizeOverLifetime: sol,
-      render: { mode: 'stretched', stretch: c.stretch, texture: 'disc', blend: 'alpha', intensity: 1 },
+      render: { mode: 'stretched', stretch, texture: 'streak', blend: 'alpha', intensity: 1 },
     }),
   ];
 };
 
 // The stroke: from high above, a hair toward the attacker's side, straight down to the contact (the target).
-const TOP: Vec3 = [-0.36, 1.85, 0];
+const TOP: Vec3 = [-0.25, 1.27, 0];
 const HIT_P: Vec3 = [0, 0, 0];
 const lerp = (f: number): Vec3 => [TOP[0] + (HIT_P[0] - TOP[0]) * f, TOP[1] + (HIT_P[1] - TOP[1]) * f, 0];
 /** Growth steps: head fraction along the stroke and body width; only the newest shows (one clean streak a frame). */
-const STEPS: [f: number, w: number][] = [[0.3, 0.08], [0.6, 0.13], [0.85, 0.18], [1, 0.25]];
+const STEPS: [f: number, w: number][] = [[0.3, 0.09], [0.6, 0.15], [0.85, 0.21], [1, 0.27]];
 const T0 = 0.125, DT = 0.02;
 const HIT = T0 + DT * (STEPS.length - 1) + 0.005;
 const HOLD = 0.15;
@@ -112,20 +124,27 @@ const POP: Curve = [[0, 1.35], [0.12, 1], [1, 1]];
 const streak: Emitter[] = STEPS.flatMap(([f, w], k) => {
   const last = k === STEPS.length - 1;
   const life = last ? HOLD : DT + 0.004;
-  const head = lerp(f);
+  const tip = lerp(f);
   const sol: Curve = last ? POP : [[0, 1], [1, 1]];
+  const len = f * Math.hypot(TOP[0], TOP[1]);
+  const up: Vec3 = [(TOP[0] - tip[0]) / len, (TOP[1] - tip[1]) / len, 0];
+  const out = (m: number): Vec3 => [tip[0] - up[0] * m, tip[1] - up[1] * m, 0];
+  const above = (m: number): Vec3 => [TOP[0] + up[0] * m, TOP[1] + up[1] * m, 0];
+  const mid = (g: number): Vec3 => [tip[0] + up[0] * len * g, tip[1] + up[1] * len * g, 0];
   return [
-    ...band('outline', `outline_${k}`, T0 + DT * k, TOP, head, w + 0.09, life, sol),
-    ...band('body', `body_${k}`, T0 + DT * k, TOP, head, w, life, sol),
-    ...band('core', `core_${k}`, T0 + DT * k, TOP, head, w * 0.4, last ? HOLD : life, sol),
+    // Outline: reaches a little past the point and the round top, so the dark band shows all round.
+    ...spear('outline', `outline_${k}`, T0 + DT * k, out(0.1), above(0.015), w + 0.08, life, sol),
+    ...spear('body', `body_${k}`, T0 + DT * k, tip, TOP, w, life, sol),
+    // Hot core on the leading (lower) part: the brightest band sits toward the point.
+    ...spear('core', `core_${k}`, T0 + DT * k, out(-0.04), mid(0.62), w * 0.45, last ? HOLD : life, sol),
   ];
 });
 /** Retract: two thinner, shorter streaks (their top slides down into the hit), so it shrinks away, never pops. */
 const THIN: [f: number, w: number][] = [[0.3, 0.11], [0.62, 0.05]];
 const T_THIN = T0 + DT * (STEPS.length - 1) + HOLD;
 const thin: Emitter[] = THIN.flatMap(([f, w], k) => [
-  ...band('thin_outline', `thin_outline_${k}`, T_THIN + 0.05 * k, lerp(f), HIT_P, w + 0.08, 0.054, [[0, 1], [1, 0.9]]),
-  ...band('thin', `thin_${k}`, T_THIN + 0.05 * k, lerp(f), HIT_P, w, 0.054, [[0, 1], [1, 0.9]]),
+  ...spear('thin_outline', `thin_outline_${k}`, T_THIN + 0.05 * k, [HIT_P[0] + 0.02, HIT_P[1] - 0.1, 0], lerp(f - 0.03), w + 0.08, 0.054, [[0, 1], [1, 0.9]]),
+  ...spear('thin', `thin_${k}`, T_THIN + 0.05 * k, HIT_P, lerp(f), w, 0.054, [[0, 1], [1, 0.9]]),
 ]);
 
 /** The glint where the stab starts: an outlined four-point star, carried to the top of the stroke. */
@@ -142,7 +161,7 @@ const glint = (key: string, size: number): Emitter[] => {
       id: key, sub: true, anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 1, lifetime: 0.075, speed: 0, size,
       bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
       sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [0.7, 1], [1, 0.4]],
-      render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
+      render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
     }),
   ];
 };
@@ -156,13 +175,19 @@ const pc = (id: string, phase: 'anticipation' | 'impact', t: number, life: numbe
 const flat = (texture: 'ring_hard' | 'streak'): Emitter['render'] => ({ mode: 'horizontal', texture, blend: 'alpha', intensity: 1 });
 const H = HIT - T_IMPACT - 0.02;
 
-const dust = (id: string, t: number, vx: number): Emitter => keyed('dust', {
-  id, phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 5,
-  lifetime: [0.5, 0.66], speed: [0.1, 0.3], size: [0.32, 0.44], bursts: [{ time: t, count: 4 }], rotation: [0, 360],
-  shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [vx, 0.22, 0], colorOverLifetime: [],
-  sizeOverLifetime: [[0, 0.35], [0.2, 1], [0.7, 0.95], [1, 0.5]],
-  render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-});
+/** Dust lobes rolling out low on both sides on fixed paths: each a dark outline shell (larger copy, drawn under every
+ * body) and an opaque two-band body; they pop, drift and end by shrinking to nothing, alpha held at 1. */
+const LOBES: [vx: number, vy: number, vz: number, size: number, dt: number][] = [
+  [1.4, 0.2, 0.1, 0.36, 0.03], [-1.4, 0.2, -0.1, 0.36, 0.03], [0.65, 0.35, -0.2, 0.32, 0.05], [-0.65, 0.35, 0.2, 0.32, 0.05],
+  [2.0, 0.08, -0.1, 0.28, 0.07], [-2.0, 0.08, 0.1, 0.28, 0.07], [0.2, 0.5, 0.25, 0.3, 0.06],
+];
+const DUST_SOL: Curve = [[0, 0.3], [0.15, 1.1], [0.3, 1], [0.65, 0.85], [1, 0]];
+const dust: Emitter[] = LOBES.flatMap(([vx, vy, vz, sz, dt], i) =>
+  ([['dust_outline', sz + 0.1, -3], ['dust', sz, -2]] as const).map(([key, size, order]) => keyed(key, {
+    id: `${key}_${i}`, phase: 'impact' as const, anchor: 'target' as const, aim: true, ...once(H + dt), lifetime: 0.58, size, rotation: i * 67,
+    shape: { type: 'point' as const }, space: 'world' as const, velocity: [vx, vy, vz] as Vec3, colorOverLifetime: [], sizeOverLifetime: DUST_SOL,
+    render: { mode: 'billboard' as const, texture: 'puff' as const, blend: 'alpha' as const, intensity: 1, order },
+  })));
 
 /** Lightning bolts (textures/toon/bolt_*: same-size out / body / core quads): head at the contact, reaching `len` out
  * along `deg` (a stretched quad grows back from its particle, so it drifts the other way). */
@@ -181,7 +206,7 @@ const STROKE_LEN = Math.hypot(TOP[0], TOP[1]);
 
 const emitters: Emitter[] = [
   // Dust rolling out low on both sides, the last layer to go.
-  dust('dust_0', H + 0.03, 1.4), dust('dust_1', H + 0.03, -1.4), dust('dust_2', H + 0.07, 0.6), dust('dust_3', H + 0.07, -0.6),
+  ...dust,
   // Telegraph: a flat ring tightening on the floor where the stab will land.
   pc('tele_outline', 'anticipation', 0, 0.13, 1.5, flat('ring_hard'), [[0, 1.2], [0.7, 0.55], [1, 0.5]]),
   pc('tele', 'anticipation', 0, 0.13, 1.4, flat('ring_hard'), [[0, 1.2], [0.7, 0.55], [1, 0.5]]),
