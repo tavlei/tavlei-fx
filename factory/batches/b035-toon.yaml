@@ -228,8 +228,8 @@ jobs:
       id: impact_surface/flesh
       style: toon
     renderedHash: 7844f5404a13dc4192a4bedfcdc7aee2e7f6a0360cc84e942360fb7da63fc70b
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - impact_surface/glass:physical:toon:basic
     checks:
@@ -319,12 +319,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: impact_surface/stone
       style: toon
     renderedHash: 49e26573fc91eae1ce95e1c6e5fa51842be2e8533195680b97e4dc4a96db5fd7
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
 localFilter: on
 style: toon
