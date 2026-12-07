@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:41:24.188Z",
+  "critic": "opus",
+  "fxHash": "c06203d14eb79bf979328e5a93c4584736a2f7c1887e852c9064b01135ddefe1",
+  "key": {
+    "id": "environment_loop/chimney_smoke",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/chimney_smoke",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Column is now continuous and 12 matches 1, so the loop holds; the stray rings are gone. Dark outline bands make the column read on light in every frame. Minor: a tiny detached puff sits at the base in 3-5, and the effect is a single smoke layer.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

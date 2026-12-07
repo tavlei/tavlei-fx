@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:13:16.888Z",
+  "critic": "opus",
+  "fxHash": "03f04c355e2359fd361fae5d4f49d99fc899ec216209bebf62465b2f9779b1f7",
+  "key": {
+    "id": "status/overheat",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/overheat",
+    "fixes": [
+      {
+        "change": "Frames 11-12: the fire core shrinks to a speck in 11 and is gone in 12, then returns at full size with a flash in 1, so the loop pops. Keep the core and lobed fire alive across the seam (constant emission or random start offsets) so 12 and 1 match.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Frames 1 and 10: a near-white ring flash fires twice per loop and frame 12 is only a ring of smoke puffs; for a status overlay drop the second flash or make it a low-value pulse, and keep the smoke ring from replacing the fire.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "Frame 2: the wide slate-grey outer disc reads as a dark halo on dark and a grey blob on light; remove it or make it a thin warm band at low alpha.",
+        "criterion": "value_colour",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Loop pops at the seam: the fire core is gone in 12 and back at full size with a white flash in 1 (also flashes again in 10). Frame 2 shows a slate-grey outer disc that fights the warm palette. Fire lobes read well on both backgrounds in 4-9.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
