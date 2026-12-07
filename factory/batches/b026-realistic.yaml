@@ -92,13 +92,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 0
     key:
       id: environment_loop/steam_vent
       style: realistic
     renderedHash: da954fdb4ca4c7b4c1b063bc8d9aed089b072deea37f44bda0fed3ca75837d16
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - environment_loop/waterfall:water:realistic:idle
     checks:
@@ -124,13 +124,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: environment_loop/waterfall
       style: realistic
     renderedHash: 3732cd5cfbca28d2f205d891d74579a85a2369740e857a5a32c5cae771bad828
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - smoke_cloud/dust:earth:realistic:basic
       - smoke_cloud/dust:neutral:realistic:basic
@@ -221,13 +221,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 0
     key:
       id: weather/storm
       style: realistic
     renderedHash: 69373b7434928da4eaf2e5a1a74509546429bc26f43811490bd71f9134b37f1c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - beam/tether:nature:realistic:damage
     checks:
@@ -317,12 +317,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 3
+    filterRejects: 0
     key:
       id: weather/snow
       style: realistic
     renderedHash: bc3e11dee59f7dba987fbd713d6752243d7d2d05a4d063e60e07b9f9cb61e978
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: realistic
