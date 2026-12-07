@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:06:11.020Z",
+  "critic": "opus",
+  "fxHash": "46a4d882121c06de484a7a846af307f367f8c59c9aecb5dd9ab5a9b9e73b16e3",
+  "key": {
+    "id": "cone/spore",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/spore",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Nature element: frame 1 now shows a full cone like frames 2 and 12, so the loop seam no longer pops. Bold lobed puffs with a bright source read on both sheets (frames 1-12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

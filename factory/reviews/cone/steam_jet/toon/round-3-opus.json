@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:06:12.058Z",
+  "critic": "opus",
+  "fxHash": "011e56aaa27f4ad2577a657de37fafc27d2c3d91baeb912587e9586a7d5418a4",
+  "key": {
+    "id": "cone/steam_jet",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/steam_jet",
+    "fixes": [
+      {
+        "change": "Frame 1 still lacks the white needle core and shows two loose puffs, while frames 2-12 all have the core; prewarm the core emitter (or randomise its start age) so frame 1 matches frame 12.",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Water element: the jet is bold and continuous on both sheets in frames 2-12, and frame 12 now keeps its core. Frame 1 still shows two loose puffs with no needle core, a one-frame dip at the loop seam.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

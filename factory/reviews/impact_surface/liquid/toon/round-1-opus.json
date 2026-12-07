@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:15:25.115Z",
+  "critic": "opus",
+  "fxHash": "75364ed8dfc4c2b640472e4cecb0f2f774b929a819020b871825d05eb1efc239",
+  "key": {
+    "id": "impact_surface/liquid",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/liquid",
+    "fixes": [
+      {
+        "change": "Do not cut the ripple ring between frames 9 and 10: shrink its width or step its alpha down over 2-3 frames so it ends before the puddle decal does.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Make the ripple ring edge a hard band; in frames 7-9 its outer edge is a soft gradient (visible on the light sheet in frames 8-9).",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Water element: star flash (frame 1), crown splash and droplets (frames 2-6) read well. The ripple ring has soft, blurred edges (frames 7-9) and vanishes in one frame between frames 9 and 10.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
