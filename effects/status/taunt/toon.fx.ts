@@ -61,12 +61,13 @@ const crescents: Emitter[] = [
  * one-frame swap), so a steady stream reads as moving outward. */
 const steam = (side: 1 | -1): Emitter[] => [0, 1, 2].flatMap((j) => {
   const id = `${side > 0 ? 'r' : 'l'}${j}`;
-  const bump = cycles(2, (c) => Math.sin(Math.PI * ((c + j / 3) % 1)) ** 0.7);
+  // Swell from half size, hold, then a hard scale to 0 (no specks): pop-in/out only from/at >= half size.
+  const bump = cycles(2, (c) => { const u = (c + j / 3) % 1; return u < 0.03 ? 0 : u < 0.5 ? 0.5 + u : u < 0.92 ? 1.0 - 0.3 * ((u - 0.5) / 0.42) : u < 0.96 ? 0.7 : 0; }, 96);
   return [
     carrier(`steam_c${id}`, [(0.32 + 0.24 * j) * side, HEAD - 0.1 + 0.07 * j, 0.05], [`steam_ol${id}`, `steam${id}`], { phase: 'loop', loop: true, maxParticles: 2 }),
-    em({ id: `steam_ol${id}`, sub: true, lifetime: LOOP_END, size: 0.42, sizeOverLifetime: bump, colorOverLifetime: flatC(R[0], 1), rotation: 40 * j,
+    em({ id: `steam_ol${id}`, sub: true, lifetime: LOOP_END, size: 0.42, sizeOverLifetime: bump, colorOverLifetime: flatC('#1c0508', 1), rotation: 40 * j,
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 0 } }),
-    em({ id: `steam${id}`, sub: true, lifetime: LOOP_END, size: 0.3, sizeOverLifetime: bump, colorOverLifetime: flatC(R[2], 1), rotation: 40 * j,
+    em({ id: `steam${id}`, sub: true, lifetime: LOOP_END, size: 0.3, sizeOverLifetime: bump, colorOverLifetime: flatC('#7a2a2c', 1), rotation: 40 * j,
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 } }),
   ];
 });
@@ -77,20 +78,20 @@ const emitters: Emitter[] = [
   ...crescents,
   // Proc: flash at the head, shock ring out from the head, a ground ring, sparks.
   carrier('hit_c', [0, HEAD, 0.1], ['hit_ol', 'hit', 'shock_back', 'shock', 'hit_sparks'], { phase: 'proc' }),
-  em({ id: 'hit_ol', sub: true, lifetime: 0.22, size: 1.3, rotation: 15, colorOverLifetime: bandsAt([[0, R[1], 1], [0.5, R[0], 0.8]]),
+  em({ id: 'hit_ol', sub: true, lifetime: 0.22, size: 1.3, rotation: 15, colorOverLifetime: bandsAt([[0, R[1], 1], [0.5, R[0], 1]]),
     sizeOverLifetime: [[0, 0.4], [0.25, 1.15], [1, 0.5]], render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 6 } }),
   em({ id: 'hit', sub: true, lifetime: 0.18, size: 0.95, rotation: 15, colorOverLifetime: bandsAt([[0, R[4], 1], [0.45, R[3], 1]]),
     sizeOverLifetime: [[0, 0.4], [0.25, 1.15], [1, 0.4]], render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 7 } }),
-  em({ id: 'shock_back', sub: true, lifetime: 0.4, size: 2.0, colorOverLifetime: bandsAt([[0, R[0], 1], [0.5, R[0], 0.9], [0.75, R[0], 0.7]]),
+  em({ id: 'shock_back', sub: true, lifetime: 0.4, size: 2.0, colorOverLifetime: bandsAt([[0, R[0], 1], [0.6, R[0], 1]]),
     sizeOverLifetime: [[0, 0.15], [0.3, 0.8], [1, 1.05]], render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 4 } }),
-  em({ id: 'shock', sub: true, lifetime: 0.4, size: 1.86, colorOverLifetime: bandsAt([[0, R[3], 1], [0.3, R[2], 1], [0.6, R[2], 0.85]]),
+  em({ id: 'shock', sub: true, lifetime: 0.4, size: 1.86, colorOverLifetime: bandsAt([[0, R[3], 1], [0.3, R[2], 1]]),
     sizeOverLifetime: [[0, 0.15], [0.3, 0.8], [1, 1.05]], render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 5 } }),
   em({ id: 'hit_sparks', sub: true, maxParticles: 8, lifetime: [0.28, 0.38], speed: [2.2, 3], size: [0.13, 0.17], bursts: [{ time: 0, count: 6 }],
     shape: { type: 'sphere', radius: 0.12 }, gravity: 3, rotation: [-15, 15], colorOverLifetime: bandsAt([[0, R[4], 1], [0.35, R[3], 1], [0.7, R[2], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [1, 0]], render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 7 } }),
-  em({ id: 'ground_back', phase: 'proc', lifetime: 0.45, size: 2.5, ...toFeet, colorOverLifetime: bandsAt([[0, R[1], 1], [0.45, R[1], 0.9], [0.7, R[0], 0.7]]),
+  em({ id: 'ground_back', phase: 'proc', lifetime: 0.45, size: 2.5, ...toFeet, colorOverLifetime: bandsAt([[0, R[1], 1], [0.5, R[0], 1]]),
     sizeOverLifetime: [[0, 0], [0.15, 0.35], [0.45, 0.95], [1, 1.05]], render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 } }),
-  em({ id: 'ground', phase: 'proc', lifetime: 0.45, size: 2.3, ...toFeet, colorOverLifetime: bandsAt([[0, R[4], 1], [0.35, R[3], 1], [0.65, R[2], 0.85]]),
+  em({ id: 'ground', phase: 'proc', lifetime: 0.45, size: 2.3, ...toFeet, colorOverLifetime: bandsAt([[0, R[4], 1], [0.35, R[3], 1], [0.65, R[2], 1]]),
     sizeOverLifetime: [[0, 0], [0.15, 0.35], [0.45, 0.95], [1, 1.05]], render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 } }),
 ];
 

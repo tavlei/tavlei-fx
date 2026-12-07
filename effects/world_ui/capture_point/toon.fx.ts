@@ -31,7 +31,9 @@ const T_SNAP = DONE + 0.03;
 const FLASH_OFF = T_SNAP + 0.07;
 const FADE = [0.8, 0.85, 0.9] as const;
 
-const c = { ink: SLATE[1], body: SLATE[2], hi: SLATE[3], core: SLATE[4], shade: SLATE[0] };
+const c = { ink: SLATE[1], body: SLATE[2], hi: SLATE[3], core: SLATE[4], shade: '#1a1f2a' };
+/** Captured fill: a clearly lighter, saturated light blue, two value steps above the dark empty track. */
+const FILL = '#8fd3ff';
 
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 const meshRender = (mesh: NonNullable<Emitter['render']['mesh']>) => ({
@@ -78,7 +80,7 @@ const seg = (i: number) => {
 };
 for (let i = 0; i < N; i++) {
   const { t, arcAt } = seg(i);
-  const hot = bandsAt([[0, c.body, 0], [t, c.body, 1], ...flash(c.body, c.core, 1)]);
+  const hot = bandsAt([[0, FILL, 0], [t, FILL, 1], ...flash(FILL, c.core, 1)]);
   add(persist(`seg${i}`, segSize(t), arcAt(R * 1.12, R * 0.27, 40)), hot);
 }
 add(persist('inner', SNAP, { render: meshRender({ procedural: 'ring', inner: R * 0.72, outer: R * 0.78, segments: 64 }) }),

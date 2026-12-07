@@ -29,7 +29,7 @@ const GAP = 0.24;
 
 const discSize = (r: number) => (2 * r) / 0.9;
 /** Pop on, hold, shrink away over several frames: size 0 at both ends. */
-const POP: Curve = [[0, 0], [0.08, 1.25], [0.18, 1], [0.7, 1], [0.84, 0.5], [1, 0]];
+const POP: Curve = [[0, 0], [0.08, 1.25], [0.18, 1], [0.7, 1], [0.86, 0.85], [0.93, 0.6], [0.935, 0], [1, 0]];
 /** Drop spots by slot, in the view plane (m from the centre; the view is about 2.19 m to an edge): [x, y, kind]. */
 type Kind = 'big' | 'small' | 'run';
 const SPOTS: [x: number, y: number, kind: Kind][][] = [
@@ -55,11 +55,17 @@ const bands = (k: Kind): Band[] => {
   ];
 };
 
+/** The small white core never shrinks to a speck: it holds, then hard-cuts to 0 early (at u=0.8). */
+const coreCurve = (c: Curve): Curve => {
+  const keep = c.filter(([t]) => t < 0.78);
+  const last = keep[keep.length - 1] ?? [0, 0];
+  return [...keep, [0.78, Math.max(last[1], 0.9)], [0.8, 0], [1, 0]] as Curve;
+};
 const dropSub = (id: string, k: Kind, b: Band, life: number, curve: Curve): Emitter => ({
   id: `${id}_${b.id}`, sub: true, anchor: 'source', space: 'world', loop: false, maxParticles: 1, lifetime: life,
   speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, size: discSize(b.r), rotation: 0,
   ...(k === 'run' ? { velocity: FALL } : {}),
-  sizeOverLifetime: curve, colorOverLifetime: flat(b.color),
+  sizeOverLifetime: b.id === 'core' ? coreCurve(curve) : curve, colorOverLifetime: flat(b.color),
   render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: b.order },
 });
 /** The running trail: a stretched streak behind the head, an outline band under a body band (heads are the discs). */

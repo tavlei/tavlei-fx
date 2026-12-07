@@ -50,13 +50,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.980, coverageRatio 0.980, histDistance 0.013
+      - detail: gridIou 0.994, coverageRatio 0.994, histDistance 0.034
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_07.png: coverage 2.40% on light vs 2.51% on dark (need >=
+      - detail: "peak frame_07.png: coverage 2.79% on light vs 2.89% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -64,9 +64,9 @@ jobs:
     key:
       id: screen/rain_lens
       style: toon
-    renderedHash: ba39c7aedef3c877360e2fa29b10ef483e147a1124fa14849613fe591d3b8421
+    renderedHash: 10dd660f9fe30dfb352990083193ec22fbf92c9d134bfd21aeff552fff0546fd
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - telegraph/charge_path:neutral:toon:idle
     checks:
@@ -210,13 +210,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.970, coverageRatio 0.971, histDistance 0.003
+      - detail: gridIou 0.988, coverageRatio 0.989, histDistance 0.005
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 16.31% on light vs 16.29% on dark (need >=
+      - detail: "peak frame_02.png: coverage 16.26% on light vs 15.71% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -224,9 +224,9 @@ jobs:
     key:
       id: status/taunt
       style: toon
-    renderedHash: 2062372d09704bd2f06f67d6e07860fe01317a52e3bc2eb82a5d5dc3c744bf3b
+    renderedHash: b991064a9e4e67c7290d80867c629f1bb2655e72819f8e57862d55f7ec5fde71
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - world_ui/capture_point:neutral:toon:idle
     checks:
@@ -256,9 +256,9 @@ jobs:
     key:
       id: world_ui/capture_point
       style: toon
-    renderedHash: 98f003181759a30ea6277107ecd4f5f195ed65e3ff4a3185980c2b367e088191
+    renderedHash: bd496dae75c3be6914b5fc16680b2c2b41b02ac56d9a499229be23c0f9ce52b0
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - world_ui/interact_glint:neutral:toon:idle
     checks:
@@ -312,7 +312,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_09.png: coverage 7.71% on light vs 7.51% on dark (need >=
+      - detail: "peak frame_06.png: coverage 10.40% on light vs 7.10% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -320,8 +320,8 @@ jobs:
     key:
       id: world_ui/move_order
       style: toon
-    renderedHash: 51b209f393f4fb38e4f349a263280dc383ef5505336255ac2d565e0d795c9426
+    renderedHash: 23a7a3da9ded6f865d40390638d17878f8ffbabae414b81ca72b8ccf78741cb9
     rounds: 2
-    state: briefed
+    state: critic
 localFilter: on
 style: toon
