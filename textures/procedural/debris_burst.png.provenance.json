@@ -1,0 +1,28 @@
+{
+  "asset": "debris_burst.png",
+  "kind": "procedural volumetric flipbook (Procedural volumetric flipbooks for realistic explosions: fireball, smoke plume, debris/dust burst (no AI, no inputs).): debris_burst",
+  "method": "procedural",
+  "generator": {
+    "script": "tools/textures/procedural/burst_atlases.py",
+    "tool": "Python + numpy + Pillow: tileable FFT noise, density fields, emission/absorption ray march; deterministic, no inputs",
+    "args": [
+      "--only",
+      "debris_burst"
+    ]
+  },
+  "seed": 903,
+  "procedural": true,
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 256,
+    "loop": false,
+    "alpha": "straight"
+  },
+  "padding": "content inside 0.80 of the half-cell (>= 10 % clear border per cell)",
+  "sha256": "3aad99d00ed7562c0cb6d4055a82ddaed325c64c3b48e590122760721e118727"
+}
