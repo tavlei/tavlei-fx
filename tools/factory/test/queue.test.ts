@@ -57,10 +57,10 @@ describe('jobsFromCatalog', () => {
     expect(jobsFromCatalog([core, { ...gen, element: 'fire', key: 'slash/arc:fire:toon:damage' }])[0]!.cells).toHaveLength(2);
   });
 
-  it('1257 cells group into 613 jobs (current catalog; launch batch 2 added 152 ids)', () => {
+  it('1754 cells group into 899 jobs (current catalog; launch batch 3 added 146 ids)', () => {
     const cells = loadCatalogCells(join(import.meta.dirname, '../../../catalog.yaml'));
-    expect(cells).toHaveLength(1257);
-    expect(jobsFromCatalog(cells)).toHaveLength(613);
+    expect(cells).toHaveLength(1754);
+    expect(jobsFromCatalog(cells)).toHaveLength(899);
   });
 });
 
