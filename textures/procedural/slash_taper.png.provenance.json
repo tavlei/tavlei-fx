@@ -1,0 +1,11 @@
+{
+  "asset": "slash_taper.png",
+  "kind": "procedural sprite (code-drawn tapered slash smear for crescent meshes: thin edge band that thins and fades toward both tips; white + alpha)",
+  "generator": {
+    "script": "tools/textures/procedural/slash_taper.py",
+    "tool": "Python + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07"
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:22:03.592Z",
+  "critic": "opus",
+  "fxHash": "2ac7cec71c989dbcfa643c6b3ad0c08a6d5601142e93520fe401cd630c83eb13",
+  "key": {
+    "id": "impact/headshot",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/headshot",
+    "fixes": [
+      {
+        "change": "Frames 3-9 on dark: the blood mist is a saturated orange-red; lower saturation toward dark maroon so it reads as blood and stays below the flash in value.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Frame 1: the burst is a flat white smear blob; make it a short directional spray along the exit line.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Frames 6-9 on light: the mist breaks into round lobes with ring-like outlines; erode with noise so it thins as one mass.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Frames 2-9 the exit mist cone now reads as blood on both backgrounds, and frame 1 is larger. The mist is a saturated orange-red on dark (frames 3-9), frame 1 is a flat white smear, and on light (frames 6-9) the mist splits into round lobes.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
