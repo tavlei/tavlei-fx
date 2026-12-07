@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:21:46.954Z",
+  "critic": "opus",
+  "fxHash": "46dc230a9df908a81ce42878289334a1d6cc2cccc20739f10582e0d5f186575b",
+  "key": {
+    "id": "muzzle/grenade_launcher",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/grenade_launcher",
+    "fixes": [
+      {
+        "change": "Make the ring thin (a third of its current width) and fast: expand over f3-f4 and gone by f5, flash first, ring next, smoke last",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "Drop the cream fill on the f3 ring; keep it a light warm-grey band below the flash value",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "Push the f2 lobes forward along the barrel so the launch direction reads",
+        "criterion": "readability",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The ring now dominates: at f3 it is a cream donut around the smoke, which reads as a coin or tyre, and f4-f7 it is a fat grey band thicker than any flash shape that outlasts the f2 flash by five frames. The f2 peak is still a vertical lobed blob with no forward direction.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

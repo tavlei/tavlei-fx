@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:48:01.016Z",
+  "critic": "opus",
+  "fxHash": "03009de2f4a9c8d9bbea1daad0182d318da619464b1b66355710e2304b895138",
+  "key": {
+    "id": "muzzle/suppressed",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/suppressed",
+    "fixes": [
+      {
+        "change": "Cut the smoke to a small, low-opacity wisp that stays smaller than the flash; a suppressor should look quiet",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add a small directional flash or a short forward gas jet in f1-f2 so there is a primary to read",
+        "criterion": "layering_richness",
+        "layer": "flash"
+      },
+      {
+        "change": "Give the shimmer crescents a 2-band mid-value fill (light core plus mid edge) so they read on both backgrounds, or drop them",
+        "criterion": "value_colour",
+        "layer": "shimmer"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "After a tiny orange flower (f1) the effect is only a grey smoke ball that grows to the largest mass (f4-f8), which is the opposite of a suppressed shot, and the smoke is brighter than any flash after f1. The shimmer crescents are dark grey hairlines on the dark bg (f2-f8) and near-white hairlines that vanish on the light bg (f2-f8).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": false
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

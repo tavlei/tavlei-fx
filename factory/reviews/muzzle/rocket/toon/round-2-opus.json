@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:21:49.810Z",
+  "critic": "opus",
+  "fxHash": "9ce7067852ebb800a52549a06e0ddcfbd379a618f5d5f760680d3b7ad8e7b1fb",
+  "key": {
+    "id": "muzzle/rocket",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/rocket",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Now a launch: white tube with a front star (f1), a lobed flame with a cream core (f2, the peak), backblast sparks (f3-f4), and a smoke column with embers glowing at its base that cool and die (f5-f11), all inside the frame. The cream tube in f1 is almost invisible on the light bg where only the star is outlined, and the smoke still sits within ~40 px of the left edge at f5.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

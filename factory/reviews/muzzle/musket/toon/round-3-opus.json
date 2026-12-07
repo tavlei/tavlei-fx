@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-12-07T02:53:38.000Z",
+  "critic": "opus",
+  "fxHash": "192343c5f6a18c56b95ac5a2f57604ec38d26cfa568dfd328efc626389662535",
+  "key": {
+    "id": "muzzle/musket",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/musket",
+    "fixes": [
+      {
+        "change": "Hold the tongue flash 2 frames (f1-f2) with a scale pop, and let the smoke stop growing after about f8",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The smoke core is now mid grey below the flash value (f2-f5), and the tongue cap is lighter on the light bg (f1). But the flash is still one frame (f1) against eleven frames of a large smoke cloud that keeps growing to f11, so the shot beat is too short for its weight.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
