@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:09:24.014Z",
+  "critic": "opus",
+  "fxHash": "49e26573fc91eae1ce95e1c6e5fa51842be2e8533195680b97e4dc4a96db5fd7",
+  "key": {
+    "id": "impact_surface/stone",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/stone",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Sharp near-white star peak (1), angular chunks and a banded outlined cloud (2-8) that breaks into settling puffs (9-11), so it reads as stone on both backgrounds. Faults: the frame 1 star is the same burst shape as concrete's flash, the late cloud sits in one dark blue-grey value (9-11), and the ground star decal blurs on the light sheet (11-12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

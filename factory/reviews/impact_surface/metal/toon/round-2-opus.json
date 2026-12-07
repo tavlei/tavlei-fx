@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:44:55.516Z",
+  "critic": "opus",
+  "fxHash": "79a24b1f82044c68864beecfda8c3547f22598638b16178c3265fc6d570c3eb2",
+  "key": {
+    "id": "impact_surface/metal",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/metal",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Reads as metal: four-point flash (1), spark fountain (2-6), and a hot spot cooling inside a dented crater (2-11), now fading over 9-11. Faults: on the light sheet the hot spot turns a dull pink-grey (10-11), the crater still drops out between 11 and 12, and the sparks thin out after frame 7.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

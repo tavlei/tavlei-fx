@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:44:52.214Z",
+  "critic": "opus",
+  "fxHash": "881e89903902d60d91dca1358f57a6988392756b084a9fc078c04b15365363b1",
+  "key": {
+    "id": "impact_surface/dirt",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/dirt",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Outlined clods, spikes and ground chunks now read as earth on both backgrounds (3-8), and the ground pieces shrink out (10-12). Faults: the flash in frame 1 is small and weaker than frames 3-4, so the hit lacks a punch; the dark ground pieces merge into one brown band on the dark sheet (7-9).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:12:29.494Z",
+  "critic": "opus",
+  "fxHash": "06ffdc52aa5d5068675184fb5e4f438010b2b04b15927efb49d9f1a376137e7e",
+  "key": {
+    "id": "impact_surface/flesh",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/flesh",
+    "fixes": [
+      {
+        "change": "Drop the dusty pink smoke puffs (frames 6-11): flesh should read as a wet splat. Use red teardrop droplets with stretch, a squash ring and a splat decal, not dust clouds.",
+        "criterion": "style_fidelity",
+        "layer": "flash/smoke"
+      },
+      {
+        "change": "Frame 1 is the same outlined lobed flower as dirt frame 1; give flesh its own shape (a jagged red splash crown or a squash disc).",
+        "criterion": "layering_richness",
+        "layer": "flash"
+      },
+      {
+        "change": "On the light sheet the puffs fade to washed grey-pink (frames 8-11); keep the droplets saturated red with a dark rim.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6,
+    "notes": "After the flash (1-2) the effect turns into a heap of pink dust puffs (3-11) with a few small blood drops, so it reads as a dust or mist hit, not flesh. It shares the flash and decal template with dirt, and on the light sheet the puffs wash out to grey-pink (8-11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

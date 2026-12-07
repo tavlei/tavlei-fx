@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:12:25.742Z",
+  "critic": "opus",
+  "fxHash": "2a41cfabdc24d371d3c5467c28a21960357c9fa9e2718aa2a621eba893a0ee0a",
+  "key": {
+    "id": "heal/mana_restore",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "heal/mana_restore",
+    "fixes": [
+      {
+        "change": "Give the effect a clear peak: the bubbles converge only into a small puff in frame 9; make that gather 1.5-2x larger with a flash, and drop the matching 'ring flash' in frame 3 that competes with it.",
+        "criterion": "timing_weight",
+        "layer": "core burst"
+      },
+      {
+        "change": "The ground ring vanishes between frames 11 and 12 at full size and on the light sheet turns into a soft grey smear (frames 10-11); fade it with a stepped dissolve or shrink it out.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Bubbles stay in the lower half (frames 5-8) and the top half is empty; let them rise higher toward the gather point.",
+        "criterion": "readability",
+        "layer": "bubbles"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "Ring, rising bubbles and the gather above the ring are readable (frames 4-8), but the climax in frame 9 is a small puff, weaker than the ring flash in frame 3. The ring pops out between frames 11 and 12, and on the light sheet it becomes a soft grey smear (frames 10-11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:12:28.241Z",
+  "critic": "opus",
+  "fxHash": "a7a1dde0595d26a7e9821ca14d7f31ef8dfe19351d2aac52d78d950af4380f96",
+  "key": {
+    "id": "impact_surface/dirt",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/dirt",
+    "fixes": [
+      {
+        "change": "Add a dark outline band and a lighter top band to the brown clods and dust: brown on the dark background turns into one mush in frames 3-6.",
+        "criterion": "readability",
+        "layer": "clods/dust"
+      },
+      {
+        "change": "The ground decal stays at full size and value until frame 12, and on the light sheet it turns flat grey, not brown (frames 9-12); keep it earth-coloured and fade or shrink it out.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "The flash is the same outlined lobed flower as flesh frame 1, and the decal uses the same flower shape; give dirt its own flash (a low wide splash or clump burst) and an irregular splat decal.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "Clods do rise and arc (frames 3-8), but without outlines the brown dust is one dark mass on the dark background (3-6), and on the light sheet the dust and decal turn grey (4-6, 9-12). The flash in frame 1 and the flower decal are the same template as flesh.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
