@@ -1,24 +1,15 @@
-// aura/wisps, toon: smoky wisps rise off a unit and curl away (defensive intensity). Intro: a ground ring snaps out,
-// a crown of lobed puffs pops round the chest (the peak) and the first tendrils shoot up. Loop: tendrils (tapered
-// ribbons in three nested bands: an outline, a body, a thin light head) rise from points round the body, lean out and
-// hook over above the shoulders; where each one hooks it rolls off into a small lobed puff that swells and shrinks
-// away. A flat ground ring with an outline breathes under the feet, a faint glow sits on the body (dark: an inverted,
-// darkening glow) and small four-point sparks twinkle up. Outro: the ring shrinks away and the last puffs fold up.
-// Dark: purple bodies under a light lilac rim, so they hold on the dark ground; neutral: a cool slate ramp with a dark
-// outline, a mid body and a thin near-white head. Defensive tier: muted bands, low alpha, the unit stays visible.
+// aura/wisps, toon: smoky wisps rise off a unit and curl away (defensive intensity). The loop is the whole effect:
+// flame-tongue wisps (ribbons with a tapered tip leading and a round base, in three nested bands: a dark outer band, a
+// saturated mid band and a near-white core in the top part) rise from points round the body, lean out and hook over
+// above the shoulders as they thin away. A flat banded ground ring breathes gently (+/-5%) under the feet and small
+// four-point sparks twinkle up. A prewarm (hidden seeds drop aged wisps along their paths at the start) makes the first
+// frame show the same steady state as the last, so the loop has no seam.
+// Dark: deep violet outline, saturated purple body, near-white violet core; neutral: a cool slate ramp with a dark
+// outline, a mid body and a near-white core. Defensive tier: thin wisps, the unit stays visible.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carried, carry, type Vec3 } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
-
-type Palette = readonly [string, string, string, string, string];
-
-/** Lower saturation: mixes a colour `k` of the way toward its own grey (luma). */
-function mute(hex: string, k: number): string {
-  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  const g = 0.299 * c[0]! + 0.587 * c[1]! + 0.114 * c[2]!;
-  return '#' + c.map((v) => Math.round(v + (g - v) * k).toString(16).padStart(2, '0')).join('');
-}
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -27,24 +18,34 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
     { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
   ]);
 }
+/** The tail of a curve from life fraction `f` on, re-timed to 0..1 (an aged copy's size curve). */
+function tailCurve(c: Curve, f: number): Curve {
+  const at = (x: number) => {
+    for (let i = 1; i < c.length; i++) {
+      const [t0, v0] = c[i - 1]!;
+      const [t1, v1] = c[i]!;
+      if (x <= t1) return t1 === t0 ? v1 : v0 + ((v1 - v0) * (x - t0)) / (t1 - t0);
+    }
+    return c[c.length - 1]![1];
+  };
+  return [[0, at(f)], ...c.filter(([t]) => t > f).map(([t, v]): [number, number] => [(t - f) / (1 - f), v])];
+}
+/** The tail of a hard-stop gradient from life fraction `f` on, re-timed to 0..1. */
+function tailGradient(g: Gradient, f: number): Gradient {
+  let first = g[0]!;
+  for (const k of g) if (k.t <= f) first = k;
+  return [{ ...first, t: 0 }, ...g.filter((k) => k.t > f).map((k) => ({ ...k, t: (k.t - f) / (1 - f) }))];
+}
 
-/** Roles per element: `rim` the outer band, `body` the tendril body, `head` the light head, `glow` the body glow. */
-type Roles = { rim: string; body: string; head: string; spark: string; glow: string; glowA: number };
+/** Roles per element: `rim` the dark outer band, `body` the saturated mid band, `core` the near-white core. */
+type Roles = { rim: string; body: string; core: string; spark: string };
 const ROLES: Record<string, Roles> = {
-  // Dark: a light lilac rim round deep purple bodies (inverted glow: the body glow darkens instead of lighting).
-  dark: { rim: mute('#c79af0', 0.25), body: '#4a1a6a', head: '#8a3fc4', spark: '#e4d0fa', glow: '#14081c', glowA: 0.22 },
-  // Neutral: a cool slate ramp, not grey: dark outline, mid body, thin near-white head.
-  neutral: { rim: '#232a36', body: '#6a7a92', head: '#dfe6f0', spark: '#eef2f8', glow: '#a2b0c4', glowA: 0.03 },
+  dark: { rim: '#4a1d78', body: '#9a48e6', core: '#f4eaff', spark: '#f8f2ff' },
+  neutral: { rim: '#232a36', body: '#6a7a92', core: '#e8eef6', spark: '#f4f7fb' },
 };
 
-const INTRO = 0.4;
-const LOOP_END = 2.4;
-const END = 3.0;
-/** Loop period (s). Every loop layer repeats once per period; tendrils live at most half a period, so the seam frames
- * (half a period in and one period later) see the same steady state. */
-const P = LOOP_END - INTRO;
-
-const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
+/** Loop period (s); the whole effect is one loop. */
+const P = 2.0;
 const CL = 0.05;
 const HIDDEN = bandsAt([[0, '#000000', 0]]);
 const LOOKS: Record<string, (r: Roles) => Gradient> = {};
@@ -53,165 +54,139 @@ const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Em
   return { anchor: 'source', loop: false, maxParticles: 2, speed: 0, rate: 0, bursts: [], shape: { type: 'point' }, space: 'world', colorOverLifetime: [], ...o };
 };
 
-// ---------------------------------------------------------------- tendrils
-/** Tendril flight: up and out, gravity bends it over into a hook near its end. `dir` = -1 leans left, +1 right. */
-const WISP_L = 0.95;
-const WISP_G = 2.9;
-const wispVel = (dir: number): Vec3 => [dir * 0.62, 2.75, 0];
-/** Width over life: a quick scale pop, a steady body, then it thins to nothing (the hook rolls off into its puff). */
-const WISP_SIZE: Curve = [[0, 0.2], [0.1, 1.25], [0.22, 1], [0.7, 1], [0.92, 0.45], [1, 0]];
-/** Nested ribbon bands `[part, size, order]`: rim under body under a thin light head stripe. */
-const WISP_BANDS: [string, number, number][] = [['rim', 0.19, 0], ['body', 0.12, 1], ['head', 0.04, 2]];
+// ---------------------------------------------------------------- wisps (flame tongues)
+/** Flight: up and out; gravity bends it over into a hook near its end. `dir` = -1 leans left, +1 right. */
+const WISP_L = 1.0;
+const WISP_G = 2.4;
+const wispVel = (dir: number): Vec3 => [dir * 0.65, 2.0, 0];
+/** Width over life: a quick scale pop, a steady body, then it thins to nothing as it hooks over. */
+const WISP_SIZE: Curve = [[0, 0.6], [0.1, 1.15], [0.2, 1], [0.65, 0.95], [0.88, 0.5], [1, 0]];
+/** A tongue is a chain of stretched beads on one path, each `BEAD_DT` s behind the one ahead: the tip bead (k = 0)
+ * leads and is the smallest, the base bead (last) is the widest, so the chain is a flame tongue that follows the path
+ * and curls with it. `[size scale, stretch]` per bead. */
+const BEAD_DT = 0.085;
+const BEADS: [number, number][] = [[0.5, 0.1], [0.8, 0.12], [1, 0.12]];
+/** Nested bands `[part, size, order]`: a dark outer band under a saturated mid band under a near-white core (the core
+ * only in the two upper beads: the top of the tongue). Stretched bands share their head end, so the core sits up. */
+const WISP_BANDS: [string, number, number][] = [['rim', 0.26, 0], ['body', 0.18, 1], ['core', 0.085, 2]];
 const WISP_LOOK: Record<string, (r: Roles) => Gradient> = {
-  rim: (r) => bandsAt([[0, r.rim, 0.85], [0.75, r.rim, 0.6]]),
-  body: (r) => bandsAt([[0, r.body, 0.85], [0.75, r.body, 0.65]]),
-  head: (r) => bandsAt([[0, r.head, 0.95], [0.6, r.head, 0.7]]),
+  // Each band cuts out at the end of its life, so a shrunk bead never lingers as a hairline.
+  rim: (r) => bandsAt([[0, r.rim, 0.9], [0.92, r.rim, 0]]),
+  body: (r) => bandsAt([[0, r.body, 0.95], [0.92, r.body, 0]]),
+  core: (r) => bandsAt([[0, r.core, 1], [0.88, r.core, 0]]),
 };
-const wispSubs = (dir: number): Emitter[] => WISP_BANDS.map(([part, size, order]) => em({
-  id: `wisp_${part}_${dir > 0 ? 'r' : 'l'}`, sub: true, maxParticles: 20, lifetime: WISP_L, size, bursts: [{ time: 0, count: 1 }],
+const side = (dir: number) => (dir > 0 ? 'r' : 'l');
+type Bead = { id: string; k: number; size: number; stretch: number; part: string; order: number };
+const BEAD_SET: Bead[] = BEADS.flatMap(([scale, stretch], k) => WISP_BANDS
+  .filter(([part]) => part !== 'core' || k < 2)
+  .map(([part, size, order]) => ({ id: `${part}${k}`, k, size: size * scale, stretch, part, order })));
+/** Later beads live shorter, so the whole tongue ends together (no lone base bead left over). */
+const beadLife = (k: number) => WISP_L - k * BEAD_DT;
+const beadEmitter = (b: Bead, dir: number): Emitter => em({
+  id: `wisp_${b.id}_${side(dir)}`, sub: true, maxParticles: 12, lifetime: beadLife(b.k), size: b.size, bursts: [{ time: 0, count: 1 }],
   velocity: wispVel(dir), gravity: WISP_G, sizeOverLifetime: WISP_SIZE,
-  // The ribbon keeps the last part of the flight; the tail thins and steps darker (white times the band colour).
-  trail: {
-    lifetime: 1, width: [[0, 1], [0.35, 0.9], [1, 0.2]], minVertexDistance: 0.01,
-    colorOverTrail: bandsAt([[0, '#ffffff', 1], [0.55, '#d0d0d0', 1]]),
-  },
-  render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order },
-}, WISP_LOOK[part]!));
+  render: { mode: 'stretched', stretch: b.stretch, texture: 'disc', blend: 'alpha', intensity: 1, order: b.order },
+}, WISP_LOOK[b.part]!);
+const wispSubs = [-1, 1].flatMap((dir) => BEAD_SET.map((b) => beadEmitter(b, dir)));
 
 type Lane = { at: Vec3; dir: number; t: number };
-/** Tendril roots round the body (local to the waist anchor; the ground is at y = -1) and their birth in the period. */
+/** Wisp roots round the body (local to the waist anchor; the ground is at y = -1) and their first birth in the period;
+ * each lane fires again half a period later. */
 const LANES: Lane[] = [
   { at: [0.3, -0.55, 0.1], dir: 1, t: 0.0 },
-  { at: [-0.22, -0.1, 0.2], dir: -1, t: 0.26 },
-  { at: [0.12, 0.25, -0.2], dir: 1, t: 0.52 },
-  { at: [-0.32, -0.6, -0.1], dir: -1, t: 0.78 },
-  { at: [0.24, -0.15, 0.25], dir: 1, t: 1.04 },
-  { at: [-0.1, 0.3, -0.15], dir: -1, t: 1.3 },
-  { at: [0.34, 0.05, -0.05], dir: 1, t: 1.56 },
-  { at: [-0.3, -0.35, 0.05], dir: -1, t: 1.82 },
+  { at: [-0.22, -0.1, 0.2], dir: -1, t: 0.17 },
+  { at: [0.12, 0.2, -0.2], dir: 1, t: 0.34 },
+  { at: [-0.32, -0.6, -0.1], dir: -1, t: 0.5 },
+  { at: [0.24, -0.15, 0.25], dir: 1, t: 0.67 },
+  { at: [-0.1, 0.25, -0.15], dir: -1, t: 0.84 },
 ];
-const subsOf = (dir: number) => WISP_BANDS.map(([part]) => `wisp_${part}_${dir > 0 ? 'r' : 'l'}`);
-/** Where a tendril hooks over: its puff is born there as the ribbon thins. */
-const hookAt = (l: Lane): Vec3 => {
-  const d = carried(wispVel(l.dir), WISP_L * 0.88, WISP_G);
-  return [l.at[0] + d[0], l.at[1] + d[1], l.at[2] + d[2]];
-};
+const births = (l: Lane) => [l.t, l.t + P / 2];
 
-/** A hidden carrier: flies from the anchor to `at` and fires `subs` there at `times` (s from its phase start). */
-const seed = (id: string, phase: 'intro' | 'loop' | 'outro', at: Vec3, times: number[], subs: string[]): Emitter => em({
-  id, phase, loop: phase === 'loop', maxParticles: times.length + 1, lifetime: CL, size: 0.01, velocity: carry(at, CL),
+/** A hidden carrier: flies from the anchor to `at` and fires `subs` there at `times` (s from the loop start). */
+const seed = (id: string, at: Vec3, times: number[], subs: string[], loop = true): Emitter => em({
+  id, phase: 'loop', loop, maxParticles: times.length + 1, lifetime: CL, size: 0.01, velocity: carry(at, CL),
   bursts: times.map((time) => ({ time, count: 1 })), subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })),
   render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
 }, () => HIDDEN);
+/** One carrier per lane and bead: the tip bead launches first, each later bead `BEAD_DT` behind it. */
+const laneSeeds: Emitter[] = LANES.flatMap((l, i) => BEADS.map((_, k) => seed(`lane${i}_${k}`, l.at,
+  births(l).map((b) => (b + k * BEAD_DT) % P).sort((a, c) => a - c),
+  BEAD_SET.filter((b) => b.k === k).map((b) => `wisp_${b.id}_${side(l.dir)}`))));
 
-// ---------------------------------------------------------------- curl puffs
-/** Lobed puff bands `[part, size, order]`: a rim lobe under a body lobe, and a small light top lobe. One fixed rotation
- * per lobe set and no noise, so the bands stay nested. */
-const PUFF_SIZE: Curve = [[0, 0.25], [0.18, 1.15], [0.32, 1], [0.7, 1.08], [1, 0]];
-const curlSubs: Emitter[] = ([['rim', 0.5, 0, 0], ['body', 0.38, 1, 0], ['head', 0.15, 2, 0.06]] as const).map(([part, size, order, up]) => em({
-  id: `curl_${part}`, sub: true, maxParticles: 34, lifetime: 0.62, size, bursts: [{ time: 0, count: 1 }],
-  velocity: [0, 0.38 + up, 0], rotation: 25, sizeOverLifetime: PUFF_SIZE,
-  render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order },
-}, (r) => (part === 'rim' ? bandsAt([[0, r.rim, 0.85], [0.6, r.rim, 0.6]]) : part === 'body'
-  ? bandsAt([[0, r.body, 0.85], [0.6, r.body, 0.65]]) : bandsAt([[0, r.head, 0.9], [0.5, r.head, 0.6]]))));
-const CURL_IDS = curlSubs.map((e) => e.id);
-
-// The intro crown: bigger lobed puffs pop round the chest (the peak), then shrink away.
-const popSubs: Emitter[] = ([['rim', 0.95, 0], ['body', 0.74, 1], ['head', 0.32, 2]] as const).map(([part, size, order]) => em({
-  id: `pop_${part}`, sub: true, maxParticles: 8, lifetime: 0.5, size, bursts: [{ time: 0, count: 1 }], velocity: [0, 0.6, 0],
-  rotation: -15, sizeOverLifetime: [[0, 0.3], [0.2, 1.2], [0.35, 1], [0.65, 0.9], [1, 0]],
-  render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order },
-}, (r) => (part === 'rim' ? bandsAt([[0, r.rim, 0.95], [0.5, r.rim, 0.7]]) : part === 'body'
-  ? bandsAt([[0, r.head, 1], [0.3, r.body, 0.9]]) : bandsAt([[0, '#ffffff', 1], [0.25, r.head, 0.9]]))));
-const CROWN: Vec3[] = Array.from({ length: 6 }, (_, i) => {
-  const a = (i / 6) * Math.PI * 2 + 0.3;
-  return [Math.cos(a) * 0.62, 0.05 + Math.sin(a) * 0.5, Math.sin(a) * 0.15];
-});
+/** Prewarm: the beads of the previous period still alive at the loop start, as aged copies dropped where they are. */
+const prewarm: Emitter[] = LANES.flatMap((l, i) => BEADS.flatMap((_, k) => births(l).flatMap((b0) => {
+  const b = b0 + k * BEAD_DT;
+  // Only beads launched in the previous period (their time wrapped past P) are alive at the start.
+  const age = (b >= P ? 0 : P) - b;
+  const life = beadLife(k);
+  if (b >= P || age >= life - 0.04 || age <= 0) return [];
+  const f = age / life;
+  const v = wispVel(l.dir);
+  const off = carried(v, age, WISP_G);
+  const copies = BEAD_SET.filter((bd) => bd.k === k).map((bd) => {
+    const src = beadEmitter(bd, l.dir);
+    return em({
+      ...src, id: `${src.id}_pre${i}`, maxParticles: 1, lifetime: life - age, velocity: [v[0], v[1] - WISP_G * age, v[2]],
+      sizeOverLifetime: tailCurve(WISP_SIZE, f),
+    }, (r) => tailGradient(WISP_LOOK[bd.part]!(r), f));
+  });
+  return [seed(`pre${i}_${k}`, [l.at[0] + off[0], l.at[1] + off[1], l.at[2] + off[2]], [0], copies.map((e) => e.id), false), ...copies];
+})));
 
 // ---------------------------------------------------------------- ground ring
-const flatRing = (inner: number, outer: number, order: number) => ({
-  textureSheet: FLAT,
-  render: { mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner, outer, segments: 64 }, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order: order - 2 },
-});
-const BREATH: Curve = [[0, 1], [0.25, 1.05], [0.5, 1], [0.75, 1.05], [1, 1]];
+const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
+/** A gentle +/-5% breath, the same at both ends of the period. */
+const BREATH: Curve = [[0, 1], [0.25, 1.05], [0.5, 0.95], [0.75, 1.05], [1, 1]];
 const RING_BANDS: [string, number, number, (r: Roles) => Gradient][] = [
-  ['ring_rim', 0.78, 1, (r) => bandsAt([[0, r.rim, 0.9]])],
-  ['ring', 0.83, 0.95, (r) => bandsAt([[0, r.body, 0.75]])],
+  ['ring_rim', 0.83, 1, (r) => bandsAt([[0, r.rim, 0.9]])],
+  ['ring', 0.86, 0.97, (r) => bandsAt([[0, r.body, 0.9]])],
+  ['ring_core', 0.9, 0.925, (r) => bandsAt([[0, r.core, 1]])],
 ];
 const GROUND: Vec3 = [0, -0.98, 0];
-const ringSeedSubs: string[] = [];
-const rings: Emitter[] = RING_BANDS.flatMap(([id, inner, outer, look], i) => {
-  const base = { size: 1.25, ...flatRing(inner, outer, i), maxParticles: 3, bursts: [{ time: 0, count: 1 }], sub: true };
-  ringSeedSubs.push(`${id}_in`, id, `${id}_out`);
-  return [
-    em({ ...base, id: `${id}_in`, lifetime: INTRO, sizeOverLifetime: [[0, 0.2], [0.4, 1.25], [0.7, 0.95], [1, 1]] }, look),
-    em({ ...base, id, lifetime: P, sizeOverLifetime: BREATH }, look),
-    em({ ...base, id: `${id}_out`, lifetime: 0.45, sizeOverLifetime: [[0, 1], [0.3, 1.1], [1, 0]] }, look),
-  ];
-});
+const rings: Emitter[] = RING_BANDS.map(([id, inner, outer, look], i) => em({
+  id, sub: true, size: 1.25, maxParticles: 3, bursts: [{ time: 0, count: 1 }], lifetime: P + CL, sizeOverLifetime: BREATH,
+  textureSheet: FLAT,
+  render: { mode: 'mesh', mesh: { procedural: 'ring', inner, outer, segments: 64 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: i - 3 },
+}, look));
 
-// ---------------------------------------------------------------- glow, sparks
-const glowBase = { size: 1.9, render: { mode: 'billboard' as const, texture: 'soft_circle' as const, blend: 'alpha' as const, intensity: 1 }, maxParticles: 2, bursts: [{ time: 0, count: 1 }] };
-const glowLook = (r: Roles) => bandsAt([[0, r.glow, r.glowA]]);
-const glows: Emitter[] = [
-  em({ ...glowBase, id: 'glow_in', phase: 'intro', lifetime: INTRO, sizeOverLifetime: [[0, 0.3], [0.5, 1.1], [1, 1]] }, glowLook),
-  em({ ...glowBase, id: 'glow', phase: 'loop', loop: true, lifetime: P, sizeOverLifetime: BREATH }, glowLook),
-  em({ ...glowBase, id: 'glow_out', phase: 'outro', lifetime: 0.5, sizeOverLifetime: [[0, 1], [1, 0]] }, glowLook),
-];
+// ---------------------------------------------------------------- sparks
 const SPARK_SIZE: Curve = [[0, 0], [0.15, 1.25], [0.35, 0.8], [0.55, 1.1], [0.75, 0.7], [1, 0]];
-const sparkLook = (r: Roles) => bandsAt([[0, r.spark, 1], [0.45, r.head, 1], [0.75, r.body, 1]]);
+const sparkLook = (r: Roles) => bandsAt([[0, r.spark, 1], [0.45, r.core, 1], [0.75, r.body, 1]]);
 const sparkBase = {
   size: [0.11, 0.15] as [number, number], shape: { type: 'sphere' as const, radius: 0.6 }, velocity: [0, 0.9, 0] as Vec3, rotation: [-20, 20] as [number, number],
   sizeOverLifetime: SPARK_SIZE, render: { mode: 'billboard' as const, texture: 'star' as const, blend: 'alpha' as const, intensity: 1, order: 3 },
 };
 const sparks: Emitter[] = [
-  em({ ...sparkBase, id: 'sparks_in', phase: 'intro', maxParticles: 14, lifetime: [0.5, 0.8], speed: [0.6, 1.2], bursts: [{ time: 0.05, count: 10 }] }, sparkLook),
   em({ ...sparkBase, id: 'sparks', phase: 'loop', loop: true, maxParticles: 12, lifetime: [0.6, 0.8], rate: 6 }, sparkLook),
-  em({ ...sparkBase, id: 'sparks_out', phase: 'outro', maxParticles: 10, lifetime: [0.35, 0.5], speed: [0.3, 0.7], bursts: [{ time: 0.02, count: 7 }] }, sparkLook),
+  // Prewarm: a few sparks already up at the loop start.
+  em({ ...sparkBase, id: 'sparks_pre', phase: 'loop', maxParticles: 5, lifetime: [0.3, 0.6], bursts: [{ time: 0, count: 4 }],
+    shape: { type: 'sphere', radius: 0.7 }, velocity: [0, 1.1, 0] }, sparkLook),
 ];
 
 // ---------------------------------------------------------------- assembly
 const emitters: Emitter[] = [
-  seed('ring_seed_in', 'intro', GROUND, [0], RING_BANDS.map(([id]) => `${id}_in`)),
-  seed('ring_seed', 'loop', GROUND, [0], RING_BANDS.map(([id]) => id)),
-  seed('ring_seed_out', 'outro', GROUND, [0], RING_BANDS.map(([id]) => `${id}_out`)),
+  seed('ring_seed', GROUND, [0], rings.map((e) => e.id)),
   ...rings,
-  ...glows,
-  // Intro: every lane fires a tendril (staggered), so the loop starts already wreathed; the crown pops at 0.08 s.
-  ...LANES.map((l, i) => seed(`lane${i}_in`, 'intro', l.at, [0.02 + 0.035 * i], subsOf(l.dir))),
-  ...CROWN.map((at, i) => seed(`crown${i}`, 'intro', at, [0.06 + 0.015 * i], popSubs.map((e) => e.id))),
-  // Loop: one tendril per lane per period; its puff rolls off where it hooks over (wrapped into the period).
-  ...LANES.map((l, i) => seed(`lane${i}`, 'loop', l.at, [l.t, (l.t + P / 2) % P].sort((a, b) => a - b), subsOf(l.dir))),
-  ...LANES.map((l, i) => seed(`curl${i}`, 'loop', hookAt(l), [l.t, l.t + P / 2].map((t) => (t + WISP_L * 0.88 - CL) % P).sort((a, b) => a - b), CURL_IDS)),
-  ...LANES.map((l, i) => seed(`curl${i}_in`, 'intro', hookAt(l), [0.02 + 0.035 * i + WISP_L * 0.88 - CL].filter((t) => t < INTRO), CURL_IDS)),
-  // Outro: the last puffs fold up round the body.
-  ...CROWN.slice(0, 4).map((at, i) => seed(`fold${i}`, 'outro', [at[0] * 0.8, at[1] + 0.6, at[2]], [0.02 + 0.05 * i], CURL_IDS)),
-  ...[-1, 1].flatMap(wispSubs),
-  ...curlSubs,
-  ...popSubs,
+  ...laneSeeds,
+  ...wispSubs,
+  ...prewarm,
   ...sparks,
 ];
-// Seeds that fire nothing in a phase (intro curls whose time falls after the intro) are dropped.
-const live = emitters.filter((e) => e.bursts.length > 0 || e.rate > 0 || e.sub);
 
-const look = (r: Roles): Record<string, Gradient> => Object.fromEntries(live.map((e) => [e.id, LOOKS[e.id]!(r)]));
+const look = (r: Roles): Record<string, Gradient> => Object.fromEntries(emitters.map((e) => [e.id, LOOKS[e.id]!(r)]));
 const ELEMENTS = Object.fromEntries(Object.entries(ROLES).map(([k, r]) => [k, look(r)]));
 
 export default defineEffect({
   id: 'aura/wisps',
   style: 'toon',
   taxonomy: { role: 'aura', attach: ['unit'], lifecycle: 'loop', intensity: 'defensive', perf: 'pc' },
-  duration: END,
+  duration: P,
   seed: 1,
-  phases: [
-    { name: 'intro', start: 0, end: INTRO },
-    { name: 'loop', start: INTRO, end: LOOP_END },
-    { name: 'outro', start: LOOP_END, end: END },
-  ],
+  phases: [{ name: 'loop', start: 0, end: P }],
   motion: { kind: 'none' },
   defaultElement: 'dark',
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, g]) => [k, { gradients: g }])),
-  emitters: live.map((e) => ({ ...e, colorOverLifetime: ELEMENTS.dark![e.id]! })),
+  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: ELEMENTS.dark![e.id]! })),
   // The ground ring lies flat: the elevated view shows it as a ring under the wisps.
   rigView: 'elevated',
 });

@@ -40,11 +40,16 @@ const CARRIER_LIFE = 0.04;
 const HIDDEN = bandsAt([[0, '#ffffff', 0]]);
 /** The body bursts at this time (s); frame 3 of 12 (t 0.33) shows the burst near its biggest. */
 const T_BURST = 0.24;
-/** Body parts are born when their carrier dies (~0.033 s) and live to the burst. */
-const BODY_LIFE = T_BURST - 0.033;
+/** Body parts are born when their carrier dies (~0.033 s) and live past the burst by BODY_HOLD (s): the body keeps
+ * about half its size for a frame while the chunks fly off, so the crumble is seen, not cut. */
+const BODY_HOLD = 0.14;
+const BODY_LIFE = T_BURST - 0.033 + BODY_HOLD;
+/** Share of the body's life at the burst. */
+const AT_BURST = (T_BURST - 0.033) / BODY_LIFE;
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
-/** Crouch while the cracks run, swell, then collapse into the burst over its last steps. */
-const BODY_SIZE: [number, number][] = [[0, 1], [0.25, 1], [0.4, 0.94], [0.65, 0.95], [0.8, 1.08], [0.9, 1.06], [1, 0.4]];
+/** Crouch while the cracks run, swell, then collapse through the burst to about half and on to nothing. */
+const BODY_SIZE: [number, number][] = ([[0, 1], [0.25, 1], [0.4, 0.94], [0.65, 0.95], [0.8, 1.08], [0.9, 1.06]] as [number, number][])
+  .map(([t, v]): [number, number] => [t * AT_BURST, v]).concat([[AT_BURST + 0.05, 0.62], [0.8, 0.5], [1, 0.15]]);
 
 type Mesh = { procedural: 'cone'; radiusBottom: number; radiusTop: number; height: number; segments: number } | { procedural: 'dome'; radius: number; segments: number };
 /** Outline shell thickness (m); a cone's shell starts SHELL_LEAD before its base along the axis, so it caps both ends. */
@@ -102,11 +107,11 @@ const bodyEmitters = (p: Palette): Emitter[] => [
     carrier(`${id}${j}_seed`, pt, 0, [id]),
   ])),
   ...PARTS.map(([id, [, shell], at, rotZ]) => bodyPart(`${id}_o`, shell, rotZ, bandsAt([[0, p[0], 1]]), true, at.length)),
-  ...PARTS.map(([id, [mesh], at, rotZ, c]) => bodyPart(id, mesh, rotZ, bandsAt([[0, p[c]!, 1], [0.8, p[c + 1]!, 1]]), false, at.length)),
+  ...PARTS.map(([id, [mesh], at, rotZ, c]) => bodyPart(id, mesh, rotZ, bandsAt([[0, p[c]!, 1], [0.8 * AT_BURST, p[c + 1]!, 1]]), false, at.length)),
   // Light top facet: a narrower cone over the torso's upper left, drawn over the mid ochre body.
   carrier('facet_seed', [-0.07, 0.62, 0.1], 0, ['facet']),
   { ...bodyPart('facet', { procedural: 'cone', radiusBottom: 0.14, radiusTop: 0.22, height: 0.28, segments: 6 }, 0,
-    bandsAt([[0, p[3], 1], [0.8, p[4], 1]]), false, 1), render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: 0.14, radiusTop: 0.22, height: 0.28, segments: 6 },
+    bandsAt([[0, p[3], 1], [0.8 * AT_BURST, p[4], 1]]), false, 1), render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: 0.14, radiusTop: 0.22, height: 0.28, segments: 6 },
     texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 1 } },
 ];
 
@@ -120,7 +125,7 @@ const CHUNK_OUT = 0.07;
 const chunkEmitters = (p: Palette): Emitter[] => CHUNKS.flatMap(([v, rot, size], k) => (['_o', ''] as const).map((sfx) => em({
   id: `chunk${k}${sfx}`, sub: true, lifetime: 0.75, size: sfx ? size + CHUNK_OUT : size, maxParticles: 3, velocity: v, gravity: 16,
   rotation: rot, collision: { plane: 'ground', bounce: 0.35, dampen: 0.5, lifetimeLoss: 0 }, textureSheet: FLAT,
-  colorOverLifetime: sfx ? bandsAt([[0, p[0], 1]]) : bandsAt([[0, p[3], 1], [0.25, p[2], 1]]),
+  colorOverLifetime: sfx ? bandsAt([[0, p[0], 1]]) : bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]]),
   sizeOverLifetime: [[0, 1], [0.65, 1], [1, 0]],
   render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: sfx ? 4 : 5 },
 })));
@@ -183,23 +188,23 @@ const build = (p: Palette, d: Dust): Emitter[] => [
   // Heap: a low mound with a dark shell mounds up where the body stood, holds, then sinks as it blows away.
   ...([['heap_o', 0.62, p[0], true], ['heap', 0.56, p[2], false]] as const).map(([id, r, c, o]) => em({
     id, phase: 'linger', lifetime: 1.1, size: 1, bursts: [{ time: 0, count: 1 }], textureSheet: FLAT,
-    rotation3d: [0, 0, 0], colorOverLifetime: o ? bandsAt([[0, c, 1]]) : bandsAt([[0, p[3], 1], [0.15, c, 1]]),
+    rotation3d: [0, 0, 0], colorOverLifetime: o ? bandsAt([[0, c, 1]]) : bandsAt([[0, p[3], 1], [0.35, c, 1]]),
     sizeOverLifetime: [[0, 0.2], [0.12, 0.85], [0.2, 0.75], [0.5, 0.72], [0.8, 0.35], [1, 0]],
     render: {
       mode: 'mesh', mesh: { procedural: 'dome', radius: r, segments: 16 }, texture: 'disc', blend: 'alpha', intensity: 1,
       cull: 'none', ...(o ? { order: -1 } : {}),
     },
   })),
-  // Blow-away: grey-brown dust puffs peel off the heap and drift to one side, a darker rim cloud behind lighter puffs,
-  // growing and stepping down in value and alpha.
-  ...([['blow_back', [0.4, 0.52], d[0], d[0]], ['blow', [0.3, 0.4], d[2], d[1]]] as const).map(([id, size, c0, c1]) => em({
-    id, phase: 'linger', lifetime: [0.45, 0.6], size: [size[0], size[1]], maxParticles: 24,
-    bursts: [0.3, 0.37, 0.44, 0.51, 0.58].map((time) => ({ time, count: id === 'blow' ? 4 : 3 })),
+  // Blow-away: a few large grey-brown dust puffs peel off the heap and drift to one side: two flat bands (a darker
+  // shadow cloud behind mid puffs), one alpha each, below the chunks in value; they shrink away rather than fade.
+  ...([['blow_back', [0.6, 0.72], d[0]], ['blow', [0.46, 0.56], d[1]]] as const).map(([id, size, c]) => em({
+    id, phase: 'linger', lifetime: [0.5, 0.6], size: [size[0], size[1]], maxParticles: 8,
+    bursts: [0.3, 0.44, 0.58].map((time) => ({ time, count: id === 'blow' ? 2 : 1 })),
     shape: { type: 'sphere', radius: 0.3 }, velocity: [1.5, 0.45, 0], speed: [0.1, 0.3], rotation: [0, 360],
     noise: { strength: 0.5, frequency: 1.2, scrollSpeed: 0.6, octaves: 1 },
-    colorOverLifetime: bandsAt([[0, c0, 1], [0.35, c1, 0.9], [0.65, c1, 0.6]]),
-    sizeOverLifetime: [[0, 0.3], [0.25, 1], [0.8, 1.2], [1, 0]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+    colorOverLifetime: bandsAt([[0, c, 1]]),
+    sizeOverLifetime: [[0, 0.3], [0.25, 1], [0.75, 1.15], [1, 0]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: id === 'blow' ? 0 : -1 },
   })),
   // A few grit specks lift with the wind and fall.
   em({

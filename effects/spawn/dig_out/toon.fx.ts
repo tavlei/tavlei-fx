@@ -74,53 +74,54 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 0.5], [0.2, 1], [0.8, 0.9], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
-  // Burst: a darker backing fountain of lobed dirt puffs, then a light pop inside it.
+  // Burst: a darker backing fountain of lobed dirt puffs (one flat dark-brown value), then a light pop inside it: cream
+  // only on the centre puffs at the eruption peak, then one tan band.
   em({
     id: 'fount_back', phase: 'impact', lifetime: [0.4, 0.5], size: [0.6, 0.8], maxParticles: 12, speed: [0.8, 1.6],
     bursts: [{ time: 0, count: 9 }], shape: { type: 'cone', angle: 22, radius: 0.3 }, velocity: [0, 4.2, 0], gravity: 13,
-    rotation: [0, 360], colorOverLifetime: bandsAt([[0, p[2], 1], [0.3, p[1], 1], [0.7, p[1], 0.6]]),
+    rotation: [0, 360], colorOverLifetime: bandsAt([[0, p[1], 1]]),
     sizeOverLifetime: [[0, 0.4], [0.2, 1.15], [0.6, 0.9], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'fount', phase: 'impact', lifetime: [0.24, 0.32], size: [0.45, 0.6], maxParticles: 8, speed: [0.4, 0.9],
     bursts: [{ time: 0, count: 6 }], shape: { type: 'cone', angle: 20, radius: 0.2 }, velocity: [0, 3.8, 0], gravity: 13,
-    rotation: [0, 360], colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
+    rotation: [0, 360], colorOverLifetime: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.25, 1.15], [0.7, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   // Chunks: rock pyramids thrown up and out, tumbling; they fall, bounce and sink away.
   em({
-    id: 'chunks', phase: 'impact', lifetime: [0.65, 0.85], size: [0.2, 0.32], maxParticles: 12, speed: [1.6, 2.6],
+    id: 'chunks', phase: 'impact', lifetime: [0.5, 0.65], size: [0.3, 0.4], maxParticles: 12, speed: [1.6, 2.6],
     bursts: [{ time: 0.01, count: 9 }], shape: { type: 'cone', angle: 50, radius: 0.35 }, velocity: [0, 3.2, 0], gravity: 13,
     rotation3d: [[0, 360], [0, 360], [0, 360]], collision: { plane: 'ground', bounce: 0.35, dampen: 0.55, lifetimeLoss: 0 },
     textureSheet: FLAT, colorOverLifetime: bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.6, p[1], 1]]),
-    sizeOverLifetime: [[0, 1.1], [0.6, 1], [0.8, 0.6], [1, 0]],
+    sizeOverLifetime: [[0, 1.1], [0.7, 1], [0.85, 0.8], [0.86, 0], [1, 0]],
     render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: 0.5, radiusTop: 0.08, height: 0.75, segments: 4 }, texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
-  // Ground ring: snaps out on the burst, a dark edge under a light band, and shrinks away.
+  // Ground ring: snaps out on the burst, a dark edge under a light band, keeps expanding and fades in steps.
   ...([['ring_o', 0.78, 1, true], ['ring', 0.84, 0.95, false]] as const).map(([id, inner, outer, o], i) => em({
-    id, phase: 'impact', lifetime: 0.36, size: 1.5, bursts: [{ time: 0.02, count: 1 }],
-    colorOverLifetime: o ? bandsAt([[0, p[0], 1]]) : bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]]),
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.95], [0.75, 1.05], [1, 0.2]], ...flatRing(inner, outer, i - 2),
+    id, phase: 'impact', lifetime: 0.5, size: 1.5, bursts: [{ time: 0.02, count: 1 }],
+    colorOverLifetime: o ? bandsAt([[0, p[0], 1], [0.55, p[0], 0.8], [0.8, p[0], 0.5]]) : bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.55, p[2], 0.6], [0.8, p[2], 0.25]]),
+    sizeOverLifetime: [[0, 0.3], [0.3, 0.95], [1, 1.35]], ...flatRing(inner, outer, i - 2),
   })),
   // Crater rim: dirt clods (outlined domes) ring the hole, settle and sink.
   ...([['clods_o', 0.2, true], ['clods', 0.17, false]] as const).map(([id, r, o]) => em({
     id, phase: 'impact', lifetime: 0.75, size: 1, maxParticles: 8, bursts: [{ time: 0.03, count: 7 }],
     shape: { type: 'circle', radius: 0.62 }, textureSheet: FLAT,
     colorOverLifetime: o ? bandsAt([[0, p[0], 1]]) : bandsAt([[0, p[3], 1], [0.15, p[2], 1], [0.55, p[1], 1]]),
-    sizeOverLifetime: [[0, 0], [0.08, 1.15], [0.18, 1], [0.6, 0.9], [1, 0]],
+    sizeOverLifetime: [[0, 0], [0.08, 1.15], [0.18, 1], [0.6, 0.9], [0.85, 0.6], [0.86, 0], [1, 0]],
     render: {
       mode: 'mesh', mesh: { procedural: 'dome', radius: r, segments: 10 }, texture: 'disc', blend: 'alpha', intensity: 1,
       cull: o ? 'front' : 'none', ...(o ? { order: -1 } : {}),
     },
   })),
-  // Dust rolls out low along the ground and thins (outro: lower value and alpha).
+  // Dust rolls out low along the ground (one flat dark-brown value) and shrinks away.
   em({
     id: 'dust', phase: 'impact', lifetime: [0.6, 0.8], size: [0.42, 0.55], maxParticles: 10, speed: [1.4, 2],
     bursts: [{ time: 0.04, count: 8 }], shape: { type: 'circle', radius: 0.5 }, velocity: [0, 0.3, 0], rotation: [0, 360],
-    colorOverLifetime: bandsAt([[0, p[3], 0.9], [0.3, p[2], 0.8], [0.6, p[1], 0.55], [0.85, p[1], 0.25]]),
-    sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 1.3]],
+    colorOverLifetime: bandsAt([[0, p[1], 0.9]]),
+    sizeOverLifetime: [[0, 0.3], [0.25, 1], [0.8, 1.1], [0.9, 0.6], [0.91, 0], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
   }),
 ];

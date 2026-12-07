@@ -1,10 +1,10 @@
 // heal/potion, toon (nature, water; defensive tier): the drink pop of a healing potion on a unit. Anticipation: a
-// small lobed cork pop at the chest (a light puff over a darker backing). Impact: a soft glow swells round the body, a
-// flat ring rings out on the ground and a second ring lifts from the waist. Hold: bubbles (rings with a darker rim)
-// wobble up round the body and pop, four-point sparkles twinkle up, the element's flavour rises (nature leaves and
-// spores, water droplets and ground ripples). Dissipation: the last bubbles pop, the glow fades. Medium size, low
-// saturation (light bands of the ramp, the dark band only on rims), a soft glow for the blurry silhouette of the
-// defensive tier. Numbers are art, tuned by eye on the factory renders; none is a target.
+// small lobed cork pop at the chest (a light puff over a darker backing). Impact: sparkles burst out of the pop, a
+// flat ring rings out on the ground and a second ring lifts from the waist. Hold: a column rises from inside the rings:
+// core puffs (near-white-green over mid green, the brightest value), light thin bubble rings, four-point sparkles and
+// the element's flavour (nature leaves and spores, water droplets and ground ripples). Dissipation: the last bubbles
+// pop. Medium size, low saturation (light bands of the ramp, the dark band only on rims); no soft glow. Numbers are
+// art, tuned by eye on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -56,15 +56,6 @@ const build = (el: El): Emitter[] => {
   const ol = p[1];
   const HOLD_TIMES = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6];
   return [
-    // ---- The soft glow round the body (the one blurry layer).
-    carrier('glow_seed', 'impact', [0], [0, 1.0], ['glow']),
-    em({
-      id: 'glow', sub: true, lifetime: DUR - POP_T - 0.04, size: 2.6, colorOverLifetime: [
-        { t: 0, color: p[3], a: 0 }, { t: 0.15, color: p[3], a: 0.09 }, { t: 0.6, color: p[3], a: 0.06 }, { t: 1, color: p[2], a: 0 },
-      ],
-      sizeOverLifetime: [[0, 0.5], [0.15, 1.08], [0.3, 1], [1, 0.85]],
-      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: -2 },
-    }),
     // ---- Ground ring and waist ring.
     ...([['ground_back', 2.7, bandsAt([[0, ol, 1], [0.5, ol, 0.75], [0.8, ol, 0.25]])], ['ground', 2.55, bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.6, p[2], 0.7], [0.8, p[2], 0.35]])]] as const).map(
       ([id, size, c]) => em({
@@ -93,42 +84,49 @@ const build = (el: El): Emitter[] => {
       sizeOverLifetime: [[0, 0.3], [0.2, 1.15], [0.6, 0.8], [1, 0]], render: R('star', 8),
     }),
     // ---- Hold: bubbles and sparkles rise round the body, with the flavour.
-    carrier('rise_seed', 'hold', HOLD_TIMES, [0, 0.35], ['wisp', 'bubble', 'sparkle', 'nature_leaf', 'nature_spore', 'water_drop']),
-    // Soft lobed wisps rise up the body: light, half-transparent, the body of the heal.
+    carrier('rise_seed', 'hold', HOLD_TIMES, [0, 0.35], ['wisp_back', 'wisp', 'bubble', 'sparkle', 'nature_leaf', 'nature_spore', 'water_drop']),
+    // The core of the heal: lobed puffs rise up the body, a near-white-green inner band over a mid-green backing so it
+    // reads on light ground too. The brightest value of the effect.
     em({
-      id: 'wisp', sub: true, maxParticles: 16, lifetime: [0.55, 0.7], size: [0.45, 0.6], speed: [0.1, 0.2], rotation: [0, 360],
-      bursts: [{ time: 0, count: 2 }], shape: { type: 'sphere', radius: 0.45 }, velocity: [0, 1.2, 0],
-      colorOverLifetime: bandsAt([[0, p[3], 0.5], [0.5, p[2], 0.3], [0.8, p[2], 0.15]]),
+      id: 'wisp_back', sub: true, maxParticles: 16, lifetime: [0.55, 0.7], size: [0.55, 0.7], speed: [0.05, 0.1], rotation: [0, 360],
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.2 }, velocity: [0, 1.2, 0],
+      colorOverLifetime: bandsAt([[0, p[2], 0.85], [0.55, p[2], 0.6], [0.8, p[2], 0.3]]),
+      sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 0.4]], render: R('puff', 4),
+    }),
+    em({
+      id: 'wisp', sub: true, maxParticles: 16, lifetime: [0.55, 0.7], size: [0.42, 0.55], speed: [0.05, 0.1], rotation: [0, 360],
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.2 }, velocity: [0, 1.2, 0],
+      colorOverLifetime: bandsAt([[0, p[4], 0.95], [0.55, p[3], 0.85], [0.8, p[3], 0.4]]),
       sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 0.4]], render: R('puff', 5),
     }),
     em({
-      id: 'bubble', sub: true, maxParticles: 30, lifetime: [0.55, 0.75], size: [0.24, 0.36], speed: [0.1, 0.3],
-      bursts: [{ time: 0, count: 3 }], shape: { type: 'sphere', radius: 0.75 }, velocity: [0, 1.5, 0],
-      noise: { strength: 0.6, frequency: 2, scrollSpeed: 1, octaves: 1 },
-      colorOverLifetime: bandsAt([[0, p[2], 1], [0.55, p[1], 1]]), sizeOverLifetime: BUBBLE, render: R('ring_hard', 6),
+      id: 'bubble', sub: true, maxParticles: 10, lifetime: [0.55, 0.75], size: [0.2, 0.28], speed: [0.05, 0.1],
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.35 }, velocity: [0, 1.9, 0],
+      noise: { strength: 0.15, frequency: 2, scrollSpeed: 1, octaves: 1 },
+      colorOverLifetime: bandsAt([[0, p[3], 0.7], [0.55, p[2], 0.55]]), sizeOverLifetime: BUBBLE, render: R('ring_hard', 6),
     }),
     em({
-      id: 'sparkle', sub: true, maxParticles: 16, lifetime: [0.45, 0.6], size: [0.28, 0.36], speed: [0.1, 0.3], rotation: 45,
-      bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.8 }, velocity: [0, 1.3, 0],
+      id: 'sparkle', sub: true, maxParticles: 8, lifetime: [0.45, 0.6], size: [0.28, 0.36], speed: [0.05, 0.15], rotation: 45,
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.35 }, velocity: [0, 1.6, 0],
       colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
       sizeOverLifetime: [[0, 0], [0.2, 1.15], [0.4, 0.65], [0.6, 1.0], [1, 0]], render: R('star', 8),
     }),
     em({
       id: 'nature_leaf', sub: true, maxParticles: 12, lifetime: [0.6, 0.8], size: [0.2, 0.26], speed: [0.2, 0.5], rotation: [0, 360],
-      bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.7 }, velocity: [0.25, 1.2, 0],
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.35 }, velocity: [0.15, 1.5, 0],
       colorOverLifetime: only(el, 'nature', bandsAt([[0, p[3], 1], [0.5, p[2], 1]])),
       sizeOverLifetime: [[0, 0.3], [0.2, 1.05], [0.75, 0.9], [1, 0]], render: R('crescent', 7),
     }),
     em({
       id: 'nature_spore', sub: true, maxParticles: 20, lifetime: [0.6, 0.8], size: [0.08, 0.11], speed: [0.2, 0.4],
-      bursts: [{ time: 0, count: 2 }], shape: { type: 'sphere', radius: 0.8 }, velocity: [0, 0.9, 0],
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.35 }, velocity: [0, 1.3, 0],
       noise: { strength: 0.5, frequency: 1.5, scrollSpeed: 1, octaves: 1 },
       colorOverLifetime: only(el, 'nature', bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),
       sizeOverLifetime: [[0, 0.3], [0.2, 1.05], [0.8, 0.9], [1, 0]], render: R('disc', 7),
     }),
     em({
       id: 'water_drop', sub: true, maxParticles: 16, lifetime: [0.5, 0.65], size: [0.12, 0.16], speed: [0.2, 0.4],
-      bursts: [{ time: 0, count: 2 }], shape: { type: 'sphere', radius: 0.7 }, velocity: [0, 1.6, 0],
+      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.35 }, velocity: [0, 1.8, 0],
       colorOverLifetime: only(el, 'water', bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
       sizeOverLifetime: [[0, 0.3], [0.2, 1.05], [0.8, 0.9], [1, 0]],
       render: { mode: 'stretched', stretch: 0.06, texture: 'disc', blend: 'alpha', intensity: 1, order: 7 },
