@@ -1,9 +1,9 @@
 // muzzle/pistol, toon: the firing flash of a pistol at the barrel (basic intensity, physical), pointing at `to`.
 // Silhouette: a SMALL SPIKY POP, a hot little lobed ball at the muzzle with a crown of short hot spikes shot out of
 // it (longest forward), the smallest and quickest of the gun muzzles. Layers:
-// - ball: an outlined lobed hot ball at the barrel (dark shell, amber body, near-white core), ~2 frames, pushed a
+// - ball: an outlined lobed hot ball at the barrel (thin brown rim, amber body, big near-white core), ~2 frames, pushed a
 //   little forward;
-// - spikes: short hot needles shot out of the ball in all directions, biased forward (stretched along their motion);
+// - spikes: short hot needles fanned forward out of the muzzle (+X), none back into the gun (stretched along motion);
 // - sparks: a fan of hot flecks spat forward that arc down through the rest of the shot (no outline: sparks);
 // - wisp: a short curl of small smoke puffs rising off the barrel tip, gone by the end.
 // Smoke is low value and saturation, so the flash stays the hottest thing; the only additive layer is a tiny glow.
@@ -32,9 +32,9 @@ const look = ({ p, smoke: s }: { p: Palette; smoke: Smoke }): Record<string, Gra
   glow: [{ t: 0, color: p[2], a: 0.25 }, { t: 1, color: p[1], a: 0 }],
   wisp: bandsAt([[0, s[2], 0.75], [0.35, s[2], 0.55], [0.7, s[1], 0.3]]),
   sparks: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
-  spikes: bandsAt([[0, p[3], 1], [0.45, p[2], 1]]),
-  ball_outline: bandsAt([[0, p[0], 1]]),
-  ball: bandsAt([[0, p[3], 1], [0.6, p[2], 1]]),
+  spikes: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+  ball_outline: bandsAt([[0, p[1], 1]]),
+  ball: bandsAt([[0, p[3], 1], [0.75, p[2], 1]]),
   ball_core: bandsAt([[0, p[4], 1]]),
 });
 
@@ -74,7 +74,7 @@ const emitters: Emitter[] = [
     colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0]],
     render: { mode: 'stretched', stretch: 0.06, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
-  ...shells('ball', [1.28, 1, 0.58], {
+  ...shells('ball', [1.14, 1, 0.66], {
     phase: 'impact', ...at, ...once(), lifetime: 0.055, size: 0.75, rotation: 15, velocity: [1.5, 0, 0], shape: { type: 'point' },
     space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.3, 1.15], [1, 0.35]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
@@ -82,9 +82,9 @@ const emitters: Emitter[] = [
   {
     // Spikes: short hot needles shot out of the ball, biased forward, gone in ~2 frames (no outline).
     id: 'spikes', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 12, bursts: [{ time: 0, count: 12 }],
-    lifetime: [0.05, 0.065], speed: [5, 8], size: [0.09, 0.11], shape: { type: 'sphere', radius: 0.05 },
-    space: 'local', velocity: [7, 0, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.6, 1], [1, 0.4]],
-    render: { mode: 'stretched', stretch: 0.075, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+    lifetime: [0.045, 0.06], speed: [3, 7], size: [0.07, 0.09], shape: { type: 'sphere', radius: 0.05 },
+    space: 'local', velocity: [19, 0, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.6, 1], [1, 0.4]],
+    render: { mode: 'stretched', stretch: 0.02, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   },
 ];
 

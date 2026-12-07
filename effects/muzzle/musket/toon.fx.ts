@@ -3,7 +3,7 @@
 // it, burning down to dark red in ~2 frames (no star, no ring); a few embers fly forward and fall; then the hero: a
 // large slow cloud of flat banded powder smoke rolls out forward, swells, drifts up and on, and is still there, thinning,
 // at the end. The cloud is two-tone toon shading: a lower layer of mid slate-grey puffs under a lit top layer that is
-// off-white only in its first band and then greys down, so the smoke stays well below the pop in value and saturation.
+// a light grey only in its first band and then greys down, so the smoke stays well below the pop in value and saturation.
 // One look, recoloured per element (fire, physical, neutral slate); the cloud greys are shared except neutral's.
 // Light-background read: the pop is alpha with the ramp's darkest stop as the outline, the cloud's shade layer carries
 // its edge; the only additive layer is a small low glow. Numbers are art, tuned by eye on the factory renders; none is
@@ -19,9 +19,9 @@ const RAMPS: Record<string, Palette> = {
   neutral: ['#1c2430', '#46566c', '#8496ae', '#c6d3e3', '#f4f8fc'],
 };
 
-/** Powder smoke, cool grey-blue / off-white, dark to light: [shade dark, shade, lit, lit light]. */
-const CLOUD = ['#545c67', '#6f7884', '#929ba6', '#c4cad1'] as const;
-const CLOUD_NEUTRAL = ['#4a5568', '#66738a', '#8b98ad', '#bdc8d8'] as const;
+/** Powder smoke, cool grey-blue, dark to light (lit top well below the flash): [shade dark, shade, lit, lit light]. */
+const CLOUD = ['#545c67', '#6f7884', '#88919c', '#a8b0ba'] as const;
+const CLOUD_NEUTRAL = ['#4a5568', '#66738a', '#7f8ca1', '#a0adc0'] as const;
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -33,7 +33,7 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 
 const look = (p: Palette, el: string): Record<string, Gradient> => {
   const c = el === 'neutral' ? CLOUD_NEUTRAL : CLOUD;
-  // The cloud's first frames are lit by the pop: warm on fire; on the others the lit top starts off-white.
+  // The cloud's first frames are lit by the pop: warm on fire; on the others the lit top starts light grey.
   const warm = el === 'fire';
   return {
     glow: [{ t: 0, color: p[2], a: 0.3 }, { t: 1, color: p[1], a: 0 }],
@@ -71,7 +71,7 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
-    // Lit cloud: off-white puffs over the shade, rising a little more, so the top of the cloud reads lit.
+    // Lit cloud: light grey puffs over the shade, rising a little more, so the top of the cloud reads lit.
     id: 'cloud', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 12,
     lifetime: [1.3, 1.45], speed: [0.15, 0.45], size: [0.5, 0.64], bursts: [{ time: 0.02, count: 10 }],
     rotation: [0, 360], shape: { type: 'sphere', radius: 0.14 }, space: 'local', velocity: [0.85, 0.24, 0],
@@ -90,7 +90,7 @@ const emitters: Emitter[] = [
     // The pop: a flame tongue stabbing forward out of the muzzle (streak, round head leading at +X, tail at the
     // barrel), outlined, stretching and burning down in ~2 frames.
     id: 'tongue_outline', phase: 'impact', ...at, ...once(),
-    lifetime: 0.16, size: 1.75, velocity: [3.5, 0, 0], shape: { type: 'point' }, space: 'local',
+    lifetime: 0.16, size: 1.63, velocity: [3.5, 0, 0], shape: { type: 'point' }, space: 'local',
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.55], [0.25, 1.05], [1, 0.35]],
     render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
   },

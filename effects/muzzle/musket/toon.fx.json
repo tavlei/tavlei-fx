@@ -17,22 +17,22 @@
           },
           {
             "a": 0.8,
-            "color": "#c4cad1",
+            "color": "#a8b0ba",
             "t": 0.12
           },
           {
             "a": 0.8,
-            "color": "#c4cad1",
+            "color": "#a8b0ba",
             "t": 0.32
           },
           {
             "a": 0.7,
-            "color": "#929ba6",
+            "color": "#88919c",
             "t": 0.32
           },
           {
             "a": 0.7,
-            "color": "#929ba6",
+            "color": "#88919c",
             "t": 0.68
           },
           {
@@ -215,32 +215,32 @@
         "cloud": [
           {
             "a": 0.85,
-            "color": "#bdc8d8",
+            "color": "#a0adc0",
             "t": 0
           },
           {
             "a": 0.85,
-            "color": "#bdc8d8",
+            "color": "#a0adc0",
             "t": 0.12
           },
           {
             "a": 0.8,
-            "color": "#bdc8d8",
+            "color": "#a0adc0",
             "t": 0.12
           },
           {
             "a": 0.8,
-            "color": "#bdc8d8",
+            "color": "#a0adc0",
             "t": 0.32
           },
           {
             "a": 0.7,
-            "color": "#8b98ad",
+            "color": "#7f8ca1",
             "t": 0.32
           },
           {
             "a": 0.7,
-            "color": "#8b98ad",
+            "color": "#7f8ca1",
             "t": 0.68
           },
           {
@@ -423,32 +423,32 @@
         "cloud": [
           {
             "a": 0.85,
-            "color": "#c4cad1",
+            "color": "#a8b0ba",
             "t": 0
           },
           {
             "a": 0.85,
-            "color": "#c4cad1",
+            "color": "#a8b0ba",
             "t": 0.12
           },
           {
             "a": 0.8,
-            "color": "#c4cad1",
+            "color": "#a8b0ba",
             "t": 0.12
           },
           {
             "a": 0.8,
-            "color": "#c4cad1",
+            "color": "#a8b0ba",
             "t": 0.32
           },
           {
             "a": 0.7,
-            "color": "#929ba6",
+            "color": "#88919c",
             "t": 0.32
           },
           {
             "a": 0.7,
-            "color": "#929ba6",
+            "color": "#88919c",
             "t": 0.68
           },
           {
@@ -811,22 +811,22 @@
         },
         {
           "a": 0.8,
-          "color": "#c4cad1",
+          "color": "#a8b0ba",
           "t": 0.12
         },
         {
           "a": 0.8,
-          "color": "#c4cad1",
+          "color": "#a8b0ba",
           "t": 0.32
         },
         {
           "a": 0.7,
-          "color": "#929ba6",
+          "color": "#88919c",
           "t": 0.32
         },
         {
           "a": 0.7,
-          "color": "#929ba6",
+          "color": "#88919c",
           "t": 0.68
         },
         {
@@ -1024,7 +1024,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.75,
+      "size": 1.63,
       "sizeOverLifetime": [
         [
           0,

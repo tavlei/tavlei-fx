@@ -13,12 +13,12 @@
           {
             "a": 1,
             "color": "#c6d3e3",
-            "t": 0.6
+            "t": 0.75
           },
           {
             "a": 1,
             "color": "#8496ae",
-            "t": 0.6
+            "t": 0.75
           },
           {
             "a": 1,
@@ -41,12 +41,12 @@
         "ball_outline": [
           {
             "a": 1,
-            "color": "#1c2430",
+            "color": "#46566c",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1c2430",
+            "color": "#46566c",
             "t": 1
           }
         ],
@@ -97,22 +97,22 @@
         "spikes": [
           {
             "a": 1,
-            "color": "#c6d3e3",
+            "color": "#f4f8fc",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#f4f8fc",
+            "t": 0.5
+          },
+          {
+            "a": 1,
             "color": "#c6d3e3",
-            "t": 0.45
+            "t": 0.5
           },
           {
             "a": 1,
-            "color": "#8496ae",
-            "t": 0.45
-          },
-          {
-            "a": 1,
-            "color": "#8496ae",
+            "color": "#c6d3e3",
             "t": 1
           }
         ],
@@ -161,12 +161,12 @@
           {
             "a": 1,
             "color": "#f2c98a",
-            "t": 0.6
+            "t": 0.75
           },
           {
             "a": 1,
             "color": "#c88a4a",
-            "t": 0.6
+            "t": 0.75
           },
           {
             "a": 1,
@@ -189,12 +189,12 @@
         "ball_outline": [
           {
             "a": 1,
-            "color": "#2a2420",
+            "color": "#6e5a4a",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#2a2420",
+            "color": "#6e5a4a",
             "t": 1
           }
         ],
@@ -245,22 +245,22 @@
         "spikes": [
           {
             "a": 1,
-            "color": "#f2c98a",
+            "color": "#fff4e0",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#fff4e0",
+            "t": 0.5
+          },
+          {
+            "a": 1,
             "color": "#f2c98a",
-            "t": 0.45
+            "t": 0.5
           },
           {
             "a": 1,
-            "color": "#c88a4a",
-            "t": 0.45
-          },
-          {
-            "a": 1,
-            "color": "#c88a4a",
+            "color": "#f2c98a",
             "t": 1
           }
         ],
@@ -562,12 +562,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#2a2420",
+          "color": "#6e5a4a",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#2a2420",
+          "color": "#6e5a4a",
           "t": 1
         }
       ],
@@ -588,7 +588,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.96,
+      "size": 0.855,
       "sizeOverLifetime": [
         [
           0,
@@ -629,12 +629,12 @@
         {
           "a": 1,
           "color": "#f2c98a",
-          "t": 0.6
+          "t": 0.75
         },
         {
           "a": 1,
           "color": "#c88a4a",
-          "t": 0.6
+          "t": 0.75
         },
         {
           "a": 1,
@@ -720,7 +720,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.43499999999999994,
+      "size": 0.495,
       "sizeOverLifetime": [
         [
           0,
@@ -755,29 +755,29 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#f2c98a",
+          "color": "#fff4e0",
           "t": 0
         },
         {
           "a": 1,
+          "color": "#fff4e0",
+          "t": 0.5
+        },
+        {
+          "a": 1,
           "color": "#f2c98a",
-          "t": 0.45
+          "t": 0.5
         },
         {
           "a": 1,
-          "color": "#c88a4a",
-          "t": 0.45
-        },
-        {
-          "a": 1,
-          "color": "#c88a4a",
+          "color": "#f2c98a",
           "t": 1
         }
       ],
       "id": "spikes",
       "lifetime": [
-        0.05,
-        0.065
+        0.045,
+        0.06
       ],
       "loop": false,
       "maxParticles": 12,
@@ -788,7 +788,7 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 0.075,
+        "stretch": 0.02,
         "texture": "disc"
       },
       "shape": {
@@ -796,8 +796,8 @@
         "type": "sphere"
       },
       "size": [
-        0.09,
-        0.11
+        0.07,
+        0.09
       ],
       "sizeOverLifetime": [
         [
@@ -815,11 +815,11 @@
       ],
       "space": "local",
       "speed": [
-        5,
-        8
+        3,
+        7
       ],
       "velocity": [
-        7,
+        19,
         0,
         0
       ]

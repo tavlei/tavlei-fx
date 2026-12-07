@@ -3,12 +3,13 @@
 // LOOPING, FLICKERING STREAM, small four-point stars that pop one per shot from three barrels in turn (each barrel a
 // little above or below the axis, its star its own size and turn, so the flash flickers and twists), over a
 // stream of hot streaks shot forward and a steady haze of smoke rolling off the barrels. Layers:
-// - star_a/b/c/d: an outlined four-point star per barrel (dark shell, near-white core), ~4 steps each, shots 0.04 s
+// - star_a/b/c/d: an outlined flash per barrel, alternating a four-point star and an eight-point burst, each turned
+//   its own way (dark shell, near-white core), ~4 steps each, shots 0.04 s
 //   apart, so one or two turned stars overlap (one loop period = 12 shots, so the seam repeats the same pattern);
 // - stream: hot streaks shot down the firing line (no outline: sparks);
 // - casings: brass casings kicked up and back, tumbling down;
-// - haze: flat banded puffs, emitted all the time, drifting forward and up and thinning (prewarmed in the intro so the
-//   loop starts full and the seam holds); in the outro two last stars fire over a short puff and the haze drifts
+// - haze: a steady bed of short-lived flat banded puffs around the barrels, the same spread every frame, with no
+//   drifting trail (prewarmed in the intro and kept up through the outro, so the seam holds); in the outro two last stars fire over a short puff and the haze drifts
 //   off.
 // Smoke is low value and saturation, so the stars stay the hottest thing; the only additive layer is a small glow per
 // shot. One look, recoloured per element (physical: warm amber; neutral: cool slate). Numbers are art, tuned by eye on
@@ -65,23 +66,24 @@ const POP: [number, number][] = [[0, 0.8], [0.35, 1.15], [1, 0.35]];
 
 type Phase = 'intro' | 'loop' | 'outro';
 /** One barrel's outlined star: fires at `times` (phase-relative), `dy` off the axis, turned by `rot` degrees. */
-const star = (id: string, phase: Phase, times: number[], size: number, rot: number, dy: number): Emitter[] =>
+type Tex = 'star' | 'flash' | 'spark';
+const star = (id: string, phase: Phase, times: number[], size: number, rot: number, dy: number, tex: Tex = 'star'): Emitter[] =>
   [[`${id}_outline`, 1.27], [id, 1]].map(([eid, k]) => ({
     id: eid as string, phase, ...at, loop: phase === 'loop', rate: 0, maxParticles: 4, speed: 0,
     bursts: times.map((time) => ({ time, count: 1 })),
     lifetime: 0.075, size: size * (k as number), rotation: rot, velocity: [1.5, dy * 6, 0],
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: POP,
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: tex, blend: 'alpha', intensity: 1, order: 1 },
   }) as Emitter);
 /** Barrel k of 4 fires shots k, k + 4, k + 8 of the 12 in a period. */
 const shots = (barrel: number) => [0, 1, 2].map((j) => (barrel + 4 * j) * SHOT);
 
 /** Haze puff; `life` lets a burst start the bed with puffs that die at staggered times (prewarm). */
 const haze = (id: string, phase: Phase, rate: number, bursts: { time: number; count: number }[],
-  life: [number, number] = [0.36, 0.44]): Emitter => ({
+  life: [number, number] = [0.2, 0.26]): Emitter => ({
   id, phase, ...at, loop: phase === 'loop', rate, maxParticles: 20, bursts,
-  lifetime: life, speed: [0.1, 0.3], size: [0.36, 0.5], rotation: [0, 360],
-  shape: { type: 'sphere', radius: 0.08 }, space: 'local', velocity: [1.8, 0.7, 0],
+  lifetime: life, speed: [0.1, 0.3], size: [0.4, 0.55], rotation: [0, 360],
+  shape: { type: 'sphere', radius: 0.3 }, space: 'local', velocity: [0.9, 0.35, 0],
   colorOverLifetime: [], sizeOverLifetime: [[0, 0.75], [0.25, 1], [0.7, 1.15], [1, 0.8]],
   render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
 });
@@ -109,25 +111,23 @@ const emitters: Emitter[] = [
   // Intro (one step): the first shot, and the haze bed started at once with puffs that die at staggered times, so
   // the first frame already looks like the loop.
   glow('glow_in', 'intro', [0]),
-  { ...haze('haze_in', 'intro', 0, [{ time: 0, count: 9 }], [0.06, 0.25]), size: [0.5, 0.66],
-    shape: { type: 'sphere', radius: 0.3 }, speed: [0.6, 1.0] },
+  haze('haze_in', 'intro', 0, [{ time: 0, count: 12 }], [0.04, 0.24]),
   casings('casings_in', 'intro', 25),
   stream('stream_in', 'intro', 40),
   ...star('star_in', 'intro', [0], 0.7, -10, 0.03),
   // Loop: one shot every SHOT seconds from four barrels in turn, each barrel its own size and turn, so the star
   // changes size and angle every shot.
   glow('glow', 'loop', Array.from({ length: 12 }, (_, i) => i * SHOT)),
-  haze('haze', 'loop', 24, []),
+  haze('haze', 'loop', 55, []),
   casings('casings', 'loop', 25),
   stream('stream', 'loop', 40),
-  ...star('star_a', 'loop', shots(0), 0.78, 0, 0.05),
-  ...star('star_b', 'loop', shots(1), 0.55, 20, -0.05),
-  ...star('star_c', 'loop', shots(2), 0.92, -20, 0.02),
-  ...star('star_d', 'loop', shots(3), 0.64, 10, -0.03),
+  ...star('star_a', 'loop', shots(0), 0.78, -8, 0.05, 'star'),
+  ...star('star_b', 'loop', shots(1), 0.62, 35, -0.05, 'flash'),
+  ...star('star_c', 'loop', shots(2), 0.92, 14, 0.02, 'star'),
+  ...star('star_d', 'loop', shots(3), 0.7, -25, -0.03, 'flash'),
   // Outro (wind-down, short): a last shot and a fresh bed of haze, so the last frame still matches the first.
-  ...star('star_out', 'outro', [0], 0.66, 15, 0),
-  { ...haze('haze_out', 'outro', 0, [{ time: 0, count: 6 }], [0.06, 0.1]), size: [0.5, 0.66],
-    shape: { type: 'sphere', radius: 0.3 } },
+  ...star('star_out', 'outro', [0], 0.66, 35, 0, 'flash'),
+  haze('haze_out', 'outro', 55, []),
 ];
 
 export default defineEffect({

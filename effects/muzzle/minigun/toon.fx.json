@@ -895,7 +895,7 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 9,
+          "count": 12,
           "time": 0
         }
       ],
@@ -933,8 +933,8 @@
       ],
       "id": "haze_in",
       "lifetime": [
-        0.06,
-        0.25
+        0.04,
+        0.24
       ],
       "loop": false,
       "maxParticles": 20,
@@ -955,8 +955,8 @@
         "type": "sphere"
       },
       "size": [
-        0.5,
-        0.66
+        0.4,
+        0.55
       ],
       "sizeOverLifetime": [
         [
@@ -978,12 +978,12 @@
       ],
       "space": "local",
       "speed": [
-        0.6,
-        1
+        0.1,
+        0.3
       ],
       "velocity": [
-        1.8,
-        0.7,
+        0.9,
+        0.35,
         0
       ]
     },
@@ -1402,13 +1402,13 @@
       ],
       "id": "haze",
       "lifetime": [
-        0.36,
-        0.44
+        0.2,
+        0.26
       ],
       "loop": true,
       "maxParticles": 20,
       "phase": "loop",
-      "rate": 24,
+      "rate": 55,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -1420,12 +1420,12 @@
         360
       ],
       "shape": {
-        "radius": 0.08,
+        "radius": 0.3,
         "type": "sphere"
       },
       "size": [
-        0.36,
-        0.5
+        0.4,
+        0.55
       ],
       "sizeOverLifetime": [
         [
@@ -1451,8 +1451,8 @@
         0.3
       ],
       "velocity": [
-        1.8,
-        0.7,
+        0.9,
+        0.35,
         0
       ]
     },
@@ -1645,7 +1645,7 @@
         "order": 1,
         "texture": "star"
       },
-      "rotation": 0,
+      "rotation": -8,
       "shape": {
         "type": "point"
       },
@@ -1724,7 +1724,7 @@
         "order": 1,
         "texture": "star"
       },
-      "rotation": 0,
+      "rotation": -8,
       "shape": {
         "type": "point"
       },
@@ -1791,13 +1791,13 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 1,
-        "texture": "star"
+        "texture": "flash"
       },
-      "rotation": 20,
+      "rotation": 35,
       "shape": {
         "type": "point"
       },
-      "size": 0.6985000000000001,
+      "size": 0.7874,
       "sizeOverLifetime": [
         [
           0,
@@ -1870,13 +1870,13 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 1,
-        "texture": "star"
+        "texture": "flash"
       },
-      "rotation": 20,
+      "rotation": 35,
       "shape": {
         "type": "point"
       },
-      "size": 0.55,
+      "size": 0.62,
       "sizeOverLifetime": [
         [
           0,
@@ -1941,7 +1941,7 @@
         "order": 1,
         "texture": "star"
       },
-      "rotation": -20,
+      "rotation": 14,
       "shape": {
         "type": "point"
       },
@@ -2020,7 +2020,7 @@
         "order": 1,
         "texture": "star"
       },
-      "rotation": -20,
+      "rotation": 14,
       "shape": {
         "type": "point"
       },
@@ -2087,13 +2087,13 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 1,
-        "texture": "star"
+        "texture": "flash"
       },
-      "rotation": 10,
+      "rotation": -25,
       "shape": {
         "type": "point"
       },
-      "size": 0.8128000000000001,
+      "size": 0.8889999999999999,
       "sizeOverLifetime": [
         [
           0,
@@ -2166,13 +2166,13 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 1,
-        "texture": "star"
+        "texture": "flash"
       },
-      "rotation": 10,
+      "rotation": -25,
       "shape": {
         "type": "point"
       },
-      "size": 0.64,
+      "size": 0.7,
       "sizeOverLifetime": [
         [
           0,
@@ -2227,9 +2227,9 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 1,
-        "texture": "star"
+        "texture": "flash"
       },
-      "rotation": 15,
+      "rotation": 35,
       "shape": {
         "type": "point"
       },
@@ -2298,9 +2298,9 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 1,
-        "texture": "star"
+        "texture": "flash"
       },
-      "rotation": 15,
+      "rotation": 35,
       "shape": {
         "type": "point"
       },
@@ -2330,12 +2330,7 @@
     {
       "aim": true,
       "anchor": "source",
-      "bursts": [
-        {
-          "count": 6,
-          "time": 0
-        }
-      ],
+      "bursts": [],
       "colorOverLifetime": [
         {
           "a": 0.6,
@@ -2370,13 +2365,13 @@
       ],
       "id": "haze_out",
       "lifetime": [
-        0.06,
-        0.1
+        0.2,
+        0.26
       ],
       "loop": false,
       "maxParticles": 20,
       "phase": "outro",
-      "rate": 0,
+      "rate": 55,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -2392,8 +2387,8 @@
         "type": "sphere"
       },
       "size": [
-        0.5,
-        0.66
+        0.4,
+        0.55
       ],
       "sizeOverLifetime": [
         [
@@ -2419,8 +2414,8 @@
         0.3
       ],
       "velocity": [
-        1.8,
-        0.7,
+        0.9,
+        0.35,
         0
       ]
     }
