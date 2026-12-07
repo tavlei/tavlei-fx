@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T04:11:44.229Z",
+  "critic": "opus",
+  "fxHash": "0b1c1d982dd5b329d124bd7b2caa21dbb123bee6d9a99b2f673042d608ac341e",
+  "key": {
+    "id": "explosion/emp",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/emp",
+    "fixes": [
+      {
+        "change": "Frame 2 has a pixelated, blocky white smear left of the centre (dithered noise with jagged edges); replace that sprite or filter the texture.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "The smoke frames 7-10 is one round blob that rises; stretch and break it into overlapping wisps.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Big improvement: desaturated blue-white arcs expand frames 2-4 and collapse frames 5-8 with smoke after. Frame 2 shows a blocky pixelated white smear left of the centre. The smoke frames 7-10 is a single round blob, and frame 1 is a small round orb.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

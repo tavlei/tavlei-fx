@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:14:43.919Z",
+  "critic": "opus",
+  "fxHash": "2de836bceadf22245cc3a50d6fc813ce06f8f42aa1654da97d95d28dcfa13bab",
+  "key": {
+    "id": "projectile/homing_swarm",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/homing_swarm",
+    "fixes": [
+      {
+        "change": "Frames 6-7 show flat grey sprites with hard cut-out edges next to the fire balls (light sheet); remove or soften them.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "The impact fire in frames 5-6 is still several near-round, dark-outlined blobs of one template; vary shape and size per missile.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The smoke snowman is gone: frames 7-11 are stretched, soft smoke. The landings in frames 5-6 are still near-round fire blobs from one template, and frames 6-7 show flat grey cut-out sprites with hard edges on the light sheet.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

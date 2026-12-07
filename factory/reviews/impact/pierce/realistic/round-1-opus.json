@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:56:56.941Z",
+  "critic": "opus",
+  "fxHash": "a84b07f4365c48738b21d17a55138615fd79726455794ec2c33271973f833001",
+  "key": {
+    "id": "impact/pierce",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/pierce",
+    "fixes": [
+      {
+        "change": "The whole effect is under 1% of the frame from frame 2 on; scale up the burst and spark jet so the hit reads at gameplay distance.",
+        "criterion": "readability",
+        "layer": null
+      },
+      {
+        "change": "Frames 4-11: the smoke is one round grey cotton ball that sits still; replace with a smoke flipbook stretched along the exit direction, drifting and eroding.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Frames 4-9: 3-4 chips fall as round specks in the same pattern as ricochet/headshot; vary the template (exit-side spall cone, longer streaks) so the four impacts do not read as copies.",
+        "criterion": "technical",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5,
+    "notes": "Frame 1 has a decent tracer-like flash and frames 2-3 a directional orange spark jet, but it is tiny. Frames 4-11 a single round grey puff hangs in place, and frames 4-9 show the same 3-chip fall as ricochet and headshot.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 4,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

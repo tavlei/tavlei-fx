@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:00:11.004Z",
+  "critic": "opus",
+  "fxHash": "d47227b1f606eaa0798d0c262a1c7750f222fa62dee15f4724c8ac650645b81e",
+  "key": {
+    "id": "spawn/drop_pod",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "spawn/drop_pod",
+    "fixes": [
+      {
+        "change": "Make the landing (f3) the brightest frame: a near-white star or burst at the contact point, not a thin horizontal hairline; now the falling pod at f2 is brighter than the impact",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "The pod pops away in one frame (f4 dark-red egg -> f5 gone); keep it visible and let it settle or open, or dissolve it over 2-3 frames",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the two orange crescents (f5-f6) and the opaque dark-red disc under the pod (f4) with a spiky ground decal; the disc reads as a plate",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Phases are right: telegraph ring (f1-f2), falling pod (f2), touchdown (f3), dust ring expanding and settling (f5-f11). But the impact is a hairline streak with no burst (f3), the pod sits on an opaque dark-red plate (f4) and vanishes in one frame (f5); on the light bg the ground ring is a flat grey ellipse that lingers to f11.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

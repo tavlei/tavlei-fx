@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T04:17:22.159Z",
+  "critic": "opus",
+  "fxHash": "46312251eb83fb2e2462a486dabff57742e0729b011acf8744cb9f876bccb5b6",
+  "key": {
+    "id": "death/melt",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/melt",
+    "fixes": [
+      {
+        "change": "Merge the body ovals into one silhouette with drips; it is a gingerbread figure of separate ovals with uniform outlines (f1-f4)",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Melt the arms with the torso; they stay as two round ovals on top of the sinking body and read as mouse ears (f5-f7)",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Put a hot near-white band at the puddle edge as it spreads (f6-f9); the brightest value now is a small white spot under the body (f4-f5)",
+        "criterion": "value_colour",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The melt now plays as one continuous action: the figure sinks and shrinks frame by frame (f1-f7), the lobed puddle grows under it (f4-f9), then it breaks into steam and drops (f10-f12). The figure is still a stand-in made of separate ovals, like a gingerbread man (f1-f4). The arms stay as two round ovals on the sinking mass and read as mouse ears (f5-f7).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

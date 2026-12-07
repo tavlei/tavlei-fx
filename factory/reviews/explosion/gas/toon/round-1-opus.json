@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:14:24.932Z",
+  "critic": "opus",
+  "fxHash": "517c334e72a7b76143d11fde5a5a807f45105666bf7f5fb175c6357f7804da93",
+  "key": {
+    "id": "explosion/gas",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/gas",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Strong flash (2) and ring+cloud peak (3), smoke fills the cell frames 7-9 and clears by 12. Ring on light bg carries a grey halo (frame 3); a small stray ring sits in the core frames 3-5. Smoke frames 6-9 is one flat olive mass with weak band separation.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

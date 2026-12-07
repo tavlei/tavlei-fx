@@ -77,6 +77,11 @@ unity_tests() {
   done
   echo
   grep -o '<test-case [^>]*result="Failed"[^>]*>' "$xml" | grep -o 'fullname="[^"]*"' | sed 's/^/FAILED /' || true
+  # Unity 6 sometimes segfaults on shutdown after it has written a complete results file (seen 3 times on 07.12).
+  # The results file is the source of truth: a crash on exit (139) after a Passed run is a warning, not a failure.
+  if [ "$code" -eq 139 ] && echo "$run" | grep -q 'result="Passed"'; then
+    echo "warn: Unity crashed on exit (139) after a complete Passed run" >&2; code=0
+  fi
   [ "$code" -eq 0 ] && echo "$run" | grep -q 'result="Passed"'
 }
 

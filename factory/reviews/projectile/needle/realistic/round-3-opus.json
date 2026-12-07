@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:14:45.192Z",
+  "critic": "opus",
+  "fxHash": "36e7c1a2de4bc7e37d66aaf6de828b2d4ecd2fcda047a5999782ffd186c465c8",
+  "key": {
+    "id": "projectile/needle",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/needle",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Each needle now has its own small hit flash in frame 4, and the splash in frames 5-8 is larger with falling sparks. Needles keep a dark edge on light frames 2-3; poison (frames 5-9) is restrained green with no squares.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

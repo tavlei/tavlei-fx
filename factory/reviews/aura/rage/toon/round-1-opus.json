@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:00:05.938Z",
+  "critic": "opus",
+  "fxHash": "f4ab48220ed7984e524f9bb3fbf0c599237bd1ffd732a7d5705598fe991ef33a",
+  "key": {
+    "id": "aura/rage",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/rage",
+    "fixes": [
+      {
+        "change": "Rebuild the flame column from a bundle of thin needle teardrops into 3-5 fat lobed flame licks that wrap a body-sized silhouette, so it reads as an aura around a character, not a curtain of streaks (f1-f12)",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Blood element: replace the grey-mauve upper teardrops (light bg f1-f12) with a dark crimson band and keep a pink-white core only at the base, so the upper band stops reading mauve",
+        "criterion": "value_colour",
+        "layer": "fire_rim"
+      },
+      {
+        "change": "Give the two rage pulses (f2-f3, f8-f9) a scale pop of the column plus a short ground ring, so the beat reads as a surge, not just brighter streaks",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Default fire reads as a dense cluster of thin downward-hanging needles and teardrops (f1-f12) with no body or lobed flame shape; the pulses at f2-f3 and f8-f9 only add brightness, no scale pop. Blood element on the light bg is a washed grey-mauve curtain (f1-f12), much weaker than the default; seam f12->f1 is clean.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
