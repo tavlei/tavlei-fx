@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:38:37.769Z",
+  "critic": "opus",
+  "fxHash": "d08fb96da20128180e424462461a164f30db9a173457dd96553abe28779712fb",
+  "key": {
+    "id": "environment_loop/power_core",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/power_core",
+    "fixes": [
+      {
+        "change": "Make the arcs a main read: 2-3x longer (span orb to prong tip and orb to base), 2-3x thicker with a white core band and blue outer band, 1-2 arcs on screen in most frames instead of 4 of 12",
+        "criterion": "layering_richness",
+        "layer": "arcs"
+      },
+      {
+        "change": "Give the orb a loop pulse: scale 0.92-1.08 and a brighter core band every ~0.5 s, plus a slow orbit of 2-3 small motes; frames 3, 6, 9, 11, 12 are now identical and static",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Arcs on light are thin pale hairlines that almost vanish (light 2, 5, 7, 10): add a dark navy outline band and hold each arc 2-3 frames with a shrink-out instead of a one-frame pop",
+        "criterion": "technical",
+        "layer": "arcs"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "The banded orb is clean and brightest (1-12), but the arcs are tiny, thin zig-zags seen in only 4 frames (2, 5, 7, 10) and read as hairlines, nearly invisible on light (light 2, 5, 10). Between arcs the orb is static: frames 3, 6, 9, 11, 12 are the same picture, so the loop feels dead. The effect is a prop with a ball, not an energised core.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

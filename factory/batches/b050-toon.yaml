@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/lantern
       style: toon
     renderedHash: 6e6c495d9016fe56c9009293382ef0b4ca71b57c4fd6a827c17ed7802bf7f0a7
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - environment_loop/power_core:fire:toon:idle
       - environment_loop/power_core:lightning:toon:idle
@@ -60,12 +61,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/power_core
       style: toon
     renderedHash: d08fb96da20128180e424462461a164f30db9a173457dd96553abe28779712fb
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - environment_loop/sparks:fire:toon:idle
       - environment_loop/sparks:lightning:toon:idle
@@ -92,12 +94,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/sparks
       style: toon
     renderedHash: b832fa74d4479f830bcb02b549f2223693973489b16b091ec2656bea1c09de07
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - smoke_cloud/ring:fire:toon:basic
       - smoke_cloud/ring:neutral:toon:basic
@@ -124,13 +127,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: smoke_cloud/ring
       style: toon
     renderedHash: 4d6467fdda605d58f98e722e729fc12d92049f39dc94c045671f3a0fbf474698
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - explosion/concussion:wind:toon:damage
       - explosion/concussion:neutral:toon:damage
@@ -157,13 +160,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 0
     key:
       id: explosion/concussion
       style: toon
     renderedHash: 9fe7a19aa01958e5ac94817ce5436a63cc4ce69518a5609b11ea853f3483b887
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/bubble:poison:toon:damage
       - projectile/bubble:water:toon:damage
@@ -190,12 +193,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/bubble
       style: toon
     renderedHash: 1622375303a26eaab2fa3fd25bff2bfe82e0e0e2ee4024955d97998fd9f63fb0
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/spit:poison:toon:damage
       - projectile/spit:water:toon:damage
@@ -222,12 +226,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/spit
       style: toon
     renderedHash: 1441b66c708a927561a991f66bb50a3663dc2155c22bf12c78e3117abcbca7da
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/resist:neutral:toon:basic
     checks:
@@ -253,13 +258,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: impact/resist
       style: toon
     renderedHash: d716836c8753203a34377f53ea6e4bd66d9cce77dd809618969a180e14ce0116
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - beam/pulse:fire:toon:damage
       - beam/pulse:lightning:toon:damage
@@ -286,12 +291,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: beam/pulse
       style: toon
     renderedHash: 64c690b54072d4045ce9b798e16966a3b8f1864f1b930e1af698f9b8640290cb
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - aoe/cage:fire:toon:damage
       - aoe/cage:lightning:toon:damage
@@ -319,11 +325,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: aoe/cage
       style: toon
     renderedHash: 89cfb32e75e1b66506354e10d3d503f8fed7b214daa6b00802f51568a8ca00b1
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon

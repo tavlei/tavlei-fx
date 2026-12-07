@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:38:44.256Z",
+  "critic": "opus",
+  "fxHash": "d716836c8753203a34377f53ea6e4bd66d9cce77dd809618969a180e14ce0116",
+  "key": {
+    "id": "impact/resist",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/resist",
+    "fixes": [
+      {
+        "change": "The ring fades by alpha: outline drops at 5, ring turns washed grey and see-through at 6-7 (light 5-7, dark 7); exit with shrinking band width at full opacity over 2-3 frames, outline included",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Ring with a 4-point diamond inside a circle at 2 reads as a compass badge/icon; let the ring expand fast past the star (scale pop) so they do not sit concentric, or break the ring into 3-4 arc segments",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "Make the core star a near-white cream band brighter than the ring (now the ring at 3 is as bright as the core)",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Small anticipation (1), star-in-ring at 2 and puffs at 3-8 shrinking out (9-12) read on both backgrounds. The ring loses its outline at 5 and fades by alpha to a washed grey band (light 5-7) before vanishing at 8, which is a dissolve on soft alpha. Frame 2 looks like a badge icon (diamond in a circle).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

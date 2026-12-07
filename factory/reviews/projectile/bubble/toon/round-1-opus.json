@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:38:42.046Z",
+  "critic": "opus",
+  "fxHash": "1622375303a26eaab2fa3fd25bff2bfe82e0e0e2ee4024955d97998fd9f63fb0",
+  "key": {
+    "id": "projectile/bubble",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/bubble",
+    "fixes": [
+      {
+        "change": "The pop at 9 is concentric white ring + dark ring + yellow disc + white dot = a bullseye/target; replace it with a broken bubble: 4-6 curved crescent shards of the bubble rim flying out, plus a lobed splash, no full concentric rings",
+        "criterion": "readability",
+        "layer": "pop"
+      },
+      {
+        "change": "Add a small wobble to the bubble in flight (squash 0.9/1.1 on twos) and a short 3-band trail of droplets; 2-8 are near-identical spheres",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "The last puff at 12 is a dull grey-olive blob; tint it poison green at lower value or shrink it out by 11",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Glossy outlined bubble reads well on both backgrounds in flight (1-8), with a scale pop (1-2) and trailing droplets (5-8). The impact frame 9 is a perfect set of concentric rings around a white dot and reads as a target/bullseye. The splash (10) and drops (11) are good; flight frames 2-8 have little motion beyond translation.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
