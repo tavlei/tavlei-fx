@@ -1915,12 +1915,12 @@
           "t": 0.39999999999999997
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.42
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -1945,9 +1945,7 @@
         "material": "billow",
         "mode": "stretched",
         "stretch": 2.4,
-        "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-        }
+        "texture": "soft_circle"
       },
       "shape": {
         "radius": 3.2,
@@ -1977,12 +1975,6 @@
       ],
       "space": "world",
       "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "cycles": 1,
-        "mode": "lifetime",
-        "rows": 8
-      },
       "velocity": [
         2.8600000000000003,
         -30,
@@ -2015,12 +2007,12 @@
           "t": 0.29577576638972664
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.31577576638972665
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -2045,9 +2037,7 @@
         "material": "billow",
         "mode": "stretched",
         "stretch": 2.4,
-        "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-        }
+        "texture": "soft_circle"
       },
       "shape": {
         "radius": 3.2,
@@ -2077,12 +2067,6 @@
       ],
       "space": "world",
       "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "cycles": 1,
-        "mode": "lifetime",
-        "rows": 8
-      },
       "velocity": [
         2.8600000000000003,
         -30,
@@ -2115,12 +2099,12 @@
           "t": 0.2187082599585754
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.2387082599585754
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -2145,9 +2129,7 @@
         "material": "billow",
         "mode": "stretched",
         "stretch": 2.4,
-        "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-        }
+        "texture": "soft_circle"
       },
       "shape": {
         "radius": 3.2,
@@ -2177,12 +2159,6 @@
       ],
       "space": "world",
       "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "cycles": 1,
-        "mode": "lifetime",
-        "rows": 8
-      },
       "velocity": [
         2.8600000000000003,
         -30,
@@ -2215,12 +2191,12 @@
           "t": 0.161721508012528
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.18172150801252798
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -2245,9 +2221,7 @@
         "material": "billow",
         "mode": "stretched",
         "stretch": 2.4,
-        "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-        }
+        "texture": "soft_circle"
       },
       "shape": {
         "radius": 3.2,
@@ -2277,12 +2251,6 @@
       ],
       "space": "world",
       "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "cycles": 1,
-        "mode": "lifetime",
-        "rows": 8
-      },
       "velocity": [
         2.8600000000000003,
         -30,
@@ -2315,12 +2283,12 @@
           "t": 0.11958325743526946
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.13958325743526945
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -2345,9 +2313,7 @@
         "material": "billow",
         "mode": "stretched",
         "stretch": 2.4,
-        "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-        }
+        "texture": "soft_circle"
       },
       "shape": {
         "radius": 3.2,
@@ -2377,12 +2343,6 @@
       ],
       "space": "world",
       "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "cycles": 1,
-        "mode": "lifetime",
-        "rows": 8
-      },
       "velocity": [
         2.8600000000000003,
         -30,
@@ -2415,12 +2375,12 @@
           "t": 0.088424574038242
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.108424574038242
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -2445,9 +2405,7 @@
         "material": "billow",
         "mode": "stretched",
         "stretch": 2.4,
-        "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-        }
+        "texture": "soft_circle"
       },
       "shape": {
         "radius": 3.2,
@@ -2477,12 +2435,6 @@
       ],
       "space": "world",
       "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "cycles": 1,
-        "mode": "lifetime",
-        "rows": 8
-      },
       "velocity": [
         2.8600000000000003,
         -30,
@@ -2510,12 +2462,12 @@
           "t": 0.07692307692307693
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.19692307692307692
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.5
         },
@@ -2540,9 +2492,7 @@
         "material": "billow",
         "mode": "stretched",
         "stretch": 2.4,
-        "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-        }
+        "texture": "soft_circle"
       },
       "shape": {
         "radius": 3.2,
@@ -2572,12 +2522,6 @@
       ],
       "space": "world",
       "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "cycles": 1,
-        "mode": "lifetime",
-        "rows": 8
-      },
       "velocity": [
         2.8600000000000003,
         -30,
@@ -2605,12 +2549,12 @@
           "t": 0.07692307692307693
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.19692307692307692
         },
         {
-          "a": 0.22,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.5
         },
@@ -2635,9 +2579,7 @@
         "material": "billow",
         "mode": "stretched",
         "stretch": 2.4,
-        "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-        }
+        "texture": "soft_circle"
       },
       "shape": {
         "radius": 3.2,
@@ -2667,12 +2609,6 @@
       ],
       "space": "world",
       "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "cycles": 1,
-        "mode": "lifetime",
-        "rows": 8
-      },
       "velocity": [
         2.8600000000000003,
         -30,
@@ -5965,13 +5901,18 @@
     "billow": {
       "nodes": [
         {
-          "blend": true,
-          "node": "flipbook"
+          "node": "distortion",
+          "scale": 0.9,
+          "scroll": [
+            0.5,
+            0
+          ],
+          "strength": 0.2
         },
         {
           "node": "noise",
           "octaves": 3,
-          "scale": 1.2,
+          "scale": 1.1,
           "scroll": [
             0.6,
             0
@@ -5982,34 +5923,34 @@
           "gradient": [
             {
               "a": 1,
-              "color": "#4a2e12",
+              "color": "#c08438",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#7a5226",
-              "t": 0.35
+              "color": "#a26a24",
+              "t": 0.08
             },
             {
               "a": 1,
-              "color": "#a87a40",
-              "t": 0.7
+              "color": "#84521a",
+              "t": 0.18
             },
             {
               "a": 1,
-              "color": "#d0a466",
+              "color": "#6a4012",
               "t": 1
             }
           ],
-          "input": "luma",
+          "input": "alpha",
           "node": "ramp"
         },
         {
-          "edge": 0.3,
-          "edgeColor": "#a87a40",
+          "edge": 0.35,
+          "edgeColor": "#a26a24",
           "from": 0.1,
           "node": "dissolve",
-          "to": 0.45
+          "to": 0.4
         },
         {
           "distance": 1,
@@ -6032,27 +5973,27 @@
           "gradient": [
             {
               "a": 1,
-              "color": "#8e5c20",
+              "color": "#a2661c",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#7a4e1a",
+              "color": "#905816",
               "t": 0.05
             },
             {
               "a": 1,
-              "color": "#643e16",
+              "color": "#7a4a12",
               "t": 0.12
             },
             {
               "a": 1,
-              "color": "#5a3814",
+              "color": "#683e0e",
               "t": 0.2
             },
             {
               "a": 1,
-              "color": "#482c10",
+              "color": "#58340c",
               "t": 1
             }
           ],

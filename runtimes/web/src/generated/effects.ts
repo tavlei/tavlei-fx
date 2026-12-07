@@ -751485,7 +751485,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "far",
           "mode": "stretched",
           "order": -1,
           "stretch": 30,
@@ -751520,7 +751520,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.077,
+          0.066,
           0,
           0
         ]
@@ -751567,7 +751567,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "far",
           "mode": "stretched",
           "order": -1,
           "stretch": 30,
@@ -751602,7 +751602,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.077,
+          0.066,
           0,
           0
         ]
@@ -751649,7 +751649,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "far",
           "mode": "stretched",
           "order": -1,
           "stretch": 30,
@@ -751684,7 +751684,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.077,
+          0.066,
           0,
           0
         ]
@@ -751731,7 +751731,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "far",
           "mode": "stretched",
           "order": -1,
           "stretch": 30,
@@ -751766,7 +751766,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.077,
+          0.066,
           0,
           0
         ]
@@ -751813,7 +751813,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "far",
           "mode": "stretched",
           "order": -1,
           "stretch": 30,
@@ -751848,7 +751848,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.077,
+          0.066,
           0,
           0
         ]
@@ -751895,7 +751895,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "far",
           "mode": "stretched",
           "order": -1,
           "stretch": 30,
@@ -751930,7 +751930,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.077,
+          0.066,
           0,
           0
         ]
@@ -751977,7 +751977,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "far",
           "mode": "stretched",
           "order": -1,
           "stretch": 30,
@@ -752012,7 +752012,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.077,
+          0.066,
           0,
           0
         ]
@@ -752059,7 +752059,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "far",
           "mode": "stretched",
           "order": -1,
           "stretch": 30,
@@ -752094,7 +752094,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.077,
+          0.066,
           0,
           0
         ]
@@ -752141,7 +752141,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "far",
           "mode": "stretched",
           "order": -1,
           "stretch": 30,
@@ -752176,7 +752176,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.077,
+          0.066,
           0,
           0
         ]
@@ -752223,7 +752223,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "far",
           "mode": "stretched",
           "order": -1,
           "stretch": 30,
@@ -752258,7 +752258,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.077,
+          0.066,
           0,
           0
         ]
@@ -752339,7 +752339,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.17600000000000002,
+          0.154,
           0,
           0
         ]
@@ -752420,7 +752420,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.17600000000000002,
+          0.154,
           0,
           0
         ]
@@ -752501,7 +752501,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.17600000000000002,
+          0.154,
           0,
           0
         ]
@@ -752582,7 +752582,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.17600000000000002,
+          0.154,
           0,
           0
         ]
@@ -752663,7 +752663,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.17600000000000002,
+          0.154,
           0,
           0
         ]
@@ -752744,7 +752744,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.17600000000000002,
+          0.154,
           0,
           0
         ]
@@ -752825,7 +752825,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.17600000000000002,
+          0.154,
           0,
           0
         ]
@@ -752906,7 +752906,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.17600000000000002,
+          0.154,
           0,
           0
         ]
@@ -752987,7 +752987,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.17600000000000002,
+          0.154,
           0,
           0
         ]
@@ -753068,7 +753068,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.17600000000000002,
+          0.154,
           0,
           0
         ]
@@ -753082,7 +753082,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.012,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -753126,7 +753126,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "near",
           "mode": "stretched",
           "stretch": 9,
           "texture": "soft_circle"
@@ -753164,7 +753164,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.396,
+          0.35200000000000004,
           -20,
           0
         ]
@@ -753178,7 +753178,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.012,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -753222,7 +753222,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "near",
           "mode": "stretched",
           "stretch": 9,
           "texture": "soft_circle"
@@ -753260,7 +753260,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.396,
+          0.35200000000000004,
           -20,
           0
         ]
@@ -753274,7 +753274,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.012,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -753318,7 +753318,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "near",
           "mode": "stretched",
           "stretch": 9,
           "texture": "soft_circle"
@@ -753356,7 +753356,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.396,
+          0.35200000000000004,
           -20,
           0
         ]
@@ -753370,7 +753370,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.012,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -753414,7 +753414,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "near",
           "mode": "stretched",
           "stretch": 9,
           "texture": "soft_circle"
@@ -753452,7 +753452,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.396,
+          0.35200000000000004,
           -20,
           0
         ]
@@ -753466,7 +753466,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.012,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -753510,7 +753510,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "near",
           "mode": "stretched",
           "stretch": 9,
           "texture": "soft_circle"
@@ -753548,7 +753548,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.396,
+          0.35200000000000004,
           -20,
           0
         ]
@@ -753562,7 +753562,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.012,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -753606,7 +753606,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "near",
           "mode": "stretched",
           "stretch": 9,
           "texture": "soft_circle"
@@ -753644,7 +753644,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.396,
+          0.35200000000000004,
           -20,
           0
         ]
@@ -753658,7 +753658,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.012,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -753702,7 +753702,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "near",
           "mode": "stretched",
           "stretch": 9,
           "texture": "soft_circle"
@@ -753740,7 +753740,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.396,
+          0.35200000000000004,
           -20,
           0
         ]
@@ -753754,7 +753754,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.012,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -753798,7 +753798,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "near",
           "mode": "stretched",
           "stretch": 9,
           "texture": "soft_circle"
@@ -753836,7 +753836,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.396,
+          0.35200000000000004,
           -20,
           0
         ]
@@ -753845,7 +753845,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [],
         "collision": {
-          "bounce": 0.012,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -753889,7 +753889,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "near",
           "mode": "stretched",
           "stretch": 9,
           "texture": "soft_circle"
@@ -753931,7 +753931,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.396,
+          0.35200000000000004,
           -20,
           0
         ]
@@ -753940,7 +753940,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [],
         "collision": {
-          "bounce": 0.012,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -753984,7 +753984,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "sheet",
+          "material": "near",
           "mode": "stretched",
           "stretch": 9,
           "texture": "soft_circle"
@@ -754026,7 +754026,7 @@ export const effects: Record<string, unknown> = {
         "space": "world",
         "speed": 0,
         "velocity": [
-          0.396,
+          0.35200000000000004,
           -20,
           0
         ]
@@ -754084,7 +754084,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
           "stretch": 14,
           "texture": "soft_circle"
@@ -754180,7 +754180,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
           "stretch": 14,
           "texture": "soft_circle"
@@ -754276,7 +754276,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
           "stretch": 14,
           "texture": "soft_circle"
@@ -754372,7 +754372,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
           "stretch": 14,
           "texture": "soft_circle"
@@ -754468,7 +754468,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
           "stretch": 14,
           "texture": "soft_circle"
@@ -754564,7 +754564,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
           "stretch": 14,
           "texture": "soft_circle"
@@ -754660,7 +754660,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
           "stretch": 14,
           "texture": "soft_circle"
@@ -754756,7 +754756,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
           "stretch": 14,
           "texture": "soft_circle"
@@ -754847,7 +754847,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
           "stretch": 14,
           "texture": "soft_circle"
@@ -754942,7 +754942,7 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
           "stretch": 14,
           "texture": "soft_circle"
@@ -755042,9 +755042,9 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
-          "stretch": 9,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "shape": {
@@ -755138,9 +755138,9 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
-          "stretch": 9,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "shape": {
@@ -755234,9 +755234,9 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
-          "stretch": 9,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "shape": {
@@ -755330,9 +755330,9 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
-          "stretch": 9,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "shape": {
@@ -755426,9 +755426,9 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
-          "stretch": 9,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "shape": {
@@ -755522,9 +755522,9 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
-          "stretch": 9,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "shape": {
@@ -755618,9 +755618,9 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
-          "stretch": 9,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "shape": {
@@ -755714,9 +755714,9 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
-          "stretch": 9,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "shape": {
@@ -755810,9 +755810,9 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
-          "stretch": 9,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "shape": {
@@ -755906,9 +755906,9 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "alpha",
           "intensity": 1,
-          "material": "fog",
+          "material": "near",
           "mode": "stretched",
-          "stretch": 9,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "shape": {
@@ -755958,7 +755958,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.004,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -756004,7 +756004,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "wisp",
           "mode": "stretched",
-          "stretch": 7,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "rotation": [
@@ -756054,7 +756054,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.004,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -756100,7 +756100,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "wisp",
           "mode": "stretched",
-          "stretch": 7,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "rotation": [
@@ -756150,7 +756150,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.004,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -756196,7 +756196,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "wisp",
           "mode": "stretched",
-          "stretch": 7,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "rotation": [
@@ -756246,7 +756246,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.004,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -756292,7 +756292,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "wisp",
           "mode": "stretched",
-          "stretch": 7,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "rotation": [
@@ -756342,7 +756342,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.004,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -756388,7 +756388,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "wisp",
           "mode": "stretched",
-          "stretch": 7,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "rotation": [
@@ -756438,7 +756438,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.004,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -756484,7 +756484,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "wisp",
           "mode": "stretched",
-          "stretch": 7,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "rotation": [
@@ -756534,7 +756534,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.004,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -756580,7 +756580,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "wisp",
           "mode": "stretched",
-          "stretch": 7,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "rotation": [
@@ -756630,7 +756630,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "collision": {
-          "bounce": 0.004,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -756676,7 +756676,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "wisp",
           "mode": "stretched",
-          "stretch": 7,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "rotation": [
@@ -756721,7 +756721,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [],
         "collision": {
-          "bounce": 0.004,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -756767,7 +756767,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "wisp",
           "mode": "stretched",
-          "stretch": 7,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "rotation": [
@@ -756816,7 +756816,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [],
         "collision": {
-          "bounce": 0.004,
+          "bounce": 0,
           "dampen": 0,
           "lifetimeLoss": 0,
           "plane": "ground"
@@ -756862,7 +756862,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "wisp",
           "mode": "stretched",
-          "stretch": 7,
+          "stretch": 4,
           "texture": "soft_circle"
         },
         "rotation": [
@@ -756911,6 +756911,44 @@ export const effects: Record<string, unknown> = {
     "fxir": "1.0",
     "id": "weather/fog",
     "materials": {
+      "far": {
+        "nodes": [
+          {
+            "node": "distortion",
+            "scale": 0.8,
+            "scroll": [
+              0.02,
+              0.01
+            ],
+            "strength": 0.18
+          },
+          {
+            "gradient": [
+              {
+                "a": 1,
+                "color": "#5a667c",
+                "t": 0
+              },
+              {
+                "a": 1,
+                "color": "#4e5a70",
+                "t": 0.15
+              },
+              {
+                "a": 1,
+                "color": "#444f62",
+                "t": 1
+              }
+            ],
+            "input": "alpha",
+            "node": "ramp"
+          },
+          {
+            "distance": 1,
+            "node": "soft"
+          }
+        ]
+      },
       "fog": {
         "nodes": [
           {
@@ -756947,6 +756985,54 @@ export const effects: Record<string, unknown> = {
               {
                 "a": 1,
                 "color": "#232a36",
+                "t": 1
+              }
+            ],
+            "input": "alpha",
+            "node": "ramp"
+          },
+          {
+            "distance": 1,
+            "node": "soft"
+          }
+        ]
+      },
+      "near": {
+        "nodes": [
+          {
+            "node": "distortion",
+            "scale": 0.9,
+            "scroll": [
+              0.04,
+              0.02
+            ],
+            "strength": 0.14
+          },
+          {
+            "gradient": [
+              {
+                "a": 1,
+                "color": "#4a566c",
+                "t": 0
+              },
+              {
+                "a": 1,
+                "color": "#3a4558",
+                "t": 0.08
+              },
+              {
+                "a": 1,
+                "color": "#2e3848",
+                "t": 0.18
+              },
+              {
+                "a": 1,
+                "color": "#262e3c",
+                "t": 0.3
+              },
+              {
+                "a": 1,
+                "color": "#1e2430",
                 "t": 1
               }
             ],
@@ -769684,12 +769770,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#7e9c64",
+            "color": "#454e3c",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#7e9c64",
+            "color": "#454e3c",
             "t": 1
           }
         ],
@@ -769734,12 +769820,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#7e9c64",
+            "color": "#454e3c",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#7e9c64",
+            "color": "#454e3c",
             "t": 1
           }
         ],
@@ -769784,17 +769870,17 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#7e9c64",
+            "color": "#454e3c",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#7e9c64",
+            "color": "#454e3c",
             "t": 0.8
           },
           {
             "a": 0,
-            "color": "#7e9c64",
+            "color": "#454e3c",
             "t": 1
           }
         ],
@@ -769839,17 +769925,17 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0.985
           },
           {
             "a": 0,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 1
           }
         ],
@@ -769930,22 +770016,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0.015
           },
           {
             "a": 1,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0.985
           },
           {
             "a": 0,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 1
           }
         ],
@@ -770030,22 +770116,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0.015
           },
           {
             "a": 1,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0.985
           },
           {
             "a": 0,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 1
           }
         ],
@@ -770727,17 +770813,17 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#58763a",
+            "color": "#3c7420",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#58763a",
+            "color": "#3c7420",
             "t": 0.985
           },
           {
             "a": 0,
-            "color": "#58763a",
+            "color": "#3c7420",
             "t": 1
           }
         ],
@@ -770818,22 +770904,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#58763a",
+            "color": "#3c7420",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#58763a",
+            "color": "#3c7420",
             "t": 0.015
           },
           {
             "a": 1,
-            "color": "#58763a",
+            "color": "#3c7420",
             "t": 0.985
           },
           {
             "a": 0,
-            "color": "#58763a",
+            "color": "#3c7420",
             "t": 1
           }
         ],
@@ -770918,22 +771004,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#58763a",
+            "color": "#3c7420",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#58763a",
+            "color": "#3c7420",
             "t": 0.015
           },
           {
             "a": 1,
-            "color": "#58763a",
+            "color": "#3c7420",
             "t": 0.985
           },
           {
             "a": 0,
-            "color": "#58763a",
+            "color": "#3c7420",
             "t": 1
           }
         ],
@@ -771023,22 +771109,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0.015
           },
           {
             "a": 1,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0.985
           },
           {
             "a": 0,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 1
           }
         ],
@@ -771233,22 +771319,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0.015
           },
           {
             "a": 1,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0.985
           },
           {
             "a": 0,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 1
           }
         ],
@@ -771443,22 +771529,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0.015
           },
           {
             "a": 1,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 0.985
           },
           {
             "a": 0,
-            "color": "#6e8c3a",
+            "color": "#6a9c2e",
             "t": 1
           }
         ],
@@ -771534,6 +771620,426 @@ export const effects: Record<string, unknown> = {
         "velocity": [
           3,
           -0.45,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 2,
+            "time": 2.35
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#6a9c2e",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#6a9c2e",
+            "t": 0.015
+          },
+          {
+            "a": 1,
+            "color": "#6a9c2e",
+            "t": 0.985
+          },
+          {
+            "a": 0,
+            "color": "#6a9c2e",
+            "t": 1
+          }
+        ],
+        "id": "eddy_0",
+        "lifetime": [
+          0.6,
+          0.8
+        ],
+        "loop": true,
+        "maxParticles": 3,
+        "noise": {
+          "frequency": 1.1,
+          "octaves": 2,
+          "scrollSpeed": 0.8,
+          "strength": 1.6
+        },
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "leaf",
+          "mode": "billboard",
+          "texture": {
+            "file": "textures/procedural/leaf_tumble_a.png"
+          }
+        },
+        "rotation": [
+          0,
+          360
+        ],
+        "shape": {
+          "radius": 1.1,
+          "type": "sphere"
+        },
+        "size": [
+          0.24,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.06,
+            1
+          ],
+          [
+            0.94,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.2,
+          0.6
+        ],
+        "textureSheet": {
+          "cols": 8,
+          "fps": 32,
+          "mode": "fps",
+          "rows": 8,
+          "startFrame": [
+            0,
+            63
+          ]
+        },
+        "velocity": [
+          1.3,
+          0.25,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 3,
+            "time": 2.55
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#b08240",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b08240",
+            "t": 0.015
+          },
+          {
+            "a": 1,
+            "color": "#b08240",
+            "t": 0.985
+          },
+          {
+            "a": 0,
+            "color": "#b08240",
+            "t": 1
+          }
+        ],
+        "id": "eddy_1",
+        "lifetime": [
+          0.6,
+          0.8
+        ],
+        "loop": true,
+        "maxParticles": 3,
+        "noise": {
+          "frequency": 1.1,
+          "octaves": 2,
+          "scrollSpeed": 0.8,
+          "strength": 1.6
+        },
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "leaf",
+          "mode": "billboard",
+          "texture": {
+            "file": "textures/procedural/leaf_tumble_b.png"
+          }
+        },
+        "rotation": [
+          0,
+          360
+        ],
+        "shape": {
+          "radius": 1.1,
+          "type": "sphere"
+        },
+        "size": [
+          0.24,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.06,
+            1
+          ],
+          [
+            0.94,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.2,
+          0.6
+        ],
+        "textureSheet": {
+          "cols": 8,
+          "fps": 32,
+          "mode": "fps",
+          "rows": 8,
+          "startFrame": [
+            0,
+            63
+          ]
+        },
+        "velocity": [
+          1.3,
+          0.25,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 3,
+            "time": 2.75
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#6a9c2e",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#6a9c2e",
+            "t": 0.015
+          },
+          {
+            "a": 1,
+            "color": "#6a9c2e",
+            "t": 0.985
+          },
+          {
+            "a": 0,
+            "color": "#6a9c2e",
+            "t": 1
+          }
+        ],
+        "id": "eddy_2",
+        "lifetime": [
+          0.6,
+          0.8
+        ],
+        "loop": true,
+        "maxParticles": 3,
+        "noise": {
+          "frequency": 1.1,
+          "octaves": 2,
+          "scrollSpeed": 0.8,
+          "strength": 1.6
+        },
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "leaf",
+          "mode": "billboard",
+          "texture": {
+            "file": "textures/procedural/leaf_tumble_a.png"
+          }
+        },
+        "rotation": [
+          0,
+          360
+        ],
+        "shape": {
+          "radius": 1.1,
+          "type": "sphere"
+        },
+        "size": [
+          0.24,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.06,
+            1
+          ],
+          [
+            0.94,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.2,
+          0.6
+        ],
+        "textureSheet": {
+          "cols": 8,
+          "fps": 32,
+          "mode": "fps",
+          "rows": 8,
+          "startFrame": [
+            0,
+            63
+          ]
+        },
+        "velocity": [
+          1.3,
+          0.25,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 2,
+            "time": 2.95
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#b08240",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b08240",
+            "t": 0.015
+          },
+          {
+            "a": 1,
+            "color": "#b08240",
+            "t": 0.985
+          },
+          {
+            "a": 0,
+            "color": "#b08240",
+            "t": 1
+          }
+        ],
+        "id": "eddy_3",
+        "lifetime": [
+          0.6,
+          0.8
+        ],
+        "loop": true,
+        "maxParticles": 3,
+        "noise": {
+          "frequency": 1.1,
+          "octaves": 2,
+          "scrollSpeed": 0.8,
+          "strength": 1.6
+        },
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "leaf",
+          "mode": "billboard",
+          "texture": {
+            "file": "textures/procedural/leaf_tumble_b.png"
+          }
+        },
+        "rotation": [
+          0,
+          360
+        ],
+        "shape": {
+          "radius": 1.1,
+          "type": "sphere"
+        },
+        "size": [
+          0.24,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.06,
+            1
+          ],
+          [
+            0.94,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.2,
+          0.6
+        ],
+        "textureSheet": {
+          "cols": 8,
+          "fps": 32,
+          "mode": "fps",
+          "rows": 8,
+          "startFrame": [
+            0,
+            63
+          ]
+        },
+        "velocity": [
+          1.3,
+          0.25,
           0
         ]
       },
@@ -779393,12 +779899,12 @@ export const effects: Record<string, unknown> = {
             "t": 0.39999999999999997
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.42
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.6
           },
@@ -779423,9 +779929,7 @@ export const effects: Record<string, unknown> = {
           "material": "billow",
           "mode": "stretched",
           "stretch": 2.4,
-          "texture": {
-            "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-          }
+          "texture": "soft_circle"
         },
         "shape": {
           "radius": 3.2,
@@ -779455,12 +779959,6 @@ export const effects: Record<string, unknown> = {
         ],
         "space": "world",
         "speed": 0,
-        "textureSheet": {
-          "cols": 8,
-          "cycles": 1,
-          "mode": "lifetime",
-          "rows": 8
-        },
         "velocity": [
           2.8600000000000003,
           -30,
@@ -779493,12 +779991,12 @@ export const effects: Record<string, unknown> = {
             "t": 0.29577576638972664
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.31577576638972665
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.6
           },
@@ -779523,9 +780021,7 @@ export const effects: Record<string, unknown> = {
           "material": "billow",
           "mode": "stretched",
           "stretch": 2.4,
-          "texture": {
-            "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-          }
+          "texture": "soft_circle"
         },
         "shape": {
           "radius": 3.2,
@@ -779555,12 +780051,6 @@ export const effects: Record<string, unknown> = {
         ],
         "space": "world",
         "speed": 0,
-        "textureSheet": {
-          "cols": 8,
-          "cycles": 1,
-          "mode": "lifetime",
-          "rows": 8
-        },
         "velocity": [
           2.8600000000000003,
           -30,
@@ -779593,12 +780083,12 @@ export const effects: Record<string, unknown> = {
             "t": 0.2187082599585754
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.2387082599585754
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.6
           },
@@ -779623,9 +780113,7 @@ export const effects: Record<string, unknown> = {
           "material": "billow",
           "mode": "stretched",
           "stretch": 2.4,
-          "texture": {
-            "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-          }
+          "texture": "soft_circle"
         },
         "shape": {
           "radius": 3.2,
@@ -779655,12 +780143,6 @@ export const effects: Record<string, unknown> = {
         ],
         "space": "world",
         "speed": 0,
-        "textureSheet": {
-          "cols": 8,
-          "cycles": 1,
-          "mode": "lifetime",
-          "rows": 8
-        },
         "velocity": [
           2.8600000000000003,
           -30,
@@ -779693,12 +780175,12 @@ export const effects: Record<string, unknown> = {
             "t": 0.161721508012528
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.18172150801252798
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.6
           },
@@ -779723,9 +780205,7 @@ export const effects: Record<string, unknown> = {
           "material": "billow",
           "mode": "stretched",
           "stretch": 2.4,
-          "texture": {
-            "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-          }
+          "texture": "soft_circle"
         },
         "shape": {
           "radius": 3.2,
@@ -779755,12 +780235,6 @@ export const effects: Record<string, unknown> = {
         ],
         "space": "world",
         "speed": 0,
-        "textureSheet": {
-          "cols": 8,
-          "cycles": 1,
-          "mode": "lifetime",
-          "rows": 8
-        },
         "velocity": [
           2.8600000000000003,
           -30,
@@ -779793,12 +780267,12 @@ export const effects: Record<string, unknown> = {
             "t": 0.11958325743526946
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.13958325743526945
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.6
           },
@@ -779823,9 +780297,7 @@ export const effects: Record<string, unknown> = {
           "material": "billow",
           "mode": "stretched",
           "stretch": 2.4,
-          "texture": {
-            "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-          }
+          "texture": "soft_circle"
         },
         "shape": {
           "radius": 3.2,
@@ -779855,12 +780327,6 @@ export const effects: Record<string, unknown> = {
         ],
         "space": "world",
         "speed": 0,
-        "textureSheet": {
-          "cols": 8,
-          "cycles": 1,
-          "mode": "lifetime",
-          "rows": 8
-        },
         "velocity": [
           2.8600000000000003,
           -30,
@@ -779893,12 +780359,12 @@ export const effects: Record<string, unknown> = {
             "t": 0.088424574038242
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.108424574038242
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.6
           },
@@ -779923,9 +780389,7 @@ export const effects: Record<string, unknown> = {
           "material": "billow",
           "mode": "stretched",
           "stretch": 2.4,
-          "texture": {
-            "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-          }
+          "texture": "soft_circle"
         },
         "shape": {
           "radius": 3.2,
@@ -779955,12 +780419,6 @@ export const effects: Record<string, unknown> = {
         ],
         "space": "world",
         "speed": 0,
-        "textureSheet": {
-          "cols": 8,
-          "cycles": 1,
-          "mode": "lifetime",
-          "rows": 8
-        },
         "velocity": [
           2.8600000000000003,
           -30,
@@ -779988,12 +780446,12 @@ export const effects: Record<string, unknown> = {
             "t": 0.07692307692307693
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.19692307692307692
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.5
           },
@@ -780018,9 +780476,7 @@ export const effects: Record<string, unknown> = {
           "material": "billow",
           "mode": "stretched",
           "stretch": 2.4,
-          "texture": {
-            "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-          }
+          "texture": "soft_circle"
         },
         "shape": {
           "radius": 3.2,
@@ -780050,12 +780506,6 @@ export const effects: Record<string, unknown> = {
         ],
         "space": "world",
         "speed": 0,
-        "textureSheet": {
-          "cols": 8,
-          "cycles": 1,
-          "mode": "lifetime",
-          "rows": 8
-        },
         "velocity": [
           2.8600000000000003,
           -30,
@@ -780083,12 +780533,12 @@ export const effects: Record<string, unknown> = {
             "t": 0.07692307692307693
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.19692307692307692
           },
           {
-            "a": 0.22,
+            "a": 0.26,
             "color": "#ffffff",
             "t": 0.5
           },
@@ -780113,9 +780563,7 @@ export const effects: Record<string, unknown> = {
           "material": "billow",
           "mode": "stretched",
           "stretch": 2.4,
-          "texture": {
-            "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
-          }
+          "texture": "soft_circle"
         },
         "shape": {
           "radius": 3.2,
@@ -780145,12 +780593,6 @@ export const effects: Record<string, unknown> = {
         ],
         "space": "world",
         "speed": 0,
-        "textureSheet": {
-          "cols": 8,
-          "cycles": 1,
-          "mode": "lifetime",
-          "rows": 8
-        },
         "velocity": [
           2.8600000000000003,
           -30,
@@ -783443,13 +783885,18 @@ export const effects: Record<string, unknown> = {
       "billow": {
         "nodes": [
           {
-            "blend": true,
-            "node": "flipbook"
+            "node": "distortion",
+            "scale": 0.9,
+            "scroll": [
+              0.5,
+              0
+            ],
+            "strength": 0.2
           },
           {
             "node": "noise",
             "octaves": 3,
-            "scale": 1.2,
+            "scale": 1.1,
             "scroll": [
               0.6,
               0
@@ -783460,34 +783907,34 @@ export const effects: Record<string, unknown> = {
             "gradient": [
               {
                 "a": 1,
-                "color": "#4a2e12",
+                "color": "#c08438",
                 "t": 0
               },
               {
                 "a": 1,
-                "color": "#7a5226",
-                "t": 0.35
+                "color": "#a26a24",
+                "t": 0.08
               },
               {
                 "a": 1,
-                "color": "#a87a40",
-                "t": 0.7
+                "color": "#84521a",
+                "t": 0.18
               },
               {
                 "a": 1,
-                "color": "#d0a466",
+                "color": "#6a4012",
                 "t": 1
               }
             ],
-            "input": "luma",
+            "input": "alpha",
             "node": "ramp"
           },
           {
-            "edge": 0.3,
-            "edgeColor": "#a87a40",
+            "edge": 0.35,
+            "edgeColor": "#a26a24",
             "from": 0.1,
             "node": "dissolve",
-            "to": 0.45
+            "to": 0.4
           },
           {
             "distance": 1,
@@ -783510,27 +783957,27 @@ export const effects: Record<string, unknown> = {
             "gradient": [
               {
                 "a": 1,
-                "color": "#8e5c20",
+                "color": "#a2661c",
                 "t": 0
               },
               {
                 "a": 1,
-                "color": "#7a4e1a",
+                "color": "#905816",
                 "t": 0.05
               },
               {
                 "a": 1,
-                "color": "#643e16",
+                "color": "#7a4a12",
                 "t": 0.12
               },
               {
                 "a": 1,
-                "color": "#5a3814",
+                "color": "#683e0e",
                 "t": 0.2
               },
               {
                 "a": 1,
-                "color": "#482c10",
+                "color": "#58340c",
                 "t": 1
               }
             ],

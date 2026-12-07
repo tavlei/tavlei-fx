@@ -1,6 +1,6 @@
 // weather/sandstorm, realistic (earth; idle): a sandstorm blowing left to right across the whole view. Parallax, back
 // to front: a faint pall of long streaks (slowest), soft dust veils through the whole height (mid), low dust masses on
-// the ground with heavier billows torn along the wind under them (generated smoke atlas textures/flipbooks/k6lite/smoke_puff_r6_s802.png),
+// the ground with heavier billows torn along the wind under them (soft, warped, noise-eroded blobs on a deeper ochre ramp),
 // then the fastest layer: torn puffs of stone grit (textures/procedural/rock_grit.png), thin grit lines in a dark and a
 // pale tone, and cut stone chips (textures/procedural/rock_chips.png, one atlas chip each) skipping along the floor.
 // Value: the dust masses take their colour from their own coverage (material ramp on alpha): dark umber cores, pale
@@ -15,22 +15,21 @@
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
-const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as const;
-/** Billows: smoke-atlas brightness -> darker ochre, so they read as heavier dust rolling under the masses. */
+/** Billows: coverage -> heavier ochre (keys at their low alphas): pale lit rims, deep ochre bodies. */
 const BILLOW_RAMP: Gradient = [
-  { t: 0, color: '#4a2e12', a: 1 },
-  { t: 0.35, color: '#7a5226', a: 1 },
-  { t: 0.7, color: '#a87a40', a: 1 },
-  { t: 1, color: '#d0a466', a: 1 },
+  { t: 0, color: '#c08438', a: 1 },
+  { t: 0.08, color: '#a26a24', a: 1 },
+  { t: 0.18, color: '#84521a', a: 1 },
+  { t: 1, color: '#6a4012', a: 1 },
 ];
 /** Coverage -> colour for the soft dust masses (keys at the low alphas they use): thin edges warm ochre, dense cores dark
  * umber (saturated, so the storm stays sand-coloured on a light sky too), so every mass has a shadowed body and bright rims. */
 const SAND_RAMP: Gradient = [
-  { t: 0, color: '#8e5c20', a: 1 },
-  { t: 0.05, color: '#7a4e1a', a: 1 },
-  { t: 0.12, color: '#643e16', a: 1 },
-  { t: 0.2, color: '#5a3814', a: 1 },
-  { t: 1, color: '#482c10', a: 1 },
+  { t: 0, color: '#a2661c', a: 1 },
+  { t: 0.05, color: '#905816', a: 1 },
+  { t: 0.12, color: '#7a4a12', a: 1 },
+  { t: 0.2, color: '#683e0e', a: 1 },
+  { t: 1, color: '#58340c', a: 1 },
 ];
 /** Vertex colour is replaced by the ramp; white keeps it readable. */
 const W = '#ffffff';
@@ -105,7 +104,6 @@ const GROUND = { plane: 'ground' as const, bounce: 0, dampen: 0, lifetimeLoss: 0
 
 const L_PALL = 5, L_STREAM = 2, L_MASS = 2.2, L_BILLOW = 2.6, L_GRIT = 0.9, L_STREAK = 1.2, L_CHIP = 1.6;
 const H_MASS = FALL / (L_MASS * 0.85), H_BILLOW = FALL / (L_BILLOW * 0.85), H_CHIP = FALL / (L_CHIP * 0.85);
-const flip = { cols: 8, rows: 8, mode: 'lifetime' as const, cycles: 1 };
 /** One chip of the 4x4 atlas each, held (a cut chip, never animated). */
 const cut = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: [0, 15.99] as [number, number] };
 
@@ -131,8 +129,8 @@ const layers: Layer[] = [
   // Billows: heavier dust rolling up off the floor (generated smoke atlas on a darker ochre ramp), growing as it goes.
   { ...base('billow', L_BILLOW, {
     rate: 1.2, size: [1, 1.4], shape: { type: 'sphere', radius: 3.2 }, velocity: [WIND * 1.1, DROP, 0],
-    collision: GROUND, colorOverLifetime: w(0.22, H_BILLOW, 0.5), sizeOverLifetime: hiddenSize(H_BILLOW, [[0, 0.8], [1, 1.25]]), textureSheet: flip,
-    render: { mode: 'stretched', stretch: 2.4, texture: PUFF, blend: 'alpha', intensity: 1, material: 'billow' },
+    collision: GROUND, colorOverLifetime: w(0.26, H_BILLOW, 0.5), sizeOverLifetime: hiddenSize(H_BILLOW, [[0, 0.8], [1, 1.25]]),
+    render: { mode: 'stretched', stretch: 2.4, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'billow' },
   }), life: L_BILLOW, drop: true },
   // Near: grit streaks, puffs of fine stone grit (procedural rock_grit) torn out along the wind, fastest of the masses.
   { ...base('streak', L_STREAK, {
@@ -200,13 +198,13 @@ export default defineEffect({
       { node: 'ramp', input: 'alpha', gradient: SAND_RAMP },
       { node: 'soft', distance: 0.5 },
     ] },
-    // Billows: the smoke atlas drawn out along the wind, noise-eroded at the edges (no warp: it would pull in the neighbouring atlas cells) (no cut-out outline);
-    // brightness picks the ochre ramp, so the lit tops are pale and the bodies dark.
+    // Billows: soft blobs drawn out along the wind, warped and noise-eroded (no card edge anywhere); their coverage
+    // picks the ochre ramp (pale lit rims, deep ochre bodies).
     billow: { nodes: [
-      { node: 'flipbook', blend: true },
-      { node: 'noise', scale: 1.2, scroll: [0.6, 0], octaves: 3, seed: 17 },
-      { node: 'ramp', input: 'luma', gradient: BILLOW_RAMP },
-      { node: 'dissolve', from: 0.1, to: 0.45, edge: 0.3, edgeColor: '#a87a40' },
+      { node: 'distortion', strength: 0.2, scale: 0.9, scroll: [0.5, 0] },
+      { node: 'noise', scale: 1.1, scroll: [0.6, 0], octaves: 3, seed: 17 },
+      { node: 'ramp', input: 'alpha', gradient: BILLOW_RAMP },
+      { node: 'dissolve', from: 0.1, to: 0.4, edge: 0.35, edgeColor: '#a26a24' },
       { node: 'soft', distance: 1 },
     ] },
   },

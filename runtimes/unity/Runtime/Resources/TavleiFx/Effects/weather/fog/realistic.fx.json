@@ -49,7 +49,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "far",
         "mode": "stretched",
         "order": -1,
         "stretch": 30,
@@ -84,7 +84,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.077,
+        0.066,
         0,
         0
       ]
@@ -131,7 +131,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "far",
         "mode": "stretched",
         "order": -1,
         "stretch": 30,
@@ -166,7 +166,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.077,
+        0.066,
         0,
         0
       ]
@@ -213,7 +213,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "far",
         "mode": "stretched",
         "order": -1,
         "stretch": 30,
@@ -248,7 +248,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.077,
+        0.066,
         0,
         0
       ]
@@ -295,7 +295,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "far",
         "mode": "stretched",
         "order": -1,
         "stretch": 30,
@@ -330,7 +330,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.077,
+        0.066,
         0,
         0
       ]
@@ -377,7 +377,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "far",
         "mode": "stretched",
         "order": -1,
         "stretch": 30,
@@ -412,7 +412,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.077,
+        0.066,
         0,
         0
       ]
@@ -459,7 +459,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "far",
         "mode": "stretched",
         "order": -1,
         "stretch": 30,
@@ -494,7 +494,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.077,
+        0.066,
         0,
         0
       ]
@@ -541,7 +541,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "far",
         "mode": "stretched",
         "order": -1,
         "stretch": 30,
@@ -576,7 +576,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.077,
+        0.066,
         0,
         0
       ]
@@ -623,7 +623,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "far",
         "mode": "stretched",
         "order": -1,
         "stretch": 30,
@@ -658,7 +658,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.077,
+        0.066,
         0,
         0
       ]
@@ -705,7 +705,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "far",
         "mode": "stretched",
         "order": -1,
         "stretch": 30,
@@ -740,7 +740,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.077,
+        0.066,
         0,
         0
       ]
@@ -787,7 +787,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "far",
         "mode": "stretched",
         "order": -1,
         "stretch": 30,
@@ -822,7 +822,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.077,
+        0.066,
         0,
         0
       ]
@@ -903,7 +903,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.17600000000000002,
+        0.154,
         0,
         0
       ]
@@ -984,7 +984,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.17600000000000002,
+        0.154,
         0,
         0
       ]
@@ -1065,7 +1065,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.17600000000000002,
+        0.154,
         0,
         0
       ]
@@ -1146,7 +1146,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.17600000000000002,
+        0.154,
         0,
         0
       ]
@@ -1227,7 +1227,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.17600000000000002,
+        0.154,
         0,
         0
       ]
@@ -1308,7 +1308,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.17600000000000002,
+        0.154,
         0,
         0
       ]
@@ -1389,7 +1389,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.17600000000000002,
+        0.154,
         0,
         0
       ]
@@ -1470,7 +1470,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.17600000000000002,
+        0.154,
         0,
         0
       ]
@@ -1551,7 +1551,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.17600000000000002,
+        0.154,
         0,
         0
       ]
@@ -1632,7 +1632,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.17600000000000002,
+        0.154,
         0,
         0
       ]
@@ -1646,7 +1646,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.012,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -1690,7 +1690,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "near",
         "mode": "stretched",
         "stretch": 9,
         "texture": "soft_circle"
@@ -1728,7 +1728,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.396,
+        0.35200000000000004,
         -20,
         0
       ]
@@ -1742,7 +1742,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.012,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -1786,7 +1786,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "near",
         "mode": "stretched",
         "stretch": 9,
         "texture": "soft_circle"
@@ -1824,7 +1824,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.396,
+        0.35200000000000004,
         -20,
         0
       ]
@@ -1838,7 +1838,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.012,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -1882,7 +1882,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "near",
         "mode": "stretched",
         "stretch": 9,
         "texture": "soft_circle"
@@ -1920,7 +1920,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.396,
+        0.35200000000000004,
         -20,
         0
       ]
@@ -1934,7 +1934,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.012,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -1978,7 +1978,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "near",
         "mode": "stretched",
         "stretch": 9,
         "texture": "soft_circle"
@@ -2016,7 +2016,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.396,
+        0.35200000000000004,
         -20,
         0
       ]
@@ -2030,7 +2030,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.012,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -2074,7 +2074,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "near",
         "mode": "stretched",
         "stretch": 9,
         "texture": "soft_circle"
@@ -2112,7 +2112,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.396,
+        0.35200000000000004,
         -20,
         0
       ]
@@ -2126,7 +2126,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.012,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -2170,7 +2170,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "near",
         "mode": "stretched",
         "stretch": 9,
         "texture": "soft_circle"
@@ -2208,7 +2208,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.396,
+        0.35200000000000004,
         -20,
         0
       ]
@@ -2222,7 +2222,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.012,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -2266,7 +2266,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "near",
         "mode": "stretched",
         "stretch": 9,
         "texture": "soft_circle"
@@ -2304,7 +2304,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.396,
+        0.35200000000000004,
         -20,
         0
       ]
@@ -2318,7 +2318,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.012,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -2362,7 +2362,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "near",
         "mode": "stretched",
         "stretch": 9,
         "texture": "soft_circle"
@@ -2400,7 +2400,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.396,
+        0.35200000000000004,
         -20,
         0
       ]
@@ -2409,7 +2409,7 @@
       "anchor": "source",
       "bursts": [],
       "collision": {
-        "bounce": 0.012,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -2453,7 +2453,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "near",
         "mode": "stretched",
         "stretch": 9,
         "texture": "soft_circle"
@@ -2495,7 +2495,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.396,
+        0.35200000000000004,
         -20,
         0
       ]
@@ -2504,7 +2504,7 @@
       "anchor": "source",
       "bursts": [],
       "collision": {
-        "bounce": 0.012,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -2548,7 +2548,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "sheet",
+        "material": "near",
         "mode": "stretched",
         "stretch": 9,
         "texture": "soft_circle"
@@ -2590,7 +2590,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        0.396,
+        0.35200000000000004,
         -20,
         0
       ]
@@ -2648,7 +2648,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
         "stretch": 14,
         "texture": "soft_circle"
@@ -2744,7 +2744,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
         "stretch": 14,
         "texture": "soft_circle"
@@ -2840,7 +2840,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
         "stretch": 14,
         "texture": "soft_circle"
@@ -2936,7 +2936,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
         "stretch": 14,
         "texture": "soft_circle"
@@ -3032,7 +3032,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
         "stretch": 14,
         "texture": "soft_circle"
@@ -3128,7 +3128,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
         "stretch": 14,
         "texture": "soft_circle"
@@ -3224,7 +3224,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
         "stretch": 14,
         "texture": "soft_circle"
@@ -3320,7 +3320,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
         "stretch": 14,
         "texture": "soft_circle"
@@ -3411,7 +3411,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
         "stretch": 14,
         "texture": "soft_circle"
@@ -3506,7 +3506,7 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
         "stretch": 14,
         "texture": "soft_circle"
@@ -3606,9 +3606,9 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
-        "stretch": 9,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "shape": {
@@ -3702,9 +3702,9 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
-        "stretch": 9,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "shape": {
@@ -3798,9 +3798,9 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
-        "stretch": 9,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "shape": {
@@ -3894,9 +3894,9 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
-        "stretch": 9,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "shape": {
@@ -3990,9 +3990,9 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
-        "stretch": 9,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "shape": {
@@ -4086,9 +4086,9 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
-        "stretch": 9,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "shape": {
@@ -4182,9 +4182,9 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
-        "stretch": 9,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "shape": {
@@ -4278,9 +4278,9 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
-        "stretch": 9,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "shape": {
@@ -4374,9 +4374,9 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
-        "stretch": 9,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "shape": {
@@ -4470,9 +4470,9 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "fog",
+        "material": "near",
         "mode": "stretched",
-        "stretch": 9,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "shape": {
@@ -4522,7 +4522,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.004,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -4568,7 +4568,7 @@
         "intensity": 1,
         "material": "wisp",
         "mode": "stretched",
-        "stretch": 7,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "rotation": [
@@ -4618,7 +4618,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.004,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -4664,7 +4664,7 @@
         "intensity": 1,
         "material": "wisp",
         "mode": "stretched",
-        "stretch": 7,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "rotation": [
@@ -4714,7 +4714,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.004,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -4760,7 +4760,7 @@
         "intensity": 1,
         "material": "wisp",
         "mode": "stretched",
-        "stretch": 7,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "rotation": [
@@ -4810,7 +4810,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.004,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -4856,7 +4856,7 @@
         "intensity": 1,
         "material": "wisp",
         "mode": "stretched",
-        "stretch": 7,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "rotation": [
@@ -4906,7 +4906,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.004,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -4952,7 +4952,7 @@
         "intensity": 1,
         "material": "wisp",
         "mode": "stretched",
-        "stretch": 7,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "rotation": [
@@ -5002,7 +5002,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.004,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -5048,7 +5048,7 @@
         "intensity": 1,
         "material": "wisp",
         "mode": "stretched",
-        "stretch": 7,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "rotation": [
@@ -5098,7 +5098,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.004,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -5144,7 +5144,7 @@
         "intensity": 1,
         "material": "wisp",
         "mode": "stretched",
-        "stretch": 7,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "rotation": [
@@ -5194,7 +5194,7 @@
         }
       ],
       "collision": {
-        "bounce": 0.004,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -5240,7 +5240,7 @@
         "intensity": 1,
         "material": "wisp",
         "mode": "stretched",
-        "stretch": 7,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "rotation": [
@@ -5285,7 +5285,7 @@
       "anchor": "source",
       "bursts": [],
       "collision": {
-        "bounce": 0.004,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -5331,7 +5331,7 @@
         "intensity": 1,
         "material": "wisp",
         "mode": "stretched",
-        "stretch": 7,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "rotation": [
@@ -5380,7 +5380,7 @@
       "anchor": "source",
       "bursts": [],
       "collision": {
-        "bounce": 0.004,
+        "bounce": 0,
         "dampen": 0,
         "lifetimeLoss": 0,
         "plane": "ground"
@@ -5426,7 +5426,7 @@
         "intensity": 1,
         "material": "wisp",
         "mode": "stretched",
-        "stretch": 7,
+        "stretch": 4,
         "texture": "soft_circle"
       },
       "rotation": [
@@ -5475,6 +5475,44 @@
   "fxir": "1.0",
   "id": "weather/fog",
   "materials": {
+    "far": {
+      "nodes": [
+        {
+          "node": "distortion",
+          "scale": 0.8,
+          "scroll": [
+            0.02,
+            0.01
+          ],
+          "strength": 0.18
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#5a667c",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#4e5a70",
+              "t": 0.15
+            },
+            {
+              "a": 1,
+              "color": "#444f62",
+              "t": 1
+            }
+          ],
+          "input": "alpha",
+          "node": "ramp"
+        },
+        {
+          "distance": 1,
+          "node": "soft"
+        }
+      ]
+    },
     "fog": {
       "nodes": [
         {
@@ -5511,6 +5549,54 @@
             {
               "a": 1,
               "color": "#232a36",
+              "t": 1
+            }
+          ],
+          "input": "alpha",
+          "node": "ramp"
+        },
+        {
+          "distance": 1,
+          "node": "soft"
+        }
+      ]
+    },
+    "near": {
+      "nodes": [
+        {
+          "node": "distortion",
+          "scale": 0.9,
+          "scroll": [
+            0.04,
+            0.02
+          ],
+          "strength": 0.14
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#4a566c",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#3a4558",
+              "t": 0.08
+            },
+            {
+              "a": 1,
+              "color": "#2e3848",
+              "t": 0.18
+            },
+            {
+              "a": 1,
+              "color": "#262e3c",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#1e2430",
               "t": 1
             }
           ],

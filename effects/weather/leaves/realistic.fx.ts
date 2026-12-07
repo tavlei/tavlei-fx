@@ -2,8 +2,8 @@
 // light breeze. Each leaf is a code-drawn tumbling-leaf flipbook (tools/textures/procedural/leaf_tumble.py: a grey
 // lit leaf with midrib, veins and a paler back that turns in the plane and flips edge-on and back, 64 frames per
 // loop), tinted by the emitter: muted olive and yellow-green, with a few dry ochre leaves. Three depths: a far sheet
-// of small, faint, slower leaves over the whole frame, the mid leaves (two leaf shapes, the body) and a few
-// large near leaves passing fast close to the camera (darker). Each leaf has a dark core and lit, lighter edges. Rare pale pollen motes drift between them.
+// of small, darker, greyer, slower leaves (depth) over the whole frame, the mid leaves (two leaf shapes, the body) and a few
+// large near leaves passing fast close to the camera (richest green). Each leaf has a dark core and a lit band inside a dark margin. Rare pale pollen motes drift between them.
 // Motion: a breeze to the right, a slow fall and a strong slow noise, so each leaf sways and lifts unevenly; one
 // gust per loop builds and releases (the far sheet speeds up, a flurry of larger fast leaves and faint dust streaks
 // sweep through); far, mid and
@@ -16,11 +16,11 @@ import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** Muted leaf tints (the nature ramp #0c2810 .. #f0ffd8 desaturated toward real foliage). */
-const OLIVE = '#6e8c3a';
+const OLIVE = '#6a9c2e';
 const YELLOW = '#9aa64a';
 const OCHRE = '#b08240';
-const FAR = '#7e9c64';
-const NEAR = '#58763a';
+const FAR = '#454e3c';
+const NEAR = '#3c7420';
 const POLLEN = '#b4a064';
 
 const INTRO = 0.6;
@@ -117,6 +117,16 @@ const emitters: Emitter[] = [
     maxParticles: 5, lifetime: [0.5, 0.68], speed: [0, 0.2], size: [0.3, 0.4], sizeOverLifetime: TURN, rotation: [0, 360],
     shape: { type: 'sphere', radius: 2.2 }, space: 'world', velocity: [3, -0.45, 0], noise: GUST,
     colorOverLifetime: fadeLine(i % 2 ? YELLOW : OLIVE, 1), textureSheet: tumble(40),
+    render: { mode: 'billboard', texture: LEAF(i % 2 ? 'b' : 'a'), blend: 'alpha', intensity: 1, material: 'leaf' },
+  })),
+  // The eddy: a weaker second swirl late in each loop (after mid-loop, gone before the loop ends), a loose cluster of
+  // leaves turning in a strong noise, so the field is not even between gusts.
+  ...[[2.35, 2], [2.55, 3], [2.75, 3], [2.95, 2]].map(([time, count], i): Emitter => ({
+    id: `eddy_${i}`, phase: 'loop', anchor: 'source', loop: true, rate: 0, bursts: [{ time, count }],
+    maxParticles: 3, lifetime: [0.6, 0.8], speed: [0.2, 0.6], size: [0.24, 0.3], sizeOverLifetime: TURN, rotation: [0, 360],
+    shape: { type: 'sphere', radius: 1.1 }, space: 'world', velocity: [1.3, 0.25, 0],
+    noise: { strength: 1.6, frequency: 1.1, scrollSpeed: 0.8, octaves: 2 },
+    colorOverLifetime: fadeLine(i % 2 ? OCHRE : OLIVE, 1), textureSheet: tumble(32),
     render: { mode: 'billboard', texture: LEAF(i % 2 ? 'b' : 'a'), blend: 'alpha', intensity: 1, material: 'leaf' },
   })),
   // Gust dust: faint pale streaks swept along with the gust, thickest at its peak, all gone before mid-loop.

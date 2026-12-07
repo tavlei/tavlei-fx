@@ -1,7 +1,8 @@
 """Procedural looping far-leaf sheet for weather/leaves realistic (no AI, deterministic, Pillow only).
 
 One 8 x 8 flipbook (cells of 256 px) of many small, slightly blurred distant leaves drifting right and down over a
-square billboard, slowly, with one gust per loop that builds and releases. Time is periodic: each leaf lives half a loop at a fixed phase, turns into view, drifts with a sway
+square billboard, slowly, with one gust per loop that builds and releases and a
+weaker second one. Time is periodic: each leaf lives half a loop at a fixed phase, turns into view, drifts with a sway
 while it tumbles (in-plane turn + edge-on squash) and turns away again, so frame 63 runs on into frame 0 with no seam.
 Leaves only fill the part of the square the default rig camera sees (the upper 70 % plus a margin, the billboard is centred on
 the effect's anchor below the view centre). Grey values only: the hue comes from the emitter.
@@ -29,15 +30,21 @@ GUST_PEAK = 0.28  # loop share where the gust blows hardest; the particle gusts 
 OUT = Path(__file__).resolve().parents[3] / "textures" / "procedural"
 
 
+GUSTS = ((GUST, GUST_PEAK), (0.6, 0.74))  # (strength, peak): the main gust and a weaker second one (an eddy)
+
+
 def drift(t: float) -> float:
-    """Wind travel up to loop time t (unwrapped): speed 1 + GUST * (1 - cos) builds to a peak and releases,
-    and drift(t + 1) = drift(t) + 1 + GUST, so every frame repeats one loop later."""
-    p = t - GUST_PEAK + 0.5
-    return t + GUST * (p - math.sin(2 * math.pi * p) / (2 * math.pi))
+    """Wind travel up to loop time t (unwrapped): each gust's speed g * (1 - cos) builds to a peak and releases,
+    and drift(t + 1) = drift(t) + 1 + the gust strengths, so every frame repeats one loop later."""
+    out = t
+    for g, peak in GUSTS:
+        p = t - peak + 0.5
+        out += g * (p - math.sin(2 * math.pi * p) / (2 * math.pi))
+    return out
 
 
 def gust(t: float) -> float:
-    return GUST * (1 - math.cos(2 * math.pi * (t - GUST_PEAK + 0.5))) / 2  # 0 calm .. GUST at the peak
+    return sum(g * (1 - math.cos(2 * math.pi * (t - peak + 0.5))) / 2 for g, peak in GUSTS)  # 0 calm .. g at a peak
 
 
 def main() -> None:
