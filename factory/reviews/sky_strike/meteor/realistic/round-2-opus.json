@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:57:47.203Z",
+  "critic": "opus",
+  "fxHash": "6ae21d259e19a6496603413815202b5ed3d92df3c644d68233ef1f8fd1f13f3b",
+  "key": {
+    "id": "sky_strike/meteor",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/meteor",
+    "fixes": [
+      {
+        "change": "replace the single heart-shaped plume sprite with several overlapping, noise-eroded smoke flipbooks that rise and spread, so there is no hard silhouette and no shape swap between frames 9 and 10",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "swap the thin curved blades for angular rock chips (rock_chips) thrown up at about 45 deg that fall back under gravity and land",
+        "criterion": "style_fidelity",
+        "layer": "debris"
+      },
+      {
+        "change": "replace the flat dust plates at the base with a low, rolling dust skirt (dust_kick_r6) that spreads along the ground",
+        "criterion": "layering_richness",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The build-up glow, the meteor head with sparks and the white impact bloom are good (frames 1-5), and the fireball in frame 6 has embers inside soot. The smoke plume after it is one rigid heart-shaped cut-out with a hard, crisp silhouette that just grows (frames 7-9, a solid black heart on the light sheet), then swaps abruptly to soft smoke of a different shape (frames 9-10). The debris is thin grass-blade arcs (frames 6-8) and the dust at the base is flat plates (frames 7-9).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

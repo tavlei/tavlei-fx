@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:57:51.285Z",
+  "critic": "opus",
+  "fxHash": "ba0484780c3ed3f677efb9cf58da07cb533488e8ff7170c2572da4410f14393a",
+  "key": {
+    "id": "zone/puddle",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/puddle",
+    "fixes": [
+      {
+        "change": "replace the lip-shaped base with an irregular, noise-edged liquid decal whose reflection highlight moves and breaks up; no single horizontal bar",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      },
+      {
+        "change": "liquid elements: add slow ripples, small bubbles or drips that are not perfect circles; fire: spread the flames across the whole pool at varied heights",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "lighten the poison and nature bases and add value variation so they are not dark blobs on the light background",
+        "criterion": "value_colour",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "The flames are now a real flipbook fire (frames 3-11), but they sit as one dense clump over half of a base that is a smooth, lip-shaped blob with a single horizontal highlight bar (frames 2-11), which looks like a sticker. The water, ice and poison variants are the same rigid lip shape, with no ripple, flow or bubble motion (frames 2-11), and on the light sheet the poison and nature bases are dark olive blobs (frames 2-11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

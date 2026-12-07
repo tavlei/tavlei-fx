@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:34:52.864Z",
+  "critic": "opus",
+  "fxHash": "afd449288669ec772d43ffc7379ff0f85bfee58769d04eabae68c3877f15e91a",
+  "key": {
+    "id": "zone/puddle",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/puddle",
+    "fixes": [
+      {
+        "change": "replace the flame sprites with a low, licking flame flipbook (flame loop) in blackbody colours, and give the base a surface sheet with noise erosion and depth fade instead of stacked dark blobs",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "keep the smoke as one rising mass that fades smoothly; no separate round blobs in frames 10-11",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "water/poison: replace the circle swirl rings with soft ripples or bubbles that are not perfect circles; lighten the base on the light background",
+        "criterion": "value_colour",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.2,
+    "notes": "The fire puddle is a flat stack of overlapping dark blobs, which shows on the light sheet as a brown-grey smudge (frames 2-11), with small toon-shaped flame sprites on top (frames 3-9). The smoke separates into round blobs (frames 10-11). The water and poison elements show a flat colour disc with circle swirls that read as gamey rings (frames 6-10).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 4,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
