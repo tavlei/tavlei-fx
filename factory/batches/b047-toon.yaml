@@ -33,8 +33,8 @@ jobs:
       id: impact/armored
       style: toon
     renderedHash: 740cb91a764f0300fa02ccf5d3e50c118d5abea47b235dd78e29e9727c064ef2
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - impact/backstab:physical:toon:damage
       - impact/backstab:dark:toon:damage
@@ -99,8 +99,8 @@ jobs:
       id: impact/bite
       style: toon
     renderedHash: 7200e28071f845135ff06250e60afe5b41584da7ecb92dabae369bfc2e19a90d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - impact/counter:physical:toon:damage
       - impact/counter:lightning:toon:damage
@@ -197,8 +197,8 @@ jobs:
       id: impact/punch
       style: toon
     renderedHash: 40acf1afb24ab45e5865934a41e2abecc679e90f95177ca240e6409cbbe65460
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - explosion/cluster:fire:toon:damage
       - explosion/cluster:physical:toon:damage

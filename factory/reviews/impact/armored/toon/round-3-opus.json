@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:39:55.945Z",
+  "critic": "opus",
+  "fxHash": "740cb91a764f0300fa02ccf5d3e50c118d5abea47b235dd78e29e9727c064ef2",
+  "key": {
+    "id": "impact/armored",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/armored",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-2 briefs met. The flower core is replaced by a bold angular 4-point clang flash (frames 2-4) with outlined pentagon chips. The smoke in frames 6-11 is now a mid grey below the core value, and the sparks in frames 5-7 are thicker tapered shards. The white flash holds for 3 frames (2-4), which is long but reads as a hard metal clang.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
