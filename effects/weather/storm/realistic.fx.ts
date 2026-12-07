@@ -27,6 +27,8 @@ const END = 5.2;
 /** Lightning times inside the loop period (s from the loop start): the cloud flicker, then the bolt. */
 const FLICKER_AT = 0.9;
 const BOLT_AT = 2.18;
+/** A second, distant strike late in the loop: smaller, fainter, far back at the left (rhythm: near crack, far echo). */
+const FAR_BOLT_AT = 3.45;
 /** Driving rain: strong wind to the right (m/s). */
 const FALL: [number, number, number] = [2.6, -8, 0];
 const HIT = { plane: 'ground' as const, bounce: 0, dampen: 1, lifetimeLoss: 1 };
@@ -73,6 +75,7 @@ const flash = (id: string, o: Partial<Emitter> & Pick<Emitter, 'lifetime' | 'siz
 const FLICKER_POS: [number, number, number] = [-1.3, 1.7, -2.5];
 const BOLT_POS: [number, number, number] = [0.9, -0.97, -0.4];
 const BOLT_FOOT: [number, number, number] = [0.9, -1, -0.4];
+const FAR_BOLT_POS: [number, number, number] = [-1.7, -0.98, -3.2];
 /** How long the bolt burns (s): two to three rendered frames. Its width and length (stretch, m per m/s). */
 const STRIKE = 1.2;
 const BOLT_W = 1.3;
@@ -134,6 +137,44 @@ const emitters: Emitter[] = [
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.5 },
     colorOverLifetime: g([0, L[4], 1], [0.5, L[3], 0.9], [1, L[2], 0]),
     render: { mode: 'stretched', stretch: 0.03, texture: 'spark', blend: 'additive', intensity: 2, order: 1 },
+  },
+  // Ground flash: where the bolt lands, the wet ground lit for a few frames, a wide faint glow lying on the ground
+  // (soft and low, never a white disc), pulsing with the bolt.
+  carrier('bolt_ground', BOLT_AT, BOLT_FOOT, ['ground_lit']),
+  flash('ground_lit', {
+    lifetime: 0.9, size: 2.6, sizeOverLifetime: [[0, 0.7], [0.15, 1], [1, 1.1]],
+    colorOverLifetime: g([0, L[3], 0.4], [0.1, L[2], 0.3], [0.2, L[2], 0.12], [0.3, L[2], 0.32], [0.62, L[1], 0.1], [0.72, L[2], 0.22], [1, L[1], 0]),
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1, order: 0 },
+  }),
+  // Far strike: a smaller, fainter bolt far back at the left, one flicker, so the two strikes differ in scale and place.
+  carrier('far_bolt_at', FAR_BOLT_AT, FAR_BOLT_POS, ['far_bolt_rim', 'far_bolt']),
+  flash('far_bolt_rim', {
+    lifetime: 0.7, size: 0.7, velocity: [-0.05, -1, 0],
+    colorOverLifetime: g([0, RIM, 0.6], [0.2, RIM, 0.25], [0.35, RIM, 0.6], [1, RIM, 0]),
+    textureSheet: { cols: 1, rows: 2, mode: 'fps', fps: 0.001 },
+    render: { mode: 'stretched', stretch: 3.6, texture: BOLT_RIM, blend: 'alpha', intensity: 1, order: -1 },
+  }),
+  flash('far_bolt', {
+    lifetime: 0.7, size: 0.7, velocity: [-0.05, -1, 0],
+    colorOverLifetime: g([0, L[3], 0.75], [0.2, L[2], 0.3], [0.35, L[3], 0.7], [1, L[2], 0]),
+    textureSheet: { cols: 1, rows: 2, mode: 'fps', fps: 0.001 },
+    render: { mode: 'stretched', stretch: 3.6, texture: BOLT, blend: 'additive', intensity: 1.4, order: -1 },
+  }),
+  // Splashes: rain hitting the ground. Invisible drops fall onto the ground plane; each one's death throws a tiny crown
+  // of short droplet streaks that arc up and drop back, so the ground under the storm is alive.
+  ...both({
+    id: 'drop', anchor: 'source', loop: true, rate: 90, bursts: [], maxParticles: 120, lifetime: [1.2, 1.2], speed: 0,
+    size: 0.01, shape: { type: 'sphere', radius: 3 }, space: 'world', velocity: [0, -9, 0], collision: HIT,
+    colorOverLifetime: g([0, RAIN, 0], [1, RAIN, 0]),
+    subEmitters: [{ trigger: 'death', emitter: 'splash' }],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+  }, 60),
+  {
+    id: 'splash', sub: true, anchor: 'source', loop: false, rate: 0, maxParticles: 800,
+    lifetime: [0.2, 0.32], speed: [0.7, 1.5], size: [0.03, 0.04], bursts: [{ time: 0, count: 5 }],
+    shape: { type: 'cone', angle: 35, radius: 0.02 }, space: 'world', velocity: [0.3, 0.4, 0], gravity: 9,
+    colorOverLifetime: g([0, '#5a6e84', 0.95], [0.6, '#4a5e74', 0.75], [1, '#4a5e74', 0]),
+    render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1 },
   },
   // Mid volume: the body of the driving rain, around the target.
   ...both(rain('mid', {
