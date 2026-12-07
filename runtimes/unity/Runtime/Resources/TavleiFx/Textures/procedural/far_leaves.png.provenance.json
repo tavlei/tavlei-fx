@@ -1,0 +1,20 @@
+{
+  "asset": "far_leaves.png",
+  "kind": "procedural flipbook (code-drawn looping sheet of distant tumbling leaves, grey values, tinted by the emitter)",
+  "generator": {
+    "script": "tools/textures/procedural/far_leaves.py",
+    "tool": "Python + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 256,
+    "loop": true,
+    "alpha": "straight"
+  },
+  "sha256": "b9c5867584957ec2a55bf64e159074cd5fd5468227861763f4ba72c1b10af81a"
+}

@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:04:29.299Z",
+  "critic": "opus",
+  "fxHash": "a9da585938650740827e28af68fb44a2ff531b0f85eeae7703d70158e5e9c580",
+  "key": {
+    "id": "vortex/whirlpool",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/whirlpool",
+    "fixes": [
+      {
+        "change": "Replace the evenly spaced, equal-width white spiral arms (f2-f10 read as a galaxy/hypnotic spiral) with irregular foam streaks: vary width, brightness and length per arm, break them up with noise, and darken the funnel throat so value falls toward the centre.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Outro: the disc shrinks in f11 and is gone in f12 while the droplet spray hangs alone in an arch; sink/fade the surface over 2-3 frames and let the spray fall under gravity instead of popping the disc.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Add a low lit spray/mist layer riding the rim flow and a few tangential droplet streaks thrown off the rim; the sparse vertical streaks (f2-f10) do not follow the rotation.",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "Reads clearly as a whirlpool at f2-f10 on both backgrounds, but the arms are uniform, mirror-regular stripes on a flat disc, more stylised galaxy than water. Intro pops from a small disc with a ring of dots (f1) and the outro removes the disc between f11 and f12, leaving droplets hanging.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "natural irregular forms, no perfect symmetry",
+        "ok": false
+      },
+      {
+        "check": "smoke/mist lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
