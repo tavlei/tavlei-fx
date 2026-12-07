@@ -24,7 +24,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 9.86% on light vs 9.69% on dark (need >=
+      - detail: "peak frame_05.png: coverage 9.61% on light vs 9.58% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -32,9 +32,9 @@ jobs:
     key:
       id: explosion/shrapnel
       style: toon
-    renderedHash: 9dc4674a09bba0d7fb0e9369fac7b325403a5d7db78e04304b55ca2044d9de5d
+    renderedHash: 2abb1ad934bdd7b46e3e49ae025e43f5f4fa2e6aa98f0ea70acbc28f7e246eff
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - slash/cleave:fire:toon:damage
       - slash/cleave:physical:toon:damage
@@ -287,7 +287,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 2.03% on light vs 1.85% on dark (need >=
+      - detail: "peak frame_06.png: coverage 2.13% on light vs 1.89% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -295,9 +295,9 @@ jobs:
     key:
       id: projectile/spread
       style: toon
-    renderedHash: cb4c6494218e9a23d3949412ec8f4c128a8376e97c3897197c5004c2b02ae653
+    renderedHash: fb7bb6fa6baaf3ea7ee5d3cbc2b7ff00ff66b57ab2dbe82a18bf59baaa6764fc
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - projectile/boomerang:physical:toon:damage
       - projectile/boomerang:wind:toon:damage

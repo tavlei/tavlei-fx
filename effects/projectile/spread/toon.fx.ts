@@ -165,7 +165,9 @@ const emitters: Emitter[] = [
   ...PELLETS.flatMap((_, i) => [
     pelletBand(i, `pellet_outline_${i}`, 0.27, disc(2)),
     pelletBand(i, `pellet_${i}`, 0.2, disc(2)),
-    pelletBand(i, `pellet_hot_${i}`, 0.1, disc(2), { subEmitters: HIT_SUBS }),
+    // The heart dies ~2 sim steps before the outline and body, so its hit star is already up over the head when the
+    // head goes: no frame shows a pellet gone before its hit.
+    pelletBand(i, `pellet_hot_${i}`, 0.1, disc(2), { subEmitters: HIT_SUBS, lifetime: FLIGHT - 0.035 }),
   ]),
   {
     // Muzzle blast: an outlined four-point star at the hand, popping past full size.
@@ -182,13 +184,13 @@ const emitters: Emitter[] = [
     // Each pellet's landing: a small outlined four-point spark, past full size and gone in ~3 frames.
     id: 'hit_back', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 8, lifetime: 0.16, speed: 0, size: 0.5,
     rotation: 15, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.65, 0.85], [1, 0]],
+    sizeOverLifetime: [[0, 0.9], [0.25, 1.2], [0.65, 0.85], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
   },
   {
     id: 'hit', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 8, lifetime: 0.16, speed: 0, size: 0.37,
     rotation: 15, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.65, 0.85], [1, 0]],
+    sizeOverLifetime: [[0, 0.9], [0.25, 1.2], [0.65, 0.85], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
   },
 ];

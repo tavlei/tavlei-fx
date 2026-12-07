@@ -503917,35 +503917,179 @@ export const effects: Record<string, unknown> = {
     "elements": {
       "physical": {
         "gradients": {
-          "chunks": [
+          "chunks_0": [
             {
               "a": 1,
-              "color": "#e0d4c4",
+              "color": "#d8ccbc",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#e0d4c4",
-              "t": 0.35
+              "color": "#d8ccbc",
+              "t": 0.3
             },
             {
               "a": 1,
-              "color": "#b0a294",
-              "t": 0.35
+              "color": "#a8988a",
+              "t": 0.3
             },
             {
               "a": 1,
-              "color": "#b0a294",
-              "t": 0.75
-            },
-            {
-              "a": 1,
-              "color": "#6e5a4a",
-              "t": 0.75
+              "color": "#a8988a",
+              "t": 0.65
             },
             {
               "a": 1,
               "color": "#6e5a4a",
+              "t": 0.65
+            },
+            {
+              "a": 1,
+              "color": "#6e5a4a",
+              "t": 1
+            }
+          ],
+          "chunks_1": [
+            {
+              "a": 1,
+              "color": "#d8ccbc",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d8ccbc",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#a8988a",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#a8988a",
+              "t": 0.65
+            },
+            {
+              "a": 1,
+              "color": "#6e5a4a",
+              "t": 0.65
+            },
+            {
+              "a": 1,
+              "color": "#6e5a4a",
+              "t": 1
+            }
+          ],
+          "chunks_2": [
+            {
+              "a": 1,
+              "color": "#d8ccbc",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d8ccbc",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#a8988a",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#a8988a",
+              "t": 0.65
+            },
+            {
+              "a": 1,
+              "color": "#6e5a4a",
+              "t": 0.65
+            },
+            {
+              "a": 1,
+              "color": "#6e5a4a",
+              "t": 1
+            }
+          ],
+          "chunks_3": [
+            {
+              "a": 1,
+              "color": "#d8ccbc",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d8ccbc",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#a8988a",
+              "t": 0.3
+            },
+            {
+              "a": 1,
+              "color": "#a8988a",
+              "t": 0.65
+            },
+            {
+              "a": 1,
+              "color": "#6e5a4a",
+              "t": 0.65
+            },
+            {
+              "a": 1,
+              "color": "#6e5a4a",
+              "t": 1
+            }
+          ],
+          "chunks_outline_0": [
+            {
+              "a": 1,
+              "color": "#2a2420",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#2a2420",
+              "t": 1
+            }
+          ],
+          "chunks_outline_1": [
+            {
+              "a": 1,
+              "color": "#2a2420",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#2a2420",
+              "t": 1
+            }
+          ],
+          "chunks_outline_2": [
+            {
+              "a": 1,
+              "color": "#2a2420",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#2a2420",
+              "t": 1
+            }
+          ],
+          "chunks_outline_3": [
+            {
+              "a": 1,
+              "color": "#2a2420",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#2a2420",
               "t": 1
             }
           ],
@@ -504352,22 +504496,22 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#f2c98a",
-              "t": 0.35
+              "t": 0.25
             },
             {
               "a": 1,
               "color": "#c88a4a",
-              "t": 0.35
+              "t": 0.25
             },
             {
               "a": 1,
               "color": "#c88a4a",
-              "t": 0.7
+              "t": 0.5
             },
             {
               "a": 1,
               "color": "#6e5a4a",
-              "t": 0.7
+              "t": 0.5
             },
             {
               "a": 1,
@@ -505612,7 +505756,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "ring_outline",
-        "lifetime": 0.36,
+        "lifetime": 0.5,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -505633,16 +505777,20 @@ export const effects: Record<string, unknown> = {
             0.2
           ],
           [
-            0.2,
+            0.14,
             0.8
           ],
           [
-            0.6,
+            0.45,
             1.05
           ],
           [
+            0.7,
+            0.85
+          ],
+          [
             1,
-            0.95
+            0
           ]
         ],
         "space": "world",
@@ -505665,22 +505813,22 @@ export const effects: Record<string, unknown> = {
           {
             "a": 1,
             "color": "#f2c98a",
-            "t": 0.35
+            "t": 0.25
           },
           {
             "a": 1,
             "color": "#c88a4a",
-            "t": 0.35
+            "t": 0.25
           },
           {
             "a": 1,
             "color": "#c88a4a",
-            "t": 0.7
+            "t": 0.5
           },
           {
             "a": 1,
             "color": "#6e5a4a",
-            "t": 0.7
+            "t": 0.5
           },
           {
             "a": 1,
@@ -505689,7 +505837,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "ring",
-        "lifetime": 0.36,
+        "lifetime": 0.5,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -505710,16 +505858,20 @@ export const effects: Record<string, unknown> = {
             0.2
           ],
           [
-            0.2,
+            0.14,
             0.8
           ],
           [
-            0.6,
+            0.45,
             1.05
           ],
           [
+            0.7,
+            0.85
+          ],
+          [
             1,
-            0.95
+            0
           ]
         ],
         "space": "world",
@@ -505729,7 +505881,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "target",
         "bursts": [
           {
-            "count": 6,
+            "count": 1,
             "time": 0
           }
         ],
@@ -505742,28 +505894,111 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#e0d4c4",
+            "color": "#2a2420",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#e0d4c4",
-            "t": 0.35
+            "color": "#2a2420",
+            "t": 1
+          }
+        ],
+        "gravity": 6,
+        "id": "chunks_outline_0",
+        "lifetime": 1,
+        "loop": false,
+        "maxParticles": 1,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "cull": "none",
+          "intensity": 1,
+          "mesh": {
+            "procedural": "quad"
+          },
+          "mode": "mesh",
+          "order": -1,
+          "texture": "star"
+        },
+        "rotation3d": [
+          20,
+          40,
+          10
+        ],
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.56,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.6
+          ],
+          [
+            0.08,
+            1.1
+          ],
+          [
+            0.2,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          -1.9,
+          3.1,
+          0.3
+        ]
+      },
+      {
+        "anchor": "target",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0.3,
+          "dampen": 0.5,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#d8ccbc",
+            "t": 0
           },
           {
             "a": 1,
-            "color": "#b0a294",
-            "t": 0.35
+            "color": "#d8ccbc",
+            "t": 0.3
           },
           {
             "a": 1,
-            "color": "#b0a294",
-            "t": 0.75
+            "color": "#a8988a",
+            "t": 0.3
+          },
+          {
+            "a": 1,
+            "color": "#a8988a",
+            "t": 0.65
           },
           {
             "a": 1,
             "color": "#6e5a4a",
-            "t": 0.75
+            "t": 0.65
           },
           {
             "a": 1,
@@ -505772,13 +506007,10 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "gravity": 6,
-        "id": "chunks",
-        "lifetime": [
-          0.95,
-          1.1
-        ],
+        "id": "chunks_0",
+        "lifetime": 1,
         "loop": false,
-        "maxParticles": 10,
+        "maxParticles": 1,
         "phase": "impact",
         "rate": 0,
         "render": {
@@ -505792,34 +506024,29 @@ export const effects: Record<string, unknown> = {
           "texture": "star"
         },
         "rotation3d": [
-          [
-            0,
-            180
-          ],
-          [
-            0,
-            180
-          ],
-          [
-            0,
-            180
-          ]
+          20,
+          40,
+          10
         ],
         "shape": {
-          "radius": 0.15,
-          "type": "sphere"
+          "type": "point"
         },
-        "size": [
-          0.42,
-          0.52
-        ],
+        "size": 0.4,
         "sizeOverLifetime": [
           [
             0,
+            0.6
+          ],
+          [
+            0.08,
+            1.1
+          ],
+          [
+            0.2,
             1
           ],
           [
-            0.85,
+            0.8,
             1
           ],
           [
@@ -505828,14 +506055,566 @@ export const effects: Record<string, unknown> = {
           ]
         ],
         "space": "world",
-        "speed": [
-          2.2,
-          2.8
-        ],
+        "speed": 0,
         "velocity": [
-          0,
-          2.4,
-          0
+          -1.9,
+          3.1,
+          0.3
+        ]
+      },
+      {
+        "anchor": "target",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0.3,
+          "dampen": 0.5,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#2a2420",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#2a2420",
+            "t": 1
+          }
+        ],
+        "gravity": 6,
+        "id": "chunks_outline_1",
+        "lifetime": 1.05,
+        "loop": false,
+        "maxParticles": 1,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "cull": "none",
+          "intensity": 1,
+          "mesh": {
+            "procedural": "quad"
+          },
+          "mode": "mesh",
+          "order": -1,
+          "texture": "star"
+        },
+        "rotation3d": [
+          60,
+          10,
+          35
+        ],
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.56,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.6
+          ],
+          [
+            0.08,
+            1.1
+          ],
+          [
+            0.2,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          1.8,
+          3.4,
+          -0.2
+        ]
+      },
+      {
+        "anchor": "target",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0.3,
+          "dampen": 0.5,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#d8ccbc",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d8ccbc",
+            "t": 0.3
+          },
+          {
+            "a": 1,
+            "color": "#a8988a",
+            "t": 0.3
+          },
+          {
+            "a": 1,
+            "color": "#a8988a",
+            "t": 0.65
+          },
+          {
+            "a": 1,
+            "color": "#6e5a4a",
+            "t": 0.65
+          },
+          {
+            "a": 1,
+            "color": "#6e5a4a",
+            "t": 1
+          }
+        ],
+        "gravity": 6,
+        "id": "chunks_1",
+        "lifetime": 1.05,
+        "loop": false,
+        "maxParticles": 1,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "cull": "none",
+          "intensity": 1,
+          "mesh": {
+            "procedural": "quad"
+          },
+          "mode": "mesh",
+          "texture": "star"
+        },
+        "rotation3d": [
+          60,
+          10,
+          35
+        ],
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.4,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.6
+          ],
+          [
+            0.08,
+            1.1
+          ],
+          [
+            0.2,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          1.8,
+          3.4,
+          -0.2
+        ]
+      },
+      {
+        "anchor": "target",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0.3,
+          "dampen": 0.5,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#2a2420",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#2a2420",
+            "t": 1
+          }
+        ],
+        "gravity": 6,
+        "id": "chunks_outline_2",
+        "lifetime": 1.1,
+        "loop": false,
+        "maxParticles": 1,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "cull": "none",
+          "intensity": 1,
+          "mesh": {
+            "procedural": "quad"
+          },
+          "mode": "mesh",
+          "order": -1,
+          "texture": "star"
+        },
+        "rotation3d": [
+          35,
+          70,
+          5
+        ],
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.56,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.6
+          ],
+          [
+            0.08,
+            1.1
+          ],
+          [
+            0.2,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          -1,
+          3.9,
+          -0.5
+        ]
+      },
+      {
+        "anchor": "target",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0.3,
+          "dampen": 0.5,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#d8ccbc",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d8ccbc",
+            "t": 0.3
+          },
+          {
+            "a": 1,
+            "color": "#a8988a",
+            "t": 0.3
+          },
+          {
+            "a": 1,
+            "color": "#a8988a",
+            "t": 0.65
+          },
+          {
+            "a": 1,
+            "color": "#6e5a4a",
+            "t": 0.65
+          },
+          {
+            "a": 1,
+            "color": "#6e5a4a",
+            "t": 1
+          }
+        ],
+        "gravity": 6,
+        "id": "chunks_2",
+        "lifetime": 1.1,
+        "loop": false,
+        "maxParticles": 1,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "cull": "none",
+          "intensity": 1,
+          "mesh": {
+            "procedural": "quad"
+          },
+          "mode": "mesh",
+          "texture": "star"
+        },
+        "rotation3d": [
+          35,
+          70,
+          5
+        ],
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.4,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.6
+          ],
+          [
+            0.08,
+            1.1
+          ],
+          [
+            0.2,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          -1,
+          3.9,
+          -0.5
+        ]
+      },
+      {
+        "anchor": "target",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0.3,
+          "dampen": 0.5,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#2a2420",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#2a2420",
+            "t": 1
+          }
+        ],
+        "gravity": 6,
+        "id": "chunks_outline_3",
+        "lifetime": 1,
+        "loop": false,
+        "maxParticles": 1,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "cull": "none",
+          "intensity": 1,
+          "mesh": {
+            "procedural": "quad"
+          },
+          "mode": "mesh",
+          "order": -1,
+          "texture": "star"
+        },
+        "rotation3d": [
+          10,
+          25,
+          60
+        ],
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.56,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.6
+          ],
+          [
+            0.08,
+            1.1
+          ],
+          [
+            0.2,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          1.1,
+          3.6,
+          0.6
+        ]
+      },
+      {
+        "anchor": "target",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0.3,
+          "dampen": 0.5,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#d8ccbc",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d8ccbc",
+            "t": 0.3
+          },
+          {
+            "a": 1,
+            "color": "#a8988a",
+            "t": 0.3
+          },
+          {
+            "a": 1,
+            "color": "#a8988a",
+            "t": 0.65
+          },
+          {
+            "a": 1,
+            "color": "#6e5a4a",
+            "t": 0.65
+          },
+          {
+            "a": 1,
+            "color": "#6e5a4a",
+            "t": 1
+          }
+        ],
+        "gravity": 6,
+        "id": "chunks_3",
+        "lifetime": 1,
+        "loop": false,
+        "maxParticles": 1,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "cull": "none",
+          "intensity": 1,
+          "mesh": {
+            "procedural": "quad"
+          },
+          "mode": "mesh",
+          "texture": "star"
+        },
+        "rotation3d": [
+          10,
+          25,
+          60
+        ],
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.4,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.6
+          ],
+          [
+            0.08,
+            1.1
+          ],
+          [
+            0.2,
+            1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          1.1,
+          3.6,
+          0.6
         ]
       },
       {
@@ -506318,8 +507097,8 @@ export const effects: Record<string, unknown> = {
         ],
         "space": "world",
         "speed": [
-          2.8,
-          4
+          2.5,
+          3.5
         ]
       },
       {
@@ -1031146,7 +1031925,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "pellet_hot_0",
-        "lifetime": 0.36,
+        "lifetime": 0.32499999999999996,
         "loop": false,
         "maxParticles": 1,
         "phase": "travel",
@@ -1031384,7 +1032163,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "pellet_hot_1",
-        "lifetime": 0.36,
+        "lifetime": 0.32499999999999996,
         "loop": false,
         "maxParticles": 1,
         "phase": "travel",
@@ -1031622,7 +1032401,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "pellet_hot_2",
-        "lifetime": 0.36,
+        "lifetime": 0.32499999999999996,
         "loop": false,
         "maxParticles": 1,
         "phase": "travel",
@@ -1031860,7 +1032639,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "pellet_hot_3",
-        "lifetime": 0.36,
+        "lifetime": 0.32499999999999996,
         "loop": false,
         "maxParticles": 1,
         "phase": "travel",
@@ -1032098,7 +1032877,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "pellet_hot_4",
-        "lifetime": 0.36,
+        "lifetime": 0.32499999999999996,
         "loop": false,
         "maxParticles": 1,
         "phase": "travel",
@@ -1032354,7 +1033133,7 @@ export const effects: Record<string, unknown> = {
         "sizeOverLifetime": [
           [
             0,
-            0.5
+            0.9
           ],
           [
             0.25,
@@ -1032423,7 +1033202,7 @@ export const effects: Record<string, unknown> = {
         "sizeOverLifetime": [
           [
             0,
-            0.5
+            0.9
           ],
           [
             0.25,

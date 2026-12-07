@@ -4260,7 +4260,7 @@
         }
       ],
       "id": "pellet_hot_0",
-      "lifetime": 0.36,
+      "lifetime": 0.32499999999999996,
       "loop": false,
       "maxParticles": 1,
       "phase": "travel",
@@ -4498,7 +4498,7 @@
         }
       ],
       "id": "pellet_hot_1",
-      "lifetime": 0.36,
+      "lifetime": 0.32499999999999996,
       "loop": false,
       "maxParticles": 1,
       "phase": "travel",
@@ -4736,7 +4736,7 @@
         }
       ],
       "id": "pellet_hot_2",
-      "lifetime": 0.36,
+      "lifetime": 0.32499999999999996,
       "loop": false,
       "maxParticles": 1,
       "phase": "travel",
@@ -4974,7 +4974,7 @@
         }
       ],
       "id": "pellet_hot_3",
-      "lifetime": 0.36,
+      "lifetime": 0.32499999999999996,
       "loop": false,
       "maxParticles": 1,
       "phase": "travel",
@@ -5212,7 +5212,7 @@
         }
       ],
       "id": "pellet_hot_4",
-      "lifetime": 0.36,
+      "lifetime": 0.32499999999999996,
       "loop": false,
       "maxParticles": 1,
       "phase": "travel",
@@ -5468,7 +5468,7 @@
       "sizeOverLifetime": [
         [
           0,
-          0.5
+          0.9
         ],
         [
           0.25,
@@ -5537,7 +5537,7 @@
       "sizeOverLifetime": [
         [
           0,
-          0.5
+          0.9
         ],
         [
           0.25,
