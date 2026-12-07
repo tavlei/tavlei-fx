@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:13:08.235Z",
+  "critic": "opus",
+  "fxHash": "1ecb768d0187a701e69cd7a189f3be35d3d908c50610c032e500cd55e9963638",
+  "key": {
+    "id": "environment_loop/dust_motes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/dust_motes",
+    "fixes": [
+      {
+        "change": "Light sheet, all frames: the light shaft disappears completely and only the mote outlines remain; give the shaft a visible flat band on light (warm tint at higher alpha per the light-bg alpha rule) or a dark edge band.",
+        "criterion": "readability",
+        "layer": "glow"
+      },
+      {
+        "change": "Light sheet, all frames: motes read as hollow grey circles because their white fill vanishes; give motes a warm mid-value fill so they read as filled dots on both backgrounds.",
+        "criterion": "readability",
+        "layer": "sparks"
+      },
+      {
+        "change": "Frames 1,5,6,11: many 1-2 px dots read as specks; set a minimum mote size near the current small motes and drop the tiniest ones.",
+        "criterion": "technical",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6,
+    "notes": "On dark the shaft and motes read, with sparkles in 2 and 7. On light the shaft is gone and the motes are hollow circles in every frame. Many 1-2 px specks (1,5,6,11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

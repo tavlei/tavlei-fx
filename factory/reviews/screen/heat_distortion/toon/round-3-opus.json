@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:59:04.874Z",
+  "critic": "opus",
+  "fxHash": "17069fd1e069836f6fc07a11f6ee61cac8c4462905a8487b74dd14cffe3e5a6f",
+  "key": {
+    "id": "screen/heat_distortion",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/heat_distortion",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The flame frame now retracts over 10-12 instead of in one step, and the heat lines keep a dark rust band on light (6-12). The banded frame and bottom tongues read on both backgrounds in 2-10. Minor: the corner flames appear at full size in 2 and there are a few 2 px heat-line starts in 3.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:30:39.461Z",
+  "critic": "opus",
+  "fxHash": "528cf85ff8bb5b15bbc4c2015c186c2649230d56f5b0da85052aa7dafc80fd5d",
+  "key": {
+    "id": "level_up/skill_unlock",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "level_up/skill_unlock",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Anticipation ring (frames 1-4), icon burst (5-6) and the big ring now widening and fading over frames 6-8 read on both backgrounds and both elements. Frame 8 ring is soft-edged on light, minor.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

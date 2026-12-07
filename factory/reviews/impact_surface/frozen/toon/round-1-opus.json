@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:06:59.521Z",
+  "critic": "opus",
+  "fxHash": "33999604b0c9370c2f844b6ff9ef6f9906310de21bb1fd3a1e6fa93a3fdb7bd9",
+  "key": {
+    "id": "impact_surface/frozen",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/frozen",
+    "fixes": [
+      {
+        "change": "Neutral element: the white puff cluster in frames 3-6 has no outline and vanishes into the light background (only the dark sparks remain in frame 4); give the puff its own dark outline shell (spec/src/bands.ts capsule/carry) or a mid-grey outer band so it reads on light.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Frame 1 flash is a rounded white square that reads as a UI tile, not an impact; make it a 4-6 point star or round burst matching the star decal of frames 9-12.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.8,
+    "notes": "Ice reads well on both backgrounds (frames 1-12); the neutral element's white puff in frames 3-6 is nearly invisible on light, scored as the worst element. Frame 1 flash is a square tile shape; frames 9-12 decal settles cleanly.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
