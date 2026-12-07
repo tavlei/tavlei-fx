@@ -196,8 +196,8 @@ jobs:
       id: summon/swarm
       style: toon
     renderedHash: 79f3b03ee33ccc8fcd08bbe41031754d5a1df6d60e8863f56f326f3d59a86915
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - weather/petals:nature:toon:idle
     checks:
@@ -227,13 +227,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: weather/petals
       style: toon
     renderedHash: 59811f36d942794ff7da4b329feeb93209f85c3b6e9e41effb01a8d3f13e18ea
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - weather/wind_streaks:wind:toon:idle
     checks:
