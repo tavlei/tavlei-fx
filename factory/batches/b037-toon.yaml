@@ -90,7 +90,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 5.32% on light vs 5.43% on dark (need >=
+      - detail: "peak frame_05.png: coverage 5.40% on light vs 5.46% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -98,9 +98,9 @@ jobs:
     key:
       id: weapon_trail/spark_drag
       style: toon
-    renderedHash: 9fec9a40d4db647d99fa9d7d83d221199d09fd0feb99d0e32d03dce280f40666
+    renderedHash: d7530385224f69b801b130608caffd9913440d012c99e925effce957d701ddf7
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - weapon_trail/motion_blur:physical:toon:basic
       - weapon_trail/motion_blur:wind:toon:basic
@@ -123,7 +123,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 4.73% on light vs 5.58% on dark (need >=
+      - detail: "peak frame_04.png: coverage 2.29% on light vs 2.59% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -131,9 +131,9 @@ jobs:
     key:
       id: weapon_trail/motion_blur
       style: toon
-    renderedHash: 61269a364e76896870548a682dd7f40959d5a3a9b5e0cb765f22259abd98c84e
+    renderedHash: dd85fb8166aa3d44fd8223629ef9c421cf7a043bae556b15a873939f7a63e859
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - cast/ground_gather:fire:toon:basic
       - cast/ground_gather:earth:toon:basic
@@ -156,7 +156,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 17.43% on light vs 14.95% on dark (need >=
+      - detail: "peak frame_03.png: coverage 15.83% on light vs 16.00% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -164,9 +164,9 @@ jobs:
     key:
       id: cast/ground_gather
       style: toon
-    renderedHash: 1cfd93f5671cd3a0a6893f726e5c04496d7467228a0db93b3c374ce5d4e34555
+    renderedHash: f25d63966fac33459238d0fef726f609e0a500fd62792d6e2d16b4d1ff0969d5
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - cast/overhead_orb:fire:toon:basic
       - cast/overhead_orb:lightning:toon:basic
@@ -224,7 +224,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 18.61% on light vs 18.45% on dark (need >=
+      - detail: "peak frame_02.png: coverage 17.81% on light vs 17.98% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -232,9 +232,9 @@ jobs:
     key:
       id: cast/weapon_charge
       style: toon
-    renderedHash: 1b45751c8d6e6170e3e23ef6e2371d11fca11a8b50e9917c02bfdcb34b06b00b
+    renderedHash: 171b67d9cb986cabbeec0f151bdb479f9854cbac5dcd52b3572ef4cebb22f87c
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - sky_strike/airstrike:fire:toon:ultimate
       - sky_strike/airstrike:physical:toon:ultimate
@@ -290,7 +290,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_10.png: coverage 23.09% on light vs 24.44% on dark (need >=
+      - detail: "peak frame_08.png: coverage 25.63% on light vs 25.77% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -298,9 +298,9 @@ jobs:
     key:
       id: sky_strike/arrow_rain
       style: toon
-    renderedHash: d7d8b1f2afed7084df14ef59612c7845b5cbeeba6cafdcd09affd6f2c6f88e61
+    renderedHash: fd5f7fa27c58ac1de0ffb9f01cb69d0c0f62717622adf14a1a092d3d2f5c671c
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - sky_strike/artillery:fire:toon:game_changer
       - sky_strike/artillery:physical:toon:game_changer
@@ -323,7 +323,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 45.64% on light vs 46.17% on dark (need >=
+      - detail: "peak frame_09.png: coverage 36.50% on light vs 36.81% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -331,8 +331,8 @@ jobs:
     key:
       id: sky_strike/artillery
       style: toon
-    renderedHash: d4ea25351f79e1ad4004f88e10d3a56c066cad66ad5f096228a32c5e21b4dee4
+    renderedHash: 0595655ff3a7ec75793c9cd978edfce45052fd7e6f326e3b183cb1fdb0aad50f
     rounds: 2
-    state: briefed
+    state: critic
 localFilter: on
 style: toon

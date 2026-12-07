@@ -2,9 +2,9 @@
 // heavy swing. Anticipation: a banded blade of light (dark outline, a body band, a thin core) pops in along the blade
 // line from guard to tip; three surges of energy (outlined streaks, each wider and lighter than the last) run up the
 // blade from the guard, and each lands at the tip as a small twinkle; with every surge the blade bands step one band
-// lighter and wider, and a thin outlined ring closes in on the blade middle; streaks are pulled in from all sides,
+// lighter and wider; one thin outlined ring closes in on the blade middle steadily over the whole charge; streaks are pulled in from all sides,
 // more each beat. Crackle stars pop up along the blade, each spitting a pair of sparks that fall away under gravity. Release: the last surge reaches the tip and the tip flashes (a four-point star
-// over a 45-degree cross star, the brightest, biggest frame, the hand-off), a ring is thrown out from the tip, and
+// over a 45-degree cross star, the brightest, biggest frame, the hand-off), a ring is thrown out from the tip and fades out in steps, and
 // sparks spray off and fall; the star shrinks out over two to three frames.
 // Dissipation: the blade bands narrow out, the sparks bounce on the ground and shrink out. The blade line goes through
 // the caster's feet (the anchor), so the surges can start there hidden; the blade bands and the tip flash sit on unseen
@@ -72,8 +72,8 @@ const band = (id: string, c: typeof BODY, width: number) =>
   em({
     id, sub: true, lifetime: BLADE_LIFE, size: width, velocity: c.velocity,
     sizeOverLifetime: [
-      [0, 0.2], [0.03, 0.72], [0.07, 0.58], [step(0) - 0.01, 0.6], [step(0) + 0.03, 0.78], [step(1) - 0.01, 0.78],
-      [step(1) + 0.03, 0.92], [RELEASE_T - 0.03, 1], [RELEASE_T + 0.03, 1.3], [0.84, 1], [1, 0],
+      [0, 0.2], [0.03, 0.55], [0.07, 0.48], [step(0), 0.58], [step(0) + 0.03, 0.68], [step(1), 0.8],
+      [step(1) + 0.03, 0.9], [RELEASE_T - 0.03, 1.05], [RELEASE_T + 0.03, 1.3], [0.84, 1], [1, 0],
     ],
     render: { mode: 'stretched', stretch: c.stretch, texture: 'disc', blend: 'alpha', intensity: 1 },
   });
@@ -102,10 +102,14 @@ const flatRing = (inner: number, outer: number) => ({
   mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner, outer, segments: 64 }, texture: 'disc' as const,
   blend: 'alpha' as const, intensity: 1, cull: 'none' as const,
 });
-const GATHER_LIFE = 0.34;
-const GATHER_AT = [SURGES[0]! + 0.02, SURGES[1]! + 0.02, SURGES[2]! - 0.02];
-const gatherCurve: [number, number][] = [[0, 0.75], [0.12, 1.02], [0.3, 0.9], [0.75, 0.36], [1, 0]];
-const burstCurve: [number, number][] = [[0, 0.3], [0.2, 0.8], [0.5, 1.05], [0.8, 1.2], [1, 1.25]];
+/** One gathering ring for the whole charge: it pops in, then closes in on the blade steadily (one direction, no
+ * strobing) and shrinks to nothing into the release. */
+const GATHER_START = 0.2;
+const GATHER_LIFE = ANTIC - GATHER_START + 0.04;
+const GATHER_AT = [GATHER_START];
+const gatherCurve: [number, number][] = [[0, 0.5], [0.05, 1.08], [0.1, 1], [0.4, 0.82], [0.7, 0.6], [0.9, 0.38], [1, 0]];
+/** Release ring: thrown out fast, then stepping out in alpha; gone two frames after the peak. */
+const burstCurve: [number, number][] = [[0, 0.3], [0.3, 0.95], [0.6, 1.1], [1, 1.15]];
 
 /** Motes: bursts of streaks pulled in from a ball around the blade middle, more per burst as the charge builds. */
 const MOTE_CURVE: [number, number][] = [[0, 0.3], [0.15, 1], [0.75, 1], [1, 0]];
@@ -133,10 +137,10 @@ const look = (p: Palette): Record<string, Gradient> => ({
   tip_cross: bandsAt([[0, p[2], 1], [0.5, p[1], 1]]),
   spray: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
   carrier_gather: bandsAt([[0, p[2], 0]]),
-  gather_back: bandsAt([[0, p[0], 1], [0.5, p[1], 1]]),
-  gather: bandsAt([[0, p[2], 1], [0.4, p[3], 1], [0.75, p[4], 1]]),
-  burst_back: bandsAt([[0, p[1], 1], [0.6, p[0], 1], [0.85, p[0], 0.55]]),
-  burst: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1], [0.85, p[2], 0.55]]),
+  gather_back: bandsAt([[0, p[0], 1], [0.6, p[1], 1]]),
+  gather: bandsAt([[0, p[2], 1], [0.45, p[3], 1], [0.8, p[4], 1]]),
+  burst_back: bandsAt([[0, p[1], 1], [0.45, p[0], 0.7], [0.7, p[0], 0.35], [0.85, p[0], 0.12]]),
+  burst: bandsAt([[0, p[4], 1], [0.3, p[3], 0.8], [0.6, p[2], 0.4], [0.8, p[2], 0.12]]),
   mote_carrier: bandsAt([[0, p[2], 0]]),
   motes_back: bandsAt([[0, p[0], 1], [0.5, p[1], 1]]),
   motes: bandsAt([[0, p[2], 1], [0.4, p[3], 1], [0.75, p[4], 1]]),
@@ -211,11 +215,11 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   carrier('carrier_tip', 'release', at(TIP), ['burst_back', 'burst', 'spray', 'tip_back', 'tip_cross', 'tip']),
   // Release ring thrown out from the tip, stepping darker and breaking to half alpha as it goes.
   em({
-    id: 'burst_back', sub: true, lifetime: 0.34, size: 1.15, sizeOverLifetime: burstCurve, textureSheet: SOLID, rotation3d: FACE,
+    id: 'burst_back', sub: true, lifetime: 0.26, size: 1.15, sizeOverLifetime: burstCurve, textureSheet: SOLID, rotation3d: FACE,
     render: flatRing(0.84, 1.06),
   }),
   em({
-    id: 'burst', sub: true, lifetime: 0.34, size: 1.15, sizeOverLifetime: burstCurve, textureSheet: SOLID, rotation3d: FACE,
+    id: 'burst', sub: true, lifetime: 0.26, size: 1.15, sizeOverLifetime: burstCurve, textureSheet: SOLID, rotation3d: FACE,
     render: flatRing(0.9, 1.0),
   }),
   em({

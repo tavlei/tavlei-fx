@@ -77,7 +77,7 @@ const ringCurve: [number, number][] = [
 const look = (p: Palette): Record<string, Gradient> => {
   const dust = [grey(p[3], 0.55), grey(p[2], 0.55), grey(p[1], 0.4)] as const;
   return {
-    ring_back: bandsAt([[0, p[0], 0], [0.03, p[0], 0.75], [RING_SNAP, p[1], 1]]),
+    ring_back: bandsAt([[0, p[0], 0], [0.03, p[0], 1], [RING_SNAP, p[1], 1]]),
     ring: bandsAt([[0, p[2], 0], [0.03, p[2], 1], [RING_SNAP, p[4], 1]]),
     carrier_rocks: bandsAt([[0, p[2], 0]]),
     carrier_pebbles: bandsAt([[0, p[2], 0]]),
@@ -90,8 +90,8 @@ const look = (p: Palette): Record<string, Gradient> => {
     geyser: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
     flash_back: bandsAt([[0, p[1], 1]]),
     flash: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-    wave_dust_back: bandsAt([[0, dust[2], 0.85], [0.6, dust[2], 0.55]]),
-    wave_dust: bandsAt([[0, dust[0], 1], [0.35, dust[1], 1]]),
+    wave_dust_back: bandsAt([[0, p[1], 0.85], [0.6, p[1], 0.55]]),
+    wave_dust: bandsAt([[0, dust[1], 1], [0.35, dust[2], 1]]),
     sparks: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.8]]),
   };
 };
@@ -107,21 +107,21 @@ const V0 = 0.55;
 const G = 1.1;
 const rock = (id: string, size: [number, number], time: number, life: [number, number]) =>
   em({
-    id, phase: 'anticipation', lifetime: life, size, speed: [-1.35, -1.2], maxParticles: 14, velocity: [0, V0, 0],
+    id, phase: 'anticipation', lifetime: life, size, speed: [-1.17, -1.05], maxParticles: 14, velocity: [0, V0, 0],
     gravity: G, bursts: [{ time, count: 12 }], shape: { type: 'sphere', radius: R * 1.05 },
     rotation3d: [[0, 360], [0, 360], [0, 360]], collision: ground(0.15, 0.2),
-    sizeOverLifetime: [[0, 0.3], [0.08, 1.1], [0.16, 1], [0.78, 0.95], [0.92, 0.5], [1, 0]],
+    sizeOverLifetime: [[0, 0.3], [0.06, 1.1], [0.12, 1], [0.6, 0.95], [0.75, 0.7], [0.88, 0.4], [1, 0]],
     render: { mode: 'mesh', mesh: ROCK, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
   });
 const liftDust = (id: string, size: number) =>
   em({
-    id, sub: true, lifetime: 0.9, size, maxParticles: 12, velocity: [0, 0.55, 0], rotation: 0, collision: ground(0, 0),
-    sizeOverLifetime: [[0, 0.2], [0.25, 1], [0.7, 0.95], [1, 0]],
+    id, sub: true, lifetime: 1.15, size, maxParticles: 12, velocity: [0, 0.45, 0], rotation: 0, collision: ground(0, 0),
+    sizeOverLifetime: [[0, 0.2], [0.2, 1], [0.55, 0.95], [0.8, 0.5], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   });
 const waveDust = (id: string, size: number) =>
   em({
-    id, phase: 'release', lifetime: 0.55, size, speed: 4.5, maxParticles: 12, rotation: 0, bursts: [{ time: 0.17, count: 10 }],
+    id, phase: 'release', lifetime: 0.55, size, speed: 2.8, maxParticles: 12, rotation: 0, bursts: [{ time: 0.17, count: 10 }],
     shape: { type: 'sphere', radius: 0.1 }, gravity: 200, collision: ground(0, 0.05),
     sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.7, 1.1], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
@@ -132,7 +132,7 @@ const waveDust = (id: string, size: number) =>
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   em({
     id: 'ring_back', phase: 'anticipation', lifetime: RING_LIFE, size: 1, textureSheet: SOLID, sizeOverLifetime: ringCurve,
-    render: flatRing(R * 0.9, R * 1.08, -1),
+    render: flatRing(R * 0.915, R * 1.055, -1),
   }),
   em({
     id: 'ring', phase: 'anticipation', lifetime: RING_LIFE, size: 1, textureSheet: SOLID, sizeOverLifetime: ringCurve,
@@ -142,8 +142,8 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   carrier('carrier_pebbles', 26, 10, 0.1, ['pebbles']),
   liftDust('lift_dust_back', 0.66),
   liftDust('lift_dust', 0.54),
-  rock('rocks', [0.46, 0.6], 0.04, [0.98, 1.06]),
-  rock('rocks_dark', [0.34, 0.44], 0.12, [0.9, 0.98]),
+  rock('rocks', [0.46, 0.6], 0.04, [1.26, 1.32]),
+  rock('rocks_dark', [0.34, 0.44], 0.12, [1.18, 1.24]),
   // Pebbles hop off the ring, fall back and bounce.
   em({
     id: 'pebbles', sub: true, lifetime: [0.85, 0.95], size: [0.1, 0.15], speed: [0.3, 0.7], maxParticles: 12,

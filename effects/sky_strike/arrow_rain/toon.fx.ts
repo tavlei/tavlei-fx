@@ -4,8 +4,9 @@
 // in from the upper left and behind, wave after wave; impact: each arrow strikes and sticks in the ground at its slant, a small
 // dust kick with a dark rim pops where the arrows land and a few hot chips (fire: embers, physical: grit) jump;
 // the shafts sink into the ground to short stubs as they hit (none hangs in the air), the ring fades as the last ones
-// land; linger: the stubs stand a moment and shrink out one after another, a low dust haze hugs the ground over the
-// circle and darkens; dissipation: the haze thins out (alpha) where it lies, so nothing ends as loose puffs.
+// land; linger: the stubs stand a moment and shrink out one after another (a few late ones stand longest), a low
+// dust haze hugs the ground over the circle and darkens; dissipation: every haze puff stays opaque and flat and
+// collapses (size to 0) where it lies, so nothing ends as see-through circles.
 // Each arrow is a sub emitter of its own unseen carrier, thrown from the target to the arrow's start point high over
 // the left (no emitter offset in FXIR); all arrows share one slanted velocity and land on even spots over a disc centred
 // on the target. Every arrow falls the same height, so each lands at the same share of its life (LAND_AT); ground
@@ -30,12 +31,6 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
     { t, color, a },
     { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
   ]);
-}
-/** Flat bands whose last band holds full until `at`, then fades smoothly to nothing at the end of life. */
-function cooling(stops: [t: number, color: string, a: number][], at: number): Gradient {
-  const g = bandsAt(stops);
-  const last = g[g.length - 1]!;
-  return [...g.slice(0, -1), { t: at, color: last.color, a: last.a }, { t: 1, color: last.color, a: 0 }];
 }
 /** Mixes two colours, `k` of the way from `a` to `b` (sRGB). */
 function mix(a: string, b: string, k: number): string {
@@ -91,30 +86,38 @@ const TC = VCY / GC;
 const VOLLEY_AT = 0.34;
 /** Telegraph ring: radius (m), life (s; it fades out over f7-f8 as the last arrows land). */
 const RING = R * 0.98;
-const RING_LIFE = 1.4;
+const RING_LIFE = 1.75;
 /** Screen slant of the arrows (degrees, billboard rotation): the streak's pointed end leads, down and to the right. */
 const SLANT = 118;
 const SUBS = ['kick_back', 'kick', 'arrow_back', 'arrow', 'chips'];
+/** A few late arrows also leave a long-standing stub (same fall, landing at STUB_AT of a longer life), so stuck shafts
+ * still stand in the ground under the haze through the linger. */
+const STUB_AT = 0.4;
+const STUB_LIFE = FALL / (STUB_AT - 0.02);
+const STUBS = SPOTS.map((_, k) => k).filter((k) => (k * 17) % N >= 36 && k % 2 === 0);
 
 const look = (p: Palette): Record<string, Gradient> => {
   // Dust in one hue, a step under the element's body, darkening as it settles.
   const dust = mix(p[2], ASH, 0.5);
   const dustDark = mix(p[1], ASH, 0.45);
+  // Full from the first frame (the drop is a scale pop), held while the arrows land, then a short fade as it closes in.
   const ringFade = (c: string, a: number): Gradient => [
-    { t: 0, color: c, a: 0 }, { t: 0.05, color: c, a }, { t: 0.68, color: c, a }, { t: 0.8, color: c, a: a * 0.5 }, { t: 0.9, color: c, a: a * 0.18 },
-    { t: 1, color: c, a: 0 },
+    { t: 0, color: c, a }, { t: 0.84, color: c, a }, { t: 1, color: c, a: 0 },
   ];
   return {
     ring_back: ringFade(p[0], 1),
     ring: ringFade(p[3], 1),
-    ring_close: [{ t: 0, color: p[2], a: 0 }, { t: 0.15, color: p[2], a: 1 }, { t: 0.75, color: p[2], a: 1 }, { t: 1, color: p[2], a: 0 }],
+    ring_close_back: [{ t: 0, color: p[0], a: 1 }, { t: 0.8, color: p[0], a: 1 }, { t: 1, color: p[0], a: 0 }],
+    ring_close: [{ t: 0, color: p[2], a: 1 }, { t: 0.8, color: p[2], a: 1 }, { t: 1, color: p[2], a: 0 }],
     ...Object.fromEntries(SPOTS.map((_, i) => [`carrier${i}`, bandsAt([[0, p[0], 0]])])),
-    haze_back: cooling([[0, mix(p[0], ASH, 0.3), 1]], 0.55),
-    haze: cooling([[0, dust, 1], [0.4, dustDark, 1]], 0.55),
+    haze_back: bandsAt([[0, mix(p[0], ASH, 0.3), 1]]),
+    haze: bandsAt([[0, dust, 1], [0.4, dustDark, 1]]),
     kick_back: bandsAt([[0, p[0], 0], [LAND_AT, p[1], 1], [0.7, mix(p[0], ASH, 0.3), 1]]),
     kick: bandsAt([[0, p[3], 0], [LAND_AT, p[3], 1], [0.68, dust, 1]]),
     arrow_back: bandsAt([[0, p[0], 1]]),
     arrow: bandsAt([[0, p[3], 1], [LAND_AT, p[2], 1], [0.85, p[1], 1]]),
+    stub_back: bandsAt([[0, p[0], 1]]),
+    stub: bandsAt([[0, p[3], 1], [0.7, p[2], 1]]),
     chips: bandsAt([[0, p[4], 0], [LAND_AT, p[4], 1], [0.66, p[3], 1]]),
   };
 };
@@ -134,39 +137,49 @@ const SHOW_AT = SHOW * (LAND_AT - 0.02);
 /** On landing the shaft sinks to a short stub (half its length sits in the ground), so no arrow hangs above the dust. */
 const shaft: [number, number][] = [[0, 0], [SHOW_AT, 0], [SHOW_AT + 0.07, 1], [LAND_AT - 0.02, 1], [LAND_AT + 0.04, 0.4], [0.82, 0.38], [1, 0]];
 
+/** Haze: grows in, holds, then collapses to nothing (opaque all the way, no alpha thinning). */
+const HAZE_SIZE: [number, number][] = [[0, 0.3], [0.3, 1], [0.55, 1.1], [0.72, 0.85], [0.86, 0.45], [1, 0]];
+/** Long stub: hidden while falling (the arrow covers it), a stub the moment it lands, standing, then shrinking out. */
+const stubSize: [number, number][] = [[0, 0], [STUB_AT - 0.005, 0], [STUB_AT + 0.02, 0.4], [STUB_AT + 0.12, 0.5], [0.86, 0.48], [1, 0]];
+
 // Draw order: the ground rings (order -1), carriers (unseen), haze, kicks, arrows (back then front), chips on top.
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   // Telegraph: a thick outlined ring lands on the ground around the circle (closing in a touch), and a thin inner ring
   // closes from the edge to the centre twice; the ring fades as the last arrows land.
   em({
     id: 'ring_back', phase: 'telegraph', lifetime: RING_LIFE, size: 1, textureSheet: SOLID,
-    sizeOverLifetime: [[0, 1.25], [0.08, 0.97], [0.12, 1], [1, 1]], render: flatRing(RING * 0.88, RING * 1.04),
+    sizeOverLifetime: [[0, 1.25], [0.06, 0.97], [0.1, 1], [0.8, 1], [1, 0.8]], render: flatRing(RING * 0.86, RING * 1.05),
   }),
   em({
     id: 'ring', phase: 'telegraph', lifetime: RING_LIFE, size: 1, textureSheet: SOLID,
-    sizeOverLifetime: [[0, 1.25], [0.08, 0.97], [0.12, 1], [1, 1]], render: flatRing(RING * 0.91, RING * 1.01),
+    sizeOverLifetime: [[0, 1.25], [0.06, 0.97], [0.1, 1], [0.8, 1], [1, 0.8]], render: flatRing(RING * 0.9, RING * 1.01),
+  }),
+  em({
+    id: 'ring_close_back', phase: 'telegraph', lifetime: 0.3, size: 1, textureSheet: SOLID, maxParticles: 2,
+    bursts: [{ time: 0, count: 1 }, { time: 0.28, count: 1 }],
+    sizeOverLifetime: [[0, 0.95], [1, 0.25]], render: flatRing(RING * 0.77, RING * 0.9),
   }),
   em({
     id: 'ring_close', phase: 'telegraph', lifetime: 0.3, size: 1, textureSheet: SOLID, maxParticles: 2,
-    bursts: [{ time: 0.05, count: 1 }, { time: 0.3, count: 1 }],
+    bursts: [{ time: 0, count: 1 }, { time: 0.28, count: 1 }],
     sizeOverLifetime: [[0, 0.95], [1, 0.25]], render: flatRing(RING * 0.8, RING * 0.87),
   }),
   // Carriers: unseen, each climbs to its arrow's start point high over the left and releases the arrow there.
   ...SPOTS.map(({ x, z, t }, i) => em({
     id: `carrier${i}`, phase: 'telegraph', lifetime: TC, size: 0.01, space: 'world', maxParticles: 1,
     velocity: [(x + AX) / TC, VCY, (z + AZ) / TC], gravity: GC, bursts: [{ time: VOLLEY_AT - TC + t, count: 1 }],
-    subEmitters: SUBS.map((emitter) => ({ trigger: 'death' as const, emitter })), render: sprite('disc'),
+    subEmitters: [...SUBS, ...(STUBS.includes(i) ? ['stub_back', 'stub'] : [])].map((emitter) => ({ trigger: 'death' as const, emitter })), render: sprite('disc'),
   })),
   // Linger: a low dust haze hugging the ground over the circle, dark-rimmed, darkening, thinning out (alpha) last.
   em({
-    id: 'haze_back', phase: 'impact', lifetime: [0.95, 1.1], size: [0.82, 0.98], maxParticles: 20, speed: [0.2, 0.5],
+    id: 'haze_back', phase: 'impact', lifetime: [1.0, 1.15], size: [0.82, 0.98], maxParticles: 20, speed: [0.2, 0.5],
     bursts: [{ time: 0.12, count: 9 }, { time: 0.26, count: 8 }], shape: { type: 'circle', radius: R * 0.7 }, space: 'world', velocity: [0.25, 0.1, 0], rotation: [0, 360],
-    sizeOverLifetime: [[0, 0.3], [0.3, 1], [1, 1.15]], render: sprite('puff'),
+    sizeOverLifetime: HAZE_SIZE, render: sprite('puff'),
   }),
   em({
-    id: 'haze', phase: 'impact', lifetime: [0.95, 1.1], size: [0.66, 0.8], maxParticles: 20, speed: [0.2, 0.5],
+    id: 'haze', phase: 'impact', lifetime: [1.0, 1.15], size: [0.66, 0.8], maxParticles: 20, speed: [0.2, 0.5],
     bursts: [{ time: 0.12, count: 9 }, { time: 0.26, count: 8 }], shape: { type: 'circle', radius: R * 0.7 }, space: 'world', velocity: [0.25, 0.1, 0], rotation: [0, 360],
-    sizeOverLifetime: [[0, 0.3], [0.3, 1], [1, 1.15]], render: sprite('puff'),
+    sizeOverLifetime: HAZE_SIZE, render: sprite('puff'),
   }),
   // Dust kicks: fall unseen with their arrow and open as small lobed puffs where it lands.
   em({ id: 'kick_back', ...arrowSub, size: 0.42, rotation: 30, sizeOverLifetime: opens(1, 0.8), render: sprite('puff') }),
@@ -174,6 +187,9 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   // Arrows: thin streaks with a dark outline at the fall's slant; they stop stuck in the ground and shrink out.
   em({ id: 'arrow_back', ...arrowSub, size: 0.6, rotation: SLANT, sizeOverLifetime: shaft, render: sprite('streak') }),
   em({ id: 'arrow', ...arrowSub, size: 0.48, rotation: SLANT, sizeOverLifetime: shaft, render: sprite('streak') }),
+  // Long stubs: a few late arrows stay stuck in the ground through the linger (same streak and slant, outlined).
+  em({ id: 'stub_back', ...arrowSub, lifetime: STUB_LIFE, maxParticles: STUBS.length, size: 0.6, rotation: SLANT, sizeOverLifetime: stubSize, render: sprite('streak') }),
+  em({ id: 'stub', ...arrowSub, lifetime: STUB_LIFE, maxParticles: STUBS.length, size: 0.48, rotation: SLANT, sizeOverLifetime: stubSize, render: sprite('streak') }),
   // Chips: a tiny hot star that pops at each landing.
   em({ id: 'chips', ...arrowSub, size: 0.2, rotation: 15, sizeOverLifetime: opens(1.3, 0.72), render: sprite('star', 1) }),
 ];

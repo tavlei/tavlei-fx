@@ -10,8 +10,8 @@
 // - a glowing scrape mark: flat discs that fall onto the ground behind the blade, stay where they land as one strip,
 //   cool from near-white through the element's hot bands to a dark residue and shrink away tail first;
 // - a little lobed dust (outlined) kicked up off the scrape, and a few dark chips tumbling and bouncing.
-// Lift-off: as the blade leaves the ground a last fan of sparks sprays out. Dissipation: sparks die first, then the
-// dust, the scrape mark last. Fire and physical from their ramps. Elevated rig view so the scrape on the ground reads.
+// Lift-off: as the blade leaves the ground a last fan of sparks sprays out; the tip glint shrinks out before it rises.
+// Dissipation: sparks fall and die first (by frame 8), the dust sinks back with the cloud, the scrape mark last. Fire and physical from their ramps. Elevated rig view so the scrape on the ground reads.
 // Basic tier. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient, Vec3 } from '../../../spec/src/fxir';
@@ -52,7 +52,7 @@ const SWING = PHASES[1].end - PHASES[1].start;
 /** Carrier burst times in travel (s): only while the tip is low (s in about 0.24..0.78). */
 const CONTACT = Array.from({ length: 24 }, (_, i) => 0.12 + i * 0.012);
 /** Lift-off spray, near the end of the contact. */
-const LIFT = [0.39, 0.405];
+const LIFT = [0.355, 0.37];
 
 type Look = (p: Palette) => Gradient;
 const LOOKS: Record<string, Look> = {};
@@ -83,36 +83,51 @@ function carrier(id: string, o: Partial<Emitter>, subs: string[]): Emitter {
 /** Spark kinds: a fixed throw each (back against the swing, up, a little toward or away from the camera), so the dark
  * back and the hot core of one spark fly the same path. */
 const KINDS: [string, Vec3][] = [
-  ['a', [-3.2, 3.4, 0.6]],
-  ['b', [-2.0, 4.6, -0.5]],
-  ['c', [-4.4, 2.0, 0.2]],
-  ['d', [-1.0, 3.9, 1.0]],
-  ['e', [-3.8, 4.2, -0.9]],
+  ['a', [-3.0, 2.6, 0.6]],
+  ['b', [-1.8, 3.3, -0.5]],
+  ['c', [-4.0, 1.6, 0.2]],
+  ['d', [-1.0, 2.9, 1.0]],
+  ['e', [-3.4, 3.0, -0.9]],
 ];
-const SPARK_LIFE = 0.34;
+/** Short and heavy: every spark arcs down and is gone about 0.26 s after it is thrown (none hangs in the air). */
+const SPARK_LIFE = 0.26;
 const sparkPair = (k: string, v: Vec3): Emitter[] => [
   em({
-    id: `spark_${k}_back`, sub: true, space: 'world', maxParticles: 24, lifetime: SPARK_LIFE, size: 0.24, velocity: v, gravity: 17,
+    id: `spark_${k}_back`, sub: true, space: 'world', maxParticles: 24, lifetime: SPARK_LIFE, size: 0.24, velocity: v, gravity: 26,
     collision: sparkHit, sizeOverLifetime: [[0, 1], [0.4, 0.85], [0.75, 0.35], [1, 0]], render: streak(0.05, 2),
   }, (p) => bandsAt([[0, p[1], 1], [0.55, p[1], 0.85]])),
   em({
-    id: `spark_${k}`, sub: true, space: 'world', maxParticles: 24, lifetime: SPARK_LIFE, size: 0.17, velocity: v, gravity: 17,
+    id: `spark_${k}`, sub: true, space: 'world', maxParticles: 24, lifetime: SPARK_LIFE, size: 0.17, velocity: v, gravity: 26,
     collision: sparkHit, sizeOverLifetime: [[0, 1], [0.4, 0.85], [0.75, 0.35], [1, 0]], render: streak(0.05, 2),
   }, (p) => bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.55, p[2], 1], [0.8, p[1], 1]])),
 ];
 const sparks = KINDS.flatMap(([k, v]) => sparkPair(k, v));
 
 /** The opening spark burst on the tip (frames 1-2): a fan of nested streaks thrown all round, falling under gravity. */
-const KICK: Vec3[] = [[-4.5, 2.6, 0], [-1.5, 4.2, 0.4], [1.8, 4.0, -0.4], [4.6, 2.4, 0.3], [-5.2, 0.4, -0.5], [5.0, 0.6, 0.6], [-2.8, 3.4, -0.9], [3.0, 3.2, 0.9]];
+const KICK: Vec3[] = [[-2.4, 1.2, 0], [-0.8, 2.2, 0.4], [1.0, 2.1, -0.4], [2.5, 1.1, 0.3], [-2.8, -0.6, -0.5], [2.7, -0.4, 0.6], [-1.6, 1.8, -0.9], [1.7, 1.6, 0.9]];
 const kick = KICK.flatMap((v, i): Emitter[] => [
   em({
-    id: `kick_${i}_back`, phase: 'anticipation', space: 'world', lifetime: 0.28, size: 0.28, velocity: v, gravity: 17,
+    id: `kick_${i}_back`, phase: 'anticipation', space: 'world', lifetime: 0.2, size: 0.3, velocity: v, gravity: 20,
     sizeOverLifetime: [[0, 0.6], [0.1, 1.15], [0.5, 0.85], [1, 0]], render: streak(0.05, 5),
   }, (p) => bandsAt([[0, p[1], 1]])),
   em({
-    id: `kick_${i}`, phase: 'anticipation', space: 'world', lifetime: 0.28, size: 0.19, velocity: v, gravity: 17,
+    id: `kick_${i}`, phase: 'anticipation', space: 'world', lifetime: 0.2, size: 0.21, velocity: v, gravity: 20,
     sizeOverLifetime: [[0, 0.6], [0.1, 1.15], [0.5, 0.85], [1, 0]], render: streak(0.05, 6),
   }, (p) => bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]])),
+]);
+
+/** First touch (frame 3): as the dipping tip nears the ground a small fan of sparks sprays off it, close to the tip
+ * (short throws, heavy gravity), so the scrape starts with sparks right at the contact. */
+const TOUCH: Vec3[] = [[-2.3, 3.0, 0.3], [-0.5, 3.5, -0.3], [1.4, 2.8, 0.4], [-3.2, 1.3, -0.4], [2.4, 1.6, 0]];
+const touch = TOUCH.flatMap((v, i): Emitter[] => [
+  em({
+    id: `touch_${i}_back`, phase: 'travel', space: 'world', lifetime: 0.22, size: 0.3, velocity: v, gravity: 22, bursts: [{ time: 0.075, count: 1 }],
+    sizeOverLifetime: [[0, 0.6], [0.15, 1.1], [0.55, 0.8], [1, 0]], render: streak(0.05, 5),
+  }, (p) => bandsAt([[0, p[1], 1]])),
+  em({
+    id: `touch_${i}`, phase: 'travel', space: 'world', lifetime: 0.22, size: 0.21, velocity: v, gravity: 22, bursts: [{ time: 0.075, count: 1 }],
+    sizeOverLifetime: [[0, 0.6], [0.15, 1.1], [0.55, 0.8], [1, 0]], render: streak(0.05, 6),
+  }, (p) => bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]])),
 ]);
 
 /** Scrape mark: flat discs dropped onto the ground, stuck where they land, cooling and shrinking (rim under core). */
@@ -125,13 +140,13 @@ const mark = (id: string, size: number, order: number, look: Look) =>
 /** Dust kicked off the scrape: a rim and a body puff, nested. */
 const dust = (id: string, size: number, order: number, look: Look) =>
   em({
-    id, sub: true, space: 'world', maxParticles: 12, lifetime: 0.55, size, velocity: [-0.5, 0.7, 0], rotation: 20,
-    sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.65, 1.1], [1, 0]], render: sprite('puff', order),
+    id, sub: true, space: 'world', maxParticles: 12, lifetime: 0.42, size, velocity: [-0.6, 0.3, 0], rotation: 20,
+    sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.6, 1.05], [1, 0]], render: sprite('puff', order),
   }, look);
 
 /** The hot contact glint on the tip, re-born every frame so it rides the anchor. */
 const glint = (id: string, size: number, order: number, look: Look) =>
-  em({ id, phase: 'travel', loop: true, lifetime: 0.04, size, rate: 30, maxParticles: 2, rotation: 45, render: sprite('star', order) }, look);
+  em({ id, phase: 'travel', lifetime: SWING, size, rotation: 45, sizeOverLifetime: [[0, 0.3], [0.12, 1], [0.66, 1], [0.8, 0], [1, 0]], render: sprite('star', order) }, look);
 
 /** The scrape streak: one particle riding the tip and drawing a short ribbon (FXIR trail), pointed head, thin tail. */
 const scrape = (id: string, size: number, len: number, order: number, look: Look) => {
@@ -149,22 +164,23 @@ const markIds = ['mark_rim', 'mark'];
 const dustIds = ['dust_rim', 'dust'];
 const emitters: Emitter[] = [
   // Ground first (lowest order): the scrape mark.
-  mark('mark_rim', 0.54, -2, (p) => bandsAt([[0, p[2], 1], [0.12, p[1], 1], [0.45, p[0], 1], [0.8, p[0], 0.6]])),
-  mark('mark', 0.34, -1, (p) => bandsAt([[0, p[4], 1], [0.12, p[3], 1], [0.35, p[2], 1], [0.6, p[1], 1]])),
-  dust('dust_rim', 0.56, 0, (p) => bandsAt([[0, mix(p[0], ASH, 0.3), 0.95], [0.5, mix(p[0], ASH, 0.3), 0.8]])),
-  dust('dust', 0.46, 1, (p) => bandsAt([[0, mix(p[2], ASH, 0.4), 1], [0.2, mix(p[1], ASH, 0.55), 0.95], [0.6, mix(p[1], ASH, 0.55), 0.85]])),
+  mark('mark_rim', 0.84, -2, (p) => bandsAt([[0, p[2], 1], [0.12, p[1], 1], [0.45, p[0], 1], [0.8, p[0], 0.6]])),
+  mark('mark', 0.56, -1, (p) => bandsAt([[0, p[4], 1], [0.12, p[3], 1], [0.35, p[2], 1], [0.6, p[1], 1]])),
+  dust('dust_rim', 0.8, 0, (p) => bandsAt([[0, mix(p[0], ASH, 0.3), 0.95], [0.5, mix(p[0], ASH, 0.3), 0.8]])),
+  dust('dust', 0.66, 1, (p) => bandsAt([[0, mix(p[2], ASH, 0.4), 1], [0.2, mix(p[1], ASH, 0.55), 0.95], [0.6, mix(p[1], ASH, 0.55), 0.85]])),
   // Anticipation glint.
   em({ id: 'catch_back', phase: 'anticipation', lifetime: 0.16, size: 1.1, rotation: 15, sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [0.6, 0.9], [1, 0]], render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 } }, (p) => bandsAt([[0, p[0], 1]])),
   em({ id: 'catch', phase: 'anticipation', lifetime: 0.16, size: 0.86, rotation: 15, sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [0.6, 0.9], [1, 0]], render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 4 } }, (p) => bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]])),
   ...kick,
+  ...touch,
   // Travel: the short hot scrape streak on the edge.
-  scrape('streak_back', 0.4, 0.16, 1, (p) => bandsAt([[0, p[0], 0], [0.05, p[0], 1]])),
-  scrape('streak', 0.29, 0.16, 2, (p) => bandsAt([[0, p[2], 0], [0.05, p[2], 1]])),
-  scrape('streak_hot', 0.14, 0.1, 3, (p) => bandsAt([[0, p[4], 0], [0.06, p[4], 1]])),
+  scrape('streak_back', 0.52, 0.16, 1, (p) => bandsAt([[0, p[0], 0], [0.05, p[0], 1]])),
+  scrape('streak', 0.38, 0.16, 2, (p) => bandsAt([[0, p[2], 0], [0.05, p[2], 1]])),
+  scrape('streak_hot', 0.18, 0.1, 3, (p) => bandsAt([[0, p[4], 0], [0.06, p[4], 1]])),
   // Contact carriers: sparks (alternating kinds), scrape mark, dust.
-  ...KINDS.map(([k], i) => carrier(`spray_${k}`, { phase: 'travel', maxParticles: 6, bursts: CONTACT.filter((_, j) => j % KINDS.length === i || (j + 2) % KINDS.length === i).map((time) => ({ time, count: 1 })) }, [`spark_${k}_back`, `spark_${k}`])),
+  ...KINDS.map(([k], i) => carrier(`spray_${k}`, { phase: 'travel', maxParticles: 6, bursts: [...CONTACT.filter((_, j) => j % KINDS.length === i || (j + 2) % KINDS.length === i).map((time) => ({ time, count: 1 }))] }, [`spark_${k}_back`, `spark_${k}`])),
   carrier('scrape_seed', { phase: 'travel', maxParticles: 4, bursts: CONTACT.map((time) => ({ time, count: 1 })), speed: 0, shape: { type: 'point' } }, markIds),
-  carrier('dust_seed', { phase: 'travel', maxParticles: 4, bursts: CONTACT.filter((_, j) => j % 3 === 0).map((time) => ({ time, count: 1 })) }, dustIds),
+  carrier('dust_seed', { phase: 'travel', maxParticles: 4, bursts: CONTACT.filter((_, j) => j % 3 === 0 && j <= 18).map((time) => ({ time, count: 1 })) }, dustIds),
   carrier('lift_seed', { phase: 'travel', maxParticles: 12, bursts: LIFT.map((time) => ({ time, count: 5 })), speed: [1, 2] }, sparks.map((s) => s.id)),
   ...sparks,
   // Chips: dark flecks kicked up, tumbling, bouncing.
@@ -176,9 +192,6 @@ const emitters: Emitter[] = [
   glint('glint_back', 0.56, 3, (p) => bandsAt([[0, p[0], 1]])),
   glint('glint', 0.42, 4, (p) => bandsAt([[0, p[3], 1]])),
   glint('glint_hot', 0.2, 5, (p) => bandsAt([[0, p[4], 1]])),
-  // Lift-off: the glint shrinks away where the blade stops.
-  em({ id: 'off_back', phase: 'impact', lifetime: 0.12, size: 0.4, rotation: 45, sizeOverLifetime: [[0, 1], [1, 0]], render: sprite('star', 3) }, (p) => bandsAt([[0, p[0], 1]])),
-  em({ id: 'off', phase: 'impact', lifetime: 0.12, size: 0.3, rotation: 45, sizeOverLifetime: [[0, 1], [1, 0]], render: sprite('star', 4) }, (p) => bandsAt([[0, p[3], 1]])),
 ];
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, Object.fromEntries(emitters.map((e) => [e.id, LOOKS[e.id]!(p)]))]));
