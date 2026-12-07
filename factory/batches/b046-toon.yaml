@@ -65,7 +65,7 @@ jobs:
       id: celebration/streamers
       style: toon
     renderedHash: afa86651547c170b73320dcf5174294e506f987d292890fc80dd396d28c52505
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: toon
