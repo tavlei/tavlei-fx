@@ -37,7 +37,8 @@ const COL_G = 14;
 const COL_LIFE = 0.66;
 const COL_SIZE: [number, number][] = [[0, 0.4], [0.1, 1.15], [0.2, 1], [0.6, 0.8], [1, 0]];
 /** Ripple growth: fast out, slow settle. */
-const RIPPLE: [number, number][] = [[0, 0.15], [0.25, 0.65], [0.6, 0.9], [1, 1]];
+/** Ripple growth: fast out, then it holds still while it steps out (a still ring keeps hard edges). */
+const RIPPLE: [number, number][] = [[0, 0.15], [0.2, 0.7], [0.42, 0.95], [0.55, 1], [1, 1]];
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 /** A flat ring mesh on the surface: hard inner and outer edges (no soft texture falloff). */
 const ringMesh = (inner: number, outer: number, order: number) => ({
@@ -52,17 +53,17 @@ const ringMesh = (inner: number, outer: number, order: number) => ({
 const emitters: Emitter[] = [
   // Ripples on the surface: three rings one after another, each a dark edge band under a light band, stepping down.
   ...[0, 0.16, 0.34].flatMap((time, i) => {
-    const s = 1.6 - i * 0.25;
+    const s = 1.85 - i * 0.55;
     const life = 0.75 - i * 0.08;
     return [
       em({
         id: `ripple${i}_o`, phase: 'impact', lifetime: life, size: s / 2, bursts: [{ time, count: 1 }],
-        colorOverLifetime: bandsAt([[0, p[1], 1], [0.45, p[1], 0.7], [0.65, p[1], 0.4], [0.82, p[1], 0.15]]), sizeOverLifetime: RIPPLE,
+        colorOverLifetime: bandsAt([[0, p[1], 1], [0.86, p[1], 0.5]]), sizeOverLifetime: RIPPLE,
         ...ringMesh(0.8, 1, -2),
       }),
       em({
         id: `ripple${i}`, phase: 'impact', lifetime: life, size: s / 2, bursts: [{ time, count: 1 }],
-        colorOverLifetime: bandsAt([[0, p[4], 1], [0.22, p[3], 1], [0.55, p[2], 0.55], [0.8, p[2], 0.18]]), sizeOverLifetime: RIPPLE,
+        colorOverLifetime: bandsAt([[0, p[4], 1], [0.22, p[3], 1], [0.6, p[2], 1], [0.86, p[2], 0.5]]), sizeOverLifetime: RIPPLE,
         ...ringMesh(0.86, 0.95, -1),
       }),
     ];

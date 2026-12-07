@@ -10,6 +10,7 @@
 //
 // Curls are fired at the reach by unseen carriers (`subEmitters` on death); the bands of a curl share its spawn point,
 // size and rotation, so the outline shows round every lobe.
+import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -52,7 +53,64 @@ const withIntro = (list: Emitter[]): Emitter[] => [
   ...list,
 ];
 
-const build = (p: Palette): Emitter[] => withIntro([
+/** The stream layers also run through the outro (copies `<id>_o`), so the jet core is alive across the seam. */
+const withOutro = (list: Emitter[], ids: string[]): Emitter[] => [
+  ...list,
+  ...list.filter((e) => ids.includes(e.id)).map((e) => ({ ...e, id: `${e.id}_o`, phase: 'outro' as const, loop: false })),
+];
+
+/** A curve's tail from life fraction `f` on, rescaled to a full life (a particle born `f` of the way through its life). */
+const tailCurve = (c: Curve, f: number): Curve => {
+  const v = (t: number) => {
+    for (let i = 0; i + 1 < c.length; i++) {
+      const [t0, v0] = c[i]!; const [t1, v1] = c[i + 1]!;
+      if (t >= t0 && t <= t1) return t1 === t0 ? v1 : v0 + ((v1 - v0) * (t - t0)) / (t1 - t0);
+    }
+    return c[c.length - 1]![1];
+  };
+  return [[0, v(f)], ...c.filter(([t]) => t > f).map(([t, y]) => [(t - f) / (1 - f), y] as [number, number])];
+};
+/** A hard-band gradient's tail from `f` on (the band showing at `f` first). */
+const tailGrad = (g: Gradient, f: number): Gradient => {
+  let cur = g[0]!;
+  for (const k of g) if (k.t <= f) cur = k;
+  return [{ ...cur, t: 0 }, ...g.filter((k) => k.t > f).map((k) => ({ ...k, t: (k.t - f) / (1 - f) }))];
+};
+/** Seed: the stream already in flight at the first frame (no prewarm in FXIR). Unseen carriers fire at t=0 to spots
+ * along the jet and drop billows there that are already `f` of the way through their life, at the matching size. */
+const CL = 0.04;
+const SEEDS: [f: number, y: number, z: number][] = [[0.3, 0.06, -0.08], [0.45, -0.1, 0.1], [0.6, 0.12, 0.05], [0.75, -0.06, -0.14], [0.88, 0.1, 0.12]];
+const seeded = (list: Emitter[]): Emitter[] => {
+  const byId = Object.fromEntries(list.map((e) => [e.id, e]));
+  const out: Emitter[] = [];
+  SEEDS.forEach(([f, y, z], k) => {
+    const subs = ['outline', 'body'].map((id) => {
+      const e = byId[id]!;
+      const life = Array.isArray(e.lifetime) ? e.lifetime[1] : e.lifetime;
+      return em({
+        id: `${id}_seed${k}`, sub: true, maxParticles: 2, bursts: [{ time: 0, count: 1 }], lifetime: life * (1 - f),
+        size: e.size, rotation: e.rotation, velocity: [FWD, 0, 0], sizeOverLifetime: tailCurve(e.sizeOverLifetime!, f),
+        colorOverLifetime: tailGrad(e.colorOverLifetime, f), render: e.render,
+      });
+    });
+    const x = FWD * LIFE * f - FWD * CL;
+    out.push(em({
+      id: `seed${k}`, phase: 'intro', maxParticles: 1, bursts: [{ time: 0, count: 1 }], lifetime: CL, size: 0.01,
+      velocity: carry([x, y, z], CL), colorOverLifetime: bandsAt([[0, '#ffffff', 0]]),
+      subEmitters: subs.map((e) => ({ trigger: 'death' as const, emitter: e.id })), render: puff(),
+    }), ...subs);
+  });
+  // A curl already blooming at the reach.
+  out.push(em({
+    id: 'seed_curl', phase: 'intro', maxParticles: 1, bursts: [{ time: 0, count: 1 }], lifetime: CL, size: 0.01,
+    velocity: carry([3.3 * 0.33, 0.05, 0], CL), colorOverLifetime: bandsAt([[0, '#ffffff', 0]]),
+    subEmitters: ['curl_ol', 'curl', 'curl_arc_ol', 'curl_arc'].map((emitter) => ({ trigger: 'death' as const, emitter })), render: puff(),
+  }));
+  // Seed billows draw under the live stream: put them first.
+  return [...out, ...list];
+};
+
+const build = (p: Palette): Emitter[] => seeded(withOutro(withIntro([
   // Curls at the reach: an unseen carrier flies out with the stream and, where it stops, a lobed curl puff (dark
   // outline under white body) blooms and rolls up, with a white crescent curl line over it.
   stream({
@@ -124,7 +182,7 @@ const build = (p: Palette): Emitter[] => withIntro([
     size: 0.56, rotation: 60, shape: { type: 'sphere', radius: 0.15 }, velocity: [1.8, 0.5, 0],
     sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0]], colorOverLifetime: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]), render: puff(),
   }),
-]);
+]), ['curl_seed', 'outline', 'body', 'jet', 'drops']));
 
 const grads = Object.fromEntries(build(WATER).map((e) => [e.id, e.colorOverLifetime])) as Record<string, Gradient>;
 

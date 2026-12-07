@@ -10,6 +10,7 @@
 //
 // Clouds are fired by their pellets (`subEmitters` on death), so each cloud is born where its pellet stopped; the three
 // bands of a cloud share its spawn point, size rule and rotation, so the outline shows round every lobe.
+import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -61,6 +62,55 @@ const withIntro = (list: Emitter[]): Emitter[] => [
   ...list,
 ];
 
+/** A curve's tail from life fraction `f` on, rescaled to a full life (a particle born `f` of the way through its life). */
+const tailCurve = (c: Curve, f: number): Curve => {
+  const v = (t: number) => {
+    for (let i = 0; i + 1 < c.length; i++) {
+      const [t0, v0] = c[i]!; const [t1, v1] = c[i + 1]!;
+      if (t >= t0 && t <= t1) return t1 === t0 ? v1 : v0 + ((v1 - v0) * (t - t0)) / (t1 - t0);
+    }
+    return c[c.length - 1]![1];
+  };
+  return [[0, v(f)], ...c.filter(([t]) => t > f).map(([t, y]) => [(t - f) / (1 - f), y] as [number, number])];
+};
+/** A hard-band gradient's tail from `f` on (the band showing at `f` first). */
+const tailGrad = (g: Gradient, f: number): Gradient => {
+  let cur = g[0]!;
+  for (const k of g) if (k.t <= f) cur = k;
+  return [{ ...cur, t: 0 }, ...g.filter((k) => k.t > f).map((k) => ({ ...k, t: (k.t - f) / (1 - f) }))];
+};
+/** Seed: the wedge already full at the first frame (no prewarm in FXIR). Unseen carriers fire at t=0 to spots in the
+ * wedge and drop clouds there that are already `f` of the way through their life, at the matching size and band.
+ * [group, f, forward, up, side]. */
+const CL = 0.04;
+const SEEDS: [group: string, f: number, x: number, y: number, z: number][] = [
+  ['near', 0.35, 0.42, 0.06, 0.08], ['near', 0.7, 0.5, -0.05, -0.1],
+  ['mid', 0.3, 0.78, 0.18, -0.12], ['mid', 0.62, 0.86, -0.16, 0.14],
+  ['far', 0.25, 1.15, -0.22, 0.2], ['far', 0.5, 1.22, 0.28, -0.1], ['far', 0.75, 1.3, 0.02, 0.3],
+];
+const seeded = (list: Emitter[]): Emitter[] => {
+  const byId = Object.fromEntries(list.map((e) => [e.id, e]));
+  const out: Emitter[][] = [];
+  SEEDS.forEach(([g, f, x, y, z], k) => {
+    const subs = [`${g}_ol`, `${g}_cloud`, `${g}_hi`].map((id) => {
+      const e = byId[id]!;
+      const life = e.lifetime as number;
+      return em({
+        id: `${id}_seed${k}`, sub: true, maxParticles: 2, bursts: [{ time: 0, count: 1 }], lifetime: life * (1 - f),
+        size: e.size, rotation: e.rotation, velocity: e.velocity, sizeOverLifetime: tailCurve(e.sizeOverLifetime!, f),
+        colorOverLifetime: tailGrad(e.colorOverLifetime, f), render: e.render,
+      });
+    });
+    out.push([em({
+      id: `seed${k}`, phase: 'intro', maxParticles: 1, bursts: [{ time: 0, count: 1 }], lifetime: CL, size: 0.01,
+      velocity: carry([x, y, z], CL), colorOverLifetime: bandsAt([[0, '#ffffff', 0]]),
+      subEmitters: subs.map((e) => ({ trigger: 'death' as const, emitter: e.id })), render: puff(),
+    }), ...subs]);
+  });
+  // Seed clouds sit behind the live stream (far seeds first): put them first.
+  return [...out.reverse().flat(), ...list];
+};
+
 const build = (el: El): Emitter[] => {
   const p = RAMPS[el];
   const out: Emitter[] = [];
@@ -97,15 +147,15 @@ const build = (el: El): Emitter[] => {
     // Spore motes: tiny pale dots wandering through the clouds.
     em({
       id: 'motes', phase: 'loop', loop: true, maxParticles: 30, rate: 22, lifetime: [0.7, 0.9], size: [0.05, 0.08],
-      speed: [0.6, 1.2], shape: { type: 'sphere', radius: 0.1 }, velocity: [1.35, 0.2, 0],
-      noise: { strength: 0.9, frequency: 1.6, scrollSpeed: 0.8, octaves: 1 },
+      speed: [0.5, 1.0], shape: { type: 'sphere', radius: 0.1 }, velocity: [1.25, 0.15, 0],
+      noise: { strength: 0.7, frequency: 1.6, scrollSpeed: 0.8, octaves: 1 },
       colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]), sizeOverLifetime: [[0, 0.3], [0.15, 1.1], [0.75, 1], [1, 0]],
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
     }),
     // Nature: leaf crescents tumble forward through the wedge.
     em({
       id: 'leaf', phase: 'loop', loop: true, maxParticles: 12, rate: 8, lifetime: [0.8, 0.95], size: [0.15, 0.2],
-      speed: [0.6, 1.1], rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 }, velocity: [1.25, 0.15, 0],
+      speed: [0.5, 0.9], rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 }, velocity: [1.15, 0.12, 0],
       noise: { strength: 0.7, frequency: 1.2, scrollSpeed: 1, octaves: 1 },
       colorOverLifetime: only(el, 'nature', bandsAt([[0, p[3], 1], [0.4, p[2], 1]])),
       sizeOverLifetime: [[0, 0.3], [0.15, 1.15], [0.8, 1], [1, 0]],
@@ -154,7 +204,7 @@ const build = (el: El): Emitter[] => {
       sizeOverLifetime: [[0, 0.5], [0.2, 1.05], [0.6, 0.9], [1, 0]], render: puff(2),
     }),
   );
-  return withIntro(out);
+  return seeded(withIntro(out));
 };
 
 const ELS: El[] = ['nature', 'poison'];

@@ -132,7 +132,10 @@ const JUMP = 0.07;
 /** Inner radius of the frame: past the edges at mid-side, so only the corners darken (basic tier: clear view). */
 const FR_IN = 2.5;
 const FRAME_FLICKER = (c: string, k: number): Gradient =>
-  bandsAt([[0, c, 0.6 * k], [0.18, c, k], [0.5, c, 0.55 * k], [0.64, c, k]]);
+  bandsAt([[0, c, 0.88 * k], [0.18, c, k], [0.5, c, 0.88 * k], [0.64, c, k]]);
+/** The frame body: a deep tint of the element, darker than the scene on both backgrounds (a vignette, not a bezel). */
+const DEEP: Record<El, string> = { lightning: '#0a0916', tech: '#040e18' };
+const FRAME_K = 0.6;
 /** The frame flickers twice a period: two lives of half a period each. */
 const HALF = P / 2;
 
@@ -144,25 +147,20 @@ const build = (el: El): Emitter[] => {
     base({
       id: 'frame', phase: 'loop', loop: true, anchor: 'source', space: 'local', lifetime: HALF + 0.01, size: 1, rotation3d: STAND,
       maxParticles: 3, bursts: at([0, HALF]),
-      textureSheet: FLAT, colorOverLifetime: FRAME_FLICKER(L[1], 0.7), render: ring(FR_IN, 3.6, -1),
+      textureSheet: FLAT, colorOverLifetime: FRAME_FLICKER(DEEP[el], FRAME_K), render: ring(FR_IN, 3.6, -1),
     }),
     base({
       id: 'frame_ol', phase: 'loop', loop: true, anchor: 'source', space: 'local', lifetime: HALF + 0.01, size: 1, rotation3d: STAND,
       maxParticles: 3, bursts: at([0, HALF]),
-      textureSheet: FLAT, colorOverLifetime: bandsAt([[0, L[0], 1]]), render: ring(FR_IN - 0.08, FR_IN, -1),
+      textureSheet: FLAT, colorOverLifetime: bandsAt([[0, L[1], 1]]), render: ring(FR_IN - 0.08, FR_IN, -1),
     }),
-    // Intro: the frame snaps in from past the edges with an overshoot.
-    ...([['frame_in', FR_IN, 3.6, L[1], 0.7], ['frame_in_ol', FR_IN - 0.08, FR_IN, L[0], 1]] as const).map(([id, a, b, c, k]) => base({
-      id, phase: 'intro', anchor: 'source', space: 'local', lifetime: INTRO, size: 1, rotation3d: STAND, textureSheet: FLAT,
-      bursts: [{ time: 0, count: 1 }], colorOverLifetime: bandsAt([[0, c, 0.3 * k], [0.34, c, 0.65 * k], [0.67, c, k]]),
-      sizeOverLifetime: [[0, 1.3], [0.5, 0.94], [1, 1]], render: ring(a, b, -1),
-    })),
-    // Outro: the frame opens out past the edges and thins in steps.
-    ...([['frame_out', FR_IN, 3.6, L[1], 0.7], ['frame_out_ol', FR_IN - 0.08, FR_IN, L[0], 1]] as const).map(([id, a, b, c, k]) => base({
-      id, phase: 'outro', anchor: 'source', space: 'local', lifetime: 0.3, size: 1, rotation3d: STAND, textureSheet: FLAT,
-      colorOverLifetime: bandsAt([[0, c, k], [0.3, c, 0.65 * k], [0.55, c, 0.35 * k], [0.8, c, 0.12 * k]]),
-      sizeOverLifetime: [[0, 1], [1, 1.45]], render: ring(a, b, -1),
-    })),
+    // Intro and outro: the frame holds steady (same tint and size as the loop), so the view never blinks at the seam.
+    ...([['frame_in', 'intro', INTRO, FR_IN, 3.6, DEEP[el], FRAME_K], ['frame_in_ol', 'intro', INTRO, FR_IN - 0.08, FR_IN, L[1], 1],
+      ['frame_out', 'outro', 0.3, FR_IN, 3.6, DEEP[el], FRAME_K], ['frame_out_ol', 'outro', 0.3, FR_IN - 0.08, FR_IN, L[1], 1]] as const).map(
+      ([id, phase, life, a, b, c, k]) => base({
+        id, phase, anchor: 'source', space: 'local', lifetime: life + 0.01, size: 1, rotation3d: STAND, textureSheet: FLAT,
+        bursts: [{ time: 0, count: 1 }], colorOverLifetime: bandsAt([[0, c, k]]), render: ring(a, b, -1),
+      })),
     // ---- Static specks: tiny flat squares, light and dark, blinking all over the view (3-5 steps each).
     ...([['specks', L[3], 190], ['specks_dark', L[0], 130]] as const).map(([id, c, rate]) => base({
       id, phase: 'loop', loop: true, lifetime: [0.05, 0.09], size: [0.05, 0.11], rate, maxParticles: 40,
