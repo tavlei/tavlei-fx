@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:47.440Z",
+  "critic": "opus",
+  "fxHash": "fdfe16b71bd0751398521015c8262de6dc7045a76de446fedd91c885f8551dc8",
+  "key": {
+    "id": "shield/handheld",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/handheld",
+    "fixes": [
+      {
+        "change": "Hit ripples are small thin outline rings (frames 2, 4, 5, 7, 8), near hairline at frame 7, and read as target circles stuck on the shield. Replace them with a fat filled crescent flash on the shield surface at the hit point (2 bands, white core), scale pop then shrink out over 2-3 frames, plus 3-4 star sparks.",
+        "criterion": "value_colour",
+        "layer": "hit_ripple"
+      },
+      {
+        "change": "The break puff in frame 11 is an unoutlined flat grey blob on light (reads as a hole): make it an outlined, banded lavender puff that shrinks out, or drop it and let the shards carry the break.",
+        "criterion": "technical",
+        "layer": "break_smoke"
+      },
+      {
+        "change": "The crescent body is the same dark navy at the same size for frames 2-10 with no reaction to hits: add a 1-frame squash and brighten the white rim band on each hit so the hits have weight, and give the summon (frame 1-2) a scale overshoot.",
+        "criterion": "timing_weight",
+        "layer": "shield_body"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "The crescent shield silhouette reads well on both backgrounds (frames 2-10). Hit ripples are small thin rings that read as target circles (frames 2, 4, 5, 7, 8) and the body never reacts to them. The break smoke is a flat grey blob on light (frame 11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

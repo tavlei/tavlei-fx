@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:45.413Z",
+  "critic": "opus",
+  "fxHash": "56a86d6f07b71249eb88bae58d9904e2a7c7780dda0f7386aa972948b355a27e",
+  "key": {
+    "id": "nova/knockback",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "nova/knockback",
+    "fixes": [
+      {
+        "change": "The outer ring dissolves by alpha into a soft grey ghost on the light sheet (frames 8-9) while the puffs stay hard: thin it and shrink its band width to zero over frames 7-9 with its dark outline kept, no alpha fade.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "The anticipation disc is a flat unoutlined ellipse that turns into a dark grey slab on light in frame 2 (darker than frame 1, reads as a hole): give it a hard outline band and a pale fill that grows inward, or shrink it into the impact instead of darkening it.",
+        "criterion": "technical",
+        "layer": "telegraph"
+      },
+      {
+        "change": "The impact in frame 3 is a small cloud puff much smaller than the ring that follows (frame 4): give it a 1-2 frame scale pop to near ring size with a white flash so the push has weight.",
+        "criterion": "timing_weight",
+        "layer": "impact"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.8,
+    "notes": "Good outlined, cooling puffs pushed outward on a ring (frames 5-12), readable on both backgrounds and both elements. The ring alpha-fades into a grey ghost on light (frames 8-9) and the telegraph is a flat dark slab on light (frame 2). The frame 3 impact is weak beside the frame 4 ring.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

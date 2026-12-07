@@ -29,12 +29,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: aoe/cross
       style: toon
     renderedHash: 5a3cae3a1ef69fc54bb469a5f45732fcd8b8067dbf0fe991124fca34584f8598
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - nova/star:fire:toon:damage
       - nova/star:lightning:toon:damage
@@ -61,12 +62,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: nova/star
       style: toon
     renderedHash: 354bf34c0006459e7d751b044612a85a68f65f1ea1161e090c7aacce16d2c851
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - nova/knockback:physical:toon:damage
       - nova/knockback:wind:toon:damage
@@ -93,12 +95,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: nova/knockback
       style: toon
     renderedHash: 56a86d6f07b71249eb88bae58d9904e2a7c7780dda0f7386aa972948b355a27e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - ground_slam/crater:fire:toon:ultimate
       - ground_slam/crater:earth:toon:ultimate
@@ -125,12 +128,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: ground_slam/crater
       style: toon
     renderedHash: a26260a6677b2328eae480f8757d1e451c006a2622b980f2ec5cad567136e3a5
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - shield/handheld:lightning:toon:defensive
       - shield/handheld:neutral:toon:defensive
@@ -157,12 +161,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: shield/handheld
       style: toon
     renderedHash: fdfe16b71bd0751398521015c8262de6dc7045a76de446fedd91c885f8551dc8
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - environment_loop/force_field:lightning:toon:idle
     checks:
@@ -188,11 +193,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/force_field
       style: toon
     renderedHash: e962ebf14eca88b50eeb16e54acd80828f5e92569b4d45417fb4dd78c3b9a7a9
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon

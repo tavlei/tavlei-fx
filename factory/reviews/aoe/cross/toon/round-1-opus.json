@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:43.413Z",
+  "critic": "opus",
+  "fxHash": "5a3cae3a1ef69fc54bb469a5f45732fcd8b8067dbf0fe991124fca34584f8598",
+  "key": {
+    "id": "aoe/cross",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/cross",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "Clear anticipation dot and spark ticks (frames 1-2), a white star flash (frame 3) and a bold outlined lobed X that cools yellow to orange to red (frames 4-10) and shrinks out by frame 11, on both backgrounds and both elements. Minor: the end crescents fade to a pale pink ghost on light (frame 7) and the lightning X splits into two bows from frame 8, but the X silhouette holds through frame 9.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:46.468Z",
+  "critic": "opus",
+  "fxHash": "a26260a6677b2328eae480f8757d1e451c006a2622b980f2ec5cad567136e3a5",
+  "key": {
+    "id": "ground_slam/crater",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/crater",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "Falling drop with growing shadow (frames 1-2), a big star flash on a bright ring (frame 3), then outlined lobed dust, debris shards and a crater decal that shrinks out (frames 4-12) on both backgrounds. Earth smoke is mid-brown close to the core value in frames 6-9 and the smoke outlines go soft grey on light in frame 9, but the fire element separates layers well.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

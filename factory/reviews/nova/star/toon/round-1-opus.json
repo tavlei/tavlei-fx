@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:44.419Z",
+  "critic": "opus",
+  "fxHash": "354bf34c0006459e7d751b044612a85a68f65f1ea1161e090c7aacce16d2c851",
+  "key": {
+    "id": "nova/star",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "nova/star",
+    "fixes": [
+      {
+        "change": "At peak (frames 4-5) a round orb with 8 rounded, club-ended rays reads as a sun icon or a flower. Make the rays sharp-tipped tapered spikes of uneven length (a 5-6 point star burst), drop the round end caps, and shorten their hold to 1-2 frames so the star, not the orb, is the peak shape.",
+        "criterion": "readability",
+        "layer": "rays"
+      },
+      {
+        "change": "The 8 satellite orbs stay as bright and saturated as the impact for frames 7-10 and read as a ring of bubbles/beads with no star motif. Drop them one value band per 2 frames from frame 7, make them star or 4-point sparkle shapes instead of shaded balls, and shrink them out by frame 10 so frame 12 ends clear (fire still shows 8 dots in frame 12).",
+        "criterion": "value_colour",
+        "layer": "orbs"
+      },
+      {
+        "change": "On the light sheet the ground ring fades by alpha into a soft grey-pink ghost (frames 7-8): shrink or thin it out with hard edges instead of an alpha fade, and keep its dark outline band until it is gone.",
+        "criterion": "technical",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "Frames 4-5 read as a sun icon (orb plus rounded rays); the star idea only shows in frame 6. The orb ring holds at full brightness through frames 7-10 and fire still shows dots in frame 12. The ring alpha-fades to a grey ghost on light in frames 7-8.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
