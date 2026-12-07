@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:06:03.845Z",
+  "critic": "opus",
+  "fxHash": "a0c868b9bcc9d08ba608f9e6556b7f0ba052eebba363c6a6d2c354b887fca085",
+  "key": {
+    "id": "pickup/mana_orb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/mana_orb",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The spawn now stays on the orb (frames 1-3, no detached streaks) and frame 1 keeps the banded bright core; the idle loop (4-12) adds larger stars (arcane) and rising bubbles (water) and stays seamless. Still a small, modest pickup, and the water bubbles are faint on the light sheet (frames 5-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

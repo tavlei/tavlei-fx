@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:06:01.879Z",
+  "critic": "opus",
+  "fxHash": "1d2842862bad6b0983b35d71d05f419ee4744b0739f984269e0a42966503f9be",
+  "key": {
+    "id": "beam/spiral",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/spiral",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.8,
+    "notes": "Round beam head in frame 3, the source orb shrinks over frames 10-11, the beam thins to a line and the end ring shrinks in frame 12, with no needle past the ring and the ring kept in palette (arcane and water, both sheets). Minor: the thin line and small ring are still visible on the last frame 12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -130,8 +130,8 @@ jobs:
       id: smoke_cloud/dust_trail
       style: toon
     renderedHash: 301d3c25bc83b1f4c9a86a13edbd957f4ab2f5f5ce5ea9f4d69191566c8a62e8
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - beam/spiral:arcane:toon:damage
       - beam/spiral:water:toon:damage
@@ -163,8 +163,8 @@ jobs:
       id: beam/spiral
       style: toon
     renderedHash: 1d2842862bad6b0983b35d71d05f419ee4744b0739f984269e0a42966503f9be
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - aoe/blizzard:ice:toon:damage
     checks:
@@ -195,8 +195,8 @@ jobs:
       id: aoe/blizzard
       style: toon
     renderedHash: 58b466c767ec52a416d6e7218fe75df3b1ae94adff1f13a3fed86d79d0d4633a
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - nova/shard:ice:toon:damage
       - nova/shard:earth:toon:damage
@@ -261,8 +261,8 @@ jobs:
       id: pickup/mana_orb
       style: toon
     renderedHash: a0c868b9bcc9d08ba608f9e6556b7f0ba052eebba363c6a6d2c354b887fca085
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - line_wave/burning_trail:fire:toon:damage
     checks:
@@ -325,7 +325,7 @@ jobs:
       id: status/berserk
       style: toon
     renderedHash: 5f4387299128246376f8a18c49a7fe725bc1cea26595a253dd65268099f88a8d
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
 localFilter: on
 style: toon

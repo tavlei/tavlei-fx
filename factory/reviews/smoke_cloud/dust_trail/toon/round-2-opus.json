@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:06:00.920Z",
+  "critic": "opus",
+  "fxHash": "301d3c25bc83b1f4c9a86a13edbd957f4ab2f5f5ce5ea9f4d69191566c8a62e8",
+  "key": {
+    "id": "smoke_cloud/dust_trail",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/dust_trail",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "The light top band now carries through frames 8-10 and the trail breaks up gradually instead of collapsing in one frame, with dust still visible in frame 12. Minor: frames 10-11 split into separate round puffs rather than one shrinking mass.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
