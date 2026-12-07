@@ -1,7 +1,7 @@
 // impact_surface/frozen, toon (ice): a shot hitting a frozen surface. A pale crack star pops on the ice over a dark-blue
-// backing star and stays as the mark, a white glint star flicks over the hole for a few frames, a fan of ice chips
+// backing star and stays as the mark, a white six-ray glint flicks over the hole for a few frames, a fan of ice chips
 // (outlined crystal stars) kicks up, tumbles and bounces, short white streaks spray out, and a small puff of frost
-// powder (dark shade lobes behind, pale lobes in front) rolls up and hangs. Basic tier: small, quick, low saturation.
+// powder (four lobes, each a dark-blue outline shell under a pale body) rolls up and hangs. Basic tier: small, quick, low saturation.
 // Rendered from the elevated rig view so the crack star reads. Numbers are art, tuned by eye on the factory renders;
 // none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -33,6 +33,10 @@ const streak = (stretch: number, order?: number) => ({ mode: 'stretched' as cons
 const ground = { plane: 'ground' as const, bounce: 0.35, dampen: 0.5, lifetimeLoss: 0.1 };
 
 const DUR = 1.0;
+/** Frost lobes: velocity x, y, z, size, burst time. */
+const FROST: [number, number, number, number, number][] = [
+  [-0.35, 1.0, 0.1, 0.36, 0.02], [0.4, 1.15, -0.1, 0.32, 0.03], [0.05, 1.3, 0.2, 0.4, 0.02], [-0.1, 0.8, -0.2, 0.3, 0.04],
+];
 /** Crack mark: pops with overshoot, holds, then shrinks away over the last frames. */
 const MARK: [number, number][] = [[0, 0.3], [0.05, 1.15], [0.1, 0.95], [0.15, 1], [0.8, 1], [1, 0.3]];
 
@@ -46,17 +50,14 @@ const emitters: Emitter[] = [
     id: 'crack', phase: 'impact', lifetime: DUR, size: 1.05, rotation: 20,
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[3], 0.7], [0.85, p[2], 0.4]]), sizeOverLifetime: MARK, render: flat('flash', -1),
   }),
-  // Frost powder: a low puff of lobes, shade behind, pale in front; rises a little, hangs and shrinks away.
-  em({
-    id: 'frost_shade', phase: 'impact', lifetime: [0.6, 0.75], size: [0.42, 0.52], speed: [0.2, 0.45], maxParticles: 6,
-    bursts: [{ time: 0.02, count: 4 }], shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [0, 1.1, 0], gravity: 1.6, rotation: [0, 360],
-    colorOverLifetime: bandsAt([[0, p[2], 0.9], [0.5, p[1], 0.75]]), sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.35, 1], [0.75, 0.95], [1, 0]], render: sprite('puff', 0),
-  }),
-  em({
-    id: 'frost', phase: 'impact', lifetime: [0.55, 0.7], size: [0.32, 0.42], speed: [0.2, 0.45], maxParticles: 6,
-    bursts: [{ time: 0.03, count: 4 }], shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [0, 1.15, 0], gravity: 1.6, rotation: [0, 360],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[3], 0.8]]), sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.35, 1], [0.75, 0.95], [1, 0]], render: sprite('puff', 0),
-  }),
+  // Frost powder: four lobes on fixed paths, each a dark-blue outline shell under a pale body, so every lobe keeps its
+  // edge on a light background; they rise a little, hang and shrink away.
+  ...FROST.flatMap(([vx, vy, vz, s, at], i) => (
+    [[`frost${i}_ol`, s + 0.12, bandsAt([[0, p[1], 1], [0.6, p[1], 0.85]]), 0], [`frost${i}`, s, bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 1]]), 1]] as const).map(
+    ([id, size, c, order]) => em({
+      id, phase: 'impact', lifetime: 0.65, size, bursts: [{ time: at, count: 1 }], space: 'world', velocity: [vx, vy, vz], gravity: 1.6, rotation: i * 70,
+      colorOverLifetime: c, sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.35, 1], [0.75, 0.95], [1, 0]], render: sprite('puff', order),
+    }))),
   // Ice chips: outlined crystal stars thrown up, tumbling, falling back and bouncing.
   em({
     id: 'chips_back', phase: 'impact', lifetime: [0.55, 0.7], size: [0.17, 0.22], speed: [1.0, 1.6], maxParticles: 8,
@@ -82,11 +83,11 @@ const emitters: Emitter[] = [
   // Glint: a small white star over the hole, a few frames, outlined; the brightest beat.
   em({
     id: 'glint_back', phase: 'impact', lifetime: 0.14, size: 1.0, rotation: 45,
-    colorOverLifetime: bandsAt([[0, p[1], 1], [0.6, p[1], 0.6]]), sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.55, 0.8], [1, 0.1]], render: sprite('star', 3),
+    colorOverLifetime: bandsAt([[0, p[1], 1], [0.6, p[1], 0.6]]), sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.55, 0.8], [1, 0.1]], render: sprite('flash', 3),
   }),
   em({
     id: 'glint', phase: 'impact', lifetime: 0.13, size: 0.78, rotation: 45,
-    colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.4, p[4], 1], [0.7, p[3], 1]]), sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.55, 0.8], [1, 0.1]], render: sprite('star', 4),
+    colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.4, p[4], 1], [0.7, p[3], 1]]), sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.55, 0.8], [1, 0.1]], render: sprite('flash', 4),
   }),
 ];
 

@@ -66,6 +66,11 @@ const carrier = (id: string, phase: Emitter['phase'], time: number, y: number, s
   subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })), render: R('disc'),
 });
 
+/** Rings: snap out past the reach, settle, drift out slowly, then shrink back in over the last frames (opaque bands,
+ * one hard alpha step, no fade ramp), so they never vanish within one frame. */
+const RING_POP: [number, number][] = [[0, 0.1], [0.13, 1.12], [0.24, 0.96], [0.32, 1], [0.7, 1.08], [1, 0.55]];
+const RING2_POP: [number, number][] = [[0, 0.1], [0.18, 1.1], [0.3, 0.97], [0.4, 1], [0.65, 1.06], [1, 0.5]];
+
 const look = (p: Palette): Record<string, Gradient> => {
   const g: Record<string, Gradient> = {
     scorch: bandsAt([[0, p[1], 0.7], [0.45, p[1], 0.48], [0.72, p[1], 0.28], [0.9, p[1], 0.12]]),
@@ -73,10 +78,10 @@ const look = (p: Palette): Record<string, Gradient> => {
     can: bandsAt([[0, p[2], 1], [0.3, p[4], 1], [0.5, p[2], 1], [0.75, p[4], 1]]),
     tell_ring_back: bandsAt([[0, p[1], 1]]),
     tell_ring: bandsAt([[0, p[3], 1], [0.5, p[4], 1]]),
-    ring_back: bandsAt([[0, p[0], 1], [0.5, p[0], 0.7], [0.8, p[0], 0.35]]),
-    ring: bandsAt([[0, p[4], 1], [0.12, WARM[0], 1], [0.3, WARM[1], 1], [0.75, p[2], 0.5]]),
-    ring2_back: bandsAt([[0, p[0], 0.9], [0.5, p[0], 0.6], [0.8, p[0], 0.3]]),
-    ring2: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[2], 0.45]]),
+    ring_back: bandsAt([[0, p[0], 1], [0.78, p[0], 0.45]]),
+    ring: bandsAt([[0, WARM[0], 1], [0.14, WARM[1], 1], [0.4, p[2], 1], [0.78, p[2], 0.45]]),
+    ring2_back: bandsAt([[0, p[0], 1], [0.72, p[0], 0.45]]),
+    ring2: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.72, p[2], 0.45]]),
     flash_back: bandsAt([[0, p[1], 1]]),
     flash: bandsAt([[0, '#ffffff', 1], [0.3, WARM[0], 1], [0.5, WARM[1], 1], [0.7, WARM[2], 1]]),
     core_back: bandsAt([[0, p[1], 1], [0.5, p[0], 1]]),
@@ -133,20 +138,20 @@ const emitters: Emitter[] = [
   }),
   // ---- Impact: rings on the ground.
   em({
-    id: 'ring_back', phase: 'impact', lifetime: 0.48, size: 1, textureSheet: SOLID,
-    sizeOverLifetime: [[0, 0.1], [0.22, 1.12], [0.4, 0.96], [1, 1]], render: flatRing(REACH * 0.8, REACH * 1.04),
+    id: 'ring_back', phase: 'impact', lifetime: 0.82, size: 1, textureSheet: SOLID,
+    sizeOverLifetime: RING_POP, render: flatRing(REACH * 0.8, REACH * 1.04),
   }),
   em({
-    id: 'ring', phase: 'impact', lifetime: 0.48, size: 1, textureSheet: SOLID,
-    sizeOverLifetime: [[0, 0.1], [0.22, 1.12], [0.4, 0.96], [1, 1]], render: flatRing(REACH * 0.84, REACH),
+    id: 'ring', phase: 'impact', lifetime: 0.82, size: 1, textureSheet: SOLID,
+    sizeOverLifetime: RING_POP, render: flatRing(REACH * 0.84, REACH),
   }),
   em({
-    id: 'ring2_back', phase: 'impact', lifetime: 0.36, size: 1, textureSheet: SOLID, bursts: [{ time: 0.1, count: 1 }],
-    sizeOverLifetime: [[0, 0.1], [0.3, 1.1], [0.5, 0.97], [1, 1]], render: flatRing(REACH * 0.55, REACH * 0.7),
+    id: 'ring2_back', phase: 'impact', lifetime: 0.62, size: 1, textureSheet: SOLID, bursts: [{ time: 0.1, count: 1 }],
+    sizeOverLifetime: RING2_POP, render: flatRing(REACH * 0.55, REACH * 0.7),
   }),
   em({
-    id: 'ring2', phase: 'impact', lifetime: 0.36, size: 1, textureSheet: SOLID, bursts: [{ time: 0.1, count: 1 }],
-    sizeOverLifetime: [[0, 0.1], [0.3, 1.1], [0.5, 0.97], [1, 1]], render: flatRing(REACH * 0.58, REACH * 0.67),
+    id: 'ring2', phase: 'impact', lifetime: 0.62, size: 1, textureSheet: SOLID, bursts: [{ time: 0.1, count: 1 }],
+    sizeOverLifetime: RING2_POP, render: flatRing(REACH * 0.58, REACH * 0.67),
   }),
   // Smoke is left in the middle.
   ...smoke(),

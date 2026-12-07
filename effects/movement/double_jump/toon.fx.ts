@@ -1,5 +1,5 @@
 // movement/double_jump, toon (arcane, wind; basic): the second jump kicks off the air itself. Anticipation: a small
-// banded star blinks at the feet (the brightest value of the effect). Release: a flat ring of air (dark under-band, mid
+// banded ring blinks at the feet (the brightest value of the effect). Release: a flat ring of air (dark under-band, mid
 // band, light top) pops out under the feet with overshoot and is left behind, sinking and widening as the body rises;
 // six lobed puffs (dark band under a light band) burst out round it and fall away; a few short streaks shoot down (the
 // push) and two flat swirl crescents whirl round the feet. Flavour: arcane adds twinkling stars round the ring (sparkle
@@ -54,17 +54,17 @@ type M = { procedural: 'crescent'; radius: number; width: number; arc: number; s
 const mesh = (m: M, order?: number) => ({
   mode: 'mesh' as const, mesh: m, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, ...(order === undefined ? {} : { order }),
 });
-const sprite = (texture: 'disc' | 'puff' | 'star' | 'streak', order?: number) => ({
+const sprite = (texture: 'disc' | 'puff' | 'star' | 'streak' | 'ring_hard', order?: number) => ({
   mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, ...(order === undefined ? {} : { order }),
 });
 
 const T = 0.05; // release: the kick
-const DUR = 0.75;
+const DUR = 0.6;
 const CL = 0.04; // carrier life (two steps)
 const FEET = 0; // the ring and puffs sit a little under the feet
 
 /** Ring pop: overshoot, settle, then keep widening while it sinks. */
-const RING_POP: [number, number][] = [[0, 0.3], [0.1, 1.15], [0.2, 0.95], [0.3, 1.02], [1, 1.55]];
+const RING_POP: [number, number][] = [[0, 0.3], [0.1, 1.15], [0.2, 0.95], [0.3, 1.02], [0.75, 1.4], [1, 1.5]];
 
 const build = (el: El): Emitter[] => {
   const p = RAMPS[el];
@@ -90,7 +90,7 @@ const build = (el: El): Emitter[] => {
     const v: [number, number, number] = [Math.cos(a) * sp, -0.25, Math.sin(a) * sp];
     const start: [number, number, number] = [Math.cos(a) * 0.3, -FEET, Math.sin(a) * 0.3];
     const subs = [`puff${i}_back`, `puff${i}`];
-    const life = 0.42 + (i % 3) * 0.04;
+    const life = 0.36 + (i % 3) * 0.05;
     const s = 0.24 + (i % 2) * 0.04;
     return [
       em({
@@ -111,22 +111,22 @@ const build = (el: El): Emitter[] => {
   });
   return [
     // The ring of air under the feet: dark under-band, mid band, light top band; left behind, sinking and widening.
-    ring('ring_back', 0.36, 0.52, bandsFade([[0, p[1], 1], [0.45, p[1], 0.9], [0.7, p[1], 0.7]]), 1),
-    ring('ring', 0.39, 0.49, bandsFade([[0, p[4], 1], [0.15, m3, 1], [0.45, m2, 0.9], [0.7, m2, 0.65]]), 2),
-    ring('ring_top', 0.43, 0.46, bandsFade([[0, p[4], 1], [0.3, p[4], 0.9], [0.5, m3, 0.6]]), 3),
+    ring('ring_back', 0.36, 0.52, bandsFade([[0, p[1], 1], [0.4, p[1], 0.85], [0.62, p[1], 0.55]]), 1),
+    ring('ring', 0.39, 0.49, bandsFade([[0, p[4], 1], [0.15, m3, 1], [0.4, m2, 0.85], [0.62, m2, 0.5]]), 2),
+    ring('ring_top', 0.43, 0.46, bandsFade([[0, p[4], 1], [0.3, p[4], 0.9], [0.5, m3, 0.5]]), 3),
     // The kick: a small banded star at the feet, the brightest beat.
     em({
-      id: 'core_back', phase: 'anticipation', lifetime: 0.14, size: 0.62, rotation: 20, velocity: [0, -0.5, 0],
-      colorOverLifetime: bandsAt([[0, p[1], 1], [0.6, p[1], 0.7]]), sizeOverLifetime: [[0, 0.3], [0.35, 1.25], [1, 0.3]], render: sprite('star', 4),
+      id: 'core_back', phase: 'anticipation', lifetime: 0.13, size: 0.6,
+      colorOverLifetime: bandsAt([[0, p[1], 1], [0.6, p[1], 0.8]]), sizeOverLifetime: [[0, 0.3], [0.3, 1.2], [0.5, 1], [1, 0.25]], render: sprite('ring_hard', 4),
     }),
     em({
-      id: 'core', phase: 'anticipation', lifetime: 0.14, size: 0.48, rotation: 20, velocity: [0, -0.5, 0],
-      colorOverLifetime: bandsAt([[0, p[4], 1], [0.55, m3, 1]]), sizeOverLifetime: [[0, 0.3], [0.35, 1.25], [1, 0.3]], render: sprite('star', 5),
+      id: 'core', phase: 'anticipation', lifetime: 0.13, size: 0.52,
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.55, m3, 1]]), sizeOverLifetime: [[0, 0.3], [0.3, 1.2], [0.5, 1], [1, 0.25]], render: sprite('ring_hard', 5),
     }),
-    swirl('swirl_back_a', true, 30, 0, 1.5),
-    swirl('swirl_a', false, 30, 0, 1.5),
-    swirl('swirl_back_b', true, 210, 0.03, 1.2),
-    swirl('swirl_b', false, 210, 0.03, 1.2),
+    swirl('swirl_back_a', true, 30, 0.04, 1.5),
+    swirl('swirl_a', false, 30, 0.04, 1.5),
+    swirl('swirl_back_b', true, 210, 0.07, 1.2),
+    swirl('swirl_b', false, 210, 0.07, 1.2),
     ...puffs,
     em({
       // The push: short streaks shoot down from the feet.
@@ -144,7 +144,7 @@ const build = (el: El): Emitter[] => {
     }),
     // Wind: two leaves carried off the gust.
     em({
-      id: 'fl_leaves', phase: 'release', lifetime: [0.55, 0.65], size: [0.3, 0.36], maxParticles: 3,
+      id: 'fl_leaves', phase: 'release', lifetime: [0.42, 0.48], size: [0.3, 0.36], maxParticles: 3,
       bursts: [{ time: 0.03, count: 2 }], shape: { type: 'circle', radius: 0.4 }, speed: [0.8, 1.1], velocity: [0, -0.4, 0],
       gravity: 0.6, rotation: [0, 360], noise: { strength: 0.6, frequency: 1.5, scrollSpeed: 1, octaves: 1 },
       colorOverLifetime: only(el, 'wind', bandsAt([[0, m2, 1], [0.5, p[1], 0.9], [0.8, p[1], 0.5]])),

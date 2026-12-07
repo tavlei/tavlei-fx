@@ -1,10 +1,9 @@
 // pickup/medkit, toon (neutral; idle): a medkit pickup. Loop (idle): a white box with a grey outline band carries a
 // green cross (dark green outline band under a green fill), and the whole kit bobs up in two slow hops per loop. A slow
-// green pulse breathes behind it (a flat green disc that swells and steps down in value) and a green ring with a dark
-// edge breathes out on the ground under it; a small white twinkle pops on the box corner now and then. Proc (picked
-// up): a white pop over a green backing puff, a big green cross rises out of it with a scale pop and shrinks away
-// as it climbs, small green and white stars spray up and fall, and a flat green ring snaps out on the ground. Green is
-// the medkit's own accent (outside the neutral ramp, like the ammo box's olive); the ramp gives the box and the
+// green pulse breathes behind it (a light green halo band) and a green ring with a dark edge breathes on the ground
+// under it; a small white twinkle pops on the box corner now and then. Proc (picked up): a white pop over a green
+// backing puff, the kit's green cross pops bigger with overshoot and settles back, small green and white stars spray up
+// and fall, and the ground ring flashes a lighter green and swells a step. Green is the medkit's own accent (outside the neutral ramp, like the ammo box's olive); the ramp gives the box and the
 // sparks. Idle tier: small and calm. Numbers are art, tuned by eye on the factory renders; none is a target.
 //
 // Each square part (box, cross cells) is an outline and a fill fired at an invisible carrier's death on the part's
@@ -32,6 +31,8 @@ const PROC_END = 1.1;
 /** One solid square: a fixed cell of the `disc` sheet. */
 const SQUARE = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 const CL = 0.04;
+/** Idle breath over one loop: two slow swells, same value at both ends. */
+const BREATHE: [number, number][] = [[0, 0.92], [0.25, 1], [0.5, 0.92], [0.75, 1], [1, 0.92]];
 const HIDDEN = bandsAt([[0, '#ffffff', 0]]);
 
 const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
@@ -85,32 +86,33 @@ const build = (p: Palette): Emitter[] => {
     subEmitters: [`${kind}_o`, kind].map((emitter) => ({ trigger: 'death' as const, emitter })),
     colorOverLifetime: HIDDEN, render: R('disc', 0),
   });
-  /** Proc: the rising cross; each cell carrier fires its outline and fill, which climb together. */
-  const RISE_S = 1.7; // cross scale against the kit's cross
+  /** Proc: the kit's cross pops: a bigger copy of it fires on the kit's own cross cells, overshoots and settles back. */
+  const RISE_S = 1.3; // cross scale against the kit's cross
   const riseCarrier = ([x, y]: [number, number], i: number): Emitter => em({
     id: `rise${i}_seed`, phase: 'proc', space: 'world', maxParticles: 2, lifetime: CL, size: 0.01,
-    bursts: [{ time: 0.03, count: 1 }], velocity: carry([x * RISE_S, CY + 0.3 + y * RISE_S, 0], CL),
+    bursts: [{ time: 0.03, count: 1 }], velocity: carry([x * RISE_S, CY + y * RISE_S, 0], CL),
     subEmitters: ['rise_o', 'rise'].map((emitter) => ({ trigger: 'death' as const, emitter })),
     colorOverLifetime: HIDDEN, render: R('disc', 0),
   });
-  const RISE_POP: [number, number][] = [[0, 0.2], [0.1, 1.25], [0.2, 0.92], [0.3, 1.02], [0.38, 1], [0.7, 0.9], [1, 0]];
+  const RISE_POP: [number, number][] = [[0, 0.5], [0.15, 1.2], [0.3, 0.95], [0.45, 1], [0.7, 0.95], [1, 0.85]];
   return [
-    // Slow green pulse behind the kit, twice a loop.
+    // Slow green pulse behind the kit: one light hard-edged halo band per loop that breathes twice (same size at both
+    // ends of the loop, so there is no seam).
     em({
       id: 'pulse_seed', phase: 'loop', loop: true, space: 'world', lifetime: CL, size: 0.01,
-      bursts: [{ time: 0, count: 1 }, { time: HOP_T, count: 1 }], velocity: carry([0, CY + HOP_H * 0.6, 0], CL),
+      bursts: [{ time: 0, count: 1 }], velocity: carry([0, CY + HOP_H * 0.6, 0], CL),
       subEmitters: [{ trigger: 'death', emitter: 'pulse' }], colorOverLifetime: HIDDEN, render: R('disc', 0),
     }),
     em({
-      id: 'pulse', sub: true, space: 'world', maxParticles: 3, lifetime: HOP_T, size: 1.25, bursts: [{ time: 0, count: 1 }],
-      colorOverLifetime: bandsAt([[0, GREEN[2], 0.35], [0.4, GREEN[1], 0.25], [0.75, GREEN[1], 0.12]]),
-      sizeOverLifetime: [[0, 0.6], [0.35, 1], [0.8, 1.05], [1, 0.6]], render: R('disc', -1),
+      id: 'pulse', sub: true, space: 'world', maxParticles: 3, lifetime: LOOP_END, size: 1.15, bursts: [{ time: 0, count: 1 }],
+      colorOverLifetime: bandsAt([[0, GREEN[2], 1]]),
+      sizeOverLifetime: BREATHE, render: R('ring_hard', -1),
     }),
-    // Ground ring: a dark edge band under a green band, breathing out under the kit.
-    ...([['ring_o', 0.82, 1, bandsAt([[0, GREEN[0], 1], [0.7, GREEN[0], 0.6]]), -3], ['ring', 0.87, 0.95, bandsAt([[0, GREEN[2], 1], [0.4, GREEN[1], 1], [0.7, GREEN[1], 0.6]]), -2]] as const)
+    // Ground ring: a dark edge band under a green band, one per loop, breathing with the halo.
+    ...([['ring_o', 0.82, 1, bandsAt([[0, GREEN[0], 1]]), -3], ['ring', 0.87, 0.95, bandsAt([[0, GREEN[1], 1]]), -2]] as const)
       .map(([id, inner, outer, c, order]) => em({
-        id, phase: 'loop', loop: true, maxParticles: 3, lifetime: HOP_T, size: 1.4, bursts: [{ time: 0.3, count: 1 }, { time: 0.3 + HOP_T, count: 1 }],
-        colorOverLifetime: c, sizeOverLifetime: [[0, 0.4], [0.5, 0.85], [0.85, 1], [1, 0.5]],
+        id, phase: 'loop', loop: true, maxParticles: 3, lifetime: LOOP_END, size: 1.4, bursts: [{ time: 0, count: 1 }],
+        colorOverLifetime: c, sizeOverLifetime: BREATHE,
         textureSheet: SQUARE, rotation3d: [14, 0, 0],
         render: { mode: 'mesh', mesh: { procedural: 'ring', inner, outer, segments: 48 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order },
       })),
@@ -133,16 +135,16 @@ const build = (p: Palette): Emitter[] => {
       velocity: carry([0, CY, 0], CL), colorOverLifetime: HIDDEN,
       subEmitters: [{ trigger: 'death', emitter: 'pop_back' }, { trigger: 'death', emitter: 'pop' }], render: R('disc', 0),
     }),
-    ...([['pop_back', 1.3, bandsAt([[0, GREEN[1], 1], [0.5, GREEN[0], 0.9]])], ['pop', 1.0, bandsAt([[0, '#ffffff', 1], [0.4, GREEN[3], 1]])]] as const).map(
+    ...([['pop_back', 1.3, bandsAt([[0, GREEN[1], 1], [0.5, GREEN[0], 0.9]])], ['pop', 1.0, bandsAt([[0, '#ffffff', 1], [0.25, GREEN[2], 1]])]] as const).map(
       ([id, size, c]) => em({
         id, sub: true, space: 'world', lifetime: 0.18, size, bursts: [{ time: 0, count: 1 }], colorOverLifetime: c, rotation: 20,
         sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [0.7, 0.8], [1, 0.1]], render: R('puff', 5),
       })),
-    // Proc: the big green cross rises and shrinks away as it climbs.
+    // Proc: the cross pops over the kit's own cross, overshoots, settles and steps back into it.
     ...CROSS.map(riseCarrier),
-    ...([['rise_o', (CELL + CELL_OL * 0.8) * RISE_S, bandsAt([[0, GREEN[0], 1]]), 6], ['rise', CELL * RISE_S, bandsAt([[0, GREEN[3], 1], [0.12, GREEN[2], 1], [0.35, GREEN[1], 1]]), 7]] as const).map(
+    ...([['rise_o', (CELL + CELL_OL * 0.8) * RISE_S, bandsAt([[0, GREEN[0], 1]]), 6], ['rise', CELL * RISE_S, bandsAt([[0, GREEN[3], 1], [0.15, GREEN[2], 1], [0.4, GREEN[1], 1], [0.75, GREEN[1], 0.5]]), 7]] as const).map(
       ([id, size, c, order]) => em({
-        id, sub: true, space: 'world', maxParticles: 6, lifetime: 0.8, size, bursts: [{ time: 0, count: 1 }], velocity: [0, 0.75, 0],
+        id, sub: true, space: 'world', maxParticles: 6, lifetime: 0.4, size, bursts: [{ time: 0, count: 1 }],
         colorOverLifetime: c, sizeOverLifetime: RISE_POP, textureSheet: SQUARE, render: R('disc', order),
       })),
     // Proc: green and white stars spray up and fall.
@@ -152,11 +154,11 @@ const build = (p: Palette): Emitter[] => {
       colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, GREEN[2], 1], [0.65, GREEN[1], 1]]),
       sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.7, 0.85], [1, 0]], render: R('star', 8),
     }),
-    // Proc: a flat green ring snaps out on the ground.
+    // Proc: the ground ring flashes light and swells a step over the idle ring, then eases back onto it.
     em({
-      id: 'snap', phase: 'proc', lifetime: 0.4, size: 2.0, bursts: [{ time: 0.02, count: 1 }],
-      colorOverLifetime: bandsAt([[0, GREEN[3], 1], [0.3, GREEN[2], 1], [0.6, GREEN[1], 1]]),
-      sizeOverLifetime: [[0, 0.3], [0.35, 0.9], [0.8, 1.05], [1, 0.4]], textureSheet: SQUARE, rotation3d: [14, 0, 0],
+      id: 'snap', phase: 'proc', lifetime: 0.4, size: 1.4, bursts: [{ time: 0.02, count: 1 }],
+      colorOverLifetime: bandsAt([[0, GREEN[2], 1], [0.35, GREEN[1], 1], [0.7, GREEN[1], 0.5]]),
+      sizeOverLifetime: [[0, 0.95], [0.3, 1.15], [0.7, 1.03], [1, 0.97]], textureSheet: SQUARE, rotation3d: [14, 0, 0],
       render: { mode: 'mesh', mesh: { procedural: 'ring', inner: 0.84, outer: 1, segments: 48 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: -2 },
     }),
   ];

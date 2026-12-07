@@ -1,6 +1,6 @@
-// impact_surface/snow, toon (ice): a shot hitting snow. A white powder burst of lobed puffs (blue-grey shade lobes
-// behind, white lobes in front) pops up with a scale pop and drifts slowly up and sideways, a few round snow clumps
-// (outlined) are thrown out, fall back and settle, a small flat ring of snow kicks out, and a soft blue hole with a pale
+// impact_surface/snow, toon (ice): a shot hitting snow. A white powder burst of six lobed puffs (each a dark-blue
+// outline shell under a white body) pops up with a scale pop and drifts slowly up and sideways, a few round snow clumps
+// (outlined) are thrown out, fall back and settle, a small flat ring of snow on a dark-blue backing ring kicks out, and a soft blue hole with a pale
 // rim stays on the ground after the powder is gone. Basic tier: small, low saturation. Rendered from the elevated rig
 // view so the hole reads. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -33,6 +33,11 @@ const flat = (texture: Tex, order: number) => ({ mode: 'horizontal' as const, te
 const ground = { plane: 'ground' as const, bounce: 0.1, dampen: 0.8, lifetimeLoss: 0 };
 
 const DUR = 1.3;
+/** Powder lobes: velocity x, y, z, size, burst time. */
+const POWDER_LOBES: [number, number, number, number, number][] = [
+  [-0.45, 1.2, 0.1, 0.44, 0], [0.5, 1.35, -0.1, 0.4, 0.01], [0.1, 1.6, 0.15, 0.48, 0], [-0.2, 0.9, -0.25, 0.36, 0.02],
+  [0.35, 0.95, 0.25, 0.34, 0.02], [-0.05, 1.25, -0.1, 0.38, 0.01],
+];
 const HOLE: [number, number][] = [[0, 0.3], [0.05, 1.12], [0.1, 0.95], [0.15, 1], [0.8, 1], [1, 0.3]];
 /** Powder lobes: pop with overshoot, swell slowly as they drift, shrink away at the end. */
 const POWDER: [number, number][] = [[0, 0.3], [0.1, 1.15], [0.2, 0.95], [0.7, 1.1], [1, 0]];
@@ -47,24 +52,20 @@ const emitters: Emitter[] = [
     id: 'hole', phase: 'impact', lifetime: DUR, size: 0.72, rotation: 40,
     colorOverLifetime: bandsAt([[0, p[1], 1], [0.6, p[1], 0.75], [0.85, p[1], 0.4]]), sizeOverLifetime: HOLE, render: flat('puff', -1),
   }),
-  // Kick ring: a flat ring of snow flicks out over the ground and thins.
-  em({
-    id: 'kick', phase: 'impact', lifetime: 0.3, size: 1.5,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 0.9], [0.7, SHADE, 0.6]]), sizeOverLifetime: [[0, 0.25], [0.35, 0.85], [1, 1.05]], render: flat('ring_hard', -1),
-  }),
-  // Powder: shade lobes behind, white lobes in front; they burst up and drift slowly.
-  em({
-    id: 'powder_shade', phase: 'impact', lifetime: [0.9, 1.1], size: [0.48, 0.6], speed: [0.35, 0.7], maxParticles: 8,
-    bursts: [{ time: 0, count: 6 }], shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0.2, 1.3, 0], gravity: 1.8, rotation: [0, 360],
-    noise: { strength: 0.15, frequency: 0.8, scrollSpeed: 0.4, octaves: 1 },
-    colorOverLifetime: bandsAt([[0, SHADE, 1], [0.6, SHADE, 0.8]]), sizeOverLifetime: POWDER, render: sprite('puff', 0),
-  }),
-  em({
-    id: 'powder', phase: 'impact', lifetime: [0.85, 1.05], size: [0.38, 0.5], speed: [0.35, 0.7], maxParticles: 8,
-    bursts: [{ time: 0.02, count: 6 }], shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0.2, 1.35, 0], gravity: 1.8, rotation: [0, 360],
-    noise: { strength: 0.15, frequency: 0.8, scrollSpeed: 0.4, octaves: 1 },
-    colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.15, p[4], 1], [0.4, p[3], 1], [0.6, SHADE, 1]]), sizeOverLifetime: POWDER, render: sprite('puff', 1),
-  }),
+  // Kick ring: a flat ring of snow flicks out over the ground and thins, on a dark-blue backing ring that keeps it on
+  // light snow.
+  ...([['kick_back', 1.6, bandsAt([[0, p[1], 1], [0.5, p[1], 0.8], [0.75, p[1], 0.45]]), -1], ['kick', 1.5, bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.7, SHADE, 0.6]]), -1]] as const).map(
+    ([id, size, c, order]) => em({
+      id, phase: 'impact', lifetime: 0.3, size, colorOverLifetime: c, sizeOverLifetime: [[0, 0.25], [0.35, 0.85], [0.8, 1], [1, 0.9]], render: flat('ring_hard', order),
+    })),
+  // Powder: six lobes on fixed paths, each a dark-blue outline shell under a white body that steps down to blue-grey;
+  // they burst up, drift slowly sideways and shrink away.
+  ...POWDER_LOBES.flatMap(([vx, vy, vz, sz, at], i) => (
+    [[`powder${i}_ol`, sz + 0.13, bandsAt([[0, p[1], 1], [0.6, p[1], 0.85]]), 0], [`powder${i}`, sz, bandsAt([[0, '#ffffff', 1], [0.15, p[4], 1], [0.4, p[3], 1], [0.65, SHADE, 1]]), 1]] as const).map(
+    ([id, size, c, order]) => em({
+      id, phase: 'impact', lifetime: 1.0, size, bursts: [{ time: at, count: 1 }], space: 'world', velocity: [vx, vy, vz], gravity: 1.8, rotation: i * 55,
+      colorOverLifetime: c, sizeOverLifetime: POWDER, render: sprite('puff', order),
+    }))),
   // Clumps: round snow lumps, outlined, thrown out; they fall back and settle.
   em({
     id: 'clumps_back', phase: 'impact', lifetime: [0.6, 0.75], size: [0.17, 0.21], speed: [0.9, 1.4], maxParticles: 6,

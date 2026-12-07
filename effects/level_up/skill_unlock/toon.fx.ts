@@ -120,14 +120,14 @@ const build = (el: El): Emitter[] => {
       sizeOverLifetime: [[0, 0.3], [0.12, 1.1], [0.2, 1.0], [0.92, 0.42], [1, 0.3]], render: FLATR('ring_hard', -2),
     }),
     em({
-      id: 'ring_back', phase: 'impact', lifetime: 0.5, size: 4.2,
-      colorOverLifetime: bandsAt([[0, ol, 1], [0.55, ol, 0.6], [0.8, ol, 0.3]]),
-      sizeOverLifetime: [[0, 0.15], [0.3, 0.85], [1, 1]], render: FLATR('ring_hard', -1),
+      id: 'ring_back', phase: 'impact', lifetime: 0.78, size: 3.9,
+      colorOverLifetime: bandsAt([[0, ol, 1], [0.2, ol, 0.8], [0.45, ol, 0.4], [0.72, ol, 0.12]]),
+      sizeOverLifetime: [[0, 0.15], [0.2, 0.85], [0.6, 1], [1, 1.02]], render: FLATR('ring_hard', -1),
     }),
     em({
-      id: 'ring', phase: 'impact', lifetime: 0.5, size: 4.0,
-      colorOverLifetime: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.55, p[2], 0.8], [0.8, p[2], 0.4]]),
-      sizeOverLifetime: [[0, 0.15], [0.3, 0.85], [1, 1]], render: FLATR('ring_hard', -1),
+      id: 'ring', phase: 'impact', lifetime: 0.78, size: 3.72,
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[3], 0.9], [0.45, p[2], 0.35], [0.72, p[2], 0.08]]),
+      sizeOverLifetime: [[0, 0.15], [0.2, 0.85], [0.6, 1], [0.85, 1.03], [1, 0.97]], render: FLATR('ring_hard', -1),
     }),
     // ---- Anticipation: motes streak in to the chest; arcane ribbons whirl round it; the glyphs close in.
     carrier('in_seed', 'anticipation', [0, 0.12, 0.24, 0.36], [0, CY, 0], ['streak_in']),
@@ -160,7 +160,7 @@ const build = (el: El): Emitter[] => {
     carrier('flash_seed', 'impact', [0], [0, CY, 0], ['flash_back', 'flash']),
     em({
       id: 'flash_back', sub: true, lifetime: 0.2, size: 3.6, rotation: 15,
-      colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[1], 0.9], [0.75, p[0], 0.5]]),
+      colorOverLifetime: bandsAt([[0, p[3], 0.75], [0.35, p[3], 0.4], [0.7, p[2], 0.15]]),
       sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.7]], render: R('flash', 6),
     }),
     em({
