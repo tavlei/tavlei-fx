@@ -1,10 +1,9 @@
 // pickup/ammo, toon, physical: an ammo pickup. Loop (idle): an olive ammo box with a brass label holds three cartridges
 // (copper round tips on brass cases, the middle one standing taller), every part outlined in a darker band; the whole
-// pickup hops gently and lands twice per loop. A flat ring with a dark edge breathes out round its base on the ground
-// plane, a glint twinkles on a cartridge tip then another, and a few brass motes drift up in front. Proc (picked up): a lobed
-// cream pop over a brass backing puff, brass sparks spray up and fall, a flat ground ring snaps out and fades, three
-// chevrons rise one after another (the "ammo up" read), and a little dust puffs out at the base and outlives
-// the rest. Idle tier: low saturation. Numbers are art, tuned by eye on the factory renders; none is a target.
+// pickup hops and lands three times per loop. A flat ring with a dark edge breathes out round its base on the ground
+// plane, a glint twinkles on a cartridge tip or the box every few frames, a cream star rises slowly, and a few brass
+// motes drift up in front. Proc (picked up): a lobed cream pop over a brass backing puff, brass sparks spray up and
+// fall, a flat ground ring snaps out and fades, and a little dust puffs out at the base and outlives the rest. Idle tier: low saturation. Numbers are art, tuned by eye on the factory renders; none is a target.
 //
 // Each part (tip, case square, box square, label) is a pair of sub emitters (outline, fill) fired at an invisible
 // carrier's death on the part's centre (`carry`); the fills hop with one velocity and gravity, so the pickup moves as
@@ -38,14 +37,15 @@ const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 
 });
 
 /** Scale of the whole pickup (metres per unit of the layout below). */
-const S = 2.3;
+const S = 3.0;
 /** Copper bullet tips and the olive ammo box (accents outside the physical ramp, each at its own value). */
 const COPPER = '#a0522d';
 const OLIVE = ['#3a3c26', '#727548'] as const;
 /** Idle hop: every part leaves the ground together and lands one hop later (vy = g T / 2), so a part dies where the
  * next one is born and the loop has no seam. HOP_H is the hop height in metres. */
-const HOP_T = LOOP_END / 2;
-const HOP_H = 0.1;
+const HOP_N = 3;
+const HOP_T = LOOP_END / HOP_N;
+const HOP_H = 0.24;
 const HOP_G = (8 * HOP_H) / (HOP_T * HOP_T);
 const HOP_V = (HOP_G * HOP_T) / 2;
 /** Height of a part at `t` seconds into a hop. */
@@ -98,7 +98,7 @@ const partSubs = (kind: Kind, p: Palette): Emitter[] => {
 /** An invisible loop carrier per part: it flies to the part's centre and fires the part's bands there, once a hop. */
 const carrier = ([kind, x, y]: [Kind, number, number], i: number): Emitter => em({
   id: `part${i}_seed`, phase: 'loop', loop: true, space: 'world', maxParticles: 2, lifetime: CARRIER_LIFE, size: 0.01,
-  bursts: [{ time: 0, count: 1 }, { time: HOP_T, count: 1 }], velocity: carry([x * S, y * S, 0], CARRIER_LIFE),
+  bursts: Array.from({ length: HOP_N }, (_, i) => ({ time: i * HOP_T, count: 1 })), velocity: carry([x * S, y * S, 0], CARRIER_LIFE),
   subEmitters: (KIND[kind].outline > 0 ? [`${kind}_o`, kind] : [kind]).map((emitter) => ({ trigger: 'death' as const, emitter })),
   colorOverLifetime: HIDDEN, render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
 });
@@ -112,28 +112,15 @@ const flatRing = (tilt: number, inner: number, order: number, outer = 1) => ({
     texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order,
   },
 });
-/** An upward chevron: a crescent arc turned to point up and face the camera. */
-const chevron = (radius: number, width: number) => ({
-  textureSheet: FLAT,
-  rotation3d: [90, 90, 0] as [number, number, number],
-  render: {
-    mode: 'mesh' as const, mesh: { procedural: 'crescent' as const, radius, width, arc: 120, segments: 24 },
-    texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order: 4,
-  },
-});
-
-const CHEV_T = [0.06, 0.14, 0.22];
-const CHEV_POP: [number, number][] = [[0, 0.3], [0.15, 1.2], [0.3, 1], [0.75, 0.9], [1, 0]];
-
 const build = (p: Palette): Emitter[] => [
   // Idle ring: a flat ring breathes out round the base on the ground plane, two at a time, fading over its life: a dark
   // edge band under a brass band, so it holds on light ground.
-  ...([['ring_o', 0.8, 1, (q: Palette) => bandsAt([[0, q[1], 1], [0.5, q[1], 0.85], [0.75, q[1], 0.55]])],
-    ['ring', 0.86, 0.95, (q: Palette) => bandsAt([[0, q[3], 1], [0.4, q[2], 1], [0.75, q[2], 0.65]])]] as const)
+  ...([['ring_o', 0.8, 1, (q: Palette) => bandsAt([[0, q[1], 1]])],
+    ['ring', 0.86, 0.95, (q: Palette) => bandsAt([[0, q[3], 1], [0.45, q[2], 1]])]] as const)
     .map(([id, inner, outer, c], i) => em({
-      id, phase: 'loop', loop: true, maxParticles: 3, lifetime: 1.5, size: 0.5 * S, rate: 0,
+      id, phase: 'loop', loop: true, maxParticles: 3, lifetime: 1.1, size: 0.5 * S, rate: 0,
       bursts: [{ time: 0, count: 1 }, { time: LOOP_END / 2, count: 1 }], colorOverLifetime: c(p),
-      sizeOverLifetime: [[0, 0.55], [0.5, 0.85], [1, 1.05]], ...flatRing(14, inner, i - 2, outer),
+      sizeOverLifetime: [[0, 0.5], [0.5, 0.85], [0.9, 1], [1, 0.4]], ...flatRing(14, inner, i - 2, outer),
     })),
   // Rising brass motes, sparse and slow.
   em({
@@ -143,11 +130,20 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 0], [0.15, 1], [0.75, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
+  // A slow rising sparkle: a cream four-point star drifts up from the box now and then, twinkling as it goes.
+  em({
+    id: 'rise', phase: 'loop', loop: true, maxParticles: 4, lifetime: 1.2, size: 0.17, rate: 0,
+    bursts: [0.15, 0.95, 1.75].map((time) => ({ time, count: 1 })), shape: { type: 'circle', radius: 0.25 * S },
+    velocity: [0, 0.75, 0], rotation: 45, colorOverLifetime: bandsAt([[0, p[4], 1], [0.45, p[3], 1], [0.75, p[2], 1]]),
+    sizeOverLifetime: [[0, 0], [0.15, 1.2], [0.3, 0.7], [0.45, 1.1], [0.6, 0.6], [0.75, 0.95], [1, 0]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 4 },
+  }),
   ...PARTS.map(carrier),
   ...(['tip', 'body', 'box', 'label'] as const).flatMap((k) => partSubs(k, p)),
   // Glint: a small four-point twinkle pops on the middle shell's tip, later on the left one (a warm backing star under
   // a cream face). Each is fired at a carrier's death on the tip.
-  ...([['glint_mid', 0.5, [0.02, YB + 0.36]], ['glint_left', 1.75, [-0.15, YB + 0.29]]] as const).map(([id, time, [x, y]]) => em({
+  ...([['glint_mid', 0.3, [0.02, YB + 0.36]], ['glint_left', 0.9, [-0.15, YB + 0.29]], ['glint_right', 1.5, [0.19, YB + 0.29]],
+    ['glint_box', 2.1, [-0.2, YB + 0.1]]] as const).map(([id, time, [x, y]]) => em({
     id, phase: 'loop', loop: true, space: 'world', lifetime: CARRIER_LIFE, size: 0.01, bursts: [{ time, count: 1 }],
     velocity: carry([x * S, y * S + hop((time + CARRIER_LIFE) % HOP_T), 0], CARRIER_LIFE), colorOverLifetime: HIDDEN,
     subEmitters: [{ trigger: 'death', emitter: 'glint_back' }, { trigger: 'death', emitter: 'glint' }],
@@ -166,11 +162,11 @@ const build = (p: Palette): Emitter[] => [
       rotation: 20, sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [1, 0.25]],
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 5 },
     })),
-  // Proc: a flat ground ring snaps out and fades over a few frames.
+  // Proc: a flat ground ring snaps out and pops away (solid bands, no alpha fade, so it never turns grey on light ground).
   em({
     id: 'snap_ring', phase: 'proc', lifetime: 0.36, size: 0.62 * S, bursts: [{ time: 0.02, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.25, p[2], 1], [0.55, p[1], 0.85], [0.8, p[1], 0.5]]),
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.9], [1, 1.15]], ...flatRing(14, 0.8, -2),
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.3, p[2], 1]]),
+    sizeOverLifetime: [[0, 0.3], [0.35, 0.9], [0.8, 1.05], [1, 0.5]], ...flatRing(14, 0.8, -2),
   }),
   // Proc: dust puffs out low at the base, in front of the box, and outlives the rest.
   em({
@@ -188,13 +184,6 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.7, 0.85], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 4 },
   }),
-  // Proc: three chevrons rise one after another, each an arch that pops, steps down from cream to brown and shrinks
-  // away (the darker late bands hold it on light ground).
-  ...CHEV_T.map((time, i) => em({
-    id: `chev${i}`, phase: 'proc', lifetime: 0.42, size: 1, bursts: [{ time, count: 1 }], velocity: [0, 2.0, 0],
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.25, p[2], 1], [0.6, p[1], 1]]),
-    sizeOverLifetime: CHEV_POP, ...chevron(0.2 * S, 0.09 * S),
-  })),
 ];
 const grads = (p: Palette) => Object.fromEntries(build(p).map((e) => [e.id, e.colorOverLifetime])) as Record<string, Gradient>;
 

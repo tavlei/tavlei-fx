@@ -1,7 +1,8 @@
 // pickup/crate_break, toon, physical: a breakable crate bursts and its loot pops out (basic intensity). Anticipation: the
 // crate strains: dust squirts out flat at its base and a small brass strain star swells at its heart. Impact (fired
 // from the crate's centre): a lobed cream burst over a darker wood-brown backing puff and a fat shock ring, planks
-// (long boards, light and dark wood) and dark corner blocks fly out tumbling, fall and skip on the ground, fast splinters streak out, and a
+// (long boards, light and dark wood, each with a dark edge and a light core band) fly up and out at fixed tilts, fall
+// with gravity, bounce on the ground and shrink away, fast splinters streak out, and a
 // flat skirt of lobed dust rolls out low. Loot: a cream star over a brass backing star pops up out of the burst with a
 // scale pop, slows and hangs while little sparkles blink round it, then shrinks away. A few lobed dust puffs hang at the
 // crate and outlive everything. Light-background read: alpha flat bands, wood and dust mid values, no near-black.
@@ -32,9 +33,12 @@ const look = (p: Palette): Record<string, Gradient> => ({
   skirt: bandsAt([[0, DUST[0], 1], [0.45, DUST[1], 0.9], [0.75, DUST[2], 0.65]]),
   burst_back: bandsAt([[0, p[2], 1], [0.4, p[1], 1]]),
   burst: bandsAt([[0, p[4], 1], [0.35, p[3], 1]]),
-  plank: bandsAt([[0, p[3], 1], [0.1, p[2], 1]]),
-  plank_dark: bandsAt([[0, p[2], 1], [0.1, '#8a6440', 1]]),
-  chips: bandsAt([[0, p[2], 1], [0.15, p[1], 1]]),
+  plank_o: bandsAt([[0, p[1], 1]]),
+  plank: bandsAt([[0, p[2], 1]]),
+  plank_c: bandsAt([[0, p[3], 1]]),
+  plankd_o: bandsAt([[0, '#4e3d30', 1]]),
+  plankd: bandsAt([[0, '#8a6440', 1]]),
+  plankd_c: bandsAt([[0, '#b07a48', 1]]),
   ring_o: bandsAt([[0, p[1], 1], [0.5, p[1], 0.7]]),
   ring: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 0.8]]),
   splinters: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]]),
@@ -48,14 +52,34 @@ const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5
 /** Crate centre and the moment it bursts (the strain carrier flies there and fires the burst on its death). */
 const CENTRE = 0.55;
 const T = 0.13;
-const tumble = { rotation3d: [[0, 360], [0, 360], [0, 360]] as [[number, number], [number, number], [number, number]] };
 /** A board: a four-sided prism (a procedural cone with equal radii and 4 segments), one flat colour; tumbling shows
  * it as a long box from every side. */
 const prism = (radius: number, height: number) => ({
   mode: 'mesh' as const, mesh: { procedural: 'cone' as const, radiusBottom: radius, radiusTop: radius, height, segments: 4 },
   texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const,
 });
-const ground = { plane: 'ground' as const, bounce: 0.3, dampen: 0.8, lifetimeLoss: 0.35 };
+const ground = { plane: 'ground' as const, bounce: 0.35, dampen: 0.6, lifetimeLoss: 0.15 };
+
+/** Planks: each board is three prisms on one fixed path (fixed velocity, rotation, size and lifetime, so all three
+ * move as one): a dark outline box, the wood box, and a thin lighter core box on top (two toon bands and a dark
+ * edge). Boards are flung up and out across the screen (little depth, so none lands far behind and seems to hang),
+ * fall, bounce once on the ground and shrink away. `[vx, vy, vz, rotation3d, dark]`. */
+const PLANKS: [number, number, number, [number, number, number], boolean][] = [
+  [-1.7, 3.2, 0.3, [20, 0, 70], false],
+  [1.9, 2.9, 0.2, [0, 30, -60], true],
+  [-0.7, 3.6, -0.1, [60, 0, 15], true],
+  [1.0, 3.4, 0.4, [10, 40, 105], false],
+];
+/** `[id suffix, prism radius, prism height, draw order]`: edge, wood, core. */
+const PLANK_LAYERS = [['_o', 0.21, 1.08, 1], ['', 0.15, 1, 2], ['_c', 0.07, 0.86, 3]] as const;
+const PLANK_IDS = PLANK_LAYERS.flatMap(([suf]) => PLANKS.map(([, , , , dark], i) => `plank${dark ? 'd' : ''}${suf}_${i}`));
+const planks: Emitter[] = PLANK_LAYERS.flatMap(([suf, radius, height, order]) => PLANKS.map(([vx, vy, vz, rot, dark], i): Emitter => ({
+  id: `plank${dark ? 'd' : ''}${suf}_${i}`, sub: true, anchor: 'source', ...once, maxParticles: 1,
+  lifetime: 1.0, size: 0.62, bursts: [{ time: 0, count: 1 }], rotation3d: rot,
+  shape: { type: 'point' }, space: 'world', velocity: [vx, vy, vz], gravity: 14, collision: ground,
+  colorOverLifetime: [], textureSheet: FLAT, sizeOverLifetime: [[0, 0.6], [0.06, 1.1], [0.16, 1], [0.85, 1], [1, 0]],
+  render: { ...prism(radius, height), order },
+})));
 
 /** Flat fan: `n` copies of an emitter thrown along their own horizontal directions (a flat skirt in the world). */
 const fan = (e: Emitter, n: number, v: number, turn = 0): Emitter[] =>
@@ -67,8 +91,8 @@ const fan = (e: Emitter, n: number, v: number, turn = 0): Emitter[] =>
 const baseId = (id: string) => id.replace(/_\d+$/, '');
 const SKIRT_N = 8;
 
-const BURST = ['linger', ...Array.from({ length: SKIRT_N }, (_, i) => `skirt_${i}`), 'ring_o', 'ring', 'burst_back', 'burst', 'plank', 'plank_dark',
-  'chips', 'splinters', 'loot_back', 'loot', 'twinkle'].map((emitter) => ({ trigger: 'death' as const, emitter }));
+const BURST = ['linger', ...Array.from({ length: SKIRT_N }, (_, i) => `skirt_${i}`), 'ring_o', 'ring', 'burst_back', 'burst', ...PLANK_IDS,
+  'splinters', 'loot_back', 'loot', 'twinkle'].map((emitter) => ({ trigger: 'death' as const, emitter }));
 
 // Draw order: batches draw in the order of their first emitter: dust behind, the burst, wood, then the loot on top.
 const emitters: Emitter[] = [
@@ -141,34 +165,11 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.45], [0.3, 1.15], [1, 0.3]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
-  {
-    // Planks: long boards flung up and out, tumbling, falling and skipping on the ground (light wood).
-    id: 'plank', sub: true, anchor: 'source', ...once, maxParticles: 6,
-    lifetime: [0.95, 1.15], speed: [1.6, 2.3], size: [0.7, 0.85], bursts: [{ time: 0, count: 5 }], ...tumble,
-    shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 2.6, 0], gravity: 9, collision: ground,
-    colorOverLifetime: [], textureSheet: FLAT, sizeOverLifetime: [[0, 0.6], [0.08, 1.1], [0.2, 1], [0.9, 1], [1, 0]],
-    render: prism(0.17, 1),
-  },
-  {
-    // ...and dark wood.
-    id: 'plank_dark', sub: true, anchor: 'source', ...once, maxParticles: 5,
-    lifetime: [0.9, 1.1], speed: [1.8, 2.6], size: [0.6, 0.75], bursts: [{ time: 0, count: 4 }], ...tumble,
-    shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 1.6, 0], gravity: 9, collision: ground,
-    colorOverLifetime: [], textureSheet: FLAT, sizeOverLifetime: [[0, 0.6], [0.08, 1.1], [0.2, 1], [0.9, 1], [1, 0]],
-    render: prism(0.17, 1),
-  },
-  {
-    // Corner pieces: chunky dark blocks of the crate's corners, tumbling, faster and smaller than the planks.
-    id: 'chips', sub: true, anchor: 'source', ...once, maxParticles: 8,
-    lifetime: [0.7, 0.9], speed: [1.9, 2.7], size: [0.22, 0.28], bursts: [{ time: 0, count: 6 }], ...tumble,
-    shape: { type: 'sphere', radius: 0.12 }, space: 'world', velocity: [0, 1.4, 0], gravity: 9, collision: ground,
-    colorOverLifetime: [], textureSheet: FLAT, sizeOverLifetime: [[0, 1], [0.85, 1], [1, 0]],
-    render: prism(0.42, 0.6),
-  },
+  ...planks,
   {
     // Splinters: short hot streaks shot straight out, the fastest and first wood layer to die.
-    id: 'splinters', sub: true, anchor: 'source', ...once, maxParticles: 10,
-    lifetime: [0.2, 0.26], speed: [3.2, 4.2], size: [0.08, 0.1], bursts: [{ time: 0, count: 8 }],
+    id: 'splinters', sub: true, anchor: 'source', ...once, maxParticles: 12,
+    lifetime: [0.2, 0.26], speed: [3.2, 4.2], size: [0.08, 0.1], bursts: [{ time: 0, count: 11 }],
     shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 0.8, 0], gravity: 4,
     colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.6, 0.9], [1, 0]],
     render: { mode: 'stretched', stretch: 0.045, texture: 'streak', blend: 'alpha', intensity: 1 },
@@ -179,14 +180,14 @@ const emitters: Emitter[] = [
     lifetime: 0.95, size: 0.85, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'world', velocity: [0, 2.3, 0], gravity: 3.4, colorOverLifetime: [],
     sizeOverLifetime: [[0, 0], [0.1, 0.2], [0.22, 1.25], [0.32, 1], [0.8, 0.95], [1, 0]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 4 },
   },
   {
     id: 'loot', sub: true, anchor: 'source', ...once, maxParticles: 1,
     lifetime: 0.95, size: 0.62, bursts: [{ time: 0, count: 1 }],
     shape: { type: 'point' }, space: 'world', velocity: [0, 2.3, 0], gravity: 3.4, colorOverLifetime: [],
     sizeOverLifetime: [[0, 0], [0.1, 0.2], [0.22, 1.25], [0.32, 1], [0.8, 0.95], [1, 0]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 4 },
   },
   {
     // Twinkles: little sparkles blink round the rising loot, slower and lower value than it.
@@ -194,7 +195,7 @@ const emitters: Emitter[] = [
     lifetime: [0.3, 0.4], speed: [0.3, 0.6], size: [0.13, 0.17], bursts: [{ time: 0.18, count: 3 }, { time: 0.36, count: 2 }],
     shape: { type: 'sphere', radius: 0.35 }, space: 'world', velocity: [0, 1.0, 0], rotation: [0, 360], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0], [0.3, 1.2], [0.5, 0.9], [1, 0]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 4 },
   },
 ];
 

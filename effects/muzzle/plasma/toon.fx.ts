@@ -1,9 +1,10 @@
 // muzzle/plasma, toon, lightning (and tech): the firing flash of a plasma gun at the barrel (basic intensity), pointing at
 // `to`. No smoke. Very short. Charge (frame 1): a small bright plasma bead already sits at the muzzle. Burst (frames
 // 2-3, the peak): the bead swells into a big banded plasma orb (indigo outline, blue body, pale band, near-white heart)
-// and a fat banded plasma teardrop punches forward out of it, with three short crackle rays snapping out round the orb.
+// and a long banded plasma flare tapers forward out of it to a point (one bolt shape with the orb as its head), hot
+// streaks shoot forward, with three short crackle rays snapping out round the orb.
 // Falloff: the heart goes first, the teardrop next, then the orb shrinks and fades out over three frames; an outlined
-// plasma ring is thrown forward along the firing line and crackle sparks spit out and step down in value. Tech swaps
+// plasma ring is thrown forward and gone by frame 6, and crackle sparks spit out and step down in value. Tech swaps
 // the ramp for the tech one (cyan body on a deep-blue outline). Light-background read: every shape is alpha with the
 // ramp's second stop as its outline; the only additive layer is a small low glow. Numbers are art, tuned by eye on the
 // factory renders; none is a target.
@@ -40,11 +41,11 @@ const ORB: [string, number, number, (p: Palette) => Gradient][] = [
   ['orb_band', 0.84, 0.16, (p) => bandsAt([[0, p[3], 1], [0.7, p[2], 1]])],
   ['heart', 0.52, 0.11, (p) => bandsAt([[0, '#ffffff', 1], [0.45, p[4], 1]])],
 ];
-/** Teardrop bands (a streak billboard thrown forward, round head leading). */
+/** Flare bands: a streak billboard turned round, so its round end sits in the orb and its point leads forward. */
 const DROP: [string, number, (p: Palette) => Gradient][] = [
-  ['drop_o', 2.9, (p) => bandsAt([[0, p[1], 1]])],
-  ['drop', 2.55, (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 1]])],
-  ['drop_c', 1.8, (p) => bandsAt([[0, p[4], 1]])],
+  ['drop_o', 3.4, (p) => bandsAt([[0, p[1], 1]])],
+  ['drop', 3.05, (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 1]])],
+  ['drop_c', 2.2, (p) => bandsAt([[0, p[4], 1]])],
 ];
 /** Crackle rays: [angle degrees from forward, length]. */
 const RAYS: [number, number][] = [[72, 1.15], [-78, 1.05], [140, 0.95]];
@@ -63,7 +64,7 @@ const build = (p: Palette): Emitter[] => [
   ...([['ring_o', 0.72, (q: Palette) => bandsAt([[0, q[1], 1], [0.55, q[1], 0.75], [0.8, q[1], 0.4]])],
     ['ring', 0.82, (q: Palette) => bandsAt([[0, q[4], 1], [0.25, q[2], 1], [0.55, q[2], 0.75], [0.8, q[2], 0.4]])]] as const)
     .map(([id, inner, c]) => em({
-      id, lifetime: 0.3, size: 0.55, bursts: [{ time: 0.07, count: 1 }], velocity: [2.4, 0, 0],
+      id, lifetime: 0.13, size: 0.55, bursts: [{ time: 0.06, count: 1 }], velocity: [3.4, 0, 0],
       rotation3d: [0, 25, 90],
       textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: 5 },
       colorOverLifetime: c(p),
@@ -81,6 +82,14 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [0.7, 0.9], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
   }),
+  // Peak streaks: short hot energy streaks shot forward out of the burst on the peak frames.
+  em({
+    id: 'streaks', maxParticles: 6, lifetime: [0.09, 0.13], size: [0.1, 0.13], speed: [4.5, 6.5],
+    bursts: [{ time: 0.035, count: 5 }], shape: { type: 'cone', angle: 30, radius: 0.15 }, velocity: [3, 0, 0],
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
+    sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0.2]],
+    render: { mode: 'stretched', stretch: 0.06, texture: 'disc', blend: 'alpha', intensity: 1, order: 6 },
+  }),
   // Crackle rays: three short pointed blades snap out of the orb (outline under a pale core), gone in three frames.
   ...RAYS.flatMap(([deg, len], i) => (['o', 'c'] as const).map((band) => {
     const a = (deg * Math.PI) / 180;
@@ -93,9 +102,9 @@ const build = (p: Palette): Emitter[] => [
         intensity: 1, order: band === 'o' ? 2 : 3 },
     });
   })),
-  // Teardrop: a fat banded plasma drop punches forward out of the orb, round head leading, ~4 frames.
+  // Flare: a long banded plasma flare tapering forward from the orb to a point, ~3 frames.
   ...DROP.map(([id, size, c]) => em({
-    id, lifetime: 0.12, size, bursts: [{ time: 0.03, count: 1 }], velocity: [5, 0, 0],
+    id, lifetime: 0.12, size, bursts: [{ time: 0.03, count: 1 }], velocity: [5, 0, 0], rotation: 180,
     colorOverLifetime: c(p), sizeOverLifetime: [[0, 0.45], [0.25, 1.1], [0.6, 0.9], [1, 0.3]],
     render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 4 },
   })),
