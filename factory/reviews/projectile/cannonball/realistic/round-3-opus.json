@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:14:41.488Z",
+  "critic": "opus",
+  "fxHash": "bb456a9f07cb6704c1d77cdaa894e74cc1a3029b2b316c4dc9d37c4b87b68ce2",
+  "key": {
+    "id": "projectile/cannonball",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/cannonball",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Flat-bottomed slab is gone: the dust plume frames 6-11 is soft and rises. Fire element frames 6-8 is now an irregular blackbody fireball that turns to smoke frames 9-11. Frame 5 flash is irregular; the ball is gone after impact.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

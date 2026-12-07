@@ -99,8 +99,8 @@ jobs:
       id: slash/wave
       style: realistic
     renderedHash: 1de0c76cb761d669e28d7ba769780a9011498adeb6b80d40bf12d5d9a4eb5973
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - projectile/cannonball:fire:realistic:damage
       - projectile/cannonball:physical:realistic:damage
@@ -132,8 +132,8 @@ jobs:
       id: projectile/cannonball
       style: realistic
     renderedHash: bb456a9f07cb6704c1d77cdaa894e74cc1a3029b2b316c4dc9d37c4b87b68ce2
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - projectile/flare:fire:realistic:damage
     checks:
@@ -196,8 +196,8 @@ jobs:
       id: projectile/homing_swarm
       style: realistic
     renderedHash: 2de836bceadf22245cc3a50d6fc813ce06f8f42aa1654da97d95d28dcfa13bab
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - projectile/grenade:physical:realistic:damage
     checks:
@@ -228,8 +228,8 @@ jobs:
       id: projectile/grenade
       style: realistic
     renderedHash: ee9c0b6f6290971d6bb033370429b7d5a58039bb02ea7f9feb94a4e0026f8fe2
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - projectile/needle:physical:realistic:damage
       - projectile/needle:ice:realistic:damage
@@ -262,8 +262,8 @@ jobs:
       id: projectile/needle
       style: realistic
     renderedHash: 36e7c1a2de4bc7e37d66aaf6de828b2d4ecd2fcda047a5999782ffd186c465c8
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - projectile/sniper_trail:physical:realistic:damage
     checks:
@@ -326,7 +326,7 @@ jobs:
       id: explosion/emp
       style: realistic
     renderedHash: 710ee65c2ba2e5d05890f95b2e096afe293bd47c905b74204de70303ab2b7b4f
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
 localFilter: on
 style: realistic
