@@ -1,0 +1,20 @@
+{
+  "asset": "swirl_funnel_water.png",
+  "kind": "procedural flipbook (code-drawn soft water swirl, grey values, tinted by the emitter)",
+  "generator": {
+    "script": "tools/textures/procedural/swirl_water.py",
+    "tool": "Python + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 256,
+    "loop": true,
+    "alpha": "straight"
+  },
+  "sha256": "6b55611b56e9e524f99c3ecea5e50e75b7aed2306c1b314b0a5ca683d04fb8a9"
+}

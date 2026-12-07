@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:53:16.289Z",
+  "critic": "opus",
+  "fxHash": "d9fb90dde0a3047f51fca0a0b4d4c6c1942a378648fe5bb89420fd2dc15cb05d",
+  "key": {
+    "id": "splash/splatter",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/splatter",
+    "fixes": [
+      {
+        "change": "There is no impact peak: f1-f2 are a dim, blurry cluster of droplets, while the late stains (f5-f11) are the most saturated, solid green on screen. Add a short bright, wet hit at the contact point in f2 (a torn sheet with a light rim) and drop the stains' value and saturation.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "The main pool shows dark outline curls on dark and white outline glyphs on light (f3-f12, like stray '96' marks), and the stains have aliased, alpha-clipped stair-step edges. Remove the outline layer and soften the stain edges with a smoothstep/eroded alpha.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "The mist over the main pool is a grey-white smudge on light (f3-f11); tint it sickly green with lower opacity, or cut it.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "The box crown is gone, and the stains are now streaks pointing away from the impact (f4-f12). But the impact never peaks (f1-f2 are dim and blurry), the stains are the brightest thing late, and the main pool carries outline-glyph artefacts on both backgrounds (f5-f11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no hard sprite edges / planar cards",
+        "ok": true
+      },
+      {
+        "check": "peak frame is the brightest",
+        "ok": false
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      },
+      {
+        "check": "no stray artefacts",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

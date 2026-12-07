@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:12:48.423Z",
+  "critic": "opus",
+  "fxHash": "bc164854c8f777608f726b682c0e3a034b5bda3759dc115df6d127d2bb02239e",
+  "key": {
+    "id": "weather/fog",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/fog",
+    "fixes": [
+      {
+        "change": "On the light sheet the fog is a band of dark grey smudges (f1-f12) that reads as smoke. Fog should veil: make it a pale, low-contrast lift (white-blue haze) that lowers contrast, with only slightly darker cores, and keep it lighter than background objects on dark.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "The bright diagonal streaks across the low band (f1-f8) read as wind-blown rain or speed lines, not fog. Replace them with slow, wide horizontal rolls of varying thickness, and drift more slowly.",
+        "criterion": "readability",
+        "layer": "linger"
+      },
+      {
+        "change": "There is one low bank plus faint wisps up top (f1-f12). Add a mid-distance layer at a different speed and density (parallax), plus a ground-hugging layer with a soft top edge, so depth reads.",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "The loop is smooth and seamless (f12 to f1), and the low bank drifts with soft edges. But the diagonal bright streaks (f1-f8) read as wind or rain, on light the fog is a dark grey smudge band (f1-f12), and there is only one real depth layer.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "smoke/fog lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      },
+      {
+        "check": "loop seamless",
+        "ok": true
+      },
+      {
+        "check": "reads as fog, not wind/rain",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:19:53.642Z",
+  "critic": "opus",
+  "fxHash": "4dbfd2c3e2c873f6a2c4ced67805d8f0959fd3c7f6ecc363b6f9d3bf5efe6112",
+  "key": {
+    "id": "splash/splatter",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/splatter",
+    "fixes": [
+      {
+        "change": "f1-f2 are empty and the hit lands at f3 as a soft streak cluster, with no visible torn sheet. Then the main pool pops in at full size as an opaque flat cut-out in f4. Grow the pool from the impact over 2-3 frames and make the hit sheet visible.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "The stains are grey fish shapes on light (f6-f12), and the main pool fades to a grey ghost in f11-f12 on light. Keep them a desaturated poison green that darkens as it fades, not grey.",
+        "criterion": "value_colour",
+        "layer": "decal"
+      },
+      {
+        "change": "The pool and stains are flat, unlit, hard-edged cut-outs with no wet sheen or soft edge (f4-f12). Add a slight specular/wet highlight and soft depth-faded edges; the poison mist from round 2 is gone, and one low green wisp would restore the linger layer.",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.2,
+    "notes": "The impact (f3-f4) is now the brightest moment, and the droplets arc out and land as streak stains (f4-f6). But f1-f2 are empty, the main pool pops in as an opaque flat blob at f4, and the stains read as grey cut-outs on light (f6-f12). Layering got thinner than in round 2.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "peak frame is the brightest",
+        "ok": true
+      },
+      {
+        "check": "no pop-in",
+        "ok": false
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      },
+      {
+        "check": "smoke/mist lit and soft-depth-faded",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

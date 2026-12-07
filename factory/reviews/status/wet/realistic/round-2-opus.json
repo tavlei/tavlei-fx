@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:53:17.482Z",
+  "critic": "opus",
+  "fxHash": "e873d037639fed7c14588936b01c8a9ead52a1d609a32f4c191ab9ba552781ff",
+  "key": {
+    "id": "status/wet",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/wet",
+    "fixes": [
+      {
+        "change": "The apply burst in f1 is a uniform sphere of short streaks around a point, like a firework. Make it water dumped onto the target: a mass of splash and spray falling and sheeting downward (the water_splash_r6_s802 flipbook, luma-ramped), shedding drops below.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "The puddle's specular is a white hotspot at its centre (f2-f11), brighter than anything else, so on dark the puddle reads like a light. Make it a small off-centre highlight and keep the puddle darker than the falling drops.",
+        "criterion": "value_colour",
+        "layer": "decal"
+      },
+      {
+        "change": "Drips fall from a loose floating cloud (f3-f11). Spawn them from a body-shaped volume (shoulders, arms, hem) and add a tiny splash or ripple where each drop lands. The ripple marks now are pixel-thin squiggles (f2, f5, f9).",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "The plate and box are gone, the puddle has a blue edge, and the drops are tapered streaks that read on both sheets (f3-f11). The apply burst is a symmetric streak sphere with no water mass (f1). The puddle's white centre out-shines the effect (f3-f11), and the drips do not trace any target.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no hard sprite edges / flat discs",
+        "ok": true
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": true
+      },
+      {
+        "check": "no symmetric radial burst",
+        "ok": false
+      },
+      {
+        "check": "primary still brightest when desaturated",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
