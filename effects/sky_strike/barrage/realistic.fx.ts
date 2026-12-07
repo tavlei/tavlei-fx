@@ -2,10 +2,12 @@
 // signal flare sputters on the marked spot and puts up a thin plume. Travel: about twenty rounds come down near vertically,
 // one after another at uneven times, each a tracer: a bright tapered head and a thin fading trail. Impact: every round
 // lands at its own random spot in the area (never a pattern) with a sharp two-frame star of flash rays shot flat along
-// the ground over a short hot ground patch, a few stretched flame tongues (white-yellow, orange, dull red, soot) or
-// frost-vapour jets, a spray of sparks or glints, faceted debris chips that arc under gravity and bounce, low dust kicked
-// out along the ground, and smoke or frost mist; the hits run on for over a second and
-// their smoke merges into a low haze that hangs and drifts for seconds over a field of small scorch or frost marks.
+// the ground over a short hot ground patch, a small turbulent fireball (fire) or cold vapour burst (ice) from the
+// procedural clip textures/procedural/fireball_burst.png, a sharp dust and debris kick (textures/procedural/debris_burst.png),
+// a spray of sparks or glints, faceted debris chips that arc under gravity and bounce, and a smoke or frost-mist plume
+// (textures/procedural/smoke_plume.png) left behind; the clips stay white and their brightness picks a ramp (materials).
+// The hits run on for over a second and their smoke hangs and drifts for seconds over a field of small scorch or frost
+// marks.
 // How it lands where it falls: a hidden spotter particle is placed at a random point of the area; on birth it releases
 // the round, thrown straight up and hidden until the apex, falling back onto the spotter; on death (exactly the flight
 // time later) the spotter releases the hit there. Numbers are art, tuned by eye on the renders; none is a target.
@@ -19,6 +21,21 @@ const RAMPS: Record<'fire' | 'ice', Palette> = {
   ice: ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'],
 };
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
+const only = (on: boolean, gr: Gradient): Gradient => (on ? gr : gr.map((k) => ({ ...k, a: 0 })));
+const w = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
+const BURST = { file: 'textures/procedural/fireball_burst.png' } as const;
+const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
+const KICK = { file: 'textures/procedural/debris_burst.png' } as const;
+const ramp = (keys: [t: number, color: string][]): Gradient => keys.map(([t, color]) => ({ t, color, a: 1 }));
+/** Fireball brightness -> desaturated blackbody (fire) or cold vapour (ice). */
+const BLACKBODY = ramp([[0, '#1c1816'], [0.12, '#2e2622'], [0.25, '#5a3220'], [0.4, '#a05a2a'], [0.58, '#e0a060'], [0.75, '#fbe0a8'], [0.9, '#fff6e4']]);
+const FROST = ramp([[0, '#1a222c'], [0.15, '#2a3a4a'], [0.3, '#46647e'], [0.5, '#7aa2c0'], [0.7, '#b8d8ec'], [0.9, '#f0f9ff']]);
+/** Plume brightness -> warm soot greys (fire) or cold slate mist (ice). */
+const SOOT = ramp([[0, '#1a1716'], [0.45, '#332d2a'], [1, '#5c5450']]);
+const COLD_SMOKE = ramp([[0, '#1a222a'], [0.45, '#33424e'], [1, '#62788a']]);
+/** Debris-burst brightness -> brown earth dust (fire) or blue-grey frost dust (ice). */
+const DUST = ramp([[0, '#16120f'], [0.45, '#2c261f'], [1, '#564a3e']]);
+const FROST_DUST = ramp([[0, '#1c2630'], [0.45, '#46606e'], [1, '#9ab8c8']]);
 /** Flight of a round: thrown up at V0 and pulled back by G, it lands 2 * V0 / G later; hidden until just after the apex. */
 const V0 = 8;
 const G = 15;
@@ -37,7 +54,6 @@ const END = 5.0;
 
 const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
   const fire = el === 'fire';
-  const smoke = fire ? '#5e5650' : '#42566a';
   const fall = (c: Gradient): Gradient => [{ t: 0, color: c[0]!.color, a: 0 }, { t: SHOW - 0.01, color: c[0]!.color, a: 0 }, ...c.map((k) => ({ ...k, t: SHOW + k.t * (1 - SHOW) }))];
   return {
     spotter: g([[0, '#000000', 0], [1, '#000000', 0]]),
@@ -57,23 +73,21 @@ const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
     // The hits.
     hit_flash: g([[0, '#ffffff', 1], [0.35, p[4], 1], [1, p[3], 0]]),
     hit_glow: g([[0, p[3], 0.8], [0.3, p[2], 0.5], [1, p[1], 0]]),
-    hit_fire: fire
-      ? g([[0, p[4], 1], [0.15, p[3], 1], [0.4, '#e0702a', 0.95], [0.7, '#8a3a1c', 0.7], [1, '#3e302a', 0]])
-      : g([[0, '#ffffff', 1], [0.2, p[4], 0.95], [0.5, p[3], 0.8], [0.8, '#8ab8d0', 0.5], [1, '#7890a0', 0]]),
-    hit_dust: fire
-      ? g([[0, '#8a7666', 0], [0.05, '#7a685a', 0.8], [0.4, '#6a5e56', 0.5], [1, '#6a5e56', 0]])
-      : g([[0, '#8aa4b8', 0], [0.05, '#7a96ac', 0.85], [0.4, '#6a8498', 0.55], [1, '#6a8498', 0]]),
+    hit_burst: only(fire, w([[0, 1], [0.9, 1], [1, 0]])),
+    hit_burst_ice: only(!fire, w([[0, 1], [0.9, 0.95], [1, 0]])),
+    hit_kick: only(fire, w([[0, 0.85], [0.7, 0.7], [1, 0]])),
+    hit_kick_ice: only(!fire, w([[0, 0.85], [0.7, 0.7], [1, 0]])),
     hit_sparks: fire
       ? g([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]])
       : g([[0, '#ffffff', 1], [0.2, p[3], 1], [0.6, '#7ec4e0', 0.95], [1, p[2], 0]]),
     hit_chips: fire
       ? g([[0, '#d08040', 1], [0.12, '#6a4030', 1], [0.35, '#3a2e28', 1], [0.85, '#3a2e28', 1], [1, '#3a2e28', 0]])
       : g([[0, '#ffffff', 1], [0.2, '#c8ecf8', 1], [0.6, '#8cc6e0', 1], [0.9, p[2], 0.9], [1, p[2], 0]]),
-    hit_smoke: g([[0, smoke, 0], [0.06, smoke, 0.7], [0.5, smoke, 0.5], [1, smoke, 0]]),
+    hit_smoke: only(fire, w([[0, 0], [0.1, 0.8], [0.7, 0.65], [1, 0]])),
+    hit_smoke_ice: only(!fire, w([[0, 0], [0.1, 0.75], [0.7, 0.6], [1, 0]])),
     hit_mark: fire
       ? g([[0, '#1c1412', 0], [0.02, '#1c1412', 0.75], [0.85, '#1c1412', 0.6], [1, '#1c1412', 0]])
       : g([[0, p[1], 0], [0.02, p[1], 0.55], [0.85, '#6a9ab8', 0.45], [1, '#6a9ab8', 0]]),
-    haze: g([[0, smoke, 0], [0.15, smoke, 0.4], [0.7, smoke, 0.3], [1, smoke, 0]]),
   };
 };
 const ELEMENTS = { fire: look(RAMPS.fire, 'fire'), ice: look(RAMPS.ice, 'ice') };
@@ -83,6 +97,32 @@ const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, hei
 const once = { loop: false, rate: 0, speed: 0 } as const;
 /** A hit layer: released by the spotter where the round lands. */
 const hit = { sub: true, anchor: 'target' as const, loop: false, rate: 0, space: 'world' as const };
+
+/** Each hit's fireball (fire) or vapour burst (ice): one small lobe of the procedural fireball clip, played once, its
+ * size varied per hit. */
+const burst = (id: string, material: string): Emitter => ({
+  id, ...hit, maxParticles: 26, bursts: [{ time: 0, count: 1 }], speed: [0.1, 0.3],
+  lifetime: [0.6, 0.85], size: [0.65, 1.1], rotation: [-20, 20], shape: { type: 'sphere', radius: 0.05 },
+  velocity: [0, 0.5, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 1.1]],
+  textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+  render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material, order: 1 },
+});
+/** Each hit's ground kick: the procedural debris burst (ridged dust jets and chips thrown up, settling). */
+const kick = (id: string, material: string): Emitter => ({
+  id, ...hit, maxParticles: 26, bursts: [{ time: 0.01, count: 1 }], speed: 0,
+  lifetime: [0.9, 1.2], size: [0.7, 1.0], rotation: [-8, 8], shape: { type: 'point' },
+  velocity: [0, 0.08, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.9], [1, 1.1]],
+  textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+  render: { mode: 'billboard', texture: KICK, blend: 'alpha', intensity: 1, material, order: -1 },
+});
+/** Each hit's residue: a smoke (fire) or frost-mist (ice) plume that climbs, drifts and thins out. */
+const plume = (id: string, material: string): Emitter => ({
+  id, ...hit, maxParticles: 26, bursts: [{ time: 0.12, count: 1 }], speed: [0.05, 0.15],
+  lifetime: [1.9, 2.1], size: [0.95, 1.3], rotation: [-15, 15], shape: { type: 'sphere', radius: 0.08 },
+  velocity: [0.18, 0.4, -0.15], colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.4, 1], [1, 1.25]],
+  textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+  render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
+});
 
 const emitters: Emitter[] = [
   // ---- ground and residue, under everything ----
@@ -106,21 +146,8 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.5], [1, 2.6]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
   },
-  {
-    // Smoke or frost mist off each hit; they merge into a low haze over the area.
-    id: 'hit_smoke', ...hit, maxParticles: 60, bursts: [{ time: 0.15, count: 2 }], speed: [0.3, 0.7],
-    lifetime: [2.0, 2.5], size: [0.5, 0.7], rotation: [0, 360], shape: { type: 'sphere', radius: 0.15 },
-    velocity: [0.15, 0.35, -0.2], colorOverLifetime: [], noise: { strength: 0.2, frequency: 0.7, scrollSpeed: 0.3, octaves: 2 },
-    sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.5]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
-  },
-  {
-    // Haze: the barrage's smoke hanging low over the whole area after the hits.
-    id: 'haze', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10, bursts: [{ time: 0.5, count: 5 }, { time: 1.0, count: 4 }],
-    speed: [0.1, 0.3], lifetime: [2.4, 3.0], size: [1.5, 2.0], rotation: [0, 360], shape: { type: 'circle', radius: AREA * 0.7 },
-    space: 'world', velocity: [0.25, 0.3, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [1, 1.3]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
-  },
+  plume('hit_smoke', 'plume'),
+  plume('hit_smoke_ice', 'cold_plume'),
   // ---- the rounds ----
   {
     // Hidden spotter: one per round, at a random point of the area; releases the round on birth and the hit on death.
@@ -132,9 +159,12 @@ const emitters: Emitter[] = [
       { trigger: 'birth', emitter: 'round' },
       { trigger: 'death', emitter: 'hit_mark' },
       { trigger: 'death', emitter: 'hit_smoke' },
+      { trigger: 'death', emitter: 'hit_smoke_ice' },
       { trigger: 'death', emitter: 'hit_glow' },
-      { trigger: 'death', emitter: 'hit_dust' },
-      { trigger: 'death', emitter: 'hit_fire' },
+      { trigger: 'death', emitter: 'hit_kick' },
+      { trigger: 'death', emitter: 'hit_kick_ice' },
+      { trigger: 'death', emitter: 'hit_burst' },
+      { trigger: 'death', emitter: 'hit_burst_ice' },
       { trigger: 'death', emitter: 'hit_chips' },
       { trigger: 'death', emitter: 'hit_sparks' },
       { trigger: 'death', emitter: 'hit_flash' },
@@ -169,21 +199,10 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.1]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.2, material: 'glow', order: -1 },
   },
-  {
-    // Flame tongues (fire) or vapour jets (ice): a few short licks thrown up and out, stretched along their flight.
-    id: 'hit_fire', ...hit, maxParticles: 120, bursts: [{ time: 0, count: 8 }], speed: [1.0, 2.2],
-    lifetime: [0.22, 0.4], size: [0.14, 0.22], shape: { type: 'sphere', radius: 0.05 },
-    velocity: [0, 1.6, 0], gravity: 4, colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.3]],
-    render: { mode: 'stretched', stretch: 0.09, texture: 'soft_circle', blend: 'alpha', intensity: 1.4, material: 'flame', order: 1 },
-  },
-  {
-    // Dust kicked out low along the ground around the hit, settling into the haze.
-    id: 'hit_dust', ...hit, maxParticles: 100, bursts: [{ time: 0.02, count: 4 }], speed: [0.45, 0.75],
-    lifetime: [0.6, 0.9], size: [0.26, 0.36], rotation: [0, 360], shape: { type: 'circle', radius: 0.08 },
-    velocity: [0, 0.25, 0], colorOverLifetime: [], noise: { strength: 0.2, frequency: 0.9, scrollSpeed: 0.3, octaves: 2 },
-    sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.5]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
-  },
+  burst('hit_burst', 'burst'),
+  burst('hit_burst_ice', 'frost'),
+  kick('hit_kick', 'dustburst'),
+  kick('hit_kick_ice', 'frostkick'),
   {
     // Debris (fire: dirt and stone; ice: ice chunks): small hard-faceted chips thrown up, arcing down and bouncing.
     id: 'hit_chips', ...hit, maxParticles: 160, bursts: [{ time: 0, count: 7 }], speed: [1.0, 2.0],
@@ -238,12 +257,13 @@ export default defineEffect({
       { node: 'noise', scale: 0.8, scroll: [0, 0.1], octaves: 3, seed: 3 },
       { node: 'soft', distance: 0.3 },
     ] },
-    // Flame or vapour licks: warped and noisy; no erosion (eroded flame went to black specks as it cooled).
-    flame: { nodes: [
-      { node: 'distortion', strength: 0.14, scale: 1.1, scroll: [0, 0.3] },
-      { node: 'noise', scale: 0.6, scroll: [0, 0.2], octaves: 3, seed: 7 },
-      { node: 'soft', distance: 0.3 },
-    ] },
+    // The procedural clips stay white: their brightness picks the element's ramp.
+    burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
+    frost: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: FROST }, { node: 'soft', distance: 0.3 }] },
+    plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
+    cold_plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: COLD_SMOKE }, { node: 'soft', distance: 0.3 }] },
+    dustburst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST }, { node: 'soft', distance: 0.3 }] },
+    frostkick: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: FROST_DUST }, { node: 'soft', distance: 0.3 }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: ELEMENTS.fire[e.id]! })),
   lights: [

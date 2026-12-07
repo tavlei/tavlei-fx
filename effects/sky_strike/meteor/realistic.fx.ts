@@ -2,13 +2,14 @@
 // Telegraph: the ground under it starts to glow in its light and a little dust lifts. Travel: a white-hot tracer head
 // (brighter than anything behind it) with a short tapered flame ribbon and a long smoke trail left hanging in the sky,
 // shedding hot flecks. Impact: a soft layered flash (a wide bloom on the ground, a halo, a two-frame white core), then a
-// big turbulent fireball (overlapping lobes of the generated clip textures/flipbooks/k6lite/smoke_puff_r6_s802.png kept
-// white, its brightness mapped to a blackbody ramp, plus procedural flame licks), a dense spray of sparks in three
-// uneven jets, faceted chunks that arc out under gravity trailing smoke and bounce once, a dust skirt rolling out along
-// the ground (no ring), a soot column that climbs and outlives the fire by seconds, embers riding the heat, a glowing
-// crater that cools and a scorch that stays. Ice: an ice comet: cold blue-white head and frost-vapour trail; the puff
-// lobes mapped to a cold vapour ramp, ice shards and chunks flung out, frost mist rolling low, snow sifting down and a
-// frost mark. The fall is a hidden carrier particle thrown up to the start point; on its death it releases the meteor
+// big turbulent fireball (overlapping lobes of the procedural volumetric clip textures/procedural/fireball_burst.png
+// kept white, its brightness mapped to a blackbody ramp), a dense spray of sparks in three uneven jets, faceted chunks
+// that arc out under gravity trailing smoke and bounce once, a sharp dust and debris kick off the ground
+// (textures/procedural/debris_burst.png), a soot column that climbs and outlives the fire by seconds
+// (textures/procedural/smoke_plume.png), embers riding the heat, a glowing crater that cools and a scorch that stays.
+// Ice: an ice comet: cold blue-white head and frost-vapour trail; the fireball clip mapped to a cold vapour ramp, ice
+// shards and chunks flung out, a frost-dust kick and a cold vapour column, snow sifting down and a frost mark.
+// The fall is a hidden carrier particle thrown up to the start point; on its death it releases the meteor
 // parts, which fly back down onto the target and die there. Numbers are art, tuned by eye on the renders; none is a
 // target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -23,25 +24,49 @@ const RAMPS: Record<'fire' | 'ice', Palette> = {
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const only = (on: boolean, gr: Gradient): Gradient => (on ? gr : gr.map((k) => ({ ...k, a: 0 })));
 const w = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
-const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as const;
-/** Puff density -> blackbody (the ramp reads the lobe's alpha, clip x lifetime): thin edges dull red, the body orange,
- * the dense core white-yellow; as a lobe fades it cools through orange and red. Its thin edges never go pale (the clip's
- * edge pixels are white, so a brightness ramp would outline every lobe). */
+const BURST = { file: 'textures/procedural/fireball_burst.png' } as const;
+const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
+const KICK = { file: 'textures/procedural/debris_burst.png' } as const;
+/** Fireball brightness -> desaturated blackbody: soot shell, deep red-brown, dull orange, pale yellow, white-hot core. */
 const BLACKBODY: Gradient = [
-  { t: 0, color: '#2a1410', a: 1 },
-  { t: 0.25, color: '#5a2214', a: 1 },
-  { t: 0.5, color: '#a84420', a: 1 },
-  { t: 0.72, color: '#d86e2c', a: 1 },
-  { t: 0.9, color: '#f4a450', a: 1 },
-  { t: 1, color: '#ffc87a', a: 1 },
+  { t: 0, color: '#1c1816', a: 1 },
+  { t: 0.12, color: '#2e2622', a: 1 },
+  { t: 0.25, color: '#5a3220', a: 1 },
+  { t: 0.4, color: '#a05a2a', a: 1 },
+  { t: 0.58, color: '#e0a060', a: 1 },
+  { t: 0.75, color: '#fbe0a8', a: 1 },
+  { t: 0.9, color: '#fff6e4', a: 1 },
 ];
-/** Puff density -> cold vapour: slate blue edges, steel blue body, pale ice and white at the dense core. */
+/** Fireball brightness -> cold vapour: dark slate shell, steel blue body, pale ice and white at the dense core. */
 const FROST: Gradient = [
-  { t: 0, color: '#2e4a62', a: 1 },
-  { t: 0.3, color: '#40627e', a: 1 },
-  { t: 0.55, color: '#6a92b0', a: 1 },
-  { t: 0.85, color: '#94bcd6', a: 1 },
-  { t: 1, color: '#c4e2f2', a: 1 },
+  { t: 0, color: '#34485c', a: 1 },
+  { t: 0.15, color: '#4a6680', a: 1 },
+  { t: 0.3, color: '#6a8ca8', a: 1 },
+  { t: 0.5, color: '#7aa2c0', a: 1 },
+  { t: 0.7, color: '#b8d8ec', a: 1 },
+  { t: 0.9, color: '#f0f9ff', a: 1 },
+];
+/** Plume brightness -> warm soot greys (fire) or cold slate (ice); darker than the fireball. */
+const SOOT: Gradient = [
+  { t: 0, color: '#1a1716', a: 1 },
+  { t: 0.45, color: '#332d2a', a: 1 },
+  { t: 1, color: '#5c5450', a: 1 },
+];
+const COLD_SMOKE: Gradient = [
+  { t: 0, color: '#1a222a', a: 1 },
+  { t: 0.45, color: '#33424e', a: 1 },
+  { t: 1, color: '#62788a', a: 1 },
+];
+/** Debris-burst brightness -> brown earth dust (fire) or blue-grey frost dust (ice). */
+const DUST: Gradient = [
+  { t: 0, color: '#16120f', a: 1 },
+  { t: 0.45, color: '#2c261f', a: 1 },
+  { t: 1, color: '#564a3e', a: 1 },
+];
+const FROST_DUST: Gradient = [
+  { t: 0, color: '#1c2630', a: 1 },
+  { t: 0.45, color: '#46606e', a: 1 },
+  { t: 1, color: '#9ab8c8', a: 1 },
 ];
 /** Chip mesh: a small three-sided pyramid, so each chunk shows hard facets and turns a different face to the camera. */
 const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, height: 0.8, segments: 3 };
@@ -65,7 +90,6 @@ const FALL_V: Vec3 = [-START[0] / FALL, -START[1] / FALL, -START[2] / FALL];
 const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
   const fire = el === 'fire';
   const smoke = fire ? '#5a524c' : '#364656';
-  const soot = fire ? '#40362f' : '#283644';
   return {
     carrier: g([[0, '#000000', 0], [1, '#000000', 0]]),
     // Telegraph: the ground lit by the incoming body, and dust stirred ahead of it.
@@ -84,17 +108,16 @@ const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
     // Impact.
     scorch: fire
       ? g([[0, '#1c1412', 0], [0.02, '#1c1412', 0.85], [0.8, '#1c1412', 0.7], [1, '#1c1412', 0]])
-      : g([[0, p[1], 0], [0.02, p[1], 0.6], [0.8, '#6a9ab8', 0.5], [1, '#6a9ab8', 0]]),
+      : g([[0, p[1], 0], [0.02, p[1], 0.7], [0.8, '#5a88a8', 0.6], [1, '#5a88a8', 0]]),
     crater: fire
       ? g([[0, p[4], 1], [0.1, p[3], 0.9], [0.4, p[2], 0.6], [0.75, p[1], 0.3], [1, p[0], 0]])
       : g([[0, '#ffffff', 1], [0.1, p[4], 0.8], [0.4, p[3], 0.5], [0.75, p[2], 0.25], [1, p[2], 0]]),
-    dust: g([[0, fire ? '#6e625a' : '#3a4e62', 0], [0.06, fire ? '#6e625a' : '#3a4e62', 0.75], [0.55, fire ? '#665c56' : '#3a4e62', 0.45], [1, fire ? '#6a6460' : '#44566a', 0]]),
-    soot: g([[0, soot, 0], [0.08, soot, 0.85], [0.5, smoke, 0.6], [1, smoke, 0]]),
-    fireball: only(fire, w([[0, 0], [0.04, 1], [0.2, 0.95], [0.45, 0.7], [0.7, 0.35], [0.9, 0]])),
-    flames: fire
-      ? g([[0, p[3], 0], [0.05, p[3], 0.9], [0.2, '#d88a48', 0.85], [0.4, '#a04a22', 0.8], [0.62, '#5a3424', 0.7], [0.82, '#3e302a', 0.5], [1, '#3e302a', 0]])
-      : g([[0, '#ffffff', 0], [0.04, '#ffffff', 1], [0.18, p[4], 0.95], [0.38, p[3], 0.85], [0.6, '#8ab8d0', 0.7], [0.8, '#6e8a9c', 0.5], [1, '#6e8a9c', 0]]),
-    frostball: only(!fire, w([[0, 0], [0.04, 1], [0.25, 0.9], [0.5, 0.65], [0.75, 0.3], [0.95, 0]])),
+    kick: only(fire, w([[0, 0.9], [0.7, 0.75], [1, 0]])),
+    kick_ice: only(!fire, w([[0, 0.9], [0.7, 0.75], [1, 0]])),
+    soot: only(fire, w([[0, 0], [0.1, 0.85], [0.7, 0.7], [1, 0]])),
+    soot_ice: only(!fire, w([[0, 0], [0.1, 0.8], [0.7, 0.6], [1, 0]])),
+    fireball: only(fire, w([[0, 1], [0.9, 1], [1, 0]])),
+    frostball: only(!fire, w([[0, 1], [0.9, 0.95], [1, 0]])),
     flash: g([[0, '#ffffff', 1], [0.35, p[4], 0.8], [1, p[3], 0]]),
     flash_wide: g([[0, p[4], 0.85], [0.3, p[3], 0.6], [1, p[2], 0]]),
     flash_ground: g([[0, '#ffffff', 1], [0.25, p[4], 0.8], [1, p[3], 0]]),
@@ -125,17 +148,33 @@ const jet = (id: string, count: number, v: Vec3, spread: [number, number], life:
   collision: { plane: 'ground', bounce: 0.35, dampen: 0.45, lifetimeLoss: 0.3 }, colorOverLifetime: [], sizeOverLifetime: [[0, 1], [1, 0.5]],
   render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1.3, order: 1 },
 });
-/** The fireball: overlapping lobes of the generated smoke-puff clip (each plays every frame once), its brightness
- * mapped to the blackbody (fire) or cold vapour (ice) ramp; a second wave boils up out of the first a third of a second
- * later. The lobes start small (the clip's first frames are a thin ring) and overlap, so the mass is lumpy, never a
- * ring. */
+/** The fireball: a big lobe and two smaller ones of the procedural fireball clip (each plays every frame once: a white-hot
+ * core rolling out through a dark smoke shell, cooling to soot), its brightness mapped to the blackbody (fire) or cold
+ * vapour (ice) ramp; the third boils up out of the first a beat later, so the mass is lumpy, never one round ball. */
 const lobes = (id: string, material: string): Emitter => ({
-  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 14,
-  bursts: [{ time: 0, count: 4 }, { time: 0.05, count: 3 }, { time: 0.3, count: 3 }],
-  lifetime: [0.9, 1.15], speed: [0.3, 0.9], size: [1.4, 2.0], rotation: [0, 360], shape: { type: 'sphere', radius: 0.4 },
-  space: 'world', velocity: [0.1, 0.7, 0], gravity: -0.25, colorOverLifetime: [],
-  sizeOverLifetime: [[0, 0.35], [0.15, 0.85], [0.4, 1], [1, 1.3]], textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
-  render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material, order: 2 },
+  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
+  bursts: [{ time: 0, count: 2 }, { time: 0.14, count: 1 }],
+  lifetime: [1.9, 2.2], speed: [0.1, 0.35], size: [1.9, 2.4], rotation: [-18, 18], shape: { type: 'sphere', radius: 0.3 },
+  space: 'world', velocity: [0, 0.7, 0], gravity: 0, colorOverLifetime: [],
+  sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 1.15]], textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+  render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material, order: 2 },
+});
+/** The ground kick: the procedural debris burst (ridged dust jets and chips thrown up, sagging into a settling haze). */
+const kick = (id: string, material: string): Emitter => ({
+  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4, bursts: [{ time: 0.01, count: 2 }, { time: 0.08, count: 1 }],
+  lifetime: [1.6, 2.0], speed: [0.2, 0.5], size: [1.7, 2.3], rotation: [-8, 8], shape: { type: 'sphere', radius: 0.4 },
+  space: 'world', velocity: [0, 0.15, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.9], [1, 1.1]],
+  textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+  render: { mode: 'billboard', texture: KICK, blend: 'alpha', intensity: 1, material, order: -1 },
+});
+/** The soot column: the procedural plume climbing out of the fireball and outliving it by seconds. */
+const column = (id: string, material: string): Emitter => ({
+  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
+  bursts: [{ time: 0.2, count: 1 }, { time: 0.32, count: 1 }, { time: 0.5, count: 1 }],
+  lifetime: [2.0, 2.2], speed: [0.05, 0.2], size: [2.4, 3.0], rotation: [-12, 12], shape: { type: 'sphere', radius: 0.3 },
+  space: 'world', velocity: [0.15, 0.85, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.75], [0.4, 1], [1, 1.2]],
+  textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+  render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
 });
 
 const emitters: Emitter[] = [
@@ -157,23 +196,10 @@ const emitters: Emitter[] = [
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 1.3], [0.2, 1], [1, 0.7]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.0, material: 'glow', order: -1 },
   },
-  {
-    // Dust skirt: rolls out along the ground from the hit and slows (no visible ring).
-    id: 'dust', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 22, bursts: [{ time: 0.08, count: 20 }],
-    lifetime: [1.6, 2.2], speed: [0.4, 0.9], size: [0.85, 1.15], rotation: [0, 360], shape: { type: 'circle', radius: 0.9 },
-    space: 'world', velocity: [0.05, 0.25, 0], colorOverLifetime: [], noise: { strength: 0.4, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 },
-    collision: { plane: 'ground', bounce: 0, dampen: 0.3, lifetimeLoss: 0 }, sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.6]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
-  },
-  {
-    // Soot column: climbs out of the fireball and outlives it by seconds.
-    id: 'soot', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 16,
-    bursts: [{ time: 0.25, count: 7 }, { time: 0.5, count: 5 }, { time: 0.8, count: 3 }],
-    lifetime: [2.2, 2.7], speed: [0.1, 0.3], size: [1.2, 1.6], rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 },
-    space: 'world', velocity: [0.12, 0.8, 0], colorOverLifetime: [], noise: { strength: 0.25, frequency: 0.6, scrollSpeed: 0.3, octaves: 2 },
-    sizeOverLifetime: [[0, 0.45], [0.35, 1], [1, 1.35]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
-  },
+  column('soot', 'plume'),
+  column('soot_ice', 'cold_plume'),
+  kick('kick', 'dustburst'),
+  kick('kick_ice', 'frostkick'),
   // ---- the fall ----
   {
     // Hidden carrier: thrown up to the start point; on its death it releases the meteor.
@@ -209,25 +235,16 @@ const emitters: Emitter[] = [
   },
   // ---- impact ----
   lobes('fireball', 'burst'),
-  {
-    // Fireball body: turbulent flame licks rolling up and out, white-yellow cooling to dull orange, deep red, then soot.
-    id: 'flames', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
-    bursts: [{ time: 0.05, count: 6 }, { time: 0.2, count: 5 }, { time: 0.4, count: 3 }],
-    lifetime: [1.0, 1.4], speed: [0.5, 1.3], size: [0.8, 1.2], rotation: [0, 360], shape: { type: 'sphere', radius: 0.4 },
-    space: 'world', velocity: [0.15, 0.9, 0], gravity: -0.5, colorOverLifetime: [],
-    noise: { strength: 0.3, frequency: 0.8, scrollSpeed: 0.4, octaves: 2 }, sizeOverLifetime: [[0, 0.5], [0.2, 1], [1, 1.35]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.1, material: 'flame', order: 3 },
-  },
   lobes('frostball', 'frost'),
   {
     // Contact flash, layered: a wide soft bloom lying on the ground ...
-    id: 'flash_ground', phase: 'impact', anchor: 'target', ...one(0), lifetime: 0.2, size: 2.3, rotation: [0, 360],
+    id: 'flash_ground', phase: 'impact', anchor: 'target', ...one(0), lifetime: 0.2, size: 1.5, rotation: [0, 360],
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 1.1]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.8, material: 'glow', order: 3 },
   },
   {
     // ... a soft halo around the contact ...
-    id: 'flash_wide', phase: 'impact', anchor: 'target', ...one(0), lifetime: 0.14, size: 1.7, rotation: [0, 360],
+    id: 'flash_wide', phase: 'impact', anchor: 'target', ...one(0), lifetime: 0.14, size: 1.3, rotation: [0, 360],
     shape: { type: 'point' }, space: 'world', velocity: [0, 0.6, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.2, order: 3 },
   },
@@ -238,7 +255,7 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.7]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.6, material: 'glow', order: 3 },
   },
-  jet('sparks', 34, [1.2, 4.2, 0.4], [1.0, 2.2], [0.5, 0.95], [0.03, 0.05]),
+  jet('sparks', 34, [1.0, 4.2, 0.4], [1.0, 1.9], [0.5, 0.95], [0.03, 0.05]),
   jet('sparks_b', 22, [-2.4, 3.2, -0.6], [0.9, 2.0], [0.45, 0.85], [0.028, 0.045]),
   jet('sparks_c', 14, [0.4, 2.2, 0.6], [0.8, 1.8], [0.4, 0.7], [0.025, 0.04]),
   {
@@ -253,7 +270,7 @@ const emitters: Emitter[] = [
   {
     // Fire: embers riding the heat up out of the smoke. Ice: snow sifting down through the mist.
     id: 'embers', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 30, bursts: [{ time: 0.15, count: 16 }, { time: 0.5, count: 10 }],
-    lifetime: [1.2, 1.8], speed: [0.3, 0.9], size: [0.025, 0.04], shape: { type: 'sphere', radius: 0.8 }, space: 'world',
+    lifetime: [1.2, 1.8], speed: [0.3, 0.7], size: [0.025, 0.04], shape: { type: 'sphere', radius: 0.6 }, space: 'world',
     velocity: [0.15, 0.9, 0], noise: { strength: 0.3, frequency: 1.5, scrollSpeed: 0.5, octaves: 2 }, colorOverLifetime: [],
     render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'alpha', intensity: 1.3, order: 1 },
   },
@@ -295,9 +312,14 @@ export default defineEffect({
       { node: 'noise', scale: 0.8, scroll: [0, 0.1], octaves: 3, seed: 3 },
       { node: 'soft', distance: 0.3 },
     ] },
-    // The puff clip: its density picks the blackbody ramp (fire) or the cold vapour ramp (ice).
-    burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'alpha', gradient: BLACKBODY }, { node: 'soft', distance: 0.4 }] },
-    frost: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'alpha', gradient: FROST }, { node: 'soft', distance: 0.4 }] },
+    // The fireball clip: its brightness picks the blackbody ramp (fire) or the cold vapour ramp (ice).
+    burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
+    frost: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: FROST }, { node: 'soft', distance: 0.3 }] },
+    // The plume and debris clips: brightness picks soot or dust greys.
+    plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
+    cold_plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: COLD_SMOKE }, { node: 'soft', distance: 0.3 }] },
+    dustburst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST }, { node: 'soft', distance: 0.3 }] },
+    frostkick: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: FROST_DUST }, { node: 'soft', distance: 0.3 }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: ELEMENTS.fire[e.id]! })),
   lights: [

@@ -1821,7 +1821,7 @@
         "mode": "stretched",
         "stretch": 0.5,
         "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
+          "file": "textures/procedural/smoke_plume.png"
         }
       },
       "shape": {

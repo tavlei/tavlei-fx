@@ -3,8 +3,8 @@
 // value, additive over an element-coloured alpha jet so it also reads on light ground), a gas body of long soft
 // velocity-stretched wisps that fan out and darken downstream (fire runs blackbody: white-yellow, orange, dull red,
 // soot), a dense jet of tapered velocity-stretched streaks in a dark and a bright band, heavy drops that fall out of the
-// stream and bounce once (water, poison, ice), and a faint residue smoke past the wedge (Kandinsky 6 Lite clip
-// textures/flipbooks/k6lite/smoke_puff_s21.png, kept white; its material maps the puff's brightness onto the dark end
+// stream and bounce once (water, poison, ice), and a faint residue smoke past the wedge (procedural plume clip
+// textures/procedural/smoke_plume.png, played once per puff, kept white; its material maps the puff's brightness onto the dark end
 // of the element ramp). Heat haze for fire. Timing: a short gather at the nozzle (anticipation), a peak burst as the
 // jet opens, the held stream at an even density, then the stream thins, the last streaks fly on and the residue fades.
 // Forward is local +X (aimed at `to`). Every flavour layer is shared by all elements and shown only where it belongs
@@ -70,7 +70,9 @@ const look = (el: string): G => {
 const ELEMENTS = Object.fromEntries(Object.keys(RAMPS).map((k) => [k, look(k)]));
 const BASE = ELEMENTS.fire!;
 
-const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_s21.png' } as const;
+/** Procedural volumetric plume (tools/textures/procedural/burst_atlases.py): soft billowing lobes lit from above,
+ * thinning out; one 8 x 8 one-shot clip per particle, white (the material's luma ramp gives the hue). */
+const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
 const at = { anchor: 'source' as const, aim: true, space: 'world' as const };
 const TURB = { strength: 0.9, frequency: 1.1, scrollSpeed: 1.2, octaves: 2 as const };
 
@@ -81,11 +83,11 @@ const loop: E[] = [
     // Residue smoke: puffs that roll out past the wedge, widen, rise a little and linger. Intensity below 1 dims the
     // white so the luma ramp lands on the element's dark stops (soot, deep blue, dark green).
     id: 'smoke', ...at, loop: true, maxParticles: 40, rate: 12, bursts: [],
-    lifetime: [1.0, 1.3], speed: [SPREAD * 0.2, SPREAD * 0.35], size: [0.6, 0.75], rotation: [0, 360],
+    lifetime: [1.0, 1.3], speed: [SPREAD * 0.2, SPREAD * 0.35], size: [0.8, 0.95], rotation: [-20, 20],
     shape: { type: 'sphere', radius: 0.15 }, velocity: [FWD * 0.32, 0.18, 0], noise: { ...TURB, strength: 0.3 },
-    sizeOverLifetime: [[0, 0.4], [0.4, 1], [1, 1.4]],
-    textureSheet: { cols: 4, rows: 4, mode: 'lifetime', cycles: 1 },
-    render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 0.38, material: 'body', order: -2 },
+    sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.25]],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1, startFrame: 0 },
+    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 0.38, material: 'body', order: -2 },
   },
   {
     // Gas body: many long soft wisps stretched along their velocity, thin at the nozzle, widening downstream.

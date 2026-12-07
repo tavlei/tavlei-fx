@@ -5,11 +5,11 @@
 // stand a tongue there; the tongues fade in, burn for a second and a half and give way to the next, so the wall keeps
 // burning with no visible repeat. The clip is kept white and its brightness mapped onto a ramp: fire burns dense on a
 // steep blackbody ramp (the clip is brightest at the root, so roots burn yellow-white, the body orange and the thin tips
-// dull red going dark), with dark soot columns (generated smoke-column clip) rising off the top of the wall and
+// dull red going dark), with dark soot plumes (procedural smoke-plume clip) rising off the top of the wall and
 // outliving the tongues, and dense embers; the other elements stay thin on the element's ramp, so the wall reads as
 // rising cold vapour tongues (frost, spore haze, green gas, spray) in the element's tint.
-// Under it a soft decal marks the ground (scorch, frost, moss, stain, wet), and generated smoke (Kandinsky 6 Lite puff
-// clip, textures/flipbooks/k6lite/smoke_puff_s21.png, white; one layer per tone group, soot / blue / green, whose
+// Under it a soft decal marks the ground (scorch, frost, moss, stain, wet), and procedural smoke (billowing plume
+// clip, textures/procedural/smoke_plume.png, played once per puff, white; one layer per tone group, soot / blue / green, whose
 // material scales the group's smoke tone by the puff's brightness) drifts up off the zone for a few seconds. Flavour,
 // each shown only for its own elements: embers that rise and cool (fire), ice chips that arc and fall plus frost motes
 // (ice), seed flecks tumbling and spores drifting (nature), drips thrown off that fall back and bubbles rising
@@ -77,7 +77,7 @@ const off = (gr: Gradient): Gradient => gr.map((k) => ({ ...k, a: 0 }));
 const pick = (el: string, els: string[], gr: Gradient): Gradient => (els.includes(el) ? gr : off(gr));
 /** A tongue: fades in as it stands up, holds, thins out at the end. */
 const tongue = (a: number): Gradient => w([[0, 0], [0.18, a], [0.7, a], [1, 0]]);
-const SMOKE_A = (fire: boolean) => w([[0, 0], [HIDE, 0], [0.25, fire ? 0.3 : 0.22], [0.6, fire ? 0.25 : 0.14], [1, 0]]);
+const SMOKE_A = (fire: boolean) => w([[0, 0], [HIDE, 0], [0.25, fire ? 0.2 : 0.16], [0.6, fire ? 0.16 : 0.1], [1, 0]]);
 
 const look = (el: string): G => {
   const p = RAMPS[el]!;
@@ -93,7 +93,7 @@ const look = (el: string): G => {
     flame_a: fire ? tongue(0.95) : off(tongue(0.95)),
     flame_b: fire ? tongue(0.85) : off(tongue(0.85)),
     // Fire: dark soot rising off the top of the wall, outliving the tongues.
-    soot: fire ? w([[0, 0], [0.15, 0.42], [0.55, 0.3], [1, 0]]) : w([[0, 0], [1, 0]]),
+    soot: fire ? w([[0, 0], [0.12, 0.08], [0.35, 0.26], [0.7, 0.18], [1, 0]]) : w([[0, 0], [1, 0]]),
     // Smoke: one layer per tone group, white here; its material picks the group's smoke tones.
     ...Object.fromEntries(SMOKE_GROUPS.map((k) => [`smoke_${k}`, k === SMOKE_OF[el] ? SMOKE_A(fire) : off(SMOKE_A(fire))])),
     haze: pick(el, ['fire'], g([[0, '#ffffff', 0], [0.3, '#ffffff', 0.7], [1, '#ffffff', 0]])),
@@ -112,9 +112,12 @@ const look = (el: string): G => {
 const ELEMENTS = Object.fromEntries(Object.keys(RAMPS).map((k) => [k, look(k)]));
 const BASE = ELEMENTS.fire!;
 
-const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_s21.png' } as const;
+/** Procedural volumetric plume (tools/textures/procedural/burst_atlases.py): billowing lobes lit from above, thinning
+ * out; one 8 x 8 one-shot clip per particle, white (the material's luma ramp gives the tone). */
+const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
+/** One-shot clip: the whole atlas once per particle life, from its first frame. */
+const ONE_SHOT = { cols: 8, rows: 8, mode: 'lifetime' as const, cycles: 1, startFrame: 0 };
 const FLAME = { file: 'textures/flipbooks/k6lite/fire_torch_a_s702.png' } as const;
-const COLUMN = { file: 'textures/flipbooks/k6lite/smoke_column_r5_s704.png' } as const;
 const decal = {
   anchor: 'source' as const, shape: { type: 'point' as const }, space: 'local' as const, rate: 0, bursts: [{ time: 0, count: 1 }],
   maxParticles: 2, speed: 0, size: 2 * R + 0.3,
@@ -158,13 +161,13 @@ const curtains: Omit<Emitter, 'colorOverLifetime'>[] = [
   tongueEmitter('flame_b', [0.68, 0.82], 'flame', 0.08, 2),
   {
     // Soot (fire): a dark smoke column standing up off the top of the wall a moment after a tongue, rising and
-    // spreading well above the flames and outliving them (generated smoke-column clip, white; the material maps it
+    // spreading well above the flames and outliving them (procedural plume clip, white; the material maps it
     // onto soot greys).
     id: 'soot', sub: true, anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 40,
-    lifetime: [2.2, 2.8], speed: 0, size: [0.55, 0.7], rotation: [-8, 8], shape: { type: 'point' }, space: 'world',
-    velocity: [0, 0.7, 0], sizeOverLifetime: [[0, 0.6], [1, 1.5]], noise: { strength: 0.2, frequency: 0.6, scrollSpeed: 0.3, octaves: 2 },
-    textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS, startFrame: [0, 63] },
-    render: { mode: 'billboard', texture: COLUMN, blend: 'alpha', intensity: 1, material: 'soot', order: 0 },
+    lifetime: [1.8, 2.2], speed: [0, 0.12], size: [0.7, 0.85], rotation: [-8, 8], shape: { type: 'point' }, space: 'world',
+    velocity: [0, 0.5, 0], sizeOverLifetime: [[0, 0.75], [1, 1.35]], noise: { strength: 0.2, frequency: 0.6, scrollSpeed: 0.3, octaves: 2 },
+    textureSheet: ONE_SHOT,
+    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'soot', order: 0 },
   },
 ];
 
@@ -184,11 +187,11 @@ const thrown = {
 const loop: Omit<Emitter, 'colorOverLifetime'>[] = [
   ...SMOKE_GROUPS.map((el): Omit<Emitter, 'colorOverLifetime'> => ({
     // Smoke drifting up off the zone, a few seconds long (one layer per tone group, see `smokeTone`).
-    id: `smoke_${el}`, ...rise(0.36, 0.38), maxParticles: 16, rate: 3.2, lifetime: [2.2, 2.7], size: [0.65, 0.85], rotation: [0, 360],
+    id: `smoke_${el}`, ...rise(0.36, 0.38), maxParticles: 16, rate: 3.2, lifetime: [2.2, 2.7], size: [0.65, 0.8], rotation: [-15, 15],
     noise: { strength: 0.25, frequency: 0.6, scrollSpeed: 0.3, octaves: 2 },
-    sizeOverLifetime: [[0, 0.5], [1, 1.6]],
-    textureSheet: { cols: 4, rows: 4, mode: 'lifetime', cycles: 1 },
-    render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: `puff_${el}` },
+    sizeOverLifetime: [[0, 0.5], [1, 1.4]],
+    textureSheet: ONE_SHOT,
+    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: `puff_${el}` },
   })),
   {
     // Heat haze (fire): large soft quads that bend the scene over the wall.
@@ -198,7 +201,7 @@ const loop: Omit<Emitter, 'colorOverLifetime'>[] = [
   },
   {
     // Fire: embers lifting off the zone, wandering and cooling.
-    id: 'embers', ...rise(1.2, 0.95), gravity: -0.2, maxParticles: 100, rate: 45, lifetime: [0.9, 1.2], size: [0.03, 0.05],
+    id: 'embers', ...rise(1.2, 0.95), gravity: -0.05, maxParticles: 100, rate: 45, lifetime: [0.9, 1.2], size: [0.03, 0.05],
     noise: { strength: 0.8, frequency: 1.4, scrollSpeed: 1, octaves: 2 },
     render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 1.8 },
   },
@@ -243,7 +246,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
 
 /** Puff brightness scales the smoke tone (black -> the mid of light and dark), as a tint would; the puff's alpha shapes it. */
 const smokeTone = (sm: string, smd: string) => ({
-  nodes: [{ node: 'flipbook' as const, blend: true }, { node: 'ramp' as const, input: 'luma' as const, gradient: g([[0, '#000000', 1], [1, mix(sm, smd, 0.5), 1]]) }, { node: 'soft' as const, distance: 0.3 }],
+  nodes: [{ node: 'flipbook' as const, blend: true }, { node: 'distortion' as const, strength: 0.04, scale: 3, scroll: [0, -0.3] as [number, number] }, { node: 'ramp' as const, input: 'luma' as const, gradient: g([[0, '#000000', 1], [1, mix(sm, smd, 0.5), 1]]) }, { node: 'soft' as const, distance: 0.3 }],
 });
 
 /** Fire tongue ramp by clip brightness: dark red tips, orange body, yellow-white root (blackbody, a little desaturated). */
@@ -276,7 +279,7 @@ export default defineEffect({
     // Fire tongue: the same clip on a steep blackbody ramp; the clip is densest and brightest at the root, so the root
     // burns yellow-white, the body orange and the thin tips dull red going dark.
     flame: { nodes: [{ node: 'flipbook', blend: true }, { node: 'distortion', strength: 0.03, scale: 3.5, scroll: [0, -0.35] }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.18 }] },
-    soot: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: g([[0, '#0c0a0a', 1], [0.5, '#2e2826', 1], [1, '#5a5048', 1]]) }, { node: 'soft', distance: 0.3 }] },
+    soot: { nodes: [{ node: 'flipbook', blend: true }, { node: 'distortion', strength: 0.04, scale: 3, scroll: [0, -0.3] }, { node: 'ramp', input: 'luma', gradient: g([[0, '#0c0a0a', 1], [0.5, '#2e2826', 1], [1, '#5a5048', 1]]) }, { node: 'soft', distance: 0.3 }] },
     // Smoke per tone group: the white puff's brightness scales the group's smoke tone.
     ...Object.fromEntries(Object.entries(SMOKE).map(([el, [sm, smd]]) => [`puff_${el}`, smokeTone(sm, smd)])),
     haze: { nodes: [{ node: 'refraction', strength: 0.01, scale: 4, scroll: [0, 0.6], source: 'noise' }] },

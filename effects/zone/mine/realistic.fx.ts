@@ -3,8 +3,8 @@
 // trigger area: one code-drawn sheet (tools/textures/procedural/zone_ground_sheets.py) with a dark burnt heart, cracks,
 // blast streaks, grit and a ragged edge that breaks into flecks, tinted per element (char, frost crust, moss, acid
 // burn, wet earth); no disc, no ring. Its tell: a small sensor light blinks four times per cycle, each blink throwing a
-// short glow on the ground and the light, while smoke billows up off the casing in thin curling columns (generated
-// smoke-column clip; soot, cold vapour, spores, toxic gas) and a few flecks spit up and fall back under gravity (sparks,
+// short glow on the ground and the light, while smoke billows up off the casing in soft lobes (procedural
+// smoke-plume clip; soot, cold vapour, spores, toxic gas) and a few flecks spit up and fall back under gravity (sparks,
 // ice chips, spores, acid drips, droplets). Intro: the mine is pushed up out of the ground with a small kick of dirt and
 // the scorch soaks out; outro: the light dies, the mine sinks back and the scorch fades. Persistent layers are swapped
 // every cycle for an identical copy (translucent ones fade over a short tail), so the loop has no seam. Defensive
@@ -12,11 +12,13 @@
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
-const SMOKE = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as const;
-/** Generated rising smoke-column clip (a loop): the wisp billows up in tall curling columns, not round puffs. */
-const COLUMN = { file: 'textures/flipbooks/k6lite/smoke_column_r5_s704.png' } as const;
-/** The column clip: 64 frames at 28.981 fps (its provenance). */
-const FPS = 28.981;
+/** Procedural volumetric plume (tools/textures/procedural/burst_atlases.py): billowing lobes lit from above that swell,
+ * climb and thin out; one 8 x 8 one-shot clip per particle, white (the material's luma ramp gives the hue). */
+const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
+/** Procedural dust/debris burst (same script): radial dust jets and angular chips that settle into a haze; one-shot. */
+const DEBRIS = { file: 'textures/procedural/debris_burst.png' } as const;
+/** One-shot clip: the whole 8 x 8 atlas once per particle life, from its first frame. */
+const ONE_SHOT = { cols: 8, rows: 8, mode: 'lifetime' as const, cycles: 1, startFrame: 0 };
 /** Code-drawn scorched ground (tools/textures/procedural/zone_ground_sheets.py): char heart, cracks, blast streaks,
  * grit and a ragged soot fringe that breaks into flecks; grey, tinted by the element. */
 const SCORCH = { file: 'textures/procedural/zone_mine_scorch.png' } as const;
@@ -214,22 +216,22 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     collision: { plane: 'ground', bounce: 0.2, dampen: 0.6, lifetimeLoss: 0.4 },
     render: { mode: 'stretched', stretch: 0.025, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   },
-  // A thin wisp leaking from the casing (generated puff clip): soot, cold vapour, spores or toxic gas; one layer per
+  // A thin wisp leaking from the casing (procedural plume clip, played once per puff): soot, cold vapour, spores or toxic gas; one layer per
   // element, its material ramp mapping the clip's brightness onto that element's colour.
   ...WISPS.map((k): Omit<Emitter, 'colorOverLifetime'> => ({
     id: `wisp_${k}`, phase: 'loop', anchor: 'source', space: 'world', shape: { type: 'sphere', radius: 0.1 }, loop: true,
-    rate: 1.6, bursts: [{ time: 0, count: 2 }], maxParticles: 8, speed: [0.02, 0.05], lifetime: [2.4, 3], size: [0.4, 0.5],
-    rotation: [-10, 10], velocity: [0.1, 0.32, 0.03], sizeOverLifetime: [[0, 0.45], [1, 1.5]], noise: { strength: 0.15, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 },
-    textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS, startFrame: [0, 63] },
-    render: { mode: 'billboard', texture: COLUMN, blend: 'alpha', intensity: 1, material: `smoke_${k}` },
+    rate: 2.2, bursts: [{ time: 0, count: 2 }], maxParticles: 10, speed: [0.02, 0.05], lifetime: [2.4, 3], size: [0.6, 0.75],
+    rotation: [-10, 10], velocity: [0.1, 0.3, 0.03], sizeOverLifetime: [[0, 0.55], [1, 1.25]], noise: { strength: 0.15, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 },
+    textureSheet: ONE_SHOT,
+    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: `smoke_${k}` },
   })),
   {
-    // Intro: a small kick of dirt as the mine is pushed up.
+    // Intro: a small kick of dirt as the mine is pushed up (procedural debris-burst clip, played once).
     id: 'dirt', phase: 'intro', anchor: 'source', space: 'world', shape: { type: 'sphere', radius: 0.15 }, loop: false, rate: 0,
-    bursts: [{ time: 0.05, count: 4 }], maxParticles: 4, speed: [0.2, 0.4], lifetime: [0.9, 1.2], size: [0.4, 0.55],
-    rotation: [0, 360], velocity: [0, 0.3, 0], sizeOverLifetime: [[0, 0.5], [1, 1.3]],
-    textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: SMOKE, blend: 'alpha', intensity: 1, material: 'dirt' },
+    bursts: [{ time: 0.05, count: 2 }], maxParticles: 2, speed: [0.05, 0.15], lifetime: [0.9, 1.2], size: [0.6, 0.75],
+    rotation: [-8, 8], velocity: [0, 0.15, 0], sizeOverLifetime: [[0, 0.8], [1, 1.1]],
+    textureSheet: ONE_SHOT,
+    render: { mode: 'billboard', texture: DEBRIS, blend: 'alpha', intensity: 1, material: 'dirt' },
   },
   // Outro: the light dies, the mine sinks back into the ground, the stain fades.
   { id: 'casing_out', phase: 'outro', ...at, ...once(), maxParticles: 1, lifetime: OUT * 0.8, sizeOverLifetime: SINK, ...mesh(DOME) },
@@ -257,7 +259,7 @@ export default defineEffect({
     stain: { nodes: [{ node: 'distortion', strength: 0.015, scale: 1.5, scroll: [0, 0] }] },
     // Rim light: only the casing's silhouette edge catches the light.
     rim: { nodes: [{ node: 'fresnel', power: 5, bias: 0 }] },
-    // The puff clip's brightness mapped onto each wisp's colour, and onto dry earth for the intro kick of dirt.
+    // The plume clip's brightness mapped onto each wisp's colour, and onto dry earth for the intro kick of dirt.
     ...Object.fromEntries(WISPS.map((k) => [`smoke_${k}`, { nodes: [
       { node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: tintRamp(peak(LOOKS[k]!.wisp!)) }, { node: 'soft', distance: 0.3 },
     ] }])),

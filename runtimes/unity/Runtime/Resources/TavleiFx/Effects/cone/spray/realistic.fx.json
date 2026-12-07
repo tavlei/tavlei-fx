@@ -2827,25 +2827,25 @@
         "mode": "billboard",
         "order": -2,
         "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_s21.png"
+          "file": "textures/procedural/smoke_plume.png"
         }
       },
       "rotation": [
-        0,
-        360
+        -20,
+        20
       ],
       "shape": {
         "radius": 0.15,
         "type": "sphere"
       },
       "size": [
-        0.6,
-        0.75
+        0.8,
+        0.95
       ],
       "sizeOverLifetime": [
         [
           0,
-          0.4
+          0.6
         ],
         [
           0.4,
@@ -2853,7 +2853,7 @@
         ],
         [
           1,
-          1.4
+          1.25
         ]
       ],
       "space": "world",
@@ -2862,10 +2862,11 @@
         0.385
       ],
       "textureSheet": {
-        "cols": 4,
+        "cols": 8,
         "cycles": 1,
         "mode": "lifetime",
-        "rows": 4
+        "rows": 8,
+        "startFrame": 0
       },
       "velocity": [
         1.008,
@@ -2926,25 +2927,25 @@
         "mode": "billboard",
         "order": -2,
         "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_s21.png"
+          "file": "textures/procedural/smoke_plume.png"
         }
       },
       "rotation": [
-        0,
-        360
+        -20,
+        20
       ],
       "shape": {
         "radius": 0.15,
         "type": "sphere"
       },
       "size": [
-        0.6,
-        0.75
+        0.8,
+        0.95
       ],
       "sizeOverLifetime": [
         [
           0,
-          0.4
+          0.6
         ],
         [
           0.4,
@@ -2952,7 +2953,7 @@
         ],
         [
           1,
-          1.4
+          1.25
         ]
       ],
       "space": "world",
@@ -2961,10 +2962,11 @@
         0.385
       ],
       "textureSheet": {
-        "cols": 4,
+        "cols": 8,
         "cycles": 1,
         "mode": "lifetime",
-        "rows": 4
+        "rows": 8,
+        "startFrame": 0
       },
       "velocity": [
         0.96,
@@ -3025,25 +3027,25 @@
         "mode": "billboard",
         "order": -2,
         "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_s21.png"
+          "file": "textures/procedural/smoke_plume.png"
         }
       },
       "rotation": [
-        0,
-        360
+        -20,
+        20
       ],
       "shape": {
         "radius": 0.15,
         "type": "sphere"
       },
       "size": [
-        0.6,
-        0.75
+        0.8,
+        0.95
       ],
       "sizeOverLifetime": [
         [
           0,
-          0.4
+          0.6
         ],
         [
           0.4,
@@ -3051,7 +3053,7 @@
         ],
         [
           1,
-          1.4
+          1.25
         ]
       ],
       "space": "world",
@@ -3060,10 +3062,11 @@
         0.385
       ],
       "textureSheet": {
-        "cols": 4,
+        "cols": 8,
         "cycles": 1,
         "mode": "lifetime",
-        "rows": 4
+        "rows": 8,
+        "startFrame": 0
       },
       "velocity": [
         0.96,

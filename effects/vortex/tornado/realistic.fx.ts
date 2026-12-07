@@ -5,7 +5,7 @@
 // eroded by a ragged noise edge that wobbles (no straight cone rim), the far wall darker than the near one and turning
 // slower. The body: torn tufts of swept dust (code-drawn, tools/textures/procedural/vortex_dust_streaks.py, value only,
 // so each element keeps its own dust tint through its colours) tilted along the helix, dark on the shadowed right, lit
-// on the left; real smoke (smoke_puff_r6_s802) pulled down the rope; and a dark debris skirt of the same dust rolling out
+// on the left; real smoke (the procedural smoke_plume clip) pulled down the rope; and a dark debris skirt of the same dust rolling out
 // along the ground, so the value runs from dark dust at the foot to the lighter funnel. Chips are flung out of the
 // funnel, fall under gravity, skip and settle; flecks are drawn up it in noise. Elements: wind (tan dust, grit), fire
 // (soot funnel lit warm by its fire, flame streaks wrapping the helix (the wisps, additive), a hot glow in the dust,
@@ -93,7 +93,8 @@ const ELEMENTS = Object.fromEntries(Object.keys(RAMPS).map((k) => [k, look(k)]))
 /** The rope's smoke atlas colour, shared by all elements (materials are effect-wide): warm-neutral shadowed dust. */
 const DUST_SHADE = '#5a4c3e';
 
-const SMOKE = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as const;
+/** Procedural smoke plume (tools/textures/procedural/burst_atlases.py), white/luma: lit from above, thins out smoothly. */
+const SMOKE = { file: 'textures/procedural/smoke_plume.png' } as const;
 /** The smoke clip played once over each particle's life (a one-shot clip: whole atlas, from its first frame). */
 const MIDLIFE = { cols: 8, rows: 8, mode: 'lifetime' as const, cycles: 1 };
 /** Code-drawn noise dust wisps wrapped round the cones (tools/textures/procedural/vortex_wisps.py), white. */
