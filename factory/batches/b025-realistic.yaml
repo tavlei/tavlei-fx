@@ -32,13 +32,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: cone/spray
       style: realistic
     renderedHash: 248c5b255f9eeaafccbacebd3f27bc6555e0e1e54d01c6525a665a2f8829e384
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - sky_strike/barrage:fire:realistic:ultimate
       - sky_strike/barrage:ice:realistic:ultimate
@@ -65,12 +65,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: sky_strike/barrage
       style: realistic
     renderedHash: 61f8b20c4af8e78290016800d58ce60c12d83c0c8162f57fe09c8deb0de2dbae
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - sky_strike/meteor:fire:realistic:ultimate
       - sky_strike/meteor:ice:realistic:ultimate
@@ -97,12 +98,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: sky_strike/meteor
       style: realistic
     renderedHash: 8b0e70e612b0816560d7666e781d967496cad1f97c1db5116fdd734e5e4caeb9
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - vortex/tornado:fire:realistic:damage
       - vortex/tornado:lightning:realistic:damage
@@ -131,13 +133,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 0
     key:
       id: vortex/tornado
       style: realistic
     renderedHash: a2d88618c786b9acf5a5a687ef4c491d0b2d7deefe010f9131dcb15e3f0a8e73
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - vortex/whirlwind:fire:realistic:damage
       - vortex/whirlwind:wind:realistic:damage
@@ -164,13 +166,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 3
+    filterRejects: 0
     key:
       id: vortex/whirlwind
       style: realistic
     renderedHash: c73217221472543ad89bc504b3d6d81068e52f1ed032402d6fb3d87c25bea79a
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - zone/mine:fire:realistic:defensive
       - zone/mine:ice:realistic:defensive
@@ -200,12 +202,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: zone/mine
       style: realistic
     renderedHash: be0ab8fc8b6315ab1d170b1917d4152d826f57e3a7b8cb33d79fb5e82f2f5afa
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - zone/puddle:fire:realistic:defensive
       - zone/puddle:ice:realistic:defensive
@@ -235,12 +238,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: zone/puddle
       style: realistic
     renderedHash: afd449288669ec772d43ffc7379ff0f85bfee58769d04eabae68c3877f15e91a
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - zone/surface:fire:realistic:defensive
       - zone/surface:ice:realistic:defensive
@@ -270,12 +274,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: zone/surface
       style: realistic
     renderedHash: 696653be1da1e09216446abeaff4d01deedfa34e179636ef88199690c2cc1f3f
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - zone/wall:fire:realistic:defensive
       - zone/wall:ice:realistic:defensive
@@ -305,12 +310,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: zone/wall
       style: realistic
     renderedHash: 1a99a101259736e21f682a5b06e861195fb2d7f8deca1c9189106151ef6fb252
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/ash:fire:realistic:idle
     checks:
