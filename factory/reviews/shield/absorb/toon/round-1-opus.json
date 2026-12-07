@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:12:34.695Z",
+  "critic": "opus",
+  "fxHash": "32651efaaf1fc9229e2802ad50ad95e7d8488da09ed2196c69ade276d01bd79e",
+  "key": {
+    "id": "shield/absorb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/absorb",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Clear bubble silhouette with outline on both backgrounds, four distinct hits with puffs and swirling crescents (frames 3-7), and a white rim flash on absorb (frames 8-9). Small faults: on the light sheet the rim turns flat grey in frame 11, and the bubble vanishes between frames 11 and 12 with no dissolve.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

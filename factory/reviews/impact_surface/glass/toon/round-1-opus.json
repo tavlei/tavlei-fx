@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:12:30.794Z",
+  "critic": "opus",
+  "fxHash": "396af7ecf8c5d90329b098899d916e80762f4549c1b152cdce2dedffe5933221",
+  "key": {
+    "id": "impact_surface/glass",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/glass",
+    "fixes": [
+      {
+        "change": "The radial cracks are thick zigzag bolts with a pale core and read as lightning or frost (frames 2-12); make them thin straight-segment cracks with a ring of concentric fracture lines.",
+        "criterion": "readability",
+        "layer": "cracks"
+      },
+      {
+        "change": "Add larger angular triangle shards that fly out and tumble (frames 3-8); now only thin blue slivers fly and the crack decal does all the work, static from frame 2 to 12.",
+        "criterion": "layering_richness",
+        "layer": "shards"
+      },
+      {
+        "change": "On the light sheet the crack decal fades as a soft blur (frames 10-12); use a stepped dissolve.",
+        "criterion": "technical",
+        "layer": "cracks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "Star flash (1) into a crack decal that stays the same shape from frame 2 to 12, with thin slivers flying (3-8). The thick zigzag cracks with pale cores read as lightning or frost, not glass, and it repeats concrete's star-flash plus radial-crack template; on the light sheet the cracks blur out (10-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
