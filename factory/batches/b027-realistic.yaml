@@ -65,8 +65,8 @@ jobs:
       id: weather/sandstorm
       style: realistic
     renderedHash: e9675e4774bab9742769a439bf4cdb58cc9e1c07defb8137d8747616df9eb463
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - weather/leaves:nature:realistic:idle
     checks:
@@ -97,8 +97,8 @@ jobs:
       id: weather/leaves
       style: realistic
     renderedHash: 4da50b7eb224920f0b524b3db41da1048182ac9c5fa604c7a288766ae247293d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - splash/drip:poison:realistic:basic
       - splash/drip:water:realistic:basic
@@ -194,8 +194,8 @@ jobs:
       id: weather/fog
       style: realistic
     renderedHash: f35e9f797ba358a47664b1387d7b4bae7ecc14c339cd2049b7f39e690ab00e90
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - status/wet:water:realistic:basic
     checks:
