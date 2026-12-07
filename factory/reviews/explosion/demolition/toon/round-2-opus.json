@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:20:41.530Z",
+  "critic": "opus",
+  "fxHash": "8f342f55527496c66dcb803069827602dca36d7531f2285e35df78197d56cf62",
+  "key": {
+    "id": "explosion/demolition",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/demolition",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "The dust now rises in uneven columns of different heights (frames 6-8) and breaks into randomised drifting puffs (frames 9-12), so the wall and grid are gone. The charge chain in frames 1-4 still reads well. Debris in frames 5-7 is bigger but still small.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

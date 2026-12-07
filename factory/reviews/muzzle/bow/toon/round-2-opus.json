@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:14:40.675Z",
+  "critic": "opus",
+  "fxHash": "db4c61697a1957e1ae483032f4ef47ef65d8f50671f8c292dbcf6299364a3f40",
+  "key": {
+    "id": "muzzle/bow",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/bow",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 fixes met: the effect is about twice the size, with a nock flash and speed lines (frames 2-3) and 2-band outlined crescents (frames 2-7). The wind variant now shrinks out over frames 6-9 instead of vanishing. It is still a modest size at peak (frames 2-5), and the puffs are grey specks on light in frames 8-11.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

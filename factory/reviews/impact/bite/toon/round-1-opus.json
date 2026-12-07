@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:44:58.424Z",
+  "critic": "opus",
+  "fxHash": "27828a391139ad78df1e116a7662b437afdb26f5aef0a3d48bc10602ca0ebac7",
+  "key": {
+    "id": "impact/bite",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/bite",
+    "fixes": [
+      {
+        "change": "Cut draw calls from 16 to <= 8: merge the per-tooth and outline shells into one jaw mesh/flipbook per jaw plus one shared outline, and put droplets on one emitter.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "The jaws pop out between frames 5 and 6; add a bright clamp flash at the bite moment (frame 4) and shrink the jaws out over 2-3 frames instead of vanishing.",
+        "criterion": "timing_weight",
+        "layer": "jaws"
+      },
+      {
+        "change": "Replace the flat round dots (frames 6-11) with 4-6 teardrop droplets with a dark outline band, larger, ending with a shrink-out; the dots end as pin-pricks in frame 11.",
+        "criterion": "layering_richness",
+        "layer": "droplets"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The fanged jaw reads as a bite on both backgrounds (frames 1-4), but at 16 draw calls it is far over its neighbours for a small impact. The jaw disappears between frames 5 and 6 with only a small star, and the droplets in frames 6-11 are flat outline-less dots that shrink to specks. The poison element reads the same as physical.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

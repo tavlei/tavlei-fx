@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:14:38.161Z",
+  "critic": "opus",
+  "fxHash": "e7bb6c72fe3ae0c491189b1e4e5d13acf241888046cc3f890c4cb362feeaf364",
+  "key": {
+    "id": "projectile/shuriken",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/shuriken",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Round-1 fixes met: the frame 8 impact is now a pale 4-point star in a ring and it shrinks out in frame 9 instead of cutting. The spin ring is a thinner outlined crescent and the blade reads on dark and light (frames 3-7). Puffs on light (frames 10-11) are a little pale but flat and banded.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

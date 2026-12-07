@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:44:56.436Z",
+  "critic": "opus",
+  "fxHash": "218b0ee66c7916df299d91df410d32f2e1a5bb730e6698ffbe92645352344cdc",
+  "key": {
+    "id": "impact/armored",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/armored",
+    "fixes": [
+      {
+        "change": "Break the closed ring around the star (frames 2-4) into 3-4 chipped arc segments or jagged crack shards that fly apart; star inside a full circle reads as a compass/badge emblem.",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "Widen sparks from near-hairline (frames 4-8) to >= 3 px with a 2-band ramp and add 4-6 chunky metal chips so the armour hit has deflection debris.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Raise smoke from 2 tiny puffs (frames 7-11) to 3-5 lobed outlined puffs about 1.5x larger, shrinking out over 3+ frames.",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Frames 2-4 show a four-point star inside a closed ring that reads as a compass or badge emblem more than a deflected hit. Sparks in frames 4-8 are near-hairline, and smoke in frames 7-11 is only two small puffs. Light sheet outlines are good and the core is brightest in frames 2-3.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

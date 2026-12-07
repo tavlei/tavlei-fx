@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:14:39.376Z",
+  "critic": "opus",
+  "fxHash": "8fa524b533bd0a63caef1f0abdf0f32155fd3ab1521f70fc6b83e9a25ea83f7f",
+  "key": {
+    "id": "muzzle/laser",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/laser",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Round-1 fixes met: a long hard-banded beam holds over frames 2-6 and the disc shrinks out at full opacity (frames 5-6), with no grey fade on light. The disc keeps a pale-core band through frame 4, then drops below the beam in value (frames 5-6). Embers in frames 7-11 shrink to specks, acceptable.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

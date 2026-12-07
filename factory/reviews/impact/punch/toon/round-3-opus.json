@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:39:58.021Z",
+  "critic": "opus",
+  "fxHash": "40acf1afb24ab45e5865934a41e2abecc679e90f95177ca240e6409cbbe65460",
+  "key": {
+    "id": "impact/punch",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/punch",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-2 briefs met. The ring and white disc are gone, and frames 1-4 are an uneven spiky burst with no dominant vertical, so there is no compass or sun read on either background. It is now clearly distinct from counter and multi_hit. The burst swaps to grey-brown at full size in frame 5 instead of shrinking, a minor beat, and the outlined smoke shrinks out over frames 6-11.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
