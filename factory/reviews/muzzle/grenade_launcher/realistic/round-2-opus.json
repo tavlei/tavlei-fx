@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:33:38.871Z",
+  "critic": "opus",
+  "fxHash": "b5f0ce0f6bb8a6bda0a2f0143d2b5c0f4ecbc87cf9ddf6112bdeb605e6f6f54c",
+  "key": {
+    "id": "muzzle/grenade_launcher",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/grenade_launcher",
+    "fixes": [
+      {
+        "change": "replace the round glow ball with a short forward thump cone, asymmetric, white core brightest",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "remove the evenly spaced radial puff ring in frames 3-4; emit smoke forward and up instead",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "swap the strand-noise texture that reads as dark scribbles on light (frames 5-10) for a soft billowing flipbook",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Frame 1 flash is still a round orange glow ball with an oval white core. Frames 3-4 show a radial ring of small puffs evenly spaced around the centre, a gamey ring. Smoke frames 5-11 is one round mass with a hair-like strand texture that shows as dark scribbles on light (frames 5-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
