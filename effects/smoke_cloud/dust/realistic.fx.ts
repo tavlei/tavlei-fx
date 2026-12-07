@@ -1,15 +1,16 @@
 // smoke_cloud/dust, realistic (earth, neutral; basic): a small dust cloud kicked up off the ground, the kind a landing
-// or a scuffle leaves. A lobed dust puff swells and rises slowly (generated smoke puff atlases,
-// textures/flipbooks/k6lite/smoke_puff_s21.png, one atlas so every lobe shares one tone), two low lobes roll out from its base along
-// the ground either side, a soft skirt spreads on the ground, angular grit chips
+// or a scuffle leaves. A billowing dust mass swells and rises slowly (procedural textures/procedural/smoke_billow.png,
+// lit from the top, soft wispy edge), a low wide ground kick (textures/procedural/dust_kick.png) rolls out from its
+// base along the ground either side and settles, a soft skirt spreads on the ground, angular grit chips
 // arc out under gravity and skip once, and thin haze hangs on and fades over the last two seconds. The atlases stay
 // white: their brightness picks a dull dust ramp (luma ramp); the other layers carry dull tan-brown or warm grey. No flash, no rings. Numbers are art, tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
-// Generated puffs (Kandinsky 6 Lite, 4x4 at 256 px). Not the r6 puff: its late frames are cut flat at the top.
+// Procedural volumetric flipbooks (tools/textures/procedural/burst_atlases.py, 8x8 at 256 px), lit from the top.
 const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
-const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_s21.png' } as const;
+const BILLOW = { file: 'textures/procedural/smoke_billow.png' } as const;
+const KICK = { file: 'textures/procedural/dust_kick.png' } as const;
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const once = { loop: false, rate: 0, speed: 0 } as const;
 
@@ -25,8 +26,8 @@ const W = '#ffffff';
 const DUST_RAMP: Gradient = g([[0, '#4a3826', 1], [0.35, '#685034', 1], [0.7, '#856a46', 1], [1, '#9c825c', 1]]);
 const look = (c: Tones): Record<string, Gradient> => ({
   skirt: g([[0, c.shade, 0], [0.1, c.shade, 0.5], [0.5, c.haze, 0.32], [1, c.haze, 0]]),
-  roll_r: g([[0, W, 0], [0.07, W, 0], [0.13, W, 0.8], [0.45, W, 0.55], [0.85, W, 0], [1, W, 0]]),
-  roll_l: g([[0, W, 0], [0.07, W, 0], [0.13, W, 0.75], [0.45, W, 0.5], [0.85, W, 0], [1, W, 0]]),
+  kick_carrier: g([[0, W, 0], [1, W, 0]]),
+  roll: g([[0, W, 0.9], [0.6, W, 0.85], [1, W, 0.7]]),
   puff: g([[0, W, 0], [0.04, W, 0.5], [0.09, W, 1], [0.45, W, 0.94], [0.62, W, 0.7], [0.76, W, 0.36], [0.9, W, 0], [1, W, 0]]),
   puff_b: g([[0, W, 0], [0.06, W, 0.6], [0.11, W, 0.9], [0.45, W, 0.88], [0.7, W, 0.62], [0.85, W, 0.28], [0.96, W, 0], [1, W, 0]]),
   grit: g([[0, c.grit, 1], [0.6, c.gritDark, 1], [0.88, c.gritDark, 1], [1, c.gritDark, 0]]),
@@ -45,40 +46,41 @@ const emitters: Emitter[] = [
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'ground', order: -1 },
   },
   {
-    // Lobed puff, back: a second, later puff behind the main one, so the cloud is not one round blob.
+    // Billow, back: a second, later billowing mass behind the main one (procedural textures/procedural/smoke_billow.png,
+    // lit from the top, soft wispy edge), so the cloud is not one round blob.
     id: 'puff_b', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 3.4, size: 1.35, bursts: [{ time: 0.1, count: 1 }], rotation: [-30, -10],
-    shape: { type: 'point' }, space: 'world', velocity: [-0.3, 0.3, -0.2], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.8], [1, 1.3]],
-    textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
+    lifetime: 3.4, size: 1.5, bursts: [{ time: 0.1, count: 1 }], rotation: [-8, 8],
+    shape: { type: 'point' }, space: 'world', velocity: [-0.2, 0.2, -0.2], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.8], [1, 1.25]],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
+    render: { mode: 'billboard', texture: BILLOW, blend: 'alpha', intensity: 1, material: 'clip' },
   },
   {
-    // Main puff: the lobed dust cloud swelling and drifting up and a little to the right.
+    // Billow: the main dust mass swelling and climbing slowly, a little to the right.
     id: 'puff', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 3.5, size: 1.9, bursts: [{ time: 0.03, count: 1 }], rotation: [-12, 12],
-    shape: { type: 'point' }, space: 'world', velocity: [0.1, 0.42, 0], gravity: 0.08, colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.85], [1, 1.35]],
-    textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
+    lifetime: 3.5, size: 2.1, bursts: [{ time: 0.03, count: 1 }], rotation: [-6, 6],
+    shape: { type: 'point' }, space: 'world', velocity: [0.08, 0.24, 0], gravity: 0.04, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.85], [1, 1.3]],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
+    render: { mode: 'billboard', texture: BILLOW, blend: 'alpha', intensity: 1, material: 'clip' },
   },
   {
-    // Roll r: a low lobe rolling out from the base of the cloud along the ground.
-    id: 'roll_r', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 1.7, size: 0.85, bursts: [{ time: 0, count: 1 }],
-    shape: { type: 'point' }, space: 'world', velocity: [0.45, 0.03, 0.05], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [1, 1.3]],
-    textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
+    // Kick carrier: an invisible point that rises 0.5 m in 0.02 s and drops the ground kick there, so the kick
+    // atlas's ground line (0.21 of the quad below its centre) sits on the ground.
+    id: 'kick_carrier', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
+    lifetime: 0.02, size: 0.01, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
+    velocity: [0, 25, 0], colorOverLifetime: [],
+    subEmitters: [{ trigger: 'death', emitter: 'roll' }],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
-    // Roll l: a low lobe rolling out from the base of the cloud along the ground.
-    id: 'roll_l', phase: 'impact', anchor: 'target', ...once, maxParticles: 1,
-    lifetime: 1.7, size: 0.85, bursts: [{ time: 0.03, count: 1 }],
-    shape: { type: 'point' }, space: 'world', velocity: [-0.4, 0.03, 0.05], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [1, 1.3]],
-    textureSheet: { cols: 4, rows: 4, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'clip' },
+    // Ground kick: one low, wide dust burst (procedural textures/procedural/dust_kick.png) that rolls out sideways
+    // along the ground from the base of the cloud, then sinks and settles.
+    id: 'roll', sub: true, anchor: 'target', ...once, maxParticles: 1,
+    lifetime: 2.2, size: 2.4, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.9], [1, 1.15]],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
+    render: { mode: 'billboard', texture: KICK, blend: 'alpha', intensity: 1, material: 'clip' },
   },
   {
     // Grit: dark angular chips thrown out at about 45 degrees, falling, skipping once, then gone.

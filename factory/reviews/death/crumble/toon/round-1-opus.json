@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:47:24.004Z",
+  "critic": "opus",
+  "fxHash": "27dc0bef43337e70f4d78a532f4bc0043168b68fee4017b3d5a064104c61cfbe",
+  "key": {
+    "id": "death/crumble",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/crumble",
+    "fixes": [
+      {
+        "change": "Frames 2->3: the whole cracked figure disappears in one frame and is replaced by a small puff. Split the body into the chunks over frames 3-4 (the body keeps ~50% scale at frame 3 while the chunks fly off), so the crumble is visible rather than a cut.",
+        "criterion": "technical",
+        "layer": "body silhouette"
+      },
+      {
+        "change": "Frames 7-11: dozens of overlapping grey puffs stack into 5+ grey values, a mottled blob on both backgrounds. Use fewer, larger puffs (about 1/3 the count) with 2 flat bands each (body + darker shadow) and no alpha stacking. Keep smoke value below the tan chunks.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Frames 5-11: body, chunks and mound are all the same mid tan with a dark outline, so after the cream flash (3-4) nothing is brightest. Give the chunks a light top band (cream, as at frame 4) for 2-3 frames after the break, then step it down to tan as they settle.",
+        "criterion": "value_colour",
+        "layer": "chunks / mound"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "The figure cracks (frame 2) and then vanishes in one frame at 3, a pop rather than a crumble. Frames 5-11 have no bright focus: chunks and mound share one mid tan. The smoke in frames 7-11 stacks into many mottled grey values on both backgrounds.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

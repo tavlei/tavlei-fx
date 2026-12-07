@@ -14,9 +14,13 @@ frame is ever cut by the cell edge. The first frame starts small and the last fr
   smoke_plume     a soft billowing plume: lobes that swell and climb, lit from above, thinning out smoothly.
   debris_burst    a sharp dust/debris burst: ridged radial dust jets thrown up and out that sag under gravity and
                   spread into a settling haze, plus angular chips that arc out with short motion streaks.
+  smoke_billow    (v2) an evolving billowing mass: lobes of very different sizes bent by a slow warp, lit from the top
+                  (dark underside), a wide soft wispy edge, swelling and then thinning out evenly (no holes).
+  smoke_wisp      (v2) a thin jet along +x for muzzles and trails: it shoots out, curls, lifts at the end and thins.
+  dust_kick       (v2) a low wide ground dust burst: a ring of flat lobes rolls out sideways, then sinks and settles.
 
   uv run --no-project --with numpy --with pillow python tools/textures/procedural/burst_atlases.py [--only NAME]
-      # writes textures/procedural/{fireball_burst,smoke_plume,debris_burst}.png + .provenance.json
+      # writes textures/procedural/<name>.png + .provenance.json
 """
 
 import argparse
@@ -37,8 +41,15 @@ EXTENT = 0.8  # content stays inside |x|,|y| < EXTENT of the half-cell: a clear 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "textures" / "procedural"
 SCRIPT = "tools/textures/procedural/burst_atlases.py"
-NAMES = ("fireball_burst", "smoke_plume", "debris_burst")
-SEEDS = {"fireball_burst": 901, "smoke_plume": 902, "debris_burst": 903}
+NAMES = ("fireball_burst", "smoke_plume", "debris_burst", "smoke_billow", "smoke_wisp", "dust_kick")
+SEEDS = {
+    "fireball_burst": 901,
+    "smoke_plume": 902,
+    "debris_burst": 903,
+    "smoke_billow": 904,
+    "smoke_wisp": 905,
+    "dust_kick": 906,
+}
 
 # --------------------------------------------------------------------------------------------- noise
 
@@ -399,9 +410,203 @@ def debris_frame(i: int):
     return np.clip(c, 0, 1), np.clip(a, 0, 1)
 
 
+# --------------------------------------------------------------------------------------------- smoke v2: shared parts
+#
+# The critic kept failing the smoke: same-size round "cauliflower" puffs, flat smoke not lit from the top, dark
+# scribbles from fine noise on light ground, and grey patches with hard holes. The v2 clips avoid each one:
+#   - the mass is a smooth union of lobes of very different sizes, then bent by a slow low-frequency domain warp
+#     (no abs()/ridged noise, which is what makes the cauliflower bumps);
+#   - the luma is the light alone (light from the top through the density above, so tops are lit and undersides dark);
+#     no noise is added to the luma, so no dark line detail can show;
+#   - density falls off over a wide soft band at the edge and wisps come from the warp, and the fade thins the density
+#     everywhere instead of cutting holes with a threshold.
+
+
+def smooth_union(a: np.ndarray, b: np.ndarray, k: float) -> np.ndarray:
+    """Smooth maximum of two signed 'inside' distances (positive inside)."""
+    h = np.clip(0.5 + 0.5 * (b - a) / k, 0, 1)
+    return a * (1 - h) + b * h + k * h * (1 - h)
+
+
+def warp(nw: Noise, x, y, z, t: float, freq: float, amp: float):
+    """Slow low-frequency domain warp (two octaves), drifting with t; bends the mass into irregular lobes and wisps."""
+    wx = nw.fbm(x, y - 0.3 * t, z, octaves=2, freq=freq)
+    wy = nw.fbm(x + 3.7, y - 0.3 * t, z + 1.3, octaves=2, freq=freq)
+    wz = nw.fbm(x + 6.1, y - 0.3 * t, z + 2.9, octaves=2, freq=freq)
+    return x + amp * wx, y + amp * wy, z + amp * wz
+
+
+def lit_march(rho, act, y, k_light: float, sigma: float, floor: float, span: float, sky: tuple[float, float]):
+    """Densities on the active voxels -> straight luma and alpha. The luma is only light, no noise: the light from the
+    top through the density above (self-shadow), times a soft sky term that darkens the underside of the whole mass
+    (sky = the y span from the mass bottom to its top), so even a thin late cloud keeps a lit top and a darker base."""
+    full = np.zeros(y.shape, np.float32)
+    full[act] = rho
+    light = light_from_top(full, k_light)
+    amb = smoothstep(sky[0], sky[1], y)
+    sig = full * sigma
+    lum = floor + span * light * (0.45 + 0.55 * amb)
+    return march(sig, lum)
+
+
+# --------------------------------------------------------------------------------------------- smoke_billow
+
+
+def billow_lobes(seed: int):
+    """Lobes of the billow: offsets (in units of the mass scale), sizes from small to large, and birth times."""
+    rng = np.random.default_rng(seed)
+    lobes = [dict(o=(0.0, 0.0, 0.0), r=0.62, t0=0.0)]  # the main body
+    for k in range(10):
+        ang = rng.uniform(0, 2 * math.pi)
+        up = rng.uniform(-0.35, 0.9)  # more lobes on top: the mass swells upward
+        d = rng.uniform(0.3, 0.62)
+        o = (d * math.cos(ang), d * up, d * math.sin(ang) * 0.6)
+        r = float(np.clip(rng.lognormal(math.log(0.26), 0.45), 0.1, 0.48))  # very different sizes
+        lobes.append(dict(o=o, r=r, t0=rng.uniform(0.0, 0.35)))
+    # centre the mass (volume-weighted) in x and z, so it grows from the middle of the cell
+    w = np.array([lb["r"] ** 3 for lb in lobes])
+    mx = float((w * np.array([lb["o"][0] for lb in lobes])).sum() / w.sum())
+    mz = float((w * np.array([lb["o"][2] for lb in lobes])).sum() / w.sum())
+    for lb in lobes:
+        lb["o"] = (lb["o"][0] - mx, lb["o"][1], lb["o"][2] - mz)
+    return lobes
+
+
+def billow_frame(i: int):
+    tau = i / (FRAMES - 1)
+    seed = SEEDS["smoke_billow"]
+    nw = Noise(seed)
+    x, y, z = grid()
+    # The mass swells fast and then slowly (a soft ease), climbs a little and widens as it dissipates.
+    G = 0.1 + 0.3 * (1 - math.exp(-tau / 0.22)) + 0.03 * tau
+    cy = -0.1 + 0.12 * tau
+    amp = G * (0.26 + 0.22 * tau)  # the warp grows: the late mass is torn into wisps
+    bound = np.sqrt(x * x + ((y - cy) / 1.1) ** 2 + z * z) < G * 1.25 + amp + 0.15
+    xa, ya, za = x[bound], y[bound], z[bound]
+    px, py, pz = warp(nw, xa, ya, za, tau, 0.26, amp)
+    sd = np.full(xa.shape, -1.0, np.float32)
+    for lb in billow_lobes(seed):
+        grow = smoothstep(lb["t0"], lb["t0"] + 0.3, tau) if lb["t0"] > 0 else 1.0
+        r = G * lb["r"] * (0.35 + 0.65 * grow)
+        ox, oy, oz = (G * v for v in lb["o"])
+        d = r - np.sqrt((px - ox) ** 2 + (py - cy - oy) ** 2 + (pz - oz) ** 2)
+        sd = smooth_union(sd, d, 0.08 * G + 0.02)
+    # Soft billows on the surface: smooth mid-frequency bumps of mixed size (plain fbm, never abs/ridged, so no
+    # cauliflower creases); they read through the self-shadow, not through added luma.
+    sd = sd + G * 0.16 * nw.fbm(px * 1.6 + 2.3, py * 1.6 - 0.4 * tau, pz * 1.6, octaves=3, freq=0.5, gain=0.45)
+    # A wide soft edge (wider late), and a gentle density rise toward the core: no hard alpha cut.
+    edge = G * (0.3 + 0.25 * tau)
+    rho = smoothstep(-edge, edge, sd) ** 1.5
+    # Dissipation: the whole mass thins out (no threshold holes), the thin outer parts first.
+    fade = smoothstep(0.45, 1.0, tau)
+    rho = rho * (1.0 - fade) ** 1.3 * (1.0 - 0.5 * fade * (1.0 - smoothstep(0.0, edge + 1e-3, sd)))
+    c, a = lit_march(rho, bound, y, k_light=11.0, sigma=22.0, floor=0.07, span=0.9, sky=(cy - 1.1 * G, cy + 0.9 * G))
+    a = a * (1.0 - smoothstep(0.9, 1.0, tau))
+    return c, a
+
+
+# --------------------------------------------------------------------------------------------- smoke_wisp
+
+WISP_X0 = -0.66  # the muzzle end of the jet (left); the jet runs along +x
+
+
+def wisp_frame(i: int):
+    tau = i / (FRAMES - 1)
+    nw = Noise(SEEDS["smoke_wisp"])
+    x, y, z = grid()
+    # The head shoots out fast and slows (drag); the tail leaves the muzzle late, so the wisp detaches and drifts.
+    head = WISP_X0 + 0.1 + 1.2 * (1 - math.exp(-tau / 0.18))
+    tail = WISP_X0 + 0.55 * smoothstep(0.25, 1.0, tau)
+    span = max(head - WISP_X0, 1e-3)
+    s = np.clip((x - WISP_X0) / span, 0, 1)  # 0 at the muzzle, 1 at the head
+    # Curl: a travelling wave that grows along the jet and with time, plus a buoyant lift at the far end.
+    k = 2.0 * math.pi * 1.15
+    curl = (0.03 + 0.13 * tau) * s**1.4
+    yc = -0.05 + curl * np.sin(k * s - 5.0 * tau) + 0.18 * tau * s**2
+    zc = curl * 0.7 * np.cos(k * s - 5.0 * tau)
+    r = 0.035 + 0.08 * s + 0.07 * tau * (0.4 + s)  # thin at the muzzle, wider downstream and later
+    act = (x > tail - 0.2) & (x < head + 0.2) & (np.abs(y - yc) < r * 2.6 + 0.12) & (np.abs(z - zc) < r * 2.6 + 0.12)
+    xa, ya, za = x[act], y[act], z[act]
+    ra, yca, zca, sa = r[act], yc[act], zc[act], s[act]
+    px, py, pz = warp(nw, xa * 1.4, ya * 1.4, za * 1.4, tau, 0.35, 0.05 + 0.1 * tau)
+    py, pz = py / 1.4, pz / 1.4
+    perp = np.sqrt((py - yca) ** 2 + (pz - zca) ** 2)
+    rho = np.exp(-((perp / ra) ** 2) * 1.2)
+    # Ends: soft taper at the head and at the tail; density thins downstream and over time (it never cuts).
+    pxs = px / 1.4
+    rho *= smoothstep(head + 0.06, head - 0.3, pxs) * smoothstep(tail - 0.12, tail + 0.12, pxs)
+    rho *= (1.0 - 0.55 * sa) * (1.0 - smoothstep(0.3, 1.0, tau)) ** 1.2
+    c, a = lit_march(rho, act, y, k_light=6.0, sigma=30.0, floor=0.14, span=0.84, sky=(yc - 2 * r, yc + 1.5 * r))
+    a = a * (1.0 - smoothstep(0.88, 1.0, tau))
+    return c, a
+
+
+# --------------------------------------------------------------------------------------------- dust_kick
+
+DUST_GROUND = -0.42
+
+
+def dust_lobes(seed: int):
+    """Low lobes on a ring in the ground plane: angle, ring share, size, height share; varied so the band is ragged."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for k in range(14):
+        ang = 2 * math.pi * (k + rng.uniform(0.15, 0.85)) / 14
+        out.append(
+            dict(
+                ang=ang,
+                ring=rng.uniform(0.55, 1.0),
+                r=float(np.clip(rng.lognormal(math.log(0.11), 0.4), 0.05, 0.17)),
+                h=rng.uniform(0.45, 1.0),
+            )
+        )
+    return out
+
+
+def dust_frame(i: int):
+    tau = i / (FRAMES - 1)
+    seed = SEEDS["dust_kick"]
+    nw = Noise(seed)
+    x, y, z = grid()
+    # The ring rolls out sideways fast and slows; lobes rise a little, then sink and spread as the dust settles.
+    R = 0.05 + 0.34 * (1 - math.exp(-tau / 0.2)) + 0.05 * tau
+    lift = 0.6 + 0.4 * smoothstep(0.0, 0.2, tau) - 0.45 * smoothstep(0.35, 1.0, tau)
+    widen = 1.0 + 0.45 * tau
+    act = (np.abs(x) < 0.79) & (y > DUST_GROUND - 0.12) & (y < DUST_GROUND + 0.55)
+    xa, ya, za = x[act], y[act], z[act]
+    px, py, pz = warp(nw, xa * 1.3, ya * 1.3, za * 1.3, tau, 0.4, 0.06 + 0.08 * tau)
+    px, py, pz = px / 1.3, py / 1.3, pz / 1.3
+    # A low central mound that sinks, then the rolling ring of lobes (flattened: wider than tall).
+    m_r = 0.1 + 0.1 * tau
+    sd = m_r - np.sqrt((px / (1.0 + 0.6 * tau)) ** 2 + ((py - DUST_GROUND) / (0.9 * lift)) ** 2 + (pz / 1.4) ** 2)
+    for lb in dust_lobes(seed):
+        rr = R * lb["ring"]
+        ox, oz = rr * math.cos(lb["ang"]), rr * math.sin(lb["ang"]) * 0.5
+        rad = lb["r"] * (0.5 + 0.5 * smoothstep(0.0, 0.25, tau)) * widen
+        oy = DUST_GROUND + rad * 0.6 * lb["h"] * lift
+        d = rad - np.sqrt(((px - ox) / 1.2) ** 2 + ((py - oy) / (0.75 * lift + 0.05)) ** 2 + (pz - oz) ** 2)
+        sd = smooth_union(sd, d, 0.05)
+    edge = 0.08 + 0.1 * tau
+    rho = smoothstep(-edge, edge, sd) ** 1.5
+    rho *= smoothstep(DUST_GROUND - 0.14, DUST_GROUND + 0.08, ya)  # sits on the ground (soft, not a cut)
+    rho *= smoothstep(0.78, 0.6, np.abs(xa))  # a soft side limit inside the safe area (never a straight cut)
+    fade = smoothstep(0.35, 1.0, tau)
+    rho *= (1.0 - fade) ** 1.4
+    c, a = lit_march(rho, act, y, k_light=10.0, sigma=20.0, floor=0.1, span=0.86, sky=(DUST_GROUND, DUST_GROUND + 0.3 * lift + 0.05))
+    a = a * (1.0 - smoothstep(0.9, 1.0, tau))
+    return c, a
+
+
 # --------------------------------------------------------------------------------------------- atlas
 
-FRAME_FN = {"fireball_burst": fireball_frame, "smoke_plume": smoke_frame, "debris_burst": debris_frame}
+FRAME_FN = {
+    "fireball_burst": fireball_frame,
+    "smoke_plume": smoke_frame,
+    "debris_burst": debris_frame,
+    "smoke_billow": billow_frame,
+    "smoke_wisp": wisp_frame,
+    "dust_kick": dust_frame,
+}
 
 
 def render(job):
