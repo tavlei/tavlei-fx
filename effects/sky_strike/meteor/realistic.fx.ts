@@ -1,0 +1,294 @@
+// sky_strike/meteor, realistic (ultimate; fire and ice): one heavy body comes down at a slant onto the marked spot.
+// Telegraph: the ground under it starts to glow in its light and a little dust lifts. Travel: a white-hot tracer head
+// (brighter than anything behind it) with a short tapered flame ribbon and a long smoke trail left hanging in the sky,
+// shedding hot flecks. Impact: a one-frame flash stretched along the ground, then a big turbulent fireball (generated
+// burst atlas textures/flipbooks/k6lite/fire_burst_r6_s801.png kept white, its brightness mapped to a desaturated
+// blackbody ramp; three lobes thrown at different angles, so the mass is lumpy), a dense spray of sparks in three
+// uneven jets, heavy chunks that arc out under gravity trailing smoke and bounce once, a dust skirt rolling out along
+// the ground (no ring), a soot column that climbs and outlives the fire by seconds, embers riding the heat, a glowing
+// crater that cools and a scorch that stays. Ice: an ice comet: cold blue-white head and frost-vapour trail; the burst
+// atlas mapped to a cold vapour ramp, ice shards and chunks flung out, frost mist rolling low, snow sifting down and a
+// frost mark. The fall is a hidden carrier particle thrown up to the start point; on its death it releases the meteor
+// parts, which fly back down onto the target and die there. Numbers are art, tuned by eye on the renders; none is a
+// target.
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter, Gradient, Vec3 } from '../../../spec/src/fxir';
+
+type Palette = readonly [string, string, string, string, string];
+/** taxonomy/element.yaml ramps, dark to light. */
+const RAMPS: Record<'fire' | 'ice', Palette> = {
+  fire: ['#3a0a08', '#a3200c', '#ee5a14', '#ffb23a', '#fff2c8'],
+  ice: ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'],
+};
+const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
+const only = (on: boolean, gr: Gradient): Gradient => (on ? gr : gr.map((k) => ({ ...k, a: 0 })));
+const w = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
+const BURST = { file: 'textures/flipbooks/k6lite/fire_burst_r6_s801.png' } as const;
+/** Burst brightness -> desaturated blackbody: deep red-brown, dull orange, pale yellow, white-yellow. The darkest
+ * tones go clear (the soot layers carry the smoke), which also hides where the atlas's middle cells are cut flat. */
+const BLACKBODY: Gradient = [
+  { t: 0, color: '#2e2620', a: 0 },
+  { t: 0.14, color: '#3a2c24', a: 0.12 },
+  { t: 0.26, color: '#5a3424', a: 0.6 },
+  { t: 0.38, color: '#8a4a26', a: 0.95 },
+  { t: 0.52, color: '#d08a48', a: 1 },
+  { t: 0.68, color: '#f4cc88', a: 1 },
+  { t: 0.85, color: '#fff4dc', a: 1 },
+];
+/** Burst brightness -> cold vapour: slate blue, steel blue, pale ice, white. */
+const FROST: Gradient = [
+  { t: 0, color: '#6a8aa0', a: 0 },
+  { t: 0.14, color: '#7896aa', a: 0.1 },
+  { t: 0.28, color: '#8eb2c8', a: 0.45 },
+  { t: 0.45, color: '#acd2e4', a: 0.85 },
+  { t: 0.62, color: '#d0ecf6', a: 1 },
+  { t: 0.85, color: '#f8feff', a: 1 },
+];
+
+// Timing (s). The carrier rises for CARRY, the meteor falls for FALL and hits at HIT.
+const T_TRAVEL = 0.45;
+const CARRY_AT = 0.35;
+const CARRY = 0.35;
+const FALL = 0.85;
+const HIT = CARRY_AT + CARRY + FALL;
+const T_LINGER = HIT + 0.45;
+const SMOKE_TAIL = 0.6;
+const T_DISS = 3.3;
+const END = 4.3;
+/** Start of the fall (m from the target): up and to the left, so it comes in at a slant; it fades in there, as if out of
+ * the distance, inside the frame. */
+const START: Vec3 = [-1.15, 2.8, 0.4];
+const CARRIER_V: Vec3 = [START[0] / CARRY, START[1] / CARRY, START[2] / CARRY];
+const FALL_V: Vec3 = [-START[0] / FALL, -START[1] / FALL, -START[2] / FALL];
+
+const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
+  const fire = el === 'fire';
+  const smoke = fire ? '#5a524c' : '#4c5c6a';
+  const soot = fire ? '#40362f' : '#3e4c5a';
+  return {
+    carrier: g([[0, '#000000', 0], [1, '#000000', 0]]),
+    // Telegraph: the ground lit by the incoming body, and dust stirred ahead of it.
+    ground_glow: fire
+      ? g([[0, '#ffb070', 0], [0.5, '#ffb070', 0.25], [0.9, '#ffd8a0', 0.75], [1, '#ffd8a0', 0]])
+      : g([[0, '#9ad8f0', 0], [0.5, '#9ad8f0', 0.25], [0.9, '#d8f4ff', 0.75], [1, '#d8f4ff', 0]]),
+    // The falling body.
+    m_core: g([[0, '#ffffff', 0], [0.1, '#ffffff', 1], [1, p[4], 1]]),
+    m_flame: fire
+      ? g([[0, '#ff9a50', 0], [0.1, '#ff9a50', 0.95], [1, '#ff9a50', 0.95]])
+      : g([[0, '#4aa8d4', 0], [0.1, '#4aa8d4', 0.95], [1, '#4aa8d4', 0.95]]),
+    m_smoke: g([[0, smoke, 0], [0.08, smoke, 0.75], [0.56, smoke, 0.7], [0.8, smoke, 0.35], [1, smoke, 0]]),
+    m_shed: fire
+      ? g([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 0.8], [1, p[1], 0]])
+      : g([[0, '#ffffff', 1], [0.3, p[3], 1], [0.7, p[2], 0.8], [1, p[1], 0]]),
+    // Impact.
+    scorch: fire
+      ? g([[0, '#1c1412', 0], [0.02, '#1c1412', 0.85], [0.8, '#1c1412', 0.7], [1, '#1c1412', 0]])
+      : g([[0, p[1], 0], [0.02, p[1], 0.6], [0.8, '#6a9ab8', 0.5], [1, '#6a9ab8', 0]]),
+    crater: fire
+      ? g([[0, p[4], 1], [0.1, p[3], 0.9], [0.4, p[2], 0.6], [0.75, p[1], 0.3], [1, p[0], 0]])
+      : g([[0, '#ffffff', 1], [0.1, p[4], 0.8], [0.4, p[3], 0.5], [0.75, p[2], 0.25], [1, p[2], 0]]),
+    dust: g([[0, fire ? '#6e625a' : '#5e7080', 0], [0.06, fire ? '#6e625a' : '#5e7080', 0.75], [0.55, fire ? '#665c56' : '#5e7080', 0.45], [1, fire ? '#6a6460' : '#66788a', 0]]),
+    soot: g([[0, soot, 0], [0.08, soot, 0.85], [0.5, smoke, 0.6], [1, smoke, 0]]),
+    fireball: only(fire, w([[0, 0], [0.03, 1], [0.6, 0.95], [1, 0]])),
+    flames: fire
+      ? g([[0, p[3], 0], [0.05, p[3], 0.9], [0.2, '#d88a48', 0.85], [0.4, '#a04a22', 0.8], [0.62, '#5a3424', 0.7], [0.82, '#3e302a', 0.5], [1, '#3e302a', 0]])
+      : g([[0, '#ffffff', 0], [0.04, '#ffffff', 1], [0.18, p[4], 0.95], [0.38, p[3], 0.85], [0.6, '#8ab8d0', 0.7], [0.8, '#6e8a9c', 0.5], [1, '#6e8a9c', 0]]),
+    frostball: only(!fire, w([[0, 0], [0.03, 1], [0.6, 0.9], [1, 0]])),
+    flash: fire ? g([[0, '#ffffff', 1], [0.4, p[4], 0.85], [1, p[3], 0]]) : g([[0, '#ffffff', 1], [0.4, p[4], 0.85], [1, p[3], 0]]),
+    sparks: fire
+      ? g([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]])
+      : g([[0, '#ffffff', 1], [0.15, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]]),
+    chunks: fire
+      ? g([[0, p[3], 1], [0.12, '#7a3a1c', 1], [0.35, '#3a2c26', 1], [0.85, '#2e2622', 1], [1, '#2e2622', 0]])
+      : g([[0, '#ffffff', 1], [0.15, p[3], 1], [0.5, '#8cc6e0', 1], [0.85, p[2], 0.9], [1, p[2], 0]]),
+    embers: fire
+      ? g([[0, p[4], 0], [0.1, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]])
+      : g([[0, '#ffffff', 0], [0.1, '#ffffff', 0.95], [0.7, p[3], 0.8], [1, p[3], 0]]),
+  };
+};
+
+const withJets = (l: Record<string, Gradient>) => ({ ...l, sparks_b: l.sparks!, sparks_c: l.sparks! });
+const ELEMENTS = { fire: withJets(look(RAMPS.fire, 'fire')), ice: withJets(look(RAMPS.ice, 'ice')) };
+
+const one = (time = 0) => ({ loop: false, rate: 0, speed: 0, maxParticles: 2, bursts: [{ time, count: 1 }] });
+/** A meteor part: released where the carrier dies, flying back down onto the target and dying on it. */
+const falling = { sub: true, anchor: 'target' as const, loop: false, rate: 0, speed: 0, maxParticles: 2, bursts: [{ time: 0, count: 1 }], lifetime: FALL + 0.08,
+  collision: { plane: 'ground' as const, bounce: 0, dampen: 1, lifetimeLoss: 1 }, shape: { type: 'point' as const }, space: 'world' as const, velocity: FALL_V };
+
+/** Hot streaks thrown off the hit in one jet, arcing down and skipping on the ground. */
+const jet = (id: string, count: number, v: Vec3, spread: [number, number], life: [number, number], size: [number, number]): Emitter => ({
+  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: count + 4, bursts: [{ time: 0, count }],
+  lifetime: life, speed: spread, size, shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: v, gravity: 9.8,
+  collision: { plane: 'ground', bounce: 0.35, dampen: 0.45, lifetimeLoss: 0.3 }, colorOverLifetime: [], sizeOverLifetime: [[0, 1], [1, 0.5]],
+  render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1.3, order: 1 },
+});
+/** The burst: lobes of the burst atlas (each plays every frame once) that bloom under the flash and roll into the flame
+ * licks; a second wave boils up out of the first a third of a second later. Played in about a second, the atlas's flat-cut middle cells pass in a fifth of a second, partly
+ * under the flash. */
+const lobes = (id: string, material: string): Emitter => ({
+  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 12,
+  bursts: [{ time: 0, count: 3 }, { time: 0.04, count: 2 }, { time: 0.33, count: 3 }],
+  lifetime: [0.95, 1.0], speed: [0.25, 0.8], size: [1.6, 2.3], rotation: [0, 360], shape: { type: 'sphere', radius: 0.35 },
+  space: 'world', velocity: [0.1, 0.6, 0], gravity: -0.25, colorOverLifetime: [],
+  sizeOverLifetime: [[0, 0.7], [0.18, 1], [1, 1.3]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+  render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material, order: 2 },
+});
+
+const emitters: Emitter[] = [
+  // ---- residue under everything ----
+  {
+    id: 'scorch', phase: 'impact', anchor: 'target', ...one(0.02), lifetime: END - HIT - 0.05, size: 3.6, rotation: [0, 360],
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.04, 1], [1, 1.05]],
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -2 },
+  },
+  {
+    // Telegraph: the ground under the incoming body brightens in its light (soft, uneven, no ring).
+    id: 'ground_glow', phase: 'telegraph', anchor: 'target', ...one(0.05), lifetime: HIT - 0.05, size: 1.9, rotation: [0, 360],
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 1.5], [1, 0.8]],
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 0.7, material: 'glow', order: -1 },
+  },
+  {
+    // The crater glows where it struck and cools.
+    id: 'crater', phase: 'impact', anchor: 'target', ...one(0), lifetime: 1.8, size: 1.4, rotation: [0, 360],
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 1.3], [0.2, 1], [1, 0.7]],
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.0, material: 'glow', order: -1 },
+  },
+  {
+    // Dust skirt: rolls out along the ground from the hit and slows (no visible ring).
+    id: 'dust', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 22, bursts: [{ time: 0.08, count: 20 }],
+    lifetime: [1.6, 2.2], speed: [0.4, 0.9], size: [0.85, 1.15], rotation: [0, 360], shape: { type: 'circle', radius: 0.9 },
+    space: 'world', velocity: [0.2, 0.25, 0], colorOverLifetime: [], noise: { strength: 0.4, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 },
+    collision: { plane: 'ground', bounce: 0, dampen: 0.3, lifetimeLoss: 0 }, sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.6]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
+  },
+  {
+    // Soot column: climbs out of the fireball and outlives it by seconds.
+    id: 'soot', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 16,
+    bursts: [{ time: 0.25, count: 7 }, { time: 0.5, count: 5 }, { time: 0.8, count: 3 }],
+    lifetime: [2.2, 2.7], speed: [0.1, 0.3], size: [1.2, 1.6], rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 },
+    space: 'world', velocity: [0.12, 0.8, 0], colorOverLifetime: [], noise: { strength: 0.25, frequency: 0.6, scrollSpeed: 0.3, octaves: 2 },
+    sizeOverLifetime: [[0, 0.45], [0.35, 1], [1, 1.35]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
+  },
+  // ---- the fall ----
+  {
+    // Hidden carrier: thrown up to the start point; on its death it releases the meteor.
+    id: 'carrier', phase: 'telegraph', anchor: 'target', ...one(CARRY_AT), lifetime: CARRY, size: 0.01, shape: { type: 'point' },
+    space: 'world', velocity: CARRIER_V, colorOverLifetime: [],
+    subEmitters: [{ trigger: 'death', emitter: 'm_smoke' }, { trigger: 'death', emitter: 'm_shed' }, { trigger: 'death', emitter: 'm_flame' }, { trigger: 'death', emitter: 'm_core' }],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+  },
+  {
+    // Smoke trail: a wide grey ribbon behind the body; the body stops on the ground and the ribbon is drawn in after it.
+    id: 'm_smoke', ...falling, lifetime: FALL + SMOKE_TAIL, size: 0.7, colorOverLifetime: [],
+    collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 },
+    trail: { lifetime: 0.85, width: [[0, 1.6], [0.5, 1.1], [0.9, 0.45], [1, 0.2]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 0 }, { t: 0.4, color: '#ffffff', a: 0.55 }, { t: 0.85, color: '#ffffff', a: 0.8 }, { t: 1, color: '#ffffff', a: 0.3 }], minVertexDistance: 0 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
+  },
+  {
+    // Flame and heat behind the head: a short tapered ribbon, dull orange to red.
+    id: 'm_flame', ...falling, size: 0.62, colorOverLifetime: [],
+    trail: { lifetime: 0.42, width: [[0, 0.15], [0.12, 0.8], [0.45, 0.5], [1, 0]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 0.25, color: '#d0d0d0', a: 0.85 }, { t: 0.6, color: '#7a7a7a', a: 0.45 }, { t: 1, color: '#404040', a: 0 }], minVertexDistance: 0 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.3 },
+  },
+  {
+    // Hot flecks peeling off the body: released with it but slower, they fall behind it and scatter.
+    id: 'm_shed', sub: true, anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 36 }], maxParticles: 40,
+    lifetime: [0.25, 0.75], speed: [0.3, 1.6], size: [0.025, 0.045], shape: { type: 'sphere', radius: 0.15 }, space: 'world',
+    velocity: [FALL_V[0] * 0.8, FALL_V[1] * 0.8, FALL_V[2] * 0.8], gravity: 4, colorOverLifetime: [],
+    render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1.3, order: 1 },
+  },
+  {
+    // The head: a white-hot tracer core stretched along the fall, the brightest point in flight.
+    id: 'm_core', ...falling, size: 0.24, colorOverLifetime: [],
+    render: { mode: 'stretched', stretch: 0.13, texture: 'soft_circle', blend: 'additive', intensity: 2.6, order: 3 },
+  },
+  // ---- impact ----
+  lobes('fireball', 'burst'),
+  {
+    // Fireball body: turbulent flame licks rolling up and out, white-yellow cooling to dull orange, deep red, then soot.
+    id: 'flames', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
+    bursts: [{ time: 0.05, count: 6 }, { time: 0.2, count: 5 }, { time: 0.4, count: 3 }],
+    lifetime: [1.0, 1.4], speed: [0.5, 1.3], size: [0.8, 1.2], rotation: [0, 360], shape: { type: 'sphere', radius: 0.4 },
+    space: 'world', velocity: [0.15, 0.9, 0], gravity: -0.5, colorOverLifetime: [],
+    noise: { strength: 0.3, frequency: 0.8, scrollSpeed: 0.4, octaves: 2 }, sizeOverLifetime: [[0, 0.5], [0.2, 1], [1, 1.35]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.1, material: 'flame', order: 1 },
+  },
+  lobes('frostball', 'frost'),
+  {
+    // Contact flash: one or two frames, stretched along the ground at the contact point.
+    id: 'flash', phase: 'impact', anchor: 'target', ...one(0), lifetime: 0.14, size: 1.5, rotation: [0, 360],
+    shape: { type: 'point' }, space: 'world', velocity: [0, 0.3, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.8]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.6, material: 'glow', order: 3 },
+  },
+  jet('sparks', 34, [1.2, 4.2, 0.4], [1.2, 2.6], [0.5, 0.95], [0.03, 0.05]),
+  jet('sparks_b', 22, [-2.4, 3.2, -0.6], [1.0, 2.4], [0.45, 0.85], [0.028, 0.045]),
+  jet('sparks_c', 14, [0.4, 2.2, 2.0], [1.0, 2.2], [0.4, 0.7], [0.025, 0.04]),
+  {
+    // Heavy chunks thrown out at about 45 degrees, trailing smoke, falling and bouncing once.
+    id: 'chunks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 16, bursts: [{ time: 0.01, count: 12 }],
+    lifetime: [1.3, 1.8], speed: [1.6, 2.8], size: [0.14, 0.22], rotation: [0, 360], shape: { type: 'sphere', radius: 0.25 },
+    space: 'world', velocity: [0.3, 3.4, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.55, lifetimeLoss: 0.4 },
+    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.85, 0.9], [1, 0.4]],
+    trail: { lifetime: 0.35, width: [[0, 0], [0.3, 1.2], [1, 1.8]], colorOverTrail: [{ t: 0, color: '#6a625c', a: 0 }, { t: 0.5, color: '#6a625c', a: 0.4 }, { t: 1, color: '#6a625c', a: 0.6 }], minVertexDistance: 0 },
+    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
+  },
+  {
+    // Fire: embers riding the heat up out of the smoke. Ice: snow sifting down through the mist.
+    id: 'embers', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 30, bursts: [{ time: 0.15, count: 16 }, { time: 0.5, count: 10 }],
+    lifetime: [1.2, 1.8], speed: [0.3, 0.9], size: [0.025, 0.04], shape: { type: 'sphere', radius: 0.8 }, space: 'world',
+    velocity: [0.15, 0.9, 0], noise: { strength: 0.3, frequency: 1.5, scrollSpeed: 0.5, octaves: 2 }, colorOverLifetime: [],
+    render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'alpha', intensity: 1.3, order: 1 },
+  },
+];
+
+export default defineEffect({
+  id: 'sky_strike/meteor',
+  style: 'realistic',
+  taxonomy: { role: 'sky_strike', attach: ['point', 'area'], lifecycle: 'one_shot', intensity: 'ultimate', perf: 'pc' },
+  duration: END,
+  seed: 1,
+  phases: [
+    { name: 'telegraph', start: 0, end: T_TRAVEL },
+    { name: 'travel', start: T_TRAVEL, end: HIT },
+    { name: 'impact', start: HIT, end: T_LINGER },
+    { name: 'linger', start: T_LINGER, end: T_DISS },
+    { name: 'dissipation', start: T_DISS, end: END },
+  ],
+  motion: { kind: 'none' },
+  defaultElement: 'fire',
+  elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, v]) => [k, { gradients: v }])),
+  materials: {
+    // Tintable cloud: a soft blob with warped, noise-eroded edges that break up as it ages.
+    cloud: { nodes: [
+      { node: 'distortion', strength: 0.16, scale: 0.9, scroll: [0, 0.1] },
+      { node: 'noise', scale: 0.7, scroll: [0, 0.05], octaves: 3, seed: 11 },
+      { node: 'dissolve', from: 0, to: 0.3, edge: 0.3, edgeColor: '#3a3430' },
+      { node: 'soft', distance: 0.4 },
+    ] },
+    // Flame licks: warped and noisy; no erosion (eroded flame went to black specks as it cooled).
+    flame: { nodes: [
+      { node: 'distortion', strength: 0.14, scale: 1.1, scroll: [0, 0.3] },
+      { node: 'noise', scale: 0.6, scroll: [0, 0.2], octaves: 3, seed: 7 },
+      { node: 'soft', distance: 0.4 },
+    ] },
+    // Hot glows (ground light, crater, flash): warped and ragged, no erosion (no dark specks).
+    glow: { nodes: [
+      { node: 'distortion', strength: 0.2, scale: 1.1, scroll: [0, 0.15] },
+      { node: 'noise', scale: 0.8, scroll: [0, 0.1], octaves: 3, seed: 3 },
+      { node: 'soft', distance: 0.3 },
+    ] },
+    // The burst atlas: its brightness picks the blackbody ramp (fire) or the cold vapour ramp (ice).
+    burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.4 }] },
+    frost: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: FROST }, { node: 'soft', distance: 0.4 }] },
+  },
+  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: ELEMENTS.fire[e.id]! })),
+  lights: [
+    { id: 'approach', anchor: 'target', phase: 'travel', color: 'element', intensity: [[0, 0.5], [0.8, 3], [1, 5]], range: 5 },
+    { id: 'blast', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 12], [0.3, 6], [1, 2.5]], range: 9 },
+    { id: 'afterglow', anchor: 'target', phase: 'linger', color: 'element', intensity: [[0, 2.5], [1, 0]], range: 5 },
+  ],
+  rigView: 'elevated',
+  feel: { shake: [{ phase: 'impact', amplitude: 0.3, frequency: 20, seconds: 0.6 }], hitstop: { seconds: 0.06 } },
+});
