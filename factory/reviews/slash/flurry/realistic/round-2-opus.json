@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:46:51.708Z",
+  "critic": "opus",
+  "fxHash": "68fa69edbd9b11eb53277595701307e69df506cdacbd7981e73f285310c28ace",
+  "key": {
+    "id": "slash/flurry",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/flurry",
+    "fixes": [
+      {
+        "change": "Frames 3-5: two filled crescents cross into a 4-point star/shuriken shape; offset the cuts in time and angle so each reads as a separate tapered stroke, and thin the filled body, especially on light where it is a grey fill.",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Frames 2-6: add a short contact flash and a small directional spark burst at each cut so the hits read.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Frames 7-12: the residue is one small puff that hangs in place; let it drift and erode.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Frames 2-6 the cuts are now real tapered smears that read on both backgrounds. Frames 3-5 two filled crescents cross into a star-like shape, there is no contact flash per cut, and frames 7-12 one small puff hangs.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

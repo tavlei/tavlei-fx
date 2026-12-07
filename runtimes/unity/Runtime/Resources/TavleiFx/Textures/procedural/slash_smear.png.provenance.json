@@ -1,0 +1,11 @@
+{
+  "asset": "slash_smear.png",
+  "kind": "procedural sprite (code-drawn slash smear for crescent meshes: u along the arc, v across; white + alpha)",
+  "generator": {
+    "script": "tools/textures/procedural/slash_smear.py",
+    "tool": "Python + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07"
+}
