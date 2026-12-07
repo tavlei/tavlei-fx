@@ -12,21 +12,66 @@
     "unrated": "no Opus critic review"
   },
   "counts": {
-    "S": 47,
-    "A": 149,
-    "B": 17,
-    "C": 6,
-    "unrated": 48
+    "S": 98,
+    "A": 244,
+    "B": 82,
+    "C": 41,
+    "unrated": 0
   },
   "effects": [
     {
+      "id": "aoe/acid_rain",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 8,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/aoe/acid_rain/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "aoe/blizzard",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/aoe/blizzard/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "aoe/circle",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 4,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/aoe/circle/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -53,11 +98,18 @@
     {
       "id": "aoe/eruption",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.3,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 5,
+        "technical": 4
+      },
+      "source": "opus",
+      "file": "factory/reviews/aoe/eruption/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -77,6 +129,63 @@
       },
       "source": "opus",
       "file": "factory/reviews/aoe/eruption/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "aoe/firestorm",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.8,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 8
+      },
+      "source": "opus",
+      "file": "factory/reviews/aoe/firestorm/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "aoe/quicksand",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/aoe/quicksand/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "aoe/spikes",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/aoe/spikes/realistic/round-3-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -158,6 +267,25 @@
       "stale": false
     },
     {
+      "id": "aura/rage",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/aura/rage/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "aura/ring",
       "style": "toon",
       "tier": "S",
@@ -172,6 +300,120 @@
       },
       "source": "opus",
       "file": "factory/reviews/aura/ring/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "aura/steam",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/aura/steam/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "aura/wings",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/aura/wings/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "aura/wisps",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 8,
+        "technical": 8
+      },
+      "source": "opus",
+      "file": "factory/reviews/aura/wisps/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "beam/cutting",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 8,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/beam/cutting/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "beam/drain",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/beam/drain/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "beam/laser",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/beam/laser/realistic/round-3-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -197,13 +439,58 @@
     },
     {
       "id": "beam/pillar",
-      "style": "toon",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/beam/pillar/realistic/round-3-opus.json",
       "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "beam/pillar",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/beam/pillar/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "beam/ray",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/beam/ray/realistic/round-3-opus.json",
+      "escalated": true,
       "approved": false,
       "stale": false
     },
@@ -222,6 +509,63 @@
       },
       "source": "opus",
       "file": "factory/reviews/beam/ray/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "beam/spiral",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.8,
+      "scores": {
+        "readability": 8,
+        "value_colour": 8,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/beam/spiral/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "beam/sweep",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/beam/sweep/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "beam/tether",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/beam/tether/realistic/round-2-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -248,11 +592,18 @@
     {
       "id": "cast/channel",
       "style": "stylized_realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/cast/channel/stylized_realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -279,11 +630,18 @@
     {
       "id": "cast/charge",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 4,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/cast/charge/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -308,6 +666,25 @@
       "stale": false
     },
     {
+      "id": "cast/ground_gather",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/cast/ground_gather/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "cast/hand_flash",
       "style": "toon",
       "tier": "A",
@@ -327,6 +704,25 @@
       "stale": false
     },
     {
+      "id": "cast/overhead_orb",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/cast/overhead_orb/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "cast/precast",
       "style": "toon",
       "tier": "A",
@@ -341,6 +737,44 @@
       },
       "source": "audit-critic",
       "file": "factory/reviews/cast/precast/toon/audit-critic.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "cast/weapon_charge",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/cast/weapon_charge/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "cast/whirl",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/cast/whirl/toon/round-2-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -379,6 +813,25 @@
       },
       "source": "opus",
       "file": "factory/reviews/celebration/fireworks/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "celebration/sparkler",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 8,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/celebration/sparkler/toon/round-2-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -423,6 +876,25 @@
     },
     {
       "id": "cone/breath",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/cone/breath/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "cone/breath",
       "style": "toon",
       "tier": "A",
       "mean": 7,
@@ -442,6 +914,25 @@
     },
     {
       "id": "cone/flamethrower",
+      "style": "realistic",
+      "tier": "C",
+      "mean": 5.7,
+      "scores": {
+        "readability": 6,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/cone/flamethrower/realistic/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": true
+    },
+    {
+      "id": "cone/flamethrower",
       "style": "toon",
       "tier": "A",
       "mean": 7.2,
@@ -456,6 +947,44 @@
       "source": "opus",
       "file": "factory/reviews/cone/flamethrower/toon/round-3-opus.json",
       "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "cone/spore",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/cone/spore/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "cone/spray",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/cone/spray/realistic/round-3-opus.json",
+      "escalated": true,
       "approved": false,
       "stale": false
     },
@@ -479,6 +1008,25 @@
       "stale": false
     },
     {
+      "id": "cone/steam_jet",
+      "style": "toon",
+      "tier": "B",
+      "mean": 7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/cone/steam_jet/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "dash/afterimage",
       "style": "toon",
       "tier": "S",
@@ -496,6 +1044,25 @@
       "escalated": false,
       "approved": false,
       "stale": true
+    },
+    {
+      "id": "dash/charge",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/dash/charge/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
     },
     {
       "id": "dash/dash",
@@ -593,6 +1160,25 @@
       "stale": false
     },
     {
+      "id": "death/crumble",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/death/crumble/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "death/dissolve_out",
       "style": "toon",
       "tier": "A",
@@ -608,6 +1194,44 @@
       "source": "opus",
       "file": "factory/reviews/death/dissolve_out/toon/round-2-opus.json",
       "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "death/electrocute",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/death/electrocute/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "death/melt",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/death/melt/toon/round-3-opus.json",
+      "escalated": true,
       "approved": false,
       "stale": false
     },
@@ -652,11 +1276,18 @@
     {
       "id": "environment_loop/brazier",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/brazier/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -681,13 +1312,77 @@
       "stale": false
     },
     {
+      "id": "environment_loop/broken_wire",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/broken_wire/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "environment_loop/burning_wreck",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/burning_wreck/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "environment_loop/campfire",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/campfire/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "environment_loop/campfire",
       "style": "stylized_realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.2,
+      "scores": {
+        "readability": 6,
+        "value_colour": 7,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/campfire/stylized_realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -714,11 +1409,18 @@
     {
       "id": "environment_loop/candle",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/candle/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -743,6 +1445,63 @@
       "stale": false
     },
     {
+      "id": "environment_loop/cauldron",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/cauldron/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "environment_loop/chimney_smoke",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/chimney_smoke/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "environment_loop/crystals",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/crystals/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "environment_loop/crystals",
       "style": "toon",
       "tier": "A",
@@ -762,22 +1521,155 @@
       "stale": false
     },
     {
+      "id": "environment_loop/dust_motes",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/dust_motes/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "environment_loop/embers",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/embers/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "environment_loop/fireflies",
+      "style": "realistic",
+      "tier": "C",
+      "mean": 5.2,
+      "scores": {
+        "readability": 5,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 4,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/fireflies/realistic/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "environment_loop/fireflies",
       "style": "toon",
       "tier": "B",
-      "mean": 6,
+      "mean": 6.7,
       "scores": {
-        "readability": 6,
+        "readability": 7,
         "value_colour": 6,
-        "timing_weight": 5,
-        "layering_richness": 5,
+        "timing_weight": 6,
+        "layering_richness": 7,
         "style_fidelity": 7,
         "technical": 7
       },
       "source": "opus",
       "file": "factory/reviews/environment_loop/fireflies/toon/round-3-opus.json",
       "escalated": true,
-      "approved": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "environment_loop/fountain",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/fountain/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "environment_loop/geyser",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/geyser/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "environment_loop/lava_flow",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/lava_flow/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "environment_loop/steam_vent",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.5,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/steam_vent/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
       "stale": false
     },
     {
@@ -802,11 +1694,18 @@
     {
       "id": "environment_loop/torch",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.5,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/torch/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -814,11 +1713,18 @@
     {
       "id": "environment_loop/torch",
       "style": "stylized_realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/torch/stylized_realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -826,12 +1732,38 @@
     {
       "id": "environment_loop/torch",
       "style": "toon",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/torch/toon/round-1-opus.json",
       "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "environment_loop/waterfall",
+      "style": "realistic",
+      "tier": "C",
+      "mean": 5.7,
+      "scores": {
+        "readability": 6,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/environment_loop/waterfall/realistic/round-3-opus.json",
+      "escalated": true,
       "approved": false,
       "stale": false
     },
@@ -841,17 +1773,55 @@
       "tier": "B",
       "mean": 6,
       "scores": {
-        "readability": 5,
-        "value_colour": 7,
-        "timing_weight": 5,
-        "layering_richness": 7,
-        "style_fidelity": 7,
-        "technical": 5
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 6
       },
       "source": "opus",
-      "file": "factory/reviews/environment_loop/waterfall/toon/round-3-opus.json",
-      "escalated": true,
-      "approved": true,
+      "file": "factory/reviews/environment_loop/waterfall/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "explosion/airburst",
+      "style": "realistic",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/explosion/airburst/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "explosion/airburst",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/explosion/airburst/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
@@ -893,6 +1863,63 @@
       "stale": false
     },
     {
+      "id": "explosion/emp",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/explosion/emp/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "explosion/emp",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/explosion/emp/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "explosion/gas",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 8
+      },
+      "source": "opus",
+      "file": "factory/reviews/explosion/gas/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "explosion/implosion",
       "style": "toon",
       "tier": "S",
@@ -914,11 +1941,18 @@
     {
       "id": "explosion/large",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/explosion/large/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -926,11 +1960,18 @@
     {
       "id": "explosion/large",
       "style": "stylized_realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/explosion/large/stylized_realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -957,11 +1998,18 @@
     {
       "id": "explosion/magic",
       "style": "stylized_realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.8,
+      "scores": {
+        "readability": 6,
+        "value_colour": 5,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/explosion/magic/stylized_realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -981,6 +2029,44 @@
       },
       "source": "opus",
       "file": "factory/reviews/explosion/magic/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "explosion/mine",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/explosion/mine/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "explosion/mine",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/explosion/mine/toon/round-2-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -1081,22 +2167,117 @@
       "stale": false
     },
     {
-      "id": "ground_slam/crack",
+      "id": "explosion/underwater",
       "style": "toon",
-      "tier": "B",
-      "mean": 6.2,
+      "tier": "S",
+      "mean": 7.3,
       "scores": {
-        "readability": 6,
-        "value_colour": 6,
-        "timing_weight": 6,
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
         "layering_richness": 7,
-        "style_fidelity": 6,
-        "technical": 6
+        "style_fidelity": 8,
+        "technical": 7
       },
       "source": "opus",
-      "file": "factory/reviews/ground_slam/crack/toon/round-3-opus.json",
-      "escalated": true,
-      "approved": true,
+      "file": "factory/reviews/explosion/underwater/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "explosion/vehicle",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 6,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/explosion/vehicle/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "explosion/vehicle",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/explosion/vehicle/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "ground_slam/crack",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/ground_slam/crack/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "ground_slam/crack",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/ground_slam/crack/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "ground_slam/quake",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/ground_slam/quake/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
@@ -1120,6 +2301,25 @@
     },
     {
       "id": "ground_slam/slam",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/ground_slam/slam/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "ground_slam/slam",
       "style": "toon",
       "tier": "A",
       "mean": 7.2,
@@ -1134,6 +2334,25 @@
       "source": "opus",
       "file": "factory/reviews/ground_slam/slam/toon/round-3-opus.json",
       "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "ground_slam/spikes",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/ground_slam/spikes/realistic/round-3-opus.json",
+      "escalated": true,
       "approved": false,
       "stale": false
     },
@@ -1178,11 +2397,18 @@
     {
       "id": "heal/burst",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.7,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/heal/burst/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -1204,6 +2430,63 @@
       "file": "factory/reviews/heal/burst/toon/round-3-opus.json",
       "escalated": true,
       "approved": true,
+      "stale": false
+    },
+    {
+      "id": "heal/mana_restore",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/heal/mana_restore/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "heal/potion",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/heal/potion/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "heal/revive",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/heal/revive/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
@@ -1303,6 +2586,25 @@
     },
     {
       "id": "impact/critical",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.5,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact/critical/realistic/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact/critical",
       "style": "toon",
       "tier": "A",
       "mean": 7.2,
@@ -1316,6 +2618,44 @@
       },
       "source": "opus",
       "file": "factory/reviews/impact/critical/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact/finisher",
+      "style": "realistic",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact/finisher/realistic/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact/finisher",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact/finisher/toon/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -1359,13 +2699,58 @@
       "stale": false
     },
     {
+      "id": "impact/headshot",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact/headshot/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact/headshot",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact/headshot/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "impact/magic",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.2,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 5,
+        "layering_richness": 5,
+        "style_fidelity": 5,
+        "technical": 4
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact/magic/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -1411,30 +2796,113 @@
     {
       "id": "impact/parry",
       "style": "toon",
-      "tier": "B",
-      "mean": 6.2,
+      "tier": "A",
+      "mean": 7.2,
       "scores": {
         "readability": 7,
-        "value_colour": 6,
-        "timing_weight": 6,
+        "value_colour": 7,
+        "timing_weight": 8,
         "layering_richness": 7,
-        "style_fidelity": 6,
-        "technical": 5
+        "style_fidelity": 7,
+        "technical": 7
       },
       "source": "opus",
-      "file": "factory/reviews/impact/parry/toon/round-3-opus.json",
+      "file": "factory/reviews/impact/parry/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact/pierce",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6,
+      "scores": {
+        "readability": 5,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact/pierce/realistic/round-3-opus.json",
       "escalated": true,
-      "approved": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact/pierce",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact/pierce/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact/ricochet",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.5,
+      "scores": {
+        "readability": 6,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact/ricochet/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact/ricochet",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact/ricochet/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
       "id": "impact/spark",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.5,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 6,
+        "technical": 4
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact/spark/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -1497,6 +2965,101 @@
       "stale": false
     },
     {
+      "id": "impact_surface/concrete",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/concrete/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/dirt",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/dirt/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/flesh",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/flesh/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/foliage",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/foliage/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/footstep",
+      "style": "realistic",
+      "tier": "C",
+      "mean": 5.8,
+      "scores": {
+        "readability": 6,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/footstep/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "impact_surface/footstep",
       "style": "toon",
       "tier": "A",
@@ -1516,6 +3079,82 @@
       "stale": false
     },
     {
+      "id": "impact_surface/frozen",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/frozen/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/glass",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/glass/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/liquid",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/liquid/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/melee",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 8,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/melee/realistic/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "impact_surface/melee",
       "style": "toon",
       "tier": "S",
@@ -1530,6 +3169,120 @@
       },
       "source": "opus",
       "file": "factory/reviews/impact_surface/melee/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/metal",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/metal/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/mud",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/mud/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/sand",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 8,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/sand/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/snow",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/snow/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/stone",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/stone/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "impact_surface/wood",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/impact_surface/wood/toon/round-2-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -1556,11 +3309,18 @@
     {
       "id": "level_up/ring",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/level_up/ring/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -1580,6 +3340,44 @@
       },
       "source": "opus",
       "file": "factory/reviews/level_up/ring/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "level_up/skill_unlock",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/level_up/skill_unlock/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "line_wave/burning_trail",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/line_wave/burning_trail/toon/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -1777,11 +3575,18 @@
     {
       "id": "magic_circle/summon",
       "style": "stylized_realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/magic_circle/summon/stylized_realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -1820,6 +3625,25 @@
       },
       "source": "opus",
       "file": "factory/reviews/magic_circle/vertical/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "movement/double_jump",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/movement/double_jump/toon/round-2-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -1903,11 +3727,18 @@
     {
       "id": "movement/swim",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/movement/swim/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -1933,6 +3764,25 @@
     },
     {
       "id": "muzzle/cannon",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/cannon/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/cannon",
       "style": "toon",
       "tier": "A",
       "mean": 7.2,
@@ -1951,9 +3801,47 @@
       "stale": false
     },
     {
+      "id": "muzzle/grenade_launcher",
+      "style": "realistic",
+      "tier": "C",
+      "mean": 5.5,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 5,
+        "layering_richness": 6,
+        "style_fidelity": 5,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/grenade_launcher/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/grenade_launcher",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/grenade_launcher/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "muzzle/gun",
       "style": "realistic",
-      "tier": "A",
+      "tier": "B",
       "mean": 6.7,
       "scores": {
         "readability": 7,
@@ -1966,8 +3854,8 @@
       "source": "opus",
       "file": "factory/reviews/muzzle/gun/realistic/round-3-opus.json",
       "escalated": true,
-      "approved": true,
-      "stale": false
+      "approved": false,
+      "stale": true
     },
     {
       "id": "muzzle/gun",
@@ -1991,11 +3879,18 @@
     {
       "id": "muzzle/magic",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.2,
+      "scores": {
+        "readability": 5,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 4,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/magic/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2020,13 +3915,400 @@
       "stale": false
     },
     {
+      "id": "muzzle/minigun",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 6,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/minigun/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/minigun",
+      "style": "toon",
+      "tier": "B",
+      "mean": 7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/minigun/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/musket",
+      "style": "realistic",
+      "tier": "C",
+      "mean": 5.5,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 5,
+        "layering_richness": 6,
+        "style_fidelity": 5,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/musket/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/musket",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 6,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/musket/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/pistol",
+      "style": "realistic",
+      "tier": "C",
+      "mean": 5.7,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 5,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/pistol/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/pistol",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/pistol/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/plasma",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/plasma/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/rifle",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/rifle/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/rifle",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 6,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/rifle/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/rocket",
+      "style": "realistic",
+      "tier": "C",
+      "mean": 5.8,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/rocket/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/rocket",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/rocket/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/shotgun",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/shotgun/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/shotgun",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.8,
+      "scores": {
+        "readability": 8,
+        "value_colour": 8,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/shotgun/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/smg",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/smg/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/smg",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/smg/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/sniper",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/sniper/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/sniper",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/sniper/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/suppressed",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 6,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/suppressed/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "muzzle/suppressed",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/muzzle/suppressed/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "nova/flashbang",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/nova/flashbang/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "nova/pulse",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.5,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 5,
+        "technical": 4
+      },
+      "source": "opus",
+      "file": "factory/reviews/nova/pulse/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2053,11 +4335,18 @@
     {
       "id": "nova/ring",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.8,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/nova/ring/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2082,13 +4371,39 @@
       "stale": false
     },
     {
+      "id": "nova/shard",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/nova/shard/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "nova/shockwave",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.3,
+      "scores": {
+        "readability": 6,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 4,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/nova/shockwave/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2113,6 +4428,25 @@
       "stale": false
     },
     {
+      "id": "pickup/ammo",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/pickup/ammo/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "pickup/chest_open",
       "style": "toon",
       "tier": "A",
@@ -2134,11 +4468,18 @@
     {
       "id": "pickup/coin",
       "style": "toon",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/pickup/coin/toon/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2146,21 +4487,40 @@
     {
       "id": "pickup/collect_burst",
       "style": "toon",
-      "tier": "B",
-      "mean": 6.3,
+      "tier": "A",
+      "mean": 7.2,
       "scores": {
         "readability": 7,
-        "value_colour": 5,
+        "value_colour": 7,
         "timing_weight": 7,
-        "layering_richness": 6,
-        "style_fidelity": 6,
+        "layering_richness": 7,
+        "style_fidelity": 8,
         "technical": 7
       },
       "source": "opus",
-      "file": "factory/reviews/pickup/collect_burst/toon/round-2-opus.json",
+      "file": "factory/reviews/pickup/collect_burst/toon/round-1-opus.json",
       "escalated": false,
       "approved": false,
-      "stale": true
+      "stale": false
+    },
+    {
+      "id": "pickup/crate_break",
+      "style": "toon",
+      "tier": "B",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/pickup/crate_break/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
     },
     {
       "id": "pickup/gem",
@@ -2220,6 +4580,101 @@
       "stale": false
     },
     {
+      "id": "pickup/magnet_trail",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/pickup/magnet_trail/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "pickup/mana_orb",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/pickup/mana_orb/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "pickup/medkit",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/pickup/medkit/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "pickup/powerup",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 8
+      },
+      "source": "opus",
+      "file": "factory/reviews/pickup/powerup/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "pickup/weapon_drop",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/pickup/weapon_drop/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "pickup/xp_orb",
       "style": "toon",
       "tier": "A",
@@ -2241,11 +4696,18 @@
     {
       "id": "portal/ground",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/portal/ground/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2272,30 +4734,37 @@
     {
       "id": "portal/rift",
       "style": "toon",
-      "tier": "B",
-      "mean": 6.3,
+      "tier": "A",
+      "mean": 7.2,
       "scores": {
         "readability": 7,
         "value_colour": 7,
-        "timing_weight": 6,
-        "layering_richness": 6,
-        "style_fidelity": 6,
-        "technical": 6
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
       },
       "source": "opus",
-      "file": "factory/reviews/portal/rift/toon/round-3-opus.json",
-      "escalated": true,
-      "approved": true,
+      "file": "factory/reviews/portal/rift/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
       "id": "portal/vertical",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 5,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/portal/vertical/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2360,11 +4829,18 @@
     {
       "id": "projectile/bolt",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.3,
+      "scores": {
+        "readability": 6,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 4,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/bolt/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2386,6 +4862,25 @@
       "file": "factory/reviews/projectile/bolt/toon/round-3-opus.json",
       "escalated": true,
       "approved": true,
+      "stale": false
+    },
+    {
+      "id": "projectile/boulder",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/boulder/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
@@ -2427,6 +4922,63 @@
       "stale": false
     },
     {
+      "id": "projectile/cannonball",
+      "style": "realistic",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/cannonball/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "projectile/cannonball",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/cannonball/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "projectile/disc",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/disc/realistic/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "projectile/disc",
       "style": "toon",
       "tier": "A",
@@ -2446,13 +4998,134 @@
       "stale": false
     },
     {
+      "id": "projectile/flare",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/flare/realistic/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "projectile/flare",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/flare/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "projectile/grenade",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/grenade/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "projectile/grenade",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/grenade/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "projectile/homing_swarm",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.5,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/homing_swarm/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "projectile/homing_swarm",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/homing_swarm/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "projectile/lance",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/lance/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2478,6 +5151,25 @@
     },
     {
       "id": "projectile/lob",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/lob/realistic/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "projectile/lob",
       "style": "toon",
       "tier": "S",
       "mean": 7.7,
@@ -2494,6 +5186,25 @@
       "escalated": false,
       "approved": false,
       "stale": false
+    },
+    {
+      "id": "projectile/missile",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/missile/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": true
     },
     {
       "id": "projectile/missile",
@@ -2515,13 +5226,58 @@
       "stale": false
     },
     {
+      "id": "projectile/needle",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/needle/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "projectile/needle",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/needle/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "projectile/orb",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/orb/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2529,12 +5285,38 @@
     {
       "id": "projectile/orb",
       "style": "toon",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/orb/toon/round-1-opus.json",
       "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "projectile/orbiting",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/orbiting/realistic/round-3-opus.json",
+      "escalated": true,
       "approved": false,
       "stale": false
     },
@@ -2554,6 +5336,44 @@
       "source": "audit-critic",
       "file": "factory/reviews/projectile/orbiting/toon/audit-critic.json",
       "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "projectile/sniper_trail",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/sniper_trail/realistic/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "projectile/sniper_trail",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/projectile/sniper_trail/toon/round-3-opus.json",
+      "escalated": true,
       "approved": false,
       "stale": false
     },
@@ -2634,6 +5454,25 @@
       "stale": false
     },
     {
+      "id": "screen/heat_distortion",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/screen/heat_distortion/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "screen/speed_lines",
       "style": "toon",
       "tier": "S",
@@ -2648,6 +5487,25 @@
       },
       "source": "opus",
       "file": "factory/reviews/screen/speed_lines/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "screen/static",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/screen/static/toon/round-3-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2691,6 +5549,25 @@
       "stale": false
     },
     {
+      "id": "shield/absorb",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/shield/absorb/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "shield/break",
       "style": "toon",
       "tier": "A",
@@ -2729,13 +5606,39 @@
       "stale": false
     },
     {
+      "id": "shield/deflect",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/shield/deflect/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "shield/dome",
       "style": "toon",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/shield/dome/toon/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2779,6 +5682,25 @@
       "stale": false
     },
     {
+      "id": "shield/recharge",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/shield/recharge/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "shield/wall",
       "style": "toon",
       "tier": "S",
@@ -2794,6 +5716,82 @@
       "source": "audit-critic",
       "file": "factory/reviews/shield/wall/toon/audit-critic.json",
       "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "sky_strike/airstrike",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/sky_strike/airstrike/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "sky_strike/arrow_rain",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/sky_strike/arrow_rain/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "sky_strike/artillery",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/sky_strike/artillery/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": true
+    },
+    {
+      "id": "sky_strike/barrage",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/sky_strike/barrage/realistic/round-3-opus.json",
+      "escalated": true,
       "approved": false,
       "stale": false
     },
@@ -2817,13 +5815,39 @@
       "stale": false
     },
     {
+      "id": "sky_strike/hail",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/sky_strike/hail/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "sky_strike/lightning_strike",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/sky_strike/lightning_strike/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -2831,20 +5855,39 @@
     {
       "id": "sky_strike/lightning_strike",
       "style": "toon",
-      "tier": "B",
-      "mean": 6,
+      "tier": "S",
+      "mean": 7.5,
       "scores": {
-        "readability": 6,
-        "value_colour": 6,
-        "timing_weight": 5,
-        "layering_richness": 7,
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
         "style_fidelity": 7,
-        "technical": 5
+        "technical": 7
       },
       "source": "opus",
-      "file": "factory/reviews/sky_strike/lightning_strike/toon/round-3-opus.json",
-      "escalated": true,
-      "approved": true,
+      "file": "factory/reviews/sky_strike/lightning_strike/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "sky_strike/meteor",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/sky_strike/meteor/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
@@ -2888,11 +5931,18 @@
     {
       "id": "slash/arc",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.8,
+      "scores": {
+        "readability": 5,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/arc/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -3031,6 +6081,44 @@
       "stale": false
     },
     {
+      "id": "slash/flurry",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/flurry/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "slash/flurry",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/flurry/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "slash/ground",
       "style": "realistic",
       "tier": "A",
@@ -3066,6 +6154,120 @@
       "file": "factory/reviews/slash/ground/toon/round-3-opus.json",
       "escalated": true,
       "approved": true,
+      "stale": false
+    },
+    {
+      "id": "slash/iaido",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/iaido/realistic/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "slash/iaido",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/iaido/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "slash/overhead",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/overhead/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "slash/overhead",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/overhead/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "slash/scythe",
+      "style": "realistic",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/scythe/realistic/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "slash/scythe",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/scythe/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
@@ -3183,13 +6385,96 @@
       "stale": false
     },
     {
+      "id": "slash/wave",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/wave/realistic/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "slash/wave",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/wave/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "slash/whip",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/whip/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "slash/whip",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/slash/whip/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "smoke_cloud/bomb",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/smoke_cloud/bomb/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -3216,11 +6501,18 @@
     {
       "id": "smoke_cloud/column",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/smoke_cloud/column/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -3246,6 +6538,25 @@
     },
     {
       "id": "smoke_cloud/dust",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/smoke_cloud/dust/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": true
+    },
+    {
+      "id": "smoke_cloud/dust",
       "style": "toon",
       "tier": "A",
       "mean": 6.5,
@@ -3264,13 +6575,58 @@
       "stale": false
     },
     {
+      "id": "smoke_cloud/dust_trail",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/smoke_cloud/dust_trail/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "smoke_cloud/exhaust",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/smoke_cloud/exhaust/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "smoke_cloud/puff",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/smoke_cloud/puff/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -3295,22 +6651,60 @@
       "stale": false
     },
     {
-      "id": "smoke_cloud/steam",
+      "id": "smoke_cloud/signal",
       "style": "toon",
-      "tier": "B",
-      "mean": 6.3,
+      "tier": "A",
+      "mean": 7,
       "scores": {
-        "readability": 6,
+        "readability": 8,
         "value_colour": 6,
-        "timing_weight": 6,
-        "layering_richness": 6,
+        "timing_weight": 7,
+        "layering_richness": 7,
         "style_fidelity": 7,
         "technical": 7
       },
       "source": "opus",
-      "file": "factory/reviews/smoke_cloud/steam/toon/round-3-opus.json",
-      "escalated": true,
-      "approved": true,
+      "file": "factory/reviews/smoke_cloud/signal/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "smoke_cloud/steam",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/smoke_cloud/steam/realistic/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "smoke_cloud/steam",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/smoke_cloud/steam/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
@@ -3333,6 +6727,25 @@
       "stale": false
     },
     {
+      "id": "spawn/dig_out",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/spawn/dig_out/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "spawn/dissolve_in",
       "style": "toon",
       "tier": "A",
@@ -3347,6 +6760,25 @@
       },
       "source": "opus",
       "file": "factory/reviews/spawn/dissolve_in/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "spawn/drop_pod",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/spawn/drop_pod/toon/round-2-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -3391,6 +6823,25 @@
     },
     {
       "id": "splash/drip",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/splash/drip/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "splash/drip",
       "style": "toon",
       "tier": "S",
       "mean": 7.3,
@@ -3411,11 +6862,18 @@
     {
       "id": "splash/ripple",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.7,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 5,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/splash/ripple/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -3442,11 +6900,18 @@
     {
       "id": "splash/splash",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.3,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 5,
+        "technical": 4
+      },
+      "source": "opus",
+      "file": "factory/reviews/splash/splash/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -3454,11 +6919,18 @@
     {
       "id": "splash/splash",
       "style": "stylized_realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/splash/splash/stylized_realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -3479,6 +6951,25 @@
       "source": "opus",
       "file": "factory/reviews/splash/splash/toon/round-3-opus.json",
       "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "splash/splatter",
+      "style": "realistic",
+      "tier": "C",
+      "mean": 5.2,
+      "scores": {
+        "readability": 6,
+        "value_colour": 5,
+        "timing_weight": 5,
+        "layering_richness": 5,
+        "style_fidelity": 5,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/splash/splatter/realistic/round-3-opus.json",
+      "escalated": true,
       "approved": false,
       "stale": false
     },
@@ -3518,6 +7009,44 @@
       "file": "factory/reviews/status/airborne/toon/round-3-opus.json",
       "escalated": true,
       "approved": true,
+      "stale": false
+    },
+    {
+      "id": "status/armor_break",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/status/armor_break/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "status/berserk",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/status/berserk/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
@@ -3580,11 +7109,18 @@
     {
       "id": "status/burn",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.5,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/status/burn/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -3592,11 +7128,18 @@
     {
       "id": "status/burn",
       "style": "stylized_realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.5,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/status/burn/stylized_realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -3604,11 +7147,18 @@
     {
       "id": "status/burn",
       "style": "toon",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/status/burn/toon/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -3635,20 +7185,20 @@
     {
       "id": "status/chill",
       "style": "toon",
-      "tier": "B",
-      "mean": 6,
+      "tier": "S",
+      "mean": 7.3,
       "scores": {
-        "readability": 6,
-        "value_colour": 6,
-        "timing_weight": 6,
-        "layering_richness": 7,
-        "style_fidelity": 6,
-        "technical": 5
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 8,
+        "style_fidelity": 7,
+        "technical": 7
       },
       "source": "opus",
       "file": "factory/reviews/status/chill/toon/round-3-opus.json",
-      "escalated": true,
-      "approved": true,
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
@@ -3724,6 +7274,25 @@
       "source": "opus",
       "file": "factory/reviews/status/fear/toon/round-3-opus.json",
       "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "status/freeze",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/status/freeze/realistic/round-3-opus.json",
+      "escalated": true,
       "approved": false,
       "stale": false
     },
@@ -3823,6 +7392,25 @@
       "stale": false
     },
     {
+      "id": "status/overheat",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/status/overheat/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "status/petrify",
       "style": "toon",
       "tier": "A",
@@ -3843,31 +7431,57 @@
     },
     {
       "id": "status/poison",
-      "style": "toon",
-      "tier": "B",
-      "mean": 6.2,
+      "style": "realistic",
+      "tier": "C",
+      "mean": 5.7,
       "scores": {
-        "readability": 6,
+        "readability": 7,
         "value_colour": 6,
         "timing_weight": 6,
         "layering_richness": 6,
-        "style_fidelity": 8,
+        "style_fidelity": 4,
         "technical": 5
       },
       "source": "opus",
-      "file": "factory/reviews/status/poison/toon/round-3-opus.json",
+      "file": "factory/reviews/status/poison/realistic/round-3-opus.json",
       "escalated": true,
-      "approved": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "status/poison",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/status/poison/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
       "id": "status/regen",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 4.7,
+      "scores": {
+        "readability": 5,
+        "value_colour": 5,
+        "timing_weight": 5,
+        "layering_richness": 4,
+        "style_fidelity": 4,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/status/regen/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -3875,20 +7489,20 @@
     {
       "id": "status/regen",
       "style": "toon",
-      "tier": "B",
-      "mean": 6.3,
+      "tier": "A",
+      "mean": 7.2,
       "scores": {
-        "readability": 7,
-        "value_colour": 6,
-        "timing_weight": 6,
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
         "layering_richness": 7,
-        "style_fidelity": 6,
-        "technical": 6
+        "style_fidelity": 7,
+        "technical": 7
       },
       "source": "opus",
-      "file": "factory/reviews/status/regen/toon/round-3-opus.json",
-      "escalated": true,
-      "approved": true,
+      "file": "factory/reviews/status/regen/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {
@@ -3932,11 +7546,18 @@
     {
       "id": "status/shock",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 6,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/status/shock/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -4038,6 +7659,25 @@
     },
     {
       "id": "status/wet",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.2,
+      "scores": {
+        "readability": 6,
+        "value_colour": 7,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/status/wet/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "status/wet",
       "style": "toon",
       "tier": "A",
       "mean": 7.2,
@@ -4070,6 +7710,25 @@
       },
       "source": "opus",
       "file": "factory/reviews/summon/drop/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "summon/elemental_form",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/summon/elemental_form/toon/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -4246,13 +7905,39 @@
       "stale": false
     },
     {
+      "id": "teleport/vanish",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.7,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 8,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/teleport/vanish/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "vortex/black_hole",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 5,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 4,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/vortex/black_hole/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -4278,21 +7963,59 @@
     },
     {
       "id": "vortex/tornado",
-      "style": "toon",
+      "style": "realistic",
       "tier": "B",
-      "mean": 6.2,
+      "mean": 6.5,
       "scores": {
         "readability": 6,
-        "value_colour": 6,
+        "value_colour": 7,
         "timing_weight": 6,
-        "layering_richness": 6,
+        "layering_richness": 7,
         "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/vortex/tornado/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "vortex/tornado",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 6,
         "technical": 6
       },
       "source": "opus",
       "file": "factory/reviews/vortex/tornado/toon/round-3-opus.json",
       "escalated": true,
-      "approved": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "vortex/whirlpool",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/vortex/whirlpool/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
       "stale": false
     },
     {
@@ -4311,6 +8034,25 @@
       "source": "opus",
       "file": "factory/reviews/vortex/whirlpool/toon/round-2-opus.json",
       "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "vortex/whirlwind",
+      "style": "realistic",
+      "tier": "C",
+      "mean": 5.8,
+      "scores": {
+        "readability": 5,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/vortex/whirlwind/realistic/round-3-opus.json",
+      "escalated": true,
       "approved": false,
       "stale": false
     },
@@ -4372,6 +8114,25 @@
       "stale": false
     },
     {
+      "id": "weapon_trail/motion_blur",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.5,
+      "scores": {
+        "readability": 6,
+        "value_colour": 7,
+        "timing_weight": 6,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/weapon_trail/motion_blur/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "weapon_trail/ribbon",
       "style": "toon",
       "tier": "A",
@@ -4386,6 +8147,63 @@
       },
       "source": "opus",
       "file": "factory/reviews/weapon_trail/ribbon/toon/round-3-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "weapon_trail/smoke_trail",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/weapon_trail/smoke_trail/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "weapon_trail/spark_drag",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/weapon_trail/spark_drag/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "weather/ash",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/weather/ash/realistic/round-2-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -4410,6 +8228,44 @@
       "stale": false
     },
     {
+      "id": "weather/aurora",
+      "style": "toon",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 6,
+        "value_colour": 7,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 8
+      },
+      "source": "opus",
+      "file": "factory/reviews/weather/aurora/toon/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "weather/fog",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/weather/fog/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "weather/fog",
       "style": "toon",
       "tier": "C",
@@ -4427,6 +8283,63 @@
       "escalated": false,
       "approved": false,
       "stale": true
+    },
+    {
+      "id": "weather/haze",
+      "style": "toon",
+      "tier": "C",
+      "mean": 5.5,
+      "scores": {
+        "readability": 5,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 5,
+        "style_fidelity": 6,
+        "technical": 5
+      },
+      "source": "opus",
+      "file": "factory/reviews/weather/haze/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "weather/heat_haze",
+      "style": "toon",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 8,
+        "technical": 8
+      },
+      "source": "opus",
+      "file": "factory/reviews/weather/heat_haze/toon/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "weather/leaves",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.7,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/weather/leaves/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
     },
     {
       "id": "weather/leaves",
@@ -4450,11 +8363,18 @@
     {
       "id": "weather/rain",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/weather/rain/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -4480,6 +8400,25 @@
     },
     {
       "id": "weather/sandstorm",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/weather/sandstorm/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "weather/sandstorm",
       "style": "toon",
       "tier": "A",
       "mean": 6.5,
@@ -4495,6 +8434,25 @@
       "file": "factory/reviews/weather/sandstorm/toon/round-3-opus.json",
       "escalated": true,
       "approved": true,
+      "stale": false
+    },
+    {
+      "id": "weather/snow",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/weather/snow/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
       "stale": false
     },
     {
@@ -4518,6 +8476,25 @@
     },
     {
       "id": "weather/storm",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 7,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/weather/storm/realistic/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": true
+    },
+    {
+      "id": "weather/storm",
       "style": "toon",
       "tier": "A",
       "mean": 7,
@@ -4534,6 +8511,25 @@
       "escalated": false,
       "approved": false,
       "stale": true
+    },
+    {
+      "id": "world_ui/alert",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.5,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 8,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/world_ui/alert/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
     },
     {
       "id": "world_ui/damage_number",
@@ -4650,6 +8646,44 @@
       "stale": false
     },
     {
+      "id": "zone/caltrops",
+      "style": "toon",
+      "tier": "S",
+      "mean": 7.3,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 8,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/zone/caltrops/toon/round-1-opus.json",
+      "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "zone/mine",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.3,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/zone/mine/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
       "id": "zone/mine",
       "style": "toon",
       "tier": "A",
@@ -4670,6 +8704,25 @@
     },
     {
       "id": "zone/puddle",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6,
+      "scores": {
+        "readability": 6,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 5,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/zone/puddle/realistic/round-3-opus.json",
+      "escalated": true,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "zone/puddle",
       "style": "toon",
       "tier": "A",
       "mean": 7.2,
@@ -4684,6 +8737,25 @@
       "source": "opus",
       "file": "factory/reviews/zone/puddle/toon/round-2-opus.json",
       "escalated": false,
+      "approved": false,
+      "stale": false
+    },
+    {
+      "id": "zone/surface",
+      "style": "realistic",
+      "tier": "B",
+      "mean": 6.2,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 6,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/zone/surface/realistic/round-3-opus.json",
+      "escalated": true,
       "approved": false,
       "stale": false
     },
@@ -4709,11 +8781,18 @@
     {
       "id": "zone/trap",
       "style": "realistic",
-      "tier": "unrated",
-      "mean": null,
-      "scores": null,
-      "source": null,
-      "file": null,
+      "tier": "C",
+      "mean": 5.8,
+      "scores": {
+        "readability": 7,
+        "value_colour": 6,
+        "timing_weight": 6,
+        "layering_richness": 6,
+        "style_fidelity": 4,
+        "technical": 6
+      },
+      "source": "opus",
+      "file": "factory/reviews/zone/trap/realistic/round-1-opus.json",
       "escalated": false,
       "approved": false,
       "stale": false
@@ -4735,6 +8814,25 @@
       "file": "factory/reviews/zone/trap/toon/round-3-opus.json",
       "escalated": true,
       "approved": true,
+      "stale": false
+    },
+    {
+      "id": "zone/wall",
+      "style": "realistic",
+      "tier": "A",
+      "mean": 7.2,
+      "scores": {
+        "readability": 8,
+        "value_colour": 7,
+        "timing_weight": 7,
+        "layering_richness": 7,
+        "style_fidelity": 7,
+        "technical": 7
+      },
+      "source": "opus",
+      "file": "factory/reviews/zone/wall/realistic/round-2-opus.json",
+      "escalated": false,
+      "approved": false,
       "stale": false
     },
     {

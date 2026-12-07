@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.641Z",
+  "critic": "opus",
+  "fxHash": "641401048aa2781a0466ca97e804739b876d4e015264726130dc119de052fd33",
+  "key": {
+    "id": "muzzle/magic",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/magic",
+    "fixes": [
+      {
+        "change": "Give the muzzle flash a forward direction: a cone of streaks along the barrel instead of a round flare (f1-f6)",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Add a short puff of lit magic vapour and a few forward sparks",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "Shift the neon blue flare toward a paler arcane tint with a white core",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.2,
+    "notes": "A small white dot (f1) becomes a blue lens-flare star (f2-f6) and fades to a dim smudge by f10; nothing points forward, so it does not read as a muzzle flash. There are no secondary layers, and on the light bg it is a faint white star (f2-f6).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 4,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

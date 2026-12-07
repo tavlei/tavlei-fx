@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.720Z",
+  "critic": "opus",
+  "fxHash": "dc99ceb373677df0d8f254398e92b4f530360d0f4a8ead2c71d092855057d973",
+  "key": {
+    "id": "vortex/black_hole",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/black_hole",
+    "fixes": [
+      {
+        "change": "Desaturate the neon violet-blue fuzz disc (f2-f11) toward a dark accretion swirl with a thin bright rim",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the flat fuzzy disc with a spiralling, lensing accretion flow (distortion around the core)",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Fix the core flicker: it alternates between solid black and a grey see-through disc (f3-f11)",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.3,
+    "notes": "A spark burst (f1) opens into a saturated violet fuzzy disc around a dark core that holds (f2-f11) and flashes white (f12). The dark centre reads as a black hole on both backgrounds, but the disc is a flat neon fuzz with no spiral flow, and the core alternates between black and grey (f3-f11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 7,
+      "style_fidelity": 4,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

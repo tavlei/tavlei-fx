@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.711Z",
+  "critic": "opus",
+  "fxHash": "58a7301148609b005b260b5802007c0a7ed699d05a7616e9318a98578497333b",
+  "key": {
+    "id": "status/burn",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/burn",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "An orange ring and a puffy banded flame pop on (f1-f2), then a hard-edged flame clump with dark red tongues, sparks and flat grey smoke puffs burns (f3-f10) and dies into a smoke puff (f11-f12); it is clearly toon and reads on both backgrounds. The flame clump is small for a status on a target and nearly the same shape across f3-f10.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

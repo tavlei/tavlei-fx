@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.625Z",
+  "critic": "opus",
+  "fxHash": "f5c36d14cc240b7247af6a1c49cbde5996551cd9b3d79be23568050c1d8ee616",
+  "key": {
+    "id": "magic_circle/summon",
+    "style": "stylized_realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/summon",
+    "fixes": [
+      {
+        "change": "Lower the cyan fill between the rings so the white centre and the ring edges lead; on the light bg (f4-f12) the circle washes to white",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Add glyph or rune detail inside the rings and a rising shaded energy column for the summon (f4-f11)",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Animate the rings (counter-rotation, a pulse) so the hold (f4-f11) is not static",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "A clean ring (f1) opens into a cyan concentric magic circle with a bright centre, rising sparks and a faint glow (f2-f12); it reads clearly as a summoning circle. The hold is nearly static (f4-f11), the circle has no inner detail, and on the light bg it washes out to a white disc.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "stylized_realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.685Z",
+  "critic": "opus",
+  "fxHash": "40fd79556cf14c7a094a2a55e8bd3150b1925b3a51a485027fe548b36ce73bff",
+  "key": {
+    "id": "smoke_cloud/puff",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/puff",
+    "fixes": [
+      {
+        "change": "Soften the straight right edge of the cloud sprite (f8-f10), it shows a cut",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add one or two smaller trailing wisps that detach and drift (f6-f11)",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "Drop the lilac tint in the shadow side toward neutral grey-brown",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Tiny debris specks pop (f1-f3) as a lit puff of smoke rolls up and widens (f2-f8), then thins and fades by f11; the shading reads well on both backgrounds. The cloud shows a straight right edge (f8-f10), it is a single mass with a lilac cast, and the debris specks are barely visible.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
