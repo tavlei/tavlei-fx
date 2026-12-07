@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:44:50.004Z",
+  "critic": "opus",
+  "fxHash": "b3802b77440aeb3d1d96a659c3266d90f87b8637c539dd21ec853d99cecff772",
+  "key": {
+    "id": "environment_loop/broken_wire",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/broken_wire",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Much better: the broken end whips (2, 4, 8), bursts are bigger and arcs reach the ground (2, 4, 8, 9), and frame 12 matches frame 1. Remaining: frames 3, 7 and 11 are small fizzles with most of the frame empty, and the arcs are thin and pale on the light sheet (2, 4, 8).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:44:54.360Z",
+  "critic": "opus",
+  "fxHash": "37cab0dfd17e0ddf6072c95094078caea9fef9383054644bc0a0ef8f2215a4dc",
+  "key": {
+    "id": "impact_surface/glass",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/glass",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Spider-web fracture with concentric rings now reads as shattered glass (3-12), clearly distinct from concrete. Faults: the flying shards are teardrops and read like water spray, not angular glass (5-9); the four-point flash (1) is the same shape as stone's; on the light sheet the web fades to near-invisible grey (11-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
