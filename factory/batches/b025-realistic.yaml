@@ -192,13 +192,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.974, coverageRatio 0.991, histDistance 0.016
+      - detail: gridIou 0.974, coverageRatio 0.997, histDistance 0.027
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 6.63% on light vs 4.63% on dark (need >=
+      - detail: "peak frame_06.png: coverage 6.65% on light vs 3.93% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -206,9 +206,9 @@ jobs:
     key:
       id: zone/mine
       style: realistic
-    renderedHash: 1961515620ce17c718b5771b25cb6d2553db4588dc97988a91bc39379fdfff70
+    renderedHash: 7090004fa24abb1f593bbcb448d545f7a6c42f4d9c111e89328434f46546daab
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - zone/puddle:fire:realistic:defensive
       - zone/puddle:ice:realistic:defensive

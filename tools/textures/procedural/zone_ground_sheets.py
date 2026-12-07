@@ -5,10 +5,10 @@ emitter colour gives the hue (it multiplies the grey). Straight alpha. Every out
 warped fractal noise on the radius), never a circle or a ring, and the insides carry their own value structure, so a
 sheet reads as a surface, not a flat fill:
 
-- zone_mine_scorch: blast-scorched ground round a mine: a dark char heart cut by cracks, radial scorch streaks, grit,
+- zone_mine_scorch: blast-scorched ground round a mine: a dark char heart cut by a few irregular fissures, radial scorch streaks, grit,
   a ragged soot fringe that breaks up into flecks.
 - zone_mine_casing: grimy worn metal (grime blotches, rust streaks, a dirt band, scratches) for the mine's dome.
-- zone_mine_cracks: the scorch's crack lines alone (same layout), tinted per element over it.
+- zone_mine_cracks: the scorch's fissures alone (same layout), lit only near the device, tinted per element over it.
 - zone_puddle_pool: a liquid pool: a few big lobes and some satellite drops, a fairly crisp edge with a darker wet
   meniscus line, deeper (darker) towards the middle, faint surface swirls.
 - zone_puddle_sheen: broken sky-reflection patches clipped to the pool's shape (drawn over the pool, same transform).
@@ -72,15 +72,6 @@ def smooth(e0: float, e1: float, v: np.ndarray) -> np.ndarray:
     return t * t * (3 - 2 * t)
 
 
-def cells(rng: np.random.Generator, count: int, x: np.ndarray, y: np.ndarray, warp=(0, 0)) -> np.ndarray:
-    """Distance to the nearest cell edge (F2 - F1 of a Worley noise), periodic-free (points cover the square)."""
-    pts = rng.uniform(-1.1, 1.1, (count, 2))
-    px, py = x + warp[0], y + warp[1]
-    d = np.sqrt((px[..., None] - pts[:, 0]) ** 2 + (py[..., None] - pts[:, 1]) ** 2)
-    d.sort(axis=-1)
-    return d[..., 1] - d[..., 0]
-
-
 def blob(rng, x, y, size: float, lobes: float, rough: float, base: int = 2):
     """Signed distance-like field (> 0 inside) of a noise-eroded blob: radius warped by low and high noise."""
     low = fbm(rng, base, 3)
@@ -124,9 +115,20 @@ def scorch() -> None:
     heart = smooth(0.05, 0.6, r + 0.25 * (fbm(rng, 4, 3) - 0.5))
     streak_n = fbm(rng, 16, 3)
     streaks = sample(streak_n, np.cos(th) * 0.7 + 0.04 * r, np.sin(th) * 0.7)
-    wx, wy = (fbm(rng, 5, 2) - 0.5) * 0.15, (fbm(rng, 5, 2) - 0.5) * 0.15
-    cr = cells(rng, 60, x * 1.6, y * 1.6, (wx, wy))
-    crack = (1 - smooth(0.0, 0.03, cr)) * (1 - smooth(0.3, 0.6, r)) * smooth(0.3, 0.5, fbm(rng, 5, 2))
+    # Cracks: a few irregular fissures running out from the device (ridged noise round the centre, wandering, broken,
+    # each ending at its own length), thinning outward, plus a few faint hairline branches; no cell net.
+    wander = (fbm(rng, 4, 3) - 0.5) * 0.9
+    tw = th + wander * (0.3 + r)
+    ang = fbm(rng, 6, 3)
+    ridge = 1 - np.abs(2 * sample(ang, 0.42 * np.cos(tw), 0.42 * np.sin(tw)) - 1)
+    reach = 0.42 + 0.4 * sample(fbm(rng, 3, 2), 0.5 * np.cos(th), 0.5 * np.sin(th))
+    thin = 0.925 + 0.06 * smooth(0.1, 0.8, r / reach)
+    main_c = smooth(thin, thin + 0.02, ridge) * smooth(reach, reach - 0.15, r) * smooth(0.05, 0.12, r)
+    main_c *= smooth(0.15, 0.35, fbm(rng, 10, 2))  # breaks along each fissure
+    hx, hy = (fbm(rng, 5, 2) - 0.5) * 0.2, (fbm(rng, 5, 2) - 0.5) * 0.2
+    hair = 1 - np.abs(2 * sample(fbm(rng, 7, 3), x * 0.8 + hx, y * 0.8 + hy) - 1)
+    hair_c = 0.6 * smooth(0.96, 0.985, hair) * smooth(0.5, 0.2, r) * smooth(0.55, 0.75, fbm(rng, 6, 2))
+    crack = np.clip(np.maximum(main_c, hair_c), 0, 1)
     edge_soot = np.exp(-((d - 0.07) / 0.06) ** 2)
     burnt_rim = np.exp(-((d - 0.012) / 0.014) ** 2) * smooth(0.3, 0.6, fbm(rng, 10, 2))
     val = 0.1 + 0.32 * heart + 0.22 * (streaks - 0.5) * smooth(0.1, 0.4, r) + 0.14 * (grit - 0.5)
@@ -136,8 +138,10 @@ def scorch() -> None:
     save("zone_mine_scorch", val, alpha, "blast-scorched ground patch, noise-eroded outline, scorched edge")
     # The same cracks alone (plus a faint seep beside them), for the element tint: embers, frost, moss, acid, water.
     seep = np.asarray(Image.fromarray((crack * 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(3))) / 255
-    calpha = np.clip(crack * 0.95 + seep * 0.3, 0, 1) * smooth(0.0, 0.08, d)
-    save("zone_mine_cracks", 0.7 + 0.3 * crack, calpha, "the mine scorch's crack lines alone, for an element tint")
+    near = smooth(0.5, 0.12, r)  # lit only near the device, dying out along each fissure
+    calpha = np.clip(crack * 0.9 + seep * 0.25, 0, 1) * near * smooth(0.0, 0.08, d)
+    save("zone_mine_cracks", 0.55 + 0.45 * crack * near, calpha,
+         "the mine scorch's crack lines alone, lit near the device, for an element tint")
 
 
 def centre(*imgs: np.ndarray, mask: np.ndarray) -> list[np.ndarray]:
