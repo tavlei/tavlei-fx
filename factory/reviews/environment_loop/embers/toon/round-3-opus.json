@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T04:17:23.604Z",
+  "critic": "opus",
+  "fxHash": "79839ff9a64918e5632d1961c1f34209828716b8ffd9b828addbc49d0dc9b1c5",
+  "key": {
+    "id": "environment_loop/embers",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/embers",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Now reads as a pile of glowing coals: charcoal lumps with orange-to-white seams, and sparks and grey puffs rising in a steady stream (f1-f12). The seam f12->f1 is clean and the pile holds on the light bg (light f1-f12). Remaining: the glow sits only on the top edge, and the lower lumps are flat dark blobs with no lit edge (f1-f12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
