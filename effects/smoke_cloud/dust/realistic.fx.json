@@ -48,6 +48,18 @@
             "t": 1
           }
         ],
+        "kick_carrier": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "puff": [
           {
             "a": 0,
@@ -132,66 +144,19 @@
             "t": 1
           }
         ],
-        "roll_l": [
+        "roll": [
           {
-            "a": 0,
+            "a": 0.9,
             "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 0,
+            "a": 0.85,
             "color": "#ffffff",
-            "t": 0.07
+            "t": 0.6
           },
           {
-            "a": 0.75,
-            "color": "#ffffff",
-            "t": 0.13
-          },
-          {
-            "a": 0.5,
-            "color": "#ffffff",
-            "t": 0.45
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0.85
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "roll_r": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0.07
-          },
-          {
-            "a": 0.8,
-            "color": "#ffffff",
-            "t": 0.13
-          },
-          {
-            "a": 0.55,
-            "color": "#ffffff",
-            "t": 0.45
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0.85
-          },
-          {
-            "a": 0,
+            "a": 0.7,
             "color": "#ffffff",
             "t": 1
           }
@@ -288,6 +253,18 @@
             "t": 1
           }
         ],
+        "kick_carrier": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "puff": [
           {
             "a": 0,
@@ -372,66 +349,19 @@
             "t": 1
           }
         ],
-        "roll_l": [
+        "roll": [
           {
-            "a": 0,
+            "a": 0.9,
             "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 0,
+            "a": 0.85,
             "color": "#ffffff",
-            "t": 0.07
+            "t": 0.6
           },
           {
-            "a": 0.75,
-            "color": "#ffffff",
-            "t": 0.13
-          },
-          {
-            "a": 0.5,
-            "color": "#ffffff",
-            "t": 0.45
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0.85
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "roll_r": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0.07
-          },
-          {
-            "a": 0.8,
-            "color": "#ffffff",
-            "t": 0.13
-          },
-          {
-            "a": 0.55,
-            "color": "#ffffff",
-            "t": 0.45
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0.85
-          },
-          {
-            "a": 0,
+            "a": 0.7,
             "color": "#ffffff",
             "t": 1
           }
@@ -622,17 +552,17 @@
         "material": "clip",
         "mode": "billboard",
         "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_s21.png"
+          "file": "textures/procedural/smoke_billow.png"
         }
       },
       "rotation": [
-        -30,
-        -10
+        -8,
+        8
       ],
       "shape": {
         "type": "point"
       },
-      "size": 1.35,
+      "size": 1.5,
       "sizeOverLifetime": [
         [
           0,
@@ -640,19 +570,19 @@
         ],
         [
           1,
-          1.3
+          1.25
         ]
       ],
       "space": "world",
       "speed": 0,
       "textureSheet": {
-        "cols": 4,
+        "cols": 8,
         "mode": "lifetime",
-        "rows": 4
+        "rows": 8
       },
       "velocity": [
-        -0.3,
-        0.3,
+        -0.2,
+        0.2,
         -0.2
       ]
     },
@@ -706,7 +636,7 @@
           "t": 1
         }
       ],
-      "gravity": 0.08,
+      "gravity": 0.04,
       "id": "puff",
       "lifetime": 3.5,
       "loop": false,
@@ -719,17 +649,17 @@
         "material": "clip",
         "mode": "billboard",
         "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_s21.png"
+          "file": "textures/procedural/smoke_billow.png"
         }
       },
       "rotation": [
-        -12,
-        12
+        -6,
+        6
       ],
       "shape": {
         "type": "point"
       },
-      "size": 1.9,
+      "size": 2.1,
       "sizeOverLifetime": [
         [
           0,
@@ -737,19 +667,19 @@
         ],
         [
           1,
-          1.35
+          1.3
         ]
       ],
       "space": "world",
       "speed": 0,
       "textureSheet": {
-        "cols": 4,
+        "cols": 8,
         "mode": "lifetime",
-        "rows": 4
+        "rows": 8
       },
       "velocity": [
-        0.1,
-        0.42,
+        0.08,
+        0.24,
         0
       ]
     },
@@ -770,31 +700,11 @@
         {
           "a": 0,
           "color": "#ffffff",
-          "t": 0.07
-        },
-        {
-          "a": 0.8,
-          "color": "#ffffff",
-          "t": 0.13
-        },
-        {
-          "a": 0.55,
-          "color": "#ffffff",
-          "t": 0.45
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 0.85
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
           "t": 1
         }
       ],
-      "id": "roll_r",
-      "lifetime": 1.7,
+      "id": "kick_carrier",
+      "lifetime": 0.02,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
@@ -802,37 +712,25 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "clip",
         "mode": "billboard",
-        "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_s21.png"
-        }
+        "texture": "soft_circle"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.85,
-      "sizeOverLifetime": [
-        [
-          0,
-          0.6
-        ],
-        [
-          1,
-          1.3
-        ]
-      ],
+      "size": 0.01,
       "space": "world",
       "speed": 0,
-      "textureSheet": {
-        "cols": 4,
-        "mode": "lifetime",
-        "rows": 4
-      },
+      "subEmitters": [
+        {
+          "emitter": "roll",
+          "trigger": "death"
+        }
+      ],
       "velocity": [
-        0.45,
-        0.03,
-        0.05
+        0,
+        25,
+        0
       ]
     },
     {
@@ -840,46 +738,30 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.03
+          "time": 0
         }
       ],
       "colorOverLifetime": [
         {
-          "a": 0,
+          "a": 0.9,
           "color": "#ffffff",
           "t": 0
         },
         {
-          "a": 0,
+          "a": 0.85,
           "color": "#ffffff",
-          "t": 0.07
+          "t": 0.6
         },
         {
-          "a": 0.75,
-          "color": "#ffffff",
-          "t": 0.13
-        },
-        {
-          "a": 0.5,
-          "color": "#ffffff",
-          "t": 0.45
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 0.85
-        },
-        {
-          "a": 0,
+          "a": 0.7,
           "color": "#ffffff",
           "t": 1
         }
       ],
-      "id": "roll_l",
-      "lifetime": 1.7,
+      "id": "roll",
+      "lifetime": 2.2,
       "loop": false,
       "maxParticles": 1,
-      "phase": "impact",
       "rate": 0,
       "render": {
         "blend": "alpha",
@@ -887,35 +769,31 @@
         "material": "clip",
         "mode": "billboard",
         "texture": {
-          "file": "textures/flipbooks/k6lite/smoke_puff_s21.png"
+          "file": "textures/procedural/dust_kick.png"
         }
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.85,
+      "size": 2.4,
       "sizeOverLifetime": [
         [
           0,
-          0.6
+          0.9
         ],
         [
           1,
-          1.3
+          1.15
         ]
       ],
       "space": "world",
       "speed": 0,
+      "sub": true,
       "textureSheet": {
-        "cols": 4,
+        "cols": 8,
         "mode": "lifetime",
-        "rows": 4
-      },
-      "velocity": [
-        -0.4,
-        0.03,
-        0.05
-      ]
+        "rows": 8
+      }
     },
     {
       "anchor": "target",
