@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:09:22.972Z",
+  "critic": "opus",
+  "fxHash": "7844f5404a13dc4192a4bedfcdc7aee2e7f6a0360cc84e942360fb7da63fc70b",
+  "key": {
+    "id": "impact_surface/flesh",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/flesh",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Now reads as a wet splat on both backgrounds: shock ring (3), droplets rising and landing (4-9), and the red decal shrinks out (10-12) with no grey smudge. Faults: the frame 1 flash is still a plain ellipse, and the frame 2 burst is a salmon cloud puff that reads like smoke, not liquid.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

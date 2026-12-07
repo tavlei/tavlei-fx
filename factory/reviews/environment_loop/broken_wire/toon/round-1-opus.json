@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:12:24.507Z",
+  "critic": "opus",
+  "fxHash": "d78b5d3fd81af9a2ddc7c70bf1472414c572cb1c3057cd7f8de60e912b425bf4",
+  "key": {
+    "id": "environment_loop/broken_wire",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/broken_wire",
+    "fixes": [
+      {
+        "change": "Scale the spark bursts and arcs up about 2x: they cover under 15% of the frame (frames 2, 4, 7) and the lower half is empty apart from a faint ground glow.",
+        "criterion": "readability",
+        "layer": "sparks/arcs"
+      },
+      {
+        "change": "Add a dark outline band to the white arcs and the pale spark tips: on the light sheet they nearly vanish in frames 4, 6 and 8.",
+        "criterion": "readability",
+        "layer": "arcs"
+      },
+      {
+        "change": "Make the spark drops fall to the ground and land with a small bounce or pop (frames 3, 5, 9); now they fade in mid-air and the ground glow never reacts.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.8,
+    "notes": "The wire and loop seam are clean (frame 12 matches frame 1), but every burst is tiny at the wire tip (frames 2, 4, 7) and most of the frame is empty. On the light sheet the arcs and white spark tips fade out (frames 4, 6, 8).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

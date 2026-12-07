@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:44:48.802Z",
+  "critic": "opus",
+  "fxHash": "cda05de02f1f1c09d8a045baef928293dea6986c761eedf4ed9cc232af441843",
+  "key": {
+    "id": "death/electrocute",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/electrocute",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Body now grows in as a sliver (1) into a strong burst (5) with outlined bolts on light (5); still not S: the bolts stay pale on the light sheet (3-4), and the smoke column holds one value and size from frame 8 to 11, so the outro drags.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
