@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:07:30.054Z",
+  "critic": "opus",
+  "fxHash": "789327c6acc67595bb3506b28e61e3a488aa7cee3e3ccc4cc168f6030e4f0d64",
+  "key": {
+    "id": "beam/pillar",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/pillar",
+    "fixes": [
+      {
+        "change": "Replace the 15+ hairline tongues with 5-7 fat pointed tongues (bold, simple silhouette); remove the soft fade on the outermost tongues and tips (frames 3-10, worst on light), and smooth the stair-stepped tongue edges into clean straight or curved sides.",
+        "criterion": "style_fidelity",
+        "layer": "crown"
+      },
+      {
+        "change": "Add a visible width overshoot at impact (frames 3-4, about 1.2x, then settle by frame 5); the hold in frames 6-9 is static apart from the rings.",
+        "criterion": "timing_weight",
+        "layer": "outer sleeve"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The round 2 faults are fixed: the sleeve now sinks and thins in steps over frames 9-11 with the core dissolving last (frame 12), there is no seam, and the light check reads to the end (light frames 9-12). Remaining: the crown is a busy fringe of hairline tongues with stair-stepped edges and soft-faded outer tips (frames 3-10, zoom of frame 6), not a bold simple toon shape, and the column has no width overshoot at impact (frames 3-5), so the hold in frames 6-9 reads static.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

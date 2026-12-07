@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T12:21:21.095Z",
+  "at": "2026-12-06T21:50:51.225Z",
   "critic": "opus",
-  "fxHash": "bd1e328c12d4c2028a2f45cee3f9e3d668f0228d9a87241bfe4b4408657fd8a4",
+  "fxHash": "7d9b3a5f440fee2fc0e48ef2ca1e37a096f342556892053770419d6bb75f2628",
   "key": {
     "id": "status/regen",
     "style": "toon"
@@ -12,32 +12,27 @@
     "effect_id": "status/regen",
     "fixes": [
       {
-        "change": "Remove the edge-on flat streak floating above the ground ring (horizontal line in frames 1 and 6): tilt that pulse ring to lie on the ground like the base ring, or drop it; also give the ground ring a hard alpha edge instead of the wide soft halo seen in frame 2 (grey smear on the light sheet, frames 2-3).",
-        "criterion": "technical",
+        "change": "Replace the frame-2 onset halo (soft-edged pale disc, a grey blur on light) with a hard-stepped ring band; it is the one soft-gradient layer left.",
+        "criterion": "style_fidelity",
         "layer": "ring"
       },
       {
-        "change": "The status reads as only a thin ground ellipse plus loose sparks (frames 3-11); add the recipe's banded rim/tint column or a few flat-banded rising wisps between ring and sparks so the overlay has a body around the unit.",
-        "criterion": "layering_richness",
-        "layer": "linger"
-      },
-      {
-        "change": "Sparks shrink to scattered specks for most of the cycle (frames 3-5, 9-12) and the ring is gone by frame 12; raise the sustained spark count/size (frame-2 density as the floor) and keep the ground ring alive through the loop so the buff reads at gameplay distance.",
-        "criterion": "readability",
-        "layer": "sparks"
+        "change": "Keep the base ring outline crisp as it fades at 11; on light it becomes a blurred grey rim.",
+        "criterion": "style_fidelity",
+        "layer": "ring"
       }
     ],
     "light_bg_ok": true,
-    "mean": 5.5,
-    "notes": "Only a thin ground ellipse and sparse rising stars/crescents carry the status (frames 3-11), with most frames reading as scattered specks and the ring gone by frame 12. An edge-on flat streak hangs above the ring in frames 1 and 6, and the ring has a soft blurred halo (frame 2; grey smear on the light sheet frames 2-3). Palette is a clean 2-3 green bands and the burst in frames 1-2 has a pop, but there is no rim/tint or wisp layer.",
+    "mean": 6.8,
+    "notes": "Old faults mostly fixed: rising rings are now hard-edged on light (3, 7, 8), the pale ring pulse returns at 1, 6 and 10, and the streak particles are mid green, not grey (4, 5, 9). The onset halo at 2 is still a soft-edged pale disc that turns into a grey blur on light, and the base ring outline goes soft and grey at 11 on light.",
     "round": 1,
     "scores": {
-      "layering_richness": 5,
-      "readability": 5,
+      "layering_richness": 7,
+      "readability": 7,
       "style_fidelity": 6,
-      "technical": 5,
-      "timing_weight": 6,
-      "value_colour": 6
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [

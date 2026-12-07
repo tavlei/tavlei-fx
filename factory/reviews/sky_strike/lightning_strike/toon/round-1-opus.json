@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T02:07:57.069Z",
+  "at": "2026-12-06T22:31:16.398Z",
   "critic": "opus",
-  "fxHash": "2c981f1a65e05987630e0ea9f5efa5e7c8e0cc5c6b9a3e64d5bb4bc5717ad7d0",
+  "fxHash": "df88aeb92b03fa145fa1fa189c81de573a76ea3d1cf053972784ff860aa82bec",
   "key": {
     "id": "sky_strike/lightning_strike",
     "style": "toon"
@@ -10,34 +10,18 @@
   "model": "opus",
   "result": {
     "effect_id": "sky_strike/lightning_strike",
-    "fixes": [
-      {
-        "change": "Rebuild the bolt as an irregular jagged line with tapered segments and forks; frames 5-6 show a regular zigzag of round beads that reads like a spring or sausage chain.",
-        "criterion": "readability",
-        "layer": "core"
-      },
-      {
-        "change": "Put the ground flash on the bolt contact frame or after it; the star flash in frame 4 appears before the bolt exists (frame 5), and the bolt holds unchanged for frames 5-6.",
-        "criterion": "timing_weight",
-        "layer": "flash"
-      },
-      {
-        "change": "Make the aftermath readable: the smoke and scorch in frames 7-12 are tiny and near-black on dark, grey blots on light.",
-        "criterion": "layering_richness",
-        "layer": "smoke"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6,
-    "notes": "Anticipation telegraph rings in frames 1-3 are clear and the impact ring in frame 5 has good scale. The bolt itself (frames 5-6) is a uniform bead zigzag that does not read as lightning, does not visibly reach the ground, and is identical across both frames. The tail (frames 7-12) is a small dim puff that adds little; the telegraph ring edges are feathered (frames 1-2, 5).",
+    "mean": 7.5,
+    "notes": "Clear strike: a ground telegraph that tightens over 1-3 (anticipation), a zigzag bolt with a star flash at 4-5, a wide ring at 5-6, then a scorch star and a rising dark smoke column 7-11, gone at 12, so the layers end at different times. On light the smoke is a soft translucent purple-grey stack (9-11) and the fading bolt at 6 shows a double image; the bolt keeps clear of the frame edge.",
     "round": 1,
     "scores": {
-      "layering_richness": 6,
-      "readability": 6,
-      "style_fidelity": 6,
-      "technical": 6,
-      "timing_weight": 6,
-      "value_colour": 6
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -47,7 +31,7 @@
       },
       {
         "check": "hard edges",
-        "ok": false
+        "ok": true
       },
       {
         "check": "smoke is alpha and flat-banded",
@@ -60,17 +44,9 @@
       {
         "check": "scale pop present",
         "ok": true
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
-        "ok": true
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
-        "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 1
 }

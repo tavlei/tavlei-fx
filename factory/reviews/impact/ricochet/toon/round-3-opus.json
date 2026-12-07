@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:37:13.273Z",
+  "critic": "opus",
+  "fxHash": "1e4b01b3a3794ed9ecac591e80d9953299d3b171883b8544293803bda9356c34",
+  "key": {
+    "id": "impact/ricochet",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/ricochet",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-2 fixes landed: the in-leg is an outlined tapered cone alone on f1, then the star flash and an angled out-cone on f2-3, so the deflection now reads in order. On light the f1 in-leg outline sits as an offset band below the cone rather than around it (minor), and the spark fan f5-7 and 2-puff smoke f8-11 are unchanged. Readable at small size, clearly toon.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

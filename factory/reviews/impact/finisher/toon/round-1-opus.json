@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:50:21.114Z",
+  "critic": "opus",
+  "fxHash": "17378db78cb6700f021e7ab3b26c7c906178b495efccf925083678e1c1b0f87d",
+  "key": {
+    "id": "impact/finisher",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/finisher",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Strong star flash with scale pop f1-3 and a double ring with spray f4-5; smoke outlives everything f8-12. The ring is thick and holds as a dull donut f6-7 longer than the 'thin, fast' recipe, which is the main nit. Clearly distinct from impact/critical (silver star + sparkle stars): finisher is a ring-and-smoke slam.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

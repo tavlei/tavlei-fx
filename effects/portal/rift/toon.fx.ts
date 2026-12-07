@@ -1,7 +1,8 @@
 // portal/rift, toon (arcane, dark, holy, tech, void; idle): a tear standing up from the placement point. A tall
 // rounded slit in flat bands (dark outline, saturated edge, light inner edge, and a dark pit, holy too) with jagged
 // teeth crawling up both sides opens from a thin line with a sideways scale pop (intro), holds as a seamless loop, and
-// pinches shut back to a line (outro). While open, specks rise through it and motes are pulled in from around it.
+// pinches shut back to a line (outro). While open, specks rise through it, motes are pulled in from around it and an oval ring pulses out of the pit four
+// times per loop cycle.
 // Every loop layer is a steady stream of short lives with a constant look, so the loop has no seam. The slit is a disc sprite stretched along a tiny downward drift (length = size + speed x stretch), so
 // it stands upright on the point and is the same in every engine. Alpha-blended flat bands with a dark outline
 // throughout, so it reads on dark and light backgrounds. One look, recoloured per element. Numbers are art, tuned by
@@ -36,7 +37,7 @@ const INTRO = 0.35;
 const LOOP_END = 3.35;
 const END = 3.5;
 
-const SLIT_IDS = ['outline', 'edge', 'edge_hi', 'hole'] as const;
+const SLIT_IDS = ['outline', 'edge', 'edge_hi', 'hole', 'deep'] as const;
 
 const gradients = (el: string, p: Palette): Record<string, Gradient> => {
   const g: Record<string, Gradient> = {
@@ -47,7 +48,9 @@ const gradients = (el: string, p: Palette): Record<string, Gradient> => {
     outline: bandsAt([[0, p[0], 1]]),
     edge: bandsAt([[0, outerEdge(el, p), 1]]),
     edge_hi: bandsAt([[0, innerEdge(el, p), 1]]),
-    hole: bandsAt([[0, inside(el, p), 1]]),
+    hole: bandsAt([[0, p[1], 1]]),
+    deep: bandsAt([[0, inside(el, p), 1]]),
+    pulse: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 1]]),
     specks: bandsAt([[0, specks(el, p), 1], [0.6, p[3], 1]]),
     pull_back: bandsAt([[0, p[0], 1]]),
     pull: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
@@ -81,14 +84,16 @@ const once = (e: Emitter, kind: 'open' | 'shut'): Emitter => ({
   sizeOverLifetime: kind === 'open' ? [[0, 0.05], [0.5, 1.4], [0.75, 0.9], [1, 1]] : [[0, 1], [0.3, 1.12], [1, 0.02]],
 });
 
-const SLIT: Emitter[] = [slit('outline', 0.62, 2), slit('edge', 0.54, 3), slit('edge_hi', 0.44, 4), slit('hole', 0.34, 5)];
+const SLIT: Emitter[] = [
+  slit('outline', 0.62, 2), slit('edge', 0.54, 3), slit('edge_hi', 0.44, 4), slit('hole', 0.34, 5), slit('deep', 0.2, 5),
+];
 
 /** Jagged teeth: hard stars a little wider than the slit, behind it, climbing its length and turning at random, so
  * their points poke out of both sides as a torn, crawling edge (a dark tooth layer and an edge-colour one). */
-const JAG_LIFE = 0.6;
+const JAG_LIFE = 0.14;
 const jags = (id: string, size: Emitter['size'], order: number): Emitter => ({
-  id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 16,
-  lifetime: JAG_LIFE, speed: 0, size, rate: 20, bursts: [{ time: 0, count: 12 }], rotation: [0, 360],
+  id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 20,
+  lifetime: JAG_LIFE, speed: 0, size, rate: 100, bursts: [], rotation: [0, 360],
   shape: { type: 'sphere', radius: 0.02 }, space: 'local', velocity: [0, (2 * MID - 0.1) / JAG_LIFE, 0],
   colorOverLifetime: [],
   sizeOverLifetime: [[0, 0.2], [0.15, 1], [0.85, 1], [1, 0.2]],
@@ -117,6 +122,15 @@ const emitters: Emitter[] = [
   { ...jags('jags_back_in', [0.78, 0.92], 0), phase: 'intro' },
   { ...jags('jags_in', [0.66, 0.76], 1), phase: 'intro' },
   ...SLIT,
+  {
+    // Slow pulse: an oval ring (hard ring stretched like the slit) swells out from the pit past the rim, stepping darker
+    // as it shrinks back to nothing, four per loop cycle, so the open rift breathes.
+    id: 'pulse', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2,
+    lifetime: 0.6, speed: 0, size: 0.36, rate: 4 / (LOOP_END - INTRO), bursts: [{ time: 0, count: 1 }],
+    shape: { type: 'point' }, space: 'local', velocity: [0, -DRIFT, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.8], [0.3, 1.5], [0.7, 1.85], [1, 0.6]],
+    render: { mode: 'stretched', stretch: STRETCH, texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 6 },
+  },
   {
     // Specks rising slowly through the slit (the far side): small hard stars that pop in and out.
     id: 'specks', phase: 'loop', anchor: 'source', loop: true, maxParticles: 16,
