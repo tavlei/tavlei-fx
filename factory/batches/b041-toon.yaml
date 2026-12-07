@@ -229,8 +229,8 @@ jobs:
       id: weather/aurora
       style: toon
     renderedHash: 2de0681378c4e15e966c639153beb829f7db8e8e5f0b43ebd4505ab3189ae5b2
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - nova/flashbang:neutral:toon:damage
     checks:
@@ -325,7 +325,7 @@ jobs:
       id: pickup/medkit
       style: toon
     renderedHash: f78cd6b6c64acb18e81d24b410f6fc6d904ad1ebb2a65d2a38e28cf8c155d689
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
 localFilter: on
 style: toon
