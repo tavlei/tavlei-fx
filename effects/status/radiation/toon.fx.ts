@@ -1,11 +1,11 @@
-// status/radiation, toon (poison; basic): a radiation damage-over-time on a unit. Intro: a hot core pops in at the chest
-// past full size and settles inside a faint sickly glow. Loop: the core holds in hard bands (dark green outline, muted
+// status/radiation, toon (poison; basic): a radiation damage-over-time on a unit. Loop (from t = 0, no intro, so the
+// f12 -> f1 seam is continuous): the core holds in hard bands (dark green outline, muted
 // green, pale lime, a near-white heart: the brightest value), inside two faint banded glow discs edged by a thin dark
 // green rim; on each beat a pale ring pulses out from the core over a dark ring a size up and thins away in steps, the
 // heart flicks brighter, and slow motes drift up and out (a pale dot on a dark outline dot). Proc (each damage tick): a
-// green pulse: the heart flashes past full size, a wide ring pair snaps out and pale sparks spray. Outro: the core and
-// the glow shrink away in steps. Alpha-blended flat bands with dark outer bands, so it reads on light and dark
-// backgrounds; the glow stays low opacity. Numbers are art, tuned by eye on the factory renders; none is a target.
+// green pulse on top of the held core: the heart flashes, a wide ring pair expands and fades over three frames and pale
+// sparks spray. Outro: the core and the glow hold, then shrink away in steps at the very end. Alpha-blended flat bands
+// with dark outer bands, so it reads on light and dark backgrounds; the glow is saturated green on a dark rim. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry, type Vec3 } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
@@ -20,9 +20,9 @@ function mute(hex: string, k: number): string {
 const P = ['#2a4a10', '#3f7a14', '#8cd41f', '#d2f060', '#fafde0'].map((c, i) => (i > 0 && i < 4 ? mute(c, 0.3) : c)) as
   [string, string, string, string, string];
 
-/** The sickly glow: a murky olive outer band and a duller lime inner band, half see-through. Olive rather than a bright
- * tint, so the glow reads as a halo on the light background too (a bright tint vanishes there). */
-const GLOW = ['#5e7a34', '#8aa84a'] as const;
+/** The sickly glow: a saturated deep green outer band and a brighter green inner band, mostly opaque, on a dark rim, so
+ * it stays green (not a grey stain) on the light background. */
+const GLOW = ['#3f8a12', '#68b81c'] as const;
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -34,10 +34,9 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const flatC = (color: string, a = 1): Gradient => bandsAt([[0, color, a]]);
 const hidden: Gradient = [{ t: 0, color: '#000000', a: 0 }, { t: 1, color: '#000000', a: 0 }];
 
-const INTRO = 0.3;
 const BEAT = 1.0;
-const LOOP_END = INTRO + 2 * BEAT;
-const END = LOOP_END + 0.55;
+const LOOP_END = 2 * BEAT;
+const END = LOOP_END + 0.45;
 const SEED = 0.05;
 
 const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
@@ -54,16 +53,17 @@ const carrier = (id: string, at: Vec3, subs: string[], o: Partial<Emitter>): Emi
 
 const CHEST: Vec3 = [0, 0.3, 0.15];
 
-// ---- Core and glow: held identical short copies in the loop (no seam), a pop-in copy in the intro, a shrink in the outro.
-type Mode = 'in' | 'hold' | 'out';
-const MODES: Mode[] = ['in', 'hold', 'out'];
-const LIFE: Record<Mode, number> = { in: INTRO + 0.02, hold: 0.1, out: END - LOOP_END - SEED - 0.02 };
-const POP: Curve = [[0, 0], [0.35, 1.3], [0.55, 0.88], [0.75, 1.04], [0.9, 1], [1, 1]];
-const SHRINK: Curve = [[0, 1], [0.15, 1.08], [0.35, 0.8], [0.55, 0.55], [0.75, 0.3], [1, 0]];
+// ---- Core and glow: held identical short copies in the loop (no seam), a hold-then-shrink copy in the outro.
+type Mode = 'hold' | 'out';
+const MODES: Mode[] = ['hold', 'out'];
+const LIFE: Record<Mode, number> = { hold: 0.1, out: END - LOOP_END - SEED - 0.02 };
+/** Holds full size past the last sampled frame, then shrinks away in steps. */
+const SHRINK: Curve = [[0, 1], [0.84, 1], [0.89, 0.7], [0.94, 0.4], [1, 0]];
 /** [part, size, colour, alpha, texture, order]: glow discs and rim under the core bands. */
 const CORE_BANDS = [
-  ['haze', 1.4, GLOW[0], 0.35, 'disc', -2],
-  ['haze_in', 0.86, GLOW[1], 0.35, 'disc', -1],
+  ['rim', 1.46, P[0], 1, 'disc', -3],
+  ['haze', 1.4, GLOW[0], 0.85, 'disc', -2],
+  ['haze_in', 0.86, GLOW[1], 0.85, 'disc', -1],
   ['ol', 0.46, P[0], 1, 'disc', 1],
   ['mid', 0.38, P[2], 1, 'disc', 2],
   ['lime', 0.27, P[3], 1, 'disc', 3],
@@ -71,12 +71,11 @@ const CORE_BANDS = [
 ] as const;
 const coreBands = (m: Mode): Emitter[] => CORE_BANDS.map(([part, size, color, a, tex, order]) => em({
   id: `core_${part}_${m}`, sub: true, lifetime: LIFE[m], size, maxParticles: m === 'hold' ? 3 : 1, bursts: [{ time: 0, count: 1 }],
-  colorOverLifetime: m === 'in' && a === 1 && part !== 'ol' ? bandsAt([[0, P[4], 1], [0.4, color, 1]]) : flatC(color, a),
-  sizeOverLifetime: m === 'in' ? POP : m === 'out' ? SHRINK : undefined, render: bill(tex, order),
+  colorOverLifetime: flatC(color, a), sizeOverLifetime: m === 'out' ? SHRINK : undefined, render: bill(tex, order),
 }));
 const coreSeeds: Emitter[] = MODES.map((m) => carrier(`core_seed_${m}`, CHEST, CORE_BANDS.map(([p]) => `core_${p}_${m}`), m === 'hold'
   ? { phase: 'loop', loop: true, rate: 20, bursts: [{ time: 0, count: 1 }], maxParticles: 3 }
-  : { phase: m === 'in' ? 'intro' : 'outro', bursts: [{ time: 0, count: 1 }], maxParticles: 1 }));
+  : { phase: 'outro', bursts: [{ time: 0, count: 1 }], maxParticles: 1 }));
 
 // ---- The beat: a ring pair pulses out from the core and the heart flicks brighter, once per beat.
 /** A held full-alpha cell of `disc`: a flat solid fill for the thin ring meshes (a `ring_hard` sprite is a thick band). */
@@ -85,16 +84,17 @@ const thinRing = (inner: number, outer: number, order: number) => ({
   mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner, outer, segments: 48 }, texture: 'disc' as const,
   blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order,
 });
-/** A thin pale ring over a dark ring band that frames it on both sides; both face the camera. */
+/** A thin pale ring over a dark ring band that frames it on both sides; both face the camera. It fades in steps toward
+ * saturated greens at fairly high alpha (a low-alpha pale fade reads grey on the light background). */
 const ringPair = (tag: string, size: number, life: number, curve: Curve, order: number): Emitter[] => [
   em({
     id: `${tag}_back`, sub: true, lifetime: life, size, maxParticles: 2, bursts: [{ time: 0, count: 1 }], rotation3d: [90, 0, 0], textureSheet: SOLID,
-    colorOverLifetime: bandsAt([[0, P[0], 1], [0.55, P[0], 0.6], [0.78, P[0], 0.25]]), sizeOverLifetime: curve,
+    colorOverLifetime: bandsAt([[0, P[0], 1], [0.55, P[0], 0.9], [0.78, P[0], 0.8]]), sizeOverLifetime: curve,
     render: thinRing(0.455, 0.5, order),
   }),
   em({
     id: tag, sub: true, lifetime: life, size, maxParticles: 2, bursts: [{ time: 0, count: 1 }], rotation3d: [90, 0, 0], textureSheet: SOLID,
-    colorOverLifetime: bandsAt([[0, P[4], 1], [0.2, P[3], 1], [0.55, P[3], 0.6], [0.78, P[2], 0.25]]), sizeOverLifetime: curve,
+    colorOverLifetime: bandsAt([[0, P[4], 1], [0.2, P[3], 1], [0.55, GLOW[1], 0.9], [0.78, GLOW[0], 0.65]]), sizeOverLifetime: curve,
     render: thinRing(0.467, 0.488, order + 1),
   }),
 ];
@@ -111,13 +111,13 @@ const beatSeed = carrier('beat_seed', CHEST, beat.map((e) => e.id), {
 });
 
 // ---- Motes: an unseen seed round the body fires a dark outline dot and a pale dot over it with one fixed slow drift
-// per set, so the two stay one mote. Four drift sets; they pop in and shrink away.
+// per set, so the two stay one mote. Four drift sets; they pop in fast and shrink away.
 const MOTE_V: Vec3[] = [[0.16, 0.22, 0], [-0.18, 0.18, 0], [0.06, 0.3, 0.1], [-0.08, 0.26, 0.1]];
-const MOTE_SIZE: Curve = [[0, 0], [0.1, 1.3], [0.2, 1], [0.7, 1], [0.85, 0.6], [1, 0]];
+const MOTE_SIZE: Curve = [[0, 0], [0.04, 1.3], [0.1, 1], [0.7, 1], [0.85, 0.6], [1, 0]];
 const motes: Emitter[] = MOTE_V.flatMap((v, k) => [
   em({
     id: `mote_seed${k}`, phase: 'loop', loop: true, lifetime: 0.1, size: 0.01, maxParticles: 3, rate: 1.5,
-    bursts: [{ time: 0.15 * k, count: 2 }], shape: { type: 'sphere', radius: 0.55 }, colorOverLifetime: hidden,
+    bursts: [{ time: 0, count: 2 }], shape: { type: 'sphere', radius: 0.55 }, colorOverLifetime: hidden,
     subEmitters: [{ trigger: 'birth', emitter: `mote${k}_ol` }, { trigger: 'birth', emitter: `mote${k}` }], render: bill('puff', 0),
   }),
   em({
@@ -132,13 +132,13 @@ const motes: Emitter[] = MOTE_V.flatMap((v, k) => [
 
 // ---- Proc (each tick): the green pulse.
 const tick: Emitter[] = [
-  ...ringPair('tick_ring', 2.5, 0.45, [[0, 0.2], [0.3, 0.85], [1, 1.05]], 5),
+  ...ringPair('tick_ring', 2.3, 0.62, [[0, 0.3], [0.25, 0.75], [0.6, 0.95], [1, 1.05]], 5),
   em({
-    id: 'tick_flash_back', sub: true, lifetime: 0.22, size: 0.78, maxParticles: 1, bursts: [{ time: 0, count: 1 }], rotation: 45,
+    id: 'tick_flash_back', sub: true, lifetime: 0.22, size: 0.42, maxParticles: 1, bursts: [{ time: 0, count: 1 }], rotation: 45,
     colorOverLifetime: flatC(P[0]), sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [0.6, 0.8], [1, 0]], render: bill('star', 7),
   }),
   em({
-    id: 'tick_flash', sub: true, lifetime: 0.22, size: 0.6, maxParticles: 1, bursts: [{ time: 0, count: 1 }], rotation: 45,
+    id: 'tick_flash', sub: true, lifetime: 0.22, size: 0.32, maxParticles: 1, bursts: [{ time: 0, count: 1 }], rotation: 45,
     colorOverLifetime: bandsAt([[0, P[4], 1], [0.5, P[3], 1]]), sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [0.6, 0.8], [1, 0]], render: bill('star', 8),
   }),
   em({
@@ -166,8 +166,7 @@ export default defineEffect({
   duration: END,
   seed: 1,
   phases: [
-    { name: 'intro', start: 0, end: INTRO },
-    { name: 'loop', start: INTRO, end: LOOP_END },
+    { name: 'loop', start: 0, end: LOOP_END },
     { name: 'outro', start: LOOP_END, end: END },
     { name: 'proc', start: 0, end: 0.6 },
   ],

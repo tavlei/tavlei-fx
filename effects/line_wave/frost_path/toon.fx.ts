@@ -52,13 +52,15 @@ const SHARD_SIZE: [number, number][] = [[0, 0.2], [0.08, 1.2], [0.18, 1], [0.78,
 
 /** textures/toon/frost_shard.png: a cluster of three crystal shards, base at the bottom edge. */
 const SHARD = { file: 'textures/toon/frost_shard.png' } as const;
-type Shard = { life: number; rot: number; size: number; t: number; a: { v0: number; g: number } };
+/** The end crystals: hold, then sink back into the ice over the last three frames (never drop out in one step). */
+const TIP_SIZE: [number, number][] = [[0, 0.2], [0.08, 1.2], [0.18, 1], [0.6, 1], [0.72, 0.82], [0.84, 0.6], [0.93, 0.38], [1, 0.15]];
+type Shard = { life: number; rot: number; size: number; t: number; a: { v0: number; g: number }; curve?: [number, number][] };
 /** One crystal cluster: a dark shell and a pale body (near white on its first frames), both from one centre. */
 const shard = (id: string, s: Shard, maxParticles = 20): Emitter[] => {
   const band = (suffix: string, k: number, g: Gradient): Emitter => sub({
     id: `${id}${suffix}`, lifetime: s.life, size: s.size * k, rotation: s.rot, maxParticles,
     bursts: [{ time: s.t, count: 1 }], velocity: [0, s.a.v0, 0], gravity: s.a.g,
-    colorOverLifetime: g, sizeOverLifetime: SHARD_SIZE,
+    colorOverLifetime: g, sizeOverLifetime: s.curve ?? SHARD_SIZE,
     render: { mode: 'billboard', texture: SHARD, blend: 'alpha', intensity: 1 },
   });
   return [
@@ -114,36 +116,37 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 1.3], [0.2, 1], [1, 1.15]],
     subEmitters: [
       ...spot, 'tip_ring', 'tip_l_o', 'tip_l', 'tip_r_o', 'tip_r', 'tip_c_o', 'tip_c',
-      'tip_flash_back', 'tip_flash',
+      'tip_flash_back', 'tip_flash', 'tip_chips',
     ].map((emitter) => ({ trigger: 'death' as const, emitter })),
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
   }),
   // ---- Each spot: a dark frost patch on the ground (outlives everything) and a pale frost disc over it.
   sub({
-    id: 'frost_back', lifetime: [1.4, 1.5], size: [0.66, 0.74], rotation: [0, 360], maxParticles: 20,
-    colorOverLifetime: bandsAt([[0, p[0], 0.9], [0.62, p[0], 0.65], [0.82, p[0], 0.3], [0.94, p[0], 0]]),
-    sizeOverLifetime: [[0, 0.3], [0.06, 1.08], [0.14, 1], [1, 0.96]],
+    id: 'frost_back', lifetime: [1.35, 1.42], size: [0.66, 0.74], rotation: [0, 360], maxParticles: 20,
+    // Opaque saturated blue (never a see-through dark: that read as grey soot on the light ground); it shrinks away.
+    colorOverLifetime: bandsAt([[0, p[1], 1]]),
+    sizeOverLifetime: [[0, 0.3], [0.06, 1.08], [0.14, 1], [0.66, 0.96], [0.8, 0.78], [0.9, 0.5], [1, 0]],
     render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
   }),
   sub({
-    id: 'frost', lifetime: [1.15, 1.25], size: [0.48, 0.54], rotation: [0, 360], maxParticles: 20,
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.72, p[1], 0.8], [0.88, p[1], 0.35]]),
-    sizeOverLifetime: [[0, 0.3], [0.07, 1.15], [0.16, 1], [0.75, 0.9], [1, 0.55]],
+    id: 'frost', lifetime: [1.2, 1.28], size: [0.48, 0.54], rotation: [0, 360], maxParticles: 20,
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.12, p[3], 1], [0.55, p[2], 1]]),
+    sizeOverLifetime: [[0, 0.3], [0.07, 1.15], [0.16, 1], [0.66, 0.92], [0.8, 0.7], [0.9, 0.42], [1, 0]],
     render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
   }),
   // Frost mist: a pale lobed puff over a dark shell, rising and swelling off the spot.
   sub({
     id: 'mist_o', lifetime: 0.8, size: 0.4, rotation: 20, maxParticles: 20,
     bursts: [{ time: 0.12, count: 1 }], velocity: [0, 0.45, 0],
-    colorOverLifetime: bandsAt([[0, p[1], 0.85], [0.5, p[1], 0.6], [0.78, p[1], 0.25]]),
-    sizeOverLifetime: [[0, 0.25], [0.2, 0.9], [0.7, 1.15], [1, 0.45]],
+    colorOverLifetime: bandsAt([[0, p[1], 1]]),
+    sizeOverLifetime: [[0, 0.25], [0.2, 0.9], [0.6, 1.1], [0.8, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   sub({
     id: 'mist', lifetime: 0.8, size: 0.32, rotation: 20, maxParticles: 20,
     bursts: [{ time: 0.12, count: 1 }], velocity: [0, 0.45, 0],
-    colorOverLifetime: bandsAt([[0, p[3], 0.95], [0.45, p[2], 0.75], [0.78, p[2], 0.3]]),
-    sizeOverLifetime: [[0, 0.25], [0.2, 0.9], [0.7, 1.15], [1, 0.45]],
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.45, p[2], 1]]),
+    sizeOverLifetime: [[0, 0.25], [0.2, 0.9], [0.6, 1.1], [0.8, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   // A crystal cluster per spot: it pops up out of the ice, holds, and sinks back.
@@ -164,9 +167,18 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.2], [0.25, 1.1], [0.5, 1], [1, 1.05]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
   }),
-  ...shard('tip_l', { life: 0.95, rot: 28, size: 0.75, t: 0.03, a: arc(0.47, 0.3) }, 1),
-  ...shard('tip_r', { life: 0.95, rot: -28, size: 0.75, t: 0.05, a: arc(0.47, 0.3) }, 1),
-  ...shard('tip_c', { life: 1.05, rot: 0, size: 1.05, t: 0, a: arc(0.52, 0.44) }, 1),
+  ...shard('tip_l', { life: 1.12, rot: 28, size: 0.75, t: 0.03, a: arc(0.56, 0.3), curve: TIP_SIZE }, 1),
+  ...shard('tip_r', { life: 1.12, rot: -28, size: 0.75, t: 0.05, a: arc(0.56, 0.3), curve: TIP_SIZE }, 1),
+  ...shard('tip_c', { life: 1.22, rot: 0, size: 1.05, t: 0, a: arc(0.61, 0.44), curve: TIP_SIZE }, 1),
+  // As the end crystals sink, ice chips snap off them and fall (pale chips with a blue last band).
+  sub({
+    id: 'tip_chips', lifetime: [0.3, 0.4], size: [0.1, 0.14], speed: [1.0, 1.6], rotation: [0, 72], maxParticles: 8,
+    bursts: [{ time: 0.8, count: 4 }, { time: 0.95, count: 3 }], shape: { type: 'sphere', radius: 0.25 },
+    velocity: [0, 1.4, 0], gravity: 7,
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 1]]),
+    sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.3, 1], [0.8, 0.9], [1, 0.2]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+  }),
   sub({
     id: 'tip_flash_back', lifetime: 0.14, size: 1.5, rotation: 15,
     colorOverLifetime: bandsAt([[0, p[1], 1], [0.5, p[1], 0.8]]),

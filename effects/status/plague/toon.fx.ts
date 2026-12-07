@@ -3,7 +3,9 @@
 // lobed puffs roll out in five directions as if to spread, and spores are flung off. Loop: green spores drift slowly up
 // and round the body (a pale-green dot on a dark outline dot, popping in and shrinking out), a sparse ring of outlined
 // miasma puffs hangs low round the waist, and a few olive flies buzz round the body on fast noise. Outro (the plague
-// ends): a last spore puff, the miasma rides up and off and the flies scatter. Alpha-blended flat bands with dark outer
+// ends): a last spore puff, the miasma rides up and off and the flies scatter. The main shape is a held plague cloud of
+// three outlined lobes at the chest (pale core = brightest value), full size from frame 1 and held through the outro, so
+// the loop reads as one shape and f12 matches f1. Alpha-blended flat bands with dark outer
 // bands, so it reads on light and dark backgrounds. Numbers are art, tuned by eye on the factory renders; none is a
 // target.
 import { carry, type Vec3 } from '../../../spec/src/bands';
@@ -19,8 +21,8 @@ function mute(hex: string, k: number): string {
 /** taxonomy/element.yaml poison ramp, dark to light; the outline lifted off near-black, the middle bands muted. */
 const P = ['#2a4a10', '#3f7a14', '#8cd41f', '#d2f060', '#fafde0'].map((c, i) => (i > 0 && i < 4 ? mute(c, 0.35) : c)) as
   [string, string, string, string, string];
-/** Miasma body: duller than the spores. */
-const GAS = mute('#6e9a3a', 0.4);
+/** Miasma body: a mid green, a step under the cloud body. */
+const GAS = mute('#5a9a22', 0.3);
 /** Flies: a mid olive, dark enough for the light background, light enough for the dark one. */
 const FLY = '#5a682a';
 
@@ -65,12 +67,12 @@ const spores = (phase: 'loop' | 'outro'): Emitter[] => SPORE_V.flatMap((v, k) =>
   return [
     em({
       id: `spore_seed${tag}`, phase, loop: phase === 'loop', lifetime: 0.1, size: 0.01, maxParticles: 4,
-      rate: phase === 'loop' ? 2 : 0, bursts: [{ time: 0.12 * k, count: phase === 'loop' ? 2 : 2 }], shape: { type: 'sphere', radius: 0.6 },
+      rate: phase === 'loop' ? 1 : 0, bursts: [{ time: 0.12 * k, count: 1 }], shape: { type: 'sphere', radius: 0.6 },
       colorOverLifetime: hidden, subEmitters: [{ trigger: 'birth', emitter: `spore${tag}_ol` }, { trigger: 'birth', emitter: `spore${tag}` }],
       render: bill('puff', 0),
     }),
-    band('ol', 0.13, flatC(P[0]), 3),
-    em({ ...band('', 0.085, bandsAt([[0, P[4], 1], [0.2, P[3], 1]]), 4), id: `spore${tag}` }),
+    band('ol', 0.17, flatC(P[0]), 3),
+    em({ ...band('', 0.11, bandsAt([[0, P[3], 1], [0.3, P[2], 1]]), 4), id: `spore${tag}` }),
   ];
 });
 
@@ -100,10 +102,10 @@ const miasma = (phase: 'loop' | 'outro'): Emitter[] => {
 /** Flies: olive specks buzzing round the body on fast noise; they pop in and shrink away. */
 const flies = (phase: 'loop' | 'outro'): Emitter => em({
   id: phase === 'loop' ? 'flies' : 'flies_out', phase, loop: phase === 'loop', lifetime: phase === 'loop' ? [0.9, 1.1] : [0.4, 0.5],
-  size: [0.08, 0.095], maxParticles: 8, rate: phase === 'loop' ? 5 : 0, bursts: [{ time: 0, count: phase === 'loop' ? 3 : 4 }],
+  size: [0.1, 0.115], maxParticles: 4, rate: phase === 'loop' ? 2 : 0, bursts: [{ time: 0, count: 2 }],
   speed: phase === 'loop' ? [0.3, 0.6] : [1.5, 2.2], shape: { type: 'sphere', radius: 0.6 },
   noise: { strength: 0.35, frequency: 5, scrollSpeed: 3, octaves: 1 },
-  colorOverLifetime: flatC(FLY), sizeOverLifetime: [[0, 0], [0.12, 1.2], [0.25, 1], [0.85, 1], [1, 0]], render: bill('disc', 5),
+  colorOverLifetime: flatC(FLY), sizeOverLifetime: [[0, 0.3], [0.15, 1.2], [0.3, 1], [0.75, 1], [0.88, 0.6], [1, 0]], render: bill('disc', 5),
 });
 
 // ---- The spore puff (proc on start or spread; again in the outro on the end).
@@ -125,17 +127,52 @@ const burst = (tag: string): Emitter[] => {
       velocity: [v[0] * 1.1, v[1] * 1.1, v[2]], rotation: 70 * k, colorOverLifetime: g, sizeOverLifetime: PUFF_SIZE, render: bill('puff', order),
     }))));
   parts.push(em({
-    id: `fling${tag}`, sub: true, lifetime: [0.45, 0.6], size: [0.08, 0.1], maxParticles: 10, bursts: [{ time: 0, count: 8 }],
+    id: `fling${tag}`, sub: true, lifetime: [0.45, 0.6], size: [0.08, 0.1], maxParticles: 10, bursts: [{ time: 0, count: 5 }],
     speed: [1.4, 2.0], shape: { type: 'sphere', radius: 0.15 }, gravity: 1,
-    colorOverLifetime: bandsAt([[0, P[4], 1], [0.3, P[3], 1]]), sizeOverLifetime: [[0, 0.4], [0.12, 1.2], [0.3, 1], [0.8, 0.8], [1, 0]],
+    colorOverLifetime: bandsAt([[0, P[3], 1], [0.4, P[2], 1]]), sizeOverLifetime: [[0, 0.4], [0.12, 1.2], [0.3, 1], [0.8, 0.8], [1, 0]],
     render: bill('star', 6),
   }));
   return parts;
 };
+// ---- The held plague cloud: the main shape. Three lobed puffs at the chest, each three nested bands (dark outline,
+// green body, pale core: the brightest value of the effect), born at t = 0 at full size and renewed under itself each
+// loop cycle, each breathing slowly on its own beat. An outro copy holds it on after loop end and shrinks away only in
+// its last ~13% of life, after the last sampled frame, so f12 still sits on the full cloud and matches f1.
+/** Loop copies: one per loop cycle, a hair longer than the cycle so the next copy is under it before it goes (the
+ * cloud never blinks at the seam, also when the loop repeats). Breath period LOOP / 2, so the swap lands in phase. */
+const CLOUD_LIFE = LOOP + 0.06;
+const BREATH = LOOP / 2;
+const LOBES: { at: Vec3; size: number; beat: number }[] = [
+  { at: [-0.2, 0.22, 0.12], size: 0.5, beat: 0 },
+  { at: [0.21, 0.27, 0.12], size: 0.46, beat: 2.1 },
+  { at: [0, 0.48, 0.14], size: 0.42, beat: 4.2 },
+];
+const breathe = (beat: number, life: number, shrink: boolean): Curve => {
+  const c: Curve = [];
+  const last = shrink ? 0.87 : 1;
+  for (let f = 0; f <= last + 1e-9; f += 0.03) c.push([f, 1 + 0.05 * Math.sin((2 * Math.PI * f * life) / BREATH + beat)]);
+  if (shrink) c.push([0.94, 0.55], [1, 0]);
+  else if (c[c.length - 1]![0] < 1) c.push([1, 1 + 0.05 * Math.sin((2 * Math.PI * life) / BREATH + beat)]);
+  return c;
+};
+/** The lobes for one phase; the outro set takes over at loop end (same look, same place) so the cloud holds on. */
+const cloudSet = (tag: string, life: number, shrink: boolean): Emitter[] => LOBES.flatMap(({ size, beat }, k) =>
+  ([['ol', 1.2, flatC(P[0]), 1], ['body', 1, flatC(P[2]), 2], ['hi', 0.5, flatC(P[3]), 3]] as const).map(([part, m, g, order]) => em({
+    id: `lobe${tag}${k}_${part}`, sub: true, lifetime: life, size: size * m, maxParticles: 2, bursts: [{ time: 0, count: 1 }],
+    rotation: 40 * k, colorOverLifetime: g, sizeOverLifetime: breathe(beat, life, shrink), render: bill('puff', order),
+  })));
+const cloud = cloudSet('', CLOUD_LIFE, false);
+const cloudOut = cloudSet('_out', END - LOOP + 0.3, true);
 const procBurst = burst('');
 const endBurst = burst('_end');
 
 const emitters: Emitter[] = [
+  ...LOBES.map(({ at }, k) => carrier(`lobe_seed${k}`, at, cloud.filter((e) => e.id.startsWith(`lobe${k}_`)).map((e) => e.id),
+    { phase: 'loop', loop: true, bursts: [{ time: 0, count: 1 }], maxParticles: 2 })),
+  ...LOBES.map(({ at }, k) => carrier(`lobe_seed_out${k}`, at, cloudOut.filter((e) => e.id.startsWith(`lobe_out${k}_`)).map((e) => e.id),
+    { phase: 'outro', bursts: [{ time: 0, count: 1 }], maxParticles: 1 })),
+  ...cloud,
+  ...cloudOut,
   carrier('puff_seed', CHEST, procBurst.map((e) => e.id), { phase: 'proc', bursts: [{ time: 0, count: 1 }], maxParticles: 1 }),
   carrier('end_seed', CHEST, endBurst.map((e) => e.id), { phase: 'outro', bursts: [{ time: 0, count: 1 }], maxParticles: 1 }),
   ...miasma('loop'),

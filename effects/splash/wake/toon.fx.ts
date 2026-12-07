@@ -25,23 +25,28 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 
 const ANT = 0.14;
 const TRAVEL = 1.0;
-const END = 2.2;
+const END = 2.0;
 const PHASES: { name: PhaseName; start: number; end: number }[] = [
   { name: 'anticipation', start: 0, end: ANT },
   { name: 'travel', start: ANT, end: ANT + TRAVEL },
   { name: 'impact', start: ANT + TRAVEL, end: ANT + TRAVEL + 0.12 },
-  { name: 'linger', start: ANT + TRAVEL + 0.12, end: 1.65 },
-  { name: 'dissipation', start: 1.65, end: END },
+  { name: 'linger', start: ANT + TRAVEL + 0.12, end: 1.6 },
+  { name: 'dissipation', start: 1.6, end: END },
 ];
 
-/** Sideways speed of the arms (m/s); with the boat at 2 m/s the V opens at about 25 degrees each side. */
-const SIDE = 0.95;
-const ARM_LIFE = 1.0;
+/** Sideways speed of the arms (m/s); with the boat at 2 m/s the V opens at about 28 degrees each side. */
+const SIDE = 1.05;
+/** Short enough that the V shortens toward the bow (oldest lobes first) while the bow still holds it together. */
+const ARM_LIFE = 0.7;
 const ARM_RATE = 34;
-const ARM_SIZE: [number, number][] = [[0, 0.25], [0.08, 1.2], [0.16, 1], [0.6, 1.05], [0.85, 0.6], [1, 0]];
+const ARM_SIZE: [number, number][] = [[0, 0.25], [0.08, 1.2], [0.16, 1], [0.55, 1.05], [0.75, 0.75], [0.9, 0.4], [1, 0]];
 
 const G: Record<string, Gradient> = {
-  ripple: bandsAt([[0, p[3], 0.9], [0.4, p[2], 0.8], [0.75, p[2], 0.4]]),
+  // Rings: a mid-blue body over a dark blue ring a size up (an outline), both thinning by alpha steps, so they hold on
+  // the light ground too.
+  ripple_back: bandsAt([[0, p[1], 1], [0.45, p[1], 0.75], [0.75, p[1], 0.45]]),
+  ripple: bandsAt([[0, p[3], 1], [0.45, p[2], 0.85], [0.75, p[2], 0.5]]),
+  ring_back: bandsAt([[0, p[0], 1], [0.5, p[1], 0.8], [0.75, p[1], 0.45]]),
   churn_back: bandsAt([[0, p[1], 1]]),
   churn: bandsAt([[0, p[3], 1], [0.55, p[2], 1]]),
   arm_back: bandsAt([[0, p[1], 1]]),
@@ -49,8 +54,8 @@ const G: Record<string, Gradient> = {
   spray: bandsAt([[0, p[2], 1], [0.6, p[1], 1]]),
   bow_back: bandsAt([[0, p[1], 1]]),
   bow: bandsAt([[0, p[4], 1], [0.82, p[3], 1]]),
-  stop_ring: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 0.7]]),
-  start_ring: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 0.7]]),
+  stop_ring: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.5, p[2], 0.8], [0.75, p[2], 0.45]]),
+  start_ring: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.5, p[2], 0.8], [0.75, p[2], 0.45]]),
 };
 
 const hz = (texture: 'puff' | 'ring_hard', order: number): Emitter['render'] => ({ mode: 'horizontal', texture, blend: 'alpha', intensity: 1, order });
@@ -62,24 +67,25 @@ const stream = (id: string, o: { side: number; size: number; life: number; rate:
   rate: o.rate, bursts: [], velocity: [-0.12 - (o.back ?? 0), 0, o.side], sizeOverLifetime: ARM_SIZE, render: hz('puff', o.order),
 });
 
-const BOW_LIFE = TRAVEL + 0.55;
-const BOW_SIZE: [number, number][] = [[0, 0.2], [0.04, 1.2], [0.08, 1], [0.64, 1], [0.7, 1.1], [0.85, 0.7], [1, 0]];
+/** The bow holds until the last arm lobes go, so the V shrinks into it instead of leaving loose slivers. */
+const BOW_LIFE = END - 0.06;
+const BOW_SIZE: [number, number][] = [[0, 0.2], [0.03, 1.2], [0.06, 1], [0.58, 1], [0.62, 1.1], [0.68, 1], [0.84, 0.9], [0.93, 0.55], [1, 0]];
+/** A ring that grows from small and thins away over 3 frames (never full size for one frame only). */
+const RING_SIZE: [number, number][] = [[0, 0.2], [0.3, 0.75], [1, 1.1]];
+/** A ring body over a dark ring a size up that frames it on the light ground. */
+const ring = (id: string, back: string, o: { phase: PhaseName; life: number; size: number; rate: number; burst: number; curve: [number, number][]; max: number }): Emitter[] => [
+  { ...base, id: back, phase: o.phase, maxParticles: o.max, lifetime: o.life, size: o.size * 1.1, rate: o.rate, bursts: [{ time: 0, count: o.burst }],
+    sizeOverLifetime: o.curve, render: hz('ring_hard', -2) },
+  { ...base, id, phase: o.phase, maxParticles: o.max, lifetime: o.life, size: o.size, rate: o.rate, bursts: [{ time: 0, count: o.burst }],
+    sizeOverLifetime: o.curve, render: hz('ring_hard', -1) },
+];
 
 const emitters: Emitter[] = [
   // Ground (order -1): ripple rings spread from the path, a start ring when the bow drops in.
-  {
-    ...base, id: 'ripple', phase: 'travel', maxParticles: 12, lifetime: 0.8, size: 1.3, rate: 7, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.25], [0.5, 0.8], [1, 1]], render: hz('ring_hard', -1),
-  },
-  {
-    ...base, id: 'start_ring', phase: 'anticipation', maxParticles: 1, lifetime: 0.42, size: 1.5, rate: 0, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.2], [0.35, 0.85], [1, 1.05]], render: hz('ring_hard', -1),
-  },
-  {
-    // The stop: the bow surges as the boat halts and throws one last ring.
-    ...base, id: 'stop_ring', phase: 'impact', maxParticles: 1, lifetime: 0.45, size: 1.4, rate: 0, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.2], [0.35, 0.85], [1, 1.05]], render: hz('ring_hard', -1),
-  },
+  ...ring('ripple', 'ripple_back', { phase: 'travel', life: 0.8, size: 1.3, rate: 7, burst: 1, curve: [[0, 0.25], [0.5, 0.8], [1, 1]], max: 12 }),
+  ...ring('start_ring', 'start_ring_back', { phase: 'anticipation', life: 0.7, size: 1.4, rate: 0, burst: 1, curve: RING_SIZE, max: 1 }),
+  // The stop: the bow surges as the boat halts and throws one last ring.
+  ...ring('stop_ring', 'stop_ring_back', { phase: 'impact', life: 0.55, size: 1.4, rate: 0, burst: 1, curve: RING_SIZE, max: 1 }),
   // Shells (order 0): dark blue lobes under the churn and both arms.
   stream('churn_back', { side: 0, size: 0.5, life: 0.8, rate: 18, rot: 30, order: 0, back: 0.1 }),
   stream('arm_back_l', { side: SIDE, size: 0.42, life: ARM_LIFE, rate: ARM_RATE, rot: 0, order: 0 }),
@@ -105,7 +111,7 @@ const emitters: Emitter[] = [
   },
 ];
 
-const baseId = (id: string) => id.replace(/_[lr]$/, '');
+const baseId = (id: string) => id.replace(/_[lr]$/, '').replace(/^(start|stop)_ring_back$/, 'ring_back');
 
 export default defineEffect({
   id: 'splash/wake',

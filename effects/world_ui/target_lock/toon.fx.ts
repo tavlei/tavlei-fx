@@ -2,9 +2,10 @@
 // sides and locks; together they hold the four lock corners. Each bracket is three sides of a square with right-angle
 // corners and arms that taper to points, a muted body over a dark outline shell, facing the camera. Anticipation: the
 // brackets pop in wide, past their size. Close: they slide in together. Lock: they squash past their size with a pale
-// click flash on the first frames, a thin ring snaps out and fades in bands (tech: a hexagon; neutral: a round ring), and
-// a small hexagon pip lights at the centre (tech) or a few clean sparks flick out (neutral). Hold: the brackets sit still
-// and give one small nod. Exit: they pop out a little and shrink away over a dozen frames. Idle tier: small and muted.
+// click flash on the first frames, a bold outlined ring lands wide and snaps inward onto the brackets, then fades in bands
+// (tech: a cyan hexagon; neutral: a round ring), and a hexagon pip (dark rim, cyan band, near-white core: the brightest
+// held value) lights at the centre (tech) or a few clean sparks flick out (neutral). Hold: two small idle pulses. Exit: a
+// small pop, then an even shrink with alpha steps over the last three sampled frames. Idle tier: small and muted.
 // Side rig view. Numbers are art, tuned by eye on the factory renders; none is a target.
 // Placement: unseen carriers (spec/src/bands.ts `carry`) drop each sliding bracket wide out and each resting bracket on
 // its lock point; the slider is aimed with `carry` to land there as the resting one appears (same mesh, so the handover
@@ -76,12 +77,19 @@ const IN_SIZE: Curve = [[0, 0], [0.12, 1.2], [0.3, 1], [1, 1]];
 const lk = (t: number) => (t - T_LOCK) / HOLD;
 const REST_SIZE: Curve = [
   [0, 1.16], [lk(T_LOCK + 0.05), 0.95], [lk(T_LOCK + 0.1), 1.02], [lk(T_LOCK + 0.15), 1],
-  [lk(0.95), 1], [lk(1.0), 1.05], [lk(1.05), 1], [lk(1.52), 1], [lk(1.58), 1.1], [1, 0],
+  [lk(0.72), 1], [lk(0.8), 1.05], [lk(0.88), 1], [lk(1.02), 1], [lk(1.1), 1.05], [lk(1.18), 1],
+  // Exit: a small pop, then an even shrink over the last three sampled frames (with alpha steps in the gradient).
+  [lk(1.25), 1], [lk(1.32), 1.08], [lk(1.45), 0.86], [lk(1.6), 0.62], [lk(1.75), 0.34], [1, 0],
 ];
+/** Exit alpha steps (life fractions of the resting bracket). */
+const FADE1 = lk(1.5);
+const FADE2 = lk(1.65);
 /** The click flash: the first two frames of the resting bracket. */
 const FLASH = 0.035 / HOLD;
 
-const roles = (p: Palette) => ({ ink: p[0], line: mute(p[1], 0.25), body: mute(p[2], 0.35), hi: mute(p[3], 0.3), core: p[4] });
+const roles = (p: Palette) => ({
+  ink: p[0], line: mute(p[1], 0.25), body: mute(p[2], 0.35), hi: mute(p[3], 0.3), core: p[4], cyan: mute(p[2], 0.12),
+});
 
 /** Unseen carrier life (s): it flies from the target to a point and fires its sub emitters there. */
 const CARRY = 0.05;
@@ -125,7 +133,7 @@ const side = ({ sign, rot }: (typeof SIDES)[number], i: number): Emitter[] => {
 const seed: Emitter = {
   id: 'lock_seed', phase: 'anticipation', anchor: 'source', loop: false, maxParticles: 1, lifetime: 0.05, speed: 0,
   size: 0.001, rate: 0, bursts: [{ time: T_LOCK - 0.05, count: 1 }], shape: { type: 'point' }, space: 'local',
-  velocity: carry([0, MID, 0], 0.05), colorOverLifetime: [], subEmitters: ['snap_round', 'snap_hex', 'pip_ink', 'pip', 'sparks'].map((emitter) => ({ trigger: 'death' as const, emitter })),
+  velocity: carry([0, MID, 0], 0.05), colorOverLifetime: [], subEmitters: ['snap_round_ink', 'snap_round', 'snap_hex_ink', 'snap_hex', 'pip_ink', 'pip', 'pip_core', 'sparks'].map((emitter) => ({ trigger: 'death' as const, emitter })),
   render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
 };
 const ring = (id: string, inner: number, outer: number, segments: number, life: number, size: Curve, turn = 0, order = 0): Emitter => ({
@@ -133,18 +141,29 @@ const ring = (id: string, inner: number, outer: number, segments: number, life: 
   bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [], textureSheet: FLAT,
   rotation3d: [90, turn, 0], sizeOverLifetime: size, render: meshRender({ procedural: 'ring', inner, outer, segments }, order),
 });
-const SNAP: Curve = [[0, 0.55], [0.3, 1.05], [1, 1.2]];
-/** Centre pip (tech): steps in on the lock, holds, steps out with the brackets. */
+/** Snap ring: lands wide on the lock and snaps inward onto the brackets over ~2 frames, then holds while it fades. */
+const SNAP: Curve = [[0, 1.55], [0.35, 1], [0.5, 0.97], [1, 0.95]];
+const SNAP_LIFE = 0.46;
+/** Centre pip: steps in on the lock, holds, steps out with the brackets. */
 const PIP_LIFE = HOLD - 0.02;
 const pk = (t: number) => (t - T_LOCK) / PIP_LIFE;
-const PIP: Curve = [[0, 0.3], [pk(T_LOCK + 0.05), 1.2], [pk(T_LOCK + 0.1), 1], [pk(1.52), 1], [pk(1.58), 1.1], [1, 0]];
+const PIP: Curve = [
+  [0, 0.3], [pk(T_LOCK + 0.05), 1.2], [pk(T_LOCK + 0.1), 1],
+  [pk(0.72), 1], [pk(0.8), 1.12], [pk(0.88), 1], [pk(1.02), 1], [pk(1.1), 1.12], [pk(1.18), 1],
+  [pk(1.32), 1.1], [pk(1.45), 0.86], [pk(1.6), 0.62], [pk(1.75), 0.34], [1, 0],
+];
 
 const extras: Emitter[] = [
   seed,
-  ring('snap_round', D * 0.66, D * 0.74, 48, 0.36, SNAP, 0, -1),
-  ring('snap_hex', D * 0.66, D * 0.76, 6, 0.36, SNAP, 30, -1),
-  ring('pip_ink', 0.02, 0.15, 6, PIP_LIFE, PIP, 30),
-  ring('pip', 0.045, 0.115, 6, PIP_LIFE, PIP, 30, 1),
+  // Snap rings: a bold band over a dark outline ring a step wider on both sides, so it reads on light and dark.
+  ring('snap_round_ink', D * 0.64, D * 0.82, 48, SNAP_LIFE, SNAP, 0, -2),
+  ring('snap_round', D * 0.68, D * 0.78, 48, SNAP_LIFE, SNAP, 0, -1),
+  ring('snap_hex_ink', D * 0.6, D * 0.86, 6, SNAP_LIFE, SNAP, 30, -2),
+  ring('snap_hex', D * 0.64, D * 0.82, 6, SNAP_LIFE, SNAP, 30, -1),
+  // Centre pip: a dark hexagon, a cyan (neutral: grey) band and a near-white core, the brightest held value.
+  ring('pip_ink', 0, 0.2, 6, PIP_LIFE, PIP, 30),
+  ring('pip', 0, 0.155, 6, PIP_LIFE, PIP, 30, 1),
+  ring('pip_core', 0, 0.085, 6, PIP_LIFE, PIP, 30, 2),
   {
     // Clean sparks (neutral): a few short streaks jump up off the snap ring on the lock.
     id: 'sparks', sub: true, anchor: 'source', loop: false, maxParticles: 6, lifetime: [0.26, 0.32],
@@ -162,10 +181,14 @@ const look = (el: El): Record<string, Gradient> => {
   const only = (want: El, g: Gradient) => (el === want ? g : hidden(g));
   const g: Record<string, Gradient> = {
     lock_seed: bandsAt([[0, c.core, 0]]),
-    snap_round: only('neutral', bandsAt([[0, c.core, 1], [0.2, c.body, 1], [0.5, c.line, 0.7], [0.8, c.line, 0.3]])),
-    snap_hex: only('tech', bandsAt([[0, c.core, 1], [0.2, c.body, 1], [0.5, c.line, 0.7], [0.8, c.line, 0.3]])),
-    pip_ink: only('tech', bandsAt([[0, c.ink, 0.9]])),
-    pip: only('tech', bandsAt([[0, c.core, 1], [FLASH * 2, c.hi, 1]])),
+    snap_round_ink: only('neutral', bandsAt([[0, c.ink, 1], [0.55, c.ink, 0.6], [0.8, c.ink, 0.25]])),
+    snap_round: only('neutral', bandsAt([[0, c.body, 1], [0.3, c.line, 1], [0.55, c.line, 0.6], [0.8, c.line, 0.25]])),
+    snap_hex_ink: only('tech', bandsAt([[0, c.ink, 1], [0.55, c.ink, 0.6], [0.8, c.ink, 0.25]])),
+    snap_hex: only('tech', bandsAt([[0, c.core, 1], [0.05, c.cyan, 1], [0.55, c.cyan, 0.6], [0.8, c.cyan, 0.25]])),
+    // The pip in both looks: the held near-white core is the brightest value (neutral: on a grey band, dark rim).
+    pip_ink: bandsAt([[0, c.ink, 1]]),
+    pip: bandsAt([[0, c.core, 1], [FLASH * 2, el === 'tech' ? c.cyan : c.body, 1]]),
+    pip_core: bandsAt([[0, c.core, 1]]),
     sparks: only('neutral', bandsAt([[0, c.hi, 1], [0.3, c.body, 1], [0.65, c.line, 0.8]])),
   };
   SIDES.forEach((_, i) => {
@@ -173,15 +196,15 @@ const look = (el: El): Record<string, Gradient> => {
     g[`go_rest${i}`] = bandsAt([[0, c.core, 0]]);
     g[`in_ink${i}`] = bandsAt([[0, c.ink, 0.9]]);
     g[`in${i}`] = bandsAt([[0, c.body, 1]]);
-    g[`ink${i}`] = bandsAt([[0, c.ink, 0.9]]);
-    g[`br${i}`] = bandsAt([[0, c.core, 1], [FLASH, c.hi, 1], [FLASH * 2.5, c.body, 1]]);
+    g[`ink${i}`] = bandsAt([[0, c.ink, 0.9], [FADE1, c.ink, 0.7], [FADE2, c.ink, 0.45]]);
+    g[`br${i}`] = bandsAt([[0, c.core, 1], [FLASH, c.body, 1], [FADE1, c.body, 0.75], [FADE2, c.body, 0.5]]);
   });
   return g;
 };
 
 const ELEMENTS = { tech: look('tech'), neutral: look('neutral') };
 // Back to front: the seed and the snap rings, the brackets (shells, then bodies by order), the pip and sparks on top.
-const emitters: Emitter[] = [extras[0]!, extras[1]!, extras[2]!, ...SIDES.flatMap(side), ...extras.slice(3)];
+const emitters: Emitter[] = [...extras.slice(0, 5), ...SIDES.flatMap(side), ...extras.slice(5)];
 
 export default defineEffect({
   id: 'world_ui/target_lock',
