@@ -126,7 +126,8 @@ const chunkEmitters = (p: Palette): Emitter[] => CHUNKS.flatMap(([v, rot, size],
   id: `chunk${k}${sfx}`, sub: true, lifetime: 0.75, size: sfx ? size + CHUNK_OUT : size, maxParticles: 3, velocity: v, gravity: 16,
   rotation: rot, collision: { plane: 'ground', bounce: 0.35, dampen: 0.5, lifetimeLoss: 0 }, textureSheet: FLAT,
   colorOverLifetime: sfx ? bandsAt([[0, p[0], 1]]) : bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]]),
-  sizeOverLifetime: [[0, 1], [0.65, 1], [1, 0]],
+  // No shrink to specks: the chips hold their size and end at 85% of life, before the far ones get small on screen.
+  sizeOverLifetime: [[0, 1], [0.7, 1], [0.85, 0.85], [0.86, 0]],
   render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: sfx ? 4 : 5 },
 })));
 const CHUNK_IDS = CHUNKS.flatMap((_, k) => [`chunk${k}_o`, `chunk${k}`]);
@@ -199,11 +200,12 @@ const build = (p: Palette, d: Dust): Emitter[] => [
   // shadow cloud behind mid puffs), one alpha each, below the chunks in value; they shrink away rather than fade.
   ...([['blow_back', [0.6, 0.72], d[0]], ['blow', [0.46, 0.56], d[1]]] as const).map(([id, size, c]) => em({
     id, phase: 'linger', lifetime: [0.5, 0.6], size: [size[0], size[1]], maxParticles: 8,
-    bursts: [0.3, 0.44, 0.58].map((time) => ({ time, count: id === 'blow' ? 2 : 1 })),
+    bursts: [0.28, 0.4, 0.52].map((time) => ({ time, count: id === 'blow' ? 2 : 1 })),
     shape: { type: 'sphere', radius: 0.3 }, velocity: [1.5, 0.45, 0], speed: [0.1, 0.3], rotation: [0, 360],
     noise: { strength: 0.5, frequency: 1.2, scrollSpeed: 0.6, octaves: 1 },
-    colorOverLifetime: bandsAt([[0, c, 1]]),
-    sizeOverLifetime: [[0, 0.3], [0.25, 1], [0.75, 1.15], [1, 0]],
+    // Over the last frames each puff shrinks to ~40% and its alpha steps down, so the smoke thins out, not cuts.
+    colorOverLifetime: bandsAt([[0, c, 1], [0.7, c, 0.6], [0.85, c, 0.3]]),
+    sizeOverLifetime: [[0, 0.3], [0.25, 1], [0.6, 1.1], [0.85, 0.6], [1, 0.4]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: id === 'blow' ? 0 : -1 },
   })),
   // A few grit specks lift with the wind and fall.

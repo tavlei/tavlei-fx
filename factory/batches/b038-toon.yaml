@@ -255,7 +255,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 7.90% on light vs 8.68% on dark (need >=
+      - detail: "peak frame_05.png: coverage 8.54% on light vs 9.51% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -263,9 +263,9 @@ jobs:
     key:
       id: heal/potion
       style: toon
-    renderedHash: 1460431385677afeb8f53d36e7e090ea9eb67eb7232b5af46b4df3df9fe6d963
+    renderedHash: 313feb53a56cf0bc345aec6cdefa9e7788984286e7e93697f6fd456f8b2f27ab
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - spawn/dig_out:earth:toon:basic
     checks:
@@ -328,8 +328,8 @@ jobs:
     key:
       id: death/crumble
       style: toon
-    renderedHash: c7a8d9c1a0c27a548f899176cdf1d71499c4a4d466463fadaf903207e387d3f0
+    renderedHash: 7e7e9cbcc18f7d64e189cfdefec214188aa33c621c3c2234c5eed4b079cafe66
     rounds: 2
-    state: briefed
+    state: critic
 localFilter: on
 style: toon

@@ -57,9 +57,10 @@ const build = (el: El): Emitter[] => {
   const HOLD_TIMES = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6];
   return [
     // ---- Ground ring and waist ring.
-    ...([['ground_back', 2.7, bandsAt([[0, ol, 1], [0.5, ol, 0.75], [0.8, ol, 0.25]])], ['ground', 2.55, bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.6, p[2], 0.7], [0.8, p[2], 0.35]])]] as const).map(
+    // The ground ring outlives the waist ring: it keeps expanding (~15%) while its alpha steps down over ~3 frames.
+    ...([['ground_back', 2.7, bandsAt([[0, ol, 1], [0.55, ol, 0.7], [0.72, ol, 0.4], [0.86, ol, 0.15]])], ['ground', 2.55, bandsAt([[0, p[3], 1], [0.25, p[2], 1], [0.6, p[2], 0.55], [0.8, p[2], 0.2]])]] as const).map(
       ([id, size, c]) => em({
-        id, phase: 'impact', lifetime: 0.6, size, colorOverLifetime: c, sizeOverLifetime: [[0, 0.3], [0.3, 0.85], [1, 1]],
+        id, phase: 'impact', lifetime: 0.82, size, colorOverLifetime: c, sizeOverLifetime: [[0, 0.3], [0.25, 0.85], [0.55, 1], [1, 1.15]],
         render: FLATR('ring_hard', -1),
       })),
     carrier('waist_seed', 'impact', [0.02], [0, 0.7], ['waist_back', 'waist']),
@@ -84,26 +85,21 @@ const build = (el: El): Emitter[] => {
       sizeOverLifetime: [[0, 0.3], [0.2, 1.15], [0.6, 0.8], [1, 0]], render: R('star', 8),
     }),
     // ---- Hold: bubbles and sparkles rise round the body, with the flavour.
-    carrier('rise_seed', 'hold', HOLD_TIMES, [0, 0.35], ['wisp_back', 'wisp', 'bubble', 'sparkle', 'nature_leaf', 'nature_spore', 'water_drop']),
-    // The core of the heal: lobed puffs rise up the body, a near-white-green inner band over a mid-green backing so it
-    // reads on light ground too. The brightest value of the effect.
-    em({
-      id: 'wisp_back', sub: true, maxParticles: 16, lifetime: [0.55, 0.7], size: [0.55, 0.7], speed: [0.05, 0.1], rotation: [0, 360],
-      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.2 }, velocity: [0, 1.2, 0],
-      colorOverLifetime: bandsAt([[0, p[2], 0.85], [0.55, p[2], 0.6], [0.8, p[2], 0.3]]),
-      sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 0.4]], render: R('puff', 4),
-    }),
-    em({
-      id: 'wisp', sub: true, maxParticles: 16, lifetime: [0.55, 0.7], size: [0.42, 0.55], speed: [0.05, 0.1], rotation: [0, 360],
-      bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.2 }, velocity: [0, 1.2, 0],
-      colorOverLifetime: bandsAt([[0, p[4], 0.95], [0.55, p[3], 0.85], [0.8, p[3], 0.4]]),
-      sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 0.4]], render: R('puff', 5),
-    }),
+    carrier('rise_seed', 'hold', HOLD_TIMES, [0, 0.35], ['wisp_o', 'wisp_back', 'wisp', 'bubble', 'sparkle', 'nature_leaf', 'nature_spore', 'water_drop']),
+    // The core of the heal: lobed puffs rise up the body in one column, three concentric bands on one point (a dark
+    // green outline, a saturated mid green, a near-white-green core) so the cluster keeps its silhouette on light
+    // ground. The core band is the brightest value of the effect.
+    ...([['wisp_o', 0.7, bandsAt([[0, ol, 1], [0.6, ol, 0.8], [0.85, ol, 0.35]]), 3],
+      ['wisp_back', 0.6, bandsAt([[0, p[2], 1], [0.6, p[2], 0.85], [0.85, p[2], 0.4]]), 4],
+      ['wisp', 0.44, bandsAt([[0, p[4], 1], [0.6, p[3], 1], [0.85, p[3], 0.5]]), 5]] as const).map(([id, size, c, order]) => em({
+      id, sub: true, maxParticles: 16, lifetime: 0.62, size, rotation: 30, bursts: [{ time: 0, count: 1 }],
+      velocity: [0, 1.2, 0], colorOverLifetime: c, sizeOverLifetime: [[0, 0.3], [0.25, 1], [1, 0.4]], render: R('puff', order),
+    })),
     em({
       id: 'bubble', sub: true, maxParticles: 10, lifetime: [0.55, 0.75], size: [0.2, 0.28], speed: [0.05, 0.1],
       bursts: [{ time: 0, count: 1 }], shape: { type: 'circle', radius: 0.35 }, velocity: [0, 1.9, 0],
       noise: { strength: 0.15, frequency: 2, scrollSpeed: 1, octaves: 1 },
-      colorOverLifetime: bandsAt([[0, p[3], 0.7], [0.55, p[2], 0.55]]), sizeOverLifetime: BUBBLE, render: R('ring_hard', 6),
+      colorOverLifetime: bandsAt([[0, p[4], 0.42], [0.55, p[3], 0.33]]), sizeOverLifetime: BUBBLE, render: R('ring_hard', 6),
     }),
     em({
       id: 'sparkle', sub: true, maxParticles: 8, lifetime: [0.45, 0.6], size: [0.28, 0.36], speed: [0.05, 0.15], rotation: 45,
