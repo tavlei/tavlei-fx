@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:01:41.452Z",
+  "critic": "opus",
+  "fxHash": "5d383d78536aa7908ce81038339d464074a3ce87968d5b7c517d0a5237016795",
+  "key": {
+    "id": "sky_strike/arrow_rain",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/arrow_rain",
+    "fixes": [
+      {
+        "change": "the telegraph is dark-red blobs nearly invisible on dark (frames 2-5) and pale pink on light; use a bright banded ground marker",
+        "criterion": "readability",
+        "layer": "anticipation"
+      },
+      {
+        "change": "arrows hang mid-air above the smoke on frame 8 and puffs float as loose confetti on frames 11-12; make arrows stick in the ground and keep smoke grounded",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "impact smoke is a flat salmon/pink mass (frames 9-10) with no value order; darken outros and keep one hue",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Arrow volley is legible at peak (frames 6-7) on both backgrounds, but the telegraph puffs are low-contrast mud on dark and pale pink on light (frames 2-5). Arrows hang in the air over the smoke on frame 8, frame 7 is cluttered, and the smoke ends as scattered floating confetti puffs (frames 11-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

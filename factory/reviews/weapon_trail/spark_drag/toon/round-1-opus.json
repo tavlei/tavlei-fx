@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:01:47.221Z",
+  "critic": "opus",
+  "fxHash": "b619852cc73fb21fa878839038b098b4a9fabd07a188629dd913fb03931c2db5",
+  "key": {
+    "id": "weapon_trail/spark_drag",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/spark_drag",
+    "fixes": [
+      {
+        "change": "spark streak clusters hang mid-air after the drag passes (frames 10-11, clusters at upper left with nothing below); let them fall under gravity and die before frame 10",
+        "criterion": "technical",
+        "layer": "sparks"
+      },
+      {
+        "change": "frames 1-2 are a single small star; start the ground scrape and spark fan by frame 2 and make the scrape contact line larger",
+        "criterion": "readability",
+        "layer": null
+      },
+      {
+        "change": "the leaf-shaped flame on frames 3 and 7 pops in and out for one frame; hold it 2-3 frames or drop it",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Spark fan and ground lick read on both backgrounds at peak (frames 6-8). But frames 1-2 are just a small star, the leaf flame pops in for single frames (3, 7), and spark streak clusters hang in mid-air after the drag (frames 10-11). The effect stays small in the frame and the drag has no sense of contact weight.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

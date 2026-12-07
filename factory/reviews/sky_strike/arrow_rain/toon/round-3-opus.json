@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:56:53.537Z",
+  "critic": "opus",
+  "fxHash": "fd5f7fa27c58ac1de0ffb9f01cb69d0c0f62717622adf14a1a092d3d2f5c671c",
+  "key": {
+    "id": "sky_strike/arrow_rain",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/arrow_rain",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Fixed: the smoke is flat-banded now and breaks into shrinking puffs (frames 9-12), and arrows stay stuck in the ground through frame 11. The outlined ring telegraph (frames 1-5) and the volley (frames 6-8) read clearly on both backgrounds. Frame 7 is still busy.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:47:17.196Z",
+  "critic": "opus",
+  "fxHash": "8dbe99920476ff28f89e511fc114fe7de79a15d77d0c49192d1ae4f537d2332e",
+  "key": {
+    "id": "aura/wisps",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/wisps",
+    "fixes": [
+      {
+        "change": "Loop: frame 12 collapses the ground ring to a tiny ellipse and frame 1 starts small, then frame 2 jumps to full size with a one-frame puff cluster. Keep the ring at constant size through the loop (a gentle +/-5% pulse) and remove the frame-2 puff burst from the loop (move it to a one-shot intro, if any).",
+        "criterion": "technical",
+        "layer": "ring + puff burst"
+      },
+      {
+        "change": "Frames 3-11: wisps, puffs and ring are all the same mid purple, so nothing is brightest. Give each wisp a near-white-violet core band (top ~30%) over a saturated mid band and a darker outer band. Delete the soft grey/purple radial glow, which shows as a smooth gradient smudge on the light bg (frames 1, 4-11).",
+        "criterion": "value_colour",
+        "layer": "wisps (leaf/petal flames) and glow"
+      },
+      {
+        "change": "The wisps read as leaves and flowers on stems (frames 4-11). Use teardrop/flame-tongue wisp shapes rising and curling from the ring, with the flower-puff heads replaced by small tapered tips.",
+        "criterion": "readability",
+        "layer": "wisps"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Frame 12 collapses the ring to a small ellipse and frame 2 pops a full-size ring plus a puff cluster, so the loop jumps. Wisps, puffs and ring share one mid-purple value with no bright core (frames 3-11). The soft radial glow shows as a smooth grey gradient on the light bg (frames 1, 4-11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

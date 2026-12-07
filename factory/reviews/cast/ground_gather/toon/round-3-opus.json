@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:56:51.173Z",
+  "critic": "opus",
+  "fxHash": "f25d63966fac33459238d0fef726f609e0a500fd62792d6e2d16b4d1ff0969d5",
+  "key": {
+    "id": "cast/ground_gather",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/ground_gather",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Fixed: rocks and puffs now converge into the shrinking ring through frame 8 instead of vanishing, and on light the ring has a dark outline (frames 1-7). The gather reads (frames 4-8), and the star burst peaks (frames 9-10) on both backgrounds. The frame 12 puffs still scatter wider than the burst.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

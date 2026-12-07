@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:23:17.335Z",
+  "critic": "opus",
+  "fxHash": "313feb53a56cf0bc345aec6cdefa9e7788984286e7e93697f6fd456f8b2f27ab",
+  "key": {
+    "id": "heal/potion",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "heal/potion",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round 2 fixes landed: the ground ring now expands and fades over frames 5-7 instead of popping, and the core puffs have a dark green outline band, so they read on the light bg (frames 7-11). The bubbles are faint and secondary. On the light bg the fading ring at frame 7 shows as a pale grey ghost, minor.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

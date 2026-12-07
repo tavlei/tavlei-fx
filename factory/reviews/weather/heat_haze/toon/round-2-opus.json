@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:16:00.338Z",
+  "critic": "opus",
+  "fxHash": "1373b37b784c82f34e55a0bd9081bd15aaad62f1db26ae1af434afa2b69657e7",
+  "key": {
+    "id": "weather/heat_haze",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/heat_haze",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round 1 fixes landed: bold S-wave haze bands with a near-white core stripe in the base replace the thin worms. Density is even from frame 1 to frame 12, so the loop holds, and it reads on the light bg. The wave shapes are near-identical copies (frames 1-12), so layering is thin but clean.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
