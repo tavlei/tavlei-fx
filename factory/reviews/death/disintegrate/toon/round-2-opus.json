@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:14:46.986Z",
+  "critic": "opus",
+  "fxHash": "24f856fe9b0a34a26e43d851f7133cbaa8035818b71c33e8db4503d236691292",
+  "key": {
+    "id": "death/disintegrate",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/disintegrate",
+    "fixes": [
+      {
+        "change": "Frames 3-6 the shard cloud is dark maroon on the dark background and the only bright parts are loose motes; keep a pale edge band on each shard (pale rim, orange body) until it shrinks, so the disintegrating body is the brightest thing on dark.",
+        "criterion": "value_colour",
+        "layer": "shards"
+      },
+      {
+        "change": "Frame 1 is already a loose column of tiny confetti with no body silhouette; start from a solid outlined body silhouette (1 frame) that cracks into shards in frame 2, so the read is a body breaking apart.",
+        "criterion": "readability",
+        "layer": "shards (frame 1-2)"
+      },
+      {
+        "change": "The shards are concave 4-point stars that read as confetti or leaves (frames 2-6); use angular triangle or quad shards with a hard edge, and shrink them out instead of thinning to slivers (frames 6-8).",
+        "criterion": "style_fidelity",
+        "layer": "shard shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "It is now distinct from death/ash, with no pill or burn holes, but frame 1 is already loose confetti and frames 3-6 are a dark maroon cloud with low value on dark. The shards are concave stars that read as leaves, and they thin to slivers in frames 6-8. On light the cloud reads well (frames 2-6).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

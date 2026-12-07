@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:40:22.788Z",
+  "critic": "opus",
+  "fxHash": "801d02df5c6fcdc09f44619a394cca4f467020726121fc98d75f22002c147011",
+  "key": {
+    "id": "muzzle/bow",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/bow",
+    "fixes": [
+      {
+        "change": "The whole effect spans about 80 px of the 512 px frame at peak (frames 3-5) and silhouette coverage is 0.65%; scale the crescents and puff about 2x so it reads at gameplay distance.",
+        "criterion": "readability",
+        "layer": "all (root scale)"
+      },
+      {
+        "change": "Frames 3-6 are two thin crescents and a tiny puff; add a bright core flash at the nock (frame 2-3) and 3-5 short speed-line sparks along the shot axis, and thicken the crescents to a 2-band fill so they are not near-hairlines.",
+        "criterion": "layering_richness",
+        "layer": "crescent / string snap"
+      },
+      {
+        "change": "Wind variant collapses after frame 6 and is empty by frame 8; extend the outro so crescents shrink out over frames 6-9 instead of vanishing.",
+        "criterion": "timing_weight",
+        "layer": "wind variant crescents"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "Frames 2-5 show a string-snap crescent pair and a small puff, readable in shape but very small and sparse. Frames 7-12 are nearly empty, with only a dim puff in 7-10; on light the puffs are grey specks (frames 7-10). The wind variant is thinner still and gone after frame 7.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

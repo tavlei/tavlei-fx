@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:40:19.767Z",
+  "critic": "opus",
+  "fxHash": "bc781a7c3d6f77c9b0f4e35839af33e49162b2c6cb294698047a715eb42c7335",
+  "key": {
+    "id": "projectile/shuriken",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/shuriken",
+    "fixes": [
+      {
+        "change": "Frame 8 impact is a fat rounded square with concave sides that reads as a square tile; replace it with a 4-point star burst (sharp tips, inner radius <= 0.35 of outer) plus a thin fast ring, so the hit reads as a star, not a square.",
+        "criterion": "readability",
+        "layer": "impact core / flash"
+      },
+      {
+        "change": "Frames 3-7 the grey-brown spin ring is as large as the blade and on light (frames 3-7) it is a pale wash; thin it to about half width and give it a dark outline shell on light so the blade silhouette, not the ring, is the read.",
+        "criterion": "value_colour",
+        "layer": "spin ring"
+      },
+      {
+        "change": "Frame 8 to 9 the core pops from full size to gone; shrink it out over 2 frames instead of cutting.",
+        "criterion": "technical",
+        "layer": "impact core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Flight frames 3-7 read as a spinning star with a bright hub, good on dark and light. The impact in frame 8 is a rounded square block that reads as a tile rather than a hit, and it vanishes in one step by frame 9. Ice matches physical; puffs in frames 10-12 are flat and outlined, fine.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

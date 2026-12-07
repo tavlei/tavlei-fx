@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:40:27.010Z",
+  "critic": "opus",
+  "fxHash": "f24e54b7233cea4ba9954670334f1f9d74a56ba3dc377efdf83a9ed06eaaefeb",
+  "key": {
+    "id": "aura/runes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/runes",
+    "fixes": [
+      {
+        "change": "The orbiting pieces are 4-point stars and swirl coins (frames 2-11), not runes; draw 3-4 distinct bold rune glyphs (angular strokes, one per sprite) with a pale core band.",
+        "criterion": "style_fidelity",
+        "layer": "rune sprites"
+      },
+      {
+        "change": "Runes are dark red-orange with only a tiny pale centre, so the brightest value is a speck (frames 5-10); make the rune body the bright pale band and the outline the dark band; thicken the orbit line, which is near-hairline and pale mauve on light (frames 2-11).",
+        "criterion": "value_colour",
+        "layer": "rune sprites + orbit ring"
+      },
+      {
+        "change": "Frame 12 collapses the orbit to a tiny ellipse and frame 1 restarts from nothing; keep the orbit at full size across the loop seam.",
+        "criterion": "timing_weight",
+        "layer": "orbit (loop)"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6,
+    "notes": "An orbit of four sprites around the body reads as an aura in frames 2-11, but the sprites are stars and coins rather than runes and their brightest value is a small centre. The orbit line is thin, pale mauve on light (frames 2-11), and the loop collapses in frame 12 and restarts from almost nothing in frame 1. Ice matches fire.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
