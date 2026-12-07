@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:50:44.869Z",
+  "critic": "opus",
+  "fxHash": "13dbfae7c94082a309d802d069399af75620d56e3e038ce845a63b9e6b507caa",
+  "key": {
+    "id": "sky_strike/meteor",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/meteor",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The soft smoke plume now rises and spreads (frames 7-10), replacing the rigid heart-shaped plume, and angular rock chips fly out (frames 6-7). The build-up, meteor head and white bloom (frames 1-5) peak cleanly. Minor issues: the smoke clears somewhat fast (frames 10-11), and the dust skirt at the base is faint (frames 6-8).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

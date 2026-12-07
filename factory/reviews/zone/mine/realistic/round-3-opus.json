@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:50:48.075Z",
+  "critic": "opus",
+  "fxHash": "7090004fa24abb1f593bbcb448d545f7a6c42f4d9c111e89328434f46546daab",
+  "key": {
+    "id": "zone/mine",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/mine",
+    "fixes": [
+      {
+        "change": "restore a short, sharp blink on the mine head that lights the dirt around it",
+        "criterion": "value_colour",
+        "layer": "light"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The decal is now neutral scorched dirt, with the element shown only in the cracks and blink (frames 2-11). But the blink has become a faint red crack glow (frames 5-7), so nothing is clearly the brightest point, and on dark the whole mine is small and dim (frames 2-11).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

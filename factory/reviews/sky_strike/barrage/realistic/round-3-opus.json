@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:50:43.799Z",
+  "critic": "opus",
+  "fxHash": "c59d8977892303abc200485f651c65f7b9835b74ce1f484e27cdaa4b13ff54a9",
+  "key": {
+    "id": "sky_strike/barrage",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/barrage",
+    "fixes": [
+      {
+        "change": "merge the round puffs into fewer, larger, irregular, lit smoke masses that vary per hit",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The hits now have bright flashes and small fireballs, so frames 5-6 are a real peak, and the ground smoke no longer appears before any shell lands (frames 1-4). But the smoke afterwards is a cluster of near-identical round cauliflower puffs (frames 7-10), and in the ice element the hits are dark navy balls on the light sheet (frames 5-6).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

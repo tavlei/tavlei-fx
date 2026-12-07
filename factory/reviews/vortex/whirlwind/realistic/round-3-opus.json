@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:50:46.973Z",
+  "critic": "opus",
+  "fxHash": "ee69ac497d875faa541dd132fa58bc7a9b69daac773f28e3ed9590453414c7f1",
+  "key": {
+    "id": "vortex/whirlwind",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/whirlwind",
+    "fixes": [
+      {
+        "change": "organise the dust into a clear rotating column, denser at the rim and narrower at the ground",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "pre-warm so the loop has no empty first frame",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "The bowl surface is gone, but what replaced it is a loose cloud of squiggle wisps with no whirl or funnel silhouette (frames 2-11). On the light sheet it reads as a grey scribble cloud with red smears at the base (frames 2-11), and the loop runs from an empty frame 1 to a collapsed frame 12.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

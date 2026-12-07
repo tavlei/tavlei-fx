@@ -37,8 +37,8 @@ jobs:
       id: cone/spray
       style: realistic
     renderedHash: 72765de9e4b5c743ba617c59edd16a33a42c29d5d1de694784062f93f00c5fbc
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - sky_strike/barrage:fire:realistic:ultimate
       - sky_strike/barrage:ice:realistic:ultimate
@@ -70,8 +70,8 @@ jobs:
       id: sky_strike/barrage
       style: realistic
     renderedHash: c59d8977892303abc200485f651c65f7b9835b74ce1f484e27cdaa4b13ff54a9
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - sky_strike/meteor:fire:realistic:ultimate
       - sky_strike/meteor:ice:realistic:ultimate
@@ -103,8 +103,8 @@ jobs:
       id: sky_strike/meteor
       style: realistic
     renderedHash: 13dbfae7c94082a309d802d069399af75620d56e3e038ce845a63b9e6b507caa
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - vortex/tornado:fire:realistic:damage
       - vortex/tornado:lightning:realistic:damage
@@ -138,8 +138,8 @@ jobs:
       id: vortex/tornado
       style: realistic
     renderedHash: a2fd475b868a91ea68356d01689b7f43f8e89a1a6883a8e033e83b540bc54609
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - vortex/whirlwind:fire:realistic:damage
       - vortex/whirlwind:wind:realistic:damage
@@ -171,8 +171,8 @@ jobs:
       id: vortex/whirlwind
       style: realistic
     renderedHash: ee69ac497d875faa541dd132fa58bc7a9b69daac773f28e3ed9590453414c7f1
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - zone/mine:fire:realistic:defensive
       - zone/mine:ice:realistic:defensive
@@ -202,13 +202,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: zone/mine
       style: realistic
     renderedHash: 7090004fa24abb1f593bbcb448d545f7a6c42f4d9c111e89328434f46546daab
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - zone/puddle:fire:realistic:defensive
       - zone/puddle:ice:realistic:defensive
@@ -243,8 +243,8 @@ jobs:
       id: zone/puddle
       style: realistic
     renderedHash: d388a91403b1c2f335851de222fbcc153451fb728df8f221de21ac835b96ef38
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - zone/surface:fire:realistic:defensive
       - zone/surface:ice:realistic:defensive
@@ -279,8 +279,8 @@ jobs:
       id: zone/surface
       style: realistic
     renderedHash: dae292d9f96de5650dbe30bd6fd1074c17b55e2a90f18169028fbd98732534f9
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - zone/wall:fire:realistic:defensive
       - zone/wall:ice:realistic:defensive
@@ -351,7 +351,7 @@ jobs:
       id: weather/ash
       style: realistic
     renderedHash: 6c27f292c54f3dccc091a2852686c3a989cbf74396f21d67c0b98e2b804fd9a8
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
 localFilter: on
 style: realistic
