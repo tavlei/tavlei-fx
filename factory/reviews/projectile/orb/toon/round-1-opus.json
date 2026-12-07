@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T16:49:41.343Z",
+  "at": "2026-12-07T13:44:02.669Z",
   "critic": "opus",
-  "fxHash": "dacf1ed11de7e729adc2a65bd5b7c2853faf385cb43304cc67103c7b73314930",
+  "fxHash": "f972826d25d0da5d78330f261693c0bc04c84034a46eae45446ed9fbdabfb24c",
   "key": {
     "id": "projectile/orb",
     "style": "toon"
@@ -12,32 +12,32 @@
     "effect_id": "projectile/orb",
     "fixes": [
       {
-        "change": "The impact fireball is full size in frame 8 and gone in frame 9 (only smoke left): shrink-out the fireball over 2-3 frames (8-10) and let the smoke grow underneath it so layers overlap.",
-        "criterion": "timing_weight",
-        "layer": "core"
-      },
-      {
-        "change": "Orb core is 4 perfectly concentric circles and reads as a target (frames 2-7): make the outer band lobed/flickering (3-5 lobes, stepped) and offset the white centre forward along travel.",
+        "change": "Replace the soft blurred fireball head (f3-f7) with a hard-edged banded orb (cream core, orange band, red rim)",
         "criterion": "style_fidelity",
         "layer": "core"
       },
       {
-        "change": "Impact smoke on light has no outline and reads as flat grey blobs (frames 9-11 light): add the dark outline shell via spec/src/bands.ts and shrink-out puffs instead of fading.",
-        "criterion": "technical",
+        "change": "Make the impact smoke (f9-f11) flat-banded alpha puffs instead of blurred red blobs",
+        "criterion": "style_fidelity",
         "layer": "smoke"
+      },
+      {
+        "change": "Scale the orb up so it reads at gameplay distance; on the light bg (f3-f7) it is a small white blob",
+        "criterion": "readability",
+        "layer": "core"
       }
     ],
     "light_bg_ok": true,
-    "mean": 6.5,
-    "notes": "Flight, trail and impact read clearly (frames 1-8) with good outlines on light, but the concentric-ring core looks like a target (frames 2-7). The fireball disappears in one frame between 8 and 9, and the smoke puffs lack outlines on light (frames 9-11).",
+    "mean": 6,
+    "notes": "A small soft fireball with a dotted ember trail arcs right (f3-f7) and bursts into orange streaks (f8-f9), leaving red blobs that fade (f9-f12). The timing reads, but the head is a smooth glowing blob and the smoke is blurred, not toon, and on the light bg the orb turns into a white dot.",
     "round": 1,
     "scores": {
-      "layering_richness": 7,
-      "readability": 7,
-      "style_fidelity": 6,
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
       "technical": 6,
-      "timing_weight": 6,
-      "value_colour": 7
+      "timing_weight": 7,
+      "value_colour": 6
     },
     "style": "toon",
     "style_checks": [
@@ -47,7 +47,7 @@
       },
       {
         "check": "hard edges",
-        "ok": true
+        "ok": false
       },
       {
         "check": "smoke is alpha and flat-banded",
@@ -55,10 +55,18 @@
       },
       {
         "check": "no smooth gradient cores",
-        "ok": true
+        "ok": false
       },
       {
         "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
         "ok": true
       }
     ],

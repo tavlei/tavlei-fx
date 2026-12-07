@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T16:49:40.320Z",
+  "at": "2026-12-07T13:44:02.650Z",
   "critic": "opus",
-  "fxHash": "e95d0fa13f33b69eb285a862a7e9160716fd247206f95c713e39b55e0a086171",
+  "fxHash": "cf168f35137156e36444e48d9bde885a2585f446f116cfcbd94b3304b7a2d05e",
   "key": {
     "id": "pickup/coin",
     "style": "toon"
@@ -12,32 +12,32 @@
     "effect_id": "pickup/coin",
     "fixes": [
       {
-        "change": "Coin edge-on renders as a 1-2 px hairline sliver (frames 5, 11): give the coin a minimum thickness (rim band >= 4 px) or limit the spin so it never goes fully edge-on.",
-        "criterion": "technical",
-        "layer": "coin"
+        "change": "Give the coin a gold palette (yellow body, orange shade band, cream glint); the default renders it flat grey (f1-f12)",
+        "criterion": "value_colour",
+        "layer": "core"
       },
       {
-        "change": "Coin is full size in frame 3 and gone in frame 4: on collect scale it up 1.2x then shrink to 0 over 2-3 frames (frames 3-5) instead of vanishing in one frame; same for its respawn, scale in from 0.",
+        "change": "Add a rising pickup motion or a small burst of coloured sparkle stars after the grab (f3-f6)",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Make the idle spin (f5-f12) show a clear flip so the hold is not a static grey dot",
         "criterion": "timing_weight",
-        "layer": "coin"
-      },
-      {
-        "change": "Orange disc above the coin in frame 3 and the dark-orange ring in frame 2 compete with the coin: drop the stray disc and lift the ring to the light-gold band so the coin stays the brightest shape.",
-        "criterion": "readability",
-        "layer": "ring"
+        "layer": "core"
       }
     ],
     "light_bg_ok": true,
-    "mean": 6.7,
-    "notes": "Collect burst (frames 1-4) and idle spin (frames 6-12) read as a coin pickup on both backgrounds. But the coin vanishes in one frame (3 to 4) and spins to a hairline sliver (frames 5, 11).",
+    "mean": 6.2,
+    "notes": "A hard-edged coin icon with a ring pop and sparkle stars (f1-f4) shrinks to a small spinning disc that holds to f12; the toon shape language is right and it reads on both backgrounds. The default element is entirely grey, so it does not read as a coin pickup, and after f4 nothing happens but a tiny spin.",
     "round": 1,
     "scores": {
-      "layering_richness": 7,
+      "layering_richness": 5,
       "readability": 7,
       "style_fidelity": 7,
-      "technical": 6,
+      "technical": 7,
       "timing_weight": 6,
-      "value_colour": 7
+      "value_colour": 5
     },
     "style": "toon",
     "style_checks": [
@@ -59,6 +59,14 @@
       },
       {
         "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
         "ok": true
       }
     ],
