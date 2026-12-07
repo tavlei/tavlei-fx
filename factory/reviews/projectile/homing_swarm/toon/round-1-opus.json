@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:13:52.530Z",
+  "critic": "opus",
+  "fxHash": "92dcb6be9ebe6ce73a5d4d8c44f735dd006454992c0f25e4c2b20b1270c07447",
+  "key": {
+    "id": "projectile/homing_swarm",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/homing_swarm",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Launch sparks frame 1, single orb frame 2 splitting into five teardrop missiles that fan and converge frames 3-6, star then lobed burst frames 7-8, puffs and sparkles fade frames 9-12. Outlines hold on light bg; arcane and fire elements both clean. Distinct from projectile/missile in main by the swarm.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

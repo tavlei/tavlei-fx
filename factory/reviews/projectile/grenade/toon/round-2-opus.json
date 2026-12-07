@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:43:26.655Z",
+  "critic": "opus",
+  "fxHash": "d1f115760ae77bf623ec88c340d78e4bbc69e5e7edd648928f5eb5997c674c72",
+  "key": {
+    "id": "projectile/grenade",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/grenade",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Pin flies off frame 1, banded oval body with lever and fuse spark tumbles along an arc with sparse lobed puffs frames 2-7, star frame 8, lobed fireball frame 9, smoke and debris frames 10-12. The body no longer reads as the cannonball; it can still read as a shell or beetle at small size, and there is no bounce. Holds on light bg.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

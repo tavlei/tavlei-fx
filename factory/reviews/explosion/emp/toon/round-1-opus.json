@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:14:03.424Z",
+  "critic": "opus",
+  "fxHash": "dd497904b26fde766dac2011c9e62494da6364b114c3d31996998e9aff138549",
+  "key": {
+    "id": "explosion/emp",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/emp",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Charge orb frame 1, small star frame 2, white burst over a hard banded sphere frame 3, shell rings with hex bits and glitch lines frames 4-8, sparks fade frames 9-12; holds on light bg. The rings drop out at once between frames 8 and 9. Distinct from explosion/plasma in main (no smoke, rings and glitch), though the palette is close; lightning element equal.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

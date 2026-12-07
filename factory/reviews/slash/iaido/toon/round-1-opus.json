@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:13:45.661Z",
+  "critic": "opus",
+  "fxHash": "aa8717fb0a50117274b12461875427f0c33266c1ee967993042f9cb321611c32",
+  "key": {
+    "id": "slash/iaido",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/iaido",
+    "fixes": [
+      {
+        "change": "Replace the fat outlined ellipse lens of frames 4-5 with a thin tapered sliver (height about 1/3 of now, pointed ends, no closed dark outer ring) so it reads as a cut, not a plate.",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Put the 1-2 frame flash on the cut line itself at frame 4 (long thin white streak across the lens) instead of a separate star sitting on the plate edge.",
+        "criterion": "layering_richness",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Draw-cut reads well: anticipation glint frame 1, thin cut line frames 2-3, sparks and lobed dust frames 5-12 on both backgrounds. The lens at frames 4-5 is a closed oval with a dark rim and reads as a plate or platter, not a slash. Lightning element adds zigzags frames 4-5 and is not worse than physical.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
