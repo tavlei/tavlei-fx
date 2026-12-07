@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T02:53:40.328Z",
+  "critic": "opus",
+  "fxHash": "b6ed3e7eefd6a3a948c68837b6226a79460654241405420362ef0172868c796e",
+  "key": {
+    "id": "muzzle/grenade_launcher",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/grenade_launcher",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "All three faults fixed: the f2 puff now pushes lobes forward along the barrel, the ring is thin and fast (f2-f4) and gone by f5, and the cream donut is gone. Smoke cools and breaks into two puffs (f5-f12), with small chunks thrown out (f4-f7); the dark ring at f4 is faint on both backgrounds but short-lived.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
