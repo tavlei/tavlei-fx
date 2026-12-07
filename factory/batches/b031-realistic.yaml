@@ -29,12 +29,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/finisher
       style: realistic
     renderedHash: 764434b3dbe97d38bdce25dc5cca243a55d0f01a662a00a7e45e5b84178ced7a
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/headshot:physical:realistic:damage
     checks:
@@ -60,12 +61,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/headshot
       style: realistic
     renderedHash: 3c83352982c9656fc1260a6099e21192255c053cf2ef50892dc65e533724fd87
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/pierce:physical:realistic:basic
       - impact/pierce:lightning:realistic:basic
@@ -92,12 +94,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/pierce
       style: realistic
     renderedHash: a84b07f4365c48738b21d17a55138615fd79726455794ec2c33271973f833001
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/ricochet:physical:realistic:basic
     checks:
@@ -123,12 +126,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/ricochet
       style: realistic
     renderedHash: f82dd23fa2533abb2b0e166fd37edb8af9c9c4f963b6a57fae76a98e0d9ac5ec
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - explosion/airburst:fire:realistic:damage
       - explosion/airburst:physical:realistic:damage
@@ -155,12 +159,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/airburst
       style: realistic
     renderedHash: 0fff578d62af2e9402aeaaa7b39c8d9fcf6672b6bf5277c3ee35806e11e5512f
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - explosion/mine:fire:realistic:damage
       - explosion/mine:earth:realistic:damage
@@ -187,12 +192,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/mine
       style: realistic
     renderedHash: 8cc51f672237828446a006fe8e5714d8c1c461a57db1e7737cbc628dbf2c0810
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - explosion/vehicle:fire:realistic:game_changer
     checks:
@@ -218,12 +224,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/vehicle
       style: realistic
     renderedHash: b2c753bf06fa897b05dab8343080d772d377ddec5f94edb6eeca1e1bcfbeb900
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/overhead:fire:realistic:damage
       - slash/overhead:physical:realistic:damage
@@ -250,12 +257,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/overhead
       style: realistic
     renderedHash: c0557a72931e02263a17c78608fadd9d5b7b31acc2e045d3209627b3cea06b1d
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/whip:fire:realistic:damage
       - slash/whip:physical:realistic:damage
@@ -282,12 +290,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/whip
       style: realistic
     renderedHash: fbcc35906eab0c13d9cad004641f8ae1da03de2b4c5a382706f58e225132d9dd
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/flurry:physical:realistic:damage
       - slash/flurry:wind:realistic:damage
@@ -314,11 +323,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/flurry
       style: realistic
     renderedHash: 9e82a4f3cf9268bb2c4756cc935a8a8eddd263f6a9e78fa0937976f93d56b596
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: realistic
