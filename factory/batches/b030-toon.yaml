@@ -34,8 +34,8 @@ jobs:
       id: muzzle/musket
       style: toon
     renderedHash: 192343c5f6a18c56b95ac5a2f57604ec38d26cfa568dfd328efc626389662535
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/rocket:fire:toon:basic
       - muzzle/rocket:physical:toon:basic
@@ -99,8 +99,8 @@ jobs:
       id: muzzle/grenade_launcher
       style: toon
     renderedHash: b6ed3e7eefd6a3a948c68837b6226a79460654241405420362ef0172868c796e
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - muzzle/minigun:physical:toon:basic
     checks:
@@ -131,8 +131,8 @@ jobs:
       id: muzzle/minigun
       style: toon
     renderedHash: 0b5ed23a21b4d8b7446d93f301f98e168db6699ac9ed5e89b20be61b3bfee9a1
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/pistol:physical:toon:basic
     checks:
@@ -163,8 +163,8 @@ jobs:
       id: muzzle/pistol
       style: toon
     renderedHash: a83bdc8b5944aa9103bd114d6204f5606e0af0c4817a2cf53604c25b0f9b26cd
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - muzzle/rifle:physical:toon:basic
     checks:
@@ -318,12 +318,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: muzzle/suppressed
       style: toon
     renderedHash: e1f2c97a2376613f373ccc4cf12682a27b109495164c6a95ee9548e7af414773
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: toon
