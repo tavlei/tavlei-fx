@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:20:37.327Z",
+  "critic": "opus",
+  "fxHash": "9ebb17c8bd031ae39f9029505e25d1149aaa80e0e8722ae3fa015bf3a964e8ff",
+  "key": {
+    "id": "impact/counter",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/counter",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Counter is now clearly distinct: a deflecting crescent with a thin broken ring (frames 1-5), then backward streaks and smoke (frames 5-9). The target read is gone and the core stays brightest. The ring is near-hairline in frames 1-2 and the crescent-in-circle leans toward a moon icon, but neither is a blocker at 7 draw calls on the pc tier.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
