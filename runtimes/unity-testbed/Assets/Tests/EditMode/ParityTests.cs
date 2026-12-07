@@ -13,6 +13,13 @@ namespace Tavlei.Fx.Testbed.Tests
     {
         static string Effect(string id, string style = "toon") => Path.Combine(OrbFixture.RepoRoot, "effects", id, style + ".fx.json").Replace("\\", "/");
 
+        /// <summary>A frozen FXIR fixture (spec/test/fixtures), for tests that pin an emitter's numbers or pixels: library
+        /// effects get redesigned, the fixture does not. Pass it as the id of <see cref="Pixel"/> / <see cref="Row"/>.</summary>
+        static string Fixture(string name) => Path.Combine(OrbFixture.RepoRoot, "spec", "test", "fixtures", name + ".json").Replace("\\", "/");
+
+        /// <summary>beam/pillar toon as it was before its rework (#239), procedural textures only.</summary>
+        static readonly string PillarFixture = Fixture("pillar-parity");
+
         /// <summary>Renders one effect with the batch rig; returns the frame's pixel at (x, y) with y down, as the PNG.</summary>
         static Color32 Pixel(string id, string element, string name, int frame, int x, int y, string style = "toon")
         {
@@ -20,7 +27,7 @@ namespace Tavlei.Fx.Testbed.Tests
             if (Directory.Exists(dir)) Directory.Delete(dir, true);
             Directory.CreateDirectory(dir);
             var list = Path.Combine(dir, "list.json");
-            File.WriteAllText(list, "[{\"fx\":\"" + Effect(id, style) + "\",\"element\":\"" + element + "\",\"seed\":1,\"out\":\"" + dir + "/a\"}]");
+            File.WriteAllText(list, "[{\"fx\":\"" + (id.EndsWith(".json") ? id : Effect(id, style)) + "\",\"element\":\"" + element + "\",\"seed\":1,\"out\":\"" + dir + "/a\"}]");
             RenderCli.RenderBatchFile(list);
             var tex = new Texture2D(2, 2);
             tex.LoadImage(File.ReadAllBytes(Path.Combine(dir, "a", "frame_" + frame.ToString("00") + ".png")));
@@ -102,11 +109,11 @@ namespace Tavlei.Fx.Testbed.Tests
         [Test]
         public void Intensity_above_one_keeps_its_colour()
         {
-            // beam/pillar holy frame 0: the guide ray (intensity 2.5, gold #fde998 at alpha 0.3; rig from/to at x = +-1 since #157, the row was x 410-436 at +-1.4). Particle colours are
+            // pillar fixture (beam/pillar toon before #239), holy frame 0: the guide ray (intensity 2.5, gold #fde998 at alpha 0.3; rig from/to at x = +-1 since #157, the row was x 410-436 at +-1.4). Particle colours are
             // Color32 (clamped at 1) and the 8-bit rig target clamped each fragment before blending, so the ray drew
             // grey-white (129, 129, 117) where the web draws gold (196, 181, 118).
             var best = new Color32(0, 0, 0, 0);
-            foreach (var c in Row("beam/pillar", "holy", "intensity", 0, 100, 366, 392))
+            foreach (var c in Row(PillarFixture, "holy", "intensity", 0, 100, 366, 392))
                 if (c.r > best.r) best = c;
             Assert.GreaterOrEqual(best.r, 170, "ray brightest pixel " + best);
             Assert.GreaterOrEqual(best.r - best.b, 60, "gold, not grey: " + best);
@@ -115,7 +122,7 @@ namespace Tavlei.Fx.Testbed.Tests
         [Test]
         public void Intensity_is_the_material_colour_scale()
         {
-            var fx = FxirParser.Parse(File.ReadAllText(Effect("beam/pillar")));
+            var fx = FxirParser.Parse(File.ReadAllText(PillarFixture));
             var h = FxPlayer.Play(fx, Vector3.zero, Vector3.right, "holy");
             try
             {
@@ -191,9 +198,9 @@ namespace Tavlei.Fx.Testbed.Tests
         [Test]
         public void Size_over_life_is_one_step_late_as_on_the_web()
         {
-            // beam/pillar pillar: one particle at the impact start, life 1.45 s, size curve 0.75 -> 1.3 within 3% of life.
+            // pillar fixture (beam/pillar toon before #239), pillar: one particle at the impact start, life 1.45 s, size curve 0.75 -> 1.3 within 3% of life.
             // quarks evaluates over-life values at the age before the step adds dt (spec/test-vectors/over-life.json).
-            var fx = FxirParser.Parse(File.ReadAllText(Effect("beam/pillar")));
+            var fx = FxirParser.Parse(File.ReadAllText(PillarFixture));
             var em = fx.Emitters.Find(e => e.Id == "pillar");
             var h = FxPlayer.Play(fx, Vector3.zero, Vector3.right, "holy");
             try

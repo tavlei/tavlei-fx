@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import type { Fxir } from '@tavlei-fx/spec';
-import { createFx, FxBatch, playFx, type Fx } from '../src/index';
+import { createFx, FxBatch, getTexture, playFx, type Fx, type TextureName } from '../src/index';
 import beam from '../../../effects/beam/pillar/toon.fx.json';
 import vector from '../../../spec/test-vectors/semantics-effect.json';
 
@@ -72,6 +72,10 @@ describe('shared batching', () => {
 
   it('one play in a shared batch simulates exactly like one with its own batches (seeded random order)', () => {
     const fxir = structuredClone(vector) as unknown as Fxir;
+    // Procedural textures are a module-wide cache and three draws Math.random for a texture's uuid when it is built, so
+    // only the first play would draw them. Build them up front: the two runs must differ only in batching, not in which
+    // play came first or which earlier test (beam/pillar) happened to build the same texture.
+    for (const em of fxir.emitters) if (typeof em.render.texture === 'string') getTexture(em.render.texture as TextureName);
     const runOnce = (shared: boolean) => {
       Math.random = seeded(7);
       const scene = new THREE.Scene();
