@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:30:40.481Z",
+  "critic": "opus",
+  "fxHash": "84689c1ecf589dd6a57f05c8301efdc8f5e62c076f8e87f80b41b304dcf263cf",
+  "key": {
+    "id": "weather/aurora",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/aurora",
+    "fixes": [
+      {
+        "change": "Frames 1-12 build the curtain from many overlapping translucent capsules whose overlaps make smooth stacked gradients (clearest on light, see frame 5); use 1-2 continuous ribbon meshes with 2-3 hard-stepped bands instead of stacked alpha capsules.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "The rounded capsule tops read as a picket fence or row of jellybeans, not an aurora; give the top edge a ragged vertical-streak fringe that fades in hard steps and let the ribbon fold, so the silhouette reads as a hanging curtain.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "The white base band is a string of separate beads (frames 1-12) and disappears on light; make it one continuous band with a darker outline shell so the brightest value stays readable on light.",
+        "criterion": "value_colour",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "Loop coverage is now steady (frames 1-12, no flicker). But the curtain is stacked translucent capsules with smooth overlaps that read as a fence on both backgrounds, and the beaded white base is lost on light.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

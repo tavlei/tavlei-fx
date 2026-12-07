@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:30:37.451Z",
+  "critic": "opus",
+  "fxHash": "4cccbaa061326b69b726ea28a6a8306701ae944ff5b630d49f795ec99a11b673",
+  "key": {
+    "id": "impact_surface/snow",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/snow",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Outlined white puff, ground ring (frames 1-4) and darker settling powder (7-12) read on both backgrounds and both elements. The neutral ring in frame 3 has softish bands on light, minor.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
