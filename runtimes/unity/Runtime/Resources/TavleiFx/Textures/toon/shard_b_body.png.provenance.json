@@ -1,0 +1,10 @@
+{
+  "asset": "shard_b_body.png",
+  "made_by": "tavlei-fx",
+  "licence": "CC0-1.0",
+  "tool": "Python 3 (zlib, struct)",
+  "generator": "procedural script (no AI model)",
+  "script": "tools/textures/shard_masks.py",
+  "args": ["--out", "textures/toon"],
+  "created": "2026-12-07T00:00:00+0300"
+}

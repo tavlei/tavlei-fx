@@ -250,13 +250,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.999, coverageRatio 0.999, histDistance 0.004
+      - detail: gridIou 0.993, coverageRatio 0.998, histDistance 0.009
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_10.png: coverage 2.92% on light vs 2.85% on dark (need >=
+      - detail: "peak frame_11.png: coverage 3.89% on light vs 3.70% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -264,9 +264,9 @@ jobs:
     key:
       id: aura/runes
       style: toon
-    renderedHash: c039d4e578c65bb31d0b7a9db5ac1cc39b13560292ba878b78eae68cfa6392c1
+    renderedHash: 362b33444fe5a0bd71b0429b16b9254131181acfc22328a2205939483bd5c813
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - death/disintegrate:fire:toon:basic
       - death/disintegrate:lightning:toon:basic
@@ -289,7 +289,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 2.61% on light vs 2.93% on dark (need >=
+      - detail: "peak frame_00.png: coverage 3.61% on light vs 3.67% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -297,9 +297,9 @@ jobs:
     key:
       id: death/disintegrate
       style: toon
-    renderedHash: 24f856fe9b0a34a26e43d851f7133cbaa8035818b71c33e8db4503d236691292
+    renderedHash: 7dc4f29b466136aaa27918fafe733e43e42db485be0147ffa2c1fc100cd7ebbd
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - environment_loop/glyphs:fire:toon:idle
       - environment_loop/glyphs:ice:toon:idle

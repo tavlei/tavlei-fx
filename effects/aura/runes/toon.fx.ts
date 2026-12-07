@@ -1,12 +1,11 @@
 // aura/runes, toon: glowing rune glyphs slowly circling a unit at chest height that show an active buff (defensive
-// intensity). Three bold cel runes (dagaz, othala, thurs: straight strokes, chosen so they do not read as letters) step
-// round a tilted orbit on twelfths of a second, one turn per loop period. Each rune is three same-size sprites from
-// procedural glyph masks: a dark outline shell, a pale element body and a near-white core stroke (the brightest
-// value). A banded orbit ring (dark outline band under an element band) ties them together, and small four-point motes
-// peel off and drift up (embers for fire, frost twinkles for ice). Intro: the ring and runes pop in past full size.
-// Outro: they hold, swell a touch and shrink away. Every loop layer repeats a whole number of times per period, step 0
-// is laid from the intro and each rune lives a hair past its step, so the loop is seamless and the orbit never
-// collapses. Rendered in the elevated rig view. Numbers are art, tuned by eye; none is a target.
+// intensity). One flat disc of three bands (a dark outline, a pale element body, a near-white core stroke: the core is
+// the brightest value) plays a 16-frame procedural flipbook (tools/textures/rune_orbit.py): three bold runes (dagaz,
+// othala, thurs; straight strokes that do not read as letters) circle an orbit ring a third of a turn per loop period
+// while a dashed inner ring turns the other way, so the period repeats seamlessly. The disc lies tipped toward the
+// camera, so the orbit reads as an ellipse round the chest. Small four-point motes rise around the unit (embers for
+// fire, frost twinkles for ice). Intro: the disc pops in past full size. Outro: it holds, swells a touch and shrinks
+// away. Rendered in the elevated rig view. Numbers are art, tuned by eye; none is a target.
 import { carry, type Vec3 } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -48,143 +47,87 @@ const colours = (p: Palette) => ({
 });
 type Colours = ReturnType<typeof colours>;
 
-/** On the 60 Hz step grid, so loop bursts land on whole steps and stepped runes never leave a gap. */
+/** On the 60 Hz step grid, so the loop bursts land on whole steps. */
 const INTRO = 8 / 60;
-/** Loop period: one orbit turn of 24 rune steps, 4 orbit beats. */
-const P = 2.0;
+/** Loop period: the runes turn a third of a turn (one flipbook pass) per period. */
+const P = 2.4;
 const LOOP_END = INTRO + P;
 const END = LOOP_END + 21 / 60;
 const CARRY = 0.05;
 
-/** Orbit centre above the source (body centre, chest height), radius and tilt (mesh Euler XYZ, degrees). */
+/** Disc centre above the source (body centre, chest height), its size (the orbit is 0.6 of its half-size) and tilt. */
 const CHEST = 0.22;
-const R = 0.62;
-const TILT: [number, number, number] = [10, 0, 0];
-function onOrbit(a: number, r = R): Vec3 {
-  const [x0, z0] = [r * Math.cos(a), r * Math.sin(a)];
-  const rx = (TILT[0] * Math.PI) / 180;
-  return [x0, CHEST - z0 * Math.sin(rx), z0 * Math.cos(rx)];
-}
+const SIZE = 2.1;
+const TILT: [number, number, number] = [-72, 0, 0];
 const CENTRE: Vec3 = [0, CHEST, 0];
 
 type Phase = 'intro' | 'loop' | 'outro';
-const hidden = flat('#000000', 0);
 /** An unseen carrier that flies from the source to `at` and fires `subs` there at each of `times` (+ CARRY). */
-const carrier = (id: string, phase: Phase, at: Vec3, subs: string[], times: number[]): Emitter => ({
-  id, phase, anchor: 'source', space: 'world', loop: phase === 'loop', maxParticles: 4, lifetime: CARRY, speed: 0,
-  size: 0.05, rate: 0, bursts: times.map((time) => ({ time: Math.max(0, +time.toFixed(4)), count: 1 })), shape: { type: 'point' },
-  velocity: carry(at, CARRY), colorOverLifetime: hidden,
+const carrier = (id: string, phase: Phase, subs: string[], times: number[]): Emitter => ({
+  id, phase, anchor: 'source', space: 'world', loop: phase === 'loop', maxParticles: 2, lifetime: CARRY, speed: 0,
+  size: 0.05, rate: 0, bursts: times.map((time) => ({ time: +time.toFixed(4), count: 1 })), shape: { type: 'point' },
+  velocity: carry(CENTRE, CARRY), colorOverLifetime: flat('#000000', 0),
   subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })),
   render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
 });
+
+type Band = 'out' | 'body' | 'core';
+const BANDS: { key: Band; col: (c: Colours) => Gradient; order: number }[] = [
+  { key: 'out', col: (c) => flat(c.ink), order: 0 },
+  { key: 'body', col: (c) => flat(c.hi), order: 1 },
+  { key: 'core', col: (c) => flat(c.core), order: 2 },
+];
+const disc = (file: string, order: number, sheet: Emitter['textureSheet']) => ({
+  rotation3d: TILT, textureSheet: sheet,
+  render: { mode: 'mesh' as const, mesh: { procedural: 'quad' as const }, texture: { file }, blend: 'alpha' as const, intensity: 1, order, cull: 'none' as const },
+});
+/** The loop and outro discs play the 16 frames once per period from frame 0 (frame 16 = frame 0); the intro disc holds
+ * frame 0. */
+const PLAY = { cols: 4, rows: 4, frames: 16, mode: 'fps' as const, fps: 16 / P, startFrame: 0 };
+const HOLD = { cols: 4, rows: 4, frames: 16, mode: 'fps' as const, fps: 0.001, startFrame: 0 };
+const POP = [[0, 0.3], [0.4, 1.14], [0.65, 0.97], [0.8, 1], [1, 1]] as [number, number][];
+const HOLD_SHRINK = [[0, 1], [0.25, 1], [0.45, 1.07], [1, 0]] as [number, number][];
+
 type Sub = Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Emitter> & { col: (c: Colours) => Gradient };
 const SUBS: Sub[] = [];
-const sub = (o: Sub): Sub => (SUBS.push(o), o);
-
-const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
-const ringMesh = (inner: number, outer: number, order: number) => ({
-  textureSheet: FLAT, rotation3d: TILT,
-  render: {
-    mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner, outer, segments: 96 }, texture: 'disc' as const,
-    blend: 'alpha' as const, intensity: 1, order, cull: 'none' as const,
-  },
-});
-const glyph = (file: string, order: number) =>
-  ({ render: { mode: 'billboard' as const, texture: { file }, blend: 'alpha' as const, intensity: 1, order } });
-const star = (order: number) => ({ render: { mode: 'billboard' as const, texture: 'star' as const, blend: 'alpha' as const, intensity: 1, order } });
-
-// ---- Runes: outline / body / core masks of one glyph, stacked on same-size sprites.
-const KINDS = ['dagaz', 'othala', 'thurs'] as const;
-type Kind = (typeof KINDS)[number];
-const RUNE_SIZE = 0.52;
-const LAYERS: { key: 'out' | 'body' | 'core'; col: (c: Colours) => Gradient; order: number }[] = [
-  { key: 'out', col: (c) => flat(c.ink), order: 2 },
-  { key: 'body', col: (c) => flat(c.hi), order: 3 },
-  { key: 'core', col: (c) => flat(c.core), order: 4 },
-];
-const POP = [[0, 0.2], [0.45, 1.2], [0.75, 0.95], [1, 1]] as [number, number][];
-const HOLD_SHRINK = [[0, 1], [0.2, 1.1], [0.5, 0.97], [1, 0]] as [number, number][];
-
-/** Steps: SPOTS spots round the orbit; RUNES runes SPOTS / RUNES spots apart, one spot per STEP. */
-const SPOTS = 24;
-const RUNES = KINDS.length;
-const STEP = P / SPOTS;
-const GAP = SPOTS / RUNES;
-const RUNE_LIFE = STEP + 0.012;
-const ids = (stage: 'run' | 'in' | 'out', kind: Kind) => LAYERS.map((l) => `${stage}_${kind}_${l.key}`);
-for (const kind of KINDS) {
-  for (const l of LAYERS) {
-    const tex = glyph(`textures/toon/rune_${kind}_${l.key}.png`, l.order);
-    sub({ id: `run_${kind}_${l.key}`, maxParticles: 4, lifetime: RUNE_LIFE, size: RUNE_SIZE, col: l.col, ...tex });
-    sub({ id: `in_${kind}_${l.key}`, maxParticles: 1, lifetime: INTRO - CARRY + 0.012, size: RUNE_SIZE, col: l.col, sizeOverLifetime: POP, ...tex });
-    sub({ id: `out_${kind}_${l.key}`, maxParticles: 1, lifetime: 0.3, size: RUNE_SIZE, col: l.col, sizeOverLifetime: HOLD_SHRINK, ...tex });
-  }
+for (const b of BANDS) {
+  const file = `textures/toon/rune_orbit_${b.key}.png`;
+  // One loop disc per period, landing a carry after the period starts and living a carry and a step past the period,
+  // so the next one lands on the same frame before it goes; the intro disc covers the first carry.
+  SUBS.push({ id: `run_${b.key}`, lifetime: P + CARRY + 1 / 60, size: SIZE, col: b.col, ...disc(file, b.order, PLAY) });
+  SUBS.push({ id: `in_${b.key}`, lifetime: INTRO + 1 / 60, size: SIZE, col: b.col, sizeOverLifetime: POP, ...disc(file, b.order, HOLD) });
+  // The outro disc lands on the last loop disc's frame and keeps turning with it, then swells and shrinks away.
+  SUBS.push({ id: `out_${b.key}`, lifetime: 21 / 60, size: SIZE, col: b.col, sizeOverLifetime: HOLD_SHRINK, ...disc(file, b.order, PLAY) });
 }
-
-/** Spot angle: runes run left to right across the near side. */
-const spotAngle = (j: number) => Math.PI - (j / SPOTS) * 2 * Math.PI;
-/** At step s (0 at the loop start) rune r sits at spot (s + GAP r) mod SPOTS; step SPOTS is the next period's step 0. */
-const runeAt = (r: number, s: number) => (s + GAP * r) % SPOTS;
-
-const runeCarriers: Emitter[] = [];
-for (let r = 0; r < RUNES; r++) {
-  const kind = KINDS[r]!;
-  for (let j = 0; j < SPOTS; j++) {
-    const at = onOrbit(spotAngle(j));
-    const steps: number[] = [];
-    for (let s = 1; s <= SPOTS; s++) if (runeAt(r, s) === j) steps.push(s);
-    runeCarriers.push(carrier(`run_${kind}_${j}`, 'loop', at, ids('run', kind), steps.map((s) => s * STEP - CARRY)));
-  }
-  const at0 = onOrbit(spotAngle(runeAt(r, 0)));
-  // Step 0 from the intro; the intro pop just before it; the outro hold-and-shrink where the rune stands at the end.
-  runeCarriers.push(carrier(`seed_${kind}`, 'intro', at0, ids('run', kind), [INTRO - CARRY]));
-  runeCarriers.push(carrier(`in_${kind}`, 'intro', at0, ids('in', kind), [0]));
-  runeCarriers.push(carrier(`out_${kind}`, 'outro', at0, ids('out', kind), [0.02 * r]));
-}
-
-// ---- Orbit ring: a dark outline band under an element band, one particle per beat (lives past the next beat).
-const BEAT = P / 4;
-const ORBIT = [
-  { id: 'orbit_ol', inner: R - 0.055, outer: R + 0.055, col: (c: Colours) => flat(c.ink), order: 0 },
-  { id: 'orbit', inner: R - 0.03, outer: R + 0.03, col: (c: Colours) => flat(c.band), order: 1 },
-];
-for (const o of ORBIT) {
-  sub({ id: o.id, maxParticles: 3, lifetime: BEAT + 0.06, size: 1, col: o.col, ...ringMesh(o.inner, o.outer, o.order) });
-  sub({ id: `in_${o.id}`, maxParticles: 1, lifetime: INTRO - CARRY + 0.02, size: 1, col: o.col, sizeOverLifetime: POP, ...ringMesh(o.inner, o.outer, o.order) });
-  sub({ id: `out_${o.id}`, maxParticles: 1, lifetime: 0.3, size: 1, col: o.col, sizeOverLifetime: HOLD_SHRINK, ...ringMesh(o.inner, o.outer, o.order) });
-}
-const orbitIds = ORBIT.map((o) => o.id);
-const orbitCarriers: Emitter[] = [
-  carrier('orbit_in', 'intro', CENTRE, ORBIT.map((o) => `in_${o.id}`), [0]),
-  carrier('orbit_pre', 'intro', CENTRE, orbitIds, [INTRO - CARRY]),
-  carrier('orbit_carrier', 'loop', CENTRE, orbitIds, [0, BEAT - CARRY, 2 * BEAT - CARRY, 3 * BEAT - CARRY]),
-  carrier('orbit_out', 'outro', CENTRE, ORBIT.map((o) => `out_${o.id}`), [0]),
+const ids = (stage: string) => BANDS.map((b) => `${stage}_${b.key}`);
+const carriers: Emitter[] = [
+  carrier('disc_in', 'intro', ids('in'), [0]),
+  carrier('disc_loop', 'loop', ids('run'), [0]),
+  carrier('disc_out', 'outro', ids('out'), [0]),
 ];
 
-// ---- Motes: small four-point stars peel off the orbit and drift up (embers / frost twinkles), an outline under each.
-const mote = (id: string, size: number, col: (c: Colours) => Gradient, order: number) => sub({
-  id, maxParticles: 4, lifetime: 0.5, size, velocity: [0, 0.5, 0], rotation: 0, col,
-  sizeOverLifetime: [[0, 0.3], [0.15, 1.2], [0.35, 1], [1, 0]], ...star(order),
-});
-mote('mote_ol', 0.16, (c) => flat(c.ink), 5);
-mote('mote', 0.115, (c) => bandsAt([[0, c.core, 1], [0.3, c.hi, 1], [0.65, c.band, 1]]), 6);
-const MOTES = 5;
-const moteCarriers: Emitter[] = Array.from({ length: MOTES }, (_, j) =>
-  carrier(`mote_carrier${j}`, 'loop', onOrbit(0.4 + (j * 3 * 2 * Math.PI) / MOTES, R + 0.05), ['mote_ol', 'mote'], [(j * P) / MOTES + 0.1]));
+// Motes: small four-point stars rise around the body; a seed burst at the loop start stands in for the steady state.
+const motes: Emitter = {
+  id: 'motes', phase: 'loop', anchor: 'source', space: 'world', loop: true, maxParticles: 12, lifetime: [0.5, 0.7],
+  speed: [0.05, 0.15], size: [0.1, 0.13], rate: 5, bursts: [{ time: 0, count: 3 }], rotation: 0,
+  shape: { type: 'circle', radius: 0.6 }, velocity: [0, 0.55, 0], colorOverLifetime: [],
+  sizeOverLifetime: [[0, 0.3], [0.15, 1.2], [0.35, 1], [1, 0]],
+  render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
+};
+const moteCol = (c: Colours) => bandsAt([[0, c.core, 1], [0.3, c.hi, 1], [0.65, c.band, 1]]);
 
-const carriers: Emitter[] = [...orbitCarriers, ...runeCarriers, ...moteCarriers];
 const subEmitters: Emitter[] = SUBS.map(({ col, ...o }) => ({
-  sub: true, anchor: 'source', space: 'world', loop: false, maxParticles: 4, speed: 0, rate: 0,
+  sub: true, anchor: 'source', space: 'world', loop: false, maxParticles: 2, speed: 0, rate: 0,
   bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, colorOverLifetime: [], ...o,
 }) as Emitter);
 
 const look = (p: Palette): Record<string, Gradient> => {
   const c = colours(p);
-  return Object.fromEntries(SUBS.map((s) => [s.id, s.col(c)]));
+  return { ...Object.fromEntries(SUBS.map((s) => [s.id, s.col(c)])), motes: moteCol(c) };
 };
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p)]));
 const BASE = ELEMENTS.fire!;
-const emitters: Emitter[] = [...carriers, ...subEmitters];
+const emitters: Emitter[] = [...carriers, motes, ...subEmitters];
 
 export default defineEffect({
   id: 'aura/runes',
