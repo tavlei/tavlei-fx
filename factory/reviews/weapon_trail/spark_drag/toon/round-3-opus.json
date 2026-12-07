@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:56:56.901Z",
+  "critic": "opus",
+  "fxHash": "d7530385224f69b801b130608caffd9913440d012c99e925effce957d701ddf7",
+  "key": {
+    "id": "weapon_trail/spark_drag",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/spark_drag",
+    "fixes": [
+      {
+        "change": "the smoke cloud is full size on frame 8 and only one small puff remains on frame 9; shrink/break it over frames 8-10",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "scale the whole effect up: at peak (frames 6-8) it covers under 15% of the frame",
+        "criterion": "readability",
+        "layer": null
+      },
+      {
+        "change": "the spark fan is now mostly hidden inside the smoke (frames 6-8); let 4-6 streaks trail clearly behind the scrape",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Floating parts are fixed: no lone stars or hanging streaks, and the ground lick holds and fades (frames 9-12) on both backgrounds. But the smoke cloud drops from full size on frame 8 to one small puff on frame 9. The effect stays small (under 15% of the frame at peak, frames 6-8), and the sparks are mostly hidden in the smoke.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 3
+}

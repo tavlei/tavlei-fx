@@ -99,8 +99,8 @@ jobs:
       id: weapon_trail/spark_drag
       style: toon
     renderedHash: d7530385224f69b801b130608caffd9913440d012c99e925effce957d701ddf7
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - weapon_trail/motion_blur:physical:toon:basic
       - weapon_trail/motion_blur:wind:toon:basic
@@ -132,8 +132,8 @@ jobs:
       id: weapon_trail/motion_blur
       style: toon
     renderedHash: dd85fb8166aa3d44fd8223629ef9c421cf7a043bae556b15a873939f7a63e859
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - cast/ground_gather:fire:toon:basic
       - cast/ground_gather:earth:toon:basic
@@ -165,8 +165,8 @@ jobs:
       id: cast/ground_gather
       style: toon
     renderedHash: f25d63966fac33459238d0fef726f609e0a500fd62792d6e2d16b4d1ff0969d5
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - cast/overhead_orb:fire:toon:basic
       - cast/overhead_orb:lightning:toon:basic
@@ -233,8 +233,8 @@ jobs:
       id: cast/weapon_charge
       style: toon
     renderedHash: 171b67d9cb986cabbeec0f151bdb479f9854cbac5dcd52b3572ef4cebb22f87c
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - sky_strike/airstrike:fire:toon:ultimate
       - sky_strike/airstrike:physical:toon:ultimate
@@ -299,8 +299,8 @@ jobs:
       id: sky_strike/arrow_rain
       style: toon
     renderedHash: fd5f7fa27c58ac1de0ffb9f01cb69d0c0f62717622adf14a1a092d3d2f5c671c
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - sky_strike/artillery:fire:toon:game_changer
       - sky_strike/artillery:physical:toon:game_changer
@@ -332,7 +332,7 @@ jobs:
       id: sky_strike/artillery
       style: toon
     renderedHash: 0595655ff3a7ec75793c9cd978edfce45052fd7e6f326e3b183cb1fdb0aad50f
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
 localFilter: on
 style: toon
