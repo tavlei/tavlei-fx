@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:21:09.717Z",
+  "critic": "opus",
+  "fxHash": "f9c4f8834ad3be96cabf1ee98172c0acaf91ed8e28649cbfaff976c8f57f48e1",
+  "key": {
+    "id": "projectile/homing_swarm",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/homing_swarm",
+    "fixes": [
+      {
+        "change": "The impact sprites at frame 6 show straight-edged slabs (clipped cells / flat quads); replace with a burst atlas whose cells are not clipped.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Frame 5 impacts are flat saturated orange stars; use blackbody core (white-yellow inside orange) with an irregular shape and make each landing larger (~3x).",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "Give each missile its own impact (staggered times, a small dust/smoke puff, sparks) so the swarm reads as several hits, not one orange smear.",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Launch and curving smoke trails read in frames 2-4. The landings are tiny: frame 4 shows flat white petal shapes and frame 5 flat orange star blobs, then frame 6 shows straight-edged slab sprites. Smoke frames 7-11 is a soft blur that fades fine.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

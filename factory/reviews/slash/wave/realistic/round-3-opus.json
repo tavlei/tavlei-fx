@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:14:46.329Z",
+  "critic": "opus",
+  "fxHash": "1de0c76cb761d669e28d7ba769780a9011498adeb6b80d40bf12d5d9a4eb5973",
+  "key": {
+    "id": "slash/wave",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/wave",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-2 faults fixed: the frame 1 crescent now has a dark rim on light, the dust in frames 7-11 is soft and stretched with no square block, and the wind dust (frames 5-10) has no camo blotches. The frame 4 impact is still modest next to the long trail, but leaves and chips drift and fall frames 5-10.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

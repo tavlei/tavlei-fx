@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T04:11:47.031Z",
+  "critic": "opus",
+  "fxHash": "27d9706c503c49ee70aea6c6e2630adbcd7566ae330593ff6aa18a6636984057",
+  "key": {
+    "id": "projectile/grenade",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/grenade",
+    "fixes": [
+      {
+        "change": "Frame 6 flash is a flat white six-point star (maple-leaf) shape; use a hot core inside an irregular, soft-edged burst, not a clean star.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "Frame 7 fireball is a dark brown cloud with small orange flecks and no bright core; give it a white-yellow-orange blackbody core that is the brightest value for 2-3 frames.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "The upper smoke sheet in frame 8 shows a straight-cut left/top edge on the light sheet; check the atlas cell for clipping.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Frame 6 flash is now a clean white star with flat fill, which the style forbids. Frame 7 has no fire core, only dark smoke with orange flecks. Frame 8 smoke has a hard straight edge on the light sheet; smoke column frames 9-12 is bigger and rises well.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
