@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:39:35.504Z",
+  "critic": "opus",
+  "fxHash": "f35e9f797ba358a47664b1387d7b4bae7ecc14c339cd2049b7f39e690ab00e90",
+  "key": {
+    "id": "weather/fog",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/fog",
+    "fixes": [
+      {
+        "change": "Small dark pinpoint specks sit inside the upper wisps on the dark sheet (f3, f5, f6, f7, f12): likely a texture/alpha hole or a dark particle. Remove them or clamp the wisp texture's minimum.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "The bank drifts at one steady rate with almost no change in thickness (f1-f12). Let the low bank swell and thin once per loop and give the upper wisps a slower, offset drift, so the loop breathes.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Two layers now (low bank, upper wisps); add a ground-hugging layer with a soft top edge below the bank, a faint diagonal remnant at lower left (f6-f8) aside.",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "The diagonal speed-line streaks are mostly gone and the fog now reads as slow horizontal rolls in two depths with a clean seam (f12 to f1). The light sheet is still a grey smudge band (f1-f12; accepted tone constraint, scored as seen). Dark pinpoint specks sit in the upper wisps (f3, f5-f7, f12), and the drift is uniform with little variation.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "smoke/fog lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "reads as fog, not wind/rain",
+        "ok": true
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      },
+      {
+        "check": "loop seamless",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:04:31.007Z",
+  "critic": "opus",
+  "fxHash": "1e38fc23deb5d3872a9a4ac7d89ebd3d117bd79d42267d751ef5762d1daf41f7",
+  "key": {
+    "id": "splash/drip",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/drip",
+    "fixes": [
+      {
+        "change": "The small splash crown has a hard straight bottom edge, so it reads as a tray/box (f5-f8, f10, both elements); depth-fade or noise-erode the crown base into the surface and widen its foot irregularly.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the white flat horizontal bar at impact (f9) with a soft, short ripple/specular glint on the surface that lasts 1-2 frames; the addendum forbids flat bars.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "The falling drop is an additive white core with a blue halo trailing upward (f3-f6), so it reads as an ember/comet and is brighter than the splash; render it as a refractive bead (transparent body, small specular, dark edge) and keep the hold drop at the source from being a glowing round dot (f1, f2, f4).",
+        "criterion": "value_colour",
+        "layer": "projectile"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "Drop, fall and small splash are readable as a drip cycle (f2-f10), and the poison element adds a soft green mist that is fine. The crown base is a box in f5-f8 and f10, f9 shows a white horizontal bar, and the glowing drop out-shines its own impact.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no flat horizontal bar flash",
+        "ok": false
+      },
+      {
+        "check": "no round-dot elements",
+        "ok": false
+      },
+      {
+        "check": "no hard sprite edges",
+        "ok": false
+      },
+      {
+        "check": "primary still brightest when desaturated",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

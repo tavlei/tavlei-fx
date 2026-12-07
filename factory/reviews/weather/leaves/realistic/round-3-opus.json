@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:39:34.405Z",
+  "critic": "opus",
+  "fxHash": "4da50b7eb224920f0b524b3db41da1048182ac9c5fa604c7a288766ae247293d",
+  "key": {
+    "id": "weather/leaves",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/leaves",
+    "fixes": [
+      {
+        "change": "On the light sheet the far layer is now neutral grey blurred blobs (f1-f12) that read as smudges rather than leaves; keep a faint green/olive tint in the far layer so it stays foliage.",
+        "criterion": "value_colour",
+        "layer": "linger"
+      },
+      {
+        "change": "The sharp near leaves thin out through f9-f12 (f11-f12 are almost only blurred far leaves), then f1 opens with several large near leaves, so the foreground pulses at the seam. Keep the near-layer spawn rate constant, or place the lull mid-loop with matching density at f12/f1.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "Depth now reads correctly on dark (dim far layer, bright near leaves), autumn hues add variety, and the f4-f5 gust gives the loop a beat. But the far layer turns into grey smudges on the light sheet (f1-f12), and the near leaves fade out over f9-f12 and reappear at f1, a visible pulse at the seam.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "natural irregular forms, asymmetry",
+        "ok": true
+      },
+      {
+        "check": "depth value order (far leaves dimmer)",
+        "ok": true
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      },
+      {
+        "check": "loop seamless",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

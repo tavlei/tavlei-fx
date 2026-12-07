@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:48:54.855Z",
+  "critic": "opus",
+  "fxHash": "449e871fbb835cbf073452b33295d23062d73422455e3f8df9933d2b8c82d216",
+  "key": {
+    "id": "weather/sandstorm",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/sandstorm",
+    "fixes": [
+      {
+        "change": "On the light sheet the storm turns into neutral grey smears with pale-white puffs (f1-f12), so the sand ochre disappears. Tint the dust bands warm ochre/tan in alpha (not additive) and darken their cores, so the storm reads as sand on a light sky.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "The billow puffs are flat cauliflower cut-outs with crisp outlines that sit still and only fade in place (f1, f6-f9, f11). Stretch them along the wind, scroll them fast with the bands, erode their edges with noise, and light them brighter on top.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "The rhythm is a steady scroll with no gusts. Add 1-2 denser gust fronts per loop that sweep across and thin out, so the storm breathes; keep the loop seam matched.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Seen as a loop, the screen-filling wind streaks and debris chips give direction and the seam holds (f12 to f1). On light the whole storm goes grey (f1-f12), and the flat cauliflower billows (f1, f6-f9, f11) pop in and out without moving with the wind.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "smoke/dust lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "natural irregular forms",
+        "ok": false
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      },
+      {
+        "check": "loop seamless",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
