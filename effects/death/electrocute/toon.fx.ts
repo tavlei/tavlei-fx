@@ -1,5 +1,6 @@
 // death/electrocute, toon, lightning (basic): a unit is shocked out of the world. A unit-sized stand-in silhouette (a
-// tall hard capsule with a dark outline band) stands in a growing storm of short jagged arcs that crawl over its whole
+// tall hard capsule with a dark outline band, built in over the first frames: it swells from a faint sliver to full
+// width) stands in a growing storm of short jagged arcs that crawl over its whole
 // height (three aligned bands each: dark violet outline, blue body, near-white core) and spit crackle stars; the body
 // flickers lit and dark, then flares white and is gone under a white-blue six-ray flash at chest height, with four long
 // arcs and a spray of sparks thrown out and a thin ring on the ground that fades over three frames. A column of
@@ -53,10 +54,11 @@ const sub = (o: Partial<Emitter> & Pick<Emitter, 'id' | 'lifetime' | 'size' | 'r
   shape: { type: 'point' }, space: 'world', ...o,
 });
 
-/** One arc: three aligned stretched bolt quads (same head, axis, size), outline, body, core. Hot for 60% of its life,
+/** One arc: three aligned stretched bolt quads (same head, axis, size), outline, dark blue body (a dark edge on light
+ * backgrounds), near-white core. Hot for 60% of its life,
  * then one band cooler: a flicker. */
 const arc = (id: string, L: Palette, o: { shape: 'a' | 'b'; deg: number; w: number; len: number; life: number; max: number }): Emitter[] =>
-  ([['out', L[0], L[0]], ['body', L[2], L[1]], ['core', L[4], L[3]]] as const).map(([layer, hot, cool]) => sub({
+  ([['out', L[0], L[0]], ['body', L[1], L[1]], ['core', L[4], L[3]]] as const).map(([layer, hot, cool]) => sub({
     id: `${id}_${layer}`, lifetime: o.life, size: o.w, maxParticles: o.max, velocity: dir(o.deg),
     colorOverLifetime: bandsAt([[0, hot, 1], [0.6, cool, 1]]),
     sizeOverLifetime: [[0, 0.7], [0.2, 1.1], [0.6, 1], [1, 0.8]],
@@ -128,8 +130,8 @@ const build = (L: Palette, [bodyC, smokeD, smokeL, scorchC]: [string, string, st
       velocity: [0, -0.01, 0],
       colorOverLifetime: i === 0
         ? bandsAt([[0, L[0], 1], [0.72, L[1], 1]])
-        : bandsAt([[0, bodyC, 1], [0.25, L[2], 1], [0.42, bodyC, 1], [0.72, L[3], 1]]),
-      sizeOverLifetime: [[0, 1], [0.78, 1], [0.86, 1.08], [1, 1.14]],
+        : bandsAt([[0, bodyC, 0.6], [0.25, L[2], 1], [0.42, bodyC, 1], [0.72, L[3], 1]]),
+      sizeOverLifetime: [[0, 0.2], [0.12, 0.4], [0.3, 0.8], [0.5, 1.04], [0.6, 1], [0.78, 1], [0.86, 1.08], [1, 1.14]],
       render: { mode: 'stretched', stretch: (BODY_H - BODY_W) / 0.01, texture: 'disc', blend: 'alpha', intensity: 1 },
     })),
     // Crawl: carriers fly up from the feet at random speeds and lives and fire an arc (and sometimes a crackle star)

@@ -24,7 +24,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 6.23% on light vs 8.27% on dark (need >=
+      - detail: "peak frame_04.png: coverage 6.37% on light vs 8.23% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -32,9 +32,9 @@ jobs:
     key:
       id: death/electrocute
       style: toon
-    renderedHash: 14f158cc27a64bfbb4c58d15764b60c61cf361bfe138b5aa1ae402d878b8fc82
+    renderedHash: cda05de02f1f1c09d8a045baef928293dea6986c761eedf4ed9cc232af441843
     rounds: 1
-    state: passed
+    state: critic
   - cells:
       - environment_loop/broken_wire:lightning:toon:idle
     checks:
@@ -50,13 +50,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.867, coverageRatio 0.973, histDistance 0.062
+      - detail: gridIou 0.894, coverageRatio 0.916, histDistance 0.031
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 1.78% on light vs 3.33% on dark (need >=
+      - detail: "peak frame_08.png: coverage 4.04% on light vs 3.61% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -64,9 +64,9 @@ jobs:
     key:
       id: environment_loop/broken_wire
       style: toon
-    renderedHash: d78b5d3fd81af9a2ddc7c70bf1472414c572cb1c3057cd7f8de60e912b425bf4
+    renderedHash: b3802b77440aeb3d1d96a659c3266d90f87b8637c539dd21ec853d99cecff772
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - shield/absorb:arcane:toon:defensive
       - shield/absorb:water:toon:defensive
@@ -122,7 +122,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 6.24% on light vs 6.99% on dark (need >=
+      - detail: "peak frame_08.png: coverage 8.19% on light vs 9.16% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -130,9 +130,9 @@ jobs:
     key:
       id: heal/mana_restore
       style: toon
-    renderedHash: 2a41cfabdc24d371d3c5467c28a21960357c9fa9e2718aa2a621eba893a0ee0a
+    renderedHash: 1100a6b5f9268551d5aaf599c00f9403e459d066e86a36c105bb35060fa795f8
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - impact_surface/concrete:physical:toon:basic
     checks:
@@ -187,7 +187,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 11.81% on light vs 11.63% on dark (need >=
+      - detail: "peak frame_05.png: coverage 11.07% on light vs 10.39% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -195,9 +195,9 @@ jobs:
     key:
       id: impact_surface/dirt
       style: toon
-    renderedHash: a7a1dde0595d26a7e9821ca14d7f31ef8dfe19351d2aac52d78d950af4380f96
+    renderedHash: 881e89903902d60d91dca1358f57a6988392756b084a9fc078c04b15365363b1
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - impact_surface/flesh:physical:toon:basic
     checks:
@@ -219,7 +219,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_00.png: coverage 6.56% on light vs 11.54% on dark (need >=
+      - detail: "peak frame_01.png: coverage 8.40% on light vs 8.44% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -227,9 +227,9 @@ jobs:
     key:
       id: impact_surface/flesh
       style: toon
-    renderedHash: 06ffdc52aa5d5068675184fb5e4f438010b2b04b15927efb49d9f1a376137e7e
+    renderedHash: 32d1dd47f8b084a1fb8f83a79cb562f8293a4928bd041bf528938cd1c56856b8
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - impact_surface/glass:physical:toon:basic
     checks:
@@ -251,7 +251,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 6.28% on light vs 7.02% on dark (need >=
+      - detail: "peak frame_05.png: coverage 4.37% on light vs 4.84% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -259,9 +259,9 @@ jobs:
     key:
       id: impact_surface/glass
       style: toon
-    renderedHash: 396af7ecf8c5d90329b098899d916e80762f4549c1b152cdce2dedffe5933221
+    renderedHash: 37cab0dfd17e0ddf6072c95094078caea9fef9383054644bc0a0ef8f2215a4dc
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - impact_surface/metal:physical:toon:basic
     checks:
@@ -283,7 +283,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 7.18% on light vs 7.47% on dark (need >=
+      - detail: "peak frame_03.png: coverage 7.79% on light vs 8.21% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -291,9 +291,9 @@ jobs:
     key:
       id: impact_surface/metal
       style: toon
-    renderedHash: 48d5c3db1998394e6c2f3bda8e4430ad36a614bac86c2f1facc72febe9077f7a
+    renderedHash: 79a24b1f82044c68864beecfda8c3547f22598638b16178c3265fc6d570c3eb2
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - impact_surface/stone:physical:toon:basic
     checks:
@@ -315,7 +315,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 8.01% on light vs 8.06% on dark (need >=
+      - detail: "peak frame_05.png: coverage 12.21% on light vs 10.23% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -323,8 +323,8 @@ jobs:
     key:
       id: impact_surface/stone
       style: toon
-    renderedHash: de696d905d699103812ee2ef9df3dc01368cbbd9579872d87cefc595caf6fc3f
+    renderedHash: d51622d563c378ba67757be42bb388436bec0648513130a814597426c0398188
     rounds: 1
-    state: briefed
+    state: critic
 localFilter: on
 style: toon

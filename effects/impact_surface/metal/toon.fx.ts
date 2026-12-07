@@ -1,10 +1,11 @@
 // impact_surface/metal, toon (physical): a shot hits a steel plate on the ground. Impact: a four-point white-hot star
-// with an orange rim pops for two frames and a wide fan of bright orange sparks sprays up and out; the sparks arc
-// down, bounce off the ground and skitter, cooling from white to orange to deep red. A second set of fast low flecks
-// skids along the plate. Linger: a see-through dented dish with a thin lit lip on one side holds under a round
-// white-hot dot (dark rim band) that cools orange -> red -> dark red. No dust cloud, no smoke. Dissipation: the dot
-// goes dark, the dent fades. Explicit neutral element: a cool slate ramp mapped stop by stop. Own ember ramp (white -> orange -> red); every band has its own luminance.
-// Basic tier. Elevated rig view so the dent and the dot read. Numbers are art, tuned by eye on the factory renders.
+// with an orange rim pops for two frames with a burst of white blades, and a wide fan of bright orange sparks sprays up
+// and out; the sparks arc down, bounce off the ground and skitter, cooling from white to orange to deep red. Fast low
+// flecks skid along the plate. Linger: a dent (a dark pressed-in rim ring with a lit lip on its far side) holds under a
+// round white-hot dot with a dark rim band that cools orange -> red -> dark red; a second, smaller wave of bright short
+// sparks kicks off the hot spot and bounces. No dust, no smoke. Dissipation: dot and dent step down in alpha and go.
+// Own ember ramp (white -> orange -> red) and an explicit neutral element (cool slate ramp, mapped stop by stop); every
+// band has its own luminance. Basic tier, elevated rig view. Numbers are art, tuned by eye on the factory renders.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -36,35 +37,36 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render' | '
     shape: { type: 'point' }, space: 'local', ...o,
   };
 }
-type Tex = 'disc' | 'star' | 'puff' | 'streak' | 'crescent' | 'flash';
+type Tex = 'disc' | 'star' | 'ring_hard' | 'streak' | 'crescent';
 const sprite = (texture: Tex, order?: number) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, ...(order === undefined ? {} : { order }) });
 const flat = (texture: Tex, order = -1) => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1, order });
 const streak = (stretch: number) => ({ mode: 'stretched' as const, stretch, texture: 'streak' as const, blend: 'alpha' as const, intensity: 1 });
 /** The hot point pops a little oversize, then shrinks as it cools (both bands share it, so the rim stays even). */
-const HOT_SHRINK: [number, number][] = [[0, 1.3], [0.1, 1], [0.6, 0.85], [0.85, 0.7], [1, 0]];
+const HOT_SHRINK: [number, number][] = [[0, 1.3], [0.1, 1], [0.5, 0.85], [1, 0.6]];
 const DENT_POP: [number, number][] = [[0, 0.4], [0.06, 1.12], [0.12, 1], [1, 1]];
 
 const emitters: Emitter[] = [
-  // Dent: a dark lobed dish in the plate, a lit lip on its far side; under everything, it outlasts the rest.
+  // Dent: a dark pressed-in rim ring in the plate with a lit lip on its far side; it fades out in steps at the end.
   em({
-    id: 'dent', phase: 'impact', lifetime: 0.95, size: 2.0, rotation: 20,
-    colorOverLifetime: bandsAt([[0, STEEL.shadow, 0.55], [0.68, STEEL.shadow, 0.35], [0.84, STEEL.shadow, 0.15]]),
-    sizeOverLifetime: DENT_POP, render: flat('puff', -2),
+    id: 'dent', phase: 'impact', lifetime: 1.0, size: 1.9, rotation: 20,
+    colorOverLifetime: bandsAt([[0, p[2], 0.9], [0.1, STEEL.shadow, 0.85], [0.7, STEEL.shadow, 0.5], [0.85, STEEL.shadow, 0.2]]),
+    sizeOverLifetime: DENT_POP, render: flat('ring_hard', -1),
   }),
   em({
-    id: 'dent_lip', phase: 'impact', lifetime: 0.95, size: 1.6, rotation: 200,
-    colorOverLifetime: bandsAt([[0, p[3], 0.9], [0.1, STEEL.lip, 0.7], [0.76, STEEL.lip, 0.35]]),
+    id: 'dent_lip', phase: 'impact', lifetime: 1.0, size: 1.55, rotation: 200,
+    colorOverLifetime: bandsAt([[0, p[3], 0.9], [0.1, STEEL.lip, 0.75], [0.7, STEEL.lip, 0.45], [0.85, STEEL.lip, 0.2]]),
     sizeOverLifetime: DENT_POP, render: flat('crescent', -1),
   }),
-  // Hot dot: a round white-hot point with a dark rim band; it cools to orange, red, then dark red and shrinks a little.
+  // Hot dot: a round white-hot point with a dark rim band; it cools to orange, red, then dark red, shrinks a little and
+  // steps down in alpha before it goes (no pop at the end).
   em({
     id: 'hot_rim', phase: 'impact', lifetime: 1.0, size: 1.3,
-    colorOverLifetime: bandsAt([[0, p[1], 1], [0.34, p[0], 1], [0.75, p[0], 0.6]]),
+    colorOverLifetime: bandsAt([[0, p[1], 1], [0.4, p[0], 1], [0.8, p[0], 0.45]]),
     sizeOverLifetime: HOT_SHRINK, render: flat('disc', 0),
   }),
   em({
     id: 'hot_dot', phase: 'impact', lifetime: 1.0, size: 1.0,
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.14, p[3], 1], [0.34, p[2], 1], [0.58, p[1], 1]]),
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.22, p[2], 1], [0.55, p[1], 1], [0.8, p[1], 0.45]]),
     sizeOverLifetime: HOT_SHRINK, render: flat('disc', 0),
   }),
   // Spark spray: a wide upward fan; white-hot to orange to deep red; they fall back and bounce on the plate.
@@ -82,6 +84,14 @@ const emitters: Emitter[] = [
     velocity: [0, 1.2, 0], gravity: 16, collision: { plane: 'ground', bounce: 0.55, dampen: 0.45, lifetimeLoss: 0.2 },
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.45, p[2], 1], [0.7, p[1], 1]]),
     sizeOverLifetime: [[0, 1], [1, 0.5]], render: streak(0.05),
+  }),
+  // Second wave: a smaller burst of bright short sparks kicked off the hot spot, bouncing low (frames 4-8).
+  em({
+    id: 'sparks_late', phase: 'linger', lifetime: [0.35, 0.5], size: [0.16, 0.2], speed: [1.4, 2.4], maxParticles: 14,
+    bursts: [{ time: 0.18, count: 12 }], shape: { type: 'sphere', radius: 0.08 }, space: 'world',
+    velocity: [0, 2.8, 0], gravity: 12, collision: { plane: 'ground', bounce: 0.5, dampen: 0.5, lifetimeLoss: 0.2 },
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.6, p[2], 1]]),
+    sizeOverLifetime: [[0, 1.1], [1, 0.5]], render: streak(0.06),
   }),
   // Flash spikes: a ring of short white-hot blades that shoot out of the hit for two frames.
   em({

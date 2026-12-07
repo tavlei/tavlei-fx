@@ -1,10 +1,12 @@
-// impact_surface/dirt, toon (physical, earth): a shot hits soft soil. Impact: a dull lobed pop of loose earth at the
-// hole for two frames (dark-backed), and a short narrow column of soil jets straight up: dark streaks of spray with a lit
-// head, lumpy clods tumbling in it. Linger: the clods reach the top of the column, hang for a beat and fall back with
-// a dull thud (they barely bounce), crumbs patter down around the hole, and a low brown haze rolls at the base. A soft
-// lobed scuff darkens the ground under it. Dissipation: the haze shrinks, the crumbs settle, the scuff steps down last.
+// impact_surface/dirt, toon (physical, earth): a shot hits soft soil. Impact: a pale clump of loose earth bursts out of the hole, a crown of earth sprays up and out
+// from the hole (thick streaks with a sunlit head, the brightest thing in frames 1-2) and an irregular splat of dark
+// soil is thrown onto the ground around it. A short column of lumpy clods (outlined, lit top band) rises out of the
+// hole. Linger: the clods hang at the top for a beat and fall back with a dull thud (they barely bounce), crumbs patter
+// down around the hole, and low outlined dust lumps roll out at the base. Dissipation: the dust lumps shrink away (they
+// keep their colour and outline, no grey fade), the crumbs settle, and the splat shrinks back into the hole last.
 // Own soil ramp for physical (the physical ramp is grey-brown), the element ramp for earth, a slate ramp for neutral;
 // every band has its own luminance. Basic tier, elevated view. Numbers are art, tuned by eye; none is a target.
+import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -23,6 +25,7 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
     { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
   ]);
 }
+const hidden: Gradient = [{ t: 0, color: '#000000', a: 0 }, { t: 1, color: '#000000', a: 0 }];
 
 function em(o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render' | 'colorOverLifetime'> & Partial<Emitter>): Emitter {
   return {
@@ -30,39 +33,49 @@ function em(o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render' | 'colorOverL
     shape: { type: 'point' }, space: 'local', ...o,
   };
 }
-type Tex = 'disc' | 'puff' | 'streak';
-const sprite = (texture: Tex, order?: number) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, ...(order === undefined ? {} : { order }) });
-const flat = (texture: Tex, order = -1) => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1, order });
+/** Outlined lobed lump (dark outline, mid band, light body baked in; the gradient tints it). */
+const LUMP = { file: 'textures/toon/frost_puff.png' } as const;
+const lump = (order?: number) => ({ mode: 'billboard' as const, texture: LUMP, blend: 'alpha' as const, intensity: 1, ...(order === undefined ? {} : { order }) });
+const sprite = (texture: 'disc', order?: number) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, ...(order === undefined ? {} : { order }) });
+const flat = (order = -1) => ({ mode: 'horizontal' as const, texture: 'puff' as const, blend: 'alpha' as const, intensity: 1, order });
 const streak = (stretch: number) => ({ mode: 'stretched' as const, stretch, texture: 'streak' as const, blend: 'alpha' as const, intensity: 1 });
 /** Soil lands dead: almost no bounce. */
 const thud = { plane: 'ground' as const, bounce: 0.12, dampen: 0.8, lifetimeLoss: 0.3 };
 
+/** Splat blots: where each lands on the ground around the hole (x, z in m) and when. */
+const BLOTS: [x: number, z: number, t: number][] = [[0, 0, 0], [0.55, 0.2, 0.02], [-0.5, 0.35, 0.03], [0.15, -0.55, 0.03], [-0.3, -0.35, 0.04], [0.75, -0.35, 0.05]];
+const BLOT_LIFE = 0.05;
+
 function build(p: Palette): Emitter[] {
   return [
-    // Scuff: a soft lobed dark patch on the ground that outlasts the rest.
-    em({ id: 'scuff', phase: 'impact', lifetime: 1.3, size: 1.5, rotation: 30, colorOverLifetime: bandsAt([[0, p[1], 0.92], [0.55, p[1], 0.7], [0.8, p[1], 0.42]]),
-      sizeOverLifetime: [[0, 0.3], [0.1, 1.05], [0.2, 1], [1, 1]], render: flat('puff', -1) }),
-    // Haze: a low brown roll of dust at the base, muted, alpha bands.
-    em({ id: 'haze', phase: 'impact', lifetime: [0.6, 0.75], size: [0.8, 1.0], speed: [0.9, 1.4], maxParticles: 6,
-      bursts: [{ time: 0.04, count: 5 }], shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 0.9, 0], rotation: [0, 360],
-      colorOverLifetime: bandsAt([[0, p[2], 0.9], [0.4, p[1], 0.75], [0.75, p[1], 0.4]]), sizeOverLifetime: [[0, 0.3], [0.25, 1], [0.7, 1.05], [1, 0]], render: sprite('puff') }),
-    // Spray: the column, dark streaks with a lit head straight up, falling back.
-    em({ id: 'spray', phase: 'impact', lifetime: [0.5, 0.65], size: [0.22, 0.3], speed: [0.4, 0.9], maxParticles: 14,
-      bursts: [{ time: 0, count: 12 }], shape: { type: 'sphere', radius: 0.06 }, space: 'world', velocity: [0, 7.5, 0], gravity: 15,
-      colorOverLifetime: bandsAt([[0, p[3], 1], [0.2, p[1], 1], [0.7, p[0], 0.8]]), sizeOverLifetime: [[0, 1], [0.8, 1], [1, 0.3]], render: streak(0.07) }),
-    // Clods: lumpy soil balls tumbling up the column; lit as they leave, dark loam as they fall; dead thud.
-    em({ id: 'clods', phase: 'impact', lifetime: [0.95, 1.1], size: [0.34, 0.48], speed: [0.6, 1.5], maxParticles: 9,
+    // Splat: unseen carriers drop soil blots on the ground around the hole; they shrink back into it at the end.
+    ...BLOTS.map(([x, z, t], i) => em({
+      id: `splat_seed_${i}`, phase: 'impact', lifetime: BLOT_LIFE, size: 0.05, bursts: [{ time: t, count: 1 }], space: 'world',
+      velocity: carry([x, 0.01, z], BLOT_LIFE), colorOverLifetime: hidden, render: sprite('disc'),
+      subEmitters: [{ trigger: 'death', emitter: 'splat' }],
+    })),
+    em({ id: 'splat', sub: true, space: 'world', maxParticles: 8, lifetime: [1.15, 1.25], size: [0.55, 0.85], rotation: [0, 360],
+      colorOverLifetime: bandsAt([[0, p[2], 1], [0.1, p[1], 1]]), sizeOverLifetime: [[0, 0.3], [0.06, 1.1], [0.12, 1], [0.7, 1], [1, 0]], render: flat(-1) }),
+    // Dust lumps: low outlined lumps rolling out at the base; they shrink away and keep their colour.
+    em({ id: 'dust', phase: 'impact', lifetime: [0.6, 0.8], size: [0.7, 0.9], speed: [0.9, 1.4], maxParticles: 6,
+      bursts: [{ time: 0.05, count: 5 }], shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 0.9, 0], rotation: [0, 360],
+      colorOverLifetime: bandsAt([[0, p[3], 1], [0.3, p[2], 1]]), sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.6, 1], [1, 0]], render: lump() }),
+    // Crown: thick streaks of earth spray up and out; sunlit heads first, then soil.
+    em({ id: 'crown', phase: 'impact', lifetime: [0.35, 0.45], size: [0.36, 0.46], speed: [2.6, 3.6], maxParticles: 16,
+      bursts: [{ time: 0, count: 14 }], shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: [0, 4.6, 0], gravity: 14,
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.5, p[2], 1], [0.8, p[1], 1]]), sizeOverLifetime: [[0, 1], [0.8, 1], [1, 0.3]], render: streak(0.13) }),
+    // Clods: outlined lumps tumbling up the column; lit as they leave, loam as they fall; dead thud.
+    em({ id: 'clods', phase: 'impact', lifetime: [0.95, 1.1], size: [0.36, 0.5], speed: [0.6, 1.5], maxParticles: 9,
       bursts: [{ time: 0.01, count: 8 }], shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 6.4, 0], gravity: 13, rotation: [0, 360],
-      collision: thud, colorOverLifetime: bandsAt([[0, p[3], 1], [0.12, p[2], 1], [0.6, p[1], 1]]), sizeOverLifetime: [[0, 0.6], [0.1, 1], [0.85, 1], [1, 0]], render: sprite('puff', 1) }),
+      collision: thud, colorOverLifetime: bandsAt([[0, p[4], 1], [0.1, p[3], 1], [0.55, p[2], 1]]), sizeOverLifetime: [[0, 0.6], [0.1, 1], [0.85, 1], [1, 0]], render: lump(1) }),
+    // Clump burst: a pale outlined clump of loose earth bursts out of the hole for two frames, squashed wide.
+    em({ id: 'burst', phase: 'impact', lifetime: [0.12, 0.14], size: [0.75, 0.9], speed: [0.6, 1.0], maxParticles: 4,
+      bursts: [{ time: 0, count: 3 }], shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 1.2, 0], rotation: [0, 360],
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]), sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 0.5]], render: lump(1) }),
     // Crumbs: small bits thrown wider that patter down around the hole.
     em({ id: 'crumbs', phase: 'impact', lifetime: [0.8, 1.0], size: [0.1, 0.14], speed: [1.4, 2.4], maxParticles: 18,
       bursts: [{ time: 0.02, count: 16 }], shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [0, 5, 0], gravity: 12, rotation: [0, 360],
       collision: thud, colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[1], 1]]), sizeOverLifetime: [[0, 1], [0.85, 1], [1, 0]], render: sprite('disc', 1) }),
-    // Pop: a dull lobed burst of loose earth at the hole, two frames, dark-backed.
-    em({ id: 'pop_back', phase: 'impact', lifetime: 0.11, size: 1.7, rotation: 20, colorOverLifetime: bandsAt([[0, p[1], 1]]),
-      sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 0.6]], render: sprite('puff', 1) }),
-    em({ id: 'pop', phase: 'impact', lifetime: 0.1, size: 1.38, rotation: 20, colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-      sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 0.6]], render: sprite('puff', 1) }),
   ];
 }
 

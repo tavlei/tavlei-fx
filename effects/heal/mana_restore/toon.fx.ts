@@ -3,8 +3,8 @@
 // unit's feet (dark outline band, light body). Impact: the ring pulses (a ripple steps out from it) and
 // the first wave of motes leaves it, one after another round the ring, each arcing up and in to the chest. Hold: two
 // more waves rise round the ring; at the chest tapered arcs circle the body and shrink in, so the motes visibly swirl
-// into it; a low glow swells there. Dissipation: the chest takes it in (a soft lobed pop, no star), the ring fades in
-// steps, the element's residue drifts up last. Arcane: round orb motes, sparkles at the feet and above the
+// into it; a low glow swells there. Dissipation: the chest takes it in (the peak: a big lobed bloom, no star), the ring shrinks
+// and steps out over three frames, the element's residue drifts up last. Arcane: round orb motes, sparkles at the feet and above the
 // head; water: elongated droplets, foam puffs where they leave the ring and small bubbles rising. Defensive tier:
 // muted ramp, medium size. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
@@ -88,11 +88,11 @@ function carrier(id: string, to: Vec3, life: number, times: number[], subs: stri
 
 /** Feet ring radius (m) and the chest point the motes flow into. */
 const RING = 1.05;
-const CHEST: Vec3 = [0, 1.3, 0];
+const CHEST: Vec3 = [0, 1.55, 0];
 
 // ---- The feet ring: opens past full size, holds, pulses once on the first wave, steps out at the end.
-const RING_LIFE = 1.5;
-const OPEN: Curve = [[0, 0.35], [0.08, 1.1], [0.13, 0.97], [0.17, 1], [0.2, 1], [0.23, 1.05], [0.28, 1], [0.85, 1], [1, 0.9]];
+const RING_LIFE = 1.45;
+const OPEN: Curve = [[0, 0.35], [0.08, 1.1], [0.13, 0.97], [0.17, 1], [0.2, 1], [0.23, 1.05], [0.28, 1], [0.74, 1], [0.8, 0.86], [0.88, 0.62], [0.95, 0.4], [1, 0.3]];
 const ringLayer = (id: string, size: number, r: object): Emitter => em({ id, ...at(0), lifetime: RING_LIFE, size, sizeOverLifetime: OPEN, ...r });
 const emitters: Emitter[] = [
   ringLayer('ring_back', 1, groundRing(RING * 0.85, RING * 1.04)),
@@ -110,8 +110,8 @@ const MOTE_LIFE = 0.55;
 /** Apex at the chest when the mote ends: lift and gravity from the height and the time. */
 const G = (2 * CHEST[1]) / (MOTE_LIFE * MOTE_LIFE);
 const VY = G * MOTE_LIFE;
-const WAVES = [0.2, 0.42, 0.66];
-const STAGGER = 0.055;
+const WAVES = [0.2, 0.34, 0.48];
+const STAGGER = 0.04;
 const FLAVOUR_AT_RING = ['fl_rune', 'fl_foam'];
 const moteGrads: string[] = [];
 for (let k = 0; k < N; k++) {
@@ -166,15 +166,18 @@ SWIRL_T.forEach((t, i) => {
 });
 chest.push(
   // Taken in: a soft lobed pop at the chest, outlined, no star.
-  sub({ id: 'take_back', lifetime: 0.2, size: 0.75, rotation: 20, sizeOverLifetime: [[0, 0.3], [0.3, 1.15], [0.6, 1], [1, 0.4]], render: sprite('puff') }, 0.97 - LIFT),
-  sub({ id: 'take', lifetime: 0.18, size: 0.55, rotation: 20, sizeOverLifetime: [[0, 0.3], [0.3, 1.15], [0.6, 1], [1, 0.3]], render: sprite('puff') }, 0.97 - LIFT),
+  // The peak of the effect: a big lobed bloom at the chest (dark lobed rim, saturated body, near-white heart), larger
+  // and brighter than anything before it, then it shrinks away.
+  sub({ id: 'take_back', lifetime: 0.3, size: 1.75, rotation: 20, sizeOverLifetime: [[0, 0.3], [0.25, 1.12], [0.45, 1], [0.75, 0.8], [1, 0.3]], render: sprite('puff') }, 1.05 - LIFT),
+  sub({ id: 'take', lifetime: 0.28, size: 1.42, rotation: 20, sizeOverLifetime: [[0, 0.3], [0.25, 1.12], [0.45, 1], [0.75, 0.75], [1, 0.25]], render: sprite('puff') }, 1.05 - LIFT),
+  sub({ id: 'take_core', lifetime: 0.24, size: 0.8, rotation: 50, sizeOverLifetime: [[0, 0.3], [0.25, 1.15], [0.45, 1], [1, 0.2]], render: sprite('puff') }, 1.06 - LIFT),
   // Residue drifting up last: arcane sparkles, water bubbles.
   sub({
-    id: 'fl_sparkle', lifetime: [0.45, 0.6], size: [0.12, 0.17], maxParticles: 8, bursts: [{ time: 1.0 - LIFT, count: 6 }], shape: { type: 'sphere', radius: 0.45 },
+    id: 'fl_sparkle', lifetime: [0.45, 0.6], size: [0.12, 0.17], maxParticles: 8, bursts: [{ time: 1.1 - LIFT, count: 8 }], shape: { type: 'sphere', radius: 0.6 },
     velocity: [0, 0.7, 0], rotation: [0, 45], sizeOverLifetime: [[0, 0.2], [0.2, 1.15], [0.45, 1], [1, 0]], render: sprite('star'),
   }),
   sub({
-    id: 'fl_bubbles', lifetime: [0.45, 0.6], size: [0.12, 0.18], maxParticles: 8, bursts: [{ time: 1.0 - LIFT, count: 6 }], shape: { type: 'sphere', radius: 0.45 },
+    id: 'fl_bubbles', lifetime: [0.45, 0.6], size: [0.12, 0.18], maxParticles: 8, bursts: [{ time: 1.1 - LIFT, count: 8 }], shape: { type: 'sphere', radius: 0.6 },
     velocity: [0, 0.7, 0], sizeOverLifetime: [[0, 0.2], [0.2, 1.1], [0.7, 1], [1, 0.4]], render: sprite('ring_hard'),
   }),
 );
@@ -182,14 +185,15 @@ emitters.push(carrier('lift', CHEST, LIFT, [0], chest.map((e) => e.id)), ...ches
 
 const look = (p: Palette, el: string): Record<string, Gradient> => {
   const g: Record<string, Gradient> = {
-    ring_back: bandsAt([[0, p[1], 0.95], [0.8, p[1], 0.65], [0.9, p[1], 0.3]]),
-    ring: bandsAt([[0, p[3], 1], [0.2, p[4], 1], [0.28, p[2], 1], [0.8, p[2], 0.7]]),
-    ripple: bandsAt([[0, p[2], 0.95], [0.35, p[1], 0.75], [0.7, p[1], 0.4]]),
+    ring_back: bandsAt([[0, p[0], 0.95], [0.8, p[1], 0.95], [0.9, p[1], 0.85]]),
+    ring: bandsAt([[0, p[3], 1], [0.28, p[2], 1], [0.8, p[2], 0.95], [0.9, p[1], 0.9]]),
+    ripple: bandsAt([[0, p[2], 0.7], [0.35, p[1], 0.55], [0.7, p[1], 0.3]]),
     fl_rune: only(el, ['arcane', 'neutral'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.8]])),
     fl_foam: only(el, ['water'], bandsAt([[0, p[4], 1], [0.45, p[3], 0.9], [0.75, p[3], 0.5]])),
     glow: [{ t: 0, color: p[2], a: 0 }, { t: 0.3, color: p[2], a: 0.06 }, { t: 0.7, color: p[3], a: 0.11 }, { t: 1, color: p[2], a: 0 }],
-    take_back: bandsAt([[0, p[1], 0.9], [0.6, p[1], 0.6]]),
-    take: bandsAt([[0, p[4], 1], [0.5, p[3], 1], [0.8, p[2], 0.8]]),
+    take_back: bandsAt([[0, p[0], 0.95], [0.6, p[1], 0.9], [0.85, p[1], 0.6]]),
+    take: bandsAt([[0, p[2], 1], [0.6, p[2], 1], [0.85, p[1], 0.8]]),
+    take_core: bandsAt([[0, p[4], 1], [0.5, p[3], 1], [0.8, p[2], 0.9]]),
     fl_sparkle: only(el, ['arcane', 'neutral'], bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.8]])),
     fl_bubbles: only(el, ['water'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.8]])),
   };
@@ -210,8 +214,8 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
   return g;
 };
 
-/** Defensive tier: the element ramp muted 30 % toward grey. */
-const tier = (p: Palette): Palette => muted(p, 0.3);
+/** Defensive tier: the element ramp muted 15 % toward grey (mid bands stay saturated on the light background). */
+const tier = (p: Palette): Palette => muted(p, 0.15);
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(k === 'neutral' ? p : tier(p), k)]));
 const BASE = ELEMENTS.arcane!;
 
