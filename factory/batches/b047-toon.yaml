@@ -24,7 +24,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 3.28% on light vs 3.35% on dark (need >=
+      - detail: "peak frame_03.png: coverage 1.96% on light vs 2.80% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -32,9 +32,9 @@ jobs:
     key:
       id: impact/armored
       style: toon
-    renderedHash: 2d60288fa66ba6482e60af18ea0d79f93d2986b6b51dfe0d7b121d12ffff44c3
+    renderedHash: 740cb91a764f0300fa02ccf5d3e50c118d5abea47b235dd78e29e9727c064ef2
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - impact/backstab:physical:toon:damage
       - impact/backstab:dark:toon:damage
@@ -90,7 +90,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 1.76% on light vs 2.55% on dark (need >=
+      - detail: "peak frame_04.png: coverage 5.03% on light vs 6.10% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -98,9 +98,9 @@ jobs:
     key:
       id: impact/bite
       style: toon
-    renderedHash: 32318c11b45c4eae267844d49605146d007db24cb130d0a5b36e9b9b12e16a86
+    renderedHash: 7200e28071f845135ff06250e60afe5b41584da7ecb92dabae369bfc2e19a90d
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - impact/counter:physical:toon:damage
       - impact/counter:lightning:toon:damage
@@ -188,7 +188,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 3.59% on light vs 2.97% on dark (need >=
+      - detail: "peak frame_01.png: coverage 2.07% on light vs 1.98% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -196,9 +196,9 @@ jobs:
     key:
       id: impact/punch
       style: toon
-    renderedHash: 0868dc9e8f44a6b0ff03fef44dc556856a3ff8cf269c15fc28f8e2e3c5b28950
+    renderedHash: 40acf1afb24ab45e5865934a41e2abecc679e90f95177ca240e6409cbbe65460
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - explosion/cluster:fire:toon:damage
       - explosion/cluster:physical:toon:damage

@@ -1,6 +1,6 @@
-// impact/punch, toon: a basic fist hit. On frame 1 a spiky six-ray burst pops at the contact: a dark outline burst, a
-// warm body and a white round core (the brightest value), squashed wide and then springing tall. A small hard ring snaps out
-// behind it, a handful of short thick speed lines shoot out radially, and two dust puffs (each on a darker shell) are
+// impact/punch, toon: a basic fist hit. On frame 1 an irregular spiky burst pops at the contact (three six-ray bursts
+// of different sizes at uneven turns, each on a dark outline burst) with a small white burst as the core (the brightest
+// value), squashed wide and then springing tall. A handful of short thick speed lines shoot out radially, and two dust puffs (each on a darker shell) are
 // pushed back away from the hit and shrink out. Light-background read: every layer sits on a dark outline band; nothing
 // is additive. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -27,6 +27,8 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
 
 /** Squash then stretch: the burst pops wide, overshoots, settles and shrinks out. */
 const SQUASH: [number, number][] = [[0, 0.5], [0.15, 1.2], [0.35, 0.95], [0.6, 1], [1, 0.1]];
+/** The fist burst's layers: [turn in degrees, size]. Uneven turns and sizes give rays of three lengths. */
+const RAYS: [number, number][] = [[7, 1.08], [29, 0.84], [53, 0.68]];
 /** Pushed-back dust: [velocity, size, burst time]. */
 const DUST: [[number, number, number], number, number][] = [
   [[0.9, 0.35, 0], 0.42, 0.02],
@@ -50,18 +52,6 @@ const build = (p: Palette): Emitter[] => [
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
     }),
   ]),
-  em({
-    id: 'ring_back', phase: 'impact', lifetime: 0.2, size: 1.35,
-    colorOverLifetime: bandsAt([[0, p[0], 0.9], [0.5, p[0], 0.6]]),
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.9], [1, 1.05]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
-  }),
-  em({
-    id: 'ring', phase: 'impact', lifetime: 0.2, size: 1.25,
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.35, p[2], 0.9], [0.7, p[1], 0.6]]),
-    sizeOverLifetime: [[0, 0.3], [0.35, 0.9], [1, 1.05]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
-  }),
   // Speed lines: short thick dashes thrown out radially, shrinking out fast.
   em({
     id: 'lines', phase: 'impact', lifetime: [0.11, 0.13], size: [0.24, 0.28], speed: [5, 6], maxParticles: 8,
@@ -70,24 +60,23 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0.45]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
   }),
-  // The fist burst: a spiky six-ray burst on a dark outline burst, a white core; squash then stretch.
-  em({
-    id: 'burst_back', phase: 'impact', lifetime: 0.2, size: 1.2, rotation: [10, 10],
-    colorOverLifetime: bandsAt([[0, p[0], 1], [0.6, p[0], 0.9]]),
-    sizeOverLifetime: SQUASH,
+  // The fist burst: three six-ray bursts of different sizes at uneven turns, so the rays come out at three lengths
+  // with no regular pattern; every burst sits on a dark outline burst, and a small white burst is the core.
+  ...RAYS.map(([rot, size], i) => em({
+    id: `burst${i}_back`, phase: 'impact', lifetime: 0.2, size: size * 1.2, rotation: [rot, rot],
+    colorOverLifetime: bandsAt([[0, p[0], 1]]), sizeOverLifetime: SQUASH,
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
-  }),
+  })),
+  ...RAYS.map(([rot, size], i) => em({
+    id: `burst${i}`, phase: 'impact', lifetime: 0.19, size, rotation: [rot, rot],
+    colorOverLifetime: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.7, p[1], 1]]), sizeOverLifetime: SQUASH,
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 2 },
+  })),
   em({
-    id: 'burst', phase: 'impact', lifetime: 0.19, size: 1.0, rotation: [10, 10],
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.7, p[1], 1]]),
-    sizeOverLifetime: SQUASH,
-    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
-  }),
-  em({
-    id: 'core', phase: 'impact', lifetime: 0.13, size: 0.4,
+    id: 'core', phase: 'impact', lifetime: 0.13, size: 0.55, rotation: [41, 41],
     colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.35, p[4], 1], [0.7, p[3], 1]]),
     sizeOverLifetime: SQUASH,
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
   }),
 ];
 
