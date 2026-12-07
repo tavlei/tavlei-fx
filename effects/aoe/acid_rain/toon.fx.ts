@@ -4,7 +4,7 @@
 // flat acid pool spreads inside the ring. Hold: drops keep falling all over the area (a tapered streak behind a near
 // white head, the brightest value); each one sizzles where it lands: a flat splat, a small ring, bubbles that pop and a
 // puff of gas. Linger and dissipation: the rain stops, the cloud shrinks away lobe by lobe, the last gas rises and the
-// pool and ring thin out in steps.
+// pool shrinks away and the ring thins out in steps.
 // Alpha-blended flat bands with dark outer bands, so it reads on a light background; no additive layers.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 //
@@ -79,6 +79,8 @@ const flatRing = (inner: number, outer: number) => ({
   size: 1, textureSheet: FLAT,
   render: { mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner, outer, segments: 72 }, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order: -1 },
 });
+/** The pool spreads with a pop, holds, then shrinks away over the last ~0.5 s. */
+const POOL_SIZE: [number, number][] = [[0, 0.2], [0.12, 0.85], [0.3, 1.04], [0.4, 1], [0.72, 1], [0.86, 0.6], [1, 0]];
 const POP_IN: [number, number][] = [[0, 0.6], [0.05, 1.06], [0.09, 1], [0.16, 1], [0.18, 1.04], [0.21, 1], [1, 1]];
 
 /** An unseen carrier that leaves the centre at absolute time `t`, reaches `to` and fires `subs` there. */
@@ -95,27 +97,28 @@ const CLOUD = ['cloud_back', 'cloud', 'cloud_top'];
 
 const G: Record<string, Gradient> = {
   carrier: hidden,
-  edge_back: bandsAt([[0, p[0], 1], [0.8, p[0], 0.7], [0.9, p[0], 0.35]]),
+  edge_back: bandsAt([[0, p[0], 1], [0.8, p[1], 0.85], [0.9, p[2], 0.45]]),
   edge: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.8, p[2], 0.6], [0.9, p[1], 0.3]]),
-  pool: bandsAt([[0, p[2], 0.75], [0.15, p[1], 0.7], [0.75, p[1], 0.45], [0.88, p[0], 0.2]]),
-  cloud_back: bandsAt([[0, p[0], 1], [0.85, p[0], 0.8]]),
-  cloud: bandsAt([[0, p[1], 1], [0.85, p[1], 0.85]]),
-  cloud_top: bandsAt([[0, p[2], 1], [0.85, p[2], 0.85]]),
+  pool_back: bandsAt([[0, p[0], 1]]),
+  pool: bandsAt([[0, p[2], 1], [0.1, p[1], 1]]),
+  cloud_back: bandsAt([[0, p[0], 1]]),
+  cloud: bandsAt([[0, p[1], 1]]),
+  cloud_top: bandsAt([[0, p[2], 1]]),
   drop_tail: bandsAt([[0, p[2], 1]]),
   drop_back: bandsAt([[0, p[1], 1]]),
   drop: bandsAt([[0, p[4], 1]]),
-  splat: bandsAt([[0, p[3], 0.95], [0.15, p[2], 0.9], [0.55, p[1], 0.75], [0.8, p[0], 0.35]]),
+  splat: bandsAt([[0, p[3], 1], [0.15, p[2], 1], [0.55, p[1], 1]]),
   sizzle_ring: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 0.7]]),
   bubble_back: bandsAt([[0, p[1], 1]]),
   bubble: bandsAt([[0, p[3], 1], [0.6, p[4], 1]]),
-  gas_back: bandsAt([[0, p[1], 0.9], [0.5, p[1], 0.7], [0.8, p[0], 0.35]]),
-  gas: bandsAt([[0, p[3], 0.95], [0.35, p[2], 0.85], [0.7, p[2], 0.45]]),
+  gas_back: bandsAt([[0, p[1], 1]]),
+  gas: bandsAt([[0, p[3], 1], [0.35, p[2], 1]]),
 };
 
 /** Cloud lobes live from their pop-in to the end of the linger, then shrink away in turn. */
 const cloudLobe = (id: string, scale: number, order: number, life: number): Emitter => sub({
   id, maxParticles: LOBES.length, lifetime: life, size: scale, rotation: [0, 360],
-  sizeOverLifetime: [[0, 0.2], [0.06, 1.15], [0.1, 0.95], [0.13, 1], [0.8, 1], [0.86, 1.06], [1, 0]],
+  sizeOverLifetime: [[0, 0.2], [0.06, 1.15], [0.1, 0.95], [0.13, 1], [0.66, 1], [0.7, 1.06], [0.84, 0.6], [1, 0]],
   render: bb('puff', order),
 });
 
@@ -129,13 +132,18 @@ const emitters: Emitter[] = [
     id: 'edge', phase: 'anticipation', anchor: 'target', ...once, maxParticles: 1, ...flatRing(R - 0.09, R),
     lifetime: T_END - 0.04, bursts: [{ time: 0, count: 1 }], colorOverLifetime: [], sizeOverLifetime: POP_IN,
   },
+  // The pool: an opaque acid-green lobe over a dark rim, so it reads as acid on light; it shrinks away at the end.
   {
-    id: 'pool', phase: 'impact', anchor: 'target', ...once, maxParticles: 1, lifetime: T_END - 0.42, size: R * 2.05, rotation: 25,
-    bursts: [{ time: 0, count: 1 }], colorOverLifetime: [], sizeOverLifetime: [[0, 0.2], [0.12, 0.8], [0.4, 1], [1, 1]], render: hz('puff'),
+    id: 'pool_back', phase: 'impact', anchor: 'target', ...once, maxParticles: 1, lifetime: T_END - 0.42, size: R * 2.08, rotation: 25,
+    bursts: [{ time: 0, count: 1 }], colorOverLifetime: [], sizeOverLifetime: POOL_SIZE, render: hz('puff'),
+  },
+  {
+    id: 'pool', phase: 'impact', anchor: 'target', ...once, maxParticles: 1, lifetime: T_END - 0.42, size: R * 1.92, rotation: 25,
+    bursts: [{ time: 0, count: 1 }], colorOverLifetime: [], sizeOverLifetime: POOL_SIZE, render: hz('puff'),
   },
   sub({
     id: 'splat', maxParticles: N_DROPS, lifetime: [0.6, 0.7], size: [0.42, 0.5], rotation: [0, 360],
-    sizeOverLifetime: [[0, 0.3], [0.1, 1.15], [0.25, 1], [1, 0.85]], render: hz('puff'),
+    sizeOverLifetime: [[0, 0.3], [0.1, 1.15], [0.25, 1], [0.7, 0.9], [1, 0]], render: hz('puff'),
   }),
   sub({
     id: 'sizzle_ring', maxParticles: N_DROPS, lifetime: 0.24, size: 0.6,

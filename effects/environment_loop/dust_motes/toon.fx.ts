@@ -1,15 +1,16 @@
-// environment_loop/dust_motes, toon (neutral; idle): dust specks floating slowly in a slanted shaft of light. The shaft
+// environment_loop/dust_motes, toon (neutral; idle): dust motes floating slowly in a slanted shaft of light. The shaft
 // is two hard-edged bands of pale tint (a wide faint outer cone and a narrower, a little brighter inner cone) leaning
-// in from the upper left down to a faint pool on the ground. Specks are one sprite (textures/toon/orb.png) cut by a
-// ramp into flat bands: a dark grey rim (so they read on a light ground too), a light body and a near-white core.
-// Specks pop in with a small scale pop, drift and waver slowly down the shaft, then shrink away; a far layer of tiny
-// plain specks adds depth, and now and then a speck catches the light: a small four-point glint pops (dark-rimmed)
-// and shrinks. Intro: the shaft opens with a small scale pop as the sun comes out and the first specks pop in; outro:
-// the shaft dims in flat steps and no new specks come. Specks and glints are fired by unseen carriers at fixed spots along
-// the shaft, as steady streams, so the loop has no seam; the shaft is one particle per loop period. Numbers are art,
-// tuned by eye on the factory renders; none is a target.
+// in from the upper left down to a faint pool on the ground, drawn round by two thin mid-grey edge lines, so the shaft
+// reads on a light ground too (a pale tint alone vanishes there). Motes are one sprite (textures/toon/orb.png) cut by a
+// ramp into flat bands: a dark grey rim, a mid-grey body and a near-white core (the brightest value), so they read as
+// filled dots on dark and light grounds. Motes pop in with a small scale pop, drift and waver slowly down the shaft,
+// then shrink away; now and then one catches the light: a small four-point glint pops (dark-rimmed) and shrinks.
+// Intro: the shaft opens with a small scale pop and the motes are there at once; outro: the shaft dims in flat steps
+// over several frames while the motes keep floating. Motes and glints are fired by unseen carriers at fixed spots along
+// the shaft, as steady streams, so the loop has no seam; the shaft is one particle per phase (the loop one lives exactly
+// one loop period). Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
-import { carry } from '../../../spec/src/bands';
+import { capsule, carry } from '../../../spec/src/bands';
 import type { Emitter, Gradient, Vec3 } from '../../../spec/src/fxir';
 
 /** Neutral ramp of taxonomy/element.yaml, dark to light. */
@@ -24,9 +25,12 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 
 const INTRO = 0.45;
-const LOOP_END = 4.45;
+const LOOP_END = 4.75;
 const END = 5.2;
 const PERIOD = LOOP_END - INTRO;
+type Ph = 'intro' | 'loop' | 'outro';
+const LIFE: Record<Ph, number> = { intro: INTRO, loop: PERIOD, outro: END - LOOP_END };
+const SUFFIX: Record<Ph, string> = { intro: '_in', loop: '', outro: '_out' };
 
 const SOLID = { file: 'textures/toon/solid.png' } as const;
 const ORB = { file: 'textures/toon/orb.png' } as const;
@@ -34,16 +38,18 @@ const ORB = { file: 'textures/toon/orb.png' } as const;
 /** The shaft leans this many degrees from vertical, its top to the upper left (light from a high window). */
 const LEAN = 20;
 const SHAFT_H = 2.95;
-/** A point on the shaft axis `h` m above the ground, relative to the source (1 m above the ground). */
-const onAxis = (h: number, side = 0): Vec3 => {
-  const r = (LEAN * Math.PI) / 180;
-  return [-Math.sin(r) * h + side, Math.cos(r) * h - 1, 0];
-};
+const R_BOTTOM = 0.78;
+const R_TOP = 0.36;
+const rad = (LEAN * Math.PI) / 180;
+/** A point of the upright shaft (x across, h up from its base on the ground), leaned, relative to the source (1 m up). */
+const lean = (x: number, h: number): Vec3 => [x * Math.cos(rad) - h * Math.sin(rad), x * Math.sin(rad) + h * Math.cos(rad) - 1, 0];
+/** A point on the shaft axis `h` m above the ground. */
+const onAxis = (h: number, side = 0): Vec3 => { const p = lean(0, h); return [p[0] + side, p[1], 0]; };
 
 /** Unseen carriers: born at the source, they move to a spot in CARRY_LIFE and fire their layers there on death. */
 const CARRY_LIFE = 0.05;
 const hidden = bandsAt([[0, '#ffffff', 0]]);
-const carrier = (id: string, phase: 'intro' | 'loop' | 'outro', to: Vec3, subs: string[], rate: number, bursts: Emitter['bursts']): Emitter => ({
+const carrier = (id: string, phase: Ph, to: Vec3, subs: string[], rate: number, bursts: Emitter['bursts']): Emitter => ({
   id, phase, anchor: 'source', loop: phase === 'loop', maxParticles: 6,
   lifetime: CARRY_LIFE, speed: 0, size: 0.01, rate, bursts,
   shape: { type: 'point' }, space: 'world', velocity: carry(to, CARRY_LIFE),
@@ -53,92 +59,109 @@ const carrier = (id: string, phase: 'intro' | 'loop' | 'outro', to: Vec3, subs: 
 });
 
 /** A shaft band: an open cone standing on the ground, narrow at the top, tilted by LEAN; only its near side draws. */
-const cone = (id: string, bottom: number, top: number, life: number, order: number, sizeCurve: Emitter['sizeOverLifetime']): Emitter => ({
+const cone = (id: string, bottom: number, top: number, life: number, order: number, curve: Emitter['sizeOverLifetime']): Emitter => ({
   id, sub: true, anchor: 'source', loop: false, maxParticles: 2,
   lifetime: life, speed: 0, size: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
   rotation3d: [[0, 0], [0, 0], [LEAN, LEAN]],
-  shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: sizeCurve,
+  shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: curve,
   render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: bottom, radiusTop: top, height: SHAFT_H, segments: 32 }, texture: SOLID, blend: 'alpha', intensity: 1, order },
 });
-const STEADY: [number, number][] = [[0, 1], [1, 1]];
-const OPEN: [number, number][] = [[0, 0.8], [0.5, 1.08], [0.75, 0.97], [1, 1]];
-const CLOSE: [number, number][] = [[0, 1], [1, 0.9]];
-const shaftLayers = (suffix: string, life: number, curve: [number, number][]): Emitter[] => [
-  cone(`shaft_rim${suffix}`, 0.78, 0.36, life, -2, curve),
-  cone(`shaft_core${suffix}`, 0.42, 0.17, life, -1, curve),
-];
 /** The pool of light on the ground under the shaft: a flat disc, faint. */
-const pool = (suffix: string, life: number, curve: [number, number][]): Emitter => ({
-  id: `pool${suffix}`, sub: true, anchor: 'source', loop: false, maxParticles: 2,
+const pool = (id: string, life: number, curve: Emitter['sizeOverLifetime']): Emitter => ({
+  id, sub: true, anchor: 'source', loop: false, maxParticles: 2,
   lifetime: life, speed: 0, size: 1.6, rate: 0, bursts: [{ time: 0, count: 1 }],
   shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: curve,
   render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1, order: -3 },
 });
+/** An edge line of the shaft, from the ground (or its base) to its top: a thin stretched band (barely drifting). */
+const EDGE_W = 0.022;
+const EDGES: [Vec3, Vec3][] = (() => {
+  const l0 = lean(-R_BOTTOM, 0), l1 = lean(-R_TOP, SHAFT_H);
+  // The left foot of the leaned cone dips under the ground: start the line where it meets the ground (y = -1).
+  const s = (-1 - l0[1]) / (l1[1] - l0[1]);
+  const left0: Vec3 = [l0[0] + (l1[0] - l0[0]) * s, -1, 0];
+  return [[left0, l1], [lean(R_BOTTOM, 0), lean(R_TOP, SHAFT_H)]];
+})();
+const edge = (id: string, i: number, life: number) => {
+  const c = capsule(EDGES[i]![0], EDGES[i]![1], EDGE_W, { drift: 0.004, reach: 0 });
+  const em: Emitter = {
+    id, sub: true, anchor: 'source', loop: false, maxParticles: 2,
+    lifetime: life, speed: 0, size: EDGE_W, rate: 0, bursts: [{ time: 0, count: 1 }],
+    shape: { type: 'point' }, space: 'world', velocity: c.velocity, colorOverLifetime: [],
+    render: { mode: 'stretched', stretch: c.stretch, texture: SOLID, blend: 'alpha', intensity: 1, order: -1 },
+  };
+  return { em, head: c.head };
+};
 
-/** A speck: pops in, holds, shrinks away. */
-const SPECK: [number, number][] = [[0, 0], [0.06, 1.35], [0.12, 1], [0.85, 1], [1, 0]];
-const speck = (id: string, size: Emitter['size'], material: string, order: number): Emitter => ({
-  id, sub: true, anchor: 'source', loop: false, maxParticles: 40,
-  lifetime: [2.2, 2.8], speed: [0, 0.04], size, rate: 0, bursts: [{ time: 0, count: 1 }],
+const OPEN: [number, number][] = [[0, 0.92], [0.5, 1.05], [0.75, 0.98], [1, 1]];
+const STEADY: [number, number][] = [[0, 1], [1, 1]];
+
+/** The shaft layers of one phase: cones and pool fired from the ground, the edge lines from their heads. */
+function shaft(phase: Ph): Emitter[] {
+  const sfx = SUFFIX[phase], life = LIFE[phase], curve = phase === 'intro' ? OPEN : STEADY;
+  const e0 = edge(`edge0${sfx}`, 0, life), e1 = edge(`edge1${sfx}`, 1, life);
+  return [
+    pool(`pool${sfx}`, life, curve),
+    cone(`shaft_rim${sfx}`, R_BOTTOM, R_TOP, life, -2, curve),
+    cone(`shaft_core${sfx}`, 0.42, 0.17, life, -1, curve),
+    e0.em, e1.em,
+    carrier(`light${sfx}`, phase, [0, -1, 0], [`pool${sfx}`, `shaft_rim${sfx}`, `shaft_core${sfx}`], 0, [{ time: 0, count: 1 }]),
+    carrier(`edge0_at${sfx}`, phase, e0.head, [`edge0${sfx}`], 0, [{ time: 0, count: 1 }]),
+    carrier(`edge1_at${sfx}`, phase, e1.head, [`edge1${sfx}`], 0, [{ time: 0, count: 1 }]),
+  ];
+}
+
+/** A mote: pops in, holds, shrinks away. */
+const MOTE: [number, number][] = [[0, 0.5], [0.06, 1.3], [0.12, 1], [0.9, 1], [0.96, 0.6], [1, 0]];
+const mote: Emitter = {
+  id: 'mote', sub: true, anchor: 'source', loop: false, maxParticles: 48,
+  lifetime: [2.0, 2.5], speed: [0, 0.04], size: [0.1, 0.13], rate: 0, bursts: [{ time: 0, count: 1 }],
   shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0.05, -0.06, 0],
   noise: { strength: 0.1, frequency: 0.9, scrollSpeed: 0.3, octaves: 1 },
-  colorOverLifetime: [], sizeOverLifetime: SPECK,
-  render: { mode: 'billboard', texture: ORB, blend: 'alpha', intensity: 1, material, order },
-});
-/** A glint: a speck catches the light; a four-point star pops and shrinks, dark star behind the light one. */
+  colorOverLifetime: [], sizeOverLifetime: MOTE,
+  render: { mode: 'billboard', texture: ORB, blend: 'alpha', intensity: 1, material: 'mote', order: 1 },
+};
+/** A glint: a mote catches the light; a four-point star pops and shrinks, dark star behind the light one. */
 const glint = (id: string, size: number, order: number): Emitter => ({
   id, sub: true, anchor: 'source', loop: false, maxParticles: 6,
   lifetime: 0.4, speed: 0, size, rate: 0, bursts: [{ time: 0, count: 1 }],
   shape: { type: 'point' }, space: 'world', rotation: [0, 0],
-  colorOverLifetime: [], sizeOverLifetime: [[0, 0], [0.12, 1.3], [0.3, 1], [1, 0]],
+  colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.12, 1.3], [0.3, 1], [0.85, 0.7], [1, 0]],
   render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order },
 });
 
-/** Spots along the shaft (height above the ground), where the specks are fired. */
+/** Spots along the shaft (height above the ground), where the motes are fired. */
 const SPOTS = [0.45, 1.0, 1.55, 2.1, 2.55];
 const GLINTS: Vec3[] = [onAxis(0.8, 0.12), onAxis(1.8, -0.1), onAxis(2.4, 0.08)];
 
 const emitters: Emitter[] = [
-  ...shaftLayers('_in', INTRO, OPEN),
-  pool('_in', INTRO, OPEN),
-  ...shaftLayers('', PERIOD, STEADY),
-  pool('', PERIOD, STEADY),
-  ...shaftLayers('_out', END - LOOP_END, CLOSE),
-  pool('_out', END - LOOP_END, CLOSE),
-  speck('far', [0.045, 0.06], 'far', 0),
-  speck('speck', [0.1, 0.13], 'speck', 1),
+  ...shaft('intro'), ...shaft('loop'), ...shaft('outro'),
+  mote,
   glint('glint_back', 0.26, 2),
   glint('glint', 0.18, 3),
-  // The shaft and its pool: one per phase (the loop one lives exactly one loop period, so it never doubles up).
-  carrier('light_in', 'intro', [0, -1, 0], ['shaft_rim_in', 'shaft_core_in', 'pool_in'], 0, [{ time: 0, count: 1 }]),
-  carrier('light', 'loop', [0, -1, 0], ['shaft_rim', 'shaft_core', 'pool'], 0, [{ time: 0, count: 1 }]),
-  carrier('light_out', 'outro', [0, -1, 0], ['shaft_rim_out', 'shaft_core_out', 'pool_out'], 0, [{ time: 0, count: 1 }]),
-  // Specks: a steady stream at each spot; the intro starts them all at once so the shaft is never empty.
+  // Motes: a steady stream at each spot (loop and outro); the intro places a few at once so the shaft is never empty.
   ...SPOTS.flatMap((h, i) => [
-    carrier(`dust${i}`, 'loop', onAxis(h), ['speck'], 1.0, []),
-    carrier(`dust${i}_far`, 'loop', onAxis(h, 0.05), ['far'], 0.8, []),
-    carrier(`dust${i}_in`, 'intro', onAxis(h), ['speck'], 0, [{ time: 0, count: 2 }]),
-    carrier(`dust${i}_far_in`, 'intro', onAxis(h, 0.05), ['far'], 0, [{ time: 0.05, count: 2 }]),
+    carrier(`dust${i}`, 'loop', onAxis(h), ['mote'], 1.25, []),
+    carrier(`dust${i}_out`, 'outro', onAxis(h), ['mote'], 1.25, []),
+    carrier(`dust${i}_in`, 'intro', onAxis(h), ['mote'], 0, [{ time: 0, count: 3 }]),
   ]),
   ...GLINTS.map((p, i) => carrier(`spark${i}`, 'loop', p, ['glint_back', 'glint'], 0.5, [])),
 ];
 
+/** Outro: the light steps down in flat bands over its last frames. */
+const dim = (c: string, a: number) => bandsAt([[0, c, a], [0.55, c, a * 0.6], [0.8, c, a * 0.3]]);
+const base: Record<string, [string, number]> = {
+  shaft_rim: [N[4], 0.005], shaft_core: [N[4], 0.008], pool: [N[4], 0.005], edge0: [N[2], 1], edge1: [N[2], 1],
+};
 const gradients: Record<string, Gradient> = {
-  shaft_rim: bandsAt([[0, N[4], 0.005]]),
-  shaft_core: bandsAt([[0, N[4], 0.008]]),
-  pool: bandsAt([[0, N[4], 0.005]]),
-  // Going out: the light steps down in flat bands as the sun goes behind a cloud.
-  shaft_rim_out: bandsAt([[0, N[4], 0.005], [0.35, N[4], 0.003], [0.7, N[4], 0.0015]]),
-  shaft_core_out: bandsAt([[0, N[4], 0.008], [0.35, N[4], 0.005], [0.7, N[4], 0.002]]),
-  pool_out: bandsAt([[0, N[4], 0.005], [0.35, N[4], 0.003], [0.7, N[4], 0.0015]]),
-  far: bandsAt([[0, '#ffffff', 1]]),
-  speck: bandsAt([[0, '#ffffff', 1]]),
+  mote: bandsAt([[0, '#ffffff', 1]]),
   glint_back: bandsAt([[0, N[1], 1]]),
   glint: bandsAt([[0, N[4], 1]]),
+  ...Object.fromEntries(Object.entries(base).flatMap(([k, [c, a]]) => [
+    [k, bandsAt([[0, c, a]])], [`${k}_in`, bandsAt([[0, c, a]])], [`${k}_out`, dim(c, a)],
+  ])),
 };
-const grads: Record<string, Gradient> = Object.fromEntries(
-  emitters.map((e) => [e.id, gradients[e.id] ?? gradients[e.id.replace(/(_in|_out)$/, '')] ?? hidden]),
-);
+const grads: Record<string, Gradient> = Object.fromEntries(emitters.map((e) => [e.id, gradients[e.id] ?? hidden]));
 
 export default defineEffect({
   id: 'environment_loop/dust_motes',
@@ -155,10 +178,8 @@ export default defineEffect({
   defaultElement: 'neutral',
   elements: { neutral: { gradients: grads } },
   materials: {
-    // The orb's value cut into hard bands: dark grey rim, light body, near-white core.
-    speck: { nodes: [{ node: 'ramp', input: 'luma', gradient: bandsAt([[0, N[1], 1], [0.35, N[3], 1], [0.7, N[4], 1]]) }] },
-    // Far specks: plain mid grey, no core (depth).
-    far: { nodes: [{ node: 'ramp', input: 'luma', gradient: bandsAt([[0, N[1], 1], [0.5, N[2], 1]]) }] },
+    // The orb's value cut into hard bands: dark grey rim, mid-grey body, near-white core (the brightest value).
+    mote: { nodes: [{ node: 'ramp', input: 'luma', gradient: bandsAt([[0, N[1], 1], [0.15, N[2], 1], [0.68, N[4], 1]]) }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: grads[e.id]! })),
 });

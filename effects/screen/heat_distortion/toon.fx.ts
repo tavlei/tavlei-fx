@@ -3,8 +3,8 @@
 // shimmers: rounded heat tongues lick in from all round, in two sets half a beat apart, so the edge wavers but never
 // opens; the ones along the bottom are taller (heat rises). Thin wavy heat lines rise through the outer part of the
 // view, and a few small embers drift up from the bottom edge. Basic tier: muted ramp, small, the centre stays clear.
-// Intro: the frame snaps in from outside with a small overshoot; loop: seamless (every frame layer is born at the
-// loop start and lives one period, its wobble closing on the period); outro: the frame lets go outward in steps.
+// Intro: the frame and the tongues grow in from outside with a small overshoot; loop: seamless (every frame layer is born at the
+// loop start and lives one period, its wobble closing on the period); outro: frame and tongues sink out in fading steps.
 // Alpha-blended flat bands, dark outer step, so it reads on dark and light backgrounds; no additive layers.
 //
 // Sized for the render rig (camera 6 m from the effect, 40 degree vertical fov, square view: half-height 2.19 m,
@@ -33,10 +33,12 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 const flat = (c: string, a = 1): Gradient => bandsAt([[0, c, a]]);
 
-const INTRO = 0.24;
+const INTRO = 0.6;
 const LOOP_END = INTRO + 2.4;
-const END = LOOP_END + 0.3;
+const END = LOOP_END + 0.8;
 const P = LOOP_END - INTRO;
+/** Outro fade: steps of coverage over several frames. */
+const outG = (c: string): Gradient => bandsAt([[0, c, 1], [0.45, c, 0.75], [0.7, c, 0.45], [0.85, c, 0.2]]);
 /** Heat beats per loop period: the tongues waver this many times a loop. */
 const BEATS = 4;
 
@@ -72,11 +74,25 @@ const waver = (o: number, out: number, inn: number): Curve => {
 };
 
 type SetOpts = { radius: number; width: number; arc: number; color: string; angle: [number, number]; count: number; o: number; out: number; inn: number };
-const tongueSet = (id: string, k: SetOpts): Emitter => ({
-  ...at, id, phase: 'loop', loop: true, rate: 0, bursts: [{ time: 0, count: k.count }], maxParticles: 2 * k.count,
-  lifetime: P + 0.02, rotation3d: [[90, 90], k.angle, [0, 0]], size: 1, sizeOverLifetime: waver(k.o, k.out, k.inn),
-  colorOverLifetime: flat(k.color), render: tongue(k.radius, k.width, k.arc),
-});
+/** The scale at which a tongue sits fully outside the view. */
+const HIDDEN = 1.38;
+/** One tongue set in three phases: it grows in from outside with an overshoot (intro), wavers (loop, starting and
+ * ending on the same scale `v0`), and sinks back out in fading steps (outro). */
+const tongueSet = (id: string, k: SetOpts): Emitter[] => {
+  const loopCurve = waver(k.o, k.out, k.inn);
+  const v0 = loopCurve[0]![1];
+  const base = {
+    ...at, rate: 0, bursts: [{ time: 0, count: k.count }], maxParticles: 2 * k.count,
+    rotation3d: [[90, 90], k.angle, [0, 0]] as Rot, size: 1, render: tongue(k.radius, k.width, k.arc),
+  };
+  return [
+    { ...base, id: `${id}_in`, phase: 'intro', loop: false, lifetime: INTRO + 0.02, colorOverLifetime: flat(k.color),
+      sizeOverLifetime: [[0, HIDDEN], [0.6, +(v0 - 0.035).toFixed(4)], [0.82, +(v0 + 0.01).toFixed(4)], [1, v0]] },
+    { ...base, id, phase: 'loop', loop: true, lifetime: P + 0.02, colorOverLifetime: flat(k.color), sizeOverLifetime: loopCurve },
+    { ...base, id: `${id}_out`, phase: 'outro', loop: false, lifetime: END - LOOP_END, colorOverLifetime: outG(k.color),
+      sizeOverLifetime: [[0, v0], [0.25, +(v0 + 0.03).toFixed(4)], [0.6, +(v0 + 0.14).toFixed(4)], [1, HIDDEN]] },
+  ];
+};
 
 /** Edge tongues all round (two sets, half a beat apart), and taller rounded tongues along the bottom at fixed angles
  * (heat rises), each with a lighter tip lobe on the same angle; neighbours alternate phase. Angles in the view plane,
@@ -86,12 +102,12 @@ const LOW_ANGLES = [241, 258, 275, 292];
 /** Tongue depth that pokes `reach` m into the view past the bottom edge (2.19 m below the centre) at angle `a`. */
 const depth = (a: number, reach: number) => 2.75 - 2.19 / Math.abs(Math.sin((a * Math.PI) / 180)) + reach;
 const tongues: Emitter[] = [
-  ...[0, 0.5].map((o, i) => tongueSet(`tongues${i}`, { ...ALL, width: 0.28, arc: 15, color: F[2]!, count: 9, o })),
+  ...[0, 0.5].flatMap((o, i) => tongueSet(`tongues${i}`, { ...ALL, width: 0.28, arc: 15, color: F[2]!, count: 9, o })),
   ...LOW_ANGLES.flatMap((a, i) => {
     const k = { radius: 2.75, angle: [a, a] as [number, number], count: 1, o: (i % 2) * 0.5 + i * 0.07, out: 1.04, inn: 0.94 };
     return [
-      tongueSet(`low${i}`, { ...k, width: +depth(a, 0.5).toFixed(3), arc: 12, color: F[2]! }),
-      tongueSet(`low_tip${i}`, { ...k, width: +depth(a, 0.3).toFixed(3), arc: 6, color: F[3]! }),
+      ...tongueSet(`low${i}`, { ...k, width: +depth(a, 0.5).toFixed(3), arc: 12, color: F[2]! }),
+      ...tongueSet(`low_tip${i}`, { ...k, width: +depth(a, 0.3).toFixed(3), arc: 6, color: F[3]! }),
     ];
   }),
 ];
@@ -102,9 +118,8 @@ const frame = (id: string, phase: 'intro' | 'loop' | 'outro', life: number, g: G
   lifetime: life, size: 1, rotation3d: STAND, colorOverLifetime: g, render: ring(inner, 3.8),
   ...(curve ? { sizeOverLifetime: curve } : {}),
 });
-const SNAP_IN: Curve = [[0, 1.45], [0.55, 0.96], [0.8, 1.01], [1, 1]];
-const LET_GO: Curve = [[0, 1], [0.35, 1.06], [0.7, 1.2], [1, 1.45]];
-const outG = (c: string): Gradient => bandsAt([[0, c, 1], [0.4, c, 0.75], [0.7, c, 0.4]]);
+const SNAP_IN: Curve = [[0, 1.22], [0.45, 0.96], [0.65, 1.01], [1, 1]];
+const LET_GO: Curve = [[0, 1], [0.3, 1.04], [0.65, 1.18], [1, 1.45]];
 
 // Draw order (one order, back to front): frame steps, tongues, heat lines, embers.
 const emitters: Emitter[] = [
@@ -116,13 +131,13 @@ const emitters: Emitter[] = [
   frame('edge_out', 'outro', END - LOOP_END, outG(F[1]!), 2.85, LET_GO),
   ...tongues,
   {
-    // Wavy heat lines: thin pale ribbons rising through the outer view, wavering sideways as they go.
+    // Wavy heat lines: bold orange ribbons rising through the outer view, wavering sideways, fading in steps.
     id: 'heat_lines', phase: 'loop', anchor: 'source', space: 'world', loop: true, rate: 2, bursts: [{ time: 0, count: 3 }],
-    maxParticles: 8, lifetime: [1.1, 1.4], speed: 0, size: 0.06, shape: { type: 'circle', radius: 2.0 },
+    maxParticles: 8, lifetime: [1.1, 1.4], speed: 0, size: 0.16, shape: { type: 'circle', radius: 2.0 },
     velocity: [0, 1.3, 0], noise: { strength: 0.3, frequency: 0.8, scrollSpeed: 0.4, octaves: 1 },
-    colorOverLifetime: bandsAt([[0, F[3]!, 0], [0.08, F[3]!, 0.75], [0.7, F[2]!, 0.6], [0.88, F[2]!, 0.3]]),
-    sizeOverLifetime: [[0, 1], [1, 1]],
-    trail: { lifetime: 0.7, width: [[0, 0.2], [0.5, 1], [1, 0.2]], colorOverTrail: flat('#ffffff'), minVertexDistance: 0 },
+    colorOverLifetime: bandsAt([[0, F[2]!, 1], [0.65, F[2]!, 0.7], [0.82, F[2]!, 0.4]]),
+    sizeOverLifetime: [[0, 0.2], [0.15, 1], [0.8, 1], [1, 0.5]],
+    trail: { lifetime: 0.6, width: [[0, 0.3], [0.5, 1], [1, 0.3]], colorOverTrail: flat('#ffffff'), minVertexDistance: 0 },
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {

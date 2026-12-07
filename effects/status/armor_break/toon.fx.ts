@@ -88,15 +88,17 @@ const plateEmitters = (p: Plate): Emitter[] => {
   if (p.crack !== undefined) {
     const crack = em({
       id: `crack_${p.id}`, sub: true, lifetime: LOOP - p.crack - 0.1, size: p.size * 0.72, bursts: [{ time: 0, count: 1 }], rotation: p.spin * 3,
-      colorOverLifetime: bandsAt([[0, P[4]!, 1], [0.06, P[0]!, 1], [0.7, P[0]!, 0.75]]),
-      sizeOverLifetime: [[0, 0.3], [0.04, 1.2], [0.1, 1], [0.8, 1], [0.9, 0.6], [1, 0]], render: bill('star', 2),
+      colorOverLifetime: bandsAt([[0, P[4]!, 1], [0.06, P[0]!, 1]]),
+      // Closes with a stepped scale-out (flat dark band throughout, no colour fade).
+      sizeOverLifetime: [[0, 0.3], [0.04, 1.2], [0.1, 1], [0.72, 1], [0.725, 0.7], [0.84, 0.7], [0.845, 0.4], [0.94, 0.4], [0.945, 0], [1, 0]],
+      render: bill('star', 2),
     });
     const chips = em({
       id: `chips_${p.id}`, sub: true, lifetime: [0.55, 0.7], size: [0.12, 0.17], maxParticles: 6, bursts: [{ time: 0, count: 4 }],
       speed: [0.6, 1.1], shape: { type: 'sphere', radius: 0.08 }, velocity: [p.at[0] * 2, 0.9, 0.4], gravity: 6,
       rotation3d: [[60, 120], [0, 360], [0, 360]], textureSheet: SOLID,
-      colorOverLifetime: bandsAt([[0, P[3]!, 1], [0.15, P[2]!, 1], [0.6, P[1]!, 1]]),
-      sizeOverLifetime: [[0, 0.5], [0.1, 1.2], [0.25, 1], [0.8, 1], [1, 0]], render: facet(3, 1),
+      colorOverLifetime: bandsAt([[0, P[3]!, 1], [0.15, P[2]!, 1]]),
+      sizeOverLifetime: [[0, 0.5], [0.1, 1.2], [0.25, 1], [0.85, 0.65], [0.86, 0], [1, 0]], render: facet(3, 1),
     });
     const grit = em({
       id: `grit_${p.id}`, sub: true, lifetime: [0.45, 0.55], size: [0.12, 0.16], maxParticles: 4, bursts: [{ time: 0, count: 2 }],
@@ -113,16 +115,18 @@ const plateEmitters = (p: Plate): Emitter[] => {
 };
 
 // ---- Proc: the shatter at the chest.
+/** Dust off the break: three big lobed puffs rolling out low, each two nested bands (dark warm outline under a pale
+ * body) sharing one fixed velocity and rotation so they stay nested; they swell, then shrink away in steps. */
+const DUST_DIRS: Vec3[] = [[-1.0, -0.35, 0], [1.05, -0.25, 0], [0.1, -0.7, 0]];
+const DUST_SIZE: Curve = [[0, 0.3], [0.12, 1.15], [0.25, 1], [0.6, 1.2], [0.62, 0.8], [0.8, 0.8], [0.82, 0.45], [0.95, 0.45], [0.96, 0], [1, 0]];
+const DUST_PUFFS: Emitter[] = DUST_DIRS.flatMap((v, k) => ([['ol', 1.18, '#5e5248', 1], ['body', 1, DUST[0], 1]] as const).map(([part, scale, color, a]) => em({
+  id: `dust_${k}_${part}`, sub: true, lifetime: 0.62, size: 0.48 * scale, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
+  velocity: v, rotation: 70 * k, colorOverLifetime: bandsAt([[0, color, a]]), sizeOverLifetime: DUST_SIZE, render: bill('puff', part === 'body' ? 1 : undefined),
+})));
 const CHEST: Vec3 = [0, 0.25, 0.08];
 const shatter: Emitter[] = [
-  carrier('shatter_seed', CHEST, ['shatter_dust', 'shatter_ring', 'shards_ol', 'shards', 'shatter_flash'], {
+  carrier('shatter_seed', CHEST, [...DUST_PUFFS.map((e) => e.id), 'shatter_ring', 'shards_ol', 'shards', 'shatter_flash'], {
     phase: 'proc', bursts: [{ time: 0, count: 1 }], maxParticles: 1,
-  }),
-  em({
-    id: 'shatter_dust', sub: true, lifetime: [0.55, 0.7], size: [0.24, 0.32], maxParticles: 8, bursts: [{ time: 0, count: 6 }],
-    speed: [0.9, 1.3], shape: { type: 'sphere', radius: 0.15 }, velocity: [0, -0.2, 0], rotation: [0, 360],
-    colorOverLifetime: bandsAt([[0, DUST[0], 0.9], [0.35, DUST[1], 0.7], [0.6, DUST[1], 0.45], [0.8, DUST[1], 0.2]]),
-    sizeOverLifetime: [[0, 0.3], [0.2, 1], [1, 1.25]], render: bill('puff'),
   }),
   em({
     id: 'shatter_ring', sub: true, lifetime: 0.28, size: 2.0, bursts: [{ time: 0, count: 1 }],
@@ -133,10 +137,10 @@ const shatter: Emitter[] = [
 /** Shards: the same random stream drawn twice (outline under face) would not stay nested, so the outline is its own
  * set of darker shards flung with them; both are triangle facets that fall and tumble out. */
 const shard = (id: string, size: [number, number], g: Gradient, order: number): Emitter => em({
-  id, sub: true, lifetime: [0.6, 0.8], size, maxParticles: 12, bursts: [{ time: 0, count: order === 1 ? 6 : 5 }],
-  speed: [2.0, 2.6], shape: { type: 'sphere', radius: 0.12 }, velocity: [0, 1.2, 0], gravity: 5,
+  id, sub: true, lifetime: [0.42, 0.5], size, maxParticles: 12, bursts: [{ time: 0, count: order === 1 ? 6 : 5 }],
+  speed: [1.4, 1.8], shape: { type: 'sphere', radius: 0.12 }, velocity: [0, 1.0, 0], gravity: 5,
   rotation3d: [[50, 130], [0, 360], [0, 360]], textureSheet: SOLID,
-  sizeOverLifetime: [[0, 0.4], [0.08, 1.25], [0.2, 1], [0.8, 1], [1, 0]], colorOverLifetime: g, render: facet(3, order),
+  sizeOverLifetime: [[0, 0.4], [0.08, 1.25], [0.2, 1], [0.88, 0.6], [0.89, 0], [1, 0]], colorOverLifetime: g, render: facet(3, order),
 });
 shatter.push(
   shard('shards_ol', [0.2, 0.26], bandsAt([[0, P[2]!, 1], [0.4, P[1]!, 1]]), 1),
@@ -150,16 +154,18 @@ shatter.push(
 
 /** Loop: a slow trickle of small chips falling off the plates between the cracks. */
 const trickle = em({
-  id: 'trickle', phase: 'loop', loop: true, lifetime: [0.5, 0.6], size: [0.06, 0.08], maxParticles: 4, rate: 2.5,
+  id: 'trickle', phase: 'loop', loop: true, lifetime: [0.45, 0.55], size: [0.1, 0.12], maxParticles: 4, rate: 2.5,
   speed: [0.1, 0.3], shape: { type: 'sphere', radius: 0.3 }, velocity: [0, 0.2, 0], gravity: 5,
   rotation3d: [[60, 120], [0, 360], [0, 360]], textureSheet: SOLID,
-  colorOverLifetime: bandsAt([[0, P[2]!, 1], [0.5, P[1]!, 1]]),
-  sizeOverLifetime: [[0, 0], [0.12, 1.1], [0.25, 1], [0.85, 1], [1, 0]], render: facet(3, 1),
+  colorOverLifetime: bandsAt([[0, P[3]!, 1], [0.3, P[2]!, 1]]),
+  sizeOverLifetime: [[0, 0], [0.12, 1.1], [0.25, 1], [0.85, 0.65], [0.86, 0], [1, 0]], render: facet(3, 1),
 });
 
 // Order 0: dust, then plate outlines and faces; 1: plate top facets, chips, shards, ring; 2: cracks; 3: the flash on top.
 const emitters: Emitter[] = [
-  ...shatter.slice(0, 2),
+  ...shatter.slice(0, 1),
+  ...DUST_PUFFS,
+  ...shatter.slice(1, 2),
   ...PLATES.flatMap(plateEmitters),
   trickle,
   ...shatter.slice(2),

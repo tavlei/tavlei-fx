@@ -1,13 +1,15 @@
 // environment_loop/chimney_smoke, toon (neutral; idle): a thin column of smoke out of a chimney top, bending with the
-// wind. Small lobed puffs pop out of the chimney mouth with a scale pop, swell as they rise and drift downwind (a
-// steady sideways drift while the rise slows, so the column bends over), then shrink away at the top. Two flat value
-// layers: a darker, larger back lobe behind a lighter front lobe that is lightest at the mouth and steps darker as it
-// rises (the brightest value sits at the source). Now and then the chimney puffs a small hard smoke ring that rises
-// a little faster. Intro: the chimney coughs a first puff past full size; outro: the stream stops and the last puffs
-// shrink away. Every loop layer is a steady stream of short lives, so the loop has no seam. Numbers are art, tuned by
-// eye on the factory renders; none is a target.
+// wind. Lobed puffs pop out of the chimney mouth with a small scale pop, swell as they rise and drift downwind (a steady
+// sideways drift while the rise slows, so the column bends over), then shrink away at the top. Every puff carries its
+// own dark outline: a larger dark lobe fired at the same spot with the same motion and turn, drawn behind all the light
+// lobes, so the column reads as a dark-rimmed shape on dark and light backgrounds alike. The light lobes are lightest
+// at the mouth (the brightest value sits at the source) and step darker as they rise. Intro: the whole column is there
+// at once (prewarm: unseen carriers place puffs of every age along the path, each popping in), so the first frame is a
+// full column; outro: the stream keeps going (a loop shown in a level has no visible end). Every loop layer is a
+// steady stream, so the loop has no seam. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
-import type { Emitter, Gradient } from '../../../spec/src/fxir';
+import { carried, carry } from '../../../spec/src/bands';
+import type { Curve, Emitter, Gradient, Vec3 } from '../../../spec/src/fxir';
 
 /** Neutral ramp of taxonomy/element.yaml, dark to light. */
 const N = ['#26262b', '#6b6b73', '#a8a8b0', '#dcdce0', '#fafafc'] as const;
@@ -20,68 +22,103 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
-const INTRO = 0.5;
-const LOOP_END = 5.0;
-const END = 6.2;
-
-const gradients: Record<string, Gradient> = {
-  first_back: bandsAt([[0, N[1], 1]]),
-  first: bandsAt([[0, N[4], 1], [0.3, N[3], 1]]),
-  shade: bandsAt([[0, N[1], 1], [0.6, N[0], 0.9]]),
-  smoke: bandsAt([[0, N[3], 1], [0.35, N[2], 1], [0.75, N[1], 1]]),
-  rings: bandsAt([[0, N[3], 1], [0.5, N[2], 1]]),
-  last_back: bandsAt([[0, N[1], 1]]),
-  last: bandsAt([[0, N[2], 1]]),
-};
+const INTRO = 0.4;
+const LOOP_END = 4.9;
+const END = 5.4;
 
 /** Wind: a steady sideways drift; the lift slows the rise (gravity > 0), so the path bends over downwind. */
-const WIND: [number, number, number] = [0.55, 1.3, 0];
 const BEND = 0.72;
+/** Three puff variants (start velocity, lifetime, turn): neighbours never move as one. */
+const VARIANTS: { v: Vec3; life: number; rot: number }[] = [
+  { v: [0.55, 1.3, 0], life: 1.85, rot: 0 },
+  { v: [0.5, 1.36, 0.04], life: 1.75, rot: 125 },
+  { v: [0.6, 1.25, -0.04], life: 1.95, rot: 245 },
+];
+/** Puffs per second over all variants. */
+const RATE = 14;
 /** A puff: pops out small past its size, swells as it rises, then shrinks away at the top (no fade to a haze). */
-const PUFF: [number, number][] = [[0, 0.2], [0.06, 0.75], [0.12, 0.6], [0.6, 1.1], [0.85, 1.15], [1, 0]];
+const PUFF: [number, number][] = [[0, 0.25], [0.06, 0.78], [0.12, 0.64], [0.6, 1.1], [0.85, 1.15], [1, 0]];
+const SIZE = 0.34;
+const RIM = 1.3;
 
-const puffs = (id: string, phase: 'intro' | 'loop' | 'outro', o: Partial<Emitter>): Emitter => ({
-  id, phase, anchor: 'source', loop: phase === 'loop', maxParticles: 24,
-  lifetime: [1.7, 2.0], speed: [0, 0.06], size: [0.3, 0.36], rate: 0, bursts: [],
-  shape: { type: 'sphere', radius: 0.04 }, space: 'world', velocity: WIND, gravity: BEND, rotation: [0, 360],
-  noise: { strength: 0.08, frequency: 0.7, scrollSpeed: 0.4, octaves: 1 },
-  colorOverLifetime: [], sizeOverLifetime: PUFF,
-  render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
-  ...o,
+/** The light lobe's bands over its life; the rim is one dark band. */
+const LOBE: [number, string, number][] = [[0, N[4], 1], [0.12, N[3], 1], [0.45, N[2], 1], [0.78, N[1], 1]];
+const RIM_BANDS: [number, string, number][] = [[0, N[1], 1], [0.6, N[0], 1]];
+
+/** `curve` from share `t0` of the life on, rescaled to the rest of the life, with a pop in over its first share. */
+function sliceCurve(curve: [number, number][], t0: number): Curve {
+  const at = (t: number) => {
+    for (let i = 1; i < curve.length; i++) {
+      const [ta, va] = curve[i - 1]!, [tb, vb] = curve[i]!;
+      if (t <= tb) return va + ((vb - va) * (t - ta)) / (tb - ta);
+    }
+    return curve[curve.length - 1]![1];
+  };
+  const rest = curve.filter(([t]) => t > t0).map(([t, v]): [number, number] => [(t - t0) / (1 - t0), v]);
+  const v0 = at(t0);
+  return [[0, v0 * 0.3], [0.07, v0 * 1.12], [0.14, v0], ...rest.filter(([t]) => t > 0.14)];
+}
+function sliceBands(stops: [number, string, number][], t0: number): Gradient {
+  const live = stops.filter(([t], i) => i + 1 >= stops.length || stops[i + 1]![0] > t0);
+  return bandsAt(live.map(([t, c, a], i): [number, string, number] => [i === 0 ? 0 : (t - t0) / (1 - t0), c, a]));
+}
+
+const grads: Record<string, Gradient> = {};
+const hidden = bandsAt([[0, '#ffffff', 0]]);
+
+/** One lobe (rim or light) of a variant; stacks exactly on its partner (same spot, motion, life and turn). */
+const lobe = (id: string, k: number, rim: boolean, life: number, vel: Vec3, curve: Curve): Emitter => ({
+  id, sub: true, anchor: 'source', loop: false, maxParticles: 24,
+  lifetime: life, speed: 0, size: rim ? SIZE * RIM : SIZE, rate: 0, bursts: [{ time: 0, count: 1 }],
+  shape: { type: 'point' }, space: 'world', velocity: vel, gravity: BEND, rotation: [VARIANTS[k]!.rot, VARIANTS[k]!.rot],
+  colorOverLifetime: [], sizeOverLifetime: curve,
+  render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: rim ? 0 : 1 },
 });
 
-const emitters: Emitter[] = [
-  // Intro: the chimney coughs a first puff past full size, dark rim behind a near-white lobe.
-  puffs('first_back', 'intro', {
-    bursts: [{ time: 0, count: 1 }], size: 0.5, lifetime: 1.4, rotation: [20, 20], noise: undefined,
-    sizeOverLifetime: [[0, 0.2], [0.08, 1.2], [0.18, 0.9], [0.8, 1], [1, 0]],
-  }),
-  puffs('first', 'intro', {
-    bursts: [{ time: 0, count: 1 }], size: 0.4, lifetime: 1.4, rotation: [20, 20], noise: undefined,
-    sizeOverLifetime: [[0, 0.2], [0.08, 1.2], [0.18, 0.9], [0.8, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
-  }),
-  // Intro: the stream starts right away (same as the loop), so the column grows up out of the chimney.
-  puffs('shade_in', 'intro', { rate: 6, size: [0.38, 0.44] }),
-  puffs('smoke_in', 'intro', { rate: 7, render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 } }),
-  // Loop: shadow lobes behind, light lobes over them.
-  puffs('shade', 'loop', { rate: 6, size: [0.38, 0.44], bursts: [{ time: 0, count: 1 }] }),
-  puffs('smoke', 'loop', { rate: 7, bursts: [{ time: 0, count: 1 }], render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 } }),
-  {
-    // Now and then a small hard smoke ring puffs out and rises a little faster than the column.
-    id: 'rings', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4,
-    lifetime: [1.1, 1.3], speed: 0, size: [0.24, 0.28], rate: 0.8, bursts: [],
-    shape: { type: 'point' }, space: 'world', velocity: [0.5, 1.5, 0], gravity: 0.7,
-    colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.2], [0.1, 1.2], [0.2, 1], [0.8, 1.4], [1, 0]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 2 },
-  },
-  // Outro: the stream stops; a last weak puff leaves the mouth.
-  puffs('last_back', 'outro', { bursts: [{ time: 0.1, count: 1 }], size: 0.32, lifetime: 0.9 }),
-  puffs('last', 'outro', { bursts: [{ time: 0.1, count: 1 }], size: 0.24, lifetime: 0.9, render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 } }),
-];
+const CARRY_LIFE = 0.05;
+const emitters: Emitter[] = [];
+VARIANTS.forEach((va, k) => {
+  // The steady stream: an unseen carrier at the mouth fires the rim and the light lobe together.
+  emitters.push(lobe(`rim${k}`, k, true, va.life, va.v, PUFF), lobe(`puff${k}`, k, false, va.life, va.v, PUFF));
+  grads[`rim${k}`] = bandsAt(RIM_BANDS);
+  grads[`puff${k}`] = bandsAt(LOBE);
+  for (const phase of ['loop', 'outro'] as const)
+    emitters.push({
+      id: `mouth${k}${phase === 'outro' ? '_out' : ''}`, phase, anchor: 'source', loop: phase === 'loop', maxParticles: 6,
+      lifetime: CARRY_LIFE, speed: 0, size: 0.01, rate: RATE / VARIANTS.length, bursts: [],
+      shape: { type: 'sphere', radius: 0.04 }, space: 'world', colorOverLifetime: [],
+      subEmitters: [{ trigger: 'death', emitter: `rim${k}` }, { trigger: 'death', emitter: `puff${k}` }],
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    });
+});
+// Prewarm: puffs of every age along the path, so the column is whole from the first frame.
+const SPACING = 1 / RATE;
+for (let j = 1; ; j++) {
+  const k = j % VARIANTS.length, va = VARIANTS[k]!;
+  const age = j * SPACING;
+  if (age > va.life - 0.15) break;
+  const at = carried(va.v, age, BEND);
+  const vel: Vec3 = [va.v[0], va.v[1] - BEND * age, va.v[2]];
+  const t0 = age / va.life, life = va.life - age;
+  emitters.push(
+    lobe(`rim_w${j}`, k, true, life, vel, sliceCurve(PUFF, t0)),
+    lobe(`puff_w${j}`, k, false, life, vel, sliceCurve(PUFF, t0)),
+    {
+      id: `warm${j}`, phase: 'intro', anchor: 'source', loop: false, maxParticles: 1,
+      lifetime: CARRY_LIFE, speed: 0, size: 0.01, rate: 0, bursts: [{ time: 0, count: 1 }],
+      shape: { type: 'point' }, space: 'world', velocity: carry(at, CARRY_LIFE), colorOverLifetime: [],
+      subEmitters: [{ trigger: 'death', emitter: `rim_w${j}` }, { trigger: 'death', emitter: `puff_w${j}` }],
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    },
+  );
+  grads[`rim_w${j}`] = sliceBands(RIM_BANDS, t0);
+  grads[`puff_w${j}`] = sliceBands(LOBE, t0);
+}
+// Intro: the mouth starts streaming at once, as in the loop.
+VARIANTS.forEach((_, k) =>
+  emitters.push({ ...emitters.find((e) => e.id === `mouth${k}`)!, id: `mouth${k}_in`, phase: 'intro', loop: false }));
 
-const grads: Record<string, Gradient> = Object.fromEntries(emitters.map((e) => [e.id, gradients[e.id.replace(/_in$/, '')]!]));
+const all: Record<string, Gradient> = Object.fromEntries(emitters.map((e) => [e.id, grads[e.id] ?? hidden]));
 
 export default defineEffect({
   id: 'environment_loop/chimney_smoke',
@@ -96,6 +133,6 @@ export default defineEffect({
   ],
   motion: { kind: 'none' },
   defaultElement: 'neutral',
-  elements: { neutral: { gradients: grads } },
-  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: grads[e.id]! })),
+  elements: { neutral: { gradients: all } },
+  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: all[e.id]! })),
 });

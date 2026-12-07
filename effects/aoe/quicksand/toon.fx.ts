@@ -2,7 +2,7 @@
 // elevated). Anticipation: the edge ring snaps in at the true radius (dark outline under a sand band) and a few cracks
 // of light pop at the centre. Impact: the centre caves in: a dark backing star under a light flash star (the brightest
 // value), the sand bowl sinks open past full size, rock chunks jump off the rim and dust puffs burst all round it.
-// Hold: the bowl turns (two sand bands striped in a spiral, dark deep band under the mid band), a light sand lip rings
+// Hold: the bowl turns (two sand bands striped in a spiral, a dark deep band under the mid band), a light sand lip rings
 // the mouth, dust keeps puffing off the rim on a beat and grit hops in. Dissipation: the bowl fills back in, a last
 // ring of dust runs out and the edge ring thins away in steps.
 // Alpha-blended flat bands with dark outer bands, so it reads on a light background; no additive layers.
@@ -33,7 +33,7 @@ const PHASES: { name: PhaseName; start: number; end: number }[] = [
 ];
 const T_IMPACT = 0.35;
 const T_END = 2.3;
-const BOWL_LIFE = 1.75 - T_IMPACT + 0.32; // the bowl lives from the cave-in into the fill
+const BOWL_LIFE = T_END - 0.03 - T_IMPACT; // the bowl lives from the cave-in to the end
 
 const once = { loop: false, speed: 0, rate: 0, shape: { type: 'point' as const }, space: 'world' as const } as const;
 const sub = (o: Omit<Emitter, 'sub' | 'anchor' | 'loop' | 'rate' | 'colorOverLifetime' | 'bursts' | 'shape' | 'space' | 'speed'> & Partial<Emitter>): Emitter => ({
@@ -59,7 +59,11 @@ const turning = (startFrame = 0) => ({ cols: 8, rows: 8, mode: 'fps' as const, f
 const BOWL_R = R * 0.86;
 const bowl = { procedural: 'cone' as const, radiusBottom: BOWL_R, radiusTop: 0.03, height: 0.5, segments: 64 };
 /** Sinks open past full size, holds, fills back in over the last 0.32 s. */
-const BOWL_SIZE: [number, number][] = [[0, 0.05], [0.08, 1.1], [0.13, 0.96], [0.17, 1], [1 - 0.32 / BOWL_LIFE, 1], [1 - 0.2 / BOWL_LIFE, 1.04], [1, 0]];
+/** Opens from the centre with a scale pop over ~0.3 s, holds, kicks once and fills back in over the dissipation. */
+const atAbs = (pts: [number, number][]): [number, number][] => pts.map(([t, v]) => [(t - T_IMPACT) / BOWL_LIFE, v]);
+const BOWL_SIZE: [number, number][] = atAbs([
+  [T_IMPACT, 0.05], [0.5, 0.45], [0.65, 1.1], [0.75, 0.96], [0.82, 1], [1.75, 1], [1.85, 1.05], [2.0, 0.7], [2.12, 0.4], [T_END - 0.03, 0],
+]);
 const bowlLayer = (id: string, kind: 'wide' | 'thin', startFrame: number, scale: number): Emitter => ({
   id, phase: 'impact', anchor: 'target', ...once, maxParticles: 1, lifetime: BOWL_LIFE, size: scale,
   bursts: [{ time: 0, count: 1 }], colorOverLifetime: [], textureSheet: turning(startFrame), rotation3d: [180, 0, 0],
@@ -85,24 +89,23 @@ const BEATS_B = [0.17, 0.51, 0.85];
 
 const G: Record<string, Gradient> = {
   carrier: hidden,
-  edge_back: bandsAt([[0, p[0], 1], [0.78, p[0], 0.7], [0.88, p[0], 0.35]]),
-  edge: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.78, p[2], 0.6], [0.88, p[1], 0.3]]),
+  edge_back: bandsAt([[0, p[0], 1], [0.78, p[1], 0.8], [0.88, p[2], 0.45]]),
+  edge: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.78, p[2], 0.7], [0.88, p[3], 0.4]]),
   spark_back: bandsAt([[0, p[0], 1]]),
   spark: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-  deep: bandsAt([[0, p[0], 0.95]]),
+  deep: bandsAt([[0, p[0], 1]]),
   mid: bandsAt([[0, p[1], 1]]),
-  sand: bandsAt([[0, p[2], 1]]),
   lip_back: bandsAt([[0, p[1], 1]]),
   lip: bandsAt([[0, p[3], 1], [0.86, p[2], 1]]),
   flash_back: bandsAt([[0, p[0], 1], [0.6, p[1], 0.8]]),
   flash: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-  rim_dust_back: bandsAt([[0, p[1], 1], [0.6, p[1], 0.75], [0.82, p[0], 0.4]]),
+  rim_dust_back: bandsAt([[0, p[1], 1], [0.6, p[0], 1]]),
   rim_dust: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.6, p[2], 0.9]]),
   chunk_back: bandsAt([[0, p[0], 1]]),
   chunk: bandsAt([[0, p[3], 1], [0.45, p[2], 1]]),
   grit: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
-  last_dust_back: bandsAt([[0, p[1], 0.95], [0.5, p[1], 0.7], [0.8, p[0], 0.35]]),
-  last_dust: bandsAt([[0, p[3], 1], [0.4, p[2], 0.85], [0.75, p[2], 0.4]]),
+  last_dust_back: bandsAt([[0, p[1], 1], [0.55, p[0], 1]]),
+  last_dust: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
 };
 
 const emitters: Emitter[] = [
@@ -116,9 +119,9 @@ const emitters: Emitter[] = [
     lifetime: T_END - 0.04, bursts: [{ time: 0, count: 1 }], colorOverLifetime: [], sizeOverLifetime: POP_IN,
   },
   // The sand bowl: dark deep band under the mid band and a sand band, striped in a spiral and turning.
-  bowlLayer('deep', 'wide', 0, 1),
+  // The deep band is one flat colour (no texture grain); the striped mid band turns over it.
+  { ...bowlLayer('deep', 'wide', 0, 1), textureSheet: FLAT, render: { mode: 'mesh', mesh: bowl, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: -1 } },
   bowlLayer('mid', 'wide', 32, 0.97),
-  bowlLayer('sand', 'thin', 16, 0.94),
   // The light lip round the mouth.
   {
     id: 'lip_back', phase: 'impact', anchor: 'target', ...once, maxParticles: 1, ...flatRing(BOWL_R - 0.02, BOWL_R + 0.13),

@@ -3,8 +3,9 @@
 // past its size and settling while a thin heat ring ripples out; short heat strokes (dark red outline round an amber
 // core) rise off the body, and the two shoulder vents take turns to hiss out a short run of lobed steam puffs (pale
 // top lobe over a grey-blue body over a slate rim) that swell, drift up and outward and shrink away. A few small
-// embers rise. Proc (overheat starts) and outro (it ends): a steam burst, a ring of nested puffs blown out round the
-// body behind a quick ring and a one-frame cream flash; on the outro the glow shrinks away in steps.
+// embers rise. Proc (overheat starts or ends; the game fires it on both): a steam burst, a ring of nested puffs blown
+// out round the body behind a thin warm ring and a one-frame cream flash. The loop is the whole timeline, so its last
+// frame runs straight into its first.
 // Basic tier: small, the fire ramp muted a little. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry, type Vec3 } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
@@ -34,7 +35,6 @@ const hidden: Gradient = [{ t: 0, color: '#000000', a: 0 }, { t: 1, color: '#000
 /** Loop period (s): two throbs. */
 const LOOP_END = 1.6;
 const BEAT = LOOP_END / 2;
-const END = 2.2;
 const SEED = 0.05;
 
 const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
@@ -63,12 +63,6 @@ const GLOW: [id: string, size: number, color: string, a: number, tex: 'puff' | '
 const glow: Emitter[] = GLOW.map(([id, size, color, a, tex, rot]) => em({
   id, sub: true, lifetime: BEAT, size, bursts: [{ time: 0, count: 1 }], colorOverLifetime: bandsAt([[0, color, a]]),
   rotation: rot, sizeOverLifetime: THROB, render: bill(tex, -1),
-}));
-/** Outro: the glow bands shrink away in steps, the core last. */
-const glowOut: Emitter[] = GLOW.map(([id, size, color, a, tex, rot], i) => em({
-  id: `${id}_out`, sub: true, lifetime: 0.45, size, bursts: [{ time: 0, count: 1 }], colorOverLifetime: bandsAt([[0, color, a]]),
-  rotation: rot, sizeOverLifetime: [[0, 1], [0.2 + 0.1 * i, 1], [0.21 + 0.1 * i, 0.6], [0.5 + 0.1 * i, 0.6], [0.51 + 0.1 * i, 0], [1, 0]],
-  render: bill(tex, -1),
 }));
 /** Heat ring: rippling out on each throb, stepping down in alpha. */
 const ripple = em({
@@ -137,21 +131,21 @@ const vents: Emitter[] = VENTS.flatMap((v, i) => {
   ];
 });
 
-// ---- Steam burst (proc and outro): eight nested puffs blown out round the body, a quick ring, a one-frame flash.
+// ---- Steam burst (proc): eight nested puffs blown out round the body, a quick ring, a one-frame flash.
 const BURST_DIRS = 8;
-const burstPuffs = (phase: 'proc' | 'outro'): Emitter[] => Array.from({ length: BURST_DIRS }, (_, k) => {
+const burstPuffs = (phase: 'proc'): Emitter[] => Array.from({ length: BURST_DIRS }, (_, k) => {
   const a = (k / BURST_DIRS) * 2 * Math.PI + 0.2;
-  const s = phase === 'proc' ? 1.7 : 1.4;
+  const s = 1.7;
   return puffBands(`${phase}_p${k}`, [Math.cos(a) * s, Math.sin(a) * s * 0.8 + 0.45, 0], {
-    life: phase === 'proc' ? 0.55 : 0.6, size: 0.24, rot: 37 * k, max: 1,
+    life: 0.55, size: 0.24, rot: 37 * k, max: 1,
     curve: [[0, 0.3], [0.1, 1.25], [0.25, 1], [0.6, 1.5], [0.8, 1.4], [1, 0.2]],
   });
 }).flat();
-const burst = (phase: 'proc' | 'outro'): Emitter[] => {
+const burst = (phase: 'proc'): Emitter[] => {
   const puffs = burstPuffs(phase);
   const ring = em({
     id: `${phase}_ring`, sub: true, lifetime: 0.26, size: 1.7, bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, STEAM.top, 0.9], [0.35, STEAM.body, 0.6], [0.7, STEAM.rim, 0.3]]),
+    colorOverLifetime: bandsAt([[0, F[3]!, 0.7], [0.35, F[2]!, 0.5], [0.7, F[1]!, 0.3]]),
     sizeOverLifetime: [[0, 0.35], [0.35, 1.05], [1, 1.15]], render: bill('ring_hard', 3),
   });
   const flash = em({
@@ -159,7 +153,7 @@ const burst = (phase: 'proc' | 'outro'): Emitter[] => {
     colorOverLifetime: bandsAt([[0, F[4]!, 1], [0.5, F[3]!, 0.9]]),
     sizeOverLifetime: [[0, 0.6], [0.4, 1.15], [1, 0.8]], render: bill('flash', 3),
   });
-  const subs = [ring.id, flash.id, ...puffs.map((e) => e.id), ...(phase === 'outro' ? glowOut.map((e) => e.id) : [])];
+  const subs = [ring.id, flash.id, ...puffs.map((e) => e.id)];
   return [carrier(`${phase}_seed`, GLOW_AT, subs, { phase, bursts: [{ time: 0, count: 1 }], maxParticles: 1 }), ring, flash, ...puffs];
 };
 
@@ -177,11 +171,9 @@ const emitters: Emitter[] = [
   }),
   ripple,
   ...glow,
-  ...glowOut,
   ...strokes,
   ...vents,
   ...burst('proc'),
-  ...burst('outro'),
   embers,
 ];
 
@@ -189,11 +181,10 @@ export default defineEffect({
   id: 'status/overheat',
   style: 'toon',
   taxonomy: { role: 'status', attach: ['unit'], lifecycle: 'compound', intensity: 'basic', perf: 'pc' },
-  duration: END,
+  duration: LOOP_END,
   seed: 1,
   phases: [
     { name: 'loop', start: 0, end: LOOP_END },
-    { name: 'outro', start: LOOP_END, end: END },
     { name: 'proc', start: 0, end: 0.6 },
   ],
   motion: { kind: 'none' },
