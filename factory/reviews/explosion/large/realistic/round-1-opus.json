@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.586Z",
+  "critic": "opus",
+  "fxHash": "2a96a1ecf6351e84f7ce3f11215398de4570b9e069e42a863f84dabf31774bef",
+  "key": {
+    "id": "explosion/large",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/large",
+    "fixes": [
+      {
+        "change": "Drop the horizontal lens streak of the flash (f1-f2), it reads as a flat sprite",
+        "criterion": "technical",
+        "layer": "flash"
+      },
+      {
+        "change": "Lighten the top of the smoke (lit side) so it is not a black mass on the light bg (f3-f7)",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Let the smoke rise and spread as one column instead of two blobs drifting sideways (f4-f8)",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "A hot fireball flipbook with sparks bursts (f1-f2), turns into a big dark smoke mass with embers (f3-f6) and thins out by f11; the order flash, fire, smoke reads well. The flash has a flat horizontal streak (f1), the smoke splits into two blobs that drift sideways (f4-f7), and on the light bg the smoke is near-black (f3-f6).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

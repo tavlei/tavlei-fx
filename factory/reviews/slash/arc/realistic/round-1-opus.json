@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.676Z",
+  "critic": "opus",
+  "fxHash": "b39a93e42928c5c23d36292a5778d3379c7cb4ad4fb9ddc296def68c70d5165b",
+  "key": {
+    "id": "slash/arc",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/arc",
+    "fixes": [
+      {
+        "change": "Centre the slash arc in frame; it sweeps along the top-right edge and is partly cut off (f1-f4)",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Replace the flat white 8-lobe flash sprite at contact (f2) with a short soft flash",
+        "criterion": "technical",
+        "layer": "flash"
+      },
+      {
+        "change": "Add an air-distortion smear behind the blade streak",
+        "criterion": "layering_richness",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "A thin metallic blade streak sweeps along the top-right of the frame (f1-f4), with a white contact flash (f2), sparks (f3-f6) and a small dust puff that fades by f11. The timing is good, but the arc sits at the frame edge and is partly cut off, the flash is a flat white blot, and on the light bg the streak is a thin grey line.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

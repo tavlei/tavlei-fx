@@ -190,6 +190,153 @@ BATCH2_STATUSES = {"taunt", "marked", "armor_break", "berserk", "corrode", "radi
                    "stoneskin", "thorns"}
 REAL_STATUSES |= BATCH2_STATUSES
 
+# Launch batch 3 (owner 07.12.2026: expand toward ~500 S+A effects after the toon queue ran empty). Same value shape as
+# TWO_STYLE; batch-3 statuses are toon only (not in REAL_STATUSES). Looks are in role.yaml variant_briefs.
+BATCH3: dict[tuple[str, str], tuple[list[str], str | None, bool]] = {
+    ("impact", "punch"): (["physical"], None, False),
+    ("impact", "bite"): (["physical", "poison"], None, False),
+    ("impact", "backstab"): (["physical", "dark"], "damage", False),
+    ("impact", "counter"): (["physical", "lightning"], "damage", False),
+    ("impact", "resist"): (["neutral"], None, False),
+    ("impact", "armored"): (["physical"], None, False),
+    ("impact", "multi_hit"): (["physical", "lightning"], None, False),
+    ("impact_surface", "electronics"): (["lightning", "physical"], None, False),
+    ("impact_surface", "cloth"): (["physical"], None, False),
+    ("impact_surface", "bone"): (["physical"], None, False),
+    ("impact_surface", "crystal"): (["ice", "physical"], None, False),
+    ("impact_surface", "lava"): (["fire"], None, True),
+    ("explosion", "cluster"): (["fire", "physical"], None, False),
+    ("explosion", "shrapnel"): (["physical"], None, False),
+    ("explosion", "concussion"): (["neutral", "wind"], None, False),
+    ("explosion", "demolition"): (["earth", "fire"], "game_changer", True),
+    ("explosion", "firebomb"): (["fire"], None, True),
+    ("explosion", "delayed"): (["fire", "lightning"], None, False),
+    ("slash", "dual"): (["physical", "fire"], None, False),
+    ("slash", "chop"): (["physical", "earth"], None, False),
+    ("slash", "quick"): (["physical", "wind"], "basic", False),
+    ("slash", "plunge"): (["physical", "lightning"], None, False),
+    ("slash", "cleave"): (["physical", "fire"], None, False),
+    ("weapon_trail", "drip"): (["water", "poison", "fire"], None, False),
+    ("weapon_trail", "crackle"): (["lightning"], None, False),
+    ("weapon_trail", "rune"): (["fire", "ice"], None, False),
+    ("cast", "tome"): (["fire", "water"], None, False),
+    ("cast", "staff_tip"): (["lightning", "ice", "fire"], None, False),
+    ("cast", "invoke"): (["lightning", "nature"], None, False),
+    ("cast", "rune_draw"): (["fire", "ice"], None, False),
+    ("cast", "instant"): (["fire", "lightning"], None, False),
+    ("muzzle", "bow"): (["physical", "wind"], None, False),
+    ("muzzle", "laser"): (["lightning", "fire"], None, False),
+    ("projectile", "shuriken"): (["physical", "ice"], None, False),
+    ("projectile", "boomerang"): (["physical", "wind"], None, False),
+    ("projectile", "spear"): (["physical", "lightning"], None, False),
+    ("projectile", "spit"): (["poison", "water"], None, False),
+    ("projectile", "bubble"): (["water", "poison"], None, False),
+    ("projectile", "spread"): (["physical", "fire"], None, False),
+    ("projectile", "comet"): (["fire", "ice"], None, False),
+    ("projectile", "fuse_bomb"): (["fire"], None, False),
+    ("beam", "heal"): (["nature", "water"], "defensive", False),
+    ("beam", "pulse"): (["lightning", "fire"], None, False),
+    ("beam", "prism"): (["lightning", "ice"], None, False),
+    ("beam", "tractor"): (["lightning", "wind"], None, False),
+    ("cone", "sonic"): (["wind", "neutral"], None, False),
+    ("cone", "gust"): (["wind"], None, False),
+    ("cone", "sparks"): (["lightning", "fire"], None, False),
+    ("chain", "heal"): (["nature", "water"], "defensive", False),
+    ("chain", "link"): (["lightning", "poison"], None, False),
+    ("sky_strike", "sword_rain"): (["physical", "lightning"], None, False),
+    ("sky_strike", "smite"): (["lightning", "fire"], "damage", False),
+    ("sky_strike", "anvil"): (["physical"], "damage", False),
+    ("sky_strike", "rockfall"): (["earth"], "damage", True),
+    ("aoe", "bramble"): (["nature", "poison"], None, False),
+    ("aoe", "cross"): (["fire", "lightning"], None, False),
+    ("aoe", "cage"): (["fire", "lightning", "ice"], None, False),
+    ("nova", "sonic"): (["wind", "neutral"], None, False),
+    ("nova", "knockback"): (["wind", "physical"], None, False),
+    ("nova", "star"): (["lightning", "fire"], None, False),
+    ("ground_slam", "stomp"): (["earth", "ice"], "basic", False),
+    ("ground_slam", "crater"): (["earth", "fire"], "ultimate", True),
+    ("line_wave", "tidal"): (["water"], None, False),
+    ("line_wave", "geysers"): (["water", "fire"], None, True),
+    ("vortex", "blades"): (["physical", "wind"], None, False),
+    ("zone", "oil"): (["fire", "physical"], None, False),
+    ("zone", "sanctuary"): (["nature", "water"], None, False),
+    ("zone", "slow_field"): (["ice", "wind"], None, False),
+    ("telegraph", "square"): (["neutral"], None, False),
+    ("telegraph", "cross"): (["neutral"], None, False),
+    ("telegraph", "arrow"): (["neutral"], None, False),
+    ("telegraph", "scatter"): (["neutral"], None, False),
+    ("magic_circle", "ritual"): (["fire", "nature"], None, False),
+    ("magic_circle", "seal"): (["fire", "ice"], None, False),
+    ("dash", "grapple"): (["physical", "neutral"], None, False),
+    ("dash", "zigzag"): (["lightning", "wind"], None, False),
+    ("teleport", "swap"): (["neutral", "lightning"], None, False),
+    ("teleport", "recall"): (["neutral", "water"], None, False),
+    ("portal", "wormhole"): (["neutral", "lightning"], None, False),
+    ("portal", "mirror"): (["water", "ice"], None, False),
+    ("movement", "wall_jump"): (["earth", "neutral"], None, False),
+    ("movement", "wall_run"): (["wind", "earth"], None, False),
+    ("movement", "glide"): (["wind"], None, False),
+    ("movement", "jetpack"): (["fire"], None, True),
+    ("movement", "hover"): (["wind", "lightning"], None, False),
+    ("movement", "sprint"): (["earth", "wind"], None, True),
+    ("shield", "orbit"): (["earth", "ice"], None, False),
+    ("shield", "handheld"): (["lightning", "neutral"], None, False),
+    ("aura", "halo"): (["lightning", "fire"], None, False),
+    ("aura", "sparkle"): (["neutral", "water"], None, False),
+    ("aura", "runes"): (["fire", "ice"], None, False),
+    ("heal", "lifesteal"): (["nature", "poison"], None, False),
+    ("heal", "rain"): (["water", "nature"], None, False),
+    ("heal", "cleanse"): (["water", "neutral"], None, False),
+    ("heal", "stamina"): (["neutral", "lightning"], None, False),
+    ("summon", "turret"): (["lightning", "physical"], None, False),
+    ("summon", "familiar"): (["nature", "fire"], None, False),
+    ("summon", "clone"): (["neutral", "water"], None, False),
+    ("summon", "weapon"): (["physical", "lightning"], None, False),
+    ("spawn", "hatch"): (["nature", "neutral"], None, False),
+    ("spawn", "assemble"): (["lightning", "neutral"], None, False),
+    ("death", "pop"): (["neutral"], None, False),
+    ("death", "disintegrate"): (["lightning", "fire"], None, False),
+    ("death", "splat"): (["poison", "water"], None, False),
+    ("pickup", "food"): (["neutral"], "idle", False),
+    ("pickup", "armor"): (["physical", "neutral"], "idle", False),
+    ("pickup", "scroll"): (["neutral", "fire"], "idle", False),
+    ("pickup", "relic"): (["neutral", "lightning"], "idle", False),
+    ("level_up", "rank_up"): (["neutral", "fire"], None, False),
+    ("level_up", "stat_up"): (["neutral", "nature"], "basic", False),
+    ("level_up", "evolve"): (["nature", "lightning"], "game_changer", False),
+    ("level_up", "achievement"): (["neutral", "fire"], None, False),
+    ("celebration", "balloons"): (["neutral"], None, False),
+    ("celebration", "star_burst"): (["neutral", "fire"], None, False),
+    ("celebration", "coin_shower"): (["neutral"], None, False),
+    ("world_ui", "checkpoint"): (["neutral", "fire"], None, False),
+    ("world_ui", "spawn_point"): (["neutral"], None, False),
+    ("world_ui", "guide_path"): (["neutral"], None, False),
+    ("world_ui", "hit_marker"): (["neutral"], None, False),
+    ("world_ui", "cooldown_ring"): (["neutral"], None, False),
+    ("environment_loop", "lantern"): (["fire"], None, False),
+    ("environment_loop", "sparks"): (["lightning", "fire"], None, False),
+    ("environment_loop", "bubbles"): (["water"], None, False),
+    ("environment_loop", "pollen"): (["nature"], None, False),
+    ("environment_loop", "drips"): (["water"], None, False),
+    ("environment_loop", "light_shafts"): (["neutral"], None, False),
+    ("environment_loop", "hologram"): (["lightning", "neutral"], None, False),
+    ("environment_loop", "force_field"): (["lightning"], None, False),
+    ("environment_loop", "power_core"): (["lightning", "fire"], None, False),
+    ("environment_loop", "glyphs"): (["fire", "ice"], None, False),
+    ("weather", "shooting_stars"): (["neutral"], None, False),
+    ("weather", "spores"): (["nature", "poison"], None, False),
+    ("smoke_cloud", "ring"): (["neutral", "fire"], None, True),
+    ("smoke_cloud", "fumes"): (["poison", "neutral"], None, True),
+    ("splash", "paint"): (["water", "neutral"], None, False),
+    ("splash", "dive"): (["water"], None, True),
+    ("screen", "dizzy"): (["neutral"], None, False),
+    ("screen", "low_health"): (["neutral", "fire"], None, False),
+    ("screen", "cracks"): (["physical", "ice"], None, False),
+    ("screen", "ink_splat"): (["water", "poison"], None, False),
+}
+BATCH3_STATUSES = {"doom", "disarm", "levitate", "shrink", "enlarge", "focus"}
+LAUNCH_IDS = TWO_STYLE | BATCH3  # every id that gets both styles and its own elements/intensity
+
 # Elements per role (default) with per-variant overrides. Only elements present in element.yaml are used.
 ROLE_ELEMENTS: dict[str, list[str]] = {
     "impact": PHYS, "impact_surface": ["physical"], "explosion": ["fire", "physical"],
@@ -461,7 +608,7 @@ def make_cell(tax: dict, role: str, variant: str, element: str, style: str, inte
     }
     if core:
         cell["core"] = True
-    if style == "realistic" and (role in FLIPBOOK_ROLES or TWO_STYLE.get((role, variant), ([], None, False))[2]):
+    if style == "realistic" and (role in FLIPBOOK_ROLES or LAUNCH_IDS.get((role, variant), ([], None, False))[2]):
         cell["needs"] = ["flipbook"]
     return cell
 
@@ -478,7 +625,7 @@ def generated_specs(tax: dict) -> list[tuple[str, str, str, str, str]]:
                         specs.append((role, sid, s["element"], style, ROLE_INTENSITY["status"]))
             continue
         for v in variants_of(tax, role):
-            two = TWO_STYLE.get((role, v))
+            two = LAUNCH_IDS.get((role, v))
             elems = two[0] if two else VARIANT_ELEMENTS.get((role, v), ROLE_ELEMENTS.get(role, ["neutral"]))
             intensity = (two[1] if two else None) or VARIANT_INTENSITY.get((role, v), ROLE_INTENSITY[role])
             for e in elems:
@@ -506,9 +653,11 @@ def build(tax: dict) -> list[dict]:
         p = parse_key(c["key"])
         if c.get("core"):
             return (0, core_index[c["key"]], 0, "", "", "", "", "")
-        # at equal demand, batch-2 ids come after the established ones (keeps the earlier relative order)
-        new = (p["role"], p["variant"]) in TWO_STYLE or (p["role"] == "status" and p["variant"] in BATCH2_STATUSES)
-        return (1, -c["demand"], int(new), order.index(p["role"]), p["element"], p["style"], p["variant"], p["intensity"])
+        # at equal demand, batch-2 ids come after the established ones and batch-3 ids after batch 2 (keeps earlier order)
+        rv, st = (p["role"], p["variant"]), p["role"] == "status"
+        new = 2 if rv in BATCH3 or (st and p["variant"] in BATCH3_STATUSES) else int(
+            rv in TWO_STYLE or (st and p["variant"] in BATCH2_STATUSES))
+        return (1, -c["demand"], new, order.index(p["role"]), p["element"], p["style"], p["variant"], p["intensity"])
 
     cells = sorted(by_key.values(), key=sort_key)
     for n, c in enumerate(cells, 1):

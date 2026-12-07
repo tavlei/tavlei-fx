@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.598Z",
+  "critic": "opus",
+  "fxHash": "43c39ce0862f74786b202bfac84815ae26a32325288d9214d9b34e075efd3269",
+  "key": {
+    "id": "heal/burst",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "heal/burst",
+    "fixes": [
+      {
+        "change": "Make the burst read as healing: rising soft motes or a vertical lift instead of a spiky square fireball (f4-f9)",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Hide the square outline of the spiky gold sprite (f4-f8)",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Add rising light motes that linger after the burst (f9-f12)",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "A small glint and a thin clean ring (f2-f3) lead into a large spiky gold burst with a square silhouette (f4-f9) that fades by f11. It reads as a gold explosion more than a heal, the ring is gamey, and on the light bg the burst turns into a pale yellow haze (f4-f10).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

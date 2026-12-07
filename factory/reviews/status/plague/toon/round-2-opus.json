@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:37:15.220Z",
+  "critic": "opus",
+  "fxHash": "7ebb47801e1b61065a14195b9283080ad7c0a8d7a91e1b7942a3c94db38220ac",
+  "key": {
+    "id": "status/plague",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/plague",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "A lobed cloud body now holds through the whole loop with two bright pulses (frames 1 and 10), and the confetti of specks is gone on both sheets. The dark-green overlay in frames 2 and 11 briefly dulls the core right after each pulse, and a few small dots appear in frames 3 and 12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

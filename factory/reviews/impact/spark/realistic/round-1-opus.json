@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.611Z",
+  "critic": "opus",
+  "fxHash": "2f46dcff32a89828fe5f617b5269547dc8d3e63f4234285bedac711c0b0debf5",
+  "key": {
+    "id": "impact/spark",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/spark",
+    "fixes": [
+      {
+        "change": "Soften the hard vertical left edge of the spark-spray flipbook (f1-f3), the sprite border is visible",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Add a small puff of grey dust and a few velocity-stretched sparks that bounce and linger",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "Replace the white 6-point star glint (f1) with a short soft flash at the contact point",
+        "criterion": "value_colour",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.5,
+    "notes": "A curved orange spark spray with a white star glint (f1) sweeps and falls (f1-f4) and is gone by f6. Its flipbook shows a hard vertical left edge (f1-f3), there is no dust or smoke, and on the light bg it turns into a pale cream smear.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 4,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

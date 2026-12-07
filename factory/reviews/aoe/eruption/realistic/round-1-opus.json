@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.548Z",
+  "critic": "opus",
+  "fxHash": "4fc9364afa89a45f6cf366ea7962182af7edec987cc2388ad207340661d34465",
+  "key": {
+    "id": "aoe/eruption",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/eruption",
+    "fixes": [
+      {
+        "change": "Soften the frost burst flipbook edges: at f3 its square sprite border is visible",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the blurred floating blobs (f4-f10) with lit cold vapour and falling ice debris that settle",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "Give the eruption an upward column so it reads as an eruption, not a flat puff (f2-f4)",
+        "criterion": "readability",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.3,
+    "notes": "A frosty burst flipbook with a star glint opens well (f1-f2), but at f3 its square sprite edge shows and from f4 only blurred blobs and a flat cyan smear remain (f4-f10). On the light bg the effect nearly vanishes after f3.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 4,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": false
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

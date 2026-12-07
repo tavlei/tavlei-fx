@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:58:19.181Z",
+  "critic": "opus",
+  "fxHash": "52efe4cd57167d8ac09691c36277d5bc0f9a7363d4966799836ee10da2f251db",
+  "key": {
+    "id": "status/corrode",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/corrode",
+    "fixes": [
+      {
+        "change": "Loop seam collapse: frame 12 only specks remain, frame 1 is a lone star, frame 2 the full cluster is back. Keep a steady blob population across frames 11-12-1-2 (stagger spawn/death so count stays constant) and drop the star flash from the loop.",
+        "criterion": "technical",
+        "layer": "acid blobs"
+      },
+      {
+        "change": "The blobs are dull dark olive on the dark sheet (frames 4-11) and no part is clearly brightest; add a bright yellow-green core band to the drips/bubbles and keep the dark outline, so the core is the brightest value.",
+        "criterion": "value_colour",
+        "layer": "acid blobs"
+      },
+      {
+        "change": "The cluster is a loose scatter of small blobs (frames 3-11); group them into a denser dripping shape around the target with a few larger drops falling, so it reads as corrosion at a glance.",
+        "criterion": "readability",
+        "layer": "acid blobs"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.2,
+    "notes": "Frames 4-11 show scattered small dark-green outlined blobs with tiny bubbles; low value on the dark sheet and no clear focus. Frames 12-1-2 the effect empties to specks and a lone star and then pops back, a loop-seam pop.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 4,
+      "timing_weight": 5,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

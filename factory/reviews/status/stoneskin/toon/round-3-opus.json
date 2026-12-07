@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:52:15.511Z",
+  "critic": "opus",
+  "fxHash": "d6f8b918070369a67cc17cc893be9ab923f5977a5e46ff4aeb327c80d92a562a",
+  "key": {
+    "id": "status/stoneskin",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/stoneskin",
+    "fixes": [
+      {
+        "change": "Glints jump to a different plate almost every frame and vanish in one frame (frames 1-12, for example frame 2 two plates, frame 3 another, frame 5 another); let each glint sweep across one plate over 3-4 frames on twos, at most 1-2 at a time.",
+        "criterion": "technical",
+        "layer": "glint"
+      },
+      {
+        "change": "The plates are frozen through all 12 frames; add a slow shared motion (a 1-2 px bob or a slight scale breathe over the loop) so the status has a rhythm.",
+        "criterion": "timing_weight",
+        "layer": "plates"
+      },
+      {
+        "change": "The dust bits between plates (frames 1-3, 9-12) are tiny specks; make them fewer, larger flat-banded pebbles that fall and fade over several frames, or drop them.",
+        "criterion": "layering_richness",
+        "layer": "dust specks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The loop seam is fixed: the plates persist and there is no burst or ring at frames 11-12-1-2 on either sheet. Timing is still weak: the plates never move, and glints flicker from plate to plate in single frames (frames 1-12) with tiny dust specks.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

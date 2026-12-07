@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:05:59.028Z",
+  "critic": "opus",
+  "fxHash": "e2ae098787f33b08ba82d4bcff99d40a102aaf04227be1608552a43058572f04",
+  "key": {
+    "id": "celebration/streamers",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "celebration/streamers",
+    "fixes": [
+      {
+        "change": "The ribbons jump between shapes: long verticals at frame 6, short hooks at frame 7, a big arc appearing at the top at frame 8, long again in frames 10-12; keep each ribbon one continuous strip that sways and falls, and fade it out by the last frame (frame 12 still shows full-length ribbons on dark).",
+        "criterion": "technical",
+        "layer": "trail"
+      },
+      {
+        "change": "Ribbons shade smoothly from pink/cyan to dark maroon/navy along their length (frames 4-12); use 2-3 hard-stop bands instead of a smooth gradient.",
+        "criterion": "style_fidelity",
+        "layer": "trail"
+      },
+      {
+        "change": "Cyan, pink and yellow compete at equal strength; make the yellow pieces the brightest and drop cyan/pink one value band.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Ribbon streamers now exist, and the curls overlap the launch streaks (frame 3) without the old size flicker. The ribbons change shape erratically between frames 6, 7 and 8, are still at full length in frame 12, and use smooth tail gradients (frames 4-12). Three hues compete with no brightest lead after the frame-2 flash.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

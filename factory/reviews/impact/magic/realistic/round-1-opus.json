@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.609Z",
+  "critic": "opus",
+  "fxHash": "22063ec358551710b82887595349f97117bf5cd760a5aeeda0679c39b0bcce9c",
+  "key": {
+    "id": "impact/magic",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/magic",
+    "fixes": [
+      {
+        "change": "Remove the thin horizontal bars above and below the shard burst (f1-f7): they read as the flipbook's frame edges",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Let the burst dissipate into cold vapour and falling ice instead of ending in one dim frame (f8) and empty f9-f12",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Add a lingering frost vapour and a few ice shards with gravity",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.2,
+    "notes": "An ice-shard starburst flipbook with a few sparks grows and holds (f1-f7), then dims at f8 and is gone from f9; thin horizontal bars frame the burst above and below (f1-f7). On the light bg the shards read well as pale blue (f1-f7), but nothing follows the burst.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 4,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": false
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

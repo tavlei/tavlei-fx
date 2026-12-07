@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.650Z",
+  "critic": "opus",
+  "fxHash": "cf168f35137156e36444e48d9bde885a2585f446f116cfcbd94b3304b7a2d05e",
+  "key": {
+    "id": "pickup/coin",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/coin",
+    "fixes": [
+      {
+        "change": "Give the coin a gold palette (yellow body, orange shade band, cream glint); the default renders it flat grey (f1-f12)",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Add a rising pickup motion or a small burst of coloured sparkle stars after the grab (f3-f6)",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Make the idle spin (f5-f12) show a clear flip so the hold is not a static grey dot",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "A hard-edged coin icon with a ring pop and sparkle stars (f1-f4) shrinks to a small spinning disc that holds to f12; the toon shape language is right and it reads on both backgrounds. The default element is entirely grey, so it does not read as a coin pickup, and after f4 nothing happens but a tiny spin.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
