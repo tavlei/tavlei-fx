@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:13:10.900Z",
+  "critic": "opus",
+  "fxHash": "8320a0e68439b205728c9e2fe47f26c87a9ee0f8f9240ead4cadb56b577af75d",
+  "key": {
+    "id": "screen/heat_distortion",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/heat_distortion",
+    "fixes": [
+      {
+        "change": "Frame 11 to 12: the whole flame vignette and the bottom flame tongues disappear in one frame (only a faint pink corner remains on light). Shrink or slide the vignette out over 2-3 frames.",
+        "criterion": "technical",
+        "layer": "vignette"
+      },
+      {
+        "change": "Frame 1 to 2: the bottom flame tongues appear at full size in one frame; grow them in with a short scale-up (overshoot then settle).",
+        "criterion": "timing_weight",
+        "layer": "flames"
+      },
+      {
+        "change": "Frames 2-12: heat lines are hairline-thin and on light they are pale beige/pink and hard to see; make them 2-3x thicker with a darker warm band so they read on both backgrounds.",
+        "criterion": "technical",
+        "layer": "heat_lines"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "Bold banded flame frame reads on both backgrounds in 2-11. It vanishes in one frame at 12 and the bottom tongues pop in at 2. Heat-line squiggles are hairline and near-invisible on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

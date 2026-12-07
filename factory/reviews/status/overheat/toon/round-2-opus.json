@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:41:30.847Z",
+  "critic": "opus",
+  "fxHash": "eb27c3f3b0bf82216d7b892b2e688ea43d789cda8dfeaa2c6933921da83961b9",
+  "key": {
+    "id": "status/overheat",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/overheat",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "The fire core now stays alive across the seam (12 to 1) and the slate halo is gone. Pulse rings in 2-3 and 8-9 read as status beats; smoke ring in 3-4 drifts off cleanly. Minor: the core in 1 is slightly smaller than in 12, a small size step at the seam.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:13:18.642Z",
+  "critic": "opus",
+  "fxHash": "292c6ae9268f358f28dd26476d4b1a38cc21b74571b434c651b16a4c884f5e64",
+  "key": {
+    "id": "world_ui/alert",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/alert",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Bold '!' silhouette with outline reads on both backgrounds; scale pop in 2 and pulse rings in 7-8 give clear beats, exit in 11-12. Minor: the backing disc is near-invisible on dark and a flat grey disc on light (3-12), and the ring in 3 turns grey on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

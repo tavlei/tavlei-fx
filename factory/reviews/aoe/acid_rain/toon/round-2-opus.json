@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:41:18.802Z",
+  "critic": "opus",
+  "fxHash": "3fd9988fff4ee1df0a23114830e1d9b536d46fd538b320a67a13e3ebaba9ffcb",
+  "key": {
+    "id": "aoe/acid_rain",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/acid_rain",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "Cloud now breaks up over 9-11 and the pool shrinks out over 11-12. On light the pool is a saturated green with a dark outline. Minor: in 11 the last cloud puffs are 2-4 px specks.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
