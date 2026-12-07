@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:07:04.603Z",
+  "critic": "opus",
+  "fxHash": "43d9820e2a346be46e21bd6b81d1fc5cbfeca18ea2b435fbd1f4f02680071f1a",
+  "key": {
+    "id": "weather/aurora",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/aurora",
+    "fixes": [
+      {
+        "change": "Frame 12 drops to about a third of the coverage of frames 1-11 (1.8% vs about 6%) and frame 1 is full again, so the loop flickers out and back at the seam; keep coverage steady across the loop with offset spawn times.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "The aurora is a row of separate falling teardrop spikes (frames 1-12) that read as icicles or rain, not as a curtain; join them into 1-2 wide wavy ribbon bands with hard-stepped 2-3 value bands and vertical streaks.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "On light (all frames) the spikes are faint lavender/grey and the neutral element is grey on grey; raise band contrast and give the bottom edge a bright core band so the brightest value is the band edge.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.3,
+    "notes": "Frames 1-11 show a thin row of separate teardrop spikes that reads as icicles, weak on light in every element; frame 12 dims to a third and pops back in frame 1.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -29,13 +29,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: teleport/vanish
       style: toon
     renderedHash: 7a84127182078b23fd1c715022370c7c6a4bf075e21a6c644b7d1e9acedf805b
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - impact_surface/frozen:ice:toon:basic
     checks:
@@ -61,12 +61,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact_surface/frozen
       style: toon
     renderedHash: 33999604b0c9370c2f844b6ff9ef6f9906310de21bb1fd3a1e6fa93a3fdb7bd9
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact_surface/snow:ice:toon:basic
     checks:
@@ -92,12 +93,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact_surface/snow
       style: toon
     renderedHash: e2f8a66a15bd3b25979f55368797a41bb5f8f35ab597347e609b26f52d75b120
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - sky_strike/hail:ice:toon:damage
     checks:
@@ -123,12 +125,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: sky_strike/hail
       style: toon
     renderedHash: 89ecc6892fefb00666d3e19c6c3b7f0750311542f35105eda98b73ac139018fc
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - movement/double_jump:arcane:toon:basic
       - movement/double_jump:wind:toon:basic
@@ -155,12 +158,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: movement/double_jump
       style: toon
     renderedHash: 81a9e9159bf9f39345332eca6a56ee6062b75d28326f9dcbbd0fffa7aceca87f
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - level_up/skill_unlock:arcane:toon:damage
       - level_up/skill_unlock:neutral:toon:damage
@@ -187,12 +191,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: level_up/skill_unlock
       style: toon
     renderedHash: a5a1cf70d9cfe7bcad7757779236a36978726e2183bfd4cd8f305723091218ef
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/aurora:arcane:toon:idle
       - weather/aurora:ice:toon:idle
@@ -219,12 +224,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weather/aurora
       style: toon
     renderedHash: 43d9820e2a346be46e21bd6b81d1fc5cbfeca18ea2b435fbd1f4f02680071f1a
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - nova/flashbang:neutral:toon:damage
     checks:
@@ -250,13 +256,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: nova/flashbang
       style: toon
     renderedHash: 4fa0d25ec1c700763f0ad151977ef56400f95b1f5d79e1d1c6ba42f67eb11ba7
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - pickup/magnet_trail:neutral:toon:basic
     checks:
@@ -282,13 +288,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: pickup/magnet_trail
       style: toon
     renderedHash: fefa2f67e43a99b1a1ed12a761e0322c1d8fa4ab9d62ec569f98953c8fa0f8b5
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - pickup/medkit:neutral:toon:idle
     checks:
@@ -314,11 +320,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: pickup/medkit
       style: toon
     renderedHash: 84c1be416035c3046fcb37355f6a6db0b32a122cff951bf9e9a93fe1e1771231
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon

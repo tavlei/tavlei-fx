@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:07:05.686Z",
+  "critic": "opus",
+  "fxHash": "84c1be416035c3046fcb37355f6a6db0b32a122cff951bf9e9a93fe1e1771231",
+  "key": {
+    "id": "pickup/medkit",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/medkit",
+    "fixes": [
+      {
+        "change": "The ground ring is present in frame 7, gone in frame 8 and back small in frame 9; and it jumps from small (frame 1) to huge (frame 2) to small (frame 3); keep one ring that eases in size with no gaps.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Frames 2-4 stack a second pixel cross above the boxed cross, which reads as a double cross / totem; use one cross icon and put the extra energy into a short scale pop of that icon.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "The dark-green disc behind the box (frames 5-12) is a dull blob lower in value than the background ring on dark; make it a light hard-edged halo band or remove it.",
+        "criterion": "value_colour",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Boxed cross icon and ground ring read on both backgrounds (frames 5-12). The ring pops out in frame 8 and jumps in size in frames 1-3, and frames 2-4 show two stacked crosses.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

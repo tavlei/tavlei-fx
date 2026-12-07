@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:07:08.698Z",
+  "critic": "opus",
+  "fxHash": "fefa2f67e43a99b1a1ed12a761e0322c1d8fa4ab9d62ec569f98953c8fa0f8b5",
+  "key": {
+    "id": "pickup/magnet_trail",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/magnet_trail",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Outlined coins with tapered trails converge (frames 2-6), collect into the icon (6-7) and the trails taper out (8-11) on both backgrounds. The grey ring in frame 7 is off-palette but brief.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
