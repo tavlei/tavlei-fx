@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:04:56.973Z",
+  "critic": "opus",
+  "fxHash": "62567f5f84bae73b37fee5b0aa339984472bc1de336837050a70c65bbf3d513b",
+  "key": {
+    "id": "status/marked",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/marked",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The crossfade ghosting is gone: one opaque ring with a clean pulse in frame 8, and on the light sheet it stays hard-edged and outlined (frames 3-12). The star in frame 2 is darker than the pointer it covers.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -33,8 +33,8 @@ jobs:
       id: screen/poison_haze
       style: toon
     renderedHash: fa0df6df6331ea1b3b5f3121d9ca9167eb23b5e8718b9012aaba66cb1eaccff5
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - screen/rain_lens:water:toon:basic
     checks:
@@ -65,8 +65,8 @@ jobs:
       id: screen/rain_lens
       style: toon
     renderedHash: ba39c7aedef3c877360e2fa29b10ef483e147a1124fa14849613fe591d3b8421
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - telegraph/charge_path:neutral:toon:idle
     checks:
@@ -97,8 +97,8 @@ jobs:
       id: telegraph/charge_path
       style: toon
     renderedHash: 6b37bfaa9419b69220db3c31b8a71222b171abe2a2d77ad6b3517a8c592e01e2
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - telegraph/donut:neutral:toon:idle
     checks:
@@ -161,8 +161,8 @@ jobs:
       id: status/empower
       style: toon
     renderedHash: a00e31b4ce0c907162474c728d492be0e459c0835225cb1f7b5260f60caf9c1a
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - status/marked:neutral:toon:basic
     checks:
@@ -193,8 +193,8 @@ jobs:
       id: status/marked
       style: toon
     renderedHash: 62567f5f84bae73b37fee5b0aa339984472bc1de336837050a70c65bbf3d513b
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - status/taunt:neutral:toon:basic
     checks:
@@ -225,8 +225,8 @@ jobs:
       id: status/taunt
       style: toon
     renderedHash: 2062372d09704bd2f06f67d6e07860fe01317a52e3bc2eb82a5d5dc3c744bf3b
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - world_ui/capture_point:neutral:toon:idle
     checks:
@@ -257,8 +257,8 @@ jobs:
       id: world_ui/capture_point
       style: toon
     renderedHash: 98f003181759a30ea6277107ecd4f5f195ed65e3ff4a3185980c2b367e088191
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - world_ui/interact_glint:neutral:toon:idle
     checks:
@@ -289,8 +289,8 @@ jobs:
       id: world_ui/interact_glint
       style: toon
     renderedHash: 817e7d674db6a77510f23750d75b00c608a01865fcf6f3714078f8c7a2c751d3
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - world_ui/move_order:neutral:toon:idle
     checks:
@@ -321,7 +321,7 @@ jobs:
       id: world_ui/move_order
       style: toon
     renderedHash: 51b209f393f4fb38e4f349a263280dc383ef5505336255ac2d565e0d795c9426
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: toon
