@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:56:55.823Z",
+  "critic": "opus",
+  "fxHash": "dd85fb8166aa3d44fd8223629ef9c421cf7a043bae556b15a873939f7a63e859",
+  "key": {
+    "id": "weapon_trail/motion_blur",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/motion_blur",
+    "fixes": [
+      {
+        "change": "restore the long sweeping crescent of round 2: frames 4-7 are now a short leaf-shaped blob that does not read as a swing arc",
+        "criterion": "readability",
+        "layer": null
+      },
+      {
+        "change": "the spark clusters on frames 10-11 float far from the arc with nothing to tie them to it; spawn them at the blade tip and let them die by frame 10",
+        "criterion": "technical",
+        "layer": "sparks"
+      },
+      {
+        "change": "frame 8 drops to a hairline arc right after the frame 6 peak; hold the crescent body one more frame and taper it out",
+        "criterion": "timing_weight",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "A regression since round 2: the swing is now a short leaf-shaped blob (frames 3-7) rather than a sweeping crescent, so the motion reads less clearly on both backgrounds. Frame 8 collapses to a hairline, and spark clusters float detached from the arc on frames 9-11. The tips are tapered now (frames 5-6).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 3
+}

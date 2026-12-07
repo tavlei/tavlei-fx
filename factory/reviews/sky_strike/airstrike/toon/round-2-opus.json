@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:17:16.614Z",
+  "critic": "opus",
+  "fxHash": "c8351da736f83b1e1e3940125f7b3c30b2349d2a8517105348cdb3f3582ad7c6",
+  "key": {
+    "id": "sky_strike/airstrike",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "sky_strike/airstrike",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Telegraph, plane, bombs and a frame-filling fireball (frames 2-8) read clearly on both backgrounds, and the fireball now has a dark outline band (frames 6-8). The smoke now fades out over frames 9-12 instead of vanishing. The fading smoke is stacked translucent circles (frames 10-12), not flat bands, and the frame 12 puff floats ~150 px above its decal.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

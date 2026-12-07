@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:56:52.353Z",
+  "critic": "opus",
+  "fxHash": "171b67d9cb986cabbeec0f151bdb479f9854cbac5dcd52b3572ef4cebb22f87c",
+  "key": {
+    "id": "cast/weapon_charge",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/weapon_charge",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Fixed: the ring now contracts steadily from frame 3 to frame 9, then the frame 10 star + ring release peaks and the ring fades on frame 11. Reads on both backgrounds and fills the frame. The core ellipse grows only a little before release (frames 3-9), and on light the frame 11 ring is a pale grey ghost.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
