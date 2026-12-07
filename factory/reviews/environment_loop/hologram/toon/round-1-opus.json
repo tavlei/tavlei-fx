@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:31:55.758Z",
+  "critic": "opus",
+  "fxHash": "52472faaeab7ec8ca2c4819e3936e2627875f4c6f8aadb7998b662f305e97d32",
+  "key": {
+    "id": "environment_loop/hologram",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/hologram",
+    "fixes": [
+      {
+        "change": "An opaque glossy sphere on stacked rings tapering to a base reads as a bobble toy on a spring (frames 1-12); make the projection a cone/beam from the base pad with the image floating inside it, rings as thin scan bands across the beam, not a stack of solid discs.",
+        "criterion": "readability",
+        "layer": "projector rings + sphere"
+      },
+      {
+        "change": "The sphere is a solid opaque glossy ball with a specular highlight (frames 1-12); for a hologram make it 2-3 flat bands at partial alpha with horizontal scan bands so the background shows through, rim brighter than centre.",
+        "criterion": "style_fidelity",
+        "layer": "sphere core"
+      },
+      {
+        "change": "The ground glow under the base (frames 1-12) is a smooth grey gradient blob; replace it with a flat 2-band ellipse at low alpha or remove it, and make the glitch ghost (frames 3, 6, 10) a rarer event (once per loop).",
+        "criterion": "value_colour",
+        "layer": "ground glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The projector sphere sits on stacked solid rings and reads as a toy on a spring (frames 1-12), opaque and glossy, not see-through. The glitch ghost appears in 3 of 12 frames (3, 6, 10), and the ground glow is a smooth gradient blob (frames 1-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:32:03.688Z",
+  "critic": "opus",
+  "fxHash": "5ca085673c7fa54a84584868ee6a414c1d38ff1e8bdc225eb12b1713793dca02",
+  "key": {
+    "id": "weapon_trail/drip",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/drip",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "The molten head swings an arc that sheds outlined drops (frames 2-6), which fall and splash into pooled blobs that shrink out (frames 7-12). Layers die at different times, and the outline holds on light (frames 1-12). The ribbon tail thins to a near-hairline only at frame 6, a minor point.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

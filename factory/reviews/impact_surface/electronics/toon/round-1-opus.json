@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:32:00.371Z",
+  "critic": "opus",
+  "fxHash": "cb905cd99fe63003d4ac69d35408b175e884128c26cd73f42f4c5b9bda26e263",
+  "key": {
+    "id": "impact_surface/electronics",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/electronics",
+    "fixes": [
+      {
+        "change": "The lightning arcs are 2-3 px zig-zags that tangle into a scribble at peak (frames 2-4); make 2-3 fat arcs (about 2x width, white core plus cyan band plus dark outline) with clear forks, not 6+ thin ones.",
+        "criterion": "technical",
+        "layer": "arcs"
+      },
+      {
+        "change": "The scorch ellipse fades out with soft alpha (frames 9-11, very visible on light); shrink it out or step it off instead.",
+        "criterion": "technical",
+        "layer": "scorch decal"
+      },
+      {
+        "change": "The peak after the flash (frames 2-4) is smaller and less readable than the flash at frame 1; let the arcs reach at least the flash radius in frames 2-3.",
+        "criterion": "readability",
+        "layer": "flash vs arcs"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The cyan star flash (frame 1) and the smoke column with arcs (frames 5-9) read well. At peak the arcs are thin and tangled (frames 2-4), and the scorch decal fades with soft alpha (frames 9-11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

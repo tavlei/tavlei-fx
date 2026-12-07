@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:31:59.313Z",
+  "critic": "opus",
+  "fxHash": "1d7e0b78ef04af7a6b4d4846096b0c8acf0ec9cec8eabe982420f52ac3fddaaf",
+  "key": {
+    "id": "impact_surface/crystal",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/crystal",
+    "fixes": [
+      {
+        "change": "Three upright spikes with the tallest in the middle, evenly spaced on a flat base (frames 5-11), read as a crown or trident; use 4-5 spikes of uneven heights, leaning outward at different angles and different widths, no mirrored left-right symmetry.",
+        "criterion": "readability",
+        "layer": "crystal cluster"
+      },
+      {
+        "change": "On dark the spikes carry a grey soft-edged halo (frames 2-4) instead of a hard dark outline; make the outline a hard dark-violet band.",
+        "criterion": "technical",
+        "layer": "crystal cluster outline"
+      },
+      {
+        "change": "The sparkles sit inside the spikes at frames 8-10 and blur the silhouette; push them to the tips and outward.",
+        "criterion": "layering_richness",
+        "layer": "sparkles"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Flash, burst and shards read well (frames 1-4). The remaining cluster is three symmetric spikes with the tallest in the middle and reads as a crown (frames 5-11). Its outline on dark is a soft grey halo (frames 2-4).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

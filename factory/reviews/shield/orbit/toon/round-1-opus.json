@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:32:02.605Z",
+  "critic": "opus",
+  "fxHash": "0619772aabef63a35e774e3cb2d808515d973ef49286bf5284e8b4162ec5cf43",
+  "key": {
+    "id": "shield/orbit",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/orbit",
+    "fixes": [
+      {
+        "change": "The flat, dark, low-value ring with four small gems (frames 1-12) reads as a ground circle or jewellery, not a shield; raise the ring's value (light inner band on the mid band) and make the gems larger and brighter so the primary is clearly the brightest thing.",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "There is no shield surface: add a thin 2-band fresnel dome or vertical ring-wall at low alpha that the gems orbit around, so it reads as protection.",
+        "criterion": "layering_richness",
+        "layer": "shield body"
+      },
+      {
+        "change": "The gems carry a noisy speckled texture (frames 1-12; same on earth) instead of flat bands; use 2-3 flat facet bands.",
+        "criterion": "value_colour",
+        "layer": "gem texture"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The orbit loops seamlessly and the gems keep their outlines on light (frames 1-12). But a flat dark ring with four small speckled gems reads as a ground circle or jewellery, not a shield (frames 1-12), and nothing is clearly brightest. Earth is no worse.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:31:54.647Z",
+  "critic": "opus",
+  "fxHash": "186186e1325af27aad0c8247c2e91d814705105ae62d75226d1e2026bbd4d3c9",
+  "key": {
+    "id": "cast/instant",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/instant",
+    "fixes": [
+      {
+        "change": "The outro puff (frames 7-11) is a six-petal round-lobed shape that reads as a flower; break the symmetry: 3-5 irregular lobes of different radii, offset, slight upward drift, and shrink-out.",
+        "criterion": "style_fidelity",
+        "layer": "outro smoke puff"
+      },
+      {
+        "change": "At frame 7 the puff is saturated orange at nearly the core's value; drop it to a darker, 30-50% saturated brown-red with lower alpha so the core (frames 3-5) stays the brightest thing.",
+        "criterion": "value_colour",
+        "layer": "outro smoke puff"
+      },
+      {
+        "change": "The detached spark cluster (frames 6-11) drifts off to the side and ends as sub-pixel dots (frames 10-11); keep sparks near the core, give them a minimum size and shrink them out over 2-3 frames instead of dwindling to hairline specks.",
+        "criterion": "technical",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Charge and pop read well (frames 1-5), but the outro puff is a symmetric six-petal flower (frames 7-11), as bright and saturated as the primary at frame 7. A detached clump of sparks floats beside it (frames 6-9) and dwindles to specks (frames 10-11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

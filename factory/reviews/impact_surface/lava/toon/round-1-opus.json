@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:32:01.493Z",
+  "critic": "opus",
+  "fxHash": "02a65fc1fa94af362a924cd151c37e12c3c845b863f8b67c9378982820b7efdb",
+  "key": {
+    "id": "impact_surface/lava",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/lava",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "A hot star flash (frame 1) gives way to a bubbling lava pool with splash blobs, embers and a grey puff (frames 2-6). The pool cools from yellow to orange to red and shrinks out (frames 6-11), with smoke and splashes dying at different times. On light the dark crust ellipse outlines the pool (frames 2-8).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
