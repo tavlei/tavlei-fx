@@ -65,8 +65,8 @@ jobs:
       id: screen/rain_lens
       style: toon
     renderedHash: 10dd660f9fe30dfb352990083193ec22fbf92c9d134bfd21aeff552fff0546fd
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - telegraph/charge_path:neutral:toon:idle
     checks:
@@ -225,8 +225,8 @@ jobs:
       id: status/taunt
       style: toon
     renderedHash: b991064a9e4e67c7290d80867c629f1bb2655e72819f8e57862d55f7ec5fde71
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - world_ui/capture_point:neutral:toon:idle
     checks:
@@ -257,8 +257,8 @@ jobs:
       id: world_ui/capture_point
       style: toon
     renderedHash: bd496dae75c3be6914b5fc16680b2c2b41b02ac56d9a499229be23c0f9ce52b0
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - world_ui/interact_glint:neutral:toon:idle
     checks:
@@ -321,7 +321,7 @@ jobs:
       id: world_ui/move_order
       style: toon
     renderedHash: 23a7a3da9ded6f865d40390638d17878f8ffbabae414b81ca72b8ccf78741cb9
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
 localFilter: on
 style: toon

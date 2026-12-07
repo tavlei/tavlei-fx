@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:26:12.959Z",
+  "critic": "opus",
+  "fxHash": "10dd660f9fe30dfb352990083193ec22fbf92c9d134bfd21aeff552fff0546fd",
+  "key": {
+    "id": "screen/rain_lens",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/rain_lens",
+    "fixes": [
+      {
+        "change": "Still a single layer of round drops with short tails in frames 1-12: add a rare long run-down streak or a small splash ring when a drop spawns.",
+        "criterion": "layering_richness",
+        "layer": "streaks"
+      },
+      {
+        "change": "One 4 px speck remains at the right edge in frame 10 on both sheets, and a hairline sliver spawns in frame 1 at top left: spawn and kill drops from at least about 8 px.",
+        "criterion": "technical",
+        "layer": "drops"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Dying drops now end as solid small discs (frames 2, 4, 6) instead of specks; the one leftover is a 4 px speck in frame 10. The loop is continuous, but in all 3 rounds the effect stayed a single drop layer (frames 1-12), so the mean is 6.8.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
