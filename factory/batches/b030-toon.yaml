@@ -34,8 +34,8 @@ jobs:
       id: muzzle/musket
       style: toon
     renderedHash: 51899951f35af8f5394b25072af31039d40b52511e71b5fe56e0482cda461f13
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - muzzle/rocket:fire:toon:basic
       - muzzle/rocket:physical:toon:basic
@@ -67,8 +67,8 @@ jobs:
       id: muzzle/rocket
       style: toon
     renderedHash: 9ce7067852ebb800a52549a06e0ddcfbd379a618f5d5f760680d3b7ad8e7b1fb
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - muzzle/grenade_launcher:physical:toon:basic
     checks:
@@ -99,8 +99,8 @@ jobs:
       id: muzzle/grenade_launcher
       style: toon
     renderedHash: 46dc230a9df908a81ce42878289334a1d6cc2cccc20739f10582e0d5f186575b
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - muzzle/minigun:physical:toon:basic
     checks:
@@ -131,8 +131,8 @@ jobs:
       id: muzzle/minigun
       style: toon
     renderedHash: bf53f644b9be32144baf2cbaed10785aa600a31953690654eef80ca48766efab
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - muzzle/pistol:physical:toon:basic
     checks:
@@ -163,8 +163,8 @@ jobs:
       id: muzzle/pistol
       style: toon
     renderedHash: f475fb39916e896dd48c5f9cf16137effe3c7a6e787dd16e6c2f4d5f9e35acce
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - muzzle/rifle:physical:toon:basic
     checks:
@@ -259,8 +259,8 @@ jobs:
       id: muzzle/smg
       style: toon
     renderedHash: 0a298a4061be1a766c331ea2439a58a939a0285ef01ad9be373903109cc08682
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - muzzle/sniper:physical:toon:basic
     checks:
@@ -291,8 +291,8 @@ jobs:
       id: muzzle/sniper
       style: toon
     renderedHash: 83c99c5f246e6a3b684820e2d8c599eba4ca24421f37c01eb2023b3ecce8c21a
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - muzzle/suppressed:physical:toon:basic
     checks:
@@ -323,7 +323,7 @@ jobs:
       id: muzzle/suppressed
       style: toon
     renderedHash: ec43375371b39708c86f45c722f197ff6384fb9acce3c8585cd081385605e519
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: toon
