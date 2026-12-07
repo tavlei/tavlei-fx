@@ -1,6 +1,6 @@
 {
   "defaultElement": "physical",
-  "duration": 0.62,
+  "duration": 0.53,
   "elements": {
     "neutral": {
       "gradients": {
@@ -1067,7 +1067,7 @@
         }
       ],
       "id": "rim",
-      "lifetime": 0.408,
+      "lifetime": 0.46799999999999997,
       "loop": false,
       "maxParticles": 1,
       "phase": "travel",
@@ -1082,7 +1082,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.076,
+      "size": 0.05600000000000001,
       "sizeOverLifetime": [
         [
           0,
@@ -1093,11 +1093,11 @@
           1
         ],
         [
-          0.66,
+          0.74,
           1
         ],
         [
-          0.88,
+          0.955,
           0
         ],
         [
@@ -1120,7 +1120,7 @@
             "t": 1
           }
         ],
-        "lifetime": 0.661764705882353,
+        "lifetime": 0.7692307692307693,
         "minVertexDistance": 0,
         "width": [
           [
@@ -1128,24 +1128,24 @@
             1
           ],
           [
-            0.07,
-            4
+            0.08,
+            4.5
           ],
           [
-            0.2,
+            0.26,
             10
           ],
           [
-            0.36,
-            8.5
+            0.48,
+            8.6
           ],
           [
-            0.62,
-            4.2
+            0.72,
+            4.6
           ],
           [
-            0.86,
-            1.3
+            0.9,
+            1.4
           ],
           [
             1,
@@ -1185,7 +1185,7 @@
         }
       ],
       "id": "body",
-      "lifetime": 0.408,
+      "lifetime": 0.46799999999999997,
       "loop": false,
       "maxParticles": 1,
       "phase": "travel",
@@ -1200,7 +1200,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.062,
+      "size": 0.045,
       "sizeOverLifetime": [
         [
           0,
@@ -1211,11 +1211,11 @@
           1
         ],
         [
-          0.66,
+          0.74,
           1
         ],
         [
-          0.88,
+          0.955,
           0
         ],
         [
@@ -1238,7 +1238,7 @@
             "t": 1
           }
         ],
-        "lifetime": 0.661764705882353,
+        "lifetime": 0.7692307692307693,
         "minVertexDistance": 0,
         "width": [
           [
@@ -1246,24 +1246,24 @@
             1
           ],
           [
-            0.07,
-            4
+            0.08,
+            4.5
           ],
           [
-            0.2,
+            0.26,
             10
           ],
           [
-            0.36,
-            8.5
+            0.48,
+            8.6
           ],
           [
-            0.62,
-            4.2
+            0.72,
+            4.6
           ],
           [
-            0.86,
-            1.3
+            0.9,
+            1.4
           ],
           [
             1,
@@ -1303,7 +1303,7 @@
         }
       ],
       "id": "inner",
-      "lifetime": 0.408,
+      "lifetime": 0.46799999999999997,
       "loop": false,
       "maxParticles": 1,
       "phase": "travel",
@@ -1318,7 +1318,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.038,
+      "size": 0.027000000000000003,
       "sizeOverLifetime": [
         [
           0,
@@ -1329,11 +1329,11 @@
           1
         ],
         [
-          0.66,
+          0.74,
           1
         ],
         [
-          0.88,
+          0.955,
           0
         ],
         [
@@ -1356,7 +1356,7 @@
             "t": 1
           }
         ],
-        "lifetime": 0.5955882352941178,
+        "lifetime": 0.6923076923076924,
         "minVertexDistance": 0,
         "width": [
           [
@@ -1364,24 +1364,24 @@
             1
           ],
           [
-            0.07,
-            4
+            0.08,
+            4.5
           ],
           [
-            0.2,
+            0.26,
             10
           ],
           [
-            0.36,
-            8.5
+            0.48,
+            8.6
           ],
           [
-            0.62,
-            4.2
+            0.72,
+            4.6
           ],
           [
-            0.86,
-            1.3
+            0.9,
+            1.4
           ],
           [
             1,
@@ -1421,7 +1421,7 @@
         }
       ],
       "id": "edge",
-      "lifetime": 0.408,
+      "lifetime": 0.46799999999999997,
       "loop": false,
       "maxParticles": 1,
       "phase": "travel",
@@ -1436,7 +1436,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.015,
+      "size": 0.011,
       "sizeOverLifetime": [
         [
           0,
@@ -1447,11 +1447,11 @@
           1
         ],
         [
-          0.66,
+          0.74,
           1
         ],
         [
-          0.88,
+          0.955,
           0
         ],
         [
@@ -1474,7 +1474,7 @@
             "t": 1
           }
         ],
-        "lifetime": 0.5294117647058825,
+        "lifetime": 0.6153846153846154,
         "minVertexDistance": 0,
         "width": [
           [
@@ -1482,24 +1482,24 @@
             1
           ],
           [
-            0.07,
-            4
+            0.08,
+            4.5
           ],
           [
-            0.2,
+            0.26,
             10
           ],
           [
-            0.36,
-            8.5
+            0.48,
+            8.6
           ],
           [
-            0.62,
-            4.2
+            0.72,
+            4.6
           ],
           [
-            0.86,
-            1.3
+            0.9,
+            1.4
           ],
           [
             1,
@@ -1526,10 +1526,6 @@
         {
           "count": 1,
           "time": 0.22999999999999998
-        },
-        {
-          "count": 1,
-          "time": 0.29
         }
       ],
       "colorOverLifetime": [
@@ -1654,10 +1650,6 @@
         {
           "count": 1,
           "time": 0.22999999999999998
-        },
-        {
-          "count": 1,
-          "time": 0.29
         }
       ],
       "colorOverLifetime": [
@@ -1786,7 +1778,7 @@
       ],
       "gravity": 9,
       "id": "spark_a_back",
-      "lifetime": 0.18,
+      "lifetime": 0.13,
       "loop": false,
       "maxParticles": 8,
       "rate": 0,
@@ -1857,7 +1849,7 @@
       ],
       "gravity": 9,
       "id": "spark_a",
-      "lifetime": 0.18,
+      "lifetime": 0.13,
       "loop": false,
       "maxParticles": 8,
       "rate": 0,
@@ -1918,7 +1910,7 @@
       ],
       "gravity": 9,
       "id": "spark_b_back",
-      "lifetime": 0.18,
+      "lifetime": 0.13,
       "loop": false,
       "maxParticles": 8,
       "rate": 0,
@@ -1989,7 +1981,7 @@
       ],
       "gravity": 9,
       "id": "spark_b",
-      "lifetime": 0.18,
+      "lifetime": 0.13,
       "loop": false,
       "maxParticles": 8,
       "rate": 0,
@@ -2050,7 +2042,7 @@
       ],
       "gravity": 9,
       "id": "spark_c_back",
-      "lifetime": 0.18,
+      "lifetime": 0.13,
       "loop": false,
       "maxParticles": 8,
       "rate": 0,
@@ -2121,7 +2113,7 @@
       ],
       "gravity": 9,
       "id": "spark_c",
-      "lifetime": 0.18,
+      "lifetime": 0.13,
       "loop": false,
       "maxParticles": 8,
       "rate": 0,
@@ -2182,7 +2174,7 @@
       ],
       "gravity": 9,
       "id": "spark_d_back",
-      "lifetime": 0.18,
+      "lifetime": 0.13,
       "loop": false,
       "maxParticles": 8,
       "rate": 0,
@@ -2253,7 +2245,7 @@
       ],
       "gravity": 9,
       "id": "spark_d",
-      "lifetime": 0.18,
+      "lifetime": 0.13,
       "loop": false,
       "maxParticles": 8,
       "rate": 0,
@@ -2450,7 +2442,7 @@
         }
       ],
       "id": "dash_back",
-      "lifetime": 0.14,
+      "lifetime": 0.05,
       "loop": false,
       "maxParticles": 5,
       "phase": "impact",
@@ -2467,7 +2459,7 @@
         "radius": 0.06,
         "type": "sphere"
       },
-      "size": 0.14,
+      "size": 0.16,
       "sizeOverLifetime": [
         [
           0,
@@ -2525,7 +2517,7 @@
         }
       ],
       "id": "dash",
-      "lifetime": 0.14,
+      "lifetime": 0.05,
       "loop": false,
       "maxParticles": 5,
       "phase": "impact",
@@ -2542,7 +2534,7 @@
         "radius": 0.06,
         "type": "sphere"
       },
-      "size": 0.07,
+      "size": 0.08,
       "sizeOverLifetime": [
         [
           0,
@@ -2582,19 +2574,19 @@
       "start": 0
     },
     {
-      "end": 0.42,
+      "end": 0.48,
       "name": "travel",
       "start": 0.012
     },
     {
-      "end": 0.46,
+      "end": 0.5,
       "name": "impact",
-      "start": 0.42
+      "start": 0.48
     },
     {
-      "end": 0.62,
+      "end": 0.53,
       "name": "dissipation",
-      "start": 0.46
+      "start": 0.5
     }
   ],
   "seed": 1,

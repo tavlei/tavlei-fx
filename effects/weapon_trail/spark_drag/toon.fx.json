@@ -3939,7 +3939,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.84,
+      "size": 1.5,
       "sizeOverLifetime": [
         [
           0,
@@ -4042,7 +4042,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.56,
+      "size": 1.02,
       "sizeOverLifetime": [
         [
           0,
@@ -4105,7 +4105,7 @@
         }
       ],
       "id": "dust_rim",
-      "lifetime": 0.42,
+      "lifetime": 0.58,
       "loop": false,
       "maxParticles": 12,
       "rate": 0,
@@ -4120,19 +4120,23 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.8,
+      "size": 1.02,
       "sizeOverLifetime": [
         [
           0,
           0.3
         ],
         [
-          0.2,
+          0.14,
           1
         ],
         [
-          0.6,
+          0.32,
           1.05
+        ],
+        [
+          0.7,
+          0.55
         ],
         [
           1,
@@ -4189,7 +4193,7 @@
         }
       ],
       "id": "dust",
-      "lifetime": 0.42,
+      "lifetime": 0.58,
       "loop": false,
       "maxParticles": 12,
       "rate": 0,
@@ -4204,19 +4208,23 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.66,
+      "size": 0.85,
       "sizeOverLifetime": [
         [
           0,
           0.3
         ],
         [
-          0.2,
+          0.14,
           1
         ],
         [
-          0.6,
+          0.32,
           1.05
+        ],
+        [
+          0.7,
+          0.55
         ],
         [
           1,
@@ -4269,7 +4277,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.1,
+      "size": 1.4,
       "sizeOverLifetime": [
         [
           0,
@@ -4348,7 +4356,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.86,
+      "size": 1.1,
       "sizeOverLifetime": [
         [
           0,
@@ -4408,7 +4416,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -4493,7 +4501,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -4558,7 +4566,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -4643,7 +4651,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -4708,7 +4716,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -4793,7 +4801,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -4858,7 +4866,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -4943,7 +4951,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -5008,7 +5016,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -5093,7 +5101,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -5158,7 +5166,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -5243,7 +5251,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -5308,7 +5316,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -5393,7 +5401,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -5458,7 +5466,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -5543,7 +5551,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -5608,7 +5616,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -5693,7 +5701,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -5758,7 +5766,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -5843,7 +5851,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -5908,7 +5916,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -5993,7 +6001,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -6058,7 +6066,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -6143,7 +6151,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -6208,7 +6216,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.3,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,
@@ -6293,7 +6301,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.28,
       "sizeOverLifetime": [
         [
           0,
@@ -6366,7 +6374,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.52,
+      "size": 0.84,
       "sizeOverLifetime": [
         [
           0,
@@ -6480,7 +6488,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.38,
+      "size": 0.62,
       "sizeOverLifetime": [
         [
           0,
@@ -6594,7 +6602,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.18,
+      "size": 0.29,
       "sizeOverLifetime": [
         [
           0,
@@ -7255,15 +7263,11 @@
         },
         {
           "count": 1,
-          "time": 0.156
+          "time": 0.16799999999999998
         },
         {
           "count": 1,
-          "time": 0.192
-        },
-        {
-          "count": 1,
-          "time": 0.22799999999999998
+          "time": 0.216
         },
         {
           "count": 1,
@@ -7271,11 +7275,7 @@
         },
         {
           "count": 1,
-          "time": 0.3
-        },
-        {
-          "count": 1,
-          "time": 0.33599999999999997
+          "time": 0.312
         }
       ],
       "colorOverLifetime": [
@@ -7450,7 +7450,7 @@
           "t": 1
         }
       ],
-      "gravity": 26,
+      "gravity": 44.199999999999996,
       "id": "spark_a_back",
       "lifetime": 0.26,
       "loop": false,
@@ -7460,14 +7460,14 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "order": 2,
-        "stretch": 0.05,
+        "order": 6,
+        "stretch": 0.07,
         "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.24,
+      "size": 0.38,
       "sizeOverLifetime": [
         [
           0,
@@ -7490,9 +7490,9 @@
       "speed": 0,
       "sub": true,
       "velocity": [
-        -3,
-        2.6,
-        0.6
+        -5.1,
+        4.42,
+        1.02
       ]
     },
     {
@@ -7551,7 +7551,7 @@
           "t": 1
         }
       ],
-      "gravity": 26,
+      "gravity": 44.199999999999996,
       "id": "spark_a",
       "lifetime": 0.26,
       "loop": false,
@@ -7561,14 +7561,14 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "order": 2,
-        "stretch": 0.05,
+        "order": 6,
+        "stretch": 0.07,
         "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.17,
+      "size": 0.26,
       "sizeOverLifetime": [
         [
           0,
@@ -7591,9 +7591,9 @@
       "speed": 0,
       "sub": true,
       "velocity": [
-        -3,
-        2.6,
-        0.6
+        -5.1,
+        4.42,
+        1.02
       ]
     },
     {
@@ -7632,7 +7632,7 @@
           "t": 1
         }
       ],
-      "gravity": 26,
+      "gravity": 44.199999999999996,
       "id": "spark_b_back",
       "lifetime": 0.26,
       "loop": false,
@@ -7642,14 +7642,14 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "order": 2,
-        "stretch": 0.05,
+        "order": 6,
+        "stretch": 0.07,
         "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.24,
+      "size": 0.38,
       "sizeOverLifetime": [
         [
           0,
@@ -7672,9 +7672,9 @@
       "speed": 0,
       "sub": true,
       "velocity": [
-        -1.8,
-        3.3,
-        -0.5
+        -3.06,
+        5.61,
+        -0.85
       ]
     },
     {
@@ -7733,7 +7733,7 @@
           "t": 1
         }
       ],
-      "gravity": 26,
+      "gravity": 44.199999999999996,
       "id": "spark_b",
       "lifetime": 0.26,
       "loop": false,
@@ -7743,14 +7743,14 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "order": 2,
-        "stretch": 0.05,
+        "order": 6,
+        "stretch": 0.07,
         "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.17,
+      "size": 0.26,
       "sizeOverLifetime": [
         [
           0,
@@ -7773,9 +7773,9 @@
       "speed": 0,
       "sub": true,
       "velocity": [
-        -1.8,
-        3.3,
-        -0.5
+        -3.06,
+        5.61,
+        -0.85
       ]
     },
     {
@@ -7814,7 +7814,7 @@
           "t": 1
         }
       ],
-      "gravity": 26,
+      "gravity": 44.199999999999996,
       "id": "spark_c_back",
       "lifetime": 0.26,
       "loop": false,
@@ -7824,14 +7824,14 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "order": 2,
-        "stretch": 0.05,
+        "order": 6,
+        "stretch": 0.07,
         "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.24,
+      "size": 0.38,
       "sizeOverLifetime": [
         [
           0,
@@ -7854,9 +7854,9 @@
       "speed": 0,
       "sub": true,
       "velocity": [
-        -4,
-        1.6,
-        0.2
+        -6.8,
+        2.72,
+        0.34
       ]
     },
     {
@@ -7915,7 +7915,7 @@
           "t": 1
         }
       ],
-      "gravity": 26,
+      "gravity": 44.199999999999996,
       "id": "spark_c",
       "lifetime": 0.26,
       "loop": false,
@@ -7925,14 +7925,14 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "order": 2,
-        "stretch": 0.05,
+        "order": 6,
+        "stretch": 0.07,
         "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.17,
+      "size": 0.26,
       "sizeOverLifetime": [
         [
           0,
@@ -7955,9 +7955,9 @@
       "speed": 0,
       "sub": true,
       "velocity": [
-        -4,
-        1.6,
-        0.2
+        -6.8,
+        2.72,
+        0.34
       ]
     },
     {
@@ -7996,7 +7996,7 @@
           "t": 1
         }
       ],
-      "gravity": 26,
+      "gravity": 44.199999999999996,
       "id": "spark_d_back",
       "lifetime": 0.26,
       "loop": false,
@@ -8006,14 +8006,14 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "order": 2,
-        "stretch": 0.05,
+        "order": 6,
+        "stretch": 0.07,
         "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.24,
+      "size": 0.38,
       "sizeOverLifetime": [
         [
           0,
@@ -8036,9 +8036,9 @@
       "speed": 0,
       "sub": true,
       "velocity": [
-        -1,
-        2.9,
-        1
+        -1.7,
+        4.93,
+        1.7
       ]
     },
     {
@@ -8097,7 +8097,7 @@
           "t": 1
         }
       ],
-      "gravity": 26,
+      "gravity": 44.199999999999996,
       "id": "spark_d",
       "lifetime": 0.26,
       "loop": false,
@@ -8107,14 +8107,14 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "order": 2,
-        "stretch": 0.05,
+        "order": 6,
+        "stretch": 0.07,
         "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.17,
+      "size": 0.26,
       "sizeOverLifetime": [
         [
           0,
@@ -8137,9 +8137,9 @@
       "speed": 0,
       "sub": true,
       "velocity": [
-        -1,
-        2.9,
-        1
+        -1.7,
+        4.93,
+        1.7
       ]
     },
     {
@@ -8178,7 +8178,7 @@
           "t": 1
         }
       ],
-      "gravity": 26,
+      "gravity": 44.199999999999996,
       "id": "spark_e_back",
       "lifetime": 0.26,
       "loop": false,
@@ -8188,14 +8188,14 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "order": 2,
-        "stretch": 0.05,
+        "order": 6,
+        "stretch": 0.07,
         "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.24,
+      "size": 0.38,
       "sizeOverLifetime": [
         [
           0,
@@ -8218,9 +8218,9 @@
       "speed": 0,
       "sub": true,
       "velocity": [
-        -3.4,
-        3,
-        -0.9
+        -5.78,
+        5.1,
+        -1.53
       ]
     },
     {
@@ -8279,7 +8279,7 @@
           "t": 1
         }
       ],
-      "gravity": 26,
+      "gravity": 44.199999999999996,
       "id": "spark_e",
       "lifetime": 0.26,
       "loop": false,
@@ -8289,14 +8289,14 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "order": 2,
-        "stretch": 0.05,
+        "order": 6,
+        "stretch": 0.07,
         "texture": "streak"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.17,
+      "size": 0.26,
       "sizeOverLifetime": [
         [
           0,
@@ -8319,9 +8319,9 @@
       "speed": 0,
       "sub": true,
       "velocity": [
-        -3.4,
-        3,
-        -0.9
+        -5.78,
+        5.1,
+        -1.53
       ]
     },
     {
@@ -8388,8 +8388,8 @@
         "type": "sphere"
       },
       "size": [
-        0.1,
-        0.14
+        0.13,
+        0.18
       ],
       "sizeOverLifetime": [
         [
@@ -8453,7 +8453,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.56,
+      "size": 0.9,
       "sizeOverLifetime": [
         [
           0,
@@ -8516,7 +8516,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.42,
+      "size": 0.68,
       "sizeOverLifetime": [
         [
           0,
@@ -8579,7 +8579,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.2,
+      "size": 0.32,
       "sizeOverLifetime": [
         [
           0,

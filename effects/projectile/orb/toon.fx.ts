@@ -1,87 +1,124 @@
 // projectile/orb, toon: a fireball (element fire) or frost orb (element ice) flying from `from` to `to` on a low arc.
-// Numbers are art, tuned by eye in T11. Palettes are the `ramp` of the element in taxonomy/element.yaml (dark to light).
+// Anticipation: an outlined banded orb swells at the hand past full size. Travel: a hard-edged banded orb (dark
+// outline, red rim, orange band, cream core) with a small low glow, leaving a trail of flat banded flame puffs that
+// cool and shrink away, and embers flicked off it. Impact: a lobed fireball pops past full size (outline, body,
+// near-white core), hot streaks fly out and drop; then flat-banded smoke puffs (dull tone, outlined by their darker
+// band) rise and shrink away, last to go. Ice swaps the ramp and the smoke tone.
+// Light-background read: every shape is alpha with the ramp's darkest stop as its outline band; the only additive
+// layer is the small glow. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 type Palette = readonly [string, string, string, string, string];
-const FIRE: Palette = ['#3a0a08', '#a3200c', '#ee5a14', '#ffb23a', '#fff2c8'];
-const ICE: Palette = ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'];
+/** taxonomy/element.yaml ramps, dark to light. */
+const RAMPS: Record<string, Palette> = {
+  fire: ['#3a0a08', '#a3200c', '#ee5a14', '#ffb23a', '#fff2c8'],
+  ice: ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'],
+};
+/** Dull smoke tone per element, light to dark (low saturation). */
+const DULL: Record<string, readonly [string, string]> = {
+  fire: ['#857a72', '#4e4642'],
+  ice: ['#a3b4c0', '#5a6c78'],
+};
 
-/** Hard-stop ramp: one flat band per entry, equal widths, no blending between bands (toon). */
-function bands(stops: [color: string, a: number][]): Gradient {
-  const n = stops.length;
-  const at = (i: number) => Math.round((i / n) * 1e4) / 1e4;
-  return stops.flatMap(([color, a], i) => [
-    { t: at(i), color, a },
-    { t: at(i + 1), color, a },
+/** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
+function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
+  return stops.flatMap(([t, color, a], i) => [
+    { t, color, a },
+    { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
   ]);
 }
 
-const gradients = (p: Palette): Record<string, Gradient> => ({
-  charge_glow: bands([[p[3], 0.5], [p[2], 0.4], [p[1], 0.25]]),
-  core: bands([[p[4], 1], [p[3], 1], [p[2], 1]]),
-  trail: bands([[p[3], 0.9], [p[2], 0.7], [p[1], 0.4]]),
-  impact_flash: bands([['#ffffff', 1], [p[4], 0.8]]),
-  impact_sparks: bands([[p[4], 1], [p[3], 1], [p[2], 0.8]]),
-  linger_smoke: bands([[p[1], 0.55], [p[0], 0.4], [p[0], 0.2]]),
-});
+const look = (p: Palette, el: string): Record<string, Gradient> => {
+  const d = DULL[el]!;
+  return {
+    glow: bandsAt([[0, p[2], 0.06]]),
+    trail: bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.5, p[1], 1], [0.78, p[0], 1]]),
+    smoke: bandsAt([[0, d[0], 0.95], [0.45, d[1], 0.85], [0.75, d[1], 0.6]]),
+    embers: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
+    swell_o: bandsAt([[0, p[0], 1]]),
+    swell: bandsAt([[0, p[2], 1]]),
+    swell_c: bandsAt([[0, p[4], 1]]),
+    orb_o: bandsAt([[0, p[0], 1]]),
+    orb_rim: bandsAt([[0, p[1], 1]]),
+    orb_band: bandsAt([[0, p[2], 1]]),
+    orb_core: bandsAt([[0, p[4], 1]]),
+    burst_o: bandsAt([[0, p[0], 1]]),
+    burst: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 1]]),
+    burst_hot: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+    streaks: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
+  };
+};
+
+const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k)]));
+const BASE = ELEMENTS.fire!;
+const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
+/** Riding the orb, re-spawned every other frame. */
+const head = { phase: 'travel' as const, anchor: 'projectile' as const, loop: true, rate: 30, bursts: [],
+  maxParticles: 4, lifetime: 0.05, speed: 0, shape: { type: 'point' as const }, space: 'local' as const, colorOverLifetime: [] };
+const disc = (order?: number) => ({ mode: 'billboard' as const, texture: 'disc' as const, blend: 'alpha' as const,
+  intensity: 1, ...(order === undefined ? {} : { order }) });
+const puff = (order?: number) => ({ ...disc(order), texture: 'puff' as const });
+
+/** Wind-up at the hand: [id, size]; outline, body, core all pop past full size together. */
+const SWELL: [string, number][] = [['swell_o', 1.0], ['swell', 0.86], ['swell_c', 0.44]];
+/** The orb bands, back to front: [id, size]. */
+const ORB: [string, number][] = [['orb_o', 1.0], ['orb_rim', 0.9], ['orb_band', 0.7], ['orb_core', 0.4]];
+/** Impact fireball: [id, size, life, rotation]. */
+const BURST: [string, number, number, number][] = [['burst_o', 2.0, 0.26, 25], ['burst', 1.76, 0.26, 25], ['burst_hot', 0.95, 0.17, 70]];
+const BURST_POP: [number, number][] = [[0, 0.45], [0.15, 1.2], [0.45, 1], [1, 0]];
 
 const emitters: Emitter[] = [
   {
-    id: 'charge_glow', phase: 'anticipation', anchor: 'source', loop: false, maxParticles: 8,
-    lifetime: [0.26, 0.3], speed: 0, size: [0.5, 0.7], rate: 0, bursts: [{ time: 0, count: 4 }],
-    shape: { type: 'sphere', radius: 0.15 }, space: 'local',
-    colorOverLifetime: [], // replaced per element below
-    sizeOverLifetime: [[0, 0.4], [0.7, 1.1], [1, 0.9]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.6 },
-  },
-  {
-    id: 'core', phase: 'travel', anchor: 'projectile', loop: true, maxParticles: 24,
-    lifetime: [0.12, 0.16], speed: 0, size: [0.36, 0.42], rate: 30, bursts: [],
-    shape: { type: 'sphere', radius: 0.02 }, space: 'local',
-    colorOverLifetime: [],
-    sizeOverLifetime: [[0, 1.25], [0.25, 1], [1, 0.7]],
+    id: 'glow', ...head, size: 1.5,
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
   },
   {
-    id: 'trail', phase: 'travel', anchor: 'projectile', loop: true, maxParticles: 90,
-    lifetime: [0.25, 0.4], speed: [0, 0.15], size: [0.2, 0.28], rate: 120, bursts: [],
-    shape: { type: 'sphere', radius: 0.04 }, space: 'world',
-    colorOverLifetime: [],
-    sizeOverLifetime: [[0, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.9 },
+    // Smoke after the hit: flat dull puffs rising and shrinking away, darkening as they go (last to go).
+    id: 'smoke', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 6,
+    lifetime: [0.62, 0.74], speed: [0.25, 0.45], size: [0.55, 0.65], bursts: [{ time: 0.06, count: 5 }], rotation: [0, 360],
+    shape: { type: 'circle', radius: 0.25 }, space: 'world', velocity: [0, 0.55, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.5], [0.25, 1], [0.7, 0.8], [1, 0]],
+    render: puff(),
   },
   {
-    id: 'impact_flash', phase: 'impact', anchor: 'target', loop: false, maxParticles: 2,
-    lifetime: 0.14, speed: 0, size: [1.5, 1.8], rate: 0, bursts: [{ time: 0, count: 1 }],
-    shape: { type: 'point' }, space: 'local',
-    colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.35], [0.4, 1], [1, 1.1]],
-    render: { mode: 'billboard', texture: 'ring', blend: 'additive', intensity: 1 },
+    // Trail: flat banded flame puffs left hanging on the arc, cooling (cream, orange, red, dark) and shrinking away.
+    id: 'trail', phase: 'travel', anchor: 'projectile', loop: true, rate: 40, bursts: [], maxParticles: 24,
+    lifetime: [0.4, 0.5], speed: [0.05, 0.2], size: [0.55, 0.66], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.06 }, space: 'world', velocity: [0, 0.25, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.9], [0.2, 1], [1, 0]],
+    render: puff(),
   },
   {
-    id: 'impact_sparks', phase: 'impact', anchor: 'target', loop: false, maxParticles: 60,
-    // Short burst (toon impact sparks are short): the farthest spark stays within about 1 world unit of the target,
-    // inside the room the rig leaves beside `to` (spec/render-rig.json fromToAbout).
-    lifetime: [0.22, 0.38], speed: [1.4, 2.6], size: [0.05, 0.09], rate: 0, bursts: [{ time: 0, count: 40 }],
-    shape: { type: 'cone', angle: 50, radius: 0.05 }, space: 'world',
-    colorOverLifetime: [],
-    sizeOverLifetime: [[0, 1], [1, 0.3]],
-    gravity: 4,
-    render: { mode: 'stretched', stretch: 0.12, texture: 'soft_circle', blend: 'additive', intensity: 1 },
+    // Embers flicked off the orb, falling.
+    id: 'embers', phase: 'travel', anchor: 'projectile', loop: true, rate: 18, bursts: [], maxParticles: 8,
+    lifetime: [0.25, 0.32], speed: [0.6, 1.0], size: [0.09, 0.12], shape: { type: 'sphere', radius: 0.2 },
+    space: 'world', gravity: 5, colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0]],
+    render: disc(),
   },
+  ...SWELL.map(([id, size]): Emitter => ({
+    id, phase: 'anticipation', anchor: 'source', ...once(),
+    lifetime: 0.3, size, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.2], [0.6, 1.2], [0.8, 1], [1, 0.9]],
+    render: disc(),
+  })),
+  ...ORB.map(([id, size]): Emitter => ({ id, ...head, size, render: disc() })),
+  ...BURST.map(([id, size, life, rot]): Emitter => ({
+    id, phase: 'impact', anchor: 'target', ...once(),
+    lifetime: life, size, rotation: rot, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: BURST_POP,
+    render: puff(1),
+  })),
   {
-    id: 'linger_smoke', phase: 'linger', anchor: 'target', loop: false, maxParticles: 12,
-    lifetime: [0.5, 0.6], speed: [0.1, 0.3], size: [0.5, 0.7], rate: 0, bursts: [{ time: 0, count: 5 }],
-    shape: { type: 'circle', radius: 0.2 }, space: 'world',
-    colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [1, 1.3]],
-    velocity: [0, 0.8, 0],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+    // Hot streaks thrown out of the burst, arcing down (no outline: sparks).
+    id: 'streaks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
+    lifetime: [0.24, 0.32], speed: [2.8, 3.8], size: [0.1, 0.13], bursts: [{ time: 0.02, count: 9 }],
+    shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 1.2, 0], gravity: 9, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0]],
+    render: { mode: 'stretched', stretch: 0.04, texture: 'disc', blend: 'alpha', intensity: 1, order: 2 },
   },
 ];
 
-const fire = gradients(FIRE);
 export default defineEffect({
   id: 'projectile/orb',
   style: 'toon',
@@ -96,7 +133,7 @@ export default defineEffect({
   ],
   motion: { kind: 'arc', height: 0.4 },
   defaultElement: 'fire',
-  elements: { fire: { gradients: fire }, ice: { gradients: gradients(ICE) } },
-  // The base colour of each emitter is its fire gradient; every element overrides all of them.
-  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: fire[e.id]! })),
+  elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, g]) => [k, { gradients: g }])),
+  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id]! })),
+  feel: { hitstop: { seconds: 0.04 } },
 });

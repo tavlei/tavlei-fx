@@ -28,11 +28,11 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 
 const PHASES = [
   { name: 'anticipation' as const, start: 0, end: 0.012 },
-  { name: 'travel' as const, start: 0.012, end: 0.42 },
-  { name: 'impact' as const, start: 0.42, end: 0.46 },
-  { name: 'dissipation' as const, start: 0.46, end: 0.62 },
+  { name: 'travel' as const, start: 0.012, end: 0.48 },
+  { name: 'impact' as const, start: 0.48, end: 0.5 },
+  { name: 'dissipation' as const, start: 0.5, end: 0.53 },
 ];
-const DURATION = 0.62;
+const DURATION = 0.53;
 const SWING_HEIGHT = 1.0;
 const SWING = PHASES[1].end - PHASES[1].start;
 
@@ -51,7 +51,7 @@ const streak = (stretch: number, order = 0) => ({ mode: 'stretched' as const, st
 /** A smear ribbon: one particle riding the tip (local space) drawing a ribbon of `len` s, pointed at the head, widest
  * a third back, pointed at the tail; it thins to nothing along its whole length before the tip stops.
  */
-const LEN = 0.27;
+const LEN = 0.36;
 /** The newest record always draws at the particle's own size, so the particle is small (the pointed head) and the
  * width curve rises to PEAK times it a third back: `size` below is the crescent's widest width. */
 const PEAK = 10;
@@ -60,8 +60,8 @@ function smear(id: string, o: { size: number; len?: number; order: number }, loo
   const len = o.len ?? LEN;
   return em({
     id, phase: 'travel', lifetime: LIFE, size: o.size / PEAK,
-    trail: { lifetime: len / LIFE, width: [[0, 1], [0.07, 4], [0.2, PEAK], [0.36, 8.5], [0.62, 4.2], [0.86, 1.3], [1, 0]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0 },
-    sizeOverLifetime: [[0, 0.7], [0.1, 1], [0.66, 1], [0.88, 0], [1, 0]],
+    trail: { lifetime: len / LIFE, width: [[0, 1], [0.08, 4.5], [0.26, PEAK], [0.48, 8.6], [0.72, 4.6], [0.9, 1.4], [1, 0]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0 },
+    sizeOverLifetime: [[0, 0.7], [0.1, 1], [0.74, 1], [0.955, 0], [1, 0]],
     render: sprite('disc', o.order),
   }, look);
 }
@@ -71,22 +71,22 @@ const shown = (color: string): Gradient => bandsAt([[0, color, 0], [0.03, color,
 /** The crescent, back to front: a dark outline band (reads on the light background), the mid body, a light inner band,
  * a near-white edge, all on the tip path so they nest as one solid toon crescent. Every band is opaque (no translucent haze), so edges stay hard. */
 const fan = [
-  smear('rim', { size: 0.76, order: 0 }, (p) => shown(p[0])),
-  smear('body', { size: 0.62, order: 1 }, (p) => shown(p[2])),
-  smear('inner', { size: 0.38, order: 2, len: LEN * 0.9 }, (p) => shown(p[3])),
-  smear('edge', { size: 0.15, order: 4, len: LEN * 0.8 }, (p) => shown(p[4])),
+  smear('rim', { size: 0.56, order: 0 }, (p) => shown(p[0])),
+  smear('body', { size: 0.45, order: 1 }, (p) => shown(p[2])),
+  smear('inner', { size: 0.27, order: 2, len: LEN * 0.9 }, (p) => shown(p[3])),
+  smear('edge', { size: 0.11, order: 4, len: LEN * 0.8 }, (p) => shown(p[4])),
 ];
 
 /** Hidden carrier shed at the tip: fires the spark pair `k` on its death (same throw, so back and core nest). */
 const hidden: Gradient = [{ t: 0, color: '#000000', a: 0 }, { t: 1, color: '#000000', a: 0 }];
 const KINDS: [string, [number, number, number]][] = [['a', [-2.2, 1.4, 0.3]], ['b', [-1.4, -1.6, -0.3]], ['c', [-2.8, 0.2, 0]], ['d', [-0.8, 2.0, 0.4]]];
 const sparkFx = KINDS.flatMap(([k, v]): Emitter[] => [
-  em({ id: `spark_${k}_back`, sub: true, space: 'world', maxParticles: 8, lifetime: 0.18, size: 0.2, velocity: v, gravity: 9,
+  em({ id: `spark_${k}_back`, sub: true, space: 'world', maxParticles: 8, lifetime: 0.13, size: 0.2, velocity: v, gravity: 9,
     sizeOverLifetime: [[0, 1], [0.5, 0.8], [1, 0]], render: streak(0.06, 3) }, (p) => bandsAt([[0, p[0], 1]])),
-  em({ id: `spark_${k}`, sub: true, space: 'world', maxParticles: 8, lifetime: 0.18, size: 0.12, velocity: v, gravity: 9,
+  em({ id: `spark_${k}`, sub: true, space: 'world', maxParticles: 8, lifetime: 0.13, size: 0.12, velocity: v, gravity: 9,
     sizeOverLifetime: [[0, 1], [0.5, 0.8], [1, 0]], render: streak(0.06, 4) }, (p) => bandsAt([[0, p[4], 1], [0.4, p[3], 1]])),
 ]);
-const SHED = Array.from({ length: 9 }, (_, i) => 0.05 + i * 0.03);
+const SHED = Array.from({ length: 8 }, (_, i) => 0.05 + i * 0.03);
 const carriers = KINDS.map(([k], i) => em({
   id: `shed_${k}`, phase: 'travel', space: 'world', lifetime: 0.02, size: 0.01, maxParticles: 4,
   bursts: SHED.filter((_, j) => j % KINDS.length === i || (j + 2) % KINDS.length === i).map((time) => ({ time, count: 1 })),
@@ -103,12 +103,12 @@ const emitters: Emitter[] = [
   em({ id: 'glint', phase: 'anticipation', space: 'world', lifetime: 0.26, size: 0.6, rotation: 0, sizeOverLifetime: [[0, 0.8], [0.08, 1.2], [0.3, 0.7], [0.75, 0.45], [1, 0]], render: sprite('star', 6) }, (p) => bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),
   // Impact: short dashes overshoot straight out of the tip in the swing direction (aimed: local +X), shrinking out.
   em({
-    id: 'dash_back', phase: 'impact', aim: true, lifetime: 0.14, size: 0.14, speed: [0.2, 0.5], maxParticles: 5, bursts: [{ time: 0, count: 4 }],
+    id: 'dash_back', phase: 'impact', aim: true, lifetime: 0.05, size: 0.16, speed: [0.2, 0.5], maxParticles: 5, bursts: [{ time: 0, count: 4 }],
     shape: { type: 'sphere', radius: 0.06 }, space: 'world', velocity: [3.4, -1.6, 0],
     sizeOverLifetime: [[0, 1], [0.5, 0.8], [1, 0]], render: streak(0.09, 5),
   }, (p) => bandsAt([[0, p[0], 1]])),
   em({
-    id: 'dash', phase: 'impact', aim: true, lifetime: 0.14, size: 0.07, speed: [0.2, 0.5], maxParticles: 5, bursts: [{ time: 0, count: 4 }],
+    id: 'dash', phase: 'impact', aim: true, lifetime: 0.05, size: 0.08, speed: [0.2, 0.5], maxParticles: 5, bursts: [{ time: 0, count: 4 }],
     shape: { type: 'sphere', radius: 0.06 }, space: 'world', velocity: [3.4, -1.6, 0],
     sizeOverLifetime: [[0, 1], [0.5, 0.8], [1, 0]], render: streak(0.09, 6),
   }, (p) => bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),

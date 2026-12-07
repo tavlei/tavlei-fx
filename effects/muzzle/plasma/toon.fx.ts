@@ -33,13 +33,13 @@ const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 
 });
 
 /** Orb pop: a bead at birth (frame 1), past full size at the peak, then shrinking away. */
-const ORB_POP: [number, number][] = [[0, 0.32], [0.3, 1.15], [0.5, 1], [1, 0.2]];
+const ORB_POP: [number, number][] = [[0, 0.32], [0.25, 1.15], [0.45, 1], [0.75, 0.6], [1, 0]];
 /** Orb bands, back to front: [id, size, life, colours]. The heart dies first, the outline and body last, fading. */
 const ORB: [string, number, number, (p: Palette) => Gradient][] = [
-  ['orb_o', 1.3, 0.22, (p) => bandsAt([[0, p[1], 1], [0.65, p[1], 0.75], [0.82, p[1], 0.45]])],
-  ['orb', 1.12, 0.22, (p) => bandsAt([[0, p[2], 1], [0.65, p[2], 0.75], [0.82, p[2], 0.45]])],
-  ['orb_band', 0.84, 0.16, (p) => bandsAt([[0, p[3], 1], [0.7, p[2], 1]])],
-  ['heart', 0.52, 0.11, (p) => bandsAt([[0, '#ffffff', 1], [0.45, p[4], 1]])],
+  ['orb_o', 1.3, 0.37, (p) => bandsAt([[0, p[1], 1], [0.65, p[1], 0.75], [0.82, p[1], 0.45]])],
+  ['orb', 1.12, 0.37, (p) => bandsAt([[0, p[2], 1], [0.65, p[2], 0.75], [0.82, p[2], 0.45]])],
+  ['orb_band', 0.84, 0.3, (p) => bandsAt([[0, p[3], 1], [0.7, p[2], 1]])],
+  ['heart', 0.52, 0.24, (p) => bandsAt([[0, '#ffffff', 1], [0.45, p[4], 1]])],
 ];
 /** Flare bands: a streak billboard turned round, so its round end sits in the orb and its point leads forward. */
 const DROP: [string, number, (p: Palette) => Gradient][] = [
@@ -48,9 +48,9 @@ const DROP: [string, number, (p: Palette) => Gradient][] = [
   ['drop_c', 2.2, (p) => bandsAt([[0, p[4], 1]])],
 ];
 /** Crackle rays: [angle degrees from forward, length]. */
-const RAYS: [number, number][] = [[72, 1.15], [-78, 1.05], [140, 0.95]];
+const RAYS: [number, number][] = [[18, 1.5], [-22, 1.35], [44, 1.0], [-48, 0.95]];
 const RAY_V = 3;
-const RAY_W = { o: 0.34, c: 0.22 } as const;
+const RAY_W = { o: 0.36, c: 0.22 } as const;
 
 const build = (p: Palette): Emitter[] => [
   // Low glow at the muzzle: additive, small, one beat.
@@ -61,10 +61,10 @@ const build = (p: Palette): Emitter[] => [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
   }),
   // Plasma ring thrown forward along the firing line: an outlined thin ring on the barrel axis (an ellipse).
-  ...([['ring_o', 0.72, (q: Palette) => bandsAt([[0, q[1], 1], [0.55, q[1], 0.75], [0.8, q[1], 0.4]])],
-    ['ring', 0.82, (q: Palette) => bandsAt([[0, q[4], 1], [0.25, q[2], 1], [0.55, q[2], 0.75], [0.8, q[2], 0.4]])]] as const)
+  ...([['ring_o', 0.72, (q: Palette) => bandsAt([[0, q[1], 1], [0.55, q[1], 0.6], [0.8, q[1], 0.25]])],
+    ['ring', 0.82, (q: Palette) => bandsAt([[0, q[4], 1], [0.25, q[2], 1], [0.55, q[2], 0.6], [0.8, q[2], 0.25]])]] as const)
     .map(([id, inner, c]) => em({
-      id, lifetime: 0.13, size: 0.55, bursts: [{ time: 0.06, count: 1 }], velocity: [3.4, 0, 0],
+      id, lifetime: 0.27, size: 0.55, bursts: [{ time: 0.07, count: 1 }], velocity: [3.4, 0, 0],
       rotation3d: [0, 25, 90],
       textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: 5 },
       colorOverLifetime: c(p),
@@ -75,27 +75,28 @@ const build = (p: Palette): Emitter[] => [
   // Crackle sparks: stars spit forward and out, stepping down in value (they end on the outline blue, so they read on
   // light ground too).
   em({
-    id: 'sparks', maxParticles: 10, lifetime: [0.3, 0.42], size: [0.14, 0.18], speed: [1.4, 2.2],
-    bursts: [{ time: 0.05, count: 5 }, { time: 0.1, count: 4 }], shape: { type: 'cone', angle: 60, radius: 0.1 },
-    velocity: [2.2, 0, 0], rotation: [0, 360],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1], [0.85, p[1], 1]]),
+    id: 'sparks', maxParticles: 10, lifetime: [0.2, 0.26], size: [0.2, 0.26], speed: [4, 6],
+    bursts: [{ time: 0.06, count: 5 }, { time: 0.1, count: 4 }], shape: { type: 'cone', angle: 65, radius: 0.15 },
+    velocity: [2.5, 0, 0], rotation: [0, 360],
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.45, p[2], 1], [0.7, p[1], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [0.7, 0.9], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
   }),
   // Peak streaks: short hot energy streaks shot forward out of the burst on the peak frames.
+  // Drawn under the orb (order 3), so they leave from behind it and never mark the orb face.
   em({
     id: 'streaks', maxParticles: 6, lifetime: [0.09, 0.13], size: [0.1, 0.13], speed: [4.5, 6.5],
     bursts: [{ time: 0.035, count: 5 }], shape: { type: 'cone', angle: 30, radius: 0.15 }, velocity: [3, 0, 0],
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
     sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0.2]],
-    render: { mode: 'stretched', stretch: 0.06, texture: 'disc', blend: 'alpha', intensity: 1, order: 6 },
+    render: { mode: 'stretched', stretch: 0.06, texture: 'disc', blend: 'alpha', intensity: 1, order: 3 },
   }),
   // Crackle rays: three short pointed blades snap out of the orb (outline under a pale core), gone in three frames.
   ...RAYS.flatMap(([deg, len], i) => (['o', 'c'] as const).map((band) => {
     const a = (deg * Math.PI) / 180;
     return em({
       id: `ray${i}${band}`, lifetime: 0.08, size: RAY_W[band], bursts: [{ time: 0.04, count: 1 }],
-      velocity: [Math.cos(a) * RAY_V, Math.sin(a) * RAY_V, 0],
+      velocity: [-Math.cos(a) * RAY_V, -Math.sin(a) * RAY_V, 0],
       colorOverLifetime: band === 'o' ? bandsAt([[0, p[1], 1]]) : bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
       sizeOverLifetime: [[0, 1], [0.6, 0.85], [1, 0.3]],
       render: { mode: 'stretched', stretch: +((len - RAY_W[band]) / RAY_V).toFixed(4), texture: 'star', blend: 'alpha',
@@ -104,8 +105,8 @@ const build = (p: Palette): Emitter[] => [
   })),
   // Flare: a long banded plasma flare tapering forward from the orb to a point, ~3 frames.
   ...DROP.map(([id, size, c]) => em({
-    id, lifetime: 0.12, size, bursts: [{ time: 0.03, count: 1 }], velocity: [5, 0, 0], rotation: 180,
-    colorOverLifetime: c(p), sizeOverLifetime: [[0, 0.45], [0.25, 1.1], [0.6, 0.9], [1, 0.3]],
+    id, lifetime: 0.17, size: size * 0.88, bursts: [{ time: 0.03, count: 1 }], velocity: [8, 0, 0], rotation: 180,
+    colorOverLifetime: c(p), sizeOverLifetime: [[0, 0.3], [0.35, 1.1], [0.65, 0.85], [1, 0]],
     render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 4 },
   })),
   // Orb: a bead on frame 1, a big banded orb at the peak, then it shrinks and fades out over three frames.
@@ -122,11 +123,11 @@ export default defineEffect({
   id: 'muzzle/plasma',
   style: 'toon',
   taxonomy: { role: 'muzzle', attach: ['caster'], lifecycle: 'one_shot', intensity: 'basic', perf: 'pc' },
-  duration: 0.48,
+  duration: 0.41,
   seed: 1,
   phases: [
     { name: 'impact', start: 0, end: 0.12 },
-    { name: 'dissipation', start: 0.12, end: 0.48 },
+    { name: 'dissipation', start: 0.12, end: 0.41 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'lightning',

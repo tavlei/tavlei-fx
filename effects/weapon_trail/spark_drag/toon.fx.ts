@@ -82,23 +82,26 @@ function carrier(id: string, o: Partial<Emitter>, subs: string[]): Emitter {
 
 /** Spark kinds: a fixed throw each (back against the swing, up, a little toward or away from the camera), so the dark
  * back and the hot core of one spark fly the same path. */
-const KINDS: [string, Vec3][] = [
+/** Throw scale: longer throws with gravity scaled alike, so the flight time stays and the sparks land well behind the
+ * dust, trailing clearly behind the scrape. */
+const THROW = 1.7;
+const KINDS: [string, Vec3][] = ([
   ['a', [-3.0, 2.6, 0.6]],
   ['b', [-1.8, 3.3, -0.5]],
   ['c', [-4.0, 1.6, 0.2]],
   ['d', [-1.0, 2.9, 1.0]],
   ['e', [-3.4, 3.0, -0.9]],
-];
+] as [string, Vec3][]).map(([k, v]) => [k, v.map((c) => +(c * THROW).toFixed(3)) as Vec3]);
 /** Short and heavy: every spark arcs down and is gone about 0.26 s after it is thrown (none hangs in the air). */
 const SPARK_LIFE = 0.26;
 const sparkPair = (k: string, v: Vec3): Emitter[] => [
   em({
-    id: `spark_${k}_back`, sub: true, space: 'world', maxParticles: 24, lifetime: SPARK_LIFE, size: 0.24, velocity: v, gravity: 26,
-    collision: sparkHit, sizeOverLifetime: [[0, 1], [0.4, 0.85], [0.75, 0.35], [1, 0]], render: streak(0.05, 2),
+    id: `spark_${k}_back`, sub: true, space: 'world', maxParticles: 24, lifetime: SPARK_LIFE, size: 0.38, velocity: v, gravity: 26 * THROW,
+    collision: sparkHit, sizeOverLifetime: [[0, 1], [0.4, 0.85], [0.75, 0.35], [1, 0]], render: streak(0.07, 6),
   }, (p) => bandsAt([[0, p[1], 1], [0.55, p[1], 0.85]])),
   em({
-    id: `spark_${k}`, sub: true, space: 'world', maxParticles: 24, lifetime: SPARK_LIFE, size: 0.17, velocity: v, gravity: 26,
-    collision: sparkHit, sizeOverLifetime: [[0, 1], [0.4, 0.85], [0.75, 0.35], [1, 0]], render: streak(0.05, 2),
+    id: `spark_${k}`, sub: true, space: 'world', maxParticles: 24, lifetime: SPARK_LIFE, size: 0.26, velocity: v, gravity: 26 * THROW,
+    collision: sparkHit, sizeOverLifetime: [[0, 1], [0.4, 0.85], [0.75, 0.35], [1, 0]], render: streak(0.07, 6),
   }, (p) => bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.55, p[2], 1], [0.8, p[1], 1]])),
 ];
 const sparks = KINDS.flatMap(([k, v]) => sparkPair(k, v));
@@ -107,11 +110,11 @@ const sparks = KINDS.flatMap(([k, v]) => sparkPair(k, v));
 const KICK: Vec3[] = [[-2.4, 1.2, 0], [-0.8, 2.2, 0.4], [1.0, 2.1, -0.4], [2.5, 1.1, 0.3], [-2.8, -0.6, -0.5], [2.7, -0.4, 0.6], [-1.6, 1.8, -0.9], [1.7, 1.6, 0.9]];
 const kick = KICK.flatMap((v, i): Emitter[] => [
   em({
-    id: `kick_${i}_back`, phase: 'anticipation', space: 'world', lifetime: 0.2, size: 0.3, velocity: v, gravity: 20,
+    id: `kick_${i}_back`, phase: 'anticipation', space: 'world', lifetime: 0.2, size: 0.4, velocity: v, gravity: 20,
     sizeOverLifetime: [[0, 0.6], [0.1, 1.15], [0.5, 0.85], [1, 0]], render: streak(0.05, 5),
   }, (p) => bandsAt([[0, p[1], 1]])),
   em({
-    id: `kick_${i}`, phase: 'anticipation', space: 'world', lifetime: 0.2, size: 0.21, velocity: v, gravity: 20,
+    id: `kick_${i}`, phase: 'anticipation', space: 'world', lifetime: 0.2, size: 0.28, velocity: v, gravity: 20,
     sizeOverLifetime: [[0, 0.6], [0.1, 1.15], [0.5, 0.85], [1, 0]], render: streak(0.05, 6),
   }, (p) => bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]])),
 ]);
@@ -121,11 +124,11 @@ const kick = KICK.flatMap((v, i): Emitter[] => [
 const TOUCH: Vec3[] = [[-2.3, 3.0, 0.3], [-0.5, 3.5, -0.3], [1.4, 2.8, 0.4], [-3.2, 1.3, -0.4], [2.4, 1.6, 0]];
 const touch = TOUCH.flatMap((v, i): Emitter[] => [
   em({
-    id: `touch_${i}_back`, phase: 'travel', space: 'world', lifetime: 0.22, size: 0.3, velocity: v, gravity: 22, bursts: [{ time: 0.075, count: 1 }],
+    id: `touch_${i}_back`, phase: 'travel', space: 'world', lifetime: 0.22, size: 0.4, velocity: v, gravity: 22, bursts: [{ time: 0.075, count: 1 }],
     sizeOverLifetime: [[0, 0.6], [0.15, 1.1], [0.55, 0.8], [1, 0]], render: streak(0.05, 5),
   }, (p) => bandsAt([[0, p[1], 1]])),
   em({
-    id: `touch_${i}`, phase: 'travel', space: 'world', lifetime: 0.22, size: 0.21, velocity: v, gravity: 22, bursts: [{ time: 0.075, count: 1 }],
+    id: `touch_${i}`, phase: 'travel', space: 'world', lifetime: 0.22, size: 0.28, velocity: v, gravity: 22, bursts: [{ time: 0.075, count: 1 }],
     sizeOverLifetime: [[0, 0.6], [0.15, 1.1], [0.55, 0.8], [1, 0]], render: streak(0.05, 6),
   }, (p) => bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]])),
 ]);
@@ -140,8 +143,8 @@ const mark = (id: string, size: number, order: number, look: Look) =>
 /** Dust kicked off the scrape: a rim and a body puff, nested. */
 const dust = (id: string, size: number, order: number, look: Look) =>
   em({
-    id, sub: true, space: 'world', maxParticles: 12, lifetime: 0.42, size, velocity: [-0.6, 0.3, 0], rotation: 20,
-    sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.6, 1.05], [1, 0]], render: sprite('puff', order),
+    id, sub: true, space: 'world', maxParticles: 12, lifetime: 0.58, size, velocity: [-0.6, 0.3, 0], rotation: 20,
+    sizeOverLifetime: [[0, 0.3], [0.14, 1], [0.32, 1.05], [0.7, 0.55], [1, 0]], render: sprite('puff', order),
   }, look);
 
 /** The hot contact glint on the tip, re-born every frame so it rides the anchor. */
@@ -164,34 +167,34 @@ const markIds = ['mark_rim', 'mark'];
 const dustIds = ['dust_rim', 'dust'];
 const emitters: Emitter[] = [
   // Ground first (lowest order): the scrape mark.
-  mark('mark_rim', 0.84, -2, (p) => bandsAt([[0, p[2], 1], [0.12, p[1], 1], [0.45, p[0], 1], [0.8, p[0], 0.6]])),
-  mark('mark', 0.56, -1, (p) => bandsAt([[0, p[4], 1], [0.12, p[3], 1], [0.35, p[2], 1], [0.6, p[1], 1]])),
-  dust('dust_rim', 0.8, 0, (p) => bandsAt([[0, mix(p[0], ASH, 0.3), 0.95], [0.5, mix(p[0], ASH, 0.3), 0.8]])),
-  dust('dust', 0.66, 1, (p) => bandsAt([[0, mix(p[2], ASH, 0.4), 1], [0.2, mix(p[1], ASH, 0.55), 0.95], [0.6, mix(p[1], ASH, 0.55), 0.85]])),
+  mark('mark_rim', 1.5, -2, (p) => bandsAt([[0, p[2], 1], [0.12, p[1], 1], [0.45, p[0], 1], [0.8, p[0], 0.6]])),
+  mark('mark', 1.02, -1, (p) => bandsAt([[0, p[4], 1], [0.12, p[3], 1], [0.35, p[2], 1], [0.6, p[1], 1]])),
+  dust('dust_rim', 1.02, 0, (p) => bandsAt([[0, mix(p[0], ASH, 0.3), 0.95], [0.5, mix(p[0], ASH, 0.3), 0.8]])),
+  dust('dust', 0.85, 1, (p) => bandsAt([[0, mix(p[2], ASH, 0.4), 1], [0.2, mix(p[1], ASH, 0.55), 0.95], [0.6, mix(p[1], ASH, 0.55), 0.85]])),
   // Anticipation glint.
-  em({ id: 'catch_back', phase: 'anticipation', lifetime: 0.16, size: 1.1, rotation: 15, sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [0.6, 0.9], [1, 0]], render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 } }, (p) => bandsAt([[0, p[0], 1]])),
-  em({ id: 'catch', phase: 'anticipation', lifetime: 0.16, size: 0.86, rotation: 15, sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [0.6, 0.9], [1, 0]], render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 4 } }, (p) => bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]])),
+  em({ id: 'catch_back', phase: 'anticipation', lifetime: 0.16, size: 1.4, rotation: 15, sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [0.6, 0.9], [1, 0]], render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 } }, (p) => bandsAt([[0, p[0], 1]])),
+  em({ id: 'catch', phase: 'anticipation', lifetime: 0.16, size: 1.1, rotation: 15, sizeOverLifetime: [[0, 0.4], [0.3, 1.15], [0.6, 0.9], [1, 0]], render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 4 } }, (p) => bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]])),
   ...kick,
   ...touch,
   // Travel: the short hot scrape streak on the edge.
-  scrape('streak_back', 0.52, 0.16, 1, (p) => bandsAt([[0, p[0], 0], [0.05, p[0], 1]])),
-  scrape('streak', 0.38, 0.16, 2, (p) => bandsAt([[0, p[2], 0], [0.05, p[2], 1]])),
-  scrape('streak_hot', 0.18, 0.1, 3, (p) => bandsAt([[0, p[4], 0], [0.06, p[4], 1]])),
+  scrape('streak_back', 0.84, 0.16, 1, (p) => bandsAt([[0, p[0], 0], [0.05, p[0], 1]])),
+  scrape('streak', 0.62, 0.16, 2, (p) => bandsAt([[0, p[2], 0], [0.05, p[2], 1]])),
+  scrape('streak_hot', 0.29, 0.1, 3, (p) => bandsAt([[0, p[4], 0], [0.06, p[4], 1]])),
   // Contact carriers: sparks (alternating kinds), scrape mark, dust.
   ...KINDS.map(([k], i) => carrier(`spray_${k}`, { phase: 'travel', maxParticles: 6, bursts: [...CONTACT.filter((_, j) => j % KINDS.length === i || (j + 2) % KINDS.length === i).map((time) => ({ time, count: 1 }))] }, [`spark_${k}_back`, `spark_${k}`])),
   carrier('scrape_seed', { phase: 'travel', maxParticles: 4, bursts: CONTACT.map((time) => ({ time, count: 1 })), speed: 0, shape: { type: 'point' } }, markIds),
-  carrier('dust_seed', { phase: 'travel', maxParticles: 4, bursts: CONTACT.filter((_, j) => j % 3 === 0 && j <= 18).map((time) => ({ time, count: 1 })) }, dustIds),
+  carrier('dust_seed', { phase: 'travel', maxParticles: 4, bursts: CONTACT.filter((_, j) => j % 4 === 0 && j <= 18).map((time) => ({ time, count: 1 })) }, dustIds),
   carrier('lift_seed', { phase: 'travel', maxParticles: 12, bursts: LIFT.map((time) => ({ time, count: 5 })), speed: [1, 2] }, sparks.map((s) => s.id)),
   ...sparks,
   // Chips: dark flecks kicked up, tumbling, bouncing.
   em({
-    id: 'chips', phase: 'travel', lifetime: [0.4, 0.55], size: [0.1, 0.14], speed: [0.6, 1.4], maxParticles: 10,
+    id: 'chips', phase: 'travel', lifetime: [0.4, 0.55], size: [0.13, 0.18], speed: [0.6, 1.4], maxParticles: 10,
     bursts: [0.14, 0.2, 0.26, 0.32].map((time) => ({ time, count: 2 })), shape: { type: 'sphere', radius: 0.05 }, space: 'world',
     velocity: [-1.2, 2.4, 0], gravity: 10, rotation: [0, 360], collision: bounce, sizeOverLifetime: [[0, 1], [0.75, 1], [1, 0]], render: sprite('star', 1),
   }, (p) => bandsAt([[0, p[0], 1]])),
-  glint('glint_back', 0.56, 3, (p) => bandsAt([[0, p[0], 1]])),
-  glint('glint', 0.42, 4, (p) => bandsAt([[0, p[3], 1]])),
-  glint('glint_hot', 0.2, 5, (p) => bandsAt([[0, p[4], 1]])),
+  glint('glint_back', 0.9, 3, (p) => bandsAt([[0, p[0], 1]])),
+  glint('glint', 0.68, 4, (p) => bandsAt([[0, p[3], 1]])),
+  glint('glint_hot', 0.32, 5, (p) => bandsAt([[0, p[4], 1]])),
 ];
 
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, Object.fromEntries(emitters.map((e) => [e.id, LOOKS[e.id]!(p)]))]));
