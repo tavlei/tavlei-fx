@@ -371,12 +371,12 @@
         "glint": [
           {
             "a": 1,
-            "color": "#fafafc",
+            "color": "#ffffff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#fafafc",
+            "color": "#ffffff",
             "t": 1
           }
         ],
@@ -442,169 +442,169 @@
         ],
         "pool": [
           {
-            "a": 0.005,
-            "color": "#fafafc",
+            "a": 0.18,
+            "color": "#b8955a",
             "t": 0
           },
           {
-            "a": 0.005,
-            "color": "#fafafc",
+            "a": 0.18,
+            "color": "#b8955a",
             "t": 1
           }
         ],
         "pool_in": [
           {
-            "a": 0.005,
-            "color": "#fafafc",
+            "a": 0.18,
+            "color": "#b8955a",
             "t": 0
           },
           {
-            "a": 0.005,
-            "color": "#fafafc",
+            "a": 0.18,
+            "color": "#b8955a",
             "t": 1
           }
         ],
         "pool_out": [
           {
-            "a": 0.005,
-            "color": "#fafafc",
+            "a": 0.18,
+            "color": "#b8955a",
             "t": 0
           },
           {
-            "a": 0.005,
-            "color": "#fafafc",
+            "a": 0.18,
+            "color": "#b8955a",
             "t": 0.55
           },
           {
-            "a": 0.003,
-            "color": "#fafafc",
+            "a": 0.108,
+            "color": "#b8955a",
             "t": 0.55
           },
           {
-            "a": 0.003,
-            "color": "#fafafc",
+            "a": 0.108,
+            "color": "#b8955a",
             "t": 0.8
           },
           {
-            "a": 0.0015,
-            "color": "#fafafc",
+            "a": 0.054,
+            "color": "#b8955a",
             "t": 0.8
           },
           {
-            "a": 0.0015,
-            "color": "#fafafc",
+            "a": 0.054,
+            "color": "#b8955a",
             "t": 1
           }
         ],
         "shaft_core": [
           {
-            "a": 0.008,
-            "color": "#fafafc",
+            "a": 0.22,
+            "color": "#d9bb80",
             "t": 0
           },
           {
-            "a": 0.008,
-            "color": "#fafafc",
+            "a": 0.22,
+            "color": "#d9bb80",
             "t": 1
           }
         ],
         "shaft_core_in": [
           {
-            "a": 0.008,
-            "color": "#fafafc",
+            "a": 0.22,
+            "color": "#d9bb80",
             "t": 0
           },
           {
-            "a": 0.008,
-            "color": "#fafafc",
+            "a": 0.22,
+            "color": "#d9bb80",
             "t": 1
           }
         ],
         "shaft_core_out": [
           {
-            "a": 0.008,
-            "color": "#fafafc",
+            "a": 0.22,
+            "color": "#d9bb80",
             "t": 0
           },
           {
-            "a": 0.008,
-            "color": "#fafafc",
+            "a": 0.22,
+            "color": "#d9bb80",
             "t": 0.55
           },
           {
-            "a": 0.0048,
-            "color": "#fafafc",
+            "a": 0.132,
+            "color": "#d9bb80",
             "t": 0.55
           },
           {
-            "a": 0.0048,
-            "color": "#fafafc",
+            "a": 0.132,
+            "color": "#d9bb80",
             "t": 0.8
           },
           {
-            "a": 0.0024,
-            "color": "#fafafc",
+            "a": 0.066,
+            "color": "#d9bb80",
             "t": 0.8
           },
           {
-            "a": 0.0024,
-            "color": "#fafafc",
+            "a": 0.066,
+            "color": "#d9bb80",
             "t": 1
           }
         ],
         "shaft_rim": [
           {
-            "a": 0.005,
-            "color": "#fafafc",
+            "a": 0.15,
+            "color": "#b8955a",
             "t": 0
           },
           {
-            "a": 0.005,
-            "color": "#fafafc",
+            "a": 0.15,
+            "color": "#b8955a",
             "t": 1
           }
         ],
         "shaft_rim_in": [
           {
-            "a": 0.005,
-            "color": "#fafafc",
+            "a": 0.15,
+            "color": "#b8955a",
             "t": 0
           },
           {
-            "a": 0.005,
-            "color": "#fafafc",
+            "a": 0.15,
+            "color": "#b8955a",
             "t": 1
           }
         ],
         "shaft_rim_out": [
           {
-            "a": 0.005,
-            "color": "#fafafc",
+            "a": 0.15,
+            "color": "#b8955a",
             "t": 0
           },
           {
-            "a": 0.005,
-            "color": "#fafafc",
+            "a": 0.15,
+            "color": "#b8955a",
             "t": 0.55
           },
           {
-            "a": 0.003,
-            "color": "#fafafc",
+            "a": 0.09,
+            "color": "#b8955a",
             "t": 0.55
           },
           {
-            "a": 0.003,
-            "color": "#fafafc",
+            "a": 0.09,
+            "color": "#b8955a",
             "t": 0.8
           },
           {
-            "a": 0.0015,
-            "color": "#fafafc",
+            "a": 0.045,
+            "color": "#b8955a",
             "t": 0.8
           },
           {
-            "a": 0.0015,
-            "color": "#fafafc",
+            "a": 0.045,
+            "color": "#b8955a",
             "t": 1
           }
         ],
@@ -658,13 +658,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.005,
-          "color": "#fafafc",
+          "a": 0.18,
+          "color": "#b8955a",
           "t": 0
         },
         {
-          "a": 0.005,
-          "color": "#fafafc",
+          "a": 0.18,
+          "color": "#b8955a",
           "t": 1
         }
       ],
@@ -716,13 +716,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.005,
-          "color": "#fafafc",
+          "a": 0.15,
+          "color": "#b8955a",
           "t": 0
         },
         {
-          "a": 0.005,
-          "color": "#fafafc",
+          "a": 0.15,
+          "color": "#b8955a",
           "t": 1
         }
       ],
@@ -797,13 +797,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.008,
-          "color": "#fafafc",
+          "a": 0.22,
+          "color": "#d9bb80",
           "t": 0
         },
         {
-          "a": 0.008,
-          "color": "#fafafc",
+          "a": 0.22,
+          "color": "#d9bb80",
           "t": 1
         }
       ],
@@ -1132,13 +1132,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.005,
-          "color": "#fafafc",
+          "a": 0.18,
+          "color": "#b8955a",
           "t": 0
         },
         {
-          "a": 0.005,
-          "color": "#fafafc",
+          "a": 0.18,
+          "color": "#b8955a",
           "t": 1
         }
       ],
@@ -1182,13 +1182,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.005,
-          "color": "#fafafc",
+          "a": 0.15,
+          "color": "#b8955a",
           "t": 0
         },
         {
-          "a": 0.005,
-          "color": "#fafafc",
+          "a": 0.15,
+          "color": "#b8955a",
           "t": 1
         }
       ],
@@ -1255,13 +1255,13 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.008,
-          "color": "#fafafc",
+          "a": 0.22,
+          "color": "#d9bb80",
           "t": 0
         },
         {
-          "a": 0.008,
-          "color": "#fafafc",
+          "a": 0.22,
+          "color": "#d9bb80",
           "t": 1
         }
       ],
@@ -1582,33 +1582,33 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.005,
-          "color": "#fafafc",
+          "a": 0.18,
+          "color": "#b8955a",
           "t": 0
         },
         {
-          "a": 0.005,
-          "color": "#fafafc",
+          "a": 0.18,
+          "color": "#b8955a",
           "t": 0.55
         },
         {
-          "a": 0.003,
-          "color": "#fafafc",
+          "a": 0.108,
+          "color": "#b8955a",
           "t": 0.55
         },
         {
-          "a": 0.003,
-          "color": "#fafafc",
+          "a": 0.108,
+          "color": "#b8955a",
           "t": 0.8
         },
         {
-          "a": 0.0015,
-          "color": "#fafafc",
+          "a": 0.054,
+          "color": "#b8955a",
           "t": 0.8
         },
         {
-          "a": 0.0015,
-          "color": "#fafafc",
+          "a": 0.054,
+          "color": "#b8955a",
           "t": 1
         }
       ],
@@ -1652,33 +1652,33 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.005,
-          "color": "#fafafc",
+          "a": 0.15,
+          "color": "#b8955a",
           "t": 0
         },
         {
-          "a": 0.005,
-          "color": "#fafafc",
+          "a": 0.15,
+          "color": "#b8955a",
           "t": 0.55
         },
         {
-          "a": 0.003,
-          "color": "#fafafc",
+          "a": 0.09,
+          "color": "#b8955a",
           "t": 0.55
         },
         {
-          "a": 0.003,
-          "color": "#fafafc",
+          "a": 0.09,
+          "color": "#b8955a",
           "t": 0.8
         },
         {
-          "a": 0.0015,
-          "color": "#fafafc",
+          "a": 0.045,
+          "color": "#b8955a",
           "t": 0.8
         },
         {
-          "a": 0.0015,
-          "color": "#fafafc",
+          "a": 0.045,
+          "color": "#b8955a",
           "t": 1
         }
       ],
@@ -1745,33 +1745,33 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.008,
-          "color": "#fafafc",
+          "a": 0.22,
+          "color": "#d9bb80",
           "t": 0
         },
         {
-          "a": 0.008,
-          "color": "#fafafc",
+          "a": 0.22,
+          "color": "#d9bb80",
           "t": 0.55
         },
         {
-          "a": 0.0048,
-          "color": "#fafafc",
+          "a": 0.132,
+          "color": "#d9bb80",
           "t": 0.55
         },
         {
-          "a": 0.0048,
-          "color": "#fafafc",
+          "a": 0.132,
+          "color": "#d9bb80",
           "t": 0.8
         },
         {
-          "a": 0.0024,
-          "color": "#fafafc",
+          "a": 0.066,
+          "color": "#d9bb80",
           "t": 0.8
         },
         {
-          "a": 0.0024,
-          "color": "#fafafc",
+          "a": 0.066,
+          "color": "#d9bb80",
           "t": 1
         }
       ],
@@ -2289,12 +2289,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#fafafc",
+          "color": "#ffffff",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#fafafc",
+          "color": "#ffffff",
           "t": 1
         }
       ],
@@ -3211,22 +3211,22 @@
             },
             {
               "a": 1,
-              "color": "#a8a8b0",
+              "color": "#c9a466",
               "t": 0.15
             },
             {
               "a": 1,
-              "color": "#a8a8b0",
+              "color": "#c9a466",
               "t": 0.68
             },
             {
               "a": 1,
-              "color": "#fafafc",
+              "color": "#f6e6bf",
               "t": 0.68
             },
             {
               "a": 1,
-              "color": "#fafafc",
+              "color": "#f6e6bf",
               "t": 1
             }
           ],

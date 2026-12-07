@@ -147,13 +147,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.519, coverageRatio 0.600, histDistance 0.118
+      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.016
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 1.79% on light vs 2.19% on dark (need >=
+      - detail: "peak frame_03.png: coverage 11.15% on light vs 19.98% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -161,9 +161,9 @@ jobs:
     key:
       id: environment_loop/dust_motes
       style: toon
-    renderedHash: 9c41fd0fb710bf0d8a1c6ad454954b1cfe4b77cd644061465b38c35116cc43eb
+    renderedHash: 9372aba8ebd1d9b91e284f5c4f023ed8e1dbc057776bb4285ef2681ef2c53997
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - smoke_cloud/exhaust:neutral:toon:basic
     checks:
@@ -211,13 +211,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.752, coverageRatio 0.991, histDistance 0.020
+      - detail: gridIou 0.752, coverageRatio 0.992, histDistance 0.019
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_04.png: coverage 12.09% on light vs 12.25% on dark (need >=
+      - detail: "peak frame_01.png: coverage 12.65% on light vs 12.65% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -225,9 +225,9 @@ jobs:
     key:
       id: screen/heat_distortion
       style: toon
-    renderedHash: 065d4c6c305f357a7b17d7fba3b81b53dcb30e91da4cd72e11420831b85f705d
+    renderedHash: 17069fd1e069836f6fc07a11f6ee61cac8c4462905a8487b74dd14cffe3e5a6f
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - beam/drain:dark:toon:damage
       - beam/drain:poison:toon:damage

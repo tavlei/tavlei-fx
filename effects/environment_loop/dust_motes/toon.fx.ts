@@ -1,8 +1,8 @@
 // environment_loop/dust_motes, toon (neutral; idle): dust motes floating slowly in a slanted shaft of light. The shaft
 // is two hard-edged bands of pale tint (a wide faint outer cone and a narrower, a little brighter inner cone) leaning
 // in from the upper left down to a faint pool on the ground, drawn round by two thin mid-grey edge lines, so the shaft
-// reads on a light ground too (a pale tint alone vanishes there). Motes are one sprite (textures/toon/orb.png) cut by a
-// ramp into flat bands: a dark grey rim, a mid-grey body and a near-white core (the brightest value), so they read as
+// reads on a light ground too. Motes are one sprite (textures/toon/orb.png) cut by a
+// ramp into flat bands: a dark grey rim, a pale amber body and a cream core (pure white only on the glints), so they read as
 // filled dots on dark and light grounds. Motes pop in with a small scale pop, drift and waver slowly down the shaft,
 // then shrink away; now and then one catches the light: a small four-point glint pops (dark-rimmed) and shrinks.
 // Intro: the shaft opens with a small scale pop and the motes are there at once; outro: the shaft dims in flat steps
@@ -15,6 +15,11 @@ import type { Emitter, Gradient, Vec3 } from '../../../spec/src/fxir';
 
 /** Neutral ramp of taxonomy/element.yaml, dark to light. */
 const N = ['#26262b', '#6b6b73', '#a8a8b0', '#dcdce0', '#fafafc'] as const;
+/** Warm light: the shaft's outer and inner bands (mid values, so the cone reads on dark and on light), the motes' fill
+ * and their core (a pale amber, below pure white; pure white is kept for the glints). */
+const SHAFT = ['#b8955a', '#d9bb80'] as const;
+const MOTE_FILL = '#c9a466';
+const MOTE_CORE = '#f6e6bf';
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -151,12 +156,12 @@ const emitters: Emitter[] = [
 /** Outro: the light steps down in flat bands over its last frames. */
 const dim = (c: string, a: number) => bandsAt([[0, c, a], [0.55, c, a * 0.6], [0.8, c, a * 0.3]]);
 const base: Record<string, [string, number]> = {
-  shaft_rim: [N[4], 0.005], shaft_core: [N[4], 0.008], pool: [N[4], 0.005], edge0: [N[2], 1], edge1: [N[2], 1],
+  shaft_rim: [SHAFT[0], 0.15], shaft_core: [SHAFT[1], 0.22], pool: [SHAFT[0], 0.18], edge0: [N[2], 1], edge1: [N[2], 1],
 };
 const gradients: Record<string, Gradient> = {
   mote: bandsAt([[0, '#ffffff', 1]]),
   glint_back: bandsAt([[0, N[1], 1]]),
-  glint: bandsAt([[0, N[4], 1]]),
+  glint: bandsAt([[0, '#ffffff', 1]]),
   ...Object.fromEntries(Object.entries(base).flatMap(([k, [c, a]]) => [
     [k, bandsAt([[0, c, a]])], [`${k}_in`, bandsAt([[0, c, a]])], [`${k}_out`, dim(c, a)],
   ])),
@@ -178,8 +183,8 @@ export default defineEffect({
   defaultElement: 'neutral',
   elements: { neutral: { gradients: grads } },
   materials: {
-    // The orb's value cut into hard bands: dark grey rim, mid-grey body, near-white core (the brightest value).
-    mote: { nodes: [{ node: 'ramp', input: 'luma', gradient: bandsAt([[0, N[1], 1], [0.15, N[2], 1], [0.68, N[4], 1]]) }] },
+    // The orb's value cut into hard bands: dark grey rim, pale amber body, cream core.
+    mote: { nodes: [{ node: 'ramp', input: 'luma', gradient: bandsAt([[0, N[1], 1], [0.15, MOTE_FILL, 1], [0.68, MOTE_CORE, 1]]) }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: grads[e.id]! })),
 });
