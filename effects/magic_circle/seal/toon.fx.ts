@@ -1,11 +1,11 @@
 // magic_circle/seal, toon: a glyph ring that closes around a target and locks with a flash (defensive intensity).
 // Anticipation: three outlined tapered arcs pop in wide round the target and slide inward, slow then snapping shut,
-// over a faint telegraph disc. Lock: as the arcs meet, a full outlined ring pops past size and settles in their place,
+// with nothing under them. Lock: as the arcs meet, a full outlined ring pops past size and settles in their place,
 // a banded four-point flash bursts over the middle (the brightest beat), and a thin shock ring kicks outward. Hold: the
-// locked seal (an outlined band with three flat four-point rivets where the arcs met; the middle stays open for the
-// target) sits muted over a soft low glow (the blurry halo), a thin
+// locked seal (an outlined band with three flat four-point rivets where the arcs met and three bold rune marks stamped
+// inside it between them) sits over one faint flat glow, a thin solid
 // ring keeps closing in from outside onto the band, and the element's motes rise (fire embers, ice frost twinkles).
-// Dissipation: the rivets go first, then the band shrinks away. Every flat shape lies on the ground; the rig
+// Dissipation: the rivets and runes go first, then the band shrinks away. Every flat shape lies on the ground; the rig
 // shows it from the elevated view. Light-background read: the arcs, band and rivets carry the ramp's darkest stop as an
 // outline band; the glow is the only additive layer. Numbers are art, tuned by eye on the factory renders; none is a
 // target.
@@ -76,47 +76,50 @@ const ARC_R = 1.0;
 /** Rivet bands: [id, size, birth (absolute s)]. */
 const RIVET: [string, number, number][] = [['rivet_o', 0.6, LOCK], ['rivet', 0.48, LOCK], ['rivet_c', 0.24, LOCK]];
 const CARRY_S = 0.05;
+/** Rune marks: size and distance from the centre (inside the band, between the rivets). */
+const RUNE_SIZE = 0.72;
+const RUNE_R = 0.56;
+const RUNES = ['dagaz', 'jera', 'thurs'] as const;
 
 const look = (p: Palette, el: string): Record<string, Gradient> => {
   const ink = bandsAt([[0, p[0], 0.95]]);
   const solid = (c: string) => bandsAt([[0, c, 1]]);
   const g: Record<string, Gradient> = {
-    glow: [{ t: 0, color: p[2], a: 0 }, { t: 0.2, color: p[2], a: 0.07 }, { t: 0.8, color: p[2], a: 0.07 }, { t: 1, color: p[1], a: 0 }],
-    telegraph: [{ t: 0, color: p[1], a: 0 }, { t: 0.2, color: p[1], a: 0.22 }, { t: 0.8, color: p[1], a: 0.22 }, { t: 1, color: p[1], a: 0 }],
+    glow: bandsAt([[0, p[2], 0.014]]),
     band_o: ink, band: solid(p[2]),
     rivet_o: ink, rivet: solid(p[3]), rivet_c: solid(p[4]),
-    pulse: bandsAt([[0, p[3], 0.85], [0.55, p[2], 0.7], [0.85, p[2], 0.4]]),
-    shock: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.6]]),
+    pulse: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
+    shock_o: ink, shock: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
     flash_o: ink, flash: bandsAt([[0, '#ffffff', 1], [0.4, p[4], 1]]), flash_b: solid(p[3]),
     embers: only(el, ['fire'], bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.55, p[2], 1], [0.8, p[1], 1]])),
     frost: only(el, ['ice'], bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]])),
   };
   for (let i = 0; i < 3; i++) {
     g[`seed${i}`] = [{ t: 0, color: '#000000', a: 0 }, { t: 1, color: '#000000', a: 0 }];
+    g[`rseed${i}`] = g[`seed${i}`]!;
+    g[`rune${i}_o`] = ink;
+    g[`rune${i}`] = solid(p[3]);
     g[`arc${i}_o`] = ink;
     g[`arc${i}`] = bandsAt([[0, p[3], 1], [0.75, p[2], 1]]);
   }
   return g;
 };
 
-// Draw order: batches draw in the order of their first emitter: soft glow, telegraph disc, ring textures, closing arc
-// and band meshes, flat rivets; order 1: the upright flash and motes.
+// Draw order: batches draw in the order of their first emitter: flat glow, pulse and shock rings, closing arc and band
+// meshes, flat rivets, rune inks then rune bodies; order 1: the upright flash and motes.
 const emitters: Emitter[] = [
-  { ...base, id: 'glow', phase: 'anticipation', ...once(0), lifetime: END - 0.05, size: 3.2,
-    sizeOverLifetime: [[0, 1.4], [0.2, 1], [0.8, 1], [1, 0.5]], ...flat('soft_circle', 'additive') },
-  // Telegraph: a faint flat disc where the seal will close.
-  { ...base, id: 'telegraph', phase: 'anticipation', ...once(0), lifetime: LOCK + 0.1, size: 2.05,
-    sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1]], ...flat('disc') },
+  // Ground glow: one flat faint additive disc under the locked seal (no smooth gradient, nothing under the anticipation).
+  held('glow', LOCK, OUT, 0.6, { size: 2.3, ...flat('disc', 'additive') }),
   {
-    // Hold: a thin ring keeps closing in from outside onto the band, stepping down in value.
-    ...base, id: 'pulse', phase: 'hold', loop: true, rate: 1.8, bursts: [], maxParticles: 2, lifetime: 0.45, size: 2.1,
-    sizeOverLifetime: [[0, 1.45], [0.7, 1.08], [1, 1]], ...flat('ring_hard'),
+    // Hold: a thin solid ring keeps closing in from outside onto the band, stepping down in value.
+    ...base, id: 'pulse', phase: 'hold', loop: true, rate: 1.8, bursts: [], maxParticles: 2, lifetime: 0.45, size: 1,
+    sizeOverLifetime: [[0, 1.45], [0.7, 1.12], [1, 1.08]], ...ring(0.95, 1),
   },
-  {
-    // Lock: a thin shock ring kicks outward off the band.
-    ...base, id: 'shock', phase: 'impact', ...once(0), lifetime: 0.26, size: 1.1,
-    sizeOverLifetime: [[0, 1], [0.4, 1.3], [1, 1.45]], ...ring(0.9, 1),
-  },
+  // Lock: a thin outlined shock ring kicks outward off the band, stepping down in value (no alpha fade).
+  ...([['shock_o', 0.87, 1.03], ['shock', 0.9, 1]] as const).map(([id, inner, outer]): Emitter => ({
+    ...base, id, phase: 'impact', ...once(0), lifetime: 0.22, size: 1.1,
+    sizeOverLifetime: [[0, 1], [0.4, 1.3], [0.8, 1.42], [1, 1.45]], ...ring(inner, outer),
+  })),
   // Closing arcs: outlined, popping in wide and snapping shut.
   ...[0, 1, 2].flatMap((i): Emitter[] => {
     const turn = 90 + i * 120;
@@ -142,6 +145,27 @@ const emitters: Emitter[] = [
       ...base, id: `seed${i}`, phase: 'impact', ...once(0), lifetime: CARRY_S, size: 0.01, space: 'world',
       velocity: carry([Math.cos(a) * ARC_R * 0.98, 0.005, -Math.sin(a) * ARC_R * 0.98], CARRY_S),
       subEmitters: RIVET.map(([id]) => ({ trigger: 'death' as const, emitter: id })),
+      render: { mode: 'horizontal', texture: 'star', blend: 'alpha', intensity: 1 },
+    };
+  }),
+  // Seal runes: right after the flash three different bold flat rune marks stamp inside the band, between the rivets,
+  // and stay until the rivets go (ink and a pale body: same-size stacked bands; all inks first, so they draw under).
+  ...(['out', 'body'] as const).flatMap((band) => RUNES.map((rune, i): Emitter => {
+    const t0 = LOCK + 0.06;
+    const life = END - 0.06 - t0;
+    return {
+      ...base, id: band === 'out' ? `rune${i}_o` : `rune${i}`, sub: true, bursts: [{ time: 0, count: 1 }], maxParticles: 1,
+      space: 'world', lifetime: life, size: RUNE_SIZE, rotation: 0,
+      sizeOverLifetime: [[0, 0], [0.06, 1.25], [0.11, 1], [(OUT - 0.15 - t0) / life, 1], [(OUT + 0.1 - t0) / life, 0], [1, 0]],
+      render: { mode: 'horizontal', texture: { file: `textures/toon/rune_${rune}_${band}.png` }, blend: 'alpha', intensity: 1 },
+    };
+  })),
+  ...[90, 210, 330].map((deg, i): Emitter => {
+    const a = (deg * Math.PI) / 180;
+    return {
+      ...base, id: `rseed${i}`, phase: 'impact', ...once(0.06 - CARRY_S), lifetime: CARRY_S, size: 0.01, space: 'world',
+      velocity: carry([Math.cos(a) * RUNE_R, 0.006, -Math.sin(a) * RUNE_R], CARRY_S),
+      subEmitters: [`rune${i}_o`, `rune${i}`].map((emitter) => ({ trigger: 'death' as const, emitter })),
       render: { mode: 'horizontal', texture: 'star', blend: 'alpha', intensity: 1 },
     };
   }),

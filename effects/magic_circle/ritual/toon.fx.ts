@@ -1,8 +1,8 @@
 // magic_circle/ritual, toon: a large ritual circle on the ground (defensive intensity) with six candles of light
 // standing on its outer ring. Anticipation: the outer ring pops in past full size and settles, then the second ring,
-// then three long thin arcs (a broken inner ring) and a small hub. The candles light one after another round the circle (each a
-// banded flame, a round bulb with a tapered tip, over a small pool of light on the ground). Hold: the circle sits flat and muted over a soft low
-// glow (the blurry halo) while a thin pulse ring steps out from the hub, the candle flames flicker and the element's motes rise (fire embers, nature spores and
+// then three long thin arcs (a broken inner ring), a small hub and six tapered spokes out to the candles. The candles light one after another round the circle (each a
+// banded flame, a round bulb with a tapered tip, over a small pool of light on the ground). Hold: the circle sits flat and muted over a two-step
+// flat glow while the candle flames flicker and the element's motes rise (fire embers, nature spores and
 // leaves). Dissipation: the candles go out in the order they were lit, then the arcs and hub, then the rings, each
 // shrinking. Every flat shape lies on the ground (horizontal or a flat mesh); the rig shows it from the elevated view.
 // Light-background read: each ring and flame is alpha with the ramp's darkest stop as its outline band; the glow
@@ -73,6 +73,8 @@ const LIGHT0 = 0.24;
 const LIGHT_STEP = 0.045;
 const CANDLE_LIFE = OUT - LIGHT0 + 0.1;
 const CARRY_S = 0.06;
+/** Turn of the ground star so its points line up with the candles. */
+const STAR_DEG = 90;
 /** Flame flicker: pops in, wobbles in steps, snuffs out shrinking. */
 const FLICKER: [number, number][] = [[0, 0], [0.05, 1.25], [0.09, 1], [0.25, 1.06], [0.4, 0.95], [0.55, 1.05], [0.7, 0.96], [0.86, 1], [0.93, 0.5], [1, 0]];
 const POOL: [number, number][] = [[0, 0], [0.05, 1.15], [0.09, 1], [0.86, 1], [1, 0]];
@@ -81,12 +83,10 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
   const ink = bandsAt([[0, p[0], 0.95]]);
   const solid = (c: string) => bandsAt([[0, c, 1]]);
   const g: Record<string, Gradient> = {
-    glow: [{ t: 0, color: p[2], a: 0 }, { t: 0.12, color: p[2], a: 0.07 }, { t: 0.82, color: p[2], a: 0.07 }, { t: 1, color: p[1], a: 0 }],
+    glow: bandsAt([[0, p[2], 0.012]]), glow_in: bandsAt([[0, p[2], 0.014]]),
     outer_o: ink, outer: solid(p[2]),
     second_o: ink, second: solid(p[1]),
     arc0: solid(p[2]), arc1: solid(p[2]), arc2: solid(p[2]),
-    pulse: bandsAt([[0, p[3], 0.9], [0.5, p[2], 0.7], [0.8, p[2], 0.35]]),
-    hub_o: ink, hub: solid(p[3]), hub_c: solid(p[4]),
     pool: bandsAt([[0, p[2], 0.55]]),
     bulb_o: ink, bulb: solid(p[3]), bulb_c: solid(p[4]),
     tip_o: ink, tip: solid(p[3]), tip_c: solid(p[4]),
@@ -94,6 +94,11 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     spores: only(el, ['nature'], bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]])),
     leaves: only(el, ['nature'], bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 1]])),
   };
+  for (let i = 0; i < 3; i++) {
+    g[`star_o${i}`] = ink;
+    g[`star${i}`] = solid(p[2]);
+    g[`star_c${i}`] = solid(p[4]);
+  }
   for (let i = 0; i < N; i++) {
     g[`seed_pool${i}`] = HIDDEN;
     g[`seed_bulb${i}`] = HIDDEN;
@@ -111,21 +116,23 @@ const TIP_Y = 0.3;
 // Draw order: batches draw in the order of their first emitter: soft glow, flat meshes (rings, arcs, hub), pools, then
 // the upright flames and motes.
 const emitters: Emitter[] = [
-  piece('glow', 0, OUT + 0.15, { size: 3.6, render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1 } }),
+  // Ground glow in two flat additive steps (no smooth gradient): a wide faint disc and a smaller one over it.
+  piece('glow', 0, OUT + 0.15, { size: 3.5, render: { mode: 'horizontal', texture: 'disc', blend: 'additive', intensity: 1 } }),
+  piece('glow_in', 0.04, OUT + 0.12, { size: 2.5, render: { mode: 'horizontal', texture: 'disc', blend: 'additive', intensity: 1 } }),
   piece('outer_o', 0, OUT + 0.2, ring(1.37, 1.59)),
   piece('outer', 0, OUT + 0.2, ring(1.41, 1.55)),
   piece('second_o', 0.06, OUT + 0.17, ring(1.14, 1.28)),
   piece('second', 0.06, OUT + 0.17, ring(1.17, 1.25)),
   // A broken inner ring: three long thin tapered arcs, drawn in one after another.
   ...[0, 1, 2].map((i) => piece(`arc${i}`, 0.12 + i * 0.03, OUT + 0.1, arc(0.84, 0.1, 104, 90 + i * 120))),
-  piece('hub_o', 0.2, OUT + 0.06, { size: 0.68, render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 } }),
-  piece('hub', 0.2, OUT + 0.06, { size: 0.56, render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 } }),
-  piece('hub_c', 0.22, OUT + 0.04, { size: 0.3, render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 } }),
-  {
-    // Hold pulse: a thin ring steps out from the hub to the second ring, stepping down in value.
-    ...base, id: 'pulse', phase: 'hold', loop: true, rate: 1.6, bursts: [], maxParticles: 2, lifetime: 0.5, size: 1,
-    sizeOverLifetime: [[0, 0.3], [1, 1.12]], ...ring(0.86, 1),
-  },
+  // A six-ray ritual star lying on the ground from the centre out to the candles (not concentric rings): three flat
+  // six-ray bursts turned 60 degrees apart, so their long rays make six equal points, in three bands (ink, body, pale
+  // core); the bursts pop in one after another as the candles light. One batch per band.
+  ...([['star_o', 1.84, 1], ['star', 1.66, 2], ['star_c', 1.2, 3]] as const).flatMap(([id, size, order]) =>
+    [0, 1, 2].map((i) => piece(`${id}${i}`, LIGHT0 - 0.06 + i * 0.05, OUT + 0.08 - i * 0.02, {
+      size, rotation: STAR_DEG + i * 60,
+      render: { mode: 'horizontal', texture: 'flash', blend: 'alpha', intensity: 1, order },
+    }))),
   // Pools of light on the ground under each candle (flat discs), shared by the six carriers.
   {
     ...base, id: 'pool', sub: true, bursts: [{ time: 0, count: 1 }], maxParticles: N, space: 'world',

@@ -1,7 +1,7 @@
 // aura/halo, toon: a glowing ring floating above a unit's head that shows an active buff (defensive intensity). The
 // halo is a flat cel ring, tipped a little toward the camera: a dark outline band under a muted element band with a
-// thin bright inner edge (the core, the brightest value), over a low soft glow. It pops in past full size and settles
-// (intro), holds with one particle per band per beat and a thin pulse ring that leaves it upward twice per loop period
+// thin bright inner edge (the core, the brightest value), with three bright motes stepping round it. It pops in past full size
+// and settles (intro), holds with one particle per band per beat and a thin pulse ring that leaves it upward twice per loop period
 // while small four-point sparkles pop on the rim and drift up (embers for fire, crackle for lightning), and shrinks
 // away in the outro under a last puff of sparkles. Every loop layer repeats a whole number of times per period and the
 // first beat is laid by the intro, so the seam is invisible and nothing blinks out. One look, recoloured per element.
@@ -50,11 +50,12 @@ const colours = (p: Palette) => ({
 });
 type Colours = ReturnType<typeof colours>;
 
-const INTRO = 0.35;
+/** On the 60 Hz step grid, so loop bursts land on whole steps and stepped motes never leave a gap. */
+const INTRO = 8 / 60;
 /** Loop period: four ring beats, two pulses, sparkle beats on quarters. */
 const P = 2.0;
 const LOOP_END = INTRO + P;
-const END = LOOP_END + 0.5;
+const END = LOOP_END + 21 / 60;
 const BEAT = P / 4;
 const CARRY = 0.05;
 
@@ -95,18 +96,15 @@ const ringMesh = (inner: number, outer: number, order = 0) => ({
 });
 const star = (order: number) => ({ render: { mode: 'billboard' as const, texture: 'star' as const, blend: 'alpha' as const, intensity: 1, order } });
 
-// ---- The halo: outline band, element band, bright inner edge, and a low glow, back to front.
+// ---- The halo: outline band, element band, bright inner edge, back to front.
 const BANDS: { id: string; inner: number; outer: number; col: (c: Colours) => Gradient }[] = [
   { id: 'ring_ol', inner: R - 0.085, outer: R + 0.09, col: (c) => flat(c.ink) },
   { id: 'ring_band', inner: R - 0.05, outer: R + 0.05, col: (c) => flat(c.band) },
   { id: 'ring_hi', inner: R - 0.05, outer: R - 0.012, col: (c) => flat(c.hi) },
   { id: 'ring_core', inner: R - 0.04, outer: R - 0.022, col: (c) => flat(c.core) },
 ];
-const GLOW = 'glow';
-sub({ id: GLOW, maxParticles: 3, lifetime: BEAT + 0.02, size: 0.62, col: (c) => flat(c.glow, 0.025),
-  render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: -1 } });
 for (const b of BANDS) sub({ id: b.id, maxParticles: 3, lifetime: BEAT + 0.06, size: 1, col: b.col, ...ringMesh(b.inner, b.outer) });
-const loopIds = [GLOW, ...BANDS.map((b) => b.id)];
+const loopIds = BANDS.map((b) => b.id);
 
 // Intro: the halo pops in past full size over a few frames, then the first loop beat takes over at the loop start.
 const POP = [[0, 0.25], [0.35, 1.2], [0.6, 0.94], [0.8, 1.02], [1, 1]] as [number, number][];
@@ -133,14 +131,25 @@ const spark = (id: string, size: number, col: (c: Colours) => Gradient, order: n
 spark('spark_ol', 0.2, (c) => flat(c.ink), 2);
 spark('spark', 0.15, (c) => bandsAt([[0, c.core, 1], [0.3, c.hi, 1], [0.65, c.band, 1]]), 3);
 
-// Outro: the halo swells a touch and shrinks away; a last puff of sparkles goes up.
-const SHRINK = [[0, 1], [0.25, 1.1], [1, 0]] as [number, number][];
+// Outro: the halo holds, swells a touch and shrinks away; a last puff of sparkles goes up.
+const SHRINK = [[0, 1], [0.2, 1.08], [0.55, 0.96], [1, 0]] as [number, number][];
 for (const b of BANDS) sub({ id: `out_${b.id}`, maxParticles: 1, lifetime: 0.38, size: 1, col: b.col, sizeOverLifetime: SHRINK, ...ringMesh(b.inner, b.outer) });
-sub({ id: 'out_glow', maxParticles: 1, lifetime: 0.38, size: 0.62, col: (c) => flat(c.glow, 0.025), sizeOverLifetime: SHRINK,
-  render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: -1 } });
+
+// Orbiting motes: three bright four-point stars step round the halo on twelfths of a second (one turn per second), each
+// over a dark outline star, so the halo reads as turning.
+const MSPOTS = 12;
+const MSTEP = 1 / 12;
+const MOTES = 3;
+const MLIFE = MSTEP + 0.012;
+const OUT_MOTE = [[0, 1], [0.3, 1.15], [1, 0]] as [number, number][];
+sub({ id: 'mote_ol', maxParticles: 8, lifetime: MLIFE, size: 0.17, rotation: 0, col: (c) => flat(c.ink), ...star(4) });
+sub({ id: 'mote', maxParticles: 8, lifetime: MLIFE, size: 0.12, rotation: 0, col: (c) => flat(c.core), ...star(5) });
+// Outro: the motes stop where they stand, swell and shrink away with the halo.
+sub({ id: 'out_mote_ol', maxParticles: 3, lifetime: 0.26, size: 0.17, rotation: 0, col: (c) => flat(c.ink), sizeOverLifetime: OUT_MOTE, ...star(4) });
+sub({ id: 'out_mote', maxParticles: 3, lifetime: 0.26, size: 0.12, rotation: 0, col: (c) => flat(c.core), sizeOverLifetime: OUT_MOTE, ...star(5) });
 
 const every = (offset: number, step: number) => Array.from({ length: Math.round(P / step) }, (_, k) => offset + k * step);
-const SPOTS = 8;
+const SPOTS = 4;
 const carriers: Emitter[] = [
   // The first beat is laid from the intro so it is there at the loop start. Each beat lives a little past the next one,
   // so the last beat of a period still stands when the next period's first ring lands (seamless repeat), and it is
@@ -151,10 +160,22 @@ const carriers: Emitter[] = [
   carrier('pulse_carrier', 'loop', CENTRE, ['pulse_ol', 'pulse'], every(0.3, P / 2)),
   // Sparkles: eight rim spots, one each per period, spread over the period.
   ...Array.from({ length: SPOTS }, (_, j) => {
-    const a = (j * 3 * 2 * Math.PI) / SPOTS + 0.3;
+    const a = (j * 2 * Math.PI) / SPOTS + 0.7;
     return carrier(`spark_carrier${j}`, 'loop', onRing(a, R + 0.02), ['spark_ol', 'spark'], [(j * P) / SPOTS + 0.05]);
   }),
-  carrier('out_carrier', 'outro', CENTRE, [...BANDS.map((b) => `out_${b.id}`), 'out_glow'], [0]),
+  carrier('out_carrier', 'outro', CENTRE, BANDS.map((b) => `out_${b.id}`), [0]),
+  // Motes: mote m sits at spot (s + 4 m) mod MSPOTS at step s; step 0 is laid from the intro, the last step (fired at
+  // P - CARRY) is the next period's step 0, so the motes keep turning through the seam.
+  ...Array.from({ length: MSPOTS }, (_, j) => {
+    const at = onRing((-j / MSPOTS) * 2 * Math.PI + Math.PI, R);
+    const steps = Array.from({ length: Math.round(P / MSTEP) }, (_, k) => k + 1).filter((s) => (((j - s) % (MSPOTS / MOTES)) + MSPOTS / MOTES) % (MSPOTS / MOTES) === 0);
+    const out = [carrier(`mote_carrier${j}`, 'loop', at, ['mote_ol', 'mote'], steps.map((s) => s * MSTEP - CARRY))];
+    if (j % (MSPOTS / MOTES) === 0) {
+      out.push(carrier(`mote_pre${j}`, 'intro', at, ['mote_ol', 'mote'], [INTRO - CARRY]));
+      out.push(carrier(`mote_out${j}`, 'outro', at, ['out_mote_ol', 'out_mote'], [0]));
+    }
+    return out;
+  }).flat(),
   ...[0, 1, 2, 3, 4].map((i) => carrier(`out_spark_carrier${i}`, 'outro', onRing(0.5 + i * 1.3, R + 0.02), ['spark_ol', 'spark'], [0.02 + 0.04 * i])),
 ];
 
@@ -185,7 +206,6 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'fire',
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, g]) => [k, { gradients: g }])),
-  lights: [{ id: 'halo_light', anchor: 'source', phase: 'loop', color: 'element', intensity: [[0, 0.2], [1, 0.2]], range: 2 }],
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[e.id] ?? e.colorOverLifetime })),
   rigView: 'elevated',
 });

@@ -42,11 +42,18 @@ const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Em
 });
 
 /** Disc pop: a bead at birth, past full size at the peak, then shrinking away. */
-const DISC_POP: [number, number][] = [[0, 0.3], [0.25, 1.15], [0.45, 1], [1, 0.15]];
+const DISC_POP: [number, number][] = [[0, 0.3], [0.25, 1.15], [0.45, 1], [0.7, 0.6], [1, 0]];
+/** The heart pops with the disc but shrinks out early (still the brightest value while it lasts). */
+const HEART_POP: [number, number][] = [[0, 0.3], [0.4, 1.15], [0.7, 0.8], [1, 0]];
 /** Disc bands, back to front: [id, size, life]. The heart dies first, the outline and body last. */
-const DISC: [string, number, number][] = [['disc_o', 1.1, 0.2], ['disc', 0.95, 0.2], ['disc_band', 0.68, 0.15], ['heart', 0.42, 0.1]];
+const DISC: [string, number, number][] = [['disc_o', 1.1, 0.2], ['disc', 0.95, 0.2], ['disc_band', 0.62, 0.2], ['heart', 0.42, 0.13]];
 /** Beam stub bands: a streak turned round, round end in the disc, point leading forward. */
-const STUB: [string, number][] = [['stub_o', 1.85], ['stub', 1.62], ['stub_c', 1.1]];
+/** Beam bands [id, width]: a hard-banded rod (a stretched disc drifting back along -X, so it reaches forward from the
+ * muzzle with a round tip). Same stroke for every band (`stretch` = BEAM_LEN / drift, the capsule rule with
+ * reach = width / 2), so each wider band shows on every side. */
+const STUB: [string, number][] = [['stub_o', 0.36], ['stub', 0.28], ['stub_c', 0.14]];
+const BEAM_LEN = 2.2;
+const STUB_DRIFT = 0.1;
 /** Glint line across the barrel: two thin rays out of the disc, up and down. */
 const LINE: [number, number][] = [[90, 0.95], [-90, 0.95]];
 const LINE_V = 3;
@@ -56,8 +63,8 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
   const out = bandsAt([[0, p[0], 1]]);
   return {
     glow: [{ t: 0, color: p[2], a: 0.08 }, { t: 1, color: p[1], a: 0 }],
-    ring_o: bandsAt([[0, p[1], 1], [0.55, p[1], 0.75], [0.8, p[1], 0.4]]),
-    ring: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.55, p[2], 0.75], [0.8, p[2], 0.4]]),
+    ring_o: bandsAt([[0, p[0], 1]]),
+    ring: bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.75, p[1], 1]]),
     embers: only(el, ['fire'], bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.45, p[2], 1], [0.7, p[1], 1]])),
     crackle: only(el, ['lightning'], bandsAt([[0, p[4], 1], [0.15, p[3], 1], [0.4, p[2], 1], [0.65, p[1], 1]])),
     line0o: out, line1o: out,
@@ -65,9 +72,9 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     stub_o: out,
     stub: bandsAt([[0, p[3], 1], [0.45, p[2], 1]]),
     stub_c: bandsAt([[0, p[4], 1]]),
-    disc_o: bandsAt([[0, p[0], 1], [0.7, p[0], 0.7]]),
-    disc: bandsAt([[0, p[2], 1], [0.7, p[2], 0.7]]),
-    disc_band: bandsAt([[0, p[3], 1], [0.7, p[2], 1]]),
+    disc_o: bandsAt([[0, p[0], 1]]),
+    disc: bandsAt([[0, p[2], 1], [0.5, p[1], 1]]),
+    disc_band: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
     heart: bandsAt([[0, '#ffffff', 1], [0.45, p[4], 1]]),
     glint_o: out,
     glint: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
@@ -112,15 +119,17 @@ const emitters: Emitter[] = [
         intensity: 1, order: 3 },
     });
   })),
-  // Beam stub: a short banded beam tapering forward out of the disc, ~2 frames, handing over to the projectile.
+  // Beam: a long hard-banded rod out of the disc, held ~4 frames, then it thins out (the hand-over to the projectile).
   ...STUB.map(([id, size]) => em({
-    id, lifetime: 0.1, size, bursts: [{ time: 0.025, count: 1 }], velocity: [8, 0, 0], rotation: 180,
-    sizeOverLifetime: [[0, 0.45], [0.25, 1.1], [0.6, 0.9], [1, 0.3]],
-    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 4 },
+    id, lifetime: 0.17, size, bursts: [{ time: 0.025, count: 1 }], velocity: [-STUB_DRIFT, 0, 0],
+    sizeOverLifetime: [[0, 0.5], [0.2, 1.15], [0.65, 1], [1, 0]],
+    render: { mode: 'stretched', stretch: +(BEAM_LEN / STUB_DRIFT).toFixed(4), texture: 'disc', blend: 'alpha',
+      intensity: 1, order: 4 },
   })),
-  // Disc: a bead on frame 1, a clean banded disc at the peak, then it shrinks away.
+  // Disc: a bead on frame 1, a clean banded disc at the peak, then it shrinks out at full opacity; its bands step down
+  // in value after the peak so the beam stays the brightest shape.
   ...DISC.map(([id, size, life]) => em({
-    id, lifetime: life, size, aim: false, sizeOverLifetime: DISC_POP,
+    id, lifetime: life, size, aim: false, sizeOverLifetime: id === 'heart' ? HEART_POP : DISC_POP,
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 5 },
   })),
   // Four-point lens glint over the disc, outlined, pops and is gone by frame 4.

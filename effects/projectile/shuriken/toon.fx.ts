@@ -3,7 +3,7 @@
 // the camera, re-rolled to a new angle every frame (spin): a dark outline star, a saturated body, a lighter bevel star
 // and a near-white hub (the brightest value); a thin hard blur ring round it, a short tapered two-band streak behind
 // and small flecks shaken off the points (physical: hot metal sparks; ice: frost shards). Impact: an X-turned outlined
-// star cut over a crescent slash, a fan of chips flung back and short sparks. Linger: a few flat puffs.
+// star (two crossed squashed blades, sharp tips) with a thin fast ring, a fan of chips flung back and short sparks. Linger: a few flat puffs.
 // One look, recoloured per element (physical, ice).
 // Light-background read: every shape is alpha-blended with the element's darkest stop as its outline band; the only
 // additive layer is a small low glow on the star. Numbers are art, tuned by eye on the factory renders; none is a target.
@@ -36,17 +36,19 @@ const look = (p: Palette, el: string): Record<string, Gradient> => ({
   fl_shards: only(el, ['ice'], bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]])),
   fl_flakes: only(el, ['ice'], bandsAt([[0, p[3], 1], [0.5, p[2], 1]])),
   sparks: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
-  blur: bandsAt([[0, p[3], 0.3]]),
+  blur_outline: bandsAt([[0, p[0], 1]]),
+  blur: bandsAt([[0, p[2], 0.9]]),
   star_outline: bandsAt([[0, p[0], 1]]),
   star: bandsAt([[0, p[2], 1]]),
   bevel: bandsAt([[0, p[3], 1]]),
   hub_outline: bandsAt([[0, p[0], 1]]),
   hub: bandsAt([[0, p[4], 1]]),
   chips: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
-  cut_outline: bandsAt([[0, p[0], 1]]),
-  cut: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
-  x_outline: bandsAt([[0, p[0], 1]]),
-  x: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
+  hit_ring: bandsAt([[0, p[2], 1], [0.5, p[1], 1], [0.8, p[1], 0.55]]),
+  spike_outline_h: bandsAt([[0, p[0], 1]]),
+  spike_outline_v: bandsAt([[0, p[0], 1]]),
+  spike_h: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+  spike_v: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   pop_outline: bandsAt([[0, p[0], 1]]),
   pop: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
   spinup_outline: bandsAt([[0, p[0], 1]]),
@@ -73,6 +75,20 @@ const head = { phase: 'travel' as const, anchor: 'projectile' as const, aim: tru
 const blade = (id: string, size: number, texture: 'star' | 'disc', order: number, spin: boolean): Emitter => ({
   id, ...head, size, ...flat(spin),
   render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture, blend: 'alpha', intensity: 1, cull: 'none', order },
+});
+
+/** The spin blur: a thin flat annulus (ring mesh, XZ, turned up to face the camera with the blade's tilt). */
+const blurRing = (id: string, inner: number, outer: number): Emitter => ({
+  id, ...head, size: 1, rotation3d: [60, 0, 0],
+  render: { mode: 'mesh', mesh: { procedural: 'ring', inner, outer, segments: 48 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 1 },
+});
+/** The hit star: two star quads squashed flat by a tilt (one about X, one about Y), crossed into a sharp four-point
+ * star; outline pair under the body pair. Shrinks out over ~2 frames. */
+const spike = (id: string, size: number, axis: 'h' | 'v', order: number, tilt: number): Emitter => ({
+  id, phase: 'impact', anchor: 'target', ...once(), lifetime: 0.22, size,
+  rotation3d: axis === 'h' ? [tilt, 0, 0] : [0, tilt, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+  sizeOverLifetime: [[0, 0.5], [0.12, 1.2], [0.4, 1], [1, 0.12]],
+  render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'star', blend: 'alpha', intensity: 1, cull: 'none', order },
 });
 
 // Draw order: batches draw in the order of their first emitter: soft glow, puffs, streak ribbons, stretched flecks and
@@ -123,17 +139,11 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
-    // Impact: a crescent slash across the target (outline under hot), popping and gone in ~3 frames.
-    id: 'cut_outline', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.14, size: 0.95, rotation: 35,
+    // Impact: a thin hard ring snapping out fast from the hit.
+    id: 'hit_ring', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.16, size: 1.0,
     shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [0.25, 1.15], [0.6, 1], [1, 0.3]],
-    render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
-  },
-  {
-    id: 'cut', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.14, size: 0.82, rotation: 35,
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [0.25, 1.15], [0.6, 1], [1, 0.3]],
-    render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
+    sizeOverLifetime: [[0, 0.4], [0.35, 1.3], [1, 1.75]],
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     // Chips: small crescents flung back and up off the cut, a new angle each, falling.
@@ -149,19 +159,6 @@ const emitters: Emitter[] = [
     lifetime: [0.18, 0.24], speed: [0.3, 0.7], size: [0.12, 0.16], rotation: [-20, 20],
     shape: { type: 'sphere', radius: 0.2 }, space: 'world', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
-  },
-  {
-    // The X of the hit: a four-point star turned 45 degrees, outlined, over the slash.
-    id: 'x_outline', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.12, size: 1.16, rotation: 45,
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [0.25, 1.15], [0.6, 1], [1, 0.3]],
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
-  },
-  {
-    id: 'x', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.12, size: 1.0, rotation: 45,
-    shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [0.25, 1.15], [0.6, 1], [1, 0.3]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   {
@@ -191,15 +188,17 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   // The blade: a thin hard blur ring round the spin, then the star in concentric bands, hub brightest on top.
-  {
-    id: 'blur', ...head, size: 1.04, ...flat(false),
-    render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'ring_hard', blend: 'alpha', intensity: 1, cull: 'none', order: 1 },
-  },
+  blurRing('blur_outline', 0.355, 0.465),
+  blurRing('blur', 0.38, 0.44),
   blade('star_outline', 1.06, 'star', 2, true),
   blade('star', 0.92, 'star', 3, true),
   blade('bevel', 0.5, 'star', 4, true),
   blade('hub_outline', 0.2, 'disc', 5, false),
   blade('hub', 0.14, 'disc', 6, false),
+  spike('spike_outline_h', 1.62, 'h', 7, 54),
+  spike('spike_outline_v', 1.62, 'v', 7, 54),
+  spike('spike_h', 1.38, 'h', 8, 66),
+  spike('spike_v', 1.38, 'v', 8, 66),
 ];
 
 export default defineEffect({
