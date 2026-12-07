@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:47:31.872Z",
+  "critic": "opus",
+  "fxHash": "2de0681378c4e15e966c639153beb829f7db8e8e5f0b43ebd4505ab3189ae5b2",
+  "key": {
+    "id": "weather/aurora",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/aurora",
+    "fixes": [
+      {
+        "change": "Frames 1-12 read as a flat lens or disc with a row of grass spikes on top, not as a hanging curtain; the ribbon needs vertical height with streaks that hang downward from a wavy top edge.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "The ribbon barely changes between frames 1-12; add a slow fold or travelling wave along the ribbon so the loop shows motion.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Only the two lens bands plus spikes carry the look in frames 1-12; add a second, dimmer, offset curtain behind for depth.",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Hard-banded ribbons with a dark outline now read on both backgrounds, and loop coverage is steady (frames 1-12). The shape reads as a spiky lens or disc rather than an aurora curtain and hardly moves across frames 1-12.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 8,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
