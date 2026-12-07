@@ -62,13 +62,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: dash/roll
       style: toon
     renderedHash: 944d3eb9d19cd8f567c93dc9832fc49f1f1879f867fcf4822613eee30f750bbe
-    rounds: 1
-    state: briefed
+    rounds: 2
+    state: passed
   - cells:
       - dash/air_dash:wind:toon:basic
     checks:
@@ -99,8 +99,8 @@ jobs:
       id: dash/air_dash
       style: toon
     renderedHash: 2027f4ea937290875cbf00a5da3f3efc90a09a24834472b5b82f34f9f657b7ab
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - movement/skid:earth:toon:basic
     checks:
@@ -131,8 +131,8 @@ jobs:
       id: movement/skid
       style: toon
     renderedHash: 59eba0e58cd970c3f31a18e78c7153006f39050923a49842d330615f16c6b120
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - movement/wading:water:toon:basic
     checks:
@@ -163,8 +163,8 @@ jobs:
       id: movement/wading
       style: toon
     renderedHash: df44c4453d96ba889cd2e63e330fc57ee5c1426e34124f66ad9ee5a40dc68bfb
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - summon/swarm:nature:toon:damage
       - summon/swarm:poison:toon:damage
@@ -196,8 +196,8 @@ jobs:
       id: summon/swarm
       style: toon
     renderedHash: bc91de69a06d0bfcc229d18d6c42a8701c11c0eef66a2ae7e7a6b5a4a21a2085
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - weather/petals:nature:toon:idle
     checks:
@@ -227,13 +227,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: weather/petals
       style: toon
     renderedHash: 07d7cccad5fabaebb7cc4ba72ba20a893c92a87dd72b627da4754960b9526f09
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - weather/wind_streaks:wind:toon:idle
     checks:
@@ -268,8 +268,8 @@ jobs:
       id: weather/wind_streaks
       style: toon
     renderedHash: c126462a268698809818791b684ea752cc3d88b1a284826fab48087a2bb601dc
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - splash/mud:earth:toon:basic
     checks:
@@ -333,7 +333,7 @@ jobs:
       id: splash/slime
       style: toon
     renderedHash: fe5d28841664bab8e43e2be99218dbafed9e80d489b92b0402ffbb1c4df9e170
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
 localFilter: on
 style: toon
