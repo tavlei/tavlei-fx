@@ -61,7 +61,7 @@ const V0 = 4;
 const G = (2 * (DROP_H - LAND_H - V0 * FALL)) / (FALL * FALL);
 const T_LAND = CL + FALL; // anticipation end
 const IMP = 0.12;
-const END = 1.15;
+const END = 1.0;
 const LAND_LIFE = END - T_LAND - 0.03;
 
 const carrier = (id: string, phase: 'anticipation', t: number, y: number, subs: string[]): Emitter =>
@@ -72,8 +72,8 @@ const carrier = (id: string, phase: 'anticipation', t: number, y: number, subs: 
 
 /** Landed arrow: squash pop, a small settle, hold, shrink away over the last ~0.2 s. */
 const ll = (t: number) => t / LAND_LIFE;
-const LAND_SOL: Curve = [[0, 1.3], [ll(0.05), 0.85], [ll(0.1), 1.08], [ll(0.16), 1], [ll(0.62), 1], [ll(0.72), 0.75], [ll(0.82), 0.45], [1, 0.05]];
-const RUN: Curve = [[0, 0.2], [0.3, 0.85], [1, 1.15]];
+const LAND_SOL: Curve = [[0, 1.3], [ll(0.05), 0.85], [ll(0.1), 1.08], [ll(0.16), 1], [ll(0.5), 1], [ll(0.55), 1.15], [ll(0.63), 0.55], [ll(0.72), 0], [1, 0]];
+const RUN: Curve = [[0, 0.35], [0.3, 0.85], [1, 1.12]];
 
 function build(p: Palette): Emitter[] {
   const ink = (a = 1) => bandsAt([[0, p[0], a]]);
@@ -86,20 +86,20 @@ function build(p: Palette): Emitter[] {
     // Ground dot under the arrow (outline under it).
     em({
       id: 'dot_ink', lifetime: END - T_LAND - 0.05, size: 0.62, color: bandsAt([[0, p[0], 0.9], [0.6, p[0], 0.6], [0.8, p[0], 0.3]]),
-      sizeOverLifetime: [[0, 0.3], [0.06, 1.25], [0.14, 1], [0.7, 0.85], [1, 0.1]], render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
+      sizeOverLifetime: [[0, 0.3], [0.06, 1.25], [0.14, 1], [0.72, 0.9], [0.88, 0], [1, 0]], render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
     }),
     em({
       id: 'dot', lifetime: END - T_LAND - 0.05, size: 0.48, color: bandsAt([[0, p[4], 1], [0.08, p[3], 1], [0.4, p[2], 1], [0.7, p[2], 0.6]]),
-      sizeOverLifetime: [[0, 0.3], [0.06, 1.25], [0.14, 1], [0.7, 0.85], [1, 0.1]], render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
+      sizeOverLifetime: [[0, 0.3], [0.06, 1.25], [0.14, 1], [0.72, 0.9], [0.88, 0], [1, 0]], render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
     }),
     // Two thin rings ripple out, outline under each.
     em({
-      id: 'rings_ink', lifetime: 0.55, size: 1, maxParticles: 4, bursts: [{ time: 0, count: 1 }, { time: 0.14, count: 1 }],
-      color: bandsAt([[0, p[0], 0.95], [0.45, p[0], 0.6], [0.75, p[0], 0.25]]), sizeOverLifetime: RUN, ...ringMesh(1.08, 1.32),
+      id: 'rings_ink', lifetime: 0.62, size: 1, maxParticles: 4, bursts: [{ time: 0, count: 1 }, { time: 0.14, count: 1 }],
+      color: bandsAt([[0, p[0], 0.95], [0.4, p[0], 0.7], [0.62, p[0], 0.4], [0.82, p[0], 0.15]]), sizeOverLifetime: RUN, ...ringMesh(1.0, 1.36),
     }),
     em({
-      id: 'rings', lifetime: 0.55, size: 1, maxParticles: 4, bursts: [{ time: 0, count: 1 }, { time: 0.14, count: 1 }],
-      color: bandsAt([[0, p[4], 1], [0.2, p[3], 0.95], [0.5, p[2], 0.7], [0.75, p[2], 0.3]]), sizeOverLifetime: RUN, ...ringMesh(1.12, 1.28),
+      id: 'rings', lifetime: 0.62, size: 1, maxParticles: 4, bursts: [{ time: 0, count: 1 }, { time: 0.14, count: 1 }],
+      color: bandsAt([[0, p[4], 1], [0.2, p[3], 0.95], [0.45, p[2], 0.7], [0.75, p[2], 0.3]]), sizeOverLifetime: RUN, ...ringMesh(1.06, 1.3),
     }),
     // Clean sparks flick out flat from the spot.
     em({

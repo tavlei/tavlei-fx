@@ -34,47 +34,43 @@ const cone = (rb: number, h: number, color: string, a: number, order = 0, rx = 0
 
 const ARROW_V = 1.1;
 const ARROW_LIFE = 0.9;
+const PULSE: [number, number][] = [[0, 1], [0.25, 1.08], [0.5, 1], [0.75, 1.08], [1, 1]];
 const arrowSize: [number, number][] = [[0, 0.4], [0.12, 1.6], [0.25, 1.5], [0.7, 1.5], [1, 0.35]];
 
 const emitters: Emitter[] = [
-  // Loop: the ground ring beats out from the feet (hard, banded, shorter than a beat so each beat looks the same).
+  // Loop: the ground ring and the warm rim pulse in place twice per loop. One particle each, alive for the whole loop,
+  // so the ring never pops: it keeps full alpha and only breathes (same value at both ends).
   em({
-    id: 'ground_back', phase: 'loop', loop: true, lifetime: BEAT, size: 1.7, rate: 1 / BEAT, maxParticles: 3, bursts: [{ time: 0, count: 1 }], ...toFeet,
-    colorOverLifetime: bandsAt([[0, O[0], 0.9], [0.5, O[1], 0.6], [0.8, O[1], 0.3]]),
-    sizeOverLifetime: [[0, 0.01], [0.1, 0.55], [1, 1]], render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    id: 'ground_back', phase: 'loop', loop: true, lifetime: LOOP_END, size: 1.7, maxParticles: 2, bursts: [{ time: 0, count: 1 }], ...toFeet,
+    colorOverLifetime: flatC(O[0], 1), sizeOverLifetime: PULSE, render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'ground', phase: 'loop', loop: true, lifetime: BEAT, size: 1.55, rate: 1 / BEAT, maxParticles: 3, bursts: [{ time: 0, count: 1 }], ...toFeet,
-    colorOverLifetime: bandsAt([[0, O[3], 1], [0.4, O[2], 0.85], [0.7, O[2], 0.4]]),
-    sizeOverLifetime: [[0, 0.01], [0.1, 0.55], [1, 1]], render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
+    id: 'ground', phase: 'loop', loop: true, lifetime: LOOP_END, size: 1.55, maxParticles: 2, bursts: [{ time: 0, count: 1 }], ...toFeet,
+    colorOverLifetime: flatC(O[2], 1), sizeOverLifetime: PULSE, render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 1 },
   }),
-  // Loop: the warm rim, a billboard ring round the body, breathing once per beat (same value at both ends).
   em({
-    id: 'rim_back', phase: 'loop', loop: true, lifetime: BEAT, size: 1.62, rate: 1 / BEAT, maxParticles: 3, bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: flatC(O[0], 0.85), sizeOverLifetime: [[0, 1], [0.5, 1.07], [1, 1]],
+    id: 'rim_back', phase: 'loop', loop: true, lifetime: LOOP_END, size: 1.62, maxParticles: 2, bursts: [{ time: 0, count: 1 }],
+    colorOverLifetime: flatC(O[0], 1), sizeOverLifetime: PULSE,
+    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -2 },
+  }),
+  em({
+    id: 'rim', phase: 'loop', loop: true, lifetime: LOOP_END, size: 1.5, maxParticles: 2, bursts: [{ time: 0, count: 1 }],
+    colorOverLifetime: flatC(O[1], 1), sizeOverLifetime: PULSE,
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
   }),
-  em({
-    id: 'rim', phase: 'loop', loop: true, lifetime: BEAT, size: 1.5, rate: 1 / BEAT, maxParticles: 3, bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: flatC(O[2], 0.6), sizeOverLifetime: [[0, 1], [0.5, 1.07], [1, 1]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
-  }),
-  // Loop: rising arrows. An unseen seed fires an outline cone, an orange cone, a pale core and a tail at its birth point.
+  // Loop: rising arrows. An unseen seed fires an outline arrowhead, an orange arrowhead and a pale core at its birth point (no stem).
   em({
     id: 'arrow_seeds', phase: 'loop', loop: true, lifetime: 0.1, size: 0.01, maxParticles: 6, rate: 4,
     bursts: [{ time: 0, count: 2 }], shape: { type: 'circle', radius: 0.38 }, velocity: [0, -0.5, 0],
-    subEmitters: ['arrow_ol', 'arrow', 'arrow_core', 'arrow_tail'].map((emitter) => ({ trigger: 'birth' as const, emitter })),
+    subEmitters: ['arrow_ol', 'arrow', 'arrow_core'].map((emitter) => ({ trigger: 'birth' as const, emitter })),
     colorOverLifetime: flatC(O[2], 0), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
-  em({ id: 'arrow_tail', sub: true, lifetime: ARROW_LIFE, size: 0.07, maxParticles: 10, velocity: [0, ARROW_V, 0], bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, O[1], 1], [0.7, O[1], 0.8]]), sizeOverLifetime: arrowSize,
-    render: { mode: 'stretched', stretch: 0.12, texture: 'streak', blend: 'alpha', intensity: 1, order: 0 } }),
   em({ id: 'arrow_ol', sub: true, lifetime: ARROW_LIFE, size: 1, maxParticles: 10, velocity: [0, ARROW_V, 0], bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: arrowSize, ...cone(0.17, 0.3, O[0], 1, 1) }),
+    sizeOverLifetime: arrowSize, ...cone(0.27, 0.3, O[0], 1, 1) }),
   em({ id: 'arrow', sub: true, lifetime: ARROW_LIFE, size: 1, maxParticles: 10, velocity: [0, ARROW_V, 0], bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: arrowSize, ...cone(0.12, 0.22, O[2], 1, 2) }),
+    sizeOverLifetime: arrowSize, ...cone(0.2, 0.22, O[2], 1, 2) }),
   em({ id: 'arrow_core', sub: true, lifetime: ARROW_LIFE, size: 1, maxParticles: 10, velocity: [0, ARROW_V, 0], bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: arrowSize, ...cone(0.055, 0.1, O[4], 1, 3) }),
+    sizeOverLifetime: arrowSize, ...cone(0.09, 0.1, O[4], 1, 3) }),
   // Proc: the flare upward on apply.
   em({
     id: 'flare_ring_back', phase: 'proc', lifetime: 0.45, size: 2.6, maxParticles: 1, bursts: [{ time: 0, count: 1 }], ...toFeet,

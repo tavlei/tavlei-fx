@@ -19,19 +19,20 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 
 /** Loop period (s). */
 const P = 1.6;
-const c = { ink: SLATE[1], body: SLATE[2], hi: SLATE[3], core: SLATE[4], shade: SLATE[0] };
+const c = { ink: SLATE[0], body: '#f0b840', hi: '#ffe39a', core: '#fffaf0', shade: SLATE[0] };
 
 /** Frame k (1..12) as a fraction of the period. */
 const F = (k: number) => (k - 0.5) / 12;
 /** The glint: dead until frame 4, snaps in, pops, shrinks away in steps by frame 9. Zero at both ends. */
 const G0 = 0.2;
-const GLINT: Curve = [[0, 0], [G0, 0], [G0 + 0.012, 0.45], [G0 + 0.03, 0.4], [G0 + 0.05, 1.25], [G0 + 0.08, 1],
-  [G0 + 0.16, 1], [G0 + 0.17, 0.7], [G0 + 0.21, 0.7], [G0 + 0.22, 0.4], [G0 + 0.26, 0.4], [G0 + 0.27, 0], [1, 0]];
+const B = 0.62;
+const GLINT: Curve = [[0, B], [G0, B], [G0 + 0.012, 0.35], [G0 + 0.03, 0.5], [G0 + 0.05, 1.25], [G0 + 0.08, 1],
+  [G0 + 0.16, 1], [G0 + 0.17, 0.85], [G0 + 0.21, 0.85], [G0 + 0.22, 0.7], [G0 + 0.26, 0.7], [G0 + 0.3, B], [1, B]];
 /** Small star: winks a little after the main one. */
 const G1 = G0 + 0.09;
 const MINI: Curve = [[0, 0.3], [0.1, 1.2], [0.25, 1], [0.6, 1], [0.7, 0.5], [0.9, 0.5], [1, 0]];
-const HALO: Curve = [[0, 0], [G0, 0], [G0 + 0.012, 1.2], [G0 + 0.05, 1.2], [G0 + 0.06, 1], [G0 + 0.16, 1], [G0 + 0.17, 0.6],
-  [G0 + 0.23, 0.6], [G0 + 0.24, 0], [1, 0]];
+const HALO: Curve = [[0, 0.7], [G0, 0.7], [G0 + 0.012, 1.2], [G0 + 0.05, 1.2], [G0 + 0.06, 1], [G0 + 0.16, 1], [G0 + 0.17, 0.85],
+  [G0 + 0.23, 0.85], [G0 + 0.3, 0.7], [1, 0.7]];
 const FLASH: [number, number] = [G0 + 0.01, G0 + 0.08];
 
 const BILL = (texture: 'star' | 'disc' | 'ring_hard') => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1 });
@@ -49,7 +50,7 @@ const add = (e: Emitter, g: Gradient) => { emitters.push(e); colours[e.id] = g; 
 const flashing = (base: string, hot: string, a = 1) => bandsAt([[0, base, a], [FLASH[0], hot, a], [FLASH[1], base, a]]);
 
 // Back to front: halo, ring, mini star, main star (ink, body, core), sparks.
-add(one('halo', 1.0, HALO, { render: { ...BILL('disc'), order: -2 } }), bandsAt([[0, c.shade, 0.3]]));
+add(one('halo', 1.0, HALO, { render: { ...BILL('disc'), order: -2 } }), bandsAt([[0, c.shade, 0.35]]));
 /** The small star is born a beat after the main one and drifts up-right to sit beside it. */
 const mini = (id: string, size: number, order: number): Emitter => ({
   ...one(id, size, MINI, { render: { ...BILL('star'), order } }), lifetime: 0.34, bursts: [{ time: G1 * P, count: 1 }],

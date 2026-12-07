@@ -24,6 +24,7 @@ const BEAT = 1.0;
 const END = 0.6;
 const CARRY = 0.05;
 const HEAD = 1.0;
+const BEATS = [{ time: 0, count: 1 }, { time: BEAT, count: 1 }];
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 
 const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
@@ -35,7 +36,7 @@ const carrier = (id: string, at: Vec3, subs: string[], o: Partial<Emitter>): Emi
   subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 }, ...o,
 });
 const loopC = (id: string, at: Vec3, subs: string[], beat = BEAT): Emitter =>
-  carrier(id, at, subs, { phase: 'loop', loop: true, rate: 1 / beat, maxParticles: 3 });
+  carrier(id, at, subs, { phase: 'loop', loop: true, maxParticles: 2 });
 const cone = (rb: number, h: number, color: string, order: number): Partial<Emitter> => ({
   textureSheet: FLAT, rotation3d: [180, 0, 0], colorOverLifetime: flatC(color, 1),
   render: { mode: 'mesh', texture: 'disc', blend: 'alpha', intensity: 1, order, cull: 'none', mesh: { procedural: 'cone', radiusBottom: rb, radiusTop: 0, height: h, segments: 3 } },
@@ -43,32 +44,32 @@ const cone = (rb: number, h: number, color: string, order: number): Partial<Emit
 const ring = (tex: 'ring_hard') => ({ mode: 'billboard' as const, texture: tex, blend: 'alpha' as const, intensity: 1 });
 
 /** Pointer bob: same value at both ends of the beat. */
-const BOB: [number, number][] = [[0, 1], [0.5, 1.18], [1, 1]];
+const BOB: [number, number][] = [[0, 1], [0.25, 1.18], [0.5, 1], [0.75, 1.18], [1, 1]];
 /** Ring closing in on the unit each beat, held a little, then gone in steps. */
-const CLOSE: [number, number][] = [[0, 1.25], [0.55, 1], [1, 1]];
-const closeCol = (c: string): Gradient => bandsAt([[0, c, 0.4], [0.2, c, 1], [0.75, c, 1], [0.9, c, 0.5]]);
+const CLOSE: [number, number][] = [[0, 1], [0.1, 1.12], [0.25, 1], [0.5, 1], [0.6, 1.12], [0.75, 1], [1, 1]];
+const closeCol = (c: string): Gradient => flatC(c, 1);
 
 const TICK = 0.78;
 const ticks: Emitter[] = ([[TICK, 0, 0], [-TICK, 0, 0], [0, TICK, 0], [0, -TICK, 0]] as Vec3[]).flatMap((at, i) => [
   loopC(`tick_c${i}`, at, [`tick_ol${i}`, `tick${i}`]),
-  em({ id: `tick_ol${i}`, sub: true, lifetime: BEAT, size: 0.34, rotation: i < 2 ? 90 : 0, colorOverLifetime: closeCol(G[0]),
-    sizeOverLifetime: [[0, 1.2], [0.55, 1], [1, 1]], render: { ...ring('ring_hard'), texture: 'disc', mode: 'billboard', order: 1 } }),
-  em({ id: `tick${i}`, sub: true, lifetime: BEAT, size: 0.2, rotation: i < 2 ? 90 : 0, colorOverLifetime: closeCol(G[2]),
-    sizeOverLifetime: [[0, 1.2], [0.55, 1], [1, 1]], render: { ...ring('ring_hard'), texture: 'disc', mode: 'billboard', order: 2 } }),
+  em({ id: `tick_ol${i}`, sub: true, lifetime: LOOP_END, size: 0.34, rotation: i < 2 ? 90 : 0, colorOverLifetime: closeCol(G[0]),
+    sizeOverLifetime: CLOSE, render: { ...ring('ring_hard'), texture: 'disc', mode: 'billboard', order: 1 } }),
+  em({ id: `tick${i}`, sub: true, lifetime: LOOP_END, size: 0.2, rotation: i < 2 ? 90 : 0, colorOverLifetime: closeCol(G[2]),
+    sizeOverLifetime: CLOSE, render: { ...ring('ring_hard'), texture: 'disc', mode: 'billboard', order: 2 } }),
 ]);
 
 const emitters: Emitter[] = [
   // Loop: the lock-on ring (outline band under a gold band) closing in every beat.
-  em({ id: 'lock_back', phase: 'loop', loop: true, lifetime: BEAT, size: 1.7, rate: 1 / BEAT, maxParticles: 3, colorOverLifetime: closeCol(G[0]),
+  em({ id: 'lock_back', phase: 'loop', loop: true, lifetime: LOOP_END, size: 1.7, maxParticles: 2, colorOverLifetime: closeCol(G[0]),
     sizeOverLifetime: CLOSE, render: { ...ring('ring_hard'), order: -1 } }),
-  em({ id: 'lock', phase: 'loop', loop: true, lifetime: BEAT, size: 1.58, rate: 1 / BEAT, maxParticles: 3, colorOverLifetime: closeCol(G[2]),
+  em({ id: 'lock', phase: 'loop', loop: true, lifetime: LOOP_END, size: 1.58, maxParticles: 2, colorOverLifetime: closeCol(G[2]),
     sizeOverLifetime: CLOSE, render: { ...ring('ring_hard'), order: 0 } }),
   ...ticks,
   // Loop: the pointer over the head, bobbing once per beat.
   loopC('pointer_c', [0, HEAD, 0], ['pointer_ol', 'pointer', 'pointer_core']),
-  em({ id: 'pointer_ol', sub: true, lifetime: BEAT, size: 1, sizeOverLifetime: BOB, ...cone(0.3, 0.42, G[0], 3) }),
-  em({ id: 'pointer', sub: true, lifetime: BEAT, size: 1, sizeOverLifetime: BOB, ...cone(0.23, 0.33, G[2], 4) }),
-  em({ id: 'pointer_core', sub: true, lifetime: BEAT, size: 1, sizeOverLifetime: BOB, ...cone(0.1, 0.14, G[4], 5) }),
+  em({ id: 'pointer_ol', sub: true, lifetime: LOOP_END, size: 1, sizeOverLifetime: BOB, ...cone(0.3, 0.42, G[0], 3) }),
+  em({ id: 'pointer', sub: true, lifetime: LOOP_END, size: 1, sizeOverLifetime: BOB, ...cone(0.23, 0.33, G[2], 4) }),
+  em({ id: 'pointer_core', sub: true, lifetime: LOOP_END, size: 1, sizeOverLifetime: BOB, ...cone(0.1, 0.14, G[4], 5) }),
   // Proc: lock-on. A big ring snaps in and settles on the unit, a flash and sparks at the head.
   em({ id: 'snap_back', phase: 'proc', lifetime: 0.4, size: 1.7, colorOverLifetime: bandsAt([[0, G[0], 1], [0.7, G[0], 0.8], [0.9, G[0], 0.4]]),
     sizeOverLifetime: [[0, 2.4], [0.4, 1], [0.55, 1.12], [1, 1]], render: { ...ring('ring_hard'), order: 6 } }),

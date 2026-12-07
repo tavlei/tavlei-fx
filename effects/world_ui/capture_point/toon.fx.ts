@@ -29,7 +29,7 @@ const DONE = LIT0 + (N - 1) * STEP;
 /** The snap (whole ring pops, pale flash) is a hair after the last segment; the fill then holds, fades in steps. */
 const T_SNAP = DONE + 0.03;
 const FLASH_OFF = T_SNAP + 0.07;
-const FADE = [0.84, 0.88, 0.92] as const;
+const FADE = [0.8, 0.85, 0.9] as const;
 
 const c = { ink: SLATE[1], body: SLATE[2], hi: SLATE[3], core: SLATE[4], shade: SLATE[0] };
 
@@ -45,8 +45,8 @@ const R = 0.95;
 const SNAP: Curve = [[0, 1], [DONE, 1], [T_SNAP, 0.93], [T_SNAP + 0.03, 1.12], [T_SNAP + 0.09, 0.98], [T_SNAP + 0.14, 1], [1, 1]];
 /** A segment pops (small overshoot) as it lights, takes the ring snap, then contracts toward the point in steps. */
 const segSize = (t: number): Curve => [
-  [0, 1], [t - 0.001, 0.94], [t + 0.01, 1.14], [t + 0.025, 1], [T_SNAP, 1], [T_SNAP + 0.001, 0.93], [T_SNAP + 0.03, 1.12],
-  [T_SNAP + 0.09, 0.98], [T_SNAP + 0.14, 1], [FADE[0], 1], [FADE[1], 0.62], [FADE[2], 0.3], [0.96, 0], [1, 0],
+  [0, 1], [t - 0.001, 0.8], [t + 0.02, 1], [T_SNAP, 1], [T_SNAP + 0.001, 0.97], [T_SNAP + 0.04, 1],
+  [FADE[0], 1], [FADE[1], 0.7], [FADE[2], 0.4], [0.945, 0], [1, 0],
 ];
 
 const persist = (id: string, size: Curve | undefined, extra: Partial<Emitter> & Pick<Emitter, 'render'>): Emitter => ({

@@ -1,5 +1,5 @@
 // telegraph/charge_path, toon (neutral; idle): the path of a coming charge from the caster toward the target. The lane
-// grows out from the caster in two steps (a dark outline band under a dark slate body), a big flat arrowhead lands at
+// grows out from the caster in two steps (a dark outline band, a lighter edge band and a dark slate body), a big flat arrowhead lands at
 // the far end, and a band of flat triangle chevrons marches down the lane on a steady beat: each pops in at the caster (a
 // near-white chevron, the brightest value, over a dark chevron), slides to the end and shrinks away there. When the
 // charge comes, the lane flashes, three big triangles race down it past the end and the arrowhead kicks; then the lane
@@ -62,7 +62,7 @@ const lf = (t: number) => (t - 0.27) / LANE_LIFE;
 /** The lane holds, flashes on the charge, then fades by alpha and thins. */
 const LANE_SOL: Curve = [[0, 1.15], [0.05 / LANE_LIFE, 1], [lf(IMPACT), 1], [lf(IMPACT + 0.2), 0.8], [1, 0.45]];
 const fadeLane = (c: string, a: number): Gradient => bandsAt([[0, c, a], [lf(IMPACT), c, a * 0.65], [lf(IMPACT + 0.18), c, a * 0.35], [lf(IMPACT + 0.36), c, a * 0.12]]);
-const LAYERS = [['lane_back', 0.7], ['lane', 0.58]] as const;
+const LAYERS = [['lane_back', 0.7], ['lane_edge', 0.62], ['lane', 0.5]] as const;
 const laneLayers: Emitter[] = GROW.flatMap(([suf, t, len], gi) => {
   const last = gi === GROW.length - 1;
   const life = last ? LANE_LIFE : GROW[gi + 1]![1] - t + STEP;
@@ -77,7 +77,7 @@ const BEAT = 0.16;
 const BEATS = Array.from({ length: 7 }, (_, i) => 0.1 + i * BEAT);
 const CV = 2.5;
 const CHEV_LIFE = (L - 0.72) / CV;
-const CHEV_SOL: Curve = [[0, 0.2], [0.07, 1.2], [0.13, 1], [0.8, 1], [0.9, 0.6], [1, 0.15]];
+const CHEV_SOL: Curve = [[0, 0.65], [0.06, 1.15], [0.12, 1], [0.82, 1], [0.92, 0.8], [1, 0.55]];
 const chevrons = (id: string, r: number, inner: number, order: number): Emitter => em({
   id, lifetime: CHEV_LIFE, maxParticles: 8, color: [], bursts: BEATS.map((time) => ({ time, count: 1 })),
   velocity: [CV, 0, 0], shape: { type: 'point' }, sizeOverLifetime: CHEV_SOL, ...chev(r, inner, order),
@@ -93,8 +93,12 @@ const TIP_SOL: Curve = [[0, 0.3], [tl(TIP_AT + CL + 0.05), 1.25], [tl(TIP_AT + C
 const look = (p: Palette): Record<string, Gradient> => {
   const out: Record<string, Gradient> = {
     tip_go: bandsAt([[0, p[0], 0]]),
-    chev_back: bandsAt([[0, p[0], 1]]),
-    chev: bandsAt([[0, p[4], 1], [0.2, p[3], 1]]),
+    chev_back: bandsAt([[0, p[0], 1], [0.86, p[0], 0.55]]),
+    // Chevrons brighten as they travel, so the front ones (the charge front) carry the near-white value.
+    chev: bandsAt([[0, p[3], 1], [0.45, p[4], 1], [0.86, p[4], 0.55]]),
+    kick_go: bandsAt([[0, p[0], 0]]),
+    kick: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.8]]),
+    kick_back: bandsAt([[0, p[0], 0.95], [0.45, p[0], 0.7], [0.75, p[0], 0.35]]),
     tip_back: bandsAt([[0, p[0], 1], [tl(IMPACT + 0.12), p[0], 0.7]]),
     tip: bandsAt([[0, p[3], 1], [tl(TELEGRAPH), p[4], 1], [tl(TELEGRAPH + 0.14), p[3], 1], [tl(IMPACT + 0.12), p[2], 0.75]]),
     dot_back: bandsAt([[0, p[0], 0.95], [0.75, p[0], 0.6]]),
@@ -106,6 +110,7 @@ const look = (p: Palette): Record<string, Gradient> => {
   for (const [suf] of GROW) {
     const id = (b: string) => (suf ? `${b}_${suf}` : b);
     out[id('lane_back')] = suf ? bandsAt([[0, p[0], 0.92]]) : fadeLane(p[0], 0.92);
+    out[id('lane_edge')] = suf ? bandsAt([[0, p[2], 0.95]]) : fadeLane(p[2], 0.95);
     out[id('lane')] = suf ? bandsAt([[0, p[1], 0.9]]) : fadeLane(p[1], 0.9);
   }
   return out;
@@ -129,6 +134,20 @@ const emitters: Emitter[] = [
   // The caster dot.
   em({ id: 'dot_back', lifetime: DOT_LIFE, bursts: [{ time: 0.02, count: 1 }], size: 0.44, color: [], sizeOverLifetime: dotSol }),
   em({ id: 'dot', lifetime: DOT_LIFE, bursts: [{ time: 0.02, count: 1 }], size: 0.31, color: [], sizeOverLifetime: dotSol }),
+  // The hit end: a dust ring and clean sparks kick out where the charge lands (placed by an unseen carrier).
+  em({
+    id: 'kick_go', phase: 'impact', lifetime: CL, size: 0.01, bursts: [{ time: 0.06, count: 1 }], color: [],
+    velocity: carry([L - 0.2, 0, 0], CL), subEmitters: [{ trigger: 'death', emitter: 'kick_back' }, { trigger: 'death', emitter: 'kick' }],
+  }),
+  asSub(em({
+    id: 'kick_back', lifetime: 0.32, size: 1.1, color: [], sizeOverLifetime: [[0, 0.4], [0.3, 0.9], [1, 1.15]],
+    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 3 },
+  })),
+  asSub(em({
+    id: 'kick', lifetime: [0.24, 0.32], size: [0.1, 0.13], speed: [2.4, 3.2], maxParticles: 10, space: 'world', color: [],
+    bursts: [{ time: 0, count: 8 }], shape: { type: 'circle', radius: 0.12 }, sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0]],
+    render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1, order: 4 },
+  })),
   // The charge: three big triangles race down the lane and past the end, shrinking away (dark under light).
   ...(['rush_back', 'rush'] as const).map((id, i) => em({
     id, phase: 'impact', lifetime: 0.32, maxParticles: 4, color: [], velocity: [9, 0, 0],

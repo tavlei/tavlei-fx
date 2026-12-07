@@ -1,8 +1,8 @@
 // screen/rain_lens, toon (water; basic): rain drops hitting the lens and running down, a cue for rain on the camera.
 // Round outlined drops (deep navy outline, blue body, a white core) pop onto the lens at fixed spots with a small
 // overshoot, hold, and shrink away over a few frames; a few of them run: the drop slides down with a short stretched
-// trail. Four timeslots of 1.2 s fire at the loop start and then every 1.2 s, each at its own spots, so drops are
-// always landing somewhere; everything is size 0 at both loop ends, so the first and the last frame match.
+// trail. A drop lands every 0.24 s (staggered lifetimes per kind), so the lens always holds
+// drops of mixed ages; drops outlive the loop end and a seed at t=0 puts them in the first cycle, so the loop closes.
 // Basic tier: few drops, the centre of the view stays mostly clear. Loop only; stop() lets the drops shrink away.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -21,18 +21,15 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 const flat = (c: string, a = 1): Gradient => bandsAt([[0, c, a]]);
 
-const SLOT = 1.2;
-const SLOTS = 4;
-const LOOP_END = SLOT * SLOTS;
+const LOOP_END = 4.8;
 const END = LOOP_END + 0.3;
 const CARRY = 0.05;
-/** A drop's life: it ends where the next slot starts. */
-const LIFE = SLOT - CARRY;
+/** A drop lands every GAP seconds, round the loop, so the lens always holds drops of mixed ages. */
+const GAP = 0.24;
 
 const discSize = (r: number) => (2 * r) / 0.9;
-/** Pop on, hold, shrink away over several frames (about 0.15 s): size 0 at both ends. */
-const POP: Curve = [[0, 0], [0.08, 1.25], [0.18, 1], [0.8, 1], [0.9, 0.55], [1, 0]];
-
+/** Pop on, hold, shrink away over several frames: size 0 at both ends. */
+const POP: Curve = [[0, 0], [0.08, 1.25], [0.18, 1], [0.7, 1], [0.84, 0.5], [1, 0]];
 /** Drop spots by slot, in the view plane (m from the centre; the view is about 2.19 m to an edge): [x, y, kind]. */
 type Kind = 'big' | 'small' | 'run';
 const SPOTS: [x: number, y: number, kind: Kind][][] = [
@@ -44,6 +41,8 @@ const SPOTS: [x: number, y: number, kind: Kind][][] = [
 
 const FALL: [number, number, number] = [0, -0.55, 0];
 const SIZE: Record<Kind, number> = { big: 0.17, small: 0.115, run: 0.14 };
+/** Life of a drop by kind (staggered, so drops die at different times). */
+const LIFES: Record<Kind, number> = { big: 1.3, small: 0.95, run: 1.2 };
 
 type Band = { id: string; color: string; r: number; order: number };
 /** Three concentric bands per kind: outline, body, white core (core is a small disc, brightest). */
@@ -56,37 +55,73 @@ const bands = (k: Kind): Band[] => {
   ];
 };
 
-const dropSub = (k: Kind, b: Band): Emitter => ({
-  id: `${k}_${b.id}`, sub: true, anchor: 'source', space: 'world', loop: false, maxParticles: SLOTS * 3, lifetime: LIFE,
+const dropSub = (id: string, k: Kind, b: Band, life: number, curve: Curve): Emitter => ({
+  id: `${id}_${b.id}`, sub: true, anchor: 'source', space: 'world', loop: false, maxParticles: 1, lifetime: life,
   speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, size: discSize(b.r), rotation: 0,
   ...(k === 'run' ? { velocity: FALL } : {}),
-  sizeOverLifetime: POP, colorOverLifetime: flat(b.color),
+  sizeOverLifetime: curve, colorOverLifetime: flat(b.color),
   render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: b.order },
 });
 /** The running trail: a stretched streak behind the head, an outline band under a body band (heads are the discs). */
-const trailSub = (id: string, width: number, color: string, order: number): Emitter => ({
-  id, sub: true, anchor: 'source', space: 'world', loop: false, maxParticles: SLOTS * 3, lifetime: LIFE,
+const trailSub = (id: string, width: number, color: string, order: number, life: number, curve: Curve): Emitter => ({
+  id, sub: true, anchor: 'source', space: 'world', loop: false, maxParticles: 1, lifetime: life,
   speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, size: width, rotation: 0, velocity: FALL,
-  sizeOverLifetime: POP, colorOverLifetime: flat(color),
+  sizeOverLifetime: curve, colorOverLifetime: flat(color),
   render: { mode: 'stretched', stretch: 0.5, texture: 'disc', blend: 'alpha', intensity: 1, order },
 });
 
-const subs: Emitter[] = [
-  ...(['big', 'small', 'run'] as Kind[]).flatMap((k) => bands(k).map((b) => dropSub(k, b))),
-  trailSub('run_trail_ol', discSize(SIZE.run) * 0.8, W[0], 1),
-  trailSub('run_trail', discSize(SIZE.run) * 0.55, W[2], 2),
-];
-const kindSubs = (k: Kind): string[] => [
-  ...(k === 'run' ? ['run_trail_ol', 'run_trail'] : []), ...bands(k).map((b) => `${k}_${b.id}`),
-];
+/** Every drop has its own emitters (so a seed drop can carry its own remaining curve). */
+const subsFor = (tag: string, k: Kind, life: number, curve: Curve): { ids: string[]; list: Emitter[] } => {
+  const list: Emitter[] = bands(k).map((b) => dropSub(`${tag}_${k}`, k, b, life, curve));
+  const ids = list.map((e) => e.id);
+  if (k === 'run') {
+    list.push(trailSub(`${tag}_tol`, discSize(SIZE.run) * 0.8, W[0], 1, life, curve),
+      trailSub(`${tag}_tb`, discSize(SIZE.run) * 0.55, W[2], 2, life, curve));
+    ids.push(`${tag}_tol`, `${tag}_tb`);
+  }
+  return { ids, list };
+};
 
-const carriers: Emitter[] = SPOTS.flatMap((slot, s) => slot.map(([x, y, k], i): Emitter => ({
-  id: `drop${s}_${i}`, phase: 'loop', anchor: 'source', space: 'world', loop: false, maxParticles: 1, lifetime: CARRY,
-  speed: 0, rate: 0, bursts: [{ time: s * SLOT, count: 1 }], shape: { type: 'point' }, size: 0.05,
-  velocity: carry([x, y, 0], CARRY), colorOverLifetime: bandsAt([[0, W[2], 0]]),
-  subEmitters: kindSubs(k).map((e) => ({ trigger: 'death' as const, emitter: e })),
-  render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
-})));
+const ALL: [number, number, Kind][] = SPOTS.flat();
+const N = Math.round(LOOP_END / GAP);
+const carriers: Emitter[] = [];
+const subs: Emitter[] = [];
+const addDrop = (tag: string, x: number, y: number, k: Kind, time: number, life: number, curve: Curve, loop: boolean) => {
+  const { ids, list } = subsFor(tag, k, life, curve);
+  subs.push(...list);
+  carriers.push({
+    id: `drop_${tag}`, phase: 'loop', anchor: 'source', space: 'world', loop, maxParticles: 1, lifetime: CARRY,
+    speed: 0, rate: 0, bursts: [{ time, count: 1 }], shape: { type: 'point' }, size: 0.05,
+    velocity: carry([x, y, 0], CARRY), colorOverLifetime: bandsAt([[0, W[2], 0]]),
+    subEmitters: ids.map((e) => ({ trigger: 'death' as const, emitter: e })),
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  });
+};
+const tail = (u0: number): Curve => {
+  const val = (u: number): number => {
+    for (let i = 1; i < POP.length; i++) {
+      const [t0, v0] = POP[i - 1]!;
+      const [t1, v1] = POP[i]!;
+      if (u <= t1) return v0 + ((v1 - v0) * (u - t0)) / (t1 - t0);
+    }
+    return 0;
+  };
+  const pts: [number, number][] = [[0, +val(u0).toFixed(4)]];
+  for (const [t, v] of POP) if (t > u0) pts.push([+((t - u0) / (1 - u0)).toFixed(4), v]);
+  return pts;
+};
+for (let j = 0; j < N; j++) {
+  const [x, y, k] = ALL[(j * 7) % ALL.length]!;
+  const start = 0.1 + j * GAP;
+  addDrop(`d${j}`, x, y, k, start, LIFES[k], POP, true);
+  // A drop that outlives the loop end lives on past the restart. The first cycle has no previous one, so a seed
+  // (fires once, at t=0) puts that drop there at its steady-state age.
+  const age = LOOP_END - start;
+  const rest = LIFES[k] - age;
+  if (rest > 0.15) {
+    addDrop(`s${j}`, x, k === 'run' ? y + FALL[1] * age : y, k, 0, rest, tail(age / LIFES[k]), false);
+  }
+}
 
 // Draw order (one order, back to front per band): carriers (unseen), trail outline, trail body, drop outlines,
 // drop bodies, drop cores.
