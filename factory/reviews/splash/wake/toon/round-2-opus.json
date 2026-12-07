@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:37:09.363Z",
+  "critic": "opus",
+  "fxHash": "b5b5e86031d7e82c0623ba683965e3411b77e35bc67dc79df52a31693a404178",
+  "key": {
+    "id": "splash/wake",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/wake",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Frames 2-4 the ring now grows and persists instead of popping, and the ripple rings in frames 5-10 read on both sheets with a darker blue band. Frames 10-12 the wake shrinks inward to a ring and a final small droplet; the lone speck in frame 12 is minor.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
