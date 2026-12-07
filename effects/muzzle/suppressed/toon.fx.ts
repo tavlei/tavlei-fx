@@ -27,14 +27,17 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 
 const look = ({ p, smoke: s }: { p: Palette; smoke: Smoke }): Record<string, Gradient> => ({
-    // Grey from birth (only the flash is warm), darkening and thinning.
-    // Born as a warm puff of hot gas for a frame, then grey.
-    smoke: bandsAt([[0, p[3], 0.95], [0.1, s[2], 0.9], [0.4, s[1], 0.75], [0.72, s[0], 0.45]]),
-    // Shade under the puff: the same puffs a little lower and darker, so the cloud reads two-tone (lit top, shade).
-    smoke_shade: bandsAt([[0, p[2], 0.9], [0.1, s[1], 0.85], [0.4, s[0], 0.7], [0.72, s[0], 0.4]]),
+    // Two flat bands: a warm puff of hot gas for a frame, then the lit grey. Full alpha always: the puff leaves by shrinking.
+    smoke: bandsAt([[0, p[3], 1], [0.1, s[2], 1]]),
+    // Shade under the puff: the same puff a little lower, one band darker, so the cloud reads two-tone (lit top, shade).
+    smoke_shade: bandsAt([[0, p[2], 1], [0.1, s[1], 1]]),
+    smoke_outline: bandsAt([[0, p[0], 1]]),
+    smoke_shade_outline: bandsAt([[0, p[0], 1]]),
+    vent: bandsAt([[0, s[2], 1], [0.5, s[1], 1]]),
+    vent2: bandsAt([[0, s[2], 1], [0.5, s[1], 1]]),
     flecks: bandsAt([[0, p[4], 1], [0.45, p[3], 1], [0.8, p[2], 1]]),
-    // Late residue: a thin pale thread of smoke left hanging at the barrel.
-    linger: bandsAt([[0, s[2], 0.5], [0.45, s[1], 0.35], [0.75, s[1], 0.18]]),
+    // Late residue: a small puff left hanging at the barrel; shrinks out by frame 11.
+    linger: bandsAt([[0, s[1], 1]]),
     pip_outline: bandsAt([[0, p[0], 1]]),
     pip: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
 });
@@ -50,30 +53,48 @@ const emitters: Emitter[] = [
   {
     // Residue: two small faint puffs leaking out late and rising slowly, so the last frames hold a thin wisp.
     id: 'linger', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 2,
-    lifetime: [0.38, 0.42], speed: [0.05, 0.1], size: [0.26, 0.3],
+    lifetime: [0.3, 0.32], speed: [0.05, 0.1], size: [0.26, 0.3],
     bursts: [0.1, 0.14].map((time) => ({ time, count: 1 })),
     rotation: [0, 360], shape: { type: 'sphere', radius: 0.03 }, space: 'local', velocity: [0.5, 0.7, 0],
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.3]],
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1], [0.6, 1.1], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'smoke_shade', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 4,
-    lifetime: [0.3, 0.36], speed: [0.1, 0.25], size: [0.5, 0.58],
-    bursts: [0.005, 0.025, 0.05, 0.075].map((time) => ({ time, count: 1 })),
-    rotation: [0, 360], shape: { type: 'sphere', radius: 0.05 }, space: 'local', velocity: [1.5, 0.15, 0],
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.35], [0.25, 1], [0.7, 1.2], [1, 0.8]],
+    // Suppressor cue: tiny gas puffs vent sideways out of the can (up and down across the aim), low and faint.
+    id: 'vent', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 2,
+    lifetime: [0.2, 0.26], speed: [0.1, 0.2], size: [0.2, 0.24],
+    bursts: [0.03, 0.06].map((time) => ({ time, count: 1 })),
+    rotation: [0, 360], shape: { type: 'sphere', radius: 0.03 }, space: 'local', velocity: [0.3, 1.1, 0],
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1], [0.6, 1.05], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
-    // The hero: a small quick puff of flat lobed smoke leaking out of the barrel tip, drifting forward and up,
-    // swelling a little and thinning out.
-    id: 'smoke', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 4,
-    lifetime: [0.3, 0.36], speed: [0.1, 0.25], size: [0.46, 0.54],
-    bursts: [0.005, 0.025, 0.05, 0.075].map((time) => ({ time, count: 1 })),
-    rotation: [0, 360], shape: { type: 'sphere', radius: 0.05 }, space: 'local', velocity: [1.6, 0.5, 0],
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.35], [0.25, 1], [0.7, 1.2], [1, 0.8]],
+    // Second side vent, the other way.
+    id: 'vent2', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 2,
+    lifetime: [0.2, 0.26], speed: [0.1, 0.2], size: [0.2, 0.24],
+    bursts: [0.03, 0.06].map((time) => ({ time, count: 1 })),
+    rotation: [0, 360], shape: { type: 'sphere', radius: 0.03 }, space: 'local', velocity: [0.3, -1.1, 0],
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1], [0.6, 1.05], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
+  ...(['smoke_shade', 'smoke'] as const).flatMap((k): Emitter[] => {
+    const shade = k === 'smoke_shade';
+    // The hero: a small quick puff of flat smoke leaking out of the barrel tip, drifting forward and up, swelling a
+    // little, then shrinking to nothing by frame 11. Deterministic (point, fixed life) so the outline shell fits it.
+    const base = {
+      phase: 'impact' as const, ...at, loop: false, rate: 0, maxParticles: 4, lifetime: 0.4, speed: 0.17,
+      bursts: [0.005, 0.025, 0.05, 0.075].map((time) => ({ time, count: 1 })), rotation: 0,
+      shape: { type: 'point' as const }, space: 'local' as const, velocity: (shade ? [1.5, 0.15, 0] : [1.6, 0.5, 0]) as [number, number, number],
+      colorOverLifetime: [] as Gradient,
+    };
+    const sz = shade ? 0.54 : 0.5;
+    const curve: [number, number][] = [[0, 0.35], [0.2, 1], [0.55, 1.15], [1, 0]];
+    const render = { mode: 'billboard' as const, texture: 'puff', blend: 'alpha' as const, intensity: 1 };
+    return [
+      { ...base, id: `${k}_outline`, size: sz * 1.22, sizeOverLifetime: curve, render: { ...render, order: -1 } },
+      { ...base, id: k, size: sz, sizeOverLifetime: curve, render },
+    ];
+  }),
   {
     // Flecks: three tiny hot flecks spat forward out of the can, arcing down (no outline: sparks).
     id: 'flecks', phase: 'impact', ...at, loop: false, rate: 0, maxParticles: 3, bursts: [{ time: 0.005, count: 3 }],
@@ -82,18 +103,17 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.03, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
-    // Flash: a tiny forward slit (tapered streak along the aim, head forward) at the barrel tip, outlined, near-white
-    // for one frame then dull amber, gone in two.
+    // Flash: a bold small star at the barrel tip, outlined, near-white core for two frames then dull amber; smaller than the musket's.
     id: 'pip_outline', phase: 'impact', ...at, ...once(),
-    lifetime: 0.09, size: 0.62, velocity: [0.8, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.1, size: 1.05, rotation: 0, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.7], [0.3, 1.1], [1, 0.45]],
-    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
   },
   {
     id: 'pip', phase: 'impact', ...at, ...once(),
-    lifetime: 0.09, size: 0.52, velocity: [0.8, 0, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    lifetime: 0.1, size: 0.78, rotation: 0, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.7], [0.3, 1.1], [1, 0.45]],
-    render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
   },
 ];
 

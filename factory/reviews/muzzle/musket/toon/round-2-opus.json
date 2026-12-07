@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T01:21:48.358Z",
+  "at": "2026-12-07T14:47:29.462Z",
   "critic": "opus",
-  "fxHash": "51899951f35af8f5394b25072af31039d40b52511e71b5fe56e0482cda461f13",
+  "fxHash": "3f6aa4935a332524a84c6d2640c9e1389494bf61758180c6330e21acc94f6fc3",
   "key": {
     "id": "muzzle/musket",
     "style": "toon"
@@ -10,39 +10,23 @@
   "model": "opus",
   "result": {
     "effect_id": "muzzle/musket",
-    "fixes": [
-      {
-        "change": "Darken the inner smoke band in f2-f5 to mid grey so nothing after f1 is as bright as the flash",
-        "criterion": "value_colour",
-        "layer": "smoke"
-      },
-      {
-        "change": "Hold the flash 2 frames (f1-f2) with a scale pop, so the shot is not one frame against 11 of smoke",
-        "criterion": "timing_weight",
-        "layer": "flash"
-      },
-      {
-        "change": "Thin the black cap on the tongue tip so it does not read as a heavy blot on light (f1)",
-        "criterion": "style_fidelity",
-        "layer": "flash"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6.8,
-    "notes": "The badge is gone and f1 now reads as a forward tongue with a lobed orange flash, with sparks thrown forward (f2-f4). But the flash lasts one frame, and the smoke core in f2-f5 is a pale blue-white that is as bright as the f1 flash, so the outro rivals the primary. The smoke still grows to fill most of the frame by f9-f11; the black cap on the tongue tip is heavy on the light bg (f1).",
+    "mean": 7.3,
+    "notes": "Frames 1-2 give a bold flash cone and a flat-banded fire burst with no soft glow, then sparks in frames 3-4. The smoke is now one lobed outlined cloud in 2 grey bands that grows in frames 3-9 and breaks into small outlined puffs in frame 11, clean on both sheets.",
     "round": 2,
     "scores": {
       "layering_richness": 7,
-      "readability": 7,
-      "style_fidelity": 7,
+      "readability": 8,
+      "style_fidelity": 8,
       "technical": 7,
       "timing_weight": 7,
-      "value_colour": 6
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
       {
-        "check": "<= 4 colour bands",
+        "check": "toon <= 4 colour bands",
         "ok": true
       },
       {
@@ -62,15 +46,15 @@
         "ok": true
       },
       {
-        "check": "all: intensity tier fits gameplay impact",
-        "ok": false
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
       },
       {
-        "check": "all: desaturated, primary still brightest",
-        "ok": false
+        "check": "primary brightest when desaturated",
+        "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 2
 }

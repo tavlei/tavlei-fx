@@ -1,5 +1,5 @@
 // cone/steam_jet, toon (water; damage tier): a pressurised white steam blast in a widening wedge that curls up at the
-// end. Intro: a pale puff pops at the nozzle and the first billows shoot out. Loop: a near-white jet core (the brightest
+// end. Intro: the jet is already in flight at the first frame (seeded core and billows). Loop: a near-white jet core (the brightest
 // value) blasts out of the nozzle inside a stream of white steam billows edged in a dark water-blue band; the billows
 // grow as they rush forward, so the stream widens into a clear wedge. At the reach the steam slows and curls: lobed
 // curl puffs bloom with a scale pop and roll up, each with a white crescent curl line on a dark backing, while a few
@@ -100,6 +100,22 @@ const seeded = (list: Emitter[]): Emitter[] => {
       subEmitters: subs.map((e) => ({ trigger: 'death' as const, emitter: e.id })), render: puff(),
     }), ...subs);
   });
+  // The jet core already in flight: needle streaks along the first part of the jet, so frame 1 has its core.
+  const jet = byId['jet']!;
+  const JET_V = 5.4;
+  const JET_L = 0.19;
+  ([[0.2, 0], [0.45, 0], [0.7, 0]] as [number, number][]).forEach(([f], k) => {
+    const sub = em({
+      id: `jet_seed${k}`, sub: true, maxParticles: 2, bursts: [{ time: 0, count: 1 }], lifetime: JET_L * (1 - f),
+      size: jet.size, velocity: [JET_V, 0, 0], sizeOverLifetime: tailCurve(jet.sizeOverLifetime!, f),
+      colorOverLifetime: tailGrad(jet.colorOverLifetime, f), render: jet.render,
+    });
+    out.push(em({
+      id: `jseed${k}`, phase: 'intro', maxParticles: 1, bursts: [{ time: 0, count: 1 }], lifetime: CL, size: 0.01,
+      velocity: carry([JET_V * JET_L * f - JET_V * CL, 0, 0], CL), colorOverLifetime: bandsAt([[0, '#ffffff', 0]]),
+      subEmitters: [{ trigger: 'death' as const, emitter: sub.id }], render: puff(),
+    }), sub);
+  });
   // A curl already blooming at the reach.
   out.push(em({
     id: 'seed_curl', phase: 'intro', maxParticles: 1, bursts: [{ time: 0, count: 1 }], lifetime: CL, size: 0.01,
@@ -161,15 +177,6 @@ const build = (p: Palette): Emitter[] => seeded(withOutro(withIntro([
     velocity: [2.4, 0.7, 0], gravity: 7, sizeOverLifetime: [[0, 0.4], [0.15, 1.1], [0.8, 1], [1, 0]],
     colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
     render: { mode: 'stretched', stretch: 0.03, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
-  }),
-  // Intro: a pale puff pops at the nozzle with overshoot as the first billows leave.
-  em({
-    id: 'pop_back', phase: 'intro', maxParticles: 1, bursts: [{ time: 0, count: 1 }], lifetime: 0.24, size: 0.9, rotation: 20,
-    velocity: [1.6, 0, 0], colorOverLifetime: bandsAt([[0, p[1], 1]]), sizeOverLifetime: [[0, 0.3], [0.3, 1.15], [0.6, 0.85], [1, 0]], render: puff(1),
-  }),
-  em({
-    id: 'pop', phase: 'intro', maxParticles: 1, bursts: [{ time: 0, count: 1 }], lifetime: 0.24, size: 0.72, rotation: 20,
-    velocity: [1.6, 0, 0], colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]), sizeOverLifetime: [[0, 0.3], [0.3, 1.15], [0.6, 0.85], [1, 0]], render: puff(1),
   }),
   // Outro: the jet cuts off; a last few cooling billows roll on forward and up.
   em({

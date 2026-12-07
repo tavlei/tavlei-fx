@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:43:24.511Z",
+  "critic": "opus",
+  "fxHash": "66a9b8ffdd8341e4ed0ba7070f361d734caf51340ee750f701e37b09c975548a",
+  "key": {
+    "id": "slash/wave",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/wave",
+    "fixes": [
+      {
+        "change": "The cone trail behind the crescent (frames 3-4) is as saturated and opaque as the crescent and nearly as wide, so the shape reads as a mushroom or arrowhead: drop its value and saturation one band below the crescent, halve its height and taper it to a point.",
+        "criterion": "value_colour",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The ghost copy and the detached bars are fixed; the crescent now drags a banded cone (frames 3-4). The cone competes with the crescent in value and size, so frames 3-4 read as a mushroom or arrowhead rather than a wave. Split, flash and dust frames 5-12 stay clean on both backgrounds.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

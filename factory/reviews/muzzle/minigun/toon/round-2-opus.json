@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T01:21:44.231Z",
+  "at": "2026-12-07T14:47:27.923Z",
   "critic": "opus",
-  "fxHash": "bf53f644b9be32144baf2cbaed10785aa600a31953690654eef80ca48766efab",
+  "fxHash": "a02cf203af64b896e67fa08484f08f73015ba1fb428a9bbf661cb0b52142f7e5",
   "key": {
     "id": "muzzle/minigun",
     "style": "toon"
@@ -10,34 +10,23 @@
   "model": "opus",
   "result": {
     "effect_id": "muzzle/minigun",
-    "fixes": [
-      {
-        "change": "Keep the smoke bank the same size and placement at f12 and f1 (constant emission with random start offsets) so the seam is invisible",
-        "criterion": "technical",
-        "layer": "smoke"
-      },
-      {
-        "change": "Add a short forward tongue or side cross on alternate shots so it is not one repeated star",
-        "criterion": "layering_richness",
-        "layer": "flash"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6.8,
-    "notes": "Big improvement: flash, casings and smoke run in every frame and the star changes size per shot (f3 small, f4 and f7 large). But the smoke is not one steady bank: it is a compact cloud behind the star in f1-f3, a trail to the right in f5-f11 and a wide spread in f12, so the loop still jumps visibly from f12 to f1. The flash is the same plain four-point star in every frame, with only a thin tracer.",
+    "mean": 7,
+    "notes": "The smoke is now lobed puffs in 2 flat grey bands with a dark outline that holds on both sheets, and its size stays steady across frames 12-1 so the loop no longer dips. Alternating star flashes, a short tracer and orange casing flecks (frames 3-12) read as rapid fire.",
     "round": 2,
     "scores": {
       "layering_richness": 7,
       "readability": 7,
       "style_fidelity": 7,
-      "technical": 6,
+      "technical": 7,
       "timing_weight": 7,
       "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
       {
-        "check": "<= 4 colour bands",
+        "check": "toon <= 4 colour bands",
         "ok": true
       },
       {
@@ -57,15 +46,15 @@
         "ok": true
       },
       {
-        "check": "all: intensity tier fits gameplay impact",
+        "check": "idle/basic does not out-shine damage",
         "ok": true
       },
       {
-        "check": "all: desaturated, primary still brightest",
+        "check": "primary brightest when desaturated",
         "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 2
 }

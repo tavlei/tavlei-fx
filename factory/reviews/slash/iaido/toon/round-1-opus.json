@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-06T23:13:45.661Z",
+  "at": "2026-12-07T14:19:49.532Z",
   "critic": "opus",
-  "fxHash": "aa8717fb0a50117274b12461875427f0c33266c1ee967993042f9cb321611c32",
+  "fxHash": "add7c00bf95bea8fd3353f853c4f0e83e90e05c0ce516d2e6dbd3635de613437",
   "key": {
     "id": "slash/iaido",
     "style": "toon"
@@ -12,32 +12,37 @@
     "effect_id": "slash/iaido",
     "fixes": [
       {
-        "change": "Replace the fat outlined ellipse lens of frames 4-5 with a thin tapered sliver (height about 1/3 of now, pointed ends, no closed dark outer ring) so it reads as a cut, not a plate.",
-        "criterion": "style_fidelity",
-        "layer": "mesh_shape"
+        "change": "The cut line in frames 2-3 and 5-10 is a hairline about 2 px tall; make it a tapered blade 3-4 times thicker with 2-3 hard bands (near-white core), so the slash reads before the frame 4 flash.",
+        "criterion": "readability",
+        "layer": "cut line"
       },
       {
-        "change": "Put the 1-2 frame flash on the cut line itself at frame 4 (long thin white streak across the lens) instead of a separate star sitting on the plate edge.",
+        "change": "Frames 9-12 the dust breaks into small separate puffs that fade to pale ghosts on the light sheet; shrink them as a group and end by frame 11 instead of thinning alpha.",
+        "criterion": "technical",
+        "layer": "dust"
+      },
+      {
+        "change": "The frame 4 flash is strong; add a 1-frame crescent or short trail along the cut in frame 5 so the impact and the dust connect.",
         "criterion": "layering_richness",
         "layer": "flash"
       }
     ],
     "light_bg_ok": true,
-    "mean": 6.8,
-    "notes": "Draw-cut reads well: anticipation glint frame 1, thin cut line frames 2-3, sparks and lobed dust frames 5-12 on both backgrounds. The lens at frames 4-5 is a closed oval with a dark rim and reads as a plate or platter, not a slash. Lightning element adds zigzags frames 4-5 and is not worse than physical.",
+    "mean": 6.7,
+    "notes": "Frame 1 glint, frames 2-3 a hairline cut and a strong bold flash in frame 4, then debris and dust (frames 5-9). The cut line is too thin to read in frames 2-3 and 5-10, and the dust fades to pale ghosts on the light sheet in frames 10-12.",
     "round": 1,
     "scores": {
       "layering_richness": 7,
-      "readability": 7,
-      "style_fidelity": 6,
-      "technical": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
       "timing_weight": 7,
       "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
       {
-        "check": "<= 4 colour bands",
+        "check": "toon <= 4 colour bands",
         "ok": true
       },
       {
@@ -54,6 +59,14 @@
       },
       {
         "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
         "ok": true
       }
     ],
