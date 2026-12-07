@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.601Z",
+  "critic": "opus",
+  "fxHash": "0664b9dbcee1ed04ceb27a245d15ee3387788201db79b5fd38724d3ba66030d6",
+  "key": {
+    "id": "impact/critical",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/critical",
+    "fixes": [
+      {
+        "change": "Scale up the impact and its flash; for a critical hit it is small and the flash lasts 1 frame (f2)",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Keep the dust cloud anchored at the contact point instead of drifting right across the frame (f4-f11)",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Warm the flash and sparks slightly so the hit has a hot contact point above the grey dust",
+        "criterion": "value_colour",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "A directional streak (f1) hits with a short white flash (f2), then sparks, rock debris and grey dust fly to the right (f3-f7) and the dust fades by f11; the layering is natural. For a critical hit it is small and muted, the flash is one frame, and the dust drifts across the frame.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

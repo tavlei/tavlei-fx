@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.683Z",
+  "critic": "opus",
+  "fxHash": "d65cd2ce63b939f07a1f95d584996cd9c7fc411ca094b4012957d92206483b4d",
+  "key": {
+    "id": "smoke_cloud/column",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/column",
+    "fixes": [
+      {
+        "change": "Soften the flat horizontal cut at the base of the column (f7-f11); it reads as a sprite edge, not a depth fade",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add thinner wisps that break off the column top and drift with the wind",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "Let the column keep rising and tapering instead of swelling into one wide mass (f8-f10)",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "A grey smoke column rises from a few dark puffs (f1-f3), swells and curls (f4-f10) and fades by f12; the smoke is soft and lit and reads clearly, also as a dark mass on the light bg. Its base ends in a flat horizontal cut (f7-f11), and it is mostly one mass with no breakaway wisps.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

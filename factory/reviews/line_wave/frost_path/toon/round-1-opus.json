@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:58:11.497Z",
+  "critic": "opus",
+  "fxHash": "79aa0d906995db9617c9399b31ab78a846fee6d5218fb723cfb20eda0c6f704a",
+  "key": {
+    "id": "line_wave/frost_path",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "line_wave/frost_path",
+    "fixes": [
+      {
+        "change": "The ground frost left behind in frames 8-12 becomes grey-black soot blobs on the light sheet and murky soft blobs on dark; recolour it to pale ice blue with a darker blue outline band, 2 hard bands, no soft edges.",
+        "criterion": "value_colour",
+        "layer": "frost residue / mist"
+      },
+      {
+        "change": "The big end crystal goes from full height in frame 10 to a faint stub in frame 11; sink or shatter it over 2-3 frames (scale Y down plus a few ice shards) instead of dropping it in one step.",
+        "criterion": "technical",
+        "layer": "end crystal cluster"
+      },
+      {
+        "change": "Use flat-banded alpha puffs for the residue (as in the spike outlines), not the soft overlapping blobs visible in frames 10-12.",
+        "criterion": "style_fidelity",
+        "layer": "frost residue"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "Frames 2-9 are strong: a travelling flash, a fence of outlined ice spikes and a big end crystal with a ring. Frames 10-12 the residue reads as grey smudgy smoke on the light sheet and soft blobs on dark, and the end crystal drops out between frames 10 and 11.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

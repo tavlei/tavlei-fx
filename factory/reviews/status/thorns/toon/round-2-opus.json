@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:37:23.495Z",
+  "critic": "opus",
+  "fxHash": "4276b94f52711d5f5ae740e8ce77f68d3975a792fd64a7fc02c3d5547224fe65",
+  "key": {
+    "id": "status/thorns",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/thorns",
+    "fixes": [
+      {
+        "change": "Frame 1 pops a large star in a ring, off-centre to the upper right of the vine, for one frame at the loop seam; remove it from the loop or make it a small glint at a thorn tip that grows and fades over 2-3 frames.",
+        "criterion": "technical",
+        "layer": "flash ring (star in ring)"
+      },
+      {
+        "change": "Frames 3-12 are near-identical; give the thorns a staggered twitch or extend-retract pulse (one or two thorns per frame on twos) so the status feels alive without the flash.",
+        "criterion": "timing_weight",
+        "layer": "thorns"
+      },
+      {
+        "change": "The body interior is busy with thin dark streaks (frames 2-12); reduce it to 2-3 clean bands so the pale thorns read as the brightest part.",
+        "criterion": "value_colour",
+        "layer": "vine body"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The vine is now one solid tapered silhouette with thorns that holds across the loop on both sheets. Frame 1 still pops a large off-centre star in a ring for one frame, frames 3-12 are nearly static, and the body has noisy thin streaks.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
