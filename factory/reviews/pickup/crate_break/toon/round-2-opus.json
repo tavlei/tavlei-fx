@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:59:01.565Z",
+  "critic": "opus",
+  "fxHash": "3c6068283c3e31109242e329f59e8ef4e650a659e9a1134ba83c4ff2c45a7fe9",
+  "key": {
+    "id": "pickup/crate_break",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/crate_break",
+    "fixes": [
+      {
+        "change": "add gravity and spin to the planks; in frames 5-8 they hang in the same spots and drift sideways instead of falling",
+        "criterion": "timing_weight",
+        "layer": "debris"
+      },
+      {
+        "change": "give each plank a 2-band light/dark split and dark edge; now single flat tones (frames 3-9)",
+        "criterion": "style_fidelity",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Planks, ring (3) and dust now read as a breaking crate. The planks float in place across frames 5-8 with no fall, so the break has no weight; they are single-tone rectangles. Dust clears by frame 12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -33,8 +33,8 @@ jobs:
       id: explosion/gas
       style: toon
     renderedHash: 53699db111bc685e820c06cfa76e805ff26b6cb9fbc6768847c3282799cb8e41
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - explosion/underwater:water:toon:damage
     checks:
@@ -65,8 +65,8 @@ jobs:
       id: explosion/underwater
       style: toon
     renderedHash: d38b2aa8253d5600eeeacdb26c92c5763efbf8cdb84cbacf43e2df6deb274d93
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - projectile/boulder:earth:toon:damage
     checks:
@@ -97,8 +97,8 @@ jobs:
       id: projectile/boulder
       style: toon
     renderedHash: 1703a3986e4416e8290151b87c44925a8ff973ff68ba4b6a41438d1ade5532b8
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - beam/cutting:fire:toon:damage
     checks:
@@ -129,8 +129,8 @@ jobs:
       id: beam/cutting
       style: toon
     renderedHash: 480a9748b305b7bc0229bb04f941cc52ae466575dc5d086310cab36fb4f31eb3
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - beam/sweep:fire:toon:damage
       - beam/sweep:tech:toon:damage
@@ -162,8 +162,8 @@ jobs:
       id: beam/sweep
       style: toon
     renderedHash: 9b81c0e38d8ed5c1b06e0d5bcf4515519e9ee545771daf363dc7bf62e8616af8
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - aoe/firestorm:fire:toon:game_changer
     checks:
@@ -194,8 +194,8 @@ jobs:
       id: aoe/firestorm
       style: toon
     renderedHash: 2e098443a94e2a50cad74492fd37f9cda672e2598aebcc226b6a4dae05d81867
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - pickup/ammo:physical:toon:idle
     checks:
@@ -226,8 +226,8 @@ jobs:
       id: pickup/ammo
       style: toon
     renderedHash: cc36fa0f84ad217d960b7289267ea5c471ffaddaddb7f11a7c6a2d94ef88475c
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - pickup/crate_break:physical:toon:basic
     checks:
@@ -258,8 +258,8 @@ jobs:
       id: pickup/crate_break
       style: toon
     renderedHash: 3c6068283c3e31109242e329f59e8ef4e650a659e9a1134ba83c4ff2c45a7fe9
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - muzzle/plasma:lightning:toon:basic
       - muzzle/plasma:tech:toon:basic
@@ -291,8 +291,8 @@ jobs:
       id: muzzle/plasma
       style: toon
     renderedHash: 8e06acfddb25f7e22784d8a5b39e593969ff9e2af2b77b5951e893ba41f520ef
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - shield/recharge:lightning:toon:defensive
       - shield/recharge:tech:toon:defensive
@@ -324,7 +324,7 @@ jobs:
       id: shield/recharge
       style: toon
     renderedHash: 55d30a06ddf460b23a880af13bdd0f10c4d14033a427ad41b003c5146ce11a37
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
 localFilter: on
 style: toon
