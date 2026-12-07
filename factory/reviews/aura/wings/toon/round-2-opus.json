@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:46:02.128Z",
+  "critic": "opus",
+  "fxHash": "b0ce5a6eaea893202497d94b5f63e84a91d814d4ba053ccd374b72bbd1f22004",
+  "key": {
+    "id": "aura/wings",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/wings",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Clear flaming wings with a real flap: raised at f1-f3, sweeping down through f4-f5 and flat at f6-f8, back up by f12, so the loop closes on the f12->f1 seam. A near-white inner band now runs along each feather and the wings stay solid orange on the light bg (light f1-f12). Minor: the downstroke holds flat for three frames (f6-f8), so the beat lingers at the bottom.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

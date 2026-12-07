@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:46:03.100Z",
+  "critic": "opus",
+  "fxHash": "9d4dd7e340a199de3489b2e617a5dbd81e61ce9aebfdd769d3077aa55d129443",
+  "key": {
+    "id": "spawn/drop_pod",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "spawn/drop_pod",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Good beat: telegraph ring (f1), falling pod with trail (f2), a large white impact star at f3 as the brightest frame, then dust ring and a spiky scorch decal (f5-f9) that fade by f11. The pod now stays through f6 and fades instead of popping. Minor: the scorch decal is near-black red that barely shows on dark (f7-f9), and the star repeats in three frames (f3-f5), so the hit lingers a beat.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

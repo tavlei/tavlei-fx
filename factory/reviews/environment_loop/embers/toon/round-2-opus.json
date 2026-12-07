@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:46:04.987Z",
+  "critic": "opus",
+  "fxHash": "e9209c647e40eaac17ac6e6d8a225debe532d97c52305d58c2f0e86724b9772f",
+  "key": {
+    "id": "environment_loop/embers",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/embers",
+    "fixes": [
+      {
+        "change": "Make the bed mostly dark charcoal with bright orange-to-white seams and spots that pulse; now it is a flat maroon fill with tiny hot specks, so the hottest value is in the sparks above, not the bed (f1-f12)",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "On the light bg the bed reads as a pale mauve disc with grey chunks (light f1-f12); cut the maroon fill so only the charcoal chunks and glowing seams remain",
+        "criterion": "readability",
+        "layer": "decal"
+      },
+      {
+        "change": "Give the grey chunks hard lit edges (a 2-band step), instead of flat grey shapes with no top light (f1-f12)",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "The sparks now rise well, with steady trails of yellow and white specks and grey puffs, and the seam f12->f1 is clean (f1-f12). But the bed is still an opaque dull maroon blob with flat grey chunks and only tiny hot specks, so nothing on the ground glows (f1-f12). On the light bg it becomes a pale mauve stain (light f1-f12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -67,8 +67,8 @@ jobs:
       id: aura/rage
       style: toon
     renderedHash: 865351af3fc660bfa358e2325c2431e5733d657e0a944f258e6f483dcd1f285f
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - aura/steam:fire:toon:defensive
       - aura/steam:water:toon:defensive
@@ -100,8 +100,8 @@ jobs:
       id: aura/steam
       style: toon
     renderedHash: cf11617a6ed381fd72c8cace53fca4c4d47b0dfeb7ee9845f79d7961b7a6803d
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - aura/wings:fire:toon:defensive
       - aura/wings:holy:toon:defensive
@@ -133,8 +133,8 @@ jobs:
       id: aura/wings
       style: toon
     renderedHash: b0ce5a6eaea893202497d94b5f63e84a91d814d4ba053ccd374b72bbd1f22004
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - spawn/drop_pod:fire:toon:basic
       - spawn/drop_pod:tech:toon:basic
@@ -166,8 +166,8 @@ jobs:
       id: spawn/drop_pod
       style: toon
     renderedHash: 9d4dd7e340a199de3489b2e617a5dbd81e61ce9aebfdd769d3077aa55d129443
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - death/melt:fire:toon:basic
       - death/melt:poison:toon:basic
@@ -199,8 +199,8 @@ jobs:
       id: death/melt
       style: toon
     renderedHash: c43bc85631676d02bd7dbf4e3ddf41b6f805dfc6ca745640a6b1ff315dd00329
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - environment_loop/burning_wreck:fire:toon:idle
     checks:
@@ -263,8 +263,8 @@ jobs:
       id: environment_loop/embers
       style: toon
     renderedHash: e9209c647e40eaac17ac6e6d8a225debe532d97c52305d58c2f0e86724b9772f
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - environment_loop/lava_flow:fire:toon:idle
     checks:
@@ -295,8 +295,8 @@ jobs:
       id: environment_loop/lava_flow
       style: toon
     renderedHash: 472676c99ea893fa7993a043929ee57f26d7a26a6b9a28b37d1ba3feb86cf5be
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - smoke_cloud/signal:fire:toon:basic
       - smoke_cloud/signal:neutral:toon:basic
