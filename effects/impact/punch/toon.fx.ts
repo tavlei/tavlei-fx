@@ -1,5 +1,5 @@
-// impact/punch, toon: a basic fist hit. On frame 1 a round burst pops at the contact: a dark-outlined lobed puff with a
-// warm body and a cream core (the brightest value), squashed wide and then springing tall. A small hard ring snaps out
+// impact/punch, toon: a basic fist hit. On frame 1 a spiky six-ray burst pops at the contact: a dark outline burst, a
+// warm body and a white round core (the brightest value), squashed wide and then springing tall. A small hard ring snaps out
 // behind it, a handful of short thick speed lines shoot out radially, and two dust puffs (each on a darker shell) are
 // pushed back away from the hit and shrink out. Light-background read: every layer sits on a dark outline band; nothing
 // is additive. Numbers are art, tuned by eye on the factory renders; none is a target.
@@ -36,9 +36,9 @@ const DUST: [[number, number, number], number, number][] = [
 const build = (p: Palette): Emitter[] => [
   ...DUST.flatMap(([v, s, t], i) => [
     em({
-      id: `dust${i}_shell`, phase: 'impact', lifetime: 0.32, size: s * 1.18, bursts: [{ time: t, count: 1 }], velocity: v,
+      id: `dust${i}_shell`, phase: 'impact', lifetime: 0.32, size: s * 1.32, bursts: [{ time: t, count: 1 }], velocity: v,
       rotation: [i * 50, i * 50],
-      colorOverLifetime: bandsAt([[0, p[0], 0.9], [0.6, p[0], 0.75]]),
+      colorOverLifetime: bandsAt([[0, p[0], 1]]),
       sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.6, 1], [1, 0.1]],
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
     }),
@@ -64,30 +64,30 @@ const build = (p: Palette): Emitter[] => [
   }),
   // Speed lines: short thick dashes thrown out radially, shrinking out fast.
   em({
-    id: 'lines', phase: 'impact', lifetime: [0.11, 0.13], size: [0.17, 0.2], speed: [5, 6], maxParticles: 8,
+    id: 'lines', phase: 'impact', lifetime: [0.11, 0.13], size: [0.24, 0.28], speed: [5, 6], maxParticles: 8,
     bursts: [{ time: 0, count: 6 }], shape: { type: 'circle', radius: 0.3 },
     colorOverLifetime: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 1]]),
-    sizeOverLifetime: [[0, 1], [0.6, 0.9], [1, 0.3]],
+    sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0.45]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
   }),
-  // The fist burst: outline, warm body, cream core; squash then stretch.
+  // The fist burst: a spiky six-ray burst on a dark outline burst, a white core; squash then stretch.
   em({
-    id: 'burst_back', phase: 'impact', lifetime: 0.2, size: 0.95,
-    colorOverLifetime: bandsAt([[0, p[0], 1], [0.6, p[0], 0.85]]),
+    id: 'burst_back', phase: 'impact', lifetime: 0.2, size: 1.2, rotation: [10, 10],
+    colorOverLifetime: bandsAt([[0, p[0], 1], [0.6, p[0], 0.9]]),
     sizeOverLifetime: SQUASH,
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
   }),
   em({
-    id: 'burst', phase: 'impact', lifetime: 0.19, size: 0.82,
+    id: 'burst', phase: 'impact', lifetime: 0.19, size: 1.0, rotation: [10, 10],
     colorOverLifetime: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.7, p[1], 1]]),
     sizeOverLifetime: SQUASH,
-    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
   }),
   em({
-    id: 'core', phase: 'impact', lifetime: 0.13, size: 0.46,
+    id: 'core', phase: 'impact', lifetime: 0.13, size: 0.4,
     colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.35, p[4], 1], [0.7, p[3], 1]]),
     sizeOverLifetime: SQUASH,
-    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   }),
 ];
 

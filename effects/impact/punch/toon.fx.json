@@ -48,12 +48,12 @@
             "t": 0.6
           },
           {
-            "a": 0.85,
+            "a": 0.9,
             "color": "#2a2420",
             "t": 0.6
           },
           {
-            "a": 0.85,
+            "a": 0.9,
             "color": "#2a2420",
             "t": 1
           }
@@ -114,22 +114,12 @@
         ],
         "dust0_shell": [
           {
-            "a": 0.9,
+            "a": 1,
             "color": "#2a2420",
             "t": 0
           },
           {
-            "a": 0.9,
-            "color": "#2a2420",
-            "t": 0.6
-          },
-          {
-            "a": 0.75,
-            "color": "#2a2420",
-            "t": 0.6
-          },
-          {
-            "a": 0.75,
+            "a": 1,
             "color": "#2a2420",
             "t": 1
           }
@@ -158,22 +148,12 @@
         ],
         "dust1_shell": [
           {
-            "a": 0.9,
+            "a": 1,
             "color": "#2a2420",
             "t": 0
           },
           {
-            "a": 0.9,
-            "color": "#2a2420",
-            "t": 0.6
-          },
-          {
-            "a": 0.75,
-            "color": "#2a2420",
-            "t": 0.6
-          },
-          {
-            "a": 0.75,
+            "a": 1,
             "color": "#2a2420",
             "t": 1
           }
@@ -278,22 +258,12 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.9,
+          "a": 1,
           "color": "#2a2420",
           "t": 0
         },
         {
-          "a": 0.9,
-          "color": "#2a2420",
-          "t": 0.6
-        },
-        {
-          "a": 0.75,
-          "color": "#2a2420",
-          "t": 0.6
-        },
-        {
-          "a": 0.75,
+          "a": 1,
           "color": "#2a2420",
           "t": 1
         }
@@ -318,7 +288,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.49559999999999993,
+      "size": 0.5544,
       "sizeOverLifetime": [
         [
           0,
@@ -432,22 +402,12 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.9,
+          "a": 1,
           "color": "#2a2420",
           "t": 0
         },
         {
-          "a": 0.9,
-          "color": "#2a2420",
-          "t": 0.6
-        },
-        {
-          "a": 0.75,
-          "color": "#2a2420",
-          "t": 0.6
-        },
-        {
-          "a": 0.75,
+          "a": 1,
           "color": "#2a2420",
           "t": 1
         }
@@ -472,7 +432,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.42479999999999996,
+      "size": 0.4752,
       "sizeOverLifetime": [
         [
           0,
@@ -786,8 +746,8 @@
         "type": "circle"
       },
       "size": [
-        0.17,
-        0.2
+        0.24,
+        0.28
       ],
       "sizeOverLifetime": [
         [
@@ -795,12 +755,12 @@
           1
         ],
         [
-          0.6,
+          0.7,
           0.9
         ],
         [
           1,
-          0.3
+          0.45
         ]
       ],
       "space": "local",
@@ -829,12 +789,12 @@
           "t": 0.6
         },
         {
-          "a": 0.85,
+          "a": 0.9,
           "color": "#2a2420",
           "t": 0.6
         },
         {
-          "a": 0.85,
+          "a": 0.9,
           "color": "#2a2420",
           "t": 1
         }
@@ -850,16 +810,16 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 1,
-        "texture": "puff"
+        "texture": "flash"
       },
       "rotation": [
-        0,
-        0
+        10,
+        10
       ],
       "shape": {
         "type": "point"
       },
-      "size": 0.95,
+      "size": 1.2,
       "sizeOverLifetime": [
         [
           0,
@@ -936,16 +896,16 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 1,
-        "texture": "puff"
+        "texture": "flash"
       },
       "rotation": [
-        0,
-        0
+        10,
+        10
       ],
       "shape": {
         "type": "point"
       },
-      "size": 0.82,
+      "size": 1,
       "sizeOverLifetime": [
         [
           0,
@@ -1022,7 +982,7 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 1,
-        "texture": "star"
+        "texture": "disc"
       },
       "rotation": [
         0,
@@ -1031,7 +991,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.46,
+      "size": 0.4,
       "sizeOverLifetime": [
         [
           0,

@@ -1,8 +1,9 @@
-// impact/bite, toon: a basic bite. Two fat outlined crescents (upper jaw arching down, lower jaw cupping up) spring
-// apart from the target on frame 1, then snap back toward each other and clamp: each jaw is a carrier that flies a
-// short gravity arc and, where it stops, hands over to a held jaw that squashes on the clamp and shrinks out. A small
-// outlined star pops in the gap at the clamp and a little spray of bits flies out sideways and drops. Poison keeps the
-// shapes and swaps the ramp. Light-background read: every jaw and the clamp star sit on a dark outline band.
+// impact/bite, toon: a basic bite. Two fat outlined fanged jaws (one shared sprite, the lower turned over) spring
+// apart from the target on frame 1, then snap shut onto it: each jaw is a carrier that flies a short gravity arc and,
+// where it lands, hands over to a held jaw that squashes on the clamp and shrinks out over several frames. A bright
+// outlined star pops in the mouth at the clamp and a spray of chunky outlined bits flies out sideways and drops.
+// Seven draw calls. Poison keeps the
+// shapes and swaps the ramp. Light-background read: the jaws and bits carry a baked dark rim, the clamp star sits on a dark outline band.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -29,82 +30,63 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
   };
 }
 
-/** Jaw flight: both jaws start as one open ring on the target and are pulled together until their arcs overlap by
- * 2 * BITE (a clamped, lens-shaped mouth with the teeth interlocked). Each decelerates into the clamp, squashes there
- * and shrinks out onto its centre while it eases back (no sub emitters: mesh sub particles lose rotation3d on the web). */
-const CLOSE = 0.075;
-const BITE = 0.24;
-const G = (2 * BITE) / (CLOSE * CLOSE);
-const V = G * CLOSE;
-const LIFE = CLOSE + 0.1;
-const k = CLOSE / LIFE;
+/** Jaw flight: each jaw is one billboard of the shared jaw sprite (textures/toon/bite_jaw.png: an upper jaw with
+ * three off-centre fangs and a baked outline, mid and core band; turned 180 degrees it is the lower jaw, its fangs
+ * falling between the upper ones). Both start on the target, spring apart under a strong pull back (velocity against
+ * gravity), and snap shut onto the target at SHUT, still moving fast. There a held jaw of the same sprite takes over:
+ * it squashes on the clamp, holds, and shrinks out over several frames. */
+const OPEN = 0.34;
+const SHUT = 0.09;
+const G = (8 * OPEN) / (SHUT * SHUT);
+const V = (G * SHUT) / 2;
+const JAW_TEX = { file: 'textures/toon/bite_jaw.png' } as const;
+const JAW_SIZE = 1.05;
 
-/** A jaw is mesh crescents (spec/src/semantics/meshes.ts: arc in XZ centred on +X, inner edge tapering to points),
- * stood up to face the camera and turned to centre on `deg` (90 = up) with rotation3d [90, deg, 0]. */
-type Arc = { radius: number; width: number; arc: number };
-const JAW: Arc = { radius: 0.42, width: 0.13, arc: 176 };
-const JAW_O: Arc = { radius: 0.465, width: 0.215, arc: 186 };
-/** Teeth: short wide arcs on the jaw's inner edge, so the taper makes a point aimed at the centre. The upper pair sits
- * between the lower three, so they interlock on the clamp. Each piece is its own mesh draw call. */
-const TOOTH: Arc = { radius: 0.33, width: 0.15, arc: 24 };
-const TOOTH_O: Arc = { radius: 0.35, width: 0.2, arc: 32 };
-const TEETH = { up: [-19, 19], lo: [-36, 0, 36] };
-
-function piece(id: string, a: Arc, deg: number, order: number, o: Partial<Emitter>): Emitter {
-  return em({
-    id, phase: 'impact', lifetime: LIFE, size: 1, rotation3d: [90, deg, 0],
-    render: {
-      mode: 'mesh', mesh: { procedural: 'crescent', ...a, segments: 32 }, texture: 'disc', blend: 'alpha', intensity: 1,
-      cull: 'none', order,
-    },
-    ...o,
-  });
-}
-
-/** One jaw (`up` or `lo`): its outline bands (order 1) and bodies (order 2). */
 function jaw(side: 'up' | 'lo', p: Palette): Emitter[] {
   const s = side === 'up' ? 1 : -1;
-  const c = side === 'up' ? 90 : 270;
-  const o: Partial<Emitter> = {
-    velocity: [0, -s * V, 0], gravity: -s * G,
-    sizeOverLifetime: [[0, 1.12], [k * 0.5, 1.02], [k, 1], [k + 0.08, 0.9], [k + 0.2, 0.95], [1, 0.15]],
-  };
-  const ink = bandsAt([[0, p[0], 1], [k + 0.25, p[1], 0.9]]);
-  const body = bandsAt([[0, p[3], 1], [k * 0.6, p[2], 1], [k + 0.35, p[1], 1]]);
-  const tooth = bandsAt([[0, p[4], 1], [k + 0.2, p[3], 1], [k + 0.45, p[2], 1]]);
-  const teeth = TEETH[side];
+  const rot: [number, number] = side === 'up' ? [0, 0] : [180, 180];
+  const render = (order: number) => ({ mode: 'billboard' as const, texture: JAW_TEX, blend: 'alpha' as const, intensity: 1, order });
   return [
-    piece(`jaw_${side}_ink`, JAW_O, c, 1, { ...o, colorOverLifetime: ink }),
-    ...teeth.map((t, i) => piece(`tooth${i}_${side}_ink`, TOOTH_O, c + t, 1, { ...o, colorOverLifetime: ink })),
-    piece(`jaw_${side}`, JAW, c, 2, { ...o, colorOverLifetime: body }),
-    ...teeth.map((t, i) => piece(`tooth${i}_${side}`, TOOTH, c + t, 2, { ...o, colorOverLifetime: tooth })),
+    em({
+      id: `jaw_${side}`, phase: 'impact', lifetime: SHUT, size: JAW_SIZE, rotation: rot, velocity: [0, s * V, 0], gravity: s * G,
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]),
+      sizeOverLifetime: [[0, 0.55], [0.35, 1.05], [1, 1]],
+      render: render(side === 'up' ? 2 : 1),
+    }),
+    em({
+      id: `jaw_${side}_held`, phase: 'impact', lifetime: 0.21, size: JAW_SIZE, rotation: rot, bursts: [{ time: SHUT, count: 1 }],
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.6, p[2], 1]]),
+      sizeOverLifetime: [[0, 1], [0.1, 1.12], [0.3, 1], [0.5, 0.86], [1, 0.08]],
+      render: render(side === 'up' ? 2 : 1),
+    }),
   ];
 }
 
 const build = (el: string): Emitter[] => {
   const p = RAMPS[el]!;
   return [
-    // Bits: a small spray of chunks out of the clamp, sideways and up, falling.
+    // Bits: chunky outlined lumps (the frost puff sprite: baked dark rim, mid band, pale core) out of the clamp,
+    // sideways and up, falling and shrinking out.
     em({
-      id: 'bits', phase: 'impact', lifetime: [0.26, 0.34], size: [0.09, 0.14], maxParticles: 10, speed: [2.2, 3.4],
-      bursts: [{ time: CLOSE, count: 7 }], shape: { type: 'sphere', radius: 0.06 }, space: 'world',
-      velocity: [0, 1.4, 0], gravity: 12, rotation: [0, 360],
-      colorOverLifetime: bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.6, p[1], 1]]),
-      sizeOverLifetime: [[0, 1], [0.6, 0.9], [1, 0.15]],
-      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 0 },
+      id: 'bits', phase: 'impact', lifetime: [0.24, 0.3], size: [0.24, 0.32], maxParticles: 8, speed: [2, 3],
+      bursts: [{ time: SHUT, count: 6 }], shape: { type: 'sphere', radius: 0.08 }, space: 'world',
+      velocity: [0, 1.5, 0], gravity: 10, rotation: [0, 360],
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
+      sizeOverLifetime: [[0, 0.5], [0.12, 1.1], [0.4, 1], [0.75, 0.6], [1, 0.2]],
+      render: { mode: 'billboard', texture: { file: 'textures/toon/frost_puff.png' }, blend: 'alpha', intensity: 1, order: 0 },
     }),
-    ...jaw('up', p), ...jaw('lo', p),
-    // Clamp star: a small outlined four-point star in the gap where the jaws meet.
+    ...jaw('lo', p), ...jaw('up', p),
+    // Clamp flash: an outlined four-point star in the mouth where the jaws meet, the brightest value.
     em({
-      id: 'clamp_back', phase: 'impact', rotation: [0, 0], lifetime: 0.11, size: 0.62, bursts: [{ time: CLOSE, count: 1 }],
+      id: 'clamp_back', phase: 'impact', rotation: [0, 0], lifetime: 0.12, size: 0.8, bursts: [{ time: SHUT, count: 1 }],
       colorOverLifetime: bandsAt([[0, p[0], 1], [0.6, p[1], 0.9]]),
-      sizeOverLifetime: [[0, 0.5], [0.25, 1.15], [1, 0.1]],
+      sizeOverLifetime: [[0, 0.5], [0.25, 1.15], [0.6, 0.8], [1, 0.1]],
       render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
     }),
     em({
-      id: 'clamp', phase: 'impact', rotation: [0, 0], lifetime: 0.1, size: 0.46, bursts: [{ time: CLOSE, count: 1 }],
-      colorOverLifetime: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
-      sizeOverLifetime: [[0, 0.5], [0.25, 1.15], [1, 0.1]],
+      id: 'clamp', phase: 'impact', rotation: [0, 0], lifetime: 0.11, size: 0.62, bursts: [{ time: SHUT, count: 1 }],
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+      sizeOverLifetime: [[0, 0.5], [0.25, 1.15], [0.6, 0.8], [1, 0.1]],
       render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
     }),
   ];
@@ -115,12 +97,12 @@ const grads = (el: string) => Object.fromEntries(build(el).map((e) => [e.id, e.c
 export default defineEffect({
   id: 'impact/bite',
   style: 'toon',
-  taxonomy: { role: 'impact', attach: ['point', 'unit'], lifecycle: 'one_shot', intensity: 'basic', perf: 'pc' },
+  taxonomy: { role: 'impact', attach: ['point', 'unit'], lifecycle: 'one_shot', intensity: 'basic', perf: 'mobile' },
   duration: 0.44,
   seed: 1,
   phases: [
-    { name: 'impact', start: 0, end: 0.1 },
-    { name: 'dissipation', start: 0.1, end: 0.44 },
+    { name: 'impact', start: 0, end: 0.14 },
+    { name: 'dissipation', start: 0.14, end: 0.44 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'physical',

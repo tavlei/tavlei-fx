@@ -3,8 +3,9 @@
 // five charge spots. Impact: each spark's death pops its charge, left to right, a few frames apart: a six-ray flash
 // over a darker backing star, a lobed fireball in flat bands (dark outer lobes, saturated middle, a cream core that dies
 // first) and dark chunks thrown up that fall and skip. Hold, linger and dissipation: every charge throws out lobed dust
-// puffs (a dark outline shell behind a lighter body) that roll out low, rise a little, sink and shrink away; the dust
-// bank outlives the rest. Earth swaps the fire ramp for the earth one: rock-coloured bursts and sandy dust.
+// puffs (a dark outline shell behind a lighter body) in its own column: each charge rises to its own height (1x to 2x)
+// a frame or two apart, puff sizes and spacing vary, and the puffs drift up and shrink away one by one; the dust
+// outlives the rest. Chunky rubble pieces arc out and fall. Earth swaps the fire ramp for the earth one: rock-coloured bursts and sandy dust.
 // Light-background read: alpha-blended flat bands; dust has a dark outline shell; the only additive layer is a low glow.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
@@ -26,12 +27,19 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
   ]);
 }
 
+/** Mixes two colours, `k` of the way from `a` to `b` (sRGB). */
+function mix(a: string, b: string, k: number): string {
+  const c = (x: string) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16));
+  const [x, y] = [c(a), c(b)];
+  return '#' + x.map((v, i) => Math.round(v + (y[i]! - v) * k).toString(16).padStart(2, '0')).join('');
+}
+
 const look = ({ p, dust, chunk }: (typeof RAMPS)[string]): Record<string, Gradient> => ({
-  fuse: bandsAt([[0, p[3], 1], [0.5, p[4], 1]]),
+  fuse: bandsAt([[0, p[2], 1], [0.5, p[3], 1]]),
   dust_back: bandsAt([[0, dust[2], 1]]),
   dust: bandsAt([[0, p[2], 1], [0.08, dust[0], 1], [0.5, dust[1], 1]]),
   glow: [{ t: 0, color: p[3], a: 0.25 }, { t: 1, color: p[2], a: 0 }],
-  chunks: bandsAt([[0, chunk, 1]]),
+  chunks: bandsAt([[0, dust[1], 1], [0.5, mix(dust[1], chunk, 0.4), 1]]),
   fireball: bandsAt([[0, p[2], 1], [0.45, p[1], 1]]),
   fire_core: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
   flash_back: bandsAt([[0, p[1], 1], [0.6, p[1], 0.7]]),
@@ -41,7 +49,7 @@ const look = ({ p, dust, chunk }: (typeof RAMPS)[string]): Record<string, Gradie
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, r]) => [k, look(r)]));
 const BASE = ELEMENTS.fire!;
 const once = { loop: false, rate: 0, speed: 0 } as const;
-const baseId = (id: string) => id.replace(/_\d+$/, '');
+const baseId = (id: string) => id.replace(/(_\d+)+$/, '');
 
 /** Charges: x positions along the row, popped left to right `GAP` s apart; the first pops at `T`. */
 const CHARGES = [-1.2, -0.6, 0, 0.6, 1.2];
@@ -49,27 +57,39 @@ const CHARGE_Y = 0.3;
 const T = 0.1;
 const GAP = 0.07;
 
-/** Dust puffs per charge: fixed directions (no randomness, so the outline shell and the body stay concentric). */
-const DUST_V: Vec3[] = [
-  [-0.42, 0.2, 0.1],
-  [0.42, 0.24, -0.1],
-  [0.1, 0.28, 0.5],
-  [-0.08, 0.5, -0.3],
-];
-const DUST_SIZE = [0.7, 0.66, 0.6, 0.78];
-const DUST_LIFE = 1.6;
-const dustPuff = (back: boolean, i: number): Emitter => ({
-  id: `${back ? 'dust_back' : 'dust'}_${i}`, sub: true, anchor: 'target', ...once, maxParticles: 12,
-  lifetime: DUST_LIFE, size: DUST_SIZE[i]! * (back ? 1.16 : 1), rotation: i * 47,
-  bursts: [{ time: 0.06, count: 1 }],
-  shape: { type: 'point' }, space: 'world', velocity: DUST_V[i]!, gravity: 0.34, colorOverLifetime: [],
-  sizeOverLifetime: [[0, 0.3], [0.15, 1.05], [0.6, 1.15], [1, 0]],
-  render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: back ? -2 : -1 },
-});
+/** Fixed hash in [0, 1) for (charge, puff, salt): art jitter that differs per charge yet is the same every run. */
+const h = (c: number, i: number, k: number) => {
+  const v = Math.sin(c * 12.9898 + i * 78.233 + k * 37.719) * 43758.5453;
+  return v - Math.floor(v);
+};
+/** Dust: every charge throws its own lobed column (fast up, easing to a slow drift); height factor per charge (1x to 2x) and a staggered rise. */
+const COLUMN = [0.9, 1.8, 1.15, 2.1, 1.35];
+const RISE = [0.04, 0.16, 0.02, 0.22, 0.1];
+const PUFFS = 4;
+/** One dust puff of charge `c`: the outline shell and the body share every number, so they stay concentric. */
+const dustPuff = (back: boolean, c: number, i: number): Emitter => {
+  const col = COLUMN[c]!;
+  const v: Vec3 = [
+    (h(c, i, 1) - 0.5) * 0.5,
+    (0.25 + 1.15 * i / (PUFFS - 1)) * col + h(c, i, 2) * 0.15,
+    (h(c, i, 3) - 0.5) * 0.6,
+  ];
+  const size = 0.62 * (0.6 + 0.8 * h(c, i, 4)) * (1.25 - 0.22 * col + 0.06 * i);
+  const life = 1.25 + 0.5 * h(c, i, 5);
+  return {
+    id: `${back ? 'dust_back' : 'dust'}_${c}_${i}`, sub: true, anchor: 'target', ...once, maxParticles: 1,
+    lifetime: life, size: size * (back ? 1.16 : 1), rotation: Math.round(h(c, i, 6) * 360),
+    bursts: [{ time: RISE[c]! + 0.025 * i, count: 1 }],
+    shape: { type: 'point' }, space: 'world', velocity: v, gravity: (0.85 * v[1]) / life, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.3], [0.15, 1.05], [0.6, 1.15], [1, 0]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: back ? -2 : -1 },
+  };
+};
+const PUFF_IDS = Array.from({ length: PUFFS }, (_, i) => i);
 
-const CHARGE_SUBS = [
-  ...DUST_V.map((_, i) => `dust_back_${i}`),
-  ...DUST_V.map((_, i) => `dust_${i}`),
+const chargeSubs = (c: number) => [
+  ...PUFF_IDS.map((i) => `dust_back_${c}_${i}`),
+  ...PUFF_IDS.map((i) => `dust_${c}_${i}`),
   'glow', 'chunks', 'fireball', 'fire_core', 'flash_back', 'flash',
 ].map((emitter) => ({ trigger: 'death' as const, emitter }));
 
@@ -79,16 +99,16 @@ const emitters: Emitter[] = [
     const life = T + GAP * i;
     return {
       id: `fuse_${i}`, phase: 'anticipation', anchor: 'target', ...once, maxParticles: 1,
-      lifetime: life, size: 0.16, bursts: [{ time: 0, count: 1 }], rotation: 20 * i,
+      lifetime: life, size: 0.22, bursts: [{ time: 0, count: 1 }], rotation: 20 * i,
       shape: { type: 'point' }, space: 'world', velocity: carry([x, CHARGE_Y, 0], life), colorOverLifetime: [],
       sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.2]],
-      subEmitters: CHARGE_SUBS,
+      subEmitters: chargeSubs(i),
       render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
     };
   }),
-  // Heavy dust bank: lobed puffs rolling out low from every charge; outline shell behind, body on top.
-  ...DUST_V.map((_, i) => dustPuff(true, i)),
-  ...DUST_V.map((_, i) => dustPuff(false, i)),
+  // Dust: a lobed column per charge, each its own height and timing; outline shell behind, body on top.
+  ...CHARGES.flatMap((_, c) => PUFF_IDS.map((i) => dustPuff(true, c, i))),
+  ...CHARGES.flatMap((_, c) => PUFF_IDS.map((i) => dustPuff(false, c, i))),
   {
     // Low glow over each charge: additive, smaller than its fireball.
     id: 'glow', sub: true, anchor: 'target', ...once, maxParticles: 5,
@@ -100,7 +120,7 @@ const emitters: Emitter[] = [
   {
     // Chunks: dark pieces thrown up out of each charge, tumbling down and skipping.
     id: 'chunks', sub: true, anchor: 'target', ...once, maxParticles: 20,
-    lifetime: [0.9, 1.1], speed: [0.9, 1.5], size: [0.14, 0.2], bursts: [{ time: 0, count: 4 }],
+    lifetime: [0.9, 1.1], speed: [1.2, 1.9], size: [0.26, 0.34], bursts: [{ time: 0, count: 2 }],
     rotation3d: [[0, 180], [0, 180], [0, 180]],
     shape: { type: 'sphere', radius: 0.12 }, space: 'world', velocity: [0, 3.0, 0], gravity: 9,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0 },

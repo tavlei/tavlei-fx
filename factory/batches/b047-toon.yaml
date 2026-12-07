@@ -24,7 +24,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 1.84% on light vs 2.25% on dark (need >=
+      - detail: "peak frame_01.png: coverage 3.28% on light vs 3.35% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -32,9 +32,9 @@ jobs:
     key:
       id: impact/armored
       style: toon
-    renderedHash: 218b0ee66c7916df299d91df410d32f2e1a5bb730e6698ffbe92645352344cdc
+    renderedHash: 2d60288fa66ba6482e60af18ea0d79f93d2986b6b51dfe0d7b121d12ffff44c3
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - impact/backstab:physical:toon:damage
       - impact/backstab:dark:toon:damage
@@ -57,7 +57,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 2.46% on light vs 2.65% on dark (need >=
+      - detail: "peak frame_01.png: coverage 2.33% on light vs 2.50% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -65,45 +65,12 @@ jobs:
     key:
       id: impact/backstab
       style: toon
-    renderedHash: 9315f3b27995aa4f4129268c49887df1f1e76197f698aa2f71e4cce5132d712c
+    renderedHash: b0459ac93c02e1c17b076ac72ce2243c09bf2d44a68455b94f87653950d3bea4
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - impact/bite:physical:toon:basic
       - impact/bite:poison:toon:basic
-    checks:
-      - detail: valid FXIR
-        name: schema
-        status: pass
-      - detail: within the pc budget (guess)
-        name: budget
-        status: pass
-      - detail: all phases entered; exactly one hit
-        name: phases
-        status: pass
-      - detail: 12 frames byte-identical
-        name: determinism
-        status: pass
-      - detail: one_shot has no loop seam
-        name: seam
-        status: n/a
-      - detail: 12 frames clear of the 2 px edge margin (guess)
-        name: bounds
-        status: pass
-      - detail: "peak frame_00.png: coverage 1.71% on light vs 1.79% on dark (need >=
-          0.5 x, guess)"
-        name: silhouette
-        status: pass
-    filterRejects: 0
-    key:
-      id: impact/bite
-      style: toon
-    renderedHash: 27828a391139ad78df1e116a7662b437afdb26f5aef0a3d48bc10602ca0ebac7
-    rounds: 1
-    state: briefed
-  - cells:
-      - impact/counter:physical:toon:damage
-      - impact/counter:lightning:toon:damage
     checks:
       - detail: valid FXIR
         name: schema
@@ -123,7 +90,40 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 11.36% on light vs 11.50% on dark (need >=
+      - detail: "peak frame_04.png: coverage 1.76% on light vs 2.55% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    filterRejects: 0
+    key:
+      id: impact/bite
+      style: toon
+    renderedHash: 32318c11b45c4eae267844d49605146d007db24cb130d0a5b36e9b9b12e16a86
+    rounds: 1
+    state: critic
+  - cells:
+      - impact/counter:physical:toon:damage
+      - impact/counter:lightning:toon:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_03.png: coverage 3.70% on light vs 3.64% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -131,9 +131,9 @@ jobs:
     key:
       id: impact/counter
       style: toon
-    renderedHash: 46c829333ee3b04401bce5677aae9d0af9f3dcced53e1311b4ee7cb27f34dc85
+    renderedHash: 9ebb17c8bd031ae39f9029505e25d1149aaa80e0e8722ae3fa015bf3a964e8ff
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - impact/multi_hit:physical:toon:basic
       - impact/multi_hit:lightning:toon:basic
@@ -156,7 +156,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 2.57% on light vs 2.38% on dark (need >=
+      - detail: "peak frame_07.png: coverage 4.35% on light vs 4.40% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -164,9 +164,9 @@ jobs:
     key:
       id: impact/multi_hit
       style: toon
-    renderedHash: 586ab2a6bfcc8c8940059ecd343c04a2f45f0e672b739bd3b188dbbf8f4140f5
+    renderedHash: c13b726a1cb5125dc8821848721cfe537bbf824e626c90afe091d623608e4863
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - impact/punch:physical:toon:basic
     checks:
@@ -188,7 +188,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 4.67% on light vs 3.96% on dark (need >=
+      - detail: "peak frame_03.png: coverage 3.59% on light vs 2.97% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -196,9 +196,9 @@ jobs:
     key:
       id: impact/punch
       style: toon
-    renderedHash: 7f4c43a73539b5ecc457c5b0b8caf6741f77ca4c926827b38b4f626e06c19c52
+    renderedHash: 0868dc9e8f44a6b0ff03fef44dc556856a3ff8cf269c15fc28f8e2e3c5b28950
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - explosion/cluster:fire:toon:damage
       - explosion/cluster:physical:toon:damage
@@ -254,7 +254,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 6.91% on light vs 10.09% on dark (need >=
+      - detail: "peak frame_08.png: coverage 11.10% on light vs 11.08% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -262,9 +262,9 @@ jobs:
     key:
       id: explosion/delayed
       style: toon
-    renderedHash: 7d3d37b3d779ec9433aa5e16d484eab5d35e8edf57e4c02c9d483f1336564fd7
+    renderedHash: e806dac5d5d1b212b2b84a9378c63d3c43d06fae052d710b33e966ac89ea6923
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - explosion/demolition:fire:toon:game_changer
       - explosion/demolition:earth:toon:game_changer
@@ -287,7 +287,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 17.52% on light vs 17.16% on dark (need >=
+      - detail: "peak frame_07.png: coverage 24.26% on light vs 23.55% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -295,9 +295,9 @@ jobs:
     key:
       id: explosion/demolition
       style: toon
-    renderedHash: 772f29198ace5039a8e0ae5d95376b621ff4af09d46783a5d59b6527c2b24b34
+    renderedHash: 8f342f55527496c66dcb803069827602dca36d7531f2285e35df78197d56cf62
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - explosion/firebomb:fire:toon:damage
     checks:
@@ -319,7 +319,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 8.95% on light vs 9.04% on dark (need >=
+      - detail: "peak frame_08.png: coverage 7.92% on light vs 7.88% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -327,8 +327,8 @@ jobs:
     key:
       id: explosion/firebomb
       style: toon
-    renderedHash: fb3e3723e549a70f95af8fe5b8df28e3093c79e1de9bed7c67b963456c6dc595
+    renderedHash: 585a088bee346a25d3a3856a0597e39120a82dfe437719b91da46ef3354e4a65
     rounds: 1
-    state: briefed
+    state: critic
 localFilter: on
 style: toon
