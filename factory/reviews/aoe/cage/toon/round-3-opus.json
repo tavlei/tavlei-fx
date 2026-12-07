@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:21:30.432Z",
+  "critic": "opus",
+  "fxHash": "3cc2d3825aa41d5eac947a2c3c85bdde0063b5d666a04ce3720927d8c757482b",
+  "key": {
+    "id": "aoe/cage",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/cage",
+    "fixes": [
+      {
+        "change": "The floor ring is still a thick band at 11 and gone at 12; thin it over 10-12 so it reaches near zero on the last visible frame instead of a one-frame drop (keep at least ~6 px until it ends)",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "The inner floor disc at 11 is a washed, see-through flat disc (light 11); shrink it with the ring instead of leaving it as a faded fill",
+        "criterion": "technical",
+        "layer": "decal fill"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-2 fixes landed: bars rise staggered (3), the lid sinks with the bars at full opacity (9-10) and there are no hairlines. The cage itself reads very well on both backgrounds (4-9). The exit is now too abrupt: the floor ring is still a thick band with a faded inner disc at 11 (light 11) and is gone at 12, a one-frame vanish.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

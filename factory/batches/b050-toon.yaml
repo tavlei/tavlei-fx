@@ -263,8 +263,8 @@ jobs:
       id: impact/resist
       style: toon
     renderedHash: 69802fce84f389d68d652898b43ffd25517b865beb56d32696209eec862aec22
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - beam/pulse:fire:toon:damage
       - beam/pulse:lightning:toon:damage
@@ -330,7 +330,7 @@ jobs:
       id: aoe/cage
       style: toon
     renderedHash: 3cc2d3825aa41d5eac947a2c3c85bdde0063b5d666a04ce3720927d8c757482b
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: toon
