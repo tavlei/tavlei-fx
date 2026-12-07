@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:15:19.354Z",
+  "critic": "opus",
+  "fxHash": "daf45555980e4e3080720b406cfd43a845b242f0ae4f39de76c4a0d17d80ad2d",
+  "key": {
+    "id": "pickup/weapon_drop",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/weapon_drop",
+    "fixes": [
+      {
+        "change": "Fatten the falling shard needles to a bold leaf/blade shape at least 3x their current width; drop the 1px streak lines seen in frames 6, 7, 9, 10 and 12, or give them a solid 2-band body.",
+        "criterion": "style_fidelity",
+        "layer": "shards"
+      },
+      {
+        "change": "Grow the 4-point sparkle stars (frames 3, 8, 10, 11) to a readable size and give them a short scale pop; at present they are specks next to the rings.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Rings read well on both backgrounds and the frame-1 star burst is a strong pop, but the falling shards are hairline needles (frames 6, 7, 9, 12) that do not read as bold toon shapes. Sparkle stars are tiny specks (frames 3, 10, 11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

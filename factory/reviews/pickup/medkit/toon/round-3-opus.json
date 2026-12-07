@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:47:33.456Z",
+  "critic": "opus",
+  "fxHash": "f78cd6b6c64acb18e81d24b410f6fc6d904ad1ebb2a65d2a38e28cf8c155d689",
+  "key": {
+    "id": "pickup/medkit",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/medkit",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "One boxed cross from frame 1, a light halo and one continuous ground ring read on both backgrounds (frames 1-12). Spawn sparks in frames 1-3 sit outside the icon; no square specks or double cross remain.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:15:22.257Z",
+  "critic": "opus",
+  "fxHash": "f930dcad6799cfd3e7e6e6a70af4a5cea3b9289cfbcdc5116936438d3bcf8877",
+  "key": {
+    "id": "impact_surface/mud",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/mud",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Earth element: flash puff (frame 1), lobed mud burst with clods (frames 2-5) and a settling splat (frames 6-11) read clearly with outlines on the light sheet. On the dark sheet the brown splat is low value by nature but still legible through frame 10.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

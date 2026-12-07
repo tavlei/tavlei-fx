@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:30:42.513Z",
+  "critic": "opus",
+  "fxHash": "5a3f74fc332cb533e64bb3a630d3cc3fd5b6c2c50354c43960775ad5ef87a1e6",
+  "key": {
+    "id": "pickup/medkit",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/medkit",
+    "fixes": [
+      {
+        "change": "Frames 1-2 show small outlined square specks inside the white spawn puff and over the cross, which read as holes; remove the square sparks or move them outside the puff.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Frame 2 overlays the old pixel cross on the boxed cross, a messy double read; start the boxed icon at frame 2 with a scale pop and keep the puff behind it.",
+        "criterion": "readability",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Single boxed cross, light halo and one continuous ground ring now read steadily on both backgrounds (frames 3-12). Frames 1-2 still show square specks in the spawn puff and an overlapping second cross.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

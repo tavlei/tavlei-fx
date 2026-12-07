@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:40:11.673Z",
+  "critic": "opus",
+  "fxHash": "20710618d82beee35a4cfd90ec12acee2edd54ee03174fc983a1f972fbecb9ab",
+  "key": {
+    "id": "cone/spore",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/spore",
+    "fixes": [
+      {
+        "change": "Frame 1 still shows a single puff while frames 2 and 12 are full cones, so the loop blinks for one frame; prewarm the puff emitter (or start particles with random ages) so frame 1 matches frame 12.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Nature element: the cone now stays full through frame 12 and reads well on both sheets (frames 2-12). Frame 1 is still a lone puff between two full frames (12 and 2), a one-frame pop at the loop seam.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

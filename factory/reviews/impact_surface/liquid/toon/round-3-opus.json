@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:06:09.947Z",
+  "critic": "opus",
+  "fxHash": "cbb00474841e6890b375966002b00896508607e8840d195b514550cef09f491d",
+  "key": {
+    "id": "impact_surface/liquid",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/liquid",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Water element: the ripple ring is now a hard band with an outline (frames 7-8) and fades out by frame 9 before the decal shrinks (frames 10-12). Crown splash and droplets read on both sheets (frames 2-6).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

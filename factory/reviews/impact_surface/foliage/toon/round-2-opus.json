@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:40:07.322Z",
+  "critic": "opus",
+  "fxHash": "690f14cde049080141a74a2833fcd401426178f85165730fbd4285e996de4906",
+  "key": {
+    "id": "impact_surface/foliage",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/foliage",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Nature element: the puff cloud now breaks up over frames 5-7 instead of vanishing in one frame. Leaves read as shapes on both sheets through frame 10.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

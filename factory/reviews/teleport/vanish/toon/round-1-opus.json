@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:07:06.682Z",
+  "critic": "opus",
+  "fxHash": "7a84127182078b23fd1c715022370c7c6a4bf075e21a6c644b7d1e9acedf805b",
+  "key": {
+    "id": "teleport/vanish",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "teleport/vanish",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "Ring telegraph (frame 1), white flash (2), outlined puff burst (3) and the arrival ring, flash and burst on the right (4-7) read on both backgrounds and elements; puffs darken and shrink out by frame 11, frame 12 is clean.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
