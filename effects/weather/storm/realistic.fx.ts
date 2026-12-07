@@ -3,8 +3,9 @@
 // from inside (a dim cool glow, high at the left), and later the strike: a big branching bolt (procedural jagged
 // channel with forks, textures/procedural/storm_bolt.png, white value, over a violet rim of the same channel,
 // storm_bolt_rim.png, so it reads on a bright sky too) cracks from the cloud to the ground right of the target and
-// burns for two to three frames (strike, dim, re-strike, a weaker re-strike, gone). With it the rain all over the view catches the light (pale blue streaks pulsing with the bolt), and sparks crackle where it
-// lands. No sky-flash quad: a big soft glow reads as a grey smudge on a light ground. The rain is a dark blue-grey
+// flashes for one frame, then a dimmer afterglow flicker, then is gone. With it the rain near the bolt catches the light,
+// the wet ground under it glows in a soft uneven pool, and sparks crackle where it lands. Later a smaller, fainter
+// strike far back at the left; rain splashes on the ground all the time. No sky-flash quad: a big soft glow reads as a grey smudge on a light ground. The rain is a dark blue-grey
 // in thick streaks, so it reads on dark and light ground alike. The bolt core is the brightest thing in the effect (the peak).
 // Loop: steady rates whose count per loop period is a whole number, random start positions; the lightning is bursts
 // inside the loop phase, which repeat every period. Intro: a prewarm burst of the steady layers, so frame 1 already
@@ -76,18 +77,20 @@ const FLICKER_POS: [number, number, number] = [-1.3, 1.7, -2.5];
 const BOLT_POS: [number, number, number] = [0.9, -0.97, -0.4];
 const BOLT_FOOT: [number, number, number] = [0.9, -1, -0.4];
 const FAR_BOLT_POS: [number, number, number] = [-1.7, -0.98, -3.2];
-/** How long the bolt burns (s): two to three rendered frames. Its width and length (stretch, m per m/s). */
-const STRIKE = 1.2;
-const BOLT_W = 1.3;
-const BOLT_LEN = 3.8;
+/** How long the bolt lives (s): one bright frame, then a dimmer afterglow flicker, then gone. Its width, its slow
+ * downward drift (it barely slides, so its shape holds), and its length (stretch, m per m/s: drift x stretch = 3.8 m). */
+const STRIKE = 1.1;
+const BOLT_W = 1.2;
+const BOLT_V: [number, number, number] = [0.02, -0.25, 0];
+const BOLT_LEN = 15.2;
 /** Lit rain: the lightning ramp's pale blue, a touch deeper so it reads on a light ground too. */
 /** Bolt rim: the lightning ramp's deep indigo, a step lighter than its darkest key. */
-const RIM = '#2c2678';
+const RIM = '#3322a0';
 const LIT = '#6078c8';
-/** The bolt's alpha rhythm, scaled to a peak: strike, dim, re-strike, dim, a weaker re-strike, gone. */
+/** The bolt's alpha rhythm, scaled to a peak: the flash, a quick drop to an afterglow, one weaker flicker, fade. */
 const pulses = (color: string, peak: number): Gradient => g(
-  [0, color, peak], [0.1, color, 0.95 * peak], [0.2, color, 0.45 * peak], [0.3, color, peak], [0.5, color, 0.85 * peak],
-  [0.62, color, 0.35 * peak], [0.72, color, 0.9 * peak], [1, color, 0],
+  [0, color, peak], [0.12, color, 0.9 * peak], [0.25, color, 0.3 * peak], [0.4, color, 0.25 * peak], [0.52, color, 0.55 * peak],
+  [0.65, color, 0.4 * peak], [0.8, color, 0.15 * peak], [1, color, 0],
 );
 
 const emitters: Emitter[] = [
@@ -103,28 +106,29 @@ const emitters: Emitter[] = [
     rate: 700, maxParticles: 720, size: [0.02, 0.024], shape: { type: 'circle', radius: 3.6 },
     colorOverLifetime: fadeLine(RAIN_FAR, 0.65), stretch: 0.06,
   }), 160),
-  // Lit rain: while the bolt burns, the rain all over the view catches its light (pale blue streaks, pulsing with it).
+  // Lit rain: only the rain near the bolt catches its light (pale blue streaks round the channel, fading with it).
+  carrier('lit_at', BOLT_AT, [BOLT_FOOT[0], BOLT_FOOT[1] + 1.5, BOLT_FOOT[2]], ['lit_rain']),
   {
-    id: 'lit_rain', phase: 'loop', anchor: 'source', loop: true, rate: 0, speed: 0, maxParticles: 900,
-    bursts: [{ time: BOLT_AT, count: 380 }, { time: BOLT_AT + 0.45, count: 300 }, { time: BOLT_AT + 0.85, count: 200 }],
-    lifetime: [0.6, 0.7], size: [0.05, 0.06], shape: { type: 'sphere', radius: 3.2 }, space: 'world', velocity: FALL,
-    collision: HIT, colorOverLifetime: g([0, LIT, 0.95], [0.25, LIT, 0.55], [0.45, LIT, 0.9], [0.75, LIT, 0.5], [1, LIT, 0]),
+    id: 'lit_rain', sub: true, anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 320,
+    bursts: [{ time: 0, count: 190 }, { time: 0.4, count: 90 }],
+    lifetime: [0.4, 0.5], size: [0.05, 0.06], shape: { type: 'sphere', radius: 1.5 }, space: 'world', velocity: FALL,
+    collision: HIT, colorOverLifetime: g([0, LIT, 0.9], [0.3, LIT, 0.45], [1, LIT, 0]),
     render: { mode: 'stretched', stretch: 0.07, texture: 'streak', blend: 'alpha', intensity: 1 },
   },
-  // The bolt: a big jagged forked channel from the cloud to the ground right of the target, burning for two to three
-  // frames: strike, dim, re-strike, dim, a last weaker re-strike, gone.
+  // The bolt: a big jagged channel, tapering, with many thin forks, from the cloud to the ground right of the target:
+  // one bright flash frame, then a dimmer afterglow flicker, then gone.
   carrier('bolt_at', BOLT_AT, BOLT_POS, ['bolt_rim', 'bolt']),
   // Rim: the same channel a little wider (storm_bolt_rim.png), alpha-blended in the ramp's deep indigo under the white core:
   // a violet fringe on a dark sky, an edge that keeps the bolt readable on a bright one.
   flash('bolt_rim', {
-    lifetime: STRIKE, size: BOLT_W, velocity: [0.08, -1, 0],
-    colorOverLifetime: pulses(RIM, 0.95),
+    lifetime: STRIKE, size: BOLT_W, velocity: BOLT_V,
+    colorOverLifetime: pulses(RIM, 1),
     textureSheet: { cols: 1, rows: 2, mode: 'fps', fps: 0.001 },
     render: { mode: 'stretched', stretch: BOLT_LEN, texture: BOLT_RIM, blend: 'alpha', intensity: 1 },
   }),
   flash('bolt', {
-    lifetime: STRIKE, size: BOLT_W, velocity: [0.08, -1, 0],
-    colorOverLifetime: g([0, L[4], 1], [0.1, L[4], 0.95], [0.2, L[3], 0.5], [0.3, L[4], 1], [0.5, L[3], 0.85], [0.62, L[2], 0.4], [0.72, L[4], 0.9], [1, L[2], 0]),
+    lifetime: STRIKE, size: BOLT_W, velocity: BOLT_V,
+    colorOverLifetime: g([0, L[4], 1], [0.12, L[4], 0.9], [0.25, L[3], 0.3], [0.4, L[2], 0.25], [0.52, L[3], 0.55], [0.65, L[2], 0.4], [0.8, L[2], 0.15], [1, L[1], 0]),
     textureSheet: { cols: 1, rows: 2, mode: 'fps', fps: 0.001 },
     render: { mode: 'stretched', stretch: BOLT_LEN, texture: BOLT, blend: 'additive', intensity: 2.2, order: 1 },
   }),
@@ -138,27 +142,33 @@ const emitters: Emitter[] = [
     colorOverLifetime: g([0, L[4], 1], [0.5, L[3], 0.9], [1, L[2], 0]),
     render: { mode: 'stretched', stretch: 0.03, texture: 'spark', blend: 'additive', intensity: 2, order: 1 },
   },
-  // Ground flash: where the bolt lands, the wet ground lit for a few frames, a wide faint glow lying on the ground
-  // (soft and low, never a white disc), pulsing with the bolt.
+  // Ground light: where the bolt lands, the wet ground lit in a soft, uneven pool that fades with distance: a faint wide
+  // pool and a smaller brighter one off-centre, lying on the ground, dying with the bolt (never a hard white disc).
   carrier('bolt_ground', BOLT_AT, BOLT_FOOT, ['ground_lit']),
+  carrier('bolt_ground2', BOLT_AT, [BOLT_FOOT[0] + 0.25, BOLT_FOOT[1], BOLT_FOOT[2] + 0.15], ['ground_lit2']),
   flash('ground_lit', {
-    lifetime: 0.9, size: 2.6, sizeOverLifetime: [[0, 0.7], [0.15, 1], [1, 1.1]],
-    colorOverLifetime: g([0, L[3], 0.4], [0.1, L[2], 0.3], [0.2, L[2], 0.12], [0.3, L[2], 0.32], [0.62, L[1], 0.1], [0.72, L[2], 0.22], [1, L[1], 0]),
+    lifetime: STRIKE, size: 3.4, sizeOverLifetime: [[0, 0.8], [0.2, 1], [1, 1.05]],
+    colorOverLifetime: g([0, L[2], 0.16], [0.25, L[2], 0.06], [0.52, L[2], 0.09], [1, L[1], 0]),
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1, order: 0 },
+  }),
+  flash('ground_lit2', {
+    lifetime: STRIKE * 0.8, size: 1.3,
+    colorOverLifetime: g([0, L[3], 0.2], [0.3, L[2], 0.07], [0.6, L[2], 0.1], [1, L[1], 0]),
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1, order: 0 },
   }),
   // Far strike: a smaller, fainter bolt far back at the left, one flicker, so the two strikes differ in scale and place.
   carrier('far_bolt_at', FAR_BOLT_AT, FAR_BOLT_POS, ['far_bolt_rim', 'far_bolt']),
   flash('far_bolt_rim', {
-    lifetime: 0.7, size: 0.7, velocity: [-0.05, -1, 0],
-    colorOverLifetime: g([0, RIM, 0.6], [0.2, RIM, 0.25], [0.35, RIM, 0.6], [1, RIM, 0]),
+    lifetime: 0.7, size: 0.6, velocity: [-0.02, -0.3, 0],
+    colorOverLifetime: g([0, RIM, 0.85], [0.2, RIM, 0.35], [0.35, RIM, 0.8], [1, RIM, 0]),
     textureSheet: { cols: 1, rows: 2, mode: 'fps', fps: 0.001 },
-    render: { mode: 'stretched', stretch: 3.6, texture: BOLT_RIM, blend: 'alpha', intensity: 1, order: -1 },
+    render: { mode: 'stretched', stretch: 12, texture: BOLT_RIM, blend: 'alpha', intensity: 1, order: -1 },
   }),
   flash('far_bolt', {
-    lifetime: 0.7, size: 0.7, velocity: [-0.05, -1, 0],
+    lifetime: 0.7, size: 0.6, velocity: [-0.02, -0.3, 0],
     colorOverLifetime: g([0, L[3], 0.75], [0.2, L[2], 0.3], [0.35, L[3], 0.7], [1, L[2], 0]),
     textureSheet: { cols: 1, rows: 2, mode: 'fps', fps: 0.001 },
-    render: { mode: 'stretched', stretch: 3.6, texture: BOLT, blend: 'additive', intensity: 1.4, order: -1 },
+    render: { mode: 'stretched', stretch: 12, texture: BOLT, blend: 'additive', intensity: 1.4, order: -1 },
   }),
   // Splashes: rain hitting the ground. Invisible drops fall onto the ground plane; each one's death throws a tiny crown
   // of short droplet streaks that arc up and drop back, so the ground under the storm is alive.

@@ -3,9 +3,9 @@
 // only once it lands, and the rising layers bounce off the ground there (the bounce sets their rise speed), so no
 // layer floats. Layers, back to front: a dark wet patch and the vent mouth on the ground; a thin cool haze that drifts
 // off downwind; the plume, generated smoke puffs (Kandinsky 6 Lite, textures/flipbooks/k6lite/smoke_puff_r6_s802.png,
-// white, its brightness mapped onto a pale cool steam ramp) that leave the mouth small and dense, swell, rise and thin
-// out over ~3 s; a hissing jet of short fast vapour streaks at the mouth, slowing as it climbs; condensed droplets
-// spat out that arc under gravity and skip once on the ground; a subtle heat-haze quad over the mouth. Once per loop
+// white, their brightness mapped onto cool steam ramps) in one rise-and-thin cycle: a dense darker core boiling out
+// of the mouth, then larger paler wisps torn off downwind, fraying as they fade; a hissing jet of short vapour
+// streaks at the mouth; a few small condensate drops spat up and sideways; a subtle heat-haze quad over the mouth. Once per loop
 // the vent surges: a denser burst of jet and puffs and a spray of droplets (the peak), then it settles.
 // Loop: steady rates whose count per loop period is a whole number, the surge bursts repeat every period, and the intro
 // prewarms the plume so frame 1 already shows a standing column; frame 12 matches it. Numbers are art, tuned by eye
@@ -20,7 +20,9 @@ const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as con
  * washed almost to grey: the clip's shaded folds a cool slate, its lit tops near white. */
 // The atlas puffs keep a white tint (the atlas rule); the ramp alone carries the colour, so its light end is a cool
 // off-white rather than pure white.
-const STEAM_RAMP: Gradient = g([0, '#283644', 1], [0.45, '#566a7e', 1], [0.8, '#a6bacb', 1], [1, '#e8f0f6', 1]);
+// The core is the dense, darker body; the wisps the same ramp lifted and paler (thin steam lets the light through).
+const CORE_RAMP: Gradient = g([0, '#34424f', 1], [0.45, '#5d7184', 1], [0.8, '#9db1c2', 1], [1, '#d6e2eb', 1]);
+const WISP_RAMP: Gradient = g([0, '#4e5f70', 1], [0.45, '#6c7f92', 1], [0.8, '#8fa2b3', 1], [1, '#b4c3cf', 1]);
 const W = '#ffffff';
 
 const INTRO = 0.6;
@@ -86,34 +88,49 @@ const hazePre: Emitter = {
   colorOverLifetime: g([0, '#b4c6d4', 0.04], [0.7, '#a8bccc', 0.03], [1, '#a8bccc', 0]),
 };
 
-// Plume: the generated puffs, born small and dense at the mouth, swelling and thinning as they rise.
-const PLUME_LIFE: [number, number] = [2.5, 2.9];
-const plumeColor = (a: number) => landed(PLUME_LIFE[0], [[0, W, 0], [0.18, W, a], [0.42, W, 0.8 * a], [0.7, W, 0.4 * a], [1, W, 0]]);
-const plume: Emitter = {
-  id: 'plume', phase: 'loop', anchor: 'source', loop: true, maxParticles: 56, rate: 16, bursts: [],
-  lifetime: PLUME_LIFE, speed: [0, 0.1], size: [0.5, 0.58], rotation: [0, 360], shape: { type: 'sphere', radius: 0.06 },
-  space: 'world', velocity: SINK_V, gravity: -0.05, collision: rise(0.5, 0.3),
-  noise: { strength: 0.12, frequency: 0.6, scrollSpeed: 0.35, octaves: 2 },
-  colorOverLifetime: plumeColor(0.46), sizeOverLifetime: [[0, 0.8], [0.35, 1.15], [1, 2.3]],
+// Plume, in two stages of one rise-and-thin cycle (the generated puffs in both):
+// - core: a dense, darker mass boiling out of the mouth, rising to about the placement point and swelling;
+// - wisps: where the core thins out (around the placement point, 1 m up) larger, paler, fainter puffs take over,
+//   torn off downwind, fraying (the clip's late frames) and fading until nothing is left.
+const CORE_LIFE: [number, number] = [1.4, 1.7];
+const coreColor = (a: number) => landed(CORE_LIFE[0], [[0, W, 0], [0.12, W, a], [0.6, W, 0.85 * a], [1, W, 0]]);
+const core: Emitter = {
+  id: 'core', phase: 'loop', anchor: 'source', loop: true, maxParticles: 40, rate: 18, bursts: [],
+  lifetime: CORE_LIFE, speed: [0, 0.1], size: [0.42, 0.5], rotation: [0, 360], shape: { type: 'sphere', radius: 0.05 },
+  space: 'world', velocity: SINK_V, gravity: -0.05, collision: rise(0.62, 0.3),
+  noise: { strength: 0.1, frequency: 0.7, scrollSpeed: 0.35, octaves: 2 },
+  colorOverLifetime: coreColor(0.62), sizeOverLifetime: [[0, 0.75], [0.4, 1.2], [1, 1.9]],
   textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
-  render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'steam' },
+  render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'steam_core' },
 };
-// Prewarm: the standing column at frame 1, as puffs already part-way up it. A hidden seed carries each group to its
-// height (death sub emitters spawn there); each group starts at the age, size and fade a loop puff has at that height.
+/** Wisps are born at the placement point inside the top of the core (it hides their start), not on the ground. */
+const WISP_LIFE: [number, number] = [2.4, 3];
+const WIND: [number, number, number] = [0.24, 0.42, 0.04];
+const wispColor = (a: number) => g([0, W, 0], [0.18, W, a], [0.45, W, 0.6 * a], [0.8, W, 0.2 * a], [1, W, 0]);
+const wisps: Emitter = {
+  id: 'wisps', phase: 'loop', anchor: 'source', loop: true, maxParticles: 34, rate: 9, bursts: [],
+  lifetime: WISP_LIFE, speed: [0, 0.12], size: [0.65, 0.85], rotation: [0, 360], shape: { type: 'sphere', radius: 0.16 },
+  space: 'world', velocity: WIND, gravity: -0.03,
+  noise: { strength: 0.22, frequency: 0.5, scrollSpeed: 0.3, octaves: 2 },
+  colorOverLifetime: wispColor(0.16), sizeOverLifetime: [[0, 0.8], [1, 2.1]],
+  textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
+  render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: 'steam_wisp', order: -1 },
+};
+// Prewarm: the standing column already on frame 1. A hidden seed carries each group to its height (death sub emitters
+// spawn there); each group takes the speed, size and fade a loop puff has at that height. The clip is a one-shot atlas,
+// so it plays from its first frame (a small tight curl in the middle of the tile, atlas rule); those puffs start
+// oversized and grow less so their visible body matches the loop puffs around them.
 const PRE_SEED_S = 0.1;
-const preGroup = (id: string, y: number, age: number, count: number): Emitter[] => {
-  const f = age / PLUME_LIFE[1];
-  const grow = f < 0.35 ? 0.8 + (f / 0.35) * 0.35 : 1.15 + ((f - 0.35) / 0.65) * 1.15;
-  const life = PLUME_LIFE[1] - age;
-  const a0 = f < 0.45 ? 0.46 * 0.75 : f < 0.75 ? 0.46 * 0.5 : 0.46 * 0.2;
+const OVERSIZE = 1.7;
+const preGroup = (id: string, base: Emitter, y: number, count: number, o: { size: number; end: number; a: number; life: [number, number]; v: [number, number, number]; r: number; material: string }): Emitter[] => {
   const puffs: Emitter = {
-    ...plume, id: `${id}_puffs`, sub: true, phase: undefined, loop: false, maxParticles: count, rate: 0, bursts: [{ time: 0, count }],
-    lifetime: [life - 0.2, life], size: [0.5 * grow, 0.58 * grow], shape: { type: 'sphere', radius: 0.14 + 0.16 * f },
-    velocity: [0, 0.5 - 0.05 * age, 0], collision: undefined,
-    colorOverLifetime: g([0, W, a0], [Math.min(0.5, (0.7 - f) / (1 - f)), W, 0.46 * 0.4], [1, W, 0]),
-    sizeOverLifetime: [[0, 1], [1, 2.3 / grow]],
-    // The clip is a one-shot atlas, so it plays from its first frame over the puff's remaining life (atlas rule).
+    ...base, id: `${id}_puffs`, sub: true, phase: undefined, loop: false, maxParticles: count, rate: 0, bursts: [{ time: 0, count }],
+    lifetime: o.life, size: [o.size * OVERSIZE * 0.92, o.size * OVERSIZE * 1.08], shape: { type: 'sphere', radius: o.r },
+    velocity: o.v, collision: undefined, gravity: 0,
+    colorOverLifetime: g([0, W, o.a], [0.45, W, 0.7 * o.a], [1, W, 0]),
+    sizeOverLifetime: [[0, 1], [1, o.end / OVERSIZE]],
     textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
+    render: { ...base.render, material: o.material },
   };
   const seed: Emitter = {
     id, phase: 'intro', anchor: 'source', loop: false, maxParticles: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
@@ -124,11 +141,15 @@ const preGroup = (id: string, y: number, age: number, count: number): Emitter[] 
   return [seed, puffs];
 };
 const plumePre: Emitter[] = [
-  ...preGroup('pre_a', 0.25, 0.4, 5), ...preGroup('pre_b', 0.55, 0.9, 5), ...preGroup('pre_c', 0.9, 1.4, 5), ...preGroup('pre_d', 1.25, 1.9, 5),
+  ...preGroup('pre_a', core, 0.3, 5, { size: 0.5, end: 1.5, a: 0.55, life: [0.9, 1.2], v: [0, 0.5, 0], r: 0.08, material: 'steam_core' }),
+  ...preGroup('pre_b', core, 0.65, 5, { size: 0.68, end: 1.4, a: 0.5, life: [0.6, 0.9], v: [0, 0.48, 0], r: 0.12, material: 'steam_core' }),
+  ...preGroup('pre_c', wisps, 1.1, 5, { size: 0.95, end: 1.8, a: 0.17, life: [2.0, 2.5], v: WIND, r: 0.18, material: 'steam_wisp' }),
+  ...preGroup('pre_d', wisps, 1.45, 5, { size: 1.1, end: 1.5, a: 0.12, life: [1.4, 1.9], v: WIND, r: 0.22, material: 'steam_wisp' }),
+  ...preGroup('pre_e', wisps, 1.7, 4, { size: 1.2, end: 1.25, a: 0.07, life: [0.8, 1.2], v: WIND, r: 0.26, material: 'steam_wisp' }),
 ];
 const surgePuffs: Emitter = {
-  ...plume, id: 'surge_puffs', rate: 0, maxParticles: 20, bursts: [{ time: SURGE, count: 7 }, { time: SURGE + 0.1, count: 6 }, { time: SURGE + 0.22, count: 4 }],
-  lifetime: [1.8, 2.2], size: [0.6, 0.72], collision: rise(0.95, 0.3), colorOverLifetime: plumeColor(0.62),
+  ...core, id: 'surge_puffs', rate: 0, maxParticles: 20, bursts: [{ time: SURGE, count: 7 }, { time: SURGE + 0.1, count: 6 }, { time: SURGE + 0.22, count: 4 }],
+  lifetime: [1.5, 1.8], size: [0.55, 0.66], collision: rise(1.0, 0.3), colorOverLifetime: coreColor(0.7),
 };
 
 // Jet: short fast vapour streaks hissing out of the mouth, slowing as they climb.
@@ -138,25 +159,26 @@ const jet: Emitter = {
   lifetime: JET_LIFE, speed: [0, 0.4], size: [0.05, 0.08], shape: { type: 'sphere', radius: 0.05 }, space: 'world',
   velocity: SINK_V, gravity: 3, collision: rise(2.3, 0.25),
   noise: { strength: 0.4, frequency: 2.5, scrollSpeed: 1, octaves: 1 },
-  colorOverLifetime: landed(JET_LIFE[0], [[0, '#e8f2f8', 0.5], [0.4, '#c4d6e4', 0.32], [1, '#a2b8ca', 0]]),
+  colorOverLifetime: landed(JET_LIFE[0], [[0, '#cddbe6', 0.3], [0.4, '#b4c6d4', 0.2], [1, '#a2b8ca', 0]]),
   sizeOverLifetime: [[0, 0.6], [1, 1.8]],
-  render: { mode: 'stretched', stretch: 0.11, texture: 'soft_circle', blend: 'alpha', intensity: 1.1, material: 'mist', order: 1 },
+  render: { mode: 'stretched', stretch: 0.07, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'mist', order: 1 },
 };
 const surgeJet: Emitter = {
   ...jet, id: 'surge_jet', rate: 0, maxParticles: 40, size: [0.06, 0.1], bursts: [{ time: SURGE - 0.04, count: 14 }, { time: SURGE + 0.06, count: 14 }, { time: SURGE + 0.18, count: 8 }],
-  collision: rise(3.4, 0.25), colorOverLifetime: landed(JET_LIFE[0], [[0, '#f2f8fc', 0.75], [0.4, '#cfe0ec', 0.45], [1, '#a2b8ca', 0]]),
+  collision: rise(3.4, 0.25), colorOverLifetime: landed(JET_LIFE[0], [[0, '#e4eef5', 0.55], [0.4, '#c4d6e4', 0.35], [1, '#a2b8ca', 0]]),
 };
 
-// Droplets: condensed water spat from the vent, arcing out and skipping once on the ground.
-const DROP_LIFE: [number, number] = [0.8, 1];
+// Condensate: a few small drops spat up and sideways out of the mouth, darker than the steam (water, not vapour),
+// falling back beside the vent and gone as they land.
+const DROP_LIFE: [number, number] = [0.5, 0.62];
 const drops: Emitter = {
-  id: 'drops', phase: 'loop', anchor: 'source', loop: true, maxParticles: 16, rate: 5, bursts: [],
-  lifetime: DROP_LIFE, speed: [0.7, 1.4], size: [0.022, 0.03], shape: { type: 'sphere', radius: 0.04 }, space: 'world',
-  velocity: SINK_V, gravity: 9.8, collision: { plane: 'ground', bounce: 0.065, dampen: 0, lifetimeLoss: 0 },
-  colorOverLifetime: landed(DROP_LIFE[0], [[0, '#d6eaf6', 0.95], [0.7, '#7e9fb8', 0.8], [1, '#6a8aa4', 0]]),
-  render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 },
+  id: 'drops', phase: 'loop', anchor: 'source', loop: true, maxParticles: 8, rate: 2, bursts: [],
+  lifetime: DROP_LIFE, speed: [0.6, 1.0], size: [0.014, 0.019], shape: { type: 'sphere', radius: 0.04 }, space: 'world',
+  velocity: SINK_V, gravity: 9.8, collision: { plane: 'ground', bounce: 0.05, dampen: 0, lifetimeLoss: 0 },
+  colorOverLifetime: landed(DROP_LIFE[0], [[0, '#62788b', 0.7], [0.75, '#4e6377', 0.65], [1, '#435669', 0]]),
+  render: { mode: 'stretched', stretch: 0.02, texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 },
 };
-const surgeDrops: Emitter = { ...drops, id: 'surge_drops', rate: 0, maxParticles: 14, speed: [1, 1.9], bursts: [{ time: SURGE + 0.02, count: 12 }], collision: { ...drops.collision!, bounce: 0.085 } };
+const surgeDrops: Emitter = { ...drops, id: 'surge_drops', rate: 0, maxParticles: 8, speed: [0.9, 1.4], bursts: [{ time: SURGE + 0.02, count: 6 }], collision: { ...drops.collision!, bounce: 0.06 } };
 
 // Heat haze: one large subtle refraction quad over the mouth.
 const shimmer: Emitter = {
@@ -170,7 +192,8 @@ const emitters: Emitter[] = [
   ...held(wet),
   ...held(mouth),
   ...plumePre,
-  ...steady(plume),
+  ...steady(core),
+  ...steady(wisps),
   surgePuffs,
   ...steady(jet),
   surgeJet,
@@ -199,7 +222,9 @@ export default defineEffect({
   elements: { water: { gradients: {} } },
   materials: {
     // The puffs: the clip's brightness picks the steam ramp; depth-faded where they meet the ground.
-    steam: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: STEAM_RAMP }, { node: 'soft', distance: 0.4 }] },
+    steam_core: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: CORE_RAMP }, { node: 'soft', distance: 0.4 }] },
+    // The wisps: the same clip on the paler ramp; their own late frames carry the fraying.
+    steam_wisp: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: WISP_RAMP }, { node: 'soft', distance: 0.4 }] },
     // Thin vapour: softly warped edges, depth-faded.
     mist: { nodes: [{ node: 'distortion', strength: 0.1, scale: 0.8, scroll: [0.03, 0.08] }, { node: 'soft', distance: 0.3 }] },
     // Wet ground and mouth: noise-eroded edges so they read as a damp stain and a crack, not discs.
