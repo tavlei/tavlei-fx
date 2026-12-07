@@ -12,7 +12,9 @@ import { checkSilhouette } from '../../src/checks/silhouette';
 import { loadChecksRules, runChecks } from '../../src/checks';
 import { CheckReport, readRecord } from '../../src/records';
 import { repoRoot } from '../../src/repo';
-import { centered, DARK, LIGHT, png, writeFrames } from './util';
+import { PNG } from 'pngjs';
+import { hexRgb } from '../../src/checks/png';
+import { centered, DARK, LIGHT, N, png, writeFrames } from './util';
 
 const tmp = mkdtempSync(join(tmpdir(), 'factory-checks-'));
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
@@ -81,12 +83,50 @@ describe('determinism', () => {
 });
 
 describe('seam', () => {
-  const seam = (x: Buffer, y: Buffer) => { const d = fresh(); mkdirSync(join(d, 'seam'), { recursive: true }); writeFileSync(join(d, 'seam/a.png'), x); writeFileSync(join(d, 'seam/b.png'), y); return d; };
-  it('same frame twice passes', () => expect(checkSeam(seam(centered(DARK), centered(DARK)), 'loop', rules.seam, DARK).status).toBe('pass'));
+  const seam = (x: Buffer, y: Buffer, d = fresh()) => { mkdirSync(join(d, 'seam'), { recursive: true }); writeFileSync(join(d, 'seam/a.png'), x); writeFileSync(join(d, 'seam/b.png'), y); return d; };
+  const loopFx = { taxonomy: { lifecycle: 'loop' }, duration: 12, phases: [{ name: 'loop', start: 0, end: 12 }] };
+  const oneShot = { taxonomy: { lifecycle: 'one_shot' } };
+  it('same frame twice passes', () => expect(checkSeam(seam(centered(DARK), centered(DARK)), loopFx, rules.seam, DARK).status).toBe('pass'));
   it('a frame that jumps fails', () =>
-    expect(checkSeam(seam(centered(DARK, 30), png(DARK, [0, 0, 12, 12], '#3366ff')), 'loop', rules.seam, DARK).status).toBe('fail'));
-  it('one-shot -> seam n/a', () => expect(checkSeam(fresh(), 'one_shot', rules.seam, DARK).status).toBe('n/a'));
-  it('loop with no seam files fails with what to do', () => expect(checkSeam(fresh(), 'loop', rules.seam, DARK).detail).toContain('--checks'));
+    expect(checkSeam(seam(centered(DARK, 30), png(DARK, [0, 0, 12, 12], '#3366ff')), loopFx, rules.seam, DARK).status).toBe('fail'));
+  it('one-shot -> seam n/a', () => expect(checkSeam(fresh(), oneShot, rules.seam, DARK).status).toBe('n/a'));
+  it('loop with no seam files fails with what to do', () => expect(checkSeam(fresh(), loopFx, rules.seam, DARK).detail).toContain('--checks'));
+  it('a structured loop (in-loop frames hold their layout) that jumps at the seam still fails', () => {
+    const d = fresh();
+    writeFrames(d, Array.from({ length: 12 }, () => centered(DARK, 30)));
+    const r = checkSeam(seam(centered(DARK, 30), png(DARK, [0, 0, 12, 12], '#3366ff'), d), loopFx, rules.seam, DARK);
+    expect(r.status).toBe('fail');
+    expect(r.detail).toContain('structured');
+  });
+
+  // Random flakes: each frame scatters `count` 7x7 flakes (big enough to survive the parity mask blur) anew.
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const flakes = (count: number): Buffer => {
+    const p = new PNG({ width: N, height: N });
+    const [r, g, b] = hexRgb(DARK);
+    for (let i = 0; i < N * N; i++) { p.data[i * 4] = r; p.data[i * 4 + 1] = g; p.data[i * 4 + 2] = b; p.data[i * 4 + 3] = 255; }
+    for (let k = 0; k < count; k++) {
+      const x0 = Math.floor(rnd() * (N - 7)), y0 = Math.floor(rnd() * (N - 7));
+      for (let y = y0; y < y0 + 7; y++) for (let x = x0; x < x0 + 7; x++) { const i = (y * N + x) * 4; p.data[i] = 230; p.data[i + 1] = 230; p.data[i + 2] = 240; }
+    }
+    return PNG.sync.write(p);
+  };
+  const snow = (a: number, b: number) => {
+    const d = fresh();
+    writeFrames(d, Array.from({ length: 12 }, () => flakes(10)));
+    return seam(flakes(a), flakes(b), d);
+  };
+  it('a random-flake loop with a clean seam passes (flakes never match cell by cell)', () => {
+    const r = checkSeam(snow(10, 10), loopFx, rules.seam, DARK);
+    expect(r.detail).toContain('stochastic');
+    expect(r.status).toBe('pass');
+  });
+  it('negative control: the same loop with a density pop at the seam fails', () => {
+    const r = checkSeam(snow(10, 40), loopFx, rules.seam, DARK);
+    expect(r.status).toBe('fail');
+    expect(r.detail).toContain('coverage');
+  });
 });
 
 describe('bounds', () => {

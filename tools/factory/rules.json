@@ -16,7 +16,15 @@
       "gridIouMin": 0.5,
       "coverageRatioMin": 0.5,
       "histDistanceMax": 0.5,
-      "note": "guess: started from the parity aggregate test thresholds, no calibrated value exists"
+      "note": "guess: started from the parity aggregate test thresholds, no calibrated value exists",
+      "stochastic": {
+        "loopGridIouMax": 0.5,
+        "ratioMax": 1.5,
+        "floor": 0.02,
+        "grid": 4,
+        "minPairs": 2,
+        "note": "All guesses (Claude, 07.12), not set by the owner. Used only when the thresholds above fail. A loop is stochastic when the median gridIou of consecutive in-loop frames is below loopGridIouMax (random flakes: ash, snow, rain). It then passes when the seam's coverage, brightness-histogram and coarse grid x grid density differences are each <= ratioMax x the median in-loop frame-to-frame difference + floor: no pop at the seam (tools/factory/src/checks/seam.ts)."
+      }
     },
     "boundsMarginPx": 2,
     "silhouetteLightRatio": 0.5,

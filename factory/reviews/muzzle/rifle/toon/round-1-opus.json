@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:47:52.320Z",
+  "critic": "opus",
+  "fxHash": "850ee3ce443259c570d66094c78a6f6c42beff7bd84e6fd5ecc84db313186d47",
+  "key": {
+    "id": "muzzle/rifle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/rifle",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Distinct silhouette: star with side petals (f1) pops into a long cone with two side vents (f2), the brightest frame at the muzzle; tracer sliver flies out (f3-f5); the puff drifts and cools (f3-f12), clear on the light bg. Layering is thin after f3: one puff for 9 frames, no sparks.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

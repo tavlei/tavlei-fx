@@ -1,0 +1,12 @@
+{
+  "asset": "waterfall_body.png",
+  "kind": "procedural sprite (code-drawn falling-water sheet with noise-eroded sides and torn-off ribbons, greyscale value + alpha)",
+  "generator": {
+    "script": "tools/textures/procedural/waterfall_flow.py",
+    "tool": "Python + Pillow, deterministic, no inputs"
+  },
+  "procedural": true,
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07"
+}

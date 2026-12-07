@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:47:58.485Z",
+  "critic": "opus",
+  "fxHash": "4fe18996381e9f0f32e56853d24fd17325946fda32ed0e87ec494618812507ff",
+  "key": {
+    "id": "muzzle/rocket",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/rocket",
+    "fixes": [
+      {
+        "change": "Move the emitter or aim the backblast so the smoke stays inside the frame (f5, f9 touch the left edge)",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Put a near-white core inside the f2 cone and drop the black inner outline",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Add a short forward flash plus 3-5 sparks out of the back in f2-f4 so it reads as a launch, not a puff",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "f1 is a white tongue with a star at the front and f2 an orange lobed cone, but the cone's core is dark orange with a black inner outline, so the peak is not the brightest value, and the whole effect sits at the left edge: the backblast smoke is cut by the frame edge at f5 and stays pressed against it (f5, f9). After f3 it is one grey cloud with no exhaust or sparks (f4-f12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

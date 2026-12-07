@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:39:33.311Z",
+  "critic": "opus",
+  "fxHash": "e9675e4774bab9742769a439bf4cdb58cc9e1c07defb8137d8747616df9eb463",
+  "key": {
+    "id": "weather/sandstorm",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/sandstorm",
+    "fixes": [
+      {
+        "change": "One stretched billow card still renders as a hard-edged double-lens/bow-tie shape, dark on the dark sheet and white on the light one (f4, lower centre), with smaller crisp slivers in f2 and f11. Feather or noise-erode that card's alpha, or drop it.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "This is now a convincing sandstorm loop: warm ochre bands on both sheets, gusts that thicken and thin (f3, f8), streaks and chips riding the wind, and a clean f12-to-f1 seam. The only fault left is a hard-edged bow-tie card in f4 (white on light) plus small crisp slivers in f2 and f11, which keeps technical at 6.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "smoke/dust lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "no sprite edges",
+        "ok": false
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": true
+      },
+      {
+        "check": "loop seamless",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
