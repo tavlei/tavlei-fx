@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/shrapnel
       style: toon
     renderedHash: 97997a14d1e29052a5098c1c1d5e023e82b3c4c4adf01590fdbd53d317004cbd
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/cleave:fire:toon:damage
       - slash/cleave:physical:toon:damage
@@ -60,12 +61,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/cleave
       style: toon
     renderedHash: 021858de94be4c0ac58ba9b89713a18b7a8dc4b5b14d4eb967c837185941c925
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - slash/dual:fire:toon:damage
       - slash/dual:physical:toon:damage
@@ -92,12 +94,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/dual
       style: toon
     renderedHash: 00ad3c2b39a632482932c5fbcde917df7d9ab4685ae77fd14e3ea44e30d2bd60
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/chop:physical:toon:damage
       - slash/chop:earth:toon:damage
@@ -124,12 +127,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/chop
       style: toon
     renderedHash: 1db02d0555246626f5e5f74784d3baf880768f27a87ef497980b3ed3a44aad3e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/plunge:physical:toon:damage
       - slash/plunge:lightning:toon:damage
@@ -156,12 +160,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/plunge
       style: toon
     renderedHash: 931fb483895956b6beb6c59fa2e2d09242be41280c8aaf6b1f366562dbd8887c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/quick:physical:toon:basic
       - slash/quick:wind:toon:basic
@@ -188,12 +193,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/quick
       style: toon
     renderedHash: 915a0bb83cb8495400ee9ba0780aac58e97156cfe7f3b6f7056d7d1db25a0e1d
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/comet:fire:toon:damage
       - projectile/comet:ice:toon:damage
@@ -220,12 +226,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/comet
       style: toon
     renderedHash: 2b18c4f91e3af7ad40eb48c7155584a5138e29eb0e07dfa5d09ce6f9b11b989a
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/fuse_bomb:fire:toon:damage
     checks:
@@ -251,12 +258,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/fuse_bomb
       style: toon
     renderedHash: bb61c151b331b0d860624bc2f2d73cb532c23c45b4dad37fc8cdfdf3d0f54a53
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/spread:fire:toon:damage
       - projectile/spread:physical:toon:damage
@@ -283,12 +291,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/spread
       style: toon
     renderedHash: 39506906b3a962e356b645b9587e7c26da9c444bb5ea0ea6d7f57ab7713a603e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/boomerang:physical:toon:damage
       - projectile/boomerang:wind:toon:damage
@@ -315,11 +324,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/boomerang
       style: toon
     renderedHash: 8f4eb722ffa057b6bdcf6f596c3fb608bd68bf0e9dc158b302c4a09ce4b18127
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon

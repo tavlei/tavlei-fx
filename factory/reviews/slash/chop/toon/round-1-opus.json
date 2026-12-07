@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:15:38.896Z",
+  "critic": "opus",
+  "fxHash": "1db02d0555246626f5e5f74784d3baf880768f27a87ef497980b3ed3a44aad3e",
+  "key": {
+    "id": "slash/chop",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/chop",
+    "fixes": [
+      {
+        "change": "Frames 4-6: the chop crescent has a kink and a pale wedge at its lower end, so the shape reads as a horn or beak instead of a blade arc. Use a clean tapered crescent with a sharp tip at both ends and a 3-band ramp; no notch at the impact end.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Frame 4: the flash disc has an orange blob inside that reads as a fist or hand glyph. Remove the inner blob (or whatever layer is drawn on top of the flash) and keep the flash a plain warm-white 4-point star.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "Frames 9-11 on light: dust puffs are pale flat grey with no outline and get fainter by opacity. Give the dust puffs a dark outline band on light and end them by shrinking to zero instead of fading alpha; also keep the frame-1/2 slash away from the top edge of the frame.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Frames 3-6 show the blade drop and a ring and dust at the contact point, so the role reads. But the crescent end in 4-6 reads as a horn/beak, the frame-4 flash contains a blob that reads as a fist, and on light the dust in 9-11 is unoutlined grey that fades by alpha.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
