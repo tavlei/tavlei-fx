@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:48:39.146Z",
+  "critic": "opus",
+  "fxHash": "adc5ef90a7105c5867e4febefbff2de1eb96692d9272d3f92336848a110f0b4d",
+  "key": {
+    "id": "muzzle/suppressed",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/suppressed",
+    "fixes": [
+      {
+        "change": "keep it small but give a visible hot core + short gas cone for 1-2 frames, readable on light",
+        "criterion": "readability",
+        "layer": "flash"
+      },
+      {
+        "change": "reduce to a thin wisp curling up from the muzzle, not a round puff cluster",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "add a faint heat-haze / gas puff layer as the suppressor signature",
+        "criterion": "layering_richness",
+        "layer": "haze"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "A tiny flash is right for a suppressor, but in frame 1 it is a few pixels and invisible on light, so the brightest value never reads and the smoke (frames 3-10) dominates. Smoke is a round puff cluster, too much for a suppressed shot; no gas wisp from the can, no sign of the suppressor.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

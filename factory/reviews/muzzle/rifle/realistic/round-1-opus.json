@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:48:34.565Z",
+  "critic": "opus",
+  "fxHash": "119f456c355a5972624c21cfaa3386ab901213e90729b28bf17ba13f64ed6e2c",
+  "key": {
+    "id": "muzzle/rifle",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/rifle",
+    "fixes": [
+      {
+        "change": "replace the identical cog-edged round puffs with irregular stretched smoke of mixed size, drag-slowed forward",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "top-light the smoke and vary density; keep it below the flash value",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "give the flash body an alpha-blended darker rim so frame 1 reads on light",
+        "criterion": "readability",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6,
+    "notes": "Frame 1 long forward flash with side cross-jets is a good rifle signature and the sparks in frames 2-4 are proper streaks. But frames 2-9 smoke is a row of small identical gear-edged round puffs (cogwheel outline clearly visible on light, frames 3-7), the most gamey part of the batch. On light the flash in frame 1 loses its core contrast.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:48:29.047Z",
+  "critic": "opus",
+  "fxHash": "1c7b5817f6927206ae60fabcc48b37dc386fe1fad0c7df8bb0b67e99795a7230",
+  "key": {
+    "id": "muzzle/musket",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/musket",
+    "fixes": [
+      {
+        "change": "replace the round fireball with a forward-elongated cone along the barrel axis, white-yellow core ≥2x brighter than the orange body, 1-2 frames",
+        "criterion": "value_colour",
+        "layer": "core/flash"
+      },
+      {
+        "change": "break the round puff row into stretched, drag-slowed wisps of mixed size; light the top side and darken the underside so it reads on light",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "remove the hard sprite edges in frames 8 and 10 (soft alpha mask / noise erosion on the smoke flipbook)",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Frame 1 flash is a near-round orange fireball disc with a dark fringe on light; the white core is tiny so the flash does not read as the brightest value. Smoke in frames 4-11 is a row of same-sized round cauliflower puffs, flat and unlit (uniform grey, no top-lit side), and on light frames 9-11 it goes muddy and faint. Frame 8 shows a hard crescent sprite edge at the right of the cloud and frame 10 a hard bright notch at centre.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

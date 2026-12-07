@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:50:45.916Z",
+  "critic": "opus",
+  "fxHash": "a2fd475b868a91ea68356d01689b7f43f8e89a1a6883a8e033e83b540bc54609",
+  "key": {
+    "id": "vortex/tornado",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/tornado",
+    "fixes": [
+      {
+        "change": "fire: shape the flames into a tapering, twisted funnel with orbiting streaks so it reads as a fire tornado",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "pre-warm the emission so frame 1 matches frame 12",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "The wind and lightning elements now read as a dusty funnel with organic arcs (frames 2-11). The fire element looks like a burning pillar or bush with vertical flame streaks; it has no funnel silhouette and no visible rotation (frames 2-11). The loop still runs from an empty frame 1 to a fading frame 12, so the cycle pops.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

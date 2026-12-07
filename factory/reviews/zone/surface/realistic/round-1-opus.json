@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:34:53.948Z",
+  "critic": "opus",
+  "fxHash": "696653be1da1e09216446abeaff4d01deedfa34e179636ef88199690c2cc1f3f",
+  "key": {
+    "id": "zone/surface",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/surface",
+    "fixes": [
+      {
+        "change": "replace the dot pattern with one continuous ground decal (scorch, frost, slime or wet) with a noise-eroded edge",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      },
+      {
+        "change": "cluster the activity unevenly (embers, licking flames, vapour) so it reads as a burning or affected surface, not a pattern; on the light background raise the value contrast without grey smudges",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "poison/water: replace the round bubble and ring sprites with irregular, eroded shapes",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 4.8,
+    "notes": "The zone is a disc filled with evenly spaced round blurry blobs, a polka-dot pattern (frames 2-11), which becomes a field of grey smudges on the light sheet (frames 2-11). Small toon-shaped flame sprites sit on top (frames 3-11). The poison element has large clean round bubble sheets (frames 5-11), and the water element has circle ripple rings (frames 5-11).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 3,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

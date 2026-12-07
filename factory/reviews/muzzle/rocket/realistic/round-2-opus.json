@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:33:37.649Z",
+  "critic": "opus",
+  "fxHash": "bf0903e44b134f03d652e899748032ec72cd737e938c3a9547f61e07988bbf0a",
+  "key": {
+    "id": "muzzle/rocket",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/rocket",
+    "fixes": [
+      {
+        "change": "replace the single egg with a long low sheet of backblast dust spreading behind and along the ground, several sprites of mixed size",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "top-light the smoke; vary density so it is not a uniform oval",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "keep the cloud inside the cell (frame 9 at left edge) and drop the detached oval wisp in frames 3-5",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6,
+    "notes": "Frame 1-2 rear-angled backblast streak is good. The smoke is a single smooth egg-shaped oval in frames 3-11 that only grows and drifts, which reads as one round puff, not backblast; by frame 9 it nearly touches the left cell edge. The small detached oval wisp still floats right in frames 3-5, and on light the egg has a hairy noise texture with no lighting.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

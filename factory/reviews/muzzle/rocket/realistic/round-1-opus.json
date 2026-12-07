@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:48:30.086Z",
+  "critic": "opus",
+  "fxHash": "2384799f2b32e0aae32fe78308a5736796744dee2019dcba72e0086e5ae40d25",
+  "key": {
+    "id": "muzzle/rocket",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/rocket",
+    "fixes": [
+      {
+        "change": "make the backblast a long directional cone (rear-facing), white-hot core clearly brightest for 1-2 frames, orange only at the rim",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "remove the isolated oval puff (frames 2-6) or let it fade instead of popping at frame 7; fix the sprite seam in frame 9",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "make the backblast smoke a long low dust/smoke sheet that trails behind and spreads, lit on top, instead of one round clump",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "Frame 1 fireball is a ragged orange blob with the white streak buried inside, so the backblast has no clear brightest core and reads like an explosion, not a launcher. A lone oval smoke pellet drifts right in frames 2-6 and then pops out by frame 7; the main smoke in frames 3-10 is one round clump, unlit and grey, and frame 9 shows a hard diagonal sprite seam. On light (frames 4-9) the smoke is a dark blot with hard cut edges.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
