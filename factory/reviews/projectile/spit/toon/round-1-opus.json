@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:38:43.231Z",
+  "critic": "opus",
+  "fxHash": "1441b66c708a927561a991f66bb50a3663dc2155c22bf12c78e3117abcbca7da",
+  "key": {
+    "id": "projectile/spit",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/spit",
+    "fixes": [
+      {
+        "change": "The splat at 8 is a symmetric 7-petal shape with a pale centre (and 9 a disc with 4 satellite lobes) that reads as a flower; make it asymmetric and directional: a flattened splat along the travel direction with 3-5 uneven drips and a few droplets, no radial petals",
+        "criterion": "readability",
+        "layer": "impact core"
+      },
+      {
+        "change": "Puffs at 11-12 are grey-olive; keep them poison green at lower value or shrink out by 11",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Trail dots at the tail end shrink to 1-2 px (5, 7); stop the trail taper at about 4 px",
+        "criterion": "technical",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Arcing glob with a dotted 3-band trail reads well in flight on both backgrounds (2-7), with a scale pop (1-2). The impact at 8 is a radially symmetric petal shape with a pale centre and reads as a flower, and 9 continues the flower read with satellite lobes. Drips and fade (10-12) are fine.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:38:39.939Z",
+  "critic": "opus",
+  "fxHash": "4d6467fdda605d58f98e722e729fc12d92049f39dc94c045671f3a0fbf474698",
+  "key": {
+    "id": "smoke_cloud/ring",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/ring",
+    "fixes": [
+      {
+        "change": "Fire element: tint the smoke ring warm (lower band dark red-brown, mid band warm grey-orange, top band warm cream) and keep a hot under-band of orange on the inner/lower lobes through 6-9; frames 3-11 are now the same cold grey-brown as neutral",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Keep embers alive longer: 6-10 orange/yellow embers rising out of the ring through 5-9 (now they are gone after 6) and shrink-out by 10",
+        "criterion": "layering_richness",
+        "layer": "embers"
+      },
+      {
+        "change": "Make the frame-2 fireball 1.5x larger with a cream core so the fire read lands before the smoke takes over",
+        "criterion": "value_colour",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Ring shape, lobed puffs, outline on light and the shrink-out into small puffs are good (7-11, light 7-11). The fire element only shows in two frames (2 fireball, 3-5 a few ember dots); from 6 to 11 the ring is flat grey-brown, duller than the neutral variant and not readable as fire smoke. Value focus is weak: no warm or bright part during the hold (6-9).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 8,
+      "timing_weight": 8,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

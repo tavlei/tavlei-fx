@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:10.393Z",
+  "critic": "opus",
+  "fxHash": "0a16db450e7b87f2a31ad39e1a47a8d5d78c47b86bab733b5cbf45ce4a560da5",
+  "key": {
+    "id": "smoke_cloud/ring",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/ring",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Round-1 brief met: the fire flash is larger with a cream core (2), the ring is warm cream/tan/brown with a hot orange heart and embers through 5-10 (6, 8, 9, 10). Outlines hold on light (light 5-10) and the ring breaks into small puffs and shrinks out (10, 11). The lower brown band gets dark on light (light 9-10) but stays readable.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

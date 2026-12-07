@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:15.637Z",
+  "critic": "opus",
+  "fxHash": "895a5e655ab8387812601e2ae07b0726f811bb144f8473ca9c52c5da1af3f3b9",
+  "key": {
+    "id": "beam/pulse",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/pulse",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Round-1 brief met: the beam body has a cream core band (3-11), the muzzle keeps a star at 10-11, and the beam retracts toward the target over 11-12 instead of vanishing. Pulses, muzzle and impact stars stay rich and readable on light (light 5-10). The retracting stub at 12 is thin but short.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

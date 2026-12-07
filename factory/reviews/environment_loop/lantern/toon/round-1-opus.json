@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:38:36.718Z",
+  "critic": "opus",
+  "fxHash": "6e6c495d9016fe56c9009293382ef0b4ca71b57c4fd6a827c17ed7802bf7f0a7",
+  "key": {
+    "id": "environment_loop/lantern",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/lantern",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Flame core reads as a 3-band cel flame with a near-white heart and dark-red tips in every frame (2-12), clearly brighter than the lantern glass and outlined well on light (all frames). Embers are sparse 4-point stars that drift and shrink without hairlines (2, 6, 10); the ground glow stays faint under the hitbox (1-12). Frame 1 flame is a rounder blob than frame 12, a small seam jump the auto check did not flag; flame shape variety is modest across 5-12.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

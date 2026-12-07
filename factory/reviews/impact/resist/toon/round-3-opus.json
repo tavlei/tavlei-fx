@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:21:28.733Z",
+  "critic": "opus",
+  "fxHash": "69802fce84f389d68d652898b43ffd25517b865beb56d32696209eec862aec22",
+  "key": {
+    "id": "impact/resist",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/resist",
+    "fixes": [
+      {
+        "change": "The ricochet blade's dark outline balloons into a round dark cap at its far end (3-7, light 3-7), so the blade reads as a matchstick or cotton swab; build the outline as concentric bands with spec/src/bands.ts (capsule) so it hugs the blade evenly",
+        "criterion": "technical",
+        "layer": "blade outline"
+      },
+      {
+        "change": "Taper the blade's far end to a point (crescent/streak) instead of a rounded club head",
+        "criterion": "style_fidelity",
+        "layer": "blade"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The round-2 tangle is fixed: one ricochet blade leaves a full-size star and puff (2-6), and the puffs shrink out cleanly (7-12) on both backgrounds. The blade's outline is offset into a dark round cap at its tip in every frame it shows (3-7, light 3-7), the known stretched-outline artefact, and makes the blade read as a matchstick. Blade exit itself is a clean shrink (7-8).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

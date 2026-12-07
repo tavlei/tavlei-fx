@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:13.515Z",
+  "critic": "opus",
+  "fxHash": "4c3d2d822b16a6dc0f94c2c2daa13006816fee009a0e16cc54c4d7aebd865375",
+  "key": {
+    "id": "projectile/spit",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/spit",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-1 brief met: the splat at 8-9 is an asymmetric directional glob with trailing lobes and a cream hot spot, no petal shape, on both backgrounds. The arcing glob and trail read well in flight (3-7). Drips at 11 are thin slivers and the 11 puff edge looks slightly soft/doubled, minor.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
