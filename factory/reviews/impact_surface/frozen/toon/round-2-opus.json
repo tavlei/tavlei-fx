@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:30:36.427Z",
+  "critic": "opus",
+  "fxHash": "519f519c880d612ee4a833a5e785429634eddf44fd4d42a6b34b8c9ef42b451f",
+  "key": {
+    "id": "impact_surface/frozen",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/frozen",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Six-ray white flash (frame 1), outlined puff with dark sparks (3-7) and the settling star decal (9-12) now read on both backgrounds in ice and neutral; the outline shell fixes the light-background puff from round 1.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
