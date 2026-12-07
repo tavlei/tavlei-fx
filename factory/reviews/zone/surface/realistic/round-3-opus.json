@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:50:50.174Z",
+  "critic": "opus",
+  "fxHash": "dae292d9f96de5650dbe30bd6fd1074c17b55e2a90f18169028fbd98732534f9",
+  "key": {
+    "id": "zone/surface",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/surface",
+    "fixes": [
+      {
+        "change": "texture the decal with real ground value variation and soften the hole edges, so it is not a flat grey patch on the light background",
+        "criterion": "value_colour",
+        "layer": "decal"
+      },
+      {
+        "change": "give each element its own surface motion",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "The fire element is good on dark: varied crack glow and asymmetric flames (frames 3-10). On the light sheet, though, the decal is a flat dark-grey patch with hard-edged white holes, the same shape in every frame (frames 2-11). The ice, poison, nature and water variants are static tinted stains with almost no motion (frames 2-11).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

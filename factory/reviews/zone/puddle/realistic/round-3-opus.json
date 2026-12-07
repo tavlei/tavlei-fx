@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:50:49.104Z",
+  "critic": "opus",
+  "fxHash": "d388a91403b1c2f335851de222fbcc153451fb728df8f221de21ac835b96ef38",
+  "key": {
+    "id": "zone/puddle",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/puddle",
+    "fixes": [
+      {
+        "change": "liquid elements: use a flat surface with a moving, broken reflection, plus soft ripples or bubbles, instead of the lumpy relief",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "The fire element is now good: flames spread over an irregular burning pool, with rising soot (frames 2-11). But the water, ice, poison and nature elements are a static, lumpy, crumpled-foil or rock-like blob with no ripple or flow (frames 2-11), so they do not read as liquid.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:57:44.818Z",
+  "critic": "opus",
+  "fxHash": "99fe38ac116562e9b98757457ab64277193df54ef0f0c348dddf5e845523ee04",
+  "key": {
+    "id": "cone/spray",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/spray",
+    "fixes": [
+      {
+        "change": "raise the opacity/alpha of the fire body and lower its additive share so the orange keeps its saturation on the light background; ramp from white-yellow at the nozzle to dull orange and dark soot at the tip",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "pre-warm or offset the emission so that frame 1 already holds the full jet; no empty first frame in a loop",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "let the jet widen and slow with distance, and grow a dark smoke tail at the far end that lives longer than the flame",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "The jet now reads: a white-hot nozzle with orange streaks fanning out (frames 2-12), but it stays a short, narrow lump about a third of the cell wide and barely widens into a cone (frames 4-9). On the light sheet the fire washes out to pale pink-orange and the smoke shows as small grey smudges (frames 2-12); ice, water and wind are very faint there (frames 2-12). The loop starts from an empty dot (frame 1) while frame 12 is full, so the cycle visibly pops.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

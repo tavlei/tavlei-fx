@@ -1,0 +1,23 @@
+{
+  "asset": "vortex_whirlwind_wisps_down.png",
+  "kind": "procedural flipbook (code-drawn noise dust haze and wisps, fixed left light baked in grey)",
+  "generator": {
+    "script": "tools/textures/procedural/vortex_wisps.py",
+    "tool": "Python + numpy + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07",
+  "flipbook": {
+    "cols": 64,
+    "rows": 1,
+    "frames": 63,
+    "cell": [
+      96,
+      128
+    ],
+    "loop": true,
+    "alpha": "straight",
+    "note": "last cell repeats the first"
+  }
+}

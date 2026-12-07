@@ -1,0 +1,19 @@
+{
+  "asset": "weather_ash_flakes.png",
+  "kind": "procedural flipbook (code-drawn tumbling ash flake)",
+  "generator": {
+    "script": "tools/textures/procedural/weather_ash_flakes.py",
+    "tool": "Python + numpy + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 64,
+    "loop": true,
+    "alpha": "straight"
+  }
+}

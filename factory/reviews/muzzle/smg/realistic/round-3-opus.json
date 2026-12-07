@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:20:10.254Z",
+  "critic": "opus",
+  "fxHash": "e7adfeb243a531b1c4a938523db2ae76de7726ab3989e9461f3e1c61f6fa2ab5",
+  "key": {
+    "id": "muzzle/smg",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/smg",
+    "fixes": [
+      {
+        "change": "add a soft hot gas body around the petals; break the clean leaf outline",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "denser smoke that reads on light in frames 5-10",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "soft wisps instead of discrete blobs",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "Four varied petal shots in frames 1-4 plus a brass arc in frames 5-11 still read clearly as an SMG. Petals stay clean leaf shapes with sharp tips and no hot gas body. Smoke in frames 5-10 is a small cluster of flat blobs that goes very pale on light.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 3
+}

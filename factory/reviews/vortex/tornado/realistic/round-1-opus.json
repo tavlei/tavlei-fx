@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:34:49.620Z",
+  "critic": "opus",
+  "fxHash": "a2d88618c786b9acf5a5a687ef4c491d0b2d7deefe010f9131dcb15e3f0a8e73",
+  "key": {
+    "id": "vortex/tornado",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "vortex/tornado",
+    "fixes": [
+      {
+        "change": "erode the funnel edges with scrolling noise and let its silhouette wobble and bend; get rid of the round blobs in frame 12 and keep the mass steady over the loop",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "replace the flat smoke slabs and toon flame sprites with dust/smoke flipbook sprites that orbit and rise (dust_kick_r6, smoke_puff_r6), tinted dust brown per element",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "add a ground debris skirt at the base and dust tint on the non-fire elements, so the value order runs from dark dust at the base to a lighter funnel",
+        "criterion": "value_colour",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5,
+    "notes": "The funnel is a clean, straight-edged triangle with even diagonal stripes (frames 2-11), so it reads as a mesh, not air in motion. Small flame sprites with toon shapes stick to it, and the smoke is flat horizontal slabs (frames 4-11). The loop runs from a near-empty frame 1 to a collapse into round grey blobs (frame 12, very visible on the light sheet), and the wind, ice and lightning elements are grey with no dust tint.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 4,
+      "technical": 4,
+      "timing_weight": 5,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

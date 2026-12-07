@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:48:36.838Z",
+  "critic": "opus",
+  "fxHash": "7d53cd2baf705322e36e31e1a6d6a5582538f961478b83bb880665b36d6e73b9",
+  "key": {
+    "id": "muzzle/smg",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/smg",
+    "fixes": [
+      {
+        "change": "replace the oval glow with a short forward cone + side prongs, varied per shot, alpha body that reads on light",
+        "criterion": "readability",
+        "layer": "flash"
+      },
+      {
+        "change": "vary flash shape/rotation between shots in frames 1-4",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "add a thin forward smoke jet per shot that drifts, not one round clump",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "Rapid burst in frames 1-4 and brass ejection frames 5-11 give a real SMG signature. Each flash is the same soft oval glow blob (frames 1-4) with no cone or prongs, and on light it is a faint orange smear. Smoke frames 5-11 is a small round clump.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

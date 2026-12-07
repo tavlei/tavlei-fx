@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:20:02.602Z",
+  "critic": "opus",
+  "fxHash": "ab3fea77fee2402596c6cf6e84ecd9ce336bceebe4973fdab6cbe8435a4f41ff",
+  "key": {
+    "id": "muzzle/rocket",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/rocket",
+    "fixes": [
+      {
+        "change": "make backblast smoke a large low sheet spreading behind and along the ground",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "replace cog-edged puff sprites in frames 9-11 with soft flipbook smoke",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "top-light the smoke and vary density",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Frame 1 rear streak is fine, but the backblast smoke is again a small round ball in frames 2-6, not a spreading sheet. Frames 9-11 break into cog-edged round puffs. On light frames 3-5 the ball has a hairy noise texture.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 3
+}
