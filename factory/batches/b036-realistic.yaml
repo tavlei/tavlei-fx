@@ -34,8 +34,8 @@ jobs:
       id: muzzle/musket
       style: realistic
     renderedHash: c20029f8ed0751dddd08bcd92fc5e7eb3194e4837b269bd658496072e4d7b45d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/rocket:fire:realistic:basic
       - muzzle/rocket:physical:realistic:basic
@@ -67,8 +67,8 @@ jobs:
       id: muzzle/rocket
       style: realistic
     renderedHash: ab3fea77fee2402596c6cf6e84ecd9ce336bceebe4973fdab6cbe8435a4f41ff
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/grenade_launcher:physical:realistic:basic
     checks:
@@ -94,13 +94,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: muzzle/grenade_launcher
       style: realistic
     renderedHash: 67153e23e2e1c7144d3ff62b1006eae133cba159af41ce3d13f30122331915a1
-    rounds: 2
-    state: briefed
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/minigun:physical:realistic:basic
     checks:
@@ -131,8 +131,8 @@ jobs:
       id: muzzle/minigun
       style: realistic
     renderedHash: 3cc0617b063dff418043c45f9123344389358091b3837a764c189e29df956a27
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/pistol:physical:realistic:basic
     checks:
@@ -163,8 +163,8 @@ jobs:
       id: muzzle/pistol
       style: realistic
     renderedHash: d35e9021efea73943bc8495013746b4e82639a3edc9dde0cf17073fc1c37d858
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/rifle:physical:realistic:basic
     checks:
@@ -195,8 +195,8 @@ jobs:
       id: muzzle/rifle
       style: realistic
     renderedHash: 303e5b1a3bbd0c76dca4262b76800603f5a77f37dd3f0e9f1279aca8ec6985c8
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/shotgun:physical:realistic:basic
     checks:
@@ -227,8 +227,8 @@ jobs:
       id: muzzle/shotgun
       style: realistic
     renderedHash: fb83b262da8ef6c927f143c7cc83afac71ed9e0b9e4a76a28d298a55615fd3f5
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/smg:physical:realistic:basic
     checks:
@@ -259,8 +259,8 @@ jobs:
       id: muzzle/smg
       style: realistic
     renderedHash: e7adfeb243a531b1c4a938523db2ae76de7726ab3989e9461f3e1c61f6fa2ab5
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/sniper:physical:realistic:basic
     checks:
@@ -291,8 +291,8 @@ jobs:
       id: muzzle/sniper
       style: realistic
     renderedHash: 4b1bdd5376530b55578b19888c90c6e7c44e88871722d1ed381801c9b2e9263b
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - muzzle/suppressed:physical:realistic:basic
     checks:
@@ -323,7 +323,7 @@ jobs:
       id: muzzle/suppressed
       style: realistic
     renderedHash: 4ee1d3d395dd67533c43e2994e8bae3bef49225555eaa8eb9f6dbf4cda61f63d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: realistic
