@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:46:15.683Z",
+  "critic": "opus",
+  "fxHash": "d157b0b94023afc0a9dc7e2fa28ecd00db4863575b443f1fd68864006fb2e6e3",
+  "key": {
+    "id": "environment_loop/dust_motes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/dust_motes",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-1 fixes met: on light the shaft no longer darkens the scene and only the motes read (frames 1-12 light), and motes now vary in size with rare larger glints (frames 2, 8, 11). The shaft is very faint on dark and the floor ellipse is a flat disc (frames 1, 5, 9), minor.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:46:23.347Z",
+  "critic": "opus",
+  "fxHash": "5ee2c74584c3163023a6c7aa595830b8c53465e3c4309d56d8b7d806e717a144",
+  "key": {
+    "id": "weather/aurora",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/aurora",
+    "fixes": [
+      {
+        "change": "Rounded pale caps on top of banded columns with flat blocky bottoms read as a row of cupcakes or frosted cakes (frames 1-12, light and dark): invert the value order so the bright band is a thin wavy lower edge and the curtain fades upward by shrink, and remove the round lobed tops (use a soft wavy ribbon top).",
+        "criterion": "readability",
+        "layer": "curtain"
+      },
+      {
+        "change": "Columns end in flat rectangular steps at the bottom (frames 1, 5, 9): make the bottom one continuous wavy ribbon edge, not separate rectangular columns.",
+        "criterion": "readability",
+        "layer": "curtain"
+      },
+      {
+        "change": "The back curtain reads as a separate small block on the right (frames 1-12): make it a longer, thinner, lower-value ribbon behind and offset vertically across the full width.",
+        "criterion": "layering_richness",
+        "layer": "curtain_back"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.5,
+    "notes": "Emitter cost is now reasonable (31) and the curtain moves through the loop (frames 1, 6, 12), but it reads as a row of cupcakes: round bright caps on top of banded columns with flat blocky bottoms (frames 1-12 dark and light). The right-hand back curtain reads as a separate block (frames 1-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 4,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

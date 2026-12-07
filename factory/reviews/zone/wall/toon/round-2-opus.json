@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:46:24.535Z",
+  "critic": "opus",
+  "fxHash": "1cdb92e55524743ba8e5fb1cbb78342c1061caee5ccc6c974ac5c6f885ea45c3",
+  "key": {
+    "id": "zone/wall",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/wall",
+    "fixes": [
+      {
+        "change": "Stair-stepped jagged edges are still on every flame (frames 1-12, worst 1, 5, 9): raise the noise texture resolution or lower its frequency and use a single clean threshold so band edges are smooth hard curves, not pixel steps.",
+        "criterion": "technical",
+        "layer": "wall"
+      },
+      {
+        "change": "The interior floor disc is a flat pink-beige on light (frames 1-12 light): make it a lighter warm tint or drop it so it doesn't read as a solid plate.",
+        "criterion": "value_colour",
+        "layer": "floor"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Round-1 fixes mostly met: tongue heights vary so it no longer reads as a crown (frames 1-12), and the flames visibly change shape across the loop. The stair-step noise edges are still present on every tongue (frames 1, 5, 9) and the floor disc reads as a pink plate on light.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

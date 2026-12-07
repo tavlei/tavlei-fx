@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:46:16.745Z",
+  "critic": "opus",
+  "fxHash": "6a2a8d3b316d6485f1507f916e58db0edbde092d5f6c19310a16fa6e0c24a088",
+  "key": {
+    "id": "muzzle/plasma",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/plasma",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-1 fixes met: the core is now a lobed flash with a star centre, no bullseye (frames 2-5), the forward cone is the dominant shape (frames 4-6), and the core shrinks out by frame 8 instead of lingering. White sparks are faint on light (frame 7 light), minor.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

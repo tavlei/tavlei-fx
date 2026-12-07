@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:46:17.790Z",
+  "critic": "opus",
+  "fxHash": "f43487fb6a223f8cc4b14e48e185dda5f7733fbf0a17eb1100444f5af28a3466",
+  "key": {
+    "id": "pickup/coin",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/coin",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 fixes met: the coin keeps a visible rim edge-on (frames 10-11), shrinks out over frames 3-5 instead of vanishing and scales back in at frame 6, and the ring is light gold with no stray disc (frame 2). Frame 2's coin-in-ring briefly reads concentric but holds only one frame.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

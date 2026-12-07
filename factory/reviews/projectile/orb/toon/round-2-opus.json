@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:46:18.853Z",
+  "critic": "opus",
+  "fxHash": "54e41bb445a1562cb38b2b97ecee9140ce527c2a17286b5dbaac60122bfee8e8",
+  "key": {
+    "id": "projectile/orb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/orb",
+    "fixes": [
+      {
+        "change": "At impact peak the white inner shape has two orange holes and a notch that read as a skull/face (frame 8): fill the white core band solid (no overlapping darker particles inside it) or give it a lobed star outline with no interior holes.",
+        "criterion": "readability",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Round-1 fixes met: lobed core with forward-offset centre (frames 2-7), the fireball shrinks out over frames 8-9 with smoke growing beneath, and the smoke has outlines on light (frames 10-11). New issue: the impact core at frame 8 has two dark holes and a notch that read as a skull face.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

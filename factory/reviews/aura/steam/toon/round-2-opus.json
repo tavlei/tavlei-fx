@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:46:14.189Z",
+  "critic": "opus",
+  "fxHash": "86377d9f6613b5be890dd3ddad1a1ee54e81de78a80eb919af49ec1a53e91918",
+  "key": {
+    "id": "aura/steam",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/steam",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 note met: the fire element now renders warm tan puffs with orange drops (frames 1-12 dark and light), distinct from water. Outlined lobed puffs still read as steam with a continuous loop (frames 1-12); thin base streaks remain minor (frames 3, 6, 11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
