@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:44:56.637Z",
+  "critic": "opus",
+  "fxHash": "d51622d563c378ba67757be42bb388436bec0648513130a814597426c0398188",
+  "key": {
+    "id": "impact_surface/stone",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/stone",
+    "fixes": [
+      {
+        "change": "Frame 1 is a small dull cloud with no bright value; add a short near-white impact star or crack flash 1.5x the current size so the hit peaks.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "The whole effect is one grey-blue value range (2-9); add a lighter top band to the cloud and a warmer or darker rim so the chunks separate from it.",
+        "criterion": "value_colour",
+        "layer": "dust cloud"
+      },
+      {
+        "change": "The cloud shrinks from full size to a small puff in two frames (7-9); stretch the settle over 3-4 frames.",
+        "criterion": "timing_weight",
+        "layer": "dust cloud"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.8,
+    "notes": "Angular stone chunks and a billowing outlined cloud now read as stone (2-7), distinct from concrete. Faults: no bright peak (frame 1 is a small dull cloud), everything sits in one grey-blue value range (2-9), and the cloud collapses fast (7-9).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -33,8 +33,8 @@ jobs:
       id: death/electrocute
       style: toon
     renderedHash: cda05de02f1f1c09d8a045baef928293dea6986c761eedf4ed9cc232af441843
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - environment_loop/broken_wire:lightning:toon:idle
     checks:
@@ -65,8 +65,8 @@ jobs:
       id: environment_loop/broken_wire
       style: toon
     renderedHash: b3802b77440aeb3d1d96a659c3266d90f87b8637c539dd21ec853d99cecff772
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - shield/absorb:arcane:toon:defensive
       - shield/absorb:water:toon:defensive
@@ -131,8 +131,8 @@ jobs:
       id: heal/mana_restore
       style: toon
     renderedHash: 1100a6b5f9268551d5aaf599c00f9403e459d066e86a36c105bb35060fa795f8
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - impact_surface/concrete:physical:toon:basic
     checks:
@@ -196,8 +196,8 @@ jobs:
       id: impact_surface/dirt
       style: toon
     renderedHash: 881e89903902d60d91dca1358f57a6988392756b084a9fc078c04b15365363b1
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - impact_surface/flesh:physical:toon:basic
     checks:
@@ -228,8 +228,8 @@ jobs:
       id: impact_surface/flesh
       style: toon
     renderedHash: 32d1dd47f8b084a1fb8f83a79cb562f8293a4928bd041bf528938cd1c56856b8
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - impact_surface/glass:physical:toon:basic
     checks:
@@ -260,8 +260,8 @@ jobs:
       id: impact_surface/glass
       style: toon
     renderedHash: 37cab0dfd17e0ddf6072c95094078caea9fef9383054644bc0a0ef8f2215a4dc
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - impact_surface/metal:physical:toon:basic
     checks:
@@ -292,8 +292,8 @@ jobs:
       id: impact_surface/metal
       style: toon
     renderedHash: 79a24b1f82044c68864beecfda8c3547f22598638b16178c3265fc6d570c3eb2
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - impact_surface/stone:physical:toon:basic
     checks:
@@ -324,7 +324,7 @@ jobs:
       id: impact_surface/stone
       style: toon
     renderedHash: d51622d563c378ba67757be42bb388436bec0648513130a814597426c0398188
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: toon
