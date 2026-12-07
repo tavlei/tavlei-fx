@@ -6,7 +6,8 @@
 // moment of each needle's flight, as it turns into the light). Almost no trail: invisible pacers riding each needle die
 // at random points and leave its element there: physical a rare metal spark and a breath of dust; ice frost mist
 // and falling glitter; poison green drips that fall and a thin green gas wisp. Impact: every needle lands with its own
-// small flash, a fan of stretched wisps (dust, frost or gas) and its element (physical: steel sparks skipping, ice:
+// strike (STRIKES: its own size, timing and shape): a white-hot core inside a ragged noise-eroded bloom, a glare streak
+// and a lopsided fan of torn streaks (the brightest frame), its own fan of stretched wisps (dust, frost or gas) and its element (physical: steel sparks skipping, ice:
 // frost glitter and angular frost chips (textures/procedural/rock_chips.png, tinted), poison: drips splashing down); the spent needle slides on out of the hit and
 // drops nose-down. Each
 // element switches on its own layers; the others keep them at zero alpha. Numbers are art, tuned by eye on the
@@ -87,7 +88,9 @@ const look = (p: Palette, el: El): Record<string, Gradient> => {
     hit_drops: only(pois, g([[0, p[3], 1], [0.3, p[2], 1], [0.85, p[1], 1], [1, p[1], 0]])),
     pacer: g([[0, '#000000', 0], [1, '#000000', 0]]),
     hit_stuck: g([[0, shaft, 1], [0.8, shaft, 1], [1, shaft, 0]]),
-    hit_core: g([[0, '#ffffff', 1], [0.5, p[4], 0.8], [1, p[3], 0]]),
+    hit_core: g([[0, '#ffffff', 1], [0.35, '#ffffff', 0.95], [0.7, p[4], 0.6], [1, p[3], 0]]),
+    hit_bloom: g([[0, p[4], 0.9], [0.3, p[3], 0.6], [1, p[2], 0]]),
+    hit_glare: g([[0, '#ffffff', 1], [0.4, p[4], 0.8], [1, p[3], 0]]),
   };
   NEEDLES.forEach((n, i) => {
     out[`edge_${i}`] = g([[0, p[0], 0.6], [1, p[0], 0.6]]);
@@ -104,11 +107,29 @@ const colorOf = (id: string): Gradient => colorIn('physical', id);
 const once = (time = 0) => ({ loop: false, rate: 0, speed: 0, maxParticles: 3, bursts: [{ time, count: 1 }] });
 const PACERS = 10;
 const SHED = ['shed_spark', 'shed_mist', 'shed_glitter', 'shed_drip'].map((emitter) => ({ trigger: 'death' as const, emitter }));
-const HIT = ['hit_flash', 'hit_sparks', 'hit_puff', 'hit_chips', 'hit_drops', 'hit_stuck', 'hit_core'].map((emitter) => ({ trigger: 'death' as const, emitter }));
+/** Shared by every strike: debris, drops and the spent needle. Each needle adds its own flash, core, glare, wisps and sparks. */
+const HIT_SHARED = ['hit_chips', 'hit_drops', 'hit_stuck'];
+const OWN_HIT = ['hit_core', 'hit_glare', 'hit_bloom', 'hit_flash', 'hit_puff', 'hit_sparks'];
+const hitsOf = (i: number) => [...OWN_HIT.map((e) => `${e}_${i}`), ...HIT_SHARED].map((emitter) => ({ trigger: 'death' as const, emitter }));
+
+/**
+ * Each needle's own strike (art, tuned by eye): `core` hot point size, `life` its length (s), `glare` the length of the
+ * hot glare stretched back along the throw, `rays` torn streak count, `ray` their angle bias (y of their throw),
+ * `puff` wisp count and size, `kick` wisp throw direction, `late` a delay of the wisps (s), `sp` spark count.
+ */
+const STRIKES = [
+  { core: 0.17, life: 0.1, glare: 0.16, rays: 6, ray: 0.6, puff: 6, ps: 0.3, kick: [-0.3, 0.45, 0.1], late: 0, sp: 12 },
+  { core: 0.11, life: 0.08, glare: 0.1, rays: 3, ray: -0.4, puff: 4, ps: 0.24, kick: [-0.5, -0.1, -0.2], late: 0.02, sp: 6 },
+  { core: 0.14, life: 0.12, glare: 0.13, rays: 5, ray: 1.0, puff: 5, ps: 0.34, kick: [0.1, 0.6, 0.2], late: 0.01, sp: 9 },
+  { core: 0.1, life: 0.09, glare: 0.08, rays: 4, ray: -0.8, puff: 3, ps: 0.22, kick: [-0.6, 0.2, 0.3], late: 0.03, sp: 5 },
+  { core: 0.19, life: 0.11, glare: 0.18, rays: 7, ray: 0.2, puff: 7, ps: 0.38, kick: [-0.2, -0.35, -0.1], late: 0, sp: 14 },
+  { core: 0.12, life: 0.1, glare: 0.12, rays: 4, ray: 0.9, puff: 5, ps: 0.28, kick: [0.2, 0.3, -0.3], late: 0.015, sp: 8 },
+  { core: 0.15, life: 0.12, glare: 0.14, rays: 5, ray: -0.2, puff: 6, ps: 0.32, kick: [-0.45, 0.5, 0.15], late: 0.025, sp: 10 },
+] as const;
 
 function needle(i: number): Emitter[] {
   const n = NEEDLES[i]!;
-  const d: Vec3 = [SPAN + n.land[0], n.land[1], n.land[2]];
+  const d: Vec3 = [SPAN + n.land[0], n.land[1] * 1.5, n.land[2]];
   const { v, g: gr } = arc(d, n.t, n.h);
   const base = { phase: 'travel' as const, anchor: 'source' as const, aim: true, lifetime: n.t, shape: { type: 'point' as const }, space: 'world' as const, velocity: v, gravity: gr, colorOverLifetime: [] };
   return [
@@ -127,7 +148,7 @@ function needle(i: number): Emitter[] {
       render: { mode: 'stretched', stretch: 0.058, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
     },
     {
-      id: `tip_${i}`, ...base, ...once(n.at), size: 0.032 * n.s, subEmitters: HIT,
+      id: `tip_${i}`, ...base, ...once(n.at), size: 0.032 * n.s, subEmitters: hitsOf(i),
       render: { mode: 'stretched', stretch: 0.03, texture: 'spark', blend: 'additive', intensity: 3, order: 1 },
     },
     {
@@ -139,6 +160,56 @@ function needle(i: number): Emitter[] {
 }
 
 const sub = { sub: true, anchor: 'source' as const, loop: false, rate: 0 };
+
+/** One needle's own strike: a hot core inside a glare and an irregular fan of torn streaks, its own wisps and sparks. */
+function strike(i: number): Emitter[] {
+  const k = STRIKES[i]!;
+  const n = NEEDLES[i]!;
+  const tilt = n.land[1] * 1.5;
+  return [
+    {
+      // The white-hot point where the tip bites: the brightest value of the effect, a few frames long, swelling a little.
+      id: `hit_core_${i}`, ...sub, bursts: [{ time: 0, count: 1 }], maxParticles: 3, lifetime: k.life, speed: 0, size: k.core,
+      shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.25, 1], [1, 0.5]],
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 3.2, order: 3 },
+    },
+    {
+      // A hot glare torn back along the needle's throw (never a disc): one stretched streak, its own length.
+      id: `hit_glare_${i}`, ...sub, bursts: [{ time: 0, count: 1 }], maxParticles: 3, lifetime: k.life * 0.9, speed: 0,
+      size: k.core * 0.55, shape: { type: 'point' }, space: 'world', velocity: [-k.glare * 22, tilt, 0.1 * i - 0.3],
+      colorOverLifetime: [], sizeOverLifetime: [[0, 1], [1, 0.4]],
+      render: { mode: 'stretched', stretch: 0.11, texture: 'spark', blend: 'additive', intensity: 3, order: 3 },
+    },
+    {
+      // A ragged hot bloom round the core (noise-eroded, its own size): the burst body, never a clean disc.
+      id: `hit_bloom_${i}`, ...sub, bursts: [{ time: 0, count: 2 }], maxParticles: 6, lifetime: [k.life * 0.8, k.life * 1.3], speed: [0.05, 0.3],
+      size: [k.core * 1.4, k.core * 2.4], rotation: [0, 360], shape: { type: 'sphere', radius: 0.02 }, space: 'world', velocity: [-0.4, k.ray * 0.3, 0],
+      colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.2]],
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.6, material: 'bloom', order: 2 },
+    },
+    {
+      // Torn streaks at random angles, biased up or down per needle: an irregular burst round the core.
+      id: `hit_flash_${i}`, ...sub, bursts: [{ time: 0, count: k.rays }], maxParticles: k.rays * 3, lifetime: [0.05, 0.1 + k.life * 0.3],
+      speed: [0.3, 1.3], size: [0.03, 0.07], shape: { type: 'sphere', radius: 0.015 }, space: 'world', velocity: [-1.5, k.ray * 1.6, 0.3 - 0.1 * i],
+      colorOverLifetime: [], render: { mode: 'stretched', stretch: 0.12, texture: 'spark', blend: 'additive', intensity: 2.8, order: 2 },
+    },
+    {
+      // Dust / frost / gas wisps out of this strike, each needle its own count, size, throw and delay.
+      id: `hit_puff_${i}`, ...sub, bursts: [{ time: k.late, count: k.puff }], maxParticles: k.puff * 3, lifetime: [0.7, 1.1],
+      speed: [0.35, 0.9], size: [k.ps * 0.65, k.ps], rotation: [0, 360], shape: { type: 'sphere', radius: 0.04 }, space: 'world',
+      velocity: [...k.kick] as Vec3, noise: { strength: 0.06, frequency: 1, scrollSpeed: 0.3, octaves: 2 },
+      colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.25, 1.15], [1, 1.6]],
+      render: { mode: 'stretched', stretch: 0.45 + 0.07 * (i % 4), texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
+    },
+    {
+      id: `hit_sparks_${i}`, ...sub, bursts: [{ time: 0, count: k.sp }], maxParticles: k.sp * 3, lifetime: [0.15, 0.42], speed: [0.6, 2.2],
+      size: [0.016, 0.03], shape: { type: 'sphere', radius: 0.02 }, space: 'world', velocity: [-1.2 + 0.2 * (i % 3), 0.6 + k.ray, 0.2 * (i % 2) - 0.1], gravity: 8,
+      collision: { plane: 'ground', bounce: 0.35, dampen: 0.45, lifetimeLoss: 0.3 }, colorOverLifetime: [],
+      render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.4, order: 2 },
+    },
+  ];
+}
+
 const emitters: Emitter[] = [
   {
     // Mist / dust / gas a pacer leaves: a faint wisp that hangs and swells.
@@ -149,19 +220,12 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 1.2, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
   },
   {
-    // Dust / frost / gas wisps puffed out of each strike in a loose fan, each stretched along its own throw.
-    id: 'hit_puff', ...sub, bursts: [{ time: 0, count: 5 }], maxParticles: 40, lifetime: [0.7, 1.0], speed: [0.35, 0.8],
-    size: [0.15, 0.24], rotation: [0, 360], shape: { type: 'sphere', radius: 0.03 }, space: 'world', velocity: [-0.25, 0.2, 0],
-    noise: { strength: 0.05, frequency: 1, scrollSpeed: 0.3, octaves: 2 },
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 2]],
-    render: { mode: 'stretched', stretch: 0.8, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
-  },
-  {
     id: 'flick', phase: 'anticipation', anchor: 'source', aim: true, ...once(0.05), lifetime: 0.09, size: 0.05,
     shape: { type: 'point' }, space: 'local', velocity: [6, 0.3, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 1], [1, 0.3]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'additive', intensity: 1.6 },
   },
   ...NEEDLES.flatMap((_, i) => needle(i)),
+  ...STRIKES.flatMap((_, i) => strike(i)),
   {
     id: 'shed_spark', ...sub, bursts: [{ time: 0, count: 1 }], maxParticles: 60, lifetime: [0.08, 0.16], speed: [0.5, 1.2],
     size: [0.012, 0.02], shape: { type: 'sphere', radius: 0.01 }, space: 'world', velocity: [0.6, 0.3, 0], gravity: 4,
@@ -178,24 +242,6 @@ const emitters: Emitter[] = [
     size: [0.024, 0.032], shape: { type: 'sphere', radius: 0.01 }, space: 'world', velocity: [0.4, 0, 0], gravity: 7,
     collision: { plane: 'ground', bounce: 0.1, dampen: 0.8, lifetimeLoss: 0.8 }, colorOverLifetime: [],
     render: { mode: 'stretched', stretch: 0.04, texture: 'soft_circle', blend: 'alpha', intensity: 1.2, order: 1 },
-  },
-  {
-    // The strike flash: a few short hot streaks torn out at random angles (an irregular star, never a disc).
-    id: 'hit_flash', ...sub, bursts: [{ time: 0, count: 4 }], maxParticles: 40, lifetime: [0.05, 0.09], speed: [0.8, 1.8],
-    size: [0.035, 0.055], shape: { type: 'sphere', radius: 0.01 }, space: 'world', colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: 0.12, texture: 'spark', blend: 'additive', intensity: 2.6, order: 2 },
-  },
-  {
-    // A small white-hot point at the strike, inside the streaks, gone in two frames.
-    id: 'hit_core', ...sub, bursts: [{ time: 0, count: 1 }], maxParticles: 10, lifetime: 0.05, speed: 0, size: 0.06,
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.2, order: 2 },
-  },
-  {
-    id: 'hit_sparks', ...sub, bursts: [{ time: 0, count: 10 }], maxParticles: 60, lifetime: [0.15, 0.4], speed: [0.6, 2.0],
-    size: [0.016, 0.028], shape: { type: 'sphere', radius: 0.02 }, space: 'world', velocity: [-1.4, 1.1, 0], gravity: 8,
-    collision: { plane: 'ground', bounce: 0.35, dampen: 0.45, lifetimeLoss: 0.3 }, colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.4, order: 2 },
   },
   {
     // Ice: angular frost chips knocked back off the hit, falling and bouncing once.
@@ -236,6 +282,11 @@ export default defineEffect({
   defaultElement: 'physical',
   elements: Object.fromEntries(Object.keys(ELEMENTS).map((k) => [k, { gradients: Object.fromEntries(emitters.map((e) => [e.id, colorIn(k, e.id)])) }])),
   materials: {
+    bloom: { nodes: [
+      { node: 'distortion', strength: 0.3, scale: 1.2, scroll: [0, 0] },
+      { node: 'noise', scale: 0.6, scroll: [0, 0], octaves: 2, seed: 11 },
+      { node: 'dissolve', from: 0.15, to: 0.6, edge: 0, edgeColor: '#ffffff' },
+    ] },
     cloud: { nodes: [
       { node: 'distortion', strength: 0.14, scale: 0.9, scroll: [0, 0.1] },
       { node: 'noise', scale: 0.7, scroll: [0, 0.05], octaves: 3, seed: 5 },

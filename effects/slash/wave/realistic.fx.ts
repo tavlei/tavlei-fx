@@ -42,7 +42,8 @@ const LEAN = 88;
 /** Looks per element; an emitter picks one by `look`. */
 const LOOKS: Record<string, (p: Pal) => Gradient> = {
   swipe: (p) => g([0, p.light, 0.75], [0.5, p.mid, 0.45], [1, p.low, 0]),
-  swipe_body: (p) => g([0, p.dark[0], 0.9], [0.5, p.dark[1], 0.6], [1, p.dark[1], 0]),
+  swipe_body: (p) => g([0, p.dark[0], 1], [0.5, p.dark[1], 0.8], [1, p.dark[1], 0]),
+  swipe_rim: (p) => g([0, p.dark[0], 1], [0.6, p.dark[0], 0.85], [1, p.dark[1], 0]),
   // a dark rim just ahead of the hot edge, so the crescent keeps its shape on a light background
   rim: (p) => g([0, p.dark[0], 0], [0.1, p.dark[0], 0.85], [WHOLE, p.dark[1], 0.75], [1, p.dark[1], 0]),
   smear: (p) => g([0, p.smear, 0], [0.12, p.smear, 0.75], [WHOLE, p.smear, 0.65], [1, p.smear, 0]),
@@ -55,6 +56,9 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   spark_tails: (p) => g([0, p.dark[1], 0], [0.15, p.dark[1], 0.55], [0.7, p.dark[1], 0.35], [1, p.dark[1], 0]),
   // the wake: dust or gust torn up behind the crescent, darker and less saturated than the crescent, fading slowly
   wake: (p) => g([0, p.dust[1], 0], [0.1, p.dust[1], 0.55], [0.5, p.dust[0], 0.3], [1, p.dust[0], 0]),
+  // wind: the pale gust needs more body than dust to read on a light background (its noise contrast is low)
+  gust: (p) => g([0, p.dust[1], 0], [0.08, p.dust[1], 0.85], [0.45, p.dust[0], 0.55], [1, p.dust[0], 0]),
+  wake_gust: (p) => g([0, p.dust[1], 0], [0.1, p.dust[1], 0.8], [0.5, p.dust[0], 0.45], [1, p.dust[0], 0]),
   dust: (p) => g([0, p.dust[1], 0], [0.08, p.dust[1], 0.62], [0.45, p.dust[0], 0.36], [1, p.dust[0], 0]),
   streaks: (p) => g([0, p.mid, 0], [0.15, p.low, 0.75], [0.6, p.low, 0.5], [1, p.dark[1], 0]),
   air: () => white([0, 0], [0.1, 0.9], [0.8, 0.7], [1, 0]),
@@ -96,11 +100,12 @@ const ride = { phase: 'travel' as const, anchor: 'projectile' as const, aim: tru
 
 const layers: Layer[] = [
   // ---- anticipation: the blade's swipe at the attacker ----
-  ...(['swipe_body', 'swipe'] as const).map((id): Layer => ({
+  // dark body, a dark rim just outside the hot stroke (frame 1 reads on a light background), then the hot stroke
+  ...([['swipe_body', 0.6, 0.34, 100, 'streak'], ['swipe_rim', 0.665, 0.1, 92, 'soft_circle'], ['swipe', 0.61, 0.11, 100, 'streak']] as const).map(([id, r, w, a, tex]): Layer => ({
     id, look: id, phase: 'anticipation', anchor: 'source', aim: true, ...once(0), lifetime: 0.075, size: 1,
     rotation3d: [LEAN, 24, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.9], [1, 1.04]],
-    render: { mode: 'mesh', mesh: crescent(0.6, id === 'swipe' ? 0.16 : 0.32, 100), texture: 'streak', blend: id === 'swipe' ? 'additive' : 'alpha', intensity: id === 'swipe' ? 1.4 : 1, cull: 'none' },
+    render: { mode: 'mesh', mesh: crescent(r, w, a), texture: tex, blend: id === 'swipe' ? 'additive' : 'alpha', intensity: id === 'swipe' ? 0.9 : 1, cull: 'none' },
   })),
   // ---- the wake: torn air left along the path ----
   {
@@ -114,7 +119,7 @@ const layers: Layer[] = [
   },
   {
     // wind: the same torn air as a pale, cool gust instead of dust
-    id: 'wake_gust', look: 'wake', only: 'wind', ...ride, rate: 200, maxParticles: 120, lifetime: [0.5, 0.85], speed: [0.02, 0.09], size: [0.09, 0.3],
+    id: 'wake_gust', look: 'wake_gust', only: 'wind', ...ride, rate: 200, maxParticles: 120, lifetime: [0.5, 0.85], speed: [0.02, 0.09], size: [0.09, 0.3],
     shape: { type: 'sphere', radius: 0.42 }, velocity: [0.7, 0.06, 0], sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.7]],
     noise: { strength: 0.4, frequency: 1.2, scrollSpeed: 0.5, octaves: 2 },
     render: { mode: 'stretched', stretch: 1.1, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'gust_breakup' },
@@ -150,18 +155,18 @@ const layers: Layer[] = [
     // dust (or a pale gust) carried on past the target by the wave, outliving everything
     // stretched along its drift and noise-eroded, many overlapping sizes: one rolling sheet, never round puffs
     id: 'dust', look: 'dust', only: 'physical', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 26,
-    bursts: [{ time: 0.01, count: 14 }, { time: 0.06, count: 10 }], lifetime: [0.8, 1.2], speed: [0.03, 0.12], size: [0.12, 0.36],
-    shape: { type: 'sphere', radius: 0.32 }, space: 'world', colorOverLifetime: [], velocity: [0.26, 0.14, 0],
-    noise: { strength: 0.2, frequency: 1.2, scrollSpeed: 0.4, octaves: 2 }, sizeOverLifetime: [[0, 0.5], [0.3, 1.05], [1, 1.8]],
-    render: { mode: 'stretched', stretch: 1.2, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
+    bursts: [{ time: 0.01, count: 14 }, { time: 0.06, count: 10 }], lifetime: [0.8, 1.2], speed: [0.05, 0.3], size: [0.16, 0.46],
+    shape: { type: 'sphere', radius: 0.36 }, space: 'world', colorOverLifetime: [], velocity: [0.26, 0.14, 0],
+    noise: { strength: 0.2, frequency: 1.2, scrollSpeed: 0.4, octaves: 2 }, sizeOverLifetime: [[0, 0.5], [0.3, 1.05], [1, 1.6]],
+    render: { mode: 'stretched', stretch: 0.7, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
   },
   {
     // wind: a pale gust rolls on past the target
-    id: 'gust', look: 'dust', only: 'wind', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 26,
-    bursts: [{ time: 0.01, count: 14 }, { time: 0.06, count: 10 }], lifetime: [0.7, 1.0], speed: [0.03, 0.12], size: [0.12, 0.36],
-    shape: { type: 'sphere', radius: 0.32 }, space: 'world', colorOverLifetime: [], velocity: [0.3, 0.16, 0],
-    noise: { strength: 0.35, frequency: 1, scrollSpeed: 0.5, octaves: 2 }, sizeOverLifetime: [[0, 0.5], [0.3, 1.05], [1, 1.8]],
-    render: { mode: 'stretched', stretch: 1.2, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'gust_breakup' },
+    id: 'gust', look: 'gust', only: 'wind', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 26,
+    bursts: [{ time: 0.01, count: 14 }, { time: 0.06, count: 10 }], lifetime: [0.7, 1.0], speed: [0.05, 0.3], size: [0.16, 0.46],
+    shape: { type: 'sphere', radius: 0.36 }, space: 'world', colorOverLifetime: [], velocity: [0.3, 0.16, 0],
+    noise: { strength: 0.35, frequency: 1, scrollSpeed: 0.5, octaves: 2 }, sizeOverLifetime: [[0, 0.5], [0.3, 1.05], [1, 1.6]],
+    render: { mode: 'stretched', stretch: 0.7, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'gust_soft' },
   },
   {
     // a small hot core where the front bites, under the flare
@@ -180,7 +185,7 @@ const layers: Layer[] = [
   ...(['spark_tails', 'sparks'] as const).map((id): Layer => ({
     // physical: metal sparks sprayed forward out of the hit, arcing down and skipping
     id, look: id, only: 'physical', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 44,
-    bursts: [{ time: 0, count: 30 }, { time: 0.03, count: 12 }], lifetime: [0.3, 0.55], speed: [0.7, 2.1],
+    bursts: [{ time: 0, count: 30 }, { time: 0.03, count: 12 }], lifetime: [0.3, 0.5], speed: [0.7, 1.8],
     size: id === 'sparks' ? [0.016, 0.03] : [0.03, 0.045],
     shape: { type: 'cone', angle: 50, radius: 0.25 }, space: 'world', colorOverLifetime: [], velocity: [0.85, 0.9, 0], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.7 },
@@ -271,22 +276,32 @@ export default defineEffect({
         { node: 'distortion', strength: 0.12, scale: 1, scroll: [0.05, 0.02] },
         { node: 'noise', scale: 0.9, scroll: [0.06, 0], octaves: 3, seed: 9 },
         { node: 'ramp', input: 'mask', gradient: [
-          { t: 0, color: '#2a3e3c', a: 1 }, { t: 0.5, color: '#46605e', a: 1 }, { t: 1, color: '#6e8a88', a: 1 },
+          { t: 0, color: '#4a6260', a: 1 }, { t: 0.5, color: '#56706e', a: 1 }, { t: 1, color: '#668280', a: 1 },
         ] },
-        { node: 'dissolve', from: 0.1, to: 0.7, edge: 0, edgeColor: '#5a5048' },
         { node: 'soft', distance: 0.4 },
+      ],
+    },
+    // the gust rolling on past the target: soft, low-contrast air-blown dust that thins from the edges (no blotches)
+    gust_soft: {
+      nodes: [
+        { node: 'distortion', strength: 0.16, scale: 1, scroll: [0.05, 0.03] },
+        { node: 'noise', scale: 0.4, scroll: [0.04, 0], octaves: 2, seed: 9 },
+        { node: 'ramp', input: 'mask', gradient: [
+          { t: 0, color: '#4e6664', a: 1 }, { t: 1, color: '#6a8482', a: 1 },
+        ] },
+        { node: 'soft', distance: 0.5 },
       ],
     },
     air_bend: { nodes: [{ node: 'refraction', strength: 0.014, scale: 5, scroll: [0.3, 0], source: 'noise' }] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.01, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
     dust_breakup: {
       nodes: [
-        { node: 'distortion', strength: 0.12, scale: 1, scroll: [0.02, 0.06] },
-        { node: 'noise', scale: 0.9, scroll: [0, 0.04], octaves: 3, seed: 3 },
+        { node: 'distortion', strength: 0.16, scale: 1, scroll: [0.02, 0.06] },
+        { node: 'noise', scale: 0.45, scroll: [0, 0.04], octaves: 3, seed: 3 },
         { node: 'ramp', input: 'mask', gradient: [
-          { t: 0, color: '#3a322c', a: 1 }, { t: 0.5, color: '#665a4e', a: 1 }, { t: 1, color: '#948676', a: 1 },
+          { t: 0, color: '#4e4438', a: 1 }, { t: 0.5, color: '#665a4e', a: 1 }, { t: 1, color: '#847666', a: 1 },
         ] },
-        { node: 'dissolve', from: 0.1, to: 0.7, edge: 0, edgeColor: '#5a5048' },
+        { node: 'dissolve', from: 0, to: 0.35, edge: 0, edgeColor: '#5a5048' },
         { node: 'soft', distance: 0.5 },
       ],
     },

@@ -6,8 +6,9 @@
 // fuse), and a thin grey smoke trail drawn on the arc. FXIR has no tumble, so the body does not spin; the spark fountain
 // streaming back and the curving trail carry the motion. Hold (the beat before the bang): it sits at the target, the fuse
 // spitting harder, smoke curling up off it. Impact (a sharp frag blast): a burst of uneven white-hot shards around a
-// small core, a quick fireball in two lobes (procedural textures/procedural/fireball_burst.png, luma to blackbody, gone
-// in half a second) inside ragged tongues of flame punched out in every direction (authored, noise-eroded), a wide low
+// small core inside an irregular soft burst, a fire core of several young fireball sheets on a hot ramp (procedural
+// textures/procedural/fireball_burst.png) that is the brightest value for its first frames, a sooty fireball behind it
+// (same atlas, luma to blackbody, gone in under a second) inside ragged tongues of flame punched out in every direction (authored, noise-eroded), a wide low
 // soot plume (textures/procedural/smoke_plume.png, luma to soot), a column of dirt thrown straight up that sags back, fast shrapnel streaks flung out in
 // uneven jets, angular rock chips
 // (textures/procedural/rock_chips.png) that arc down and bounce once, and a dun dust and smoke cloud that rolls up and
@@ -36,6 +37,17 @@ const BLACKBODY: Gradient = [
   { t: 0.65, color: '#f0b064', a: 1 },
   { t: 0.8, color: '#ffe6b0', a: 1 },
   { t: 0.92, color: '#fff8ec', a: 1 },
+];
+/** Core brightness -> a hot blackbody: even mid values burn yellow-orange, so the young fireball has a white-yellow
+ * heart and orange edges, cooling to red-brown as the clip darkens. */
+const HOT: Gradient = [
+  { t: 0, color: '#3a2418', a: 1 },
+  { t: 0.03, color: '#8a3a16', a: 1 },
+  { t: 0.06, color: '#e07428', a: 1 },
+  { t: 0.1, color: '#ffb050', a: 1 },
+  { t: 0.16, color: '#ffe0a0', a: 1 },
+  { t: 0.24, color: '#fff6e0', a: 1 },
+  { t: 0.34, color: '#ffffff', a: 1 },
 ];
 /** Plume brightness -> warm soot and dust greys. */
 const SOOT: Gradient = [
@@ -80,8 +92,10 @@ const look = (p: Palette): Record<string, Gradient> => {
     chips: g([[0, '#d8b88a', 1], [0.1, '#6e5e50', 1], [0.85, '#4a4038', 1], [1, '#4a4038', 0]]),
     flash: g([[0, '#ffffff', 1], [0.4, p[4], 0.9], [1, p[3], 0]]),
     flash_core: g([[0, '#ffffff', 1], [0.5, p[4], 0.8], [1, p[3], 0]]),
-    fireball: w([[0, 1], [0.5, 0.9], [1, 0]]),
-    fireball_b: w([[0, 1], [0.5, 0.9], [1, 0]]),
+    core: w([[0, 1], [0.45, 1], [0.7, 0.45], [1, 0]]),
+    heart: g([[0, '#ffffff', 1], [0.45, '#fff4d0', 1], [0.75, '#ffc060', 0.75], [1, '#d06a20', 0]]),
+    // The darker, sooty fireball behind the core: fades before its clip reaches its crisp late cells.
+    fireball: w([[0, 0.75], [0.3, 0.6], [0.55, 0.2], [0.75, 0]]),
     plume: w([[0, 0], [0.1, 0.8], [0.6, 0.65], [1, 0]]),
   };
 };
@@ -202,29 +216,40 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, order: 1 },
   },
   {
-    // Detonation flash: uneven white-hot shards thrown out in every direction for a frame or two, around a small core.
-    id: 'flash', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 11, bursts: [{ time: 0, count: 10 }],
-    lifetime: [0.05, 0.09], speed: [3.5, 6.5], size: [0.1, 0.2], shape: { type: 'sphere', radius: 0.05 }, space: 'world',
-    velocity: [-1.2, 0.4, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.4]],
-    render: { mode: 'stretched', stretch: 0.08, texture: 'soft_circle', blend: 'additive', intensity: 2.2, material: 'flash', order: 3 },
+    // Detonation flash: a few overlapping soft, warped blobs offset around the core (an irregular, soft-edged burst,
+    // never a star), gone in a frame or two.
+    id: 'flash', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 7, bursts: [{ time: 0, count: 6 }],
+    lifetime: [0.06, 0.1], speed: [0.3, 1], size: [0.22, 0.42], rotation: [0, 360], shape: { type: 'sphere', radius: 0.14 }, space: 'world',
+    velocity: [0, 0.3, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.6]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.6, material: 'flash', order: 3 },
   },
   {
     id: 'flash_core', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-    lifetime: 0.05, size: 0.14, rotation: [0, 360], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
+    lifetime: 0.06, size: 0.2, rotation: [0, 360], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.6, material: 'flash', order: 3 },
   },
   {
-    // A quick fireball (an HE blast burns out fast): one lobe up, a smaller one thrown aside a beat later, turned over.
+    // The fire core: several overlapping young fireball sheets on a hot blackbody ramp, the brightest value of the
+    // blast for its first frames (white-yellow heart, orange rim), turned and sized unevenly, cooling as they roll up.
+    id: 'core', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8, bursts: [{ time: 0, count: 4 }, { time: 0.03, count: 3 }],
+    lifetime: [0.45, 0.65], speed: [0.6, 1.3], size: [0.36, 0.7], rotation: [0, 360], shape: { type: 'sphere', radius: 0.14 }, space: 'world',
+    velocity: [0, 0.6, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 1.2]],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'stretched', stretch: 0.35, texture: BURST, blend: 'alpha', intensity: 1.15, material: 'core', order: 2 },
+  },
+  {
+    // The white-yellow heart of the core: a few warped hot blobs inside it, cooling to orange as the core rolls up.
+    id: 'heart', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4, bursts: [{ time: 0.01, count: 3 }],
+    lifetime: [0.4, 0.55], speed: [0.1, 0.35], size: [0.28, 0.42], rotation: [0, 360], shape: { type: 'sphere', radius: 0.08 }, space: 'world',
+    velocity: [0, 0.6, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.4, 1], [1, 0.7]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.3, material: 'flash', order: 3 },
+  },
+  {
+    // A sooty fireball rolling up behind the core (an HE blast burns out fast).
     id: 'fireball', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0.01, count: 1 }],
     lifetime: 0.8, size: 1.3, rotation: [-15, 15], shape: { type: 'point' }, space: 'world', velocity: [0, 0.9, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.55], [0.25, 1], [1, 1.15]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
-    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1.2, material: 'burst', order: 2 },
-  },
-  {
-    id: 'fireball_b', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0.04, count: 1 }],
-    lifetime: 0.65, size: 0.9, rotation: [160, 200], shape: { type: 'point' }, space: 'world', velocity: [-0.8, 1.3, 0.2], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.5], [0.25, 1], [1, 1.2]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
-    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1.2, material: 'burst', order: 2 },
+    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1.2, material: 'burst', order: 1 },
   },
   {
     // A wide low soot plume rolling out of the blast and climbing slowly (procedural atlas, every frame once).
@@ -269,6 +294,7 @@ export default defineEffect({
     // Ragged flash: a warped soft sprite, so it is never a clean disc.
     flash: { nodes: [{ node: 'distortion', strength: 0.18, scale: 1.1, scroll: [0, 0] }, { node: 'soft', distance: 0.2 }] },
     burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
+    core: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: HOT }, { node: 'soft', distance: 0.3 }] },
     plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: ELEMENTS.physical[e.id]! })),

@@ -335,14 +335,31 @@
         ],
         "swipe_body": [
           {
-            "a": 0.9,
+            "a": 1,
             "color": "#3a3530",
             "t": 0
           },
           {
-            "a": 0.6,
+            "a": 0.8,
             "color": "#4a423a",
             "t": 0.5
+          },
+          {
+            "a": 0,
+            "color": "#4a423a",
+            "t": 1
+          }
+        ],
+        "swipe_rim": [
+          {
+            "a": 1,
+            "color": "#3a3530",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#3a3530",
+            "t": 0.6
           },
           {
             "a": 0,
@@ -587,12 +604,12 @@
             "t": 0
           },
           {
-            "a": 0.62,
+            "a": 0.85,
             "color": "#6e7c78",
             "t": 0.08
           },
           {
-            "a": 0.36,
+            "a": 0.55,
             "color": "#9aa8a2",
             "t": 0.45
           },
@@ -755,14 +772,31 @@
         ],
         "swipe_body": [
           {
-            "a": 0.9,
+            "a": 1,
             "color": "#1a3a3c",
             "t": 0
           },
           {
-            "a": 0.6,
+            "a": 0.8,
             "color": "#24484a",
             "t": 0.5
+          },
+          {
+            "a": 0,
+            "color": "#24484a",
+            "t": 1
+          }
+        ],
+        "swipe_rim": [
+          {
+            "a": 1,
+            "color": "#1a3a3c",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#1a3a3c",
+            "t": 0.6
           },
           {
             "a": 0,
@@ -801,12 +835,12 @@
             "t": 0
           },
           {
-            "a": 0.55,
+            "a": 0.8,
             "color": "#6e7c78",
             "t": 0.1
           },
           {
-            "a": 0.3,
+            "a": 0.45,
             "color": "#9aa8a2",
             "t": 0.5
           },
@@ -875,12 +909,12 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 0.9,
+          "a": 1,
           "color": "#3a3530",
           "t": 0
         },
         {
-          "a": 0.6,
+          "a": 0.8,
           "color": "#4a423a",
           "t": 0.5
         },
@@ -905,10 +939,78 @@
           "procedural": "crescent",
           "radius": 0.6,
           "segments": 96,
-          "width": 0.32
+          "width": 0.34
         },
         "mode": "mesh",
         "texture": "streak"
+      },
+      "rotation3d": [
+        88,
+        24,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.9
+        ],
+        [
+          1,
+          1.04
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#3a3530",
+          "t": 0
+        },
+        {
+          "a": 0.85,
+          "color": "#3a3530",
+          "t": 0.6
+        },
+        {
+          "a": 0,
+          "color": "#4a423a",
+          "t": 1
+        }
+      ],
+      "id": "swipe_rim",
+      "lifetime": 0.075,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "arc": 92,
+          "procedural": "crescent",
+          "radius": 0.665,
+          "segments": 96,
+          "width": 0.1
+        },
+        "mode": "mesh",
+        "texture": "soft_circle"
       },
       "rotation3d": [
         88,
@@ -967,13 +1069,13 @@
       "render": {
         "blend": "additive",
         "cull": "none",
-        "intensity": 1.4,
+        "intensity": 0.9,
         "mesh": {
           "arc": 100,
           "procedural": "crescent",
-          "radius": 0.6,
+          "radius": 0.61,
           "segments": 96,
-          "width": 0.16
+          "width": 0.11
         },
         "mode": "mesh",
         "texture": "streak"
@@ -1991,16 +2093,16 @@
         "intensity": 1,
         "material": "dust_breakup",
         "mode": "stretched",
-        "stretch": 1.2,
+        "stretch": 0.7,
         "texture": "soft_circle"
       },
       "shape": {
-        "radius": 0.32,
+        "radius": 0.36,
         "type": "sphere"
       },
       "size": [
-        0.12,
-        0.36
+        0.16,
+        0.46
       ],
       "sizeOverLifetime": [
         [
@@ -2013,13 +2115,13 @@
         ],
         [
           1,
-          1.8
+          1.6
         ]
       ],
       "space": "world",
       "speed": [
-        0.03,
-        0.12
+        0.05,
+        0.3
       ],
       "velocity": [
         0.26,
@@ -2070,18 +2172,18 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "material": "gust_breakup",
+        "material": "gust_soft",
         "mode": "stretched",
-        "stretch": 1.2,
+        "stretch": 0.7,
         "texture": "soft_circle"
       },
       "shape": {
-        "radius": 0.32,
+        "radius": 0.36,
         "type": "sphere"
       },
       "size": [
-        0.12,
-        0.36
+        0.16,
+        0.46
       ],
       "sizeOverLifetime": [
         [
@@ -2094,13 +2196,13 @@
         ],
         [
           1,
-          1.8
+          1.6
         ]
       ],
       "space": "world",
       "speed": [
-        0.03,
-        0.12
+        0.05,
+        0.3
       ],
       "velocity": [
         0.3,
@@ -2283,7 +2385,7 @@
       "id": "spark_tails",
       "lifetime": [
         0.3,
-        0.55
+        0.5
       ],
       "loop": false,
       "maxParticles": 44,
@@ -2308,7 +2410,7 @@
       "space": "world",
       "speed": [
         0.7,
-        2.1
+        1.8
       ],
       "velocity": [
         0.85,
@@ -2361,7 +2463,7 @@
       "id": "sparks",
       "lifetime": [
         0.3,
-        0.55
+        0.5
       ],
       "loop": false,
       "maxParticles": 44,
@@ -2386,7 +2488,7 @@
       "space": "world",
       "speed": [
         0.7,
-        2.1
+        1.8
       ],
       "velocity": [
         0.85,
@@ -2705,12 +2807,12 @@
             0.02,
             0.06
           ],
-          "strength": 0.12
+          "strength": 0.16
         },
         {
           "node": "noise",
           "octaves": 3,
-          "scale": 0.9,
+          "scale": 0.45,
           "scroll": [
             0,
             0.04
@@ -2721,7 +2823,7 @@
           "gradient": [
             {
               "a": 1,
-              "color": "#3a322c",
+              "color": "#4e4438",
               "t": 0
             },
             {
@@ -2731,7 +2833,7 @@
             },
             {
               "a": 1,
-              "color": "#948676",
+              "color": "#847666",
               "t": 1
             }
           ],
@@ -2741,9 +2843,9 @@
         {
           "edge": 0,
           "edgeColor": "#5a5048",
-          "from": 0.1,
+          "from": 0,
           "node": "dissolve",
-          "to": 0.7
+          "to": 0.35
         },
         {
           "distance": 0.5,
@@ -2776,17 +2878,17 @@
           "gradient": [
             {
               "a": 1,
-              "color": "#2a3e3c",
+              "color": "#4a6260",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#46605e",
+              "color": "#56706e",
               "t": 0.5
             },
             {
               "a": 1,
-              "color": "#6e8a88",
+              "color": "#668280",
               "t": 1
             }
           ],
@@ -2794,14 +2896,50 @@
           "node": "ramp"
         },
         {
-          "edge": 0,
-          "edgeColor": "#5a5048",
-          "from": 0.1,
-          "node": "dissolve",
-          "to": 0.7
+          "distance": 0.4,
+          "node": "soft"
+        }
+      ]
+    },
+    "gust_soft": {
+      "nodes": [
+        {
+          "node": "distortion",
+          "scale": 1,
+          "scroll": [
+            0.05,
+            0.03
+          ],
+          "strength": 0.16
         },
         {
-          "distance": 0.4,
+          "node": "noise",
+          "octaves": 2,
+          "scale": 0.4,
+          "scroll": [
+            0.04,
+            0
+          ],
+          "seed": 9
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#4e6664",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#6a8482",
+              "t": 1
+            }
+          ],
+          "input": "mask",
+          "node": "ramp"
+        },
+        {
+          "distance": 0.5,
           "node": "soft"
         }
       ]

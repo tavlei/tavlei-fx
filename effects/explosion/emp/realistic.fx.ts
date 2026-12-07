@@ -69,12 +69,6 @@ const subs: Emitter[] = [
     colorOverLifetime: g([0, '#9aa4c4', 0], [0.12, '#8a94b4', 0.22], [0.5, '#7c84a0', 0.12], [1, '#7c84a0', 0]),
     sizeOverLifetime: [[0, 0.4], [0.4, 1], [1, 1.45]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'haze_soft' } }),
-  // ---- the hot flash: stretched in three uneven directions, two frames, the brightest moment ----
-  sub({ id: 'flash', lifetime: 0.13, size: [0.5, 0.75], maxParticles: 4, bursts: [{ time: 0, count: 3 }], speed: [0.6, 1.1],
-    shape: { type: 'sphere', radius: 0.05 },
-    colorOverLifetime: g([0, '#ffffff', 1], [0.35, L[4], 0.9], [0.7, L[3], 0.4], [1, L[2], 0]),
-    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.15]],
-    render: { mode: 'stretched', stretch: 0.8, texture: 'soft_circle', blend: 'additive', intensity: 1.15, material: 'flash_breakup', order: 1 } }),
   // ---- the generated discharge: flash, then branching arcs crackling out and dying (every frame of the clip) ----
   // the same clip alpha-blended under the additive copy: the atlas's own blue arcs, so they keep their value on a light ground
   sub({ id: 'discharge_body', lifetime: 64 / 21.041 * 0.42, size: 2.5, rotation: [0, 360],
@@ -124,12 +118,14 @@ const subs: Emitter[] = [
     textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
     render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1 } }),
   // ---- a thin plume of scorched-casing smoke and ozone climbing off the burst point, outliving the arcs ----
-  sub({ id: 'smoke', lifetime: [1.5, 1.7], size: [1.3, 1.6], maxParticles: 3, bursts: [{ time: 0.1, count: 1 }, { time: 0.22, count: 1 }],
-    rotation: [-12, 12], shape: { type: 'sphere', radius: 0.15 }, velocity: [0.15, 0.55, 0],
-    colorOverLifetime: white([0, 0], [0.15, 0.7], [0.6, 0.5], [1, 0]),
-    sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.2]],
-    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
-    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 } }),
+  sub({ id: 'smoke', lifetime: [1.3, 1.8], size: [0.7, 1.25], maxParticles: 7,
+    bursts: [{ time: 0.08, count: 2 }, { time: 0.18, count: 2 }, { time: 0.3, count: 2 }],
+    rotation: [0, 360], shape: { type: 'sphere', radius: 0.4 }, speed: [0.15, 0.45], velocity: [0.32, 0.4, 0.05],
+    noise: { strength: 0.35, frequency: 0.9, scrollSpeed: 0.4, octaves: 2 },
+    colorOverLifetime: white([0, 0], [0.12, 0.6], [0.55, 0.4], [1, 0]),
+    sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.5]],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1, startFrame: [0, 20] },
+    render: { mode: 'stretched', stretch: 0.35, texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 } }),
   // ---- linger: thin ozone haze drifting up, stray arcs, static motes ----
   sub({ id: 'ozone', lifetime: [1.1, 1.4], size: [0.6, 0.95], maxParticles: 9, bursts: [{ time: 0.08, count: 7 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.55 }, speed: [0.05, 0.2], velocity: [0.08, 0.22, 0],
@@ -219,15 +215,8 @@ export default defineEffect({
       { t: 0.78, color: '#dce4ff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }] }] },
     arc_body: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: [
       { t: 0, color: '#1e1a44', a: 1 }, { t: 0.4, color: '#343a6c', a: 1 }, { t: 0.7, color: '#7482b8', a: 1 }, { t: 1, color: '#c8d2f4', a: 1 }] }] },
-    plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: [
-      { t: 0, color: '#1c1e26', a: 1 }, { t: 0.45, color: '#383c48', a: 1 }, { t: 1, color: '#62667a', a: 1 }] }, { node: 'soft', distance: 0.3 }] },
-    flash_breakup: {
-      nodes: [
-        { node: 'distortion', strength: 0.25, scale: 2.5, scroll: [0, 0] },
-        { node: 'noise', scale: 3, scroll: [0, 0], octaves: 2, seed: 9 },
-        { node: 'dissolve', from: 0, to: 0.6, edge: 0.06, edgeColor: '#cfe0ff' },
-      ],
-    },
+    plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'noise', scale: 2.2, scroll: [0.03, 0.08], octaves: 3, seed: 4 }, { node: 'ramp', input: 'luma', gradient: [
+      { t: 0, color: '#1c1e26', a: 1 }, { t: 0.45, color: '#383c48', a: 1 }, { t: 1, color: '#62667a', a: 1 }] }, { node: 'dissolve', from: 0, to: 0.4, edge: 0.3, edgeColor: '#5a5e6c' }, { node: 'soft', distance: 0.3 }] },
     haze_soft: { nodes: [{ node: 'distortion', strength: 0.3, scale: 1.5, scroll: [0.02, 0.05] }, { node: 'soft', distance: 0.5 }] },
   },
   lights: [

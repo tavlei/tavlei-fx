@@ -72,16 +72,21 @@
             "t": 1
           }
         ],
-        "fireball": [
+        "core": [
           {
             "a": 1,
             "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 0.9,
+            "a": 1,
             "color": "#ffffff",
-            "t": 0.5
+            "t": 0.45
+          },
+          {
+            "a": 0.45,
+            "color": "#ffffff",
+            "t": 0.7
           },
           {
             "a": 0,
@@ -89,21 +94,26 @@
             "t": 1
           }
         ],
-        "fireball_b": [
+        "fireball": [
           {
-            "a": 1,
+            "a": 0.75,
             "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 0.9,
+            "a": 0.6,
             "color": "#ffffff",
-            "t": 0.5
+            "t": 0.3
+          },
+          {
+            "a": 0.2,
+            "color": "#ffffff",
+            "t": 0.55
           },
           {
             "a": 0,
             "color": "#ffffff",
-            "t": 1
+            "t": 0.75
           }
         ],
         "flash": [
@@ -198,6 +208,28 @@
           {
             "a": 0,
             "color": "#56504a",
+            "t": 1
+          }
+        ],
+        "heart": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fff4d0",
+            "t": 0.45
+          },
+          {
+            "a": 0.75,
+            "color": "#ffc060",
+            "t": 0.75
+          },
+          {
+            "a": 0,
+            "color": "#d06a20",
             "t": 1
           }
         ],
@@ -2017,7 +2049,7 @@
       "anchor": "target",
       "bursts": [
         {
-          "count": 10,
+          "count": 6,
           "time": 0
         }
       ],
@@ -2040,34 +2072,37 @@
       ],
       "id": "flash",
       "lifetime": [
-        0.05,
-        0.09
+        0.06,
+        0.1
       ],
       "loop": false,
-      "maxParticles": 11,
+      "maxParticles": 7,
       "phase": "impact",
       "rate": 0,
       "render": {
         "blend": "additive",
-        "intensity": 2.2,
+        "intensity": 1.6,
         "material": "flash",
-        "mode": "stretched",
+        "mode": "billboard",
         "order": 3,
-        "stretch": 0.08,
         "texture": "soft_circle"
       },
+      "rotation": [
+        0,
+        360
+      ],
       "shape": {
-        "radius": 0.05,
+        "radius": 0.14,
         "type": "sphere"
       },
       "size": [
-        0.1,
-        0.2
+        0.22,
+        0.42
       ],
       "sizeOverLifetime": [
         [
           0,
-          0.8
+          0.7
         ],
         [
           0.3,
@@ -2075,17 +2110,17 @@
         ],
         [
           1,
-          0.4
+          0.6
         ]
       ],
       "space": "world",
       "speed": [
-        3.5,
-        6.5
+        0.3,
+        1
       ],
       "velocity": [
-        -1.2,
-        0.4,
+        0,
+        0.3,
         0
       ]
     },
@@ -2115,7 +2150,7 @@
         }
       ],
       "id": "flash_core",
-      "lifetime": 0.05,
+      "lifetime": 0.06,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
@@ -2135,9 +2170,190 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.14,
+      "size": 0.2,
       "space": "world",
       "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        },
+        {
+          "count": 3,
+          "time": 0.03
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0.45
+        },
+        {
+          "a": 0.45,
+          "color": "#ffffff",
+          "t": 0.7
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "core",
+      "lifetime": [
+        0.45,
+        0.65
+      ],
+      "loop": false,
+      "maxParticles": 8,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.15,
+        "material": "core",
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.35,
+        "texture": {
+          "file": "textures/procedural/fireball_burst.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 0.14,
+        "type": "sphere"
+      },
+      "size": [
+        0.36,
+        0.7
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.6
+        ],
+        [
+          0.25,
+          1
+        ],
+        [
+          1,
+          1.2
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0.6,
+        1.3
+      ],
+      "textureSheet": {
+        "cols": 8,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0,
+        0.6,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0.01
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4d0",
+          "t": 0.45
+        },
+        {
+          "a": 0.75,
+          "color": "#ffc060",
+          "t": 0.75
+        },
+        {
+          "a": 0,
+          "color": "#d06a20",
+          "t": 1
+        }
+      ],
+      "id": "heart",
+      "lifetime": [
+        0.4,
+        0.55
+      ],
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.3,
+        "material": "flash",
+        "mode": "billboard",
+        "order": 3,
+        "texture": "soft_circle"
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 0.08,
+        "type": "sphere"
+      },
+      "size": [
+        0.28,
+        0.42
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.8
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          1,
+          0.7
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0.1,
+        0.35
+      ],
+      "velocity": [
+        0,
+        0.6,
+        0
+      ]
     },
     {
       "anchor": "target",
@@ -2149,19 +2365,24 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 1,
+          "a": 0.75,
           "color": "#ffffff",
           "t": 0
         },
         {
-          "a": 0.9,
+          "a": 0.6,
           "color": "#ffffff",
-          "t": 0.5
+          "t": 0.3
+        },
+        {
+          "a": 0.2,
+          "color": "#ffffff",
+          "t": 0.55
         },
         {
           "a": 0,
           "color": "#ffffff",
-          "t": 1
+          "t": 0.75
         }
       ],
       "id": "fireball",
@@ -2175,7 +2396,7 @@
         "intensity": 1.2,
         "material": "burst",
         "mode": "billboard",
-        "order": 2,
+        "order": 1,
         "texture": {
           "file": "textures/procedural/fireball_burst.png"
         }
@@ -2214,83 +2435,6 @@
         0,
         0.9,
         0
-      ]
-    },
-    {
-      "anchor": "target",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0.04
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 1,
-          "color": "#ffffff",
-          "t": 0
-        },
-        {
-          "a": 0.9,
-          "color": "#ffffff",
-          "t": 0.5
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 1
-        }
-      ],
-      "id": "fireball_b",
-      "lifetime": 0.65,
-      "loop": false,
-      "maxParticles": 1,
-      "phase": "impact",
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1.2,
-        "material": "burst",
-        "mode": "billboard",
-        "order": 2,
-        "texture": {
-          "file": "textures/procedural/fireball_burst.png"
-        }
-      },
-      "rotation": [
-        160,
-        200
-      ],
-      "shape": {
-        "type": "point"
-      },
-      "size": 0.9,
-      "sizeOverLifetime": [
-        [
-          0,
-          0.5
-        ],
-        [
-          0.25,
-          1
-        ],
-        [
-          1,
-          1.2
-        ]
-      ],
-      "space": "world",
-      "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "cycles": 1,
-        "mode": "lifetime",
-        "rows": 8
-      },
-      "velocity": [
-        -0.8,
-        1.3,
-        0.2
       ]
     },
     {
@@ -2546,6 +2690,59 @@
           "from": 0.05,
           "node": "dissolve",
           "to": 0.4
+        },
+        {
+          "distance": 0.3,
+          "node": "soft"
+        }
+      ]
+    },
+    "core": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#3a2418",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#8a3a16",
+              "t": 0.03
+            },
+            {
+              "a": 1,
+              "color": "#e07428",
+              "t": 0.06
+            },
+            {
+              "a": 1,
+              "color": "#ffb050",
+              "t": 0.1
+            },
+            {
+              "a": 1,
+              "color": "#ffe0a0",
+              "t": 0.16
+            },
+            {
+              "a": 1,
+              "color": "#fff6e0",
+              "t": 0.24
+            },
+            {
+              "a": 1,
+              "color": "#ffffff",
+              "t": 0.34
+            }
+          ],
+          "input": "luma",
+          "node": "ramp"
         },
         {
           "distance": 0.3,
