@@ -1,13 +1,14 @@
-// muzzle/minigun, realistic (basic, physical): the firing of a rotary minigun at the barrel cluster, pointing at `to`. A
-// loop: it fires its first round (intro), keeps up a steady rotating stream (loop) and stops (outro). Three barrels fire
-// in turn, one round every 0.04 s, so the flash stutters and twists: each barrel's flash is its own size and tilt (one
-// a little up, one down, one level), and every round is a white-hot core in a noise-eroded forward jet with two or three
-// short licks at random angles, living about one frame, never a disc. Under it a steady haze of grey-brown smoke
-// (textures/procedural/smoke_plume.png on a smoke ramp) is pushed off the barrels and rolls forward and up as one ragged
-// mass: small fresh sprites at the muzzle and bigger, thinner ones drifting on, started in the intro already at full
-// spread (prewarm) so the loop seam does not pop. A stream of hot metal sparks with brass-amber tails is spat down the
-// line and arcs down; brass casings are kicked out down and back, tumble and bounce once. A small heat-haze quad
-// shimmers over the barrels. In the outro the last round fires and the haze drifts off and thins out.
+// muzzle/minigun, realistic (basic, physical): the firing of a rotary minigun at the barrel cluster, pointing at `to`.
+// A loop: the first round out of clear air (intro), a steady rotating stream (loop) and two last rounds (outro), after
+// which the brass lands and the smoke drifts off and thins, so the last frame is as clear as the first. Three barrels
+// fire in turn, one round every 0.04 s, so the flash stutters and twists: each barrel has its own flash shape (a level
+// cone with an up prong, a down-tilted spear, a short wide cone with two prongs), built from noise-eroded petals in a
+// saturated warm orange alpha body that reads on a light background, a pale inner tongue and a white-hot additive slit
+// core; a petal drifts slowly back so its stretched tail lies forward along the bore. Under it a steady smoke jet
+// (textures/procedural/smoke_plume.png on a top-lit smoke ramp, lighter top, darker underside): small stretched sprites
+// streamed down the line, curling with noise, and bigger, thinner ones rising off it. A stream of hot metal sparks
+// with brass-amber tails is spat down the line and arcs down; brass casings (short brass streaks) are kicked out
+// down and back and skip once; a small heat-haze quad shimmers over the barrels.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -17,71 +18,75 @@ const P = ['#2a2420', '#6e5a4a', '#c88a4a', '#f2c98a', '#fff4e0'] as const;
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
 /** Plume brightness -> warm smoke: a dark grey-brown underside and a lit, paler top. */
-const SMOKE: Gradient = g([[0, '#2c2723', 1], [0.45, '#4c443d', 1], [1, '#80766d', 1]]);
-/** Jet and licks: white-hot root, pale yellow, dull amber, a dusty brown edge as it dies. */
-const FLAME = g([[0, P[4], 1], [0.2, P[3], 1], [0.45, '#c98040', 1], [0.8, '#8e5530', 0.75], [1, '#6e4630', 0]]);
-const CORE = g([[0, P[4], 1], [0.6, P[4], 0.9], [1, P[3], 0]]);
-const SPARK = g([[0, P[4], 1], [0.25, P[3], 1], [0.55, '#d09048', 1], [0.8, '#8a5228', 1], [1, '#6a3e20', 0]]);
-const CASING_C = g([[0, '#d8a860', 1], [0.85, '#a87a40', 1], [1, '#a87a40', 0]]);
-const CASING = { procedural: 'cone' as const, radiusBottom: 0.3, radiusTop: 0.3, height: 1.4, segments: 6 };
+const SMOKE: Gradient = g([[0, '#2e2925', 1], [0.45, '#544b43', 1], [1, '#968b80', 1]]);
+/** Petal body: saturated warm orange, alpha ~1, cooling to a dull brown edge. */
+const BODY = g([[0, '#f0a030', 1], [0.45, '#e07a1c', 1], [0.8, '#b0521a', 0.85], [1, '#7a3a18', 0]]);
+/** Inner tongue: pale yellow-white, then orange. */
+const TONGUE = g([[0, P[4], 1], [0.35, P[3], 1], [0.75, '#f5b040', 0.9], [1, '#e88a2a', 0]]);
+const CORE = g([[0, P[4], 1], [0.5, P[4], 0.85], [1, P[3], 0]]);
+const SPARK = g([[0, P[4], 1], [0.25, P[3], 1], [0.55, '#e8962e', 1], [0.8, '#9a5222', 1], [1, '#6a3a1c', 0]]);
+const CASING_C = g([[0, '#e0b066', 1], [0.85, '#a8783c', 1], [1, '#a8783c', 0]]);
 const white = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
+const SHRINK: [number, number][] = [[0, 0.9], [0.3, 1], [0.75, 0.6], [1, 0.25]];
 /** Every emitter is aimed: local +X points at `to`, so "forward" is +X. */
 const at = { anchor: 'source' as const, aim: true };
 
 const INTRO = 0.03;
 const SHOT = 0.04; // seconds between rounds
-const PERIOD = 12 * SHOT; // one loop period: 12 rounds, 4 per barrel
-const OUTRO = 0.27;
+/** Flash life: a bit longer than SHOT, so one round's flash still glows (cooling) when the next fires. */
+const FLASH = 0.065;
+const PERIOD = 24 * SHOT; // one loop period: 24 rounds, 8 per barrel
+const OUTRO = 0.6;
 const LOOP_END = INTRO + PERIOD;
 const END = LOOP_END + OUTRO;
 
 type Phase = 'intro' | 'loop' | 'outro';
-/** Barrel k of 3 fires rounds k, k + 3, k + 6, k + 9 of the 12 in a period. */
-const rounds = (k: number) => [0, 1, 2, 3].map((j) => (k + 3 * j) * SHOT);
-/** One barrel's flash: core, forward jet and random licks at `times`, tilted by `tilt` (local up), scaled by `k`. */
-const flash = (id: string, phase: Phase, times: number[], tilt: number, k: number, licks: number): Emitter[] => {
-  const base = { phase, ...at, loop: phase === 'loop', rate: 0, space: 'local' as const, shape: { type: 'point' as const } };
+/** Barrel k of 3 fires rounds k, k + 3, ... of the 24 in a period. */
+const rounds = (k: number) => [0, 1, 2, 3, 4, 5, 6, 7].map((j) => (k + 3 * j) * SHOT);
+/** Petal [vx, vy, size, stretch]: drifts slowly along v; its stretched tail lies opposite, so vx < 0 points forward. */
+type Petal = [vx: number, vy: number, size: number, stretch: number];
+/** Each barrel's own flash shape (the first petal is the lead, down the bore). */
+const BARREL: Petal[][] = [
+  [[-1.5, -0.05, 0.24, 0.5], [-0.7, -0.6, 0.14, 0.5]], // A: level cone, one prong up
+  [[-1.7, 0.25, 0.2, 0.5], [-0.6, 0.6, 0.12, 0.45]], // B: down-tilted spear, a prong down
+  [[-1.1, 0, 0.28, 0.45], [-0.55, -0.6, 0.15, 0.45], [-0.6, 0.55, 0.14, 0.45]], // C: short wide cone, two prongs
+];
+/** One barrel's flash at `times`: orange petal bodies (two coincident sprites each, so they hold on light), a pale
+ * inner tongue down the lead petal and a white-hot additive slit core. */
+const flash = (id: string, phase: Phase, times: number[], shape: Petal[]): Emitter[] => {
+  const base = { phase, ...at, loop: phase === 'loop', rate: 0, speed: 0, space: 'local' as const, shape: { type: 'point' as const } };
+  const [lead] = shape;
   return [
+    ...shape.map(([vx, vy, size, stretch], j): Emitter => ({
+      ...base, id: `${id}_petal${j + 1}`, maxParticles: 4, bursts: times.map((time) => ({ time, count: 2 })),
+      lifetime: FLASH, size, velocity: [vx, vy, 0], colorOverLifetime: BODY, sizeOverLifetime: SHRINK,
+      render: { mode: 'stretched', stretch, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'lick', order: 1 },
+    })),
     {
-      ...base, id: `${id}_jet`, maxParticles: 2, lifetime: [0.05, 0.06], speed: [0.5, 2], size: [0.26 * k, 0.38 * k],
-      bursts: times.map((time) => ({ time, count: 1 })), velocity: [12, tilt * 12, 0], colorOverLifetime: FLAME,
-      sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.6]],
-      render: { mode: 'stretched', stretch: 0.035, texture: 'soft_circle', blend: 'alpha', intensity: 1.1, material: 'lick', order: 1 },
+      ...base, id: `${id}_tongue`, maxParticles: 2, bursts: times.map((time) => ({ time, count: 1 })), lifetime: FLASH,
+      size: lead![2] * 0.5, velocity: [lead![0] * 0.85, lead![1], 0], colorOverLifetime: TONGUE, sizeOverLifetime: SHRINK,
+      render: { mode: 'stretched', stretch: lead![3], texture: 'soft_circle', blend: 'alpha', intensity: 1.2, material: 'lick', order: 1 },
     },
     {
-      ...base, id: `${id}_licks`, maxParticles: 6, lifetime: [0.04, 0.055], speed: [3, 6], size: [0.13 * k, 0.21 * k],
-      bursts: times.map((time) => ({ time, count: licks })), shape: { type: 'sphere', radius: 0.02 },
-      velocity: [3.5, tilt * 6, 0], colorOverLifetime: FLAME, sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.5]],
-      render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1.1, material: 'lick', order: 1 },
-    },
-    {
-      ...base, id: `${id}_core`, maxParticles: 2, lifetime: 0.05, speed: 0, size: [0.08 * k, 0.1 * k],
-      bursts: times.map((time) => ({ time, count: 1 })), velocity: [5, tilt * 5, 0], colorOverLifetime: CORE,
-      sizeOverLifetime: [[0, 1], [0.5, 0.9], [1, 0.5]],
-      render: { mode: 'stretched', stretch: 0.035, texture: 'soft_circle', blend: 'additive', intensity: 2.2, order: 2 },
+      ...base, id: `${id}_core`, maxParticles: 2, bursts: times.map((time) => ({ time, count: 1 })), lifetime: FLASH,
+      size: 0.11, velocity: [-0.6, lead![1] * 0.5, 0], colorOverLifetime: CORE, sizeOverLifetime: SHRINK,
+      render: { mode: 'stretched', stretch: 0.4, texture: 'soft_circle', blend: 'additive', intensity: 2.3, order: 2 },
     },
   ];
 };
 
-/** Smoke at the muzzle: small fresh plume sprites pushed off the barrels. `life` lets a burst prewarm the bed. */
-const haze = (id: string, phase: Phase, rate: number, bursts: { time: number; count: number }[],
-  life: [number, number] = [0.42, 0.55]): Emitter => ({
-  id, phase, ...at, loop: phase === 'loop', rate, maxParticles: 30, bursts,
-  lifetime: life, speed: [0.1, 0.4], size: [0.32, 0.48], rotation: [0, 360],
-  shape: { type: 'sphere', radius: 0.1 }, space: 'world', velocity: [2.1, 0.35, 0], gravity: -0.4,
-  colorOverLifetime: white([[0, 0], [0.1, 0.6], [0.55, 0.42], [1, 0]]), sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.6]],
+type Bursts = { time: number; count: number }[];
+/** Smoke jet: small plume sprites streamed down the line at `v`, curling with noise; the stretched tail fills the line
+ * back toward the barrel. `life` lets an intro burst prewarm it (short-lived sprites already mid-life). */
+const jet = (id: string, phase: Phase, rate: number, bursts: Bursts, v: [number, number, number],
+  life: [number, number] = [0.45, 0.6], a = 0.42): Emitter => ({
+  id, phase, ...at, loop: phase === 'loop', rate, maxParticles: 36, bursts,
+  lifetime: life, speed: [0.05, 0.2], size: [0.2, 0.3], rotation: [0, 360],
+  shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: v, gravity: -0.4,
+  noise: { strength: 0.1, frequency: 1.4, scrollSpeed: 0.4, octaves: 2 },
+  colorOverLifetime: white([[0, 0], [0.1, a], [0.55, a * 0.7], [1, 0]]), sizeOverLifetime: [[0, 0.8], [0.3, 1.1], [1, 2.2]],
   textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
-  render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'smoke', order: -1 },
-});
-/** Smoke rolling on: bigger, thinner sprites drifting forward and up out of the haze. */
-const drift = (id: string, phase: Phase, rate: number, bursts: { time: number; count: number }[],
-  life: [number, number] = [0.6, 0.8]): Emitter => ({
-  id, phase, ...at, loop: phase === 'loop', rate, maxParticles: 16, bursts,
-  lifetime: life, speed: [0.1, 0.3], size: [0.55, 0.8], rotation: [0, 360],
-  shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [1.6, 0.6, 0], gravity: -0.5,
-  colorOverLifetime: white([[0, 0], [0.15, 0.4], [0.6, 0.28], [1, 0]]), sizeOverLifetime: [[0, 0.7], [0.4, 1], [1, 1.5]],
-  textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
-  render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'smoke', order: -1 },
+  render: { mode: 'stretched', stretch: 0.06, texture: PLUME, blend: 'alpha', intensity: 1, material: 'smoke', order: -1 },
 });
 /** Hot metal sparks spat down the firing line, mixed lengths, arcing down. */
 const sparks = (id: string, phase: Phase, rate: number, bursts: { time: number; count: number }[] = []): Emitter => ({
@@ -90,13 +95,13 @@ const sparks = (id: string, phase: Phase, rate: number, bursts: { time: number; 
   space: 'world', velocity: [5.5, 0.6, 0], gravity: 8, colorOverLifetime: SPARK, sizeOverLifetime: [[0, 1], [1, 0.6]],
   render: { mode: 'stretched', stretch: 0.045, texture: 'spark', blend: 'alpha', intensity: 1.5 },
 });
-/** Brass casings kicked out down and back, tumbling and bouncing once. */
-const casings = (id: string, phase: Phase, rate: number, bursts: { time: number; count: number }[] = []): Emitter => ({
+/** Brass casings kicked out down and back, skipping once (short brass streaks, no mesh). */
+const casings = (id: string, phase: Phase, rate: number, bursts: Bursts = [], speed: [number, number] = [0.2, 0.6]): Emitter => ({
   id, phase, ...at, loop: phase === 'loop', rate, maxParticles: 24, bursts,
-  lifetime: [0.5, 0.65], speed: [0.2, 0.6], size: [0.06, 0.07], rotation3d: [[0, 360], [0, 360], [0, 360]],
+  lifetime: [0.5, 0.65], speed, size: 0.05,
   shape: { type: 'point' }, space: 'world', velocity: [-1.3, 1.2, 0.5], gravity: 9.8,
   collision: { plane: 'ground', bounce: 0.35, dampen: 0.6, lifetimeLoss: 0.4 }, colorOverLifetime: CASING_C,
-  render: { mode: 'mesh', mesh: CASING, texture: 'disc', blend: 'alpha', intensity: 1 },
+  render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
 });
 /** Heat haze: a subtle shimmering quad over the barrels. */
 const shimmer = (id: string, phase: Phase, rate: number, bursts: { time: number; count: number }[]): Emitter => ({
@@ -106,32 +111,30 @@ const shimmer = (id: string, phase: Phase, rate: number, bursts: { time: number;
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'heat_haze', order: -1 },
 });
 
-// Draw order: smoke and heat haze (-1); casings and sparks; jets and licks (1); cores (2).
+const FAST: [number, number, number] = [4.2, 0.4, 0];
+const RISE: [number, number, number] = [2.0, 1.1, 0];
+// Draw order: smoke and heat haze (-1); casings and sparks; petals and tongues (1); cores (2).
 const emitters: Emitter[] = [
-  // Intro: the haze bed started at once with sprites that die at staggered times (prewarm), so the first loop frames
-  // already hold the steady haze; the first round from barrel A.
-  // The prewarm sprites leave at three speeds down the line, so the bed starts as a stream, not a ball.
-  { ...haze('haze_in_far', 'intro', 0, [{ time: 0, count: 4 }], [0.3, 0.55]), velocity: [2.6, 0.45, 0] },
-  { ...haze('haze_in_mid', 'intro', 0, [{ time: 0, count: 4 }], [0.2, 0.5]), velocity: [1.9, 0.4, 0] },
-  { ...haze('haze_in_near', 'intro', 0, [{ time: 0, count: 4 }], [0.08, 0.4]), velocity: [1.2, 0.3, 0] },
-  { ...drift('drift_in', 'intro', 0, [{ time: 0, count: 5 }], [0.3, 0.8]), velocity: [1.9, 0.65, 0] },
+  // Intro (one step): the first round fires out of clear air.
   shimmer('shimmer_in', 'intro', 0, [{ time: 0, count: 1 }]),
-  casings('casings_in', 'intro', 0, [{ time: 0.01, count: 1 }]),
-  sparks('sparks_in', 'intro', 0, [{ time: 0, count: 4 }]),
-  ...flash('in', 'intro', [0], 0.05, 1, 2),
-  // Loop: one round every SHOT from three barrels in turn, each its own size, tilt and lick count.
-  haze('haze', 'loop', 24, []),
-  drift('drift', 'loop', 9, []),
-  shimmer('shimmer', 'loop', 0, [{ time: 0, count: 1 }, { time: 0.24, count: 1 }]),
+  ...flash('in', 'intro', [0], BARREL[0]!),
+  // Loop: one round every SHOT from three barrels in turn, each its own flash shape.
+  jet('jet', 'loop', 45, [], FAST),
+  jet('rise', 'loop', 16, [], RISE, [0.55, 0.7], 0.32),
+  shimmer('shimmer', 'loop', 0, [0, 0.24, 0.48, 0.72].map((time) => ({ time, count: 1 }))),
   casings('casings', 'loop', 25),
   sparks('sparks', 'loop', 100),
-  ...flash('a', 'loop', rounds(0), 0.05, 1, 2),
-  ...flash('b', 'loop', rounds(1), -0.06, 0.8, 3),
-  ...flash('c', 'loop', rounds(2), 0.0, 1.15, 2),
-  // Outro: the last round, then the haze stops being fed and drifts off, thinning out.
-  ...flash('out', 'outro', [0], 0.05, 1, 2),
-  haze('haze_out', 'outro', 0, [{ time: 0, count: 3 }]),
-  sparks('sparks_out', 'outro', 0, [{ time: 0, count: 4 }]),
+  ...flash('a', 'loop', rounds(0), BARREL[0]!),
+  ...flash('b', 'loop', rounds(1), BARREL[1]!),
+  ...flash('c', 'loop', rounds(2), BARREL[2]!),
+  // Outro (wind-down): the last two rounds with their sparks and casings, then nothing is fed any more: the brass
+  // lands and the smoke jet drifts off and thins out, so the last frame is as clear as the first and the loop can
+  // restart without a jump.
+  ...flash('out_a', 'outro', [0], BARREL[0]!),
+  ...flash('out_b', 'outro', [SHOT], BARREL[1]!),
+  jet('jet_out', 'outro', 0, [{ time: 0, count: 2 }, { time: SHOT, count: 2 }], FAST),
+  casings('casings_out', 'outro', 0, [{ time: 0, count: 1 }, { time: SHOT, count: 1 }]),
+  sparks('sparks_out', 'outro', 0, [{ time: 0, count: 4 }, { time: SHOT, count: 4 }]),
 ];
 
 export default defineEffect({
@@ -151,13 +154,18 @@ export default defineEffect({
   materials: {
     // Flame tongue: a soft blob warped and noise-eroded so its edge is ragged, never a clean ellipse.
     lick: { nodes: [
-      { node: 'distortion', strength: 0.22, scale: 1.1, scroll: [0.4, 0] },
+      { node: 'distortion', strength: 0.14, scale: 1.1, scroll: [0.4, 0] },
       { node: 'noise', scale: 0.5, scroll: [0.3, 0], octaves: 2, seed: 3 },
-      { node: 'dissolve', from: 0, to: 0.3, edge: 0.25, edgeColor: '#7a4a24' },
+      { node: 'dissolve', from: 0, to: 0.14, edge: 0.2, edgeColor: '#9a4a1c' },
       { node: 'soft', distance: 0.2 },
     ] },
     // The plume atlas is white: its brightness picks the smoke ramp.
-    smoke: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SMOKE }, { node: 'soft', distance: 0.3 }] },
+    smoke: { nodes: [
+      { node: 'flipbook', blend: true },
+      { node: 'distortion', strength: 0.06, scale: 1.5, scroll: [0.1, 0.2] },
+      { node: 'ramp', input: 'luma', gradient: SMOKE },
+      { node: 'soft', distance: 0.3 },
+    ] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.006, scale: 4, scroll: [0, 0.6], source: 'noise' }] },
   },
   emitters,
