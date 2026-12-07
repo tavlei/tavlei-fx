@@ -8,11 +8,11 @@ import { checkBudget } from './budget';
 import { checkDeterminism } from './determinism';
 import { checkPhases } from './phases';
 import { checkSchema } from './schema';
-import { checkSeam } from './seam';
+import { checkSeam, type SeamRules } from './seam';
 import { checkSilhouette } from './silhouette';
 
 export type ChecksRules = {
-  seam: { gridIouMin: number; coverageRatioMin: number; histDistanceMax: number };
+  seam: SeamRules;
   boundsMarginPx: number;
   silhouetteLightRatio: number;
   nonBackgroundDelta: number;
@@ -41,7 +41,7 @@ export function runChecks(variantDir: string, fxPath: string, opts: { rerunDir?:
       checkBudget(variantDir, fx.taxonomy.perf, `${id}/${style}`),
       checkPhases(variantDir, fx as any),
       checkDeterminism(variantDir, opts.rerunDir),
-      checkSeam(variantDir, fx.taxonomy.lifecycle, rules.seam, rig.background),
+      checkSeam(variantDir, fx as any, rules.seam, rig.background, rules.nonBackgroundDelta),
       boundsExemption(fx) !== undefined
         ? ({ name: 'bounds', status: 'n/a', detail: `edge margin skipped: ${boundsExemption(fx)}` } as CheckResult)
         : checkBounds(variantDir, rig.background, rules.boundsMarginPx, rules.nonBackgroundDelta),
