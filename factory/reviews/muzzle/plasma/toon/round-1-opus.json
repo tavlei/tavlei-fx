@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:14:34.608Z",
+  "critic": "opus",
+  "fxHash": "bb971ab55e3535eb4992e80c2d1570e5497db1930de1478ea1842c2203a734c3",
+  "key": {
+    "id": "muzzle/plasma",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/plasma",
+    "fixes": [
+      {
+        "change": "replace the thin spindly spikes (frames 5-8, spider-like) with a fat banded forward cone/teardrop plus 2-3 short rays",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "keep the orb into frame 5 and shrink it; it pops off between frames 4 and 5",
+        "criterion": "technical",
+        "layer": "flash"
+      },
+      {
+        "change": "make the outro sparks larger; frames 11-12 specks are invisible on light",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "Frame 1 is empty and the peak (3-4) is a small orb with three stubs; frames 5-8 are thin spiky lines that read as a spider, not a plasma blast. The orb pops off between 4 and 5. Very small in the cell; outro specks (11-12) vanish on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

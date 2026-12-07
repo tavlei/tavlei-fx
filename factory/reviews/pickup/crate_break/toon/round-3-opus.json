@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:26:38.752Z",
+  "critic": "opus",
+  "fxHash": "6691dc083213d2241f765d6b480277c955746b66146b4204e93410a9610155e1",
+  "key": {
+    "id": "pickup/crate_break",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/crate_break",
+    "fixes": [
+      {
+        "change": "fade or shrink the planks over frames 7-9 instead of removing all five at once between frames 7 and 8",
+        "criterion": "technical",
+        "layer": "debris"
+      },
+      {
+        "change": "add spin to the planks; their angles stay identical frames 4-7 while they fall",
+        "criterion": "timing_weight",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Planks now have a light/dark band and dark edge and they fall (frames 4-7), so the break has weight. All five planks disappear at once between frames 7 and 8 while the dust stays, a visible pop. Planks keep the same angles as they fall (frames 4-7).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

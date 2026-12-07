@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:58:55.409Z",
+  "critic": "opus",
+  "fxHash": "1703a3986e4416e8290151b87c44925a8ff973ff68ba4b6a41438d1ade5532b8",
+  "key": {
+    "id": "projectile/boulder",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/boulder",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Rock now has flat facet bands and a heavier dark outline (frames 2-7), bigger in the cell; dust arc and impact (8) with debris (9-11) give weight and it clears by frame 12. Still a small share of the cell in frames 1-7, and the impact star in frame 8 sits close to the right edge.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

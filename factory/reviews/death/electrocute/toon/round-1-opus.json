@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:12:23.247Z",
+  "critic": "opus",
+  "fxHash": "14f158cc27a64bfbb4c58d15764b60c61cf361bfe138b5aa1ae402d878b8fc82",
+  "key": {
+    "id": "death/electrocute",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/electrocute",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Frame 5 burst is a strong peak and the smoke is lobed and banded (8-12), but the body is a plain flat oval with no build in frames 1-4. The white bolts lose contrast on the light sheet (frames 3-4) and the smoke hangs at one value from frame 8 to 11.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

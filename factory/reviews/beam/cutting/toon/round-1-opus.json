@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:14:51.494Z",
+  "critic": "opus",
+  "fxHash": "faba27db76db14fa6595117664a7e5a021b0fed52832a57fb1ca552202161dd0",
+  "key": {
+    "id": "beam/cutting",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/cutting",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Good anticipation (1-2) and flash star (3), sparks and smoke layering frames 4-10, beam fades before the slit (11-12). The ground glow is a smooth gradient blob (frames 4-9), invisible on light. The cut slit does not grow, so frames 4-10 read static.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

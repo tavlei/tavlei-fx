@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:44:51.165Z",
+  "critic": "opus",
+  "fxHash": "1100a6b5f9268551d5aaf599c00f9403e459d066e86a36c105bb35060fa795f8",
+  "key": {
+    "id": "heal/mana_restore",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "heal/mana_restore",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Now peaks clearly in a gathered flower burst (9-10) and the ring shrinks out (10-11). Faults: the burst goes from full size in frame 10 to scattered sparkles in frame 11 with no dissolve, and the outer ring band in frames 3-4 is a soft low-contrast wash on the light sheet.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
