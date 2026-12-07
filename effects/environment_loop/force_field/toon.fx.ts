@@ -1,10 +1,9 @@
-// environment_loop/force_field, toon (lightning; idle tier): an energy barrier filling a doorway, seen from the side
-// rig. A dark doorframe (two posts and a lintel, each a dark outline band under a slate body) holds a flat field: a
-// muted indigo fill, a lighter fresnel band down each side and a bright edge line along each post (the edge glow).
-// Emitter caps sit on the two top corners (outline, body and a near-white core, the brightest value), and they pulse.
-// The ripple: bright dashes with a dark shell run across the field from post to post on four lanes at fixed times,
-// thinning out as they reach the far post; crackle stars pop on the edges and caps. Intro: the frame pops in, the field
-// switches on a beat later. Outro: the field collapses sideways to a line and the frame thins away. Low saturation (idle).
+// environment_loop/force_field, toon (lightning; idle tier): an energy membrane stretched across a doorway between two
+// thin emitter pylons, seen from the side rig. The membrane is three hard bands: a darker saturated edge, a blue mid band
+// and a pale lavender centre band (the brightest value), with a dark blue line down each side. Small capped orbs on the
+// pylon tops pulse. The ripple: bright dashes with a dark shell run across the field from pylon to pylon on four lanes
+// at fixed times, thinning out as they reach the far pylon; crackle stars pop on the edges and caps. The field is on
+// in every frame: it pops in with an overshoot at the start and only thins away in the last steps of the outro.
 // Every static layer is one particle per loop period, placed by an unseen carrier (spec/src/bands.ts `carry`); bands are
 // stretched flat discs (`capsule`). Loop bursts end before the period does, so the loop has no seam. Numbers are art,
 // tuned by eye on the factory renders; none is a target.
@@ -47,7 +46,6 @@ const TOP = 1.15; // lintel line
 const FIELD_TOP = 1.08;
 const POST_X = 0.8;
 const EDGE_X = 0.65;
-const BAND_X = 0.55;
 
 /** Flat mesh texture: an inner cell of a 4 x 4 sheet over `disc` lies fully inside the disc, so a band is one flat
  * colour edge to edge (a stretched disc becomes a rectangle). */
@@ -77,10 +75,12 @@ const cap = (size: number, order: number) => ({
 const colours = (p: Palette) => ({
   ink: p[0],
   slate: mute(p[1], 0.62),
-  fill: mute(p[1], 0.35),
-  band: mute(p[2], 0.35),
-  edge: mute(p[3], 0.15),
+  fill: mute(p[1], 0.1),
+  mid: p[2],
+  centre: '#e4e9ff',
+  edge: p[1],
   capBody: mute(p[2], 0.3),
+  capCore: p[3],
   hot: p[4],
   shell: mute(p[1], 0.2),
   dash: mute(p[3], 0.1),
@@ -93,22 +93,22 @@ const PIECES: Piece[] = [];
 for (const s of [-1, 1] as const) {
   const side = s < 0 ? 'l' : 'r';
   PIECES.push(
-    { id: `post_ol_${side}`, head: L(s * POST_X, TOP), colour: (c) => flat(c.ink), em: () => band(L(s * POST_X, GROUND), L(s * POST_X, TOP), 0.27, 1) },
-    { id: `post_${side}`, head: L(s * POST_X, TOP), colour: (c) => flat(c.slate), em: () => band(L(s * POST_X, GROUND), L(s * POST_X, TOP), 0.16, 2) },
-    { id: `band_${side}`, head: L(s * BAND_X, FIELD_TOP), colour: (c) => flat(c.band, 0.5), em: () => band(L(s * BAND_X, GROUND), L(s * BAND_X, FIELD_TOP), 0.22, -2) },
+    // Thin emitter pylons (no lintel: the field is the shape, not a door frame).
+    { id: `post_ol_${side}`, head: L(s * POST_X, TOP), colour: (c) => flat(c.ink), em: () => band(L(s * POST_X, GROUND), L(s * POST_X, TOP), 0.15, 1) },
+    { id: `post_${side}`, head: L(s * POST_X, TOP), colour: (c) => flat(c.slate), em: () => band(L(s * POST_X, GROUND), L(s * POST_X, TOP), 0.08, 2) },
     { id: `edge_${side}`, head: L(s * EDGE_X, FIELD_TOP), colour: (c) => flat(c.edge), em: () => band(L(s * EDGE_X, GROUND), L(s * EDGE_X, FIELD_TOP), 0.07, -1) },
-    { id: `cap_ol_${side}`, head: L(s * POST_X, TOP), colour: (c) => flat(c.ink), em: () => cap(0.4, 3) },
-    { id: `cap_${side}`, head: L(s * POST_X, TOP), colour: (c) => flat(c.capBody), em: () => cap(0.29, 4) },
-    { id: `cap_core_${side}`, head: L(s * POST_X, TOP), colour: (c) => flat(c.hot), em: () => cap(0.15, 5) },
+    { id: `cap_ol_${side}`, head: L(s * POST_X, TOP), colour: (c) => flat(c.ink), em: () => cap(0.27, 3) },
+    { id: `cap_${side}`, head: L(s * POST_X, TOP), colour: (c) => flat(c.capBody), em: () => cap(0.19, 4) },
+    { id: `cap_core_${side}`, head: L(s * POST_X, TOP), colour: (c) => flat(c.capCore), em: () => cap(0.09, 5) },
   );
 }
 PIECES.push(
-  { id: 'fill', head: L(0, FIELD_TOP), colour: (c) => flat(c.fill, 0.32), em: () => band(L(0, GROUND), L(0, FIELD_TOP), 1.36, -3) },
-  // The lintel shares the right post's head point; drawn under the caps.
-  { id: 'lintel_ol', head: L(POST_X, TOP), colour: (c) => flat(c.ink), em: () => band(L(-POST_X, TOP), L(POST_X, TOP), 0.24, 1) },
-  { id: 'lintel', head: L(POST_X, TOP), colour: (c) => flat(c.slate), em: () => band(L(-POST_X, TOP), L(POST_X, TOP), 0.13, 2) },
+  // The membrane: three hard bands, darker saturated edge, blue mid, a pale lavender centre (the brightest value).
+  { id: 'fill', head: L(0, FIELD_TOP), colour: (c) => flat(c.fill, 0.62), em: () => band(L(0, GROUND), L(0, FIELD_TOP), 1.36, -4) },
+  { id: 'mid', head: L(0, FIELD_TOP), colour: (c) => flat(c.mid, 0.8), em: () => band(L(0, GROUND), L(0, FIELD_TOP), 0.92, -3) },
+  { id: 'centre', head: L(0, FIELD_TOP), colour: (c) => flat(c.centre, 0.92), em: () => band(L(0, GROUND), L(0, FIELD_TOP), 0.44, -2) },
 );
-const FIELD_IDS = new Set(['fill', 'band_l', 'band_r', 'edge_l', 'edge_r']);
+const FIELD_IDS = new Set(['fill', 'mid', 'centre', 'edge_l', 'edge_r']);
 const isCore = (id: string) => id.startsWith('cap_core');
 
 /** Cap cores pulse: uneven beats, equal ends (seamless). */
@@ -117,18 +117,17 @@ const PULSE: Curve = [[0, 1], [0.18, 1.25], [0.3, 0.9], [0.52, 1.2], [0.64, 0.95
 const stageOf = (stage: Stage, id: string) => {
   const field = FIELD_IDS.has(id);
   if (stage === 'in') {
-    // The frame pops in at once; the field switches on a beat later (squash-in from thin).
-    const delay = field ? 0.12 : 0;
+    // The field is on from the first frame (a size pop would step its bands: length includes size); the pylons pop in.
     return {
-      phase: 'intro' as const, delay, life: INTRO - delay,
-      curve: (field ? [[0, 0.15], [0.4, 1], [1, 1]] : [[0, 0.3], [0.25, 1.15], [0.45, 0.95], [0.65, 1], [1, 1]]) as Curve,
+      phase: 'intro' as const, delay: 0, life: INTRO,
+      curve: (field ? [[0, 1], [1, 1]] : [[0, 0.3], [0.25, 1.15], [0.45, 0.95], [0.65, 1], [1, 1]]) as Curve,
     };
   }
   if (stage === 'loop') return { phase: 'loop' as const, delay: 0, life: P, curve: (isCore(id) ? PULSE : [[0, 1], [1, 1]]) as Curve };
-  // Outro: the field collapses sideways to a line first, the frame thins away at the end.
+  // Outro: the field stays on (it is a level fixture); only at the very end does everything thin away.
   return {
     phase: 'outro' as const, delay: 0, life: OUTRO,
-    curve: (field ? [[0, 1], [0.1, 1], [0.45, 0.05], [0.55, 0], [1, 0]] : [[0, 1], [0.55, 1], [0.65, 1.06], [1, 0]]) as Curve,
+    curve: (field ? [[0, 1], [0.86, 1], [1, 0]] : [[0, 1], [0.86, 1], [1, 0]]) as Curve,
   };
 };
 
@@ -229,28 +228,6 @@ const crackle: Emitter[] = [
   },
 ];
 
-// ---- Glow: the only soft layer, low alpha, over the whole doorway (one particle per period: seamless).
-const glow: Emitter[] = [
-  {
-    id: 'glow', phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, lifetime: P, speed: 0, size: 2.6, rate: 0,
-    bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 1], [0.5, 1.04], [1, 1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
-  },
-  {
-    id: 'glow_in', phase: 'intro', anchor: 'source', loop: false, maxParticles: 1, lifetime: INTRO - 0.12, speed: 0, size: 2.6,
-    rate: 0, bursts: [{ time: 0.12, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [0.4, 1.05], [1, 1]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
-  },
-  {
-    id: 'glow_out', phase: 'outro', anchor: 'source', loop: false, maxParticles: 1, lifetime: OUTRO * 0.5, speed: 0, size: 2.6,
-    rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 1], [1, 0.2]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
-  },
-];
-
 const look = (p: Palette): Record<string, Gradient> => {
   const c = colours(p);
   const g: Record<string, Gradient> = {};
@@ -260,23 +237,16 @@ const look = (p: Palette): Record<string, Gradient> => {
   // The field switches on white-hot at the edges, then settles.
   g.edge_l_in = bandsAt([[0, c.hot, 1], [0.5, c.edge, 1]]);
   g.edge_r_in = g.edge_l_in;
-  g.fill_in = bandsAt([[0, c.band, 0.45], [0.4, c.fill, 0.32]]);
-  g.edge_l_out = bandsAt([[0, c.hot, 1], [0.2, c.edge, 1]]);
-  g.edge_r_out = g.edge_l_out;
-  g.cap_core_l_out = bandsAt([[0, c.hot, 1], [0.5, c.band, 1]]);
-  g.cap_core_r_out = g.cap_core_l_out;
+  g.centre_in = bandsAt([[0, c.hot, 0.95], [0.4, c.centre, 0.92]]);
   g.dash_shell = flat(c.shell);
   g.dash = bandsAt([[0, c.hot, 1], [0.2, c.dash, 1]]);
   g.crackle_back = flat(c.ink, 0.9);
   g.crackle = bandsAt([[0, c.hot, 1], [0.5, c.edge, 1]]);
-  g.glow = flat(p[2], 0.035);
-  g.glow_in = flat(p[2], 0.035);
-  g.glow_out = flat(p[2], 0.03);
   return g;
 };
 const BASE = look(LIGHTNING);
 
-const emitters: Emitter[] = [...glow, ...structure('in'), ...structure('loop'), ...structure('out'), ...dashes, ...crackle];
+const emitters: Emitter[] = [...structure('in'), ...structure('loop'), ...structure('out'), ...dashes, ...crackle];
 const colourOf = (id: string) => BASE[id] ?? HIDDEN;
 
 export default defineEffect({
@@ -296,8 +266,8 @@ export default defineEffect({
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: colourOf(e.id) })),
   lights: [
     {
-      id: 'field_light', anchor: 'source', phase: 'loop', color: 'element', range: 3,
-      intensity: [[0, 0.9], [0.18, 1.1], [0.3, 0.8], [0.52, 1.05], [0.64, 0.85], [0.8, 1.15], [0.9, 0.9], [1, 0.9]],
+      id: 'field_light', anchor: 'source', phase: 'loop', color: 'element', range: 2,
+      intensity: [[0, 0.45], [0.18, 0.55], [0.3, 0.4], [0.52, 0.52], [0.64, 0.42], [0.8, 0.58], [0.9, 0.45], [1, 0.45]],
     },
   ],
 });

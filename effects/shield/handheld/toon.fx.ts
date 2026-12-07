@@ -96,8 +96,18 @@ const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Em
 });
 
 // ---- The pane: one layer = intro (snaps up), loop (one particle a period, breathing), outro (swells, shrinks away).
-const BREATH: Curve = [[0, 1], [0.25, 1.015], [0.5, 1], [0.75, 1.015], [1, 1]];
-const POP_IN: Curve = [[0, 0.2], [0.35, 1.12], [0.6, 0.95], [0.8, 1.01], [1, 1]];
+/** Loop hits (loop time, s; screen angle on the barrier). */
+const LOOP_HITS: { time: number; a: number }[] = [
+  { time: 0.18, a: 160 },
+  { time: 0.78, a: 202 },
+];
+/** Loop-layer life fraction where a loop hit lands (the layers are born one carrier life into the period). */
+const HIT_T = LOOP_HITS.map((h) => (h.time + CL - CL) / (P + DT));
+/** A short beat after a hit lands (s): the body is pushed back (a squash) and the rim flashes light. */
+const KICK = 0.06;
+/** Breathing, with a squash on each hit: the body snaps in, then springs back past its size. */
+const BREATH: Curve = [[0, 1], ...HIT_T.flatMap((t) => [[t, 1], [t + 0.004, 0.93], [t + KICK / (P + DT), 0.95], [t + (KICK * 2) / (P + DT), 1.02], [t + (KICK * 3) / (P + DT), 1]] as [number, number][]), [1, 1]];
+const POP_IN: Curve = [[0, 0.2], [0.3, 1.2], [0.55, 0.9], [0.78, 1.04], [1, 1]];
 const b = BREAK / OUT_LIFE;
 const GO: Curve = [[0, 1], [b * 0.8, 1.03], [b, 1.07], [b + 0.08, 0.8], [b + 0.16, 0.8], [b + 0.24, 0.5], [b + 0.32, 0.5], [1, 0]];
 type Layer = { id: string; shape: Partial<Emitter> & Pick<Emitter, 'render'>; delay: number };
@@ -131,11 +141,7 @@ const onArc = (a: number, r = R - W * 0.4): Vec3 => {
   const x = r * Math.cos(rad(a)), y = r * Math.sin(rad(a));
   return [C[0] + x * Math.cos(rad(TILT)), C[1] + y, C[2] - x * Math.sin(rad(TILT))];
 };
-const HIT_SUBS = ['hit_back', 'hit', 'ripple', 'hit_sparks'];
-const LOOP_HITS: { time: number; a: number }[] = [
-  { time: 0.18, a: 160 },
-  { time: 0.78, a: 202 },
-];
+const HIT_SUBS = ['hit_back', 'hit', 'ripple_o', 'ripple', 'hit_sparks'];
 const hits: Emitter[] = [
   ...LOOP_HITS.map((h, i) => em({
     id: `hit${i}_c`, phase: 'loop', loop: true, space: 'world', lifetime: CL, size: 0.01, bursts: [{ time: h.time, count: 1 }],
@@ -149,13 +155,15 @@ const hits: Emitter[] = [
     id: 'hit', sub: true, space: 'world', maxParticles: 3, lifetime: 0.13, size: 0.42, rotation: 0, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 0.3], [0.25, 1.15], [0.6, 0.8], [1, 0]], render: sprite('star', 2),
   }),
-  em({
-    id: 'ripple', sub: true, space: 'world', maxParticles: 3, lifetime: 0.3, size: 1, bursts: [{ time: 0.1, count: 1 }],
-    sizeOverLifetime: [[0, 0.45], [0.5, 0.85], [1, 1]], ...ringR(R * 0.3, R * 0.37),
-  }),
+  // A fat crescent flash on the face at the hit point, bulging out the way the blow came: a dark band under a light
+  // core with a white first frame; it pops past its size, then shrinks out.
+  ...([['ripple_o', 0.3, 0.26, 150], ['ripple', 0.29, 0.15, 130]] as const).map(([id, r, w, arc]) => em({
+    id, sub: true, space: 'world', maxParticles: 3, lifetime: 0.17, size: 1, bursts: [{ time: 0, count: 1 }],
+    sizeOverLifetime: [[0, 0.5], [0.25, 1.25], [0.5, 1], [1, 0]], ...arcR(r, w, arc, 180, 2),
+  })),
   em({
     id: 'hit_sparks', sub: true, space: 'world', maxParticles: 12, lifetime: [0.22, 0.32], size: [0.08, 0.11], speed: [1.4, 2.2],
-    bursts: [{ time: 0, count: 5 }], shape: { type: 'sphere', radius: 0.03 }, gravity: 3, rotation: [0, 360],
+    bursts: [{ time: 0, count: 4 }], shape: { type: 'sphere', radius: 0.03 }, gravity: 3, rotation: [0, 360],
     sizeOverLifetime: [[0, 1.2], [0.5, 1], [1, 0]], render: sprite('star', 2),
   }),
 ];
@@ -206,7 +214,7 @@ const PROC_HIT = onArc(182);
 const proc: Emitter[] = [
   em({
     id: 'proc_c', phase: 'proc', space: 'world', lifetime: CL, size: 0.01, bursts: [{ time: 0, count: 1 }], velocity: carry(PROC_HIT, CL),
-    subEmitters: ['big_back', 'big', 'ripple', 'hit_sparks'].map((emitter) => ({ trigger: 'death' as const, emitter })), render: sprite('disc'),
+    subEmitters: ['big_back', 'big', 'ripple_o', 'ripple', 'hit_sparks'].map((emitter) => ({ trigger: 'death' as const, emitter })), render: sprite('disc'),
   }),
   em({
     id: 'big_back', sub: true, space: 'world', lifetime: 0.15, size: 0.95, rotation: 0, bursts: [{ time: 0, count: 1 }],
@@ -223,12 +231,12 @@ const brk: Emitter[] = [
     subEmitters: ['break_back', 'break_flash', 'shards'].map((emitter) => ({ trigger: 'death' as const, emitter })), render: sprite('disc'),
   }),
   em({
-    id: 'break_back', sub: true, space: 'world', lifetime: 0.2, size: 2.0, rotation: 15, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.2]], render: sprite('puff', 3),
+    id: 'break_back', sub: true, space: 'world', lifetime: 0.2, size: 1.7, rotation: 15, bursts: [{ time: 0, count: 1 }],
+    sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0]], render: sprite('puff', 3),
   }),
   em({
-    id: 'break_flash', sub: true, space: 'world', lifetime: 0.16, size: 1.5, rotation: -10, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.2]], render: sprite('puff', 3),
+    id: 'break_flash', sub: true, space: 'world', lifetime: 0.2, size: 1.42, rotation: 15, bursts: [{ time: 0, count: 1 }],
+    sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0]], render: sprite('puff', 3),
   }),
   em({
     id: 'shards', sub: true, space: 'world', maxParticles: 16, lifetime: [0.36, 0.48], speed: [0.9, 1.6], size: [1, 1.4],
@@ -251,19 +259,25 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
   const g: Record<string, Gradient> = {
     hit_back: flat(p[1]),
     hit: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-    ripple: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.8]]),
+    ripple_o: flat(p[1]),
+    ripple: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 1]]),
     hit_sparks: bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]),
     big_back: flat(p[1]),
     big: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-    break_back: bandsAt([[0, p[1], 1], [0.5, p[0], 0.9]]),
-    break_flash: bandsAt([[0, p[4], 1], [0.45, p[3], 1], [0.75, p[2], 1]]),
+    break_back: flat(p[0]),
+    break_flash: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.6, p[2], 1]]),
     shards: bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.55, p[1], 1]]),
     fl_zap: only(el, ['lightning'], bandsAt([[0, p[4], 1], [0.45, p[3], 1]])),
     fl_crackle: only(el, ['lightning'], bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),
   };
   for (const l of LAYERS) {
     g[`${l.id}_in`] = layer[l.id]!;
-    g[l.id] = layer[l.id]!;
+    g[l.id] = l.id === 'rim'
+      // Rim flash: snaps to white as each hit lands and settles back (8 keys, the engine limit).
+      ? [{ t: 0, color: p[3], a: 1 }, ...HIT_T.flatMap((t) => [
+        { t, color: p[3], a: 1 }, { t: t + 0.004, color: p[4], a: 1 }, { t: t + (KICK * 2) / (P + DT), color: p[3], a: 1 },
+      ]), { t: 1, color: p[3], a: 1 }]
+      : layer[l.id]!;
     // Outro: the rim and gloss flash light just before the break.
     g[`${l.id}_out`] = l.id === 'rim' || l.id === 'gloss'
       ? bandsAt([[0, layer[l.id]![0]!.color, 1], [b * 0.7, p[4], 1]])

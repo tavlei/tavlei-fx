@@ -55,17 +55,16 @@ const PHASES: { name: PhaseName; start: number; end: number }[] = [
 ];
 const CY = 0.35; // point height above the ground
 const CL = 0.04; // carrier life (two steps)
-const PT_LIFE = 0.44;
 const SQUASH = 0.63; // ground depth on screen in the elevated rig view (ring height / width)
-const ROT_SIGN = 1;
-/** Blades grow from a dart at launch to full length in flight, then shorten a little as they land. */
-const BLADE: [number, number][] = [[0, 0.25], [0.3, 1.12], [0.5, 1], [0.85, 1], [1, 0.8]]; // flight time of a point
-
-/** Points: [angle deg, reach share, width]. Long and short alternate; the set is turned off the rig axes. */
-const POINTS: [deg: number, reach: number, w: number][] = Array.from({ length: 8 }, (_, i) => {
-  const long = i % 2 === 0;
-  return [22.5 + i * 45, long ? 1 : 0.66, long ? 1.25 : 0.9];
-});
+/** Spikes: [angle deg, length share]. Six, uneven, set by hand off the rig axes. */
+const SPIKES: [deg: number, len: number][] = [[12, 1], [70, 0.62], [128, 0.9], [190, 0.58], [246, 0.95], [305, 0.7]];
+const SPIKE_MAX = 1.6; // billboard size of the longest spike (m); the drawn spike is ~0.9 of it
+const SPIKE_LIFE = 0.34;
+/** Pop out past full length, hold ~2 frames, shrink out. */
+const SPIKE_SIZE: [number, number][] = [[0, 0.45], [0.12, 1.15], [0.22, 1], [0.6, 1], [0.8, 0.55], [1, 0]];
+/** Tip sparkles: hold to ~frame 7, then shrink out in steps by ~frame 10 (value steps in the gradient). */
+const SPARK_LIFE = 1.05;
+const SPARKLE: [number, number][] = [[0, 0.3], [0.07, 1.2], [0.14, 1], [0.5, 1], [0.62, 0.78], [0.75, 0.55], [0.88, 0.3], [1, 0]];
 
 /** Pop: squash in past full size, settle, swell a little as it rises, then shrink out over several frames. */
 const POP: [number, number][] = [[0, 0.15], [0.06, 1.2], [0.12, 0.9], [0.18, 1], [0.55, 1.08], [0.78, 0.95], [0.9, 0.55], [1, 0]];
@@ -82,10 +81,13 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     pull_disc: bandsAt([[0, p[0], 0.55], [0.5, p[0], 0.8]]),
     charge_ol: bandsAt([[0, p[0], 1]]),
     charge: bandsAt([[0, p[2], 1], [0.4, p[3], 1], [0.75, p[4], 1]]),
-    point_back: bandsAt([[0, p[0], 1]]),
-    point: bandsAt([[0, '#ffffff', 1], [0.3, p[4], 1], [0.65, p[3], 1]]),
-    ring_back: bandsAt([[0, p[0], 1], [0.7, p[0], 0.45]]),
-    ring: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.45, p[2], 1], [0.7, p[2], 0.45]]),
+    spike_back: bandsAt([[0, p[0], 1]]),
+    spike: bandsAt([[0, '#ffffff', 1], [0.25, p[4], 1], [0.5, fire ? p[3] : p[2], 1]]),
+    // Ring: opaque bands only (no alpha fade); it shrinks away with its dark outline.
+    ring_back: bandsAt([[0, p[0], 1]]),
+    ring: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.5, p[2], 1]]),
+    sparkle_back: bandsAt([[0, p[0], 1]]),
+    sparkle: bandsAt([[0, p[4], 1], [0.5, p[3], 1], [0.64, p[2], 1], [0.78, p[1], 1]]),
     flash_back: bandsAt([[0, p[0], 1]]),
     flash: bandsAt([[0, '#ffffff', 1], [0.35, p[4], 1], [0.65, p[3], 1]]),
     core_ol: F(bandsAt([[0, p[0], 1], [0.7, p[0], 0.85]])),
@@ -136,45 +138,43 @@ add(carrier('charge_seed', 'anticipation', 0, [0, CY, 0], ['charge_ol', 'charge'
 add(em({ id: 'charge_ol', sub: true, lifetime: 0.2 - CL, size: 0.66, sizeOverLifetime: CHARGE, render: R('disc', 6) }));
 add(em({ id: 'charge', sub: true, lifetime: 0.2 - CL, size: 0.52, sizeOverLifetime: CHARGE, render: R('disc', 7) }));
 
-// ---- Impact: the ring runs out on the ground under the points to the reach, then thins and shrinks back a little.
-const RING_POP: [number, number][] = [[0, 0.08], [0.5, 1.06], [0.56, 0.97], [0.62, 1], [0.85, 1.03], [1, 0.6]];
-add(em({ id: 'ring_back', phase: 'impact', lifetime: 0.9, size: 1, textureSheet: SOLID, sizeOverLifetime: RING_POP, render: flatRing(REACH * 0.89, REACH * 1.05, -2) }));
-add(em({ id: 'ring', phase: 'impact', lifetime: 0.9, size: 1, textureSheet: SOLID, sizeOverLifetime: RING_POP, render: flatRing(REACH * 0.92, REACH, -1) }));
+// ---- Impact: the ring runs out on the ground to the reach with the spikes, holds, then shrinks away (hard edges).
+const RING_POP: [number, number][] = [[0, 0.08], [0.3, 1.06], [0.36, 0.97], [0.42, 1], [0.66, 1.02], [0.78, 0.75], [0.86, 0.45], [0.93, 0.15], [1, 0]];
+add(em({ id: 'ring_back', phase: 'impact', lifetime: 0.85, size: 1, textureSheet: SOLID, sizeOverLifetime: RING_POP, render: flatRing(REACH * 0.89, REACH * 1.05, -2) }));
+add(em({ id: 'ring', phase: 'impact', lifetime: 0.85, size: 1, textureSheet: SOLID, sizeOverLifetime: RING_POP, render: flatRing(REACH * 0.92, REACH, -1) }));
 
-// ---- Impact: eight points streak straight out and burst at their ends.
-const TIP_SUBS = ['tipflash_back', 'tipflash', 'tip_ol', 'tip', 'tip_mid', 'tip_hi', 'tip_crackle_back', 'tip_crackle', 'tip_orb'];
-POINTS.forEach(([deg, reach, w], k) => {
+// ---- Impact: six sharp spikes of uneven length burst out of the centre. Each is a billboard `streak` turned so its
+// round head sits under the core and its sharp tail points out on screen; unseen carriers set each spike's centre and
+// each tip burst in place (world offsets undo the rig view's depth squash, so screen lengths come out as authored).
+const TIP_SUBS = ['tipflash_back', 'tipflash', 'tip_ol', 'tip', 'tip_mid', 'tip_hi', 'tip_crackle_back', 'tip_crackle', 'tip_orb', 'sparkle_back', 'sparkle'];
+SPIKES.forEach(([deg, len], k) => {
   const a = (deg * Math.PI) / 180;
-  const sp = (REACH * reach) / PT_LIFE;
-  // Out and slightly up: each point leaves the caster's feet and ends at burst height.
-  const v: [number, number, number] = [Math.cos(a) * sp, CY / PT_LIFE, Math.sin(a) * sp];
-  const t = reach < 1 ? 0.03 : 0.01;
-  // A billboard blade turned to point out on screen (the elevated rig view squashes ground depth by ~SQUASH).
-  const rot = -(Math.atan2(Math.sin(a) * SQUASH, Math.cos(a)) * 180) / Math.PI * ROT_SIGN;
-  const L = w; // blade length (m)
-  add(em({
-    id: `point_back${k}`, phase: 'impact', lifetime: PT_LIFE, size: L * 1.16, bursts: [{ time: t, count: 1 }], velocity: v, rotation: rot,
-    sizeOverLifetime: BLADE, render: R('streak', 4),
-  }));
-  add(em({
-    id: `point${k}`, phase: 'impact', lifetime: PT_LIFE, size: L, bursts: [{ time: t, count: 1 }], velocity: v, rotation: rot,
-    sizeOverLifetime: BLADE, subEmitters: TIP_SUBS.map((emitter) => ({ trigger: 'death' as const, emitter })), render: R('streak', 5),
-  }));
+  const f = Math.hypot(Math.cos(a), Math.sin(a) * SQUASH); // screen metres per world metre along this ground direction
+  const S = SPIKE_MAX * len;
+  const rot = 180 - (Math.atan2(Math.sin(a) * SQUASH, Math.cos(a)) * 180) / Math.PI; // head in, tail out
+  const at = (screen: number): [number, number, number] => [(Math.cos(a) * screen) / f, CY, (Math.sin(a) * screen) / f];
+  const t = 0.01 + (k % 3) * 0.01;
+  add(carrier(`spike_seed${k}`, 'impact', t, at(0.3 * S), [`spike_back${k}`, `spike${k}`]));
+  add(em({ id: `spike_back${k}`, sub: true, lifetime: SPIKE_LIFE, size: S * 1.24, rotation: rot, sizeOverLifetime: SPIKE_SIZE, render: R('streak', 4) }));
+  add(em({ id: `spike${k}`, sub: true, lifetime: SPIKE_LIFE, size: S, rotation: rot, sizeOverLifetime: SPIKE_SIZE, render: R('streak', 5) }));
+  add(carrier(`tip_seed${k}`, 'impact', t + 0.03, at(0.75 * S), TIP_SUBS));
 });
 
-// Tip bursts, shared by all points.
-const TIP_LIFE = 0.95;
+// Tip bursts, shared by all spikes: a flash, a short burst (fire: round fireball of stacked discs; lightning: crackle
+// round an orb) that is gone by ~frame 6, and a six-ray sparkle that outlives it and shrinks out in value steps.
+const TIP_LIFE = 0.5;
 const rise: [number, number, number] = [0, 0.3, 0];
-add(em({ id: 'tipflash_back', sub: true, maxParticles: 10, lifetime: 0.14, size: 0.95, rotation: [0, 360], sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.4]], render: R('flash', 8) }));
-add(em({ id: 'tipflash', sub: true, maxParticles: 10, lifetime: 0.12, size: 0.75, rotation: [0, 360], sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.4]], render: R('flash', 9) }));
-// Fire: a round volume of stacked banded discs (dark rim, body, lit band, highlight drifting up-left).
-add(em({ id: 'tip_ol', sub: true, maxParticles: 10, lifetime: TIP_LIFE, size: 0.62, velocity: rise, sizeOverLifetime: POP, render: R('disc', 6) }));
-add(em({ id: 'tip', sub: true, maxParticles: 10, lifetime: TIP_LIFE, size: 0.5, velocity: rise, sizeOverLifetime: POP, render: R('disc', 7) }));
-add(em({ id: 'tip_mid', sub: true, maxParticles: 10, lifetime: TIP_LIFE * 0.92, size: 0.33, velocity: [-0.07, 0.37, 0.03], sizeOverLifetime: POP, render: R('disc', 8) }));
-add(em({ id: 'tip_hi', sub: true, maxParticles: 10, lifetime: TIP_LIFE * 0.85, size: 0.13, velocity: [-0.14, 0.45, 0.06], sizeOverLifetime: POP, render: R('disc', 9) }));
-add(em({ id: 'tip_crackle_back', sub: true, maxParticles: 10, lifetime: TIP_LIFE * 0.7, size: 0.85, velocity: [0, 0.12, 0], rotation: [0, 360], sizeOverLifetime: FLICK, render: R('flash', 6) }));
-add(em({ id: 'tip_crackle', sub: true, maxParticles: 10, lifetime: TIP_LIFE * 0.7, size: 0.66, velocity: [0, 0.12, 0], rotation: [0, 360], sizeOverLifetime: FLICK, render: R('flash', 7) }));
-add(em({ id: 'tip_orb', sub: true, maxParticles: 10, lifetime: TIP_LIFE * 0.7, size: 0.24, velocity: [0, 0.12, 0], sizeOverLifetime: POP, render: R('disc', 8) }));
+add(em({ id: 'tipflash_back', sub: true, maxParticles: 8, lifetime: 0.14, size: 0.95, rotation: [0, 360], sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.4]], render: R('flash', 8) }));
+add(em({ id: 'tipflash', sub: true, maxParticles: 8, lifetime: 0.12, size: 0.75, rotation: [0, 360], sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.4]], render: R('flash', 9) }));
+add(em({ id: 'tip_ol', sub: true, maxParticles: 8, lifetime: TIP_LIFE, size: 0.56, velocity: rise, sizeOverLifetime: POP, render: R('disc', 6) }));
+add(em({ id: 'tip', sub: true, maxParticles: 8, lifetime: TIP_LIFE, size: 0.45, velocity: rise, sizeOverLifetime: POP, render: R('disc', 7) }));
+add(em({ id: 'tip_mid', sub: true, maxParticles: 8, lifetime: TIP_LIFE * 0.92, size: 0.3, velocity: [-0.07, 0.37, 0.03], sizeOverLifetime: POP, render: R('disc', 8) }));
+add(em({ id: 'tip_hi', sub: true, maxParticles: 8, lifetime: TIP_LIFE * 0.85, size: 0.12, velocity: [-0.14, 0.45, 0.06], sizeOverLifetime: POP, render: R('disc', 9) }));
+add(em({ id: 'tip_crackle_back', sub: true, maxParticles: 8, lifetime: TIP_LIFE, size: 0.85, velocity: [0, 0.12, 0], rotation: [0, 360], sizeOverLifetime: FLICK, render: R('flash', 6) }));
+add(em({ id: 'tip_crackle', sub: true, maxParticles: 8, lifetime: TIP_LIFE, size: 0.66, velocity: [0, 0.12, 0], rotation: [0, 360], sizeOverLifetime: FLICK, render: R('flash', 7) }));
+add(em({ id: 'tip_orb', sub: true, maxParticles: 8, lifetime: TIP_LIFE, size: 0.24, velocity: [0, 0.12, 0], sizeOverLifetime: POP, render: R('disc', 8) }));
+add(em({ id: 'sparkle_back', sub: true, maxParticles: 8, lifetime: SPARK_LIFE, size: 0.66, velocity: [0, 0.22, 0], rotation: [0, 20], sizeOverLifetime: SPARKLE, render: R('flash', 6) }));
+add(em({ id: 'sparkle', sub: true, maxParticles: 8, lifetime: SPARK_LIFE, size: 0.5, velocity: [0, 0.22, 0], rotation: [0, 20], sizeOverLifetime: SPARKLE, render: R('flash', 7) }));
 
 // ---- Sparks scatter from the centre.
 add(em({
@@ -189,10 +189,10 @@ add(carrier('flash_seed', 'impact', 0, [0, CY, 0], ['flash_back', 'flash']));
 add(carrier('core_seed', 'impact', 0.01, [0, CY, 0], ['core_ol', 'core', 'core_mid', 'core_hi', 'core_crackle_back', 'core_crackle', 'core_orb']));
 add(em({ id: 'flash_back', sub: true, lifetime: 0.13, size: 1.9, rotation: 0, sizeOverLifetime: [[0, 0.6], [0.3, 1.1], [1, 0.6]], render: R('flash', 8) }));
 add(em({ id: 'flash', sub: true, lifetime: 0.11, size: 1.5, rotation: 0, sizeOverLifetime: [[0, 0.6], [0.3, 1.1], [1, 0.5]], render: R('flash', 9) }));
-add(em({ id: 'core_ol', sub: true, lifetime: 0.8, size: 0.84, velocity: [0, 0.22, 0], sizeOverLifetime: POP, render: R('disc', 6) }));
-add(em({ id: 'core', sub: true, lifetime: 0.8, size: 0.68, velocity: [0, 0.22, 0], sizeOverLifetime: POP, render: R('disc', 7) }));
-add(em({ id: 'core_mid', sub: true, lifetime: 0.74, size: 0.44, velocity: [-0.08, 0.28, 0.04], sizeOverLifetime: POP, render: R('disc', 8) }));
-add(em({ id: 'core_hi', sub: true, lifetime: 0.68, size: 0.18, velocity: [-0.15, 0.36, 0.07], sizeOverLifetime: POP, render: R('disc', 9) }));
+add(em({ id: 'core_ol', sub: true, lifetime: 0.7, size: 0.66, velocity: [0, 0.22, 0], sizeOverLifetime: POP, render: R('disc', 6) }));
+add(em({ id: 'core', sub: true, lifetime: 0.7, size: 0.53, velocity: [0, 0.22, 0], sizeOverLifetime: POP, render: R('disc', 7) }));
+add(em({ id: 'core_mid', sub: true, lifetime: 0.64, size: 0.34, velocity: [-0.08, 0.28, 0.04], sizeOverLifetime: POP, render: R('disc', 8) }));
+add(em({ id: 'core_hi', sub: true, lifetime: 0.58, size: 0.14, velocity: [-0.15, 0.36, 0.07], sizeOverLifetime: POP, render: R('disc', 9) }));
 add(em({ id: 'core_crackle_back', sub: true, lifetime: 0.6, size: 1.15, rotation: [0, 360], velocity: [0, 0.12, 0], sizeOverLifetime: FLICK, render: R('flash', 6) }));
 add(em({ id: 'core_crackle', sub: true, lifetime: 0.6, size: 0.9, rotation: [0, 360], velocity: [0, 0.12, 0], sizeOverLifetime: FLICK, render: R('flash', 7) }));
 add(em({ id: 'core_orb', sub: true, lifetime: 0.6, size: 0.36, velocity: [0, 0.12, 0], sizeOverLifetime: POP, render: R('disc', 8) }));

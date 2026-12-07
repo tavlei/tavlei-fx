@@ -58,7 +58,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 13.98% on light vs 15.83% on dark (need >=
+      - detail: "peak frame_03.png: coverage 15.45% on light vs 15.27% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -66,9 +66,9 @@ jobs:
     key:
       id: nova/star
       style: toon
-    renderedHash: 354bf34c0006459e7d751b044612a85a68f65f1ea1161e090c7aacce16d2c851
+    renderedHash: 90e971126f20671fb381aa65f68a7734b2d38cc54198e2745177a8c88a79a388
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - nova/knockback:physical:toon:damage
       - nova/knockback:wind:toon:damage
@@ -91,7 +91,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 10.56% on light vs 14.65% on dark (need >=
+      - detail: "peak frame_04.png: coverage 10.55% on light vs 14.73% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -99,9 +99,9 @@ jobs:
     key:
       id: nova/knockback
       style: toon
-    renderedHash: 56a86d6f07b71249eb88bae58d9904e2a7c7780dda0f7386aa972948b355a27e
+    renderedHash: 2c540d2e1e71bd25333b4a101b566c9902ef630805714e74595d4cfbd7e6cbe5
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - ground_slam/crater:fire:toon:ultimate
       - ground_slam/crater:earth:toon:ultimate
@@ -151,13 +151,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.977, coverageRatio 0.977, histDistance 0.009
+      - detail: gridIou 0.998, coverageRatio 0.998, histDistance 0.024
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_10.png: coverage 4.41% on light vs 4.46% on dark (need >=
+      - detail: "peak frame_05.png: coverage 3.13% on light vs 4.09% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -165,9 +165,9 @@ jobs:
     key:
       id: shield/handheld
       style: toon
-    renderedHash: fdfe16b71bd0751398521015c8262de6dc7045a76de446fedd91c885f8551dc8
+    renderedHash: 0c0bb3eccde1a81607e8d212c5c23b8448747f949ed5cb3fa15920215b291e2a
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - environment_loop/force_field:lightning:toon:idle
     checks:
@@ -183,13 +183,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.001
+      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.000
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 21.10% on light vs 22.61% on dark (need >=
+      - detail: "peak frame_01.png: coverage 13.68% on light vs 18.58% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -197,8 +197,8 @@ jobs:
     key:
       id: environment_loop/force_field
       style: toon
-    renderedHash: e962ebf14eca88b50eeb16e54acd80828f5e92569b4d45417fb4dd78c3b9a7a9
+    renderedHash: d100268ce8f324da5f55e1e72dba74f66f443d4998f54a5c1792ef64e67ef97b
     rounds: 1
-    state: briefed
+    state: critic
 localFilter: on
 style: toon

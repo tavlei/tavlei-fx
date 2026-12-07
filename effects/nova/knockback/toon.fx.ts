@@ -52,8 +52,9 @@ const PHASES: { name: PhaseName; start: number; end: number }[] = [
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
 /** Ring: snaps out past the reach in ~0.1 s, settles, holds, shrinks back as it thins (no fade ramp). */
-const RING_POP: [number, number][] = [[0, 0.06], [0.16, 1.07], [0.24, 0.97], [0.3, 1], [0.7, 1.03], [1, 0.7]];
-const RING_LIFE = 0.62;
+const RING_POP: [number, number][] = [[0, 0.06], [0.16, 1.07], [0.24, 0.97], [0.3, 1], [1, 1.04]];
+/** Ring steps: [outline inner, fill inner (share of REACH), lifetime]. */
+const RING_STEPS: [number, number, number][] = [[0.83, 0.87, 0.42], [0.9, 0.93, 0.52], [0.955, 0.975, 0.62]];
 /** The ring leaves after the splat has popped, so the two never sit nested at the start. */
 const RING_T = 0.06;
 
@@ -84,12 +85,14 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
   const P = (gr: Gradient): Gradient => (phys ? gr : HIDDEN);
   const W = (gr: Gradient): Gradient => (phys ? HIDDEN : gr);
   return {
-    pull_disc: bandsAt([[0, p[1], 0.85], [0.35, p[0], 0.9]]),
+    pull_back: bandsAt([[0, p[0], 1]]),
+    pull: bandsAt([[0, p[3], 1], [0.5, p[4], 1]]),
     seed: HIDDEN,
-    stamp: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1]]),
+    stamp: bandsAt([[0, '#ffffff', 1], [0.3, p[4], 1], [0.6, p[3], 1]]),
     stamp_back: bandsAt([[0, p[0], 1]]),
-    ring_back: bandsAt([[0, p[0], 1], [0.72, p[0], 0.45]]),
-    ring: bandsAt([[0, p[4], 1], [0.15, p[3], 1], [0.45, p[2], 1], [0.72, p[2], 0.45]]),
+    // Ring: opaque bands only (no alpha fade); it thins in steps by handing over to narrower copies.
+    ring_back: bandsAt([[0, p[0], 1]]),
+    ring: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.55, p[2], 1]]),
     gust_back: bandsAt([[0, p[0], 1], [0.6, p[1], 1]]),
     gust: bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.6, p[2], 1]]),
     dust_ol: bandsAt([[0, p[0], 1], [0.7, p[0], 0.85]]),
@@ -106,17 +109,21 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
 const emitters: Emitter[] = [];
 const add = (...e: Emitter[]) => emitters.push(...e);
 
-// ---- Anticipation: a dark ground disc squashes in under the caster.
-add(em({
-  id: 'pull_disc', phase: 'anticipation', lifetime: 0.24, size: 1.5,
-  sizeOverLifetime: [[0, 0.3], [0.2, 1.15], [0.35, 0.85], [0.5, 1.05], [0.7, 0.62], [0.85, 0.5], [1, 0]], render: FLAT('disc', -3),
-}));
-// ---- Impact: a lobed dust splat pops under the feet and shrinks fast, the ring snaps out.
-const STAMP: [number, number][] = [[0, 0.3], [0.25, 1.15], [0.45, 0.8], [0.75, 0.4], [1, 0]];
-add(em({ id: 'stamp_back', phase: 'impact', lifetime: 0.2, size: 1.0, rotation: 25, sizeOverLifetime: STAMP, render: FLAT('puff', -2) }));
-add(em({ id: 'stamp', phase: 'impact', lifetime: 0.2, size: 0.8, rotation: 25, sizeOverLifetime: STAMP, render: FLAT('puff', -1) }));
-add(em({ id: 'ring_back', phase: 'impact', bursts: [{ time: RING_T, count: 1 }], lifetime: RING_LIFE, size: 1, textureSheet: SOLID, sizeOverLifetime: RING_POP, render: flatRing(REACH * 0.83, REACH * 1.05, -2) }));
-add(em({ id: 'ring', phase: 'impact', bursts: [{ time: RING_T, count: 1 }], lifetime: RING_LIFE, size: 1, textureSheet: SOLID, sizeOverLifetime: RING_POP, render: flatRing(REACH * 0.87, REACH, -1) }));
+// ---- Anticipation: a pale ground disc with a hard dark outline band squashes and shrinks into the stamp.
+const PULL: [number, number][] = [[0, 0.3], [0.2, 1.15], [0.35, 0.85], [0.5, 1.05], [0.7, 0.62], [0.85, 0.45], [1, 0.2]];
+add(em({ id: 'pull_back', phase: 'anticipation', lifetime: 0.2, size: 1.7, sizeOverLifetime: PULL, render: FLAT('disc', -3) }));
+add(em({ id: 'pull', phase: 'anticipation', lifetime: 0.2, size: 1.45, sizeOverLifetime: PULL, render: FLAT('disc', -2) }));
+// ---- Impact: a white lobed stamp flash pops out to near the ring's size for 1-2 frames and shrinks back fast; then
+// the ring snaps out.
+const STAMP: [number, number][] = [[0, 0.35], [0.2, 1.06], [0.42, 0.88], [0.7, 0.42], [1, 0]];
+add(em({ id: 'stamp_back', phase: 'impact', lifetime: 0.24, size: REACH * 1.95, rotation: 25, sizeOverLifetime: STAMP, render: FLAT('puff', -2) }));
+add(em({ id: 'stamp', phase: 'impact', lifetime: 0.24, size: REACH * 1.75, rotation: 25, sizeOverLifetime: STAMP, render: FLAT('puff', -1) }));
+// The ring thins to nothing in steps with its outline kept: three copies share the outer edge, each narrower and
+// longer-lived than the last, so as each wider one ends the band width steps down (frames ~7-9).
+RING_STEPS.forEach(([backIn, fillIn, life], k) => {
+  add(em({ id: `ring_back${k}`, phase: 'impact', bursts: [{ time: RING_T, count: 1 }], lifetime: life, size: 1, textureSheet: SOLID, sizeOverLifetime: RING_POP, render: flatRing(REACH * backIn, REACH * 1.05, -2) }));
+  add(em({ id: `ring${k}`, phase: 'impact', bursts: [{ time: RING_T, count: 1 }], lifetime: life, size: 1, textureSheet: SOLID, sizeOverLifetime: RING_POP, render: flatRing(REACH * fillIn, REACH, -1) }));
+});
 
 // ---- Impact: gust crescents are set down on the ring front as it lands (unseen carriers) and run on past it as they
 // shrink, thick side out (rotation 270 - deg).
