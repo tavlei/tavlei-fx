@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:37:12.327Z",
+  "critic": "opus",
+  "fxHash": "b9080fc77479fea23f78cf01f05ef4aca62ae6c633006c515ddf4a5f860e313d",
+  "key": {
+    "id": "status/corrode",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/corrode",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The blob cluster now persists through the whole loop with a bright lime band and dark outline that reads on both sheets. Drips fall in frames 5-8 and a puff burst in frames 2-4 marks the pulse; the bubbles missing in frame 12 are minor.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

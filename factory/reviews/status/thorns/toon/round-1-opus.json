@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:58:27.049Z",
+  "critic": "opus",
+  "fxHash": "5a528d7f22201d2de8fbda3ec0f9ad8aa882af6f2dd5406df62cf534b32cb419",
+  "key": {
+    "id": "status/thorns",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/thorns",
+    "fixes": [
+      {
+        "change": "Loop seam collapse: frame 12 the vine shreds into slivers with holes, frame 1 is a tiny stub plus a star ring, frame 2 is full size again. Keep the vine at full size across frames 11-12-1-2; drop the per-loop regrow and the dissolve.",
+        "criterion": "technical",
+        "layer": "vine body / thorns"
+      },
+      {
+        "change": "The vine is a bundle of thin parallel strips with gaps and hairline slivers (frames 2-11, worst at 11-12); build it as one solid tapered shape with 2-3 hard bands and a dark outline so it reads as one bold silhouette.",
+        "criterion": "readability",
+        "layer": "vine body"
+      },
+      {
+        "change": "Frame 2 shows a fan of loose spikes floating far to the upper right, detached from the body; spawn thorns on the body only.",
+        "criterion": "technical",
+        "layer": "thorn spawn"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.3,
+    "notes": "Frames 3-10 show a thorny green column, but it is made of thin strips with gaps rather than a solid silhouette. Frames 11-12 it dissolves into slivers and frame 1 restarts from a stub, so the loop pops; frame 2 has stray spikes far from the body.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 4,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
