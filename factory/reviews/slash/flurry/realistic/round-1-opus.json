@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:57:07.734Z",
+  "critic": "opus",
+  "fxHash": "9e82a4f3cf9268bb2c4756cc935a8a8eddd263f6a9e78fa0937976f93d56b596",
+  "key": {
+    "id": "slash/flurry",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/flurry",
+    "fixes": [
+      {
+        "change": "Frames 1-8: the flurry is a scatter of thin straight needles with no dominant stroke, nearly invisible on light; use 3-4 distinct tapered curved slash strokes in sequence, each bright at its leading edge.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Frames 2-6: no contact flash; add a short stretched flash per cut at the target.",
+        "criterion": "layering_richness",
+        "layer": "flash"
+      },
+      {
+        "change": "Frames 7-12: the residue is a chain of small round puffs; use a thin eroded dust wisp that drifts.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 4.5,
+    "notes": "Frames 1-8 the flurry is a random scatter of thin needles with no dominant slash and almost vanishes on light (2-8). Frames 7-12 small round puffs hang in a chain.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 4,
+      "readability": 3,
+      "style_fidelity": 4,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": false
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

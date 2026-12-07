@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:56:55.052Z",
+  "critic": "opus",
+  "fxHash": "3c83352982c9656fc1260a6099e21192255c053cf2ef50892dc65e533724fd87",
+  "key": {
+    "id": "impact/headshot",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/headshot",
+    "fixes": [
+      {
+        "change": "Frame 1 is tiny (under 1% coverage) and the only shape is a ring of brown chunks around a white star; replace the ring with a directional exit spray (blood/bone mist cone) sized to a head, readable on light.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Frames 2-12: the smoke is one flat grey ellipse that holds still for 10 frames; use an eroding mist flipbook that drifts and widens and fades by frame 8.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Frames 2-3 and 4-9: the same streak fan and 3-4 round dots as pierce/ricochet; make the headshot read distinct (mist and chips with gravity, not a metal-spark fan).",
+        "criterion": "technical",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 4.5,
+    "notes": "Frame 1 is a near-symmetric ring of brown chunks around a small white star (gamey ring), at under 1% of the frame. Frames 2-12 the smoke is a static grey ellipse smudge on light, and frames 4-9 round dots drift down; the structure is the same template as pierce and ricochet.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 4,
+      "readability": 4,
+      "style_fidelity": 4,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

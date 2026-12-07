@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:21:12.033Z",
+  "critic": "opus",
+  "fxHash": "00f6daf809e88c219a970661e08d4f0174f8b4b9aed1c57bac4c0b13ced70f43",
+  "key": {
+    "id": "slash/iaido",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/iaido",
+    "fixes": [
+      {
+        "change": "Give the draw stroke in frames 1-3 body width and a darker edge (or alpha-darkened rim) so it reads on the light background; it is a 1-2 px line now.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Add an air-distortion wake behind the arc at frame 4 so the cut reads as a blurred arc, not a thin line plus a flash.",
+        "criterion": "style_fidelity",
+        "layer": "distortion"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "Frames 1-3 are a hairline stroke that nearly vanishes on the light sheet (frames 2-3), so the draw is invisible until the frame 4 flash. Frame 4 is a strong blurred cut with a hot core and chips; streaky dust frames 5-10 drifts and fades well, debris falls under gravity frames 8-10. The lightning element (frames 4-5 arcs) is no worse than physical.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
