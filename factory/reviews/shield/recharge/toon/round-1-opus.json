@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:14:35.785Z",
+  "critic": "opus",
+  "fxHash": "a9a360ccc8d589873ab512f1d1ddfa7ecd9c491222a1f5bc5cecaa4c5ea72bca",
+  "key": {
+    "id": "shield/recharge",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/recharge",
+    "fixes": [
+      {
+        "change": "add a 2-band hard fresnel rim; the equal stripes (frames 3-11) read as a beach ball, not a shield",
+        "criterion": "layering_richness",
+        "layer": "fresnel_rim"
+      },
+      {
+        "change": "replace the smooth gradient rim at the peak (frame 5) with hard bands",
+        "criterion": "style_fidelity",
+        "layer": "fresnel_rim"
+      },
+      {
+        "change": "raise band contrast on light bg; frames 9-11 nearly vanish and the flat-topped cut (2-4, 10-11) looks like a lampshade - use a curved dissolve edge",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Dome fills the cell and the build (2-5) and ripple rings (6-7) have good timing. Equal-weight stripes with no rim read as a striped ball; frame 5 uses a smooth gradient rim. The rise/fall edge is a hard flat cut (frames 2-4, 10-11) and light bg fades out frames 9-11.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

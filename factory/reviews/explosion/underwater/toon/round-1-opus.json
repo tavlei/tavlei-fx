@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:14:26.263Z",
+  "critic": "opus",
+  "fxHash": "f8557b8799a5f1db80688adf0e745b26e2bbaa7ec61aa53c86bed34206b71d3a",
+  "key": {
+    "id": "explosion/underwater",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/underwater",
+    "fixes": [
+      {
+        "change": "break the column+side-lobes silhouette in frames 4-6 (reads as phallic): widen the base splash into a crown, taper or split the column",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "centre the flash star on the burst point; in frame 2 it floats above and detached from the blob",
+        "criterion": "readability",
+        "layer": "flash"
+      },
+      {
+        "change": "keep late puffs inside the ring area; frame 11 scatters three puffs to the cell corners",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Frames 4-6 column with two round side lobes reads as an unfortunate phallic silhouette, which blocks shipping. Flash star in frame 2 is detached above the burst; foam ring frames 8-10 is good. Light bg ring frames 9-10 goes washed purple-grey.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

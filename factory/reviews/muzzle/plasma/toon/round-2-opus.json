@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:59:02.686Z",
+  "critic": "opus",
+  "fxHash": "8e06acfddb25f7e22784d8a5b39e593969ff9e2af2b77b5951e893ba41f520ef",
+  "key": {
+    "id": "muzzle/plasma",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/plasma",
+    "fixes": [
+      {
+        "change": "make the forward cone pointed and longer (now a blunt rounded capsule, frames 3-4) so the orb+capsule stops reading as a dumbbell/key",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "kill the ring by frame 7; it lingers frames 6-10, too long for a muzzle flash",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "add 3-5 short forward sparks at frames 3-5; the peak has no energy streaks",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Bigger and cleaner than round 1, peak at frame 3. But orb plus blunt rounded capsule (3-4) reads as a dumbbell, not a plasma blast; the ring hangs on frames 6-10, long for a muzzle; no sparks at the peak.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

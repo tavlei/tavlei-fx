@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:14:33.445Z",
+  "critic": "opus",
+  "fxHash": "ab259366df791e885667029368070e812c3308ce9d920bc8c740e2daf013b2ef",
+  "key": {
+    "id": "pickup/crate_break",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/crate_break",
+    "fixes": [
+      {
+        "change": "use plank-shaped debris (rectangles with a dark edge band) instead of leaf slivers; frames 3-8 do not read as a crate",
+        "criterion": "readability",
+        "layer": "debris"
+      },
+      {
+        "change": "darken the dust bands on light bg; frames 7-11 wash out to pale beige",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "scale the whole break ~1.4x and add a short ring at frame 2-3; it fills a small part of the cell",
+        "criterion": "layering_richness",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Flash puff (2) and the hanging sparkle (4-8) work, smoke clears by 12. Debris are thin leaf-like slivers, so nothing reads as a breaking crate (frames 3-8). All beige/tan with low contrast; dust vanishes on light frames 7-11.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

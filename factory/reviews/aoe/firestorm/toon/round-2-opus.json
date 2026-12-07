@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:58:59.186Z",
+  "critic": "opus",
+  "fxHash": "2e098443a94e2a50cad74492fd37f9cda672e2598aebcc226b6a4dae05d81867",
+  "key": {
+    "id": "aoe/firestorm",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/firestorm",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.8,
+    "notes": "Telegraph (1), meteors (2-8), flash (3) and fire ring with bursts fill the cell (4-9); smoke is now darker and holds shape on light (10-11) and frame 12 is clear. The fire ring still appears whole in frame 4 with no growth, and the inner scorch is a pinkish wash on light (6-7).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 8,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

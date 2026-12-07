@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:14:27.518Z",
+  "critic": "opus",
+  "fxHash": "83cec9a8e757ba50135783931975e45d87d866dfdf148d64e7bd43e35df1a92c",
+  "key": {
+    "id": "projectile/boulder",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/boulder",
+    "fixes": [
+      {
+        "change": "replace the speckled noise texture on the rock faces (frames 2-7) and debris (9-12) with 2-3 flat facet bands",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "scale the boulder up ~1.5x and the impact cloud with it; frames 2-7 fill under 15% of the cell",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "end debris and dust by frame 12 (still visible there) and keep the frame 8 impact star off the right edge",
+        "criterion": "technical",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Arc and dust trail read well frames 3-7, impact star frame 8 and debris cloud 9-11 give weight. Rock faces carry photographic speckle noise (frames 2-7, 9-12) against toon rules; the effect is small in the cell. Frame 12 still holds debris; frame 8 star nearly touches the right edge.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
