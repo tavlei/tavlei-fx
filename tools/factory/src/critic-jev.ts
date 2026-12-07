@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CRITERIA, errorReview, mean1, redact, readJson, worstFixes, configPath, type CritiqueInput } from './critic-common';
 import { prepareImage, type ImageLimits } from './image';
-import { buildSetQuestions, combineScores, DEFAULT_QUESTION_SET, levelValue, questionSet, styleFacts, type QuestionSet } from './jev-question-sets';
+import { buildSetQuestions, combineScores, DEFAULT_QUESTION_SET, forLifecycle, levelValue, questionSet, styleFacts, type QuestionSet } from './jev-question-sets';
 import type { CriticResult, CriticScores, Review, ReviewDetail } from './records';
 import { fxHash, repoRoot, variantPath } from './repo';
 
@@ -71,6 +71,7 @@ export function buildState(input: CritiqueInput, styleGuide: string, dark: strin
   const brief = [
     `Effect brief: id "${input.key.id}", style "${input.key.style}"${element ? `, element "${element}"` : ''}, critic round ${input.round}.`,
     'The effect is a real-time game visual effect (particles, meshes, light). Judge only what the frames show.',
+    ...(input.lifecycle === 'loop' ? ['It is a seamless loop: the frames are samples from an endless cycle, so it has no build-up, peak or fade-out.'] : []),
   ].join(' ');
   const checks = input.checks
     ? `Automated check results: ${input.checks.results.map((r) => `${r.name} ${r.status} (${r.detail})`).join('; ')}.`
@@ -149,8 +150,8 @@ export function mapAnswers(input: CritiqueInput, res: DecisionsResponse, cfg: Je
     verdict,
     fixes: verdict === 'revise' ? worstFixes(scores, 'Jev') : [],
     notes: verdict === 'pass'
-      ? `Jev first filter (questions ${set.id}): handed to the Opus critic. Jev gives probabilities, no text; see detail.`
-      : `Jev first filter (questions ${set.id}): rejected by the filter rule (low mean or a criterion too low). Jev gives probabilities, no text; see detail.`,
+      ? `Jev first filter (questions ${set.id}${set.lifecycle ? `, ${set.lifecycle} rubric` : ''}): handed to the Opus critic. Jev gives probabilities, no text; see detail.`
+      : `Jev first filter (questions ${set.id}${set.lifecycle ? `, ${set.lifecycle} rubric` : ''}): rejected by the filter rule (low mean or a criterion too low). Jev gives probabilities, no text; see detail.`,
   };
   const u = res.usage;
   detail.usage = { inputTokens: u?.input_tokens ?? 0, outputTokens: u?.output_tokens ?? 0, costUsd: typeof u?.cost === 'number' ? u.cost : null };
@@ -173,6 +174,16 @@ export function jevFilterVerdict(exact: Record<string, number>, f: { rejectBelow
   return m < f.rejectBelowMean || v.some((x) => x <= f.rejectAtOrBelow) || gates.length > 0 ? 'revise' : 'pass';
 }
 
+/** taxonomy.lifecycle of an .fx.json, or undefined when the file has none or does not parse. */
+export function fxLifecycle(path: string): string | undefined {
+  try {
+    const lc = (JSON.parse(readFileSync(path, 'utf8')) as { taxonomy?: { lifecycle?: unknown } }).taxonomy?.lifecycle;
+    return typeof lc === 'string' ? lc : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * One Jev critique. Config errors (key file missing or empty) throw. Everything else that goes wrong (HTTP error, bad
  * answer, network) is an `error` review, never a pass. Costs and probabilities are kept in `detail`.
@@ -184,8 +195,9 @@ export async function jevCritique(input: CritiqueInput, cfg: JevCfg, opts: JevOp
   const at = opts.now ?? new Date().toISOString();
   const hash = opts.fxHashOverride ?? (existsSync(join(root, variantPath(input.key))) ? fxHash(join(root, variantPath(input.key))) : '');
   if (!hash) throw new Error(`${variantPath(input.key)} does not exist. What to do: check the id and style.`);
+  if (input.lifecycle === undefined) input = { ...input, lifecycle: fxLifecycle(join(root, variantPath(input.key))) };
   const fail = (m: string) => errorReview(input, 'jev', cfg.model, m, hash, at, [key]);
-  const set = questionSet(opts.questionSet ?? cfg.questionSet ?? DEFAULT_QUESTION_SET);
+  const set = forLifecycle(questionSet(opts.questionSet ?? cfg.questionSet ?? DEFAULT_QUESTION_SET), input.lifecycle);
   let body: string;
   try {
     body = JSON.stringify(buildRequest(input, cfg, set, root));

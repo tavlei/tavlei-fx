@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:44:58.748Z",
+  "critic": "opus",
+  "fxHash": "08ff679a0b36b5b9d39d25fdd35b33b483c3619f8ce11f9b2488b9649d961c17",
+  "key": {
+    "id": "environment_loop/waterfall",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/waterfall",
+    "fixes": [
+      {
+        "change": "the sheet is a blurry column of parallel vertical streaks with no top lip (all frames), reading as rain or a light curtain: add a curved lip/sheet at the top, scrolling streaked-water texture that accelerates downward, and narrow-then-widen falling ribbons",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "foam at the base is a cluster of round white glowing blobs (frames 1-12) and mist puffs float detached above the fall (frames 3-4); use a churning foam/splash flipbook spread wide along the base, and keep mist low and rising from the impact zone",
+        "criterion": "technical",
+        "layer": "environment_interaction"
+      },
+      {
+        "change": "on the light sheet the fall is a dark blue blurred smudge and the foam disappears (frames 1-12): use alpha-blended water with lighter highlights and darker troughs instead of a soft dark blur",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Every frame shows the same blurred bundle of vertical streaks with no source edge, so it reads as rain or a light shaft rather than a waterfall (1-12). Base foam is round glowing white blobs (1-12) and two grey mist puffs hang detached above the top in frames 3-4. On the light sheet the column becomes a dark blue smudge with no foam (1-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke/mist lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "no round blobs",
+        "ok": false
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      },
+      {
+        "check": "loop seamless",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

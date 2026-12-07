@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T02:28:02.654Z",
+  "at": "2026-12-06T22:52:26.664Z",
   "critic": "opus",
-  "fxHash": "04fda12fd02a6d98edd88814bf2ee87810648c427121baa30340785a8831021e",
+  "fxHash": "f807d5dfd542f9909086c89d5d26284da0ce48423725e36bf3f11d6a27fc4a8e",
   "key": {
     "id": "status/chill",
     "style": "toon"
@@ -12,42 +12,32 @@
     "effect_id": "status/chill",
     "fixes": [
       {
-        "change": "the neutral element on the light background is nearly invisible after frame 4 (pale grey on pale grey, frames 5-12); give the puffs a darker outer band or outline so they survive light ground",
-        "criterion": "readability",
-        "layer": "smoke"
-      },
-      {
-        "change": "replace the soft blurred onset ring of frame 2 with a hard-edged ring",
+        "change": "The rim shards pop: a full ring at 4, mostly gone at 6, full again at 7-8, nearly gone at 10. Stagger their lifetimes and scale each shard in and out over 2 frames so the ring stays steady through the loop.",
         "criterion": "technical",
-        "layer": "ring"
-      },
-      {
-        "change": "fewer, more opaque puffs with 2-3 flat bands instead of many overlapping translucent ones (frames 5-11)",
-        "criterion": "style_fidelity",
-        "layer": "smoke"
+        "layer": "shards"
       }
     ],
-    "light_bg_ok": false,
-    "mean": 6,
-    "notes": "Worst element is neutral on the light background: after frame 4 the grey cloud and sparkles almost vanish (frames 5-12). The ice element reads on dark with a cold puff, ground rings and white sparkles (frames 3-11), but the onset ring on frame 2 is a soft blurred band and the overlapping translucent puffs give many value steps (frames 6-10). Frames 3-11 have little rhythm beyond drift.",
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-1 fixes landed: outlined hex snowflakes, puffs and a ring of ice shards now read as ice on both backgrounds (1-11), and the flash at 1 is softer. But the shard ring pops in and out as a group (full at 4, 7-8; mostly gone at 6, 10), and the frame-3 outer ring is a pale ghost on light.",
     "round": 2,
     "scores": {
-      "layering_richness": 7,
-      "readability": 5,
-      "style_fidelity": 6,
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
       "technical": 6,
       "timing_weight": 6,
-      "value_colour": 6
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
       {
         "check": "<= 4 colour bands",
-        "ok": false
+        "ok": true
       },
       {
         "check": "hard edges",
-        "ok": false
+        "ok": true
       },
       {
         "check": "smoke is alpha and flat-banded",
@@ -60,14 +50,6 @@
       {
         "check": "scale pop present",
         "ok": true
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
-        "ok": true
-      },
-      {
-        "check": "desaturated: primary still brightest",
-        "ok": false
       }
     ],
     "verdict": "revise"

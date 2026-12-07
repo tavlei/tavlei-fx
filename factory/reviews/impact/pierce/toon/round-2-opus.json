@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:20:51.673Z",
+  "critic": "opus",
+  "fxHash": "89d4a61ee9be4f86c98d5407bd81fc8530a7e7d8539966606376aad7333d26c9",
+  "key": {
+    "id": "impact/pierce",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/pierce",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Fixes landed: the entry streak and star flash are about 2x bigger with a dark outline that holds on light f1-3, and an exit cone of streaks fires f4-5 into smoke f5-11. The exit cone starts only at f4 after the flash has gone, so entry and exit read as two beats rather than one pass-through, and the streak-to-cone change f3 to f4 is abrupt. Small but readable.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

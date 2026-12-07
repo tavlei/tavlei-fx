@@ -12,6 +12,8 @@ export type CritiqueInput = {
   checks?: CheckReport;
   /** Element override (fire, ice, ...) when there is no check report to name it. */
   element?: string;
+  /** taxonomy.lifecycle of the .fx.json (one_shot, loop, compound); the Jev critic reads it when absent. */
+  lifecycle?: string;
 };
 
 export type FilterCfg = { filter: { rejectBelowMean: number } };

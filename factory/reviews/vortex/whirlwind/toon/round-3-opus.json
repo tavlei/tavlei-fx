@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T13:28:14.586Z",
+  "at": "2026-12-06T22:52:24.583Z",
   "critic": "opus",
-  "fxHash": "f86fca5eff6d83ccd63616e1edef869de8aa23e70d749d6174b5b93db348e7bc",
+  "fxHash": "f6b8dbf8aee39cc0fccdb9ae51ce92edfc6c874fc3fc40435ee6858a395c45cf",
   "key": {
     "id": "vortex/whirlwind",
     "style": "toon"
@@ -10,34 +10,18 @@
   "model": "opus",
   "result": {
     "effect_id": "vortex/whirlwind",
-    "fixes": [
-      {
-        "change": "Give the helical stripes hard edges (posterize the stripe flipbook to 3 flat bands); now the stripe borders are soft gradients (f2-f10).",
-        "criterion": "style_fidelity",
-        "layer": "whirl_* flipbooks"
-      },
-      {
-        "change": "Break the solid opaque cone into separate translucent wind bands with gaps and edge wisps; f2-f10 read as a striped party hat or ice-cream cone, not air.",
-        "criterion": "readability",
-        "layer": "body"
-      },
-      {
-        "change": "Remove the dark sliver under the top lip and the thin horizontal seam across the middle of the body (f2, f5-f7).",
-        "criterion": "technical",
-        "layer": "body"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 5.8,
-    "notes": "The random camouflage blobs and black holes are gone, but the body is now a solid opaque cone with soft-edged candy stripes (f2-f10) that reads as an object, not wind. A dark sliver shows under the top lip and a thin seam line crosses the body (f2, f5-f7). f1 is a flat yellow cone; the outro breaks up cleanly (f11-f12).",
+    "mean": 7.2,
+    "notes": "The stair-stepped back-band edges are gone on both backgrounds (2-10), and crescent wisps now peel off above the rim (5, 8, 9, 11), which breaks up the cut top. The lip itself is still a fairly straight horizontal edge (2-10), so it keeps a hint of a paper cone, but it reads as wind bands with dust and sparks and has a clean outro (11-12).",
     "round": 3,
     "scores": {
-      "layering_richness": 6,
-      "readability": 6,
-      "style_fidelity": 5,
-      "technical": 6,
-      "timing_weight": 6,
-      "value_colour": 6
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -47,7 +31,7 @@
       },
       {
         "check": "hard edges",
-        "ok": false
+        "ok": true
       },
       {
         "check": "smoke is alpha and flat-banded",
@@ -55,22 +39,14 @@
       },
       {
         "check": "no smooth gradient cores",
-        "ok": false
+        "ok": true
       },
       {
         "check": "scale pop present",
         "ok": true
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
-        "ok": true
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
-        "ok": true
       }
     ],
-    "verdict": "escalate"
+    "verdict": "pass"
   },
   "round": 3
 }
