@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:46:44.947Z",
+  "critic": "opus",
+  "fxHash": "5ce1c889186e84cfebb3c959e4ceb92313de6dc76b78ca0752892ca00412aad2",
+  "key": {
+    "id": "impact/pierce",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/pierce",
+    "fixes": [
+      {
+        "change": "Frames 1-8 cover about 3% of the frame; scale the exit burst, spark jet and debris up about 2x so the pierce reads at gameplay distance.",
+        "criterion": "readability",
+        "layer": null
+      },
+      {
+        "change": "Frames 2-3: the spark streaks point back toward the entry side; aim them out along the exit direction in a narrow cone so the shot reads as going through.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Frames 4-10: the grey exit puff and the chips falling to the right repeat the ricochet layout; give pierce its own exit-side shape (a stretched cone of dust) so the two do not read as copies.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "Frames 1-3 have a flash and an orange burst with dark chips, but at about 3% of the frame the hit barely reads. Frames 4-10 a grey puff hangs while chips fall to the right in the same layout as ricochet (frames 5-8).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

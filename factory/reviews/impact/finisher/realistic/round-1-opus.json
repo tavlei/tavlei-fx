@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:56:53.537Z",
+  "critic": "opus",
+  "fxHash": "764434b3dbe97d38bdce25dc5cca243a55d0f01a662a00a7e45e5b84178ced7a",
+  "key": {
+    "id": "impact/finisher",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/finisher",
+    "fixes": [
+      {
+        "change": "Frame 2: a fire-burst atlas cell shows a straight cut edge at lower left (clear on light); use an atlas whose cells fade to black at the borders or add a noise-eroded alpha mask so no straight sprite edge shows.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Frames 1-2: the flash is a clean round white disc over half the burst; stretch it along the hit direction, shrink it, and keep it 1 frame so the fire body carries frame 2.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "Frames 5-8 (light): dark chips hang at almost the same spots; give them gravity and a bounce so they arc down and die by frame 7.",
+        "criterion": "layering_richness",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Frame 2 shows a flat straight sprite edge at the lower left of the burst and frames 1-2 are a round white disc. Frames 5-8 debris chips hang in place on light, and frames 8-11 the smoke splits into two separate soft blobs with a dark streak at the base.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

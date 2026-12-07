@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:22:04.602Z",
+  "critic": "opus",
+  "fxHash": "557f62a6e89cb3200023c7b9c5f400a37208f1af5f93117974403e57a8456ea7",
+  "key": {
+    "id": "impact/pierce",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/pierce",
+    "fixes": [
+      {
+        "change": "Frames 1-10 still cover about 3% of the frame; scale the exit burst, sparks and dust about 2x.",
+        "criterion": "readability",
+        "layer": null
+      },
+      {
+        "change": "Frames 2-3: the exit spark fan is short and sparse; make a denser, longer jet along the exit line.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "Frames 2-3 the sparks now point out along the exit and the dust is a stretched exit plume (frames 4-11). The whole effect still covers about 3% of the frame, so the hit barely reads at gameplay distance.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
