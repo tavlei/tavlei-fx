@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:55:45.053Z",
+  "critic": "opus",
+  "fxHash": "30dfd2670b6aabbc0a2de49b1f6e0a77960479cb5f7d6e8b9997d4a6b88703dc",
+  "key": {
+    "id": "zone/web",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/web",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Bold octagonal web reads clearly at peak (frames 3-11) and on light, where the dark outline band holds it. Small pulse ring flashes for one frame only (7) and the web strands break up at the outro (11-12), minor. Loop seam 12->1 is a dim fade into the disc, acceptable.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

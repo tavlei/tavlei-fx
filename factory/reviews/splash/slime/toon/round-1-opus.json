@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:55:59.735Z",
+  "critic": "opus",
+  "fxHash": "c7849ab8724e1f13e2ce058989732729b49725e9c168528a47182aeb6c27b5f2",
+  "key": {
+    "id": "splash/slime",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/slime",
+    "fixes": [
+      {
+        "change": "Frames 4-7: the droplet balls hang in place around the splat; give them an arc (up then down under gravity) and land them as small puddle blobs so the splash has weight.",
+        "criterion": "timing_weight",
+        "layer": "sparks"
+      },
+      {
+        "change": "Everything after frame 3 is one mid green; lighten the splat centre one band (pale yellow-green highlight) so the contact point is the brightest value, and keep droplets one band darker.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Frames 8->9 the puddle drops from full width to half in one step, and frames 11-12 leave tiny hollow ring specks; shrink the puddle over 3 frames and drop the hollow ring particles.",
+        "criterion": "technical",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "Splash crown in frame 3 reads, but droplets float without falling (frames 4-7) and value is flat mid green with no brightest contact point. Puddle shrinks abruptly frame 8->9 and hollow ring specks remain in frames 11-12.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

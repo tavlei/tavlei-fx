@@ -29,12 +29,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: zone/web
       style: toon
     renderedHash: 30dfd2670b6aabbc0a2de49b1f6e0a77960479cb5f7d6e8b9997d4a6b88703dc
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - dash/roll:earth:toon:basic
       - dash/roll:neutral:toon:basic
@@ -61,12 +62,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 3
+    filterRejects: 0
     key:
       id: dash/roll
       style: toon
     renderedHash: 48980f387820958fab531949fac95e611797430bde7469c17366e39a7ea43c65
-    rounds: 0
+    rounds: 1
     state: briefed
   - cells:
       - dash/air_dash:wind:toon:basic
@@ -93,12 +94,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: dash/air_dash
       style: toon
     renderedHash: c89089be0e067673dccd8567b9aaa188d24fc4cad7c1306bd28a8c305102b9a1
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - movement/skid:earth:toon:basic
     checks:
@@ -124,12 +126,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: movement/skid
       style: toon
     renderedHash: c7c9d0dd3ed3e2bcbff40a66b96a8f387619b69d2a355935098858b900a6a908
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - movement/wading:water:toon:basic
     checks:
@@ -155,12 +158,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: movement/wading
       style: toon
     renderedHash: b99c64c99d82c8012e39c98975361bd50848209ed1b25cfa6506498696e5bbc5
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - summon/swarm:nature:toon:damage
       - summon/swarm:poison:toon:damage
@@ -187,12 +191,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: summon/swarm
       style: toon
     renderedHash: 29eb99696d22be1adac3abeed38ccbfc7b7f4b51a1e83e01979b0eaff17edb7d
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/petals:nature:toon:idle
     checks:
@@ -222,12 +227,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weather/petals
       style: toon
     renderedHash: 0d07fb93e1f7f1f67b31687ad0cc5dfa1b4be2f3de9aa46c512530220700b321
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - weather/wind_streaks:wind:toon:idle
     checks:
@@ -257,12 +263,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: weather/wind_streaks
       style: toon
     renderedHash: 8a4cefef0d31bb42dfbb756875d3d04733d60cd28cecdda9c811d1331d373e33
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - splash/mud:earth:toon:basic
     checks:
@@ -288,12 +295,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: splash/mud
       style: toon
     renderedHash: 9588d5541bc1ef7777df38e9f82cb7c75175028eca382929035b1315df6a15dd
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - splash/slime:nature:toon:basic
       - splash/slime:poison:toon:basic
@@ -320,11 +328,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: splash/slime
       style: toon
     renderedHash: c7849ab8724e1f13e2ce058989732729b49725e9c168528a47182aeb6c27b5f2
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon
