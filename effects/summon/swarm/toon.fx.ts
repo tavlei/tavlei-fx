@@ -56,13 +56,15 @@ const ballGrow: Curve = (() => {
 /** The thing pops in with overshoot, holds, then shrinks away in steps. */
 const THING_LIFE = DUR - ANT - 0.08;
 const thingPop: Curve = [[0, 0.5], [0.04, 1.28], [0.09, 0.9], [0.14, 1.04], [0.18, 1], [0.5, 1], [0.56, 0.78], [0.66, 0.56], [0.76, 0.34], [0.86, 0.16], [1, 0.05]];
-/** Wings flutter on twos while the thing holds. */
+/** Wings stay hidden until the vertical burst ring has grown past them (no circle-with-slash), then pop in and
+ * flutter on twos while the thing holds. */
+const WING_IN = 0.3 / THING_LIFE;
 const flutter: Curve = (() => {
-  const c: [number, number][] = [[0, 0.4], [0.04, 1.2]];
+  const c: [number, number][] = [[0, 0], [WING_IN - 0.001, 0], [WING_IN, 0.4], [WING_IN + 0.04, 1.0]];
   const step = FPS2 / THING_LIFE;
-  let t = 0.08;
+  let t = WING_IN + 0.08;
   let k = 0;
-  while (t < 0.5) {
+  while (t + step < 0.56) {
     c.push([t, k % 2 ? 0.82 : 1.05], [t + step - 0.001, k % 2 ? 0.82 : 1.05]);
     t += step;
     k++;
@@ -70,6 +72,12 @@ const flutter: Curve = (() => {
   c.push([0.56, 0.7], [0.66, 0.45], [0.76, 0.25], [0.86, 0.1], [1, 0]);
   return c;
 })();
+
+/** Rings live to just after the last sheet frame but one: they expand, settle, then fade over frames 9-11 (never cut). */
+const BR_LIFE = 1.0;
+const BR_SIZE: Curve = [[0, 0.3], [0.13, 0.85], [0.65, 1.25], [1, 1.3]];
+const GR_LIFE = 1.05;
+const GR_SIZE: Curve = [[0, 0.2], [0.14, 0.8], [0.71, 1.2], [1, 1.25]];
 
 const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render' | 'colorOverLifetime'> & Partial<Emitter>): Emitter => ({
   anchor: 'source', loop: false, maxParticles: 4, speed: 0, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', ...o,
@@ -122,12 +130,12 @@ const build = ({ p, flavor }: Look): Emitter[] => {
     // ---- Ground: a shadow grows under the swarm, a ring snaps out when the thing appears.
     em({ id: 'shadow', phase: 'anticipation', lifetime: DUR - 0.05, size: 1.5, colorOverLifetime: fadeOut(bandsAt([[0, ol, 0.35], [0.2, ol, 0.5], [0.4, ol, 0.65], [0.7, ol, 0.45]])),
       sizeOverLifetime: [[0, 0.15], [0.2, 0.45], [0.4, 0.85], [0.45, 1.15], [0.5, 1], [0.7, 0.9], [1, 0.3]], render: flat('disc', -1) }),
-    em({ id: 'ground_ring', phase: 'impact', lifetime: 0.75, size: 3.4,
-      colorOverLifetime: fadeOut(bandsAt([[0, p[4], 1], [0.15, p[3], 1], [0.35, p[2], 0.9], [0.6, p[2], 0.7]])),
-      sizeOverLifetime: [[0, 0.2], [0.2, 0.8], [1, 1.2]], render: flat('ring_hard', -1) }),
+    em({ id: 'ground_ring', phase: 'impact', lifetime: GR_LIFE, size: 3.4,
+      colorOverLifetime: fadeOut(bandsAt([[0, p[4], 1], [0.11, p[3], 1], [0.25, p[2], 0.9], [0.43, p[2], 0.7]])),
+      sizeOverLifetime: GR_SIZE, render: flat('ring_hard', -1) }),
     // A dark outline band behind each ring keeps it readable on light backgrounds.
-    em({ id: 'ground_ring_ol', phase: 'impact', lifetime: 0.75, size: 3.75, colorOverLifetime: fadeOut(bandsAt([[0, ol, 1], [0.6, ol, 0.85]])),
-      sizeOverLifetime: [[0, 0.2], [0.2, 0.8], [1, 1.2]], render: flat('ring_hard', -2) }),
+    em({ id: 'ground_ring_ol', phase: 'impact', lifetime: GR_LIFE, size: 3.75, colorOverLifetime: fadeOut(bandsAt([[0, ol, 1], [0.43, ol, 0.85]])),
+      sizeOverLifetime: GR_SIZE, render: flat('ring_hard', -2) }),
     // ---- Anticipation: insects stream in from every side and pile into a buzzing ball.
     carrier('lift', 'anticipation', ['bugs_dark', 'ball_ol', 'ball', 'ball_core', 'bugs']),
     insects('bugs_dark', bandsAt([[0, p[0], 1], [0.5, ol, 1]]), 0.075, 2),
@@ -138,16 +146,16 @@ const build = ({ p, flavor }: Look): Emitter[] => {
     // ---- Impact: the ball bursts, the thing pops out: wings behind a lobed body.
     wingCarrier(-1), wingCarrier(1),
     wing(-1, '_ol', bandsAt([[0, ol, 1]])), wing(1, '_ol', bandsAt([[0, ol, 1]])),
-    wing(-1, '', bandsAt([[0, p[4], 1], [0.06, p[3], 1], [0.5, p[2], 1]])), wing(1, '', bandsAt([[0, p[4], 1], [0.06, p[3], 1], [0.5, p[2], 1]])),
+    wing(-1, '', bandsAt([[0, p[4], 1], [WING_IN + 0.06, p[3], 1], [0.5, p[2], 1]])), wing(1, '', bandsAt([[0, p[4], 1], [WING_IN + 0.06, p[3], 1], [0.5, p[2], 1]])),
     carrier('pop', 'impact', ['thing_ol', 'thing', 'thing_core', 'burst_ring_ol', 'burst_ring', 'flash_back', 'flash']),
     thing('thing_ol', 1.25, bandsAt([[0, ol, 1]]), 3),
     thing('thing', 1.06, bandsAt([[0, p[4], 1], [0.05, p[3], 1], [0.1, p[2], 1]]), 4),
     thing('thing_core', 0.5, bandsAt([[0, p[4], 1], [0.1, p[3], 1], [0.55, p[3], 1]]), 5, 40),
-    // Rings keep expanding and fade over ~3 frames; the flash pops, then shrinks over a second frame (pop, then settle).
-    em({ id: 'burst_ring_ol', ...sub, lifetime: 0.65, size: 2.65, colorOverLifetime: fadeOut(bandsAt([[0, ol, 1], [0.45, ol, 0.85]])),
-      sizeOverLifetime: [[0, 0.3], [0.2, 0.85], [1, 1.25]], render: sprite('ring_hard', 6) }),
-    em({ id: 'burst_ring', ...sub, lifetime: 0.65, size: 2.4, colorOverLifetime: fadeOut(bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.45, p[2], 0.85]])),
-      sizeOverLifetime: [[0, 0.3], [0.2, 0.85], [1, 1.25]], render: sprite('ring_hard', 7) }),
+    // Rings expand, settle and fade over frames 9-11; the flash pops, then shrinks over a second frame (pop, then settle).
+    em({ id: 'burst_ring_ol', ...sub, lifetime: BR_LIFE, size: 2.65, colorOverLifetime: fadeOut(bandsAt([[0, ol, 1], [0.29, ol, 0.85]])),
+      sizeOverLifetime: BR_SIZE, render: sprite('ring_hard', 6) }),
+    em({ id: 'burst_ring', ...sub, lifetime: BR_LIFE, size: 2.4, colorOverLifetime: fadeOut(bandsAt([[0, p[4], 1], [0.13, p[3], 1], [0.29, p[2], 0.85]])),
+      sizeOverLifetime: BR_SIZE, render: sprite('ring_hard', 7) }),
     em({ id: 'flash_back', ...sub, lifetime: 0.32, size: 2.2, rotation: 10, colorOverLifetime: fadeOut(bandsAt([[0, p[3], 1], [0.4, p[2], 0.9], [0.75, p[2], 0.8]])),
       sizeOverLifetime: [[0, 0.5], [0.25, 1.1], [0.55, 0.75], [1, 0.35]], render: sprite('flash', 7) }),
     em({ id: 'flash', ...sub, lifetime: 0.3, size: 1.6, rotation: 10, colorOverLifetime: fadeOut(bandsAt([[0, '#ffffff', 1], [0.4, p[4], 1], [0.75, p[3], 0.85]])),
