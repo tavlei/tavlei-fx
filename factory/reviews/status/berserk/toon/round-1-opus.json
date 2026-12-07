@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:31:34.133Z",
+  "critic": "opus",
+  "fxHash": "0c56c0e2a32ed0bfb330f5a4de7e441b8d2b93654dcf6ac7e0d2ae1bc04184da",
+  "key": {
+    "id": "status/berserk",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/berserk",
+    "fixes": [
+      {
+        "change": "Frames 4-10 show a fireball blob with no character slot or rim: it reads as a burning object, not a status on a unit. Build it as an aura around an empty body volume (flames rising from a ring at the feet and a banded rim around the silhouette), keeping the core hole for the character.",
+        "criterion": "readability",
+        "layer": "core / flame body"
+      },
+      {
+        "change": "The dark maroon outer band is the largest area on the light sheet (frames 5-10) and the white core is tiny; shrink the maroon band to an outline width and enlarge the orange/yellow mid bands so the bright core leads.",
+        "criterion": "value_colour",
+        "layer": "outer flame band"
+      },
+      {
+        "change": "The flame column present in frame 11 is gone in frame 12 (only smoke left): shrink it over frames 11-12; also remove the thin horizontal line at the left of the flames in frame 6.",
+        "criterion": "technical",
+        "layer": "flame body"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Onset burst (1), ground ring and smoke (2-3) and a pulsing banded fire (4-10) read on both sheets. It reads as a fireball rather than a status aura on a character, the dark outer band dominates on light (5-10), the flames vanish between frames 11 and 12, and frame 6 has a stray thin line.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

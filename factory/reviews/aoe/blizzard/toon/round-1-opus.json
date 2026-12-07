@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:31:29.948Z",
+  "critic": "opus",
+  "fxHash": "760de91c3bad7edba7a71153340ff84bb4623fba08dfcd35038c50b93a68bc74",
+  "key": {
+    "id": "aoe/blizzard",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/blizzard",
+    "fixes": [
+      {
+        "change": "The outer pale-cyan band of the disc is as bright as the vortex centre in frames 4-10, so the focus spreads over the whole disc. Darken and desaturate the outer band (one band down) so the white vortex core is the brightest value.",
+        "criterion": "value_colour",
+        "layer": "decal / outer ring band"
+      },
+      {
+        "change": "Frames 5-10 stack 20+ outlined snowflakes over the crystals and the swirl, which turns the centre into noise. Cut the snowflake count by about half and keep them outside the crystal cluster, so the crystal silhouette and the swirl read.",
+        "criterion": "readability",
+        "layer": "sparks (snowflakes) + ice crystals"
+      },
+      {
+        "change": "All tall crystals present in frame 10 are gone or tiny stubs in frame 11: shrink/sink them over frames 10-12 instead of removing them in one frame.",
+        "criterion": "technical",
+        "layer": "ice crystals"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Telegraph rings (1-2), star flash (3) and crystal burst (4) read well and the disc fades out on both sheets (11-12). Frames 5-10 are cluttered (snowflakes over crystals over swirl), the outer pale band competes with the core, and the crystals vanish between frames 10 and 11.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
