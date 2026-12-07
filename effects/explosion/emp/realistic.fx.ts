@@ -23,18 +23,19 @@ const CLIP = { file: 'textures/flipbooks/k6lite/lightning_impact_s62.png' } as c
 const BOLT = { file: 'textures/procedural/storm_bolt.png' } as const;
 const BOLT_RIM = { file: 'textures/procedural/storm_bolt_rim.png' } as const;
 const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
+const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
 const BOLT_SHEET = { cols: 1, rows: 2, mode: 'fps' as const, fps: 0.001, startFrame: [0, 1.99] as [number, number] };
 
 // Timeline (seconds).
 const HOP = 0.2; // anticipation: the canister's hop, ending at its apex
-const DURATION = 2.0;
+const DURATION = 2.2;
 /** The hop: up at RISE m/s against PULL m/s², at its apex after HOP s (about 1 m up). */
 const PULL = 48;
 const RISE = PULL * HOP;
 
 /** Uneven crackle bursts (s after the discharge): dense first, thinning out. */
 const CRACKLE: [time: number, count: number][] = [
-  [0, 6], [0.04, 4], [0.09, 5], [0.15, 3], [0.2, 4], [0.27, 2], [0.33, 3], [0.41, 1], [0.48, 2], [0.6, 1], [0.74, 1], [0.95, 1],
+  [0, 8], [0.04, 5], [0.09, 5], [0.15, 3], [0.2, 4], [0.27, 2], [0.33, 3], [0.41, 1], [0.48, 2], [0.6, 1], [0.74, 1], [0.95, 1],
 ];
 const BLINK = 0.05;
 
@@ -69,7 +70,7 @@ const subs: Emitter[] = [
     sizeOverLifetime: [[0, 0.4], [0.4, 1], [1, 1.45]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'haze_soft' } }),
   // ---- the hot flash: stretched in three uneven directions, two frames, the brightest moment ----
-  sub({ id: 'flash', lifetime: 0.08, size: [0.4, 0.6], maxParticles: 4, bursts: [{ time: 0, count: 3 }], speed: [0.6, 1.1],
+  sub({ id: 'flash', lifetime: 0.13, size: [0.5, 0.75], maxParticles: 4, bursts: [{ time: 0, count: 3 }], speed: [0.6, 1.1],
     shape: { type: 'sphere', radius: 0.05 },
     colorOverLifetime: g([0, '#ffffff', 1], [0.35, L[4], 0.9], [0.7, L[3], 0.4], [1, L[2], 0]),
     sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.15]],
@@ -77,24 +78,26 @@ const subs: Emitter[] = [
   // ---- the generated discharge: flash, then branching arcs crackling out and dying (every frame of the clip) ----
   // the same clip alpha-blended under the additive copy: the atlas's own blue arcs, so they keep their value on a light ground
   sub({ id: 'discharge_body', lifetime: 64 / 21.041 * 0.42, size: 2.5, rotation: [0, 360],
-    colorOverLifetime: white([0, 1], [0.6, 0.9], [1, 0]),
+    colorOverLifetime: white([0, 0.85], [0.5, 0.7], [1, 0]), sizeOverLifetime: [[0, 0.4], [0.08, 0.95], [0.3, 1.15], [0.65, 0.85], [1, 0.45]],
     textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: CLIP, blend: 'alpha', intensity: 1, material: 'clip', order: -1 } }),
+    render: { mode: 'billboard', texture: CLIP, blend: 'alpha', intensity: 1, material: 'arc_body', order: -1 } }),
   sub({ id: 'discharge', lifetime: 64 / 21.041 * 0.42, size: 2.5, rotation: [0, 360],
-    colorOverLifetime: white([0, 1], [0.7, 1], [1, 0]),
+    colorOverLifetime: white([0, 1], [0.7, 1], [1, 0]), sizeOverLifetime: [[0, 0.4], [0.08, 0.95], [0.3, 1.15], [0.65, 0.85], [1, 0.45]],
     textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: CLIP, blend: 'additive', intensity: 0.75, material: 'clip' } }),
-  sub({ id: 'discharge_b', lifetime: 64 / 21.041 * 0.5, size: 1.9, rotation: [0, 360], bursts: [{ time: 0.05, count: 1 }],
-    colorOverLifetime: white([0, 0.8], [0.6, 0.7], [1, 0]),
+    render: { mode: 'billboard', texture: CLIP, blend: 'additive', intensity: 0.9, material: 'arc_hot' } }),
+  // a second, smaller discharge thrown off to one side a beat later: the mass is never one round symmetric star
+  sub({ id: 'discharge_b', lifetime: 64 / 21.041 * 0.32, size: 1.5, rotation: [0, 360], bursts: [{ time: 0.07, count: 1 }],
+    velocity: [0.7, 0.45, 0.2],
+    colorOverLifetime: white([0, 0.85], [0.6, 0.6], [1, 0]), sizeOverLifetime: [[0, 0.5], [0.15, 1], [0.6, 0.8], [1, 0.4]],
     textureSheet: { cols: 8, rows: 8, mode: 'lifetime' },
-    render: { mode: 'billboard', texture: CLIP, blend: 'additive', intensity: 1, material: 'clip' } }),
+    render: { mode: 'billboard', texture: CLIP, blend: 'additive', intensity: 0.85, material: 'arc_hot' } }),
   // ---- radial channels snapping out on uneven beats: a dark rim under a white-blue core ----
-  sub({ id: 'bolt_rim', lifetime: BLINK, size: [0.14, 0.2], maxParticles: 10,
-    bursts: CRACKLE.map(([time, count]) => ({ time, count })), speed: [0.35, 0.6], shape: { type: 'sphere', radius: 0.75 },
+  sub({ id: 'bolt_rim', lifetime: [0.03, 0.11], size: [0.14, 0.2], maxParticles: 10,
+    bursts: CRACKLE.map(([time, count]) => ({ time, count })), speed: [0.5, 1.2], shape: { type: 'sphere', radius: 0.7 },
     colorOverLifetime: g([0, L[0], 0.9], [1, L[1], 0.6]), textureSheet: BOLT_SHEET,
     render: { mode: 'stretched', stretch: 1.6, texture: BOLT_RIM, blend: 'alpha', intensity: 1 } }),
-  sub({ id: 'bolt', lifetime: BLINK, size: [0.12, 0.18], maxParticles: 10,
-    bursts: CRACKLE.map(([time, count]) => ({ time, count })), speed: [0.35, 0.6], shape: { type: 'sphere', radius: 0.75 },
+  sub({ id: 'bolt', lifetime: [0.03, 0.11], size: [0.12, 0.18], maxParticles: 10,
+    bursts: CRACKLE.map(([time, count]) => ({ time, count })), speed: [0.5, 1.2], shape: { type: 'sphere', radius: 0.7 },
     colorOverLifetime: g([0, L[4], 1], [0.5, L[3], 1], [1, L[2], 0.6]), textureSheet: BOLT_SHEET,
     render: { mode: 'stretched', stretch: 1.6, texture: BOLT, blend: 'additive', intensity: 2.2 } }),
   // ---- crackle sparks: four uneven jets, dark tails under bright heads ----
@@ -120,6 +123,13 @@ const subs: Emitter[] = [
     colorOverLifetime: g([0, '#3a3e52', 1], [0.85, '#2e3244', 1], [1, '#2e3244', 0]),
     textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
     render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1 } }),
+  // ---- a thin plume of scorched-casing smoke and ozone climbing off the burst point, outliving the arcs ----
+  sub({ id: 'smoke', lifetime: [1.5, 1.7], size: [1.3, 1.6], maxParticles: 3, bursts: [{ time: 0.1, count: 1 }, { time: 0.22, count: 1 }],
+    rotation: [-12, 12], shape: { type: 'sphere', radius: 0.15 }, velocity: [0.15, 0.55, 0],
+    colorOverLifetime: white([0, 0], [0.15, 0.7], [0.6, 0.5], [1, 0]),
+    sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.2]],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 } }),
   // ---- linger: thin ozone haze drifting up, stray arcs, static motes ----
   sub({ id: 'ozone', lifetime: [1.1, 1.4], size: [0.6, 0.95], maxParticles: 9, bursts: [{ time: 0.08, count: 7 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.55 }, speed: [0.05, 0.2], velocity: [0.08, 0.22, 0],
@@ -148,13 +158,14 @@ BURST_SUBS.push(...subs.map((e) => e.id));
 
 const emitters: Emitter[] = [
   {
-    // The pressure wave hits the ground under the burst: a low dust skirt streaking out along it (not a ring, not puffs).
-    id: 'skirt', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 12,
-    bursts: [{ time: 0.05, count: 14 }], lifetime: [0.8, 1.2], speed: [0.6, 1.3], size: [0.22, 0.38],
-    shape: { type: 'circle', radius: 0.3 }, space: 'world', velocity: [0, 0.15, 0],
-    colorOverLifetime: g([0, '#4e4844', 0], [0.1, '#48423e', 0.5], [0.5, '#524c48', 0.25], [1, '#5a5450', 0]),
-    sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.5]],
-    render: { mode: 'stretched', stretch: 0.45, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'haze_soft' },
+    // The pressure wave hits the ground under the burst: a low dust skirt streaking out into an uneven ring (stretched
+    // along its motion, soft-edged, never a row of puffs).
+    id: 'dust_ring', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 20,
+    bursts: [{ time: 0.04, count: 10 }, { time: 0.08, count: 7 }], lifetime: [0.9, 1.3], speed: [0.8, 1.3], size: [0.26, 0.42],
+    shape: { type: 'circle', radius: 0.35 }, space: 'world', velocity: [0, 0.12, 0],
+    colorOverLifetime: g([0, '#4a464e', 0], [0.1, '#46424a', 0.55], [0.5, '#56525a', 0.3], [1, '#625e66', 0]),
+    sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.6]],
+    render: { mode: 'stretched', stretch: 0.5, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'haze_soft' },
   },
   {
     // The hop's kick: grit spat off the ground as the canister leaves.
@@ -202,7 +213,14 @@ export default defineEffect({
   elements: { lightning: { gradients: {} } },
   emitters,
   materials: {
-    clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }] },
+    // the clip's brightness picks a desaturated ramp: white core, thin blue-white arcs, a muted slate-blue body
+    arc_hot: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: [
+      { t: 0, color: '#14162a', a: 1 }, { t: 0.3, color: '#3c4878', a: 1 }, { t: 0.55, color: '#8c9cd0', a: 1 },
+      { t: 0.78, color: '#dce4ff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }] }] },
+    arc_body: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: [
+      { t: 0, color: '#1e1a44', a: 1 }, { t: 0.4, color: '#343a6c', a: 1 }, { t: 0.7, color: '#7482b8', a: 1 }, { t: 1, color: '#c8d2f4', a: 1 }] }] },
+    plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: [
+      { t: 0, color: '#1c1e26', a: 1 }, { t: 0.45, color: '#383c48', a: 1 }, { t: 1, color: '#62667a', a: 1 }] }, { node: 'soft', distance: 0.3 }] },
     flash_breakup: {
       nodes: [
         { node: 'distortion', strength: 0.25, scale: 2.5, scroll: [0, 0] },

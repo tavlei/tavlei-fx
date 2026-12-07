@@ -5,9 +5,10 @@
 // lengths, falling away under gravity: they come out from behind the body's edge, so they read as coming from the
 // fuse), and a thin grey smoke trail drawn on the arc. FXIR has no tumble, so the body does not spin; the spark fountain
 // streaming back and the curving trail carry the motion. Hold (the beat before the bang): it sits at the target, the fuse
-// spitting harder, smoke curling up off it. Impact (a frag blast, not a fireball): a ragged white-hot core, ragged
-// tongues of flame punched out in every direction that cool to soot within a third of a second (authored, noise-eroded
-// blackbody layers, no atlas), a column of dirt thrown straight up that sags back, fast shrapnel streaks flung out in
+// spitting harder, smoke curling up off it. Impact (a sharp frag blast): a burst of uneven white-hot shards around a
+// small core, a quick fireball in two lobes (procedural textures/procedural/fireball_burst.png, luma to blackbody, gone
+// in half a second) inside ragged tongues of flame punched out in every direction (authored, noise-eroded), a wide low
+// soot plume (textures/procedural/smoke_plume.png, luma to soot), a column of dirt thrown straight up that sags back, fast shrapnel streaks flung out in
 // uneven jets, angular rock chips
 // (textures/procedural/rock_chips.png) that arc down and bounce once, and a dun dust and smoke cloud that rolls up and
 // hangs for more than a second. No rings, no discs as flashes. Numbers are art, tuned by eye on the renders; none is a
@@ -22,6 +23,26 @@ const RAMPS: Record<'physical', Palette> = {
 };
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
+/** Procedural volumetric 8x8 atlases (white, padded cells, one-shot). */
+const BURST = { file: 'textures/procedural/fireball_burst.png' } as const;
+const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
+const w = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
+/** Burst brightness -> a desaturated blackbody: soot, red-brown, dull orange, pale yellow, white. */
+const BLACKBODY: Gradient = [
+  { t: 0, color: '#2a2622', a: 1 },
+  { t: 0.2, color: '#3e342e', a: 1 },
+  { t: 0.35, color: '#6a3e26', a: 1 },
+  { t: 0.5, color: '#b8682e', a: 1 },
+  { t: 0.65, color: '#f0b064', a: 1 },
+  { t: 0.8, color: '#ffe6b0', a: 1 },
+  { t: 0.92, color: '#fff8ec', a: 1 },
+];
+/** Plume brightness -> warm soot and dust greys. */
+const SOOT: Gradient = [
+  { t: 0, color: '#2a2622', a: 1 },
+  { t: 0.45, color: '#4a423a', a: 1 },
+  { t: 1, color: '#6e655c', a: 1 },
+];
 
 const THROW = 0.14;
 const LAND = 0.8;
@@ -58,6 +79,10 @@ const look = (p: Palette): Record<string, Gradient> => {
     shrapnel: g([[0, '#ffffff', 1], [0.15, '#ffe2a8', 1], [0.5, '#d88a40', 1], [1, '#7a3a16', 0]]),
     chips: g([[0, '#d8b88a', 1], [0.1, '#6e5e50', 1], [0.85, '#4a4038', 1], [1, '#4a4038', 0]]),
     flash: g([[0, '#ffffff', 1], [0.4, p[4], 0.9], [1, p[3], 0]]),
+    flash_core: g([[0, '#ffffff', 1], [0.5, p[4], 0.8], [1, p[3], 0]]),
+    fireball: w([[0, 1], [0.5, 0.9], [1, 0]]),
+    fireball_b: w([[0, 1], [0.5, 0.9], [1, 0]]),
+    plume: w([[0, 0], [0.1, 0.8], [0.6, 0.65], [1, 0]]),
   };
 };
 
@@ -113,7 +138,7 @@ const emitters: Emitter[] = [
     // Dust and smoke rolling up out of the blast, hanging and thinning out last.
     // Many overlapping rising tongues of varied size (stretched by their rise): one ragged column, no single puffs.
     id: 'blast_smoke', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0.03, count: 11 }, { time: 0.12, count: 7 }, { time: 0.22, count: 5 }], maxParticles: 24,
-    lifetime: [1.1, 1.4], speed: [0.05, 0.35], size: [0.3, 0.7], shape: { type: 'sphere', radius: 0.22 },
+    lifetime: [1.1, 1.4], speed: [0.2, 0.6], size: [0.4, 0.85], shape: { type: 'sphere', radius: 0.35 },
     space: 'world', velocity: [-0.05, 0.75, 0], noise: { strength: 0.12, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 }, colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.5]],
     render: { mode: 'stretched', stretch: 0.3, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
@@ -146,7 +171,7 @@ const emitters: Emitter[] = [
   // ---- impact ----
   {
     // Dirt geyser: earth thrown straight up in a column out of the blast, slowing, then sagging back.
-    id: 'geyser', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 12 }, { time: 0.04, count: 8 }], maxParticles: 22,
+    id: 'geyser', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0.06, count: 12 }, { time: 0.1, count: 8 }], maxParticles: 22,
     lifetime: [0.7, 1.0], speed: [0.1, 0.7], size: [0.18, 0.34], shape: { type: 'sphere', radius: 0.08 }, space: 'world',
     velocity: [-0.1, 2.8, 0], gravity: 3.2, noise: { strength: 0.1, frequency: 1, scrollSpeed: 0.4, octaves: 2 }, colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.5]],
@@ -163,7 +188,7 @@ const emitters: Emitter[] = [
   // Shrapnel: fast hot streaks flung out in uneven jets, falling.
   ...JETS.map(([id, count, v]): Emitter => ({
     id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: count + 2, bursts: [{ time: 0, count }],
-    lifetime: [0.2, 0.42], speed: [1.5, 4.5], size: [0.024, 0.036], shape: { type: 'sphere', radius: 0.05 }, space: 'world',
+    lifetime: [0.2, 0.38], speed: [1.5, 3.8], size: [0.024, 0.036], shape: { type: 'sphere', radius: 0.05 }, space: 'world',
     velocity: v, gravity: 9.8, colorOverLifetime: [], sizeOverLifetime: [[0, 1], [1, 0.6]],
     render: { mode: 'stretched', stretch: 0.045, texture: 'soft_circle', blend: 'alpha', intensity: 1.2, order: 1 },
   })),
@@ -177,10 +202,36 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, order: 1 },
   },
   {
-    // Detonation flash: ragged, one to two frames, at the grenade.
-    id: 'flash', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: [0.2, 0.6], maxParticles: 4, bursts: [{ time: 0, count: 3 }],
-    lifetime: [0.08, 0.12], size: [0.3, 0.46], rotation: [0, 360], shape: { type: 'sphere', radius: 0.08 }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.7]],
+    // Detonation flash: uneven white-hot shards thrown out in every direction for a frame or two, around a small core.
+    id: 'flash', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 11, bursts: [{ time: 0, count: 10 }],
+    lifetime: [0.05, 0.09], speed: [3.5, 6.5], size: [0.1, 0.2], shape: { type: 'sphere', radius: 0.05 }, space: 'world',
+    velocity: [-1.2, 0.4, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.4]],
+    render: { mode: 'stretched', stretch: 0.08, texture: 'soft_circle', blend: 'additive', intensity: 2.2, material: 'flash', order: 3 },
+  },
+  {
+    id: 'flash_core', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
+    lifetime: 0.05, size: 0.14, rotation: [0, 360], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.6, material: 'flash', order: 3 },
+  },
+  {
+    // A quick fireball (an HE blast burns out fast): one lobe up, a smaller one thrown aside a beat later, turned over.
+    id: 'fireball', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0.01, count: 1 }],
+    lifetime: 0.8, size: 1.3, rotation: [-15, 15], shape: { type: 'point' }, space: 'world', velocity: [0, 0.9, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.55], [0.25, 1], [1, 1.15]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1.2, material: 'burst', order: 2 },
+  },
+  {
+    id: 'fireball_b', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0.04, count: 1 }],
+    lifetime: 0.65, size: 0.9, rotation: [160, 200], shape: { type: 'point' }, space: 'world', velocity: [-0.8, 1.3, 0.2], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.5], [0.25, 1], [1, 1.2]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1.2, material: 'burst', order: 2 },
+  },
+  {
+    // A wide low soot plume rolling out of the blast and climbing slowly (procedural atlas, every frame once).
+    id: 'plume', phase: 'impact', anchor: 'target', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0.12, count: 1 }],
+    lifetime: 1.3, size: 1.7, rotation: [-8, 8], shape: { type: 'point' }, space: 'world', velocity: [-0.05, 0.35, 0], colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.7], [0.4, 1], [1, 1.15]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -2 },
   },
 ];
 
@@ -217,6 +268,8 @@ export default defineEffect({
     ] },
     // Ragged flash: a warped soft sprite, so it is never a clean disc.
     flash: { nodes: [{ node: 'distortion', strength: 0.18, scale: 1.1, scroll: [0, 0] }, { node: 'soft', distance: 0.2 }] },
+    burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
+    plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: ELEMENTS.physical[e.id]! })),
   lights: [

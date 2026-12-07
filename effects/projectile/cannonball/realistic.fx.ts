@@ -4,9 +4,11 @@
 // a cooler grey sheen on its upper front and a small white glint, still carrying the heat of the barrel: a hot glow
 // trails off its back edge (fire: a dull red-orange heated shot; physical: a faint warm glow), a short grey smoke trail
 // left behind it, a faint heat-haze quad riding it, and embers (fire) or a few metal sparks (physical) shed off it. Impact
-// (a slam, not a splat): a one-frame hot flash stretched along the incoming line and the ball itself caroming back off
-// the hit, arcing down, bouncing once and rolling to rest; then fire: a fireball (generated explosion clip
-// textures/flipbooks/k6lite/fire_explosion_s13.png kept white, its brightness mapped to a blackbody ramp), embers and burning fragments that arc down, and a soot plume; physical: dense jets of metal sparks, angular rock
+// (a slam, not a splat): the ball buries itself in the hit under a one-frame hot burst of uneven shards around a small
+// core; a ground dust
+// burst (procedural textures/procedural/debris_burst.png, luma to a dust ramp); then fire: one slow rolling fireball
+// (procedural textures/procedural/fireball_burst.png kept white, its brightness mapped to a blackbody ramp), embers and
+// burning fragments that arc down, and a soot plume; physical: dense jets of metal sparks, angular rock
 // chips (textures/procedural/rock_chips.png) that arc down and bounce once, and a tan dust cloud that rolls up and
 // settles. Smoke outlives the hit by more than a second. Each element switches on its own layers; the others stay at
 // zero alpha. No rings, no discs as flashes. Numbers are art, tuned by eye on the factory renders; none is a target.
@@ -22,9 +24,15 @@ const RAMPS: Record<'fire' | 'physical', Palette> = {
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const only = (on: boolean, gr: Gradient): Gradient => (on ? gr : gr.map((k) => ({ ...k, a: 0 })));
 const w = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
-/** Generated explosion clip (8x8, kept white; its brightness picks the blackbody ramp). Its cells 3-6 are a glow halo
- * cut square by the cell edge, so the clip is held invisible over its first eighth (the contact flash covers it). */
-const BLAST = { file: 'textures/flipbooks/k6lite/fire_explosion_s13.png' } as const;
+/** Procedural volumetric 8x8 atlases (white, padded cells, one-shot): the fireball and the ground dust burst. */
+const BLAST = { file: 'textures/procedural/fireball_burst.png' } as const;
+const DUST_BURST = { file: 'textures/procedural/debris_burst.png' } as const;
+/** Dust-burst brightness -> tan dust. */
+const DUST: Gradient = [
+  { t: 0, color: '#241e1a', a: 1 },
+  { t: 0.45, color: '#4e4438', a: 1 },
+  { t: 1, color: '#8c7c66', a: 1 },
+];
 const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
 /** Burst brightness -> desaturated blackbody: soot, deep red-brown, dull orange, pale yellow, white-yellow. */
 const BLACKBODY: Gradient = [
@@ -67,10 +75,9 @@ const look = (p: Palette, el: 'fire' | 'physical'): Record<string, Gradient> => 
     glint: g([[0, '#fff6e8', 1], [1, '#fff6e8', 1]]),
     // Impact.
     hit_flash: g([[0, '#ffffff', 1], [0.4, p[4], 0.9], [1, p[3], 0]]),
-    fireball: only(fire, w([[0, 0], [0.11, 0], [0.15, 1], [0.45, 0.8], [0.75, 0.3], [1, 0]])),
-    rebound: g([[0, fire ? '#4a2a22' : '#2a2726', 1], [0.85, '#2a2726', 1], [1, '#2a2726', 0]]),
-    rebound_heat: fire ? g([[0, p[3], 0.9], [0.5, p[2], 0.6], [0.85, p[1], 0.3], [1, p[1], 0]]) : g([[0, '#ffd8a0', 0.5], [0.4, '#c88a4a', 0.2], [1, '#6e5a4a', 0]]),
-    rebound_sheen: g([[0, '#77706a', 0.6], [0.85, '#77706a', 0.6], [1, '#77706a', 0]]),
+    fireball: only(fire, w([[0, 1], [0.45, 0.85], [0.75, 0.35], [1, 0]])),
+    dust: w([[0, 1], [0.7, 0.9], [1, 0]]),
+    hit_core: g([[0, '#ffffff', 1], [0.5, p[4], 0.8], [1, p[3], 0]]),
     fragments: only(fire, g([[0, p[4], 1], [0.25, p[3], 1], [0.7, p[2], 0.85], [1, '#8a3a1c', 0]])),
     embers: only(fire, g([[0, p[4], 0], [0.1, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]])),
     sparks: fire
@@ -166,19 +173,9 @@ const emitters: Emitter[] = [
     // Fire: the hot shot bursts into a fireball (explosion clip, every frame once), cooling and rolling into soot.
     id: 'fireball', phase: 'impact', anchor: 'target', ...one(0), lifetime: 1.25, size: 1.55, rotation: [-15, 15],
     shape: { type: 'point' }, space: 'world', velocity: [-0.15, 0.3, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.7], [0.2, 1], [1, 1.15]], textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+    sizeOverLifetime: [[0, 0.7], [0.2, 1], [1, 1.15]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
     render: { mode: 'billboard', texture: BLAST, blend: 'alpha', intensity: 1.25, material: 'burst', order: 1 },
   },
-  // The ball itself caroms back off the hit, arcs down, bounces once on the ground and comes to rest, still hot.
-  { id: 'rebound_heat', phase: 'impact', anchor: 'target', ...one(0.02), lifetime: 1.2, size: BALL * 1.15, shape: { type: 'point' }, space: 'world',
-    velocity: [-1.1, 1.9, 0.2], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0 }, colorOverLifetime: [],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.2, order: 1 } },
-  { id: 'rebound', phase: 'impact', anchor: 'target', ...one(0.02), lifetime: 1.2, size: BALL, shape: { type: 'point' }, space: 'world',
-    velocity: [-1.1, 1.9, 0.2], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0 }, colorOverLifetime: [],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 2 } },
-  { id: 'rebound_sheen', phase: 'impact', anchor: 'target', ...one(0.02), lifetime: 1.2, size: BALL * 0.55, shape: { type: 'point' }, space: 'world',
-    velocity: [-1.1, 1.9, 0.2], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0 }, colorOverLifetime: [],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 3 } },
   {
     // A puff of hot dust and smoke punched out of the hit at once, so the slam has mass on a light ground too.
     id: 'hit_puff', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 9 }], maxParticles: 10,
@@ -214,10 +211,23 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, order: 1 },
   },
   {
-    // Contact flash: one frame, stretched back along the incoming line, at the contact point.
-    id: 'hit_flash', phase: 'impact', anchor: 'target', ...one(), lifetime: 0.08, size: 0.34, rotation: [0, 360],
-    shape: { type: 'point' }, space: 'world', velocity: [-0.25, 0.05, 0], colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: 0.3, texture: 'soft_circle', blend: 'additive', intensity: 2.6, material: 'flash', order: 3 },
+    // Contact flash: uneven hot shards thrown out of the contact point for a frame or two, around a small core.
+    id: 'hit_flash', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 8 }], maxParticles: 9,
+    lifetime: [0.05, 0.1], speed: [2.5, 6], size: [0.1, 0.22], shape: { type: 'sphere', radius: 0.04 }, space: 'world',
+    velocity: [-0.6, 0.8, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.4]],
+    render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'additive', intensity: 2.4, material: 'flash', order: 3 },
+  },
+  {
+    id: 'hit_core', phase: 'impact', anchor: 'target', ...one(), lifetime: 0.07, size: 0.16, rotation: [0, 360],
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.6, material: 'flash', order: 3 },
+  },
+  {
+    // Ground dust burst: ridged jets of dust thrown up and out of the hit, settling low (procedural atlas, once).
+    id: 'dust', phase: 'impact', anchor: 'target', ...one(0.01), lifetime: 1.3, size: 1.3, rotation: [-6, 6],
+    shape: { type: 'point' }, space: 'world', velocity: [-0.1, 0.1, 0], colorOverLifetime: [],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: DUST_BURST, blend: 'alpha', intensity: 1, material: 'dustburst', order: -1 },
   },
 ];
 
@@ -246,6 +256,7 @@ export default defineEffect({
     ] },
     // The burst atlas: its brightness picks the blackbody ramp.
     burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
+    dustburst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST }, { node: 'soft', distance: 0.3 }] },
     // Ragged flash: a warped soft sprite, so it is never a clean disc.
     flash: { nodes: [{ node: 'distortion', strength: 0.16, scale: 1.1, scroll: [0, 0] }, { node: 'soft', distance: 0.2 }] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.008, scale: 3, scroll: [0.6, 0.3], source: 'noise' }] },

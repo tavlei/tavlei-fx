@@ -25,7 +25,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 1.51% on light vs 2.46% on dark (need >=
+      - detail: "peak frame_05.png: coverage 1.53% on light vs 2.48% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -33,9 +33,9 @@ jobs:
     key:
       id: slash/iaido
       style: realistic
-    renderedHash: 00f6daf809e88c219a970661e08d4f0174f8b4b9aed1c57bac4c0b13ced70f43
+    renderedHash: 8a84acce99733399071b4ddf5e981e92f4feaf0ce368476c817fb09706658c99
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - slash/scythe:physical:realistic:damage
     checks:
@@ -90,7 +90,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 3.03% on light vs 3.82% on dark (need >=
+      - detail: "peak frame_04.png: coverage 2.15% on light vs 3.24% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -98,9 +98,9 @@ jobs:
     key:
       id: slash/wave
       style: realistic
-    renderedHash: fcc76b35c04755aadf617334cb5a7fbd8e8b657102fb77c17670fe97639458ec
+    renderedHash: 24e01d1019590da7e3d15e2001e5c7dbc558265ea2621f54fce886543127269c
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - projectile/cannonball:fire:realistic:damage
       - projectile/cannonball:physical:realistic:damage
@@ -123,7 +123,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_08.png: coverage 4.24% on light vs 4.80% on dark (need >=
+      - detail: "peak frame_08.png: coverage 4.00% on light vs 3.79% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -131,9 +131,9 @@ jobs:
     key:
       id: projectile/cannonball
       style: realistic
-    renderedHash: b921b91746012273506929ee28e3695e51899db31bd7b9e63f0066a06c8d8d5f
+    renderedHash: a7af3fd008c8ef986da013ae9fce86b8478519855b1b49423aba0b21d62d2602
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - projectile/flare:fire:realistic:damage
     checks:
@@ -187,7 +187,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 4.60% on light vs 5.80% on dark (need >=
+      - detail: "peak frame_04.png: coverage 4.80% on light vs 5.10% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -195,9 +195,9 @@ jobs:
     key:
       id: projectile/homing_swarm
       style: realistic
-    renderedHash: f9c4f8834ad3be96cabf1ee98172c0acaf91ed8e28649cbfaff976c8f57f48e1
+    renderedHash: 0b00e04c249e508cce8311623ca95d972b1d2eb87db4e49f8147b02b43ad3ece
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - projectile/grenade:physical:realistic:damage
     checks:
@@ -219,7 +219,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_08.png: coverage 3.89% on light vs 3.91% on dark (need >=
+      - detail: "peak frame_08.png: coverage 6.97% on light vs 6.57% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -227,9 +227,9 @@ jobs:
     key:
       id: projectile/grenade
       style: realistic
-    renderedHash: 5d56c2e6ea11999e73d61692377d14aee4710966b21c79f851f94b1b93332942
+    renderedHash: 27d9706c503c49ee70aea6c6e2630adbcd7566ae330593ff6aa18a6636984057
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - projectile/needle:physical:realistic:damage
       - projectile/needle:ice:realistic:damage
@@ -253,7 +253,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_04.png: coverage 1.06% on light vs 1.82% on dark (need >=
+      - detail: "peak frame_04.png: coverage 2.01% on light vs 2.75% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -261,9 +261,9 @@ jobs:
     key:
       id: projectile/needle
       style: realistic
-    renderedHash: 538ebe9a781569cd8f6411d4a38b375382c9e3abaa4bece8239b4535904fe59e
+    renderedHash: 94e7197baab64ac9ad4449b2b6045960d95d81eace8312e8a56a1a857f90aa08
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - projectile/sniper_trail:physical:realistic:damage
     checks:
@@ -285,17 +285,17 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 2.32% on light vs 3.66% on dark (need >=
+      - detail: "peak frame_05.png: coverage 3.52% on light vs 4.19% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 2
     key:
       id: projectile/sniper_trail
       style: realistic
-    renderedHash: f94309440e66fa537b7b76a53d2f86ff95a5aeef2012a650b1972b5c24625ead
+    renderedHash: 1b397925a3ec69b34558ea66a801fd26ed2e93ad81c78b50ab5c2558ab7ab304
     rounds: 0
-    state: briefed
+    state: critic
   - cells:
       - explosion/emp:lightning:realistic:damage
     checks:
@@ -317,7 +317,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 13.45% on light vs 25.27% on dark (need >=
+      - detail: "peak frame_03.png: coverage 8.83% on light vs 17.31% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -325,8 +325,8 @@ jobs:
     key:
       id: explosion/emp
       style: realistic
-    renderedHash: df9ed6e348e340fce08686363f812a7faaecf1a2f3135d7333d7fe45503f4740
+    renderedHash: 0b1c1d982dd5b329d124bd7b2caa21dbb123bee6d9a99b2f673042d608ac341e
     rounds: 1
-    state: briefed
+    state: critic
 localFilter: on
 style: realistic

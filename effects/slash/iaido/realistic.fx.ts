@@ -31,10 +31,12 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   glint: (p) => g([0, p.hot, 0.9], [0.5, p.light, 0.5], [1, p.mid, 0]),
   // the first line: a hairline of hot steel, bright for a frame, clearly below the burst
   line: (p) => g([0, p.hot, 0.75], [0.45, p.light, 0.55], [1, p.mid, 0]),
-  line_body: (p) => g([0, p.dark[0], 0.55], [0.5, p.dark[1], 0.35], [1, p.dark[1], 0]),
+  line_body: (p) => g([0, p.dark[0], 0.9], [0.5, p.dark[1], 0.7], [1, p.dark[1], 0]),
   // the held beat: the line stays, faint and cooling, fading out as the cut bursts
   hold: (p) => g([0, p.light, 0], [0.12, p.light, 0.32], [0.75, p.mid, 0.22], [1, p.low, 0]),
-  hold_body: (p) => g([0, p.dark[0], 0], [0.12, p.dark[0], 0.32], [0.8, p.dark[1], 0.24], [1, p.dark[1], 0]),
+  hold_body: (p) => g([0, p.dark[0], 0], [0.12, p.dark[0], 0.7], [0.8, p.dark[1], 0.55], [1, p.dark[1], 0]),
+  // air torn along the cut at the burst: grey velocity streaks, the slash's air wake
+  wake: (p) => g([0, p.smoke[1], 0], [0.1, p.smoke[1], 0.55], [0.5, p.smoke[0], 0.3], [1, p.smoke[0], 0]),
   lead: (p) => g([0, p.hot, 1], [0.5, p.light, 0.7], [1, p.mid, 0]),
   core: (p) => g([0, p.hot, 1], [0.3, p.light, 0.95], [0.65, p.mid, 0.55], [1, p.low, 0]),
   glow: (p) => g([0, p.light, 0.42], [0.3, p.mid, 0.26], [1, p.low, 0]),
@@ -119,10 +121,10 @@ const layers: Layer[] = [
     render: { mode: 'stretched', stretch: 1.6, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
   })),
   // ---- the line flash and the held beat ----
-  ...pair('line_body', 'line_body', T_LINE, 0.11, 0.05, LEN, 'soft_circle', 'alpha', 1, { speed: 0.05 }),
-  ...pair('line', 'line', T_LINE, 0.11, 0.03, LEN, 'spark', 'additive', 1.4, { speed: 0.05 }),
-  ...pair('hold_body', 'hold_body', T_LINE + 0.07, T_BURST - T_LINE - 0.05, 0.035, LEN * 0.96, 'soft_circle', 'alpha', 1, { speed: 0.02, material: 'hold_erode' }),
-  ...pair('hold', 'hold', T_LINE + 0.07, T_BURST - T_LINE - 0.05, 0.02, LEN * 0.94, 'spark', 'additive', 1, { speed: 0.02, material: 'hold_erode' }),
+  ...pair('line_body', 'line_body', T_LINE, 0.11, 0.14, LEN, 'soft_circle', 'alpha', 1, { speed: 0.05 }),
+  ...pair('line', 'line', T_LINE, 0.11, 0.05, LEN, 'spark', 'additive', 1.4, { speed: 0.05 }),
+  ...pair('hold_body', 'hold_body', T_LINE + 0.07, T_BURST - T_LINE - 0.05, 0.11, LEN * 0.96, 'soft_circle', 'alpha', 1, { speed: 0.02, material: 'hold_erode' }),
+  ...pair('hold', 'hold', T_LINE + 0.07, T_BURST - T_LINE - 0.05, 0.035, LEN * 0.94, 'spark', 'additive', 1, { speed: 0.02, material: 'hold_erode' }),
   ...pair('bolt_hold', 'bolt_hold', T_LINE + 0.02, T_BURST - T_LINE, 0.16, LEN * 0.9, BOLT, 'additive', 1.2,
     { speed: 0.03, only: 'lightning', sheet: { cols: 1, rows: 2, mode: 'fps', fps: 0.001, startFrame: [0, 1.99] } }),
   // ---- the burst: the cut splits open along the line ----
@@ -146,6 +148,12 @@ const layers: Layer[] = [
   ...pair('bolt', 'bolt', T_BURST, 0.26, 0.34, LEN * 1.1, BOLT, 'additive', 2.2,
     { speed: 0.4, only: 'lightning', sheet: { cols: 1, rows: 2, mode: 'fps', fps: 0.001, startFrame: [0, 1.99] } }),
   // torn air along the cut: a wide refraction band, the slash's distortion wake
+  ...([1, -1] as const).map((sign): Layer => ({
+    ...common, id: sign > 0 ? 'wake_f' : 'wake_r', look: 'wake', loop: false, rate: 0, maxParticles: 12,
+    bursts: [{ time: T_BURST, count: 7 }, { time: T_BURST + 0.03, count: 4 }], lifetime: [0.15, 0.28], speed: [0, 0.05], size: [0.04, 0.09],
+    shape: { type: 'sphere', radius: 0.18 }, velocity: mul(D, sign * 1.6),
+    render: { mode: 'stretched', stretch: 0.22, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'wake_air' },
+  })),
   ...pair('air', 'haze', T_BURST, 0.55, 0.7, LEN * 1.1, 'soft_circle', 'alpha', 1, { speed: 0.05, material: 'heat_haze' }),
   ...([1, -1] as const).flatMap((sign): Layer[] => {
     const k = sign > 0 ? 'f' : 'r';
@@ -240,7 +248,8 @@ export default defineEffect({
       ],
     },
     smear: { nodes: [{ node: 'distortion', strength: 0.18, scale: 2, scroll: [0, 0] }, { node: 'soft', distance: 0.3 }] },
-    heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.01, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
+    wake_air: { nodes: [{ node: 'distortion', strength: 0.25, scale: 2, scroll: [0.3, 0] }, { node: 'refraction', strength: 0.015, scale: 4, scroll: [0.4, 0], source: 'noise' }] },
+    heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.02, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
     dust_breakup: {
       nodes: [
         { node: 'distortion', strength: 0.35, scale: 1.5, scroll: [0.02, 0.06] },

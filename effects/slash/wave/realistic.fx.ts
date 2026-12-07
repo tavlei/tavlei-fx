@@ -42,7 +42,9 @@ const LEAN = 88;
 /** Looks per element; an emitter picks one by `look`. */
 const LOOKS: Record<string, (p: Pal) => Gradient> = {
   swipe: (p) => g([0, p.light, 0.75], [0.5, p.mid, 0.45], [1, p.low, 0]),
-  swipe_body: (p) => g([0, p.dark[0], 0.5], [0.5, p.dark[1], 0.3], [1, p.dark[1], 0]),
+  swipe_body: (p) => g([0, p.dark[0], 0.9], [0.5, p.dark[1], 0.6], [1, p.dark[1], 0]),
+  // a dark rim just ahead of the hot edge, so the crescent keeps its shape on a light background
+  rim: (p) => g([0, p.dark[0], 0], [0.1, p.dark[0], 0.85], [WHOLE, p.dark[1], 0.75], [1, p.dark[1], 0]),
   smear: (p) => g([0, p.smear, 0], [0.12, p.smear, 0.75], [WHOLE, p.smear, 0.65], [1, p.smear, 0]),
   body: (p) => g([0, p.dark[0], 0], [0.1, p.dark[0], 1], [WHOLE, p.dark[1], 0.9], [1, p.dark[1], 0]),
   glow: (p) => g([0, p.light, 0], [0.1, p.light, 0.55], [WHOLE, p.mid, 0.5], [1, p.low, 0]),
@@ -76,6 +78,7 @@ const FLY: [id: string, dr: number, width: number, arc: number, tex: 'soft_circl
   ['smear', -0.05, 0.44, ARC + 10, 'soft_circle', 'alpha', 1, 'smear_streaks'],
   // the dark body sits a little behind the glowing edge: turbulent air trailing it (reads on a light background)
   ['body', -0.07, 0.34, ARC + 4, 'soft_circle', 'alpha', 1, 'body_erode'],
+  ['rim', 0.07, 0.09, ARC - 12, 'soft_circle', 'alpha', 1],
   ['glow', 0.01, 0.3, ARC - 4, 'soft_circle', 'additive', 1.3],
   // the hot leading edge: a thin band on the outer (front) curve
   ['edge', 0.02, 0.11, ARC - 16, 'soft_circle', 'additive', 2.2],
@@ -97,7 +100,7 @@ const layers: Layer[] = [
     id, look: id, phase: 'anticipation', anchor: 'source', aim: true, ...once(0), lifetime: 0.075, size: 1,
     rotation3d: [LEAN, 24, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.9], [1, 1.04]],
-    render: { mode: 'mesh', mesh: crescent(0.6, id === 'swipe' ? 0.16 : 0.26, 100), texture: 'streak', blend: id === 'swipe' ? 'additive' : 'alpha', intensity: id === 'swipe' ? 1.4 : 1, cull: 'none' },
+    render: { mode: 'mesh', mesh: crescent(0.6, id === 'swipe' ? 0.16 : 0.32, 100), texture: 'streak', blend: id === 'swipe' ? 'additive' : 'alpha', intensity: id === 'swipe' ? 1.4 : 1, cull: 'none' },
   })),
   // ---- the wake: torn air left along the path ----
   {
@@ -162,22 +165,22 @@ const layers: Layer[] = [
   },
   {
     // a small hot core where the front bites, under the flare
-    id: 'flare_core', look: 'flare_core', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.08, size: 0.34,
+    id: 'flare_core', look: 'flare_core', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.1, size: 0.6,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.3 },
   },
   {
     // the flare along the crescent's height (never a disc): a soft quad turned nearly edge-on to the camera, so it
     // reads as a tall narrow glow centred on the bite; 1-2 frames, the brightest moment
-    id: 'flare', look: 'flare', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.09, size: 1.25,
+    id: 'flare', look: 'flare', phase: 'impact', anchor: 'target', ...once(0), lifetime: 0.11, size: 1.9,
     rotation3d: [0, 74, 6], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.25, 1], [1, 1.08]],
     render: { mode: 'mesh', mesh: { procedural: 'quad' }, texture: 'soft_circle', blend: 'additive', intensity: 2, cull: 'none' },
   },
   ...(['spark_tails', 'sparks'] as const).map((id): Layer => ({
     // physical: metal sparks sprayed forward out of the hit, arcing down and skipping
-    id, look: id, only: 'physical', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 32,
-    bursts: [{ time: 0, count: 20 }, { time: 0.03, count: 9 }], lifetime: [0.3, 0.55], speed: [0.7, 2.1],
+    id, look: id, only: 'physical', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 44,
+    bursts: [{ time: 0, count: 30 }, { time: 0.03, count: 12 }], lifetime: [0.3, 0.55], speed: [0.7, 2.1],
     size: id === 'sparks' ? [0.016, 0.03] : [0.03, 0.045],
     shape: { type: 'cone', angle: 50, radius: 0.25 }, space: 'world', colorOverLifetime: [], velocity: [0.85, 0.9, 0], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.7 },
@@ -253,24 +256,24 @@ export default defineEffect({
     // the wake: darker, flatter grit-brown than the hit dust, so it reads on a light background and never outshines the crescent
     wake_breakup: {
       nodes: [
-        { node: 'distortion', strength: 0.4, scale: 2, scroll: [0.04, 0.02] },
-        { node: 'noise', scale: 1.5, scroll: [0.05, 0], octaves: 3, seed: 6 },
+        { node: 'distortion', strength: 0.12, scale: 1, scroll: [0.04, 0.02] },
+        { node: 'noise', scale: 0.9, scroll: [0.05, 0], octaves: 3, seed: 6 },
         { node: 'ramp', input: 'mask', gradient: [
           { t: 0, color: '#2e2824', a: 1 }, { t: 0.5, color: '#4e463e', a: 1 }, { t: 1, color: '#6e6458', a: 1 },
         ] },
-        { node: 'dissolve', from: 0.15, to: 0.75, edge: 0.08, edgeColor: '#5a5048' },
+        { node: 'dissolve', from: 0.1, to: 0.7, edge: 0, edgeColor: '#5a5048' },
         { node: 'soft', distance: 0.4 },
       ],
     },
     // wind: a pale, cool gust (lit tops, teal-grey shade); still darker than the light background
     gust_breakup: {
       nodes: [
-        { node: 'distortion', strength: 0.35, scale: 1.5, scroll: [0.05, 0.02] },
-        { node: 'noise', scale: 1.5, scroll: [0.06, 0], octaves: 3, seed: 9 },
+        { node: 'distortion', strength: 0.12, scale: 1, scroll: [0.05, 0.02] },
+        { node: 'noise', scale: 0.9, scroll: [0.06, 0], octaves: 3, seed: 9 },
         { node: 'ramp', input: 'mask', gradient: [
           { t: 0, color: '#2a3e3c', a: 1 }, { t: 0.5, color: '#46605e', a: 1 }, { t: 1, color: '#6e8a88', a: 1 },
         ] },
-        { node: 'dissolve', from: 0.15, to: 0.75, edge: 0.08, edgeColor: '#5a5048' },
+        { node: 'dissolve', from: 0.1, to: 0.7, edge: 0, edgeColor: '#5a5048' },
         { node: 'soft', distance: 0.4 },
       ],
     },
@@ -278,12 +281,12 @@ export default defineEffect({
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.01, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
     dust_breakup: {
       nodes: [
-        { node: 'distortion', strength: 0.35, scale: 1.5, scroll: [0.02, 0.06] },
-        { node: 'noise', scale: 1.5, scroll: [0, 0.04], octaves: 3, seed: 3 },
+        { node: 'distortion', strength: 0.12, scale: 1, scroll: [0.02, 0.06] },
+        { node: 'noise', scale: 0.9, scroll: [0, 0.04], octaves: 3, seed: 3 },
         { node: 'ramp', input: 'mask', gradient: [
           { t: 0, color: '#3a322c', a: 1 }, { t: 0.5, color: '#665a4e', a: 1 }, { t: 1, color: '#948676', a: 1 },
         ] },
-        { node: 'dissolve', from: 0.15, to: 0.75, edge: 0.08, edgeColor: '#5a5048' },
+        { node: 'dissolve', from: 0.1, to: 0.7, edge: 0, edgeColor: '#5a5048' },
         { node: 'soft', distance: 0.5 },
       ],
     },

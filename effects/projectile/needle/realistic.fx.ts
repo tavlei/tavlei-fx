@@ -7,8 +7,7 @@
 // at random points and leave its element there: physical a rare metal spark and a breath of dust; ice frost mist
 // and falling glitter; poison green drips that fall and a thin green gas wisp. Impact: every needle lands with its own
 // small flash, a fan of stretched wisps (dust, frost or gas) and its element (physical: steel sparks skipping, ice:
-// frost glitter and angular frost chips (textures/procedural/rock_chips.png, tinted), poison: drips splashing down and
-// venom bubbles (textures/procedural/poison_bubble.png) foaming up); the spent needle slides on out of the hit and
+// frost glitter and angular frost chips (textures/procedural/rock_chips.png, tinted), poison: drips splashing down); the spent needle slides on out of the hit and
 // drops nose-down. Each
 // element switches on its own layers; the others keep them at zero alpha. Numbers are art, tuned by eye on the
 // factory renders; none is a target.
@@ -27,7 +26,6 @@ const RAMPS: Record<El, Palette> = {
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const only = (on: boolean, gr: Gradient): Gradient => (on ? gr : gr.map((k) => ({ ...k, a: 0 })));
 const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
-const BUBBLE = { file: 'textures/procedural/poison_bubble.png' } as const;
 
 const ANTIC = 0.1;
 const DURATION = 1.7;
@@ -89,9 +87,10 @@ const look = (p: Palette, el: El): Record<string, Gradient> => {
     hit_drops: only(pois, g([[0, p[3], 1], [0.3, p[2], 1], [0.85, p[1], 1], [1, p[1], 0]])),
     pacer: g([[0, '#000000', 0], [1, '#000000', 0]]),
     hit_stuck: g([[0, shaft, 1], [0.8, shaft, 1], [1, shaft, 0]]),
-    hit_bubbles: only(pois, g([[0, p[3], 0], [0.1, p[3], 0.9], [0.7, p[2], 0.8], [1, p[2], 0]])),
+    hit_core: g([[0, '#ffffff', 1], [0.5, p[4], 0.8], [1, p[3], 0]]),
   };
   NEEDLES.forEach((n, i) => {
+    out[`edge_${i}`] = g([[0, p[0], 0.6], [1, p[0], 0.6]]);
     out[`shaft_${i}`] = g([[0, shaft, 1], [1, shaft, 1]]);
     out[`tip_${i}`] = g([[0, ice ? p[3] : p[3], 0.9], [1, p[4], 0.9]]);
     out[`glint_${i}`] = glint(n.gl, '#ffffff', p[3]);
@@ -105,7 +104,7 @@ const colorOf = (id: string): Gradient => colorIn('physical', id);
 const once = (time = 0) => ({ loop: false, rate: 0, speed: 0, maxParticles: 3, bursts: [{ time, count: 1 }] });
 const PACERS = 10;
 const SHED = ['shed_spark', 'shed_mist', 'shed_glitter', 'shed_drip'].map((emitter) => ({ trigger: 'death' as const, emitter }));
-const HIT = ['hit_flash', 'hit_sparks', 'hit_puff', 'hit_chips', 'hit_drops', 'hit_stuck', 'hit_bubbles'].map((emitter) => ({ trigger: 'death' as const, emitter }));
+const HIT = ['hit_flash', 'hit_sparks', 'hit_puff', 'hit_chips', 'hit_drops', 'hit_stuck', 'hit_core'].map((emitter) => ({ trigger: 'death' as const, emitter }));
 
 function needle(i: number): Emitter[] {
   const n = NEEDLES[i]!;
@@ -119,8 +118,13 @@ function needle(i: number): Emitter[] {
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
     },
     {
-      id: `shaft_${i}`, ...base, ...once(n.at), size: 0.06 * n.s,
-      render: { mode: 'stretched', stretch: 0.06, texture: 'spark', blend: 'alpha', intensity: 1 },
+      // A dark edge round the shaft, so the needle keeps its body on a light background.
+      id: `edge_${i}`, ...base, ...once(n.at), size: 0.085 * n.s,
+      render: { mode: 'stretched', stretch: 0.062, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+    },
+    {
+      id: `shaft_${i}`, ...base, ...once(n.at), size: 0.05 * n.s,
+      render: { mode: 'stretched', stretch: 0.058, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
     },
     {
       id: `tip_${i}`, ...base, ...once(n.at), size: 0.032 * n.s, subEmitters: HIT,
@@ -128,7 +132,7 @@ function needle(i: number): Emitter[] {
     },
     {
       // The whole needle flashes along its length for a frame or two as it catches the light.
-      id: `glint_${i}`, ...base, ...once(n.at), size: 0.09 * n.s,
+      id: `glint_${i}`, ...base, ...once(n.at), size: 0.07 * n.s,
       render: { mode: 'stretched', stretch: 0.06, texture: 'spark', blend: 'additive', intensity: 3, order: 2 },
     },
   ];
@@ -146,8 +150,8 @@ const emitters: Emitter[] = [
   },
   {
     // Dust / frost / gas wisps puffed out of each strike in a loose fan, each stretched along its own throw.
-    id: 'hit_puff', ...sub, bursts: [{ time: 0, count: 4 }], maxParticles: 32, lifetime: [0.7, 1.0], speed: [0.25, 0.6],
-    size: [0.1, 0.16], rotation: [0, 360], shape: { type: 'sphere', radius: 0.03 }, space: 'world', velocity: [-0.25, 0.2, 0],
+    id: 'hit_puff', ...sub, bursts: [{ time: 0, count: 5 }], maxParticles: 40, lifetime: [0.7, 1.0], speed: [0.35, 0.8],
+    size: [0.15, 0.24], rotation: [0, 360], shape: { type: 'sphere', radius: 0.03 }, space: 'world', velocity: [-0.25, 0.2, 0],
     noise: { strength: 0.05, frequency: 1, scrollSpeed: 0.3, octaves: 2 },
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 2]],
     render: { mode: 'stretched', stretch: 0.8, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -1 },
@@ -176,9 +180,16 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.04, texture: 'soft_circle', blend: 'alpha', intensity: 1.2, order: 1 },
   },
   {
-    id: 'hit_flash', ...sub, bursts: [{ time: 0, count: 1 }], maxParticles: 10, lifetime: 0.06, speed: 0, size: 0.12,
-    shape: { type: 'point' }, space: 'world', velocity: [0.6, 0, 0], colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: 0.15, texture: 'soft_circle', blend: 'additive', intensity: 2, order: 2 },
+    // The strike flash: a few short hot streaks torn out at random angles (an irregular star, never a disc).
+    id: 'hit_flash', ...sub, bursts: [{ time: 0, count: 4 }], maxParticles: 40, lifetime: [0.05, 0.09], speed: [0.8, 1.8],
+    size: [0.035, 0.055], shape: { type: 'sphere', radius: 0.01 }, space: 'world', colorOverLifetime: [],
+    render: { mode: 'stretched', stretch: 0.12, texture: 'spark', blend: 'additive', intensity: 2.6, order: 2 },
+  },
+  {
+    // A small white-hot point at the strike, inside the streaks, gone in two frames.
+    id: 'hit_core', ...sub, bursts: [{ time: 0, count: 1 }], maxParticles: 10, lifetime: 0.05, speed: 0, size: 0.06,
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.2, order: 2 },
   },
   {
     id: 'hit_sparks', ...sub, bursts: [{ time: 0, count: 10 }], maxParticles: 60, lifetime: [0.15, 0.4], speed: [0.6, 2.0],
@@ -196,7 +207,7 @@ const emitters: Emitter[] = [
   },
   {
     // Poison: drops splashed back off the hit, falling.
-    id: 'hit_drops', ...sub, bursts: [{ time: 0, count: 5 }], maxParticles: 40, lifetime: [0.4, 0.7], speed: [0.5, 1.3],
+    id: 'hit_drops', ...sub, bursts: [{ time: 0, count: 8 }], maxParticles: 64, lifetime: [0.4, 0.7], speed: [0.5, 1.3],
     size: [0.024, 0.036], shape: { type: 'sphere', radius: 0.03 }, space: 'world', velocity: [-0.8, 1.2, 0], gravity: 8,
     collision: { plane: 'ground', bounce: 0.1, dampen: 0.8, lifetimeLoss: 0.8 }, colorOverLifetime: [],
     render: { mode: 'stretched', stretch: 0.035, texture: 'soft_circle', blend: 'alpha', intensity: 1.2, order: 1 },
@@ -206,13 +217,6 @@ const emitters: Emitter[] = [
     id: 'hit_stuck', ...sub, bursts: [{ time: 0, count: 1 }], maxParticles: 10, lifetime: [0.5, 0.75], speed: 0,
     size: 0.045, shape: { type: 'point' }, space: 'world', velocity: [0.9, 0.1, 0], gravity: 2.2, colorOverLifetime: [],
     render: { mode: 'stretched', stretch: 0.14, texture: 'spark', blend: 'alpha', intensity: 1, order: 1 },
-  },
-  {
-    // Poison: a few bubbles of venom foaming up out of the hit and popping.
-    id: 'hit_bubbles', ...sub, bursts: [{ time: 0.02, count: 3 }], maxParticles: 30, lifetime: [0.5, 0.8], speed: [0.05, 0.2],
-    size: [0.04, 0.07], shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: [0, 0.35, 0],
-    noise: { strength: 0.06, frequency: 2, scrollSpeed: 0.5, octaves: 1 }, colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.8, 1], [1, 1.3]],
-    render: { mode: 'billboard', texture: BUBBLE, blend: 'alpha', intensity: 1, order: 1 },
   },
 ];
 
