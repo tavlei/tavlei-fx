@@ -2,7 +2,7 @@
 // sparks at intervals. The duct is a dark flat strip with a slate rim (reads on dark and light backgrounds) ending in a
 // jagged torn lip around a black hole with a small hot glow inside. Between bursts the mouth only fizzes (tiny crackle
 // stars). In irregular bursts of three strengths it bangs: a star flash in three bands, short zaps with dark edges, a
-// shower of dark-backed spark streaks that fall to the ground and bounce, a soft glow pop, and after the bigger bursts a
+// shower of hot spark streaks that fall to the ground and bounce, a soft glow pop, and after the bigger bursts a
 // slate puff in a dark shell that shrinks away.
 // Seamless loop: one loop phase of P s; the duct and the mouth live one period and are reborn identical, the fizz is a
 // constant stream of short lives (shorter than the first frame time, so no seed is needed), and every burst dies
@@ -101,15 +101,16 @@ const build = (L: Palette, [rimC, bodyC, lipC, smokeC, shellC]: Rest): Emitter[]
     sizeOverLifetime: [[0, 0.3], [0.2, 1.05], [0.45, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   })),
-  // Sparks: per strength a dark streak set (reads on light backgrounds) and a pale-headed streak set.
-  ...([1, 2, 3] as const).flatMap((s) => ([['back', L[0], L[1], 0.24], ['hot', L[4], L[2], 0.15]] as const).map(([band, c0, c1, size]) => base({
-    id: `sparks${s}_${band}`, lifetime: [0.5, 0.7], size: [size * 0.85, size], maxParticles: 24, speed: [1.4, 3.0],
-    bursts: popsOf(s, 4 + 3 * s), shape: { type: 'sphere', radius: 0.04 }, space: 'world', velocity: [1.0, 0.6, 0], gravity: 8,
+  // Sparks: per strength one streak set in two hot bands (cream head, then a saturated orange/blue tail); no dark band
+  // (toon sparks carry no outline). Fat and short so no tail thins to a hairline; they shrink to a stub, then die.
+  ...([1, 2, 3] as const).map((s) => base({
+    id: `sparks${s}`, lifetime: [0.45, 0.62], size: [0.2, 0.25], maxParticles: 24, speed: [1.4, 2.8],
+    bursts: popsOf(s, 5 + 3 * s), shape: { type: 'sphere', radius: 0.04 }, space: 'world', velocity: [1.0, 0.6, 0], gravity: 8,
     collision: { plane: 'ground', bounce: 0.4, dampen: 0.5, lifetimeLoss: 0.3 },
-    colorOverLifetime: band === 'hot' ? bandsAt([[0, c0, 1], [0.2, L[3], 1], [0.55, c1, 1]]) : bandsAt([[0, c0, 1], [0.7, c1, 0.85]]),
-    sizeOverLifetime: [[0, 1], [0.8, 0.8], [1, 0.15]],
-    render: { mode: 'stretched', stretch: 0.09, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
-  }))),
+    colorOverLifetime: bandsAt([[0, L[4], 1], [0.3, L[3], 1], [0.6, L[2], 1]]),
+    sizeOverLifetime: [[0, 1], [0.6, 0.95], [0.85, 0.7], [1, 0.3]],
+    render: { mode: 'stretched', stretch: 0.055, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
+  })),
   // Zaps: three stacked bolt bands (dark out, mid body, pale core).
   ...ZAPS.flatMap((z, i) => ([['out', L[0], L[0]], ['body', L[1], L[1]], ['core', L[4], L[3]]] as const).map(([layer, hot, cool]) => base({
     id: `zap${i}_${layer}`, lifetime: 0.08, size: 0.3, velocity: dir(z.deg), maxParticles: 3, bursts: popsFrom(z.min, z.dt),

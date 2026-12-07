@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:15:44.364Z",
+  "critic": "opus",
+  "fxHash": "39506906b3a962e356b645b9587e7c26da9c444bb5ea0ea6d7f57ab7713a603e",
+  "key": {
+    "id": "projectile/spread",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/spread",
+    "fixes": [
+      {
+        "change": "Frame 6: two of the shots have lost their orb heads while their trails remain, so heads vanish before tails. Keep each head alive until its own hit and shrink the trail after it, or end both together by shrinking.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Frames 3-6: the 5-7 shots overlap into one clump of cones that reads as claws or a bundle of matches. Spread the fan angle wider and space the shots so each orb and trail reads separately by frame 4; shorten the trails a little.",
+        "criterion": "readability",
+        "layer": "trail"
+      },
+      {
+        "change": "Frames 2-6 and 9-12 on light: muzzle and impact smoke are translucent unoutlined grey and fade by opacity (frame 6 muzzle puff nearly gone). Give the puffs a dark outline band on light and end them by shrinking to zero.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The muzzle flash (1), fan of shots (4-6) and row of hits (7-8) read as a spread shot. But the shots clump into a claw-like bunch in 3-6, two heads vanish while their trails stay in frame 6, and the smoke on light is unoutlined grey that fades by alpha.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

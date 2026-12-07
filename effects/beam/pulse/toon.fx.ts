@@ -2,7 +2,8 @@
 // the caster's hand while motes rush in. Release: a star pops at the hand and a thin guide line snaps across. Hold: every
 // beat the hand pops and a fat capsule bolt (dark outline, saturated body, light core) shoots down the guide line with a
 // few sparks shed behind it; each bolt lands on the target as a star flare with a cream core and a spray of sparks.
-// Dissipation: the guide line narrows, the hand shrinks out, the last bolts land and their flares shrink out.
+// Dissipation: the guide line retracts into the target (core first, outline last), the hand star shrinks out, the last
+// bolts land and their flares shrink out.
 // Alpha-blended flat bands with darker outer bands so it reads on a light background; no additive layers.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 //
@@ -58,6 +59,18 @@ const fx = (o: Pick<Emitter, 'id' | 'phase' | 'anchor' | 'lifetime' | 'size' | '
 const tube = (radius: number) => ({ procedural: 'cone' as const, radiusBottom: radius, radiusTop: radius, height: LINE, segments: 16 });
 const along = { anchor: 'source' as const, aim: true, rotation3d: [90, 0, -90] as [number, number, number], shape: { type: 'point' as const }, space: 'local' as const };
 
+/** Guide line bands: outline, body, cream core. Rooted at the source (aimed at the target) or at the target (aimed back). */
+const LINE_R = [0.055, 0.036, 0.016] as const;
+/** Dissipation lives per band: the core goes first, the outline last, so the line thins out while it retracts. */
+const LINE_OFF_LIFE = [0.52, 0.44, 0.3] as const;
+const line = (suffix: string, phase: 'release' | 'dissipation', anchor: 'source' | 'target', life: readonly number[], p: Palette,
+  shrink?: [number, number][]): Emitter[] => (['line_back', 'line', 'line_core'] as const).map((id, i) => ({
+  id: `${id}${suffix}`, phase, ...along, anchor, rotation3d: (anchor === 'source' ? [90, 0, -90] : [-90, 0, 90]) as [number, number, number],
+  loop: false, maxParticles: 2, lifetime: life[i]!, speed: 0, size: 1, rate: 0, bursts: [{ time: i * 0.01, count: 1 }],
+  colorOverLifetime: bandsAt([[0, [p[1], p[2], p[4]][i]!, 1]]), ...(shrink ? { sizeOverLifetime: shrink } : {}),
+  render: { mode: 'mesh' as const, mesh: tube(LINE_R[i]!), texture: 'disc', blend: 'alpha' as const, intensity: 1, order: 0 },
+}));
+
 /** One band of the bolt: `width` wide, `lead` steps ahead of the core, two `lead` steps longer than the core. */
 const CORE_LEN = 0.42;
 const bolt = (id: string, width: number, lead: number, order: number, g: Gradient): Emitter => {
@@ -102,25 +115,10 @@ const hits = (suffix: string, phase: 'hold' | 'dissipation', times: number[], p:
 ];
 
 const build = (p: Palette): Emitter[] => [
-  // Guide line under everything (order 0): two thin bands, snapping on at release, narrowing out at the end.
-  {
-    id: 'line_back', phase: 'release', ...along, loop: false, maxParticles: 2,
-    lifetime: REL + HOLD + 0.01, speed: 0, size: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[1], 1]]),
-    render: { mode: 'mesh', mesh: tube(0.04), texture: 'disc', blend: 'alpha', intensity: 1 },
-  },
-  {
-    id: 'line', phase: 'release', ...along, loop: false, maxParticles: 2,
-    lifetime: REL + HOLD + 0.01, speed: 0, size: 1, rate: 0, bursts: [{ time: 0.02, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[2], 1]]),
-    render: { mode: 'mesh', mesh: tube(0.018), texture: 'disc', blend: 'alpha', intensity: 1 },
-  },
-  {
-    id: 'line_off', phase: 'dissipation', ...along, loop: false, maxParticles: 2,
-    lifetime: 0.24, speed: 0, size: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, p[1], 1]]),
-    render: { mode: 'mesh', mesh: tube(0.022), texture: 'disc', blend: 'alpha', intensity: 1 },
-  },
+  // Guide line under everything (order 0): three bands (outline, body, cream core), snapping on at release.
+  ...line('', 'release', 'source', [0, 1, 2].map(() => REL + HOLD + 0.01), p),
+  // Dissipation: the same line, now rooted at the target, shrinks (thins and retracts) from the muzzle into the target.
+  ...line('_off', 'dissipation', 'target', LINE_OFF_LIFE, p, [[0, 1], [0.25, 1], [1, 0]]),
   // Anticipation: a banded orb swells on the hand (outline, body, core); motes rush in.
   fx({
     id: 'charge_back', phase: 'anticipation', anchor: 'source', lifetime: ANT + REL + 0.01, size: 0.72,
@@ -176,11 +174,11 @@ const build = (p: Palette): Emitter[] => [
   ...hits('', 'hold', HOLD_LANDS, p),
   ...hits('_last', 'dissipation', DIS_LANDS, p),
   // Dissipation: the hand shrinks out, band by band.
-  ...(['muzzle_back_off', 'muzzle_off'] as const).map((id, i) => fx({
-    id, phase: 'dissipation', anchor: 'source', lifetime: 0.28 - i * 0.06, size: [0.42, 0.3][i]!,
-    colorOverLifetime: bandsAt([[0, [p[1], p[2]][i]!, 1]]),
-    sizeOverLifetime: [[0, 1], [1, 0.05]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: i + 1 },
+  ...(['muzzle_back_off', 'muzzle_off', 'muzzle_core_off'] as const).map((id, i) => fx({
+    id, phase: 'dissipation', anchor: 'source', lifetime: 0.3 - i * 0.04, size: [0.6, 0.44, 0.18][i]!, rotation: 15,
+    colorOverLifetime: bandsAt([[0, [p[1], p[3], p[4]][i]!, 1]]),
+    sizeOverLifetime: [[0, 1], [0.5, 0.6], [1, 0]],
+    render: { mode: 'billboard', texture: i < 2 ? 'flash' : 'disc', blend: 'alpha', intensity: 1, order: i + 1 },
   })),
 ];
 

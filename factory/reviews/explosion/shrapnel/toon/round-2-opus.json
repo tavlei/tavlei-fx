@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:59:12.337Z",
+  "critic": "opus",
+  "fxHash": "9dc4674a09bba0d7fb0e9369fac7b325403a5d7db78e04304b55ca2044d9de5d",
+  "key": {
+    "id": "explosion/shrapnel",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/shrapnel",
+    "fixes": [
+      {
+        "change": "Frames 4-5: the ring now steps down to brown in frame 4 (good) but still goes from full radius and full band width in frame 4 to nothing in frame 5. Thin its band to zero (or shrink it) over its last 2 frames so it does not cut out.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Frames 3-9: the new shards are bigger but pale beige with no outline; on light (frames 5-8) they melt into the smoke and the background. Give each shard the dark outline shell and a darker lower band so the shrapnel reads on both rigs.",
+        "criterion": "readability",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Round-1 core fix met: frame 2 core is now warm-white with no dark hole, and the ring steps down a value by frame 4. The ring still cuts out from full size between frames 4 and 5, and the new shrapnel shards (3-9) are pale and unoutlined, weak on light.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

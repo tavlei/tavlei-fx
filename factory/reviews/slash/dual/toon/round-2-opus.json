@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:59:13.356Z",
+  "critic": "opus",
+  "fxHash": "765563b202b9e999f2561422c50110bfa3f97d2ef982d4622901f5d4b1f9ae9a",
+  "key": {
+    "id": "slash/dual",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/dual",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "Round-1 fixes met: the upper slash is continuous through frames 1-4, both flashes are warm-white open stars with no filled disc (3-5), and the core is the brightest value. Crescents step down to dark red (6-10) and the outlined smoke shrinks out by frame 12 on both rigs.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

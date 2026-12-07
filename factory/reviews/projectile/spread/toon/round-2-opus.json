@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:59:20.058Z",
+  "critic": "opus",
+  "fxHash": "cb4c6494218e9a23d3949412ec8f4c128a8376e97c3897197c5004c2b02ae653",
+  "key": {
+    "id": "projectile/spread",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/spread",
+    "fixes": [
+      {
+        "change": "Frames 5-7: five heads in frame 5, but in frame 6 the second shot (upper middle) is gone while the others still fly, and its hit only appears in frame 7. Keep each head alive until its own hit spawns (match head lifetime to its travel), or spawn that hit in the frame the head dies.",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Round-1 fixes mostly met: the shots fan out and read separately (4-5), trails are short, and the smoke is outlined on light and shrinks (8-12). But in frame 6 the second shot vanishes a frame before its hit appears in 7.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

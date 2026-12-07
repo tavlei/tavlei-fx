@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:15:41.064Z",
+  "critic": "opus",
+  "fxHash": "915a0bb83cb8495400ee9ba0780aac58e97156cfe7f3b6f7056d7d1db25a0e1d",
+  "key": {
+    "id": "slash/quick",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/quick",
+    "fixes": [
+      {
+        "change": "Frames 5-8: the impact has only a small star, three sparks and one small puff; for the role it feels thin. Add a short 2-3 frame flash ring at the contact and 4-6 star sparks thrown along the swing direction; keep it below the heavy slashes in size.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Frames 9-12 on light: the puff is pale unoutlined grey and softens by alpha. Give it a dark outline band and shrink it to zero instead of fading.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Frames 1-2: the telegraph crescent is a dark brown arc almost invisible on the dark rig. Raise its value one step (dark orange) or give it a thin warm edge so the anticipation reads on both backgrounds.",
+        "criterion": "timing_weight",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clean thin crescent with a good fast-in (3-5) and a tail that shrinks out (6-7); value order is right. But the impact is sparse (5-8: one small star, a few sparks, one puff), the telegraph arc in 1-2 is nearly invisible on dark, and the puff in 9-12 is unoutlined grey on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

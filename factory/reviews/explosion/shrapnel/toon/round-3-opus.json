@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:18:38.589Z",
+  "critic": "opus",
+  "fxHash": "2abb1ad934bdd7b46e3e49ae025e43f5f4fa2e6aa98f0ea70acbc28f7e246eff",
+  "key": {
+    "id": "explosion/shrapnel",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/shrapnel",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-2 fixes met: the ring now contracts to a small ring in frame 5 instead of cutting out after frame 4, and the shrapnel shards (3-10) are larger, outlined and read on both rigs. Core is warm-white in frame 2, and smoke shrinks out by 11. Minor: shards in 5-8 hang in a near-fixed arc instead of clearly falling.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

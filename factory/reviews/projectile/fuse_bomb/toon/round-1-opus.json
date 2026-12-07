@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:15:43.232Z",
+  "critic": "opus",
+  "fxHash": "bb61c151b331b0d860624bc2f2d73cb532c23c45b4dad37fc8cdfdf3d0f54a53",
+  "key": {
+    "id": "projectile/fuse_bomb",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/fuse_bomb",
+    "fixes": [
+      {
+        "change": "Frame 8: the explosion fireball is a flat orange symmetric flower; its centre is not near-white and it reads as a flower. Make the fireball lobed and irregular with a warm-white inner band, and scale-pop it bigger on its first frame.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Frames 8-9: the fireball goes from full size to gone in one frame. Shrink it over 2-3 frames into the smoke instead of cutting it.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Frames 9-12 on light: the smoke is unoutlined grey with translucent overlaps and fades by alpha (12 is nearly gone by opacity). Give the puffs a dark outline shell on light, keep them opaque 2-band, and end them by shrinking.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Reads instantly as a cartoon bomb with a fuse spark and smoke trail (1-6), a big star flash (7) and a rich smoke ring (9-10). But the frame-8 fireball is a flat orange flower with no bright centre that disappears in one frame (8 to 9), and the smoke in 9-12 is unoutlined and fades by alpha on light.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

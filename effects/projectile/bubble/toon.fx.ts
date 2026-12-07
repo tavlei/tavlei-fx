@@ -2,9 +2,9 @@
 // Anticipation: the bubble is blown at the hand, swelling past full size (scale pop) with a few droplets flicked off.
 // Travel: an outlined bubble (dark outline disc, pale rim band, saturated fill) with a near-white crescent shine on its
 // upper rim, wobbling in scale as it drifts; a string of small outlined bubbles rises off it and shrinks away. Impact:
-// the bubble pops: a near-white flash shrinks out inside an outlined hard ring that snaps wide, droplets are thrown up
-// and fall, and outlined lobed puffs are flung out sideways and shrink. Linger: a few outlined dull puffs (gas or foam)
-// drift up and shrink away. One look, recoloured per element (poison, water).
+// the bubble bursts: a lopsided near-white star pops and shrinks out, outlined crescent shards of the film fly off the
+// rim, droplets are thrown up and fall, and outlined lobed puffs are flung out sideways and shrink. Linger: a few
+// outlined darker-green puffs (gas or foam) drift up and shrink away. One look, recoloured per element (poison, water).
 // Light-background read: every shape is alpha-blended with the element's darkest stop as its outline band; there is no
 // additive layer. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -16,10 +16,10 @@ const RAMPS: Record<string, Palette> = {
   poison: ['#142408', '#3f7a14', '#8cd41f', '#d2f060', '#fafde0'],
   water: ['#08224a', '#1650b0', '#2f8fe6', '#8ed0f7', '#eefaff'],
 };
-/** Dull gas / foam tone per element, light to dark (low saturation outro). */
+/** Outro gas / foam tone per element, light to dark: the element hue at a lower value than the bubble's body. */
 const DULL: Record<string, readonly [string, string]> = {
-  poison: ['#8a9a6e', '#4d5a3c'],
-  water: ['#9cb4c8', '#52687c'],
+  poison: ['#5f9a1a', '#3c6a12'],
+  water: ['#2a70c8', '#1a4a96'],
 };
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
@@ -33,6 +33,10 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 /** Outlined puffs flung out of the pop and drifting off the linger, each a fixed-velocity pair (shell + body). */
 const SPLASH: [number, number, number][] = [[-2.0, 0.9, 0], [2.0, 1.0, 0], [-1.2, 1.9, 0], [1.3, 1.8, 0], [0, 2.3, 0]];
 const LINGER: [number, number, number][] = [[-0.35, 0.45, 0], [0.4, 0.5, 0], [0.05, 0.7, 0]];
+/** Film shards of the burst bubble: `[angle deg, arc deg, speed, size]`, uneven on purpose (no radial symmetry). */
+const SHARDS: [number, number, number, number][] = [
+  [28, 62, 3.0, 1.0], [104, 44, 2.4, 0.85], [168, 70, 3.3, 1.1], [236, 40, 2.2, 0.8], [312, 54, 2.8, 0.95],
+];
 
 const look = (p: Palette, el: string): Record<string, Gradient> => {
   const d = DULL[el]!;
@@ -43,21 +47,22 @@ const look = (p: Palette, el: string): Record<string, Gradient> => {
     blow_shine: bandsAt([[0, p[4], 1]]),
     blow_drops: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]),
     trail_shell: bandsAt([[0, p[0], 1]]),
-    trail_body: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
+    trail_body: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 1]]),
     head_outline: bandsAt([[0, p[0], 1]]),
     head_rim: bandsAt([[0, p[3], 1]]),
     head_fill: bandsAt([[0, p[2], 1]]),
     head_shine: bandsAt([[0, p[4], 1]]),
-    pop_ring_outline: bandsAt([[0, p[0], 1]]),
-    pop_ring: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]),
-    pop_flash_outline: bandsAt([[0, p[0], 1]]),
-    pop_flash: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
-    pop_core: bandsAt([[0, p[4], 1]]),
+    pop_star_outline: bandsAt([[0, p[0], 1]]),
+    pop_star: bandsAt([[0, p[4], 1]]),
     pop_drops: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
   };
   SPLASH.forEach((_, i) => {
     g[`splash${i}_shell`] = bandsAt([[0, p[0], 1]]);
     g[`splash${i}`] = bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 1]]);
+  });
+  SHARDS.forEach((_, i) => {
+    g[`shard${i}_shell`] = bandsAt([[0, p[0], 1]]);
+    g[`shard${i}`] = bandsAt([[0, p[3], 1], [0.45, p[2], 1]]);
   });
   LINGER.forEach((_, i) => {
     g[`linger${i}_shell`] = bandsAt([[0, p[0], 0.9]]);
@@ -73,7 +78,8 @@ const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticle
 const TRAVEL = 0.9;
 /** The wobble: a soft breathing in scale over the flight (the bubble's whole life is one particle per layer). */
 const WOBBLE: [number, number][] = [
-  [0, 1], [0.1, 1.12], [0.2, 0.9], [0.32, 1.1], [0.44, 0.91], [0.56, 1.1], [0.68, 0.91], [0.8, 1.1], [0.92, 0.94], [1, 1],
+  [0, 1], [0.07, 1.12], [0.15, 0.88], [0.24, 1.1], [0.31, 0.9], [0.4, 1.13], [0.47, 0.89], [0.57, 1.1], [0.64, 0.88],
+  [0.73, 1.12], [0.8, 0.9], [0.89, 1.1], [0.95, 0.94], [1, 1],
 ];
 /** Blown at the hand: swells past full size, then settles (hands over to the travel bubble). */
 const BLOW: [number, number][] = [[0, 0.15], [0.55, 1.18], [0.8, 0.95], [1, 1]];
@@ -108,13 +114,31 @@ const puffPair = (id: string, phase: 'impact' | 'linger', v: [number, number, nu
   },
 ];
 
-const SPLASH_SIZE: [number, number][] = [[0, 0.4], [0.2, 1.1], [0.5, 0.9], [1, 0.1]];
-const LINGER_SIZE: [number, number][] = [[0, 0.3], [0.25, 1], [0.6, 0.85], [1, 0.1]];
+const SPLASH_SIZE: [number, number][] = [[0, 0.4], [0.2, 1.1], [0.55, 0.9], [1, 0]];
+const LINGER_SIZE: [number, number][] = [[0, 0.3], [0.25, 1], [0.55, 0.85], [1, 0]];
+const STAR_SIZE: [number, number][] = [[0, 0.7], [0.3, 1.2], [0.6, 0.85], [1, 0]];
+const SHARD_SIZE: [number, number][] = [[0, 1], [0.55, 1.05], [1, 0]];
+
+/** A crescent shard of the film flung out from the rim (the crescent mesh sits on the bubble's rim at its angle); its
+ * shell is a crescent reaching 0.05 past the body's outer edge and 0.05 inside its inner edge. */
+const shardPair = ([ang, arc, speed, k]: [number, number, number, number], i: number): Emitter[] => {
+  const r = (ang * Math.PI) / 180;
+  const base = { phase: 'impact' as const, anchor: 'target' as const, ...once(), lifetime: 0.3, size: 0.95 * k,
+    shape: { type: 'point' as const }, space: 'world' as const, gravity: 5, colorOverLifetime: [],
+    velocity: [Math.cos(r) * speed, Math.sin(r) * speed + 0.6, 0] as [number, number, number], sizeOverLifetime: SHARD_SIZE,
+    rotation3d: [90, ang, 0] as [number, number, number] };
+  return [
+    { id: `shard${i}_shell`, ...base, render: { mode: 'mesh', mesh: { procedural: 'crescent', radius: 0.47, width: 0.26,
+      arc: arc + 14, segments: 20 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 2 } },
+    { id: `shard${i}`, ...base, render: { mode: 'mesh', mesh: { procedural: 'crescent', radius: 0.42, width: 0.16,
+      arc, segments: 20 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 3 } },
+  ];
+};
 
 // Draw order: order 0 holds the trail bubbles (discs), the puffs and the drops; order 1 the bubble itself (discs, then
-// its crescent shine); order 2 the pop (ring, flash) over the last puffs.
+// its crescent shine); order 2-3 the pop (shard and star outlines, then their bodies) over the last puffs.
 const emitters: Emitter[] = [
-  ...LINGER.flatMap((v, i) => puffPair(`linger${i}`, 'linger', v, 0.36, 0.42, LINGER_SIZE, i * 0.04)),
+  ...LINGER.flatMap((v, i) => puffPair(`linger${i}`, 'linger', v, 0.28, 0.4, LINGER_SIZE, i * 0.03)),
   ...SPLASH.flatMap((v, i) => puffPair(`splash${i}`, 'impact', v, 0.3, 0.3, SPLASH_SIZE, 0.01)),
   {
     // Trail: small bubbles rising off the big one, shrinking away; each a dark shell with a pale body (birth sub).
@@ -148,38 +172,19 @@ const emitters: Emitter[] = [
   },
   ...bubble('blow', 'anticipation', 'source', 0.27, BLOW),
   ...bubble('head', 'travel', 'projectile', TRAVEL, WOBBLE),
+  ...SHARDS.flatMap(shardPair),
   {
-    // Pop: a hard ring snaps out from the bubble's size (outline under a pale band).
-    id: 'pop_ring_outline', phase: 'impact', anchor: 'target', ...once(),
-    lifetime: 0.16, size: 1.3, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [0.35, 1], [1, 1.15]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 2 },
+    // Pop: a lopsided near-white star bursts out of the bubble's last instant and shrinks out (outline star under it).
+    id: 'pop_star_outline', phase: 'impact', anchor: 'target', ...once(),
+    lifetime: 0.13, size: 0.98, rotation: 14, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: STAR_SIZE,
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },
   },
   {
-    id: 'pop_ring', phase: 'impact', anchor: 'target', ...once(),
-    lifetime: 0.16, size: 1.2, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [0.35, 1], [1, 1.15]],
-    render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 2 },
-  },
-  {
-    // Pop flash: the bubble's last instant, a near-white disc that pops wider and shrinks out.
-    id: 'pop_flash_outline', phase: 'impact', anchor: 'target', ...once(),
-    lifetime: 0.12, size: 0.86, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.9], [0.25, 1.15], [1, 0.05]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 2 },
-  },
-  {
-    id: 'pop_flash', phase: 'impact', anchor: 'target', ...once(),
-    lifetime: 0.12, size: 0.72, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.9], [0.25, 1.15], [1, 0.05]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 2 },
-  },
-  {
-    // Near-white heart of the pop, the brightest value, gone first.
-    id: 'pop_core', phase: 'impact', anchor: 'target', ...once(),
-    lifetime: 0.09, size: 0.4, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.9], [0.3, 1.15], [1, 0.05]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 2 },
+    id: 'pop_star', phase: 'impact', anchor: 'target', ...once(),
+    lifetime: 0.13, size: 0.72, rotation: 14, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: STAR_SIZE,
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 3 },
   },
 ];
 

@@ -4,8 +4,8 @@
 // tube in three bands (a dark shell, the element's mid band, a near-white core, the brightest value); a lid ring with a
 // dark shell pops on over their tops, a translucent wall rises between them, and outlined puffs kick up at their feet.
 // Hold: the cage stands; sparks of the element rise inside it and the edge ring stays at the radius. Linger and
-// dissipation: the lid and wall step out, the bars shrink back into the ground and the edge ring steps out last.
-// Alpha-blended flat bands with dark outer bands, so it reads on a light background; the halo light is the only glow.
+// dissipation: the lid drops and shrinks away, the wall sinks into the floor in steps, the bars shrink back into the
+// ground and the edge ring thins out last. Nothing exits by alpha. Alpha-blended flat bands with dark outer bands, so it reads on a light background; the halo light is the only glow.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 //
 // Placement: bars and the lid are reached by unseen carriers (spec/src/bands.ts `carry`) that fire shared sub emitters
@@ -35,7 +35,7 @@ const R = 1.25; // area radius (m): the edge ring and the bars sit on it
 const N = 12; // bars
 const BAR_H = 1.25; // bar height (m)
 const CL = 0.05; // carrier life
-const SWEEP = 0.012; // delay between bars round the ring (s)
+const SWEEP = 0.02; // delay between bars round the ring (s): a few bars are mid-rise at any moment of the build
 const T_END = 2.1;
 const PHASES = [
   { name: 'anticipation' as const, start: 0, end: 0.3 },
@@ -44,13 +44,20 @@ const PHASES = [
   { name: 'linger' as const, start: 1.4, end: 1.7 },
   { name: 'dissipation' as const, start: 1.7, end: T_END },
 ];
-/** Bars, lid and wall live from their birth (impact start + ~0.05 s) to the end: pop up, stand, shrink back down. */
-const STAND = 1.72;
-/** Lid and wall: scaling them would pull them to the centre, so they keep their size after a small pop and step out in
- * alpha just before the bars sink (the only alpha exits in the effect). */
+/** Bars live from their birth (impact start + ~0.05 s + sweep) to just before the end: pop up, stand, shrink down. */
+const STAND = 1.55;
+/** Lid: keeps its size after a small pop (scaling would pull the ring to the centre); at LID_DROP it hands over to a
+ * copy that drops toward the floor under gravity and shrinks away, at full opacity. */
 const LID_POP: Curve = [[0, 1.16], [0.03, 0.96], [0.06, 1.02], [0.09, 1], [1, 1]];
-const out = (color: string, a: number, late = color): Gradient => bandsAt([[0, color, a], [0.07, late, a], [0.68, late, a * 0.4], [0.73, late, 0]]);
-const standSize = (peak = 1.22): Curve => [[0, 0], [0.035, peak], [0.07, 0.94], [0.1, 1], [0.74, 1], [0.86, 0.7], [0.95, 0.25], [1, 0]];
+const LID_BORN = 0.3 + N * SWEEP * 0.6 + CL; // impact start + carrier burst + carrier life
+const LID_DROP = 1.52; // absolute time the lid starts to drop
+/** Wall and edge ring step out without alpha: [absolute start, absolute end, scale of the band]; each step is a lower
+ * wall / thinner ring at full opacity, so they sink into the floor and thin out over 2-3 frames. */
+const WALL_STEPS: [number, number, number][] = [[0.46, 1.52, 1], [1.5, 1.7, 0.55], [1.68, 1.88, 0.22]];
+const EDGE_STEPS: [number, number, number][] = [[0.3, 1.8, 1], [1.78, 1.95, 0.7], [1.93, 2.09, 0.45]];
+/** Phase start for an absolute time (bursts are counted from their phase's start). */
+const phaseAt = (t: number) => [...PHASES].reverse().find((ph) => t >= ph.start - 1e-9)!;
+const standSize = (peak = 1.22): Curve => [[0, 0], [0.07, peak], [0.1, 0.94], [0.13, 1], [0.74, 1], [0.86, 0.7], [0.95, 0.25], [1, 0]];
 
 /** ring_hard's outer edge sits at 0.9 of the half size. */
 const ringSize = (r: number) => (2 * r) / 0.9;
@@ -73,11 +80,11 @@ const FEET: Vec3[] = Array.from({ length: N }, (_, i) => {
 });
 
 const build = (p: Palette): Emitter[] => [
-  // Ground fill inside the ring: a dim mid band that steps down in alpha as the cage goes.
+  // Ground fill inside the ring: a dim mid band that shrinks into the centre as the cage goes.
   em({
     id: 'fill', phase: 'anticipation', lifetime: 1.95, size: ringSize(R) * 1.02,
-    colorOverLifetime: bandsAt([[0, p[1], 0.32], [0.78, p[1], 0.18], [0.9, p[1], 0.07]]),
-    sizeOverLifetime: [[0, 1.12], [0.05, 0.98], [0.09, 1], [1, 1]],
+    colorOverLifetime: bandsAt([[0, p[1], 0.3]]),
+    sizeOverLifetime: [[0, 1.12], [0.05, 0.98], [0.09, 1], [0.86, 1], [0.94, 0.6], [1, 0]],
     render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1, order: -3 },
   }),
   // Telegraph: a thin mid-dark ring snaps in at the radius.
@@ -86,19 +93,18 @@ const build = (p: Palette): Emitter[] => [
     colorOverLifetime: bandsAt([[0, p[1], 0.9]]), sizeOverLifetime: [[0, 1.25], [0.25, 0.97], [0.4, 1], [1, 1]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -2 },
   }),
-  // Edge: a dark back ring and the element band on top; pop on impact, hold, step out in alpha at the end.
-  em({
-    id: 'edge_back', phase: 'impact', lifetime: 1.78, size: ringSize(R) * 1.05,
-    colorOverLifetime: bandsAt([[0, p[0], 0.9], [0.8, p[0], 0.55], [0.9, p[0], 0.2]]),
-    sizeOverLifetime: [[0, 1.15], [0.04, 0.97], [0.08, 1.02], [0.12, 1], [1, 1]],
-    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -2 },
-  }),
-  em({
-    id: 'edge', phase: 'impact', lifetime: 1.78, size: ringSize(R),
-    colorOverLifetime: bandsAt([[0, p[3], 1], [0.08, p[2], 1], [0.8, p[1], 0.6], [0.9, p[1], 0.2]]),
-    sizeOverLifetime: [[0, 1.15], [0.04, 0.97], [0.08, 1.02], [0.12, 1], [1, 1]],
-    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
-  }),
+  // Edge: a dark back band and the element band on top, flat ring meshes at the radius; pop on impact, hold, then thin
+  // out in steps (each step a narrower ring at the same radius, full opacity).
+  ...EDGE_STEPS.flatMap(([t0, t1, k], j) => ([['edge_back', p[0], 0.11, -2], ['edge', p[2], 0.06, -1]] as const).map(([id, color, hw, order]) => {
+    const ph = phaseAt(t0);
+    return em({
+      id: j === 0 ? id : `${id}${j}`, phase: ph.name, lifetime: +(t1 - t0).toFixed(3), size: 1, textureSheet: FLAT,
+      bursts: [{ time: +(t0 - ph.start).toFixed(3), count: 1 }],
+      colorOverLifetime: j === 0 && id === 'edge' ? bandsAt([[0, p[3], 1], [0.06, color, 1]]) : bandsAt([[0, color, 1]]),
+      sizeOverLifetime: j === 0 ? [[0, 1.08], [0.04, 0.98], [0.08, 1.01], [0.12, 1], [1, 1]] : undefined,
+      render: { mode: 'mesh', mesh: { procedural: 'ring', inner: R - hw * k, outer: R + hw * k, segments: 72 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order },
+    });
+  })),
   // Carriers: one per bar (a fast sweep round the ring) and one for the lid over the bar tops.
   ...FEET.map((f, i) => em({
     id: `at_bar${i}`, phase: 'impact', lifetime: CL, size: 0.01, bursts: [{ time: +(i * SWEEP).toFixed(3), count: 1 }],
@@ -112,11 +118,22 @@ const build = (p: Palette): Emitter[] => [
     subEmitters: ['lid_shell', 'lid'].map((emitter) => ({ trigger: 'death' as const, emitter })),
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
-  // The wall between the bars: a low translucent band of the element's mid colour, rising with them.
   em({
-    id: 'wall', phase: 'impact', lifetime: STAND - 0.16, size: 1, bursts: [{ time: 0.16, count: 1 }], textureSheet: FLAT,
-    colorOverLifetime: out(p[2], 0.2),
-    render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: R, radiusTop: R, height: BAR_H * 0.55, segments: 48 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: -1 },
+    id: 'at_lid_drop', phase: phaseAt(LID_DROP - CL).name, lifetime: CL, size: 0.01,
+    bursts: [{ time: +(LID_DROP - CL - phaseAt(LID_DROP - CL).start).toFixed(3), count: 1 }],
+    velocity: carry([0, BAR_H, 0], CL), colorOverLifetime: HIDDEN,
+    subEmitters: ['lid_drop_shell', 'lid_drop'].map((emitter) => ({ trigger: 'death' as const, emitter })),
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  }),
+  // The wall between the bars: a low translucent band of the element's mid colour (constant alpha), rising with them;
+  // at the end it sinks into the floor in steps (lower walls), never fading.
+  ...WALL_STEPS.map(([t0, t1, k], j) => {
+    const ph = phaseAt(t0);
+    return em({
+      id: j === 0 ? 'wall' : `wall${j}`, phase: ph.name, lifetime: +(t1 - t0).toFixed(3), size: 1, textureSheet: FLAT,
+      bursts: [{ time: +(t0 - ph.start).toFixed(3), count: 1 }], colorOverLifetime: bandsAt([[0, p[2], 0.2]]),
+      render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: R, radiusTop: R, height: BAR_H * 0.55 * k, segments: 48 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: -1 },
+    });
   }),
   // Bars: a dark shell (back faces only, so it frames the bar as an outline), the mid band, a near-white core.
   sub({
@@ -134,16 +151,22 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: standSize(),
     render: { mode: 'mesh', mesh: tube(0.035, BAR_H - 0.08), texture: 'disc', blend: 'alpha', intensity: 1, order: 2 },
   }),
-  // Lid: a flat ring over the bar tops (dark shell under the light band).
-  sub({
-    id: 'lid_shell', lifetime: STAND - 0.06, size: 1, maxParticles: 2, textureSheet: FLAT, colorOverLifetime: out(p[0], 1),
-    sizeOverLifetime: LID_POP,
-    render: { mode: 'mesh', mesh: { procedural: 'ring', inner: R - 0.13, outer: R + 0.13, segments: 64 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 0 },
-  }),
-  sub({
-    id: 'lid', lifetime: STAND - 0.06, size: 1, maxParticles: 2, textureSheet: FLAT, colorOverLifetime: out(p[4], 1, p[3]),
-    sizeOverLifetime: LID_POP,
-    render: { mode: 'mesh', mesh: { procedural: 'ring', inner: R - 0.07, outer: R + 0.07, segments: 64 }, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: 1 },
+  // Lid: a flat ring over the bar tops (dark shell under the light band); at LID_DROP a copy takes over that drops
+  // under gravity and shrinks to nothing.
+  ...([['lid_shell', p[0], p[0], 0.13, 0], ['lid', p[4], p[3], 0.07, 1]] as const).flatMap(([id, c0, c1, hw, order]) => {
+    const mesh = { procedural: 'ring' as const, inner: R - hw, outer: R + hw, segments: 64 };
+    return [
+      sub({
+        id, lifetime: +(LID_DROP - LID_BORN + 0.03).toFixed(3), size: 1, maxParticles: 2, textureSheet: FLAT,
+        colorOverLifetime: bandsAt([[0, c0, 1], [0.07, c1, 1]]), sizeOverLifetime: LID_POP,
+        render: { mode: 'mesh', mesh, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order },
+      }),
+      sub({
+        id: id.replace('lid', 'lid_drop'), lifetime: 0.36, size: 1, maxParticles: 2, textureSheet: FLAT, gravity: 20,
+        colorOverLifetime: bandsAt([[0, c1, 1]]), sizeOverLifetime: [[0, 1], [0.5, 0.9], [0.85, 0.5], [1, 0]],
+        render: { mode: 'mesh', mesh, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order },
+      }),
+    ];
   }),
   // Puffs kicked up at each bar's foot: a dark shell and a mid puff, rising a little and shrinking to nothing.
   ...([['puff_shell', p[0], 0.5, 0.9], ['puff', p[1], 0.4, 1]] as const).map(([id, color, size, a]) => sub({
