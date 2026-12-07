@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-12-07T02:53:36.572Z",
+  "critic": "opus",
+  "fxHash": "0b5ed23a21b4d8b7446d93f301f98e168db6699ac9ed5e89b20be61b3bfee9a1",
+  "key": {
+    "id": "muzzle/minigun",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/minigun",
+    "fixes": [
+      {
+        "change": "Pre-warm the smoke bank (or set start offsets) so its size at f1 equals f12; nothing else needs to change",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Strong sustained fire: the four-point and eight-point stars alternate per shot with size changes, and casings, tracers and a smoke bank run through every frame (f1-f12). But the smoke bank is clearly smaller at f1-f2 than at f11-f12, so the loop still shows a spin-up when it wraps from f12 to f1 - one remaining seam artefact.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
