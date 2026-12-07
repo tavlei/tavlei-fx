@@ -66,8 +66,8 @@ jobs:
       id: environment_loop/power_core
       style: toon
     renderedHash: 276220847dd1f2cd3665d68032f84542f22585acdf715ec2af2409f364f204ef
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - environment_loop/sparks:fire:toon:idle
       - environment_loop/sparks:lightning:toon:idle
@@ -99,8 +99,8 @@ jobs:
       id: environment_loop/sparks
       style: toon
     renderedHash: 38327de9cf4aae6c691aecd52c91e7a4a869121cc71ed8a5f216801c13c5de21
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - smoke_cloud/ring:fire:toon:basic
       - smoke_cloud/ring:neutral:toon:basic
@@ -132,8 +132,8 @@ jobs:
       id: smoke_cloud/ring
       style: toon
     renderedHash: 0a16db450e7b87f2a31ad39e1a47a8d5d78c47b86bab733b5cbf45ce4a560da5
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - explosion/concussion:wind:toon:damage
       - explosion/concussion:neutral:toon:damage
@@ -165,8 +165,8 @@ jobs:
       id: explosion/concussion
       style: toon
     renderedHash: be3ee8a543dfbaaea4f760595b3aa522421c7e1503dadbdc962cd87ba27282d8
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - projectile/bubble:poison:toon:damage
       - projectile/bubble:water:toon:damage
@@ -198,8 +198,8 @@ jobs:
       id: projectile/bubble
       style: toon
     renderedHash: bd8cda96959dd7300e4954974260767931c559727e80fadec6f4876ebc89ecb7
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - projectile/spit:poison:toon:damage
       - projectile/spit:water:toon:damage
@@ -231,8 +231,8 @@ jobs:
       id: projectile/spit
       style: toon
     renderedHash: 4c3d2d822b16a6dc0f94c2c2daa13006816fee009a0e16cc54c4d7aebd865375
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - impact/resist:neutral:toon:basic
     checks:
@@ -263,8 +263,8 @@ jobs:
       id: impact/resist
       style: toon
     renderedHash: 374d789814c430beb514c1c440bc7cd8c07e15924a24d6c24b4e7dc162c8dcd8
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - beam/pulse:fire:toon:damage
       - beam/pulse:lightning:toon:damage
@@ -296,8 +296,8 @@ jobs:
       id: beam/pulse
       style: toon
     renderedHash: 895a5e655ab8387812601e2ae07b0726f811bb144f8473ca9c52c5da1af3f3b9
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - aoe/cage:fire:toon:damage
       - aoe/cage:lightning:toon:damage
@@ -330,7 +330,7 @@ jobs:
       id: aoe/cage
       style: toon
     renderedHash: b8f1b54d3d443c9e4be7b73c169a3e82e3f9ca746ae1cdf3fb5a130843283941
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: toon

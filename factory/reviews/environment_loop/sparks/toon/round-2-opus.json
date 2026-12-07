@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:09.351Z",
+  "critic": "opus",
+  "fxHash": "38327de9cf4aae6c691aecd52c91e7a4a869121cc71ed8a5f216801c13c5de21",
+  "key": {
+    "id": "environment_loop/sparks",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/sparks",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 brief met: the dark-maroon spark band is gone and sparks are fat cream-to-orange teardrops that read on both backgrounds (4, 6, 7, light 4, 7). The peak burst at 4 has a white-hot star and lobed puff; rest frames loop cleanly at the nozzle (1, 2, 11, 12). The spray is sparser than before (5, 8), so richness is adequate rather than strong.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

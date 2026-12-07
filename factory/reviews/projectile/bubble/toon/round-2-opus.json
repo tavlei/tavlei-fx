@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:12.493Z",
+  "critic": "opus",
+  "fxHash": "bd8cda96959dd7300e4954974260767931c559727e80fadec6f4876ebc89ecb7",
+  "key": {
+    "id": "projectile/bubble",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/bubble",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 brief met: the pop at 9 is a 4-point cream star with curved green rim shards, no concentric rings, and 10 is a lobed splash with flying shards on both backgrounds. Flight (2-8) is a clean outlined glossy bubble with droplet trail, though it still barely wobbles. The last puff (12) is small and green, shrinking out.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

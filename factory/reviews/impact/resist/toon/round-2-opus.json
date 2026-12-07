@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T18:09:14.558Z",
+  "critic": "opus",
+  "fxHash": "374d789814c430beb514c1c440bc7cd8c07e15924a24d6c24b4e7dc162c8dcd8",
+  "key": {
+    "id": "impact/resist",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/resist",
+    "fixes": [
+      {
+        "change": "The 3 crescent segments sit on top of the puff and core at 3-6 and the cluster reads as a tangle of claws/horns; launch them from the core outward to about 2x the puff radius over 2-4 so they separate from the puff, and keep them evenly spaced around the hit",
+        "criterion": "readability",
+        "layer": "ring (crescents)"
+      },
+      {
+        "change": "The whole impact is now about half the round-1 size (3-6); scale core star and puffs back up by ~1.5x so the hit reads at gameplay distance",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Chips at 5-7 are small thin slivers; make them 3-5 fat shards or drop them",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Round-1 alpha fade is fixed: the ring is now 3 crescent arcs that shrink at full opacity (3-7) and the badge look is gone (2). But the crescents overlap the puff and core at 3-6 and the cluster reads as a tangle of horn shapes, and the whole impact shrank to about half its round-1 size (3-6). Puffs shrink out cleanly (8-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
