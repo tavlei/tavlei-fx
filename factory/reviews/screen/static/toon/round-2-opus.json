@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:40:05.984Z",
+  "critic": "opus",
+  "fxHash": "690e04c5f0871ff401fe45d139be25670c8838eb0c9d6c986ac5a5d34cc5154c",
+  "key": {
+    "id": "screen/static",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/static",
+    "fixes": [
+      {
+        "change": "Make the corner vignette band darker than the scene centre on the dark sheet too (deep navy/purple at higher alpha); now the corners in frames 2-10 are lighter than the dark centre, so it reads as a lit bezel, not a vignette.",
+        "criterion": "value_colour",
+        "layer": "vignette"
+      },
+      {
+        "change": "Step the vignette in and out over 2-3 frames at the seam; it is still absent in frames 1 and 12 and full in frame 2, so the screen blinks once per loop.",
+        "criterion": "timing_weight",
+        "layer": "vignette"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Lightning element: static is now dense and the bolts carry an outline on the light sheet (frames 3, 5, 8). The corner band is lighter than the scene on the dark sheet (frames 2-10) and is missing in frames 1 and 12, so the screen still blinks at every loop.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

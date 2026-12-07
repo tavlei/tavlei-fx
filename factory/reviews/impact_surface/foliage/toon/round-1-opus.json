@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:15:24.162Z",
+  "critic": "opus",
+  "fxHash": "48966bdabc0d1a7ee8b88a9952c46aed8b065d3308d88ea4a3bb9bf20c2cd955",
+  "key": {
+    "id": "impact_surface/foliage",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact_surface/foliage",
+    "fixes": [
+      {
+        "change": "Let the green puff cloud shrink or break up over 2-3 frames instead of collapsing from a full cloud in frame 4 to a few small bits in frame 5; lengthen its lifetime or add a stepped shrink.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Give leaves a dark outline band or a darker second band so they read as cut-out shapes on the dark sheet in frames 9-11, where they fade to dim slivers.",
+        "criterion": "layering_richness",
+        "layer": "leaves"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Nature element: the burst and leaf spray read well (frames 2-5) and leaves flutter believably (frames 6-10). The main puff cloud nearly vanishes within one frame (frame 4 full cloud, frame 5 a few fragments).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

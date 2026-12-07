@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:40:02.978Z",
+  "critic": "opus",
+  "fxHash": "5e9038f070edd1b891354ec50befd309b42b1b549071fdfe1a06be696b323913",
+  "key": {
+    "id": "pickup/weapon_drop",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/weapon_drop",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Shards are now bold oval blades (frames 5, 8, 11) and sparkle stars are readable (frames 3, 7, 10), on both sheets. Rings and the frame-1 star burst keep a clear silhouette.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

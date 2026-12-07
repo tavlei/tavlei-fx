@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:15:21.290Z",
+  "critic": "opus",
+  "fxHash": "aab1519297cec30e512c37b2af3c43d2b0171c7cebf6d4d9015c40247e981ea8",
+  "key": {
+    "id": "screen/static",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/static",
+    "fixes": [
+      {
+        "change": "Keep the corner vignette on through the loop: it is absent in frame 1, pops on at frame 2 and off at frame 12, so the screen flashes every cycle; fade it in over 2-3 frames if an on/off beat is wanted, or hold it.",
+        "criterion": "technical",
+        "layer": "vignette"
+      },
+      {
+        "change": "Raise static density: add more noise bars and blocks per frame (frames 4, 5, 9, 10 show only 2-3 bars and a few dots) so it reads as interference, not stray lines.",
+        "criterion": "readability",
+        "layer": "static"
+      },
+      {
+        "change": "Give the lightning bolts a dark outline band; on the light sheet they wash out to pale grey (frames 3, 6, 7, 10).",
+        "criterion": "value_colour",
+        "layer": "bolts"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "Lightning element: the screen reads only as a few scattered bars and dots (frames 4, 5, 9), the corner vignette pops on at frame 2 and off at frame 12, and frame 1 has no vignette at all. On the light sheet the bolts fade to pale grey (frames 3, 6, 7).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

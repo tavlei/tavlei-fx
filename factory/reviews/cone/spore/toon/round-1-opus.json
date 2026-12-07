@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:15:27.019Z",
+  "critic": "opus",
+  "fxHash": "f2ac1ce3db388e7f8bdba9efcabffbe8bab82a6c6947bf610d1597ff81beb497",
+  "key": {
+    "id": "cone/spore",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/spore",
+    "fixes": [
+      {
+        "change": "Make the loop continuous: emission empties to one or two puffs in frames 11-12 and restarts from a single puff in frame 1, so the cone sputters every cycle; use random start offsets or prewarm so the cone stays full across the seam.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Fade or shrink the last puffs over 2-3 frames instead of leaving a full-opacity puff alone at frame 12.",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Nature element: bold green lobed puffs with a bright source read on both sheets (frames 3-10). As a loop it restarts each cycle: the cone empties to a single dark puff at frame 12 and starts again from one puff at frame 1.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

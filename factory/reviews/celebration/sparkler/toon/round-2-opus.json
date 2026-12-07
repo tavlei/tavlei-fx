@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:40:04.397Z",
+  "critic": "opus",
+  "fxHash": "2ae612ff0dec1fa85c01f38e049f2173130b8a42d54244d552e820b506134ad9",
+  "key": {
+    "id": "celebration/sparkler",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "celebration/sparkler",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "Fire element: frame 1 is now as dense as frames 2-12, so the loop seam no longer dips. Core stays the brightest value on dark and light (frames 1-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
