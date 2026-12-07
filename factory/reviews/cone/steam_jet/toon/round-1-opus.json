@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:19:38.001Z",
+  "critic": "opus",
+  "fxHash": "df8c6786367d35bd17b926699565eda6bed94b73804028493171f5f71a91b7d3",
+  "key": {
+    "id": "cone/steam_jet",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/steam_jet",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "A bold white-core jet feeding curling outlined blue steam lobes reads clearly on both sheets in every frame (1-12). The steam mass in frame 1 is a little smaller than in frame 12, a slight size dip at the seam but not a pop; droplets in frames 3-4 and 9-12 add life.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

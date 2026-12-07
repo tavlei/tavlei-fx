@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:19:51.107Z",
+  "critic": "opus",
+  "fxHash": "774c02b80c3502c16255ebb344de958f7ce0ad362d3b461943667395fcc33072",
+  "key": {
+    "id": "slash/wave",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/wave",
+    "fixes": [
+      {
+        "change": "The crescent travels alone in frames 1-4; add a tapered 3-band trail behind it and a few sparks at the tips, per the slash recipe.",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      },
+      {
+        "change": "The crescent grows only slowly in frames 1-3; give it a scale pop (overshoot in frame 3, settle in frame 4) so the hit in frame 5 has weight.",
+        "criterion": "timing_weight",
+        "layer": "crescent"
+      },
+      {
+        "change": "Frames 10-12 the dust puffs fade to pale ghosts on the light sheet; shrink them out by frame 11 instead.",
+        "criterion": "technical",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "An outlined crescent travels in frames 1-4 and splits around a bold impact star in frame 5, then dust and flecks settle (frames 6-12); it reads on both sheets. It lacks a trail and sparks, and the dust ends as pale ghosts on the light sheet.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

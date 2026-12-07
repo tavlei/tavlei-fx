@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:19:43.039Z",
+  "critic": "opus",
+  "fxHash": "413518e045a94463b040cac12bcdca43aa366017e9da23524ce4b5c495624e6c",
+  "key": {
+    "id": "muzzle/musket",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/musket",
+    "fixes": [
+      {
+        "change": "The smoke cloud in frames 3-12 is many overlapping translucent grey blobs with no outline, a soft multi-alpha mass on both sheets; rebuild it as 3-5 lobed puffs in 2 flat grey bands with a dark outline.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Frame 1 has a soft orange radial glow behind the flash cone (a smooth gradient); replace it with a hard-stop band, and keep the cone core the brightest value in frames 1-2.",
+        "criterion": "value_colour",
+        "layer": "flash glow"
+      },
+      {
+        "change": "Frames 9-11 the smoke breaks into a cluster of semi-transparent blobs and frame 12 drops to three small puffs; shrink the puffs as a group over frames 10-12 instead of thinning their alpha.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "The flash cone and fire burst in frames 1-2 read well, and sparks fly in frames 3-5. From frame 3 on the effect is a big soft grey smoke mass with no outline or flat bands, muddy on both sheets, with a smooth orange glow in frame 1.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

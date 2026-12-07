@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: cone/steam_jet
       style: toon
     renderedHash: df8c6786367d35bd17b926699565eda6bed94b73804028493171f5f71a91b7d3
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - muzzle/minigun:physical:toon:basic
     checks:
@@ -59,12 +60,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/minigun
       style: toon
     renderedHash: 3eab253a1b27a8adbd1e1f11370d04ef606058e9d4c1b4310942102baa04c3d2
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - pickup/crate_break:physical:toon:basic
     checks:
@@ -90,12 +92,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: pickup/crate_break
       style: toon
     renderedHash: 65b2cd4a9d0a099b07fa19f530fdb743c228c7a7a1e3eba8555b788b03047f1e
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - muzzle/musket:fire:toon:basic
       - muzzle/musket:physical:toon:basic
@@ -122,12 +125,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/musket
       style: toon
     renderedHash: 413518e045a94463b040cac12bcdca43aa366017e9da23524ce4b5c495624e6c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/suppressed:physical:toon:basic
     checks:
@@ -153,12 +157,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/suppressed
       style: toon
     renderedHash: c4f56d5f77aabd0a9bda8519da9a84c701accdecf4d1a4386b1d6ca48176ef89
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/sniper_trail:physical:toon:damage
     checks:
@@ -184,12 +189,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/sniper_trail
       style: toon
     renderedHash: 6d989eaf28f4602ee35d4afa24945deb46ecfd72b3667a029b53a5b7cd4eb2f2
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - slash/iaido:physical:toon:damage
       - slash/iaido:lightning:toon:damage
@@ -216,12 +222,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/iaido
       style: toon
     renderedHash: add7c00bf95bea8fd3353f853c4f0e83e90e05c0ce516d2e6dbd3635de613437
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/wave:physical:toon:damage
       - slash/wave:wind:toon:damage
@@ -248,12 +255,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/wave
       style: toon
     renderedHash: 774c02b80c3502c16255ebb344de958f7ce0ad362d3b461943667395fcc33072
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - beam/pillar:holy:toon:basic
     checks:
@@ -279,12 +287,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: beam/pillar
       style: toon
     renderedHash: aaf47bb8fecc2a61dc0090572f815dc74036dcb7702afc66e33cd8f5eb77c3d7
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - death/melt:fire:toon:basic
       - death/melt:poison:toon:basic
@@ -311,11 +320,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: death/melt
       style: toon
     renderedHash: 850fe1af4d886846d48705593cac6839ff5487d683833d2fbdf6e6fb15370749
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
 localFilter: on
 style: toon

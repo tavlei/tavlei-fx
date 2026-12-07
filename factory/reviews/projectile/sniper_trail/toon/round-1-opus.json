@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:19:47.978Z",
+  "critic": "opus",
+  "fxHash": "6d989eaf28f4602ee35d4afa24945deb46ecfd72b3667a029b53a5b7cd4eb2f2",
+  "key": {
+    "id": "projectile/sniper_trail",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/sniper_trail",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "A long outlined tracer with a bright 4-point flash in frame 3 and sparks in frames 4-5 reads on both sheets. The trail cools from gold to blue-grey and breaks into small outlined puffs that shrink in frames 7-12; the tiny sparks in frame 6 are minor.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

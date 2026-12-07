@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:19:44.726Z",
+  "critic": "opus",
+  "fxHash": "c4f56d5f77aabd0a9bda8519da9a84c701accdecf4d1a4386b1d6ca48176ef89",
+  "key": {
+    "id": "muzzle/suppressed",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/suppressed",
+    "fixes": [
+      {
+        "change": "The flash in frames 1-3 is a tiny sliver and a small orange burst, about a tenth of the frame; make the frame 2 flash a bold small star or cone at least twice the size, with a near-white core and a dark outline, still smaller than the musket's.",
+        "criterion": "readability",
+        "layer": "flash"
+      },
+      {
+        "change": "The smoke puff in frames 4-9 is a mid grey with no outline and on the light sheet frames 10-12 fade to a near-invisible ghost; give it 2 flat bands and a dark outline, and shrink it out over frames 9-11.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Frames 10-12 a single small puff sits nearly unchanged for three frames; end it with a scale-down to zero by frame 11.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.5,
+    "notes": "The effect is very small: a sliver and a small burst in frames 1-3, then a soft grey puff (frames 4-9) with no outline. On the light sheet the puff fades to a ghost in frames 10-12 and a lone static puff lingers.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

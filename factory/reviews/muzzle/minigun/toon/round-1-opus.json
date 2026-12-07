@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:19:41.363Z",
+  "critic": "opus",
+  "fxHash": "3eab253a1b27a8adbd1e1f11370d04ef606058e9d4c1b4310942102baa04c3d2",
+  "key": {
+    "id": "muzzle/minigun",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/minigun",
+    "fixes": [
+      {
+        "change": "Loop seam: frame 12 has a large smoke ring and an 8-point flash, frame 1 a small 4-point flash with less smoke (coverage drops by about a third); keep the smoke puff count and size steady across frames 11-12-1-2 by staggering spawns.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "The smoke behind the flash (frames 1-12) is soft overlapping grey translucent blobs that read muddy on the dark sheet; use 2 flat bands (warm grey and dark grey) with a dark outline, alpha, no soft edges.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Only flash, a short tracer and a few orange flecks; add 2-4 small ejected sparks or brass casings per shot on twos so the minigun reads as rapid fire.",
+        "criterion": "layering_richness",
+        "layer": "sparks / casings"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "The alternating 4-point and 8-point flashes with a short tracer read as rapid fire on both sheets (frames 1-12). The smoke is soft grey overlapping blobs, muddy on dark, and frame 1 drops to a smaller flash and less smoke than frame 12.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

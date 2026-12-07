@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:19:39.668Z",
+  "critic": "opus",
+  "fxHash": "850fe1af4d886846d48705593cac6839ff5487d683833d2fbdf6e6fb15370749",
+  "key": {
+    "id": "death/melt",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/melt",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "An outlined figure flashes in frames 2-3, sags into a lobed puddle in frames 4-9 and breaks into small puffs in frames 10-12, a clear melt with good order on both sheets. The grey fume puffs in frames 8-11 are slightly soft and translucent, and frame 12 leaves a faint puff.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
