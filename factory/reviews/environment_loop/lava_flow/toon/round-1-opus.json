@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:00:17.416Z",
+  "critic": "opus",
+  "fxHash": "afa0b1282590c096ccc48d5da0c9a5504185411563c5ef0a5c56d18d9f95f31f",
+  "key": {
+    "id": "environment_loop/lava_flow",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/lava_flow",
+    "fixes": [
+      {
+        "change": "Scroll the crust pattern steadily along the flow direction; now the whole strip flashes bright on f2, f5, f8, f11 and dims between, so it strobes in place instead of flowing",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Break the three identical lens bulges (f1-f12) into an uneven channel with varied widths and a ragged edge, so the repeat is not visible",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Move the ground glow up under the strip or drop the strip onto the ground; the glow sits about a strip-height below (f1-f12), so the flow floats",
+        "criterion": "technical",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "The strip is three identical lens-shaped bulges side by side (f1-f12), reads as a chain of sausages or leaves, and the ground glow sits well below it so it floats. Motion is a brightness flicker on f2, f5, f8 and f11, not a flow; the light bg holds up.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
