@@ -754994,7 +754994,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 3,
-            "time": 1.2
+            "time": 4.4
           }
         ],
         "collision": {
@@ -755090,7 +755090,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 6,
-            "time": 1.6
+            "time": 4.9
           }
         ],
         "collision": {
@@ -755185,8 +755185,8 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [
           {
-            "count": 8,
-            "time": 2
+            "count": 9,
+            "time": 5.4
           }
         ],
         "collision": {
@@ -755228,7 +755228,7 @@ export const effects: Record<string, unknown> = {
           4
         ],
         "loop": true,
-        "maxParticles": 10,
+        "maxParticles": 11,
         "phase": "loop",
         "rate": 0,
         "render": {
@@ -755281,8 +755281,8 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [
           {
-            "count": 6,
-            "time": 2.4
+            "count": 11,
+            "time": 5.9
           }
         ],
         "collision": {
@@ -755324,7 +755324,7 @@ export const effects: Record<string, unknown> = {
           4
         ],
         "loop": true,
-        "maxParticles": 8,
+        "maxParticles": 13,
         "phase": "loop",
         "rate": 0,
         "render": {
@@ -755377,8 +755377,8 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [
           {
-            "count": 3,
-            "time": 2.8
+            "count": 9,
+            "time": 6.4
           }
         ],
         "collision": {
@@ -755420,103 +755420,7 @@ export const effects: Record<string, unknown> = {
           4
         ],
         "loop": true,
-        "maxParticles": 5,
-        "phase": "loop",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "material": "near",
-          "mode": "stretched",
-          "stretch": 4,
-          "texture": "soft_circle"
-        },
-        "shape": {
-          "radius": 3.3,
-          "type": "sphere"
-        },
-        "size": [
-          0.5,
-          0.7
-        ],
-        "sizeOverLifetime": [
-          [
-            0,
-            0
-          ],
-          [
-            0.07352941176470588,
-            0
-          ],
-          [
-            0.07452941176470589,
-            0.75
-          ],
-          [
-            0.6,
-            1
-          ],
-          [
-            1,
-            1.2
-          ]
-        ],
-        "space": "world",
-        "speed": 0,
-        "velocity": [
-          0.275,
-          -20,
-          0
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 3,
-            "time": 5.2
-          }
-        ],
-        "collision": {
-          "bounce": 0,
-          "dampen": 0,
-          "lifetimeLoss": 0,
-          "plane": "ground"
-        },
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0.07352941176470588
-          },
-          {
-            "a": 0.3,
-            "color": "#ffffff",
-            "t": 0.3735294117647059
-          },
-          {
-            "a": 0.28,
-            "color": "#ffffff",
-            "t": 0.6
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "swell_1_0",
-        "lifetime": [
-          3.4,
-          4
-        ],
-        "loop": true,
-        "maxParticles": 5,
+        "maxParticles": 11,
         "phase": "loop",
         "rate": 0,
         "render": {
@@ -755570,7 +755474,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 6,
-            "time": 5.6000000000000005
+            "time": 6.9
           }
         ],
         "collision": {
@@ -755606,199 +755510,7 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "swell_1_1",
-        "lifetime": [
-          3.4,
-          4
-        ],
-        "loop": true,
-        "maxParticles": 8,
-        "phase": "loop",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "material": "near",
-          "mode": "stretched",
-          "stretch": 4,
-          "texture": "soft_circle"
-        },
-        "shape": {
-          "radius": 3.3,
-          "type": "sphere"
-        },
-        "size": [
-          0.5,
-          0.7
-        ],
-        "sizeOverLifetime": [
-          [
-            0,
-            0
-          ],
-          [
-            0.07352941176470588,
-            0
-          ],
-          [
-            0.07452941176470589,
-            0.75
-          ],
-          [
-            0.6,
-            1
-          ],
-          [
-            1,
-            1.2
-          ]
-        ],
-        "space": "world",
-        "speed": 0,
-        "velocity": [
-          0.275,
-          -20,
-          0
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 8,
-            "time": 6
-          }
-        ],
-        "collision": {
-          "bounce": 0,
-          "dampen": 0,
-          "lifetimeLoss": 0,
-          "plane": "ground"
-        },
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0.07352941176470588
-          },
-          {
-            "a": 0.3,
-            "color": "#ffffff",
-            "t": 0.3735294117647059
-          },
-          {
-            "a": 0.28,
-            "color": "#ffffff",
-            "t": 0.6
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "swell_1_2",
-        "lifetime": [
-          3.4,
-          4
-        ],
-        "loop": true,
-        "maxParticles": 10,
-        "phase": "loop",
-        "rate": 0,
-        "render": {
-          "blend": "alpha",
-          "intensity": 1,
-          "material": "near",
-          "mode": "stretched",
-          "stretch": 4,
-          "texture": "soft_circle"
-        },
-        "shape": {
-          "radius": 3.3,
-          "type": "sphere"
-        },
-        "size": [
-          0.5,
-          0.7
-        ],
-        "sizeOverLifetime": [
-          [
-            0,
-            0
-          ],
-          [
-            0.07352941176470588,
-            0
-          ],
-          [
-            0.07452941176470589,
-            0.75
-          ],
-          [
-            0.6,
-            1
-          ],
-          [
-            1,
-            1.2
-          ]
-        ],
-        "space": "world",
-        "speed": 0,
-        "velocity": [
-          0.275,
-          -20,
-          0
-        ]
-      },
-      {
-        "anchor": "source",
-        "bursts": [
-          {
-            "count": 6,
-            "time": 6.4
-          }
-        ],
-        "collision": {
-          "bounce": 0,
-          "dampen": 0,
-          "lifetimeLoss": 0,
-          "plane": "ground"
-        },
-        "colorOverLifetime": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0.07352941176470588
-          },
-          {
-            "a": 0.3,
-            "color": "#ffffff",
-            "t": 0.3735294117647059
-          },
-          {
-            "a": 0.28,
-            "color": "#ffffff",
-            "t": 0.6
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "id": "swell_1_3",
+        "id": "swell_0_5",
         "lifetime": [
           3.4,
           4
@@ -755858,7 +755570,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 3,
-            "time": 6.800000000000001
+            "time": 7.4
           }
         ],
         "collision": {
@@ -755894,7 +755606,7 @@ export const effects: Record<string, unknown> = {
             "t": 1
           }
         ],
-        "id": "swell_1_4",
+        "id": "swell_0_6",
         "lifetime": [
           3.4,
           4
@@ -755945,6 +755657,964 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "velocity": [
           0.275,
+          -20,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0,
+          "dampen": 0,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.3472222222222222
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.3672222222222222
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "skin_in0",
+        "lifetime": [
+          0.72,
+          0.9872934324343463
+        ],
+        "loop": true,
+        "maxParticles": 76,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "near",
+          "mode": "stretched",
+          "stretch": 24,
+          "texture": "soft_circle"
+        },
+        "rotation": [
+          -8,
+          8
+        ],
+        "shape": {
+          "radius": 3.4,
+          "type": "sphere"
+        },
+        "size": [
+          0.22,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.3472222222222222,
+            0
+          ],
+          [
+            0.3482222222222222,
+            0.95
+          ],
+          [
+            1,
+            1.15
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          0.198,
+          -20,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 2,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0,
+          "dampen": 0,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.2532175255978163
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.2732175255978163
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "skin_in1",
+        "lifetime": [
+          0.9872934324343463,
+          1.353817113511102
+        ],
+        "loop": true,
+        "maxParticles": 76,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "near",
+          "mode": "stretched",
+          "stretch": 24,
+          "texture": "soft_circle"
+        },
+        "rotation": [
+          -8,
+          8
+        ],
+        "shape": {
+          "radius": 3.4,
+          "type": "sphere"
+        },
+        "size": [
+          0.22,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.2532175255978163,
+            0
+          ],
+          [
+            0.2542175255978163,
+            0.95
+          ],
+          [
+            1,
+            1.15
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          0.198,
+          -20,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 3,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0,
+          "dampen": 0,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.18466305197725652
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.2046630519772565
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "skin_in2",
+        "lifetime": [
+          1.353817113511102,
+          1.8564093678982425
+        ],
+        "loop": true,
+        "maxParticles": 76,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "near",
+          "mode": "stretched",
+          "stretch": 24,
+          "texture": "soft_circle"
+        },
+        "rotation": [
+          -8,
+          8
+        ],
+        "shape": {
+          "radius": 3.4,
+          "type": "sphere"
+        },
+        "size": [
+          0.22,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.18466305197725652,
+            0
+          ],
+          [
+            0.18566305197725652,
+            0.95
+          ],
+          [
+            1,
+            1.15
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          0.198,
+          -20,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 3,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0,
+          "dampen": 0,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.13466857274214292
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.1546685727421429
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "skin_in3",
+        "lifetime": [
+          1.8564093678982425,
+          2.545584412271571
+        ],
+        "loop": true,
+        "maxParticles": 76,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "near",
+          "mode": "stretched",
+          "stretch": 24,
+          "texture": "soft_circle"
+        },
+        "rotation": [
+          -8,
+          8
+        ],
+        "shape": {
+          "radius": 3.4,
+          "type": "sphere"
+        },
+        "size": [
+          0.22,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.13466857274214292,
+            0
+          ],
+          [
+            0.13566857274214292,
+            0.95
+          ],
+          [
+            1,
+            1.15
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          0.198,
+          -20,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 5,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0,
+          "dampen": 0,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.09820927516479827
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.11820927516479827
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "skin_in4",
+        "lifetime": [
+          2.545584412271571,
+          3.4906094054763437
+        ],
+        "loop": true,
+        "maxParticles": 76,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "near",
+          "mode": "stretched",
+          "stretch": 24,
+          "texture": "soft_circle"
+        },
+        "rotation": [
+          -8,
+          8
+        ],
+        "shape": {
+          "radius": 3.4,
+          "type": "sphere"
+        },
+        "size": [
+          0.22,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.09820927516479827,
+            0
+          ],
+          [
+            0.09920927516479827,
+            0.95
+          ],
+          [
+            1,
+            1.15
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          0.198,
+          -20,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 6,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0,
+          "dampen": 0,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.07162073178619764
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.09162073178619765
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "skin_in5",
+        "lifetime": [
+          3.4906094054763437,
+          4.78646630725049
+        ],
+        "loop": true,
+        "maxParticles": 76,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "near",
+          "mode": "stretched",
+          "stretch": 24,
+          "texture": "soft_circle"
+        },
+        "rotation": [
+          -8,
+          8
+        ],
+        "shape": {
+          "radius": 3.4,
+          "type": "sphere"
+        },
+        "size": [
+          0.22,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.07162073178619764,
+            0
+          ],
+          [
+            0.07262073178619764,
+            0.95
+          ],
+          [
+            1,
+            1.15
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          0.198,
+          -20,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 9,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0,
+          "dampen": 0,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.0522305985150888
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.0722305985150888
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "skin_in6",
+        "lifetime": [
+          4.78646630725049,
+          6.563398263495398
+        ],
+        "loop": true,
+        "maxParticles": 76,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "near",
+          "mode": "stretched",
+          "stretch": 24,
+          "texture": "soft_circle"
+        },
+        "rotation": [
+          -8,
+          8
+        ],
+        "shape": {
+          "radius": 3.4,
+          "type": "sphere"
+        },
+        "size": [
+          0.22,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.0522305985150888,
+            0
+          ],
+          [
+            0.0532305985150888,
+            0.95
+          ],
+          [
+            1,
+            1.15
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          0.198,
+          -20,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 12,
+            "time": 0
+          }
+        ],
+        "collision": {
+          "bounce": 0,
+          "dampen": 0,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.03809002439947324
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.058090024399473236
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "skin_in7",
+        "lifetime": [
+          6.563398263495398,
+          9
+        ],
+        "loop": true,
+        "maxParticles": 76,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "near",
+          "mode": "stretched",
+          "stretch": 24,
+          "texture": "soft_circle"
+        },
+        "rotation": [
+          -8,
+          8
+        ],
+        "shape": {
+          "radius": 3.4,
+          "type": "sphere"
+        },
+        "size": [
+          0.22,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.03809002439947324,
+            0
+          ],
+          [
+            0.03909002439947324,
+            0.95
+          ],
+          [
+            1,
+            1.15
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          0.198,
+          -20,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "collision": {
+          "bounce": 0,
+          "dampen": 0,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.03
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.28
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "skin",
+        "lifetime": [
+          7.6499999999999995,
+          9
+        ],
+        "loop": true,
+        "maxParticles": 76,
+        "phase": "loop",
+        "rate": 5,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "near",
+          "mode": "stretched",
+          "stretch": 24,
+          "texture": "soft_circle"
+        },
+        "rotation": [
+          -8,
+          8
+        ],
+        "shape": {
+          "radius": 3.4,
+          "type": "sphere"
+        },
+        "size": [
+          0.22,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.03,
+            0
+          ],
+          [
+            0.031,
+            0.8
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            1.15
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          0.198,
+          -20,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [],
+        "collision": {
+          "bounce": 0,
+          "dampen": 0,
+          "lifetimeLoss": 0,
+          "plane": "ground"
+        },
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0.03
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.28
+          },
+          {
+            "a": 0.32,
+            "color": "#ffffff",
+            "t": 0.7
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "skin_out",
+        "lifetime": [
+          7.6499999999999995,
+          9
+        ],
+        "loop": false,
+        "maxParticles": 76,
+        "phase": "outro",
+        "rate": 5,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "material": "near",
+          "mode": "stretched",
+          "stretch": 24,
+          "texture": "soft_circle"
+        },
+        "rotation": [
+          -8,
+          8
+        ],
+        "shape": {
+          "radius": 3.4,
+          "type": "sphere"
+        },
+        "size": [
+          0.22,
+          0.3
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.03,
+            0
+          ],
+          [
+            0.031,
+            0.8
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            1.15
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "velocity": [
+          0.198,
           -20,
           0
         ]
@@ -757054,17 +757724,7 @@ export const effects: Record<string, unknown> = {
               0.03,
               0.01
             ],
-            "strength": 0.2
-          },
-          {
-            "node": "noise",
-            "octaves": 3,
-            "scale": 0.8,
-            "scroll": [
-              0.02,
-              0.01
-            ],
-            "seed": 11
+            "strength": 0.22
           },
           {
             "gradient": [
@@ -757096,13 +757756,6 @@ export const effects: Record<string, unknown> = {
             ],
             "input": "alpha",
             "node": "ramp"
-          },
-          {
-            "edge": 0.35,
-            "edgeColor": "#6a768c",
-            "from": 0.05,
-            "node": "dissolve",
-            "to": 0.3
           },
           {
             "distance": 1,

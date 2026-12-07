@@ -2,8 +2,9 @@
 // floor at many depths (spawned in a wide volume, dropped to the ground in a blink while hidden, then drifting sideways);
 // a few thin wisps drift along their tops (horizontal only, no rising streaks); a far veil of long rolls reaches the top
 // of the view. Depth: three tones and speeds, far veil lighter and slowest (0.3x wind), mid sheets mid (0.7x), near
-// billows deepest slate and fastest (1.6x). Rhythm: twice per loop period a
-// rolling swell of extra banks thickens the fog and thins out again, so the loop breathes instead of standing still.
+// billows deepest slate and fastest (1.6x). Rhythm: once per loop period a slow
+// rolling swell of extra banks thickens the fog over 3 s and thins out again (timed to be gone at the seam frames),
+// so the loop breathes. A thin skin of long flat strands lies on the floor itself.
 // Value: every vapour sprite takes its colour from its own coverage (material ramp on alpha): a dark slate core
 // (#2c3444) where it is dense, lighter slate toward its thin edges (#4e5a70), so the banks have a shadowed body and
 // bright rims on dark and light ground alike. A slow warp gives every bank a ragged edge, never discs or rings.
@@ -54,8 +55,8 @@ const END = LOOP_END + 1;
 /** Wind (m/s, to the right) of the banks; the far veil is slower, the near drift faster. */
 const WIND = 0.22;
 /** Rolling swells: centres within the loop period (s) and the burst counts of one swell, rising then falling. */
-const SWELLS = [1.2, 5.2];
-const SWELL: [number, number][] = [[0, 3], [0.4, 6], [0.8, 8], [1.2, 6], [1.6, 3]];
+const SWELLS = [4.4];
+const SWELL: [number, number][] = [[0, 3], [0.5, 6], [1, 9], [1.5, 11], [2, 9], [2.5, 6], [3, 3]];
 const SWELL_LIFE = 4;
 /** Drop to the floor, hidden. The ground test looks one step ahead and stops a particle where it stands, so a slow
  * drop lands the banks within a step (about 0.3 m) of the floor wherever they spawned in x and z. */
@@ -126,8 +127,10 @@ const emitters: Emitter[] = [
   ...both(fog('drift', { rate: 2.4, life: 8, size: [0.55, 0.75], radius: 3.3, color: W, a: 0.2, v: [WIND * 1.6, DROP, 0], stretch: 9, collide: true, material: 'near' })),
   // Ground layer: a thin low blanket on the floor, mid speed.
   ...both(fog('bank', { rate: 4, life: 10, size: [0.45, 0.6], radius: 3.3, color: W, a: 0.3, v: [WIND, DROP, 0], stretch: 14, collide: true, material: 'near' })),
-  // Rolling swells: the low fog thickens and thins twice per period.
+  // Rolling swell: the low fog slowly thickens and thins once per period.
   ...SWELLS.flatMap(swell),
+  // Ground skin: a very thin layer of long flat strands lying on the floor itself.
+  ...both(fog('skin', { rate: 5, life: 9, size: [0.22, 0.3], radius: 3.4, color: W, a: 0.32, v: [WIND * 0.9, DROP, 0], stretch: 24, collide: true, material: 'near' })),
   // Wisps: a few thin pale strands that lift off the floor as they drift.
   ...both(fog('wisp', { rate: 2, life: 9, size: [0.25, 0.38], radius: 3.1, color: W, a: 0.2, v: [WIND * 1.4, DROP, 0], stretch: 4, collide: true, material: 'wisp' })),
 ];
@@ -154,13 +157,11 @@ export default defineEffect({
       { node: 'ramp', input: 'alpha', gradient: FOG_RAMP },
       { node: 'soft', distance: 1 },
     ] },
-    // Sheets: the vapour warped and eroded by a slow noise, thinning out as it ages (ragged holes, never a flat
-    // card), on the same slate ramp.
+    // Sheets: the vapour warped by a slow wide distortion (ragged, never a flat card), on the mid slate ramp. No noise
+    // erosion: its tiny leftover islands showed as dark pinpoint specks.
     sheet: { nodes: [
-      { node: 'distortion', strength: 0.2, scale: 0.7, scroll: [0.03, 0.01] },
-      { node: 'noise', scale: 0.8, scroll: [0.02, 0.01], octaves: 3, seed: 11 },
+      { node: 'distortion', strength: 0.22, scale: 0.7, scroll: [0.03, 0.01] },
       { node: 'ramp', input: 'alpha', gradient: FOG_RAMP },
-      { node: 'dissolve', from: 0.05, to: 0.3, edge: 0.35, edgeColor: '#6a768c' },
       { node: 'soft', distance: 1 },
     ] },
     // Far: a slow warp on the lighter, flatter ramp.

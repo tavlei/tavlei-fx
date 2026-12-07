@@ -179,13 +179,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.674, coverageRatio 0.905, histDistance 0.127
+      - detail: gridIou 0.819, coverageRatio 0.963, histDistance 0.010
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_11.png: coverage 28.98% on light vs 35.25% on dark (need >=
+      - detail: "peak frame_11.png: coverage 28.85% on light vs 37.41% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -193,9 +193,9 @@ jobs:
     key:
       id: weather/fog
       style: realistic
-    renderedHash: f35e9f797ba358a47664b1387d7b4bae7ecc14c339cd2049b7f39e690ab00e90
+    renderedHash: 45b2b40a8cfd43a5020d2100be5c4bc74671c50ac6c53be1102bbeaaa9569006
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - status/wet:water:realistic:basic
     checks:
