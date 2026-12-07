@@ -39,6 +39,11 @@ const T_HOLD = ANT + REL;
 const T_DIS = T_HOLD + HOLD;
 const STEP = 1 / 12;
 
+/** Dissipation steps `[start, core width, strand width]`: the beam collapses to a hairline over three frames. */
+const OFF: [t0: number, core: number, strand: number][] = [[0, 0.8, 0.7], [0.12, 0.55, 0.48], [0.24, 0.32, 0.28], [0.34, 0.14, 0.12]];
+const OFF_END = 0.42;
+const offLife = (i: number) => (i + 1 < OFF.length ? OFF[i + 1]![0] : OFF_END) - OFF[i]![0] + 0.01;
+
 const STRIPES = (w: 'wide' | 'thin') => ({ file: `textures/procedural/whirl_${w}_up.png` });
 /** The stripe sheets: 64 frames shift the helix by one stripe period; 96 fps makes it flow toward the target. */
 const turning = { cols: 8, rows: 8, mode: 'fps' as const, fps: 96, startFrame: 0 };
@@ -58,8 +63,8 @@ const STRANDS: Strand[] = [
   { id: 'strand', kind: 'wide', scale: 1, far: false, order: 4 },
   { id: 'strand_streak', kind: 'thin', scale: 1.02, far: false, order: 4 },
 ];
-const strandRender = (s: Strand, k: number, h: number): Emitter['render'] => ({
-  mode: 'mesh', mesh: tube(SR0 * s.scale * k, SR1 * s.scale * k, h), texture: STRIPES(s.kind), blend: 'alpha', intensity: 1,
+const strandRender = (s: Strand, k: number, h: number, tip = 1): Emitter['render'] => ({
+  mode: 'mesh', mesh: tube(SR0 * s.scale * k, SR1 * s.scale * k * tip, h), texture: STRIPES(s.kind), blend: 'alpha', intensity: 1,
   cull: s.far ? 'front' : 'back', order: s.order,
 });
 /** Release: the helix reaches out in four snaps, wound fat, each stage held one step. */
@@ -68,38 +73,40 @@ const strandLayers = (s: Strand): Layer[] => [
   ...REACH.map(([len, fat], i): Layer => ({
     id: `${s.id}_reach${i}`, phase: 'release', ...along, ...one, maxParticles: 1,
     lifetime: REL / REACH.length + 0.01, size: 1, bursts: [{ time: (i * REL) / REACH.length, count: 1 }],
-    textureSheet: turning, render: strandRender(s, fat, SPAN * len),
+    // The reaching head tapers in, so it ends on the core's rounded tip instead of a flat cut.
+    textureSheet: turning, render: strandRender(s, fat, SPAN * len, i < REACH.length - 1 ? 0.55 : 1),
   })),
   {
     id: s.id, phase: 'hold', ...along, ...one, maxParticles: 1,
     lifetime: HOLD + 0.02, size: 1, bursts: [{ time: 0, count: 1 }], textureSheet: turning, render: strandRender(s, 1, SPAN),
   },
-  {
-    // Dissipation: the strands unwind thin and vanish.
-    id: `${s.id}_off`, phase: 'dissipation', ...along, ...one, maxParticles: 1,
-    lifetime: 0.22, size: 1, bursts: [{ time: 0, count: 1 }], textureSheet: turning, render: strandRender(s, 0.55, SPAN),
-    sizeOverLifetime: [[0, 1], [0.5, 1], [0.51, 0.75], [1, 0.75]],
-  },
+  // Dissipation: the strands unwind thinner step by step and vanish.
+  ...OFF.map(([t0, , k], i): Layer => ({
+    id: `${s.id}_off${i}`, phase: 'dissipation', ...along, ...one, maxParticles: 1,
+    lifetime: offLife(i), size: 1, bursts: [{ time: t0, count: 1 }], textureSheet: turning, render: strandRender(s, k, SPAN),
+  })),
 ];
 
 /** One band of the core: snaps on fat, holds with a stepped on-twos flicker, cuts out (outer band first). */
 const coreBand = (id: string, r: number, order: number): Layer[] => [
-  {
-    id: `${id}_snap`, phase: 'release', ...along, ...one, maxParticles: 1,
-    lifetime: REL + 0.01, size: 1, bursts: [{ time: 0, count: 1 }],
-    sizeOverLifetime: [[0, 0.3], [0.5, 0.7], [1, 1]],
-    render: { mode: 'mesh', mesh: tube(r * 1.6, r * 1.6, CORE_SPAN), texture: 'disc', blend: 'alpha', intensity: 1, order },
-  },
+  // Release: the core reaches with the strands and pokes a little past their end, so the head reads as a stepped
+  // rounded cap (the disc mask rounds its tip) instead of a flat cut.
+  ...REACH.map(([len], i): Layer => ({
+    id: `${id}_snap${i}`, phase: 'release', ...along, ...one, maxParticles: 1,
+    lifetime: REL / REACH.length + 0.01, size: 1, bursts: [{ time: (i * REL) / REACH.length, count: 1 }],
+    render: { mode: 'mesh', mesh: tube(r * 1.6, r * 1.6, SPAN * len + (CORE_SPAN - SPAN)), texture: 'disc', blend: 'alpha', intensity: 1, order },
+  })),
   {
     id, phase: 'hold', ...along, ...one, loop: true, maxParticles: 4,
     lifetime: STEP + 0.01, size: [0.9, 1.06], rate: 12, bursts: [{ time: 0, count: 1 }],
     render: { mode: 'mesh', mesh: tube(r, r, CORE_SPAN, 24), texture: 'disc', blend: 'alpha', intensity: 1, order },
   },
-  {
-    id: `${id}_off`, phase: 'dissipation', ...along, ...one, maxParticles: 1,
-    lifetime: 0.3 - (order - 1) * 0.08, size: 1, bursts: [{ time: 0, count: 1 }],
-    render: { mode: 'mesh', mesh: tube(r * 0.6, r * 0.6, CORE_SPAN, 24), texture: 'disc', blend: 'alpha', intensity: 1, order },
-  },
+  // Dissipation: all bands thin together (the heart stays the brightest), ending at the ring centre, no needle.
+  ...OFF.map(([t0, k], i): Layer => ({
+    id: `${id}_off${i}`, phase: 'dissipation', ...along, ...one, maxParticles: 1,
+    lifetime: offLife(i), size: 1, bursts: [{ time: t0, count: 1 }],
+    render: { mode: 'mesh', mesh: tube(r * k, r * k, SPAN, 24), texture: 'disc', blend: 'alpha', intensity: 1, order },
+  })),
 ];
 
 /** Concentric discs on twos (outline, body, heart): the orb at the source or the end point. */
@@ -169,10 +176,12 @@ const layers: Layer[] = [
     sizeOverLifetime: [[0, 1.2], [0.5, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 6 },
   },
-  // Dissipation: the end point's last ring and a few sparkles fade.
+  // Dissipation: the hand and end orbs shrink away, the end point's last ring shrinks in, a few sparkles fade.
+  ...orb('hand_off', 'dissipation', 'source', 0.42, false, 0.3, [[0, 1], [0.4, 0.7], [0.75, 0.4], [1, 0.15]]),
+  ...orb('hit_off', 'dissipation', 'target', 0.5, false, 0.4, [[0, 1], [0.5, 0.65], [1, 0.15]]),
   {
     id: 'last_ring', phase: 'dissipation', anchor: 'target', ...one, maxParticles: 1,
-    lifetime: 0.36, size: 1.2, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: [[0, 0.4], [0.4, 1], [1, 1.15]],
+    lifetime: 0.44, size: 1.2, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: [[0, 0.6], [0.25, 1], [0.6, 0.7], [1, 0.2]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 5 },
   },
   {
@@ -198,13 +207,15 @@ const look = (p: Palette): Record<string, Gradient> => {
     ['heart', flat(p[4])],
     ['charge_back', flat(p[1])], ['charge_core', flat(p[4])], ['charge', flat(p[3])],
     ['grip_back', flat(p[1])], ['grip_core', flat(p[4])], ['grip', flat(p[3])],
+    ['hand_off_back', flat(p[1])], ['hand_off_core', flat(p[4])], ['hand_off', flat(p[2])],
+    ['hit_off_back', flat(p[1])], ['hit_off_core', flat(p[4])], ['hit_off', flat(p[2])],
     ['hand_back', flat(p[1])], ['hand_core', flat(p[4])], ['hand', flat(p[2])],
     ['hit_back', flat(p[1])], ['hit_core', flat(p[4])], ['hit_rings', bandsAt([[0, p[3], 1], [0.5, p[2], 1], [0.8, p[1], 1]])],
     ['hit_sparkles', bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.65, p[2], 1]])], ['hit', flat(p[2])],
     ['strike_back', bandsAt([[0, p[1], 1], [0.6, p[0], 0.8]])],
     ['strike_sparkles', bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.6, p[2], 1]])],
     ['strike', bandsAt([[0, '#ffffff', 1], [0.35, p[4], 1], [0.7, p[3], 1]])],
-    ['last_ring', bandsAt([[0, p[2], 1], [0.5, p[1], 0.8], [0.8, p[1], 0.45]])],
+    ['last_ring', bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 1]])],
     ['last_sparkles', bandsAt([[0, p[3], 1], [0.5, p[2], 1], [0.8, p[1], 1]])],
   ];
   const ids = layers.map((l) => l.id);

@@ -3,8 +3,8 @@
 // body, a light band, a small near-white core) inside a two-step pale halo that blurs its edge without a smooth
 // gradient. Arcane: a crescent ribbon spins round it in toon steps and sparkle stars twinkle up off it. Water: a flat
 // ripple ring spreads out from it on every beat and droplets bead up and fall back. Idle tier: small, low saturation.
-// Proc (collect): the orb squashes, then zips straight up toward the player as a stretched streak, a hard ring snaps
-// inward where it was, and its motes streak up after it. Numbers are art, tuned by eye on the factory renders; none
+// Proc (collect): the banded orb swells once and settles, a short stretched streak rises off its top edge, a hard ring
+// snaps inward round it, and its motes streak up off it and fade within a frame or two of the orb. Numbers are art, tuned by eye on the factory renders; none
 // is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -55,6 +55,13 @@ const band = (id: string, size: number, color: string, a = 1, order = 0): Emitte
   render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order },
 });
 
+/** Collect: a copy of one orb band that bobs with the loop orb, swells once (the scale pop) and settles back to the
+ * loop orb's own size before it dies, so frame 1 already shows the banded orb with its bright core. */
+const popBand = (id: string, size: number, color: string, order: number): Emitter => ({
+  ...band(id, size, color, 1, order), phase: 'proc', loop: false, maxParticles: 1, lifetime: 0.34, rate: 0,
+  sizeOverLifetime: [[0, 1.1], [0.15, 1.32], [0.45, 1.22], [0.8, 1.04], [1, 1]],
+});
+
 const build = (el: El): Emitter[] => {
   const p = pal(el);
   return [
@@ -92,6 +99,24 @@ const build = (el: El): Emitter[] => {
       sizeOverLifetime: [[0, 0.3], [0.15, 1.3], [0.3, 1], [0.75, 1], [1, 0]],
       render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
     },
+    // Arcane: a few larger stars rise slowly off the orb, so it reads at gameplay distance (still idle-tier pale).
+    {
+      id: 'stars_big', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6,
+      lifetime: [1.1, 1.4], speed: [0.03, 0.08], size: [0.19, 0.23], rate: 2.5, bursts: [{ time: 0, count: 2 }],
+      shape: { type: 'sphere', radius: 0.24 }, space: 'world', velocity: [0, 0.42, 0], rotation: [0, 45],
+      colorOverLifetime: only(el, 'arcane', bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.65, p[2], 0.85], [0.85, p[1], 0.6]])),
+      sizeOverLifetime: [[0, 0.2], [0.12, 1.2], [0.25, 1], [0.7, 0.85], [1, 0]],
+      render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 7 },
+    },
+    // Water: a few larger bubbles rise slowly off the orb (hard rings, light band to body band).
+    {
+      id: 'bubbles', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6,
+      lifetime: [1.1, 1.4], speed: [0.03, 0.08], size: [0.13, 0.16], rate: 2.5, bursts: [{ time: 0, count: 2 }],
+      shape: { type: 'sphere', radius: 0.24 }, space: 'world', velocity: [0, 0.42, 0],
+      colorOverLifetime: only(el, 'water', bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 0.8]])),
+      sizeOverLifetime: [[0, 0.2], [0.12, 1.15], [0.25, 1], [0.8, 0.9], [1, 0]],
+      render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 7 },
+    },
     // Water motes: droplets bead up off the orb and fall back.
     {
       id: 'droplets', phase: 'loop', anchor: 'source', loop: true, maxParticles: 10,
@@ -101,31 +126,27 @@ const build = (el: El): Emitter[] => {
       sizeOverLifetime: [[0, 0.3], [0.12, 1.15], [0.3, 1], [0.8, 1], [1, 0]],
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
     },
-    // Collect: the orb squashes wide for a beat, then is gone (the zip takes over).
-    {
-      id: 'pop', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1,
-      lifetime: 0.1, speed: 0, size: 0.5, rate: 0, bursts: [{ time: 0, count: 1 }],
-      shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
-      sizeOverLifetime: [[0, 1], [0.5, 1.35], [1, 1.1]],
-      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
-    },
-    // Collect: the orb zips straight up toward the player, stretched long (a dark band behind a light one).
+    // Collect: the orb swells once as the same banded orb (rim, body, light band, bright core) and settles back.
+    popBand('pop_rim', 0.5, p[1], 3),
+    popBand('pop_body', 0.42, p[2], 4),
+    popBand('pop_light', 0.27, p[3], 5),
+    popBand('pop_core', 0.12, p[4], 6),
+    // Collect: a short streak rises off the orb top toward the player (a dark band behind a light one), then fades.
     {
       id: 'zip_back', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1,
-      lifetime: 0.22, speed: 0, size: 0.3, rate: 0, bursts: [{ time: 0.08, count: 1 }],
-      shape: { type: 'point' }, space: 'world', velocity: [0, 9, 0],
-      colorOverLifetime: bandsAt([[0, p[2], 1], [0.6, p[1], 1]]),
+      lifetime: 0.3, speed: 0, size: 0.28, rate: 0, bursts: [{ time: 0.1, count: 1 }],
+      shape: { type: 'point' }, space: 'world', velocity: [0, 2.2, 0],
+      colorOverLifetime: bandsAt([[0, p[2], 1], [0.5, p[1], 1], [0.75, p[1], 0.5]]),
       sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0.3]],
-      render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+      render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1, order: 7 },
     },
     {
       id: 'zip', phase: 'proc', anchor: 'source', loop: false, maxParticles: 1,
-      lifetime: 0.22, speed: 0, size: 0.2, rate: 0, bursts: [{ time: 0.08, count: 1 }],
-      shape: { type: 'point' }, space: 'world', velocity: [0, 9, 0],
-      colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
+      lifetime: 0.3, speed: 0, size: 0.18, rate: 0, bursts: [{ time: 0.1, count: 1 }],
+      shape: { type: 'point' }, space: 'world', velocity: [0, 2.2, 0],
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 1], [0.75, p[3], 0.5]]),
       sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0.3]],
-      render: { mode: 'stretched', stretch: 0.04, texture: 'disc', blend: 'alpha', intensity: 1, order: 2 },
+      render: { mode: 'stretched', stretch: 0.04, texture: 'disc', blend: 'alpha', intensity: 1, order: 8 },
     },
     // Collect: a hard ring snaps inward where the orb was.
     {
@@ -139,11 +160,11 @@ const build = (el: El): Emitter[] => {
     // Collect: motes streak up after it and step down in value.
     {
       id: 'streaks', phase: 'proc', anchor: 'source', loop: false, maxParticles: 10,
-      lifetime: [0.3, 0.42], speed: [0.2, 0.6], size: [0.05, 0.08], rate: 0, bursts: [{ time: 0.12, count: 8 }],
-      shape: { type: 'sphere', radius: 0.16 }, space: 'world', velocity: [0, 4.6, 0],
-      colorOverLifetime: bandsAt([[0, p[3], 0], [0.25, p[3], 1], [0.6, p[2], 1]]),
+      lifetime: [0.26, 0.32], speed: [0.1, 0.3], size: [0.05, 0.08], rate: 0, bursts: [{ time: 0.1, count: 8 }],
+      shape: { type: 'sphere', radius: 0.2 }, space: 'world', velocity: [0, 1.5, 0],
+      colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.6, p[2], 1], [0.8, p[2], 0.45]]),
       sizeOverLifetime: [[0, 1], [1, 0.3]],
-      render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+      render: { mode: 'stretched', stretch: 0.08, texture: 'disc', blend: 'alpha', intensity: 1, order: 7 },
     },
   ];
 };

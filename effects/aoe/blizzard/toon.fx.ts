@@ -72,7 +72,7 @@ const layers: Layer[] = [
   {
     ...flat, id: 'frost', phase: 'impact', maxParticles: 1, lifetime: FROM_IMPACT, size: S * 0.62, bursts: [{ time: 0, count: 1 }],
     rotation: 15, sizeOverLifetime: [[0, 0.2], [0.07, 1.08], [0.13, 1], [1, 1]],
-    col: (p) => bandsAt([[0, p[4], 1], [0.08, p[3], 0.9], [atT(T_DIS, FROM_IMPACT, T_IMP), p[2], 0.6], [atT(T_DIS + 0.25, FROM_IMPACT, T_IMP), p[2], 0.25]]),
+    col: (p) => bandsAt([[0, p[4], 1], [0.08, p[3], 0.9], [atT(T_LIN, FROM_IMPACT, T_IMP), p[2], 0.7], [atT(T_DIS + 0.12, FROM_IMPACT, T_IMP), p[2], 0.3]]),
     render: hz('star'),
   },
   {
@@ -84,7 +84,7 @@ const layers: Layer[] = [
   {
     ...flat, id: 'edge', phase: 'telegraph', maxParticles: 1, lifetime: END, size: S, bursts: [{ time: 0, count: 1 }],
     sizeOverLifetime: [[0, 1], [atT(T_IMP, END), 1], [atT(T_IMP + 0.05, END), 1.06], [atT(T_IMP + 0.15, END), 1], [1, 1]],
-    col: (p) => bandsAt([[0, p[2], 1], [atT(T_IMP, END), p[3], 1], [atT(T_DIS, END), p[2], 0.7], [atT(T_DIS + 0.25, END), p[2], 0.35]]),
+    col: (p) => bandsAt([[0, p[2], 1], [atT(T_IMP, END), p[3], 1], [atT(T_IMP + 0.15, END), p[2], 0.9], [atT(T_DIS + 0.12, END), p[1], 0.5]]),
     render: hz('ring_hard'),
   },
   {
@@ -102,10 +102,10 @@ const layers: Layer[] = [
   },
   {
     // Shards jut up across the circle with a scale pop, hold, and shrink away in the dissipation.
-    ...flat, id: 'shards', phase: 'impact', maxParticles: 12, lifetime: [FROM_IMPACT - 0.2, FROM_IMPACT - 0.1], size: [0.4, 0.55],
+    ...flat, id: 'shards', phase: 'impact', maxParticles: 12, lifetime: [FROM_IMPACT - 0.07, FROM_IMPACT - 0.02], size: [0.4, 0.55],
     bursts: [{ time: 0.02, count: 6 }, { time: 0.07, count: 4 }], shape: { type: 'sphere', radius: RAD * 0.7 }, space: 'world',
-    sizeOverLifetime: [[0, 0], [0.04, 1.25], [0.09, 1], [(T_DIS - T_IMP) / FROM_IMPACT, 1], [(T_DIS - T_IMP + 0.25) / FROM_IMPACT, 0.4], [1, 0]],
-    col: (p) => bandsAt([[0, p[4], 1], [0.06, p[3], 1]]), render: { mode: 'billboard', texture: SHARD, blend: 'alpha', intensity: 1, order: 2 },
+    sizeOverLifetime: [[0, 0], [0.04, 1.25], [0.09, 1], [0.72, 1], [0.8, 0.82], [0.88, 0.6], [0.95, 0.38], [1, 0.2]],
+    col: (p) => bandsAt([[0, p[4], 1], [0.06, p[3], 1], [0.82, p[2], 1], [0.92, p[2], 0.6]]), render: { mode: 'billboard', texture: SHARD, blend: 'alpha', intensity: 1, order: 2 },
   },
   // The swirl: flat crescent gusts whip round the circle and rise, each at its own angle, on twos (a burst at the
   // impact, then a steady stream through the linger): outer gusts in the mid band, inner ones lighter.
@@ -114,8 +114,8 @@ const layers: Layer[] = [
   gust('gusts_in', 'linger', RAD * 0.95, 6, 1, true, (p) => bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),
   {
     // Linger: outlined snowflakes swirl up through the gusts.
-    ...flat, id: 'flakes', phase: 'linger', loop: true, maxParticles: 40, lifetime: [0.55, 0.75], size: [0.18, 0.26], rate: 40,
-    bursts: [{ time: 0, count: 10 }], shape: { type: 'sphere', radius: RAD * 0.68 }, space: 'world', velocity: [0.3, 1.1, 0],
+    ...flat, id: 'flakes', phase: 'linger', loop: true, maxParticles: 16, lifetime: [0.55, 0.75], size: [0.26, 0.34], rate: 16,
+    bursts: [{ time: 0, count: 4 }], shape: { type: 'sphere', radius: RAD * 0.9 }, space: 'world', velocity: [0.3, 1.4, 0],
     rotation: [0, 360], noise: { strength: 1.0, frequency: 0.7, scrollSpeed: 0.8, octaves: 1 },
     sizeOverLifetime: [[0, 0], [0.12, 1.2], [0.25, 1], [0.8, 1], [1, 0]],
     col: (p) => bandsAt([[0, p[4], 1], [0.3, p[3], 1]]), render: { mode: 'billboard', texture: FLAKE, blend: 'alpha', intensity: 1, order: 3 },
