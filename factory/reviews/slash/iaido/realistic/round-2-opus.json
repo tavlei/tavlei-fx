@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T04:11:52.682Z",
+  "critic": "opus",
+  "fxHash": "8a84acce99733399071b4ddf5e981e92f4feaf0ce368476c817fb09706658c99",
+  "key": {
+    "id": "slash/iaido",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/iaido",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-1 fix holds: draw strokes in frames 2-3 now carry a dark edge and read on the light sheet; frame 1 is still a hairline but it is the first sliver of the draw. Frame 4 cut has a blurred core with a dark wake on light; streaked dust drifts and fades frames 5-10, chips fall under gravity frames 8-11.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

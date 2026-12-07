@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:22:10.027Z",
+  "critic": "opus",
+  "fxHash": "46d6ef29d773ee126cd8b8dc88d99391715a5c0d11c0f1eb88dcc14af37e621e",
+  "key": {
+    "id": "slash/overhead",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/overhead",
+    "fixes": [
+      {
+        "change": "Frames 2-3: the smear is still a full crescent (crescent moon) with a filled body on light; keep only a tapered bright leading edge and noise-erode the body from the tail.",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Frame 2: the contact flash is a 4-point white star; replace with a soft flash stretched along the blade.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "Frames 9-11 on light: the dust shows white speckle holes; use a smoother eroded dust texture.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Frames 4-12 the dust and chips after impact read well. Frames 2-3 the smear is still a crescent-moon shape, frame 2 contact flash is a 4-point star, and on light (frames 9-11) the dust shows white speckle holes.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

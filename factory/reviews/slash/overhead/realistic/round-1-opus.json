@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T01:57:04.867Z",
+  "critic": "opus",
+  "fxHash": "c0557a72931e02263a17c78608fadd9d5b7b31acc2e045d3209627b3cea06b1d",
+  "key": {
+    "id": "slash/overhead",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/overhead",
+    "fixes": [
+      {
+        "change": "Frames 1-3: the blade streak is a straight thin line that reads as a falling meteor; make it one tapered, slightly curved stroke with width and a fade from the tail.",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Frame 2: the contact burst is a round fire disc with a dark rim on light; replace with a flash stretched along the ground plane plus a dirt spray.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "Frames 5-10: the smoke is a stacked column of round puffs (snowman shape) and frames 5-7 chips hang still; use one eroded dust plume and give debris gravity.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "Frames 1-3 the slash is a straight line ending in a round fire ball at frame 2, which reads as a meteor strike, not an overhead cut. Frames 5-10 the smoke is a stack of round puffs, and frames 5-7 chips hang at the same spots.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

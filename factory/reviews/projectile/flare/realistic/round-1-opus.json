@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:21:07.450Z",
+  "critic": "opus",
+  "fxHash": "81cedd5cd3e7a0e0219084dfc8a50cc070cdb46f1073f3cc467c49ee1e232937",
+  "key": {
+    "id": "projectile/flare",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/flare",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Thick smoke arc with sparks, landing and a burning flare on the ground that sputters out (frames 5-10), smoke lingers frames 11-12. The frame 5 landing flash is a round white bumpy blob (disc-like), and the white core nearly disappears on the light sheet frames 2-5, kept readable only by the dark smoke.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

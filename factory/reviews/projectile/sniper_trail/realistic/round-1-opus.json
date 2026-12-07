@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T04:11:51.364Z",
+  "critic": "opus",
+  "fxHash": "1b397925a3ec69b34558ea66a801fd26ed2e93ad81c78b50ab5c2558ab7ab304",
+  "key": {
+    "id": "projectile/sniper_trail",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/sniper_trail",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Muzzle flash frame 1, tracer with a thick vapour wake frames 2-5, sparks and chips at the hit frames 5-7 that fall under gravity, wake drifts and fades frames 8-12. The wake is a uniform, very opaque cigar tube on the light sheet (frames 3-6), heavier than a bullet wake; minor.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

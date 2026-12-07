@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:59:03.971Z",
+  "critic": "opus",
+  "fxHash": "55d30a06ddf460b23a880af13bdd0f10c4d14033a427ad41b003c5146ce11a37",
+  "key": {
+    "id": "shield/recharge",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/recharge",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Hex tiles assemble (2-4), the dome snaps on with a top flash (5), ripple rings (6-7) and the dome fades with its rim (8-11): a real shield read now. Frame 4 tile pile is a flat pyramid and the dome pops to full size at 5; tiles are grey on dark (3-4) and the rim greys out on light (11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

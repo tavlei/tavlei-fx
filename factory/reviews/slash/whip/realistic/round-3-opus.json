@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:22:11.216Z",
+  "critic": "opus",
+  "fxHash": "a74f1eee43ee83005fec7d3eec445859a2e25196b85c1d1b00bc71003dbf2eb3",
+  "key": {
+    "id": "slash/whip",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/whip",
+    "fixes": [
+      {
+        "change": "Frames 4-7: the tip crack is a tiny white star with a few faint sparks, and the effect is gone by frame 8; add a bright stretched crack flash, a directional spark spray and a short air-burst wisp that lingers to about frame 10.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Frames 3-5: a visible kink/seam where two ribbon segments join mid-curve (clearest on light); make the ribbon one continuous piece.",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Frames 8-12 are empty; give the dissipation a slow-out so the crack has weight.",
+        "criterion": "timing_weight",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Frames 2-4 the whip is now a clean tapered S-stroke that travels and reads on both backgrounds. Frames 3-5 show a kink where segments join, frame 4 crack is a tiny star, and the effect is gone by frame 8 with no residue (frames 8-12 empty).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
