@@ -44,9 +44,9 @@ const BREEZE = { strength: 0.25, frequency: 0.8, scrollSpeed: 0.6, octaves: 1 as
 function build(p: Palette, t: readonly [string, string]): Emitter[] {
   return [
     // Dust puff: a quick lobed green puff at the hit; it shrinks away keeping its colour and outline.
-    em({ id: 'puff', phase: 'impact', lifetime: [0.62, 0.75], size: [0.72, 0.9], speed: [0.4, 0.8], maxParticles: 7,
+    em({ id: 'puff', phase: 'impact', lifetime: [0.6, 1.0], size: [0.72, 0.9], speed: [0.4, 0.8], maxParticles: 7,
       bursts: [{ time: 0.02, count: 6 }], shape: { type: 'sphere', radius: 0.12 }, velocity: [0, 0.5, 0], rotation: [0, 360],
-      colorOverLifetime: bandsAt([[0, p[3], 1], [0.25, p[2], 1]]), sizeOverLifetime: [[0, 0.3], [0.15, 1.1], [0.3, 1], [0.6, 0.85], [1, 0]], render: lump() }),
+      colorOverLifetime: bandsAt([[0, p[3], 1], [0.25, p[2], 1]]), sizeOverLifetime: [[0, 0.3], [0.1, 1.1], [0.2, 1], [0.45, 0.8], [0.65, 0.55], [0.85, 0.28], [1, 0]], render: lump() }),
     // Twigs: short brown sticks thrown up; they drop fast and lie, then shrink away.
     em({ id: 'twigs', phase: 'impact', lifetime: [0.55, 0.7], size: [0.26, 0.32], speed: [1.0, 1.8], maxParticles: 6,
       bursts: [{ time: 0.01, count: 5 }], shape: { type: 'sphere', radius: 0.08 }, velocity: [0, 3.6, 0], gravity: 12,
@@ -55,7 +55,7 @@ function build(p: Palette, t: readonly [string, string]): Emitter[] {
     em({ id: 'leaves_deep', phase: 'impact', lifetime: [1.3, 1.5], size: [0.34, 0.42], speed: [0.6, 1.1], maxParticles: 7,
       bursts: [{ time: 0.02, count: 6 }], shape: { type: 'sphere', radius: 0.1 }, velocity: [0, 2.6, 0], gravity: 5.2, rotation: [0, 360],
       noise: BREEZE, collision: settle,
-      colorOverLifetime: bandsAt([[0, p[2], 1], [0.55, p[1], 1]]), sizeOverLifetime: FLIP, render: leaf }),
+      colorOverLifetime: bandsAt([[0, p[3], 1], [0.2, p[2], 1], [0.7, p[1], 1]]), sizeOverLifetime: FLIP, render: leaf }),
     // Leaves, lit green: a few lighter leaves among them, turning a step darker late (the leaf turning over).
     em({ id: 'leaves_lit', phase: 'impact', lifetime: [1.25, 1.45], size: [0.32, 0.4], speed: [0.5, 1.0], maxParticles: 6,
       bursts: [{ time: 0.03, count: 5 }], shape: { type: 'sphere', radius: 0.1 }, velocity: [0, 2.9, 0], gravity: 5.4, rotation: [0, 360],

@@ -32,8 +32,8 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 const only = (el: El, mine: El, g: Gradient): Gradient => (el === mine ? g : g.map((k) => ({ ...k, a: 0 })));
 
 const INTRO = 0.2;
-const LOOP_END = 2.2;
-const END = 3.2;
+const LOOP_END = 3.0;
+const END = 3.4;
 /** Every emitter is aimed: local +X points at `to`. */
 const at = { anchor: 'source' as const, aim: true, space: 'world' as const };
 /** Pellet forward speed (m/s): a pellet of life L blooms about PELLET * L in front of the mouth. */
@@ -53,6 +53,12 @@ const GROUPS: [id: string, life: [number, number], rate: number, size: number, r
   ['near', [0.08, 0.1], 4, 0.44, 15, 0.8],
   ['mid', [0.17, 0.2], 4, 0.62, 75, 0.88],
   ['far', [0.27, 0.3], 4, 0.8, 140, 0.94],
+];
+
+/** The loop streams also run through the intro (copies `<id>_i`), so the first frame is already a full stream. */
+const withIntro = (list: Emitter[]): Emitter[] => [
+  ...list.filter((e) => e.phase === 'loop').map((e) => ({ ...e, id: `${e.id}_i`, phase: 'intro' as const, loop: false })),
+  ...list,
 ];
 
 const build = (el: El): Emitter[] => {
@@ -148,7 +154,7 @@ const build = (el: El): Emitter[] => {
       sizeOverLifetime: [[0, 0.5], [0.2, 1.05], [0.6, 0.9], [1, 0]], render: puff(2),
     }),
   );
-  return out;
+  return withIntro(out);
 };
 
 const ELS: El[] = ['nature', 'poison'];

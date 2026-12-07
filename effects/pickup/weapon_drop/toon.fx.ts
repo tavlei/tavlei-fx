@@ -78,8 +78,8 @@ const build = (p: Palette): Emitter[] => [
     subEmitters: [{ trigger: 'death', emitter: 'glint_back' }, { trigger: 'death', emitter: 'glint' }],
     render: bill('disc', 0),
   })),
-  ...([['glint_back', 0.15, bandsAt([[0, p[1], 1], [0.6, p[1], 0.7]]), 1, 0.95],
-    ['glint', 0.08, bandsAt([[0, p[4], 1], [0.45, p[3], 1], [0.75, ACCENT, 1]]), 2, 0.9]] as const).map(([id, size, c, order, stretch]) => em({
+  ...([['glint_back', 0.36, bandsAt([[0, p[1], 1], [0.6, p[1], 0.7]]), 1, 0.4],
+    ['glint', 0.22, bandsAt([[0, p[4], 1], [0.45, p[3], 1], [0.75, ACCENT, 1]]), 2, 0.38]] as const).map(([id, size, c, order, stretch]) => em({
     id, sub: true, space: 'world', maxParticles: 4, lifetime: GLINT_LIFE, size, bursts: [{ time: 0, count: 1 }],
     velocity: [0, GLINT_V, 0], colorOverLifetime: c, sizeOverLifetime: [[0, 0], [0.15, 1.1], [0.3, 1], [0.75, 0.7], [1, 0]],
     render: { mode: 'stretched', stretch, texture: 'disc', blend: 'alpha', intensity: 1, order },
@@ -92,11 +92,11 @@ const build = (p: Palette): Emitter[] => [
     subEmitters: [{ trigger: 'death', emitter: 'star_back' }, { trigger: 'death', emitter: 'star' }],
     render: bill('disc', 0),
   })),
-  ...([['star_back', 0.21, bandsAt([[0, p[1], 1], [0.75, p[1], 0.7]]), 3], ['star', 0.14, bandsAt([[0, p[4], 1], [0.45, p[3], 1], [0.75, ACCENT, 1]]), 4]] as const).map(
+  ...([['star_back', 0.36, bandsAt([[0, p[1], 1], [0.75, p[1], 0.7]]), 3], ['star', 0.26, bandsAt([[0, p[4], 1], [0.45, p[3], 1], [0.75, ACCENT, 1]]), 4]] as const).map(
     ([id, size, c, order]) => em({
       id, sub: true, space: 'world', maxParticles: 4, lifetime: 1.2, size, rotation: 45, bursts: [{ time: 0, count: 1 }],
       velocity: [0, 0.6, 0], colorOverLifetime: c,
-      sizeOverLifetime: [[0, 0], [0.15, 1.2], [0.3, 0.7], [0.45, 1.1], [0.6, 0.6], [0.75, 0.95], [1, 0]], render: bill('star', order),
+      sizeOverLifetime: [[0, 0], [0.1, 1.35], [0.2, 0.9], [0.45, 1.05], [0.6, 0.75], [0.75, 0.95], [0.9, 0.5], [1, 0]], render: bill('star', order),
     })),
   // Proc: a six-ray pop over a darker backing burst.
   ...([['pop_back', 1.1, bandsAt([[0, p[2], 1], [0.5, p[1], 1]])], ['pop', 0.8, bandsAt([[0, p[4], 1], [0.5, p[3], 1]])]] as const).map(
@@ -113,7 +113,7 @@ const build = (p: Palette): Emitter[] => [
     })),
   // Proc: small stars spray up and fall, stepping down in value.
   em({
-    id: 'sparks', phase: 'proc', maxParticles: 14, lifetime: [0.45, 0.6], size: [0.12, 0.16], speed: [1.8, 2.6],
+    id: 'sparks', phase: 'proc', maxParticles: 14, lifetime: [0.45, 0.6], size: [0.2, 0.26], speed: [1.8, 2.6],
     bursts: [{ time: 0.02, count: 12 }], shape: { type: 'cone', angle: 55, radius: 0.2 }, velocity: [0, 1.8, 0], gravity: 6,
     rotation: [0, 90], colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.65, p[2], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.7, 0.85], [1, 0]], render: bill('star', 6),

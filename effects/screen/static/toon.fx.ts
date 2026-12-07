@@ -96,6 +96,8 @@ const BAR_LIFE = 0.18;
 const BARS: [y: number, side: 1 | -1, reach: number, t: number, w: number][] = [
   [1.55, 1, 1.4, 0.0, 0.1], [-0.9, -1, 1.1, 0.075, 0.08], [0.62, -1, 1.6, 0.15, 0.12], [-1.62, 1, 1.2, 0.225, 0.09],
   [1.1, 1, 0.9, 0.3, 0.07], [-0.32, 1, 1.45, 0.375, 0.1], [1.86, -1, 1.0, 0.45, 0.08], [0.16, -1, 1.3, 0.525, 0.11],
+  [-1.25, -1, 1.5, 0.04, 0.09], [0.95, 1, 1.2, 0.11, 0.1], [-0.6, 1, 1.0, 0.19, 0.07], [1.3, -1, 1.35, 0.26, 0.11],
+  [-1.9, -1, 1.1, 0.34, 0.08], [0.35, 1, 1.25, 0.41, 0.09], [-0.05, -1, 0.95, 0.49, 0.07], [1.68, 1, 1.5, 0.56, 0.1],
 ];
 /** A bar as three bands; the outline leads the body at the inner end, the core line starts further out. */
 const bar = (L: Palette, id: string, phase: PhaseName, times: number[], y: number, side: 1 | -1, reach: number, w: number): Emitter[] => {
@@ -115,8 +117,8 @@ const ARCS: [deg: number, tip: number, shape: 'a' | 'b', t: number][] = [
   [28, 1.6, 'a', 0.04], [158, 1.55, 'b', 0.19], [248, 1.65, 'a', 0.34], [112, 1.6, 'b', 0.49],
   [332, 1.55, 'b', 0.64], [202, 1.7, 'a', 0.79], [72, 1.6, 'a', 0.94], [292, 1.6, 'b', 1.06],
 ];
-const ARC_LIFE = 0.13;
-const ARC_W = 0.9;
+const ARC_LIFE = 0.16;
+const ARC_W = 1.0;
 const DRIFT = 0.05;
 
 /** Tech glitch blocks: centre x, y, length, height, time; each jumps sideways a step halfway through. */
@@ -151,20 +153,20 @@ const build = (el: El): Emitter[] => {
     }),
     // Intro: the frame snaps in from past the edges with an overshoot.
     ...([['frame_in', FR_IN, 3.6, L[1], 0.7], ['frame_in_ol', FR_IN - 0.08, FR_IN, L[0], 1]] as const).map(([id, a, b, c, k]) => base({
-      id, phase: 'intro', anchor: 'source', space: 'local', lifetime: INTRO - 0.08, size: 1, rotation3d: STAND, textureSheet: FLAT,
-      bursts: [{ time: 0.08, count: 1 }], colorOverLifetime: bandsAt([[0, c, k]]),
+      id, phase: 'intro', anchor: 'source', space: 'local', lifetime: INTRO, size: 1, rotation3d: STAND, textureSheet: FLAT,
+      bursts: [{ time: 0, count: 1 }], colorOverLifetime: bandsAt([[0, c, 0.3 * k], [0.34, c, 0.65 * k], [0.67, c, k]]),
       sizeOverLifetime: [[0, 1.3], [0.5, 0.94], [1, 1]], render: ring(a, b, -1),
     })),
     // Outro: the frame opens out past the edges and thins in steps.
     ...([['frame_out', FR_IN, 3.6, L[1], 0.7], ['frame_out_ol', FR_IN - 0.08, FR_IN, L[0], 1]] as const).map(([id, a, b, c, k]) => base({
-      id, phase: 'outro', anchor: 'source', space: 'local', lifetime: 0.2, size: 1, rotation3d: STAND, textureSheet: FLAT,
-      colorOverLifetime: bandsAt([[0, c, k], [0.4, c, 0.6 * k], [0.7, c, 0.3 * k]]),
+      id, phase: 'outro', anchor: 'source', space: 'local', lifetime: 0.3, size: 1, rotation3d: STAND, textureSheet: FLAT,
+      colorOverLifetime: bandsAt([[0, c, k], [0.3, c, 0.65 * k], [0.55, c, 0.35 * k], [0.8, c, 0.12 * k]]),
       sizeOverLifetime: [[0, 1], [1, 1.45]], render: ring(a, b, -1),
     })),
     // ---- Static specks: tiny flat squares, light and dark, blinking all over the view (3-5 steps each).
-    ...([['specks', L[3], 70], ['specks_dark', L[0], 45]] as const).map(([id, c, rate]) => base({
-      id, phase: 'loop', loop: true, lifetime: [0.05, 0.09], size: [0.04, 0.075], rate, maxParticles: 12,
-      bursts: [{ time: 0, count: 4 }], shape: { type: 'circle', radius: 2.6 }, textureSheet: FLAT,
+    ...([['specks', L[3], 190], ['specks_dark', L[0], 130]] as const).map(([id, c, rate]) => base({
+      id, phase: 'loop', loop: true, lifetime: [0.05, 0.09], size: [0.05, 0.11], rate, maxParticles: 40,
+      bursts: [{ time: 0, count: 10 }], shape: { type: 'circle', radius: 2.6 }, textureSheet: FLAT,
       colorOverLifetime: bandsAt([[0, c, 1]]), sizeOverLifetime: [[0, 1.2], [0.4, 1], [1, 0.4]],
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     })),
@@ -178,14 +180,20 @@ const build = (el: El): Emitter[] => {
       const d: [number, number] = [Math.cos(r), Math.sin(r)];
       const ids = ['out', 'body', 'core'].map((b) => `arc${k}_${b}`);
       return [
-        carrier(`arc${k}_c`, 'loop', [t], [d[0] * tip, d[1] * tip], [...ids, `arc${k}_star`]),
+        carrier(`arc${k}_c`, 'loop', [t], [d[0] * tip, d[1] * tip], [...ids, `arc${k}_under`, `arc${k}_star`]),
         ...(['out', 'body', 'core'] as const).map((layer, i) => sub({
           id: ids[i]!, lifetime: ARC_LIFE, size: ARC_W, velocity: [-d[0] * DRIFT, -d[1] * DRIFT, 0],
-          colorOverLifetime: only(el, 'lightning', bandsAt(layer === 'out' ? [[0, L[0], 1], [0.65, L[0], 0.5]]
+          colorOverLifetime: only(el, 'lightning', bandsAt(layer === 'out' ? [[0, '#0c0a1e', 1], [0.75, '#0c0a1e', 0.8]]
             : layer === 'body' ? [[0, L[2], 1], [0.4, L[1], 1], [0.65, L[1], 0.5]] : [[0, L[4], 1], [0.4, L[3], 1], [0.65, L[3], 0.5]])),
           sizeOverLifetime: [[0, 0.7], [0.2, 1.15], [0.5, 1], [1, 0.8]],
           render: { mode: 'stretched', stretch: (OUT + 0.6 - tip - ARC_W) / DRIFT, texture: boltTex(shape, layer), blend: 'alpha', intensity: 1, order: 4 },
         })),
+        sub({
+          id: `arc${k}_under`, lifetime: ARC_LIFE, size: ARC_W * 1.14, velocity: [-d[0] * DRIFT, -d[1] * DRIFT, 0],
+          colorOverLifetime: only(el, 'lightning', bandsAt([[0, '#0c0a1e', 1], [0.75, '#0c0a1e', 0.8]])),
+          sizeOverLifetime: [[0, 0.7], [0.2, 1.15], [0.5, 1], [1, 0.8]],
+          render: { mode: 'stretched', stretch: (OUT + 0.6 - tip - ARC_W) / DRIFT, texture: boltTex(shape, 'out'), blend: 'alpha', intensity: 1, order: 3 },
+        }),
         sub({
           id: `arc${k}_star`, lifetime: 0.1, size: 0.26, rotation: 15 * k,
           colorOverLifetime: only(el, 'lightning', bandsAt([[0, L[4], 1], [0.5, L[3], 1]])),

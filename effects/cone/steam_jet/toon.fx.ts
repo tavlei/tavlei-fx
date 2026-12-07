@@ -26,8 +26,8 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 
 const INTRO = 0.2;
-const LOOP_END = 2.2;
-const END = 2.9;
+const LOOP_END = 2.7;
+const END = 3.1;
 /** Every emitter is aimed: local +X points at `to`. */
 const at = { anchor: 'source' as const, aim: true, space: 'world' as const };
 /** Stream speed (m/s) and billow life: the straight stream reaches about FWD * LIFE. */
@@ -46,7 +46,13 @@ const stream = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render' | 'colorO
   phase: 'loop', loop: true, rotation: [0, 360], shape: { type: 'sphere', radius: 0.04 }, velocity: [FWD, 0, 0], ...o,
 });
 
-const build = (p: Palette): Emitter[] => [
+/** The loop streams also run through the intro (copies `<id>_i`), so the first frame is already a full jet. */
+const withIntro = (list: Emitter[]): Emitter[] => [
+  ...list.filter((e) => e.phase === 'loop').map((e) => ({ ...e, id: `${e.id}_i`, phase: 'intro' as const, loop: false })),
+  ...list,
+];
+
+const build = (p: Palette): Emitter[] => withIntro([
   // Curls at the reach: an unseen carrier flies out with the stream and, where it stops, a lobed curl puff (dark
   // outline under white body) blooms and rolls up, with a white crescent curl line over it.
   stream({
@@ -109,16 +115,16 @@ const build = (p: Palette): Emitter[] => [
   }),
   // Outro: the jet cuts off; a last few cooling billows roll on forward and up.
   em({
-    id: 'fade_ol', phase: 'outro', maxParticles: 5, bursts: [{ time: 0, count: 4 }], lifetime: [0.4, 0.46], speed: [0.3, 0.6],
-    size: 0.66, rotation: 60, shape: { type: 'sphere', radius: 0.35 }, velocity: [1.8, 0.5, 0],
+    id: 'fade_ol', phase: 'outro', maxParticles: 3, bursts: [{ time: 0, count: 2 }], lifetime: [0.4, 0.46], speed: [0.3, 0.6],
+    size: 0.66, rotation: 60, shape: { type: 'sphere', radius: 0.15 }, velocity: [1.8, 0.5, 0],
     sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0]], colorOverLifetime: bandsAt([[0, p[1], 1]]), render: puff(),
   }),
   em({
-    id: 'fade', phase: 'outro', maxParticles: 5, bursts: [{ time: 0, count: 4 }], lifetime: [0.36, 0.4], speed: [0.3, 0.6],
-    size: 0.56, rotation: 60, shape: { type: 'sphere', radius: 0.35 }, velocity: [1.8, 0.5, 0],
+    id: 'fade', phase: 'outro', maxParticles: 3, bursts: [{ time: 0, count: 2 }], lifetime: [0.36, 0.4], speed: [0.3, 0.6],
+    size: 0.56, rotation: 60, shape: { type: 'sphere', radius: 0.15 }, velocity: [1.8, 0.5, 0],
     sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0]], colorOverLifetime: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]), render: puff(),
   }),
-];
+]);
 
 const grads = Object.fromEntries(build(WATER).map((e) => [e.id, e.colorOverLifetime])) as Record<string, Gradient>;
 

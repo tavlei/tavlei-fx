@@ -38,6 +38,16 @@ const COL_LIFE = 0.66;
 const COL_SIZE: [number, number][] = [[0, 0.4], [0.1, 1.15], [0.2, 1], [0.6, 0.8], [1, 0]];
 /** Ripple growth: fast out, slow settle. */
 const RIPPLE: [number, number][] = [[0, 0.15], [0.25, 0.65], [0.6, 0.9], [1, 1]];
+const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
+/** A flat ring mesh on the surface: hard inner and outer edges (no soft texture falloff). */
+const ringMesh = (inner: number, outer: number, order: number) => ({
+  textureSheet: FLAT,
+  rotation3d: [0, 0, 0] as [number, number, number],
+  render: {
+    mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner, outer, segments: 48 },
+    texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order,
+  },
+});
 
 const emitters: Emitter[] = [
   // Ripples on the surface: three rings one after another, each a dark edge band under a light band, stepping down.
@@ -46,14 +56,14 @@ const emitters: Emitter[] = [
     const life = 0.75 - i * 0.08;
     return [
       em({
-        id: `ripple${i}_o`, phase: 'impact', lifetime: life, size: s + 0.1, bursts: [{ time, count: 1 }],
-        colorOverLifetime: bandsAt([[0, p[1], 1], [0.45, p[1], 0.7], [0.75, p[1], 0.35]]), sizeOverLifetime: RIPPLE,
-        render: flat('ring_hard', -2),
+        id: `ripple${i}_o`, phase: 'impact', lifetime: life, size: s / 2, bursts: [{ time, count: 1 }],
+        colorOverLifetime: bandsAt([[0, p[1], 1], [0.45, p[1], 0.7], [0.65, p[1], 0.4], [0.82, p[1], 0.15]]), sizeOverLifetime: RIPPLE,
+        ...ringMesh(0.8, 1, -2),
       }),
       em({
-        id: `ripple${i}`, phase: 'impact', lifetime: life, size: s, bursts: [{ time, count: 1 }],
-        colorOverLifetime: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.5, p[2], 0.8], [0.75, p[2], 0.4]]), sizeOverLifetime: RIPPLE,
-        render: flat('ring_hard', -1),
+        id: `ripple${i}`, phase: 'impact', lifetime: life, size: s / 2, bursts: [{ time, count: 1 }],
+        colorOverLifetime: bandsAt([[0, p[4], 1], [0.22, p[3], 1], [0.55, p[2], 0.55], [0.8, p[2], 0.18]]), sizeOverLifetime: RIPPLE,
+        ...ringMesh(0.86, 0.95, -1),
       }),
     ];
   }),

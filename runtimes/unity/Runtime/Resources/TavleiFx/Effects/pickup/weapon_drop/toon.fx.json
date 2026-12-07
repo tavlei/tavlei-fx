@@ -1179,13 +1179,13 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 1,
-        "stretch": 0.95,
+        "stretch": 0.4,
         "texture": "disc"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.15,
+      "size": 0.36,
       "sizeOverLifetime": [
         [
           0,
@@ -1267,13 +1267,13 @@
         "intensity": 1,
         "mode": "stretched",
         "order": 2,
-        "stretch": 0.9,
+        "stretch": 0.38,
         "texture": "disc"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.08,
+      "size": 0.22,
       "sizeOverLifetime": [
         [
           0,
@@ -1571,31 +1571,35 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.21,
+      "size": 0.36,
       "sizeOverLifetime": [
         [
           0,
           0
         ],
         [
-          0.15,
-          1.2
+          0.1,
+          1.35
         ],
         [
-          0.3,
-          0.7
+          0.2,
+          0.9
         ],
         [
           0.45,
-          1.1
+          1.05
         ],
         [
           0.6,
-          0.6
+          0.75
         ],
         [
           0.75,
           0.95
+        ],
+        [
+          0.9,
+          0.5
         ],
         [
           1,
@@ -1667,31 +1671,35 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.14,
+      "size": 0.26,
       "sizeOverLifetime": [
         [
           0,
           0
         ],
         [
-          0.15,
-          1.2
+          0.1,
+          1.35
         ],
         [
-          0.3,
-          0.7
+          0.2,
+          0.9
         ],
         [
           0.45,
-          1.1
+          1.05
         ],
         [
           0.6,
-          0.6
+          0.75
         ],
         [
           0.75,
           0.95
+        ],
+        [
+          0.9,
+          0.5
         ],
         [
           1,
@@ -2108,8 +2116,8 @@
         "type": "cone"
       },
       "size": [
-        0.12,
-        0.16
+        0.2,
+        0.26
       ],
       "sizeOverLifetime": [
         [

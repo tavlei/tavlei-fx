@@ -285252,6 +285252,42 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "rim": [
+            {
+              "a": 1,
+              "color": "#254e91",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#254e91",
+              "t": 1
+            }
+          ],
+          "rim_in": [
+            {
+              "a": 1,
+              "color": "#254e91",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#254e91",
+              "t": 1
+            }
+          ],
+          "rim_out": [
+            {
+              "a": 1,
+              "color": "#254e91",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#254e91",
+              "t": 1
+            }
+          ],
           "swirl": [
             {
               "a": 1,
@@ -285546,6 +285582,42 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "rim": [
+            {
+              "a": 1,
+              "color": "#59898c",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#59898c",
+              "t": 1
+            }
+          ],
+          "rim_in": [
+            {
+              "a": 1,
+              "color": "#59898c",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#59898c",
+              "t": 1
+            }
+          ],
+          "rim_out": [
+            {
+              "a": 1,
+              "color": "#59898c",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#59898c",
+              "t": 1
+            }
+          ],
           "swirl": [
             {
               "a": 1,
@@ -285574,6 +285646,154 @@ export const effects: Record<string, unknown> = {
       }
     },
     "emitters": [
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#254e91",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#254e91",
+            "t": 1
+          }
+        ],
+        "id": "rim",
+        "lifetime": 0.76,
+        "loop": true,
+        "maxParticles": 3,
+        "phase": "loop",
+        "rate": 1.3888888888888888,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 3,
+          "texture": "ring_hard"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.95,
+        "space": "world",
+        "speed": 0
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#254e91",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#254e91",
+            "t": 1
+          }
+        ],
+        "id": "rim_in",
+        "lifetime": 0.27,
+        "loop": false,
+        "maxParticles": 3,
+        "phase": "intro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 3,
+          "texture": "ring_hard"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.95,
+        "sizeOverLifetime": [
+          [
+            0,
+            0
+          ],
+          [
+            0.55,
+            1.15
+          ],
+          [
+            0.8,
+            0.95
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "space": "world",
+        "speed": 0
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#254e91",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#254e91",
+            "t": 1
+          }
+        ],
+        "id": "rim_out",
+        "lifetime": 0.16,
+        "loop": false,
+        "maxParticles": 3,
+        "phase": "outro",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 3,
+          "texture": "ring_hard"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.95,
+        "sizeOverLifetime": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0.1
+          ]
+        ],
+        "space": "world",
+        "speed": 0
+      },
       {
         "anchor": "source",
         "bursts": [
@@ -286023,13 +286243,13 @@ export const effects: Record<string, unknown> = {
         ],
         "id": "drops",
         "lifetime": [
-          0.36,
-          0.42
+          0.4,
+          0.46
         ],
         "loop": true,
-        "maxParticles": 10,
+        "maxParticles": 16,
         "phase": "loop",
-        "rate": 12,
+        "rate": 22,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -286042,8 +286262,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.06,
-          0.08
+          0.08,
+          0.11
         ],
         "sizeOverLifetime": [
           [
@@ -286093,13 +286313,13 @@ export const effects: Record<string, unknown> = {
         ],
         "id": "leaves",
         "lifetime": [
-          0.36,
-          0.42
+          0.4,
+          0.46
         ],
         "loop": true,
-        "maxParticles": 10,
+        "maxParticles": 16,
         "phase": "loop",
-        "rate": 10,
+        "rate": 18,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -286116,8 +286336,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.12,
-          0.15
+          0.15,
+          0.19
         ],
         "sizeOverLifetime": [
           [
@@ -291205,6 +291425,91 @@ export const effects: Record<string, unknown> = {
             "emitter": "fork",
             "trigger": "death"
           }
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 34,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffb23a",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#ee5a14",
+            "t": 0.75
+          },
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 0.75
+          },
+          {
+            "a": 1,
+            "color": "#a3200c",
+            "t": 1
+          }
+        ],
+        "gravity": 1.5,
+        "id": "sparks_seam",
+        "lifetime": [
+          0.1,
+          0.2
+        ],
+        "loop": true,
+        "maxParticles": 40,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "stretch": 0.06,
+          "texture": "streak"
+        },
+        "shape": {
+          "radius": 0.7,
+          "type": "sphere"
+        },
+        "size": [
+          0.12,
+          0.17
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            1
+          ],
+          [
+            0.5,
+            0.9
+          ],
+          [
+            1,
+            0.3
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          3,
+          5
         ]
       },
       {
@@ -305898,11 +306203,33 @@ export const effects: Record<string, unknown> = {
   },
   'cone/spore/toon': {
     "defaultElement": "nature",
-    "duration": 3.2,
+    "duration": 3.4,
     "elements": {
       "nature": {
         "gradients": {
           "bubble": [
+            {
+              "a": 0,
+              "color": "#f0ffd8",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#f0ffd8",
+              "t": 0.35
+            },
+            {
+              "a": 0,
+              "color": "#b4e68a",
+              "t": 0.35
+            },
+            {
+              "a": 0,
+              "color": "#b4e68a",
+              "t": 1
+            }
+          ],
+          "bubble_i": [
             {
               "a": 0,
               "color": "#f0ffd8",
@@ -306022,6 +306349,28 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "far_pellet_i": [
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 1
+            }
+          ],
           "last": [
             {
               "a": 1,
@@ -306057,6 +306406,28 @@ export const effects: Record<string, unknown> = {
             }
           ],
           "leaf": [
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 0.4
+            },
+            {
+              "a": 1,
+              "color": "#5ab83a",
+              "t": 0.4
+            },
+            {
+              "a": 1,
+              "color": "#5ab83a",
+              "t": 1
+            }
+          ],
+          "leaf_i": [
             {
               "a": 1,
               "color": "#b4e68a",
@@ -306176,7 +306547,51 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "mid_pellet_i": [
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 1
+            }
+          ],
           "motes": [
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 1
+            }
+          ],
+          "motes_i": [
             {
               "a": 1,
               "color": "#f0ffd8",
@@ -306220,7 +306635,41 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "mouth_i": [
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0.45
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 0.45
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 1
+            }
+          ],
           "mouth_ol": [
+            {
+              "a": 1,
+              "color": "#2a6a22",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#2a6a22",
+              "t": 1
+            }
+          ],
+          "mouth_ol_i": [
             {
               "a": 1,
               "color": "#2a6a22",
@@ -306309,6 +306758,28 @@ export const effects: Record<string, unknown> = {
             }
           ],
           "near_pellet": [
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f0ffd8",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#b4e68a",
+              "t": 1
+            }
+          ],
+          "near_pellet_i": [
             {
               "a": 1,
               "color": "#f0ffd8",
@@ -306400,6 +306871,28 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "bubble_i": [
+            {
+              "a": 1,
+              "color": "#fafde0",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fafde0",
+              "t": 0.35
+            },
+            {
+              "a": 1,
+              "color": "#d2f060",
+              "t": 0.35
+            },
+            {
+              "a": 1,
+              "color": "#d2f060",
+              "t": 1
+            }
+          ],
           "far_cloud": [
             {
               "a": 1,
@@ -306498,6 +306991,28 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "far_pellet_i": [
+            {
+              "a": 1,
+              "color": "#fafde0",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fafde0",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#d2f060",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#d2f060",
+              "t": 1
+            }
+          ],
           "last": [
             {
               "a": 1,
@@ -306533,6 +307048,28 @@ export const effects: Record<string, unknown> = {
             }
           ],
           "leaf": [
+            {
+              "a": 0,
+              "color": "#d2f060",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#d2f060",
+              "t": 0.4
+            },
+            {
+              "a": 0,
+              "color": "#8cd41f",
+              "t": 0.4
+            },
+            {
+              "a": 0,
+              "color": "#8cd41f",
+              "t": 1
+            }
+          ],
+          "leaf_i": [
             {
               "a": 0,
               "color": "#d2f060",
@@ -306652,7 +307189,51 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "mid_pellet_i": [
+            {
+              "a": 1,
+              "color": "#fafde0",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fafde0",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#d2f060",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#d2f060",
+              "t": 1
+            }
+          ],
           "motes": [
+            {
+              "a": 1,
+              "color": "#fafde0",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fafde0",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#d2f060",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#d2f060",
+              "t": 1
+            }
+          ],
+          "motes_i": [
             {
               "a": 1,
               "color": "#fafde0",
@@ -306696,7 +307277,41 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "mouth_i": [
+            {
+              "a": 1,
+              "color": "#fafde0",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fafde0",
+              "t": 0.45
+            },
+            {
+              "a": 1,
+              "color": "#d2f060",
+              "t": 0.45
+            },
+            {
+              "a": 1,
+              "color": "#d2f060",
+              "t": 1
+            }
+          ],
           "mouth_ol": [
+            {
+              "a": 1,
+              "color": "#3f7a14",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#3f7a14",
+              "t": 1
+            }
+          ],
+          "mouth_ol_i": [
             {
               "a": 1,
               "color": "#3f7a14",
@@ -306806,6 +307421,28 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "near_pellet_i": [
+            {
+              "a": 1,
+              "color": "#fafde0",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fafde0",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#d2f060",
+              "t": 0.5
+            },
+            {
+              "a": 1,
+              "color": "#d2f060",
+              "t": 1
+            }
+          ],
           "pop": [
             {
               "a": 1,
@@ -306854,6 +307491,696 @@ export const effects: Record<string, unknown> = {
       }
     },
     "emitters": [
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 1
+          }
+        ],
+        "id": "far_pellet_i",
+        "lifetime": [
+          0.27,
+          0.3
+        ],
+        "loop": false,
+        "maxParticles": 6,
+        "phase": "intro",
+        "rate": 4,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "stretch": 0.025,
+          "texture": "disc"
+        },
+        "shape": {
+          "radius": 0.04,
+          "type": "sphere"
+        },
+        "size": 0.09,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            1,
+            0.8
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          1.4,
+          2.3
+        ],
+        "subEmitters": [
+          {
+            "emitter": "far_ol",
+            "trigger": "death"
+          },
+          {
+            "emitter": "far_cloud",
+            "trigger": "death"
+          },
+          {
+            "emitter": "far_hi",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          3.9,
+          0,
+          0
+        ]
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 1
+          }
+        ],
+        "id": "mid_pellet_i",
+        "lifetime": [
+          0.17,
+          0.2
+        ],
+        "loop": false,
+        "maxParticles": 6,
+        "phase": "intro",
+        "rate": 4,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "stretch": 0.025,
+          "texture": "disc"
+        },
+        "shape": {
+          "radius": 0.04,
+          "type": "sphere"
+        },
+        "size": 0.09,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            1,
+            0.8
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          1.4,
+          2.3
+        ],
+        "subEmitters": [
+          {
+            "emitter": "mid_ol",
+            "trigger": "death"
+          },
+          {
+            "emitter": "mid_cloud",
+            "trigger": "death"
+          },
+          {
+            "emitter": "mid_hi",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          3.9,
+          0,
+          0
+        ]
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 1
+          }
+        ],
+        "id": "near_pellet_i",
+        "lifetime": [
+          0.08,
+          0.1
+        ],
+        "loop": false,
+        "maxParticles": 6,
+        "phase": "intro",
+        "rate": 4,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "stretch": 0.025,
+          "texture": "disc"
+        },
+        "shape": {
+          "radius": 0.04,
+          "type": "sphere"
+        },
+        "size": 0.09,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            1,
+            0.8
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          1.4,
+          2.3
+        ],
+        "subEmitters": [
+          {
+            "emitter": "near_ol",
+            "trigger": "death"
+          },
+          {
+            "emitter": "near_cloud",
+            "trigger": "death"
+          },
+          {
+            "emitter": "near_hi",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          3.9,
+          0,
+          0
+        ]
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0.5
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 1
+          }
+        ],
+        "id": "motes_i",
+        "lifetime": [
+          0.7,
+          0.9
+        ],
+        "loop": false,
+        "maxParticles": 30,
+        "noise": {
+          "frequency": 1.6,
+          "octaves": 1,
+          "scrollSpeed": 0.8,
+          "strength": 0.9
+        },
+        "phase": "intro",
+        "rate": 22,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 1,
+          "texture": "disc"
+        },
+        "shape": {
+          "radius": 0.1,
+          "type": "sphere"
+        },
+        "size": [
+          0.05,
+          0.08
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0.3
+          ],
+          [
+            0.15,
+            1.1
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.6,
+          1.2
+        ],
+        "velocity": [
+          1.35,
+          0.2,
+          0
+        ]
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#5ab83a",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#5ab83a",
+            "t": 1
+          }
+        ],
+        "id": "leaf_i",
+        "lifetime": [
+          0.8,
+          0.95
+        ],
+        "loop": false,
+        "maxParticles": 12,
+        "noise": {
+          "frequency": 1.2,
+          "octaves": 1,
+          "scrollSpeed": 1,
+          "strength": 0.7
+        },
+        "phase": "intro",
+        "rate": 8,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 1,
+          "texture": "crescent"
+        },
+        "rotation": [
+          0,
+          360
+        ],
+        "shape": {
+          "radius": 0.1,
+          "type": "sphere"
+        },
+        "size": [
+          0.15,
+          0.2
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0.3
+          ],
+          [
+            0.15,
+            1.15
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.6,
+          1.1
+        ],
+        "velocity": [
+          1.25,
+          0.15,
+          0
+        ]
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#f0ffd8",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#f0ffd8",
+            "t": 0.35
+          },
+          {
+            "a": 0,
+            "color": "#b4e68a",
+            "t": 0.35
+          },
+          {
+            "a": 0,
+            "color": "#b4e68a",
+            "t": 1
+          }
+        ],
+        "id": "bubble_i",
+        "lifetime": [
+          0.8,
+          1
+        ],
+        "loop": false,
+        "maxParticles": 12,
+        "phase": "intro",
+        "rate": 9,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 1,
+          "texture": "ring_hard"
+        },
+        "shape": {
+          "radius": 0.1,
+          "type": "sphere"
+        },
+        "size": [
+          0.11,
+          0.16
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0.3
+          ],
+          [
+            0.2,
+            1.1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            0.9,
+            1.25
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.5,
+          1
+        ],
+        "velocity": [
+          1.1,
+          0.55,
+          0
+        ]
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 3,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#2a6a22",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#2a6a22",
+            "t": 1
+          }
+        ],
+        "id": "mouth_ol_i",
+        "lifetime": [
+          0.2,
+          0.22
+        ],
+        "loop": false,
+        "maxParticles": 16,
+        "phase": "intro",
+        "rate": 40,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 2,
+          "texture": "puff"
+        },
+        "rotation": [
+          0,
+          360
+        ],
+        "shape": {
+          "radius": 0.03,
+          "type": "sphere"
+        },
+        "size": 0.36,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.45
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.15,
+          0.35
+        ],
+        "velocity": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 3,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f0ffd8",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#b4e68a",
+            "t": 1
+          }
+        ],
+        "id": "mouth_i",
+        "lifetime": [
+          0.18,
+          0.2
+        ],
+        "loop": false,
+        "maxParticles": 16,
+        "phase": "intro",
+        "rate": 40,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "order": 2,
+          "texture": "puff"
+        },
+        "rotation": [
+          0,
+          360
+        ],
+        "shape": {
+          "radius": 0.03,
+          "type": "sphere"
+        },
+        "size": 0.29,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.45
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.85
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.15,
+          0.35
+        ],
+        "velocity": [
+          2,
+          0,
+          0
+        ]
+      },
       {
         "aim": true,
         "anchor": "source",
@@ -308651,14 +309978,14 @@ export const effects: Record<string, unknown> = {
         "start": 0
       },
       {
-        "end": 2.2,
+        "end": 3,
         "name": "loop",
         "start": 0.2
       },
       {
-        "end": 3.2,
+        "end": 3.4,
         "name": "outro",
-        "start": 2.2
+        "start": 3
       }
     ],
     "seed": 1,
@@ -315006,11 +316333,43 @@ export const effects: Record<string, unknown> = {
   },
   'cone/steam_jet/toon': {
     "defaultElement": "water",
-    "duration": 2.9,
+    "duration": 3.1,
     "elements": {
       "water": {
         "gradients": {
           "body": [
+            {
+              "a": 1,
+              "color": "#eefaff",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#eefaff",
+              "t": 0.45
+            },
+            {
+              "a": 1,
+              "color": "#8ed0f7",
+              "t": 0.45
+            },
+            {
+              "a": 1,
+              "color": "#8ed0f7",
+              "t": 0.85
+            },
+            {
+              "a": 1,
+              "color": "#2f8fe6",
+              "t": 0.85
+            },
+            {
+              "a": 1,
+              "color": "#2f8fe6",
+              "t": 1
+            }
+          ],
+          "body_i": [
             {
               "a": 1,
               "color": "#eefaff",
@@ -315132,7 +316491,41 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "curl_seed_i": [
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#ffffff",
+              "t": 1
+            }
+          ],
           "drops": [
+            {
+              "a": 1,
+              "color": "#8ed0f7",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#8ed0f7",
+              "t": 0.4
+            },
+            {
+              "a": 1,
+              "color": "#2f8fe6",
+              "t": 0.4
+            },
+            {
+              "a": 1,
+              "color": "#2f8fe6",
+              "t": 1
+            }
+          ],
+          "drops_i": [
             {
               "a": 1,
               "color": "#8ed0f7",
@@ -315200,7 +316593,31 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "jet_i": [
+            {
+              "a": 1,
+              "color": "#eefaff",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#eefaff",
+              "t": 1
+            }
+          ],
           "outline": [
+            {
+              "a": 1,
+              "color": "#1650b0",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1650b0",
+              "t": 1
+            }
+          ],
+          "outline_i": [
             {
               "a": 1,
               "color": "#1650b0",
@@ -315250,6 +316667,417 @@ export const effects: Record<string, unknown> = {
       }
     },
     "emitters": [
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "id": "curl_seed_i",
+        "lifetime": [
+          0.3,
+          0.36
+        ],
+        "loop": false,
+        "maxParticles": 6,
+        "phase": "intro",
+        "rate": 8,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "puff"
+        },
+        "rotation": [
+          0,
+          360
+        ],
+        "shape": {
+          "radius": 0.04,
+          "type": "sphere"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": [
+          0.4,
+          0.9
+        ],
+        "subEmitters": [
+          {
+            "emitter": "curl_ol",
+            "trigger": "death"
+          },
+          {
+            "emitter": "curl",
+            "trigger": "death"
+          },
+          {
+            "emitter": "curl_arc_ol",
+            "trigger": "death"
+          },
+          {
+            "emitter": "curl_arc",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          3.3,
+          0,
+          0
+        ]
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 6,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#1650b0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1650b0",
+            "t": 1
+          }
+        ],
+        "id": "outline_i",
+        "lifetime": [
+          0.44,
+          0.47
+        ],
+        "loop": false,
+        "maxParticles": 40,
+        "phase": "intro",
+        "rate": 56,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "puff"
+        },
+        "rotation": [
+          0,
+          360
+        ],
+        "shape": {
+          "radius": 0.04,
+          "type": "sphere"
+        },
+        "size": [
+          0.52,
+          0.56
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0.25
+          ],
+          [
+            0.12,
+            0.5
+          ],
+          [
+            0.75,
+            1.15
+          ],
+          [
+            0.9,
+            1.1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.5,
+          0.7
+        ],
+        "velocity": [
+          2.5,
+          0,
+          0
+        ]
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 6,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#eefaff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#eefaff",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#8ed0f7",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#8ed0f7",
+            "t": 0.85
+          },
+          {
+            "a": 1,
+            "color": "#2f8fe6",
+            "t": 0.85
+          },
+          {
+            "a": 1,
+            "color": "#2f8fe6",
+            "t": 1
+          }
+        ],
+        "id": "body_i",
+        "lifetime": [
+          0.41000000000000003,
+          0.44
+        ],
+        "loop": false,
+        "maxParticles": 40,
+        "phase": "intro",
+        "rate": 56,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "puff"
+        },
+        "rotation": [
+          0,
+          360
+        ],
+        "shape": {
+          "radius": 0.04,
+          "type": "sphere"
+        },
+        "size": [
+          0.46,
+          0.5
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0.25
+          ],
+          [
+            0.12,
+            0.5
+          ],
+          [
+            0.75,
+            1.15
+          ],
+          [
+            0.9,
+            1.1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.45,
+          0.65
+        ],
+        "velocity": [
+          2.5,
+          0,
+          0
+        ]
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 3,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#eefaff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#eefaff",
+            "t": 1
+          }
+        ],
+        "id": "jet_i",
+        "lifetime": [
+          0.16,
+          0.19
+        ],
+        "loop": false,
+        "maxParticles": 16,
+        "phase": "intro",
+        "rate": 60,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 1,
+          "stretch": 0.06,
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": [
+          0.15,
+          0.18
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.2,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.05,
+          0.2
+        ],
+        "velocity": [
+          5.4,
+          0,
+          0
+        ]
+      },
+      {
+        "aim": true,
+        "anchor": "source",
+        "bursts": [],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#8ed0f7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#8ed0f7",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#2f8fe6",
+            "t": 0.4
+          },
+          {
+            "a": 1,
+            "color": "#2f8fe6",
+            "t": 1
+          }
+        ],
+        "gravity": 7,
+        "id": "drops_i",
+        "lifetime": [
+          0.45,
+          0.55
+        ],
+        "loop": false,
+        "maxParticles": 12,
+        "phase": "intro",
+        "rate": 14,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 1,
+          "stretch": 0.03,
+          "texture": "disc"
+        },
+        "shape": {
+          "radius": 0.04,
+          "type": "sphere"
+        },
+        "size": [
+          0.07,
+          0.09
+        ],
+        "sizeOverLifetime": [
+          [
+            0,
+            0.4
+          ],
+          [
+            0.15,
+            1.1
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "space": "world",
+        "speed": [
+          0.8,
+          1.4
+        ],
+        "velocity": [
+          2.4,
+          0.7,
+          0
+        ]
+      },
       {
         "aim": true,
         "anchor": "source",
@@ -316118,7 +317946,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [
           {
-            "count": 4,
+            "count": 2,
             "time": 0
           }
         ],
@@ -316140,7 +317968,7 @@ export const effects: Record<string, unknown> = {
           0.46
         ],
         "loop": false,
-        "maxParticles": 5,
+        "maxParticles": 3,
         "phase": "outro",
         "rate": 0,
         "render": {
@@ -316151,7 +317979,7 @@ export const effects: Record<string, unknown> = {
         },
         "rotation": 60,
         "shape": {
-          "radius": 0.35,
+          "radius": 0.15,
           "type": "sphere"
         },
         "size": 0.66,
@@ -316185,7 +318013,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [
           {
-            "count": 4,
+            "count": 2,
             "time": 0
           }
         ],
@@ -316217,7 +318045,7 @@ export const effects: Record<string, unknown> = {
           0.4
         ],
         "loop": false,
-        "maxParticles": 5,
+        "maxParticles": 3,
         "phase": "outro",
         "rate": 0,
         "render": {
@@ -316228,7 +318056,7 @@ export const effects: Record<string, unknown> = {
         },
         "rotation": 60,
         "shape": {
-          "radius": 0.35,
+          "radius": 0.15,
           "type": "sphere"
         },
         "size": 0.56,
@@ -316270,14 +318098,14 @@ export const effects: Record<string, unknown> = {
         "start": 0
       },
       {
-        "end": 2.2,
+        "end": 2.7,
         "name": "loop",
         "start": 0.2
       },
       {
-        "end": 2.9,
+        "end": 3.1,
         "name": "outro",
-        "start": 2.2
+        "start": 2.7
       }
     ],
     "seed": 1,
@@ -609166,18 +610994,28 @@ export const effects: Record<string, unknown> = {
           "leaves_deep": [
             {
               "a": 1,
-              "color": "#5f9a45",
+              "color": "#a8d48a",
               "t": 0
             },
             {
               "a": 1,
+              "color": "#a8d48a",
+              "t": 0.2
+            },
+            {
+              "a": 1,
               "color": "#5f9a45",
-              "t": 0.55
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#5f9a45",
+              "t": 0.7
             },
             {
               "a": 1,
               "color": "#35602a",
-              "t": 0.55
+              "t": 0.7
             },
             {
               "a": 1,
@@ -609297,8 +611135,8 @@ export const effects: Record<string, unknown> = {
         ],
         "id": "puff",
         "lifetime": [
-          0.62,
-          0.75
+          0.6,
+          1
         ],
         "loop": false,
         "maxParticles": 7,
@@ -609330,16 +611168,24 @@ export const effects: Record<string, unknown> = {
             0.3
           ],
           [
-            0.15,
+            0.1,
             1.1
           ],
           [
-            0.3,
+            0.2,
             1
           ],
           [
-            0.6,
-            0.85
+            0.45,
+            0.8
+          ],
+          [
+            0.65,
+            0.55
+          ],
+          [
+            0.85,
+            0.28
           ],
           [
             1,
@@ -609454,18 +611300,28 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#5f9a45",
+            "color": "#a8d48a",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#a8d48a",
+            "t": 0.2
+          },
+          {
+            "a": 1,
             "color": "#5f9a45",
-            "t": 0.55
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#5f9a45",
+            "t": 0.7
           },
           {
             "a": 1,
             "color": "#35602a",
-            "t": 0.55
+            "t": 0.7
           },
           {
             "a": 1,
@@ -623287,35 +625143,35 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#eef8ff",
-              "t": 0.2
+              "t": 0.22
             },
             {
               "a": 1,
               "color": "#9fcfee",
-              "t": 0.2
+              "t": 0.22
             },
             {
               "a": 1,
               "color": "#9fcfee",
-              "t": 0.5
+              "t": 0.55
             },
             {
-              "a": 0.8,
+              "a": 0.55,
               "color": "#4c8fcc",
-              "t": 0.5
+              "t": 0.55
             },
             {
-              "a": 0.8,
+              "a": 0.55,
               "color": "#4c8fcc",
-              "t": 0.75
+              "t": 0.8
             },
             {
-              "a": 0.4,
+              "a": 0.18,
               "color": "#4c8fcc",
-              "t": 0.75
+              "t": 0.8
             },
             {
-              "a": 0.4,
+              "a": 0.18,
               "color": "#4c8fcc",
               "t": 1
             }
@@ -623339,15 +625195,25 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.7,
               "color": "#2a5a96",
-              "t": 0.75
+              "t": 0.65
             },
             {
-              "a": 0.35,
+              "a": 0.4,
               "color": "#2a5a96",
-              "t": 0.75
+              "t": 0.65
             },
             {
-              "a": 0.35,
+              "a": 0.4,
+              "color": "#2a5a96",
+              "t": 0.82
+            },
+            {
+              "a": 0.15,
+              "color": "#2a5a96",
+              "t": 0.82
+            },
+            {
+              "a": 0.15,
               "color": "#2a5a96",
               "t": 1
             }
@@ -623361,35 +625227,35 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#eef8ff",
-              "t": 0.2
+              "t": 0.22
             },
             {
               "a": 1,
               "color": "#9fcfee",
-              "t": 0.2
+              "t": 0.22
             },
             {
               "a": 1,
               "color": "#9fcfee",
-              "t": 0.5
+              "t": 0.55
             },
             {
-              "a": 0.8,
+              "a": 0.55,
               "color": "#4c8fcc",
-              "t": 0.5
+              "t": 0.55
             },
             {
-              "a": 0.8,
+              "a": 0.55,
               "color": "#4c8fcc",
-              "t": 0.75
+              "t": 0.8
             },
             {
-              "a": 0.4,
+              "a": 0.18,
               "color": "#4c8fcc",
-              "t": 0.75
+              "t": 0.8
             },
             {
-              "a": 0.4,
+              "a": 0.18,
               "color": "#4c8fcc",
               "t": 1
             }
@@ -623413,15 +625279,25 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.7,
               "color": "#2a5a96",
-              "t": 0.75
+              "t": 0.65
             },
             {
-              "a": 0.35,
+              "a": 0.4,
               "color": "#2a5a96",
-              "t": 0.75
+              "t": 0.65
             },
             {
-              "a": 0.35,
+              "a": 0.4,
+              "color": "#2a5a96",
+              "t": 0.82
+            },
+            {
+              "a": 0.15,
+              "color": "#2a5a96",
+              "t": 0.82
+            },
+            {
+              "a": 0.15,
               "color": "#2a5a96",
               "t": 1
             }
@@ -623435,35 +625311,35 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#eef8ff",
-              "t": 0.2
+              "t": 0.22
             },
             {
               "a": 1,
               "color": "#9fcfee",
-              "t": 0.2
+              "t": 0.22
             },
             {
               "a": 1,
               "color": "#9fcfee",
-              "t": 0.5
+              "t": 0.55
             },
             {
-              "a": 0.8,
+              "a": 0.55,
               "color": "#4c8fcc",
-              "t": 0.5
+              "t": 0.55
             },
             {
-              "a": 0.8,
+              "a": 0.55,
               "color": "#4c8fcc",
-              "t": 0.75
+              "t": 0.8
             },
             {
-              "a": 0.4,
+              "a": 0.18,
               "color": "#4c8fcc",
-              "t": 0.75
+              "t": 0.8
             },
             {
-              "a": 0.4,
+              "a": 0.18,
               "color": "#4c8fcc",
               "t": 1
             }
@@ -623487,15 +625363,25 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.7,
               "color": "#2a5a96",
-              "t": 0.75
+              "t": 0.65
             },
             {
-              "a": 0.35,
+              "a": 0.4,
               "color": "#2a5a96",
-              "t": 0.75
+              "t": 0.65
             },
             {
-              "a": 0.35,
+              "a": 0.4,
+              "color": "#2a5a96",
+              "t": 0.82
+            },
+            {
+              "a": 0.15,
+              "color": "#2a5a96",
+              "t": 0.82
+            },
+            {
+              "a": 0.15,
               "color": "#2a5a96",
               "t": 1
             }
@@ -623531,15 +625417,25 @@ export const effects: Record<string, unknown> = {
           {
             "a": 0.7,
             "color": "#2a5a96",
-            "t": 0.75
+            "t": 0.65
           },
           {
-            "a": 0.35,
+            "a": 0.4,
             "color": "#2a5a96",
-            "t": 0.75
+            "t": 0.65
           },
           {
-            "a": 0.35,
+            "a": 0.4,
+            "color": "#2a5a96",
+            "t": 0.82
+          },
+          {
+            "a": 0.15,
+            "color": "#2a5a96",
+            "t": 0.82
+          },
+          {
+            "a": 0.15,
             "color": "#2a5a96",
             "t": 1
           }
@@ -623552,15 +625448,27 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "none",
           "intensity": 1,
-          "mode": "horizontal",
+          "mesh": {
+            "inner": 0.8,
+            "outer": 1,
+            "procedural": "ring",
+            "segments": 48
+          },
+          "mode": "mesh",
           "order": -2,
-          "texture": "ring_hard"
+          "texture": "disc"
         },
+        "rotation3d": [
+          0,
+          0,
+          0
+        ],
         "shape": {
           "type": "point"
         },
-        "size": 1.7000000000000002,
+        "size": 0.8,
         "sizeOverLifetime": [
           [
             0,
@@ -623580,7 +625488,14 @@ export const effects: Record<string, unknown> = {
           ]
         ],
         "space": "local",
-        "speed": 0
+        "speed": 0,
+        "textureSheet": {
+          "cols": 4,
+          "fps": 0.001,
+          "mode": "fps",
+          "rows": 4,
+          "startFrame": 5
+        }
       },
       {
         "anchor": "target",
@@ -623599,35 +625514,35 @@ export const effects: Record<string, unknown> = {
           {
             "a": 1,
             "color": "#eef8ff",
-            "t": 0.2
+            "t": 0.22
           },
           {
             "a": 1,
             "color": "#9fcfee",
-            "t": 0.2
+            "t": 0.22
           },
           {
             "a": 1,
             "color": "#9fcfee",
-            "t": 0.5
+            "t": 0.55
           },
           {
-            "a": 0.8,
+            "a": 0.55,
             "color": "#4c8fcc",
-            "t": 0.5
+            "t": 0.55
           },
           {
-            "a": 0.8,
+            "a": 0.55,
             "color": "#4c8fcc",
-            "t": 0.75
+            "t": 0.8
           },
           {
-            "a": 0.4,
+            "a": 0.18,
             "color": "#4c8fcc",
-            "t": 0.75
+            "t": 0.8
           },
           {
-            "a": 0.4,
+            "a": 0.18,
             "color": "#4c8fcc",
             "t": 1
           }
@@ -623640,15 +625555,27 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "none",
           "intensity": 1,
-          "mode": "horizontal",
+          "mesh": {
+            "inner": 0.86,
+            "outer": 0.95,
+            "procedural": "ring",
+            "segments": 48
+          },
+          "mode": "mesh",
           "order": -1,
-          "texture": "ring_hard"
+          "texture": "disc"
         },
+        "rotation3d": [
+          0,
+          0,
+          0
+        ],
         "shape": {
           "type": "point"
         },
-        "size": 1.6,
+        "size": 0.8,
         "sizeOverLifetime": [
           [
             0,
@@ -623668,7 +625595,14 @@ export const effects: Record<string, unknown> = {
           ]
         ],
         "space": "local",
-        "speed": 0
+        "speed": 0,
+        "textureSheet": {
+          "cols": 4,
+          "fps": 0.001,
+          "mode": "fps",
+          "rows": 4,
+          "startFrame": 5
+        }
       },
       {
         "anchor": "target",
@@ -623697,15 +625631,25 @@ export const effects: Record<string, unknown> = {
           {
             "a": 0.7,
             "color": "#2a5a96",
-            "t": 0.75
+            "t": 0.65
           },
           {
-            "a": 0.35,
+            "a": 0.4,
             "color": "#2a5a96",
-            "t": 0.75
+            "t": 0.65
           },
           {
-            "a": 0.35,
+            "a": 0.4,
+            "color": "#2a5a96",
+            "t": 0.82
+          },
+          {
+            "a": 0.15,
+            "color": "#2a5a96",
+            "t": 0.82
+          },
+          {
+            "a": 0.15,
             "color": "#2a5a96",
             "t": 1
           }
@@ -623718,15 +625662,27 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "none",
           "intensity": 1,
-          "mode": "horizontal",
+          "mesh": {
+            "inner": 0.8,
+            "outer": 1,
+            "procedural": "ring",
+            "segments": 48
+          },
+          "mode": "mesh",
           "order": -2,
-          "texture": "ring_hard"
+          "texture": "disc"
         },
+        "rotation3d": [
+          0,
+          0,
+          0
+        ],
         "shape": {
           "type": "point"
         },
-        "size": 1.4500000000000002,
+        "size": 0.675,
         "sizeOverLifetime": [
           [
             0,
@@ -623746,7 +625702,14 @@ export const effects: Record<string, unknown> = {
           ]
         ],
         "space": "local",
-        "speed": 0
+        "speed": 0,
+        "textureSheet": {
+          "cols": 4,
+          "fps": 0.001,
+          "mode": "fps",
+          "rows": 4,
+          "startFrame": 5
+        }
       },
       {
         "anchor": "target",
@@ -623765,35 +625728,35 @@ export const effects: Record<string, unknown> = {
           {
             "a": 1,
             "color": "#eef8ff",
-            "t": 0.2
+            "t": 0.22
           },
           {
             "a": 1,
             "color": "#9fcfee",
-            "t": 0.2
+            "t": 0.22
           },
           {
             "a": 1,
             "color": "#9fcfee",
-            "t": 0.5
+            "t": 0.55
           },
           {
-            "a": 0.8,
+            "a": 0.55,
             "color": "#4c8fcc",
-            "t": 0.5
+            "t": 0.55
           },
           {
-            "a": 0.8,
+            "a": 0.55,
             "color": "#4c8fcc",
-            "t": 0.75
+            "t": 0.8
           },
           {
-            "a": 0.4,
+            "a": 0.18,
             "color": "#4c8fcc",
-            "t": 0.75
+            "t": 0.8
           },
           {
-            "a": 0.4,
+            "a": 0.18,
             "color": "#4c8fcc",
             "t": 1
           }
@@ -623806,15 +625769,27 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "none",
           "intensity": 1,
-          "mode": "horizontal",
+          "mesh": {
+            "inner": 0.86,
+            "outer": 0.95,
+            "procedural": "ring",
+            "segments": 48
+          },
+          "mode": "mesh",
           "order": -1,
-          "texture": "ring_hard"
+          "texture": "disc"
         },
+        "rotation3d": [
+          0,
+          0,
+          0
+        ],
         "shape": {
           "type": "point"
         },
-        "size": 1.35,
+        "size": 0.675,
         "sizeOverLifetime": [
           [
             0,
@@ -623834,7 +625809,14 @@ export const effects: Record<string, unknown> = {
           ]
         ],
         "space": "local",
-        "speed": 0
+        "speed": 0,
+        "textureSheet": {
+          "cols": 4,
+          "fps": 0.001,
+          "mode": "fps",
+          "rows": 4,
+          "startFrame": 5
+        }
       },
       {
         "anchor": "target",
@@ -623863,15 +625845,25 @@ export const effects: Record<string, unknown> = {
           {
             "a": 0.7,
             "color": "#2a5a96",
-            "t": 0.75
+            "t": 0.65
           },
           {
-            "a": 0.35,
+            "a": 0.4,
             "color": "#2a5a96",
-            "t": 0.75
+            "t": 0.65
           },
           {
-            "a": 0.35,
+            "a": 0.4,
+            "color": "#2a5a96",
+            "t": 0.82
+          },
+          {
+            "a": 0.15,
+            "color": "#2a5a96",
+            "t": 0.82
+          },
+          {
+            "a": 0.15,
             "color": "#2a5a96",
             "t": 1
           }
@@ -623884,15 +625876,27 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "none",
           "intensity": 1,
-          "mode": "horizontal",
+          "mesh": {
+            "inner": 0.8,
+            "outer": 1,
+            "procedural": "ring",
+            "segments": 48
+          },
+          "mode": "mesh",
           "order": -2,
-          "texture": "ring_hard"
+          "texture": "disc"
         },
+        "rotation3d": [
+          0,
+          0,
+          0
+        ],
         "shape": {
           "type": "point"
         },
-        "size": 1.2000000000000002,
+        "size": 0.55,
         "sizeOverLifetime": [
           [
             0,
@@ -623912,7 +625916,14 @@ export const effects: Record<string, unknown> = {
           ]
         ],
         "space": "local",
-        "speed": 0
+        "speed": 0,
+        "textureSheet": {
+          "cols": 4,
+          "fps": 0.001,
+          "mode": "fps",
+          "rows": 4,
+          "startFrame": 5
+        }
       },
       {
         "anchor": "target",
@@ -623931,35 +625942,35 @@ export const effects: Record<string, unknown> = {
           {
             "a": 1,
             "color": "#eef8ff",
-            "t": 0.2
+            "t": 0.22
           },
           {
             "a": 1,
             "color": "#9fcfee",
-            "t": 0.2
+            "t": 0.22
           },
           {
             "a": 1,
             "color": "#9fcfee",
-            "t": 0.5
+            "t": 0.55
           },
           {
-            "a": 0.8,
+            "a": 0.55,
             "color": "#4c8fcc",
-            "t": 0.5
+            "t": 0.55
           },
           {
-            "a": 0.8,
+            "a": 0.55,
             "color": "#4c8fcc",
-            "t": 0.75
+            "t": 0.8
           },
           {
-            "a": 0.4,
+            "a": 0.18,
             "color": "#4c8fcc",
-            "t": 0.75
+            "t": 0.8
           },
           {
-            "a": 0.4,
+            "a": 0.18,
             "color": "#4c8fcc",
             "t": 1
           }
@@ -623972,15 +625983,27 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
+          "cull": "none",
           "intensity": 1,
-          "mode": "horizontal",
+          "mesh": {
+            "inner": 0.86,
+            "outer": 0.95,
+            "procedural": "ring",
+            "segments": 48
+          },
+          "mode": "mesh",
           "order": -1,
-          "texture": "ring_hard"
+          "texture": "disc"
         },
+        "rotation3d": [
+          0,
+          0,
+          0
+        ],
         "shape": {
           "type": "point"
         },
-        "size": 1.1,
+        "size": 0.55,
         "sizeOverLifetime": [
           [
             0,
@@ -624000,7 +626023,14 @@ export const effects: Record<string, unknown> = {
           ]
         ],
         "space": "local",
-        "speed": 0
+        "speed": 0,
+        "textureSheet": {
+          "cols": 4,
+          "fps": 0.001,
+          "mode": "fps",
+          "rows": 4,
+          "startFrame": 5
+        }
       },
       {
         "anchor": "target",
@@ -796244,13 +798274,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 1,
-          "stretch": 0.95,
+          "stretch": 0.4,
           "texture": "disc"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.15,
+        "size": 0.36,
         "sizeOverLifetime": [
           [
             0,
@@ -796332,13 +798362,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 2,
-          "stretch": 0.9,
+          "stretch": 0.38,
           "texture": "disc"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.08,
+        "size": 0.22,
         "sizeOverLifetime": [
           [
             0,
@@ -796636,31 +798666,35 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.21,
+        "size": 0.36,
         "sizeOverLifetime": [
           [
             0,
             0
           ],
           [
-            0.15,
-            1.2
+            0.1,
+            1.35
           ],
           [
-            0.3,
-            0.7
+            0.2,
+            0.9
           ],
           [
             0.45,
-            1.1
+            1.05
           ],
           [
             0.6,
-            0.6
+            0.75
           ],
           [
             0.75,
             0.95
+          ],
+          [
+            0.9,
+            0.5
           ],
           [
             1,
@@ -796732,31 +798766,35 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.14,
+        "size": 0.26,
         "sizeOverLifetime": [
           [
             0,
             0
           ],
           [
-            0.15,
-            1.2
+            0.1,
+            1.35
           ],
           [
-            0.3,
-            0.7
+            0.2,
+            0.9
           ],
           [
             0.45,
-            1.1
+            1.05
           ],
           [
             0.6,
-            0.6
+            0.75
           ],
           [
             0.75,
             0.95
+          ],
+          [
+            0.9,
+            0.5
           ],
           [
             1,
@@ -797173,8 +799211,8 @@ export const effects: Record<string, unknown> = {
           "type": "cone"
         },
         "size": [
-          0.12,
-          0.16
+          0.2,
+          0.26
         ],
         "sizeOverLifetime": [
           [
@@ -956054,22 +958092,22 @@ export const effects: Record<string, unknown> = {
           "arc0_out": [
             {
               "a": 1,
-              "color": "#1f1c36",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#1f1c36",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
-              "t": 0.65
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956092,6 +958130,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#d5dff2",
+              "t": 1
+            }
+          ],
+          "arc0_under": [
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956174,22 +958234,22 @@ export const effects: Record<string, unknown> = {
           "arc1_out": [
             {
               "a": 1,
-              "color": "#1f1c36",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#1f1c36",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
-              "t": 0.65
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956212,6 +958272,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#d5dff2",
+              "t": 1
+            }
+          ],
+          "arc1_under": [
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956294,22 +958376,22 @@ export const effects: Record<string, unknown> = {
           "arc2_out": [
             {
               "a": 1,
-              "color": "#1f1c36",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#1f1c36",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
-              "t": 0.65
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956332,6 +958414,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#d5dff2",
+              "t": 1
+            }
+          ],
+          "arc2_under": [
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956414,22 +958518,22 @@ export const effects: Record<string, unknown> = {
           "arc3_out": [
             {
               "a": 1,
-              "color": "#1f1c36",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#1f1c36",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
-              "t": 0.65
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956452,6 +958556,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#d5dff2",
+              "t": 1
+            }
+          ],
+          "arc3_under": [
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956534,22 +958660,22 @@ export const effects: Record<string, unknown> = {
           "arc4_out": [
             {
               "a": 1,
-              "color": "#1f1c36",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#1f1c36",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
-              "t": 0.65
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956572,6 +958698,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#d5dff2",
+              "t": 1
+            }
+          ],
+          "arc4_under": [
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956654,22 +958802,22 @@ export const effects: Record<string, unknown> = {
           "arc5_out": [
             {
               "a": 1,
-              "color": "#1f1c36",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#1f1c36",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
-              "t": 0.65
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956692,6 +958840,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#d5dff2",
+              "t": 1
+            }
+          ],
+          "arc5_under": [
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956774,22 +958944,22 @@ export const effects: Record<string, unknown> = {
           "arc6_out": [
             {
               "a": 1,
-              "color": "#1f1c36",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#1f1c36",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
-              "t": 0.65
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956812,6 +958982,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#d5dff2",
+              "t": 1
+            }
+          ],
+          "arc6_under": [
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956894,22 +959086,22 @@ export const effects: Record<string, unknown> = {
           "arc7_out": [
             {
               "a": 1,
-              "color": "#1f1c36",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#1f1c36",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
-              "t": 0.65
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
-              "a": 0.5,
-              "color": "#1f1c36",
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -956932,6 +959124,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#d5dff2",
+              "t": 1
+            }
+          ],
+          "arc7_under": [
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0.8,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -957066,6 +959280,858 @@ export const effects: Record<string, unknown> = {
             }
           ],
           "bar0_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar10_body": [
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 1
+            }
+          ],
+          "bar10_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar10_core": [
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 1
+            }
+          ],
+          "bar10_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar10_ol": [
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 1
+            }
+          ],
+          "bar10_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar11_body": [
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 1
+            }
+          ],
+          "bar11_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar11_core": [
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 1
+            }
+          ],
+          "bar11_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar11_ol": [
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 1
+            }
+          ],
+          "bar11_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar12_body": [
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 1
+            }
+          ],
+          "bar12_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar12_core": [
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 1
+            }
+          ],
+          "bar12_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar12_ol": [
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 1
+            }
+          ],
+          "bar12_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar13_body": [
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 1
+            }
+          ],
+          "bar13_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar13_core": [
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 1
+            }
+          ],
+          "bar13_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar13_ol": [
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 1
+            }
+          ],
+          "bar13_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar14_body": [
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 1
+            }
+          ],
+          "bar14_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar14_core": [
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 1
+            }
+          ],
+          "bar14_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar14_ol": [
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 1
+            }
+          ],
+          "bar14_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar15_body": [
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 1
+            }
+          ],
+          "bar15_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar15_core": [
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 1
+            }
+          ],
+          "bar15_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar15_ol": [
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 1
+            }
+          ],
+          "bar15_ol_c": [
             {
               "a": 0,
               "color": "#000000",
@@ -958060,6 +961126,290 @@ export const effects: Record<string, unknown> = {
             }
           ],
           "bar7_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar8_body": [
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 1
+            }
+          ],
+          "bar8_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar8_core": [
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 1
+            }
+          ],
+          "bar8_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar8_ol": [
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 1
+            }
+          ],
+          "bar8_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar9_body": [
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d5dff2",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#9aa9dd",
+              "t": 1
+            }
+          ],
+          "bar9_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar9_core": [
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#fbfcfe",
+              "t": 1
+            }
+          ],
+          "bar9_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar9_ol": [
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#1f1c36",
+              "t": 1
+            }
+          ],
+          "bar9_ol_c": [
             {
               "a": 0,
               "color": "#000000",
@@ -960049,9 +963399,29 @@ export const effects: Record<string, unknown> = {
           ],
           "frame_in": [
             {
-              "a": 0.7,
+              "a": 0.21,
               "color": "#544f9c",
               "t": 0
+            },
+            {
+              "a": 0.21,
+              "color": "#544f9c",
+              "t": 0.34
+            },
+            {
+              "a": 0.45499999999999996,
+              "color": "#544f9c",
+              "t": 0.34
+            },
+            {
+              "a": 0.45499999999999996,
+              "color": "#544f9c",
+              "t": 0.67
+            },
+            {
+              "a": 0.7,
+              "color": "#544f9c",
+              "t": 0.67
             },
             {
               "a": 0.7,
@@ -960061,9 +963431,29 @@ export const effects: Record<string, unknown> = {
           ],
           "frame_in_ol": [
             {
-              "a": 1,
+              "a": 0.3,
               "color": "#1f1c36",
               "t": 0
+            },
+            {
+              "a": 0.3,
+              "color": "#1f1c36",
+              "t": 0.34
+            },
+            {
+              "a": 0.65,
+              "color": "#1f1c36",
+              "t": 0.34
+            },
+            {
+              "a": 0.65,
+              "color": "#1f1c36",
+              "t": 0.67
+            },
+            {
+              "a": 1,
+              "color": "#1f1c36",
+              "t": 0.67
             },
             {
               "a": 1,
@@ -960092,25 +963482,35 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.7,
               "color": "#544f9c",
-              "t": 0.4
+              "t": 0.3
             },
             {
-              "a": 0.42,
+              "a": 0.45499999999999996,
               "color": "#544f9c",
-              "t": 0.4
+              "t": 0.3
             },
             {
-              "a": 0.42,
+              "a": 0.45499999999999996,
               "color": "#544f9c",
-              "t": 0.7
+              "t": 0.55
             },
             {
-              "a": 0.21,
+              "a": 0.24499999999999997,
               "color": "#544f9c",
-              "t": 0.7
+              "t": 0.55
             },
             {
-              "a": 0.21,
+              "a": 0.24499999999999997,
+              "color": "#544f9c",
+              "t": 0.8
+            },
+            {
+              "a": 0.08399999999999999,
+              "color": "#544f9c",
+              "t": 0.8
+            },
+            {
+              "a": 0.08399999999999999,
               "color": "#544f9c",
               "t": 1
             }
@@ -960124,25 +963524,35 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#1f1c36",
-              "t": 0.4
+              "t": 0.3
             },
             {
-              "a": 0.6,
+              "a": 0.65,
               "color": "#1f1c36",
-              "t": 0.4
+              "t": 0.3
             },
             {
-              "a": 0.6,
+              "a": 0.65,
               "color": "#1f1c36",
-              "t": 0.7
+              "t": 0.55
             },
             {
-              "a": 0.3,
+              "a": 0.35,
               "color": "#1f1c36",
-              "t": 0.7
+              "t": 0.55
             },
             {
-              "a": 0.3,
+              "a": 0.35,
+              "color": "#1f1c36",
+              "t": 0.8
+            },
+            {
+              "a": 0.12,
+              "color": "#1f1c36",
+              "t": 0.8
+            },
+            {
+              "a": 0.12,
               "color": "#1f1c36",
               "t": 1
             }
@@ -960806,22 +964216,22 @@ export const effects: Record<string, unknown> = {
           "arc0_out": [
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -960844,6 +964254,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0,
               "color": "#a7e4ed",
+              "t": 1
+            }
+          ],
+          "arc0_under": [
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -960926,22 +964358,22 @@ export const effects: Record<string, unknown> = {
           "arc1_out": [
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -960964,6 +964396,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0,
               "color": "#a7e4ed",
+              "t": 1
+            }
+          ],
+          "arc1_under": [
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961046,22 +964500,22 @@ export const effects: Record<string, unknown> = {
           "arc2_out": [
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961084,6 +964538,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0,
               "color": "#a7e4ed",
+              "t": 1
+            }
+          ],
+          "arc2_under": [
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961166,22 +964642,22 @@ export const effects: Record<string, unknown> = {
           "arc3_out": [
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961204,6 +964680,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0,
               "color": "#a7e4ed",
+              "t": 1
+            }
+          ],
+          "arc3_under": [
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961286,22 +964784,22 @@ export const effects: Record<string, unknown> = {
           "arc4_out": [
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961324,6 +964822,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0,
               "color": "#a7e4ed",
+              "t": 1
+            }
+          ],
+          "arc4_under": [
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961406,22 +964926,22 @@ export const effects: Record<string, unknown> = {
           "arc5_out": [
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961444,6 +964964,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0,
               "color": "#a7e4ed",
+              "t": 1
+            }
+          ],
+          "arc5_under": [
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961526,22 +965068,22 @@ export const effects: Record<string, unknown> = {
           "arc6_out": [
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961564,6 +965106,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0,
               "color": "#a7e4ed",
+              "t": 1
+            }
+          ],
+          "arc6_under": [
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961646,22 +965210,22 @@ export const effects: Record<string, unknown> = {
           "arc7_out": [
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 0
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
-              "t": 0.65
+              "color": "#0c0a1e",
+              "t": 0.75
             },
             {
               "a": 0,
-              "color": "#0e1e2e",
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961684,6 +965248,28 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0,
               "color": "#a7e4ed",
+              "t": 1
+            }
+          ],
+          "arc7_under": [
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
+              "t": 0.75
+            },
+            {
+              "a": 0,
+              "color": "#0c0a1e",
               "t": 1
             }
           ],
@@ -961818,6 +965404,858 @@ export const effects: Record<string, unknown> = {
             }
           ],
           "bar0_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar10_body": [
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 1
+            }
+          ],
+          "bar10_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar10_core": [
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 1
+            }
+          ],
+          "bar10_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar10_ol": [
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 1
+            }
+          ],
+          "bar10_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar11_body": [
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 1
+            }
+          ],
+          "bar11_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar11_core": [
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 1
+            }
+          ],
+          "bar11_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar11_ol": [
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 1
+            }
+          ],
+          "bar11_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar12_body": [
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 1
+            }
+          ],
+          "bar12_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar12_core": [
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 1
+            }
+          ],
+          "bar12_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar12_ol": [
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 1
+            }
+          ],
+          "bar12_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar13_body": [
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 1
+            }
+          ],
+          "bar13_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar13_core": [
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 1
+            }
+          ],
+          "bar13_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar13_ol": [
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 1
+            }
+          ],
+          "bar13_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar14_body": [
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 1
+            }
+          ],
+          "bar14_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar14_core": [
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 1
+            }
+          ],
+          "bar14_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar14_ol": [
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 1
+            }
+          ],
+          "bar14_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar15_body": [
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 1
+            }
+          ],
+          "bar15_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar15_core": [
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 1
+            }
+          ],
+          "bar15_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar15_ol": [
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 1
+            }
+          ],
+          "bar15_ol_c": [
             {
               "a": 0,
               "color": "#000000",
@@ -962812,6 +967250,290 @@ export const effects: Record<string, unknown> = {
             }
           ],
           "bar7_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar8_body": [
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 1
+            }
+          ],
+          "bar8_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar8_core": [
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 1
+            }
+          ],
+          "bar8_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar8_ol": [
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 1
+            }
+          ],
+          "bar8_ol_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar9_body": [
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#a7e4ed",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.2
+            },
+            {
+              "a": 1,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#4bb4c8",
+              "t": 1
+            }
+          ],
+          "bar9_body_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar9_core": [
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#f4fcfd",
+              "t": 1
+            }
+          ],
+          "bar9_core_c": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
+          ],
+          "bar9_ol": [
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.7
+            },
+            {
+              "a": 0.7,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 0.85
+            },
+            {
+              "a": 0.4,
+              "color": "#0e1e2e",
+              "t": 1
+            }
+          ],
+          "bar9_ol_c": [
             {
               "a": 0,
               "color": "#000000",
@@ -964801,9 +969523,29 @@ export const effects: Record<string, unknown> = {
           ],
           "frame_in": [
             {
-              "a": 0.7,
+              "a": 0.21,
               "color": "#2a5b94",
               "t": 0
+            },
+            {
+              "a": 0.21,
+              "color": "#2a5b94",
+              "t": 0.34
+            },
+            {
+              "a": 0.45499999999999996,
+              "color": "#2a5b94",
+              "t": 0.34
+            },
+            {
+              "a": 0.45499999999999996,
+              "color": "#2a5b94",
+              "t": 0.67
+            },
+            {
+              "a": 0.7,
+              "color": "#2a5b94",
+              "t": 0.67
             },
             {
               "a": 0.7,
@@ -964813,9 +969555,29 @@ export const effects: Record<string, unknown> = {
           ],
           "frame_in_ol": [
             {
-              "a": 1,
+              "a": 0.3,
               "color": "#0e1e2e",
               "t": 0
+            },
+            {
+              "a": 0.3,
+              "color": "#0e1e2e",
+              "t": 0.34
+            },
+            {
+              "a": 0.65,
+              "color": "#0e1e2e",
+              "t": 0.34
+            },
+            {
+              "a": 0.65,
+              "color": "#0e1e2e",
+              "t": 0.67
+            },
+            {
+              "a": 1,
+              "color": "#0e1e2e",
+              "t": 0.67
             },
             {
               "a": 1,
@@ -964844,25 +969606,35 @@ export const effects: Record<string, unknown> = {
             {
               "a": 0.7,
               "color": "#2a5b94",
-              "t": 0.4
+              "t": 0.3
             },
             {
-              "a": 0.42,
+              "a": 0.45499999999999996,
               "color": "#2a5b94",
-              "t": 0.4
+              "t": 0.3
             },
             {
-              "a": 0.42,
+              "a": 0.45499999999999996,
               "color": "#2a5b94",
-              "t": 0.7
+              "t": 0.55
             },
             {
-              "a": 0.21,
+              "a": 0.24499999999999997,
               "color": "#2a5b94",
-              "t": 0.7
+              "t": 0.55
             },
             {
-              "a": 0.21,
+              "a": 0.24499999999999997,
+              "color": "#2a5b94",
+              "t": 0.8
+            },
+            {
+              "a": 0.08399999999999999,
+              "color": "#2a5b94",
+              "t": 0.8
+            },
+            {
+              "a": 0.08399999999999999,
               "color": "#2a5b94",
               "t": 1
             }
@@ -964876,25 +969648,35 @@ export const effects: Record<string, unknown> = {
             {
               "a": 1,
               "color": "#0e1e2e",
-              "t": 0.4
+              "t": 0.3
             },
             {
-              "a": 0.6,
+              "a": 0.65,
               "color": "#0e1e2e",
-              "t": 0.4
+              "t": 0.3
             },
             {
-              "a": 0.6,
+              "a": 0.65,
               "color": "#0e1e2e",
-              "t": 0.7
+              "t": 0.55
             },
             {
-              "a": 0.3,
+              "a": 0.35,
               "color": "#0e1e2e",
-              "t": 0.7
+              "t": 0.55
             },
             {
-              "a": 0.3,
+              "a": 0.35,
+              "color": "#0e1e2e",
+              "t": 0.8
+            },
+            {
+              "a": 0.12,
+              "color": "#0e1e2e",
+              "t": 0.8
+            },
+            {
+              "a": 0.12,
               "color": "#0e1e2e",
               "t": 1
             }
@@ -965658,14 +970440,34 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.08
+            "time": 0
           }
         ],
         "colorOverLifetime": [
           {
-            "a": 0.7,
+            "a": 0.21,
             "color": "#544f9c",
             "t": 0
+          },
+          {
+            "a": 0.21,
+            "color": "#544f9c",
+            "t": 0.34
+          },
+          {
+            "a": 0.45499999999999996,
+            "color": "#544f9c",
+            "t": 0.34
+          },
+          {
+            "a": 0.45499999999999996,
+            "color": "#544f9c",
+            "t": 0.67
+          },
+          {
+            "a": 0.7,
+            "color": "#544f9c",
+            "t": 0.67
           },
           {
             "a": 0.7,
@@ -965674,7 +970476,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "frame_in",
-        "lifetime": 0.12000000000000001,
+        "lifetime": 0.2,
         "loop": false,
         "maxParticles": 2,
         "phase": "intro",
@@ -965740,14 +970542,34 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.08
+            "time": 0
           }
         ],
         "colorOverLifetime": [
           {
-            "a": 1,
+            "a": 0.3,
             "color": "#1f1c36",
             "t": 0
+          },
+          {
+            "a": 0.3,
+            "color": "#1f1c36",
+            "t": 0.34
+          },
+          {
+            "a": 0.65,
+            "color": "#1f1c36",
+            "t": 0.34
+          },
+          {
+            "a": 0.65,
+            "color": "#1f1c36",
+            "t": 0.67
+          },
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0.67
           },
           {
             "a": 1,
@@ -965756,7 +970578,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "frame_in_ol",
-        "lifetime": 0.12000000000000001,
+        "lifetime": 0.2,
         "loop": false,
         "maxParticles": 2,
         "phase": "intro",
@@ -965834,31 +970656,41 @@ export const effects: Record<string, unknown> = {
           {
             "a": 0.7,
             "color": "#544f9c",
-            "t": 0.4
+            "t": 0.3
           },
           {
-            "a": 0.42,
+            "a": 0.45499999999999996,
             "color": "#544f9c",
-            "t": 0.4
+            "t": 0.3
           },
           {
-            "a": 0.42,
+            "a": 0.45499999999999996,
             "color": "#544f9c",
-            "t": 0.7
+            "t": 0.55
           },
           {
-            "a": 0.21,
+            "a": 0.24499999999999997,
             "color": "#544f9c",
-            "t": 0.7
+            "t": 0.55
           },
           {
-            "a": 0.21,
+            "a": 0.24499999999999997,
+            "color": "#544f9c",
+            "t": 0.8
+          },
+          {
+            "a": 0.08399999999999999,
+            "color": "#544f9c",
+            "t": 0.8
+          },
+          {
+            "a": 0.08399999999999999,
             "color": "#544f9c",
             "t": 1
           }
         ],
         "id": "frame_out",
-        "lifetime": 0.2,
+        "lifetime": 0.3,
         "loop": false,
         "maxParticles": 2,
         "phase": "outro",
@@ -965932,31 +970764,41 @@ export const effects: Record<string, unknown> = {
           {
             "a": 1,
             "color": "#1f1c36",
-            "t": 0.4
+            "t": 0.3
           },
           {
-            "a": 0.6,
+            "a": 0.65,
             "color": "#1f1c36",
-            "t": 0.4
+            "t": 0.3
           },
           {
-            "a": 0.6,
+            "a": 0.65,
             "color": "#1f1c36",
-            "t": 0.7
+            "t": 0.55
           },
           {
-            "a": 0.3,
+            "a": 0.35,
             "color": "#1f1c36",
-            "t": 0.7
+            "t": 0.55
           },
           {
-            "a": 0.3,
+            "a": 0.35,
+            "color": "#1f1c36",
+            "t": 0.8
+          },
+          {
+            "a": 0.12,
+            "color": "#1f1c36",
+            "t": 0.8
+          },
+          {
+            "a": 0.12,
             "color": "#1f1c36",
             "t": 1
           }
         ],
         "id": "frame_out_ol",
-        "lifetime": 0.2,
+        "lifetime": 0.3,
         "loop": false,
         "maxParticles": 2,
         "phase": "outro",
@@ -966017,7 +970859,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [
           {
-            "count": 4,
+            "count": 10,
             "time": 0
           }
         ],
@@ -966039,9 +970881,9 @@ export const effects: Record<string, unknown> = {
           0.09
         ],
         "loop": true,
-        "maxParticles": 12,
+        "maxParticles": 40,
         "phase": "loop",
-        "rate": 70,
+        "rate": 190,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -966053,8 +970895,8 @@ export const effects: Record<string, unknown> = {
           "type": "circle"
         },
         "size": [
-          0.04,
-          0.075
+          0.05,
+          0.11
         ],
         "sizeOverLifetime": [
           [
@@ -966084,7 +970926,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [
           {
-            "count": 4,
+            "count": 10,
             "time": 0
           }
         ],
@@ -966106,9 +970948,9 @@ export const effects: Record<string, unknown> = {
           0.09
         ],
         "loop": true,
-        "maxParticles": 12,
+        "maxParticles": 40,
         "phase": "loop",
-        "rate": 45,
+        "rate": 130,
         "render": {
           "blend": "alpha",
           "intensity": 1,
@@ -966120,8 +970962,8 @@ export const effects: Record<string, unknown> = {
           "type": "circle"
         },
         "size": [
-          0.04,
-          0.075
+          0.05,
+          0.11
         ],
         "sizeOverLifetime": [
           [
@@ -969688,6 +974530,3542 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
+            "time": 0.04
+          },
+          {
+            "count": 1,
+            "time": 0.64
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar8_ol_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar8_ol",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -19.499999999999996,
+          -37.5,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 1
+          }
+        ],
+        "id": "bar8_ol",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 1,
+          "stretch": 1900.0000000000002,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.15,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.04
+          },
+          {
+            "count": 1,
+            "time": 0.64
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar8_body_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar8_body",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -20.7,
+          -37.5,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 1
+          }
+        ],
+        "id": "bar8_body",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 2,
+          "stretch": 1920,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.09,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.04
+          },
+          {
+            "count": 1,
+            "time": 0.64
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar8_core_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar8_core",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -26.099999999999998,
+          -37.5,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 1
+          }
+        ],
+        "id": "bar8_core",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 1803.0000000000005,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.027,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.11
+          },
+          {
+            "count": 1,
+            "time": 0.71
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar9_ol_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar9_ol",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          28.5,
+          28.5,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 1
+          }
+        ],
+        "id": "bar9_ol",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 1,
+          "stretch": 1590.0000000000002,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.16,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.11
+          },
+          {
+            "count": 1,
+            "time": 0.71
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar9_body_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar9_body",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          29.7,
+          28.5,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 1
+          }
+        ],
+        "id": "bar9_body",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 2,
+          "stretch": 1610,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.11
+          },
+          {
+            "count": 1,
+            "time": 0.71
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar9_core_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar9_core",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          35.1,
+          28.5,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 1
+          }
+        ],
+        "id": "bar9_core",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 1500.0000000000002,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.03,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.19
+          },
+          {
+            "count": 1,
+            "time": 0.79
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar10_ol_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar10_ol",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          34.5,
+          -18,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 1
+          }
+        ],
+        "id": "bar10_ol",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 1,
+          "stretch": 1420.0000000000005,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.13,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.19
+          },
+          {
+            "count": 1,
+            "time": 0.79
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar10_body_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar10_body",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          35.699999999999996,
+          -18,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 1
+          }
+        ],
+        "id": "bar10_body",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 2,
+          "stretch": 1440.0000000000002,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.07,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.19
+          },
+          {
+            "count": 1,
+            "time": 0.79
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar10_core_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar10_core",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          41.099999999999994,
+          -18,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 1
+          }
+        ],
+        "id": "bar10_core",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 1305.0000000000005,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.025,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.26
+          },
+          {
+            "count": 1,
+            "time": 0.86
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar11_ol_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar11_ol",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -23.999999999999996,
+          39,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 1
+          }
+        ],
+        "id": "bar11_ol",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 1,
+          "stretch": 1730.0000000000005,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.16999999999999998,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.26
+          },
+          {
+            "count": 1,
+            "time": 0.86
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar11_body_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar11_body",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -25.199999999999996,
+          39,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 1
+          }
+        ],
+        "id": "bar11_body",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 2,
+          "stretch": 1750.0000000000002,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.11,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.26
+          },
+          {
+            "count": 1,
+            "time": 0.86
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar11_core_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar11_core",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -30.599999999999994,
+          39,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 1
+          }
+        ],
+        "id": "bar11_core",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 1647.0000000000005,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.033,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.34
+          },
+          {
+            "count": 1,
+            "time": 0.94
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar12_ol_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar12_ol",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -31.499999999999996,
+          -57,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 1
+          }
+        ],
+        "id": "bar12_ol",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 1,
+          "stretch": 1510.0000000000002,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.14,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.34
+          },
+          {
+            "count": 1,
+            "time": 0.94
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar12_body_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar12_body",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -32.699999999999996,
+          -57,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 1
+          }
+        ],
+        "id": "bar12_body",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 2,
+          "stretch": 1530.0000000000002,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.08,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.34
+          },
+          {
+            "count": 1,
+            "time": 0.94
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar12_core_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar12_core",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -38.099999999999994,
+          -57,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 1
+          }
+        ],
+        "id": "bar12_core",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 1405.0000000000005,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.025,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.41
+          },
+          {
+            "count": 1,
+            "time": 1.01
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar13_ol_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar13_ol",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          26.999999999999996,
+          10.5,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 1
+          }
+        ],
+        "id": "bar13_ol",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 1,
+          "stretch": 1650.0000000000002,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.15,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.41
+          },
+          {
+            "count": 1,
+            "time": 1.01
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar13_body_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar13_body",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          28.2,
+          10.5,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 1
+          }
+        ],
+        "id": "bar13_body",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 2,
+          "stretch": 1670.0000000000002,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.09,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.41
+          },
+          {
+            "count": 1,
+            "time": 1.01
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar13_core_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar13_core",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          33.599999999999994,
+          10.5,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 1
+          }
+        ],
+        "id": "bar13_core",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 1553.0000000000005,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.027,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.49
+          },
+          {
+            "count": 1,
+            "time": 1.09
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar14_ol_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar14_ol",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -36,
+          -1.5,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 1
+          }
+        ],
+        "id": "bar14_ol",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 1,
+          "stretch": 1370,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.13,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.49
+          },
+          {
+            "count": 1,
+            "time": 1.09
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar14_body_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar14_body",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -37.2,
+          -1.5,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 1
+          }
+        ],
+        "id": "bar14_body",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 2,
+          "stretch": 1390,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.07,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.49
+          },
+          {
+            "count": 1,
+            "time": 1.09
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar14_core_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar14_core",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          -42.6,
+          -1.5,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 1
+          }
+        ],
+        "id": "bar14_core",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 1255.0000000000002,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.025,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.56
+          },
+          {
+            "count": 1,
+            "time": 1.16
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar15_ol_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar15_ol",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          19.499999999999996,
+          50.4,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#1f1c36",
+            "t": 1
+          }
+        ],
+        "id": "bar15_ol",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 1,
+          "stretch": 1890.0000000000002,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.16,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.56
+          },
+          {
+            "count": 1,
+            "time": 1.16
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar15_body_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar15_body",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          20.7,
+          50.4,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d5dff2",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#9aa9dd",
+            "t": 1
+          }
+        ],
+        "id": "bar15_body",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 2,
+          "stretch": 1910,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.56
+          },
+          {
+            "count": 1,
+            "time": 1.16
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "bar15_core_c",
+        "lifetime": 0.05,
+        "loop": true,
+        "maxParticles": 4,
+        "phase": "loop",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "disc"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bar15_core",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          26.099999999999998,
+          50.4,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.7
+          },
+          {
+            "a": 0.7,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 0.85
+          },
+          {
+            "a": 0.4,
+            "color": "#fbfcfe",
+            "t": 1
+          }
+        ],
+        "id": "bar15_core",
+        "lifetime": 0.18,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 1800.0000000000002,
+          "texture": {
+            "file": "textures/toon/pillar_solid.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.03,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.12,
+            1.6
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            0.7,
+            0.9
+          ],
+          [
+            1,
+            0.25
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.001,
+          0,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
             "time": 0.1
           }
         ],
@@ -971885,6 +980263,10 @@ export const effects: Record<string, unknown> = {
             "trigger": "death"
           },
           {
+            "emitter": "arc0_under",
+            "trigger": "death"
+          },
+          {
             "emitter": "arc0_star",
             "trigger": "death"
           }
@@ -971906,27 +980288,27 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#1f1c36",
+            "color": "#0c0a1e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1f1c36",
-            "t": 0.65
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
-            "t": 0.65
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
+            "a": 0.8,
+            "color": "#0c0a1e",
             "t": 1
           }
         ],
         "id": "arc0_out",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -971935,7 +980317,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 16.000000000000004,
+          "stretch": 14.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_a_out.png"
           }
@@ -971943,7 +980325,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -972012,7 +980394,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc0_body",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -972021,7 +980403,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 16.000000000000004,
+          "stretch": 14.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_a_body.png"
           }
@@ -972029,7 +980411,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -972098,7 +980480,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc0_core",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -972107,7 +980489,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 16.000000000000004,
+          "stretch": 14.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_a_core.png"
           }
@@ -972115,7 +980497,83 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.7
+          ],
+          [
+            0.2,
+            1.15
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            0.8
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.04414737964294635,
+          -0.023473578139294543,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 1
+          }
+        ],
+        "id": "arc0_under",
+        "lifetime": 0.16,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 14.000000000000004,
+          "texture": {
+            "file": "textures/toon/bolt_a_out.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.14,
         "sizeOverLifetime": [
           [
             0,
@@ -972264,6 +980722,10 @@ export const effects: Record<string, unknown> = {
             "trigger": "death"
           },
           {
+            "emitter": "arc1_under",
+            "trigger": "death"
+          },
+          {
             "emitter": "arc1_star",
             "trigger": "death"
           }
@@ -972285,27 +980747,27 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#1f1c36",
+            "color": "#0c0a1e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1f1c36",
-            "t": 0.65
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
-            "t": 0.65
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
+            "a": 0.8,
+            "color": "#0c0a1e",
             "t": 1
           }
         ],
         "id": "arc1_out",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -972314,7 +980776,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 17.000000000000004,
+          "stretch": 15.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_b_out.png"
           }
@@ -972322,7 +980784,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -972391,7 +980853,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc1_body",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -972400,7 +980862,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 17.000000000000004,
+          "stretch": 15.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_b_body.png"
           }
@@ -972408,7 +980870,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -972477,7 +980939,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc1_core",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -972486,7 +980948,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 17.000000000000004,
+          "stretch": 15.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_b_core.png"
           }
@@ -972494,7 +980956,83 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.7
+          ],
+          [
+            0.2,
+            1.15
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            0.8
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.04635919272833937,
+          -0.018730329670795614,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 1
+          }
+        ],
+        "id": "arc1_under",
+        "lifetime": 0.16,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 15.000000000000004,
+          "texture": {
+            "file": "textures/toon/bolt_b_out.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.14,
         "sizeOverLifetime": [
           [
             0,
@@ -972643,6 +981181,10 @@ export const effects: Record<string, unknown> = {
             "trigger": "death"
           },
           {
+            "emitter": "arc2_under",
+            "trigger": "death"
+          },
+          {
             "emitter": "arc2_star",
             "trigger": "death"
           }
@@ -972664,27 +981206,27 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#1f1c36",
+            "color": "#0c0a1e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1f1c36",
-            "t": 0.65
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
-            "t": 0.65
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
+            "a": 0.8,
+            "color": "#0c0a1e",
             "t": 1
           }
         ],
         "id": "arc2_out",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -972693,7 +981235,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 15.000000000000005,
+          "stretch": 13.000000000000007,
           "texture": {
             "file": "textures/toon/bolt_a_out.png"
           }
@@ -972701,7 +981243,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -972770,7 +981312,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc2_body",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -972779,7 +981321,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 15.000000000000005,
+          "stretch": 13.000000000000007,
           "texture": {
             "file": "textures/toon/bolt_a_body.png"
           }
@@ -972787,7 +981329,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -972856,7 +981398,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc2_core",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -972865,7 +981407,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 15.000000000000005,
+          "stretch": 13.000000000000007,
           "texture": {
             "file": "textures/toon/bolt_a_core.png"
           }
@@ -972873,7 +981415,83 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.7
+          ],
+          [
+            0.2,
+            1.15
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            0.8
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.018730329670795614,
+          0.04635919272833937,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 1
+          }
+        ],
+        "id": "arc2_under",
+        "lifetime": 0.16,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 13.000000000000007,
+          "texture": {
+            "file": "textures/toon/bolt_a_out.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.14,
         "sizeOverLifetime": [
           [
             0,
@@ -973022,6 +981640,10 @@ export const effects: Record<string, unknown> = {
             "trigger": "death"
           },
           {
+            "emitter": "arc3_under",
+            "trigger": "death"
+          },
+          {
             "emitter": "arc3_star",
             "trigger": "death"
           }
@@ -973043,27 +981665,27 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#1f1c36",
+            "color": "#0c0a1e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1f1c36",
-            "t": 0.65
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
-            "t": 0.65
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
+            "a": 0.8,
+            "color": "#0c0a1e",
             "t": 1
           }
         ],
         "id": "arc3_out",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -973072,7 +981694,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 16.000000000000004,
+          "stretch": 14.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_b_out.png"
           }
@@ -973080,7 +981702,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -973149,7 +981771,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc3_body",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -973158,7 +981780,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 16.000000000000004,
+          "stretch": 14.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_b_body.png"
           }
@@ -973166,7 +981788,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -973235,7 +981857,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc3_core",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -973244,7 +981866,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 16.000000000000004,
+          "stretch": 14.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_b_core.png"
           }
@@ -973252,7 +981874,83 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.7
+          ],
+          [
+            0.2,
+            1.15
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            0.8
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.018730329670795604,
+          -0.046359192728339375,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 1
+          }
+        ],
+        "id": "arc3_under",
+        "lifetime": 0.16,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 14.000000000000004,
+          "texture": {
+            "file": "textures/toon/bolt_b_out.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.14,
         "sizeOverLifetime": [
           [
             0,
@@ -973401,6 +982099,10 @@ export const effects: Record<string, unknown> = {
             "trigger": "death"
           },
           {
+            "emitter": "arc4_under",
+            "trigger": "death"
+          },
+          {
             "emitter": "arc4_star",
             "trigger": "death"
           }
@@ -973422,27 +982124,27 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#1f1c36",
+            "color": "#0c0a1e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1f1c36",
-            "t": 0.65
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
-            "t": 0.65
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
+            "a": 0.8,
+            "color": "#0c0a1e",
             "t": 1
           }
         ],
         "id": "arc4_out",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -973451,7 +982153,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 17.000000000000004,
+          "stretch": 15.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_b_out.png"
           }
@@ -973459,7 +982161,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -973528,7 +982230,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc4_body",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -973537,7 +982239,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 17.000000000000004,
+          "stretch": 15.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_b_body.png"
           }
@@ -973545,7 +982247,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -973614,7 +982316,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc4_core",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -973623,7 +982325,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 17.000000000000004,
+          "stretch": 15.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_b_core.png"
           }
@@ -973631,7 +982333,83 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.7
+          ],
+          [
+            0.2,
+            1.15
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            0.8
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.04414737964294635,
+          0.023473578139294543,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 1
+          }
+        ],
+        "id": "arc4_under",
+        "lifetime": 0.16,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 15.000000000000004,
+          "texture": {
+            "file": "textures/toon/bolt_b_out.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.14,
         "sizeOverLifetime": [
           [
             0,
@@ -973780,6 +982558,10 @@ export const effects: Record<string, unknown> = {
             "trigger": "death"
           },
           {
+            "emitter": "arc5_under",
+            "trigger": "death"
+          },
+          {
             "emitter": "arc5_star",
             "trigger": "death"
           }
@@ -973801,27 +982583,27 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#1f1c36",
+            "color": "#0c0a1e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1f1c36",
-            "t": 0.65
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
-            "t": 0.65
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
+            "a": 0.8,
+            "color": "#0c0a1e",
             "t": 1
           }
         ],
         "id": "arc5_out",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -973830,7 +982612,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 14.000000000000005,
+          "stretch": 12.000000000000005,
           "texture": {
             "file": "textures/toon/bolt_a_out.png"
           }
@@ -973838,7 +982620,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -973907,7 +982689,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc5_body",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -973916,7 +982698,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 14.000000000000005,
+          "stretch": 12.000000000000005,
           "texture": {
             "file": "textures/toon/bolt_a_body.png"
           }
@@ -973924,7 +982706,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -973993,7 +982775,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc5_core",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -974002,7 +982784,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 14.000000000000005,
+          "stretch": 12.000000000000005,
           "texture": {
             "file": "textures/toon/bolt_a_core.png"
           }
@@ -974010,7 +982792,83 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.7
+          ],
+          [
+            0.2,
+            1.15
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            0.8
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          0.046359192728339375,
+          0.0187303296707956,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 1
+          }
+        ],
+        "id": "arc5_under",
+        "lifetime": 0.16,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 12.000000000000005,
+          "texture": {
+            "file": "textures/toon/bolt_a_out.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.14,
         "sizeOverLifetime": [
           [
             0,
@@ -974159,6 +983017,10 @@ export const effects: Record<string, unknown> = {
             "trigger": "death"
           },
           {
+            "emitter": "arc6_under",
+            "trigger": "death"
+          },
+          {
             "emitter": "arc6_star",
             "trigger": "death"
           }
@@ -974180,27 +983042,27 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#1f1c36",
+            "color": "#0c0a1e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1f1c36",
-            "t": 0.65
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
-            "t": 0.65
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
+            "a": 0.8,
+            "color": "#0c0a1e",
             "t": 1
           }
         ],
         "id": "arc6_out",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -974209,7 +983071,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 16.000000000000004,
+          "stretch": 14.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_a_out.png"
           }
@@ -974217,7 +983079,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -974286,7 +983148,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc6_body",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -974295,7 +983157,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 16.000000000000004,
+          "stretch": 14.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_a_body.png"
           }
@@ -974303,7 +983165,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -974372,7 +983234,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc6_core",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -974381,7 +983243,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 16.000000000000004,
+          "stretch": 14.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_a_core.png"
           }
@@ -974389,7 +983251,83 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.7
+          ],
+          [
+            0.2,
+            1.15
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            0.8
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.015450849718747373,
+          -0.04755282581475768,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 1
+          }
+        ],
+        "id": "arc6_under",
+        "lifetime": 0.16,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 14.000000000000004,
+          "texture": {
+            "file": "textures/toon/bolt_a_out.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.14,
         "sizeOverLifetime": [
           [
             0,
@@ -974538,6 +983476,10 @@ export const effects: Record<string, unknown> = {
             "trigger": "death"
           },
           {
+            "emitter": "arc7_under",
+            "trigger": "death"
+          },
+          {
             "emitter": "arc7_star",
             "trigger": "death"
           }
@@ -974559,27 +983501,27 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#1f1c36",
+            "color": "#0c0a1e",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#1f1c36",
-            "t": 0.65
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
-            "t": 0.65
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
           },
           {
-            "a": 0.5,
-            "color": "#1f1c36",
+            "a": 0.8,
+            "color": "#0c0a1e",
             "t": 1
           }
         ],
         "id": "arc7_out",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -974588,7 +983530,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 16.000000000000004,
+          "stretch": 14.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_b_out.png"
           }
@@ -974596,7 +983538,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -974665,7 +983607,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc7_body",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -974674,7 +983616,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 16.000000000000004,
+          "stretch": 14.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_b_body.png"
           }
@@ -974682,7 +983624,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
         "sizeOverLifetime": [
           [
             0,
@@ -974751,7 +983693,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "arc7_core",
-        "lifetime": 0.13,
+        "lifetime": 0.16,
         "loop": false,
         "maxParticles": 4,
         "rate": 0,
@@ -974760,7 +983702,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "mode": "stretched",
           "order": 4,
-          "stretch": 16.000000000000004,
+          "stretch": 14.000000000000004,
           "texture": {
             "file": "textures/toon/bolt_b_core.png"
           }
@@ -974768,7 +983710,83 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.9,
+        "size": 1,
+        "sizeOverLifetime": [
+          [
+            0,
+            0.7
+          ],
+          [
+            0.2,
+            1.15
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            0.8
+          ]
+        ],
+        "space": "world",
+        "speed": 0,
+        "sub": true,
+        "velocity": [
+          -0.0187303296707956,
+          0.046359192728339375,
+          0
+        ]
+      },
+      {
+        "anchor": "source",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 0.75
+          },
+          {
+            "a": 0.8,
+            "color": "#0c0a1e",
+            "t": 1
+          }
+        ],
+        "id": "arc7_under",
+        "lifetime": 0.16,
+        "loop": false,
+        "maxParticles": 4,
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 3,
+          "stretch": 14.000000000000004,
+          "texture": {
+            "file": "textures/toon/bolt_b_out.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.14,
         "sizeOverLifetime": [
           [
             0,

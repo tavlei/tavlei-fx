@@ -88,6 +88,15 @@ const emitters: Emitter[] = [
     subEmitters: [{ trigger: 'death', emitter: 'fork' }],
     render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1 },
   }),
+  // Seam cover: the loop restarts with every spark at the core, so a second burst starts already spread out (spawned
+  // inside a bigger sphere) to make the first frames as full as the rest. Short lives, so it is gone in a few frames.
+  em({
+    id: 'sparks_seam', lifetime: [0.1, 0.2], size: [0.12, 0.17], rate: 0, maxParticles: 40, bursts: [{ time: 0, count: 34 }],
+    shape: { type: 'sphere', radius: 0.7 }, speed: [3.0, 5.0], gravity: 1.5,
+    colorOverLifetime: bandsAt([[0, F[3], 1], [0.4, F[2], 1], [0.75, F[1], 1]]),
+    sizeOverLifetime: [[0, 1.0], [0.5, 0.9], [1, 0.3]],
+    render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1 },
+  }),
   em({
     id: 'fork', sub: true, phase: undefined, loop: false, lifetime: [0.08, 0.13], size: [0.05, 0.07], maxParticles: 160,
     bursts: [{ time: 0, count: 3 }], shape: { type: 'sphere', radius: 0.01 }, speed: [1.2, 2.2], gravity: 2,

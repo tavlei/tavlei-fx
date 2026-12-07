@@ -70,6 +70,20 @@ const build = (el: El): Emitter[] => {
     render: { mode: 'mesh', mesh: ring, texture: STRIPES(kind), blend: 'alpha', intensity: 1, cull: 'none', order: kind === 'wide' ? 0 : 1 },
     ...o,
   });
+  // Depth: a mid-band rim over the arms' outer ends, so no arm stops on a bare texture edge;
+  // it opens with the swirl and wrings shut with it.
+  const frame = (id: string, texture: 'disc' | 'ring_hard', size: number, c: string, order: number) => {
+    const one = (name: string, phase: 'intro' | 'loop' | 'outro', o: Partial<Emitter>) => em({
+      id: `${id}${name}`, phase, loop: phase === 'loop', lifetime: SPIN + 0.04, size, rate: phase === 'loop' ? 1 / SPIN : 0,
+      bursts: [{ time: 0, count: 1 }], colorOverLifetime: bandsAt([[0, c, 1]]), render: bill(texture, order), ...o,
+    });
+    return [
+      one('', 'loop', {}),
+      one('_in', 'intro', { lifetime: INTRO + 0.02, sizeOverLifetime: [[0, 0], [0.55, 1.15], [0.8, 0.95], [1, 1]] }),
+      one('_out', 'outro', { lifetime: 0.16, sizeOverLifetime: [[0, 1], [1, 0.1]] }),
+    ];
+  };
+  out.push(...frame('rim', 'ring_hard', 1.95, p[1], 3));
   out.push(
     swirl('swirl', 'wide', p[1], 0, 'loop'),
     swirl('swirl_hi', 'thin', p[3], THIN_SHIFT, 'loop'),
@@ -81,12 +95,12 @@ const build = (el: El): Emitter[] => {
   out.push(
     // Inflow flavour: water droplets or wind leaf crescents sucked in from round the hands.
     em({
-      id: 'drops', phase: 'loop', loop: true, maxParticles: 10, rate: 12, lifetime: [0.36, 0.42], size: [0.06, 0.08], speed: -2.0,
+      id: 'drops', phase: 'loop', loop: true, maxParticles: 16, rate: 22, lifetime: [0.4, 0.46], size: [0.08, 0.11], speed: -2.0,
       shape: { type: 'sphere', radius: 0.85 }, sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.8, 1], [1, 0]],
       colorOverLifetime: only(el, 'water', bandsAt([[0, p[3], 1], [0.5, p[4], 1]])), render: bill('disc', 1),
     }),
     em({
-      id: 'leaves', phase: 'loop', loop: true, maxParticles: 10, rate: 10, lifetime: [0.36, 0.42], size: [0.12, 0.15], speed: -2.0,
+      id: 'leaves', phase: 'loop', loop: true, maxParticles: 16, rate: 18, lifetime: [0.4, 0.46], size: [0.15, 0.19], speed: -2.0,
       rotation: [0, 360], shape: { type: 'sphere', radius: 0.85 }, sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.8, 1], [1, 0]],
       colorOverLifetime: only(el, 'wind', bandsAt([[0, p[2], 1], [0.5, p[3], 1]])), render: bill('crescent', 1),
     }),
