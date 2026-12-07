@@ -83,7 +83,7 @@ def main() -> None:
             s = s.rotate(lf["rot0"] + lf["spin"] * 180 * (u + 0.25 * run), resample=Image.Resampling.BICUBIC, expand=True)
             s = s.resize((max(1, s.width // 3), max(1, s.height // 3)), Image.Resampling.LANCZOS)
             l, a = s.split()
-            l = l.point(lambda p, k=lf["shade"] * (0.85 + 0.15 * flip) * 1.35: min(255, round(p * k)))
+            l = l.point(lambda p, k=lf["shade"] * (0.85 + 0.15 * flip) * 1.9: min(255, round(p * k)))
             s = Image.merge("LA", (l, a)).filter(ImageFilter.GaussianBlur(0.5))
             cell.paste(s, (round(x - s.width / 2), round(y - s.height / 2)), s.getchannel("A"))
         r, c = divmod(f, COLS)

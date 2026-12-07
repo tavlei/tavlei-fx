@@ -1,12 +1,12 @@
 // weather/sandstorm, realistic (earth; idle): a sandstorm blowing left to right across the whole view. Parallax, back
 // to front: a faint pall of long streaks (slowest), soft dust veils through the whole height (mid), low dust masses on
-// the ground with heavier billows rolling under them (generated smoke atlas textures/flipbooks/k6lite/smoke_puff_r6_s802.png),
+// the ground with heavier billows torn along the wind under them (generated smoke atlas textures/flipbooks/k6lite/smoke_puff_r6_s802.png),
 // then the fastest layer: torn puffs of stone grit (textures/procedural/rock_grit.png), thin grit lines in a dark and a
 // pale tone, and cut stone chips (textures/procedural/rock_chips.png, one atlas chip each) skipping along the floor.
 // Value: the dust masses take their colour from their own coverage (material ramp on alpha): dark umber cores, pale
 // sand rims; a slow warp keeps every edge ragged (no straight sprite edges). Grit and chips are tinted by body tones.
-// Rhythm: once per loop period a gust builds and releases (extra veils and grit streaks in rising, then falling
-// bursts). Values stay low: it sets the mood and gameplay stays readable through it (idle).
+// Rhythm: twice per loop period a gust front sweeps through and thins out (extra veils and grit streaks in rising,
+// then falling bursts). Values stay low: it sets the mood and gameplay stays readable through it (idle).
 // Loop: steady rates plus gust bursts that repeat every period, so frames one period apart match. Intro: a prewarm
 // burst of every steady layer with lifetimes spread over the whole life and no fade-in, so the first frame already
 // looks like a storm in progress. Outro: the storm keeps blowing at the loop rate.
@@ -18,19 +18,19 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as const;
 /** Billows: smoke-atlas brightness -> darker ochre, so they read as heavier dust rolling under the masses. */
 const BILLOW_RAMP: Gradient = [
-  { t: 0, color: '#3a2a18', a: 1 },
-  { t: 0.35, color: '#6a4e2e', a: 1 },
-  { t: 0.7, color: '#9a7a4c', a: 1 },
-  { t: 1, color: '#c4a674', a: 1 },
+  { t: 0, color: '#4a2e12', a: 1 },
+  { t: 0.35, color: '#7a5226', a: 1 },
+  { t: 0.7, color: '#a87a40', a: 1 },
+  { t: 1, color: '#d0a466', a: 1 },
 ];
-/** Coverage -> colour for the soft dust masses (keys at the low alphas they use): thin edges pale sand, dense cores dark
- * umber, so every mass has a shadowed body and bright rims. */
+/** Coverage -> colour for the soft dust masses (keys at the low alphas they use): thin edges warm ochre, dense cores dark
+ * umber (saturated, so the storm stays sand-coloured on a light sky too), so every mass has a shadowed body and bright rims. */
 const SAND_RAMP: Gradient = [
-  { t: 0, color: '#76603f', a: 1 },
-  { t: 0.05, color: '#634e33', a: 1 },
-  { t: 0.12, color: '#4c3a26', a: 1 },
-  { t: 0.2, color: '#3c2d1d', a: 1 },
-  { t: 1, color: '#2e2214', a: 1 },
+  { t: 0, color: '#8e5c20', a: 1 },
+  { t: 0.05, color: '#7a4e1a', a: 1 },
+  { t: 0.12, color: '#643e16', a: 1 },
+  { t: 0.2, color: '#5a3814', a: 1 },
+  { t: 1, color: '#482c10', a: 1 },
 ];
 /** Vertex colour is replaced by the ramp; white keeps it readable. */
 const W = '#ffffff';
@@ -125,14 +125,14 @@ const layers: Layer[] = [
   // Low masses: the main body of blown dust hugging the ground, warped so no edge is ever straight.
   { ...base('mass', L_MASS, {
     rate: 16, size: [0.7, 1], shape: { type: 'sphere', radius: 3.8 }, velocity: [WIND, DROP, 0],
-    collision: GROUND, colorOverLifetime: c(W, 0.3, H_MASS), sizeOverLifetime: hiddenSize(H_MASS, [[0, 0.9], [1, 1.2]]),
+    collision: GROUND, colorOverLifetime: c(W, 0.34, H_MASS), sizeOverLifetime: hiddenSize(H_MASS, [[0, 0.9], [1, 1.2]]),
     render: { mode: 'stretched', stretch: 1.2, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust' },
   }), life: L_MASS, drop: true },
   // Billows: heavier dust rolling up off the floor (generated smoke atlas on a darker ochre ramp), growing as it goes.
   { ...base('billow', L_BILLOW, {
-    rate: 1.2, size: [1, 1.4], shape: { type: 'sphere', radius: 3.2 }, velocity: [WIND * 0.8, DROP, 0],
-    collision: GROUND, colorOverLifetime: w(0.18, H_BILLOW, 0.5), sizeOverLifetime: hiddenSize(H_BILLOW, [[0, 0.8], [1, 1.25]]), textureSheet: flip,
-    render: { mode: 'stretched', stretch: 0.6, texture: PUFF, blend: 'alpha', intensity: 1, material: 'billow' },
+    rate: 1.2, size: [1, 1.4], shape: { type: 'sphere', radius: 3.2 }, velocity: [WIND * 1.1, DROP, 0],
+    collision: GROUND, colorOverLifetime: w(0.22, H_BILLOW, 0.5), sizeOverLifetime: hiddenSize(H_BILLOW, [[0, 0.8], [1, 1.25]]), textureSheet: flip,
+    render: { mode: 'stretched', stretch: 2.4, texture: PUFF, blend: 'alpha', intensity: 1, material: 'billow' },
   }), life: L_BILLOW, drop: true },
   // Near: grit streaks, puffs of fine stone grit (procedural rock_grit) torn out along the wind, fastest of the masses.
   { ...base('streak', L_STREAK, {
@@ -160,22 +160,23 @@ const layers: Layer[] = [
   }), life: L_CHIP, drop: true, prewarm: false },
 ];
 
-/** Gusts: once per loop period the wind builds and releases: extra dust veils and grit streaks in bursts that rise
- * then fall (repeating every period, so the seam matches). */
-const GUST_AT = 2.8;
-const GUST: [number, number, number][] = [[0, 3, 2], [0.3, 6, 4], [0.6, 9, 6], [0.9, 7, 5], [1.2, 4, 3], [1.5, 2, 1]];
-const gusts: Emitter[] = GUST.flatMap(([dt, veil, grit], i): Emitter[] => [
-  { ...base(`gust_veil_${i}`, L_STREAM, {
-    rate: 0, size: [0.55, 0.8], shape: { type: 'sphere', radius: 3.6 }, velocity: [WIND * 1.5, 0.05, 0],
-    colorOverLifetime: c(W, 0.2), sizeOverLifetime: [[0, 0.9], [1, 1.25]],
+/** Gust fronts: twice per loop period a dense front of dust veils and grit streaks sweeps through fast and thins out
+ * (bursts that rise then fall, repeating every period; both fronts are gone at the seam frames, mid-period). */
+const GUST_AT = [0.05, 2.65];
+const L_GUST = 1.2;
+const GUST: [number, number, number][] = [[0, 5, 3], [0.2, 10, 6], [0.4, 12, 7], [0.6, 7, 4], [0.8, 3, 2]];
+const gusts: Emitter[] = GUST_AT.flatMap((at, g) => GUST.flatMap(([dt, veil, grit], i): Emitter[] => [
+  { ...base(`gust${g}_veil_${i}`, L_GUST, {
+    rate: 0, size: [0.55, 0.8], shape: { type: 'sphere', radius: 3.6 }, velocity: [WIND * 2, 0.05, 0],
+    colorOverLifetime: c(W, 0.26), sizeOverLifetime: [[0, 0.9], [1, 1.25]],
     render: { mode: 'stretched', stretch: 1.8, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust' },
-  }), phase: 'loop', maxParticles: veil + 2, bursts: [{ time: GUST_AT + dt, count: veil }] },
-  { ...base(`gust_grit_${i}`, L_STREAK, {
+  }), phase: 'loop', maxParticles: veil + 2, bursts: [{ time: at + dt, count: veil }] },
+  { ...base(`gust${g}_grit_${i}`, L_STREAK, {
     rate: 0, size: [0.22, 0.34], shape: { type: 'sphere', radius: 3.4 }, velocity: [WIND * 2.8, -0.2, 0], rotation: [0, 360],
     colorOverLifetime: [{ t: 0, color: GRIT_PALE, a: 0 }, { t: 0.12, color: GRIT_PALE, a: 0.6 }, { t: 0.6, color: GRIT_DARK, a: 0.5 }, { t: 1, color: GRIT_DARK, a: 0 }],
     render: { mode: 'stretched', stretch: 0.45, texture: ROCK.grit, blend: 'alpha', intensity: 1 },
-  }), phase: 'loop', maxParticles: grit + 2, bursts: [{ time: GUST_AT + dt, count: grit }] },
-]);
+  }), phase: 'loop', maxParticles: grit + 2, bursts: [{ time: at + dt, count: grit }] },
+]));
 
 export default defineEffect({
   id: 'weather/sandstorm',
@@ -199,7 +200,15 @@ export default defineEffect({
       { node: 'ramp', input: 'alpha', gradient: SAND_RAMP },
       { node: 'soft', distance: 0.5 },
     ] },
-    billow: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BILLOW_RAMP }, { node: 'soft', distance: 1 }] },
+    // Billows: the smoke atlas drawn out along the wind, noise-eroded at the edges (no warp: it would pull in the neighbouring atlas cells) (no cut-out outline);
+    // brightness picks the ochre ramp, so the lit tops are pale and the bodies dark.
+    billow: { nodes: [
+      { node: 'flipbook', blend: true },
+      { node: 'noise', scale: 1.2, scroll: [0.6, 0], octaves: 3, seed: 17 },
+      { node: 'ramp', input: 'luma', gradient: BILLOW_RAMP },
+      { node: 'dissolve', from: 0.1, to: 0.45, edge: 0.3, edgeColor: '#a87a40' },
+      { node: 'soft', distance: 1 },
+    ] },
   },
   emitters: [...layers.flatMap(both), ...gusts],
 });

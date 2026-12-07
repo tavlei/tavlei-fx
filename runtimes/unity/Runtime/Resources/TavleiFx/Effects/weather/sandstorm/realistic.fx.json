@@ -1189,12 +1189,12 @@
           "t": 0.39999999999999997
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.42
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -1281,12 +1281,12 @@
           "t": 0.3041265716006024
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.32412657160060243
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -1373,12 +1373,12 @@
           "t": 0.23123242888384082
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.25123242888384084
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -1465,12 +1465,12 @@
           "t": 0.1758098145983065
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.1958098145983065
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -1557,12 +1557,12 @@
           "t": 0.13367109041880126
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.15367109041880125
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -1649,12 +1649,12 @@
           "t": 0.10163232612796036
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.12163232612796036
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -1736,12 +1736,12 @@
           "t": 0.09090909090909091
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.19090909090909092
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.7
         },
@@ -1823,12 +1823,12 @@
           "t": 0.09090909090909091
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.19090909090909092
         },
         {
-          "a": 0.3,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.7
         },
@@ -1915,12 +1915,12 @@
           "t": 0.39999999999999997
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.42
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -1944,7 +1944,7 @@
         "intensity": 1,
         "material": "billow",
         "mode": "stretched",
-        "stretch": 0.6,
+        "stretch": 2.4,
         "texture": {
           "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
         }
@@ -1984,7 +1984,7 @@
         "rows": 8
       },
       "velocity": [
-        2.08,
+        2.8600000000000003,
         -30,
         0
       ]
@@ -2015,12 +2015,12 @@
           "t": 0.29577576638972664
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.31577576638972665
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -2044,7 +2044,7 @@
         "intensity": 1,
         "material": "billow",
         "mode": "stretched",
-        "stretch": 0.6,
+        "stretch": 2.4,
         "texture": {
           "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
         }
@@ -2084,7 +2084,7 @@
         "rows": 8
       },
       "velocity": [
-        2.08,
+        2.8600000000000003,
         -30,
         0
       ]
@@ -2115,12 +2115,12 @@
           "t": 0.2187082599585754
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.2387082599585754
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -2144,7 +2144,7 @@
         "intensity": 1,
         "material": "billow",
         "mode": "stretched",
-        "stretch": 0.6,
+        "stretch": 2.4,
         "texture": {
           "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
         }
@@ -2184,7 +2184,7 @@
         "rows": 8
       },
       "velocity": [
-        2.08,
+        2.8600000000000003,
         -30,
         0
       ]
@@ -2215,12 +2215,12 @@
           "t": 0.161721508012528
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.18172150801252798
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -2244,7 +2244,7 @@
         "intensity": 1,
         "material": "billow",
         "mode": "stretched",
-        "stretch": 0.6,
+        "stretch": 2.4,
         "texture": {
           "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
         }
@@ -2284,7 +2284,7 @@
         "rows": 8
       },
       "velocity": [
-        2.08,
+        2.8600000000000003,
         -30,
         0
       ]
@@ -2315,12 +2315,12 @@
           "t": 0.11958325743526946
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.13958325743526945
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -2344,7 +2344,7 @@
         "intensity": 1,
         "material": "billow",
         "mode": "stretched",
-        "stretch": 0.6,
+        "stretch": 2.4,
         "texture": {
           "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
         }
@@ -2384,7 +2384,7 @@
         "rows": 8
       },
       "velocity": [
-        2.08,
+        2.8600000000000003,
         -30,
         0
       ]
@@ -2415,12 +2415,12 @@
           "t": 0.088424574038242
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.108424574038242
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -2444,7 +2444,7 @@
         "intensity": 1,
         "material": "billow",
         "mode": "stretched",
-        "stretch": 0.6,
+        "stretch": 2.4,
         "texture": {
           "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
         }
@@ -2484,7 +2484,7 @@
         "rows": 8
       },
       "velocity": [
-        2.08,
+        2.8600000000000003,
         -30,
         0
       ]
@@ -2510,12 +2510,12 @@
           "t": 0.07692307692307693
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.19692307692307692
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.5
         },
@@ -2539,7 +2539,7 @@
         "intensity": 1,
         "material": "billow",
         "mode": "stretched",
-        "stretch": 0.6,
+        "stretch": 2.4,
         "texture": {
           "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
         }
@@ -2579,7 +2579,7 @@
         "rows": 8
       },
       "velocity": [
-        2.08,
+        2.8600000000000003,
         -30,
         0
       ]
@@ -2605,12 +2605,12 @@
           "t": 0.07692307692307693
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.19692307692307692
         },
         {
-          "a": 0.18,
+          "a": 0.22,
           "color": "#ffffff",
           "t": 0.5
         },
@@ -2634,7 +2634,7 @@
         "intensity": 1,
         "material": "billow",
         "mode": "stretched",
-        "stretch": 0.6,
+        "stretch": 2.4,
         "texture": {
           "file": "textures/flipbooks/k6lite/smoke_puff_r6_s802.png"
         }
@@ -2674,7 +2674,7 @@
         "rows": 8
       },
       "velocity": [
-        2.08,
+        2.8600000000000003,
         -30,
         0
       ]
@@ -4552,8 +4552,8 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 3,
-          "time": 2.8
+          "count": 5,
+          "time": 0.05
         }
       ],
       "colorOverLifetime": [
@@ -4563,12 +4563,12 @@
           "t": 0
         },
         {
-          "a": 0.2,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.1
         },
         {
-          "a": 0.2,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.7
         },
@@ -4578,10 +4578,83 @@
           "t": 1
         }
       ],
-      "id": "gust_veil_0",
+      "id": "gust0_veil_0",
       "lifetime": [
-        1.7,
-        2
+        1.02,
+        1.2
+      ],
+      "loop": true,
+      "maxParticles": 7,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "dust",
+        "mode": "stretched",
+        "stretch": 1.8,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 3.6,
+        "type": "sphere"
+      },
+      "size": [
+        0.55,
+        0.8
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.9
+        ],
+        [
+          1,
+          1.25
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        5.2,
+        0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0.05
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#d6c08e",
+          "t": 0
+        },
+        {
+          "a": 0.6,
+          "color": "#d6c08e",
+          "t": 0.12
+        },
+        {
+          "a": 0.5,
+          "color": "#5a4228",
+          "t": 0.6
+        },
+        {
+          "a": 0,
+          "color": "#5a4228",
+          "t": 1
+        }
+      ],
+      "id": "gust0_grit_0",
+      "lifetime": [
+        1.02,
+        1.2
       ],
       "loop": true,
       "maxParticles": 5,
@@ -4590,6 +4663,74 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.45,
+        "texture": {
+          "file": "textures/procedural/rock_grit.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 3.4,
+        "type": "sphere"
+      },
+      "size": [
+        0.22,
+        0.34
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        7.279999999999999,
+        -0.2,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 10,
+          "time": 0.25
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0.26,
+          "color": "#ffffff",
+          "t": 0.1
+        },
+        {
+          "a": 0.26,
+          "color": "#ffffff",
+          "t": 0.7
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "gust0_veil_1",
+      "lifetime": [
+        1.02,
+        1.2
+      ],
+      "loop": true,
+      "maxParticles": 12,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
         "material": "dust",
         "mode": "stretched",
         "stretch": 1.8,
@@ -4616,7 +4757,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        3.9000000000000004,
+        5.2,
         0.05,
         0
       ]
@@ -4625,8 +4766,8 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 2,
-          "time": 2.8
+          "count": 6,
+          "time": 0.25
         }
       ],
       "colorOverLifetime": [
@@ -4651,13 +4792,13 @@
           "t": 1
         }
       ],
-      "id": "gust_grit_0",
+      "id": "gust0_grit_1",
       "lifetime": [
         1.02,
         1.2
       ],
       "loop": true,
-      "maxParticles": 4,
+      "maxParticles": 8,
       "phase": "loop",
       "rate": 0,
       "render": {
@@ -4693,8 +4834,8 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 6,
-          "time": 3.0999999999999996
+          "count": 12,
+          "time": 0.45
         }
       ],
       "colorOverLifetime": [
@@ -4704,12 +4845,12 @@
           "t": 0
         },
         {
-          "a": 0.2,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.1
         },
         {
-          "a": 0.2,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.7
         },
@@ -4719,13 +4860,13 @@
           "t": 1
         }
       ],
-      "id": "gust_veil_1",
+      "id": "gust0_veil_2",
       "lifetime": [
-        1.7,
-        2
+        1.02,
+        1.2
       ],
       "loop": true,
-      "maxParticles": 8,
+      "maxParticles": 14,
       "phase": "loop",
       "rate": 0,
       "render": {
@@ -4757,7 +4898,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        3.9000000000000004,
+        5.2,
         0.05,
         0
       ]
@@ -4766,8 +4907,8 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 4,
-          "time": 3.0999999999999996
+          "count": 7,
+          "time": 0.45
         }
       ],
       "colorOverLifetime": [
@@ -4792,154 +4933,13 @@
           "t": 1
         }
       ],
-      "id": "gust_grit_1",
+      "id": "gust0_grit_2",
       "lifetime": [
         1.02,
         1.2
       ],
       "loop": true,
-      "maxParticles": 6,
-      "phase": "loop",
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "stretched",
-        "stretch": 0.45,
-        "texture": {
-          "file": "textures/procedural/rock_grit.png"
-        }
-      },
-      "rotation": [
-        0,
-        360
-      ],
-      "shape": {
-        "radius": 3.4,
-        "type": "sphere"
-      },
-      "size": [
-        0.22,
-        0.34
-      ],
-      "space": "world",
-      "speed": 0,
-      "velocity": [
-        7.279999999999999,
-        -0.2,
-        0
-      ]
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 9,
-          "time": 3.4
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 0
-        },
-        {
-          "a": 0.2,
-          "color": "#ffffff",
-          "t": 0.1
-        },
-        {
-          "a": 0.2,
-          "color": "#ffffff",
-          "t": 0.7
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 1
-        }
-      ],
-      "id": "gust_veil_2",
-      "lifetime": [
-        1.7,
-        2
-      ],
-      "loop": true,
-      "maxParticles": 11,
-      "phase": "loop",
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "material": "dust",
-        "mode": "stretched",
-        "stretch": 1.8,
-        "texture": "soft_circle"
-      },
-      "shape": {
-        "radius": 3.6,
-        "type": "sphere"
-      },
-      "size": [
-        0.55,
-        0.8
-      ],
-      "sizeOverLifetime": [
-        [
-          0,
-          0.9
-        ],
-        [
-          1,
-          1.25
-        ]
-      ],
-      "space": "world",
-      "speed": 0,
-      "velocity": [
-        3.9000000000000004,
-        0.05,
-        0
-      ]
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 6,
-          "time": 3.4
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#d6c08e",
-          "t": 0
-        },
-        {
-          "a": 0.6,
-          "color": "#d6c08e",
-          "t": 0.12
-        },
-        {
-          "a": 0.5,
-          "color": "#5a4228",
-          "t": 0.6
-        },
-        {
-          "a": 0,
-          "color": "#5a4228",
-          "t": 1
-        }
-      ],
-      "id": "gust_grit_2",
-      "lifetime": [
-        1.02,
-        1.2
-      ],
-      "loop": true,
-      "maxParticles": 8,
+      "maxParticles": 9,
       "phase": "loop",
       "rate": 0,
       "render": {
@@ -4976,7 +4976,7 @@
       "bursts": [
         {
           "count": 7,
-          "time": 3.6999999999999997
+          "time": 0.65
         }
       ],
       "colorOverLifetime": [
@@ -4986,12 +4986,12 @@
           "t": 0
         },
         {
-          "a": 0.2,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.1
         },
         {
-          "a": 0.2,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.7
         },
@@ -5001,10 +5001,10 @@
           "t": 1
         }
       ],
-      "id": "gust_veil_3",
+      "id": "gust0_veil_3",
       "lifetime": [
-        1.7,
-        2
+        1.02,
+        1.2
       ],
       "loop": true,
       "maxParticles": 9,
@@ -5039,7 +5039,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        3.9000000000000004,
+        5.2,
         0.05,
         0
       ]
@@ -5048,8 +5048,8 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 5,
-          "time": 3.6999999999999997
+          "count": 4,
+          "time": 0.65
         }
       ],
       "colorOverLifetime": [
@@ -5074,13 +5074,13 @@
           "t": 1
         }
       ],
-      "id": "gust_grit_3",
+      "id": "gust0_grit_3",
       "lifetime": [
         1.02,
         1.2
       ],
       "loop": true,
-      "maxParticles": 7,
+      "maxParticles": 6,
       "phase": "loop",
       "rate": 0,
       "render": {
@@ -5116,8 +5116,8 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 4,
-          "time": 4
+          "count": 3,
+          "time": 0.8500000000000001
         }
       ],
       "colorOverLifetime": [
@@ -5127,12 +5127,12 @@
           "t": 0
         },
         {
-          "a": 0.2,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.1
         },
         {
-          "a": 0.2,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.7
         },
@@ -5142,13 +5142,13 @@
           "t": 1
         }
       ],
-      "id": "gust_veil_4",
+      "id": "gust0_veil_4",
       "lifetime": [
-        1.7,
-        2
+        1.02,
+        1.2
       ],
       "loop": true,
-      "maxParticles": 6,
+      "maxParticles": 5,
       "phase": "loop",
       "rate": 0,
       "render": {
@@ -5180,7 +5180,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        3.9000000000000004,
+        5.2,
         0.05,
         0
       ]
@@ -5189,8 +5189,8 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 3,
-          "time": 4
+          "count": 2,
+          "time": 0.8500000000000001
         }
       ],
       "colorOverLifetime": [
@@ -5215,7 +5215,148 @@
           "t": 1
         }
       ],
-      "id": "gust_grit_4",
+      "id": "gust0_grit_4",
+      "lifetime": [
+        1.02,
+        1.2
+      ],
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.45,
+        "texture": {
+          "file": "textures/procedural/rock_grit.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 3.4,
+        "type": "sphere"
+      },
+      "size": [
+        0.22,
+        0.34
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        7.279999999999999,
+        -0.2,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 5,
+          "time": 2.65
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0.26,
+          "color": "#ffffff",
+          "t": 0.1
+        },
+        {
+          "a": 0.26,
+          "color": "#ffffff",
+          "t": 0.7
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "gust1_veil_0",
+      "lifetime": [
+        1.02,
+        1.2
+      ],
+      "loop": true,
+      "maxParticles": 7,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "dust",
+        "mode": "stretched",
+        "stretch": 1.8,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 3.6,
+        "type": "sphere"
+      },
+      "size": [
+        0.55,
+        0.8
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.9
+        ],
+        [
+          1,
+          1.25
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        5.2,
+        0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 2.65
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#d6c08e",
+          "t": 0
+        },
+        {
+          "a": 0.6,
+          "color": "#d6c08e",
+          "t": 0.12
+        },
+        {
+          "a": 0.5,
+          "color": "#5a4228",
+          "t": 0.6
+        },
+        {
+          "a": 0,
+          "color": "#5a4228",
+          "t": 1
+        }
+      ],
+      "id": "gust1_grit_0",
       "lifetime": [
         1.02,
         1.2
@@ -5257,8 +5398,8 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 2,
-          "time": 4.3
+          "count": 10,
+          "time": 2.85
         }
       ],
       "colorOverLifetime": [
@@ -5268,12 +5409,12 @@
           "t": 0
         },
         {
-          "a": 0.2,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.1
         },
         {
-          "a": 0.2,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.7
         },
@@ -5283,13 +5424,13 @@
           "t": 1
         }
       ],
-      "id": "gust_veil_5",
+      "id": "gust1_veil_1",
       "lifetime": [
-        1.7,
-        2
+        1.02,
+        1.2
       ],
       "loop": true,
-      "maxParticles": 4,
+      "maxParticles": 12,
       "phase": "loop",
       "rate": 0,
       "render": {
@@ -5321,7 +5462,7 @@
       "space": "world",
       "speed": 0,
       "velocity": [
-        3.9000000000000004,
+        5.2,
         0.05,
         0
       ]
@@ -5330,8 +5471,8 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 1,
-          "time": 4.3
+          "count": 6,
+          "time": 2.85
         }
       ],
       "colorOverLifetime": [
@@ -5356,13 +5497,436 @@
           "t": 1
         }
       ],
-      "id": "gust_grit_5",
+      "id": "gust1_grit_1",
       "lifetime": [
         1.02,
         1.2
       ],
       "loop": true,
-      "maxParticles": 3,
+      "maxParticles": 8,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.45,
+        "texture": {
+          "file": "textures/procedural/rock_grit.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 3.4,
+        "type": "sphere"
+      },
+      "size": [
+        0.22,
+        0.34
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        7.279999999999999,
+        -0.2,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 12,
+          "time": 3.05
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0.26,
+          "color": "#ffffff",
+          "t": 0.1
+        },
+        {
+          "a": 0.26,
+          "color": "#ffffff",
+          "t": 0.7
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "gust1_veil_2",
+      "lifetime": [
+        1.02,
+        1.2
+      ],
+      "loop": true,
+      "maxParticles": 14,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "dust",
+        "mode": "stretched",
+        "stretch": 1.8,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 3.6,
+        "type": "sphere"
+      },
+      "size": [
+        0.55,
+        0.8
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.9
+        ],
+        [
+          1,
+          1.25
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        5.2,
+        0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 3.05
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#d6c08e",
+          "t": 0
+        },
+        {
+          "a": 0.6,
+          "color": "#d6c08e",
+          "t": 0.12
+        },
+        {
+          "a": 0.5,
+          "color": "#5a4228",
+          "t": 0.6
+        },
+        {
+          "a": 0,
+          "color": "#5a4228",
+          "t": 1
+        }
+      ],
+      "id": "gust1_grit_2",
+      "lifetime": [
+        1.02,
+        1.2
+      ],
+      "loop": true,
+      "maxParticles": 9,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.45,
+        "texture": {
+          "file": "textures/procedural/rock_grit.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 3.4,
+        "type": "sphere"
+      },
+      "size": [
+        0.22,
+        0.34
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        7.279999999999999,
+        -0.2,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 3.25
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0.26,
+          "color": "#ffffff",
+          "t": 0.1
+        },
+        {
+          "a": 0.26,
+          "color": "#ffffff",
+          "t": 0.7
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "gust1_veil_3",
+      "lifetime": [
+        1.02,
+        1.2
+      ],
+      "loop": true,
+      "maxParticles": 9,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "dust",
+        "mode": "stretched",
+        "stretch": 1.8,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 3.6,
+        "type": "sphere"
+      },
+      "size": [
+        0.55,
+        0.8
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.9
+        ],
+        [
+          1,
+          1.25
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        5.2,
+        0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 3.25
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#d6c08e",
+          "t": 0
+        },
+        {
+          "a": 0.6,
+          "color": "#d6c08e",
+          "t": 0.12
+        },
+        {
+          "a": 0.5,
+          "color": "#5a4228",
+          "t": 0.6
+        },
+        {
+          "a": 0,
+          "color": "#5a4228",
+          "t": 1
+        }
+      ],
+      "id": "gust1_grit_3",
+      "lifetime": [
+        1.02,
+        1.2
+      ],
+      "loop": true,
+      "maxParticles": 6,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.45,
+        "texture": {
+          "file": "textures/procedural/rock_grit.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 3.4,
+        "type": "sphere"
+      },
+      "size": [
+        0.22,
+        0.34
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        7.279999999999999,
+        -0.2,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 3.45
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0.26,
+          "color": "#ffffff",
+          "t": 0.1
+        },
+        {
+          "a": 0.26,
+          "color": "#ffffff",
+          "t": 0.7
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "gust1_veil_4",
+      "lifetime": [
+        1.02,
+        1.2
+      ],
+      "loop": true,
+      "maxParticles": 5,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "material": "dust",
+        "mode": "stretched",
+        "stretch": 1.8,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 3.6,
+        "type": "sphere"
+      },
+      "size": [
+        0.55,
+        0.8
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.9
+        ],
+        [
+          1,
+          1.25
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        5.2,
+        0.05,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 3.45
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#d6c08e",
+          "t": 0
+        },
+        {
+          "a": 0.6,
+          "color": "#d6c08e",
+          "t": 0.12
+        },
+        {
+          "a": 0.5,
+          "color": "#5a4228",
+          "t": 0.6
+        },
+        {
+          "a": 0,
+          "color": "#5a4228",
+          "t": 1
+        }
+      ],
+      "id": "gust1_grit_4",
+      "lifetime": [
+        1.02,
+        1.2
+      ],
+      "loop": true,
+      "maxParticles": 4,
       "phase": "loop",
       "rate": 0,
       "render": {
@@ -5405,30 +5969,47 @@
           "node": "flipbook"
         },
         {
+          "node": "noise",
+          "octaves": 3,
+          "scale": 1.2,
+          "scroll": [
+            0.6,
+            0
+          ],
+          "seed": 17
+        },
+        {
           "gradient": [
             {
               "a": 1,
-              "color": "#3a2a18",
+              "color": "#4a2e12",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#6a4e2e",
+              "color": "#7a5226",
               "t": 0.35
             },
             {
               "a": 1,
-              "color": "#9a7a4c",
+              "color": "#a87a40",
               "t": 0.7
             },
             {
               "a": 1,
-              "color": "#c4a674",
+              "color": "#d0a466",
               "t": 1
             }
           ],
           "input": "luma",
           "node": "ramp"
+        },
+        {
+          "edge": 0.3,
+          "edgeColor": "#a87a40",
+          "from": 0.1,
+          "node": "dissolve",
+          "to": 0.45
         },
         {
           "distance": 1,
@@ -5451,27 +6032,27 @@
           "gradient": [
             {
               "a": 1,
-              "color": "#76603f",
+              "color": "#8e5c20",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#634e33",
+              "color": "#7a4e1a",
               "t": 0.05
             },
             {
               "a": 1,
-              "color": "#4c3a26",
+              "color": "#643e16",
               "t": 0.12
             },
             {
               "a": 1,
-              "color": "#3c2d1d",
+              "color": "#5a3814",
               "t": 0.2
             },
             {
               "a": 1,
-              "color": "#2e2214",
+              "color": "#482c10",
               "t": 1
             }
           ],

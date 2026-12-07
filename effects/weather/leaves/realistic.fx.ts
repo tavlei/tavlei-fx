@@ -5,12 +5,13 @@
 // of small, faint, slower leaves over the whole frame, the mid leaves (two leaf shapes, the body) and a few
 // large near leaves passing fast close to the camera (darker). Each leaf has a dark core and lit, lighter edges. Rare pale pollen motes drift between them.
 // Motion: a breeze to the right, a slow fall and a strong slow noise, so each leaf sways and lifts unevenly; one
-// gust per loop builds and releases (the far sheet speeds up and a flurry of fast leaves blows through); far, mid and
+// gust per loop builds and releases (the far sheet speeds up, a flurry of larger fast leaves and faint dust streaks
+// sweep through); far, mid and
 // near drift at clearly different speeds (parallax); tumble speeds differ per layer and every leaf starts at a random frame and roll. Values are low and desaturated
 // (idle: sets the mood, never hides gameplay).
 // Intro: a prewarm burst of every layer with spread lifetimes (already steady on the first frame); loop: rates whose
 // count per 4 s loop period is a whole number, every particle alike, so the loop has no seam; outro: nothing new,
-// the leaves in flight fade as they drift on. Numbers are art, tuned by eye on the renders; none is a target.
+// the leaves in flight drift on and the far sheet stays full until the last moments. Numbers are art, tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -18,7 +19,7 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 const OLIVE = '#6e8c3a';
 const YELLOW = '#9aa64a';
 const OCHRE = '#b08240';
-const FAR = '#6c8650';
+const FAR = '#7e9c64';
 const NEAR = '#58763a';
 const POLLEN = '#b4a064';
 
@@ -85,7 +86,8 @@ const emitters: Emitter[] = [
   ].map(({ id, phase, lifetime, startFrame, fade }): Emitter => ({
     id, phase, anchor: 'source', loop: phase === 'loop', rate: 0, bursts: [{ time: phase === 'loop' ? 0.02 : 0, count: 1 }],
     maxParticles: 2, lifetime, speed: 0, size: FAR_SIZE, shape: { type: 'point' }, space: 'world',
-    colorOverLifetime: fade ? [{ t: 0, color: FAR, a: 1 }, { t: 1, color: FAR, a: 0 }] : [{ t: 0, color: FAR, a: 1 }, { t: 1, color: FAR, a: 1 }],
+    // the outro keeps the far sheet full until its last moments, so the last frames are as dense as the first
+    colorOverLifetime: fade ? [{ t: 0, color: FAR, a: 1 }, { t: 0.8, color: FAR, a: 1 }, { t: 1, color: FAR, a: 0 }] : [{ t: 0, color: FAR, a: 1 }, { t: 1, color: FAR, a: 1 }],
     textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FAR_FPS, startFrame },
     render: { mode: 'billboard', texture: { file: 'textures/procedural/far_leaves.png' }, blend: 'alpha', intensity: 1, material: 'leaf', order: -1 },
   })),
@@ -105,16 +107,25 @@ const emitters: Emitter[] = [
   }, 4),
   // Near: a few large leaves passing close to the camera, fast and clearly tumbling (darker).
   ...layer('near', {
-    k: 'a', color: NEAR, a: 1, fps: 24, rate: 0.75, maxParticles: 5, lifetime: [3.2, 3.8], size: [0.56, 0.66],
+    k: 'a', color: NEAR, a: 1, fps: 24, rate: 0.75, maxParticles: 5, lifetime: [3.2, 3.8], size: [0.5, 0.6],
     shape: { type: 'sphere', radius: 2.6 }, velocity: NEAR_WIND,
   }, 2),
-  // The gust: a flurry of fast, fast-spinning leaves that builds and releases around GUST_PEAK of each loop.
-  ...[[0.4, 2], [0.6, 3], [0.8, 4], [1.0, 3], [1.2, 2]].map(([time, count], i): Emitter => ({
+  // The gust: a flurry of fast, fast-spinning leaves that builds and releases around GUST_PEAK of each loop, larger
+  // than the mid leaves (closer to the camera).
+  ...[[0.4, 2], [0.6, 3], [0.8, 5], [1.0, 4], [1.2, 2]].map(([time, count], i): Emitter => ({
     id: `gust_${i}`, phase: 'loop', anchor: 'source', loop: true, rate: 0, bursts: [{ time, count }],
-    maxParticles: 4, lifetime: [0.5, 0.68], speed: [0, 0.2], size: [0.2, 0.26], sizeOverLifetime: TURN, rotation: [0, 360],
-    shape: { type: 'sphere', radius: 2.4 }, space: 'world', velocity: [2.6, -0.5, 0], noise: GUST,
+    maxParticles: 5, lifetime: [0.5, 0.68], speed: [0, 0.2], size: [0.3, 0.4], sizeOverLifetime: TURN, rotation: [0, 360],
+    shape: { type: 'sphere', radius: 2.2 }, space: 'world', velocity: [3, -0.45, 0], noise: GUST,
     colorOverLifetime: fadeLine(i % 2 ? YELLOW : OLIVE, 1), textureSheet: tumble(40),
     render: { mode: 'billboard', texture: LEAF(i % 2 ? 'b' : 'a'), blend: 'alpha', intensity: 1, material: 'leaf' },
+  })),
+  // Gust dust: faint pale streaks swept along with the gust, thickest at its peak, all gone before mid-loop.
+  ...[[0.35, 6], [0.55, 10], [0.75, 16], [0.95, 14], [1.15, 8]].map(([time, count], i): Emitter => ({
+    id: `dust_${i}`, phase: 'loop', anchor: 'source', loop: true, rate: 0, bursts: [{ time, count }],
+    maxParticles: 16, lifetime: [0.4, 0.65], speed: [0, 0.3], size: [0.012, 0.02], shape: { type: 'sphere', radius: 2.6 },
+    space: 'world', velocity: [3.6, -0.35, 0], noise: { strength: 0.3, frequency: 0.8, scrollSpeed: 0.4, octaves: 1 },
+    colorOverLifetime: [{ t: 0, color: POLLEN, a: 0 }, { t: 0.2, color: POLLEN, a: 0.8 }, { t: 0.7, color: POLLEN, a: 0.8 }, { t: 1, color: POLLEN, a: 0 }],
+    render: { mode: 'stretched', stretch: 0.09, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   })),
   // Pollen: rare pale motes drifting up through the leaves.
   ...layer('pollen', {

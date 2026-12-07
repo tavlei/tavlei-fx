@@ -4,7 +4,7 @@
 // three speeds, far veil slow, banks mid, a low near drift of pale strands fast. Rhythm: twice per loop period a
 // rolling swell of extra banks thickens the fog and thins out again, so the loop breathes instead of standing still.
 // Value: every vapour sprite takes its colour from its own coverage (material ramp on alpha): a dark slate core
-// (#424e64) where it is dense, lighter slate toward its thin edges (#a4afbf), so the banks have a shadowed body and
+// (#2c3444) where it is dense, lighter slate toward its thin edges (#4e5a70), so the banks have a shadowed body and
 // bright rims on dark and light ground alike. A slow warp gives every bank a ragged edge, never discs or rings.
 // Alpha stays low: the fog sets the mood and gameplay stays readable through it (idle).
 // Loop: steady rates plus swells that repeat every period (loop bursts), so frames one period apart match. Intro: a
@@ -16,11 +16,11 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** Coverage -> colour: thin edges light slate, dense cores dark slate (keys sit at the low alphas the fog uses). */
 const FOG_RAMP: Gradient = [
-  { t: 0, color: '#a4afbf', a: 1 },
-  { t: 0.08, color: '#7e8a9e', a: 1 },
-  { t: 0.18, color: '#5a667c', a: 1 },
-  { t: 0.3, color: '#424e64', a: 1 },
-  { t: 1, color: '#36404f', a: 1 },
+  { t: 0, color: '#4e5a70', a: 1 },
+  { t: 0.08, color: '#404b5e', a: 1 },
+  { t: 0.18, color: '#384356', a: 1 },
+  { t: 0.3, color: '#2c3444', a: 1 },
+  { t: 1, color: '#232a36', a: 1 },
 ];
 /** Wisps: lighter all through (thin vapour). */
 const WISP_RAMP: Gradient = [
@@ -40,7 +40,7 @@ const END = LOOP_END + 1;
 const WIND = 0.22;
 /** Rolling swells: centres within the loop period (s) and the burst counts of one swell, rising then falling. */
 const SWELLS = [1.2, 5.2];
-const SWELL: [number, number][] = [[0, 5], [0.4, 10], [0.8, 14], [1.2, 11], [1.6, 6]];
+const SWELL: [number, number][] = [[0, 3], [0.4, 6], [0.8, 8], [1.2, 6], [1.6, 3]];
 const SWELL_LIFE = 4;
 /** Drop to the floor, hidden. The ground test looks one step ahead and stops a particle where it stands, so a slow
  * drop lands the banks within a step (about 0.3 m) of the floor wherever they spawned in x and z. */
@@ -94,7 +94,7 @@ const swell = (at: number, k: number): Emitter[] => SWELL.map(([dt, n], i): Emit
   const hide = FALL / (SWELL_LIFE * 0.85);
   return {
     id: `swell_${k}_${i}`, phase: 'loop', anchor: 'source', loop: true, maxParticles: n + 2, lifetime: [SWELL_LIFE * 0.85, SWELL_LIFE],
-    speed: 0, size: [0.7, 1], rate: 0, bursts: [{ time: at + dt, count: n }], shape: { type: 'sphere', radius: 3.3 }, space: 'world',
+    speed: 0, size: [0.5, 0.7], rate: 0, bursts: [{ time: at + dt, count: n }], shape: { type: 'sphere', radius: 3.3 }, space: 'world',
     velocity: [WIND * 1.25, DROP, 0], collision: { plane: 'ground', bounce: 0, dampen: 0, lifetimeLoss: 0 },
     colorOverLifetime: [{ t: 0, color: W, a: 0 }, { t: hide, color: W, a: 0 }, { t: hide + 0.3, color: W, a: 0.3 }, { t: 0.6, color: W, a: 0.28 }, { t: 1, color: W, a: 0 }],
     sizeOverLifetime: [[0, 0], [hide, 0], [hide + 0.001, 0.75], [0.6, 1], [1, 1.2]],
@@ -103,17 +103,18 @@ const swell = (at: number, k: number): Emitter[] => SWELL.map(([dt, n], i): Emit
 });
 
 const emitters: Emitter[] = [
-  // Far veil: very faint long thin cloud streaks in a wall behind the action, through the whole view height (fills
-  // the top of the frame); the slowest layer.
-  ...both(fog('veil', { rate: 1.8, life: 11, size: [0.7, 1], radius: 4.2, color: W, a: 0.11, v: [WIND * 0.4, 0, 0], stretch: 40, order: -1, disc: true })),
-  // Banks: the dense low fog on the floor, mid speed.
-  ...both(fog('bank', { rate: 6, life: 10, size: [0.6, 0.85], radius: 3.3, color: W, a: 0.3, v: [WIND, DROP, 0], stretch: 10, collide: true })),
-  // Rolling swells: the fog thickens and thins twice per period.
+  // Far veil: long faint sheets in a wall through the whole view (top and sides too); the slowest layer.
+  ...both(fog('veil', { rate: 1.6, life: 11, size: [0.9, 1.2], radius: 4.6, color: W, a: 0.16, v: [WIND * 0.35, 0, 0], stretch: 30, order: -1, disc: true, material: 'sheet' })),
+  // Mid sheets: broad noise-eroded layers at all heights and depths, drifting at the wind.
+  ...both(fog('sheet', { rate: 2.6, life: 9, size: [0.75, 1.05], radius: 4, color: W, a: 0.24, v: [WIND * 0.8, 0, 0], stretch: 14, material: 'sheet' })),
+  // Near drift: sheets that lift slowly off the floor into the lower half of the view, faster than the mid layer.
+  ...both(fog('drift', { rate: 2.4, life: 8, size: [0.55, 0.75], radius: 3.3, color: W, a: 0.2, v: [WIND * 1.8, DROP, 0], stretch: 9, collide: true, rise: 0.012, material: 'sheet' })),
+  // Ground layer: a thin low blanket on the floor, mid speed.
+  ...both(fog('bank', { rate: 4, life: 10, size: [0.45, 0.6], radius: 3.3, color: W, a: 0.3, v: [WIND, DROP, 0], stretch: 14, collide: true })),
+  // Rolling swells: the low fog thickens and thins twice per period.
   ...SWELLS.flatMap(swell),
-  // Wisps: thin pale strands that land on the banks and lift slowly off them as they drift (bounce off the floor).
-  ...both(fog('wisp', { rate: 4, life: 9, size: [0.25, 0.38], radius: 3.1, color: W, a: 0.22, v: [WIND * 1.2, DROP, 0], stretch: 7, collide: true, rise: 0.002, material: 'wisp' })),
-  // Near drift: a few pale strands low to the floor, moving clearly faster than the banks (parallax).
-  ...both(fog('drift', { rate: 3, life: 6, size: [0.32, 0.45], radius: 3.3, color: W, a: 0.22, v: [WIND * 3, DROP, 0], stretch: 6, collide: true, material: 'wisp' })),
+  // Wisps: a few thin pale strands that lift off the floor as they drift.
+  ...both(fog('wisp', { rate: 2, life: 9, size: [0.25, 0.38], radius: 3.1, color: W, a: 0.2, v: [WIND * 1.4, DROP, 0], stretch: 7, collide: true, rise: 0.004, material: 'wisp' })),
 ];
 
 export default defineEffect({
@@ -136,6 +137,15 @@ export default defineEffect({
     fog: { nodes: [
       { node: 'distortion', strength: 0.18, scale: 0.8, scroll: [0.04, 0.02] },
       { node: 'ramp', input: 'alpha', gradient: FOG_RAMP },
+      { node: 'soft', distance: 1 },
+    ] },
+    // Sheets: the vapour warped and eroded by a slow noise, thinning out as it ages (ragged holes, never a flat
+    // card), on the same slate ramp.
+    sheet: { nodes: [
+      { node: 'distortion', strength: 0.2, scale: 0.7, scroll: [0.03, 0.01] },
+      { node: 'noise', scale: 0.8, scroll: [0.02, 0.01], octaves: 3, seed: 11 },
+      { node: 'ramp', input: 'alpha', gradient: FOG_RAMP },
+      { node: 'dissolve', from: 0.05, to: 0.3, edge: 0.35, edgeColor: '#6a768c' },
       { node: 'soft', distance: 1 },
     ] },
     // Thin strands: no warp (it breaks small sprites into star shapes), a lighter ramp.

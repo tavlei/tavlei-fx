@@ -50,13 +50,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.655, coverageRatio 0.846, histDistance 0.218
+      - detail: gridIou 0.572, coverageRatio 0.864, histDistance 0.149
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_09.png: coverage 49.96% on light vs 75.32% on dark (need >=
+      - detail: "peak frame_08.png: coverage 45.91% on light vs 90.24% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -64,9 +64,9 @@ jobs:
     key:
       id: weather/sandstorm
       style: realistic
-    renderedHash: 449e871fbb835cbf073452b33295d23062d73422455e3f8df9933d2b8c82d216
+    renderedHash: 20965e44e01fa0c70a9b8bf8e147d8f243ff9a5197e5cb4bc86168c2d3f8ee6b
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - weather/leaves:nature:realistic:idle
     checks:
@@ -82,13 +82,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.724, coverageRatio 0.835, histDistance 0.026
+      - detail: gridIou 0.557, coverageRatio 0.777, histDistance 0.148
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_03.png: coverage 7.13% on light vs 5.11% on dark (need >=
+      - detail: "peak frame_03.png: coverage 6.57% on light vs 5.74% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -96,9 +96,9 @@ jobs:
     key:
       id: weather/leaves
       style: realistic
-    renderedHash: f9986925df5177860ba3df3bd2969ed9fd00d1078b87acf13d29b06d62e2a849
+    renderedHash: 6b3674abfbac16b06f5f44dd649981780da1b3508cb6d0c944fe119b661c3855
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - splash/drip:poison:realistic:basic
       - splash/drip:water:realistic:basic
@@ -179,13 +179,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.814, coverageRatio 0.873, histDistance 0.198
+      - detail: gridIou 0.734, coverageRatio 0.963, histDistance 0.241
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_11.png: coverage 30.48% on light vs 52.71% on dark (need >=
+      - detail: "peak frame_04.png: coverage 31.26% on light vs 43.34% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -193,9 +193,9 @@ jobs:
     key:
       id: weather/fog
       style: realistic
-    renderedHash: 6a1c6cbb45e62209e673d6e2b82b3bcba78a46cb1f415f37af48cc468ab09bd6
+    renderedHash: bc164854c8f777608f726b682c0e3a034b5bda3759dc115df6d127d2bb02239e
     rounds: 0
-    state: briefed
+    state: critic
   - cells:
       - status/wet:water:realistic:basic
     checks:

@@ -2,8 +2,8 @@
 
 Each sheet is 8 x 8 cells of 128 px: one leaf seen while it tumbles. Over the 64 frames the leaf turns once in the
 image plane and flips twice about its long axis (its width shrinks to a thin edge-on sliver and opens again, showing
-the paler back), so the sheet loops with no seam. The leaf is drawn in grey values only (a dark core, lit translucent edges
-up to white, a matte back, a lighter midrib and veins, a few blotches): its hue comes from the emitter's colour.
+the paler back), so the sheet loops with no seam. The leaf is drawn in grey values only (a dark core, a lit translucent band
+inside a dark margin, a matte back, a lighter midrib and veins, a few blotches): its hue comes from the emitter's colour.
 
   python tools/textures/procedural/leaf_tumble.py   # writes textures/procedural/leaf_tumble_{a,b}.png
 """
@@ -57,8 +57,10 @@ def leaf(kind: str, back: bool) -> Image.Image:
                     u = abs(xm) / max(w, 1e-4)  # 0 midrib .. 1 rim
                     v = 0.5  # a dark core
                     v += 0.08 if xm > 0 else -0.06  # fold along the midrib: one half catches the light
-                    v += 0.42 * u ** 2.2 * (1.0 if xm > 0 else 0.6)  # lit, translucent edges, brightest on the lit half
-                    v -= 0.1 * max(0.0, u - 0.94) / 0.06  # a thin darker margin keeps the outline
+                    # lit, translucent band just inside the edge, brightest on the lit half; the margin itself is
+                    # dark, so no pale fringe shows against a light ground
+                    v += 0.4 * math.exp(-((u - 0.7) / 0.14) ** 2) * (1.0 if xm > 0 else 0.6)
+                    v -= 0.22 * max(0.0, u - 0.86) / 0.14
                     v += 0.06 * blotch(x, y, seed) - 0.02
                     # midrib and lateral veins
                     rib = max(0.0, 1 - abs(xm) / 0.009)
