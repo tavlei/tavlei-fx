@@ -33,7 +33,7 @@ const look = (p: Palette, flicker: boolean): Record<string, Gradient> => {
   // lightning: the held line flickers between its hot core and its saturated band in flat steps
   const line = flicker
     ? bandsAt([[0, hot, 1], [0.3, sat, 1], [0.5, hot, 1], [0.75, sat, 1]])
-    : bandsAt([[0, hot, 1], [0.35, warm, 1]]);
+    : bandsAt([[0, hot, 1]]);
   return {
     hidden: bandsAt([[0, mid, 0]]),
     glint_outline: bandsAt([[0, ink, 1]]),
@@ -49,13 +49,13 @@ const look = (p: Palette, flicker: boolean): Record<string, Gradient> => {
     settle_core: bandsAt([[0, warm, 1], [0.5, sat, 1]]),
     streak_outline: bandsAt([[0, ink, 1]]),
     streak: bandsAt([[0, hot, 1]]),
-    scar_outline: bandsAt([[0, ink, 0.9], [0.45, ink, 0.6], [0.75, ink, 0.3]]),
-    scar: bandsAt([[0, sat, 1], [0.45, mid, 0.85], [0.75, mid, 0.45]]),
+    scar_outline: bandsAt([[0, ink, 1]]),
+    scar: bandsAt([[0, sat, 1], [0.5, mid, 1]]),
+    trail_outline: bandsAt([[0, ink, 1]]),
+    trail: bandsAt([[0, hot, 1]]),
     sparks: bandsAt([[0, hot, 1], [0.3, warm, 1], [0.65, sat, 1]]),
     shards: bandsAt([[0, sat, 1], [0.5, mid, 1], [0.8, mid, 0.6]]),
-    dust: flicker
-      ? bandsAt([[0, sat, 0.45], [0.4, mid, 0.35], [0.75, mid, 0.15]])
-      : bandsAt([[0, sat, 0.6], [0.25, mid, 0.7], [0.75, mid, 0.4]]),
+    dust: bandsAt([[0, sat, 1], [0.35, mid, 1]]),
     crackle: flicker ? bandsAt([[0, warm, 1], [0.34, sat, 1], [0.67, mid, 1]]) : bandsAt([[0, hot, 0]]),
     bolt_outline: flicker ? bandsAt([[0, ink, 1], [0.35, ink, 0], [0.5, ink, 1]]) : bandsAt([[0, ink, 0]]),
     bolt: flicker ? bandsAt([[0, hot, 1], [0.35, hot, 0], [0.5, sat, 1]]) : bandsAt([[0, hot, 0]]),
@@ -158,9 +158,9 @@ const emitters: Emitter[] = [
   {
     // Residue: dust hanging along the cut line, drifting with the attack and rising a little; the last layer to go.
     id: 'dust', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.5, 0.65], speed: [0.15, 0.4], size: [0.26, 0.38], bursts: [{ time: T_OPEN + 0.05 - T_IMPACT, count: 6 }],
+    lifetime: 0.46, speed: [0.15, 0.4], size: [0.26, 0.38], bursts: [{ time: T_OPEN + 0.05 - T_IMPACT, count: 6 }],
     rotation: [0, 360], shape: { type: 'sphere', radius: 0.45 }, space: 'local', velocity: [0.5, 0.25, 0],
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.2, 1], [1, 0.55]],
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.6, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   // Anticipation: a small banded glint at the attacker's hip (the blade leaving the sheath), one frame.
@@ -177,12 +177,12 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   },
   // The draw: one thin line across the target, held still until the cut opens.
-  ...band('line_outline', 'target', T_LINE, LINE_A, LINE_B, 0.12, LINE_LIFE, LINE_POP),
-  ...band('line_body', 'target', T_LINE, LINE_A, LINE_B, 0.08, LINE_LIFE, LINE_POP),
-  ...band('line_core', 'target', T_LINE, LINE_A, LINE_B, 0.035, LINE_LIFE, LINE_POP),
+  ...band('line_outline', 'target', T_LINE, LINE_A, LINE_B, 0.42, LINE_LIFE, LINE_POP),
+  ...band('line_body', 'target', T_LINE, LINE_A, LINE_B, 0.3, LINE_LIFE, LINE_POP),
+  ...band('line_core', 'target', T_LINE, LINE_A, LINE_B, 0.13, LINE_LIFE, LINE_POP),
   // The scar: a thin line left where the lens closes, stepping away last.
-  ...band('scar_outline', 'target', T_OPEN + 0.19, SCAR_A, SCAR_B, 0.1, 0.32, [[0, 1], [0.6, 0.85], [1, 0.4]]),
-  ...band('scar', 'target', T_OPEN + 0.19, SCAR_A, SCAR_B, 0.05, 0.32, [[0, 1], [0.6, 0.85], [1, 0.4]]),
+  ...band('scar_outline', 'target', T_OPEN + 0.19, SCAR_A, SCAR_B, 0.34, 0.32, [[0, 1], [0.6, 0.85], [1, 0.4]]),
+  ...band('scar', 'target', T_OPEN + 0.19, SCAR_A, SCAR_B, 0.2, 0.32, [[0, 1], [0.6, 0.85], [1, 0.4]]),
   // The cut bursts open. Pose 1: the sliver at its widest, a white-hot streak flashing along the cut line over it.
   // About 2x the settle pose, with a wide white core: the peak frame is the brightest and widest of the effect.
   ...sliver('sliver_outline', T_OPEN, 0.05, 0.62, 2.9, OPEN_LIFE),
@@ -195,6 +195,9 @@ const emitters: Emitter[] = [
   ...sliver('settle_outline', T_OPEN + OPEN_LIFE, 0.03, 0.2, 2.5, SETTLE_LIFE),
   ...sliver('settle_body', T_OPEN + OPEN_LIFE, 0, 0.14, 2.35, SETTLE_LIFE),
   ...sliver('settle_core', T_OPEN + OPEN_LIFE, -0.015, 0.05, 1.8, SETTLE_LIFE),
+  // Frame 5: a one-frame white crescent trail along the cut ties the flash to the debris and dust.
+  ...band('trail_outline', 'target', T_OPEN + 0.08, [-1.5, 0.08, 0], [0.8, -0.03, 0], 0.4, 0.07, [[0, 1], [1, 0.7]], -1),
+  ...band('trail', 'target', T_OPEN + 0.08, [-1.5, 0.08, 0], [0.8, -0.03, 0], 0.2, 0.07, [[0, 1], [1, 0.7]], 1),
   ...bolts,
   {
     // Sparks burst out of the opened cut, mostly up (the target sits near the frame's attack-side edge), falling and skipping.

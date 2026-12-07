@@ -8,7 +8,7 @@
 //   apart, so one or two turned stars overlap (one loop period = 12 shots, so the seam repeats the same pattern);
 // - stream: hot streaks shot down the firing line (no outline: sparks);
 // - casings: brass casings kicked up and back, tumbling down;
-// - haze: a steady bed of short-lived flat banded puffs around the barrels, the same spread every frame, with no
+// - haze: a steady bed of short-lived puffs in two flat grey bands over a dark outline shell around the barrels, the same spread every frame, with no
 //   drifting trail (prewarmed in the intro and kept up through the outro, so the seam holds); in the outro two last stars fire over a short puff and the haze drifts
 //   off.
 // Smoke is low value and saturation, so the stars stay the hottest thing; the only additive layer is a small glow per
@@ -34,9 +34,12 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 
 const look = ({ p, smoke: s }: { p: Palette; smoke: Smoke }): Record<string, Gradient> => {
-  const haze = bandsAt([[0, s[2], 0.6], [0.3, s[1], 0.48], [0.7, s[1], 0.26]]);
+  // Smoke: two flat opaque bands (warm grey, then dark grey) over a dark outline shell; no soft alpha.
+  const haze = bandsAt([[0, s[2], 1], [0.45, s[1], 1]]);
+  const hazeO = bandsAt([[0, p[0], 1]]);
   const g: Record<string, Gradient> = {
     haze_in: haze, haze, haze_out: haze,
+    haze_o_in: hazeO, haze_o: hazeO, haze_o_out: hazeO,
     casings_in: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
     casings: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
     stream_in: bandsAt([[0, p[4], 1], [0.5, p[3], 1]]),
@@ -84,9 +87,14 @@ const haze = (id: string, phase: Phase, rate: number, bursts: { time: number; co
   id, phase, ...at, loop: phase === 'loop', rate, maxParticles: 20, bursts,
   lifetime: life, speed: [0.1, 0.3], size: [0.4, 0.55], rotation: [0, 360],
   shape: { type: 'sphere', radius: 0.3 }, space: 'local', velocity: [0.9, 0.35, 0],
-  colorOverLifetime: [], sizeOverLifetime: [[0, 0.75], [0.25, 1], [0.7, 1.15], [1, 0.8]],
+  colorOverLifetime: [], sizeOverLifetime: [[0, 0.75], [0.25, 1], [0.7, 1.1], [1, 0]],
   render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
 });
+/** Dark outline shell of a haze layer: the same puffs a size larger, drawn under every other layer. */
+const shell = (e: Emitter): Emitter => {
+  const sz = e.size as [number, number];
+  return { ...e, id: e.id.replace('haze', 'haze_o'), size: [sz[0] * 1.22, sz[1] * 1.22], render: { ...e.render, order: -1 } } as Emitter;
+};
 const stream = (id: string, phase: Phase, rate: number): Emitter => ({
   id, phase, ...at, loop: phase === 'loop', rate, maxParticles: 8, bursts: [],
   lifetime: [0.07, 0.09], speed: [0.2, 0.4], size: [0.05, 0.06], shape: { type: 'sphere', radius: 0.05 },
@@ -94,7 +102,7 @@ const stream = (id: string, phase: Phase, rate: number): Emitter => ({
   render: { mode: 'stretched', stretch: 0.03, texture: 'disc', blend: 'alpha', intensity: 1 },
 });
 const casings = (id: string, phase: Phase, rate: number): Emitter => ({
-  id, phase, ...at, loop: phase === 'loop', rate, maxParticles: 12, bursts: [],
+  id, phase, ...at, loop: phase === 'loop', rate, maxParticles: 18, bursts: [],
   lifetime: [0.24, 0.3], speed: [0.2, 0.5], size: 0.07, shape: { type: 'point' }, space: 'local',
   velocity: [-1.4, 3.2, 0], gravity: 16, colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.85, 1], [1, 0]],
   render: { mode: 'stretched', stretch: 0.03, texture: 'disc', blend: 'alpha', intensity: 1 },
@@ -113,17 +121,17 @@ const emitters: Emitter[] = [
   glow('glow_in', 'intro', [0]),
   // The bed is seeded at its loop size: puffs born already grown on a wider sphere (as if mid-life), so frame 1 holds
   // the same smoke bank as frame 12 (no spin-up at the seam).
-  { ...haze('haze_in', 'intro', 0, [{ time: 0, count: 14 }], [0.06, 0.25]), maxParticles: 14,
+  ...((e: Emitter) => [shell(e), e])({ ...haze('haze_in', 'intro', 0, [{ time: 0, count: 14 }], [0.06, 0.25]), maxParticles: 14,
     shape: { type: 'sphere', radius: 0.36 }, size: [0.44, 0.56], speed: [0.2, 0.4],
-    sizeOverLifetime: [[0, 1.0], [0.6, 1.1], [1, 0.8]] },
-  casings('casings_in', 'intro', 25),
+    sizeOverLifetime: [[0, 1.0], [0.6, 1.1], [1, 0]] }),
+  casings('casings_in', 'intro', 50),
   stream('stream_in', 'intro', 40),
-  ...star('star_in', 'intro', [0], 0.7, -10, 0.03),
+  ...star('star_in', 'intro', [0], 0.88, -10, 0.03, 'flash'),
   // Loop: one shot every SHOT seconds from four barrels in turn, each barrel its own size and turn, so the star
   // changes size and angle every shot.
   glow('glow', 'loop', Array.from({ length: 12 }, (_, i) => i * SHOT)),
-  haze('haze', 'loop', 55, []),
-  casings('casings', 'loop', 25),
+  ...[haze('haze', 'loop', 55, [])].flatMap((e) => [shell(e), e]),
+  casings('casings', 'loop', 50),
   stream('stream', 'loop', 40),
   ...star('star_a', 'loop', shots(0), 0.78, -8, 0.05, 'star'),
   ...star('star_b', 'loop', shots(1), 0.62, 35, -0.05, 'flash'),
@@ -131,7 +139,7 @@ const emitters: Emitter[] = [
   ...star('star_d', 'loop', shots(3), 0.7, -25, -0.03, 'flash'),
   // Outro (wind-down, short): a last shot and a fresh bed of haze, so the last frame still matches the first.
   ...star('star_out', 'outro', [0], 0.66, 35, 0, 'flash'),
-  haze('haze_out', 'outro', 55, []),
+  ...[haze('haze_out', 'outro', 55, [])].flatMap((e) => [shell(e), e]),
 ];
 
 export default defineEffect({

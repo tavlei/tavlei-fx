@@ -1,13 +1,15 @@
 // beam/pillar, toon, holy: a pillar of holy light slams down on the target. Anticipation: a thin guide ray drops onto
-// the spot and a ring closes in on the ground. Impact: a white flash and a banded column (dark outline, gold sleeve,
-// dark line, pale body, outlined white core) pops up from the ground about 1.2x wide and settles; a crown of a few fat
-// outlined flame tongues flares on its top and flickers on twos; halos rise up the column and short sparks kick out.
-// Hold: halo pulses and light streaks keep rising. Dissipation: the tongues shrink away, the outer bands sink and thin in
-// hard steps over three frames, then the core breaks up, its dark outline kept to the end. Every emitter sits on the target, so the rig plays it centred on the ground. Numbers are art, tuned
-// by eye on the factory renders; none is a target.
+// the spot and a hard banded ring (dark outline, gold, pale) closes in on the ground. Impact: a white flash and a banded
+// column (dark outline, darker gold sleeve, dark line, pale body, outlined white core: the core is the brightest value)
+// pops up from the ground about 1.2x wide and settles; a hard banded ground ring spreads and is drawn back in; a crown of
+// a few fat outlined flame tongues flares on its top and flickers on twos; halos rise up the column and short sparks
+// kick out. Hold: halo pulses and light streaks keep rising beside the column. Dissipation: the tongues shrink away, then
+// the column narrows to a line and retracts upward (its base lifts while its top holds) over three frames; no dissolve.
+// Every emitter sits on the target, so the rig plays it centred on the ground. Numbers are art, tuned by eye on the
+// factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
-import type { Emitter, Gradient, MaterialStack } from '../../../spec/src/fxir';
+import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 type Palette = readonly [string, string, string, string, string];
 /** taxonomy/element.yaml ramp of holy, dark to light. */
@@ -22,6 +24,9 @@ function bandsAt(keys: [t: number, color: string, a: number][]): Gradient {
     return [{ t, color, a }, { t: Math.round(end * 1e4) / 1e4, color, a }];
   });
 }
+/** sRGB hex blend: `t` of the way from a to b. */
+const mix = (a: string, b: string, t: number): string =>
+  '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
 /** Equal-width hard steps. */
 const bands = (stops: [color: string, a: number][]): Gradient =>
   bandsAt(stops.map(([c, a], i) => [Math.round((i / stops.length) * 1e4) / 1e4, c, a]));
@@ -34,54 +39,84 @@ const HC = 2.0;
 const SOLID = { file: 'textures/toon/pillar_solid.png' } as const;
 /** Impact pop: the column stands about 1.2x wide (and tall) for the first frames, then settles. */
 const POP: [number, number][] = [[0, 1.22], [0.12, 1.22], [0.2, 1]];
-/** Outer bands leave in hard steps over three frames (the column sinks and thins), ahead of the core. */
-const STEP_OUT: [number, number][] = [...POP, [0.76, 1], [0.7601, 0.8], [0.87, 0.8], [0.8701, 0.55], [1, 0.55]];
 const CORE_POP: [number, number][] = [[0, 1.22], [0.11, 1.22], [0.19, 1], [1, 1]];
 const cone = (radius: number, height: number) => ({ procedural: 'cone' as const, radiusBottom: radius, radiusTop: radius, height, segments: 32 });
 
-/** The core and its outline break up together (same noise, same threshold), so the outline keeps hugging the core. */
-const breakup: MaterialStack = {
-  nodes: [
-    { node: 'noise', scale: 1, scroll: [0, 0.9], octaves: 2, seed: 9 },
-    { node: 'dissolve', from: 0, to: 0.5, edge: 0, edgeColor: '#000000' },
-  ],
-};
-const materials: Record<string, MaterialStack> = { core: breakup };
+const ring = (inner: number, outer: number) => ({ procedural: 'ring' as const, inner, outer, segments: 64 });
 
-const gradients = (p: Palette): Record<string, Gradient> => ({
-  telegraph: bands([[p[2], 0.35], [p[3], 0.7], [p[4], 0.95]]),
+/** The column stands from the impact until just before frame 10 (effect time 1.52 s). */
+const COLUMN_LIFE = 1.12;
+/** The exit: a narrower copy of the column's bands, all HC tall, born as the column goes. Each band shrinks evenly to
+ * EXIT_END of its size (narrower and shorter about its base) while it rises at the speed that keeps its top at HC: the
+ * column narrows to a line and its base lifts away, retracting upward over frames 10-12. */
+const EXIT_START = 0.07; // in the dissipation phase (1.45 s + 0.07 s)
+const EXIT_LIFE = 0.44;
+const EXIT_END = 0.1;
+const EXIT_W = 0.72; // exit radii vs the column's
+
+/** `flashMix`: how far the flash sleeve goes from the white stop to the pale one (the slate whites need all the way). */
+const gradients = (p: Palette, flashMix: number): Record<string, Gradient> => ({
+  // Hard rings: a dark outline under a gold band and a pale inner band, flat (no glow).
+  telegraph_outline: bandsAt([[0, p[0], 0.9]]),
+  telegraph: bands([[p[1], 1], [p[2], 1]]),
+  telegraph_inner: bands([[p[2], 1], [p[3], 1]]),
   guide_line: bands([[p[0], 0.5], [p[0], 0.8], [p[0], 0.9]]),
   guide_ray: bands([[p[3], 0.2], [p[3], 0.6], [p[4], 1]]),
   flash: bands([['#ffffff', 1], [p[4], 0.6]]),
   // The column flashes white-hot on the hit, settles to its bands (the gold sleeve is a flat alpha band, so it and its
   // teeth stay gold on a light background), then each band dims a step (staying saturated)
   // before it goes out; the dark outlines hold full strength until their band is gone.
-  outline: bandsAt([[0, p[0], 0.85], [0.87, p[0], 0.8]]),
-  sleeve: bandsAt([[0, p[4], 0.95], [0.08, p[2], 1], [0.87, p[2], 0.85]]),
-  inner: bandsAt([[0, p[0], 0.8], [0.87, p[0], 0.8]]),
-  body: bandsAt([[0, p[4], 0.85], [0.08, p[3], 0.6], [0.87, p[2], 0.8]]),
-  core_line: bandsAt([[0, p[0], 0.9], [0.88, p[0], 0.85]]),
-  core: bandsAt([[0, '#ffffff', 1], [0.1, p[4], 1], [0.88, p[3], 0.85]]),
+  // After the white flash the value climbs inward: ink outline, darker gold sleeve, ink line, pale gold body, ink line,
+  // near-white core (the brightest band).
+  outline: bandsAt([[0, p[0], 0.85]]),
+  // the flash: a white-hot sleeve (part way to the pale band, so it still reads on a light background) round a white
+  // body and core
+  sleeve: bandsAt([[0, mix(p[4], p[3], flashMix), 1], [0.1, p[1], 1]]),
+  inner: bandsAt([[0, p[0], 0.8]]),
+  body: bandsAt([[0, p[4], 0.85], [0.1, p[3], 0.6]]),
+  core_line: bandsAt([[0, p[0], 0.9]]),
+  core: bandsAt([[0, '#ffffff', 1], [0.1, p[4], 1]]),
+  exit_outline: bandsAt([[0, p[0], 0.9]]),
+  exit_sleeve: bandsAt([[0, p[1], 1]]),
+  exit_inner: bandsAt([[0, p[0], 0.85]]),
+  exit_body: bandsAt([[0, p[3], 1]]),
+  exit_core: bandsAt([[0, p[4], 1]]),
   ...Object.fromEntries(TONGUES.map((_, i) => [`tongue_at_${i}`, [{ t: 0, color: '#000000', a: 0 }, { t: 1, color: '#000000', a: 0 }]])),
   tongue_line: bandsAt([[0, p[0], 0.9], [1, p[0], 0.9]]),
   tongue: bandsAt([[0, p[4], 1], [0.1, p[2], 1]]),
   halo: bands([[p[4], 1], [p[3], 0.95], [p[2], 0.7]]),
-  ground_ring: bands([[p[3], 0.8], [p[2], 0.55], [p[2], 0.3], [p[1], 0.15]]),
+  ground_ring_outline: bandsAt([[0, p[0], 0.9]]),
+  ground_ring: bandsAt([[0, p[2], 1], [0.6, p[1], 1]]),
+  ground_ring_inner: bandsAt([[0, p[4], 1], [0.3, p[3], 1]]),
   sparks: bands([[p[4], 1], [p[3], 1], [p[2], 0.7]]),
   halo_pulse: bands([[p[3], 0.9], [p[2], 0.75], [p[1], 0.5]]),
-  rising: bands([[p[4], 1], [p[3], 1], [p[2], 0.7]]),
+  rising: bands([[p[4], 1], [p[3], 1], [p[2], 1]]),
 });
 
 const once = { loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], speed: 0, size: 1, maxParticles: 2 } as const;
 const still = { shape: { type: 'point' as const }, space: 'local' as const, colorOverLifetime: [] };
 
 /** One band of the column, one cone from the ground up (no seam). Only the outer bands carry the flickering crown; the
- * inner bands are solid and end below the crown's base, inside it. `out`: the stepped exit of the outer bands. */
-function band(id: string, radius: number, height: number, lifetime: number, blend: 'alpha' | 'additive', intensity: number, order: number, material?: string, out?: boolean): Emitter {
+ * inner bands are solid and end below the crown's base, inside it. */
+function band(id: string, radius: number, height: number, blend: 'alpha' | 'additive', intensity: number, order: number): Emitter {
   return {
-    id, phase: 'impact', anchor: 'target', ...once, ...still, lifetime,
-    sizeOverLifetime: out ? STEP_OUT : CORE_POP,
-    render: { mode: 'mesh', mesh: cone(radius, height), texture: SOLID, blend, intensity, order, ...(material ? { material } : {}) },
+    id, phase: 'impact', anchor: 'target', ...once, ...still, lifetime: COLUMN_LIFE, sizeOverLifetime: CORE_POP,
+    render: { mode: 'mesh', mesh: cone(radius, height), texture: SOLID, blend, intensity, order },
+  };
+}
+/** One band of the exit (see EXIT_LIFE): flat alpha, all HC tall, rising and shrinking together. */
+function exitBand(id: string, radius: number, order: number): Emitter {
+  return {
+    id, phase: 'dissipation', anchor: 'target', ...once, ...still, bursts: [{ time: EXIT_START, count: 1 }],
+    lifetime: EXIT_LIFE, velocity: [0, ((1 - EXIT_END) * HC) / EXIT_LIFE, 0], sizeOverLifetime: [[0, 1], [1, EXIT_END]],
+    render: { mode: 'mesh', mesh: cone(radius * EXIT_W, HC), texture: SOLID, blend: 'alpha', intensity: 1, order },
+  };
+}
+/** A flat ring on the ground, one band of a hard banded ring. */
+function groundRing(id: string, phase: 'anticipation' | 'impact', inner: number, outer: number, lifetime: number, size: number, curve: [number, number][], order: number): Emitter {
+  return {
+    id, phase, anchor: 'target', ...once, ...still, lifetime, size, sizeOverLifetime: curve,
+    render: { mode: 'mesh', mesh: ring(inner, outer), texture: SOLID, blend: 'alpha', intensity: 1, cull: 'none', order },
   };
 }
 
@@ -131,11 +166,8 @@ const tongues: Emitter[] = [
 
 const emitters: Emitter[] = [
   // Anticipation: a ring closes in on the ground spot and a thin, dark-lined guide ray drops onto it.
-  {
-    id: 'telegraph', phase: 'anticipation', anchor: 'target', ...once, ...still, lifetime: 0.4, size: 1.6,
-    sizeOverLifetime: [[0, 1], [1, 0.55]],
-    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'additive', intensity: 1.4 },
-  },
+  ...([['telegraph_outline', 0.6, 0.8], ['telegraph', 0.62, 0.78], ['telegraph_inner', 0.66, 0.73]] as const).map(([id, i, o], k) =>
+    groundRing(id, 'anticipation', i, o, 0.4, 1, [[0, 1], [1, 0.55]], -6 + k)),
   {
     id: 'guide_line', phase: 'anticipation', anchor: 'target', ...once, ...still, lifetime: 0.4,
     render: { mode: 'mesh', mesh: cone(0.06, H), texture: SOLID, blend: 'alpha', intensity: 1, order: -1 },
@@ -150,12 +182,18 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.5], [0.35, 1.05], [1, 0.9]],
     render: { mode: 'billboard', texture: 'flash', blend: 'additive', intensity: 1.8, order: 3 },
   },
-  band('outline', 0.5, HC + 0.05, 1.45, 'alpha', 1, -3, undefined, true),
-  band('sleeve', 0.46, HC, 1.45, 'alpha', 1, -2, undefined, true),
-  band('inner', 0.31, H * 0.6, 1.45, 'alpha', 1, -1, undefined, true),
-  band('body', 0.28, H * 0.6, 1.45, 'additive', 1, -1, undefined, true),
-  band('core_line', 0.16, H * 0.56, 1.55, 'alpha', 1, 0, 'core'),
-  band('core', 0.12, H * 0.56, 1.55, 'additive', 1.2, 0, 'core'),
+  band('outline', 0.5, HC + 0.05, 'alpha', 1, -3),
+  band('sleeve', 0.46, HC, 'alpha', 1, -2),
+  band('inner', 0.31, H * 0.6, 'alpha', 1, -1),
+  band('body', 0.28, H * 0.6, 'additive', 1, -1),
+  band('core_line', 0.16, H * 0.56, 'alpha', 1, 0),
+  band('core', 0.12, H * 0.56, 'additive', 1.2, 0),
+  // Dissipation: the column narrows to a line and retracts upward.
+  exitBand('exit_outline', 0.5, -3),
+  exitBand('exit_sleeve', 0.44, -2),
+  exitBand('exit_inner', 0.3, -1),
+  exitBand('exit_body', 0.26, -1),
+  exitBand('exit_core', 0.13, 0),
   ...tongues,
   {
     // Halos rise up the column and shrink.
@@ -165,11 +203,9 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.4], [0.2, 1], [1, 0.7]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 1 },
   },
-  {
-    id: 'ground_ring', phase: 'impact', anchor: 'target', ...once, ...still, lifetime: 0.6, size: 2,
-    sizeOverLifetime: [[0, 0.45], [0.35, 0.9], [1, 1.1]],
-    render: { mode: 'horizontal', texture: 'ring', blend: 'additive', intensity: 1.4 },
-  },
+  // A hard banded ground ring spreads out from the column's foot, then is drawn back in under it.
+  ...([['ground_ring_outline', 0.66, 1.0], ['ground_ring', 0.69, 0.97], ['ground_ring_inner', 0.75, 0.88]] as const).map(([id, i, o], k) =>
+    groundRing(id, 'impact', i, o, 0.6, 1, [[0, 0.5], [0.3, 1], [0.6, 1.05], [1, 0.3]], -6 + k)),
   {
     id: 'sparks', phase: 'impact', anchor: 'target', loop: false, maxParticles: 32,
     lifetime: [0.3, 0.45], speed: [1.4, 2.4], size: [0.05, 0.08], rate: 0, bursts: [{ time: 0, count: 22 }],
@@ -188,14 +224,15 @@ const emitters: Emitter[] = [
   },
   {
     id: 'rising', phase: 'hold', anchor: 'target', loop: true, maxParticles: 40,
-    lifetime: [0.5, 0.75], speed: 0, size: [0.06, 0.09], rate: 36, bursts: [{ time: 0, count: 8 }],
-    shape: { type: 'circle', radius: 0.34 }, space: 'world', colorOverLifetime: [], velocity: [0, 2.6, 0],
+    // drawn under the column, so only the streaks rising beside it show: none speckle its core
+    lifetime: [0.35, 0.45], speed: 0, size: [0.06, 0.09], rate: 24, bursts: [{ time: 0, count: 6 }],
+    shape: { type: 'circle', radius: 0.75 }, space: 'world', colorOverLifetime: [], velocity: [0, 2.6, 0],
     sizeOverLifetime: [[0, 0], [0.15, 1], [1, 0.4]],
-    render: { mode: 'stretched', stretch: 0.07, texture: 'disc', blend: 'additive', intensity: 1.5, order: 1 },
+    render: { mode: 'stretched', stretch: 0.07, texture: 'disc', blend: 'alpha', intensity: 1, order: -4 },
   },
 ];
 
-const looks = { holy: gradients(HOLY), neutral: gradients(NEUTRAL) };
+const looks = { holy: gradients(HOLY, 0.5), neutral: gradients(NEUTRAL, 1) };
 export default defineEffect({
   id: 'beam/pillar',
   style: 'toon',
@@ -211,7 +248,6 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'holy',
   elements: Object.fromEntries(Object.entries(looks).map(([k, g]) => [k, { gradients: g }])),
-  materials,
   lights: [
     { id: 'pillar_light', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 3], [1, 2]], range: 1.6 },
     { id: 'hold_light', anchor: 'target', phase: 'hold', color: 'element', intensity: [[0, 2], [1, 1.5]], range: 1.6 },

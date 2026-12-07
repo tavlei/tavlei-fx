@@ -1,8 +1,9 @@
 // slash/wave, toon: a cutting wave thrown off the blade. A quick dark swipe at the attacker, then a fat banded crescent
-// (outline shell, element body, hot edge on its leading curve) leaves the blade and flies forward along the aim, a
-// thin tapered ribbon trail (ink, dim body, inner band; a band darker than the crescent) streaming off its back edge. At the target the crescent splits: its two
+// (outline shell, element body, hot edge on its leading curve) pops out of the blade (overshoot, then settle) and flies
+// forward along the aim, a 3-band smear trail hugging its back curve (concentric crescents a step darker than the body,
+// tapering into its tips) and a few sparks thrown off both tips. At the target the crescent splits: its two
 // horns peel away up and down, a small star pops, sparks (physical) or curled leaves (wind) burst out, and dust or swirl
-// lines are carried on past the target and left drifting.
+// lines are carried on past the target, drifting and shrinking out.
 // Elements: physical and wind. Element-only layers draw at alpha 0 in the other element.
 // Light-background read: alpha-blended flat bands with the element's darkest stop as the outline band; no additive layer.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
@@ -36,18 +37,18 @@ const look = (p: Palette, wind: boolean): Record<string, Gradient> => {
     outline: bandsAt([[0, ink, 1]]),
     body: bandsAt([[0, warm, 1], [0.2, sat, 1]]),
     edge: bandsAt([[0, hot, 1], [0.7, warm, 1]]),
-    trail_outline: bandsAt([[0, ink, 0], [TRAIL_HIDE, ink, 0.85], [TRAIL_GONE, ink, 0]]),
-    trail: bandsAt([[0, mid, 0], [TRAIL_HIDE, mid, 0.85], [TRAIL_GONE, mid, 0]]),
-    trail_inner: bandsAt([[0, sat, 0], [TRAIL_HIDE, sat, 0.85], [TRAIL_GONE, sat, 0]]),
+    trail_outline: bandsAt([[0, ink, 1]]),
+    trail: bandsAt([[0, mid, 1]]),
+    trail_inner: bandsAt([[0, sat, 1], [0.5, mid, 1]]),
+    tip: bandsAt([[0, warm, 1], [0.25, sat, 1]]),
     horn_outline: bandsAt([[0, ink, 1], [0.6, ink, 0.7]]),
     horn: bandsAt([[0, hot, 1], [0.2, warm, 1], [0.45, sat, 1], [0.75, mid, 1]]),
     flash_outline: bandsAt([[0, ink, 1]]),
     flash: bandsAt([[0, hot, 1], [0.5, warm, 1]]),
     sparks: wind ? off : bandsAt([[0, hot, 1], [0.3, warm, 1], [0.65, sat, 1]]),
-    leaves: wind ? bandsAt([[0, sat, 1], [0.4, mid, 1], [0.8, mid, 0.6]]) : off,
-    dust: wind
-      ? bandsAt([[0, sat, 0.55], [0.4, mid, 0.45], [0.75, mid, 0.2]])
-      : bandsAt([[0, sat, 0.6], [0.25, mid, 0.7], [0.75, mid, 0.4]]),
+    leaves: wind ? bandsAt([[0, sat, 1], [0.4, mid, 1]]) : off,
+    // flat bands that hold their strength: the puffs shrink out instead of fading to ghosts on light
+    dust: wind ? bandsAt([[0, sat, 0.85], [0.35, mid, 0.85]]) : bandsAt([[0, sat, 0.85], [0.3, mid, 0.9]]),
     swirl: wind ? bandsAt([[0, warm, 1], [0.35, sat, 1], [0.7, mid, 0.8]]) : off,
   };
 };
@@ -69,7 +70,8 @@ const T_FLY = 0.065;
 const T_HIT = T_FLY + (2 - RADIUS) / SPEED;
 /** The crescent ends just as it reaches the target, where it splits. */
 const FLY_LIFE = T_HIT - T_FLY + 0.015;
-const FLY_POP: [number, number][] = [[0, 0.55], [0.14, 1.12], [0.3, 1], [0.85, 1], [1, 0.82]];
+/** Scale pop: out of the blade small, overshoot (frame 3), settle (frame 4). */
+const FLY_POP: [number, number][] = [[0, 0.6], [0.12, 0.88], [0.4, 1.26], [0.56, 1.22], [0.78, 1], [1, 0.96]];
 const LEAN = 88;
 
 interface Band { id: string; dr: number; width: number; arc: number; delay: number; pop?: [number, number][] }
@@ -80,15 +82,16 @@ const FLY: Band[] = [
   { id: 'body', dr: 0, width: 0.45, arc: 144, delay: 0 },
   { id: 'edge', dr: -0.01, width: 0.14, arc: 122, delay: 0 },
 ];
-const flight: Emitter[] = FLY.map((b) => {
+const fly = (b: Band, order?: number): Emitter => {
   const t = at(T_FLY + b.delay);
   return {
-    id: b.id, phase: t.phase, anchor: 'source', aim: true, ...once(t.time), lifetime: FLY_LIFE - 0.015, size: 1,
+    id: b.id, phase: t.phase, anchor: 'source', aim: true, ...once(t.time), lifetime: FLY_LIFE - 0.015 - b.delay, size: 1,
     rotation3d: [LEAN, 0, 0], shape: { type: 'point' }, space: 'local', velocity: [SPEED, 0, 0], colorOverLifetime: [],
     sizeOverLifetime: b.pop ?? FLY_POP,
-    render: { mode: 'mesh', mesh: crescent(RADIUS + b.dr, b.width, b.arc), texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
+    render: { mode: 'mesh', mesh: crescent(RADIUS + b.dr, b.width, b.arc), texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', ...(order === undefined ? {} : { order }) },
   };
-});
+};
+const flight: Emitter[] = FLY.map((b) => fly(b));
 
 /** Carrier flight time; a carried part shows up about LEAD after its carrier's burst. */
 const CARRY = 0.035;
@@ -108,30 +111,34 @@ const carried = (id: string, t: number, anchor: 'source' | 'target', offset: Vec
 };
 
 /**
- * The trail: one tapered ribbon per band (FXIR `trail`) streaming off the crescent's back edge, drawn under it
- * (order -1), so the ribbon's head hides under the body and only the wedge tapering away behind it shows: wide at the
- * crescent, a point at the tail. Its particle flies with the crescent but TRAIL_LEAD earlier from the same point, so it
- * rides TRAIL_LEAD * SPEED ahead of the crescent's centre, in the hollow of its back curve; it stays clear (alpha 0) until
- * the crescent is out.
+ * The trail: a smear of three copies of the crescent launched one and two sim steps (1/60 s) after it, so each flies
+ * the same path that much behind and shows only as a band behind the body's back curve, the same curve shifted back:
+ * sat, then mid, then an ink rim (the outline shell's shape). Shorter arcs keep their tips close to the body's tips,
+ * so the smear tapers into them and hugs the back curve: no stick, spike or arrowhead. Drawn under the crescent.
  */
-const TRAIL_LEAD = 0.05;
-const T_TRAIL = T_FLY - TRAIL_LEAD;
-const TRAIL_LIFE = T_HIT - T_TRAIL + 0.03;
-/** Share of the trail particle's life before the crescent has popped to full size (its colour bands start clear). */
-const TRAIL_HIDE = (TRAIL_LEAD + 0.03) / TRAIL_LIFE;
-/** Share of its life at which the trail goes clear again, as the crescent splits (a dead ribbon keeps its last look). */
-const TRAIL_GONE = (T_HIT - T_TRAIL) / TRAIL_LIFE;
-const trail = (id: string, width: number): Emitter => ({
-  id, phase: at(T_TRAIL).phase, anchor: 'source', aim: true, ...once(at(T_TRAIL).time), lifetime: TRAIL_LIFE, size: width,
-  // world space: the ribbon records the particle's own flight (a local trail would ride the still anchor)
-  shape: { type: 'point' }, space: 'world', velocity: [SPEED, 0, 0], colorOverLifetime: [],
-  trail: {
-    lifetime: 0.85, width: [[0, 1], [0.15, 0.6], [0.45, 0.22], [1, 0.02]],
-    colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 1, color: '#ffffff', a: 1 }], minVertexDistance: 0,
-  },
-  render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -1 },
-});
-const trails: Emitter[] = [trail('trail_outline', 0.45), trail('trail', 0.33), trail('trail_inner', 0.12)];
+const STEP_S = 1 / 60;
+const SMEAR: Band[] = [
+  { id: 'trail_outline', dr: 0.035, width: 0.5, arc: 118, delay: 2 * STEP_S },
+  { id: 'trail', dr: 0, width: 0.43, arc: 112, delay: 2 * STEP_S },
+  { id: 'trail_inner', dr: 0, width: 0.45, arc: 132, delay: STEP_S },
+];
+const trails: Emitter[] = SMEAR.map((b) => fly(b, -1));
+
+/** Tip sparks: a few sparks thrown forward off each tip, at the overshoot and again as it settles. A carrier flies to
+ * where the tip is at time `t` (the crescent then `s` big) and fires them. */
+const tipAt = (t: number, s: number, sign: 1 | -1): Vec3 => {
+  const th = (75 * Math.PI) / 180;
+  return [SPEED * (t - T_FLY) + RADIUS * Math.cos(th) * s + 0.15, -sign * RADIUS * Math.sin(th) * s, 0];
+};
+const tipSparks = (i: number, t: number, s: number, sign: 1 | -1): Emitter[] =>
+  carried(`tip_${i}`, t - CARRY, 'source', tipAt(t, s, sign), {
+    id: `tip_${i}`, sub: true, anchor: 'source', aim: true, loop: false, rate: 0, maxParticles: 4, speed: [0.5, 1.2],
+    lifetime: [0.08, 0.11], size: [0.035, 0.05], bursts: [{ time: 0, count: 3 }],
+    // a little faster than the crescent, so they stay at its tips and fly off ahead and outwards
+    shape: { type: 'sphere', radius: 0.04 }, space: 'local', velocity: [7.6, -sign * 1.1, 0], gravity: 4,
+    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.6, 0.85], [1, 0]],
+    render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 },
+  });
 
 /** The split: the crescent's two horns peel off up and down where it meets the target, still flying forward. */
 const horn = (id: string, sign: 1 | -1, width: number, dr: number, arc: number): Emitter[] =>
@@ -144,7 +151,6 @@ const horn = (id: string, sign: 1 | -1, width: number, dr: number, arc: number):
     render: { mode: 'mesh', mesh: crescent(RADIUS + dr, width, arc), texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
   });
 
-// (after the timing constants: the trail's colour bands read TRAIL_HIDE)
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p, k === 'wind')]));
 const BASE = ELEMENTS.physical!;
 
@@ -152,9 +158,10 @@ const emitters: Emitter[] = [
   {
     // Residue: dust (physical) or a pale gust (wind) carried on past the target, drifting and rising.
     id: 'dust', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 8,
-    lifetime: [0.45, 0.6], speed: [0.2, 0.5], size: [0.24, 0.36], bursts: [{ time: T_HIT - T_IMPACT + 0.03, count: 6 }],
+    lifetime: [0.4, 0.45], speed: [0.2, 0.5], size: [0.24, 0.36], bursts: [{ time: T_HIT - T_IMPACT + 0.03, count: 6 }],
     rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 }, space: 'local', velocity: [0.75, 0.3, 0],
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.2, 1], [1, 0.6]],
+    // pop out, hold, then shrink to nothing over the last ~2 frames (gone by frame 11)
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.15, 1], [0.55, 0.9], [0.8, 0.55], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   // Anticipation: a quick dark swipe of the blade at the attacker, sweeping down.
@@ -167,7 +174,10 @@ const emitters: Emitter[] = [
       texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none',
     },
   }))),
+  ...trails,
   ...flight,
+  ...tipSparks(0, 0.125, 1.15, 1), ...tipSparks(1, 0.125, 1.15, -1),
+  ...tipSparks(2, 0.19, 1.08, 1), ...tipSparks(3, 0.19, 1.08, -1),
   ...horn('horn_outline_0', 1, 0.4, 0.03, 76), ...horn('horn_outline_1', -1, 0.4, 0.03, 76),
   ...horn('horn_0', 1, 0.3, 0, 68), ...horn('horn_1', -1, 0.3, 0, 68),
   {
@@ -195,10 +205,10 @@ const emitters: Emitter[] = [
   {
     // Wind: leaves tumbling forward out of the split.
     id: 'leaves', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 10,
-    lifetime: [0.45, 0.6], speed: [0.5, 1.0], size: [0.09, 0.12], bursts: [{ time: T_HIT - T_IMPACT + 0.01, count: 7 }],
+    lifetime: [0.34, 0.4], speed: [0.5, 1.0], size: [0.09, 0.12], bursts: [{ time: T_HIT - T_IMPACT + 0.01, count: 7 }],
     shape: { type: 'sphere', radius: 0.2 }, space: 'local', velocity: [0, 0.5, 0], gravity: 1.5,
     noise: { strength: 0.8, frequency: 1.5, scrollSpeed: 0.5, octaves: 1 }, colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.6], [0.2, 1], [1, 0.7]],
+    sizeOverLifetime: [[0, 0.6], [0.2, 1], [0.7, 0.9], [1, 0]],
     render: { mode: 'stretched', stretch: 0.06, texture: 'disc', blend: 'alpha', intensity: 1 },
   },
   {
