@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:47:26.330Z",
+  "critic": "opus",
+  "fxHash": "94d5ad9cbdff456798359e974028738b91168cbcc68e0058377979778e6a2356",
+  "key": {
+    "id": "beam/pillar",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/pillar",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The hole dissolve is gone: the pillar narrows and retracts to a sliver over frames 10-12, and the ground ring is now hard-banded on both sheets. The frame 3 sleeve, half white and half pale gold, reads as the flash; a small soft glow spot at the base in frames 10-11 is minor.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

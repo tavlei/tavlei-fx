@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:47:32.675Z",
+  "critic": "opus",
+  "fxHash": "082e7fb9ae9a95b71ff8d879a9a5489c8b3f761abf846b3a8eac69dce481ed25",
+  "key": {
+    "id": "slash/iaido",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/iaido",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "The cut is now a bold tapered blade with a near-white core and dark outline in frames 2-3, so it reads before the frame 4 flash. Debris and dust follow in frames 5-10, and everything ends by frame 11, with no pale ghosts on the light sheet.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

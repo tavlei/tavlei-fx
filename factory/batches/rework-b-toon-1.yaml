@@ -65,8 +65,8 @@ jobs:
       id: muzzle/minigun
       style: toon
     renderedHash: a02cf203af64b896e67fa08484f08f73015ba1fb428a9bbf661cb0b52142f7e5
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - pickup/crate_break:physical:toon:basic
     checks:
@@ -130,8 +130,8 @@ jobs:
       id: muzzle/musket
       style: toon
     renderedHash: 3f6aa4935a332524a84c6d2640c9e1389494bf61758180c6330e21acc94f6fc3
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - muzzle/suppressed:physical:toon:basic
     checks:
@@ -162,8 +162,8 @@ jobs:
       id: muzzle/suppressed
       style: toon
     renderedHash: d2e2742a79841baaf92eb840bc6304e499dfd0d8ae5255a0d344d3a85c55e920
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - projectile/sniper_trail:physical:toon:damage
     checks:
@@ -227,8 +227,8 @@ jobs:
       id: slash/iaido
       style: toon
     renderedHash: 082e7fb9ae9a95b71ff8d879a9a5489c8b3f761abf846b3a8eac69dce481ed25
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - slash/wave:physical:toon:damage
       - slash/wave:wind:toon:damage
@@ -260,8 +260,8 @@ jobs:
       id: slash/wave
       style: toon
     renderedHash: d3a9ebd3c106e86b5641c54ca96ecd4d3485fdd8df1a7acd0d33a6bbb51ebe06
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - beam/pillar:holy:toon:basic
     checks:
@@ -292,8 +292,8 @@ jobs:
       id: beam/pillar
       style: toon
     renderedHash: 94d5ad9cbdff456798359e974028738b91168cbcc68e0058377979778e6a2356
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - death/melt:fire:toon:basic
       - death/melt:poison:toon:basic

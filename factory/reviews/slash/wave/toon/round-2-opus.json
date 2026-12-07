@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:47:34.253Z",
+  "critic": "opus",
+  "fxHash": "d3a9ebd3c106e86b5641c54ca96ecd4d3485fdd8df1a7acd0d33a6bbb51ebe06",
+  "key": {
+    "id": "slash/wave",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/wave",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The crescent now pops in frame 3 with stacked trail bands behind it and sparks at its tips (frames 3-5), then splits around the impact star in frame 5. Dust and flecks settle in frames 6-10 and end by frame 11 on both sheets.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "toon <= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
