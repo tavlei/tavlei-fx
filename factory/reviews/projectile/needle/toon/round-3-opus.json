@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:06:20.868Z",
+  "critic": "opus",
+  "fxHash": "d2f6f5c0a39974a34730c5c1b79f7929edfccb580b0eb7bda540ce59014abe51",
+  "key": {
+    "id": "projectile/needle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/needle",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The crosshair is gone: the frame 8 hit is a small outlined puff with sparkles, light but fitting a needle, and readable on both bgs. The volley now staggers (frames 2-7) instead of jumping, and the stubs scatter and fall at different times frames 9-12. Clean hard bands and outlines throughout.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
