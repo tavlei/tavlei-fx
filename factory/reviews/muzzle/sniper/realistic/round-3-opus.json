@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:20:11.610Z",
+  "critic": "opus",
+  "fxHash": "4b1bdd5376530b55578b19888c90c6e7c44e88871722d1ed381801c9b2e9263b",
+  "key": {
+    "id": "muzzle/sniper",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/sniper",
+    "fixes": [
+      {
+        "change": "remove the rear white oval in frame 1; give the frame 2 jet a blackbody gradient",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "keep the brake smoke as two connected lateral sheets that rise, not three separate clumps",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "fade the low floating clump in frames 6-8 into the main plume",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "Frame 1 brake jets now have a gradient, but a round white oval glows behind the muzzle in frame 1 (rear side), and in frame 2 the brake jet is again a flat orange slab. Smoke in frames 5-11 splits into three disconnected clumps that fade separately, with a floating low clump in frames 6-8.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 3
+}

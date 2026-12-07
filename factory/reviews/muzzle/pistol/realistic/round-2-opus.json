@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:33:41.343Z",
+  "critic": "opus",
+  "fxHash": "6b7313f422bf59746ce40354f63f6f5b2ebde90a502a0df783dd43dbb6571cda",
+  "key": {
+    "id": "muzzle/pistol",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/pistol",
+    "fixes": [
+      {
+        "change": "replace the brush-stroke blobs with soft billowing wisps; break the two-lobe symmetry in frames 6-8",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "smooth the smeared stroke edges visible in frames 4-8",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "denser alpha body on the petals for light backgrounds",
+        "criterion": "readability",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "Frame 1-2 petal flash with white core and the casing arc in frames 3-8 give the pistol a real signature. Smoke in frames 3-8 is made of smeared brush-stroke blobs forming a symmetric two-lobe bow-tie in frames 6-8, which looks painted rather than simulated. On light the smoke is fine but the frame 1 petals lose contrast.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

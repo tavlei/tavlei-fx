@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:33:36.446Z",
+  "critic": "opus",
+  "fxHash": "46f34b439502adec455fe381c7f9352a22edaae6c0d6e3379fc52de2b379c868",
+  "key": {
+    "id": "muzzle/musket",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/musket",
+    "fixes": [
+      {
+        "change": "break the capsule into a forward jet plus irregular wisps that drift up and tear apart; vary scale per sprite so the swirl texture does not tile",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "light the top side and darken the underside; give thick parts more density so it reads on light",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "remove the dark scratch streaks under the cloud in frames 9-12",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Frame 1 forward cone flash and the spark spray in frames 2-4 are now right. The smoke in frames 2-11 is one smooth capsule/pill-shaped mass with a repeated curly C-swirl texture tiled across it, uniformly lit with no top-lit side, and it barely changes shape from frame 5 to 10. On light (frames 5-10) it is a flat grey sausage, and faint dark scratch streaks appear under it in frames 9-12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

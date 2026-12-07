@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:20:01.344Z",
+  "critic": "opus",
+  "fxHash": "c20029f8ed0751dddd08bcd92fc5e7eb3194e4837b269bd658496072e4d7b45d",
+  "key": {
+    "id": "muzzle/musket",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/musket",
+    "fixes": [
+      {
+        "change": "replace the round ball with a forward-driven plume that drags, rises and tears into wisps",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "fade the cloud gradually from frame 9 so frame 11 to 12 does not pop; sort sparks behind/inside smoke",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "grow and drift the smoke instead of holding the same mass frames 5-11",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Regressed: frames 2-5 smoke is one big round ball with the sparks drawn on top of it as dots (frames 2-4). Frames 7-8 break into cog-edged round puffs, and the cloud stays dense through frame 11 then drops to a dim round blob in frame 12, a pop. On light the ball has a dark underside rim (frames 2-6) but no real top lighting.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 3
+}

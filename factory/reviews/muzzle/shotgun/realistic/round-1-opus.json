@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T06:48:35.659Z",
+  "critic": "opus",
+  "fxHash": "7935e466201f4aa9c368e9c192dca89b0e66d9a3b6d78b1e444f264387a5ceef",
+  "key": {
+    "id": "muzzle/shotgun",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/shotgun",
+    "fixes": [
+      {
+        "change": "replace the radial starburst with a wide forward cone/fan, asymmetric, core brightest",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "remove the round glow halo that lingers under the smoke in frames 5-10",
+        "criterion": "technical",
+        "layer": "glow"
+      },
+      {
+        "change": "replace triangle glyphs (frames 2-4) with a visible wad/pellet streak spray",
+        "criterion": "layering_richness",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Frame 1 flash is a round radial starburst disc - symmetric, exactly the round flash the bar forbids. Frames 2-4 carry paired dark triangle glyphs (wad?) that read as cursor arrows. Smoke frames 3-11 is one big round cauliflower ball with a soft round glow halo lingering behind it in frames 5-10.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

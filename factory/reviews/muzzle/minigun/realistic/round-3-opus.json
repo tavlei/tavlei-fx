@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T08:20:05.161Z",
+  "critic": "opus",
+  "fxHash": "3cc0617b063dff418043c45f9123344389358091b3837a764c189e29df956a27",
+  "key": {
+    "id": "muzzle/minigun",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/minigun",
+    "fixes": [
+      {
+        "change": "keep pre-warmed smoke and brass alive through frames 2-3 so the loop does not pop",
+        "criterion": "technical",
+        "layer": "smoke/brass"
+      },
+      {
+        "change": "replace cog-edged round puffs with soft stretched wisps",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "keep the plume inside the cell in frames 7-8 and 11",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "Continuous fire with varied petal flashes and a brass arc now runs through all 12 frames. But smoke and brass present in frame 1 vanish in frames 2-3 and rebuild from frame 4, a visible pop at the loop start. Smoke is cog-edged round puffs (frames 5-12, clear on light) and touches the right cell edge in frames 7-8 and 11.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 3
+}

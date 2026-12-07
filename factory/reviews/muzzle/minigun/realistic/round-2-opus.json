@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T07:33:40.146Z",
+  "critic": "opus",
+  "fxHash": "a9198739b3481ca6bbc075a053aa7cbf4385f46d0a0da9a4d82ae5f548785883",
+  "key": {
+    "id": "muzzle/minigun",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/minigun",
+    "fixes": [
+      {
+        "change": "keep firing through frames 10-12 and pre-warm smoke and brass so the loop is seamless",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      },
+      {
+        "change": "randomise petal count, length and rotation per shot; add a soft hot gas body so it is not two clean leaves",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "raise core size and alpha body density so the flash reads on light",
+        "criterion": "readability",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6,
+    "notes": "The petal flash in frames 1-9 is the same clean orange leaf pair every shot (identical shape and angle in frames 1-3 and 7-8), reading as stylised petals, not hot gas. Brass arc and chunky smoke in frames 4-11 work, but frames 10-12 have no flash at all, so the loop has a dead gap and jumps at the seam to frame 1 (no smoke, no brass). On light the petals are thin orange outlines with little core.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
