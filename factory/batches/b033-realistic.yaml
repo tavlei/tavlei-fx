@@ -34,8 +34,8 @@ jobs:
       id: slash/iaido
       style: realistic
     renderedHash: 8a84acce99733399071b4ddf5e981e92f4feaf0ce368476c817fb09706658c99
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - slash/scythe:physical:realistic:damage
     checks:
@@ -99,8 +99,8 @@ jobs:
       id: slash/wave
       style: realistic
     renderedHash: 24e01d1019590da7e3d15e2001e5c7dbc558265ea2621f54fce886543127269c
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - projectile/cannonball:fire:realistic:damage
       - projectile/cannonball:physical:realistic:damage
@@ -132,8 +132,8 @@ jobs:
       id: projectile/cannonball
       style: realistic
     renderedHash: a7af3fd008c8ef986da013ae9fce86b8478519855b1b49423aba0b21d62d2602
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - projectile/flare:fire:realistic:damage
     checks:
@@ -196,8 +196,8 @@ jobs:
       id: projectile/homing_swarm
       style: realistic
     renderedHash: 0b00e04c249e508cce8311623ca95d972b1d2eb87db4e49f8147b02b43ad3ece
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - projectile/grenade:physical:realistic:damage
     checks:
@@ -228,8 +228,8 @@ jobs:
       id: projectile/grenade
       style: realistic
     renderedHash: 27d9706c503c49ee70aea6c6e2630adbcd7566ae330593ff6aa18a6636984057
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - projectile/needle:physical:realistic:damage
       - projectile/needle:ice:realistic:damage
@@ -262,8 +262,8 @@ jobs:
       id: projectile/needle
       style: realistic
     renderedHash: 94e7197baab64ac9ad4449b2b6045960d95d81eace8312e8a56a1a857f90aa08
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - projectile/sniper_trail:physical:realistic:damage
     checks:
@@ -289,13 +289,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 0
     key:
       id: projectile/sniper_trail
       style: realistic
     renderedHash: 1b397925a3ec69b34558ea66a801fd26ed2e93ad81c78b50ab5c2558ab7ab304
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - explosion/emp:lightning:realistic:damage
     checks:
@@ -326,7 +326,7 @@ jobs:
       id: explosion/emp
       style: realistic
     renderedHash: 0b1c1d982dd5b329d124bd7b2caa21dbb123bee6d9a99b2f673042d608ac341e
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: realistic
