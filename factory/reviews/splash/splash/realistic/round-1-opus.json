@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.693Z",
+  "critic": "opus",
+  "fxHash": "ba7e7a47500db015ba456a0d9249ede4e42d37e637d25632e185e58eb76cfed9",
+  "key": {
+    "id": "splash/splash",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/splash",
+    "fixes": [
+      {
+        "change": "Break up the flat vertical sides and square top of the spray sprite (f1-f7); it reads as a rectangle",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Add droplets that arc out and fall back with gravity and a foam ring on the ground",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Shift the glowing cyan toward white-grey water with blue only in the thin spray",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.3,
+    "notes": "A box-shaped mass of glowing cyan spray stands on a foam base (f1-f7), slumps (f7-f8) and is gone by f9. The spray has straight sides and a flat top, so it reads as a sprite block rather than a splash, with no droplets arcing out; on the light bg it stays readable as pale blue.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 4,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

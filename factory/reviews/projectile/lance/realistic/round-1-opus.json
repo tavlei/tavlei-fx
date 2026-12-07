@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.664Z",
+  "critic": "opus",
+  "fxHash": "78029bfbcf5b6cadd5616ff26559652b76f1ad7f1e27b5b3c87dd53672808cd1",
+  "key": {
+    "id": "projectile/lance",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/lance",
+    "fixes": [
+      {
+        "change": "Desaturate the neon blue lance body (f3-f6) and keep the white line at the tip as the only top value",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the clean ring at impact (f7-f9) with an irregular burst of sparks and vapour",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "Add a vapour or distortion trail behind the lance",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "A glint (f1-f2) becomes a long neon blue lance with a white spine flying right (f3-f6), hits with a white bloom and clean ring (f7-f9) and fades by f12. The lance shape reads, but the colour is pure saturated blue, the impact is a gamey ring, and on the light bg the body is pale lilac (f3-f6).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.595Z",
+  "critic": "opus",
+  "fxHash": "207cda90316cae0603d31e9b06bf03f533dddca25e5bfd18c5ad2bf5e7d36a5d",
+  "key": {
+    "id": "explosion/large",
+    "style": "stylized_realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/large",
+    "fixes": [
+      {
+        "change": "Replace the flat hexagon smoke puffs (f6-f11) with shaded, ramp-lit smoke that rises",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Tone down the saturated red outline of the starburst (f1-f5) so the yellow core leads",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the flat orange ground ring (f2-f3) with a dust shockwave",
+        "criterion": "technical",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "A spiky yellow-red starburst with a ground ring and ember dots (f1-f4) breaks into red streak debris (f5-f7) and leaves flat grey hexagon puffs (f6-f11). It reads clearly on both backgrounds, but the hard starburst, flat ring and flat puffs read as toon rather than stylized-realistic, and the smoke fades fast.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "stylized_realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

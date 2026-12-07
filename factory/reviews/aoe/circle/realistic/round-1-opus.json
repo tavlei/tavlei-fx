@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.541Z",
+  "critic": "opus",
+  "fxHash": "ba97eca079be03d9143ed3df5bd4bff2be01e47c518f5e146812519d800a2ba3",
+  "key": {
+    "id": "aoe/circle",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/circle",
+    "fixes": [
+      {
+        "change": "Replace the concentric holo-ring decal (f1-f8) with frost crust spreading on the ground and a cold vapour ring from an expanding spawn radius",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Fade the decal out over several frames instead of vanishing between f8 and f9",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Lower the saturated cyan fill so it reads on the light bg (f4-f8 wash out to near white)",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "A holo-tech ring decal with concentric bands and tick marks (f1-f8) reads as a sci-fi target, not realistic frost, and it vanishes at once between f8 and f9, leaving only dust dots (f9-f12). On the light bg it washes out to a pale cyan disc (f3-f8).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 4,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

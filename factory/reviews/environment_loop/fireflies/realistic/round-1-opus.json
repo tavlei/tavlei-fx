@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.578Z",
+  "critic": "opus",
+  "fxHash": "2b73b938f12e1627de141612e549520fbe40714511f9c1e36485fcf2590ba3a3",
+  "key": {
+    "id": "environment_loop/fireflies",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/fireflies",
+    "fixes": [
+      {
+        "change": "Add a soft per-fly glow halo and a slow blink (bright 1-2 s, dark) so each firefly reads as a light, not a dot (f1-f12)",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Raise the size and value of the lit flies; on the light bg (f1-f12) they show as dark grey specks",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Shift the olive-yellow to a warmer yellow-green with a brighter centre",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.2,
+    "notes": "Ten to fifteen tiny olive-yellow dots drift in a loose cluster above a faint ground glow (f1-f12); they barely glow and some frames (f8-f10) show only a few dim specks. On the light bg the flies read as dark grey specks, not lights.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 4,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

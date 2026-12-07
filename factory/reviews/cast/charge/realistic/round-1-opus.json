@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:44:02.553Z",
+  "critic": "opus",
+  "fxHash": "79411999d7b41255cbbcbec2ab8d96cb70b4d2e1274317ff3cdbe5711c2c1226",
+  "key": {
+    "id": "cast/charge",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/charge",
+    "fixes": [
+      {
+        "change": "Desaturate the neon blue-violet glow (f4-f11) toward a blue-white arc colour; it is pure saturated blue around a clipped white core",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the clean white release ring at f12 with an irregular arc discharge and a 1-2 frame flash",
+        "criterion": "style_fidelity",
+        "layer": "ring"
+      },
+      {
+        "change": "Hide the square corners of the core sprite (f5-f11), e.g. a rounder mask or smaller flipbook scale",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.3,
+    "notes": "Thin sparks gather (f1) into a neon blue-violet ball with a clipped white core that holds the same size from f4 to f11, so the charge barely builds; its sprite shows square corners (f5-f11). The release is a clean white gamey ring (f12); on the light bg the ball is a pale lilac star and the ring a white donut.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 7,
+      "style_fidelity": 4,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturated, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
