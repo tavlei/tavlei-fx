@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T16:40:20.780Z",
+  "critic": "opus",
+  "fxHash": "e43ed79bba2c7713752b6b42cb0ce936b4fc911a26448b541b2990a6c8b8b923",
+  "key": {
+    "id": "projectile/spear",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/spear",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "Frames 3-7 show a clean tapered spearhead with a bright tip and a banded trail, strong on light with outline. Frame 8 star impact and frame 9 ring then flat puffs in 10-12 give clear staggered dissipation; the impact core disc in frame 8 is mid orange rather than the brightest value, a minor point. Lightning variant reads the same with star sparks on the head (frames 3-7).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 8,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
