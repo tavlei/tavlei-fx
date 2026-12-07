@@ -93,13 +93,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: screen/static
       style: toon
     renderedHash: cb24846a423463a432e795501eab98e6cc38cf4ee9d1e4d6c0f19f4d5218f92d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - impact_surface/mud:earth:toon:basic
       - impact_surface/mud:water:toon:basic
@@ -227,8 +227,8 @@ jobs:
       id: impact_surface/liquid
       style: toon
     renderedHash: cbb00474841e6890b375966002b00896508607e8840d195b514550cef09f491d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - cast/whirl:water:toon:basic
       - cast/whirl:wind:toon:basic
@@ -293,8 +293,8 @@ jobs:
       id: cone/spore
       style: toon
     renderedHash: 46a4d882121c06de484a7a846af307f367f8c59c9aecb5dd9ab5a9b9e73b16e3
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - cone/steam_jet:water:toon:damage
     checks:
@@ -325,7 +325,7 @@ jobs:
       id: cone/steam_jet
       style: toon
     renderedHash: 011e56aaa27f4ad2577a657de37fafc27d2c3d91baeb912587e9586a7d5418a4
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
 localFilter: on
 style: toon
