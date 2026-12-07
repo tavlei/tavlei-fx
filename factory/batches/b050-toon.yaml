@@ -254,7 +254,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 3.24% on light vs 3.38% on dark (need >=
+      - detail: "peak frame_05.png: coverage 4.90% on light vs 4.95% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -262,9 +262,9 @@ jobs:
     key:
       id: impact/resist
       style: toon
-    renderedHash: 374d789814c430beb514c1c440bc7cd8c07e15924a24d6c24b4e7dc162c8dcd8
+    renderedHash: 69802fce84f389d68d652898b43ffd25517b865beb56d32696209eec862aec22
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - beam/pulse:fire:toon:damage
       - beam/pulse:lightning:toon:damage
@@ -321,7 +321,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 27.03% on light vs 29.31% on dark (need >=
+      - detail: "peak frame_03.png: coverage 26.77% on light vs 29.19% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -329,8 +329,8 @@ jobs:
     key:
       id: aoe/cage
       style: toon
-    renderedHash: b8f1b54d3d443c9e4be7b73c169a3e82e3f9ca746ae1cdf3fb5a130843283941
+    renderedHash: 3cc2d3825aa41d5eac947a2c3c85bdde0063b5d666a04ce3720927d8c757482b
     rounds: 2
-    state: briefed
+    state: critic
 localFilter: on
 style: toon
