@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:04:53.722Z",
+  "critic": "opus",
+  "fxHash": "6b37bfaa9419b69220db3c31b8a71222b171abe2a2d77ad6b3517a8c592e01e2",
+  "key": {
+    "id": "telegraph/charge_path",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/charge_path",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The lane now has edge bands, the chevrons go near-white toward the front (frames 3-8), and the hit in frames 9-10 adds a spark ring. A small grey chevron appears behind the head in frames 5, 7 and 8; it is minor.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:04:50.494Z",
+  "critic": "opus",
+  "fxHash": "fa0df6df6331ea1b3b5f3121d9ca9167eb23b5e8718b9012aaba66cb1eaccff5",
+  "key": {
+    "id": "screen/poison_haze",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/poison_haze",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Bubbles now spawn at different spots and times with a scale-in (frames 1, 8, 11) and never all vanish at once (frames 2-11). The vignette is gone in frame 12 while three bubbles remain; that is the outro end, not the loop.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

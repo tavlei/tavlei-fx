@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T11:15:27.985Z",
+  "at": "2026-12-07T14:19:38.001Z",
   "critic": "opus",
-  "fxHash": "d4acae3a9a34ef22dad09f7fe93aa7d8217a3c63e35628aaccc09b30fa60efee",
+  "fxHash": "df8c6786367d35bd17b926699565eda6bed94b73804028493171f5f71a91b7d3",
   "key": {
     "id": "cone/steam_jet",
     "style": "toon"
@@ -10,34 +10,23 @@
   "model": "opus",
   "result": {
     "effect_id": "cone/steam_jet",
-    "fixes": [
-      {
-        "change": "Keep the jet core and steam continuous across the seam: the needle core is gone in frames 11-12 and frame 1 is a lone puff, so the jet sputters every loop; prewarm or offset emitter start times.",
-        "criterion": "technical",
-        "layer": "core"
-      },
-      {
-        "change": "Remove the flat-bottomed slab of puffs that appears at frame 10 behind the nozzle; puffs should keep drifting downstream, not pile up at the source.",
-        "criterion": "timing_weight",
-        "layer": "smoke"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6.8,
-    "notes": "Water element: the white needle core and blue lobed steam read well on both sheets (frames 3-9). The loop sputters: the core is gone by frame 11 and frame 1 restarts from a single puff, and frame 10 shows a slab of puffs piled at the nozzle.",
+    "mean": 7.3,
+    "notes": "A bold white-core jet feeding curling outlined blue steam lobes reads clearly on both sheets in every frame (1-12). The steam mass in frame 1 is a little smaller than in frame 12, a slight size dip at the seam but not a pop; droplets in frames 3-4 and 9-12 add life.",
     "round": 1,
     "scores": {
       "layering_richness": 7,
       "readability": 8,
-      "style_fidelity": 7,
-      "technical": 6,
-      "timing_weight": 6,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
       "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
       {
-        "check": "<= 4 colour bands",
+        "check": "toon <= 4 colour bands",
         "ok": true
       },
       {
@@ -57,11 +46,15 @@
         "ok": true
       },
       {
-        "check": "all: primary still brightest when desaturated",
+        "check": "idle/basic does not out-shine damage",
+        "ok": true
+      },
+      {
+        "check": "primary brightest when desaturated",
         "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 1
 }

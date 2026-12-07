@@ -624,7 +624,7 @@
           "t": 1
         }
       ],
-      "gravity": -0.15,
+      "gravity": 0,
       "id": "trail_rim_0",
       "lifetime": [
         0.5,
@@ -640,7 +640,7 @@
         "mesh": {
           "height": 0.36,
           "procedural": "cone",
-          "radiusBottom": 0.051480000000000005,
+          "radiusBottom": 0.039,
           "radiusTop": 0.00936,
           "segments": 16
         },
@@ -731,7 +731,7 @@
           "t": 1
         }
       ],
-      "gravity": -0.15,
+      "gravity": 0,
       "id": "trail_0",
       "lifetime": [
         0.54,
@@ -747,7 +747,7 @@
         "mesh": {
           "height": 0.36,
           "procedural": "cone",
-          "radiusBottom": 0.03036,
+          "radiusBottom": 0.023,
           "radiusTop": 0.00552,
           "segments": 16
         },
@@ -830,7 +830,7 @@
           "t": 1
         }
       ],
-      "gravity": -0.2,
+      "gravity": 0,
       "id": "trail_rim_1",
       "lifetime": [
         0.58,
@@ -846,8 +846,8 @@
         "mesh": {
           "height": 0.27,
           "procedural": "cone",
-          "radiusBottom": 0.056159999999999995,
-          "radiusTop": 0.056159999999999995,
+          "radiusBottom": 0.058499999999999996,
+          "radiusTop": 0.039,
           "segments": 16
         },
         "mode": "mesh",
@@ -945,7 +945,7 @@
           "t": 1
         }
       ],
-      "gravity": -0.2,
+      "gravity": 0,
       "id": "trail_1",
       "lifetime": [
         0.62,
@@ -961,8 +961,8 @@
         "mesh": {
           "height": 0.27,
           "procedural": "cone",
-          "radiusBottom": 0.03312,
-          "radiusTop": 0.03312,
+          "radiusBottom": 0.0345,
+          "radiusTop": 0.023,
           "segments": 16
         },
         "mode": "mesh",
@@ -1044,7 +1044,7 @@
           "t": 1
         }
       ],
-      "gravity": 0.1,
+      "gravity": 0,
       "id": "trail_rim_2",
       "lifetime": [
         0.68,
@@ -1060,8 +1060,8 @@
         "mesh": {
           "height": 0.27,
           "procedural": "cone",
-          "radiusBottom": 0.06708,
-          "radiusTop": 0.06708,
+          "radiusBottom": 0.078,
+          "radiusTop": 0.058499999999999996,
           "segments": 16
         },
         "mode": "mesh",
@@ -1159,7 +1159,7 @@
           "t": 1
         }
       ],
-      "gravity": 0.1,
+      "gravity": 0,
       "id": "trail_2",
       "lifetime": [
         0.7200000000000001,
@@ -1175,8 +1175,8 @@
         "mesh": {
           "height": 0.27,
           "procedural": "cone",
-          "radiusBottom": 0.03956,
-          "radiusTop": 0.03956,
+          "radiusBottom": 0.046,
+          "radiusTop": 0.0345,
           "segments": 16
         },
         "mode": "mesh",
@@ -1258,7 +1258,7 @@
           "t": 1
         }
       ],
-      "gravity": -0.18,
+      "gravity": 0,
       "id": "trail_rim_3",
       "lifetime": [
         0.78,
@@ -1373,7 +1373,7 @@
           "t": 1
         }
       ],
-      "gravity": -0.18,
+      "gravity": 0,
       "id": "trail_3",
       "lifetime": [
         0.8200000000000001,
@@ -1464,7 +1464,7 @@
           "t": 1
         }
       ],
-      "gravity": 0.08,
+      "gravity": 0,
       "id": "trail_rim_4",
       "lifetime": [
         0.86,
@@ -1571,7 +1571,7 @@
           "t": 1
         }
       ],
-      "gravity": 0.08,
+      "gravity": 0,
       "id": "trail_4",
       "lifetime": [
         0.9,

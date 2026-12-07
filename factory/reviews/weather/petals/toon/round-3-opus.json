@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:25:28.593Z",
+  "critic": "opus",
+  "fxHash": "59811f36d942794ff7da4b329feeb93209f85c3b6e9e41effb01a8d3f13e18ea",
+  "key": {
+    "id": "weather/petals",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/petals",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Petals now fill the screen at an even density across frames 1-12, so the loop seam is clean, and the crescent bits are gone. Two-tone pink petals with green leaf accents read on light (frames 1-12). The tiny pale dots (e.g. frames 2, 5) nearly vanish on light, minor.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-07T03:00:12.974Z",
+  "at": "2026-12-07T14:19:39.668Z",
   "critic": "opus",
-  "fxHash": "53f274a1130cd22800e4784e712c41490c9e49ed0d68b799655d967e491db4b7",
+  "fxHash": "850fe1af4d886846d48705593cac6839ff5487d683833d2fbdf6e6fb15370749",
   "key": {
     "id": "death/melt",
     "style": "toon"
@@ -10,39 +10,23 @@
   "model": "opus",
   "result": {
     "effect_id": "death/melt",
-    "fixes": [
-      {
-        "change": "Replace the head-oval + body-oval stand-in (f1-f4) with a single body silhouette that sags: drooping shoulders, dripping sides, stepped dissolve edge",
-        "criterion": "readability",
-        "layer": "core"
-      },
-      {
-        "change": "Make the puddle a lobed, irregular spread with a glowing rim and transparent gaps; the round opaque ring with two oval lobes (f4-f8) reads as a plate or a dish of food",
-        "criterion": "value_colour",
-        "layer": "decal"
-      },
-      {
-        "change": "Shrink the puddle over f8-f10 instead of jumping from full plate (f8) to a small chip (f9)",
-        "criterion": "technical",
-        "layer": "decal"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 5.8,
-    "notes": "The idea (body sinks into a puddle and steams away, f1-f12) is right, but the body is two plain ovals like a snowman (f1-f3) that swells into a round ball at f5, and the puddle is an opaque ring-plate with oval lobes (f4-f8). The puddle drops from full size (f8) to a small chip (f9); the steam puffs (f7-f12) fade cleanly.",
+    "mean": 7.3,
+    "notes": "An outlined figure flashes in frames 2-3, sags into a lobed puddle in frames 4-9 and breaks into small puffs in frames 10-12, a clear melt with good order on both sheets. The grey fume puffs in frames 8-11 are slightly soft and translucent, and frame 12 leaves a faint puff.",
     "round": 1,
     "scores": {
-      "layering_richness": 6,
-      "readability": 5,
-      "style_fidelity": 6,
-      "technical": 6,
-      "timing_weight": 6,
-      "value_colour": 6
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
       {
-        "check": "<= 4 colour bands",
+        "check": "toon <= 4 colour bands",
         "ok": true
       },
       {
@@ -62,15 +46,15 @@
         "ok": true
       },
       {
-        "check": "intensity tier fits gameplay impact",
+        "check": "idle/basic does not out-shine damage",
         "ok": true
       },
       {
-        "check": "desaturate audit: primary still brightest",
+        "check": "primary brightest when desaturated",
         "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 1
 }

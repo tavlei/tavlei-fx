@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:22:37.220Z",
+  "critic": "opus",
+  "fxHash": "755233c8d49c94be88246b9a43a50cc137b4a5ff55f389dfb98b18776fe51d58",
+  "key": {
+    "id": "status/taunt",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/taunt",
+    "fixes": [
+      {
+        "change": "The four-blade swirl reads as a pinwheel/shuriken (frames 4-12), not a taunt: replace it with an anger-vein cross mark or an angry spiky burst that faces the camera, and keep a slow wobble instead of spin.",
+        "criterion": "readability",
+        "layer": "swirl"
+      },
+      {
+        "change": "The side puffs cycle every 3 frames (big puffs, then red dots, then nothing: frames 4-12) so the loop strobes; give the puffs continuous lifetimes with offsets so 2 are always visible and fade by stepped scale, not swap.",
+        "criterion": "technical",
+        "layer": "puffs"
+      },
+      {
+        "change": "On the light background the rings in frame 3 have a soft grey halo: remove the soft outer falloff and keep hard bands.",
+        "criterion": "value_colour",
+        "layer": "ground_ring"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "The swirl in frames 4-12 reads as a pinwheel rather than a taunt. The side puffs swap state every frame in a 3-frame cycle (frames 4-12), which strobes. The intro rings in frames 2-3 are bold but grey-haloed on the light sheet.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

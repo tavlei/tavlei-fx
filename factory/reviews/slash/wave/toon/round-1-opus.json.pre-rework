@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:13:48.436Z",
+  "critic": "opus",
+  "fxHash": "80d257397daefe6d03f5ac62e1f2a8fb1541361fe2c0165cb4b8019cab708ba7",
+  "key": {
+    "id": "slash/wave",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/wave",
+    "fixes": [
+      {
+        "change": "Remove the grey offset copy left of the crescent in frames 3-4 (visible on light bg): build the outline as a concentric shell (bands.ts capsule/carry), not a shifted duplicate.",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Replace the two detached horizontal bars at the tips (frames 3-4, staple shape) with a tapered trail that follows the crescent's back edge.",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Crescent anticipation frames 1-2, travel frames 3-4, split into two horns with a flash frame 5, dust frames 6-12. The two tip bars in frames 3-4 sit apart from the crescent and read as rails; a grey shifted copy doubles the crescent in frames 3-4. Wind element similar.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

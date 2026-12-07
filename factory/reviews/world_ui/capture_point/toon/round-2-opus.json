@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:05:00.384Z",
+  "critic": "opus",
+  "fxHash": "98f003181759a30ea6277107ecd4f5f195ed65e3ff4a3185980c2b367e088191",
+  "key": {
+    "id": "world_ui/capture_point",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/capture_point",
+    "fixes": [
+      {
+        "change": "The filled wedges are still a dull grey-blue close to the ring band (frames 2-8 on both sheets), so capture progress is hard to read at a glance: fill with a clearly lighter band (near-white core with a light-blue edge) and darken the unfilled track, so filled and empty differ by at least two value steps.",
+        "criterion": "value_colour",
+        "layer": "fill_segments"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The fill now stays inside the ring (frame 8) and the centre speck is gone (frame 12). The completion flash (frame 9) is strong, but in frames 2-8 the fill wedges are still too close in value to the empty track.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

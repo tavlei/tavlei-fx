@@ -1,97 +1,97 @@
 {
   "v": 1,
-  "at": "2026-12-06T21:16:24.213Z",
+  "at": "2026-12-07T14:45:43.971Z",
   "critic": "jev",
   "detail": {
-    "latencyMs": 1525,
+    "latencyMs": 577,
     "noul": {
-      "all_primary_brightest": 0.73,
-      "defect_frame_edge": 0.45,
-      "defect_light_vanishes": 0.62,
+      "all_primary_brightest": 0.6,
+      "defect_frame_edge": 0.5,
+      "defect_light_vanishes": 0.53,
       "defect_soft_blob": 0.04,
-      "defect_white_mass": 0.07,
-      "light_bg_ok": 0.43,
-      "toon_bands": 0.72,
-      "toon_hard_edges": 0.79,
-      "toon_no_gradient_core": 0.88,
-      "toon_scale_pop": 0.77,
-      "toon_smoke_flat": 0.68
+      "defect_white_mass": 0.11,
+      "light_bg_ok": 0.62,
+      "toon_bands": 0.71,
+      "toon_hard_edges": 0.78,
+      "toon_no_gradient_core": 0.74,
+      "toon_scale_pop": 0.79,
+      "toon_smoke_flat": 0.76
     },
     "scoreConfidence": {
-      "layering_richness": 0.68,
-      "readability": 0.6,
-      "style_fidelity": 0.62,
-      "technical": 0.05,
-      "timing_weight": 0.59,
-      "value_colour": 0.56
+      "layering_richness": 0.58,
+      "readability": 0.56,
+      "style_fidelity": 0.55,
+      "technical": 0.13,
+      "timing_weight": 0.53,
+      "value_colour": 0.38
     },
     "scoreFinal": {
-      "layering_richness": 7.965,
-      "readability": 6.99,
-      "style_fidelity": 7.63,
-      "technical": 5.725,
-      "timing_weight": 7.355,
-      "value_colour": 7.54
+      "layering_richness": 8.19,
+      "readability": 7.41,
+      "style_fidelity": 8.065,
+      "technical": 5.645,
+      "timing_weight": 7.52,
+      "value_colour": 7.555
     },
     "scorePositions": {
-      "layering_richness": 7.965,
-      "readability": 7.92,
-      "style_fidelity": 7.75,
-      "technical": 5.725,
-      "timing_weight": 7.355,
-      "value_colour": 7.75
+      "layering_richness": 8.19,
+      "readability": 8.205,
+      "style_fidelity": 8.185,
+      "technical": 5.645,
+      "timing_weight": 7.52,
+      "value_colour": 7.885
     },
     "scoreProbabilities": {
       "layering_richness": {
         "2": 0,
         "4": 0,
-        "6": 0.04,
-        "9": 0.35,
-        "7.5": 0.61
+        "6": 0.02,
+        "9": 0.48,
+        "7.5": 0.5
       },
       "readability": {
         "2": 0,
         "4": 0,
-        "6": 0.1,
-        "9": 0.38,
-        "7.5": 0.52
+        "6": 0.06,
+        "9": 0.53,
+        "7.5": 0.41
       },
       "style_fidelity": {
         "2": 0,
         "4": 0.01,
-        "6": 0.12,
-        "9": 0.31,
-        "7.5": 0.56
+        "6": 0.1,
+        "9": 0.58,
+        "7.5": 0.31
       },
       "technical": {
-        "2": 0.08,
-        "4": 0.33,
-        "6": 0.24,
-        "9": 0.12,
+        "2": 0.06,
+        "4": 0.35,
+        "6": 0.28,
+        "9": 0.08,
         "7.5": 0.23
       },
       "timing_weight": {
         "2": 0,
         "4": 0.02,
-        "6": 0.25,
-        "9": 0.2,
-        "7.5": 0.53
+        "6": 0.23,
+        "9": 0.29,
+        "7.5": 0.46
       },
       "value_colour": {
         "2": 0,
         "4": 0.01,
         "6": 0.16,
-        "9": 0.35,
-        "7.5": 0.48
+        "9": 0.44,
+        "7.5": 0.39
       }
     },
     "usage": {
-      "costUsd": 0.000273336,
-      "inputTokens": 6508,
+      "costUsd": 0.000273462,
+      "inputTokens": 6511,
       "outputTokens": 325
     }
   },
-  "fxHash": "2ee63144062116c747ed731ca3154608f9fe1431060affc8b424be85a8155b6f",
+  "fxHash": "94d5ad9cbdff456798359e974028738b91168cbcc68e0058377979778e6a2356",
   "key": {
     "id": "beam/pillar",
     "style": "toon"
@@ -100,8 +100,8 @@
   "result": {
     "effect_id": "beam/pillar",
     "fixes": [],
-    "light_bg_ok": false,
-    "mean": 7.3,
+    "light_bg_ok": true,
+    "mean": 7.5,
     "notes": "Jev first filter (questions visual-tuned-light2-1024): handed to the Opus critic. Jev gives probabilities, no text; see detail.",
     "round": 2,
     "scores": {
@@ -109,7 +109,7 @@
       "readability": 7,
       "style_fidelity": 8,
       "technical": 6,
-      "timing_weight": 7,
+      "timing_weight": 8,
       "value_colour": 8
     },
     "style": "toon",

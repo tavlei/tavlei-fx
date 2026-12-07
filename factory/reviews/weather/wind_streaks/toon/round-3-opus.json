@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:25:49.044Z",
+  "critic": "opus",
+  "fxHash": "6e3c2c476dcd98e1a66128c8f0ee2d1ea548ffa90e23c403a3a943e94df78769",
+  "key": {
+    "id": "weather/wind_streaks",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/wind_streaks",
+    "fixes": [
+      {
+        "change": "Most streaks are hairlines (all frames); cut the count roughly in half and keep fewer, bolder streaks with a 2-band hard ramp so the layer reads as bold toon shapes, not a texture of lines.",
+        "criterion": "style_fidelity",
+        "layer": "trail"
+      },
+      {
+        "change": "On light many streaks are pale grey-teal (frames 2, 7, 12); give every streak the dark teal band seen on the few strong ones.",
+        "criterion": "readability",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Seam is fixed: density is even across frames 1-12 and the streaks fill the screen. On light the dark teal streaks read, but most are pale grey (frames 2, 7, 12). Hairline clutter in every frame breaks the bold toon silhouette rule.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:22:30.081Z",
+  "critic": "opus",
+  "fxHash": "c103a18bf2568c0a91320cc8ef15d7c627000b7875b9a1e4268888e73b30d2e1",
+  "key": {
+    "id": "telegraph/charge_path",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/charge_path",
+    "fixes": [
+      {
+        "change": "The head arrow and chevrons are a mid pale blue (frames 3-8) and only go near-white at the hit (frame 9); during the telegraph give the leading chevron a near-white core band so the brightest value tracks the charge front.",
+        "criterion": "value_colour",
+        "layer": "chevrons"
+      },
+      {
+        "change": "Chevrons spawn as tiny slivers (frame 2 at origin, frame 5 and 8 a 5 px sliver before the head) and leave a gap in frame 8: spawn chevrons with a scale pop from ~0.6 to 1 over 1-2 frames and keep spacing even.",
+        "criterion": "technical",
+        "layer": "chevrons"
+      },
+      {
+        "change": "The lane is one flat dark slab (heavy navy block on the light bg, frames 1-8): add a lighter edge band/outline along the lane sides and a small dust/spark kick at the hit end in frame 9-10.",
+        "criterion": "layering_richness",
+        "layer": "lane"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Direction and length read instantly on both backgrounds and the hit flash in frame 9 with fade in 10-12 has good weight. Chevrons pop in as tiny slivers (frames 2, 5, 8) and the front chevron is not the brightest value until frame 9.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

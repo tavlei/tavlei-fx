@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T11:55:46.898Z",
+  "critic": "opus",
+  "fxHash": "c89089be0e067673dccd8567b9aaa188d24fc4cad7c1306bd28a8c305102b9a1",
+  "key": {
+    "id": "dash/air_dash",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "dash/air_dash",
+    "fixes": [
+      {
+        "change": "Frames 8->9: the large dark-teal left ring is at full shape in frame 8 and gone in frame 9; fade or shrink it over 2-3 frames (alpha/size curve to 0 across ~0.2 s) instead of killing it in one step.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "On the light sheet frames 7-8 and 9 the fading rings go pale grey-cyan and almost vanish; add a darker teal outer band (or raise alpha of the mid band) so the rings keep a readable edge on light backgrounds.",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "Frames 5-7 the white streaks are as bright as the star core; drop the streak/trail value one band so the star (frames 3, 7) stays the single brightest point.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 7,
+    "notes": "Dash ring, crescent and star read well on dark (frames 3-7). The left ring vanishes between frames 8 and 9, and on light the rings wash out (frames 7-9, 11). Streaks in frames 4-6 compete with the star core for brightest value.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T12:49:36.695Z",
+  "critic": "opus",
+  "fxHash": "c126462a268698809818791b684ea752cc3d88b1a284826fab48087a2bb601dc",
+  "key": {
+    "id": "weather/wind_streaks",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/wind_streaks",
+    "fixes": [
+      {
+        "change": "The seam still sputters: frame 12 is sparse (about 10 streaks) and frame 1 is dense (about 30); use a constant spawn rate with prewarm so every frame, including 12 and 1, carries the same streak count and spread.",
+        "criterion": "technical",
+        "layer": "trail"
+      },
+      {
+        "change": "On the light sheet most streaks are pale grey-teal and nearly vanish (frames 2-4, 8, 12); put a darker teal band on every streak, not only on a few, and widen the main streaks ~1.5x.",
+        "criterion": "readability",
+        "layer": "trail"
+      },
+      {
+        "change": "All streaks stay inside a central oval (frames 1-12) although the effect is screen-attached; spread spawn across the full screen width and height.",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Streaks are a bit bolder, but the loop still pulses: frame 1 is dense, frame 12 sparse. On light most streaks read as pale grey (frames 3, 8, 12). Everything stays in a central oval, not across the screen.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

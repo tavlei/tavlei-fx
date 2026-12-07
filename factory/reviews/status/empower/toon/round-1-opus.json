@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T13:22:33.522Z",
+  "critic": "opus",
+  "fxHash": "114fbf9259324986995c428408de3eebc7a2f1471f87973dfad93e9fc3ac85d7",
+  "key": {
+    "id": "status/empower",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/empower",
+    "fixes": [
+      {
+        "change": "The rising cones have a thin stem line under each one (frames 4-12), so they read as pine trees: remove the stem/trail under the cone and use an upward chevron or flame-lick teardrop with a hard white core instead.",
+        "criterion": "style_fidelity",
+        "layer": "rising_cones"
+      },
+      {
+        "change": "The ground ring re-spawns small and bright in frame 7 while the old ring vanishes in one frame, and on the light background the rings in frames 3, 6, 11 and 12 show a soft blurred/grey halo: use one continuous ring with a stepped pulse and hard-edged bands, no soft outer falloff.",
+        "criterion": "technical",
+        "layer": "ground_ring"
+      },
+      {
+        "change": "The vertical aura ring is the same orange as the cones (frames 4-12) so nothing is clearly brightest; drop the ring to a darker orange and keep the near-white only in the cone cores.",
+        "criterion": "value_colour",
+        "layer": "aura_ring"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "The cones with stems read as little pine trees in frames 4-12, not a power-up. Ground ring pops (frame 6 to 7) and has soft blurred halos on the light sheet (frames 3, 6, 11, 12). The intro burst in frames 2-3 has good scale pop.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
