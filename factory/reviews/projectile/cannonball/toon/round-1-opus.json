@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:13:49.587Z",
+  "critic": "opus",
+  "fxHash": "3604f2056a4c149fa2cf5b91e56f679c091dd2143f22f79b66d40ca97cf12372",
+  "key": {
+    "id": "projectile/cannonball",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/cannonball",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Muzzle flash frame 1, dark iron ball with warm rim and lobed smoke trail frames 3-6, impact star frame 7, smoke ring frames 8-10, clear on both backgrounds. Minor: soft orange halo behind the ball frames 4-6 and the ball lingers and shrinks frames 9-12. Clearly distinct from projectile/bouncing and lob in main.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

@@ -1,0 +1,23 @@
+{
+  "asset": "swirl_rim_spray.png",
+  "kind": "procedural flipbook (code-drawn drops flung off a whirlpool rim along the spin over a mist band, grey values, tinted by the emitter)",
+  "generator": {
+    "script": "tools/textures/procedural/swirl_rim_spray.py",
+    "tool": "Python + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": [
+      512,
+      96
+    ],
+    "loop": true,
+    "alpha": "straight"
+  },
+  "sha256": "f0c4b0dad252881e36d512d8818645137ec0c19814b0797f225d23bd88e4921b"
+}

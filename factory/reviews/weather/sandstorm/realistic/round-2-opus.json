@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "at": "2026-12-07T00:12:45.819Z",
+  "critic": "opus",
+  "fxHash": "20965e44e01fa0c70a9b8bf8e147d8f243ff9a5197e5cb4bc86168c2d3f8ee6b",
+  "key": {
+    "id": "weather/sandstorm",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/sandstorm",
+    "fixes": [
+      {
+        "change": "The stretched billow cards still show crisp lens/tongue outlines (dark tongue at lower left in f1, lens shapes in f3 and f6, sharp crescent in f6). Noise-erode or feather their alpha edges so the bands melt into each other.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "On the light sheet the storm is still mostly grey-white with a thin tan band (f1-f12); push the dust body to a warm ochre in alpha and let the denser gust bands (f3, f8) go darker brown, not grey.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "Much better as a loop: the billows now stretch along the wind, gust bands thicken and thin (f3, f8, f11), and f12 runs into f1 cleanly. The remaining faults are crisp card edges on the stretched billows (f1, f3, f6) and a mostly grey storm on the light sheet (f1-f12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "smoke/dust lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "no sprite edges",
+        "ok": false
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      },
+      {
+        "check": "loop seamless",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
