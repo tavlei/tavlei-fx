@@ -157,13 +157,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 0
     key:
       id: status/stoneskin
       style: toon
     renderedHash: d6f8b918070369a67cc17cc893be9ab923f5977a5e46ff4aeb327c80d92a562a
-    rounds: 2
-    state: briefed
+    rounds: 3
+    state: escalated
   - cells:
       - status/thorns:nature:toon:basic
     checks:
@@ -194,8 +194,8 @@ jobs:
       id: status/thorns
       style: toon
     renderedHash: f9b3e8bf58c1ebf8938f5d40b2f934e37506642bdaa67a48f95c0326dcf2012d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - status/corrode:poison:toon:basic
     checks:
