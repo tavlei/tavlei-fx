@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:31:25.865Z",
+  "critic": "opus",
+  "fxHash": "f0d0bddd1d052d50f68dbcf50508e643e4ea12e4c98634b9688c357bedd8fc38",
+  "key": {
+    "id": "environment_loop/fountain",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/fountain",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Jet, white core stripe, ripple rings and droplets read clearly on dark and light (frames 4-11). Frames 2-3 overshoot taller as a start pop and frame 12 dips to a short stub, but the loop seam check passes and nothing vanishes in one frame; the jet is thin for an environment centrepiece.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T09:31:33.115Z",
+  "critic": "opus",
+  "fxHash": "52a7c9b89c25a76ba30234df12402f9f8d1dd31f6eb782228e798dbe652eb8ec",
+  "key": {
+    "id": "line_wave/burning_trail",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "line_wave/burning_trail",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Ignition ring (1), spark (2), the fire line growing with a star flash at the front (3-5), embers and smoke (6-9) and dying with a scorch (10-12) read well on both backgrounds. Minor: frame 5 has a large soft round glow below the line (a smudge on the light sheet) and frame 7 has detached red spikes above the right end.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
