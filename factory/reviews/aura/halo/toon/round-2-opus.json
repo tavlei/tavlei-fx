@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:14:44.344Z",
+  "critic": "opus",
+  "fxHash": "f42e0053baf2996762d230638e7e598c594a797fcc9c4dd6fb26d9daf0e7dd38",
+  "key": {
+    "id": "aura/halo",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/halo",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Round-1 fixes met: the ring keeps a steady size across the loop (frames 1-12) with no collapse, the smooth ground glow is gone, and orbiting motes ride the ring. The frame 1 centre glint is a short beat, not a pop-out. Layering is still lean: ring, echo ring and motes (frames 5, 9, 10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -34,8 +34,8 @@ jobs:
       id: projectile/shuriken
       style: toon
     renderedHash: e7bb6c72fe3ae0c491189b1e4e5d13acf241888046cc3f890c4cb362feeaf364
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - projectile/spear:physical:toon:damage
       - projectile/spear:lightning:toon:damage
@@ -100,8 +100,8 @@ jobs:
       id: muzzle/laser
       style: toon
     renderedHash: 8fa524b533bd0a63caef1f0abdf0f32155fd3ab1521f70fc6b83e9a25ea83f7f
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - muzzle/bow:physical:toon:basic
       - muzzle/bow:wind:toon:basic
@@ -133,8 +133,8 @@ jobs:
       id: muzzle/bow
       style: toon
     renderedHash: db4c61697a1957e1ae483032f4ef47ef65d8f50671f8c292dbcf6299364a3f40
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - magic_circle/ritual:fire:toon:defensive
       - magic_circle/ritual:nature:toon:defensive
@@ -166,8 +166,8 @@ jobs:
       id: magic_circle/ritual
       style: toon
     renderedHash: de05b1d9a8534559d48229b79fb5aaaf452daf92dfbe771b0e2d15e30249044a
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - magic_circle/seal:fire:toon:defensive
       - magic_circle/seal:ice:toon:defensive
@@ -199,8 +199,8 @@ jobs:
       id: magic_circle/seal
       style: toon
     renderedHash: bd6a97f640c145a738fbcb7773a473659478f304046eb1cd00f54d758123ea04
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - aura/halo:fire:toon:defensive
       - aura/halo:lightning:toon:defensive
@@ -232,8 +232,8 @@ jobs:
       id: aura/halo
       style: toon
     renderedHash: f42e0053baf2996762d230638e7e598c594a797fcc9c4dd6fb26d9daf0e7dd38
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - aura/runes:fire:toon:defensive
       - aura/runes:ice:toon:defensive
@@ -265,8 +265,8 @@ jobs:
       id: aura/runes
       style: toon
     renderedHash: c039d4e578c65bb31d0b7a9db5ac1cc39b13560292ba878b78eae68cfa6392c1
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - death/disintegrate:fire:toon:basic
       - death/disintegrate:lightning:toon:basic
@@ -298,8 +298,8 @@ jobs:
       id: death/disintegrate
       style: toon
     renderedHash: 24f856fe9b0a34a26e43d851f7133cbaa8035818b71c33e8db4503d236691292
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - environment_loop/glyphs:fire:toon:idle
       - environment_loop/glyphs:ice:toon:idle
@@ -331,7 +331,7 @@ jobs:
       id: environment_loop/glyphs
       style: toon
     renderedHash: f8d095f4bcef4fb5eb04b1a9d0246fa16ed5e9f27ef8db7f0e2c1c9456529bb0
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
 localFilter: on
 style: toon

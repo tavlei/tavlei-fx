@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T17:14:48.120Z",
+  "critic": "opus",
+  "fxHash": "f8d095f4bcef4fb5eb04b1a9d0246fa16ed5e9f27ef8db7f0e2c1c9456529bb0",
+  "key": {
+    "id": "environment_loop/glyphs",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/glyphs",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Round-1 fixes mostly met: 42 emitters instead of 226, 5-6 bold rune glyphs per frame (frames 1-12) with pale bodies and outlines on both backgrounds, and no coin shapes. Glyphs overlap in frames 1, 9 and 10, and the cluster floats well above the ground glow. The ground glow is still soft but faint, which the guide allows for a glow layer.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
