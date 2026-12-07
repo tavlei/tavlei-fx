@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/overheat
       style: toon
     renderedHash: 03f04c355e2359fd361fae5d4f49d99fc899ec216209bebf62465b2f9779b1f7
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - status/armor_break:physical:toon:basic
     checks:
@@ -59,12 +60,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: status/armor_break
       style: toon
     renderedHash: 74805939cc524cf0559fff76684163ab24a735bc0613196343b540d1a49456c8
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - world_ui/alert:fire:toon:idle
       - world_ui/alert:neutral:toon:idle
@@ -91,12 +93,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: world_ui/alert
       style: toon
     renderedHash: 292c6ae9268f358f28dd26476d4b1a38cc21b74571b434c651b16a4c884f5e64
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - environment_loop/chimney_smoke:neutral:toon:idle
     checks:
@@ -122,12 +125,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/chimney_smoke
       style: toon
     renderedHash: c85ea3ccf3a03fef83a68d2b66450bf16e808793431fe98ab56a8a739dc885fa
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - environment_loop/dust_motes:neutral:toon:idle
     checks:
@@ -153,12 +157,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/dust_motes
       style: toon
     renderedHash: 1ecb768d0187a701e69cd7a189f3be35d3d908c50610c032e500cd55e9963638
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - smoke_cloud/exhaust:neutral:toon:basic
     checks:
@@ -184,13 +189,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: smoke_cloud/exhaust
       style: toon
     renderedHash: a2858ef2a9b134e14090cf4077aa252b7ed5fb06301a0cf55ccd53c2f3e88227
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - screen/heat_distortion:fire:toon:basic
     checks:
@@ -216,12 +221,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: screen/heat_distortion
       style: toon
     renderedHash: 8320a0e68439b205728c9e2fe47f26c87a9ee0f8f9240ead4cadb56b577af75d
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - beam/drain:dark:toon:damage
       - beam/drain:poison:toon:damage
@@ -248,12 +254,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: beam/drain
       style: toon
     renderedHash: 7b3ae6d7633f185e92841e74f74437bb109fcfdde124a2776ca61205398787ca
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - aoe/quicksand:earth:toon:damage
     checks:
@@ -279,12 +286,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: aoe/quicksand
       style: toon
     renderedHash: 5a7e9311c9ef8624089f76ce9f58e93e31a62507399a9f06f414d4f47aafb7f0
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - aoe/acid_rain:poison:toon:damage
     checks:
@@ -310,11 +318,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: aoe/acid_rain
       style: toon
     renderedHash: 880e615804a92be661bdb415654de6b62b50863ed29a80f439a744647f5aa89f
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: toon

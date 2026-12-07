@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "at": "2026-12-07T10:13:15.003Z",
+  "critic": "opus",
+  "fxHash": "74805939cc524cf0559fff76684163ab24a735bc0613196343b540d1a49456c8",
+  "key": {
+    "id": "status/armor_break",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/armor_break",
+    "fixes": [
+      {
+        "change": "Frames 6-7: shards drift far out and shrink to 2-4 px specks before dying; cut their travel and kill them while still bold (scale down to ~60% then a hard cut, not to a dot).",
+        "criterion": "technical",
+        "layer": "debris"
+      },
+      {
+        "change": "Frames 10-11: the crack star on the large plate turns a murky olive-grey fill; keep the crack a flat dark band and close it with a scale-out, not a colour fade.",
+        "criterion": "value_colour",
+        "layer": "crack"
+      },
+      {
+        "change": "Frames 3-5: the grey smoke puffs are small and dull on both backgrounds; make 3-4 fewer, larger lobed puffs with a dark outline band so they read as dust off the break.",
+        "criterion": "readability",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Hex plates with a dark outline read on both backgrounds and the flash in 1 plus ring in 2 sell the break. Shards in 6-7 thin out into far, tiny specks. Crack fill in 10-11 goes muddy olive.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
