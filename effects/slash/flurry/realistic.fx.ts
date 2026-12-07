@@ -1,14 +1,14 @@
-// slash/flurry, realistic (physical, wind): many tiny fast cuts around the target for about half a second. Each cut is a
-// short tapered streak (texture `spark`, velocity-stretched) that zips through the space around the target; they come
-// in uneven volleys, each volley from its own drift so the lines cross the target off-centre at scattered angles and
-// depths (never a radial crown, never mirror-symmetric), with random length and width. A value ramp on the texture's
-// alpha gives every cut a dark rim and a hot white core, so they read on a light and a dark background. The cuts quicken
-// and a last, longer cut closes the flurry (the brightest frame), then everything settles.
-// Physical: hot metal sparks flung off each volley that fall under gravity and skip on the ground, and grey-brown grit
-// dust that drifts and lingers. Wind: thin swirl lines (soft bands on tilted circles, procedural lash_band texture) whip
-// round the target, and dust streaks and torn leaves (procedural leaf_torn sprite) are carried off in the swirl by curl
-// noise. A layer that belongs to the other element is fully transparent. Numbers are art, tuned by eye on the rig
-// sheets; none is a target.
+// slash/flurry, realistic (physical, wind): four fast, strong sword cuts through the target in quick succession, each
+// at its own angle and sweep direction, the last one the biggest. Every cut is a wide motion-blur arc through the
+// target (crescent meshes with a procedural smear texture: a white-hot blade edge on the outer rim and a streaky body
+// fading inward, brighter toward the leading end; the element's ramp on the texture's alpha gives the value), over a
+// darker element body a little wider than the smear, so it reads on a light background. Each cut lands with a short
+// flash stretched along its line at the target, a spray of hot sparks thrown along the cut that fall under gravity and
+// skip on the ground (physical) and a thin eroded dust wisp that drifts off. The cuts quicken and the last one is the
+// brightest frame, then the residue settles. Wind: thin swirl lines (soft bands on tilted circles, procedural
+// lash_band) whip round the target, dust streaks and torn leaves (procedural leaf_torn sprite) are carried off in the
+// swirl by curl noise. A layer that belongs to the other element is fully transparent. Numbers are art, tuned by eye
+// on the rig sheets; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -16,120 +16,139 @@ type El = 'physical' | 'wind';
 const ELS: El[] = ['physical', 'wind'];
 type V3 = [number, number, number];
 
-/** Per element: sparks or streaks, dust. Ramps: taxonomy/element.yaml. */
-interface Pal { spark: [string, string, string, string]; dust: [string, string] }
+/** Per element: flash (hot, light), body (element dark), sparks or streaks, dust. Ramps: taxonomy/element.yaml. */
+interface Pal { hot: string; light: string; dark: [string, string]; spark: [string, string, string, string]; dust: [string, string] }
 const PAL: Record<El, Pal> = {
-  physical: { spark: ['#fff6dc', '#ffc860', '#e0661c', '#7a1e08'], dust: ['#7a6c5e', '#4e443a'] },
-  wind: { spark: ['#f6fffd', '#cdf1ee', '#8fd3d4', '#4a8f94'], dust: ['#a8b8b2', '#7a8c88'] },
+  physical: { hot: '#fff6e4', light: '#f2c98a', dark: ['#2a2420', '#3e3630'], spark: ['#fff6dc', '#ffc860', '#e0661c', '#7a1e08'], dust: ['#7a6c5e', '#4e443a'] },
+  wind: { hot: '#f6fffd', light: '#cdf1ee', dark: ['#1a3a3c', '#2a5052'], spark: ['#f6fffd', '#cdf1ee', '#8fd3d4', '#4a8f94'], dust: ['#a8b8b2', '#7a8c88'] },
 };
 
 const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const white = (...keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
-const ramp = (...keys: [t: number, color: string][]): Gradient => keys.map(([t, color]) => ({ t, color, a: 1 }));
 const HIDDEN: Gradient = g([0, '#ffffff', 0], [1, '#ffffff', 0]);
 
 const LOOKS: Record<string, (p: Pal) => Gradient> = {
-  // alpha only: the cut material's ramp gives the colour; a bright frame, then a fading afterimage
-  cut: () => white([0, 1], [0.3, 0.95], [0.6, 0.45], [1, 0]),
-  final: () => white([0, 1], [0.4, 1], [0.7, 0.5], [1, 0]),
+  // alpha only: the smear material's element ramp on texture alpha gives the colour
+  cut: () => white([0, 1], [0.35, 0.9], [0.7, 0.4], [1, 0]),
+  body: (p) => g([0, p.dark[0], 0.85], [0.4, p.dark[1], 0.65], [1, p.dark[1], 0]),
+  carrier: () => white([0, 0], [1, 0]),
+  edge: (p) => g([0, '#ffffff', 1], [0.3, p.hot, 0.9], [0.7, p.light, 0.4], [1, p.light, 0]),
+  flash: (p) => g([0, '#ffffff', 1], [0.35, p.hot, 0.8], [1, p.light, 0]),
   swirl: () => white([0, 0], [0.15, 0.9], [0.5, 0.6], [1, 0]),
   sparks: (p) => g([0, p.spark[0], 1], [0.2, p.spark[1], 1], [0.6, p.spark[2], 1], [1, p.spark[3], 0]),
-  dust: (p) => g([0, p.dust[1], 0], [0.12, p.dust[1], 0.45], [0.5, p.dust[0], 0.22], [1, p.dust[0], 0]),
+  dust: (p) => g([0, p.dust[1], 0], [0.1, p.dust[1], 0.65], [0.5, p.dust[0], 0.35], [1, p.dust[0], 0]),
   streaks: (p) => g([0, p.dust[0], 0], [0.1, p.dust[1], 0.85], [0.6, p.dust[1], 0.55], [1, p.dust[0], 0]),
   leaves: () => g([0, '#8a8a5a', 0], [0.08, '#7a7a4c', 1], [0.8, '#6a6440', 0.9], [1, '#6a6440', 0]),
   glint: (p) => g([0, '#ffffff', 1], [0.5, p.spark[1], 0.7], [1, p.spark[2], 0]),
 };
 
-type Layer = Emitter & { look: string; only?: El };
+type Layer = Emitter & { look: string; only?: El; at?: number };
 const once = (time: number) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
+const DEG = 180 / Math.PI;
+const dir = (deg: number): V3 => [r3(Math.cos(deg / DEG)), r3(Math.sin(deg / DEG)), 0];
 
-/** Volleys of cuts (impact-phase seconds): [time, count, drift]. They quicken toward the end; each volley's drift bends
- * its lines off the centre in its own direction, so no two volleys share a pattern. */
-const VOLLEYS: [number, number, V3][] = [
-  [0.0, 4, [3.6, 1.4, 0.6]],
-  [0.06, 5, [-2.4, 3.0, -0.8]],
-  [0.11, 4, [0.9, -3.8, 1.2]],
-  [0.17, 6, [-3.8, -1.1, 0.4]],
-  [0.21, 5, [2.7, 3.3, -1.0]],
-  [0.25, 6, [2.0, -2.6, -1.4]],
-  [0.29, 5, [-1.3, 4.0, 1.0]],
-  [0.33, 7, [-3.1, -2.7, -0.4]],
-  [0.37, 6, [4.0, -0.5, 0.8]],
-];
-/** The last, longer cut that closes the flurry (impact-phase seconds) and its direction (up-left to down-right). */
-const FINAL_T = 0.43;
-const FINAL_DIR: V3 = [0.86, -0.5, 0.1];
-
-const cutsFor = (el: El): Layer[] => VOLLEYS.map(([t, n, drift], i) => ({
-  id: `cuts_${el[0]}${i}`, look: 'cut', only: el, phase: 'impact', anchor: 'target', ...(i === 0 ? { aim: true } : {}),
-  loop: false, rate: 0, maxParticles: n + 2, bursts: [{ time: t, count: n }],
-  lifetime: [0.1, 0.16], speed: [-5.5, -2.5], size: [0.1, 0.17], shape: { type: 'sphere', radius: 0.6 }, space: 'world', colorOverLifetime: [],
-  velocity: drift, render: { mode: 'stretched', stretch: 0.07, texture: 'spark', blend: 'alpha', intensity: 1.3, material: `cut_${el[0]}` },
-}));
-
-const finalFor = (el: El): Layer => ({
-  id: `final_${el[0]}`, look: 'final', only: el, phase: 'impact', anchor: 'target', ...once(FINAL_T), lifetime: 0.17, size: 0.22,
-  shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: FINAL_DIR.map((v) => r3(v * 7)) as V3,
-  render: { mode: 'stretched', stretch: 0.17, texture: 'spark', blend: 'alpha', intensity: 1.3, material: `cut_${el[0]}` },
-});
-
+const SMEAR = { file: 'textures/procedural/slash_smear.png' } as const;
+const BAND = { file: 'textures/procedural/slash_band.png' } as const;
 const LASH = { file: 'textures/procedural/lash_band.png' } as const;
 const LEAF = { file: 'textures/procedural/leaf_torn.png' } as const;
 
-/** Wind swirl lines: soft bands on tilted circles round the target, [time, radius, arc, Euler XYZ]. Tilts all differ. */
-const SWIRLS: [number, number, number, V3][] = [
-  [0.02, 0.62, 80, [78, 40, 12]],
-  [0.14, 0.5, 65, [102, 200, -24]],
-  [0.24, 0.7, 95, [70, 300, 30]],
-  [0.34, 0.56, 70, [95, 110, -8]],
+/** One cut: an arc round a pivot that passes through the target. `phi` is the screen angle (deg) of the target seen
+ * from the pivot, `cw` the sweep direction, `t` the impact-phase time it lands. */
+interface Cut { k: string; t: number; phi: number; cw: boolean; r: number; w: number; span: number; power: number }
+const CUTS: Cut[] = [
+  { k: 'a', t: 0.03, phi: 125, cw: true, r: 1.25, w: 0.5, span: 100, power: 1 },
+  { k: 'b', t: 0.15, phi: 240, cw: false, r: 1.2, w: 0.52, span: 100, power: 1.05 },
+  { k: 'c', t: 0.26, phi: 345, cw: true, r: 1.15, w: 0.55, span: 105, power: 1.1 },
+  { k: 'd', t: 0.37, phi: 50, cw: true, r: 1.5, w: 0.7, span: 110, power: 1.3 },
 ];
+/** Impact phase start (effect seconds). */
+const IMPACT = 0.1;
+/** Carrier flight to a cut's pivot (s). */
+const CARRY = 0.02;
+/** Tangent of a cut at the target (its direction of travel there). */
+const tangent = (c: Cut): V3 => dir(c.cw ? c.phi - 90 : c.phi + 90);
+
+/** A crescent on the cut's pivot, centred on the target's angle: u runs along the sweep (rotation [90, a, 0] lays u
+ * clockwise on screen, [270, -a, 0] counter-clockwise), so the smear's bright head leads. */
+const arc = (c: Cut, id: string, look: string, life: number, radius: number, width: number, tex: typeof SMEAR | typeof BAND | typeof LASH, blend: 'additive' | 'alpha', intensity: number, material?: string): Layer => ({
+  sub: true, at: c.t, id, look, anchor: 'target', ...once(0), lifetime: life, size: 1,
+  rotation3d: c.cw ? [90, c.phi, 0] : [270, -c.phi, 0], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
+  render: { mode: 'mesh', mesh: { procedural: 'crescent', radius: r3(radius), width: r3(width), arc: c.span, segments: 36 }, texture: tex, blend, intensity, cull: 'none', ...(material ? { material } : {}) },
+});
+
+const ARCS: Layer[] = CUTS.flatMap((c) => [
+  arc(c, `body_${c.k}`, 'body', 0.2, c.r + 0.04, c.w + 0.12, BAND, 'alpha', 1),
+  arc(c, `cut_${c.k}`, 'cut', 0.16, c.r, c.w, SMEAR, 'alpha', 1.5 * c.power, 'smear'),
+  // the white-hot blade edge riding the outer rim (additive, shorter than the smear)
+  arc(c, `edge_${c.k}`, 'edge', 0.09, c.r + 0.012, c.w * 0.45, LASH, 'additive', 2 * c.power),
+]);
+
+/** Held streaks drift this slowly (units/s) with a long stretch: FXIR length = size + speed x stretch. */
+const CREEP = 0.06;
 
 const layers: Layer[] = [
   {
     // anticipation: a glint where the first cut will land, the blade catching light
-    id: 'glint', look: 'glint', phase: 'anticipation', anchor: 'target', ...once(0.01), lifetime: 0.08, size: 0.05,
+    id: 'glint', look: 'glint', phase: 'anticipation', anchor: 'target', aim: true, ...once(0.01), lifetime: 0.08, size: 0.05,
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: [-0.4, 0.25, 0],
     render: { mode: 'stretched', stretch: 1.3, texture: 'spark', blend: 'additive', intensity: 1.6 },
   },
-  // ---- dust under everything ----
+  // ---- dust wisps under everything: thin, eroded, drifting off along each cut ----
   {
-    id: 'dust', look: 'dust', only: 'physical', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 14,
-    bursts: [{ time: 0.08, count: 2 }, { time: 0.22, count: 2 }, { time: 0.33, count: 2 }, { time: FINAL_T + 0.02, count: 3 }],
-    lifetime: [0.8, 1.0], speed: [0.1, 0.35], size: [0.16, 0.28], rotation: [0, 360], shape: { type: 'sphere', radius: 0.35 }, space: 'world',
-    colorOverLifetime: [], velocity: [0.15, 0.1, 0], sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.7]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_soft' },
+    id: 'dust', look: 'dust', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 16,
+    bursts: CUTS.map((c) => ({ time: r3(c.t + 0.01), count: 2 })), lifetime: [0.9, 1.2], speed: [0.4, 0.8], size: [0.3, 0.5], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.15 }, space: 'world', colorOverLifetime: [], velocity: [0.25, 0.15, 0],
+    noise: { strength: 0.3, frequency: 1.2, scrollSpeed: 0.4, octaves: 2 }, sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.8]],
+    render: { mode: 'stretched', stretch: 0.45, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
   },
   // ---- wind: swirl lines whipping round the target ----
-  ...SWIRLS.map(([t, r, arc, rot], i): Layer => ({
-    id: `swirl_${i}`, look: 'swirl', only: 'wind', phase: 'impact', anchor: 'target', ...once(t), lifetime: 0.22, size: 1,
+  ...([[0.08, 0.62, 80, [78, 40, 12]], [0.3, 0.7, 95, [70, 300, 30]]] as [number, number, number, V3][]).map(([t, r, a, rot], i): Layer => ({
+    id: `swirl_${i}`, look: 'swirl', only: 'wind', phase: 'impact', anchor: 'target', ...once(t), lifetime: 0.25, size: 1,
     rotation3d: rot, shape: { type: 'point' }, space: 'local', colorOverLifetime: [], sizeOverLifetime: [[0, 0.9], [1, 1.08]],
-    render: { mode: 'mesh', mesh: { procedural: 'crescent', radius: r, width: 0.26, arc, segments: 32 }, texture: LASH, blend: 'alpha', intensity: 1, cull: 'none', material: 'cut_w' },
+    render: { mode: 'mesh', mesh: { procedural: 'crescent', radius: r, width: 0.26, arc: a, segments: 32 }, texture: LASH, blend: 'alpha', intensity: 1, cull: 'none', material: 'smear' },
   })),
-  // ---- the cuts ----
-  ...cutsFor('physical'),
-  ...cutsFor('wind'),
-  finalFor('physical'),
-  finalFor('wind'),
-  // ---- physical: hot sparks off the contacts, falling and skipping ----
-  {
-    id: 'sparks', look: 'sparks', only: 'physical', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 60,
-    bursts: [{ time: 0.0, count: 5 }, { time: 0.11, count: 6 }, { time: 0.21, count: 7 }, { time: 0.29, count: 7 }, { time: 0.37, count: 8 }, { time: FINAL_T, count: 14 }],
-    lifetime: [0.25, 0.55], speed: [1.2, 3.2], size: [0.016, 0.03], shape: { type: 'sphere', radius: 0.25 }, space: 'world',
-    colorOverLifetime: [], velocity: [0.5, 1.0, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.6 },
+  // ---- the cuts: one carrier per cut flies to its pivot and drops the arc there ----
+  ...CUTS.map((c): Layer => {
+    const p = dir(c.phi).map((v) => -v * c.r) as V3;
+    return {
+      id: `carrier_${c.k}`, look: 'carrier', phase: 'impact', anchor: 'target', ...once(r3(c.t - CARRY)), lifetime: CARRY, size: 0.01,
+      shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: p.map((v) => r3(v / CARRY)) as V3,
+      subEmitters: ARCS.filter((l) => l.at === c.t).map((l) => ({ trigger: 'death' as const, emitter: l.id })),
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0 },
+    };
+  }),
+  ...ARCS,
+  // ---- contact: a short flash stretched along each cut's line at the target ----
+  ...CUTS.map((c): Layer => {
+    const d = tangent(c);
+    const len = 0.7 * c.power;
+    const size = 0.1 * c.power;
+    return {
+      id: `flash_${c.k}`, look: 'flash', phase: 'impact', anchor: 'target', ...once(r3(c.t + 0.005)), lifetime: 0.07, size,
+      shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: d.map((v) => r3(v * CREEP)) as V3,
+      render: { mode: 'stretched', stretch: r3((len - size) / CREEP), texture: 'soft_circle', blend: 'additive', intensity: 1.8 },
+    };
+  }),
+  // ---- physical: hot sparks thrown along each cut, falling and skipping ----
+  ...CUTS.map((c): Layer => ({
+    id: `sparks_${c.k}`, look: 'sparks', only: 'physical', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 16,
+    bursts: [{ time: r3(c.t + 0.005), count: c.k === 'd' ? 14 : 9 }], lifetime: [0.25, 0.5], speed: [0.4, 1.4], size: [0.016, 0.03],
+    shape: { type: 'sphere', radius: 0.08 }, space: 'world', colorOverLifetime: [], velocity: tangent(c).map((v) => r3(v * 2.2)) as V3, gravity: 9.8,
+    collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.6 },
     render: { mode: 'stretched', stretch: 0.04, texture: 'spark', blend: 'alpha', intensity: 1.4, order: 1 },
-  },
+  })),
   // ---- wind: dust streaks and torn leaves carried off in the swirl ----
   {
     id: 'streaks', look: 'streaks', only: 'wind', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 40,
-    bursts: [{ time: 0.02, count: 8 }, { time: 0.14, count: 8 }, { time: 0.26, count: 8 }, { time: FINAL_T, count: 12 }],
+    bursts: CUTS.map((c) => ({ time: r3(c.t + 0.01), count: 9 })),
     lifetime: [0.45, 0.7], speed: [0.4, 1.0], size: [0.016, 0.028], shape: { type: 'sphere', radius: 0.5 }, space: 'world',
     colorOverLifetime: [], velocity: [-0.35, 0.3, 0], noise: { strength: 1.0, frequency: 1.4, scrollSpeed: 0.8, octaves: 2 },
     render: { mode: 'stretched', stretch: 0.09, texture: 'spark', blend: 'alpha', intensity: 1.2, order: 1 },
   },
   {
     id: 'leaves', look: 'leaves', only: 'wind', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
-    bursts: [{ time: 0.08, count: 3 }, { time: 0.24, count: 3 }, { time: FINAL_T, count: 3 }], lifetime: [0.6, 0.8], speed: [0.2, 0.6],
+    bursts: [{ time: 0.08, count: 3 }, { time: 0.24, count: 3 }, { time: 0.38, count: 3 }], lifetime: [0.6, 0.8], speed: [0.2, 0.6],
     size: [0.08, 0.12], rotation: [0, 360], shape: { type: 'sphere', radius: 0.4 }, space: 'world', colorOverLifetime: [],
     velocity: [-0.5, 0.2, 0], gravity: 0.8, noise: { strength: 0.8, frequency: 1.2, scrollSpeed: 0.6, octaves: 2 },
     render: { mode: 'billboard', texture: LEAF, blend: 'alpha', intensity: 1 },
@@ -138,13 +157,7 @@ const layers: Layer[] = [
 
 const gradientsFor = (el: El): Record<string, Gradient> =>
   Object.fromEntries(layers.map((l) => [l.id, l.only && l.only !== el ? HIDDEN : LOOKS[l.look]!(PAL[el])]));
-const emitters: Emitter[] = layers.map(({ look: _look, only: _only, ...e }) => ({ ...e, colorOverLifetime: gradientsFor('physical')[e.id]! }));
-
-/** Texture alpha -> value: dark rim, mid body, white-hot centre, per element (taxonomy/element.yaml ramps). */
-const CUT_RAMP: Record<El, Gradient> = {
-  physical: ramp([0, '#2a2420'], [0.25, '#6e5a4a'], [0.5, '#c88a4a'], [0.75, '#f2d8a8'], [1, '#fffaf0']),
-  wind: ramp([0, '#1a3a3c'], [0.25, '#3a7a80'], [0.5, '#6cbcbe'], [0.75, '#cdf1ee'], [1, '#f8fffe']),
-};
+const emitters: Emitter[] = layers.map(({ look: _look, only: _only, at: _at, ...e }) => ({ ...e, colorOverLifetime: gradientsFor('physical')[e.id]! }));
 
 export default defineEffect({
   id: 'slash/flurry',
@@ -153,8 +166,8 @@ export default defineEffect({
   duration: 1.4,
   seed: 1,
   phases: [
-    { name: 'anticipation', start: 0, end: 0.1 },
-    { name: 'impact', start: 0.1, end: 0.65 },
+    { name: 'anticipation', start: 0, end: IMPACT },
+    { name: 'impact', start: IMPACT, end: 0.65 },
     { name: 'dissipation', start: 0.65, end: 1.4 },
   ],
   motion: { kind: 'none' },
@@ -162,11 +175,17 @@ export default defineEffect({
   elements: Object.fromEntries(ELS.map((el) => [el, { gradients: gradientsFor(el) }])),
   emitters,
   materials: {
-    cut_p: { nodes: [{ node: 'ramp', input: 'alpha', gradient: CUT_RAMP.physical }] },
-    cut_w: { nodes: [{ node: 'ramp', input: 'alpha', gradient: CUT_RAMP.wind }] },
-    dust_soft: { nodes: [{ node: 'distortion', strength: 0.35, scale: 1.5, scroll: [0.02, 0.06] }, { node: 'soft', distance: 0.5 }] },
+    smear: { nodes: [{ node: 'ramp', input: 'alpha', gradient: 'element' }] },
+    dust_breakup: {
+      nodes: [
+        { node: 'distortion', strength: 0.2, scale: 1.2, scroll: [0.02, 0.06] },
+        { node: 'noise', scale: 1.1, scroll: [0, 0.04], octaves: 2, seed: 3 },
+        { node: 'dissolve', from: 0, to: 0.35, edge: 0.01, edgeColor: '#5a4e42' },
+        { node: 'soft', distance: 0.5 },
+      ],
+    },
   },
   lights: [{ id: 'contacts', anchor: 'target', phase: 'impact', color: 'element', range: 1.2,
-    intensity: [[0, 0.3], [0.2, 0.5], [0.4, 0.4], [0.6, 0.7], [0.78, 1.2], [0.9, 0.4], [1, 0]] }],
-  feel: { shake: [{ phase: 'impact', amplitude: 0.015, frequency: 30, seconds: 0.5 }], hitstop: { seconds: 0.02 } },
+    intensity: [[0, 0.3], [0.08, 0.7], [0.2, 0.3], [0.3, 0.8], [0.4, 0.3], [0.5, 0.9], [0.6, 0.3], [0.7, 1.3], [0.85, 0.4], [1, 0]] }],
+  feel: { shake: [{ phase: 'impact', amplitude: 0.02, frequency: 30, seconds: 0.45 }], hitstop: { seconds: 0.02 } },
 });
