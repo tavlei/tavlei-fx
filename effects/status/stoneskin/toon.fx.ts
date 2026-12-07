@@ -1,0 +1,218 @@
+// status/stoneskin, toon (earth; basic): a stone-skin buff. Intro (apply): flat stone plates slam onto the body one after
+// another, each past full size, squash and settle, while a rock-crack burst pops at the chest: a pale crack star, a
+// short earth ring, rock chunks flung out that tumble down and outlined dust puffs rolling out. Loop: six hex plates
+// sit on the body in hard bands (dark brown outline, muted ochre face, pale top facet set toward the upper left, the
+// brightest value); grit dust trickles off the plate edges and falls, and twice per loop a pale glint flicks on a plate.
+// Outro (the skin breaks): the crack burst again, and the plates drop off the body and shrink away in steps.
+// Loop plates are held identical short copies (constant size and colour, a whole count per loop period), so the loop
+// has no seam and a stop() clears them within a few frames under the outro's falling copies.
+// Small and low saturation (basic tier). Numbers are art, tuned by eye on the factory renders; none is a target.
+import { carry, type Vec3 } from '../../../spec/src/bands';
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
+
+/** Lower saturation: mixes a colour `k` of the way toward its own grey (luma). */
+function mute(hex: string, k: number): string {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const g = 0.299 * c[0]! + 0.587 * c[1]! + 0.114 * c[2]!;
+  return '#' + c.map((v) => Math.round(v + (g - v) * k).toString(16).padStart(2, '0')).join('');
+}
+
+/** taxonomy/element.yaml earth ramp, dark to light; the middle bands muted for the basic tier. */
+const E = ['#2a1c10', '#6b4a26', '#b0803c', '#dcc07a', '#f7ecc8'].map((c, i) => (i > 0 && i < 4 ? mute(c, 0.35) : c));
+/** Dust: a warm mid tan body over a dark brown outline (reads on dark and light backgrounds). */
+const DUST = ['#4a3420', '#a08460'] as const;
+
+/** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
+function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
+  return stops.flatMap(([t, color, a], i) => [
+    { t, color, a },
+    { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
+  ]);
+}
+const hidden: Gradient = [{ t: 0, color: '#000000', a: 0 }, { t: 1, color: '#000000', a: 0 }];
+
+const INTRO = 0.45;
+const LOOP = 1.6;
+const LOOP_END = INTRO + LOOP;
+const OUTRO = 0.65;
+const END = LOOP_END + OUTRO;
+const SEED = 0.05;
+
+const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
+  anchor: 'source', loop: false, maxParticles: 4, speed: 0, rate: 0, bursts: [], shape: { type: 'point' }, space: 'world', ...o,
+});
+/** A held full-alpha cell of `disc`: a flat solid fill for the facet meshes. */
+const SOLID = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
+const facet = (segments: number, order: number) => ({
+  mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner: 0, outer: 0.5, segments }, texture: 'disc' as const,
+  blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order,
+});
+const bill = (texture: 'disc' | 'puff' | 'ring_hard' | 'star', order: number) => ({
+  mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, order,
+});
+/** An unseen carrier that flies to `at` and fires `subs` there on death. */
+const carrier = (id: string, at: Vec3, subs: string[], o: Partial<Emitter>): Emitter => em({
+  id, lifetime: SEED, size: 0.01, velocity: carry(at, SEED), colorOverLifetime: hidden,
+  subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })), render: bill('puff', 0), ...o,
+});
+
+/** Two plate kinds, one per side of the body; every plate of a kind shares its band emitters (one mesh batch per band:
+ * on the web a mesh emitter is its own draw call), so the plates differ by kind, place and timing. */
+type Kind = 'l' | 'r';
+const KINDS: Record<Kind, { size: number; rot: [number, number, number]; fall: Vec3 }> = {
+  l: { size: 0.46, rot: [80, 18, 10], fall: [-0.55, 0.5, 0.3] },
+  r: { size: 0.42, rot: [98, -22, -16], fall: [0.55, 0.5, 0.3] },
+};
+type Plate = { kind: Kind; at: Vec3; delay: number };
+/** Plates on the body (source is the waist; chest about +0.3, shoulders +0.55, knees -0.45). */
+const PLATES: Plate[] = [
+  { kind: 'l', at: [-0.2, 0.56, 0.06], delay: 0.0 },
+  { kind: 'r', at: [0.22, 0.46, 0.06], delay: 0.06 },
+  { kind: 'l', at: [-0.04, 0.12, 0.08], delay: 0.12 },
+  { kind: 'r', at: [0.32, -0.06, 0.05], delay: 0.17 },
+  { kind: 'l', at: [-0.3, -0.24, 0.05], delay: 0.21 },
+  { kind: 'r', at: [0.06, -0.5, 0.04], delay: 0.25 },
+];
+/** Top facet offset toward the upper left of its plate (share of the plate size). */
+const TOP_OFF: Vec3 = [-0.14, 0.14, 0.01];
+
+type Mode = 'in' | 'hold' | 'out';
+const MODES: Mode[] = ['in', 'hold', 'out'];
+/** Intro: slam in past full size, squash, settle. */
+const SLAM: Curve = [[0, 0], [0.25, 1.3], [0.42, 0.86], [0.6, 1.04], [0.75, 1], [1, 1]];
+/** Outro: hold a beat, then shrink away in steps while falling. */
+const DROP: Curve = [[0, 1], [0.3, 1], [0.5, 0.8], [0.7, 0.55], [0.88, 0.3], [1, 0]];
+const LIFE: Record<Mode, number> = { in: INTRO + 0.02, hold: 0.1, out: OUTRO - SEED - 0.16 };
+
+/** The band emitters of one plate kind in one mode: outline, face, and the pale top facet (fired by its own carrier). */
+const bandIds = (k: Kind, m: Mode) => ({ body: [`plate_${k}_ol_${m}`, `plate_${k}_face_${m}`], top: `plate_${k}_top_${m}` });
+const kindBands = (k: Kind, m: Mode): Emitter[] => {
+  const K = KINDS[k];
+  const curve: Curve | undefined = m === 'in' ? SLAM : m === 'out' ? DROP : undefined;
+  // The outro copies fall off the body (outward, a little hop, then gravity); all bands of a plate share the path.
+  const fall = m === 'out' ? { velocity: K.fall, gravity: 5 } : {};
+  const band = (part: string, s: number, g: Gradient, order: number): Emitter => em({
+    id: `plate_${k}_${part}_${m}`, sub: true, lifetime: LIFE[m], size: K.size * s, maxParticles: m === 'hold' ? 9 : 3,
+    bursts: [{ time: 0, count: 1 }], rotation3d: K.rot, textureSheet: SOLID, sizeOverLifetime: curve, colorOverLifetime: g,
+    render: facet(6, order), ...fall,
+  });
+  return [
+    band('ol', 1, bandsAt([[0, E[0]!, 1]]), 0),
+    band('face', 0.8, m === 'in' ? bandsAt([[0, E[3]!, 1], [0.3, E[2]!, 1]]) : bandsAt([[0, E[2]!, 1]]), 1),
+    band('top', 0.4, m === 'in' ? bandsAt([[0, E[4]!, 1], [0.3, E[3]!, 1]]) : bandsAt([[0, E[3]!, 1]]), 2),
+  ];
+};
+const plateSeeds = (p: Plate, i: number): Emitter[] => MODES.flatMap((m) => {
+  const timing: Partial<Emitter> = m === 'hold'
+    ? { phase: 'loop', loop: true, rate: 20, bursts: [{ time: 0, count: 1 }], maxParticles: 3 }
+    : { phase: m === 'in' ? 'intro' : 'outro', bursts: [{ time: m === 'in' ? p.delay : p.delay * 0.6, count: 1 }], maxParticles: 1 };
+  const s = KINDS[p.kind].size;
+  const topAt: Vec3 = [p.at[0] + TOP_OFF[0] * s, p.at[1] + TOP_OFF[1] * s, p.at[2] + TOP_OFF[2]];
+  const ids = bandIds(p.kind, m);
+  return [
+    carrier(`plate${i}_seed_${m}`, p.at, ids.body, timing),
+    carrier(`plate${i}_tseed_${m}`, topAt, [ids.top], timing),
+  ];
+});
+const plateEmitters = (): Emitter[] => [
+  ...PLATES.flatMap(plateSeeds),
+  ...MODES.flatMap((m) => (['l', 'r'] as Kind[]).flatMap((k) => kindBands(k, m))),
+];
+
+// ---- The rock-crack burst (apply in the intro, break in the outro): one set of sub emitters, two carriers.
+const CHEST: Vec3 = [0, 0.3, 0.12];
+/** Dust puffs rolling out low: each two nested bands (dark outline under a tan body) on one fixed path. */
+const DUST_DIRS: Vec3[] = [[-1.0, -0.3, 0], [1.0, -0.2, 0], [-0.3, -0.75, 0.2], [0.45, -0.7, 0.2]];
+const DUST_SIZE: Curve = [[0, 0.3], [0.12, 1.15], [0.25, 1], [0.6, 1.15], [0.75, 0.8], [0.9, 0.45], [1, 0]];
+const burstDust: Emitter[] = DUST_DIRS.flatMap((v, k) => ([['ol', 1.2, DUST[0]], ['body', 1, DUST[1]]] as const).map(([part, scale, color]) => em({
+  id: `burst_dust_${k}_${part}`, sub: true, lifetime: 0.6, size: 0.36 * scale, maxParticles: 2, bursts: [{ time: 0, count: 1 }],
+  velocity: v, rotation: 70 * k, colorOverLifetime: bandsAt([[0, color, 1]]), sizeOverLifetime: DUST_SIZE,
+  render: bill('puff', part === 'body' ? 1 : 0),
+})));
+/** Rock chunks: triangle facets flung out, falling; a darker larger set under a lighter one. */
+const chunk = (id: string, size: [number, number], g: Gradient, order: number, count: number): Emitter => em({
+  id, sub: true, lifetime: [0.45, 0.55], size, maxParticles: 16, bursts: [{ time: 0, count }],
+  speed: [1.3, 1.8], shape: { type: 'sphere', radius: 0.12 }, velocity: [0, 1.1, 0], gravity: 6,
+  rotation3d: [[50, 130], [0, 360], [0, 360]], textureSheet: SOLID,
+  sizeOverLifetime: [[0, 0.4], [0.08, 1.25], [0.2, 1], [0.7, 0.8], [0.85, 0.45], [1, 0]], colorOverLifetime: g, render: facet(3, order),
+});
+const burstParts: Emitter[] = [
+  em({
+    id: 'burst_ring_back', sub: true, lifetime: 0.32, size: 1.75, maxParticles: 2, bursts: [{ time: 0, count: 1 }],
+    colorOverLifetime: bandsAt([[0, E[0]!, 1], [0.6, E[0]!, 0.6], [0.82, E[0]!, 0.25]]),
+    sizeOverLifetime: [[0, 0.3], [0.35, 1.05], [1, 1.15]], render: bill('ring_hard', 0),
+  }),
+  em({
+    id: 'burst_ring', sub: true, lifetime: 0.32, size: 1.62, maxParticles: 2, bursts: [{ time: 0, count: 1 }],
+    colorOverLifetime: bandsAt([[0, E[4]!, 1], [0.2, E[3]!, 1], [0.6, E[2]!, 0.6], [0.82, E[2]!, 0.25]]),
+    sizeOverLifetime: [[0, 0.3], [0.35, 1.05], [1, 1.15]], render: bill('ring_hard', 1),
+  }),
+  chunk('burst_chunks_ol', [0.2, 0.26], bandsAt([[0, E[0]!, 1]]), 2, 6),
+  chunk('burst_chunks', [0.14, 0.18], bandsAt([[0, E[4]!, 1], [0.12, E[3]!, 1], [0.45, E[2]!, 1]]), 2, 6),
+  // The crack star: a dark star a size up under a pale one; pops, then shrinks away over several frames.
+  em({
+    id: 'burst_crack_back', sub: true, lifetime: 0.24, size: 0.95, maxParticles: 2, bursts: [{ time: 0, count: 1 }], rotation: 12,
+    colorOverLifetime: bandsAt([[0, E[0]!, 1]]), sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [0.6, 0.8], [1, 0]], render: bill('star', 3),
+  }),
+  em({
+    id: 'burst_crack', sub: true, lifetime: 0.24, size: 0.72, maxParticles: 2, bursts: [{ time: 0, count: 1 }], rotation: 12,
+    colorOverLifetime: bandsAt([[0, E[4]!, 1], [0.5, E[3]!, 1]]), sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [0.6, 0.8], [1, 0]], render: bill('star', 4),
+  }),
+];
+const BURST_SUBS = [...burstDust, ...burstParts].map((e) => e.id);
+
+// ---- Loop: grit dust trickling off the plate edges (outline puff born under each body puff, same path).
+const grit: Emitter[] = [
+  em({
+    id: 'grit_ol', sub: true, lifetime: 0.7, size: 0.15, maxParticles: 10, bursts: [{ time: 0, count: 1 }],
+    velocity: [0, -0.55, 0], gravity: 0.6, colorOverLifetime: bandsAt([[0, DUST[0], 1]]),
+    sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.35, 1], [0.7, 0.75], [1, 0]], render: bill('puff', 0),
+  }),
+  em({
+    id: 'grit', phase: 'loop', loop: true, lifetime: 0.7, size: 0.11, maxParticles: 10, rate: 7.5, bursts: [{ time: 0, count: 3 }],
+    shape: { type: 'sphere', radius: 0.42 }, velocity: [0, -0.55, 0], gravity: 0.6, rotation: [0, 360],
+    colorOverLifetime: bandsAt([[0, DUST[1], 1]]),
+    sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.35, 1], [0.7, 0.75], [1, 0]],
+    subEmitters: [{ trigger: 'birth', emitter: 'grit_ol' }], render: bill('puff', 1),
+  }),
+];
+
+/** Glints: a pale star flicks on a plate top twice per loop period, popping and shrinking over several frames. */
+const glint = em({
+  id: 'glint', sub: true, lifetime: 0.22, size: 0.2, maxParticles: 2, bursts: [{ time: 0, count: 1 }], rotation: 20,
+  colorOverLifetime: bandsAt([[0, E[4]!, 1]]), sizeOverLifetime: [[0, 0.2], [0.25, 1.2], [0.5, 0.8], [1, 0]], render: bill('star', 4),
+});
+const glintSeeds: Emitter[] = [
+  carrier('glint_seed_a', [PLATES[0]!.at[0] - 0.06, PLATES[0]!.at[1] + 0.07, 0.14], ['glint'], { phase: 'loop', loop: true, bursts: [{ time: 0.35, count: 1 }] }),
+  carrier('glint_seed_c', [PLATES[2]!.at[0] - 0.07, PLATES[2]!.at[1] + 0.08, 0.14], ['glint'], { phase: 'loop', loop: true, bursts: [{ time: 1.15, count: 1 }] }),
+];
+
+const emitters: Emitter[] = [
+  carrier('apply_seed', CHEST, BURST_SUBS, { phase: 'proc', bursts: [{ time: 0, count: 1 }], maxParticles: 1 }),
+  carrier('break_seed', CHEST, BURST_SUBS, { phase: 'outro', bursts: [{ time: 0, count: 1 }], maxParticles: 1 }),
+  ...grit,
+  ...burstDust,
+  ...plateEmitters(),
+  ...burstParts,
+  ...glintSeeds,
+  glint,
+];
+
+export default defineEffect({
+  id: 'status/stoneskin',
+  style: 'toon',
+  taxonomy: { role: 'status', attach: ['unit'], lifecycle: 'compound', intensity: 'basic', perf: 'pc' },
+  duration: END,
+  seed: 1,
+  phases: [
+    { name: 'intro', start: 0, end: INTRO },
+    { name: 'loop', start: INTRO, end: LOOP_END },
+    { name: 'outro', start: LOOP_END, end: END },
+    { name: 'proc', start: 0, end: 0.7 },
+  ],
+  motion: { kind: 'none' },
+  defaultElement: 'earth',
+  elements: { earth: { gradients: {} } },
+  emitters,
+});
