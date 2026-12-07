@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-07T14:04:55.355Z",
+  "critic": "opus",
+  "fxHash": "a00e31b4ce0c907162474c728d492be0e459c0835225cb1f7b5260f60caf9c1a",
+  "key": {
+    "id": "status/empower",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/empower",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The stems are gone, so the rising flame shards no longer read as trees (frames 4-12). In frames 6-7 a tight cluster reads a little like a row of peaks. The ground ring is continuous now; the only soft grey halo on the light sheet is the intro shockwave in frame 3.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
