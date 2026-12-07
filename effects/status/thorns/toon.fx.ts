@@ -1,15 +1,14 @@
 // status/thorns, toon (nature; basic): a thorns buff. Loop (from t = 0, no intro): one solid tapered vine body round
-// the unit (a dark outline cone a size up, a solid green fill, pale vine strands and dark twist lines on top) with
-// thorns poking out on both sides (pale green spikes tapering outward, each on a dark outline a size up); on each beat
-// two thorn tips flick a pale glint, and a small leaf drops off now and then. Proc (the unit is hit): thorns jab back
-// at the attacker (+x, the `to` side): a pale star pops on the body at the hit, a hard 2-band green ring snaps out and a
-// short fan of thorn darts jabs out of the hit side and shrinks close to the body. Outro: the body and thorns hold in
+// the unit (a dark outline cone a size up, a mid green fill, one light green band on the upper left) with thorns poking
+// out on both sides (pale green spikes tapering outward, each on a dark outline a size up); one thorn at a time thrusts
+// out and snaps back, round the body in turn, thorn tips flick a pale glint, and a small leaf drops off now and then.
+// Proc (the unit is hit): the two thorns on the attacker's side (+x, the `to` side) jab out together and glint. Outro: the body and thorns hold in
 // place, then shrink away in the last ~15% of the outro. Loop layers are held identical short copies (constant colour
 // and size), so the loop has no seam. Small and low saturation (basic tier). Numbers are art, tuned by eye on the
 // factory renders; none is a target.
 import { carry, type Vec3 } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
-import type { Curve, Emitter, Gradient, MaterialStack } from '../../../spec/src/fxir';
+import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** Lower saturation: mixes a colour `k` of the way toward its own grey (luma). */
 function mute(hex: string, k: number): string {
@@ -61,23 +60,20 @@ const FADE_OUT: Curve = [[0, 1], [0.84, 1], [0.92, 0.6], [1, 0]];
 // ---- The vine body: one solid tapered cone in flat bands (round 2: it was noise-cut strands with holes). A dark
 // outline cone a size up behind a solid green cone, then pale vine strands (noise-cut) and dark twist lines on the
 // front only, so the body is one bold silhouette with vine texture inside it.
-type Band = 'outline' | 'fill' | 'light' | 'twist';
-const BANDS: Band[] = ['outline', 'fill', 'light', 'twist'];
-const COLOR: Record<Band, string> = { outline: N[0], fill: N[1], light: N[2], twist: N[0] };
-/** Radius added to the cone, and a nudge toward the camera so the inner bands draw over the fill. */
-const GROW: Record<Band, number> = { outline: 0.045, fill: 0, light: -0.035, twist: -0.03 };
-const LIFT: Record<Band, number> = { outline: -0.1, fill: 0, light: 0.05, twist: 0.06 };
+// Round 3: the noise-cut strands and twist lines are gone (they read as noisy streaks); the body is three clean flat
+// bands: a dark outline cone, a mid green fill and one narrower light green band set to the upper left.
+type Band = 'outline' | 'fill' | 'light';
+const BANDS: Band[] = ['outline', 'fill', 'light'];
+const COLOR: Record<Band, string> = { outline: N[0], fill: N[1], light: N[2] };
+/** Cone radius scale and extra radius per band, a sideways shift, and a nudge toward the camera. */
+const SCALE: Record<Band, number> = { outline: 1, fill: 1, light: 0.5 };
+const GROW: Record<Band, number> = { outline: 0.045, fill: 0, light: 0 };
+const SHIFT: Record<Band, number> = { outline: 0, fill: 0, light: -0.09 };
+const LIFT: Record<Band, number> = { outline: -0.1, fill: 0, light: 0.18 };
 /** Draw order per band: the web batches do not depth-sort these, so the stack is set by order. */
-const ORDER: Record<Band, number> = { outline: 1, fill: 2, light: 3, twist: 3 };
-const distort = { node: 'distortion' as const, strength: 0.1, scale: 1.5, scroll: [0, 0] as [number, number] };
-const cut = (seed: number, at: number, scale: number): MaterialStack => ({
-  nodes: [distort, { node: 'noise' as const, scale, scroll: [0, 0] as [number, number], octaves: 1 as const, seed },
-    { node: 'dissolve', from: at, to: at, edge: 0, edgeColor: '#000000' }],
-});
-const materials: Record<string, MaterialStack> = { vine_light: cut(21, 0.7, 4), vine_twist: cut(7, 0.8, 3) };
-const MATERIAL: Partial<Record<Band, string>> = { light: 'vine_light', twist: 'vine_twist' };
-/** One thin middle row of the `disc` mask, held: opaque round the shell; noise cells tall and narrow (upright vines). */
-const STRIP = { cols: 1, rows: 15, mode: 'fps' as const, fps: 0.0001, startFrame: 7 };
+const ORDER: Record<Band, number> = { outline: 1, fill: 2, light: 3 };
+/** A held full-alpha cell of `disc`: a flat solid fill for the cone meshes. */
+const STRIP = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
 const FEET: Vec3 = [0, -0.95, 0];
 /** The body narrows from the feet to a bundle over the shoulders (a vine cocoon). */
 const SHELL_R0 = 0.42;
@@ -88,12 +84,11 @@ const shell = (b: Band, m: Mode): Emitter => em({
   textureSheet: STRIP, colorOverLifetime: flatC(COLOR[b]), sizeOverLifetime: m === 'out' ? FADE_OUT : undefined,
   render: {
     mode: 'mesh', texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', order: ORDER[b],
-    ...(MATERIAL[b] ? { material: MATERIAL[b] } : {}),
-    mesh: { procedural: 'cone', radiusBottom: SHELL_R0 + GROW[b], radiusTop: SHELL_R1 + GROW[b], height: SHELL_H + 2 * Math.max(GROW[b], 0), segments: 32 },
+    mesh: { procedural: 'cone', radiusBottom: SHELL_R0 * SCALE[b] + GROW[b], radiusTop: SHELL_R1 * SCALE[b] + GROW[b], height: SHELL_H * (b === 'light' ? 0.92 : 1) + 2 * GROW[b], segments: 32 },
   },
 });
 const shellSeeds = (m: Mode): Emitter[] => BANDS.map((b) =>
-  carrier(`shell_${b}_seed_${m}`, [FEET[0], FEET[1], FEET[2] + LIFT[b]], [`shell_${b}_${m}`], timing(m)));
+  carrier(`shell_${b}_seed_${m}`, [FEET[0] + SHIFT[b], FEET[1], FEET[2] + LIFT[b]], [`shell_${b}_${m}`], timing(m)));
 
 // ---- Thorns: pale spikes poking out of the shell. A stretched `streak` is drawn with its point at the particle (the
 // front, along the velocity) and its round end behind it, so each thorn sits at its tip and drifts slowly outward: the
@@ -141,6 +136,37 @@ const thornEmitters = (i: number, t: Thorn, m: Mode): Emitter[] => {
 };
 const thornTip = (t: Thorn): Vec3 => { const p = thornAt(t, 0.01); return [p[0], p[1], p[2] + 0.02]; };
 
+/** Jab (round 3: the hold was static): one thorn at a time thrusts out past its tip and snaps back, round the body in
+ * turn, so a thorn is always moving. A copy of the thorn bands that flies outward and shrinks back to nothing. */
+const JAB_V = 0.7;
+const JAB_LIFE = 0.32;
+const JAB_SIZE: Curve = [[0, 1], [0.45, 1.1], [0.7, 0.85], [0.85, 0.5], [1, 0]];
+const jabBand = (i: number, t: Thorn, part: 'ol' | 'body'): Emitter => {
+  const u = unit(t.dir);
+  const [size, reach, color, order] = THORN_BANDS[part];
+  const len = t.len + SINKS + 2 * reach;
+  return em({
+    id: `jab${i}_${part}`, sub: true, lifetime: JAB_LIFE, size, maxParticles: 2, bursts: [{ time: 0, count: 1 }],
+    velocity: [u[0] * JAB_V, u[1] * JAB_V, 0], colorOverLifetime: part === 'ol' ? flatC(color) : bandsAt([[0, N[4], 1], [0.35, color, 1]]),
+    sizeOverLifetime: JAB_SIZE,
+    render: { mode: 'stretched', stretch: (len - size) / JAB_V, texture: 'streak', blend: 'alpha', intensity: 1, order },
+  });
+};
+/** Jab start times: each thorn once per loop, evenly round the body (loop), and three in the outro hold. */
+const JAB_STEP = LOOP_END / 8;
+const JAB_ORDER = [0, 3, 6, 1, 4, 7, 2, 5];
+const jabs: Emitter[] = THORNS.flatMap((t, i) => (['ol', 'body'] as const).flatMap((part) => {
+  const slot = JAB_ORDER.indexOf(i);
+  const outro = slot < 3 ? [carrier(`jab${i}_${part}_oseed`, thornAt(t, THORN_BANDS[part][1]), [`jab${i}_${part}`],
+    { phase: 'outro', bursts: [{ time: 0.02 + slot * 0.15, count: 1 }], maxParticles: 1 })] : [];
+  return [
+    carrier(`jab${i}_${part}_seed`, thornAt(t, THORN_BANDS[part][1]), [`jab${i}_${part}`],
+      { phase: 'loop', loop: true, bursts: [{ time: slot * JAB_STEP, count: 1 }], maxParticles: 2 }),
+    ...outro,
+    jabBand(i, t, part),
+  ];
+}));
+
 /** Tip glint: a pale star pops on a thorn tip and shrinks away over several frames, two per beat. */
 const glint = em({
   id: 'glint', sub: true, lifetime: 0.24, size: 0.16, maxParticles: 4, bursts: [{ time: 0, count: 1 }], rotation: 15,
@@ -156,52 +182,9 @@ const leaves = em({
   render: bill('crescent', 4),
 });
 
-// ---- Proc: thorns burst back at the attacker (+x).
-const HIT: Vec3 = [0.38, 0.22, 0.12];
-/** Round 2: darts stay short (they were far off the body in frame 2); they jab out of the hit side and shrink. */
-const DART_V = 1.8;
-const DART_DIRS: [number, number][] = [[1, 0.5], [1, 0.18], [1, -0.12], [1, -0.42], [0.75, 0.85]];
-/** Darts: tapered streaks flying out head first; the outline band is fired a little ahead (its own carrier) so it shows
- * round the head as well as behind the point. */
-const DART_BANDS = { ol: [0.34, 0.022, N[0], 4], body: [0.22, 0, N[3], 5] } as const;
-const DART_SIZE: Curve = [[0, 0.5], [0.12, 1.2], [0.3, 1], [0.65, 0.8], [0.85, 0.45], [1, 0]];
-const darts: Emitter[] = DART_DIRS.flatMap((d, k) => {
-  const u = unit(d);
-  return (['ol', 'body'] as const).flatMap((part) => {
-    const [size, ahead, color, order] = DART_BANDS[part];
-    const at: Vec3 = [HIT[0] + u[0] * ahead, HIT[1] + u[1] * ahead, HIT[2]];
-    const id = `dart${k}_${part}`;
-    return [
-      carrier(`${id}_seed`, at, [id], { phase: 'proc', bursts: [{ time: 0.02, count: 1 }], maxParticles: 1 }),
-      em({
-        id, sub: true, lifetime: 0.26, size, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-        velocity: [u[0] * DART_V, u[1] * DART_V, 0], colorOverLifetime: part === 'ol' ? flatC(color) : bandsAt([[0, N[4], 1], [0.2, color, 1]]),
-        sizeOverLifetime: DART_SIZE,
-        render: { mode: 'stretched', stretch: (0.36 + 2 * ahead - size) / DART_V, texture: 'streak', blend: 'alpha', intensity: 1, order },
-      }),
-    ];
-  });
-});
-const procParts: Emitter[] = [
-  em({
-    id: 'hit_ring_back', sub: true, lifetime: 0.24, size: 1.55, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, N[0], 1], [0.86, N[0], 0.5]]),
-    sizeOverLifetime: [[0, 0.35], [0.35, 1.05], [1, 1.15]], render: bill('ring_hard', 4),
-  }),
-  em({
-    id: 'hit_ring', sub: true, lifetime: 0.24, size: 1.44, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, N[4], 1], [0.3, N[3], 1], [0.86, N[3], 0.5]]),
-    sizeOverLifetime: [[0, 0.35], [0.35, 1.05], [1, 1.15]], render: bill('ring_hard', 5),
-  }),
-  em({
-    id: 'hit_star_back', sub: true, lifetime: 0.22, size: 0.62, maxParticles: 1, bursts: [{ time: 0, count: 1 }], rotation: 10,
-    colorOverLifetime: flatC(N[0]), sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.55, 0.85], [1, 0]], render: bill('star', 6),
-  }),
-  em({
-    id: 'hit_star', sub: true, lifetime: 0.22, size: 0.46, maxParticles: 1, bursts: [{ time: 0, count: 1 }], rotation: 10,
-    colorOverLifetime: bandsAt([[0, N[4], 1], [0.5, N[3], 1]]), sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.55, 0.85], [1, 0]], render: bill('star', 7),
-  }),
-];
+// ---- Proc (round 3: the hit ring, star and dart fan were a one-frame pop at the seam): the two thorns of the hit side
+// (+x) jab out together and their tips glint, the same motion as the loop jabs.
+const HIT_THORNS = [1, 3];
 
 const emitters: Emitter[] = [
   // Thorn outlines (order -1) and bodies (0) under the shell (1), so their heads hide in the vines.
@@ -210,10 +193,10 @@ const emitters: Emitter[] = [
   leaves,
   ...GLINTS.map(([i, t], k) => carrier(`glint_seed${k}`, thornTip(THORNS[i]!), ['glint'], { phase: 'loop', loop: true, bursts: [{ time: t, count: 1 }] })),
   glint,
-  carrier('hit_seed', HIT, procParts.map((e) => e.id), { phase: 'proc', bursts: [{ time: 0, count: 1 }], maxParticles: 1 }),
-  procParts[0]!, procParts[1]!,
-  ...darts,
-  procParts[2]!, procParts[3]!,
+  ...HIT_THORNS.map((i, k) => carrier(`hit_glint_seed${k}`, thornTip(THORNS[i]!), ['glint'], { phase: 'proc', bursts: [{ time: 0, count: 1 }], maxParticles: 1 })),
+  ...HIT_THORNS.flatMap((i) => (['ol', 'body'] as const).map((part) => carrier(`hit_jab${i}_${part}_seed`, thornAt(THORNS[i]!, THORN_BANDS[part][1]),
+    [`jab${i}_${part}`], { phase: 'proc', bursts: [{ time: 0, count: 1 }], maxParticles: 1 }))),
+  ...jabs,
 ];
 
 export default defineEffect({
@@ -230,6 +213,5 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'nature',
   elements: { nature: { gradients: {} } },
-  materials,
   emitters,
 });

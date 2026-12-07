@@ -1,10 +1,9 @@
 // status/stoneskin, toon (earth; basic): a stone-skin buff. Loop (from t = 0, no intro): six hex plates sit on the body
 // in hard bands (dark brown outline, muted ochre face, pale top facet set toward the upper left, the brightest value); a
 // pale glint sweeps down the plates plate by plate three times per loop, small outlined chips flick off and hop down,
-// and grit dust trickles off the plate edges. Apply (proc at t = 0, over the full plates): a rock-crack burst at the
-// chest: a pale crack star, a hard 2-band earth ring with a dark outline, rock chunks and outlined dust puffs.
-// Outro (the skin breaks): the crack burst again without the ring over the held plates, then the plates crumble away
-// in steps in the last ~15% of the outro. Loop plates are held identical short copies, so the loop has no seam.
+// and grit dust trickles off the plate edges. Apply (proc at t = 0, over the full plates): a quick glint sweep down all
+// plates. Outro (the skin breaks): the glint sweep carries on over the held plates, then the plates crumble away in
+// steps at the very end under a rock-crack burst (a pale crack star, rock chunks and outlined dust puffs). Loop plates are held identical short copies, so the loop has no seam.
 // Small and low saturation (basic tier). Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry, type Vec3 } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
@@ -48,7 +47,7 @@ const facet = (segments: number, order: number) => ({
   mode: 'mesh' as const, mesh: { procedural: 'ring' as const, inner: 0, outer: 0.5, segments }, texture: 'disc' as const,
   blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order,
 });
-const bill = (texture: 'disc' | 'puff' | 'ring_hard' | 'star', order: number) => ({
+const bill = (texture: 'disc' | 'puff' | 'star', order: number) => ({
   mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, order,
 });
 /** An unseen carrier that flies to `at` and fires `subs` there on death. */
@@ -80,7 +79,7 @@ const TOP_OFF: Vec3 = [-0.14, 0.14, 0.01];
 type Mode = 'hold' | 'out';
 const MODES: Mode[] = ['hold', 'out'];
 /** Outro: the plates hold in place under the crack burst, then crumble away in steps over the last few frames. */
-const DROP: Curve = [[0, 1], [0.84, 1], [0.9, 0.7], [0.95, 0.4], [1, 0]];
+const DROP: Curve = [[0, 1], [0.9, 1], [0.94, 0.7], [0.97, 0.4], [1, 0]];
 const LIFE: Record<Mode, number> = { hold: 0.1, out: OUTRO - SEED };
 
 /** The band emitters of one plate kind in one mode: outline, face, and the pale top facet (fired by its own carrier). */
@@ -136,16 +135,6 @@ const chunk = (id: string, size: [number, number], g: Gradient, order: number, c
   sizeOverLifetime: [[0, 0.4], [0.08, 1.25], [0.2, 1], [0.7, 0.8], [0.85, 0.45], [1, 0]], colorOverLifetime: g, render: facet(3, order),
 });
 const burstParts: Emitter[] = [
-  em({
-    id: 'burst_ring_back', sub: true, lifetime: 0.24, size: 1.75, maxParticles: 2, bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, E[0]!, 1], [0.86, E[0]!, 0.5]]),
-    sizeOverLifetime: [[0, 0.3], [0.35, 1.05], [1, 1.15]], render: bill('ring_hard', 0),
-  }),
-  em({
-    id: 'burst_ring', sub: true, lifetime: 0.24, size: 1.62, maxParticles: 2, bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, E[4]!, 1], [0.3, E[3]!, 1], [0.86, E[3]!, 0.5]]),
-    sizeOverLifetime: [[0, 0.3], [0.35, 1.05], [1, 1.15]], render: bill('ring_hard', 1),
-  }),
   chunk('burst_chunks_ol', [0.2, 0.26], bandsAt([[0, E[0]!, 1]]), 2, 6),
   chunk('burst_chunks', [0.14, 0.18], bandsAt([[0, E[4]!, 1], [0.12, E[3]!, 1], [0.45, E[2]!, 1]]), 2, 6),
   // The crack star: a dark star a size up under a pale one; pops, then shrinks away over several frames.
@@ -158,9 +147,8 @@ const burstParts: Emitter[] = [
     colorOverLifetime: bandsAt([[0, E[4]!, 1], [0.5, E[3]!, 1]]), sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [0.6, 0.8], [1, 0]], render: bill('star', 4),
   }),
 ];
-const BURST_SUBS = [...burstDust, ...burstParts].map((e) => e.id);
-/** The break (outro) skips the ring: crack star, chunks and dust over the held plates. */
-const BREAK_SUBS = BURST_SUBS.filter((id) => !id.startsWith('burst_ring'));
+/** The break (outro): crack star, chunks and dust as the plates crumble (no ring). */
+const BREAK_SUBS = [...burstDust, ...burstParts].map((e) => e.id);
 
 // ---- Loop: grit dust trickling off the plate edges (outline puff born under each body puff, same path).
 const grit: Emitter[] = [
@@ -180,19 +168,28 @@ const grit: Emitter[] = [
 
 /** Glints: a pale star flicks on a plate top twice per loop period, popping and shrinking over several frames. */
 const glint = em({
-  id: 'glint', sub: true, lifetime: 0.3, size: 0.32, maxParticles: 6, bursts: [{ time: 0, count: 1 }], rotation: 20,
+  id: 'glint', sub: true, lifetime: 0.3, size: 0.32, maxParticles: 12, bursts: [{ time: 0, count: 1 }], rotation: 20,
   colorOverLifetime: bandsAt([[0, E[4]!, 1]]), sizeOverLifetime: [[0, 0.2], [0.25, 1.2], [0.5, 0.8], [1, 0]], render: bill('star', 4),
 });
 /** Sheen sweep: a glint runs down the plates top to bottom, plate after plate, three sweeps per loop (round 2: the
  * mid-loop frames were frozen). Step and start times are art, tuned by eye. */
 const SWEEP_STEP = 0.11;
 const SWEEPS = [0.3, 1.0, 1.7];
-const glintSeeds: Emitter[] = PLATES.map((p, i) => {
+const glintSeeds: Emitter[] = PLATES.flatMap((p, i) => {
   const s = KINDS[p.kind].size;
-  return carrier(`glint_seed_${i}`, [p.at[0] + TOP_OFF[0] * s, p.at[1] + TOP_OFF[1] * s, 0.14], ['glint'], {
-    phase: 'loop', loop: true, maxParticles: 3, bursts: SWEEPS.map((t) => ({ time: t + i * SWEEP_STEP, count: 1 })),
-  });
+  const bursts = SWEEPS.map((t) => ({ time: t + i * SWEEP_STEP, count: 1 }));
+  return [
+    carrier(`glint_seed_${i}`, [p.at[0] + TOP_OFF[0] * s, p.at[1] + TOP_OFF[1] * s, 0.14], ['glint'], { phase: 'loop', loop: true, maxParticles: 3, bursts }),
+    carrier(`bump_seed_${i}`, p.at, [`bump_${p.kind}_ol`, `bump_${p.kind}_face`], { phase: 'loop', loop: true, maxParticles: 3, bursts }),
+  ];
 });
+/** Bump (round 3: the hold had no weight): as the glint passes, the plate swells a step and settles back over a few
+ * frames, so the sweep reads as a ripple of stone. A copy of the plate's outline and face that pops over the held one. */
+const BUMP: Curve = [[0, 1], [0.25, 1.14], [0.5, 1.04], [0.75, 0.98], [1, 0.95]];
+const bumps: Emitter[] = (['l', 'r'] as Kind[]).flatMap((k) => ([['ol', 1, E[0]!, 0], ['face', 0.8, E[2]!, 1]] as const).map(([part, sc, color, order]) => em({
+  id: `bump_${k}_${part}`, sub: true, lifetime: 0.3, size: KINDS[k].size * sc, maxParticles: 9, bursts: [{ time: 0, count: 1 }],
+  rotation3d: KINDS[k].rot, textureSheet: SOLID, sizeOverLifetime: BUMP, colorOverLifetime: bandsAt([[0, color, 1]]), render: facet(6, order),
+})));
 
 /** Chips: small outlined hex chips flick off the plate edges, hop and fall; outline chip born under each face chip. */
 const CHIP_SIZE: Curve = [[0, 0.3], [0.15, 1.15], [0.3, 1], [0.8, 1], [0.9, 0.5], [1, 0]];
@@ -209,14 +206,34 @@ const chips: Emitter[] = [
   }),
 ];
 
+// Round 3: the apply burst (star in ring, chunks, dust) popped full size on f1 at the seam. Apply is now a quick glint
+// sweep down all plates at once (the loop's own motion, faster), and the outro carries the sweep on to the end.
+const applyGlints: Emitter[] = PLATES.map((p, i) => {
+  const s = KINDS[p.kind].size;
+  return carrier(`glint_aseed_${i}`, [p.at[0] + TOP_OFF[0] * s, p.at[1] + TOP_OFF[1] * s, 0.14], ['glint'], {
+    phase: 'proc', maxParticles: 1, bursts: [{ time: i * 0.04, count: 1 }],
+  });
+});
+const outroGlints: Emitter[] = PLATES.map((p, i) => {
+  const s = KINDS[p.kind].size;
+  return carrier(`glint_oseed_${i}`, [p.at[0] + TOP_OFF[0] * s, p.at[1] + TOP_OFF[1] * s, 0.14], ['glint'], {
+    phase: 'outro', maxParticles: 1, bursts: [{ time: 0.05 + i * SWEEP_STEP * 0.6, count: 1 }],
+  });
+});
+/** Outro time of the break: past the last sampled frame (END * 23 / 24), as the plates crumble. */
+const BREAK_AT = OUTRO - 0.1;
+
 const emitters: Emitter[] = [
-  carrier('apply_seed', CHEST, BURST_SUBS, { phase: 'proc', bursts: [{ time: 0, count: 1 }], maxParticles: 1 }),
-  carrier('break_seed', CHEST, BREAK_SUBS, { phase: 'outro', bursts: [{ time: 0, count: 1 }], maxParticles: 1 }),
+  ...applyGlints,
+  ...outroGlints,
+  // The break fires as the plates crumble, after the last sampled frame, so it never lands on the f12 -> f1 seam.
+  carrier('break_seed', CHEST, BREAK_SUBS, { phase: 'outro', bursts: [{ time: BREAK_AT, count: 1 }], maxParticles: 1 }),
   ...grit,
   ...burstDust,
   ...plateEmitters(),
   ...burstParts,
   ...glintSeeds,
+  ...bumps,
   glint,
   ...chips,
 ];

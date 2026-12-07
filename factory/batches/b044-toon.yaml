@@ -147,21 +147,21 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.921, coverageRatio 0.981, histDistance 0.022
+      - detail: gridIou 0.965, coverageRatio 0.983, histDistance 0.013
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_00.png: coverage 6.13% on light vs 6.01% on dark (need >=
+      - detail: "peak frame_02.png: coverage 4.05% on light vs 4.06% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 0
+    filterRejects: 2
     key:
       id: status/stoneskin
       style: toon
-    renderedHash: db7f58f81abc550ec4f68b98408181f2bcb82be8b70e9a8d40935fe4403367f6
+    renderedHash: d6f8b918070369a67cc17cc893be9ab923f5977a5e46ff4aeb327c80d92a562a
     rounds: 2
     state: briefed
   - cells:
@@ -179,13 +179,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.998, coverageRatio 0.998, histDistance 0.007
+      - detail: gridIou 0.999, coverageRatio 1.000, histDistance 0.004
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_00.png: coverage 6.58% on light vs 6.44% on dark (need >=
+      - detail: "peak frame_01.png: coverage 6.60% on light vs 5.55% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -193,9 +193,9 @@ jobs:
     key:
       id: status/thorns
       style: toon
-    renderedHash: 4276b94f52711d5f5ae740e8ce77f68d3975a792fd64a7fc02c3d5547224fe65
+    renderedHash: f9b3e8bf58c1ebf8938f5d40b2f934e37506642bdaa67a48f95c0326dcf2012d
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - status/corrode:poison:toon:basic
     checks:
