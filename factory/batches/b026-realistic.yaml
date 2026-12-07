@@ -60,7 +60,7 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 1
     key:
       id: environment_loop/fireflies
       style: realistic
@@ -82,23 +82,23 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.904, coverageRatio 0.981, histDistance 0.097
+      - detail: gridIou 0.860, coverageRatio 0.939, histDistance 0.090
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_09.png: coverage 5.58% on light vs 9.62% on dark (need >=
+      - detail: "peak frame_08.png: coverage 5.52% on light vs 8.14% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 2
+    filterRejects: 0
     key:
       id: environment_loop/steam_vent
       style: realistic
-    renderedHash: da954fdb4ca4c7b4c1b063bc8d9aed089b072deea37f44bda0fed3ca75837d16
-    rounds: 0
-    state: briefed
+    renderedHash: 9fd1b5ba7367fecb5c292cf006fa4f7eea786fbb31805afc42b83d1e5a44a4da
+    rounds: 3
+    state: escalated
   - cells:
       - environment_loop/waterfall:water:realistic:idle
     checks:
@@ -114,23 +114,23 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.880, coverageRatio 0.962, histDistance 0.063
+      - detail: gridIou 0.713, coverageRatio 0.890, histDistance 0.067
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_08.png: coverage 3.47% on light vs 4.00% on dark (need >=
+      - detail: "peak frame_02.png: coverage 2.63% on light vs 4.43% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 1
+    filterRejects: 0
     key:
       id: environment_loop/waterfall
       style: realistic
-    renderedHash: 3732cd5cfbca28d2f205d891d74579a85a2369740e857a5a32c5cae771bad828
-    rounds: 1
-    state: briefed
+    renderedHash: 37d95be0d1e891419539d600555c76f6e38833636cad85957fee775bc71e6ed6
+    rounds: 3
+    state: escalated
   - cells:
       - smoke_cloud/dust:earth:realistic:basic
       - smoke_cloud/dust:neutral:realistic:basic
@@ -217,16 +217,16 @@ jobs:
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_06.png: coverage 9.24% on light vs 14.34% on dark (need >=
+      - detail: "peak frame_06.png: coverage 9.55% on light vs 16.07% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 3
+    filterRejects: 4
     key:
       id: weather/storm
       style: realistic
-    renderedHash: aa476f8dab42e13053788cc8955762c9af7d07c07f7bc3ed3d753bad357c657f
-    rounds: 0
+    renderedHash: 29d1c2e36339cd34a4d4139f63edd8ee3989dc86817781551c98b0c2f20826d0
+    rounds: 1
     state: briefed
   - cells:
       - beam/tether:nature:realistic:damage
@@ -307,22 +307,22 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.000
+      - detail: gridIou 0.506, coverageRatio 0.899, histDistance 0.031
         name: seam
         status: pass
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_03.png: coverage 7.52% on light vs 7.61% on dark (need >=
+      - detail: "peak frame_10.png: coverage 9.48% on light vs 16.15% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
-    filterRejects: 3
+    filterRejects: 0
     key:
       id: weather/snow
       style: realistic
-    renderedHash: bc3e11dee59f7dba987fbd713d6752243d7d2d05a4d063e60e07b9f9cb61e978
-    rounds: 0
-    state: briefed
+    renderedHash: ebbbf551563dc91d84ab0af2fd3b60087060c8db78e88a4321b77d25962fc0df
+    rounds: 3
+    state: escalated
 localFilter: on
 style: realistic

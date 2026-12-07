@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T02:14:39.345Z",
+  "critic": "opus",
+  "fxHash": "37d95be0d1e891419539d600555c76f6e38833636cad85957fee775bc71e6ed6",
+  "key": {
+    "id": "environment_loop/waterfall",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/waterfall",
+    "fixes": [
+      {
+        "change": "The sheet is still a straight-edged rectangle of the same size in all 12 frames; break the side and lip edges with noise erosion and separate ribbons, and widen it toward the base.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Base foam is still the brightest element and reads as round cotton balls; lower its value, soften it into spray mist.",
+        "criterion": "value_colour",
+        "layer": null
+      },
+      {
+        "change": "On light the sheet is a flat grey slab and the new side mist vanishes; add a white-water highlight and a darker body.",
+        "criterion": "readability",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "Foam is now there from frame 1 and a side mist drifts out (frames 3-7), but the falling sheet is the same rigid rectangle in all 12 frames. The base foam is still bright cotton balls (frames 6, 8, 11) and white needle streaks inside the sheet read as sparks (frames 1, 4, 7). On light it is a flat grey slab with the mist invisible (frames 1-12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
