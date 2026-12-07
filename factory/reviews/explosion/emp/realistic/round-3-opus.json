@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T05:14:40.294Z",
+  "critic": "opus",
+  "fxHash": "710ee65c2ba2e5d05890f95b2e096afe293bd47c905b74204de70303ab2b7b4f",
+  "key": {
+    "id": "explosion/emp",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/emp",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The pixelated smear is gone: arcs grow frames 2-4 and collapse frames 5-8, and the light sheet reads well. The lingering smoke frames 8-11 is made of flat, unlit grey cut-out patches (minor), and frame 1 is a small round orb.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

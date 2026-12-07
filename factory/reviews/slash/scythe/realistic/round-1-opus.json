@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:21:13.236Z",
+  "critic": "opus",
+  "fxHash": "9592dab146e547780d2a9706e852fe155ccef9888e3e10c556e2cda70198f03c",
+  "key": {
+    "id": "slash/scythe",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/scythe",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Wide arc with body and a dark rim on light bg (frames 2-4), hot tip at the contact point in frame 3, sparks and chips burst at the tip frames 4-6. Dust is streaked, not round puffs, and dissipates frames 7-10; chips on the light sheet frames 7-8 hang in a near-identical arc for a beat before falling (minor).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
