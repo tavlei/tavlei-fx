@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:43:25.611Z",
+  "critic": "opus",
+  "fxHash": "91341d3d24b2c6b24d09377439029e664c1b7b4cacb8a66925d361c4e8467515",
+  "key": {
+    "id": "projectile/flare",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/flare",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Now a pink magnesium star head with sputtering sparks (frames 2-5), landing burst frame 6-7, and a hanging light over a hard 2-band ground glow frames 8-11; clearly distinct from projectile/lob (no orb, no fireball). The smoke arc is still close to lob's and faint on light bg, and the frame 6 six-ray flash is generic. Ground glow stays in frame.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
