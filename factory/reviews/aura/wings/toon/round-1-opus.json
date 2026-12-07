@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:00:09.302Z",
+  "critic": "opus",
+  "fxHash": "e6985225f1301aa3c0114255aa37d440602c19ff5e4a5d932c6dbb722e82dae6",
+  "key": {
+    "id": "aura/wings",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/wings",
+    "fixes": [
+      {
+        "change": "Add a near-white-warm inner band along the wing roots and leading edge; now almost the whole wing is one mid-orange band and the brightest spots are random feather streaks (f2, f3, f9, f11)",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Give the wings a real flap: a 15-25 deg rise and a squash on the downbeat over the 12-frame loop; now the pose barely changes between f1 and f7",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Raise the wing alpha on the light bg; the feathers turn translucent salmon and overlap into muddy darker bands (light f1-f12)",
+        "criterion": "readability",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Strong, instantly readable flaming-wings silhouette (f1-f12) with a clean loop seam f12->f1, but it is nearly static: the spread only shifts slightly between f1-f4 and f5-f8. Value is flat mid orange with no hot core; on the light bg the wings go translucent salmon (f1-f12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
