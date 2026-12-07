@@ -26,7 +26,12 @@ values:
     lifecycle: one_shot
     phases: [impact, dissipation]
     anatomy: [flash, core, ring, sparks, light, linger]
-    variants: [spark, flash, blunt, critical, magic, parry, block]
+    variants: [spark, flash, blunt, critical, magic, parry, block, pierce, ricochet, finisher, headshot]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      pierce: "narrow burst pushed forward along the hit direction, thin streak sparks and a small exit puff behind the target"
+      ricochet: "glancing hit: a fan of sparks skids off at an angle with one bright streak leaving the surface"
+      finisher: "oversized combo-ender: a held flash frame, a double ring and long radial streaks"
+      headshot: "tight precise flash at the head with a crisp thin ring and a short burst of fine streaks"
     synonyms:
       en: [hit, hit effect, impact, strike, hit spark, hit flash, burst]
       ru: [удар, попадание, эффект попадания, искры]
@@ -52,7 +57,21 @@ values:
     lifecycle: one_shot
     phases: [impact, linger, dissipation]
     anatomy: [flash, sparks, debris, smoke, decal]
-    variants: [bullet, melee, footstep]
+    variants: [bullet, melee, footstep, metal, wood, stone, concrete, dirt, sand, liquid, glass, flesh, snow, foliage, mud, frozen]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      metal: "bright orange spark spray with bouncing sparks, a hot dot that cools and a dented decal"
+      wood: "splinters and wood chips flung out, light sawdust puff and a ragged hole decal"
+      stone: "grey chips and gravel bits, a dense dust puff that hangs, a chipped crater decal"
+      concrete: "pale powdery dust burst, small chunks and a cracked crater decal"
+      dirt: "dark soil clods thrown up in a short column, crumbs falling back, a soft scuff"
+      sand: "fine sand spray in a cone that falls fast, a low dust skirt and a shallow pit"
+      liquid: "thin water column and a crown of droplets, a ring of ripples spreading on the surface"
+      glass: "sharp glints and small shards falling, a star-shaped crack decal"
+      flesh: "soft dull puff with a small dark spray and no sparks, reads as organic"
+      snow: "white powder burst that drifts slowly, small clumps and a soft hole"
+      foliage: "torn leaf bits and twigs flutter down, a quick green dust puff"
+      mud: "heavy wet brown splats with thick drips and a sunken splatter decal"
+      frozen: "ice chips and frost powder, a white crack star on the ice"
     synonyms:
       en: [bullet impact, surface impact, bullet hole, impact decal]
       ru: [попадание пули]
@@ -72,7 +91,14 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, hold, linger, dissipation]
     anatomy: [anticipation, flash, core, ring, sparks, debris, smoke, decal, light, distortion]
-    variants: [small, large, nuke, implosion, barrel, magic, plasma]
+    variants: [small, large, nuke, implosion, barrel, magic, plasma, mine, underwater, emp, gas, airburst, vehicle]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      mine: "ground blast: a tall column of dirt and stones, little fire"
+      underwater: "bubble dome bursting up through the water with a white spray column"
+      emp: "blue-white flash and a crackling arc sphere, no fire or smoke"
+      gas: "toxic blast: a green flash and a rolling gas cloud that stays"
+      airburst: "blast in mid-air: a fireball and a ring of smoke with fragments raining down"
+      vehicle: "big fuel blast with a rising fireball, flying debris and a burning wreck left behind"
     synonyms:
       en: [explosion, blast, boom, detonation, bomb, nuke]
       ru: [взрыв]
@@ -91,7 +117,14 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [mesh_shape, trail, sparks, flash, smoke]
-    variants: [arc, cross, spin, thrust, uppercut, claw, ground, combo]
+    variants: [arc, cross, spin, thrust, uppercut, claw, ground, combo, overhead, whip, wave, iaido, flurry, scythe]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      overhead: "vertical top-down chop arc that ends in a short ground chip and dust"
+      whip: "long thin sinuous lash trail with a crack flash at the tip"
+      wave: "crescent of cutting energy that leaves the blade and flies forward a short range"
+      iaido: "quick-draw: a single thin horizontal line flash, a held beat, then the cut bursts open"
+      flurry: "many tiny fast slashes stacked in a sphere around the target for half a second"
+      scythe: "wide low reaping sweep with a long curved tail that fades at the end"
     synonyms:
       en: [slash, swipe, cut, sword slash, swoosh, arc, crescent, sword trail]
       ru: [росчерк, удар мечом]
@@ -115,7 +148,11 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [trail, glow, sparks, fresnel_rim]
-    variants: [ribbon, enchant, glow]
+    variants: [ribbon, enchant, glow, spark_drag, smoke_trail, motion_blur]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      spark_drag: "blade dragged along the ground: a line of sparks and a glowing scrape mark behind it"
+      smoke_trail: "heavy weapon leaves a soft smoky ribbon that curls and fades behind the swing"
+      motion_blur: "dense stretched blur sheet following a fast swing, thin at the tip, gone in a few frames"
     synonyms:
       en: [weapon trail, sword trail, ribbon, weapon enchant]
       ru: [след]
@@ -136,7 +173,12 @@ values:
     lifecycle: one_shot
     phases: [anticipation]
     anatomy: [anticipation, glow, sparks, ring, light]
-    variants: [charge, channel, precast, hand_flash]
+    variants: [charge, channel, precast, hand_flash, ground_gather, overhead_orb, whirl, weapon_charge]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      ground_gather: "dust and small stones lift off the ground around the caster and hover before a heavy skill"
+      overhead_orb: "energy ball forms above the raised hands, growing and pulsing until release"
+      whirl: "spiral streams wind inward around the caster and tighten into the hands"
+      weapon_charge: "glow and sparks run up the blade from guard to tip before a heavy swing"
     synonyms:
       en: [cast, charge, charge-up, gather, precast, wind-up, channeling]
       ru: [зарядка]
@@ -157,7 +199,19 @@ values:
     lifecycle: one_shot
     phases: [impact]
     anatomy: [flash, core, sparks, smoke, light]
-    variants: [gun, cannon, magic]
+    variants: [gun, cannon, magic, pistol, rifle, shotgun, smg, sniper, minigun, rocket, suppressed, grenade_launcher, plasma, musket]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      pistol: "small quick four-point flash, a wisp of smoke and one or two sparks"
+      rifle: "longer forward flash cone with side petals and a thin smoke puff"
+      shotgun: "wide bright flash, a spray of sparks in a cone and a thick smoke puff"
+      smg: "tiny flicker flash meant to repeat fast without stacking, minimal smoke"
+      sniper: "big side-vented flash from a muzzle brake, a dust kick and a lingering smoke ring"
+      minigun: "rotating flicker loop of small flashes and a steady haze of smoke"
+      rocket: "back-blast of fire and a big smoke cloud behind the tube, small front flash"
+      suppressed: "almost no flash: a faint puff of smoke and heat shimmer at the barrel"
+      grenade_launcher: "low thump flash with a fat round smoke puff"
+      plasma: "bright blue-white energy flash with crackling arcs and no smoke"
+      musket: "black-powder flash and a large slow white smoke cloud that drifts"
     synonyms:
       en: [muzzle flash, muzzle, gun fire]
       zh: [枪口火焰]
@@ -180,7 +234,15 @@ values:
     lifecycle: loop
     phases: [travel]
     anatomy: [core, glow, trail, sparks]
-    variants: [orb, bolt, arrow, missile, tracer, lob, lance, disc, orbiting, bouncing]
+    variants: [orb, bolt, arrow, missile, tracer, lob, lance, disc, orbiting, bouncing, grenade, homing_swarm, boulder, needle, sniper_trail, flare, cannonball]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      grenade: "tumbling grenade body with fuse sparks and a thin smoke trail on its arc"
+      homing_swarm: "several small darts that curve and weave toward the target, each with a short trail"
+      boulder: "hurled rock that tumbles, sheds pebbles and drags a dust trail"
+      needle: "volley of thin fast needles with almost no trail, glinting in flight"
+      sniper_trail: "long straight vapour trail left by a high-speed round, fading slowly from the start"
+      flare: "bright burning flare on an arc, lighting the ground below and leaving thick smoke"
+      cannonball: "heavy dark ball with a short smoke trail and a faint heat shimmer"
     synonyms:
       en: [projectile, missile, bullet, bolt, orb, arrow, fireball, shot]
       ru: [снаряд, проджектайл, пуля, ракета, стрела]
@@ -198,7 +260,12 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, core, glow, sparks, flash, light]
-    variants: [laser, ray, tether, pillar]
+    variants: [laser, ray, tether, pillar, sweep, drain, spiral, cutting]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      sweep: "beam that sweeps across the ground and leaves a burning line behind it"
+      drain: "stream of particles flowing from the target back to the caster, pulsing as it drains"
+      spiral: "two strands twisting around a core into a helix as the beam reaches out"
+      cutting: "short hot cutting beam with a shower of sparks and a glowing seam where it touches"
     synonyms:
       en: [beam, laser, ray, lance, tether]
       ru: [луч, лазер]
@@ -218,7 +285,10 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [core, smoke, sparks, distortion]
-    variants: [breath, flamethrower, spray]
+    variants: [breath, flamethrower, spray, spore, steam_jet]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      spore: "puffs of spore clouds blown forward in a wedge, drifting and hanging in the air"
+      steam_jet: "pressurised white steam blast in a widening wedge, curling at the end"
     synonyms:
       en: [cone, breath, flamethrower, spray]
       ru: [огнемёт]
@@ -254,7 +324,12 @@ values:
     lifecycle: one_shot
     phases: [telegraph, travel, impact, linger, dissipation]
     anatomy: [core, trail, flash, ring, debris, smoke, decal, light]
-    variants: [meteor, lightning_strike, orbital_beam, barrage]
+    variants: [meteor, lightning_strike, orbital_beam, barrage, airstrike, artillery, hail, arrow_rain]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      airstrike: "a line of bomb blasts walking along the ground after a jet streak passes overhead"
+      artillery: "incoming shell streak, then a heavy blast with dirt thrown high"
+      hail: "shower of ice chunks falling in an area, bouncing and shattering"
+      arrow_rain: "a cloud of arrows arcs down onto the area and sticks in the ground"
     synonyms:
       en: [meteor, comet, meteor rain, lightning strike, orbital strike, barrage, rain of arrows]
       ru: [метеорит]
@@ -281,7 +356,12 @@ values:
     lifecycle: one_shot
     phases: [telegraph, impact, linger, dissipation]
     anatomy: [flash, ring, core, debris, smoke, decal, light]
-    variants: [circle, eruption, spikes]
+    variants: [circle, eruption, spikes, acid_rain, blizzard, firestorm, quicksand]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      acid_rain: "local cloud that rains green droplets; each drop sizzles where it lands"
+      blizzard: "swirling snow and ice shards inside a circle, frost spreading on the ground"
+      firestorm: "fireballs raining in a circle and a ring of flame at the edge"
+      quicksand: "ground churns into a sinking spiral of sand with dust at the rim"
     synonyms:
       en: [aoe, area of effect, area spell, ground burst]
       ru: [АОЕ-эффект]
@@ -299,7 +379,10 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [flash, ring, sparks, smoke, distortion]
-    variants: [ring, pulse, shockwave]
+    variants: [ring, pulse, shockwave, shard, flashbang]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      shard: "sharp shards burst outward radially from the caster and skid to a stop"
+      flashbang: "blinding white flash, a bright ring and a smoke puff left in the middle"
     synonyms:
       en: [nova, shockwave, ring, pulse, blast wave, ripple]
       ru: [ударная волна]
@@ -338,7 +421,11 @@ values:
     lifecycle: one_shot
     phases: [travel, dissipation]
     anatomy: [mesh_shape, core, debris, smoke]
-    variants: [wave, fissure, wall]
+    variants: [wave, fissure, wall, burning_trail, frost_path, thorn_line]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      burning_trail: "a line of flames left on the ground along a path, burning down from the start"
+      frost_path: "a strip of ice and frost crystals spreads along the ground in a line"
+      thorn_line: "vines and thorns burst out of the ground one after another along a line"
     synonyms:
       en: [wave, line, fissure, wall]
     synonyms_unverified:
@@ -379,7 +466,10 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [decal, core, smoke, sparks, linger]
-    variants: [puddle, surface, trap, mine, wall]
+    variants: [puddle, surface, trap, mine, wall, caltrops, web]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      caltrops: "small spikes scattered on the ground, glinting so the area reads"
+      web: "sticky web stretched on the ground with strands catching the light"
     synonyms:
       en: [zone, ground effect, puddle, surface, trap, hazard]
     synonyms_unverified:
@@ -395,7 +485,10 @@ values:
     lifecycle: loop
     phases: [telegraph]
     anatomy: [decal, ring, glow]
-    variants: [circle, cone, line, track_marker]
+    variants: [circle, cone, line, track_marker, donut, charge_path]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      donut: "ring-shaped danger area with a safe centre; the ring fills as the timer runs out"
+      charge_path: "band of moving chevrons showing the path of a coming charge"
     synonyms:
       en: [telegraph, warning, aoe marker, danger zone, track marker, aoe indicator]
       ru: [предупреждающий круг, декаль]
@@ -442,7 +535,11 @@ values:
     lifecycle: one_shot
     phases: [anticipation, travel, dissipation]
     anatomy: [trail, smoke, sparks, distortion]
-    variants: [dash, leap, afterimage, speed_lines]
+    variants: [dash, leap, afterimage, speed_lines, roll, air_dash, charge]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      roll: "dodge roll: dust kicks at the start and the end with a low blur along the path"
+      air_dash: "mid-air burst with a ring of air left behind and stretched streaks"
+      charge: "shoulder rush with a forward bow wave of air and dust at the feet"
     synonyms:
       en: [dash, charge, leap, blink, afterimage, speed lines]
       zh: [移动拖尾, 残影]
@@ -460,7 +557,9 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [flash, core, ring, sparks, dissolve, light]
-    variants: [out, in, blink]
+    variants: [out, in, blink, vanish]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      vanish: "puff of smoke hides the body and it is gone when the smoke thins"
     synonyms:
       en: [teleport, warp, blink, warp in, warp out]
       ru: [телепорт]
@@ -497,7 +596,11 @@ values:
     lifecycle: one_shot
     phases: [impact, dissipation]
     anatomy: [dust, debris, smoke]
-    variants: [footstep, land, jump, slide, swim]
+    variants: [footstep, land, jump, slide, swim, wading, skid, double_jump]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      wading: "wake and small splashes around the legs while moving through shallow water"
+      skid: "stop skid: a dust spray in front of the feet and two scrape lines"
+      double_jump: "a small ring of air under the feet in mid-air and a short puff"
     synonyms:
       en: [footstep dust, landing dust, jump dust, slide]
       ru: [пыль]
@@ -516,7 +619,11 @@ values:
     lifecycle: compound
     phases: [intro, loop, proc, outro]
     anatomy: [mesh_shape, fresnel_rim, glow, dissolve, ring]
-    variants: [dome, bubble, hex, wall, hit_ripple, break]
+    variants: [dome, bubble, hex, wall, hit_ripple, break, deflect, absorb, recharge]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      deflect: "projectile bounces off: a bright angled flash and a streak along the new path"
+      absorb: "incoming hits are sucked into the barrier as streaks that swirl and fade"
+      recharge: "a shimmer fills the barrier from the bottom up and ends with a soft pulse"
     synonyms:
       en: [shield, barrier, force field, bubble, dome, ward]
       ru: [щит, силовое поле, купол]
@@ -540,7 +647,12 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [decal, ring, glow, sparks, fresnel_rim]
-    variants: [power, buff, ring, flame]
+    variants: [power, buff, ring, flame, rage, steam, wings, wisps]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      rage: "red heat haze rising from the body, pulsing with a faint vein glow"
+      steam: "heated body venting thin steam from the shoulders and back"
+      wings: "two energy wings unfold on the back and flicker slowly"
+      wisps: "smoky wisps rise from the body and curl away"
     synonyms:
       en: [aura, glow, halo, power-up, charge aura]
       ru: [аура, свечение, глоу]
@@ -561,7 +673,11 @@ values:
     lifecycle: one_shot
     phases: [impact, dissipation]
     anatomy: [ring, sparks, glow, linger]
-    variants: [burst, ring, bloom]
+    variants: [burst, ring, bloom, revive, potion, mana_restore]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      revive: "column of light on a fallen ally, motes rising and a bright pulse at the end"
+      potion: "drink pop: rising bubbles and sparkles around the body"
+      mana_restore: "blue motes rise and swirl into the chest, a soft ring at the feet"
     synonyms:
       en: [heal, healing, regenerate, restoration, cure]
       ru: [лечение, регенерация, исцеление, хил, хилка]
@@ -606,7 +722,10 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [decal, ring, core, smoke, sparks, light]
-    variants: [rise, drop, totem]
+    variants: [rise, drop, totem, elemental_form, swarm]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      elemental_form: "matter swirls together into a body shape, then solidifies with a burst"
+      swarm: "a cloud of insects gathers from all sides and takes a shape"
     synonyms:
       en: [summon, conjure, call]
       zh: [召唤]
@@ -624,7 +743,10 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [dissolve, flash, ring, smoke, sparks]
-    variants: [dissolve_in, poof, respawn, beam_in]
+    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      drop_pod: "pod streaks down, hits with a dust blast and opens with vented steam"
+      dig_out: "ground bulges and cracks, dirt bursts up as the thing climbs out"
     synonyms:
       en: [spawn, appear, respawn, dissolve in, materialize]
       ja: [出現と消失]
@@ -641,7 +763,11 @@ values:
     lifecycle: one_shot
     phases: [impact, linger, dissipation]
     anatomy: [dissolve, sparks, smoke, debris, linger]
-    variants: [dissolve_out, burn_away, ash, soul, shatter]
+    variants: [dissolve_out, burn_away, ash, soul, shatter, crumble, melt, electrocute]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      crumble: "the body cracks and falls into a heap of dust that blows away"
+      melt: "the body sags and melts into a steaming puddle that shrinks"
+      electrocute: "arcs crawl over the body, a final flash and rising smoke"
     synonyms:
       en: [death, die, dissolve, disintegrate, burn away, soul]
       ru: [смерть]
@@ -663,7 +789,15 @@ values:
     lifecycle: compound
     phases: [loop, proc]
     anatomy: [glow, sparks, flash, ring]
-    variants: [coin, gem, xp_orb, heart, key, collect_burst, chest_open]
+    variants: [coin, gem, xp_orb, heart, key, collect_burst, chest_open, ammo, medkit, mana_orb, powerup, weapon_drop, magnet_trail, crate_break]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      ammo: "ammo box glints with a soft ring; on pickup a burst of small brass sparks"
+      medkit: "medkit with a slow green pulse; on pickup a green cross burst rising"
+      mana_orb: "floating blue orb bobbing with motes; on pickup it zips into the player"
+      powerup: "spinning capsule with a light ring and sparks; on pickup a bright burst"
+      weapon_drop: "weapon lying in a light ring with a slow upward glint"
+      magnet_trail: "many small items fly to the player along curved trails and pop on arrival"
+      crate_break: "breakable crate bursts into planks and dust, the loot pops out"
     synonyms:
       en: [pickup, collectible, coin sparkle, collect, power-up]
       ru: [подбор предметов, монеты]
@@ -702,7 +836,9 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, linger]
     anatomy: [ring, mesh_shape, sparks, glow, light]
-    variants: [ring, pillar]
+    variants: [ring, pillar, skill_unlock]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      skill_unlock: "a ring of glyphs closes around the player and flashes as a new skill opens"
     synonyms:
       en: [level up, rank up, upgrade]
       ru: [повышение уровня]
@@ -721,7 +857,10 @@ values:
     lifecycle: one_shot
     phases: [travel, impact, dissipation]
     anatomy: [sparks, trail, flash, smoke]
-    variants: [fireworks, confetti]
+    variants: [fireworks, confetti, streamers, sparkler]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      streamers: "curled ribbons shot up from two sides, falling and twisting"
+      sparkler: "hand sparkler loop: a spitting core and bright short-lived sparks"
     synonyms:
       en: [fireworks, confetti, celebration burst]
       ru: [фейерверк]
@@ -743,7 +882,14 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [decal, ring, glow, fresnel_rim]
-    variants: [selection_ring, waypoint, quest_marker, highlight, ping, damage_number]
+    variants: [selection_ring, waypoint, quest_marker, highlight, ping, damage_number, capture_point, interact_glint, target_lock, move_order, range_ring, alert]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      capture_point: "ring on the ground that fills with team colour as the point is captured"
+      interact_glint: "small periodic glint on an object the player can use"
+      target_lock: "corner brackets close in on the target and lock with a click flash"
+      move_order: "click marker: a quick ripple and an arrow down at the ordered spot"
+      range_ring: "thin ring on the ground showing an ability range, with a soft inner edge"
+      alert: "exclamation flare popping above a unit that spotted the player"
     synonyms:
       en: [selection ring, waypoint, quest marker, highlight, ping, damage number, target marker]
     synonyms_unverified:
@@ -760,7 +906,17 @@ values:
     lifecycle: loop
     phases: [loop]
     anatomy: [core, glow, sparks, smoke, light]
-    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      fountain: "looping water jet falling into a basin with spray and ripples"
+      chimney_smoke: "slow thin smoke column rising and bending with the wind"
+      broken_wire: "dangling cable spitting sparks in irregular bursts with a flicker of light"
+      burning_wreck: "wreck burning with low flames and a heavy black smoke column"
+      cauldron: "bubbling pot with popping bubbles and a thin coloured steam"
+      geyser: "idle steam with a timed water eruption every few seconds"
+      dust_motes: "tiny dust specks floating slowly in a light shaft"
+      embers: "glowing embers rising from smouldering ground and winking out"
+      lava_flow: "slow lava stream with a crusted surface, glowing cracks and heat shimmer"
     synonyms:
       en: [campfire, torch, candle, brazier, ambient, fireflies]
       ru: [костёр, факел]
@@ -781,7 +937,12 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [core, smoke, debris]
-    variants: [rain, snow, fog, leaves, ash, sandstorm, storm]
+    variants: [rain, snow, fog, haze, leaves, ash, sandstorm, storm, petals, heat_haze, aurora, wind_streaks]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      petals: "petals drifting and tumbling slowly across the view"
+      heat_haze: "wavy heat distortion near the ground over the whole view"
+      aurora: "slow waving curtains of coloured light high in the sky"
+      wind_streaks: "visible gust lines and blown dust sweeping across the view"
     synonyms:
       en: [rain, snow, fog, leaves, embers, fireflies, weather]
       ru: [дождь, снег, туман]
@@ -799,7 +960,11 @@ values:
     lifecycle: one_shot
     phases: [impact, linger, dissipation]
     anatomy: [smoke, dust]
-    variants: [puff, bomb, dust, steam, column]
+    variants: [puff, bomb, dust, steam, column, signal, exhaust, dust_trail]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      signal: "thick coloured signal smoke pouring from a canister on the ground"
+      exhaust: "short engine exhaust puffs that thin out fast"
+      dust_trail: "dust plume kicked up behind a vehicle or rider, hanging in the air"
     synonyms:
       en: [smoke, fog, mist, dust, steam, poof]
       ru: [дым, пыль, туман]
@@ -819,7 +984,12 @@ values:
     lifecycle: one_shot
     phases: [impact, linger, dissipation]
     anatomy: [core, sparks, decal]
-    variants: [splash, splatter, drip, ripple]
+    variants: [splash, splatter, drip, ripple, wake, slime, mud, foam_crash]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      wake: "V-shaped wake with foam behind a moving boat or swimmer"
+      slime: "thick gooey splat with stretching strands and a slow drip"
+      mud: "heavy brown splat with chunky drops and a wet stain"
+      foam_crash: "wave crashing on rocks: white foam burst, spray and a falling sheet"
     synonyms:
       en: [splash, splatter, ripple, drip, blood splatter]
       ru: [брызги]
@@ -840,7 +1010,12 @@ values:
     lifecycle: one_shot
     phases: [impact, dissipation]
     anatomy: [flash, distortion]
-    variants: [vignette, speed_lines, flash, frost_edge, transition]
+    variants: [vignette, speed_lines, flash, frost_edge, transition, rain_lens, poison_haze, heat_distortion, static]
+    variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      rain_lens: "rain drops hitting the lens and running down"
+      poison_haze: "green haze creeping in from the edges with a slow wobble"
+      heat_distortion: "wavy heat shimmer over the view with warm edges"
+      static: "electric static and scan noise flickering over the view"
     synonyms:
       en: [camera shake, hit stop, damage flash, vignette, speed lines, screen effect]
       ru: [тряска камеры, hit stop]

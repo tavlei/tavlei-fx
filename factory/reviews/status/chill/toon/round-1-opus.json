@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T02:08:02.868Z",
+  "at": "2026-12-06T22:31:18.857Z",
   "critic": "opus",
-  "fxHash": "18c923c766e96efad9838d26e2a2e5323c8e24759a43dfece4e16fbca6707efc",
+  "fxHash": "5c2122a337053ea79b8b1347866e10ed026ab6c5ec754975e4341374d537fa94",
   "key": {
     "id": "status/chill",
     "style": "toon"
@@ -12,32 +12,27 @@
     "effect_id": "status/chill",
     "fixes": [
       {
-        "change": "Lighten the cloud mass: dark navy puffs dominate frames 3-12 and turn slate grey on light; use a pale ice band on top so the brightest value is the frost, not the outline.",
-        "criterion": "value_colour",
+        "change": "Give the frost puffs and flakes a mid-blue band and a dark outline; on light they are nearly invisible pale shapes (2-11), and the frame-1 flash washes out.",
+        "criterion": "readability",
         "layer": "smoke"
       },
       {
-        "change": "Give the loop a clear chill silhouette (frost rim or falling flakes around a target) instead of an amorphous dark cloud column (frames 5-12).",
-        "criterion": "readability",
-        "layer": "ring"
-      },
-      {
-        "change": "Hard-edge the onset ring in frames 1-2; frame 2 is a soft dark halo that shows grey on light.",
-        "criterion": "style_fidelity",
-        "layer": "ring"
+        "change": "Add an ice-specific layer, e.g. hex snowflakes or a ring of short ice shards on the disc rim (frames 4-11); now it is a generic disc with stars and puffs that could be any element.",
+        "criterion": "layering_richness",
+        "layer": "core"
       }
     ],
-    "light_bg_ok": true,
-    "mean": 5.8,
-    "notes": "The frost burst in frame 1 is bright and readable and the ground rings in frames 3-11 add some structure. The sustained state is a dark navy puff column (frames 5-12) whose darkest layer dominates and goes grey on light. The onset ring in frame 2 is a soft-edged dark halo.",
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "On dark it reads: a star flash (1), an expanding disc and ring (2-4), then rising flakes and puffs over a pale disc (5-11), shrinking to nothing at 12. On light the puffs and most flakes are pale and nearly invisible (2-11) and the flash at 1 washes out. Nothing in it says ice beyond the colour.",
     "round": 1,
     "scores": {
       "layering_richness": 6,
       "readability": 6,
-      "style_fidelity": 6,
-      "technical": 6,
-      "timing_weight": 6,
-      "value_colour": 5
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
     },
     "style": "toon",
     "style_checks": [
@@ -47,11 +42,11 @@
       },
       {
         "check": "hard edges",
-        "ok": false
+        "ok": true
       },
       {
         "check": "smoke is alpha and flat-banded",
-        "ok": false
+        "ok": true
       },
       {
         "check": "no smooth gradient cores",
@@ -60,14 +55,6 @@
       {
         "check": "scale pop present",
         "ok": true
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
-        "ok": true
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
-        "ok": false
       }
     ],
     "verdict": "revise"

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T03:13:17.620Z",
+  "critic": "opus",
+  "fxHash": "ebbbf551563dc91d84ab0af2fd3b60087060c8db78e88a4321b77d25962fc0df",
+  "key": {
+    "id": "weather/snow",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/snow",
+    "fixes": [
+      {
+        "change": "Flakes are still hard-edged polygonal discs of even opacity; soften the edges and give them irregular, slightly translucent shapes.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "The field is an even polka-dot density of similar sizes; thin the mid layer and add clear near (large, defocused, fast) and far (tiny, faint, slow) layers.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "On light the flakes read as blue-grey spots; lighten them toward white with a soft cool shadow.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Clear progress: flakes are pale blue-white with no rings and fill the frame, and gusts are faint streaks (frames 4, 5, 10). They are still hard-edged polygonal discs in an even polka-dot spread with little depth separation (frames 1, 7, 12). On light they read as blue-grey spots rather than snow (frames 2, 8, 11).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 3
+}

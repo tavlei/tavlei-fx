@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "at": "2026-12-05T02:52:48.208Z",
+  "critic": "jev",
+  "fxHash": "0c451f80eb5b035f66ed1a3c4e22a4cea1849194cf92f16e4e8bb59e6092b7d3",
+  "key": {
+    "id": "impact/parry",
+    "style": "toon"
+  },
+  "model": "typesafe/jev-1.14",
+  "result": {
+    "error": "jev input: out/factory/b004-toon/web/impact/parry/toon/physical/sheet.png: cannot read as PNG (ENOENT: no such file or directory, open 'out/factory/b004-toon/web/impact/parry/toon/physical/sheet.png'). What to do: render the contact sheet again."
+  },
+  "round": 2
+}

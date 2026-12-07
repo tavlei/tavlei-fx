@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-06T11:18:09.471Z",
+  "critic": "opus",
+  "fxHash": "a9ce5e95758a3e0d01e62ba9178f942720a2db0f3e53bcf548f2ad67108b9d26",
+  "key": {
+    "id": "projectile/orbiting",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/orbiting",
+    "fixes": [
+      {
+        "change": "Break the mirrored up/down layout of the satellites (frames 2-4): vary orbit radius and phase per satellite and add faint smoke wisps behind each.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Give each satellite its own short ember trail so the orbit reads as motion rather than two fixed dots.",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The trail is thicker now (frames 3-5), but the satellites still sit in a mirrored up/down layout in frames 2-4, which reads as gamey symmetry. Impact, directional sparks and smoke (frames 6-12) remain good.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

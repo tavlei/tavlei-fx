@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:59:18.647Z",
+  "critic": "opus",
+  "fxHash": "ea2daf40ca23b2b3f9fc88b38eb95c071c9d8b70d3ee0e9cf44303f5b748949e",
+  "key": {
+    "id": "status/freeze",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/freeze",
+    "fixes": [
+      {
+        "change": "the cocoon is still smooth translucent glass planes (frames 2-8); it needs a frost/rime surface texture and refraction, which the author says FXIR cannot do yet, so this is a tool decision",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "frame 9 bursts as a near-round shell, and every shard lands on one flat line in frame 10; spread the landing times over 2-3 frames",
+        "criterion": "timing_weight",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Crack lines grow across the faces, side spikes and vapour were added (frames 2-8), and shards fall and lie on the ground before fading (frames 10-12), so the effect is clean and readable on both sheets. It still reads as faceted glass, not frosted ice (frames 2-8), and the burst in frame 9 is a round shell. The remaining gap needs refraction and tumble, which FXIR lacks: the owner should decide whether to accept it or wait for the tool.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "element tint restrained (cold blue-white vapour)",
+        "ok": true
+      },
+      {
+        "check": "no hard geometric seams",
+        "ok": true
+      },
+      {
+        "check": "frost crust / natural irregular forms",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

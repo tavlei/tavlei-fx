@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-06T11:18:13.105Z",
+  "critic": "opus",
+  "fxHash": "8d67e653278a1ef225d0a98db7f8591243e469f57079e5c7a3f62891ca555f0c",
+  "key": {
+    "id": "beam/laser",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/laser",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The beam now has a noisy white-hot core from frame 2, with sparks and rising smoke at the contact point (frames 3-7). It thins in frame 7 and fades to a faint line in frame 8 instead of popping off, and the smoke fades to empty by frame 12.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-06T10:10:16.443Z",
+  "critic": "opus",
+  "fxHash": "6f46d751f76485f4c8e30dfa31cca91c8cf66c99f8b5a3e48cf5d146310ca9a7",
+  "key": {
+    "id": "muzzle/cannon",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/cannon",
+    "fixes": [
+      {
+        "change": "Make the spark jet dense and directional along the barrel axis with varied lengths; frames 2-3 show only about 6 short streaks.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Stretch the frame 1 flash forward along the barrel as a cone with a short secondary side burst instead of a small round blob; physical debris in frames 3-4 are round dots, use chips.",
+        "criterion": "readability",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Frame 1 flash is a small round blob without a forward direction, and the ground glow smears on the light sheet. Sparks are sparse (frames 2-3). Smoke rises, drifts and fades smoothly to empty by frame 12, which is the strongest part.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

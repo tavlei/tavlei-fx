@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:20:56.073Z",
+  "critic": "opus",
+  "fxHash": "06dc77b1a079aabdb5298c09782e7159158bb91b5d3060d9714d2f8861ac2b79",
+  "key": {
+    "id": "slash/flurry",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/flurry",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Fixes landed: the wind arcs are thicker with a dark band and hold on the light sheet f2-7, the crescents are larger, and the smoke f9-12 is scattered clumps instead of a dot grid. f1 still opens with a heavier arc than f2, a small pop. Finisher star f8 lands well.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

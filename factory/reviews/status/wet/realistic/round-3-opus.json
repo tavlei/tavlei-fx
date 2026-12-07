@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:19:54.518Z",
+  "critic": "opus",
+  "fxHash": "17da3e7d87d86fd8c7a7eb3d32a49885073b218a2c44a3d087e10f6a407d3b6b",
+  "key": {
+    "id": "status/wet",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/wet",
+    "fixes": [
+      {
+        "change": "In f2 the pouring sheets continue below the puddle as faint streaks under the ground (grey on light). Kill sheets at the floor plane with a depth fade, or spawn a splash where they land.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "After f1 the drips are a thin, loose column (f3-f11) that does not suggest a body; spread spawn points across a wider body-shaped volume and vary drop size so a wet character reads.",
+        "criterion": "readability",
+        "layer": "linger"
+      },
+      {
+        "change": "f11 throws a symmetric arch of droplets on both sides; make it one-sided and gravity-driven, or remove it.",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "The pour in f1 reads as water falling onto the target, and the puddle highlight is now restrained (f3-f11). The pour sheets pass below the floor in f2, the drip column is thin and unspecific (f3-f11), and f11 adds a symmetric droplet arch.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no hard sprite edges / flat discs",
+        "ok": true
+      },
+      {
+        "check": "no hard intersection with floor (depth fade)",
+        "ok": false
+      },
+      {
+        "check": "no symmetric radial burst",
+        "ok": false
+      },
+      {
+        "check": "primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

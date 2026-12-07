@@ -47,12 +47,12 @@ describe('one-shot placement (pure)', () => {
       const p = placementFor(fx, rig);
       if (fx.taxonomy.lifecycle === 'one_shot' && p.from[0] === 0) changed.push(dir.split(sep).join('/'));
     }
-    // single-anchor one-shots (impacts, explosions, ground effects) play centred; pillar, orb, arc, dash span from to
+    // single-anchor one-shots (impacts, explosions, ground effects, both pillars) play centred; ray, orb, arc, dash span from to
     for (const c of changed) {
       const fx = JSON.parse(readFileSync(join(root, 'effects', c), 'utf8'));
       expect(isSingleAnchor(fx), c).toBe(true);
     }
-    expect(changed).not.toContain('beam/pillar/toon.fx.json');
+    expect(changed).not.toContain('beam/ray/toon.fx.json');
   });
 });
 

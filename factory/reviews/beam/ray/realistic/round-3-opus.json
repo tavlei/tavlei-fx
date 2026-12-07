@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "at": "2026-12-06T11:18:15.482Z",
+  "critic": "opus",
+  "fxHash": "bfc3c858a0c514208ed52ee6a9ad33c956967d0bc289733a821c8cef8eb9ec05",
+  "key": {
+    "id": "beam/ray",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/ray",
+    "fixes": [
+      {
+        "change": "Desaturate the flame sheath around the core toward blackbody with soot; it stays a chain of saturated orange puffs in frames 3-8.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Remove the leftover horizontal orange puff streak lying at the impact in frame 9.",
+        "criterion": "technical",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The core now fades over frame 8, and the lightning element has blue-white arcs around its core (frames 4-8). The fire beam's sheath is still a chain of saturated orange puffs (frames 3-8), and a horizontal orange streak is left behind in frame 9.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

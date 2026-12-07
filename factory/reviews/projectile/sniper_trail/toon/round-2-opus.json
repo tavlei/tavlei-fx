@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:43:28.823Z",
+  "critic": "opus",
+  "fxHash": "d18d7a66df7a92fdd8140065e67e46b97c74eada60fff18ec41e1139bd5abe93",
+  "key": {
+    "id": "projectile/sniper_trail",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/sniper_trail",
+    "fixes": [
+      {
+        "change": "Once the trail decays (frames 8-12) it is a stiff grey segmented rod with square ends and visible band seams, and it reads as a pipe: taper both ends, and break the decaying part into short dashes or lobed puffs that drift and shrink.",
+        "criterion": "style_fidelity",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "No longer built from puffs: frames 2-5 show a thin banded tracer, a star at the muzzle and a smoke burst at the hit, clear on both backgrounds. From frame 7 to 12 it fades into a solid grey stick with square ends and visible segment steps that slowly shortens. The draw-call cost (14 calls) is within the budget check.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

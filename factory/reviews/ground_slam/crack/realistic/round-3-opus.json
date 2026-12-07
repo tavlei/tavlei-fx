@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-06T21:39:20.411Z",
+  "critic": "opus",
+  "fxHash": "62c8760ac4719b888a85c0001f4361e3115790ae00ba7639d435971a737efc92",
+  "key": {
+    "id": "ground_slam/crack",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/crack",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Readability 7: the crack line reads at peak and on light (frames 3-12); value 7: the frame 2 flash is stretched along the crack and is the brightest, and the dust stays below it. Timing 7 and layering 7: about 15 angular chips now burst along the crack in frames 2-4 before the continuous dust sheet rolls out and fades (frames 5-12), but the chips vanish after frame 4 without visibly settling. Style 7: realistic crack decal and dust; technical 7: no pops, smooth fade to frame 12.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

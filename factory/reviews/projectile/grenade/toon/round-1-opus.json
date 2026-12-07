@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "at": "2026-12-06T23:13:57.384Z",
+  "critic": "opus",
+  "fxHash": "c7ba03bd386122ec15da962b5a06b4be2cf329f5b7a8f0270e9c42dc7adab915",
+  "key": {
+    "id": "projectile/grenade",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/grenade",
+    "fixes": [
+      {
+        "change": "Body reads as a bead or eye (round disc with inner crescent, frames 3-7) and as a twin of the cannonball: make it a pineapple/oval body with a lever stub and segment bands, and a fuse spark on top.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "The smoke rope frames 4-10 is a thin mottled tube; use sparse lobed puffs that grow and fade, and add a bounce or roll before the burst.",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Pin flies off frames 1-3, body arcs with smoke trail frames 3-7, star frame 8, lobed fireball and smoke frames 9-12. The body at frames 3-7 is a round bead with an inner crescent, close to the cannonball ball. Light bg fine.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

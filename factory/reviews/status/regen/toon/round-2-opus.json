@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T12:37:54.418Z",
+  "at": "2026-12-06T22:31:12.842Z",
   "critic": "opus",
-  "fxHash": "b59f24db8c9696be395176c2d464fa1701d4dd4d3e8ceec6b197fa59c6b0119b",
+  "fxHash": "84444df6c3ac0ca7dd59b38cc81987313f4811fdaa424a8587098dab345f18b5",
   "key": {
     "id": "status/regen",
     "style": "toon"
@@ -10,32 +10,16 @@
   "model": "opus",
   "result": {
     "effect_id": "status/regen",
-    "fixes": [
-      {
-        "change": "ground ring shrinks in frame 11 and is gone in frame 12, then is back at full size with a bright pulse in frame 1: keep the base ring alive across the wrap (constant or phase-offset) so the loop does not blink",
-        "criterion": "technical",
-        "layer": "ring"
-      },
-      {
-        "change": "rising rings in frames 3, 4 and 8 and the outer halo in frame 2 are blurred (grey smears on light bg): replace blur fade with a hard-edged ring and stepped alpha",
-        "criterion": "style_fidelity",
-        "layer": "ring"
-      },
-      {
-        "change": "many tiny sparks and streaks clutter frames 3-8; cut the count and keep fewer, larger stars/crescents",
-        "criterion": "value_colour",
-        "layer": "sparks"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6.7,
-    "notes": "A green ground ring with rings rising off it and star/crescent sparks reads as a heal-over-time aura, outlined on light bg, in one green with a pale-green accent. Rising rings (3, 4, 8) and the frame-2 halo are soft blurs, not toon bands. The base ring disappears at frame 12 and pops back at frame 1, so the loop blinks.",
+    "mean": 7.2,
+    "notes": "Round-1 fixes landed: the frame-2 onset halo is now a hard green band with a dark outline, and the base ring keeps a crisp outline as it fades at 11 on light. Ring pulses (1, 6, 10), rising rings (3, 7, 8) and sparks read as a heal overlay on both backgrounds. Minor: a few near-black stars on light (4, 5, 10) and many mixed small shapes (stars, crescents, streaks, dots).",
     "round": 2,
     "scores": {
       "layering_richness": 7,
-      "readability": 7,
-      "style_fidelity": 6,
-      "technical": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
       "timing_weight": 7,
       "value_colour": 7
     },
@@ -47,7 +31,7 @@
       },
       {
         "check": "hard edges",
-        "ok": false
+        "ok": true
       },
       {
         "check": "smoke is alpha and flat-banded",
@@ -60,17 +44,9 @@
       {
         "check": "scale pop present",
         "ok": true
-      },
-      {
-        "check": "intensity tier fits gameplay impact",
-        "ok": true
-      },
-      {
-        "check": "desaturate audit: primary still brightest",
-        "ok": true
       }
     ],
-    "verdict": "revise"
+    "verdict": "pass"
   },
   "round": 2
 }

@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "at": "2026-12-05T03:39:23.986Z",
+  "at": "2026-12-06T23:08:36.014Z",
   "critic": "opus",
-  "fxHash": "f8ccef5dad2d54212003b3b87ed992b45240956a4d8c4fb3bf960775f7248c50",
+  "fxHash": "7186495bb05ddf8ce64a474df4a28337bb92796777ebcbb16356b68b9f01fa13",
   "key": {
     "id": "status/chill",
     "style": "toon"
@@ -10,34 +10,18 @@
   "model": "opus",
   "result": {
     "effect_id": "status/chill",
-    "fixes": [
-      {
-        "change": "The large onset ring is full in frame 2 and gone in frame 3; fade or shrink it over 2 frames. Floor rings appear and vanish between frames (5 small ring, 7 detached ring, 12 none); keep one ring alive across the loop.",
-        "criterion": "technical",
-        "layer": "anticipation"
-      },
-      {
-        "change": "Floor rings have soft feathered edges (frames 3-11); use a hard alpha-clip edge.",
-        "criterion": "style_fidelity",
-        "layer": "ring"
-      },
-      {
-        "change": "Dark blue puffs dominate the loop (frames 5-12) and bury the white frost sparks; lighten the outer puff band or shrink it so the light cyan and white read as the focus.",
-        "criterion": "value_colour",
-        "layer": "core"
-      }
-    ],
+    "fixes": [],
     "light_bg_ok": true,
-    "mean": 6,
-    "notes": "Ice palette and lobed puffs with star sparkles read as chill, but the onset ring pops out between frames 2 and 3 and the floor rings flicker in and out (frames 5, 7, 12). Floor rings have feathered soft edges (frames 3-11), and dark navy puffs swamp the light frost layers through frames 5-12. The cluster shape jumps between frames 11 and 12.",
+    "mean": 7.3,
+    "notes": "Round-2 fix landed: the rim shards now stand as a steady ring from 4 to 11, each growing in over about 2 frames, and they thin out only in the outro (11-12). Outlined hex snowflakes, puffs and the shard ring read as ice on both backgrounds; the frame-3 outer ring is still a pale ghost on light.",
     "round": 3,
     "scores": {
-      "layering_richness": 7,
-      "readability": 6,
-      "style_fidelity": 6,
-      "technical": 5,
-      "timing_weight": 6,
-      "value_colour": 6
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
     },
     "style": "toon",
     "style_checks": [
@@ -47,7 +31,7 @@
       },
       {
         "check": "hard edges",
-        "ok": false
+        "ok": true
       },
       {
         "check": "smoke is alpha and flat-banded",
@@ -62,7 +46,7 @@
         "ok": true
       }
     ],
-    "verdict": "escalate"
+    "verdict": "pass"
   },
   "round": 3
 }

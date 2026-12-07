@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "at": "2026-12-06T22:04:34.067Z",
+  "critic": "opus",
+  "fxHash": "d716f9831183a675a1457497f73c290797b2ffcbd1a81356d686dd6466588e57",
+  "key": {
+    "id": "status/wet",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/wet",
+    "fixes": [
+      {
+        "change": "The apply splash has a straight box-shaped base (f1) and turns into a flat horizontal plate (f2); remove the planar disc and erode the crown base so the burst reads as water hitting the target, not a tray.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "On the light sheet the puddle is a grey smudge (f3-f12); give it a blue-tinted wet sheen with a small specular highlight and darker edge instead of a grey alpha blur.",
+        "criterion": "value_colour",
+        "layer": "decal"
+      },
+      {
+        "change": "The drip column (f3-f11) mixes tapered streaks with round dots and hangs as a static cloud; make every drip a tapered streak that accelerates down into the puddle, with fewer but heavier drops.",
+        "criterion": "style_fidelity",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Apply burst (f1-f2) then a steady drip into a puddle (f3-f11) reads as a wet status. The burst has a box base in f1 and a flat plate in f2, the drips include round dots, and the puddle is a grey smudge on the light sheet (f3-f12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no hard sprite edges / flat discs",
+        "ok": false
+      },
+      {
+        "check": "light bg: no grey smudges",
+        "ok": false
+      },
+      {
+        "check": "no round-dot elements",
+        "ok": false
+      },
+      {
+        "check": "primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

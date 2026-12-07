@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-07T02:14:52.225Z",
+  "critic": "opus",
+  "fxHash": "df67f4a4c1a64bc5066b14d3fe084d2d09af33c427c982115792ed64732dde7d",
+  "key": {
+    "id": "weather/snow",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/snow",
+    "fixes": [
+      {
+        "change": "Flakes are saturated mid-blue hard-edged discs; make them near-white with only a faint cold tint, soft irregular edges, and fewer of them at full size.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "On light the flakes read as blue water bubbles with dark outlines; drop the outline ring, let light-bg flakes be white with a soft shadow.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Depth is flat: nearly all flakes share size and sharpness; add a few large defocused near flakes and many tiny faint far ones.",
+        "criterion": "layering_richness",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "The field now fills the whole frame and the gusts are gentle streaks instead of on-off sheets (frames 4-6, 9). But every flake is a saturated blue disc with a hard rim, reading as bubbles or hail, not snow (frames 1, 7, 12), and on light they become blue outlined bubbles (frames 1, 6, 11). Sizes and sharpness barely vary, so there is little depth (frames 2, 8); the perf budget check passes.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 4,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 4
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

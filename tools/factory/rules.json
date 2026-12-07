@@ -16,7 +16,15 @@
       "gridIouMin": 0.5,
       "coverageRatioMin": 0.5,
       "histDistanceMax": 0.5,
-      "note": "guess: started from the parity aggregate test thresholds, no calibrated value exists"
+      "note": "guess: started from the parity aggregate test thresholds, no calibrated value exists",
+      "stochastic": {
+        "loopGridIouMax": 0.5,
+        "ratioMax": 1.5,
+        "floor": 0.02,
+        "grid": 4,
+        "minPairs": 2,
+        "note": "All guesses (Claude, 07.12), not set by the owner. Used only when the thresholds above fail. A loop is stochastic when the median gridIou of consecutive in-loop frames is below loopGridIouMax (random flakes: ash, snow, rain). It then passes when the seam's coverage, brightness-histogram and coarse grid x grid density differences are each <= ratioMax x the median in-loop frame-to-frame difference + floor: no pop at the seam (tools/factory/src/checks/seam.ts)."
+      }
     },
     "boundsMarginPx": 2,
     "silhouetteLightRatio": 0.5,
@@ -28,8 +36,9 @@
     "source": "guess (Claude, 06.12): nobody set these numbers; the owner may change them",
     "S": { "minMean": 7.3, "minEach": 7 },
     "B": { "minMean": 6.0 },
+    "approvedA": { "minMean": 6.5, "status": "guess", "source": "guess (Claude, 06.12): owner approved all escalated effects and asked to spread them over the tiers; the thresholds are not his" },
     "hiddenByDefault": ["C"],
-    "note": "S: mean >= 7.3 (owner 06.12: more S) and no criterion below 7. A: the critic pass rule above (criticPasses). B: not A, mean >= 6.0; escalated and failed effects ship marked B. C: mean below 6.0, hidden by default. No Opus review: unrated."
+    "note": "S: mean >= 7.3 (owner 06.12: more S) and no criterion below 7. A: the critic pass rule above (criticPasses). B: not A, mean >= 6.0; failed effects and escalated ones the owner has not approved ship marked B. Owner-approved escalated effects (yes in picks/escalated.yaml at the current hash) are not capped: S if mean >= 7.3 and no criterion below 7, A if mean >= approvedA.minMean (6.5), B if mean >= 6.0, else C. C: mean below 6.0, hidden by default. No Opus review: unrated."
   },
   "filterRetryMax": 5,
   "filterRetryMaxSource": "guess (Claude, 06.12): Jev/local rejects per Opus round before the job goes to Opus anyway"
