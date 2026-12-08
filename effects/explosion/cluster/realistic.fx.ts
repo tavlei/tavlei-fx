@@ -5,8 +5,8 @@
 // (procedural fireball_burst flipbook ramped to blackbody) with warped, noise-eroded flame bits and white-hot knots
 // inside it for the first half second; the bigger bomblets throw a second, upturned lobe. Spark streaks in uneven jets
 // and rock chips are thrown up, fall, skip and settle; a low dust skirt rolls out. Hold and linger: each pop leaves a
-// dark soot plume and two lighter plume clips (smoke_plume flipbook) that climb, shear downwind and merge into one
-// ragged bank, then break up and thin away over seconds; embers drift in it; a noise-eroded scorch stays under
+// lit plume clip (smoke_plume flipbook; the bigger pops add a darker one) that climbs, shears downwind and merges into
+// one bank, then break up and thin away over seconds; embers drift in it; a noise-eroded scorch stays under
 // each pop. Heat haze: one large subtle quad over the area. Physical swaps the fireball for a tan dust blast with metal
 // sparks. Elevated rig view, so the scatter reads as an area. Numbers are art, tuned by eye on the renders.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -28,7 +28,7 @@ const FIRE_RAMP: Gradient = g([[0, '#100a08', 1], [0.08, '#2a140e', 1], [0.16, '
 /** Burst clip brightness -> desaturated blackbody: soot, deep red-brown, orange, pale yellow, white-yellow. */
 const BLACKBODY: Gradient = g([[0, '#1c1816', 1], [0.12, '#2e2622', 1], [0.25, '#5a3220', 1], [0.4, '#a85a26', 1], [0.58, '#e8a056', 1], [0.75, '#fce0a4', 1], [0.9, '#fff6e4', 1]]);
 /** Plume brightness -> warm soot greys, a little lighter on the lit top. */
-const SOOT: Gradient = g([[0, '#1c1918', 1], [0.35, '#332e2b', 1], [0.6, '#4e4844', 1], [0.85, '#726a64', 1], [1, '#8e867e', 1]]);
+const SOOT: Gradient = g([[0, '#141210', 1], [0.3, '#2a2522', 1], [0.55, '#4e4742', 1], [0.8, '#867c74', 1], [1, '#b0a69c', 1]]);
 /** Dust bits, noise -> tan-brown dust: shadowed folds, sunlit tops. */
 const DUST_RAMP: Gradient = g([[0, '#3e3228', 1], [0.35, '#5c4a3a', 1], [0.6, '#7e6650', 1], [0.85, '#9c8266', 1], [1, '#b0967a', 1]]);
 
@@ -57,8 +57,8 @@ const look = (p: Palette, el: 'fire' | 'physical'): Record<string, Gradient> => 
       ? g([[0, '#3a3430', 1], [0.6, '#4a3a30', 1], [0.9, '#8a3a18', 1], [1, p[2], 1]])
       : g([[0, '#3a3634', 1], [0.8, '#4a4644', 1], [1, '#8a7a6a', 1]]),
     scorch: fire
-      ? g([[0, '#14100e', 0], [0.02, '#14100e', 0.9], [0.8, '#1a1412', 0.75], [1, '#1a1412', 0]])
-      : g([[0, '#221c18', 0], [0.02, '#221c18', 0.8], [0.8, '#2a221c', 0.65], [1, '#2a221c', 0]]),
+      ? g([[0, '#1a1412', 0], [0.02, '#1a1412', 0.6], [0.8, '#1a1412', 0.5], [1, '#1a1412', 0]])
+      : g([[0, '#2a221c', 0], [0.02, '#2a221c', 0.6], [0.8, '#2a221c', 0.5], [1, '#2a221c', 0]]),
     // Dust skirt (dust material ramps the colour): grey for fire, tan for physical.
     skirt: fire
       ? g([[0, '#a8a098', 0], [0.1, '#a8a098', 0.5], [0.6, '#a8a098', 0.25], [1, '#a8a098', 0]])
@@ -66,11 +66,11 @@ const look = (p: Palette, el: 'fire' | 'physical'): Record<string, Gradient> => 
     // Plume (flipbook; the material ramps its brightness to soot greys): thickens fast, thins slowly to nothing.
     // Physical tints it warm, so it reads as brown dust.
     plume: fire
-      ? g([[0, '#e4e0dc', 0], [0.08, '#e4e0dc', 0.9], [0.45, '#e4e0dc', 0.78], [0.8, '#e4e0dc', 0.4], [1, '#e4e0dc', 0]])
-      : g([[0, '#f2e8dc', 0], [0.08, '#f2e8dc', 0.9], [0.45, '#f2e8dc', 0.75], [0.8, '#f2e8dc', 0.38], [1, '#f2e8dc', 0]]),
-    soot: fire
-      ? g([[0, '#a09890', 0], [0.06, '#a09890', 0.95], [0.5, '#a09890', 0.75], [1, '#a09890', 0]])
-      : g([[0, '#b0a490', 0], [0.06, '#b0a490', 0.95], [0.5, '#b0a490', 0.7], [1, '#b0a490', 0]]),
+      ? g([[0, '#e4e0dc', 0], [0.08, '#e4e0dc', 0.9], [0.4, '#e4e0dc', 0.75], [0.72, '#e4e0dc', 0.35], [1, '#e4e0dc', 0]])
+      : g([[0, '#f2e8dc', 0], [0.08, '#f2e8dc', 0.9], [0.4, '#f2e8dc', 0.72], [0.72, '#f2e8dc', 0.33], [1, '#f2e8dc', 0]]),
+    plume_dark: fire
+      ? g([[0, '#8e8884', 0], [0.06, '#8e8884', 0.9], [0.5, '#8e8884', 0.72], [0.8, '#8e8884', 0.35], [1, '#8e8884', 0]])
+      : g([[0, '#a09482', 0], [0.06, '#a09482', 0.9], [0.5, '#a09482', 0.7], [0.8, '#a09482', 0.33], [1, '#a09482', 0]]),
     // Fireball (flipbook; the material ramps its brightness to blackbody): plays the whole burst to soot once.
     burst: only(fire, g([[0, '#ffffff', 1], [0.7, '#ffffff', 0.95], [1, '#ffffff', 0]])),
     // Physical: the same burst clip ramped to tan dust.
@@ -111,7 +111,7 @@ const jet = (id: string, per: number, v: Vec3, spread: [number, number]): Emitte
 const popLayers: Emitter[] = [
   // Scorch: a noise-eroded dark burn under each pop, laid at once and staying to the end.
   pop('scorch', 1, {
-    lifetime: [3.3, 3.5], speed: 0, size: [1.05, 1.3], rotation: [0, 360], shape: { type: 'point' },
+    lifetime: [3.3, 3.5], speed: 0, size: [1.0, 1.3], rotation: [0, 360], shape: { type: 'point' },
     sizeOverLifetime: [[0, 0.45], [0.04, 1], [1, 1.04]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'scorch', order: -2 },
   }),
@@ -121,19 +121,19 @@ const popLayers: Emitter[] = [
     velocity: [0.1, 0.1, 0], collision: { plane: 'ground', bounce: 0, dampen: 0.3, lifetimeLoss: 0 },
     sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.45]], render: bit('soft_circle', 'dust', -2),
   }),
-  // Smoke: each pop leaves two plume clips (born a beat apart, sizes and turns varied) that climb, shear downwind
-  // (+x) and merge with the neighbours into one ragged bank; they thin and break up over seconds, never pop off.
-  pop('plume', 2, {
-    lifetime: [2.5, 3.2], speed: [0.05, 0.2], size: [1.0, 1.9], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.25 },
-    velocity: [0.1, 0.5, 0], bursts: [{ time: 0.1, count: 1 }, { time: 0.32, count: 1 }],
-    sizeOverLifetime: [[0, 0.55], [0.3, 1], [1, 1.35]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 0.85, startFrame: [0, 10] },
+  // Smoke: each pop leaves one big plume clip (random start frame, size and lean) that climbs, shears downwind (+x)
+  // and merges with its neighbours into one bank; lit crowns, dark undersides, noise-eroded and depth-faded edges.
+  pop('plume', 1, {
+    lifetime: [2.6, 3.2], speed: [0.05, 0.2], size: [1.7, 2.2], rotation: [-20, 20], shape: { type: 'sphere', radius: 0.2 },
+    velocity: [0.04, 0.5, 0], bursts: [{ time: 0.12, count: 1 }],
+    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.3]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 0.65, startFrame: [0, 8] },
     render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
   }),
-  // Soot: a darker, smaller plume born out of the fire first, so the bank has a dark heart under lighter billows.
-  pop('soot', 1, {
-    lifetime: [1.9, 2.4], speed: [0.05, 0.15], size: [0.9, 1.5], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.1 },
-    velocity: [0.12, 0.45, 0], bursts: [{ time: 0.05, count: 1 }],
-    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.3]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 0.85, startFrame: [0, 10] },
+  // Dark column: the bigger pops also push up a denser, darker soot plume, so the bank's value varies per column.
+  pop('plume_dark', 1, {
+    lifetime: [2.3, 2.8], speed: [0.05, 0.15], size: [1.8, 2.3], rotation: [-20, 20], shape: { type: 'sphere', radius: 0.15 },
+    velocity: [0.02, 0.6, 0], bursts: [{ time: 0.25, count: 1 }],
+    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.25]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 0.6, startFrame: [3, 10] },
     render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
   }),
   // Fireball: one turbulent burst clip per pop (white-yellow heart, orange body, soot rim, rolling into smoke),
@@ -186,7 +186,8 @@ const popLayers: Emitter[] = [
   }),
 ];
 
-const POP = popLayers.filter((e) => e.id !== 'burst_b').map((e) => ({ trigger: 'death' as const, emitter: e.id }));
+const BIG_ONLY = ['burst_b', 'plume_dark'];
+const POP = popLayers.filter((e) => !BIG_ONLY.includes(e.id)).map((e) => ({ trigger: 'death' as const, emitter: e.id }));
 const BIG_POP = popLayers.map((e) => ({ trigger: 'death' as const, emitter: e.id }));
 
 const kick: Emitter[] = [
@@ -261,15 +262,12 @@ export default defineEffect({
       { node: 'soft', distance: 0.3 },
     ] },
     burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
-    // Plume: the clip's top-lit brightness picks soot greys (dark undersides, light crowns); noise erodes the edges as it
-    // thins so neighbouring plumes tear into one bank instead of stamped puffs.
+    // Plume: the clip's top-lit brightness picks soot greys (dark undersides, light crowns); the clip's own turbulent
+    // alpha and a deep depth fade carry the edges (a noise dissolve here left light flecks on the light background).
     plume: { nodes: [
       { node: 'flipbook', blend: true },
-      { node: 'distortion', strength: 0.05, scale: 0.6, scroll: [0.03, 0.08] },
-      { node: 'noise', scale: 0.35, scroll: [0.02, 0.05], octaves: 3, seed: 13 },
       { node: 'ramp', input: 'luma', gradient: SOOT },
-      { node: 'dissolve', from: 0, to: 0.35, edge: 0.3, edgeColor: '#3a3430' },
-      { node: 'soft', distance: 0.5 },
+      { node: 'soft', distance: 0.9 },
     ] },
     // Dust bits: the shipped cannonball cloud (strong warp, fine 3-octave noise eroding the edges), ramped on the noise
     // to shadowed folds and lit tan curls.
@@ -280,12 +278,9 @@ export default defineEffect({
       { node: 'dissolve', from: 0.02, to: 0.22, edge: 0.35, edgeColor: '#9c8266' },
       { node: 'soft', distance: 0.4 },
     ] },
-    // Scorch: a dark burn whose rim is eaten by noise into an irregular blot.
+    // Scorch: flat soot on the ground, warped into an irregular blot (no dissolve, so no light flecks) and no depth fade (it lies on the ground plane it would fade against).
     scorch: { nodes: [
-      { node: 'distortion', strength: 0.12, scale: 0.7, scroll: [0, 0] },
-      { node: 'noise', scale: 0.5, scroll: [0, 0], octaves: 3, seed: 23 },
-      { node: 'dissolve', from: 0.12, to: 0.3, edge: 0.2, edgeColor: '#2a1a12' },
-      { node: 'soft', distance: 0.2 },
+      { node: 'distortion', strength: 0.15, scale: 0.8, scroll: [0, 0] },
     ] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.006, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
   },
