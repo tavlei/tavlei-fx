@@ -1,11 +1,12 @@
 // celebration/coin_shower, toon (neutral; damage tier): a fountain of gold coins at the ground. Anticipation: a gold
 // bulb swells at the spout. Pop: a white four-point flash over a dark amber backing star, a fat silver ring snaps out,
-// silver spark streaks shoot up, and coins fountain up one after another, fanned wide. Each coin is three flat bands
-// (dark amber outline, light gold rim, saturated gold face), scale-pops at birth, arcs under gravity, bounces on the
-// ground (y = 0) and pops away into a white sparkle over a dark backing star, coin by coin. Most coins flash a white
-// glint near the top of their arc. Coins are fixed in the source (seeded jitter), so the bands of one coin share one
-// path. Neutral element: the silver accents use the neutral ramp; the coins stay gold (a coin is gold). Numbers are
-// art, tuned by eye on the factory renders; none is a target.
+// outlined silver streaks shoot up in spurts, and coins fountain up in mirrored pairs, fanned wide. Each coin is three
+// flat bands (dark amber outline, light gold rim, saturated gold face), flips in stepped cel poses (face, tilted,
+// edge-on), scale-pops at birth, arcs under gravity, bounces on the ground (y = 0) and pops away into a white sparkle
+// over a dark backing star, coin by coin. Most coins flash a white glint near the top of their arc. Coins are fixed in
+// the source (seeded jitter), so the bands of one coin share one path. Neutral element: the silver accents use the
+// neutral ramp; the coins stay gold (a coin is gold). Numbers are art, tuned by eye on the factory renders; none is a
+// target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -41,26 +42,72 @@ const rnd = (a: number, b: number) => {
   return a + (b - a) * (s / 2147483648);
 };
 
-type Coin = { id: string; birth: number; v: V3; death: number; size: number; glint: number | null };
-/** The fountain: coins leave the spout in left/right pairs over 0.48 s after the pop, fanned out (a golden-ratio walk
- * over the fan width, so neighbours in time land apart; each pair mirrored, so the fan stays centred), the later ones
- * lower, so the early coins fall at the sides while the late ones still rise in the middle. */
-const COUNT = 24;
-const COINS: Coin[] = Array.from({ length: COUNT }, (_, i) => {
-  const j = Math.floor(i / 2);
-  const side = (i % 2 ? 1 : -1) * (0.15 + 0.85 * ((j * 0.618034 + 0.3) % 1)); // -1..1 across the fan
-  const late = j / (COUNT / 2 - 1);
-  return {
-    id: `coin_${i}`,
-    birth: late * 0.48 + (i % 2) * 0.02,
-    v: [side * rnd(1.35, 1.55), rnd(7.2, 8.2) - late * 1.6, rnd(-0.9, 0.9)] as V3,
-    death: 1.3 + (((i * 7) % COUNT) / COUNT) * 0.28,
-    size: rnd(0.25, 0.3),
-    glint: i % 3 !== 1 ? rnd(0.2, 0.32) : null,
-  };
-});
+type Coin = { id: string; birth: number; v: V3; death: number; size: number; glint: number | null; spin: number | null };
+/** The fountain: coins leave the spout in left/right pairs over 0.6 s after the pop, fanned out (a golden-ratio walk
+ * over the fan width, so neighbours in time land apart). Each pair is mirrored (same speed, opposite side), so the
+ * spread stays centred on the anchor; the later pairs go lower, so the early coins fall at the sides while the late
+ * ones still rise in the middle. */
+const PAIRS = 8;
+const COINS: Coin[] = [];
+for (let j = 0; j < PAIRS; j++) {
+  const late = j / (PAIRS - 1);
+  const side = 0.2 + 0.8 * ((j * 0.618034 + 0.3) % 1);
+  const vx = side * 1.45;
+  const vy = rnd(7.9, 8.6) - late * 2.1;
+  for (const dir of [-1, 1]) {
+    const i = COINS.length;
+    COINS.push({
+      id: `coin_${i}`,
+      birth: late * 0.6 + (dir > 0 ? 0.04 : 0),
+      v: [dir * vx, vy, rnd(-0.9, 0.9)],
+      death: 1.3 + (((i * 7) % (PAIRS * 2)) / (PAIRS * 2)) * 0.28,
+      size: rnd(0.24, 0.34),
+      glint: i % 3 !== 1 ? rnd(0.2, 0.32) : null,
+      // One coin of each pair flips (each flipping coin costs three mesh batches on the web), the other shows its face.
+      spin: (j + (dir > 0 ? 1 : 0)) % 2 === 0 && j < PAIRS - 1 ? rnd(0, 5) : null,
+    });
+  }
+}
+const COUNT = COINS.length;
 // Pop-away times (after the pop, set above): staggered over frames 10 and 11 (absolute t 1.44..1.72), shuffled against
 // launch order, so the last sparkle is gone before the last frame.
+
+/** Coin flip, stepped like a cel cycle: face (held two steps), tilted, edge-on, tilted, one pose per `FLIP_STEP` s, out
+ * of step per coin (`spin`). The step does not divide the 1/6 s frame spacing, so no coin blinks on alternate frames. */
+const FLIP_STEP = 0.06;
+const POSES = ['face', 'face', 'tilt', 'edge', 'tilt'] as const;
+type Pose = (typeof POSES)[number];
+const TILT = { tilt: 52, edge: 76 } as const;
+
+/** Piecewise-linear curve value at `u`. */
+function at(curve: [number, number][], u: number): number {
+  for (let i = 1; i < curve.length; i++) {
+    const [u0, v0] = curve[i - 1]!;
+    const [u1, v1] = curve[i]!;
+    if (u <= u1) return u1 === u0 ? v1 : v0 + ((v1 - v0) * (u - u0)) / (u1 - u0);
+  }
+  return curve[curve.length - 1]![1];
+}
+/** `base` while the coin shows `pose`, 0 otherwise, with hard steps (a 0.001 ramp) at each pose change. */
+function poseCurve(base: [number, number][], life: number, spin: number, pose: Pose): [number, number][] {
+  const cuts = [0];
+  for (let k = Math.floor(spin) + 1; ; k++) {
+    const u = ((k - spin) * FLIP_STEP) / life;
+    if (u >= 1) break;
+    cuts.push(u);
+  }
+  cuts.push(1);
+  const out: [number, number][] = [];
+  for (let i = 0; i + 1 < cuts.length; i++) {
+    const a = cuts[i]!;
+    const b = cuts[i + 1]!;
+    const show = POSES[(Math.floor(spin) + i) % POSES.length] === pose;
+    const end = b === 1 ? 1 : Math.max(a, b - 0.001);
+    const inner = base.filter(([u]) => u > a && u < end).map(([u]) => u);
+    for (const u of [a, ...inner, end]) out.push([u, show ? at(base, u) : 0]);
+  }
+  return out;
+}
 
 function coin(c: Coin): Emitter[] {
   const life = c.death - c.birth;
@@ -70,13 +117,26 @@ function coin(c: Coin): Emitter[] {
   // Scale pop at birth (0.4 -> 1.35 -> 1 over ~0.1 s), hold, then a last swell and snap to nothing.
   const p = (sec: number) => Math.min(sec / life, 0.99);
   const size: [number, number][] = [[0, 0.4], [p(0.05), 1.35], [p(0.11), 1], [0.93, 1], [0.965, 1.15], [1, 0]];
+  const spin = c.spin;
+  const pose = (q: Pose) => (spin === null ? size : poseCurve(size, life, spin, q));
+  // A tilted pose: flat quads turned about x, drawn as concentric ellipses: outline and rim when tilted, one saturated
+  // band edge-on.
+  const tilted = (q: 'tilt' | 'edge') => {
+    const look = { rotation3d: [TILT[q], 0, 0] as V3, sizeOverLifetime: pose(q) };
+    const flat = { mode: 'mesh' as const, mesh: { procedural: 'quad' as const }, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const };
+    const bands: [string, string, number][] = q === 'tilt' ? [['outline', GOLD[0], 1], ['rim', GOLD[2], 0.78]] : [['edge', GOLD[1], 1]];
+    return bands.map(([name, col, k]) =>
+      em({ id: `${c.id}_${q}_${name}`, ...fly, ...look, size: c.size * k, colorOverLifetime: bandsAt([[0, col, 1]]), render: flat }));
+  };
+  const facePose = pose('face');
   const out: Emitter[] = [
-    em({ id: `${c.id}_outline`, ...fly, size: c.size, colorOverLifetime: bandsAt([[0, GOLD[0], 1]]), sizeOverLifetime: size, render: sprite('disc') }),
-    em({ id: `${c.id}_rim`, ...fly, size: c.size * 0.8, colorOverLifetime: bandsAt([[0, GOLD[2], 1]]), sizeOverLifetime: size, render: sprite('disc') }),
+    em({ id: `${c.id}_outline`, ...fly, size: c.size, colorOverLifetime: bandsAt([[0, GOLD[0], 1]]), sizeOverLifetime: facePose, render: sprite('disc') }),
+    em({ id: `${c.id}_rim`, ...fly, size: c.size * 0.8, colorOverLifetime: bandsAt([[0, GOLD[2], 1]]), sizeOverLifetime: facePose, render: sprite('disc') }),
     em({
-      id: `${c.id}_face`, ...fly, size: c.size * 0.56, colorOverLifetime: bandsAt([[0, GOLD[1], 1]]), sizeOverLifetime: size, render: sprite('disc'),
+      id: `${c.id}_face`, ...fly, size: c.size * 0.56, colorOverLifetime: bandsAt([[0, GOLD[1], 1]]), sizeOverLifetime: facePose, render: sprite('disc'),
       subEmitters: [{ trigger: 'death', emitter: 'sparkle_back' }, { trigger: 'death', emitter: 'sparkle' }],
     }),
+    ...(spin === null ? [] : [...tilted('tilt'), ...tilted('edge')]),
   ];
   if (c.glint !== null) {
     // Glint: a white four-point star over a dark amber backing star pops on the coin near the top of its arc.
@@ -89,6 +149,21 @@ function coin(c: Coin): Emitter[] {
   }
   return out;
 }
+
+/** Spout streaks: fixed paths (so each white streak has its own dark amber backing on the same path, reading on both
+ * backgrounds), fanned up, shot in spurts with the coin pairs. */
+const STREAKS = [-26, -15, -6, 4, 12, 21, 30].map((deg, i) => ({ deg, speed: 8.4 - Math.abs(deg) * 0.05, spurts: [0, ...[0.17, 0.34, 0.5].filter((_, k) => (i + k) % 2 === 0)] }));
+const streaks: Emitter[] = STREAKS.flatMap((st, i) => {
+  const r = (st.deg * Math.PI) / 180;
+  const base = {
+    phase: 'impact' as const, lifetime: 0.26, bursts: st.spurts.map((time) => ({ time, count: 1 })), maxParticles: 3,
+    velocity: [Math.sin(r) * st.speed, Math.cos(r) * st.speed, 0] as V3, gravity: 6, sizeOverLifetime: [[0, 1], [0.6, 0.85], [1, 0]] as [number, number][],
+  };
+  return [
+    em({ id: `streak_${i}_back`, ...base, size: 0.2, colorOverLifetime: bandsAt([[0, GOLD[0], 1]]), render: sprite('streak', 0.05) }),
+    em({ id: `streak_${i}`, ...base, size: 0.13, colorOverLifetime: bandsAt([[0, N[4], 1], [0.55, N[3], 1]]), render: sprite('streak', 0.05) }),
+  ];
+});
 
 // Draw order is emitter order (one order): bulb, ring, coins, sparks, flash on top.
 const emitters: Emitter[] = [
@@ -126,14 +201,8 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.6], [0.3, 1.2], [1, 0]],
     render: sprite('star'),
   }),
-  // Spout sparks: silver streaks shot up with the coins in a few spurts, each gone before its coins top out.
-  em({
-    id: 'pop_sparks', phase: 'impact', lifetime: [0.22, 0.3], size: [0.1, 0.13], maxParticles: 20, bursts: [{ time: 0, count: 8 }, { time: 0.14, count: 3 }, { time: 0.28, count: 3 }, { time: 0.42, count: 2 }],
-    speed: [1, 2.4], shape: { type: 'sphere', radius: 0.05 }, velocity: [0, 7, 0], gravity: 6,
-    colorOverLifetime: bandsAt([[0, N[4], 1], [0.55, N[3], 1]]),
-    sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0]],
-    render: sprite('streak', 0.05),
-  }),
+  // Spout streaks: silver streaks shot up with the coins in a few spurts, each gone before its coins top out.
+  ...streaks,
   // Pop flash: a white four-point star over a dark amber backing star, popped past full size, gone first.
   em({
     id: 'flash_back', phase: 'impact', lifetime: 0.16, size: 0.95,
@@ -152,7 +221,7 @@ const emitters: Emitter[] = [
 export default defineEffect({
   id: 'celebration/coin_shower',
   style: 'toon',
-  taxonomy: { role: 'celebration', attach: ['point'], lifecycle: 'one_shot', intensity: 'damage', perf: 'mobile' },
+  taxonomy: { role: 'celebration', attach: ['point'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
   duration: END,
   seed: 1,
   phases: [
