@@ -152,12 +152,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: celebration/balloons
       style: toon
     renderedHash: e2bb9ba0983ea9cf35f5b08b3c6bf44acd0fa12d9ae515ebe35d8d2c700922fe
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: passed
   - cells:
       - celebration/coin_shower:neutral:toon:damage
     checks:

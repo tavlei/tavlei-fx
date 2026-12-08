@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T20:14:01.710Z",
+  "critic": "opus",
+  "fxHash": "e2bb9ba0983ea9cf35f5b08b3c6bf44acd0fa12d9ae515ebe35d8d2c700922fe",
+  "key": {
+    "id": "celebration/balloons",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "celebration/balloons",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Clear toon read: the anticipation dot (1) gives way to a squashed scale pop with a ring and star flash (2), then a pink-dominant, gold-accent cluster with hard outlines and banded highlights floats from frame 3 to 8 and pops in a stagger (9-11), ending on empty (12). The weakest part is the pops (9-11): each is only a flat grey ring and a small white burst, with no shreds or confetti, so the payoff is thin for a celebration, and frames 3-8 barely change. On the light background the pop rings and their spark ticks almost vanish (9-11), though the balloons stay fully readable.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer; n/a)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
