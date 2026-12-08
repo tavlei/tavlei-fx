@@ -1,14 +1,16 @@
 // explosion/demolition, realistic (game_changer; fire and earth): a row of five demolition charges blows left to right
 // in a quick ripple, then a heavy dust cloud rolls out low along the ground and settles. Anticipation: hot fuse glints
 // run into the charges. Peak, per charge: a few white-hot shards for one or two
-// frames, a ragged additive hot core, a turbulent fireball (overlapping warped, noise-eroded bits whose dense middles burn
-// white-yellow, bodies orange and eroded rims soot), a hard dark jet of rubble punched straight up, angular chunks
-// (textures/procedural/rock_chips.png) and hot sparks flung out that arc down under gravity and skip on the ground. Then
-// the weight: each charge feeds a low rolling dust bank that billows out and sideways, rises a little, slows and sinks
-// back to the ground, and a smoke column that climbs, decelerates and hangs for seconds; the dust outlives the fire.
-// Residue: a scorch per charge (fire) or torn cracks (earth, textures/procedural/ground_crack_b.png). Fire keeps big hot
-// fireballs, heat haze, embers and grey-brown concrete dust under dark soot; earth gets smaller, dirtier fireballs, more
-// rock and grit, and sandy tan dust. No atlas, no ring. Numbers are art, tuned by eye on the renders; none is a target.
+// frames, a ragged additive hot core, two turbulent fireball clips (procedural textures/procedural/fireball_burst.png,
+// kept white; its brightness picks a blackbody ramp: white-yellow pockets, orange, red-brown body, soot rims), a hard
+// dark jet of rubble punched straight up, angular chunks (textures/procedural/rock_chips.png) and hot sparks flung out
+// that arc down under gravity and skip on the ground. Then the weight: lit smoke-plume clips (procedural
+// textures/procedural/smoke_plume.png, lit from the top, fold detail, breaking up as they end; luma to a soot or dust
+// ramp, soft against the ground): a low dust bank rolling out from each charge, and per charge smoke columns of varied
+// size, life and rise that climb, decelerate and merge into one irregular mass; the smoke outlives the fire. Residue: a
+// scorch per charge (fire) or torn cracks (earth, textures/procedural/ground_crack_b.png). Fire keeps heat haze, embers,
+// grey-brown concrete dust and dark soot; earth gets thinner fireballs, more rock and grit, and sandy tan dust. No ring.
+// Numbers are art, tuned by eye on the renders; none is a target.
 import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -26,15 +28,18 @@ const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
 const GRIT = { file: 'textures/procedural/rock_grit.png' } as const;
 const CRACK = { file: 'textures/procedural/ground_crack_b.png' } as const;
 const SCORCH = { file: 'textures/procedural/zone_mine_scorch.png' } as const;
+/** Procedural volumetric 8x8 atlases (white, lit from the top, one-shot): the fireball and the smoke/dust plume. */
+const BURST = { file: 'textures/procedural/fireball_burst.png' } as const;
+const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
+/** Burst brightness -> blackbody: soot rims, deep red, orange body, yellow, white-yellow in the dense core. */
+const BLACKBODY: Gradient = g([[0, '#1e1714', 1], [0.05, '#34201a', 1], [0.09, '#682a16', 1], [0.14, '#ac4c1c', 1], [0.2, '#e48636', 1], [0.3, '#ffc678', 1], [0.45, '#fff0d0', 1], [0.6, '#fffaf0', 1]]);
 
-/** Fire bits, alpha -> blackbody: thin rim soot, dark red, orange body, yellow, white-hot in the dense middle. */
-const FIRE_RAMP: Gradient = g([[0, '#100a08', 1], [0.08, '#2a140e', 1], [0.16, '#6e2410', 1], [0.26, '#c64c16', 1], [0.38, '#ff8a26', 1], [0.52, '#ffc256', 1], [0.68, '#ffeaa8', 1], [0.85, '#ffffff', 1]]);
-/** Concrete dust (fire), noise -> grey-brown: dark folds, lighter lit billows; always well under the fire's value. */
-const DUST_GREY: Gradient = g([[0, '#1c1916', 1], [0.3, '#36302b', 1], [0.55, '#5c544c', 1], [0.8, '#857a70', 1], [1, '#9c9186', 1]]);
-/** Sandy dust (earth), noise -> tan: dark loam folds, sandy lit billows. */
-const DUST_TAN: Gradient = g([[0, '#1e140c', 1], [0.3, '#3e2c1a', 1], [0.55, '#654c2f', 1], [0.8, '#8c6f4b', 1], [1, '#a2845c', 1]]);
-/** Soot (fire smoke column), noise -> near-black folds and dark grey-brown curls. */
-const SOOT: Gradient = g([[0, '#14110f', 1], [0.35, '#221e1b', 1], [0.6, '#36302b', 1], [0.85, '#4a423c', 1], [1, '#574e47', 1]]);
+/** Concrete dust (fire), plume brightness -> grey-brown: shaded underside, lighter lit top; well under the fire's value. */
+const DUST_GREY: Gradient = g([[0, '#1c1916', 1], [0.3, '#38322d', 1], [0.55, '#5a524a', 1], [0.8, '#7e746a', 1], [1, '#968b80', 1]]);
+/** Sandy dust (earth), plume brightness -> tan: shaded loam underside, sandy lit top. */
+const DUST_TAN: Gradient = g([[0, '#1e140c', 1], [0.3, '#3e2c1a', 1], [0.55, '#634a2e', 1], [0.8, '#886c48', 1], [1, '#a2845c', 1]]);
+/** Soot (fire smoke column), plume brightness -> near-black underside, dark grey-brown lit top. */
+const SOOT: Gradient = g([[0, '#161311', 1], [0.35, '#26211e', 1], [0.6, '#3a332e', 1], [0.85, '#544b44', 1], [1, '#665c54', 1]]);
 /** Rubble jet, noise -> near-black loam and dark grey clods: the hard dark spine of each blast. */
 const DIRT: Gradient = g([[0, '#120c08', 1], [0.3, '#22190f', 1], [0.55, '#382b1f', 1], [0.8, '#54442f', 1], [1, '#665640', 1]]);
 
@@ -42,7 +47,7 @@ const DIRT: Gradient = g([[0, '#120c08', 1], [0.3, '#22190f', 1], [0.55, '#382b1
 const CHARGES = [-1.0, -0.5, 0, 0.5, 1.0];
 const CORD_X = -1.6;
 const CORD_V = 4;
-const CHARGE_Y = 0.3;
+const CHARGE_Y = 0.4;
 const FIRE_AT = CHARGES.map((x) => (x - CORD_X) / CORD_V);
 const T0 = FIRE_AT[0]!;
 
@@ -50,17 +55,16 @@ const W = '#ffffff';
 const look = (p: Palette, el: 'fire' | 'earth'): Record<string, Gradient> => {
   const fire = el === 'fire';
   // Material-ramped layers stay white; alpha is the density (and, for the fire bits, the temperature).
-  const fireball = g([[0, W, 0], [0.04, W, 1], [0.3, W, 0.88], [0.6, W, 0.6], [0.85, W, 0.32], [1, W, 0]]);
-  const roll = g([[0, W, 0], [0.06, W, 0.95], [0.35, W, 0.8], [0.7, W, 0.4], [1, W, 0]]);
-  const smoke = g([[0, W, 0], [0.1, W, 0.8], [0.5, W, 0.6], [0.8, W, 0.3], [1, W, 0]]);
+  const fireball = g([[0, W, 0], [0.03, W, 1], [0.55, W, 0.9], [0.8, W, 0.45], [1, W, 0]]);
+  const roll = g([[0, W, 0], [0.06, W, 0.85], [0.4, W, 0.75], [0.75, W, 0.45], [1, W, 0]]);
+  const smoke = g([[0, W, 0], [0.08, W, 0.85], [0.5, W, 0.7], [0.8, W, 0.4], [1, W, 0]]);
   return {
     carrier: g([[0, p[3], 0], [0.55, p[3], 0], [0.75, p[4], 0.8], [1, '#ffffff', 1]]),
     flash: fire ? g([[0, W, 1], [0.4, p[4], 0.9], [1, p[3], 0]]) : g([[0, '#fffaf0', 1], [0.4, p[4], 0.85], [1, p[3], 0]]),
     burst: fire ? g([[0, '#fff2c8', 1], [0.3, '#ffb23a', 0.85], [0.7, '#ee5a14', 0.4], [1, '#a3200c', 0]])
       : g([[0, '#fff2d8', 0.85], [0.3, '#f2b860', 0.6], [0.7, '#c06a28', 0.25], [1, '#6b3a16', 0]]),
     // Earth: thinner fire bits, so the ramp lands lower: a dirtier, shorter, sooty fireball.
-    fireball: fire ? fireball : scaleA(0.62, fireball),
-    core: g([[0, W, 1], [0.4, W, 1], [0.75, W, 0.8], [1, W, 0]]),
+    fireball: fire ? fireball : scaleA(0.75, fireball),
     jet: g([[0, W, 0], [0.03, W, 1], [0.7, W, 0.9], [1, W, 0]]),
     chunks: fire
       ? g([[0, '#d08a50', 0], [0.04, '#a06a44', 1], [0.2, '#6a5244', 1], [0.85, '#4a403a', 1], [1, '#4a403a', 0]])
@@ -97,23 +101,25 @@ const sub = (id: string, per: number, o: Partial<Emitter> & Pick<Emitter, 'lifet
 
 // Draw order: decals (-2); dust banks and smoke columns (-1); fireballs (0); hot cores, rubble, chunks, sparks (1);
 // flash and the hot burst (2). Inside an order, emitters run back to front.
-const ROLL = (id: string, material: string): Emitter => sub(id, 9, {
-  // Rolling dust bank: billows out of each charge low and wide, rises a little, slows and sinks back to the ground.
-  lifetime: [3.0, 4.1], speed: [0.15, 0.45], size: [0.5, 0.68],
-  bursts: [{ time: 0.04, count: 4 }, { time: 0.16, count: 3 }, { time: 0.32, count: 2 }],
-  shape: { type: 'sphere', radius: 0.22 }, velocity: [0.03, 0.16, 0], gravity: 0.13,
-  collision: { plane: 'ground', bounce: 0, dampen: 0.7, lifetimeLoss: 0 },
-  render: { mode: 'stretched', stretch: 0.6, texture: 'soft_circle', blend: 'alpha', intensity: 1, material, order: -1 },
-  sizeOverLifetime: [[0, 0.35], [0.18, 1.05], [0.6, 1.4], [1, 1.55]],
-  noise: { strength: 0.07, frequency: 0.6, scrollSpeed: 0.25, octaves: 2 },
+const ROLL = (id: string, material: string): Emitter => sub(id, 2, {
+  // Rolling dust bank: lit plume clips (one clip per life: swell, fold, break up) billowing out low and wide from each
+  // charge, drifting, thinning and breaking apart; born above the ground, never below it (soft against the ground).
+  lifetime: [2.8, 4.0], speed: [0.05, 0.2], size: [1.15, 1.55], rotation: [-14, 14],
+  bursts: [{ time: 0.04, count: 1 }, { time: 0.2, count: 1 }],
+  shape: { type: 'sphere', radius: 0.1 }, velocity: [0.03, 0.26, 0],
+  sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 1.2]],
+  textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+  render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
 }, material, -1);
-const SMOKE = (id: string, material: string): Emitter => sub(id, 5, {
-  // Smoke column: climbs out of each charge, decelerates and hangs, drifting downwind (+x); outlives the fire.
-  lifetime: [3.6, 4.6], speed: [0.1, 0.3], size: [0.62, 0.85],
-  bursts: [{ time: 0.06, count: 2 }, { time: 0.18, count: 2 }, { time: 0.34, count: 1 }],
-  shape: { type: 'sphere', radius: 0.2 }, velocity: [0.04, 0.85, 0], gravity: 0.26,
-  sizeOverLifetime: [[0, 0.4], [0.25, 1.0], [1, 1.45]],
-  noise: { strength: 0.06, frequency: 0.7, scrollSpeed: 0.3, octaves: 2 },
+const SMOKE = (id: string, material: string): Emitter => sub(id, 2, {
+  // Smoke column: big lit plume clips climbing out of each charge, decelerating and hanging; sizes, lives and rise
+  // vary so neighbouring columns overlap into one irregular mass; outlives the fire.
+  lifetime: [3.4, 4.6], speed: [0.05, 0.25], size: [1.4, 2.1], rotation: [-12, 12],
+  bursts: [{ time: 0.08, count: 1 }, { time: 0.3, count: 1 }],
+  shape: { type: 'sphere', radius: 0.22 }, velocity: [-0.02, 0.62, 0], gravity: 0.12,
+  sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.12]],
+  textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+  render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
 }, material, -1);
 
 const emitters: Emitter[] = [
@@ -131,11 +137,14 @@ const emitters: Emitter[] = [
   SMOKE('smoke_e', 'dust_tan'),
   ROLL('roll', 'dust_grey'),
   ROLL('roll_e', 'dust_tan'),
-  // Fireball: overlapping warped bits thrown up and out unevenly; white-yellow where dense, cooling to soot.
-  sub('fireball', 9, {
-    lifetime: [0.6, 1.05], speed: [0.4, 1.0], size: [0.9, 1.25], velocity: [0, 1.4, 0],
-    bursts: [{ time: 0, count: 6 }, { time: 0.05, count: 3 }], shape: { type: 'sphere', radius: 0.3 },
-    sizeOverLifetime: [[0, 0.7], [0.12, 1], [1, 1.35]],
+  // Fireball: two turbulent volumetric clips per charge (procedural fireball_burst.png, every frame once), of varied
+  // size and turn; the clip's brightness picks a desaturated blackbody: white-yellow core, orange, red-brown, soot rims.
+  sub('fireball', 2, {
+    lifetime: [0.7, 0.95], speed: [0.2, 0.7], size: [1.8, 2.4], velocity: [0, 1.0, 0], rotation: [-30, 30],
+    bursts: [{ time: 0, count: 1 }, { time: 0.04, count: 1 }], shape: { type: 'sphere', radius: 0.2 },
+    sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 1.1]],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 0.5 },
+    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'fire', order: 0 },
   }, 'fire', 0),
   {
     // Heat haze: one large subtle quad over the row while it burns.
@@ -144,11 +153,6 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.75], [1, 1.05]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'heat_haze' },
   },
-  // Hot knots inside each fireball, dying first.
-  sub('core', 3, {
-    lifetime: [0.28, 0.42], speed: [0.3, 0.8], size: [0.55, 0.75], velocity: [0, 1.0, 0], bursts: [{ time: 0, count: 3 }],
-    sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.7]],
-  }, 'fire', 1),
   // Rubble jet: a hard dark punch of loam and broken concrete straight up, stretched along its flight, falling back.
   sub('jet', 7, {
     lifetime: [0.6, 0.9], speed: [0.3, 1.0], size: [0.22, 0.32], velocity: [0, 5.0, 0], gravity: 9.8,
@@ -158,7 +162,7 @@ const emitters: Emitter[] = [
   }, 'dirt', 1),
   sub('grit', 2, {
     // Grit: clouds of fine stone thrown up with the jet, falling out of it.
-    lifetime: [1.0, 1.3], speed: [0.3, 1.0], size: [0.5, 0.75], velocity: [0, 4.0, 0], gravity: 7,
+    lifetime: [0.9, 1.1], speed: [0.2, 0.6], size: [0.5, 0.75], velocity: [0, 4.0, 0], gravity: 7,
     bursts: [{ time: 0.02, count: 2 }], sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.2]],
     render: { mode: 'billboard', texture: GRIT, blend: 'alpha', intensity: 1, order: 1 },
   }, undefined, 1),
@@ -186,7 +190,7 @@ const emitters: Emitter[] = [
   }, undefined, 1),
   // The blast: a ragged additive hot core, torn by coarse noise, and white-hot shards for one or two frames.
   sub('burst', 3, {
-    lifetime: [0.14, 0.22], speed: [0.3, 0.9], size: [0.8, 1.05], velocity: [0, 0.8, 0], bursts: [{ time: 0, count: 3 }],
+    lifetime: [0.1, 0.16], speed: [0.3, 0.9], size: [0.6, 0.8], velocity: [0, 0.8, 0], bursts: [{ time: 0, count: 3 }],
     sizeOverLifetime: [[0, 0.7], [0.35, 1], [1, 1.1]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.85, material: 'burst', order: 2 },
   }, 'burst', 2),
@@ -231,13 +235,7 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: Object.fromEntries(Object.entries(GRADS).map(([k, v]) => [k, { gradients: v }])),
   materials: {
-    fire: { nodes: [
-      { node: 'distortion', strength: 0.24, scale: 0.75, scroll: [0.05, 0.35] },
-      { node: 'noise', scale: 0.5, scroll: [0, 0.25], octaves: 3, seed: 11 },
-      { node: 'ramp', input: 'alpha', gradient: FIRE_RAMP },
-      { node: 'dissolve', from: 0.06, to: 0.36, edge: 0.2, edgeColor: '#4a180a' },
-      { node: 'soft', distance: 0.3 },
-    ] },
+    fire: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
     burst: { nodes: [
       { node: 'distortion', strength: 0.08, scale: 0.6, scroll: [0, 0.2] },
       { node: 'noise', scale: 0.4, scroll: [0, 0.3], octaves: 3, seed: 41 },
@@ -251,27 +249,9 @@ export default defineEffect({
       { node: 'dissolve', from: 0.02, to: 0.35, edge: 0.25, edgeColor: '#22190f' },
       { node: 'soft', distance: 0.3 },
     ] },
-    dust_grey: { nodes: [
-      { node: 'distortion', strength: 0.07, scale: 0.45, scroll: [0.03, 0.08] },
-      { node: 'noise', scale: 0.3, scroll: [0.02, 0.04], octaves: 3, seed: 3 },
-      { node: 'ramp', input: 'mask', gradient: DUST_GREY },
-      { node: 'dissolve', from: 0.02, to: 0.34, edge: 0.3, edgeColor: '#3a3430' },
-      { node: 'soft', distance: 0.6 },
-    ] },
-    dust_tan: { nodes: [
-      { node: 'distortion', strength: 0.07, scale: 0.45, scroll: [0.03, 0.08] },
-      { node: 'noise', scale: 0.3, scroll: [0.02, 0.04], octaves: 3, seed: 13 },
-      { node: 'ramp', input: 'mask', gradient: DUST_TAN },
-      { node: 'dissolve', from: 0.02, to: 0.34, edge: 0.3, edgeColor: '#48341f' },
-      { node: 'soft', distance: 0.6 },
-    ] },
-    soot: { nodes: [
-      { node: 'distortion', strength: 0.07, scale: 0.5, scroll: [0.04, 0.1] },
-      { node: 'noise', scale: 0.22, scroll: [0.02, 0.05], octaves: 2, seed: 7 },
-      { node: 'ramp', input: 'mask', gradient: SOOT },
-      { node: 'dissolve', from: 0, to: 0.22, edge: 0.35, edgeColor: '#2a2522' },
-      { node: 'soft', distance: 0.5 },
-    ] },
+    dust_grey: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST_GREY }, { node: 'soft', distance: 0.6 }] },
+    dust_tan: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST_TAN }, { node: 'soft', distance: 0.6 }] },
+    soot: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.6 }] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.006, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
   },
   emitters: ALL.map((e) => ({ ...e, colorOverLifetime: GRADS.fire[e.id]! })),
