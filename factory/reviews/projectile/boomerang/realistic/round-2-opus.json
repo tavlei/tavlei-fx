@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:42:01.558Z",
+  "critic": "opus",
+  "fxHash": "3153c722fa1f9e9381bfa12add2a21169f7484026a2dd93434e6e7793bffc27b",
+  "key": {
+    "id": "projectile/boomerang",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/boomerang",
+    "fixes": [
+      {
+        "change": "Break up the clean crescent: replace the uniform cream rim stroke (frames 1-3, 5-8) with a lit wood/material texture plus slight rotational motion blur so it reads as a physical spinning object, not a smooth crescent-moon sprite.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Make the return-leg trail (frames 6-9) the same turbulent dust/smoke particles as the outgoing trail (frames 2-4) instead of a smooth gradient ribbon streak; lower its opacity so it fades over 2-3 frames.",
+        "criterion": "style_fidelity",
+        "layer": "trail"
+      },
+      {
+        "change": "Keep the boomerang visible through the hit (it vanishes behind the tiny spark burst in frame 4) and add a short desaturated contact flash/light so the impact has more weight; fade the projectile out over 1-2 frames instead of disappearing between frames 8 and 9.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Silhouette reads clearly on dark and light in frames 1-3 and 5-8, and the dust puff lingers well with lit tops through frame 10, but the projectile is a clean crescent with a smooth bright rim (frames 1-3, 5-8) and the return trail is a smooth gradient ribbon (frames 6-8), both reading more stylized than realistic. The impact in frame 4 is small and the boomerang itself is hidden there, then it disappears without a fade between frames 8 and 9. The wind element (teal wisps, green leaves, frames 4-10) is on par with the default, not worse.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours (no fire layer; n/a)",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

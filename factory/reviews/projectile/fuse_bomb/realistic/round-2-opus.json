@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:42:00.942Z",
+  "critic": "opus",
+  "fxHash": "d56ff80348961690818aac5aa6a577002ff732aa3da2965adc13436a03b443fa",
+  "key": {
+    "id": "projectile/fuse_bomb",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/fuse_bomb",
+    "fixes": [
+      {
+        "change": "The smoke trail is a string of same-size round puffs at even spacing (frames 2-4). Raise the spawn rate, randomise start size and rotation, add size growth over life so the puffs merge into one turbulent ribbon, and add a top-lit shading term so the trail and the later smoke are not flat grey (frames 8-10).",
+        "criterion": "style_fidelity",
+        "layer": "trail"
+      },
+      {
+        "change": "The fireball at the hit is a blocky cluster of small near-white chunks (frame 4) and then a flat orange blob (frame 5). Use fewer, larger, softer flipbook sprites, keep white only at the centre for 1 frame, and ramp to orange and deep red at the edges.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Detached black flakes float far from the burst (frame 5, and lower right of frame 6, very visible on light bg). Lower debris speed or spread, or fade them out by the next frame.",
+        "criterion": "technical",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The read is clear: lit fuse sparks and bomb (frames 1-3), burst at frame 4, dark smoke that outlives the fireball and erodes by frames 11-12, and the bomb and smoke hold up on the light background (frames 1-10). The smoke trail looks like stamped beads (frames 2-4), and the fireball looks clumpy, with a large near-white area (frame 4) that turns into a flat orange blob inside the smoke (frame 5). The smoke reads as flat unlit grey (frames 8-10), and stray debris flakes hang far from the burst (frame 6).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
