@@ -111,49 +111,71 @@ const halos: Emitter[] = [];
 const inks: Emitter[] = [];
 const bodies: Emitter[] = [];
 const pips: Emitter[] = [];
+/** The goal dot's arrival pop: squashes small a frame ahead, pops past size and holds, bounces, settles. */
+const goalPop = (T: number, peak = 1.35, low = 0.4): Curve => [
+  [0, 1], [u(T - 0.3), 1], [u(T - 0.22), low], [u(T - 0.04), low], [u(T), peak], [u(T + 0.1), peak],
+  [u(T + 0.24), 0.94], [u(T + 0.4), 1.03], [u(T + 0.6), 1], [1, 1],
+];
 for (const d of DOTS) {
   const ids = [`halo${d.k}`, `ink${d.k}`, `body${d.k}`, `pip${d.k}`];
-  if (d === LAST) ids.push('dest_ink', 'dest');
+  const goal = d === LAST;
+  if (goal) ids.push('dest_ink', 'dest');
   carriers.push(carrier(`at${d.k}`, d.at, 0, ids));
-  const pop = popCurve(d.T);
+  const pop = goal ? goalPop(d.T) : popCurve(d.T);
+  // The goal flashes near-white on arrival (body pale for a frame, pip white for two), then takes the tint.
+  const body = goal
+    ? bandsAt([[0, c.rest, 1], [u(d.T - 0.03), c.hi, 1], [u(d.T + 0.14), c.tint, 1], [u(d.T + 0.7), c.rest, 1]])
+    : bodyCol(d.T);
+  const pip = goal
+    ? bandsAt([[0, c.mid, 1], [u(d.T - 0.03), c.core, 1], [u(d.T + 0.3), c.hi, 1], [u(d.T + 0.8), c.mid, 1]])
+    : pipCol(d.T);
   halos.push(sub({ id: ids[0]!, ...lying(HALO * d.scale, -1), sizeOverLifetime: haloCurve(d.T), colorOverLifetime: haloCol(d.T) }));
   inks.push(sub({ id: ids[1]!, ...lying(INK * d.scale, 0), sizeOverLifetime: pop, colorOverLifetime: flat(c.ink) }));
-  bodies.push(sub({ id: ids[2]!, ...lying(BODY * d.scale, 1), sizeOverLifetime: pop, colorOverLifetime: bodyCol(d.T) }));
-  pips.push(sub({ id: ids[3]!, ...lying(PIP * d.scale, 2), sizeOverLifetime: popCurve(d.T, 1.6), colorOverLifetime: pipCol(d.T) }));
+  bodies.push(sub({ id: ids[2]!, ...lying(BODY * d.scale, 1), sizeOverLifetime: pop, colorOverLifetime: body }));
+  pips.push(sub({ id: ids[3]!, ...lying(PIP * d.scale, 2), sizeOverLifetime: goal ? goalPop(d.T, 1.5) : popCurve(d.T, 1.6), colorOverLifetime: pip }));
 }
 
 /** Destination ring round the last dot: a dark outline band under a grey band that turns pale as the light lands. */
 const DR = 0.36 * LAST.scale;
-const destPop = popCurve(LAST.T, 1.22);
+const destPop = goalPop(LAST.T, 1.2, 0.8);
 const dest: Emitter[] = [
   sub({ id: 'dest_ink', ...ringMesh(DR - 0.05, DR + 0.05, 0), sizeOverLifetime: destPop, colorOverLifetime: flat(c.ink) }),
   sub({
     id: 'dest', ...ringMesh(DR - 0.025, DR + 0.025, 1), sizeOverLifetime: destPop,
-    colorOverLifetime: bandsAt([[0, c.mid, 1], [u(LAST.T - 0.03), c.hi, 1], [u(LAST.T + 0.32), c.mid, 1]]),
+    colorOverLifetime: bandsAt([[0, c.rest, 1], [u(LAST.T - 0.03), c.hi, 1], [u(LAST.T + 0.32), c.mid, 1], [u(LAST.T + 0.8), c.rest, 1]]),
   }),
 ];
 
 /** On arrival: a tinted ripple runs out from the destination, and clean sparks flick up off it. */
 const arrive: Emitter[] = [
-  carrier('arrive', LAST.at, LAST.T - CARRY, ['ripple', 'sparks']),
+  carrier('arrive', LAST.at, LAST.T - CARRY, ['ripple', 'sparks', 'shard_ink', 'shard', 'shard_core']),
   sub({
     id: 'ripple', lifetime: 0.42, ...ringMesh(DR - 0.02, DR + 0.02, -1),
     sizeOverLifetime: [[0, 1.05], [0.25, 1.4], [0.6, 1.62], [1, 1.72]],
     colorOverLifetime: bandsAt([[0, c.tint, 1], [0.5, c.tintDeep, 1], [0.8, c.tintDeep, 0.7]]),
   }),
+  // A fat four-point star bursts on the goal in three concentric bands (dark backing, tint, pale core): pops, shrinks.
+  ...([['shard_ink', 0.95, c.ink, c.ink], ['shard', 0.78, c.tint, c.tintDeep], ['shard_core', 0.4, c.core, c.tint]] as const).map(
+    ([id, size, a, b], i) => sub({
+      id, lifetime: 0.36, size, rotation: 0,
+      sizeOverLifetime: [[0, 0.5], [0.14, 1.15], [0.4, 0.9], [0.75, 0.55], [1, 0]],
+      colorOverLifetime: bandsAt([[0, a, 1], [0.45, b, 1]]),
+      render: { mode: 'billboard' as const, texture: 'star' as const, blend: 'alpha' as const, intensity: 1, order: 3 + i },
+    })),
   sub({
-    id: 'sparks', lifetime: [0.3, 0.34], maxParticles: 8, bursts: [{ time: 0, count: 7 }], speed: [1.3, 1.5],
-    shape: { type: 'circle', radius: 0.3 }, velocity: [0, 1.6, 0], size: [0.15, 0.17],
-    sizeOverLifetime: [[0, 0.6], [0.25, 1.15], [0.7, 0.8], [1, 0]],
-    colorOverLifetime: bandsAt([[0, c.hi, 1], [0.3, c.tint, 1], [0.65, c.tintDeep, 1]]),
-    render: { mode: 'stretched', stretch: 0.07, texture: 'streak', blend: 'alpha', intensity: 1, order: 3 },
+    // Fat shards flick out low round the burst and step darker, staying close to it.
+    id: 'sparks', lifetime: [0.26, 0.3], maxParticles: 8, bursts: [{ time: 0, count: 6 }], speed: [0.9, 1.05],
+    shape: { type: 'circle', radius: 0.2 }, velocity: [0, 0.7, 0], size: [0.2, 0.22],
+    sizeOverLifetime: [[0, 0.7], [0.2, 1.15], [0.7, 0.8], [1, 0]],
+    colorOverLifetime: bandsAt([[0, c.tint, 1], [0.35, c.tintDeep, 1], [0.7, c.rest, 1]]),
+    render: { mode: 'stretched', stretch: 0.04, texture: 'streak', blend: 'alpha', intensity: 1, order: 3 },
   }),
 ];
 
 // Back to front within each order: halos (-1) and the ripple, outline discs and the destination outline (0), bodies and
-// the destination ring (1), pips (2), sparks (3). Carriers first; they draw nothing.
+// the destination ring (1), pips (2), shards and the star burst (3-5). Carriers first; they draw nothing.
 const emitters: Emitter[] = [
-  ...carriers, arrive[0]!, ...halos, arrive[1]!, ...inks, dest[0]!, ...bodies, dest[1]!, ...pips, arrive[2]!,
+  ...carriers, arrive[0]!, ...halos, arrive[1]!, ...inks, dest[0]!, ...bodies, dest[1]!, ...pips, arrive[5]!, arrive[2]!, arrive[3]!, arrive[4]!,
 ];
 
 export default defineEffect({
