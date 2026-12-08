@@ -19,15 +19,15 @@ const w = (...keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => 
 const ramp = (...keys: [t: number, color: string][]): Gradient => keys.map(([t, color]) => ({ t, color, a: 1 }));
 const HIDDEN = w([0, 0], [1, 0]);
 
-const STREAM = { file: 'textures/flipbooks/k6lite/flame_stream_r6_s801.png' } as const;
+const FLAME = { file: 'textures/flipbooks/k6lite/fire_torch_a_s702.png' } as const;
 const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
-/** The stream loop, slowed to a lazy roll, each tongue from its own random frame (a loop: any start is seamless). */
-const STREAM_SHEET = { cols: 8, rows: 8, mode: 'fps' as const, fps: 14, startFrame: [0, 63] as [number, number] };
+/** The fire loop at its own pace, each flame from its own random frame (a loop: any start is seamless). */
+const FLAME_SHEET = { cols: 8, rows: 8, mode: 'fps' as const, fps: 26, startFrame: [0, 63] as [number, number] };
 /** The plume clip plays once over each soot sprite's life, so its shape keeps changing. */
 const PLUME_SHEET = { cols: 8, rows: 8, frames: 64, mode: 'lifetime' as const, cycles: 1 };
-/** Clip brightness -> muted blackbody (defensive: low saturation): soot-brown rags, deep red-brown, dull orange,
- * pale straw, a warm near-white only in the densest root. */
-const WING: Gradient = [{ t: 0, color: '#36160e', a: 0 }, { t: 0.12, color: '#5e2a1a', a: 0.55 }, ...ramp([0.28, '#905030'], [0.46, '#c4864e'], [0.64, '#e6c08a'], [0.82, '#fbeed6'])];
+/** Clip brightness -> full blackbody: dark red-brown rags (a dark warm body that reads on a light ground), deep red,
+ * orange, yellow, a white-yellow core in the densest flame. */
+const WING: Gradient = ramp([0, '#2a0e08'], [0.1, '#5a1a0c'], [0.24, '#a03c20'], [0.4, '#d8783a'], [0.56, '#f2b45a'], [0.72, '#ffe49a'], [0.86, '#fff8e6']);
 /** Plume brightness -> warm soot greys (the meteor recipe): lit tops, shaded undersides, never pale. */
 const SOOT = ramp([0, '#2a2522'], [0.45, '#4a423e'], [1, '#847a74']);
 /** Embers: bright core, dull orange, dark red-brown; alpha blended so they also read on a light background. */
@@ -49,8 +49,8 @@ const ARM_LEN = 0.34;
 const FEATHERS: [t: number, deg: number, len: number][] = [
   [1, 80, 0.85], [0.82, 58, 1.15], [0.62, 37, 1.3], [0.42, 17, 1.2], [0.22, -3, 1.0], [0.04, -24, 0.7],
 ];
-/** Tongue life (s): a tongue crosses its feather in this time. */
-const LIFE = 1.2;
+/** Flame life (s): a flame crosses its feather in this time. */
+const LIFE = 1.0;
 
 const BASE = { anchor: 'source', speed: 0, shape: { type: 'point' }, space: 'world' } as const;
 /** Carriers share the embers' render, so they batch with them (they are fully transparent). */
@@ -70,8 +70,8 @@ function feed(id: string, at: Vec3, rate: number, sub: string, max = 6): void {
 const sub = (e: Omit<Emitter, 'sub' | 'loop' | 'rate' | 'bursts' | 'anchor' | 'space'>): Emitter => ({
   anchor: 'source', space: 'world', sub: true, loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], ...e,
 });
-const tongue = (order?: number) => ({
-  mode: 'stretched' as const, stretch: 0, texture: STREAM, blend: 'alpha' as const, intensity: 1, material: 'wing',
+const flame = (order?: number) => ({
+  mode: 'billboard' as const, texture: FLAME, blend: 'alpha' as const, intensity: 1, material: 'wing',
   ...(order ? { order } : {}),
 });
 
@@ -82,24 +82,13 @@ const glow = sub({
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: -1 },
 });
 const haze = sub({
-  id: 'haze', maxParticles: 4, lifetime: 1.6, speed: 0, size: 1.9, shape: { type: 'point' }, velocity: [0, 0.2, 0],
+  id: 'haze', maxParticles: 4, lifetime: 1.6, speed: 0, size: 2.4, shape: { type: 'point' }, velocity: [0, 0.2, 0],
   colorOverLifetime: w([0, 0], [0.25, 0.7], [0.7, 0.7], [1, 0]),
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'heat_haze', order: -1 },
 });
 emitters.push(glow, haze);
 feed('glow_seed', [0, 0.7, -0.3], 3, 'glow');
-feed('haze_seed', [0, 0.75, -0.36], 1.2, 'haze', 3);
-
-// Soot: thin, dark, pre-lit plume wisps rising from behind the upper wings, drifting up and aside, outliving the flames.
-const soot = sub({
-  id: 'soot', maxParticles: 8, lifetime: [2.3, 2.8], speed: [0.03, 0.12], size: [1.0, 1.3], rotation: [-25, 25],
-  shape: { type: 'sphere', radius: 0.55 }, velocity: [0.1, 0.36, 0],
-  sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]], textureSheet: PLUME_SHEET,
-  colorOverLifetime: w([0, 0], [0.2, 0.2], [0.5, 0.17], [0.8, 0.06], [1, 0]),
-  render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
-});
-emitters.push(soot);
-feed('soot_seed', [0, 0.95, -0.4], 1.6, soot.id, 3);
+feed('haze_seed', [0, 0.85, -0.2], 1.4, 'haze', 3);
 
 const ar = (ARM_DEG * Math.PI) / 180;
 for (const side of [1, -1] as const) {
@@ -109,17 +98,34 @@ for (const side of [1, -1] as const) {
     const r = (deg * Math.PI) / 180;
     const dir: Vec3 = [Math.cos(r), Math.sin(r), 0];
     const root: Vec3 = [(ROOT[0] + Math.cos(ar) * ARM_LEN * t) * side, ROOT[1] + Math.sin(ar) * ARM_LEN * t, ROOT[2] - 0.015 * i];
-    const v = (len * 0.75) / LIFE;
+    const v = (len * 0.6) / LIFE;
+    // Flames ride out along the feather, tip pointing outward (the clip's flame points up: rotate by deg - 90), each
+    // its own size, tilt and clip frame; they swell, then thin and cool towards the feather tip.
     const feather = sub({
-      id: `f_${s}${i}`, maxParticles: 14, lifetime: [LIFE * 0.85, LIFE * 1.1], speed: [0, 0.06], size: [0.32 * len + 0.12, 0.38 * len + 0.14],
-      shape: { type: 'sphere', radius: 0.03 }, velocity: [dir[0] * v, dir[1] * v + 0.04, 0],
-      noise: { strength: 0.08, frequency: 0.9, scrollSpeed: 0.4, octaves: 1 },
-      sizeOverLifetime: [[0, 0.25], [0.35, 0.7], [0.75, 0.95], [1, 1.05]], textureSheet: STREAM_SHEET,
-      colorOverLifetime: g([0, '#ffffff', 0], [0.12, '#fff4e8', 0.55], [0.5, '#f0c8a0', 0.46], [0.78, '#c08060', 0.24], [1, '#a06a50', 0]),
-      render: tongue(),
+      id: `f_${s}${i}`, maxParticles: 16, lifetime: [LIFE * 0.8, LIFE * 1.15], speed: [0, 0.08],
+      size: [0.2 * len + 0.1, 0.28 * len + 0.14], rotation: [deg - 90 - 10, deg - 90 + 10],
+      shape: { type: 'sphere', radius: 0.05 }, velocity: [dir[0] * v, dir[1] * v + 0.06, 0],
+      noise: { strength: 0.12, frequency: 1.1, scrollSpeed: 0.5, octaves: 2 },
+      sizeOverLifetime: [[0, 0.6], [0.25, 1], [0.7, 0.9], [1, 0.6]], textureSheet: FLAME_SHEET,
+      colorOverLifetime: g([0, '#ffffff', 0], [0.1, '#ffffff', 0.72], [0.4, '#f8d0b0', 0.62], [0.72, '#c86a44', 0.45], [1, '#7a2e18', 0]),
+      render: flame(),
     });
     emitters.push(feather);
-    feed(`fseed_${s}${i}`, root, 10 + 1.5 * (i % 3), feather.id, 4);
+    if (i <= 1) {
+      // Soot: thin, dark, pre-lit plume wisps fed steadily off the feather tip, fading in as they leave the flame,
+      // rising and drifting outward, outliving the flames.
+      const tip: Vec3 = [root[0] + dir[0] * len * 0.7, root[1] + dir[1] * len * 0.7, root[2] - 0.05];
+      const soot = sub({
+        id: `soot_${s}${i}`, maxParticles: 8, lifetime: [2.0, 2.5], speed: [0.02, 0.08], size: [0.6, 0.8], rotation: [-25, 25],
+        shape: { type: 'sphere', radius: 0.18 }, velocity: [0.22 * side, 0.36, 0],
+        sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.5]], textureSheet: PLUME_SHEET,
+        colorOverLifetime: w([0, 0], [0.3, 0.17], [0.55, 0.13], [0.85, 0.04], [1, 0]),
+        render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
+      });
+      emitters.push(soot);
+      feed(`sseed_${s}${i}`, tip, 1.7 + 0.3 * i, soot.id, 3);
+    }
+    feed(`fseed_${s}${i}`, root, 7 + 1.2 * (i % 3), feather.id, 4);
   });
 }
 
@@ -127,27 +133,28 @@ for (const side of [1, -1] as const) {
   const s = side > 0 ? 'r' : 'l';
   // Root tongues: short, hot, denser flames where the feathers leave the shoulders: the brightest value of the effect.
   const hot = sub({
-    id: `hot_${s}`, maxParticles: 10, lifetime: [0.45, 0.6], speed: [0.05, 0.15], size: [0.26, 0.32],
-    shape: { type: 'sphere', radius: 0.06 }, velocity: [0.32 * side, 0.3, 0],
-    sizeOverLifetime: [[0, 0.4], [0.4, 0.9], [1, 1]], textureSheet: STREAM_SHEET,
-    colorOverLifetime: w([0, 0], [0.15, 0.62], [0.6, 0.45], [1, 0]),
-    render: tongue(1),
+    id: `hot_${s}`, maxParticles: 12, lifetime: [0.5, 0.7], speed: [0.05, 0.15], size: [0.24, 0.32],
+    rotation: [side > 0 ? -45 : 15, side > 0 ? -15 : 45],
+    shape: { type: 'sphere', radius: 0.07 }, velocity: [0.25 * side, 0.3, 0],
+    sizeOverLifetime: [[0, 0.5], [0.35, 1], [1, 0.7]], textureSheet: FLAME_SHEET,
+    colorOverLifetime: w([0, 0], [0.15, 0.95], [0.6, 0.8], [1, 0]),
+    render: flame(1),
   });
   emitters.push(hot);
-  feed(`hseed_${s}`, [(ROOT[0] + 0.09) * side, ROOT[1] + 0.08, ROOT[2] + 0.02], 11, hot.id, 4);
+  feed(`hseed_${s}`, [(ROOT[0] + 0.1) * side, ROOT[1] + 0.12, ROOT[2] + 0.02], 10, hot.id, 4);
 }
 
 for (const side of [1, -1] as const) {
   const s = side > 0 ? 'r' : 'l';
   // Embers: hot flecks shed off the wing, lifting and wandering, winking out.
   const ember = sub({
-    id: `ember_${s}`, maxParticles: 12, lifetime: [1.0, 1.5], speed: [0.05, 0.2], size: [0.028, 0.042], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.32 }, velocity: [0.1 * side, 0.55, 0], gravity: -0.1,
+    id: `ember_${s}`, maxParticles: 30, lifetime: [1.0, 1.6], speed: [0.1, 0.3], size: [0.03, 0.05], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.45 }, velocity: [0.1 * side, 0.55, 0], gravity: -0.1,
     noise: { strength: 0.6, frequency: 1.5, scrollSpeed: 0.6, octaves: 2 },
     colorOverLifetime: EMBER, render: EMBER_RENDER,
   });
   emitters.push(ember);
-  feed(`eseed_${s}`, [0.5 * side, 0.72, -0.32], 5, ember.id, 3);
+  feed(`eseed_${s}`, [0.55 * side, 0.8, -0.32], 14, ember.id, 4);
 }
 
 /** Light flicker over the loop phase: slow uneven beats, same value at both ends so the loop has no seam. */
@@ -173,7 +180,7 @@ export default defineEffect({
     // The clip's brightness picks the muted blackbody ramp; soft edges against the body.
     wing: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: WING }, { node: 'soft', distance: 0.3 }] },
     plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
-    heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.01, scale: 3.5, scroll: [0, 0.5], source: 'noise' }] },
+    heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.022, scale: 3, scroll: [0, 0.5], source: 'noise' }] },
   },
   emitters,
   lights: [
