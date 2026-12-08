@@ -1,10 +1,10 @@
 // world_ui/cooldown_ring, toon (neutral; idle): a flat cooldown gauge lying on the ground around a unit. A dark
-// track ring holds a dim groove and a thin inner line; eight chunky segments fill it one per frame, each popping in
-// past its size as the near-white head of the fill, then settling to the slate body. When the
-// ring is full it flashes near-white and pops (the "ready" beat) while a pale-cyan ring runs out and clean sparks jump
-// up off the gauge; then the segments step down and drop out in two staggered waves, leaving the empty track for the
-// next charge. Idle tier: small, muted slate with one pale-cyan accent. Seamless loop: every segment, the ring and the
-// sparks die before the period ends; the track lives exactly one period. Elevated rig view (it lies flat). Numbers are
+// track ring holds eight dark slots and a thin inner line; the slots fill one per frame, each popping in past its size
+// as the near-white head of the fill, then settling to pale slate. When the ring is full it flashes near-white and
+// pops on a dark shell (the "ready" beat) while a pale-cyan ring runs out and clean sparks jump up off the gauge; then
+// the slots drain back to dark in a three-frame sweep, leaving the empty gauge for the next charge. Idle tier: small,
+// muted slate with one pale-cyan accent. Seamless loop: track and slots live exactly one period and are reborn in the
+// same state; the flash, ring and sparks die before the period ends. Elevated rig view (it lies flat). Numbers are
 // art, tuned by eye on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
@@ -34,6 +34,10 @@ const c = {
   body: SLATE[2],
   hi: SLATE[3],
   core: SLATE[4],
+  /** Empty slot: a step above the track ink, well below the fill. */
+  slot: '#3a4456',
+  /** Filled slot: pale slate leaning a touch toward the cyan accent. */
+  fill: '#a8bccb',
   /** The one hue accent: a pale, low-saturation cyan on the ready ring and sparks. */
   accent: '#a6dcec',
   accentDeep: '#5e94a8',
@@ -70,37 +74,42 @@ const add = (e: Emitter, g: Gradient) => {
 };
 const still = { anchor: 'source' as const, speed: 0, shape: { type: 'point' as const }, space: 'local' as const, colorOverLifetime: [] };
 
-// Track: dark outline shell (outlines every segment on both backgrounds), the dim groove the segments fill, and a thin
-// inner line. All live exactly one period and are reborn in the same state.
+// Track: dark outline shell (outlines every slot on both backgrounds) and a thin inner line. Both live exactly one
+// period and are reborn in the same state.
 const persist = { phase: 'loop' as const, loop: true, maxParticles: 2, lifetime: P, rate: 0, bursts: [{ time: 0, count: 1 }] };
 add({ ...still, ...persist, id: 'track', size: 1, textureSheet: FLAT, render: meshRender({ procedural: 'ring', inner: R * 0.76, outer: R * 1.1, segments: 72 }, -1) },
   bandsAt([[0, c.ink, 1]]));
-add({ ...still, ...persist, id: 'groove', size: 1, textureSheet: FLAT, render: meshRender({ procedural: 'ring', inner: R * 0.83, outer: R * 1.02, segments: 72 }, -1) },
-  bandsAt([[0, c.dim, 0.8]]));
-{
-  // The inner line flashes pale with the ready beat.
-  const s = span(0.5, 12.5);
-  add({ ...still, ...persist, id: 'inner', size: 1, textureSheet: FLAT, render: meshRender({ procedural: 'ring', inner: R * 0.63, outer: R * 0.69, segments: 72 }, -1) },
-    s.bands([[0.5, c.dim, 1], [8.6, c.hi, 1], [9.6, c.dim, 1]]));
-}
+add({ ...still, ...persist, id: 'inner', size: 1, textureSheet: FLAT, render: meshRender({ procedural: 'ring', inner: R * 0.63, outer: R * 0.69, segments: 72 }, -1) },
+  bandsAt([[0, c.dim, 1]]));
 
-// Segments: segment i pops in on frame i + 1 (head of the fill, near-white, past its size), is pale the next frame,
-// then slate body. All flash and pop on frame 9 (ready). Even segments step down (dim, smaller) on frame 10 and are
-// gone on 11; odd ones shrink on 11 and are gone on 12.
+// Segments: one particle per slot for the whole period, so an empty slot and a filled one have the same shape and
+// every gap between them is the same dark notch. Slot i is empty (dark), pops in on frame i + 1 as the near-white head
+// of the fill (a small pop past its size, kept inside the dark track so it stays outlined), settles to the pale fill colour, and drains back to empty in a sweep after the ready
+// beat: slots 0-2 on frame 10, 3-5 on frame 11, 6-7 on frame 12 (so the last frame is the clean empty gauge).
+const drainAt = (i: number) => (i < 3 ? 9.6 : i < 6 ? 10.6 : 11.6);
 for (let i = 0; i < N; i++) {
   const ub = i + 0.6;
-  const ux = i % 2 === 0 ? 10 : 11;
-  const ud = ux + 0.45;
-  const s = span(ub, ud);
-  // Four bands (engine limit): head, body, ready flash, then dim (even) or body (odd, which leaves a frame later).
-  const stops: [number, string, number][] = [[ub, c.core, 1], [i + 1.5, c.body, 1], [8.6, c.core, 1], [9.5, ux === 10 ? c.dim : c.body, 1]];
-  const size: [number, number][] = [[ub, 0.5], [i + 1, 1.3], [i + 1.5, 0.95], [i + 2, 1]];
-  size.push([8.6, 1], [9, 1.14], [9.5, 0.98], [9.6, 1], [ux - 0.4, 1], [ux, 0.95], [ud, 0.93]);
+  const ud = drainAt(i);
+  const s = span(0.5, 12.5);
+  const stops: [number, string, number][] = [[0.5, c.slot, 1], [ub, c.core, 1], [i + 1.5, c.fill, 1], [ud, c.slot, 1]];
+  const size: [number, number][] = [[0.5, 1], [ub, 1], [ub + 0.05, 0.8], [i + 1, 1.065], [i + 1.5, 0.97], [i + 2, 1],
+    [ud, 1], [ud + 0.2, 0.92], [ud + 0.6, 1], [12.5, 1]];
   add({
-    ...still, ...s.base, id: `seg${i}`, size: 1, textureSheet: FLAT, rotation3d: [0, i * STEP_DEG, 0],
+    ...still, ...persist, id: `seg${i}`, size: 1, textureSheet: FLAT, rotation3d: [0, i * STEP_DEG, 0],
     sizeOverLifetime: s.curve(size.filter((p, k, a) => k === 0 || p[0] > a[k - 1]![0])),
-    render: meshRender({ procedural: 'crescent', radius: R * 1.04, width: R * 0.26, arc: STEP_DEG - 7, segments: 3 }),
+    render: meshRender({ procedural: 'crescent', radius: R * 1.04, width: R * 0.25, arc: STEP_DEG - 5, segments: 3 }),
   }, s.bands(stops));
+}
+
+{
+  // Ready flash, frame 9 only: the full gauge band goes near-white and pops past its size, on its own dark shell so it
+  // keeps an outline on a light ground.
+  const s = span(8.6, 9.55);
+  const pop = s.curve([[8.6, 1.0], [9, 1.12], [9.55, 1.04]]);
+  add({ ...still, ...s.base, id: 'flash_ink', size: 1, textureSheet: FLAT, sizeOverLifetime: pop,
+    render: meshRender({ procedural: 'ring', inner: R * 0.76, outer: R * 1.11, segments: 72 }) }, bandsAt([[0, c.ink, 1]]));
+  add({ ...still, ...s.base, id: 'flash', size: 1, textureSheet: FLAT, sizeOverLifetime: pop,
+    render: meshRender({ procedural: 'ring', inner: R * 0.82, outer: R * 1.05, segments: 72 }) }, bandsAt([[0, c.core, 1]]));
 }
 
 {
@@ -108,7 +117,7 @@ for (let i = 0; i < N; i++) {
   const s = span(8.6, 11.4);
   add({
     ...still, ...s.base, id: 'ripple', size: 1, textureSheet: FLAT,
-    sizeOverLifetime: s.curve([[8.6, 1.1], [9, 1.24], [10, 1.33], [11, 1.4], [11.4, 1.42]]),
+    sizeOverLifetime: s.curve([[8.6, 1.2], [9, 1.33], [10, 1.4], [11, 1.45], [11.4, 1.46]]),
     render: meshRender({ procedural: 'ring', inner: R * 0.97, outer: R * 1.06, segments: 72 }),
   }, s.bands([[8.6, c.accent, 1], [9.6, c.accentDeep, 1], [10.6, c.dim, 1]]));
 }
@@ -120,13 +129,13 @@ for (let i = 0; i < N; i++) {
   const a = (i * STEP_DEG * Math.PI) / 180;
   add({
     ...still, id: `seed${i}`, phase: 'loop', loop: true, maxParticles: 2, lifetime: SEED, size: 0.001, rate: 0,
-    bursts: [{ time: T(8.75) - SEED, count: 1 }], velocity: carry([Math.cos(a) * R * 0.95, 0.02, Math.sin(a) * R * 0.95], SEED),
+    bursts: [{ time: T(9.2) - SEED, count: 1 }], velocity: carry([Math.cos(a) * R * 0.95, 0.02, Math.sin(a) * R * 0.95], SEED),
     subEmitters: [{ trigger: 'death', emitter: 'sparks' }],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }, bandsAt([[0, c.core, 0]]));
 }
 add({
-  id: 'sparks', sub: true, anchor: 'source', loop: false, maxParticles: 20, lifetime: [0.34, 0.38], speed: [0.6, 0.9],
+  id: 'sparks', sub: true, anchor: 'source', loop: false, maxParticles: 20, lifetime: [0.3, 0.33], speed: [0.6, 0.9],
   size: [0.14, 0.16], rate: 0, bursts: [{ time: 0, count: 2 }], shape: { type: 'sphere', radius: 0.05 }, space: 'local',
   velocity: [0, 2.3, 0], gravity: 3.5, colorOverLifetime: [],
   sizeOverLifetime: [[0, 0.6], [0.2, 1.15], [0.65, 0.9], [1, 0]],
