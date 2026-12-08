@@ -97,7 +97,7 @@ jobs:
       style: toon
     renderedHash: 08ae8351155cbdadd7d38d925f4510e63599446be121ee29ee417792621fc5f1
     rounds: 1
-    state: briefed
+    state: critic
   - cells:
       - screen/ink_splat:poison:toon:basic
       - screen/ink_splat:water:toon:basic
@@ -317,6 +317,6 @@ jobs:
       style: toon
     renderedHash: 0ffeb78fbe8b7efa2c368256152414e7ad6e899304ad97399127448ade0780ff
     rounds: 1
-    state: briefed
+    state: critic
 localFilter: on
 style: toon
