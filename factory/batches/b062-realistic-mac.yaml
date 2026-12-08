@@ -65,8 +65,8 @@ jobs:
       id: impact/backstab
       style: realistic
     renderedHash: bd1ad8e7898cff203a3a0c1ee882b263a43302f7ba9dbb56cd6330dac2c7f68a
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - impact/bite:physical:realistic:basic
       - impact/bite:poison:realistic:basic
@@ -98,8 +98,8 @@ jobs:
       id: impact/bite
       style: realistic
     renderedHash: cbb00b3713bf0254a6646e30dffe2905d1d800e70347bb093a85956db22b468a
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - impact/counter:physical:realistic:damage
       - impact/counter:lightning:realistic:damage
@@ -164,8 +164,8 @@ jobs:
       id: impact/multi_hit
       style: realistic
     renderedHash: 5992a34b4cbe18967051bad5167e58a4874786a969c02b79a06698d60345c740
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - impact/punch:physical:realistic:basic
     checks:
@@ -196,8 +196,8 @@ jobs:
       id: impact/punch
       style: realistic
     renderedHash: ea871ab22b56c54ff12a4b5215a7d19673036c1e0fef396b12714e465741f3c9
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - explosion/cluster:fire:realistic:damage
       - explosion/cluster:physical:realistic:damage
@@ -229,8 +229,8 @@ jobs:
       id: explosion/cluster
       style: realistic
     renderedHash: d9a6c7efd1cff4e44ffd2029d8cc5ff8c222eece9c07363fc9fb4da044d09069
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - explosion/delayed:fire:realistic:damage
       - explosion/delayed:lightning:realistic:damage
@@ -295,8 +295,8 @@ jobs:
       id: explosion/demolition
       style: realistic
     renderedHash: a8165b300cb87489993f557bdd9a92115ac3917a68b96b0e7673a8ff7a192c65
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - explosion/firebomb:fire:realistic:damage
     checks:

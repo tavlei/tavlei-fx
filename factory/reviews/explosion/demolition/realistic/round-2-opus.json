@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:24:48.682Z",
+  "critic": "opus",
+  "fxHash": "a8165b300cb87489993f557bdd9a92115ac3917a68b96b0e7673a8ff7a192c65",
+  "key": {
+    "id": "explosion/demolition",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/demolition",
+    "fixes": [
+      {
+        "change": "Break up the scorch decal: the dark ellipse shows a repeating scalloped/tiled pattern on the light bg (frames 5-11) and a stray offset blob remains in frame 12; use one non-tiling irregular scorch texture, rotate per instance, and fade it out fully.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "Shift the fireball ramp toward blackbody: frame 3 balls are uniform dark rust/maroon with scattered white chips; add a yellow-orange mid band near the hot core, reduce the white speckle density in frame 2, and darken to smoke-brown at the edges instead of flat rust.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Make the fireballs less spherical and more alpha-solid: frame 3 shows near-perfect round cauliflower balls that turn translucent pink on the light bg; use more turbulent, asymmetric flipbook sprites with higher alpha so they hold value on light backgrounds.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Phasing is good: small flash in frame 1, fireball chain peaking in frames 2-3, lit grey smoke taking over from frame 4 and lingering in clumps through frame 11, ending clean in frame 12 on dark. Fireballs in frame 3 are round, uniformly rust-maroon balls with white speckle (frame 2) rather than a blackbody gradient, and on the light sheet they wash out to translucent pink (frame 3). The ground decal shows a visible tiled scalloped pattern on light bg (frames 5-11) with a leftover offset blob in frame 12; the earth element matches the default on dark but its tan dust also washes pale on light (frames 6-10), not clearly worse.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
