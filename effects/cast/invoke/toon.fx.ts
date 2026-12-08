@@ -1,6 +1,6 @@
 // cast/invoke, toon (lightning, nature; basic tier): light falls from above onto the caster's raised hands while motes
-// rise round them. Intro: a first drop of light shoots down out of the sky, the shaft snaps open past full width and a
-// banded core pops in at the hands with overshoot. Loop: a banded shaft of light stands from the top of the frame down
+// rise round them. Intro: a first drop of light shoots down out of the sky, the shaft strikes in thin, overshoots wide and
+// steps back, and a banded core pops in at the hands with overshoot. Loop: a banded shaft of light stands from the top of the frame down
 // onto the hands (lightning: a jagged bolt in two shapes that flicker; nature: a straight flat-banded column), bright
 // drops run down it, motes rise round the hands (lightning: crackle stars; nature: spores), hard rings close in on the
 // hands and the core (dark edge, mid rim, body, pale heart: the brightest value) pulses in
@@ -41,7 +41,9 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 /** A flavour layer: shown only for its element, zero alpha for the other. */
 const only = (el: El, mine: El, g: Gradient): Gradient => (el === mine ? g : g.map((k) => ({ ...k, a: 0 })));
 
-const INTRO = 0.25;
+const INTRO = 0.5;
+/** The first drop lands at the hands at about this intro time; the shaft strikes in then. */
+const STRIKE = 0.17;
 const LOOP = 1.6;
 const LOOP_END = INTRO + LOOP;
 const END = LOOP_END + 0.6;
@@ -64,16 +66,17 @@ const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render' | 'colorOverL
 });
 type Tex = 'disc' | 'star' | 'ring_hard' | 'streak' | { file: string };
 const bill = (texture: Tex, order = 0) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, order });
-const shaftRender = (texture: Tex, width: number) =>
-  ({ mode: 'stretched' as const, stretch: (SHAFT_LEN - width) / DRIFT, texture, blend: 'alpha' as const, intensity: 1 });
+/** `peak`: the largest size scale the band reaches, so the overshoot does not push its tip out of the frame. */
+const shaftRender = (texture: Tex, width: number, peak = 1) =>
+  ({ mode: 'stretched' as const, stretch: (SHAFT_LEN - width * peak) / DRIFT, texture, blend: 'alpha' as const, intensity: 1 });
 const boltTex = (shape: 'a' | 'b', layer: 'out' | 'body' | 'core') => ({ file: `textures/toon/bolt_${shape}_${layer}.png` });
 const LEAF = { file: 'textures/toon/leaf.png' };
 
 /** Stepped pulses (toon "on twos"): the core beats wide then narrow, the shaft the other way round. */
 const corePulse: Curve = [[0, 0.86], [0.33, 0.86], [0.33, 1], [0.66, 1], [0.66, 1.16], [1, 1.16]];
 const shaftPulse: Curve = [[0, 1.12], [0.33, 1.12], [0.33, 1], [0.66, 1], [0.66, 0.86], [1, 0.86]];
-/** Intro pop: from nothing past full size, then a stepped settle. */
-const popIn: Curve = [[0, 0], [0.4, 1.35], [0.7, 1.35], [0.7, 1], [1, 1]];
+/** Intro strike of the shaft (width): thin, then a hard overshoot, then stepped down to full. */
+const popIn: Curve = [[0, 0.25], [0.15, 0.25], [0.15, 0.7], [0.3, 0.7], [0.3, 1.45], [0.62, 1.45], [0.62, 1.15], [0.8, 1.15], [0.8, 1], [1, 1]];
 /** Outro pinch of the shaft: stepped shut. */
 const pinch: Curve = [[0, 1], [0.25, 1], [0.25, 0.6], [0.55, 0.6], [0.55, 0.3], [0.8, 0.3], [0.8, 0.12], [1, 0.12]];
 /** Star flash: in at half size, a hard overshoot to 1.4x, then stepped down to full, smaller, out. */
@@ -98,7 +101,7 @@ const build = (el: El): Emitter[] => {
       );
       if (shape === 'a') {
         out.push(
-          em({ id: `in_bolt_${layer}`, phase: 'intro', lifetime: INTRO - 0.08 + 0.02, bursts: [{ time: 0.08, count: 1 }], sizeOverLifetime: popIn, ...base }),
+          em({ id: `in_bolt_${layer}`, phase: 'intro', lifetime: INTRO - STRIKE + 0.02, bursts: [{ time: STRIKE, count: 1 }], sizeOverLifetime: popIn, ...base, render: shaftRender(boltTex(shape, layer), BOLT_W, 1.45) }),
           em({ id: `out_bolt_${layer}`, phase: 'outro', lifetime: 0.18, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: pinch, ...base }),
         );
       }
@@ -112,7 +115,7 @@ const build = (el: El): Emitter[] => {
     const base = { size: w, velocity: [0, -DRIFT, 0] as [number, number, number], render: shaftRender('disc', w), colorOverLifetime: g };
     out.push(
       em({ id, phase: 'loop', loop: true, lifetime: BEAT + 0.012, rate: 1 / BEAT, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: shaftPulse, ...base }),
-      em({ id: `in_${id}`, phase: 'intro', lifetime: INTRO - 0.08 + 0.02, bursts: [{ time: 0.08, count: 1 }], sizeOverLifetime: popIn, ...base }),
+      em({ id: `in_${id}`, phase: 'intro', lifetime: INTRO - STRIKE + 0.02, bursts: [{ time: STRIKE, count: 1 }], sizeOverLifetime: popIn, ...base, render: shaftRender('disc', w, 1.45) }),
       em({ id: `out_${id}`, phase: 'outro', lifetime: 0.18, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: pinch, ...base }),
     );
   }
@@ -137,7 +140,7 @@ const build = (el: El): Emitter[] => {
     // The first drop is bigger: it opens the shaft.
     em({
       id: 'in_drop', sub: true, lifetime: dropLife, size: 0.3, velocity: [0, -FALL, 0], bursts: [{ time: 0, count: 1 }], maxParticles: 1,
-      colorOverLifetime: bandsAt([[0, p[3], 1], [0.4, p[4], 1]]),
+      colorOverLifetime: bandsAt([[0, p[2], 1], [0.5, p[3], 1]]),
       render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 },
     }),
   );
@@ -160,21 +163,23 @@ const build = (el: El): Emitter[] => {
     em({
       id: 'motes', phase: 'loop', loop: true, lifetime: [0.6, 0.7], size: [0.16, 0.21], rate: 16, maxParticles: 14,
       velocity: [0, 1.3, 0], shape: { type: 'sphere', radius: 0.75 }, rotation: [0, 90], sizeOverLifetime: moteSize,
-      colorOverLifetime: only(el, 'lightning', bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.7, p[1], 1]])), render: bill('star'),
+      colorOverLifetime: only(el, 'lightning', bandsAt([[0, p[2], 1], [0.5, p[1], 1]])), render: bill('star'),
     }),
     em({
       id: 'spores', phase: 'loop', loop: true, lifetime: [0.6, 0.7], size: [0.1, 0.14], rate: 16, maxParticles: 14,
       velocity: [0, 1.1, 0], shape: { type: 'sphere', radius: 0.75 }, sizeOverLifetime: moteSize,
-      colorOverLifetime: only(el, 'nature', bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.7, p[1], 1]])), render: bill('disc'),
+      colorOverLifetime: only(el, 'nature', bandsAt([[0, p[2], 1], [0.5, p[1], 1]])), render: bill('disc'),
     }),
   );
 
-  // Gathering: hard rings close in on the hands, one per beat, stepping lighter as they tighten.
+  // Gathering: hard rings step inward onto the hands; one born per beat, each lives two beats, so two are always in
+  // flight (continuous, no blinking) and the inner one stays outside the core.
   out.push(
     em({
-      id: 'gather', phase: 'loop', loop: true, lifetime: BEAT, size: 1.55, rate: 1 / BEAT, bursts: [{ time: 0, count: 1 }],
-      sizeOverLifetime: [[0, 1], [0.33, 1], [0.33, 0.78], [0.66, 0.78], [0.66, 0.56], [1, 0.56]],
-      colorOverLifetime: bandsAt([[0, p[1], 1], [0.33, p[2], 1], [0.66, p[3], 1]]), render: bill('ring_hard'),
+      id: 'gather', phase: 'loop', loop: true, lifetime: 2 * BEAT + 0.012, size: 1.9, rate: 1 / BEAT, bursts: [{ time: 0, count: 1 }],
+      maxParticles: 4,
+      sizeOverLifetime: [[0, 1], [0.25, 1], [0.25, 0.86], [0.5, 0.86], [0.5, 0.72], [0.75, 0.72], [0.75, 0.6], [1, 0.6]],
+      colorOverLifetime: bandsAt([[0, p[1], 1], [0.5, p[2], 1]]), render: bill('ring_hard'),
     }),
   );
 
@@ -184,7 +189,7 @@ const build = (el: El): Emitter[] => {
     const g = bandsAt([[0, c, 1]]);
     out.push(
       em({ id, phase: 'loop', loop: true, lifetime: BEAT + 0.012, size, rate: 1 / BEAT, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: corePulse, colorOverLifetime: g, render: bill('disc', 1) }),
-      em({ id: `in_${id}`, phase: 'intro', lifetime: INTRO - 0.1 + 0.02, size, bursts: [{ time: 0.1, count: 1 }], sizeOverLifetime: [[0, 0], [0.4, 1.4], [0.7, 1.4], [0.7, 0.94], [1, 0.94]], colorOverLifetime: g, render: bill('disc', 1) }),
+      em({ id: `in_${id}`, phase: 'intro', lifetime: INTRO - 0.15 + 0.02, size, bursts: [{ time: 0.15, count: 1 }], sizeOverLifetime: [[0, 0], [0.15, 0], [0.15, 0.6], [0.35, 0.6], [0.35, 1.4], [0.7, 1.4], [0.7, 0.86], [1, 0.86]], colorOverLifetime: g, render: bill('disc', 1) }),
       em({ id: `out_${id}`, phase: 'outro', lifetime: POP / 0.6, size, bursts: [{ time: 0, count: 1 }], sizeOverLifetime: [[0, 1], [0.2, 1], [0.2, 1.22], [0.4, 1.22], [0.4, 1.42], [0.6, 1.42], [0.6, 0.8], [0.8, 0.8], [0.8, 0.4], [1, 0.4]], colorOverLifetime: g, render: bill('disc', 1) }),
     );
   }
@@ -194,7 +199,7 @@ const build = (el: El): Emitter[] => {
     em({
       id: 'crackle', phase: 'loop', loop: true, lifetime: 0.1, size: [0.18, 0.24], rate: 16, maxParticles: 4, rotation: [0, 90],
       shape: { type: 'sphere', radius: 0.4 }, sizeOverLifetime: [[0, 0.5], [0.3, 0.5], [0.3, 1.15], [1, 1.15]],
-      colorOverLifetime: only(el, 'lightning', bandsAt([[0, p[4], 1], [0.5, p[3], 1]])), render: bill('star', 1),
+      colorOverLifetime: only(el, 'lightning', bandsAt([[0, p[3], 1], [0.5, p[2], 1]])), render: bill('star', 1),
     }),
     em({
       id: 'sprout', phase: 'loop', loop: true, lifetime: 0.3, size: [0.18, 0.22], rate: 8, maxParticles: 4, rotation: [0, 360],
@@ -206,16 +211,17 @@ const build = (el: El): Emitter[] => {
   // Outro: the core pops into a star flash and a ring rushing out (the release hand-off).
   out.push(
     em({
-      id: 'pop_ring', phase: 'outro', lifetime: 0.4, size: 1.9, bursts: [{ time: POP, count: 1 }],
+      id: 'pop_ring', phase: 'outro', lifetime: 0.34, size: 1.9, bursts: [{ time: POP, count: 1 }],
       sizeOverLifetime: [[0, 0.4], [0.2, 0.95], [0.6, 1.15], [1, 1.3]],
-      colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[1], 1], [0.8, p[1], 0.7]]), render: bill('ring_hard', 1),
+      // steps out before the end: mid band, darker band, then a dim last band, then cut
+      colorOverLifetime: bandsAt([[0, p[2], 1], [0.35, p[1], 1], [0.65, p[0], 0.7]]), render: bill('ring_hard', 1),
     }),
     // Release sparks: hot streaks thrown out on all sides, stepping down the ramp.
     em({
       id: 'sparks', phase: 'outro', lifetime: [0.26, 0.34], size: [0.2, 0.24], speed: [2.6, 3.4], maxParticles: 12,
       bursts: [{ time: POP, count: 10 }], shape: { type: 'sphere', radius: 0.2 }, gravity: 2,
       sizeOverLifetime: [[0, 1.2], [0.4, 1.2], [0.4, 1], [0.75, 1], [0.75, 0.6], [1, 0.6]],
-      colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 1]]),
+      colorOverLifetime: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.7, p[1], 1]]),
       render: { mode: 'stretched', stretch: 0.08, texture: 'streak', blend: 'alpha', intensity: 1, order: 3 },
     }),
     // Star flash: overshoots past full size for its first frames (the scale pop), then steps down and out.
