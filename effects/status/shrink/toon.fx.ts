@@ -1,0 +1,154 @@
+// status/shrink, toon, arcane: a unit shrunk small. Loop: flat hoops (violet outline, magenta body, pale pink core line)
+// drop in wide round the body at waist and chest height, snap tight with a little overshoot, hold, then cinch shut to a
+// point; the two heights take turns, so one hoop is always tightening. Small rune sparkles wink on the hoops. Proc (the
+// shrink lands): a big pale pop ring snaps in hard onto the body over a near-white pop, a lilac puff squirts out round
+// it and a few star sparks fly. Outro (it wears off): the reverse, a ring bursts outward, a smaller puff, motes.
+// Basic tier: small, low saturation, two bold shapes (hoop, ring). Hoops ride unseen carriers (`carry`) to their height.
+// Numbers are art, tuned by eye on the renders; none is a target.
+import { carry } from '../../../spec/src/bands';
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter, Gradient, Vec3 } from '../../../spec/src/fxir';
+
+/** taxonomy/element.yaml ramp of arcane, dark to light. */
+const A = ['#1c1048', '#6a2ec8', '#c04adc', '#f09af0', '#fff2ff'] as const;
+/** Low-saturation lilac for the puffs (basic tier), light so it never reads as dirt. */
+const LILAC = ['#e9dcf6', '#c9b2e4', '#a68cc8'] as const;
+
+/** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle life. */
+function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
+  return stops.flatMap(([t, color, a], i) => [
+    { t, color, a },
+    { t: i + 1 < stops.length ? stops[i + 1]![0] : 1, color, a },
+  ]);
+}
+
+const T0 = 0.2;
+const LOOP_END = 2.0;
+const END = 2.7;
+const SEED = 0.05;
+const LOOP_SPAN = LOOP_END - T0;
+/** A hoop every BEAT at each height, the heights half a beat apart; each hoop lives two beats. */
+const BEAT = 0.45;
+const HOOP_LIFE = 1.5 * BEAT;
+const HEIGHTS = { lo: [0, -0.34, 0] as Vec3, hi: [0, 0.34, 0] as Vec3 };
+const beats = (offset: number) =>
+  Array.from({ length: Math.round(LOOP_SPAN / BEAT) }, (_, i) => ({ time: +(offset + i * BEAT).toFixed(4), count: 1 }));
+
+/** One inner cell of a 4 x 4 sheet over `disc` lies inside the disc, so a mesh draws one flat colour edge to edge. */
+const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
+/** Hoop bands [inner, outer] (m at size 1): outline, body, core line. */
+const HOOP = { o: [0.36, 0.47], b: [0.375, 0.455], c: [0.403, 0.427] } as const;
+/** Drop in wide, snap tight past the mark, settle, hold, then cinch shut to a point. */
+const CINCH: [number, number][] = [[0, 1.6], [0.16, 0.86], [0.26, 1.05], [0.36, 1], [0.7, 0.97], [0.85, 0.6], [1, 0]];
+
+const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
+  anchor: 'source', loop: false, maxParticles: 4, speed: 0, rate: 0, bursts: [], shape: { type: 'point' }, space: 'world', ...o,
+});
+const subOf = (o: Parameters<typeof em>[0]): Emitter => em({ sub: true, bursts: [{ time: 0, count: 1 }], ...o });
+/** An unseen carrier to `offset` from the unit centre that fires `subs` there on death. */
+const carrier = (id: string, offset: Vec3, subs: string[], o: Partial<Emitter>): Emitter => em({
+  id, lifetime: SEED, size: 0.001, maxParticles: 1, velocity: carry(offset, SEED), subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })),
+  colorOverLifetime: bandsAt([[0, A[4], 0]]), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 }, ...o,
+});
+
+const BAND = { o: [A[1], A[1]], b: [A[2], A[2]], c: [A[4], A[3]] } as const;
+const hoop = (h: 'lo' | 'hi', k: 'o' | 'b' | 'c'): Emitter => subOf({
+  id: `hoop_${h}_${k}`, lifetime: HOOP_LIFE, size: 1, maxParticles: 3, textureSheet: FLAT,
+  // The core line flashes near-white as the hoop snaps tight, then holds pink; the body steps down to violet as it cinches.
+  colorOverLifetime: k === 'c'
+    ? bandsAt([[0, BAND.c[1], 1], [0.16, BAND.c[0], 1], [0.3, BAND.c[1], 1], [0.76, A[2], 1]])
+    : k === 'b' ? bandsAt([[0, BAND.b[0], 1], [0.76, A[1], 1]]) : bandsAt([[0, BAND.o[0], 1]]),
+  sizeOverLifetime: CINCH,
+  render: { mode: 'mesh', mesh: { procedural: 'ring', inner: HOOP[k][0], outer: HOOP[k][1], segments: 48 }, texture: 'disc', blend: 'alpha',
+    intensity: 1, cull: 'none' },
+});
+
+/** Camera-facing pop ring bands at size 1 (m): a violet rim under a pale band, thin, so a big ring stays a line. */
+const POP = { o: [0.425, 0.5], b: [0.44, 0.486] } as const;
+const POP_IN: [number, number][] = [[0, 2.1], [0.3, 0.8], [0.42, 0.95], [0.55, 0.88], [0.8, 0.8], [1, 0]];
+const POP_OUT: [number, number][] = [[0, 0.5], [0.15, 1.2], [0.3, 1.32], [1, 1.45]];
+const faceRing = (id: string, phase: 'proc' | 'outro', k: 'o' | 'b', color: Gradient, curve: [number, number][]): Emitter => em({
+  id, phase, lifetime: phase === 'proc' ? 0.34 : 0.66, size: 1, maxParticles: 1, bursts: [{ time: 0, count: 1 }], rotation3d: [90, 0, 0], textureSheet: FLAT,
+  colorOverLifetime: color, sizeOverLifetime: curve,
+  render: { mode: 'mesh', mesh: { procedural: 'ring', inner: POP[k][0], outer: POP[k][1], segments: 48 }, texture: 'disc', blend: 'alpha',
+    intensity: 1, cull: 'none', order: 1 },
+});
+
+const emitters: Emitter[] = [
+  // --- carriers (unseen) ---
+  carrier('lo_seed', HEIGHTS.lo, ['hoop_lo_o', 'hoop_lo_b', 'hoop_lo_c', 'sparkle_lo'], { phase: 'loop', loop: true, maxParticles: 2, bursts: beats(0) }),
+  carrier('hi_seed', HEIGHTS.hi, ['hoop_hi_o', 'hoop_hi_b', 'hoop_hi_c', 'sparkle_hi'], { phase: 'loop', loop: true, maxParticles: 2, bursts: beats(BEAT / 2) }),
+
+  // --- visible layers, back to front ---
+  em({
+    // Proc: a lilac puff squirts out round the body as it shrinks (lobed puffs, flat bands, no soft fade).
+    id: 'puff', phase: 'proc', lifetime: [0.42, 0.52], size: [0.24, 0.3], speed: [1.3, 1.7], maxParticles: 8, rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.2 }, velocity: [0, 0.2, 0], bursts: [{ time: 0.04, count: 7 }],
+    colorOverLifetime: bandsAt([[0, LILAC[0], 1], [0.4, LILAC[1], 1], [0.72, LILAC[2], 1]]),
+    sizeOverLifetime: [[0, 0.3], [0.2, 1.15], [0.6, 0.95], [1, 0]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'end_puff', phase: 'outro', lifetime: [0.46, 0.52], size: [0.18, 0.22], speed: [1.0, 1.3], maxParticles: 6, rotation: [0, 360],
+    shape: { type: 'sphere', radius: 0.2 }, velocity: [0, 0.2, 0], bursts: [{ time: 0.04, count: 5 }],
+    colorOverLifetime: bandsAt([[0, LILAC[0], 1], [0.4, LILAC[1], 1], [0.72, LILAC[2], 1]]),
+    sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.6, 0.9], [1, 0]],
+    render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
+  }),
+  // Hoops: low height first (further down the screen), outline, body, core.
+  ...(['lo', 'hi'] as const).flatMap((h) => (['o', 'b', 'c'] as const).map((k) => hoop(h, k))),
+  ...(['lo', 'hi'] as const).map((h) => subOf({
+    // Rune sparkles wink on the hoop as it snaps tight.
+    id: `sparkle_${h}`, lifetime: [0.3, 0.36], size: [0.12, 0.15], maxParticles: 6, rotation: [-15, 15],
+    shape: { type: 'circle', radius: 0.42 }, bursts: [{ time: 0.1, count: 3 }],
+    colorOverLifetime: bandsAt([[0, A[3], 1], [0.4, A[2], 1]]),
+    sizeOverLifetime: [[0, 0], [0.2, 1.3], [0.4, 1], [1, 0]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+  })),
+  // Proc: the pop ring (a violet rim under a pale band) snaps in hard onto the body, overshoots, settles and cinches shut.
+  faceRing('pop_line', 'proc', 'o', bandsAt([[0, A[1], 1]]), POP_IN),
+  faceRing('pop_ring', 'proc', 'b', bandsAt([[0, A[4], 1], [0.35, A[3], 1], [0.7, A[2], 1]]), POP_IN),
+  em({
+    // Proc: the near-white pop as the ring lands: the brightest frame.
+    id: 'pop', phase: 'proc', lifetime: 0.16, size: 0.7, maxParticles: 1, bursts: [{ time: 0.08, count: 1 }],
+    colorOverLifetime: bandsAt([[0, A[4], 1], [0.5, A[3], 1]]),
+    sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0]],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+  }),
+  // Outro: the ring bursts back outward (the body returns to size), stepping down from pale to violet.
+  faceRing('end_line', 'outro', 'o', bandsAt([[0, A[1], 1], [0.8, A[1], 0.7]]), POP_OUT),
+  faceRing('end_ring', 'outro', 'b', bandsAt([[0, A[4], 1], [0.22, A[3], 1], [0.5, A[2], 1], [0.8, A[1], 0.7]]), POP_OUT),
+  em({
+    id: 'sparks', phase: 'proc', lifetime: [0.3, 0.4], size: [0.08, 0.11], speed: [1.8, 2.4], maxParticles: 8, rotation: [-20, 20],
+    shape: { type: 'sphere', radius: 0.15 }, gravity: 2, bursts: [{ time: 0.08, count: 6 }],
+    colorOverLifetime: bandsAt([[0, A[3], 1], [0.4, A[2], 1]]),
+    sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [0.6, 0.9], [1, 0]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+  }),
+  em({
+    id: 'end_motes', phase: 'outro', lifetime: [0.56, 0.62], size: [0.08, 0.1], speed: [0.5, 0.7], maxParticles: 6, rotation: [-15, 15],
+    shape: { type: 'sphere', radius: 0.3 }, velocity: [0, 0.35, 0], bursts: [{ time: 0.1, count: 5 }],
+    colorOverLifetime: bandsAt([[0, A[3], 1], [0.4, A[2], 1]]),
+    sizeOverLifetime: [[0, 0.4], [0.15, 1.2], [0.3, 1], [0.8, 0.8], [1, 0]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+  }),
+];
+
+export default defineEffect({
+  id: 'status/shrink',
+  style: 'toon',
+  taxonomy: { role: 'status', attach: ['unit'], lifecycle: 'compound', intensity: 'basic', perf: 'pc' },
+  duration: END,
+  seed: 1,
+  phases: [
+    { name: 'intro', start: 0, end: T0 },
+    { name: 'loop', start: T0, end: LOOP_END },
+    { name: 'outro', start: LOOP_END, end: END },
+    { name: 'proc', start: 0, end: 0.6 },
+  ],
+  motion: { kind: 'none' },
+  defaultElement: 'arcane',
+  elements: { arcane: { gradients: {} } },
+  emitters,
+  rigView: 'elevated',
+});
