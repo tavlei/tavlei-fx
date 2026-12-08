@@ -293,8 +293,8 @@
       ],
       "id": "end_puff",
       "lifetime": [
-        0.46,
-        0.52
+        0.4,
+        0.46
       ],
       "loop": false,
       "maxParticles": 6,
@@ -385,10 +385,15 @@
         "mode": "mesh",
         "texture": "disc"
       },
+      "rotation3d": [
+        -7,
+        0,
+        5
+      ],
       "shape": {
         "type": "point"
       },
-      "size": 1,
+      "size": 1.06,
       "sizeOverLifetime": [
         [
           0,
@@ -478,10 +483,15 @@
         "mode": "mesh",
         "texture": "disc"
       },
+      "rotation3d": [
+        -7,
+        0,
+        5
+      ],
       "shape": {
         "type": "point"
       },
-      "size": 1,
+      "size": 1.06,
       "sizeOverLifetime": [
         [
           0,
@@ -591,10 +601,15 @@
         "mode": "mesh",
         "texture": "disc"
       },
+      "rotation3d": [
+        -7,
+        0,
+        5
+      ],
       "shape": {
         "type": "point"
       },
-      "size": 1,
+      "size": 1.06,
       "sizeOverLifetime": [
         [
           0,
@@ -674,10 +689,15 @@
         "mode": "mesh",
         "texture": "disc"
       },
+      "rotation3d": [
+        8,
+        0,
+        -6
+      ],
       "shape": {
         "type": "point"
       },
-      "size": 1,
+      "size": 0.9,
       "sizeOverLifetime": [
         [
           0,
@@ -767,10 +787,15 @@
         "mode": "mesh",
         "texture": "disc"
       },
+      "rotation3d": [
+        8,
+        0,
+        -6
+      ],
       "shape": {
         "type": "point"
       },
-      "size": 1,
+      "size": 0.9,
       "sizeOverLifetime": [
         [
           0,
@@ -880,10 +905,15 @@
         "mode": "mesh",
         "texture": "disc"
       },
+      "rotation3d": [
+        8,
+        0,
+        -6
+      ],
       "shape": {
         "type": "point"
       },
-      "size": 1,
+      "size": 0.9,
       "sizeOverLifetime": [
         [
           0,
@@ -971,15 +1001,15 @@
         "texture": "star"
       },
       "rotation": [
-        -15,
-        15
+        -45,
+        45
       ],
       "shape": {
         "radius": 0.42,
         "type": "circle"
       },
       "size": [
-        0.12,
+        0.1,
         0.15
       ],
       "sizeOverLifetime": [
@@ -1050,15 +1080,15 @@
         "texture": "star"
       },
       "rotation": [
-        -15,
-        15
+        -45,
+        45
       ],
       "shape": {
         "radius": 0.42,
         "type": "circle"
       },
       "size": [
-        0.12,
+        0.1,
         0.15
       ],
       "sizeOverLifetime": [
@@ -1354,21 +1384,31 @@
         {
           "a": 1,
           "color": "#6a2ec8",
-          "t": 0.8
+          "t": 0.72
         },
         {
-          "a": 0.7,
+          "a": 0.75,
           "color": "#6a2ec8",
-          "t": 0.8
+          "t": 0.72
         },
         {
-          "a": 0.7,
+          "a": 0.75,
+          "color": "#6a2ec8",
+          "t": 0.86
+        },
+        {
+          "a": 0.45,
+          "color": "#6a2ec8",
+          "t": 0.86
+        },
+        {
+          "a": 0.45,
           "color": "#6a2ec8",
           "t": 1
         }
       ],
       "id": "end_line",
-      "lifetime": 0.66,
+      "lifetime": 0.5,
       "loop": false,
       "maxParticles": 1,
       "phase": "outro",
@@ -1402,16 +1442,16 @@
           0.5
         ],
         [
-          0.15,
+          0.11,
           1.2
         ],
         [
-          0.3,
+          0.22,
           1.32
         ],
         [
           1,
-          1.45
+          1.42
         ]
       ],
       "space": "world",
@@ -1441,41 +1481,31 @@
         {
           "a": 1,
           "color": "#fff2ff",
-          "t": 0.22
+          "t": 0.3
         },
         {
           "a": 1,
           "color": "#f09af0",
-          "t": 0.22
+          "t": 0.3
         },
         {
           "a": 1,
           "color": "#f09af0",
-          "t": 0.5
+          "t": 0.65
         },
         {
           "a": 1,
           "color": "#c04adc",
-          "t": 0.5
+          "t": 0.65
         },
         {
           "a": 1,
           "color": "#c04adc",
-          "t": 0.8
-        },
-        {
-          "a": 0.7,
-          "color": "#6a2ec8",
-          "t": 0.8
-        },
-        {
-          "a": 0.7,
-          "color": "#6a2ec8",
           "t": 1
         }
       ],
       "id": "end_ring",
-      "lifetime": 0.66,
+      "lifetime": 0.36,
       "loop": false,
       "maxParticles": 1,
       "phase": "outro",
@@ -1518,7 +1548,7 @@
         ],
         [
           1,
-          1.45
+          1.38
         ]
       ],
       "space": "world",
@@ -1646,8 +1676,8 @@
       ],
       "id": "end_motes",
       "lifetime": [
-        0.56,
-        0.62
+        0.34,
+        0.4
       ],
       "loop": false,
       "maxParticles": 6,

@@ -31,6 +31,9 @@ const LOOP_SPAN = LOOP_END - T0;
 const BEAT = 0.45;
 const HOOP_LIFE = 1.5 * BEAT;
 const HEIGHTS = { lo: [0, -0.34, 0] as Vec3, hi: [0, 0.34, 0] as Vec3 };
+/** The two hoops differ: the chest hoop is a little smaller and tilts the other way, so the beats alternate. */
+const HOOP_SIZE = { lo: 1.06, hi: 0.9 } as const;
+const TILT = { lo: [-7, 0, 5], hi: [8, 0, -6] } as const;
 const beats = (offset: number) =>
   Array.from({ length: Math.round(LOOP_SPAN / BEAT) }, (_, i) => ({ time: +(offset + i * BEAT).toFixed(4), count: 1 }));
 
@@ -53,7 +56,7 @@ const carrier = (id: string, offset: Vec3, subs: string[], o: Partial<Emitter>):
 
 const BAND = { o: [A[1], A[1]], b: [A[2], A[2]], c: [A[4], A[3]] } as const;
 const hoop = (h: 'lo' | 'hi', k: 'o' | 'b' | 'c'): Emitter => subOf({
-  id: `hoop_${h}_${k}`, lifetime: HOOP_LIFE, size: 1, maxParticles: 3, textureSheet: FLAT,
+  id: `hoop_${h}_${k}`, lifetime: HOOP_LIFE, size: HOOP_SIZE[h], maxParticles: 3, textureSheet: FLAT, rotation3d: [...TILT[h]],
   // The core line flashes near-white as the hoop snaps tight, then holds pink; the body steps down to violet as it cinches.
   colorOverLifetime: k === 'c'
     ? bandsAt([[0, BAND.c[1], 1], [0.16, BAND.c[0], 1], [0.3, BAND.c[1], 1], [0.76, A[2], 1]])
@@ -66,9 +69,12 @@ const hoop = (h: 'lo' | 'hi', k: 'o' | 'b' | 'c'): Emitter => subOf({
 /** Camera-facing pop ring bands at size 1 (m): a violet rim under a pale band, thin, so a big ring stays a line. */
 const POP = { o: [0.425, 0.5], b: [0.44, 0.486] } as const;
 const POP_IN: [number, number][] = [[0, 2.1], [0.3, 0.8], [0.42, 0.95], [0.55, 0.88], [0.8, 0.8], [1, 0]];
-const POP_OUT: [number, number][] = [[0, 0.5], [0.15, 1.2], [0.3, 1.32], [1, 1.45]];
+/** Outro: the pale band dies first (shorter life, the same growth over its own time), leaving the thin violet rim to
+ * step down and go before the last frame. */
+const POP_OUT: [number, number][] = [[0, 0.5], [0.11, 1.2], [0.22, 1.32], [1, 1.42]];
+const POP_OUT_CORE: [number, number][] = [[0, 0.5], [0.15, 1.2], [0.3, 1.32], [1, 1.38]];
 const faceRing = (id: string, phase: 'proc' | 'outro', k: 'o' | 'b', color: Gradient, curve: [number, number][]): Emitter => em({
-  id, phase, lifetime: phase === 'proc' ? 0.34 : 0.66, size: 1, maxParticles: 1, bursts: [{ time: 0, count: 1 }], rotation3d: [90, 0, 0], textureSheet: FLAT,
+  id, phase, lifetime: phase === 'proc' ? 0.34 : k === 'b' ? 0.36 : 0.5, size: 1, maxParticles: 1, bursts: [{ time: 0, count: 1 }], rotation3d: [90, 0, 0], textureSheet: FLAT,
   colorOverLifetime: color, sizeOverLifetime: curve,
   render: { mode: 'mesh', mesh: { procedural: 'ring', inner: POP[k][0], outer: POP[k][1], segments: 48 }, texture: 'disc', blend: 'alpha',
     intensity: 1, cull: 'none', order: 1 },
@@ -89,7 +95,7 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'end_puff', phase: 'outro', lifetime: [0.46, 0.52], size: [0.18, 0.22], speed: [1.0, 1.3], maxParticles: 6, rotation: [0, 360],
+    id: 'end_puff', phase: 'outro', lifetime: [0.4, 0.46], size: [0.18, 0.22], speed: [1.0, 1.3], maxParticles: 6, rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.2 }, velocity: [0, 0.2, 0], bursts: [{ time: 0.04, count: 5 }],
     colorOverLifetime: bandsAt([[0, LILAC[0], 1], [0.4, LILAC[1], 1], [0.72, LILAC[2], 1]]),
     sizeOverLifetime: [[0, 0.3], [0.2, 1.1], [0.6, 0.9], [1, 0]],
@@ -99,7 +105,7 @@ const emitters: Emitter[] = [
   ...(['lo', 'hi'] as const).flatMap((h) => (['o', 'b', 'c'] as const).map((k) => hoop(h, k))),
   ...(['lo', 'hi'] as const).map((h) => subOf({
     // Rune sparkles wink on the hoop as it snaps tight.
-    id: `sparkle_${h}`, lifetime: [0.3, 0.36], size: [0.12, 0.15], maxParticles: 6, rotation: [-15, 15],
+    id: `sparkle_${h}`, lifetime: [0.3, 0.36], size: [0.1, 0.15], maxParticles: 6, rotation: [-45, 45],
     shape: { type: 'circle', radius: 0.42 }, bursts: [{ time: 0.1, count: 3 }],
     colorOverLifetime: bandsAt([[0, A[3], 1], [0.4, A[2], 1]]),
     sizeOverLifetime: [[0, 0], [0.2, 1.3], [0.4, 1], [1, 0]],
@@ -116,8 +122,8 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
   }),
   // Outro: the ring bursts back outward (the body returns to size), stepping down from pale to violet.
-  faceRing('end_line', 'outro', 'o', bandsAt([[0, A[1], 1], [0.8, A[1], 0.7]]), POP_OUT),
-  faceRing('end_ring', 'outro', 'b', bandsAt([[0, A[4], 1], [0.22, A[3], 1], [0.5, A[2], 1], [0.8, A[1], 0.7]]), POP_OUT),
+  faceRing('end_line', 'outro', 'o', bandsAt([[0, A[1], 1], [0.72, A[1], 0.75], [0.86, A[1], 0.45]]), POP_OUT),
+  faceRing('end_ring', 'outro', 'b', bandsAt([[0, A[4], 1], [0.3, A[3], 1], [0.65, A[2], 1]]), POP_OUT_CORE),
   em({
     id: 'sparks', phase: 'proc', lifetime: [0.3, 0.4], size: [0.08, 0.11], speed: [1.8, 2.4], maxParticles: 8, rotation: [-20, 20],
     shape: { type: 'sphere', radius: 0.15 }, gravity: 2, bursts: [{ time: 0.08, count: 6 }],
@@ -126,7 +132,7 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
   }),
   em({
-    id: 'end_motes', phase: 'outro', lifetime: [0.56, 0.62], size: [0.08, 0.1], speed: [0.5, 0.7], maxParticles: 6, rotation: [-15, 15],
+    id: 'end_motes', phase: 'outro', lifetime: [0.34, 0.4], size: [0.08, 0.1], speed: [0.5, 0.7], maxParticles: 6, rotation: [-15, 15],
     shape: { type: 'sphere', radius: 0.3 }, velocity: [0, 0.35, 0], bursts: [{ time: 0.1, count: 5 }],
     colorOverLifetime: bandsAt([[0, A[3], 1], [0.4, A[2], 1]]),
     sizeOverLifetime: [[0, 0.4], [0.15, 1.2], [0.3, 1], [0.8, 0.8], [1, 0]],
