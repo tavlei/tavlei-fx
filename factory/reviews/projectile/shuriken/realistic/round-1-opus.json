@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T23:45:14.239Z",
+  "critic": "opus",
+  "fxHash": "9f78693db713edd2a9d966bfe58a0253c893c3a1448af9fe3735b4830de394f6",
+  "key": {
+    "id": "projectile/shuriken",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/shuriken",
+    "fixes": [
+      {
+        "change": "Drop the soft cream-gold glow halo and the white centre dot on the flying shuriken (frames 2-4); render it as unlit-looking grey steel with a small moving specular glint, so it reads as a metal blade, not a glowing magic star.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Make the flight shape and the dropped/resting shape the same object: the 8-point star in frames 2-4 swaps to a flat 4-point concave sprite in frames 6-12; use one mesh/sprite with consistent points, and give the resting one shading instead of a flat grey fill with a bright outline.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Add a 1-2 frame bright metal-on-metal contact flash plus a brief desaturated light at the hit point (frame 5), and light the dust puffs (brighter top, darker base) so frames 8-12 smoke is not flat grey.",
+        "criterion": "layering_richness",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "Flight frames 2-4 show a blurred glowing gold star with a white centre dot, which reads stylized/magical rather than a steel shuriken, and the impact in frame 5 is no brighter than that flight glow. The resting shuriken in frames 8-12 is a flat 4-point sprite that does not match the 8-point flight shape, and the dust puffs in frames 8-12 look flat and unlit though they correctly outlive the sparks of frames 6-7. Ice is on par with physical (blue sparks in frame 6 are a bit saturated), so physical is scored.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours (sparks)",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

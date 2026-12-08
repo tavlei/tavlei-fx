@@ -29,12 +29,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/shuriken
       style: realistic
     renderedHash: 9f78693db713edd2a9d966bfe58a0253c893c3a1448af9fe3735b4830de394f6
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/spear:physical:realistic:damage
       - projectile/spear:lightning:realistic:damage
@@ -61,12 +62,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/spear
       style: realistic
     renderedHash: 64984792f1bebdde7e0106f035253ba6c66d7320f947305bc8b5e5fb115061ce
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - shield/deflect:physical:realistic:defensive
       - shield/deflect:lightning:realistic:defensive
@@ -93,12 +95,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: shield/deflect
       style: realistic
     renderedHash: e01098c6c6e2c78018c2e80333c4a923aa178898534d89bf74c49f46736011f5
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - aura/rage:fire:realistic:defensive
     checks:
@@ -124,12 +127,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: aura/rage
       style: realistic
     renderedHash: e58dc84cf9da36e7785216796fb2af5a386a5704796f49028047140d512939f2
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - aura/steam:fire:realistic:defensive
       - aura/steam:water:realistic:defensive
@@ -188,12 +192,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: aura/wings
       style: realistic
     renderedHash: 234e0342a83790b509e5c0f0158c9409c7cf4d51083d79b1bc02b62f5d962a9b
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - spawn/drop_pod:fire:realistic:basic
     checks:
@@ -252,12 +257,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: death/melt
       style: realistic
     renderedHash: e1e763715f1365e686218089a21c335554650b5f9f2b1e8edfb534de44e2b39f
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - environment_loop/burning_wreck:fire:realistic:idle
     checks:
