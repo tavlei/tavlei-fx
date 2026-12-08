@@ -23,7 +23,7 @@ const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
 /** Fireball brightness -> desaturated blackbody: soot shell, red-brown, dull orange, pale yellow, white-hot core. */
 const BLACKBODY: Gradient = g([[0, '#2e2622', 1], [0.05, '#4a2c22', 1], [0.1, '#8a4426', 1], [0.16, '#d88a48', 1], [0.24, '#f4c888', 1], [0.36, '#fff0d4', 1], [0.5, '#ffffff', 1]]);
 /** Plume brightness -> grey-brown soot and dust: shaded undersides dark, lit tops mid-grey (never near white). */
-const SOOT: Gradient = g([[0, '#1a1816', 1], [0.45, '#36312d', 1], [1, '#665e58', 1]]);
+const SOOT: Gradient = g([[0, '#221e1b', 1], [0.35, '#2e2926', 1], [0.7, '#3e3834', 1], [1, '#58504a', 1]]);
 /** Fragment mesh: a small flat-ish faceted cone, so each piece shows hard facets and turns a different face. */
 const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, height: 0.35, segments: 4 };
 
@@ -38,7 +38,8 @@ const GRADS: Record<string, Gradient> = {
   glint: g([[0, '#ffffff', 0], [0.3, p[4], 0.9], [1, '#ffffff', 1]]),
   scorch: g([[0, '#1a1613', 0], [0.02, '#1a1613', 0.8], [0.85, '#1a1613', 0.65], [1, '#1a1613', 0]]),
   // Smoke and dust: the material ramps on the flipbook; alpha only sets density, fading smoothly.
-  smoke: w([[0, 0], [0.15, 0.7], [0.5, 0.62], [0.75, 0.3], [1, 0]]),
+  // Tinted below white so the soot stays mid-dark on the dark sheet (the fireball stays clearly brightest).
+  smoke: g([[0, '#bab4ae', 0], [0.15, '#bab4ae', 0.72], [0.5, '#bab4ae', 0.64], [0.75, '#bab4ae', 0.3], [1, '#bab4ae', 0]]),
   kick: g([[0, '#8a7660', 0], [0.06, '#7a6854', 0.75], [0.5, '#5e5246', 0.5], [1, '#5a524c', 0]]),
   haze: w([[0, 0], [0.2, 1], [1, 0]]),
   // Little fire: hot for a few frames, then the clip's soot shell fades out under the smoke.
@@ -67,9 +68,9 @@ const jet = (id: string, count: number, v: Vec3, spread: [number, number], life:
 });
 /** The smoke and dust column: the pre-lit plume clip rising out of the blast and shearing downwind (+x). */
 const column: Emitter = {
-  id: 'smoke', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
-  bursts: [{ time: 0.12, count: 3 }, { time: 0.3, count: 2 }, { time: 0.5, count: 2 }, { time: 0.75, count: 2 }],
-  lifetime: [2.6, 3.0], speed: [0.04, 0.14], size: [1.4, 1.8], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.15 },
+  id: 'smoke', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 14,
+  bursts: [{ time: 0.12, count: 4 }, { time: 0.3, count: 3 }, { time: 0.5, count: 3 }, { time: 0.75, count: 2 }],
+  lifetime: [2.6, 3.0], speed: [0.05, 0.18], size: [1.2, 1.6], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.3 },
   space: 'world', velocity: [0.15, 0.6, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
@@ -110,7 +111,7 @@ const emitters: Emitter[] = [
     // The fireball body: two big lumpy lobes of the clip and a third boiling up a beat later (as in sky_strike/meteor).
     id: 'lobes', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
     bursts: [{ time: 0, count: 2 }, { time: 0.1, count: 1 }],
-    lifetime: [1.4, 1.6], speed: [0.1, 0.3], size: [1.3, 1.6], rotation: [-20, 20], shape: { type: 'sphere', radius: 0.18 },
+    lifetime: [1.4, 1.6], speed: [0, 0.08], size: [1.35, 1.6], rotation: [-20, 20], shape: { type: 'sphere', radius: 0.1 },
     space: 'world', velocity: [0.05, 0.6, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.15]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
     render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'burst', order: 0 },
