@@ -218,12 +218,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: spawn/drop_pod
       style: realistic
     renderedHash: 8b5412999398225a843f45cddd69470df8965c232260dedc30fc976922af9bfe
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - death/melt:fire:realistic:basic
       - death/melt:poison:realistic:basic
