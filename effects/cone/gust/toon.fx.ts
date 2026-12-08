@@ -50,13 +50,13 @@ const FWD = 2.8;
 const STREAK_LIFE = 0.6;
 /** Pop in small with an overshoot at the mouth, grow while flying (the fan widens into a wedge), shrink out at the
  * reach. */
-const STREAK_SIZE: Curve = [[0, 0.2], [0.08, 0.62], [0.16, 0.5], [0.8, 1.3], [1, 0]];
+const STREAK_SIZE: Curve = [[0, 0.3], [0.14, 0.95], [0.3, 0.72], [0.8, 1.25], [1, 0]];
 
 const look = (p: Palette): Record<string, Gradient> => {
   const g: Record<string, Gradient> = {
     dust: bandsAt([[0, mix(p[2], GREY, 0.55), 1], [0.7, mix(p[1], GREY, 0.5), 1]]),
     curls: bandsAt([[0, p[2], 1], [0.3, p[1], 1]]),
-    leaves: bandsAt([[0, p[1], 1], [0.55, p[0], 1]]),
+    leaves: bandsAt([[0, p[2], 1], [0.45, p[1], 1]]),
     bow_back: bandsAt([[0, p[1], 1]]),
     bow: bandsAt([[0, p[4], 1], [0.45, p[3], 1]]),
     pop: bandsAt([[0, p[3], 1], [0.4, p[2], 1]]),
@@ -88,7 +88,7 @@ const lane = (i: number, band: 'shell' | 'streak'): Omit<Emitter, 'colorOverLife
     id: `${band}${i}`, phase: 'loop', ...at, loop: true, maxParticles: 4, rate, bursts: [{ time: 0, count: 1 }],
     lifetime: STREAK_LIFE, speed: 0, size: 1, shape: { type: 'point' }, rotation3d: [90, yaw + deg, 0],
     velocity: [FWD * Math.cos(r), FWD * Math.sin(r), 0], sizeOverLifetime: STREAK_SIZE,
-    render: band === 'shell' ? arc(0.5, 0.125, 94) : arc(0.46, 0.068, 88),
+    render: band === 'shell' ? arc(0.53, 0.16, 98) : arc(0.47, 0.07, 88),
   };
 };
 
@@ -102,16 +102,16 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   },
   {
     // Swirl curls: small open rings tumbling through the gust, one band under the streaks.
-    id: 'curls', phase: 'loop', ...at, loop: true, maxParticles: 10, rate: 8, bursts: [],
-    lifetime: [0.5, 0.6], speed: [0.5, 1.1], size: [0.8, 1.1], rotation3d: [90, [0, 360], 0],
-    shape: { type: 'sphere', radius: 0.15 }, velocity: [2.2, 0, 0],
-    sizeOverLifetime: [[0, 0.3], [0.15, 1.15], [0.3, 1], [0.8, 1.1], [1, 0]], render: arc(0.15, 0.06, 250),
+    id: 'curls', phase: 'loop', ...at, loop: true, maxParticles: 4, rate: 3.2, bursts: [],
+    lifetime: [0.5, 0.56], speed: [0.1, 0.3], size: [1.3, 1.45], rotation3d: [90, [0, 360], 0],
+    shape: { type: 'sphere', radius: 0.1 }, velocity: [2.2, 0, 0],
+    sizeOverLifetime: [[0, 0.3], [0.15, 1.15], [0.3, 1], [0.8, 1.1], [1, 0]], render: arc(0.15, 0.07, 250),
   },
   {
     // Leaves: dark crescents fluttering along the wedge.
-    id: 'leaves', phase: 'loop', ...at, loop: true, maxParticles: 10, rate: 7, bursts: [],
-    lifetime: [0.6, 0.7], speed: [0.6, 1.2], size: [0.12, 0.16], rotation: [0, 360], shape: { type: 'sphere', radius: 0.12 },
-    velocity: [2.4, 0.1, 0], noise: { strength: 1.2, frequency: 1.6, scrollSpeed: 2, octaves: 1 },
+    id: 'leaves', phase: 'loop', ...at, loop: true, maxParticles: 5, rate: 4, bursts: [],
+    lifetime: [0.55, 0.65], speed: [0.3, 0.6], size: [0.15, 0.18], rotation: [0, 360], shape: { type: 'sphere', radius: 0.12 },
+    velocity: [2.4, 0.1, 0], noise: { strength: 0.6, frequency: 1.6, scrollSpeed: 2, octaves: 1 },
     sizeOverLifetime: [[0, 0.3], [0.15, 1.15], [0.3, 1], [0.85, 1], [1, 0]], render: sprite('crescent'),
   },
   ...LANES.map((_, i) => lane(i, 'shell')),
@@ -119,30 +119,30 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
     // Intro: a bold ")" bow wave pops out of the mouth (dark shell under a pale band) with a lobed puff behind it.
     id: 'pop_back', phase: 'intro', ...at, loop: false, maxParticles: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
-    lifetime: 0.26, speed: 0, size: 0.66, rotation: 20, shape: { type: 'point' }, velocity: [1.2, 0, 0],
-    sizeOverLifetime: [[0, 0.3], [0.3, 1.15], [0.6, 0.9], [1, 0]], render: sprite('puff'),
+    lifetime: 0.56, speed: 0, size: 0.66, rotation: 20, shape: { type: 'point' }, velocity: [0.8, 0, 0],
+    sizeOverLifetime: [[0, 0.3], [0.14, 1.2], [0.3, 0.95], [0.6, 0.8], [1, 0]], render: sprite('puff'),
   },
   {
     id: 'pop', phase: 'intro', ...at, loop: false, maxParticles: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
-    lifetime: 0.26, speed: 0, size: 0.55, rotation: 20, shape: { type: 'point' }, velocity: [1.2, 0, 0],
-    sizeOverLifetime: [[0, 0.3], [0.3, 1.15], [0.6, 0.9], [1, 0]], render: sprite('puff'),
+    lifetime: 0.52, speed: 0, size: 0.55, rotation: 20, shape: { type: 'point' }, velocity: [0.8, 0, 0],
+    sizeOverLifetime: [[0, 0.3], [0.15, 1.2], [0.32, 0.95], [0.6, 0.75], [1, 0]], render: sprite('puff'),
   },
   {
     id: 'bow_back', phase: 'intro', ...at, loop: false, maxParticles: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
-    lifetime: 0.3, speed: 0, size: 1, shape: { type: 'point' }, rotation3d: [90, 0, 0], velocity: [3.2, 0, 0],
-    sizeOverLifetime: [[0, 0.3], [0.25, 1.2], [0.5, 1.05], [1, 0]], render: arc(0.5, 0.2, 108, 1),
+    lifetime: 0.46, speed: 0, size: 1, shape: { type: 'point' }, rotation3d: [90, 0, 0], velocity: [2.6, 0, 0],
+    sizeOverLifetime: [[0, 0.3], [0.2, 1.3], [0.42, 1], [0.75, 0.9], [1, 0]], render: arc(0.5, 0.2, 108, 1),
   },
   {
     id: 'bow', phase: 'intro', ...at, loop: false, maxParticles: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
-    lifetime: 0.3, speed: 0, size: 1, shape: { type: 'point' }, rotation3d: [90, 0, 0], velocity: [3.2, 0, 0],
-    sizeOverLifetime: [[0, 0.3], [0.25, 1.2], [0.5, 1.05], [1, 0]], render: arc(0.46, 0.12, 100, 1),
+    lifetime: 0.42, speed: 0, size: 1, shape: { type: 'point' }, rotation3d: [90, 0, 0], velocity: [2.6, 0, 0],
+    sizeOverLifetime: [[0, 0.3], [0.22, 1.3], [0.46, 1], [0.8, 0.85], [1, 0]], render: arc(0.46, 0.12, 100, 1),
   },
   {
     // Outro: after the last streaks, a few curls and dust puffs drift off and shrink out, dust last.
-    id: 'tail_curls', phase: 'outro', ...at, loop: false, maxParticles: 3, rate: 0, bursts: [{ time: 0.05, count: 3 }],
-    lifetime: [0.42, 0.5], speed: [0.3, 0.6], size: [0.9, 1.1], rotation3d: [90, [0, 360], 0],
+    id: 'tail_curls', phase: 'outro', ...at, loop: false, maxParticles: 2, rate: 0, bursts: [{ time: 0.05, count: 2 }],
+    lifetime: [0.42, 0.5], speed: [0.1, 0.3], size: [1.3, 1.4], rotation3d: [90, [0, 360], 0],
     shape: { type: 'sphere', radius: 0.3 }, velocity: [2.6, 0.3, 0],
-    sizeOverLifetime: [[0, 0], [0.3, 0], [0.36, 1.1], [0.5, 1], [1, 0]], render: arc(0.15, 0.06, 250),
+    sizeOverLifetime: [[0, 0], [0.3, 0], [0.36, 1.1], [0.5, 1], [1, 0]], render: arc(0.15, 0.07, 250),
   },
   {
     id: 'tail_dust', phase: 'outro', ...at, loop: false, maxParticles: 4, rate: 0, bursts: [{ time: 0.08, count: 4 }],
