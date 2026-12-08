@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:24:27.628Z",
+  "critic": "opus",
+  "fxHash": "af6525e0c468c012c0ce3a901385f5d41fc004757df67c40ef4ba46dad917150",
+  "key": {
+    "id": "splash/paint",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/paint",
+    "fixes": [
+      {
+        "change": "End the ring over 2-3 frames (stepped dissolve or shrink its band width to zero across frames 7-8) instead of the full dark ring of frame 8 vanishing in one step at frame 9; also step the core's light centre and inner band out before frame 9 so the hand-off to the flat puddle is not a pop.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Break the perfect concentric ring + flower symmetry (frames 4-8 read like a compass sigil, not a paint splat): add 3-5 irregular lobes/drip tongues of different lengths on the puddle and let the ring be broken or uneven.",
+        "criterion": "readability",
+        "layer": "decal"
+      },
+      {
+        "change": "Keep the ring expanding slowly (ease-out) through frames 4-8 instead of holding near-constant size, so the hold phase has slow-out motion rather than a static medallion.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Clean toon read: tiny anticipation (1), white star flash with scale pop (2), flat 3-blue bands with hard edges and droplets (3-6), shrinking darkening puddle outro (9-11), and it holds up on the light sheet and the neutral element is not worse. Main defect is a pop between frames 8 and 9 where the full dark ring and the core's light inner bands disappear in one step, leaving a flat blob. Frames 4-8 also look like a static symmetric ring-and-flower emblem rather than a paint splash, with little motion in the hold.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer present)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

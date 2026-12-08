@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:24:04.763Z",
+  "critic": "opus",
+  "fxHash": "b84227e5f6a5db24fbcb96da3861ecef833d4d099968ff9a15e3e167cce113aa",
+  "key": {
+    "id": "movement/glide",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/glide",
+    "fixes": [
+      {
+        "change": "Make each speed line one continuous tapered streak instead of 2-3 separate teardrops chained head-to-tail; the dark outline cap at every join reads as beads/dashes (frames 3, 5, 9, 11).",
+        "criterion": "technical",
+        "layer": "trail"
+      },
+      {
+        "change": "Increase leaf size about 2x and raise their value to the mid cyan band; they are barely visible dark slivers (frames 4, 6, 10, 11).",
+        "criterion": "layering_richness",
+        "layer": "debris"
+      },
+      {
+        "change": "Give the wind crescents and side curls a short scale pop on spawn and a stepped shrink/dissolve on death instead of appearing at full size and vanishing; the stacked dark-on-light crescent in frame 2 and the tiny leftover curl in frame 8 read as pops.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Clean toon palette (white head, light cyan, teal, dark outline) that reads on both backgrounds, with crescents and curls giving a clear sense of wind (frames 6-8). Speed lines are built from separate chained teardrops whose dark caps at each join make them read as dotted beads rather than single streaks (frames 3, 5, 9, 11), and the leaves are tiny dull slivers adding little (frames 4, 6, 10). No visible scale pop on crescent/curl spawn; the doubled dark crescent in frame 2 and the near-dead curl in frame 8 look like pops.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (n/a, no smoke)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits a movement loop",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary (white streak heads) still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
