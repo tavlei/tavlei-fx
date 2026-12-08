@@ -1,0 +1,85 @@
+v: 1
+batch: b063-realistic-mac
+branch: fx/b063-realistic-mac
+created: 2026-12-08T21:59:09.977Z
+jobs:
+  - cells:
+      - explosion/shrapnel:physical:realistic:damage
+    key:
+      id: explosion/shrapnel
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - slash/cleave:fire:realistic:damage
+      - slash/cleave:physical:realistic:damage
+    key:
+      id: slash/cleave
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - slash/dual:fire:realistic:damage
+      - slash/dual:physical:realistic:damage
+    key:
+      id: slash/dual
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - slash/chop:physical:realistic:damage
+      - slash/chop:earth:realistic:damage
+    key:
+      id: slash/chop
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - slash/plunge:physical:realistic:damage
+      - slash/plunge:lightning:realistic:damage
+    key:
+      id: slash/plunge
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - slash/quick:physical:realistic:basic
+      - slash/quick:wind:realistic:basic
+    key:
+      id: slash/quick
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - projectile/comet:fire:realistic:damage
+      - projectile/comet:ice:realistic:damage
+    key:
+      id: projectile/comet
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - projectile/fuse_bomb:fire:realistic:damage
+    key:
+      id: projectile/fuse_bomb
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - projectile/spread:fire:realistic:damage
+      - projectile/spread:physical:realistic:damage
+    key:
+      id: projectile/spread
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - projectile/boomerang:physical:realistic:damage
+      - projectile/boomerang:wind:realistic:damage
+    key:
+      id: projectile/boomerang
+      style: realistic
+    rounds: 0
+    state: briefed
+localFilter: on
+style: realistic
