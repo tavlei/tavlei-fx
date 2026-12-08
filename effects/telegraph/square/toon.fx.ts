@@ -16,7 +16,9 @@ type Palette = readonly [string, string, string, string, string];
 /** Cool slate neutral, the same ramp as the shipped telegraph/line and charge_path. */
 const NEUTRAL: Palette = ['#10141c', '#26364c', '#3f6a96', '#8fb4d8', '#e6f0fa'];
 /** Accent (secondary only): the pale amber of the countdown front and the hit sparks. */
-const AMBER = '#f2c46a';
+const AMBER = '#ffd47a';
+/** The unfilled plate: a slate between ramp bands 1 and 2, so the area reads as ground marked, not a hole. */
+const PLATE_C = '#34517c';
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -76,7 +78,7 @@ const PLATE_END = IMPACT + 0.36;
 const plate = em({
   id: 'plate', lifetime: PLATE_END, size: H * 0.92,
   sizeOverLifetime: at(0, PLATE_END, [...POP, ...cuts([[IMPACT, 1], [IMPACT + 0.16, 0.8], [IMPACT + 0.28, 0.62]]), [PLATE_END, 0.62]]),
-  colorOverLifetime: bandsAt([[0, p[1], 0.94]]), ...PLATE(),
+  colorOverLifetime: bandsAt([[0, PLATE_C, 0.94]]), ...PLATE(),
 });
 const RIM_END = END - 0.2;
 const RIM_SOL = at(0, RIM_END, [
@@ -115,11 +117,12 @@ const fronts: Emitter[] = STEPS.slice(0, 4).map((t0, i) => {
 // --- Corner caps: four near-white squares over dark backs, placed by carriers ---------------------------------------
 const CL = 0.05;
 const CAP_BORN = CL;
-const CAP_END = [END - 0.22, END - 0.18, END - 0.14, END - 0.18];
+/** The caps leave one after another before the remnant shrinks (none floats beside it). */
+const CAP_END = [IMPACT + 0.16, IMPACT + 0.2, IMPACT + 0.24, IMPACT + 0.2];
 const capSol = (end: number): Curve => at(CAP_BORN, end - CAP_BORN, [
   [CAP_BORN, 0.3], [CAP_BORN + 0.04, 1.45], [CAP_BORN + 0.08, 1.45], [CAP_BORN + 0.15, 0.92], [CAP_BORN + 0.22, 1],
   [FULL_T, 1], [FULL_T + 0.05, 1.25], [FULL_T + 0.1, 1.12], [TELEGRAPH - 0.02, 1.12], [TELEGRAPH + 0.04, 1.5], [TELEGRAPH + 0.14, 1],
-  [IMPACT + 0.06, 0.9], [IMPACT + 0.24, 0.5], [end, 0.2],
+  [IMPACT + 0.06, 0.9], [end, 0.3],
 ]);
 const CORNERS = [[1, 1], [-1, 1], [-1, -1], [1, -1]] as const;
 const CAP = 0.2;
@@ -139,7 +142,7 @@ const caps: Emitter[] = CORNERS.flatMap(([sx, sz], i) => {
     })),
     asSub(em({
       id: `cap_${i + 1}`, lifetime: life, size: CAP, sizeOverLifetime: sol,
-      colorOverLifetime: bandsAbs(CAP_BORN, life, [[CAP_BORN, p[4], 1], [IMPACT + 0.08, p[3], 1], [IMPACT + 0.22, p[2], 0.85]]), ...PLATE(4),
+      colorOverLifetime: bandsAbs(CAP_BORN, life, [[CAP_BORN, p[3], 1], [FULL_T, p[4], 1], [IMPACT + 0.04, p[3], 1], [IMPACT + 0.12, p[2], 1]]), ...PLATE(4),
     })),
   ];
 });
@@ -170,10 +173,10 @@ const hit: Emitter[] = [
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.62, p[2], 1]]), ...sq(RL[0], RL[1], 2),
   }),
   em({
-    id: 'sparks', phase: 'impact', lifetime: [0.26, 0.36], size: [0.12, 0.16], speed: [3, 4.2], maxParticles: 24, space: 'world',
-    bursts: [{ time: 0.02, count: 20 }], shape: { type: 'circle', radius: H * 1.05 }, sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0]],
-    colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, AMBER, 1], [0.7, p[2], 0.9]]),
-    render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1, order: 5 },
+    id: 'sparks', phase: 'impact', lifetime: [0.36, 0.44], size: [0.26, 0.34], speed: [1.5, 2.2], maxParticles: 16, space: 'world',
+    bursts: [{ time: 0.02, count: 14 }], shape: { type: 'circle', radius: H * 0.95 }, sizeOverLifetime: [[0, 0.6], [0.1, 1.15], [0.25, 1], [0.7, 0.8], [1, 0.3]],
+    colorOverLifetime: bandsAt([[0, p[4], 1], [0.3, AMBER, 1], [0.65, p[3], 1]]),
+    render: { mode: 'stretched', stretch: 0.13, texture: 'streak', blend: 'alpha', intensity: 1, order: 5 },
   }),
 ];
 
