@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T20:14:21.134Z",
+  "critic": "opus",
+  "fxHash": "562f03ca931c81f53c2f758a46b038e79fae4d1a3694b15dce87aad5b5852348",
+  "key": {
+    "id": "world_ui/spawn_point",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/spawn_point",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Clear banded pad with a hard white rim flash and star pop in frame 3, a fat ring expanding and darkening in frames 4-5, and star sparks rising and dimming in frames 6-10, all hard-edged and readable on the light sheet too. The idle stretch (frames 1-2, 11-12) only changes the core star size, and the slate disc fill is a dull mid value, so the pad feels a bit flat between pulses. The wide dark-teal outer halo bands (frames 1, 12) add value steps that read faintly on dark and vanish on light, and the dark-blue late sparks in frames 7 and 10 almost disappear on the dark background.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
