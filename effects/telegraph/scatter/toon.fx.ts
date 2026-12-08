@@ -29,10 +29,10 @@ const hidden: Gradient = [{ t: 0, color: '#000000', a: 0 }, { t: 1, color: '#000
 
 const PHASES: { name: PhaseName; start: number; end: number }[] = [
   { name: 'telegraph', start: 0, end: 1.1 },
-  { name: 'impact', start: 1.1, end: 1.95 },
-  { name: 'dissipation', start: 1.95, end: 2.4 },
+  { name: 'impact', start: 1.1, end: 2.0 },
+  { name: 'dissipation', start: 2.0, end: 2.5 },
 ];
-const T_END = 2.4;
+const T_END = 2.5;
 /** Phase and phase-relative time for a carrier born at absolute time `t` that lives `life` (a carrier fires its death
  * sub emitters only while its phase runs, so one that would outlive its phase moves to the next one). */
 const when = (t: number, life = 0): { phase: PhaseName; time: number } => {
@@ -41,19 +41,20 @@ const when = (t: number, life = 0): { phase: PhaseName; time: number } => {
   return { phase: ph.name, time: Math.max(0, t - ph.start) };
 };
 
-const R = 1.72; // area radius (m)
-/** The area centre sits back from the anchor so the area fills the elevated frame instead of its lower half. */
-const Z0 = -1.0;
+const R = 1.38; // area radius (m)
+/** Circle spacing scale: the relaxed layout below is for a 1.72 m area. */
+const K = R / 1.72;
 const CL = 0.05; // carrier life
 const WAIT = 0.95; // a circle's time from pop-in to landing
 /** Circle centres (x, z) around the area centre, relaxed apart so no two circles touch. */
 const SPOTS: Vec3[] = ([
   [0.0, 0.0], [0.72, 0.21], [0.07, 0.69], [-0.67, 0.47], [-0.48, -0.48], [0.32, -0.62], [1.34, -0.22], [0.99, 0.94],
   [0.29, 1.33], [-0.52, 1.26], [-1.35, 0.12], [-1.19, -0.65], [-0.61, -1.22], [0.18, -1.35], [0.99, -0.93],
-] as [number, number][]).map(([x, z]): Vec3 => [x, 0, z + Z0]);
+] as [number, number][]).map(([x, z]): Vec3 => [x * K, 0, z * K]);
 /** Pop-in order: hops around the area so new circles appear all over it, not in a sweep from the centre. */
 const ORDER = [0, 7, 11, 5, 9, 1, 13, 3, 6, 12, 2, 10, 14, 4, 8];
-const POP = (k: number) => 0.12 + k * 0.05 + (k % 3) * 0.008;
+/** The last three circles land late, so the barrage runs on until the area thins out. */
+const POP = (k: number) => 0.12 + k * 0.05 + (k % 3) * 0.008 + Math.max(0, k - 11) * 0.05;
 
 const once = { loop: false, speed: 0, rate: 0, shape: { type: 'point' as const }, space: 'world' as const } as const;
 const sub = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Emitter>): Emitter => ({
@@ -96,7 +97,7 @@ const FILL_SIZE: Curve = secs(BODY_LIFE, [
 const fa = (s: number, life: number) => Math.min(0.999, s / life);
 /** The area holds until the last landing, then thins out in steps and is gone before the end. */
 const AREA_END = T_END - 0.12 - CL;
-const AREA_OUT = 1.98 - CL;
+const AREA_OUT = 2.1 - CL;
 const areaSize = (life: number, pop: number): Curve => secs(life, [
   [0, 0.5], [0.06, pop], [0.1, 0.97], [0.13, 1], [AREA_OUT, 1], [AREA_OUT + 0.12, 0.95], [life - 0.04, 0.9], [life, 0.86],
 ]);
@@ -118,7 +119,7 @@ const G: Record<string, Gradient> = {
 
 const emitters: Emitter[] = [
   // Ground: a faint area disc, then the area ring (dark outline band under a slate band) snaps in at the true radius.
-  carrier('area_go', 0, [0, 0, Z0], AREA_SUBS),
+  carrier('area_go', 0, [0, 0, 0], AREA_SUBS),
   sub({ id: 'area_disc', maxParticles: 1, lifetime: AREA_END, size: (2 * R) / 0.9, render: hz('disc', -3), sizeOverLifetime: areaSize(AREA_END, 1.06) }),
   sub({ id: 'area_back', maxParticles: 1, lifetime: AREA_END - 0.02, ...flatRing(R - 0.03, R + 0.11, -2), sizeOverLifetime: areaSize(AREA_END - 0.02, 1.12) }),
   sub({ id: 'area', maxParticles: 1, lifetime: AREA_END - 0.04, ...flatRing(R, R + 0.07, -1), sizeOverLifetime: areaSize(AREA_END - 0.04, 1.12) }),
@@ -126,17 +127,17 @@ const emitters: Emitter[] = [
   ...ORDER.map((s, k) => carrier(`spot_go_${k}`, POP(k), SPOTS[s]!, SPOT_SUBS)),
   ...ORDER.map((s, k) => carrier(`land_go_${k}`, POP(k) + WAIT, SPOTS[s]!, LAND_SUBS)),
   // A target circle: dark outline disc, slate body, growing fill, near-white ring on top.
-  sub({ id: 'spot_back', lifetime: BACK_LIFE, size: 0.66, sizeOverLifetime: spotSize(BACK_LIFE, 1.12), render: hz('disc', 0) }),
-  sub({ id: 'spot_body', lifetime: BODY_LIFE, size: 0.5, sizeOverLifetime: spotSize(BODY_LIFE, 1.1), render: hz('disc', 1) }),
-  sub({ id: 'spot_fill', lifetime: BODY_LIFE, size: 0.46, sizeOverLifetime: FILL_SIZE, render: hz('disc', 2) }),
-  sub({ id: 'spot_ring', lifetime: RING_LIFE, ...flatRing(0.2, 0.275, 3), sizeOverLifetime: spotSize(RING_LIFE, 1.14) }),
+  sub({ id: 'spot_back', lifetime: BACK_LIFE, size: 0.66 * K, sizeOverLifetime: spotSize(BACK_LIFE, 1.12), render: hz('disc', 0) }),
+  sub({ id: 'spot_body', lifetime: BODY_LIFE, size: 0.5 * K, sizeOverLifetime: spotSize(BODY_LIFE, 1.1), render: hz('disc', 1) }),
+  sub({ id: 'spot_fill', lifetime: BODY_LIFE, size: 0.46 * K, sizeOverLifetime: FILL_SIZE, render: hz('disc', 2) }),
+  sub({ id: 'spot_ring', lifetime: RING_LIFE, ...flatRing(0.2 * K - 0.005, 0.275 * K, 3), sizeOverLifetime: spotSize(RING_LIFE, 1.14) }),
   // Landing: a ring snaps out, the circle flashes near-white, clean sparks kick up and fall back.
   sub({
-    id: 'land_snap', lifetime: 0.24, size: 0.78, render: hz('ring_hard', 4),
+    id: 'land_snap', lifetime: 0.24, size: 0.78 * K, render: hz('ring_hard', 4),
     sizeOverLifetime: [[0, 0.7], [0.25, 1.05], [0.6, 1.25], [1, 1.35]],
   }),
   ...([['land_flash_back', 0.8, 5], ['land_flash', 0.7, 6]] as const).map(([id, size, order]) => sub({
-    id, lifetime: 0.16, size, render: hz('disc', order),
+    id, lifetime: 0.16, size: size * K, render: hz('disc', order),
     sizeOverLifetime: [[0, 0.9], [0.18, 1.3], [0.45, 1.12], [0.62, 0.6], [0.8, 0.25], [1, 0]],
   })),
   sub({
