@@ -2,7 +2,7 @@
 // the target. Release: a small dust puff off the throwing hand. Travel: a long dark shaft with a lighter grain line and
 // a lit steel head, aimed along the flight and wobbling a few degrees, drawing a narrow straight streak (a dark sheath
 // ribbon under a thin hot core ribbon) and leaving a thin wake of the pre-lit plume atlas
-// (textures/procedural/smoke_plume.png) hanging on the line, swelling and drifting up; a faint heat haze rides the head.
+// (a thin continuous dust ribbon) hanging on the line; a faint heat haze rides the head.
 // Physical sheds steel flecks; lightning crawls with forked arcs (procedural storm_bolt over its darker indigo rim)
 // along the shaft and spits crackle sparks. Impact: a one-frame white glint, sparks in three uneven jets thrown back
 // off the hit with darker warm bodies, dark lit chips (rock_chips atlas) that arc under gravity, bounce and shrink
@@ -55,15 +55,18 @@ const look = (p: Palette, el: El): Record<string, Gradient> => {
   const phys = el === 'physical';
   const shaft = phys ? '#5a4634' : '#34324e';
   const grain = phys ? '#a08668' : '#7a80b0';
-  const head = phys ? '#8a8682' : '#6a74b0';
+  const head = phys ? '#c4beb6' : '#a8b2e4';
+  const dust = phys ? '#5e4e40' : '#4a5068';
   const hold = (c: string, a = 1) => g([[0, c, a], [1, c, a]]);
   const sparks = phys
     ? g([[0, '#fff4dc', 1], [0.12, '#f4a650', 1], [0.5, '#b85a20', 0.95], [1, '#4a2210', 0]])
-    : g([[0, '#ffffff', 1], [0.12, '#a8b8ff', 1], [0.5, p[1], 0.95], [1, p[0], 0]]);
+    : g([[0, '#ffffff', 1], [0.12, '#dce6ff', 1], [0.5, '#8fa0d8', 0.95], [1, '#3a4266', 0]]);
   return {
     // Residue.
-    dust_wake: only(phys, w([[0, 0], [0.1, 0.3], [0.6, 0.2], [1, 0]])),
-    ozone_wake: only(!phys, w([[0, 0], [0.1, 0.26], [0.6, 0.18], [1, 0]])),
+    wake: g([[0, dust, 0], [0.06, dust, 0.55], [FLIGHT / (FLIGHT + 0.7), dust, 0.5], [1, dust, 0]]),
+    kick_dust: only(phys, w([[0, 0.9], [0.4, 0.7], [1, 0]])),
+    kick_ozone: only(!phys, w([[0, 0.85], [0.4, 0.6], [1, 0]])),
+    glint_body: g([[0, phys ? '#d08a48' : '#7a88c8', 0.95], [0.5, phys ? '#7a4a28' : '#3e4878', 0.7], [1, phys ? '#3a2a20' : '#22263c', 0]]),
     dust_column: only(phys, w([[0, 0], [0.1, 0.8], [0.5, 0.6], [0.8, 0.28], [1, 0]])),
     ozone_column: only(!phys, w([[0, 0], [0.1, 0.62], [0.5, 0.45], [0.8, 0.2], [1, 0]])),
     release_dust: only(phys, w([[0, 0], [0.15, 0.55], [1, 0]])),
@@ -74,14 +77,15 @@ const look = (p: Palette, el: El): Record<string, Gradient> => {
     trail_core: g([[0, p[3], 0], [0.06, p[3], 0.75], [FLIGHT / (FLIGHT + 0.14), p[3], 0.75], [1, p[3], 0]]),
     shaft: hold(shaft),
     grain: hold(grain, 0.9),
+    head_rim: hold(phys ? '#3a3430' : '#22264a', 0.9),
     head: hold(head),
     tip: hold(p[4], phys ? 0.75 : 0.95),
-    flecks: only(phys, sparks),
+    flecks: only(phys, g([[0, '#ffffff', 1], [0.3, '#d8d0c4', 1], [1, '#7a7068', 0]])),
     crackle: only(!phys, sparks),
-    arcs_ride_rim: only(!phys, g([[0, '#2a2468', 0.9], [1, p[0], 0]])),
+    arcs_ride_rim: only(!phys, g([[0, '#2c3048', 0.9], [1, '#1c2030', 0]])),
     arcs_ride: only(!phys, g([[0, p[4], 1], [0.4, p[3], 0.9], [1, p[2], 0]])),
     // Impact.
-    glint: g([[0, '#ffffff', 1], [0.5, p[4], 0.85], [1, p[3], 0]]),
+    glint: g([[0, '#ffffff', 1], [0.5, p[4], 0.7], [1, p[3], 0]]),
     sparks,
     sparks_b: sparks,
     sparks_c: sparks,
@@ -89,14 +93,14 @@ const look = (p: Palette, el: El): Record<string, Gradient> => {
     chips: phys
       ? g([[0, '#b8a690', 1], [0.15, '#8a7a6a', 1], [0.85, '#7a6c60', 1], [1, '#7a6c60', 0]])
       : g([[0, '#c8d0ff', 1], [0.12, '#6e6a80', 1], [0.85, '#5e5a6a', 1], [1, '#5e5a6a', 0]]),
-    arcs_hit_rim: only(!phys, g([[0, '#2a2468', 1], [0.5, '#2a2468', 0.8], [1, p[0], 0]])),
+    arcs_hit_rim: only(!phys, g([[0, '#2c3048', 1], [0.5, '#2c3048', 0.8], [1, '#1c2030', 0]])),
     arcs_hit: only(!phys, g([[0, p[4], 1], [0.3, p[3], 0.9], [0.6, p[4], 0.8], [1, p[2], 0]])),
     // The embedded spear: quiver, then rest and fade with the smoke.
     quiver: hold(shaft),
     quiver_head: hold(head),
     stuck: g([[0, shaft, 1], [0.3, shaft, 1], [1, shaft, 0]]),
     stuck_grain: g([[0, grain, 0.9], [0.3, grain, 0.9], [1, grain, 0]]),
-    arcs_stuck_rim: only(!phys, g([[0, '#2a2468', 0.8], [1, p[0], 0]])),
+    arcs_stuck_rim: only(!phys, g([[0, '#2c3048', 0.8], [1, '#1c2030', 0]])),
     arcs_stuck: only(!phys, g([[0, p[4], 0.85], [0.4, p[3], 0.7], [1, p[2], 0]])),
   };
 };
@@ -117,12 +121,12 @@ const ribbon = (id: string, size: number, len: number, blend: 'alpha' | 'additiv
   trail: { lifetime: len / (FLIGHT + len), width: [[0, 1], [0.5, 0.75], [1, 0.1]], colorOverTrail: w([[0, 1], [0.5, 0.75], [1, 0]]), minVertexDistance: 0 },
   render: { mode: 'billboard', texture: 'streak', blend, intensity },
 });
-/** Plume wake hanging on the flight line: closely overlapping puffs that swell, drift up and thin. */
-const wake = (id: string, material: string): Emitter => ({
-  id, phase: 'travel', anchor: 'projectile', loop: true, rate: 70, bursts: [], maxParticles: 110,
-  lifetime: [1.1, 1.5], speed: [0.03, 0.1], size: [0.26, 0.36], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.03 },
-  space: 'world', velocity: [0.08, 0.16, 0], noise: { strength: 0.06, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 }, colorOverLifetime: [],
-  sizeOverLifetime: [[0, 0.85], [0.35, 1.1], [1, 1.7]], textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+/** The contact kick: a dense, dark dust (ozone) burst torn back off the hit, so the impact reads on a light ground. */
+const kick = (id: string, material: string): Emitter => ({
+  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0, count: 3 }], maxParticles: 4,
+  lifetime: [0.45, 0.65], speed: [0.3, 0.7], size: [0.3, 0.42], rotation: [0, 360], shape: { type: 'sphere', radius: 0.05 },
+  space: 'world', velocity: [-0.9, 0.35, 0], colorOverLifetime: [],
+  sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.4]], textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
 });
 /** The column: dust (or ozone haze) kicked back off the hit, climbing and outliving the rest. */
@@ -184,8 +188,14 @@ const emitters: Emitter[] = [
   // ---- residue under everything ----
   releasePuff('release_dust', 'dust'),
   releasePuff('release_ozone', 'ozone'),
-  wake('dust_wake', 'dust'),
-  wake('ozone_wake', 'ozone'),
+  {
+    // A thin continuous wake of dust (ozone haze) left on the flight line, widening and thinning toward its old end.
+    id: 'wake', phase: 'travel', anchor: 'projectile', ...once, lifetime: FLIGHT + 0.7, size: 0.1, space: 'local', colorOverLifetime: [],
+    trail: { lifetime: 0.7 / (FLIGHT + 0.7), width: [[0, 0.2], [0.2, 1], [0.6, 1.6], [1, 2.2]], colorOverTrail: w([[0, 0], [0.12, 0.8], [0.6, 0.5], [1, 0]]), minVertexDistance: 0 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
+  },
+  kick('kick_dust', 'dust'),
+  kick('kick_ozone', 'ozone'),
   column('dust_column', 'dust'),
   column('ozone_column', 'ozone'),
   {
@@ -195,26 +205,28 @@ const emitters: Emitter[] = [
   },
   // ---- the straight streak ----
   ribbon('trail_dark', 0.075, 0.26, 'alpha', 1),
-  ribbon('trail_core', 0.022, 0.14, 'additive', 1.5),
+  ribbon('trail_core', 0.03, 0.12, 'additive', 1.6),
   // ---- the spear in flight ----
   arcs('arcs_ride_rim', true, rideArcs, 0.3),
-  { id: 'shaft', ...ride, size: 0.08, velocity: [1, 0, 0], render: shaftRender(SHAFT) },
-  { id: 'grain', ...ride, size: 0.028, velocity: [1, 0, 0], render: shaftRender(SHAFT - 0.05) },
+  { id: 'shaft', ...ride, size: 0.12, velocity: [1, 0, 0], render: shaftRender(SHAFT) },
+  { id: 'grain', ...ride, size: 0.04, velocity: [1, 0, 0], render: shaftRender(SHAFT - 0.05) },
   // ---- the embedded spear (shaft first; the head sits buried in the target) ----
-  { id: 'quiver', ...shake, size: 0.08, velocity: [1, 0, 0], render: shaftRender(SHAFT) },
+  { id: 'quiver', ...shake, size: 0.12, velocity: [1, 0, 0], render: shaftRender(SHAFT) },
   {
-    id: 'stuck', phase: 'linger', anchor: 'target', aim: true, ...once, speed: 0, lifetime: STUCK, size: 0.08,
+    id: 'stuck', phase: 'linger', anchor: 'target', aim: true, ...once, speed: 0, lifetime: STUCK, size: 0.12,
     velocity: [0.01, 0, 0], space: 'local', colorOverLifetime: [], render: shaftRender(SHAFT * 100),
   },
   {
-    id: 'stuck_grain', phase: 'linger', anchor: 'target', aim: true, ...once, speed: 0, lifetime: STUCK, size: 0.028,
+    id: 'stuck_grain', phase: 'linger', anchor: 'target', aim: true, ...once, speed: 0, lifetime: STUCK, size: 0.04,
     velocity: [0.01, 0, 0], space: 'local', colorOverLifetime: [], render: shaftRender((SHAFT - 0.05) * 100),
   },
   arcs('arcs_hit_rim', true, hitArcs),
   arcs('arcs_stuck_rim', true, stuckArcs, 0.3),
   // ---- head, sparks, chips, arcs ----
-  { id: 'head', ...ride, size: 0.17, velocity: [1, 0, 0], render: shaftRender(0.26, 1) },
-  { id: 'quiver_head', ...shake, size: 0.17, velocity: [1, 0, 0], render: shaftRender(0.26, 1) },
+  // A dark edge one size up under the head, so the steel point keeps its shape on a light ground.
+  { id: 'head_rim', ...ride, size: 0.32, velocity: [1, 0, 0], render: shaftRender(0.36, 1) },
+  { id: 'head', ...ride, size: 0.26, velocity: [1, 0, 0], render: shaftRender(0.34, 1) },
+  { id: 'quiver_head', ...shake, size: 0.26, velocity: [1, 0, 0], render: shaftRender(0.34, 1) },
   {
     // Physical: steel flecks shaken off the head. Lightning: crackle sparks spat off the shaft.
     id: 'flecks', phase: 'travel', anchor: 'projectile', loop: true, rate: 24, bursts: [], maxParticles: 12,
@@ -247,12 +259,18 @@ const emitters: Emitter[] = [
   // ---- the hot point ----
   {
     // A thin hot edge on the head.
-    id: 'tip', ...ride, size: 0.06, velocity: [1, 0, 0],
-    render: { mode: 'stretched', stretch: 0.2, texture: 'streak', blend: 'additive', intensity: 1.8, order: 2 },
+    id: 'tip', ...ride, size: 0.1, velocity: [1, 0, 0],
+    render: { mode: 'stretched', stretch: 0.3, texture: 'streak', blend: 'additive', intensity: 2.2, order: 2 },
+  },
+  {
+    // A ragged hot body under the glint (alpha): a darker warm (cold) core that reads on a light ground.
+    id: 'glint_body', phase: 'impact', anchor: 'target', ...once, lifetime: 0.16, size: 0.34, rotation: [0, 360], space: 'world',
+    colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.1]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'flare', order: 2 },
   },
   {
     // A white glint at contact, gone in one sampled frame.
-    id: 'glint', phase: 'impact', anchor: 'target', ...once, lifetime: 0.12, size: 0.32, rotation: [0, 360], space: 'world',
+    id: 'glint', phase: 'impact', anchor: 'target', ...once, lifetime: 0.08, size: 0.24, rotation: [0, 360], space: 'world',
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.6]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.2, material: 'flare', order: 3 },
   },
