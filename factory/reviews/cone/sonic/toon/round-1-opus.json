@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T17:23:11.060Z",
+  "critic": "opus",
+  "fxHash": "2ad0995c5a0f45c176a0e573bfc86935c3ebc5c48d3fcfe90376380949cb5c0f",
+  "key": {
+    "id": "cone/sonic",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/sonic",
+    "fixes": [
+      {
+        "change": "The muzzle disc is full size in frame 10 and gone in frame 11, and lone crescent shards plus a stray dot float in frame 11: shrink and fade the disc over 2 frames (scale and alpha down toward 0 from about 80% life), and kill the inner shards together with or before the disc.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "The arcs sit at full size and value from frame 5 to frame 10, then collapse in frame 11. Stagger their deaths (inner arcs thin or dissolve first from frame 8, outer arcs last through frame 11). Add a 2-3 frame scale overshoot on the first arcs and the disc after the flash in frames 1-3.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "From frame 4 to frame 7 the outer 3 arcs stack into one solid dark-teal wedge that is larger than the bright part near the source. Widen the arc spacing or narrow the outer arc bands so each crescent reads on its own, and drop the outermost band's opacity a step.",
+        "criterion": "readability",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "A clear cone read with a hard-edged teal palette and a good value order: the brightest crescents are nearest the source and the outer arcs are darker (frames 4-9). It also reads on the light background, though the disc there is only a ring (frames 2-10). The effect holds at full strength from frame 5 to frame 10, then the disc and most arcs drop out in one step, leaving stray shards and a dot (frame 11), and frame 1 has no visible scale pop. The neutral element shows the same structure and is no worse than wind.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T17:32:45.758Z",
+  "critic": "opus",
+  "fxHash": "39a6674dc90e3b2bd7ec2a3e3316152e526d6a1b94cfce6885b01ab4c3515394",
+  "key": {
+    "id": "cone/sonic",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/sonic",
+    "fixes": [
+      {
+        "change": "Make the source ring's size curve monotonic after the pop: it is large in frame 3, shrinks sharply in frame 4, then is large again in frames 5-6 (reads as a size jitter); hold it at settle size until fade-out in frames 10-11.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Remove or thicken the hairline wind streaks crossing the arcs (frames 2-9). At this width they look like stray line or sprite-edge artefacts, not bold toon streaks. Give them a tapered 2-band ribbon at least 3x wider, or cut them.",
+        "criterion": "technical",
+        "layer": "trail"
+      },
+      {
+        "change": "Keep the small swirl crescents inside the cone and fade them earlier. They break off as orphan shapes below the cone (frames 2-3, 7) and float above-left of the source after the core fades (frame 10), which clutters the silhouette.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The cone of near-white to teal outlined crescents reads clearly at peak (frames 3-9), keeps its value order with outer arcs darker, and holds up on the light background with dark outlines; the star flash anticipation sits in frame 1, the dissipation in frames 10-12. Technical problems: the source ring jumps big-small-big over frames 3-5, hairline streaks cross the arcs in frames 2-9, and detached swirl crescents float as orphans in frames 3, 7 and 10. The neutral element (frames 1-12) shows the same issues and is not worse than wind.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

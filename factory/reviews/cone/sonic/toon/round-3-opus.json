@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T17:41:32.262Z",
+  "critic": "opus",
+  "fxHash": "1bffd81014276cc6957d765d5719b8d4ca60585529e6b6c277eec793989c29ba",
+  "key": {
+    "id": "cone/sonic",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/sonic",
+    "fixes": [
+      {
+        "change": "Remove or fully shape the small partial crescent shards that spawn half-cut next to the source (frames 2, 3, 4, 7, 8, 9, 10): give each inner crescent a full arc, or dissolve it with the stepped mask instead of letting clipped slivers pop in and out.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Add a scale pop to the source disc and to each new crescent (overshoot ~1.3x over 2-3 frames then settle); the disc holds one static size from frame 2 to 9 and the waves read as a steady stream rather than punchy pulses.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Add a short secondary layer along the cone (a few speed-line streaks or small stars riding the crescents) and let the dust puffs (frames 5, 7, 10) drift outward further so the cone volume is filled, not just the source plus arcs.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Clear sonic-cone read on both backgrounds with banded crescents that darken and saturate down outward (frames 3, 4, 7, 10) and a star flash opener (frame 1), but the source disc is a static flat badge with no scale pop from frame 2 to 9 and the burst rhythm is uniform. Half-cut crescent slivers appear and vanish near the source (frames 2, 4, 8, 9, 10), which reads as clipping. The neutral element is no worse than wind (same issues in frames 2-10).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

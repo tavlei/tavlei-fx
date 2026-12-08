@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T17:23:11.373Z",
+  "critic": "opus",
+  "fxHash": "34b1be4a23642f7aa4d7f197ddc3dba442dda16e24e23522f9dd1794a46e7f7b",
+  "key": {
+    "id": "movement/sprint",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/sprint",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Clean toon footstep kicks: lobed 3-band dust puffs with dark outline, a cream star pop on each step (frames 2, 4, 6, 8) and staggered dissipation to an empty frame 12, reading well on both backgrounds. Weakest part is layering: the speed lines are hair-thin and nearly vanish on the light sheet (frames 1, 5, 9), and the earth crescents are tiny detached slivers that outlive the dust as an orphan (frames 3, 10, 11), whereas the wind element's larger swooshes read better (wind frames 6-7). Frame 7 is slightly cluttered, with the small star and speed lines buried inside the puff.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

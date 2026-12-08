@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T17:32:33.953Z",
+  "critic": "opus",
+  "fxHash": "8b7f4f9953b8cc7cc691f6c844bd3a5e2c4bc953d8c813b75da06a612956b3f3",
+  "key": {
+    "id": "cone/gust",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/gust",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "A clear rightward fan of banded teal/white wind blades with a puff-and-crescent anticipation (1), a fast spread with a scale pop to the peak (2-3) and a staggered fade where the grey alpha puffs outlive the blades (10-12), and it reads just as well on the light sheet (3, 7). The middle of the cone gets busy in frames 5-10, where small inner crescents, curls near the origin and puffs stack together, so the cone silhouette is weaker than at the peak (3). Minor: a stray lone dot at the far right in frame 8, and every blade keeps a near-white core through the hold (4-10) instead of dropping value as it ages.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

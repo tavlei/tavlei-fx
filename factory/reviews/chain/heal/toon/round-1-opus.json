@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T17:23:01.401Z",
+  "critic": "opus",
+  "fxHash": "cdc361742c4ad78071a3cc94efb011da5d8a4f3349799077c0b6648184e7cffc",
+  "key": {
+    "id": "chain/heal",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "chain/heal",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.5,
+    "notes": "Clear cast ring (1), outlined orb travelling a readable arc (2-5), one-frame near-white bloom with scale pop on arrival (6) settling into a ring and banded core (7-8), then staggered sparkles and leaves dissipating to empty (9-12); silhouette holds on the light sheet in every frame and the water element matches nature in quality. Weakest points: the trail body is a thick uniform mid-green/blue sausage as saturated as the head (4-7), so the value focus on the orb is modest, and its tail breaks into separate beads as it dies (7-9). Only one hop is shown, so the 'chain' reads as a single-target heal projectile (2-7).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

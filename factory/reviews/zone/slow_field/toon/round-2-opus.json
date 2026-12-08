@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T17:32:46.067Z",
+  "critic": "opus",
+  "fxHash": "772cdfd94b9365ec49f6db17ef10111d5c2c6f55c1e2673eb5b71c4abe8ee159",
+  "key": {
+    "id": "zone/slow_field",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/slow_field",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "The banded dome, floor ring, puffs, stars and swirl streaks read clearly as a frost zone on both backgrounds (frames 2-9), and the shell and floor ring die at different times (frames 10-11, empty at 12). There is no overshoot: the dome grows from frame 1 to frame 2 and then holds the same size through frames 2-9, so the scale-pop check fails. Puffs and crescents turn dark as they fade, which shows up as navy or teal blots on the light sheet (frames 4, 6, 8; the wind variant has the same issue and is not worse than ice), and the dome rim vanishes in a single step between frames 9 and 10.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
