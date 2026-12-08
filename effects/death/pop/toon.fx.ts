@@ -21,19 +21,20 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 
 const LOOK: Record<string, Gradient> = {
   outline: bandsAt([[0, N[0], 1]]),
-  body: bandsAt([[0, '#ffffff', 1], [0.12, N[4], 1], [0.6, N[3], 1]]),
-  ring_outline: bandsAt([[0, N[0], 1], [0.6, N[0], 0.6]]),
-  ring: bandsAt([[0, N[4], 1], [0.3, N[3], 1], [0.6, N[2], 0.85]]),
-  puffs: bandsAt([[0, N[1], 1], [0.45, '#45454c', 1], [0.78, '#45454c', 0.7]]),
-  stars: bandsAt([[0, N[4], 1], [0.2, N[2], 1], [0.7, N[1], 1]]),
+  body: bandsAt([[0, '#ffffff', 1], [0.08, N[4], 1], [0.45, N[3], 1], [0.75, N[2], 1]]),
+  flash: bandsAt([[0, '#ffffff', 1], [0.5, N[4], 1]]),
+  ring_outline: bandsAt([[0, N[0], 1]]),
+  ring: bandsAt([[0, N[4], 1], [0.4, N[3], 1], [0.7, N[2], 1]]),
+  puffs: bandsAt([[0, N[1], 1], [0.4, '#4a4a52', 1], [0.75, '#34343a', 1]]),
+  stars: bandsAt([[0, '#ffffff', 1], [0.12, N[3], 1], [0.4, N[2], 1]]),
 };
 
-const LIFE = 0.18;
+const LIFE = 0.2;
 /** The stand-in: a disc sprite stretched along a tiny downward drift, so it extends up from the ground point. */
 const capsule = (size: number): Partial<Emitter> & Pick<Emitter, 'render'> => ({
   loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 1, speed: 0, size, lifetime: LIFE,
   velocity: [0, -0.01, 0], shape: { type: 'point' }, space: 'local',
-  sizeOverLifetime: [[0, 1], [0.3, 1.14], [0.5, 0.8], [0.7, 0.2], [0.82, 0], [1, 0]],
+  sizeOverLifetime: [[0, 1], [0.25, 1.22], [0.5, 1.3], [0.64, 1.38], [0.68, 0], [1, 0]],
   render: { mode: 'stretched', stretch: 100, texture: 'disc', blend: 'alpha', intensity: 1 },
 });
 const once = { loop: false, rate: 0 } as const;
@@ -44,25 +45,31 @@ const emitters: Emitter[] = [
   {
     id: 'ring_outline', phase: 'impact', anchor: 'source', ...once, bursts: [{ time: 0, count: 1 }], maxParticles: 1,
     lifetime: 0.28, speed: 0, size: 1.5, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.3, 0.95], [1, 1.1]],
+    sizeOverLifetime: [[0, 0.3], [0.3, 0.95], [0.75, 1.1], [1, 0]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
     id: 'ring', phase: 'impact', anchor: 'source', ...once, bursts: [{ time: 0, count: 1 }], maxParticles: 1,
     lifetime: 0.28, speed: 0, size: 1.38, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.3, 0.95], [1, 1.1]],
+    sizeOverLifetime: [[0, 0.3], [0.3, 0.95], [0.75, 1.1], [1, 0]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'puffs', phase: 'impact', anchor: 'source', ...once, bursts: [{ time: 0.02, count: 6 }], maxParticles: 6,
-    lifetime: [0.5, 0.6], speed: [1.2, 1.9], size: [0.42, 0.55], rotation: [0, 360],
+    id: 'puffs', phase: 'impact', anchor: 'source', ...once, bursts: [{ time: 0.14, count: 6 }], maxParticles: 6,
+    lifetime: [0.6, 0.72], speed: [1.2, 1.9], size: [0.46, 0.6], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.2 }, space: 'world', velocity: [0, 0.7, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.15, 1.3], [0.45, 1.1], [0.75, 0.45], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'stars', phase: 'impact', anchor: 'source', ...once, bursts: [{ time: 0.02, count: 5 }], maxParticles: 5,
-    lifetime: [0.5, 0.65], speed: [1.6, 2.4], size: [0.17, 0.22], rotation: [-30, 30],
+    id: 'flash', phase: 'impact', anchor: 'source', ...once, bursts: [{ time: 0.14, count: 1 }], maxParticles: 1,
+    lifetime: 0.1, speed: 0, size: 1.1, rotation: 0, shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    velocity: [0, 0.3, 0], sizeOverLifetime: [[0, 0.4], [0.35, 1.2], [1, 0]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
+  },
+  {
+    id: 'stars', phase: 'impact', anchor: 'source', ...once, bursts: [{ time: 0.14, count: 8 }], maxParticles: 8,
+    lifetime: [0.55, 0.7], speed: [1.8, 2.8], size: [0.22, 0.3], rotation: [-30, 30],
     shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 1.6, 0], gravity: 4, colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.15, 1.2], [0.7, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
@@ -73,12 +80,12 @@ export default defineEffect({
   id: 'death/pop',
   style: 'toon',
   taxonomy: { role: 'death', attach: ['unit'], lifecycle: 'one_shot', intensity: 'basic', perf: 'mobile' },
-  duration: 0.9,
+  duration: 0.8,
   seed: 1,
   phases: [
     { name: 'impact', start: 0, end: 0.2 },
-    { name: 'linger', start: 0.2, end: 0.6 },
-    { name: 'dissipation', start: 0.6, end: 0.9 },
+    { name: 'linger', start: 0.2, end: 0.55 },
+    { name: 'dissipation', start: 0.55, end: 0.8 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'neutral',
