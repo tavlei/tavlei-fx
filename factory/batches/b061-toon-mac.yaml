@@ -1,0 +1,49 @@
+v: 1
+batch: b061-toon-mac
+branch: fx/b061-toon-mac
+created: 2026-12-08T19:54:23.549Z
+jobs:
+  - cells:
+      - world_ui/guide_path:neutral:toon:idle
+    key:
+      id: world_ui/guide_path
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - world_ui/hit_marker:neutral:toon:idle
+    key:
+      id: world_ui/hit_marker
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - world_ui/spawn_point:neutral:toon:idle
+    key:
+      id: world_ui/spawn_point
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - screen/dizzy:neutral:toon:basic
+    key:
+      id: screen/dizzy
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - celebration/balloons:neutral:toon:damage
+    key:
+      id: celebration/balloons
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - celebration/coin_shower:neutral:toon:damage
+    key:
+      id: celebration/coin_shower
+      style: toon
+    rounds: 0
+    state: briefed
+localFilter: on
+style: toon
