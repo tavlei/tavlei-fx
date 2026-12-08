@@ -1,9 +1,9 @@
-// status/focus, toon (neutral; basic): a focused unit (buff). Loop: a calm thin halo ring (pale grey band on a dark
-// slate band) sits round the head and breathes once a beat; a cool steel focus ring pops in wide each beat and
+// status/focus, toon (neutral; basic): a focused unit (buff). Loop: a calm thin halo ring (steel-blue band on a deep
+// blue band) sits round the head and pulses once a beat; a cool steel focus ring pops in wide each beat and
 // converges onto the halo, stepping out as it lands; two sharp near-white star glints (dark rim) pop at the eyes, one
 // after the other, and a few small grey sparks drift up round the head. Proc (focus starts) and outro (focus ends):
-// eight thin inward lines rush to the face and meet in a crisp click: a white six-ray flash on a grey rim, a snap ring
-// out and a few sparks flung off. Basic tier: small, low saturation, one cool accent on the focus ring only.
+// eight thin inward lines rush to the face and meet in a crisp click: one small pale star on a dark rim for about a
+// frame and a few sparks; the start snaps a thin ring out, the end lets the halo step down and shrink away. Basic tier: small, low saturation, one cool accent on the focus ring only.
 // Every part sits at the head: it is born where an unseen carrier, sent up from the body centre, dies
 // (spec/src/bands.ts `carry`). Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry, type Vec3 } from '../../../spec/src/bands';
@@ -67,20 +67,30 @@ const ringMesh = (inner: number, outer: number, order: number) => ({
 const R = 0.66;
 
 // ---- Halo: a thin mid-grey ring on a dark band round the head, one copy per beat that lives one beat and breathes.
-const BREATH: [number, number][] = [[0, 1], [0.5, 1.04], [1, 1]];
+const BREATH: [number, number][] = [[0, 1], [0.12, 1.07], [0.3, 1], [1, 1]];
+/** Halo outline: a darker steel than the accent ramp. */
+const DEEP = '#1c2c3e';
 const halo: Emitter[] = [
   carrier('halo_carrier', 'loop', FACE, ['halo_back', 'halo'], beats(0)),
-  sub({ id: 'halo_back', lifetime: BEAT, size: 1, colorOverLifetime: bandsAt([[0, P[1], 1]]), sizeOverLifetime: BREATH, ...ringMesh(R - 0.055, R + 0.055, 0) }),
-  sub({ id: 'halo', lifetime: BEAT, size: 1, colorOverLifetime: bandsAt([[0, P[2], 1]]), sizeOverLifetime: BREATH, ...ringMesh(R - 0.03, R + 0.03, 0) }),
+  sub({ id: 'halo_back', lifetime: BEAT, size: 1, colorOverLifetime: bandsAt([[0, DEEP, 1]]), sizeOverLifetime: BREATH, ...ringMesh(R - 0.055, R + 0.055, 0) }),
+  sub({ id: 'halo', lifetime: BEAT, size: 1, colorOverLifetime: bandsAt([[0, A[2], 1], [0.15, A[1], 1]]), sizeOverLifetime: BREATH, ...ringMesh(R - 0.03, R + 0.03, 0) }),
 ];
+
+/** Outro: the halo holds a beat, then steps down in value and shrinks away, the outline going first. */
+const HALO_OUT: [number, number][] = [[0, 1], [0.35, 1], [0.5, 0.85], [1, 0.55]];
+halo.push(
+  carrier('halo_out_carrier', 'outro', FACE, ['halo_out_back', 'halo_out'], [0]),
+  sub({ id: 'halo_out_back', lifetime: 0.5, size: 1, colorOverLifetime: bandsAt([[0, DEEP, 1], [0.68, DEEP, 0]]), sizeOverLifetime: HALO_OUT, ...ringMesh(R - 0.055, R + 0.055, 0) }),
+  sub({ id: 'halo_out', lifetime: 0.5, size: 1, colorOverLifetime: bandsAt([[0, A[1], 1], [0.4, A[0], 1], [0.7, P[1], 1]]), sizeOverLifetime: HALO_OUT, ...ringMesh(R - 0.03, R + 0.03, 0) }),
+);
 
 // ---- Focus ring: pops in wide, converges onto the halo and slides under it (accent band on a dark band, order -1).
 const CONVERGE: [number, number][] = [[0, 1.3], [0.07, 2.0], [0.16, 1.85], [0.6, 1.25], [1, 1]];
 const focus: Emitter[] = [
   carrier('focus_carrier', 'loop', FACE, ['focus_back', 'focus'], beats(0.2)),
-  sub({ id: 'focus_back', lifetime: 0.6, size: 1, colorOverLifetime: bandsAt([[0, A[0], 1]]), sizeOverLifetime: CONVERGE, ...ringMesh(R - 0.045, R + 0.045, -1) }),
+  sub({ id: 'focus_back', lifetime: 0.6, size: 1, colorOverLifetime: bandsAt([[0, DEEP, 1]]), sizeOverLifetime: CONVERGE, ...ringMesh(R - 0.045, R + 0.045, -1) }),
   sub({
-    id: 'focus', lifetime: 0.6, size: 1, colorOverLifetime: bandsAt([[0, A[2], 1], [0.2, A[1], 1]]),
+    id: 'focus', lifetime: 0.6, size: 1, colorOverLifetime: bandsAt([[0, A[2], 1]]),
     sizeOverLifetime: CONVERGE, ...ringMesh(R - 0.022, R + 0.022, -1),
   }),
 ];
@@ -89,7 +99,7 @@ const focus: Emitter[] = [
 const EYES: Vec3[] = [[-0.19, EYE, 0.25], [0.19, EYE, 0.25]];
 const GLINT_POP: [number, number][] = [[0, 0.4], [0.1, 1.35], [0.22, 1], [0.7, 0.9], [0.85, 0.55], [1, 0.2]];
 const glints: Emitter[] = EYES.flatMap((at, e) => [
-  carrier(`glint${e}_carrier`, 'loop', at, [`glint${e}_rim`, `glint${e}`], beats(e * 0.12)),
+  carrier(`glint${e}_carrier`, 'loop', at, [`glint${e}_rim`, `glint${e}`], beats(0.2 + e * 0.12)),
   sub({
     id: `glint${e}_rim`, lifetime: 0.68, size: 0.5, rotation: e * 20,
     colorOverLifetime: bandsAt([[0, P[0], 1]]), sizeOverLifetime: GLINT_POP, render: bb('star', 2),
@@ -139,32 +149,37 @@ const flare = (tag: string, phase: Phase, t0: number): Emitter[] => {
       }),
     ];
   }).flat();
-  const clickIds = [`${tag}_rim`, `${tag}_flash`, `${tag}_snap_back`, `${tag}_snap`, `${tag}_bits`];
+  // The click: one small star (pale grey core on a dark rim) for about a frame, a few short sparks; the start also
+  // snaps a thin ring out, the end leaves that to the halo stepping down.
+  const snap = tag === 'start';
+  const clickIds = [`${tag}_rim`, `${tag}_flash`, `${tag}_bits`, ...(snap ? [`${tag}_snap_back`, `${tag}_snap`] : [])];
   return [
     ...lines,
     carrier(`${tag}_click_carrier`, phase, FACE, clickIds, [t0 + LINE_LIFE - CARRY + 0.01]),
     sub({
-      id: `${tag}_rim`, lifetime: 0.22, size: 1.15, rotation: 15,
-      colorOverLifetime: bandsAt([[0, P[1], 1], [0.5, P[0], 1]]),
-      sizeOverLifetime: [[0, 0.4], [0.15, 1.35], [0.35, 1], [1, 0.6]], render: bb('flash', 3),
+      id: `${tag}_rim`, lifetime: 0.21, size: 0.5, rotation: 0,
+      colorOverLifetime: bandsAt([[0, P[0], 1]]),
+      sizeOverLifetime: [[0, 0.4], [0.12, 1.3], [0.3, 1], [0.75, 0.9], [1, 0.3]], render: bb('star', 3),
     }),
     sub({
-      id: `${tag}_flash`, lifetime: 0.18, size: 0.8, rotation: 15,
-      colorOverLifetime: bandsAt([[0, P[4], 1], [0.45, P[3], 1], [0.8, P[2], 1]]),
-      sizeOverLifetime: [[0, 0.4], [0.15, 1.35], [0.35, 1], [1, 0.5]], render: bb('flash', 4),
+      id: `${tag}_flash`, lifetime: 0.2, size: 0.32, rotation: 0,
+      colorOverLifetime: bandsAt([[0, P[3], 1], [0.5, P[2], 1]]),
+      sizeOverLifetime: [[0, 0.4], [0.12, 1.3], [0.3, 1], [0.75, 0.9], [1, 0.25]], render: bb('star', 4),
     }),
+    ...(snap ? [
+      sub({
+        id: `${tag}_snap_back`, lifetime: 0.3, size: 1, colorOverLifetime: bandsAt([[0, P[1], 1]]),
+        sizeOverLifetime: SNAP, ...ringMesh(R - 0.042, R + 0.042, 0),
+      }),
+      sub({
+        id: `${tag}_snap`, lifetime: 0.34, size: 1, colorOverLifetime: bandsAt([[0, P[3], 1], [0.3, P[2], 1], [0.6, P[1], 1]]),
+        sizeOverLifetime: SNAP_CORE, ...ringMesh(R - 0.022, R + 0.022, 0),
+      }),
+    ] : []),
     sub({
-      id: `${tag}_snap_back`, lifetime: 0.3, size: 1, colorOverLifetime: bandsAt([[0, P[1], 1]]),
-      sizeOverLifetime: SNAP, ...ringMesh(R - 0.042, R + 0.042, 0),
-    }),
-    sub({
-      id: `${tag}_snap`, lifetime: 0.34, size: 1, colorOverLifetime: bandsAt([[0, P[4], 1], [0.25, P[3], 1], [0.5, P[2], 1], [0.75, P[1], 1]]),
-      sizeOverLifetime: SNAP_CORE, ...ringMesh(R - 0.022, R + 0.022, 0),
-    }),
-    sub({
-      id: `${tag}_bits`, maxParticles: 8, lifetime: [0.2, 0.25], size: [0.1, 0.13], bursts: [{ time: 0, count: 6 }],
-      shape: { type: 'sphere', radius: 0.15 }, speed: [1.6, 2.2], rotation: [0, 45],
-      colorOverLifetime: bandsAt([[0, P[3], 1], [0.35, P[2], 1], [0.7, P[1], 1]]),
+      id: `${tag}_bits`, maxParticles: 6, lifetime: [0.18, 0.22], size: [0.08, 0.1], bursts: [{ time: 0, count: 4 }],
+      shape: { type: 'sphere', radius: 0.15 }, speed: [1.4, 1.8], rotation: [0, 45],
+      colorOverLifetime: bandsAt([[0, P[2], 1], [0.5, P[1], 1]]),
       sizeOverLifetime: [[0, 0.5], [0.15, 1.3], [0.4, 1], [1, 0]], render: bb('star', 2),
     }),
   ];
