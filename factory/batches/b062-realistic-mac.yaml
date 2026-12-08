@@ -1,0 +1,83 @@
+v: 1
+batch: b062-realistic-mac
+branch: fx/b062-realistic-mac
+created: 2026-12-08T20:33:14.296Z
+jobs:
+  - cells:
+      - impact/armored:physical:realistic:basic
+    key:
+      id: impact/armored
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - impact/backstab:physical:realistic:damage
+    key:
+      id: impact/backstab
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - impact/bite:physical:realistic:basic
+      - impact/bite:poison:realistic:basic
+    key:
+      id: impact/bite
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - impact/counter:physical:realistic:damage
+      - impact/counter:lightning:realistic:damage
+    key:
+      id: impact/counter
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - impact/multi_hit:physical:realistic:basic
+      - impact/multi_hit:lightning:realistic:basic
+    key:
+      id: impact/multi_hit
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - impact/punch:physical:realistic:basic
+    key:
+      id: impact/punch
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - explosion/cluster:fire:realistic:damage
+      - explosion/cluster:physical:realistic:damage
+    key:
+      id: explosion/cluster
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - explosion/delayed:fire:realistic:damage
+      - explosion/delayed:lightning:realistic:damage
+    key:
+      id: explosion/delayed
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - explosion/demolition:fire:realistic:game_changer
+      - explosion/demolition:earth:realistic:game_changer
+    key:
+      id: explosion/demolition
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - explosion/firebomb:fire:realistic:damage
+    key:
+      id: explosion/firebomb
+      style: realistic
+    rounds: 0
+    state: briefed
+localFilter: on
+style: realistic
