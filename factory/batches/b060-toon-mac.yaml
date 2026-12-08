@@ -156,12 +156,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: telegraph/arrow
       style: toon
     renderedHash: 18585f109a2b0ca995a17116a8b46512dd0e35615c0843c0f3a3fbe4ea763299
-    rounds: 0
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - telegraph/cross:neutral:toon:idle
     checks:
@@ -249,12 +250,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: telegraph/square
       style: toon
     renderedHash: 21292290a50b38a306d88a3b49f224ec74fa2cf01300a002d86f08ed01eee98f
-    rounds: 0
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - status/focus:neutral:toon:basic
     checks:

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:34:00.497Z",
+  "critic": "opus",
+  "fxHash": "18585f109a2b0ca995a17116a8b46512dd0e35615c0843c0f3a3fbe4ea763299",
+  "key": {
+    "id": "telegraph/arrow",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/arrow",
+    "fixes": [
+      {
+        "change": "Do not snap the fill from full white (frame 9) back to dark (frame 10), and do not drop the head from frame 10 to 11: keep the lit fill through the release and fade or shrink head and shaft over 2-3 frames, head last.",
+        "criterion": "technical",
+        "layer": "fill"
+      },
+      {
+        "change": "Lengthen dissipation: the hit ring and shaft remnant live only in frame 11 and are gone by 12; extend the ring life and expansion so the outro covers about 3 frames, with lower value and opacity as it fades.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "Make the hit sparks bigger and more numerous (4-8 readable stars), and centre the gold ring on the arrow tip instead of half over the head outline (frame 10).",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Build-up reads well on both backgrounds: shaft grows with a head scale pop (frames 1-3), the fill charges along the shaft into the head (frames 3-8), and frame 9 is a clean white flash; the white fill leaves a small dark notch inside the round cap in frame 9. The release is abrupt: the fill pops back to dark in frame 10, the head vanishes between frames 10 and 11, and the whole outro lasts one frame (frame 11, empty at 12). The gold hit ring in frame 10 sits off-centre over the tip outline and its sparks are tiny (frames 10-11), so the hit has little weight.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
