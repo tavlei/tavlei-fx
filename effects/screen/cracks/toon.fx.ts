@@ -128,6 +128,9 @@ segs.forEach((s, i) => {
   const fc = rel(die - 0.035);
   // Outer strands sit one band darker so the impact point stays the brightest spot.
   const far = s.d / DMAX > 0.45;
+  // Hard-stepped exit: the stroke thins in two steps, then is cut; alpha stays 1 (no soft fade, no ghost).
+  const e = 0.003;
+  const stepOut: Curve = [[0, 1.6], [0.07, 1.15], [0.14, 1], [fa, 1], [fa + e, 0.75], [fb, 0.75], [fb + e, 0.45], [fc, 0.45], [fc + e, 0.45]];
   const w0 = (b: number) => WIDTH[s.level]![b]! * (1 - 0.25 * (s.d / DMAX));
   const head = capsule(s.a, s.b, w0(0), { drift: 0.02, reach: w0(0) / 2 + 0.04 }).head;
   carrier(`cr${i}`, 'impact', spawn - T_IMPACT - CARRY * 0.8, head, BAND.map((b) => `cr${i}_${b}`));
@@ -135,13 +138,13 @@ segs.forEach((s, i) => {
     const w = w0(band);
     const c = capsule(s.a, s.b, w, { drift: 0.02, reach: w0(0) / 2 + 0.04 });
     sub({
-      id: `cr${i}_${b}`, lifetime: life, size: w, velocity: c.velocity, sizeOverLifetime: SNAP,
+      id: `cr${i}_${b}`, lifetime: life, size: w, velocity: c.velocity, sizeOverLifetime: stepOut,
       render: { mode: 'stretched', stretch: c.stretch, texture: 'disc', blend: 'alpha', intensity: 1, order: band },
     }, (p) => band === 0
-      ? bandsAt([[0, p[0], 1], [fa, p[0], 0.8], [fb, p[0], 0.45], [fc, p[0], 0]])
+      ? bandsAt([[0, p[0], 1], [fc, p[0], 0]])
       : band === 1
-        ? bandsAt([[0, far ? p[2] : p[3], 1], [fa, p[2], 1], [fb, p[1], 0.55], [fc, p[1], 0]])
-        : bandsAt([[0, far ? p[3] : p[4], 1], [fa, p[3], 1], [fb, p[2], 0.5], [fc, p[2], 0]]));
+        ? bandsAt([[0, far ? p[2] : p[3], 1], [fa, p[2], 1], [fb, p[2], 1], [fc, p[2], 0]])
+        : bandsAt([[0, far ? p[3] : p[4], 1], [fa, p[3], 1], [fb, p[3], 1], [fc, p[3], 0]]));
   });
 });
 
@@ -166,23 +169,23 @@ carrier('c_impact', 'impact', 0, P0, [
   'burst_ol', 'burst', 'burst_core', 'ring_ol', 'ring', 'sparks',
   ...PUFFS.flatMap((_, i) => [`puff${i}_ol`, `puff${i}`]), ...CHUNKS.flatMap((_, i) => [`chunk${i}_ol`, `chunk${i}`]),
 ]);
-const BURST_LIFE = 0.2;
+const BURST_LIFE = 0.13;
 const BURST: Curve = [[0, 0.5], [0.12, 1.25], [0.3, 1], [1, 0.9]];
 sub({ id: 'burst_ol', lifetime: BURST_LIFE, size: 1.5, rotation: 0, sizeOverLifetime: BURST, render: { ...star, order: 3 } },
-  (p) => bandsAt([[0, p[0], 1], [0.6, p[0], 0.7], [0.8, p[0], 0.3]]));
+  (p) => bandsAt([[0, p[0], 1], [0.75, p[0], 0]]));
 sub({ id: 'burst', lifetime: BURST_LIFE, size: 1.2, rotation: 0, sizeOverLifetime: BURST, render: { ...star, order: 4 } },
-  (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.65, p[2], 0.6], [0.8, p[2], 0.3]]));
+  (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.65, p[2], 0]]));
 sub({ id: 'burst_core', lifetime: BURST_LIFE, size: 0.7, rotation: 0, sizeOverLifetime: BURST, render: { ...star, order: 5 } },
-  (p) => bandsAt([[0, p[4], 1], [0.25, p[3], 1], [0.5, p[3], 0.6]]));
+  (p) => bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.5, p[3], 0]]));
 
 // A fat ring that pops out and steps down.
 const RING_LIFE = 0.32;
 const RING: Curve = [[0, 0.2], [0.25, 1], [1, 1.5]];
 const ringR = { mode: 'billboard' as const, texture: 'ring_hard' as const, blend: 'alpha' as const, intensity: 1 };
 sub({ id: 'ring_ol', lifetime: RING_LIFE, size: 1.5, sizeOverLifetime: RING, render: { ...ringR, order: -2 } },
-  (p) => bandsAt([[0, p[0], 1], [0.5, p[0], 1], [0.75, p[0], 0]]));
+  (p) => bandsAt([[0, p[0], 1], [0.7, p[0], 0]]));
 sub({ id: 'ring', lifetime: RING_LIFE, size: 1.25, sizeOverLifetime: RING, render: { ...ringR, order: -1 } },
-  (p) => bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.65, p[1], 1], [0.85, p[1], 0]]));
+  (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.7, p[2], 0]]));
 
 // Puffs: lobed alpha puffs, flat bands, drifting off the corner, with a dark outline puff behind.
 const puff = { mode: 'billboard' as const, texture: 'puff' as const, blend: 'alpha' as const, intensity: 1 };
@@ -191,7 +194,7 @@ PUFFS.forEach((q, i) => {
   sub({ ...common, id: `puff${i}_ol`, size: q.size * 1.18, render: { ...puff, order: -4 } },
     (p) => bandsAt([[0, p[0], 1], [0.7, p[0], 1], [0.85, p[0], 0]]));
   sub({ ...common, id: `puff${i}`, size: q.size, render: { ...puff, order: -3 } },
-    (p) => bandsAt([[0, p[2], 1], [0.4, p[1], 1], [0.7, p[1], 0.6], [0.85, p[1], 0]]));
+    (p) => bandsAt([[0, p[2], 1], [0.4, p[1], 1], [0.75, p[1], 0]]));
 });
 
 // Chunks (physical debris, ice shards): crescents that fly off and fall, an outline copy under each body.
@@ -199,9 +202,9 @@ const crescent = { mode: 'billboard' as const, texture: 'crescent' as const, ble
 CHUNKS.forEach((q, i) => {
   const common = { lifetime: 0.55, velocity: q.v, gravity: 5, rotation: q.rot, sizeOverLifetime: [[0, 0.5], [0.12, 1.15], [0.2, 1], [0.75, 1], [1, 0]] as Curve };
   sub({ ...common, id: `chunk${i}_ol`, size: q.size * 1.45, render: { ...crescent, order: 6 } },
-    (p) => bandsAt([[0, p[0], 1], [0.7, p[0], 0.5]]));
+    (p) => bandsAt([[0, p[0], 1], [0.7, p[0], 1]]));
   sub({ ...common, id: `chunk${i}`, size: q.size, render: { ...crescent, order: 7 } },
-    (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.7, p[2], 0.5]]));
+    (p) => bandsAt([[0, p[3], 1], [0.4, p[2], 1], [0.7, p[2], 1]]));
 });
 
 // Sparks (metal sparks, snow stars): small four-point stars, no outline.
@@ -209,7 +212,7 @@ sub({
   id: 'sparks', lifetime: [0.3, 0.45], size: [0.1, 0.16], speed: [1.2, 2.6], maxParticles: 10, bursts: [{ time: 0, count: 8 }],
   shape: { type: 'sphere', radius: 0.05 }, gravity: 3, rotation: [0, 90],
   sizeOverLifetime: [[0, 0.4], [0.15, 1.2], [0.7, 1], [1, 0]], render: { ...star, order: 8 },
-}, (p) => bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 0.7]]));
+}, (p) => bandsAt([[0, p[4], 1], [0.4, p[3], 1], [0.75, p[2], 1]]));
 
 const look = (p: Palette): Record<string, Gradient> => Object.fromEntries(items.map((it) => [it.e.id, it.look(p)]));
 const ELEMENTS = Object.fromEntries(Object.entries(RAMPS).map(([k, p]) => [k, look(p)]));
