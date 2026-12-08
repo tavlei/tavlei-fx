@@ -1,7 +1,8 @@
 // slash/dual, realistic (damage; fire, physical): twin blades, two mirrored arcs crossing on the target in quick order.
-// Each blade swings around the attacker in a near-horizontal plane tilted toward the camera, the second plane the
-// mirror of the first (one arc from upper left, the other from lower left), 0.12 s later, so each reads in its own
-// frames; both heads run on past the target, where the strokes meet. A blade is one ragged tapered stroke: a thin
+// The two cuts differ: A falls from upper left on a short, tight arc, B rises from lower left on a longer, wider one
+// 0.12 s later, and each runs on past the target, so they cross there as an X in screen space. Each arc lies in the
+// camera-facing plane around its own centre (an unseen carrier flies there and fires the pieces). A blade is one
+// ragged tapered stroke, its round hot head at the contact end and dimming back along the tail: a thin
 // cool-grey steel body (reads on a light background) under a hot streak whose round head leads, both warped and
 // noise-eroded so the width wanders and the edge breaks up, a ragged grey air smear behind it and, on the second, a
 // refraction band; two in-between poses show the sweep before it lands. Each bite flares white-hot for 1-2 frames and
@@ -11,6 +12,7 @@
 // soot or dust ramp (meteor recipe), gone within ~1.2 s. Numbers are art, tuned by eye on the factory renders.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
+import { carry } from '../../../spec/src/bands';
 
 type El = 'fire' | 'physical';
 const ELS: El[] = ['fire', 'physical'];
@@ -60,7 +62,7 @@ const look = (el: El): Record<string, Gradient> => {
     embers: only(fire, g([0, p[4], 0], [0.08, p[3], 1], [0.55, p[2], 0.9], [1, p[1], 0])),
     haze: only(fire, w([0, 0], [0.15, 0.85], [0.6, 0.5], [1, 0])),
     // physical: chips and drifting dust
-    chips: only(!fire, g([0, '#9a8874', 1], [0.85, '#6a5c4e', 1], [1, '#6a5c4e', 0])),
+    chips: only(!fire, g([0, '#a89480', 1], [0.6, '#7a6a5a', 1], [1, '#6a5c4e', 0])),
     // the plume: the material's luma ramp shades it (lit tops, shaded undersides); the tint makes soot or dust
     // the plume: white tint, the material's luma ramp shades it (lit tops, shaded undersides) as soot or dust
     soot: only(fire, w([0, 0], [0.1, 0.8], [0.5, 0.62], [0.8, 0.3], [1, 0])),
@@ -72,50 +74,84 @@ const keyOf = (id: string) => (id.endsWith('_carrier') ? 'hidden' : id.replace(/
 
 const once = (time = 0) => ({ rate: 0, bursts: [{ time, count: 1 }], maxParticles: 1, loop: false, speed: 0 });
 
-/** Swing radius around the attacker (the rig's from/to are ~2 apart), so each blade's head reaches the target. */
-const R = 1.95;
-/** Swing planes: horizontal, tilted +-TILT about the attack line, so the two arcs are screen mirrors. */
-const TILT = 24;
-/** Yaw (0 = toward the target): the tail end of every stroke and the head when it lands past the target. */
-const TAIL = -92;
-const HEAD = 38;
-/** In-between head yaws, shown one frame each before the landed pose. */
-const STEPS = [-44, -4];
-const DT = 0.022;
-/** Blade n: plane tilt, swing start (impact-phase seconds). */
-const BLADES: [tilt: number, t0: number][] = [[TILT, 0.0], [-TILT, 0.12]];
-/** When blade n's head crosses the target. */
-const hitAt = (t0: number) => t0 + DT * STEPS.length;
+/** Effect seconds of the impact phase start; a time t in effect seconds as a phase + time pair. */
 const IMPACT = 0.07;
+const at = (t: number) =>
+  t < IMPACT ? { phase: 'anticipation' as const, time: t } : { phase: 'impact' as const, time: t - IMPACT };
+/** An unseen carrier flies to a blade's centre and fires the blade's pieces there about LEAD after its burst. */
+const LEAD = 0.08;
+const CARRY = 0.035;
+const DT = 0.022;
+
+/** The target in aimed local space (from/to are 2 apart on the rig, +x toward the target). */
+const T_X = 2;
+/**
+ * Blade n: two different cuts that cross on the target as an X in screen space. Each is an arc in the camera-facing
+ * plane around its own centre, through the target with tangent `dir` (screen degrees), radius `r`; it sweeps from
+ * angle `from` (around the centre) to `to`, past the target (at angle `hit`). A falls from upper left (short, tight),
+ * B rises from lower left (longer, wider), a beat later.
+ */
+interface Blade { r: number; hit: number; from: number; to: number; t0: number; steps: number[]; air: boolean; flip: boolean }
+const BLADES: Blade[] = [
+  { r: 1.6, hit: 45, from: 102, to: 30, t0: 0.15, steps: [86, 64], air: false, flip: false },
+  { r: 2.0, hit: -45, from: -114, to: -28, t0: 0.27, steps: [-94, -68], air: true, flip: false },
+];
+const centre = (b: Blade): [number, number, number] => {
+  const a = (b.hit * Math.PI) / 180;
+  return [T_X - b.r * Math.cos(a), -b.r * Math.sin(a), 0];
+};
+/** Effect second when blade n's head crosses the target. */
+const hitAt = (b: Blade) => b.t0 + DT * b.steps.length;
 
 const crescent = (radius: number, width: number, arc: number) =>
-  ({ procedural: 'crescent' as const, radius, width, arc: Math.round(arc), segments: 96 });
+  ({ procedural: 'crescent' as const, radius, width, arc: Math.round(Math.abs(arc)), segments: 96 });
 
 interface Piece { id: string; from: number; to: number; width: number; dr: number; tex: 'streak' | 'soft_circle'; blend: 'additive' | 'alpha'; intensity: number; material?: string; life: number }
-/** A blade with its head at yaw `h`, back to front: air (second blade only), smear, body, hot streak. `last` = landed. */
-const pieces = (h: number, last: boolean, air: boolean): Piece[] => last
-  ? [
-    ...(air ? [{ id: 'air', from: TAIL - 6, to: h + 2, width: 0.75, dr: 0.12, tex: 'soft_circle', blend: 'alpha', intensity: 1, material: 'air_bend', life: 0.3 } as Piece] : []),
-    { id: 'smear', from: TAIL - 4, to: h + 2, width: 0.5, dr: 0.1, tex: 'soft_circle', blend: 'alpha', intensity: 1, material: 'smear_streaks', life: 0.34 },
-    { id: 'body', from: TAIL + 10, to: h + 5, width: 0.32, dr: 0.01, tex: 'streak', blend: 'alpha', intensity: 1, material: 'body_erode', life: 0.28 },
-    { id: 'head', from: TAIL + 4, to: h + 5, width: 0.3, dr: 0, tex: 'streak', blend: 'additive', intensity: 1.5, material: 'blade_erode', life: 0.26 },
-  ]
-  : [
-    { id: 'step_body', from: Math.max(TAIL, h - 80), to: h + 5, width: 0.3, dr: 0.01, tex: 'streak', blend: 'alpha', intensity: 1, life: DT + 0.004 },
-    { id: 'step_head', from: Math.max(TAIL, h - 80), to: h + 5, width: 0.28, dr: 0, tex: 'streak', blend: 'additive', intensity: 1.2, life: DT + 0.004 },
-  ];
+/** A blade whose head sits at angle `h` (tail at the blade's `from`), back to front: air, smear, body, hot streak. */
+const pieces = (b: Blade, h: number, last: boolean): Piece[] => {
+  const s = Math.sign(h - b.from); // sweep direction
+  return last
+    ? [
+      ...(b.air ? [{ id: 'air', from: b.from - 6 * s, to: h + 2 * s, width: 0.4, dr: 0.04, tex: 'soft_circle', blend: 'alpha', intensity: 1, material: 'air_bend', life: 0.3 } as Piece] : []),
+      { id: 'smear', from: b.from - 4 * s, to: h + 2 * s, width: 0.3, dr: 0.05, tex: 'soft_circle', blend: 'alpha', intensity: 1, material: 'smear_streaks', life: 0.34 },
+      { id: 'body', from: b.from + 8 * s, to: h + 3 * s, width: 0.15, dr: 0.01, tex: 'streak', blend: 'alpha', intensity: 1, material: 'body_erode', life: 0.28 },
+      { id: 'head', from: b.from + 4 * s, to: h + 3 * s, width: 0.14, dr: 0, tex: 'streak', blend: 'additive', intensity: 1.5, material: 'blade_erode', life: 0.26 },
+    ]
+    : [
+      { id: 'step_body', from: b.from, to: h + 3 * s, width: 0.14, dr: 0.01, tex: 'streak', blend: 'alpha', intensity: 1, life: DT + 0.004 },
+      { id: 'step_head', from: b.from, to: h + 3 * s, width: 0.13, dr: 0, tex: 'streak', blend: 'additive', intensity: 1.2, life: DT + 0.004 },
+    ];
+};
 
-const blade = (n: number, tilt: number, t0: number): Emitter[] =>
-  [...STEPS, HEAD].flatMap((h, k) => {
-    const last = k === STEPS.length;
-    return pieces(h, last, n === 1).map((q): Emitter => ({
-      id: `${q.id}_${n}_${k}`, phase: 'impact', anchor: 'source', aim: true, ...once(t0 + DT * k),
-      lifetime: q.life, size: 1, rotation3d: [tilt, (q.from + q.to) / 2, 0], shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: [], sizeOverLifetime: last ? [[0, 0.99], [0.2, 1], [1, 1.015]] : [[0, 1], [1, 1]],
-      render: { mode: 'mesh', mesh: crescent(R + q.dr, q.width, q.to - q.from), texture: q.tex, blend: q.blend, intensity: q.intensity, cull: 'none',
+/**
+ * One pose of blade n: a carrier flies to the blade's centre and fires every piece there. A piece is a crescent laid
+ * in the camera-facing plane: Rx(90) Ry(m) puts its middle at screen angle m; Rx(270) Ry(-m) puts it at the same angle
+ * with its u mirrored, so the streak's round head always sits at the leading (target) end.
+ */
+const pose = (b: Blade, n: number, k: number, h: number, last: boolean): Emitter[] => {
+  const parts = pieces(b, h, last).map((q): Emitter => {
+    const m = (q.from + q.to) / 2;
+    const lead = (Math.sign(q.to - q.from) < 0) !== b.flip;
+    return {
+      id: `${q.id}_${n}_${k}`, sub: true, anchor: 'source', aim: true, loop: false, rate: 0, maxParticles: 1, speed: 0, size: 1,
+      lifetime: q.life, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
+      rotation3d: lead ? [90, m, 0] : [270, -m, 0], colorOverLifetime: [],
+      sizeOverLifetime: last ? [[0, 0.99], [0.2, 1], [1, 1.015]] : [[0, 1], [1, 1]],
+      render: { mode: 'mesh', mesh: crescent(b.r + q.dr, q.width, q.to - q.from), texture: q.tex, blend: q.blend, intensity: q.intensity, cull: 'none',
         ...(q.material ? { material: q.material } : {}) },
-    }));
+    };
   });
+  const c = at(b.t0 + DT * k - LEAD);
+  const carrier: Emitter = {
+    id: `pose_${n}_${k}_carrier`, phase: c.phase, anchor: 'source', aim: true, ...once(c.time),
+    lifetime: CARRY, size: 0.02, shape: { type: 'point' }, space: 'local', velocity: carry(centre(b), CARRY),
+    colorOverLifetime: [], subEmitters: parts.map((p) => ({ trigger: 'death' as const, emitter: p.id })),
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+  };
+  return [carrier, ...parts];
+};
+const blade = (b: Blade, n: number): Emitter[] =>
+  [...b.steps, b.to].flatMap((h, k) => pose(b, n, k, h, k === b.steps.length));
 
 /** The contact of blade n: flare, sparks on along its swing (vy up or down). */
 const hit = (n: number, t: number, vy: number, sparks: number, sc: number): Emitter[] => {
@@ -138,26 +174,26 @@ const hit = (n: number, t: number, vy: number, sparks: number, sc: number): Emit
   ];
 };
 
-const [[, T1], [, T2]] = BLADES as [[number, number], [number, number]];
-const H1 = hitAt(T1), H2 = hitAt(T2);
+/** Impact-phase seconds when each head bites the target. */
+const H1 = hitAt(BLADES[0]!) - IMPACT, H2 = hitAt(BLADES[1]!) - IMPACT;
 
 const emitters: Emitter[] = [
   // the plume (meteor recipe, slash scale): a few small lit flipbook sprites, smaller than the hit, behind everything
   ...(['soot', 'dust_plume'] as const).map((id): Emitter => ({
     id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
     bursts: [{ time: H1 + 0.02, count: 1 }, { time: H2 + 0.03, count: 2 }, { time: H2 + 0.15, count: 1 }],
-    lifetime: [0.95, 1.2], speed: [0.05, 0.15], size: [0.6, 0.9], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.15 },
+    lifetime: [0.95, 1.2], speed: [0.05, 0.15], size: [0.5, 0.95], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.22 },
     space: 'world', velocity: [-0.12, 0.35, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
     render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: id, order: -1 },
   })),
   // the blades cocked behind, one dim glint per plane
-  ...BLADES.flatMap(([tilt], n) => ([['windup_body', 0.3, 'soft_circle', 'alpha', 1], ['windup', 0.18, 'streak', 'additive', 1.2]] as const).map(([id, width, tex, blend, intensity]): Emitter => ({
-    id: `${id}_${n}`, phase: 'anticipation', anchor: 'source', aim: true, ...once(0), lifetime: n === 0 ? 0.08 : 0.2, size: 1,
-    rotation3d: [tilt, -70, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
-    render: { mode: 'mesh', mesh: crescent(R - 0.05, width, 40), texture: tex, blend, intensity, cull: 'none' },
+  ...BLADES.flatMap((b, n) => ([['windup_body', 0.3, 'soft_circle', 'alpha', 1], ['windup', 0.18, 'streak', 'additive', 1.2]] as const).map(([id, width, tex, blend, intensity]): Emitter => ({
+    id: `${id}_${n}`, phase: 'anticipation', anchor: 'source', aim: true, ...once(0), lifetime: b.t0 - 0.02, size: 1,
+    rotation3d: [n === 0 ? 24 : -24, -70, 0], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    render: { mode: 'mesh', mesh: crescent(1.9, width, 40), texture: tex, blend, intensity, cull: 'none' },
   }))),
-  ...BLADES.flatMap(([tilt, t0], n) => blade(n, tilt, t0)),
+  ...BLADES.flatMap((b, n) => blade(b, n)),
   {
     // fire: blackbody licks peeling off the crossing and rising, hot inside, sooty at the ragged rim
     id: 'flame', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 12,
@@ -174,14 +210,14 @@ const emitters: Emitter[] = [
   {
     // physical: angular grit chips knocked off at each bite, arcing out, bouncing once and settling
     id: 'chips', phase: 'impact', anchor: 'target', aim: true, loop: false, rate: 0, maxParticles: 16,
-    bursts: [{ time: H1 + 0.01, count: 6 }, { time: H2 + 0.01, count: 8 }], lifetime: [0.75, 1.05], speed: [0.5, 1.3], size: [0.06, 0.11], rotation: [0, 360],
+    bursts: [{ time: H1 + 0.01, count: 6 }, { time: H2 + 0.01, count: 8 }], lifetime: [1.0, 1.25], speed: [0.5, 1.3], size: [0.06, 0.11], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.12 }, space: 'world', colorOverLifetime: [], velocity: [0.15, 1.7, 0.1], gravity: 9.8,
-    collision: { plane: 'ground', bounce: 0.3, dampen: 0.7, lifetimeLoss: 0.05 }, sizeOverLifetime: [[0, 1], [0.8, 1], [1, 0.4]],
+    collision: { plane: 'ground', bounce: 0.3, dampen: 0.7, lifetimeLoss: 0.05 }, sizeOverLifetime: [[0, 1], [0.55, 1], [1, 0.3]],
     textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
     render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1 },
   },
-  ...hit(0, H1, 1.6, 16, 0.85),
-  ...hit(1, H2, -0.3, 20, 1.05),
+  ...hit(0, H1, -0.3, 16, 0.85),
+  ...hit(1, H2, 1.6, 20, 1.05),
   {
     // fire: embers riding the heat up off the crossing, the last light to go
     id: 'embers', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
@@ -252,8 +288,9 @@ export default defineEffect({
     dust_plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST }, { node: 'soft', distance: 0.3 }] },
   },
   lights: [
-    { id: 'contact', anchor: 'target', phase: 'impact', color: 'element', range: 1.1,
-      intensity: [[0, 0], [0.06, 0.2], [0.09, 1.6], [0.25, 0.4], [0.32, 2.2], [0.5, 0.5], [0.8, 0]] },
+    // a desaturated blackbody kick at each bite, 1-2 frames, then a low glow
+    { id: 'contact', anchor: 'target', phase: 'impact', color: '#ffc890', range: 0.95,
+      intensity: [[0, 0], [0.22, 0], [0.235, 4], [0.3, 0.6], [0.445, 0.5], [0.46, 5], [0.53, 0.8], [0.8, 0]] },
   ],
   feel: { shake: [{ phase: 'impact', amplitude: 0.035, frequency: 25, seconds: 0.25 }], hitstop: { seconds: 0.04 } },
 });
