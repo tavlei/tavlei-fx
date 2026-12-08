@@ -2,9 +2,9 @@
 // arrow grows out from the caster in two steps (a round tail, a broad shaft and a big triangular head, each built of a
 // dark outline band, a lighter edge band and a dark slate body), then a light fill charges up the shaft in four hard
 // ticks, floods the head and lights a near-white core at the tip (the brightest value) as time runs out; the head kicks
-// on every tick. On the push the whole fill flashes near-white, the head lunges, three triangles race down the arrow
-// past the tip and a ring with clean sparks kicks out there; then the fill drops out first, the shaft thins and fades,
-// and the head and the tail shrink away over several frames.
+// on every tick. On the push the whole fill flashes near-white, the head lunges and a dark-rimmed ring with clean
+// sparks kicks out at the tip; then the fill drops out first, the head shrinks away, the shaft and tail thin and step
+// down a value, and the ring and sparks outlive the arrow, stepping down over the last frames.
 //
 // The shaft bands are stretched discs on a tiny drift back toward the caster (as in telegraph/line): a stretched quad
 // keeps its head on the particle and grows away from the drift, so the drift speed sets the length. The head layers
@@ -93,24 +93,26 @@ function sol(born: number, life: number, pop: boolean, out: [number, number][], 
 
 // Shaft growth steps `[suffix, start, length]`; each ends one step after the next one starts.
 const GROW: [string, number, number][] = [['g1', 0.04, 0.8], ['g2', 0.12, 1.15], ['', 0.2, SHAFT]];
-const SHAFT_LIFE = IMPACT + 0.36 - 0.2;
+const SHAFT_LIFE = IMPACT + 0.32 - 0.2;
 const su = (t: number) => (t - 0.2) / SHAFT_LIFE;
-const SHAFT_SOL: Curve = [[0, 1.15], [0.05 / SHAFT_LIFE, 1], [su(IMPACT), 1], [su(IMPACT + 0.06), 0.75], [su(IMPACT + 0.2), 0.55], [1, 0.4]];
+const SHAFT_SOL: Curve = [[0, 1.15], [0.05 / SHAFT_LIFE, 1], [su(IMPACT), 1], [su(IMPACT + 0.06), 0.75], [su(IMPACT + 0.18), 0.55], [1, 0.45]];
 /** After the push a band steps down one value (`c` to `dim`), never by alpha. */
 const fadeShaft = (c: string, dim: string): Gradient => bandsAt([[0, c, 1], [su(IMPACT + 0.1), dim, 1]]);
+/** Each outer band reaches this much past the next one at the far end, so the shaft end is closed while it thins. */
+const CLOSE = 0.105;
 const BANDS = [['back', W.back], ['edge', W.edge], ['body', W.body]] as const;
 const shaft: Emitter[] = BANDS.flatMap(([b, w], bi) => GROW.map(([suf, t, len], gi) => {
   const last = gi === GROW.length - 1;
   const life = last ? SHAFT_LIFE : GROW[gi + 1]![1] - t + STEP;
   return em({
     id: suf ? `shaft_${b}_${suf}` : `shaft_${b}`, lifetime: life, bursts: [{ time: t, count: 1 }],
-    sizeOverLifetime: last ? SHAFT_SOL : [[0, 1.15], [Math.min(0.9, 0.05 / life), 1], [1, 1]], ...lane(w, len, bi || undefined),
+    sizeOverLifetime: last ? SHAFT_SOL : [[0, 1.15], [Math.min(0.9, 0.05 / life), 1], [1, 1]], ...lane(w, len + CLOSE * (2 - bi), bi || undefined),
   });
 }));
 
 // Round tail: discs of the band widths on the caster (semicircle caps on the shaft bands).
-const TAIL_LIFE = IMPACT + 0.34 - 0.02;
-const tailSol = sol(0.02, TAIL_LIFE, true, [[IMPACT + 0.06, 1], [IMPACT + 0.1, 0.75], [IMPACT + 0.2, 0.55], [IMPACT + 0.34, 0.3]], 1);
+const TAIL_LIFE = IMPACT + 0.32 - 0.02;
+const tailSol = sol(0.02, TAIL_LIFE, true, [[IMPACT + 0.06, 1], [IMPACT + 0.1, 0.75], [IMPACT + 0.18, 0.55], [IMPACT + 0.32, 0.45]], 1);
 const tail: Emitter[] = BANDS.map(([b, w], bi) => em({
   id: `tail_${b}`, lifetime: TAIL_LIFE, bursts: [{ time: 0.02, count: 1 }], size: w, sizeOverLifetime: tailSol,
   render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, ...(bi ? { order: bi } : {}) },
@@ -119,9 +121,9 @@ const tail: Emitter[] = BANDS.map(([b, w], bi) => em({
 // The head: lands on a carrier once the shaft is out, kicks on every tick, lunges on the push, shrinks away last.
 const HEAD_AT = 0.24;
 /** The head is gone before the last sheet frame. */
-const HEAD_END = 2.2;
+const HEAD_END = 2.0;
 const HEAD_LIFE = HEAD_END - HEAD_AT;
-const headSol = sol(HEAD_AT, HEAD_LIFE, true, [[IMPACT + 0.05, 1], [IMPACT + 0.15, 0.75], [IMPACT + 0.28, 0.5], [HEAD_END, 0.2]]);
+const headSol = sol(HEAD_AT, HEAD_LIFE, true, [[IMPACT + 0.04, 1], [IMPACT + 0.1, 0.72], [IMPACT + 0.16, 0.45], [HEAD_END, 0.25]]);
 const head: Emitter[] = BANDS.map(([b], bi) => asSub(em({
   id: `head_${b}`, lifetime: HEAD_LIFE, size: R[b], sizeOverLifetime: headSol, ...tri(bi),
 })));
@@ -166,11 +168,10 @@ const look = (p: Palette): Record<string, Gradient> => {
     head_body: bandsAt([[0, p[1], 1], [(IMPACT + 0.1 - HEAD_AT) / HEAD_LIFE, DIM, 1]]),
     head_fill: bandsAt([[0, p[3], 1], [hf(TELEGRAPH), p[4], 1], [hf(TELEGRAPH + 0.12), p[3], 1]]),
     core: bandsAt([[0, p[4], 1]]),
-    kick_ring_back: bandsAt([[0, p[0], 1], [0.45, p[0], 0.85], [0.75, p[1], 0.6]]),
-    kick_ring: bandsAt([[0, ACCENT, 0.9], [0.45, p[3], 0.6], [0.75, p[2], 0.3]]),
-    kick: bandsAt([[0, ACCENT, 1], [0.5, p[3], 0.85], [0.8, p[2], 0.6]]),
-    rush_back: bandsAt([[0, p[0], 0.95], [0.7, p[0], 0.6]]),
-    rush: bandsAt([[0, p[4], 1], [0.5, p[3], 1], [0.8, p[2], 0.8]]),
+    kick_ring_back: bandsAt([[0, p[0], 1], [0.4, p[0], 0.9], [0.7, p[1], 0.75]]),
+    kick_ring: bandsAt([[0, ACCENT, 1], [0.4, p[3], 1], [0.7, p[2], 0.9]]),
+    kick: bandsAt([[0, ACCENT, 1], [0.4, p[3], 1], [0.7, p[2], 0.9]]),
+    fill_tail: bandsAt([[0, p[3], 1], [(TELEGRAPH - TICKS[0]!) / (IMPACT - 0.02 - TICKS[0]!), p[4], 1], [(TELEGRAPH + 0.12 - TICKS[0]!) / (IMPACT - 0.02 - TICKS[0]!), p[3], 1]]),
   };
   for (const [suf] of GROW) for (const [b] of BANDS) {
     const [c, dim] = b === 'back' ? [p[0], p[0]] : b === 'edge' ? [p[2], p[1]] : [p[1], DIM];
@@ -194,28 +195,28 @@ const emitters: Emitter[] = [
   ...shaft.filter((e) => e.id.includes('edge')), tail[1]!,
   ...shaft.filter((e) => e.id.includes('body')), tail[2]!,
   ...fill,
+  // Round tail end of the fill (the fill bands have square ends).
+  em({
+    id: 'fill_tail', lifetime: IMPACT - 0.02 - TICKS[0]!, bursts: [{ time: TICKS[0]!, count: 1 }], size: W.fill,
+    sizeOverLifetime: [[0, 1.4], [0.04 / (IMPACT - 0.02 - TICKS[0]!), 1], [1, 1]],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 3 },
+  }),
   carrier('head_fill_go', 'telegraph', HEAD_FILL_AT, HEAD_C, ['head_fill']), headFill,
   carrier('core_go', 'telegraph', CORE_AT, HEAD_C + 0.12, ['core']), core,
-  // The push: three triangles race down the arrow and past the tip, shrinking away (dark under light).
-  ...(['rush_back', 'rush'] as const).map((id, i) => em({
-    id, phase: 'impact', lifetime: 0.2, maxParticles: 4, velocity: [12.5, 0, 0],
-    bursts: [{ time: 0, count: 1 }, { time: 0.03, count: 1 }, { time: 0.06, count: 1 }],
-    size: i ? 0.36 : 0.48, sizeOverLifetime: [[0, 0.5], [0.12, 1.25], [0.6, 1], [1, 0.2]], ...tri(i ? 6 : 5),
-  })),
   // A ring and clean sparks kick out at the tip.
   carrier('kick_go', 'impact', 0.08, TIP_X - 0.2, ['kick_ring_back', 'kick_ring', 'kick']),
   // A dark outer band under the ring, so it reads on light ground too.
   asSub(em({
-    id: 'kick_ring_back', lifetime: 0.32, size: 1.1, sizeOverLifetime: [[0, 0.4], [0.3, 0.95], [1, 1.2]],
+    id: 'kick_ring_back', lifetime: 0.48, size: 1.05, sizeOverLifetime: [[0, 0.4], [0.2, 0.95], [1, 1.25]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 5 },
   })),
   asSub(em({
-    id: 'kick_ring', lifetime: 0.32, size: 0.95, sizeOverLifetime: [[0, 0.4], [0.3, 0.95], [1, 1.2]],
+    id: 'kick_ring', lifetime: 0.48, size: 0.92, sizeOverLifetime: [[0, 0.4], [0.2, 0.95], [1, 1.25]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 5 },
   })),
   asSub(em({
-    id: 'kick', lifetime: [0.24, 0.32], size: [0.15, 0.19], speed: [1.6, 2.2], maxParticles: 10, space: 'world',
-    bursts: [{ time: 0, count: 8 }], shape: { type: 'circle', radius: 0.12 }, sizeOverLifetime: [[0, 1], [0.6, 0.8], [1, 0]],
+    id: 'kick', lifetime: [0.4, 0.46], size: [0.15, 0.19], speed: [1.1, 1.5], maxParticles: 10, space: 'world',
+    bursts: [{ time: 0, count: 8 }], shape: { type: 'circle', radius: 0.12 }, sizeOverLifetime: [[0, 1], [0.5, 0.85], [0.8, 0.6], [1, 0.35]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1, order: 6 },
   })),
 ];
