@@ -33,8 +33,8 @@ jobs:
       id: impact/armored
       style: realistic
     renderedHash: 044003ed773427e41389d90881057f0fb4c4ae97854f99673da1961c5d159281
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - impact/backstab:physical:realistic:damage
     checks:
