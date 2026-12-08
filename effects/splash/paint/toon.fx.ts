@@ -2,7 +2,7 @@
 // Anticipation: a small lobed glob swells up over the hit point. Impact: it bursts with a scale pop (dark rim, mid
 // body, pale heart that collapses first) under a six-ray flash, the brightest moment; nine thick paint blobs are flung
 // up and out, stretched by speed, and fall back to the ground under gravity. Linger: a spiky splat decal (dark rays and
-// rim, mid fill, a lighter glossy inner lobe) spreads under the burst, a flat ring snaps out over it and a few
+// rim, mid fill, a lighter glossy inner lobe) spreads under the burst, a flat ring rolls out over it and a few
 // satellite dots land around it. Dissipation: the ring goes first, then the rays, rim and gloss shrink back under the
 // fill, the fill steps down in alpha and the dots go last. Elevated rig view. The burst sits 0.45 m over the anchor
 // through an invisible carrier (a sub emitter is born where its carrier dies). Numbers are art, tuned by eye on the
@@ -39,9 +39,7 @@ const look = (p: Palette): Record<string, Gradient> => ({
   decal: bandsAt([[0, p[2], 1], [0.7, p[1], 1]]),
   decal_inner: bandsAt([[0, p[3], 1]]),
   ring_back: bandsAt([[0, p[1], 1]]),
-  ring: bandsAt([[0, p[3], 1], [0.3, p[2], 1]]),
-  ripple_back: bandsAt([[0, p[1], 1]]),
-  ripple: bandsAt([[0, p[3], 1], [0.3, p[2], 1], [0.72, p[1], 1]]),
+  ring: bandsAt([[0, p[3], 1], [0.15, p[2], 1], [0.85, p[1], 1]]),
   dots: bandsAt([[0, p[2], 1]]),
   burst_rim: bandsAt([[0, p[1], 1]]),
   burst: bandsAt([[0, p[3], 1], [0.35, p[2], 1]]),
@@ -65,10 +63,10 @@ const deathOf = (...ids: string[]) => ids.map((emitter) => ({ trigger: 'death' a
 type Tex = 'disc' | 'puff' | 'flash' | 'ring_hard' | 'star';
 const sprite = (texture: Tex) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1 });
 const flat = (texture: Tex, order: number) => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1, order });
-/** Ring and ripple size curves; the ripple steps down a band at 0.72 and shrinks out, its dark back band goes first. */
-const RING: [number, number][] = [[0, 0.25], [0.35, 0.85], [1, 1]];
-const RIPPLE: [number, number][] = [[0, 0.4], [0.3, 0.8], [0.7, 1], [1, 0.55]];
-const RIPPLE_BACK: [number, number][] = [[0, 0.4], [0.3, 0.8], [0.7, 1], [0.8, 0.85], [1, 0.4]];
+/** Ring size: fast out, then it keeps growing slowly until it dies (never shrinks). Its dark back band lives 0.75 of
+ * the ring's life on the same curve in time, so the ring thins to one band before it goes. */
+const RING: [number, number][] = [[0, 0.25], [0.2, 0.75], [0.5, 0.92], [1, 1.1]];
+const RING_BACK: [number, number][] = [[0, 0.25], [0.267, 0.75], [0.667, 0.92], [1, 1.01]];
 const pop: [number, number][] = [[0, 0.5], [0.15, 1.2], [0.4, 1], [1, 0.3]];
 
 // Draw order: decal rays, edge and dots (-2) under the fill, its glossy lobe and the ring (-1); the burst body (1) over
@@ -93,13 +91,14 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     id: 'decal_inner', phase: 'impact', lifetime: 0.72, size: 0.4, rotation: 75, bursts: [{ time: 0.1, count: 1 }],
     sizeOverLifetime: [[0, 0.2], [0.12, 1.1], [0.25, 1], [0.6, 0.85], [1, 0]], render: flat('puff', -1),
   }),
-  // Ring: a flat ring with a dark outer band (its back copy, a little bigger) snaps out over the splat and is gone first.
+  // Ring: a flat ring with a dark outer band (its back copy, a little bigger) snaps out over the splat, keeps rolling
+  // outward, steps down a band, loses its outer band and goes before the pool.
   em({
-    id: 'ring_back', phase: 'impact', lifetime: 0.32, size: 1.62, bursts: [{ time: 0.08, count: 1 }],
-    sizeOverLifetime: RING, render: flat('ring_hard', -1),
+    id: 'ring_back', phase: 'impact', lifetime: 0.6, size: 1.62, bursts: [{ time: 0.08, count: 1 }],
+    sizeOverLifetime: RING_BACK, render: flat('ring_hard', -1),
   }),
   em({
-    id: 'ring', phase: 'impact', lifetime: 0.32, size: 1.5, bursts: [{ time: 0.08, count: 1 }],
+    id: 'ring', phase: 'impact', lifetime: 0.8, size: 1.5, bursts: [{ time: 0.08, count: 1 }],
     sizeOverLifetime: RING, render: flat('ring_hard', -1),
   }),
   // Carrier: invisible, it puts the burst at the burst height.
@@ -114,25 +113,16 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     sizeOverLifetime: [[0, 0.3], [1, 1]], render: sprite('puff'),
   }),
   // The burst: a lobed glob in three bands pops past full size; the pale heart collapses first.
-  em({ id: 'burst_rim', ...sub, lifetime: 0.24, size: 0.9, rotation: 15, sizeOverLifetime: pop, render: sprite('puff') }),
-  em({ id: 'burst', ...sub, lifetime: 0.22, size: 0.74, rotation: -10, sizeOverLifetime: pop, render: { ...sprite('puff'), order: 1 } }),
-  em({ id: 'burst_heart', ...sub, lifetime: 0.17, size: 0.47, rotation: 40, sizeOverLifetime: pop, render: { ...sprite('puff'), order: 2 } }),
+  em({ id: 'burst_rim', ...sub, lifetime: 0.18, size: 0.9, rotation: 15, sizeOverLifetime: pop, render: sprite('puff') }),
+  em({ id: 'burst', ...sub, lifetime: 0.16, size: 0.74, rotation: -10, sizeOverLifetime: pop, render: { ...sprite('puff'), order: 1 } }),
+  em({ id: 'burst_heart', ...sub, lifetime: 0.13, size: 0.47, rotation: 40, sizeOverLifetime: pop, render: { ...sprite('puff'), order: 2 } }),
   // Blobs: thick paint blobs flung up and out; they arc down under gravity and vanish where they hit the ground.
   em({
-    id: 'blobs', ...sub, lifetime: 1.2, size: [0.17, 0.23], speed: [1.9, 2.6], velocity: [0, 1.6, 0], gravity: 15, maxParticles: 12,
-    bursts: [{ time: 0, count: 9 }], shape: { type: 'sphere', radius: 0.12 },
+    id: 'blobs', ...sub, lifetime: 1.2, size: [0.17, 0.23], speed: [2.4, 3.0], velocity: [0, 1.6, 0], gravity: 15, maxParticles: 12,
+    bursts: [{ time: 0, count: 8 }], shape: { type: 'sphere', radius: 0.12 },
     collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 },
     sizeOverLifetime: [[0, 0.6], [0.08, 1.15], [0.5, 1], [1, 0.45]],
     render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1 },
-  }),
-  // Ripple: a second, slower ring with a dark outer band rolls out over the pool, steps down a band and shrinks out.
-  em({
-    id: 'ripple_back', phase: 'linger', lifetime: 0.42, size: 1.56, bursts: [{ time: 0.2, count: 1 }],
-    sizeOverLifetime: RIPPLE_BACK, render: flat('ring_hard', -1),
-  }),
-  em({
-    id: 'ripple', phase: 'linger', lifetime: 0.42, size: 1.45, bursts: [{ time: 0.2, count: 1 }],
-    sizeOverLifetime: RIPPLE, render: flat('ring_hard', -1),
   }),
   // Dot carriers: invisible drops thrown out from the hit point; each lays a flat dot where it lands.
   em({
@@ -152,7 +142,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
 export default defineEffect({
   id: 'splash/paint',
   style: 'toon',
-  taxonomy: { role: 'splash', attach: ['point'], lifecycle: 'one_shot', intensity: 'basic', perf: 'pc' },
+  taxonomy: { role: 'splash', attach: ['point'], lifecycle: 'one_shot', intensity: 'basic', perf: 'mobile' },
   duration: 1.4,
   seed: 1,
   phases: [
