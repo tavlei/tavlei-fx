@@ -1,10 +1,10 @@
 // celebration/coin_shower, toon (neutral; damage tier): a fountain of gold coins at the ground. Anticipation: a gold
-// bulb swells at the spout. Pop: a white four-point flash over a dark amber backing star, a fat silver ring snaps out,
-// outlined silver streaks shoot up in spurts, and coins fountain up in mirrored pairs, fanned wide. Each coin is three
+// bulb swells at the spout. Pop: a white four-point flash over a dark amber backing star, a fat gold ring snaps out,
+// outlined white-to-gold shards shoot up in spurts, and coins fountain up one after another, fanned wide. Each coin is three
 // flat bands (dark amber outline, light gold rim, saturated gold face), flips in stepped cel poses (face, tilted,
 // edge-on), scale-pops at birth, arcs under gravity, bounces on the ground (y = 0) and pops away into a white sparkle
 // over a dark backing star, coin by coin. Most coins flash a white glint near the top of their arc. Coins are fixed in
-// the source (seeded jitter), so the bands of one coin share one path. Neutral element: the silver accents use the
+// the source (seeded jitter), so the bands of one coin share one path. Neutral element: the white accents use the
 // neutral ramp; the coins stay gold (a coin is gold). Numbers are art, tuned by eye on the factory renders; none is a
 // target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -12,7 +12,7 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** Coin gold, dark to light: outline, face, rim, warm highlight. */
 const GOLD = ['#5c2a06', '#e8921a', '#ffd23f', '#fff3c4'] as const;
-/** taxonomy/element.yaml neutral ramp, dark to light: the silver accents. */
+/** taxonomy/element.yaml neutral ramp, dark to light: the white accents (glints, sparkles). */
 const N = ['#26262b', '#6b6b73', '#a8a8b0', '#dcdce0', '#fafafc'] as const;
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
@@ -43,31 +43,28 @@ const rnd = (a: number, b: number) => {
 };
 
 type Coin = { id: string; birth: number; v: V3; death: number; size: number; glint: number | null; spin: number | null };
-/** The fountain: coins leave the spout in left/right pairs over 0.6 s after the pop, fanned out (a golden-ratio walk
- * over the fan width, so neighbours in time land apart). Each pair is mirrored (same speed, opposite side), so the
- * spread stays centred on the anchor; the later pairs go lower, so the early coins fall at the sides while the late
- * ones still rise in the middle. */
-const PAIRS = 8;
-const COINS: Coin[] = [];
-for (let j = 0; j < PAIRS; j++) {
-  const late = j / (PAIRS - 1);
-  const side = 0.2 + 0.8 * ((j * 0.618034 + 0.3) % 1);
-  const vx = side * 1.45;
-  const vy = rnd(7.9, 8.6) - late * 2.1;
-  for (const dir of [-1, 1]) {
-    const i = COINS.length;
-    COINS.push({
-      id: `coin_${i}`,
-      birth: late * 0.6 + (dir > 0 ? 0.04 : 0),
-      v: [dir * vx, vy, rnd(-0.9, 0.9)],
-      death: 1.3 + (((i * 7) % (PAIRS * 2)) / (PAIRS * 2)) * 0.28,
-      size: rnd(0.24, 0.34),
-      glint: i % 3 !== 1 ? rnd(0.2, 0.32) : null,
-      // One coin of each of the first four pairs flips (each flipping coin costs three mesh batches on the web), the rest show their face.
-      spin: (j + (dir > 0 ? 1 : 0)) % 2 === 0 && j < 4 ? rnd(0, 5) : null,
-    });
-  }
-}
+/** The fountain: coins leave the spout one after another over 0.6 s after the pop, spread over the whole fan, each
+ * with its own jitter in launch time, speed and angle (a golden-ratio walk over the fan width, so neighbours in time
+ * land apart). The mean sideways speed is taken out afterwards, so the shower stays centred on the anchor without
+ * mirrored pairs; the later coins go lower, so the early ones fall at the sides while the late ones still rise in the
+ * middle. Only four coins flip: each flipping coin costs three mesh batches on the web. */
+const N_COINS = 22;
+const FLIPPERS = new Set([1, 6, 11, 16]);
+const COINS: Coin[] = Array.from({ length: N_COINS }, (_, i) => {
+  const late = i / (N_COINS - 1);
+  const side = ((i * 0.618034 + 0.2) % 1) * 2 - 1; // -1..1, the middle filled too
+  return {
+    id: `coin_${i}`,
+    birth: Math.max(0, late * 0.6 + rnd(-0.035, 0.035)),
+    v: [side * rnd(1.2, 1.65), rnd(7.5, 8.9) - late * 2.1, rnd(-0.9, 0.9)] as V3,
+    death: 1.3 + (((i * 7) % N_COINS) / N_COINS) * 0.28,
+    size: rnd(0.22, 0.34),
+    glint: i % 3 !== 1 ? rnd(0.2, 0.32) : null,
+    spin: FLIPPERS.has(i) ? rnd(0, 5) : null,
+  };
+});
+const meanVx = COINS.reduce((m, c) => m + c.v[0], 0) / N_COINS;
+for (const c of COINS) c.v[0] -= meanVx;
 const COUNT = COINS.length;
 // Pop-away times (after the pop, set above): staggered over frames 10 and 11 (absolute t 1.44..1.72), shuffled against
 // launch order, so the last sparkle is gone before the last frame.
@@ -150,7 +147,7 @@ function coin(c: Coin): Emitter[] {
   return out;
 }
 
-/** Spout streaks: fixed paths (so each white streak has its own dark amber backing on the same path, reading on both
+/** Spout shards: chunky white-hot streaks that cool to gold, on fixed paths (so each white streak has its own dark amber backing on the same path, reading on both
  * backgrounds), fanned up, shot in spurts with the coin pairs. */
 const STREAKS = [-26, -15, -6, 4, 12, 21, 30].map((deg, i) => ({ deg, speed: 8.4 - Math.abs(deg) * 0.05, spurts: [0, ...[0.17, 0.34, 0.5].filter((_, k) => (i + k) % 2 === 0)] }));
 const streaks: Emitter[] = STREAKS.flatMap((st, i) => {
@@ -160,8 +157,8 @@ const streaks: Emitter[] = STREAKS.flatMap((st, i) => {
     velocity: [Math.sin(r) * st.speed, Math.cos(r) * st.speed, 0] as V3, gravity: 6, sizeOverLifetime: [[0, 1], [0.6, 0.85], [1, 0]] as [number, number][],
   };
   return [
-    em({ id: `streak_${i}_back`, ...base, size: 0.2, colorOverLifetime: bandsAt([[0, GOLD[0], 1]]), render: sprite('streak', 0.05) }),
-    em({ id: `streak_${i}`, ...base, size: 0.13, colorOverLifetime: bandsAt([[0, N[4], 1], [0.55, N[3], 1]]), render: sprite('streak', 0.05) }),
+    em({ id: `streak_${i}_back`, ...base, size: 0.3, colorOverLifetime: bandsAt([[0, GOLD[0], 1]]), render: sprite('streak', 0.035) }),
+    em({ id: `streak_${i}`, ...base, size: 0.2, colorOverLifetime: bandsAt([[0, N[4], 1], [0.4, GOLD[3], 1], [0.7, GOLD[2], 1]]), render: sprite('streak', 0.035) }),
   ];
 });
 
@@ -180,15 +177,21 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.3], [0.65, 0.8], [0.85, 1.25], [1, 0.3]],
     render: sprite('disc'),
   }),
-  // Pop ring: a fat silver ring snaps out at the spout, steps down a band and goes.
+  // Pop ring: a fat gold ring (cream, then light gold, then gold) on a dark amber outer edge snaps out at the spout.
   em({
-    id: 'ring', phase: 'impact', lifetime: 0.3, size: 1.15,
-    colorOverLifetime: bandsAt([[0, N[2], 1], [0.45, N[1], 1]]),
+    id: 'ring_back', phase: 'impact', lifetime: 0.3, size: 1.2,
+    colorOverLifetime: bandsAt([[0, GOLD[0], 1]]),
+    sizeOverLifetime: [[0, 0.25], [0.3, 0.9], [1, 1.1]],
+    render: sprite('ring_hard'),
+  }),
+  em({
+    id: 'ring', phase: 'impact', lifetime: 0.3, size: 1.1,
+    colorOverLifetime: bandsAt([[0, GOLD[3], 1], [0.3, GOLD[2], 1], [0.65, GOLD[1], 1]]),
     sizeOverLifetime: [[0, 0.25], [0.3, 0.9], [1, 1.1]],
     render: sprite('ring_hard'),
   }),
   ...COINS.flatMap(coin),
-  // Pop-away sparkles: each coin snaps into a small silver star.
+  // Pop-away sparkles: each coin snaps into a white star over a dark amber one.
   em({
     id: 'sparkle_back', sub: true, lifetime: 0.17, size: 0.42, maxParticles: COUNT + 2, rotation: [-15, 15],
     colorOverLifetime: bandsAt([[0, GOLD[0], 1]]),
@@ -201,7 +204,7 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.6], [0.3, 1.2], [1, 0]],
     render: sprite('star'),
   }),
-  // Spout streaks: silver streaks shot up with the coins in a few spurts, each gone before its coins top out.
+  // Spout shards: chunky outlined shards shot up with the coins in a few spurts, each gone before its coins top out.
   ...streaks,
   // Pop flash: a white four-point star over a dark amber backing star, popped past full size, gone first.
   em({
