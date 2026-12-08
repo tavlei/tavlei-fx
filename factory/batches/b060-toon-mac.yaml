@@ -96,8 +96,8 @@ jobs:
       id: status/levitate
       style: toon
     renderedHash: 08ae8351155cbdadd7d38d925f4510e63599446be121ee29ee417792621fc5f1
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - screen/ink_splat:poison:toon:basic
       - screen/ink_splat:water:toon:basic
