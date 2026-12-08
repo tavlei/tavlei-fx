@@ -1,8 +1,8 @@
 // telegraph/scatter, toon (neutral; idle): a coming barrage marked as many small target circles over an area, seen from
 // above (rigView elevated). A wide area ring snaps in first (dark outline under a slate band, over a faint ground disc).
 // Then small target circles pop in one after another all over the area (0.4 -> 1.35 -> 1): each is a dark outline disc,
-// a slate body and a near-white ring (the brightest value). A light-slate fill grows inside every circle as its time
-// runs out and steps one band lighter just before it lands. On landing the circle flashes near-white, a ring snaps out
+// a slate body and a light-slate ring (one band under the landing flash, so the hit is the brightest value). A mid-slate
+// fill grows inside every circle as its time runs out. On landing the circle flashes near-white, a ring snaps out
 // and a few clean sparks kick up; then the circle shrinks away in steps (fill and body under the flash, the ring, the
 // outline last). The landings follow the pop-in order, so the barrage sweeps the area; the area ring thins out last.
 //
@@ -41,9 +41,9 @@ const when = (t: number, life = 0): { phase: PhaseName; time: number } => {
   return { phase: ph.name, time: Math.max(0, t - ph.start) };
 };
 
-const R = 1.38; // area radius (m)
-/** Circle spacing scale: the relaxed layout below is for a 1.72 m area. */
-const K = R / 1.72;
+const R = 1.46; // area radius (m): outermost circle centre 1.09 m + its landing ring 0.27 m, plus a margin
+/** Circle spacing and size scale: the relaxed layout below is for a 1.72 m area. */
+const K = 0.8;
 const CL = 0.05; // carrier life
 const WAIT = 0.95; // a circle's time from pop-in to landing
 /** Circle centres (x, z) around the area centre, relaxed apart so no two circles touch. */
@@ -109,12 +109,12 @@ const G: Record<string, Gradient> = {
   area: bandsAt([[0, p[3], 1], [0.08, p[2], 1], [fa(AREA_OUT, AREA_END - 0.04), p[2], 0.7], [fa(AREA_OUT + 0.12, AREA_END - 0.04), p[1], 0.4]]),
   spot_back: bandsAt([[0, p[0], 1]]),
   spot_body: bandsAt([[0, p[1], 0.92]]),
-  spot_fill: bandsAt([[0, p[2], 1], [fa(WAIT - 0.18, BODY_LIFE), p[3], 1]]),
-  spot_ring: bandsAt([[0, p[4], 1], [fa(WAIT + 0.03, RING_LIFE), p[3], 1]]),
+  spot_fill: bandsAt([[0, p[2], 1]]),
+  spot_ring: bandsAt([[0, p[3], 1]]),
   land_snap: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.85]]),
   land_flash_back: bandsAt([[0, p[0], 0.9], [0.55, p[1], 0.8]]),
   land_flash: bandsAt([[0, p[4], 1], [0.55, p[3], 1]]),
-  land_spark: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 1]]),
+  land_spark: bandsAt([[0, p[3], 1], [0.6, p[2], 1]]),
 };
 
 const emitters: Emitter[] = [
@@ -133,18 +133,20 @@ const emitters: Emitter[] = [
   sub({ id: 'spot_ring', lifetime: RING_LIFE, ...flatRing(0.2 * K - 0.005, 0.275 * K, 3), sizeOverLifetime: spotSize(RING_LIFE, 1.14) }),
   // Landing: a ring snaps out, the circle flashes near-white, clean sparks kick up and fall back.
   sub({
-    id: 'land_snap', lifetime: 0.24, size: 0.78 * K, render: hz('ring_hard', 4),
-    sizeOverLifetime: [[0, 0.7], [0.25, 1.05], [0.6, 1.25], [1, 1.35]],
+    id: 'land_snap', lifetime: 0.24, size: 0.6, render: hz('ring_hard', 4),
+    // Stays inside the area ring, also from the outermost circle (see R).
+    sizeOverLifetime: [[0, 0.6], [0.3, 0.88], [0.65, 0.97], [1, 1]],
   }),
   ...([['land_flash_back', 0.8, 5], ['land_flash', 0.7, 6]] as const).map(([id, size, order]) => sub({
     id, lifetime: 0.16, size: size * K, render: hz('disc', order),
     sizeOverLifetime: [[0, 0.9], [0.18, 1.3], [0.45, 1.12], [0.62, 0.6], [0.8, 0.25], [1, 0]],
   })),
   sub({
-    id: 'land_spark', lifetime: [0.16, 0.22], size: [0.1, 0.13], speed: [1.8, 2.4], maxParticles: 6 * (SPOTS.length + 1),
-    bursts: [{ time: 0, count: 5 }], shape: { type: 'sphere', radius: 0.05 }, velocity: [0, 1.6, 0], gravity: 7,
+    id: 'land_spark', lifetime: [0.24, 0.3], size: [0.2, 0.25], speed: [0.6, 0.9], maxParticles: 6 * (SPOTS.length + 1),
+    // Chunky shards in a short upward fountain: little sideways speed, so they stay over their circle.
+    bursts: [{ time: 0, count: 4 }], shape: { type: 'sphere', radius: 0.04 }, velocity: [0, 2.0, 0], gravity: 9,
     sizeOverLifetime: [[0, 1], [0.6, 0.85], [0.8, 0.5], [1, 0]],
-    render: { mode: 'stretched', stretch: 0.07, texture: 'streak', blend: 'alpha', intensity: 1, order: 7 },
+    render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1, order: 7 },
   }),
 ];
 
