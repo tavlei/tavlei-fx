@@ -124,12 +124,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: screen/dizzy
       style: toon
     renderedHash: c6bd515d0220ff7a612dd570ce4c7e690ba00b1538b5b526f4e3e5ec7a250366
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - celebration/balloons:neutral:toon:damage
     checks:
