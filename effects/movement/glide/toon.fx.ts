@@ -1,16 +1,17 @@
 // movement/glide, toon (wind; basic): the airflow round a gliding unit, seen from above (rigView elevated). The unit
-// glides along +X, so everything it sheds flows back along -X. Two thin streaks trail off the wingtips without a break:
-// long pointed slivers, a new one every 0.1 s per tip with a width pop (hardest on each bow beat), each a near-white
-// band at the tip stepping down to pale and mid teal inside a dark outline (the brightest value of the effect). Two thinner, sparser airflow slivers run over the
-// body one value band lower. Ahead of them a flat bow crescent of air pops at the nose every 0.3 s, slides back and
-// opens out. Wind flavour: small swirl curls pop off the wingtips in turn and roll back, and a few leaves are carried
-// past. Intro: the tip streaks snap on and the first bow crescent pops; outro: the streaks stop at the tips and the
-// last curls and leaves blow away in turn. Basic tier: small (a unit's wingspan), muted, never over the body. Numbers
-// are art, tuned by eye on the factory renders; none is a target.
+// glides along +X, so everything it sheds flows back along -X. Two dashed speed lines trail off the wingtips: blades with
+// a round head toward the tip, a new one every 0.12 s per tip that pops from small to an overshoot and settles, each a
+// near-white band at first stepping down to pale and mid teal inside a dark outline (the brightest value of the
+// effect). Two thinner, sparser airflow dashes run over the body one value band lower. Ahead of them a flat bow
+// crescent of air pops at the nose every 0.3 s, slides back and opens out. Wind flavour: small swirl curls pop off
+// beside the trailing ends of the lines (under them) and roll outward, and a few leaves are carried past. Intro: the
+// tip dashes and the first bow crescent pop in; outro: the dashes run on a moment, then the last curls and leaves
+// blow away in turn. Basic tier: small (a unit's wingspan), muted, never over the body. Numbers are art, tuned by eye
+// on the factory renders; none is a target.
 //
-// Every part is fired by an unseen carrier (`carry`) that flies from the attach point to its spawn point. Slivers are
-// stretched lenses (outline placement below); bows and curls are crescent meshes whose outline is a concentric
-// crescent (same centre, a little larger radius, width and arc), so it shows on every side.
+// Every part is fired by an unseen carrier (`carry`) that flies from the attach point to its spawn point. Dashes are
+// billboard blades (outline below); bows and curls are crescent meshes whose outline is a concentric crescent (same
+// centre, a little larger radius, width and arc), so it shows on every side.
 import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
@@ -67,49 +68,45 @@ const C = {
   core: WIND[4],
 };
 
-// Wingtip streaks: long thin slivers (a `disc` stretched along its velocity into a pointed lens), a new one every
-// 0.1 s per tip, overlapping into one unbroken line. A stretched band keeps its head at its particle and trails behind
-// it, so each sliver is spawned one sliver length behind its lane start (its tail then starts there), and its ink band
-// half the width difference further ahead: with the same stretch the ink then shows on every side (spec/src/bands.ts).
-// Width pops with an overshoot at birth; the slivers born on a bow beat pop hardest.
+// Wingtip streaks: `streak` blades (round head at the tip end, tapering back), a new one every 0.08 s per tip, overlapping
+// into one unbroken line. A billboard scales about its centre, so each blade pops in length and width together (small,
+// overshoot, settle) and its ink band is the same blade a third larger on the same centre (shows on every side). The
+// rig view looks along -Z, so world X is screen horizontal and the unrotated blades lie along the flight line.
 const STREAK_V = 3.4;
-const STREAK_LIFE = 0.26;
-const STRETCH = 0.165;
-const INK = 0.045;
+const STREAK_LIFE = 0.32;
+const INK = 1.35;
+const STREAK_EVERY = 0.12;
 
-const POP_SOFT: Curve = [[0, 0.75], [0.07, 1.15], [0.18, 1], [0.85, 1], [1, 0.7]];
-const POP_BEAT: Curve = [[0, 0.7], [0.07, 1.4], [0.13, 1.4], [0.24, 1], [0.85, 1], [1, 0.7]];
+const POP: Curve = [[0, 0.4], [0.12, 1.3], [0.22, 1.3], [0.36, 1], [0.82, 1], [1, 0.55]];
 type Lane = { prefix: string; z: number; x: number; w: number; life: number; g: Gradient; order: number };
-const slivers = (side: 1 | -1, tag: string, phase: 'intro' | 'loop', loop: boolean, times: number[], lane: Lane, pop: Curve): Emitter[] => {
-  const ids = { ink: `${lane.prefix}_back_${tag}`, core: `${lane.prefix}_${tag}` };
-  const v: [number, number, number] = [-STREAK_V, 0, side * 0.04];
-  const len = lane.w + STREAK_V * STRETCH;
-  const seed = (id: string, ahead: number, sub: string) => em({
-    id, phase, loop, lifetime: CL, size: 0.01, maxParticles: 4, bursts: times.map((time) => ({ time, count: 1 })),
-    velocity: carry([lane.x - len - ahead, TIP_Y, side * lane.z], CL), subEmitters: [{ trigger: 'death', emitter: sub }],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
-  });
-  const lens = (order: number) => ({ mode: 'stretched' as const, stretch: STRETCH, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, order });
-  const look = { sub: true, lifetime: lane.life, maxParticles: 6, velocity: v, sizeOverLifetime: pop };
+const slivers = (side: 1 | -1, tag: string, phase: 'intro' | 'loop' | 'outro', loop: boolean, times: number[], lane: Lane): Emitter[] => {
+  const ids = [`${lane.prefix}_back_${tag}`, `${lane.prefix}_${tag}`];
+  const blade = (order: number) => ({ mode: 'billboard' as const, texture: 'streak' as const, blend: 'alpha' as const, intensity: 1, order });
+  const look = { sub: true, lifetime: lane.life, maxParticles: 6, velocity: [-STREAK_V, 0, side * 0.04] as [number, number, number], sizeOverLifetime: POP };
   return [
-    seed(`${lane.prefix}_seed_back_${tag}`, INK / 2, ids.ink),
-    seed(`${lane.prefix}_seed_${tag}`, 0, ids.core),
-    em({ ...look, id: ids.ink, size: lane.w + INK, colorOverLifetime: bandsAt([[0, C.ink, 1]]), render: lens(lane.order) }),
-    em({ ...look, id: ids.core, size: lane.w, colorOverLifetime: lane.g, render: lens(lane.order + 1) }),
+    em({
+      id: `${lane.prefix}_seed_${tag}`, phase, loop, lifetime: CL, size: 0.01, maxParticles: 4, bursts: times.map((time) => ({ time, count: 1 })),
+      // Blade centre a little behind the lane start, so the head sits at the tip.
+      velocity: carry([lane.x - lane.w * 0.45, TIP_Y, side * lane.z], CL),
+      subEmitters: ids.map((emitter) => ({ trigger: 'death' as const, emitter })),
+      render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    }),
+    em({ ...look, id: ids[0]!, size: lane.w * INK, colorOverLifetime: bandsAt([[0, C.ink, 1]]), render: blade(lane.order) }),
+    em({ ...look, id: ids[1]!, size: lane.w, colorOverLifetime: lane.g, render: blade(lane.order + 1) }),
   ];
 };
 /** Wingtip lane: the primary, near-white at the tip. */
-const TIP: Lane = { prefix: 'tip', z: TIP_Z, x: TIP_X, w: 0.065, life: STREAK_LIFE, order: 3,
+const TIP: Lane = { prefix: 'tip', z: TIP_Z, x: TIP_X, w: 0.38, life: STREAK_LIFE, order: 3,
   g: bandsAt([[0, C.core, 1], [0.25, C.hi, 1], [0.58, C.mid, 1]]) };
 /** Airflow lanes over the body: thinner, one value band lower, sparser. */
-const FLOW: Lane = { prefix: 'flow', z: 0.3, x: -0.3, w: 0.04, life: 0.24, order: -1,
+const FLOW: Lane = { prefix: 'flow', z: 0.3, x: -0.3, w: 0.28, life: 0.24, order: -1,
   g: bandsAt([[0, C.mid, 1], [0.6, C.shade, 1]]) };
 
 // Bow crescents: air parting round the nose, sliding back along the body and opening out.
 const BOW_R = 0.42;
 const BOW_EVERY = 0.3;
 const BOW_LIFE = 0.48;
-const bowSize: Curve = [[0, 0.55], [0.12, 1.12], [0.25, 1], [0.7, 1.3], [0.88, 1.15], [1, 0.75]];
+const bowSize: Curve = [[0, 0.4], [0.12, 1.3], [0.26, 1], [0.7, 1.3], [0.88, 1.15], [1, 0.75]];
 const bows = (tag: string, phase: 'intro' | 'loop', loop: boolean, times: number[]): Emitter[] => {
   const ids = [`bow_back_${tag}`, `bow_${tag}`];
   const base = {
@@ -130,21 +127,21 @@ const bows = (tag: string, phase: 'intro' | 'loop', loop: boolean, times: number
 
 // Swirl curls: a small flat curl pops off a wingtip, rolls back and outward, and shrinks away.
 const CURL_LIFE = 0.42;
-const curlSize: Curve = [[0, 0.4], [0.15, 1.2], [0.3, 1], [0.7, 0.9], [0.88, 0.55], [1, 0.2]];
+const curlSize: Curve = [[0, 0.5], [0.1, 1.25], [0.22, 1], [0.7, 0.9], [0.88, 0.55], [1, 0.2]];
 const curls = (tag: string, side: 1 | -1, phase: 'loop' | 'outro', loop: boolean, times: number[], spin: number): Emitter[] => {
   const ids = [`curl_back_${tag}`, `curl_${tag}`];
-  const v: [number, number, number] = [-1.9, 0.08, side * 0.3];
+  const v: [number, number, number] = [-1.3, 0, side * 0.35];
   const look = { sub: true, lifetime: CURL_LIFE, size: 1, maxParticles: 3, textureSheet: FLAT, velocity: v, sizeOverLifetime: curlSize,
     rotation3d: [0, spin, 0] as [number, number, number] };
   return [
     em({
       id: `curl_seed_${tag}`, phase, loop, lifetime: CL, size: 0.01, maxParticles: 3, bursts: times.map((time) => ({ time, count: 1 })),
-      velocity: carry([TIP_X - 0.32, TIP_Y + 0.02, side * (TIP_Z + 0.05)], CL),
+      velocity: carry([TIP_X - 0.9, TIP_Y, side * (TIP_Z + 0.36)], CL),
       subEmitters: ids.map((emitter) => ({ trigger: 'death' as const, emitter })),
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     }),
-    em({ ...look, id: ids[0]!, colorOverLifetime: bandsAt([[0, C.ink, 1]]), render: crescent(0.19, 0.085, 250, 5) }),
-    em({ ...look, id: ids[1]!, colorOverLifetime: bandsAt([[0, C.hi, 1], [0.3, C.mid, 1], [0.65, C.shade, 1]]), render: crescent(0.175, 0.055, 240, 6) }),
+    em({ ...look, id: ids[0]!, colorOverLifetime: bandsAt([[0, C.ink, 1]]), render: crescent(0.19, 0.085, 250, 1) }),
+    em({ ...look, id: ids[1]!, colorOverLifetime: bandsAt([[0, C.hi, 1], [0.3, C.mid, 1], [0.65, C.shade, 1]]), render: crescent(0.175, 0.055, 240, 2) }),
   ];
 };
 
@@ -172,15 +169,15 @@ const build = (): Emitter[] => [
   // Back to front: bow crescents (under the streaks), the wingtip streaks, the curls, the leaves.
   ...bows('i', 'intro', false, [0]),
   ...bows('l', 'loop', true, cadence(BOW_EVERY, 0.1)),
-  ...slivers(1, 'a', 'loop', true, cadence(0.4, 0.12), FLOW, POP_SOFT),
-  ...slivers(-1, 'b', 'loop', true, cadence(0.4, 0.32), FLOW, POP_SOFT),
-  // Intro: the first slivers of each tip pop hard; then every third sliver (the one born on a bow beat) does.
-  ...slivers(1, 'ai', 'intro', false, [0, 0.1], TIP, POP_BEAT),
-  ...slivers(-1, 'bi', 'intro', false, [0.05, 0.15], TIP, POP_BEAT),
-  ...slivers(1, 'a', 'loop', true, cadence(BOW_EVERY, 0.1), TIP, POP_BEAT),
-  ...slivers(1, 'a2', 'loop', true, [...cadence(BOW_EVERY, 0), ...cadence(BOW_EVERY, 0.2)].sort((x, y) => x - y), TIP, POP_SOFT),
-  ...slivers(-1, 'b', 'loop', true, cadence(BOW_EVERY, 0.15), TIP, POP_BEAT),
-  ...slivers(-1, 'b2', 'loop', true, [...cadence(BOW_EVERY, 0.05), ...cadence(BOW_EVERY, 0.25)].sort((x, y) => x - y), TIP, POP_SOFT),
+  ...slivers(1, 'a', 'loop', true, cadence(0.4, 0.12), FLOW),
+  ...slivers(-1, 'b', 'loop', true, cadence(0.4, 0.32), FLOW),
+  ...slivers(1, 'ai', 'intro', false, [0, 0.12], TIP),
+  ...slivers(-1, 'bi', 'intro', false, [0.06], TIP),
+  ...slivers(1, 'a', 'loop', true, cadence(STREAK_EVERY, 0.04), TIP),
+  ...slivers(-1, 'b', 'loop', true, cadence(STREAK_EVERY, 0.1), TIP),
+  // Outro: the streaks keep coming for a moment after the loop, then the trail runs out behind the unit.
+  ...slivers(1, 'ao', 'outro', false, [0.04, 0.16], TIP),
+  ...slivers(-1, 'bo', 'outro', false, [0.1, 0.22], TIP),
   ...curls('a', 1, 'loop', true, cadence(0.6, 0.05), 150),
   ...curls('b', -1, 'loop', true, cadence(0.6, 0.35), 30),
   ...curls('oa', 1, 'outro', false, [0.02], 150),
