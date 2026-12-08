@@ -1,6 +1,6 @@
 {
   "defaultElement": "neutral",
-  "duration": 2.5,
+  "duration": 2.65,
   "elements": {
     "neutral": {
       "gradients": {
@@ -23,22 +23,22 @@
           {
             "a": 1,
             "color": "#3f6a96",
-            "t": 0.8951965065502184
+            "t": 0.9221311475409836
           },
           {
             "a": 0.7,
             "color": "#3f6a96",
-            "t": 0.8951965065502184
+            "t": 0.9221311475409836
           },
           {
             "a": 0.7,
             "color": "#3f6a96",
-            "t": 0.9475982532751093
+            "t": 0.9713114754098361
           },
           {
             "a": 0.4,
             "color": "#26364c",
-            "t": 0.9475982532751093
+            "t": 0.9713114754098361
           },
           {
             "a": 0.4,
@@ -55,22 +55,22 @@
           {
             "a": 0.95,
             "color": "#10141c",
-            "t": 0.9047619047619049
+            "t": 0.9308943089430894
           },
           {
             "a": 0.65,
             "color": "#10141c",
-            "t": 0.9047619047619049
+            "t": 0.9308943089430894
           },
           {
             "a": 0.65,
             "color": "#10141c",
-            "t": 0.9567099567099568
+            "t": 0.9796747967479675
           },
           {
             "a": 0.3,
             "color": "#10141c",
-            "t": 0.9567099567099568
+            "t": 0.9796747967479675
           },
           {
             "a": 0.3,
@@ -87,22 +87,22 @@
           {
             "a": 0.32,
             "color": "#26364c",
-            "t": 0.8798283261802576
+            "t": 0.907258064516129
           },
           {
             "a": 0.18,
             "color": "#26364c",
-            "t": 0.8798283261802576
+            "t": 0.907258064516129
           },
           {
             "a": 0.18,
             "color": "#26364c",
-            "t": 0.9399141630901289
+            "t": 0.9637096774193549
           },
           {
             "a": 0.07,
             "color": "#26364c",
-            "t": 0.9399141630901289
+            "t": 0.9637096774193549
           },
           {
             "a": 0.07,
@@ -131,12 +131,12 @@
           {
             "a": 1,
             "color": "#e6f0fa",
-            "t": 0.55
+            "t": 0.65
           },
           {
             "a": 1,
             "color": "#8fb4d8",
-            "t": 0.55
+            "t": 0.65
           },
           {
             "a": 1,
@@ -146,23 +146,13 @@
         ],
         "land_flash_back": [
           {
-            "a": 0.9,
+            "a": 1,
             "color": "#10141c",
             "t": 0
           },
           {
-            "a": 0.9,
+            "a": 1,
             "color": "#10141c",
-            "t": 0.55
-          },
-          {
-            "a": 0.8,
-            "color": "#26364c",
-            "t": 0.55
-          },
-          {
-            "a": 0.8,
-            "color": "#26364c",
             "t": 1
           }
         ],
@@ -346,53 +336,65 @@
             "t": 1
           }
         ],
-        "land_snap": [
+        "land_ring": [
           {
             "a": 1,
-            "color": "#e6f0fa",
+            "color": "#8fb4d8",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#e6f0fa",
-            "t": 0.35
+            "color": "#8fb4d8",
+            "t": 0.6
           },
           {
             "a": 1,
-            "color": "#8fb4d8",
-            "t": 0.35
-          },
-          {
-            "a": 1,
-            "color": "#8fb4d8",
-            "t": 0.7
-          },
-          {
-            "a": 0.85,
             "color": "#3f6a96",
-            "t": 0.7
+            "t": 0.6
           },
           {
-            "a": 0.85,
+            "a": 1,
             "color": "#3f6a96",
             "t": 1
           }
         ],
-        "land_spark": [
+        "land_ring_back": [
           {
             "a": 1,
-            "color": "#8fb4d8",
+            "color": "#10141c",
             "t": 0
           },
           {
             "a": 1,
+            "color": "#10141c",
+            "t": 1
+          }
+        ],
+        "land_star": [
+          {
+            "a": 1,
+            "color": "#e6f0fa",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#e6f0fa",
+            "t": 0.3
+          },
+          {
+            "a": 1,
             "color": "#8fb4d8",
-            "t": 0.6
+            "t": 0.3
+          },
+          {
+            "a": 1,
+            "color": "#8fb4d8",
+            "t": 0.7
           },
           {
             "a": 1,
             "color": "#3f6a96",
-            "t": 0.6
+            "t": 0.7
           },
           {
             "a": 1,
@@ -708,22 +710,22 @@
         {
           "a": 0.32,
           "color": "#26364c",
-          "t": 0.8798283261802576
+          "t": 0.907258064516129
         },
         {
           "a": 0.18,
           "color": "#26364c",
-          "t": 0.8798283261802576
+          "t": 0.907258064516129
         },
         {
           "a": 0.18,
           "color": "#26364c",
-          "t": 0.9399141630901289
+          "t": 0.9637096774193549
         },
         {
           "a": 0.07,
           "color": "#26364c",
-          "t": 0.9399141630901289
+          "t": 0.9637096774193549
         },
         {
           "a": 0.07,
@@ -732,7 +734,7 @@
         }
       ],
       "id": "area_disc",
-      "lifetime": 2.33,
+      "lifetime": 2.48,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -753,27 +755,27 @@
           0.5
         ],
         [
-          0.02575107296137339,
+          0.024193548387096774,
           1.06
         ],
         [
-          0.04291845493562232,
+          0.040322580645161296,
           0.97
         ],
         [
-          0.055793991416309016,
+          0.05241935483870968,
           1
         ],
         [
-          0.8798283261802576,
+          0.907258064516129,
           1
         ],
         [
-          0.9313304721030045,
+          0.9556451612903226,
           0.95
         ],
         [
-          0.9828326180257511,
+          0.9838709677419355,
           0.9
         ],
         [
@@ -802,22 +804,22 @@
         {
           "a": 0.95,
           "color": "#10141c",
-          "t": 0.9047619047619049
+          "t": 0.9308943089430894
         },
         {
           "a": 0.65,
           "color": "#10141c",
-          "t": 0.9047619047619049
+          "t": 0.9308943089430894
         },
         {
           "a": 0.65,
           "color": "#10141c",
-          "t": 0.9567099567099568
+          "t": 0.9796747967479675
         },
         {
           "a": 0.3,
           "color": "#10141c",
-          "t": 0.9567099567099568
+          "t": 0.9796747967479675
         },
         {
           "a": 0.3,
@@ -826,7 +828,7 @@
         }
       ],
       "id": "area_back",
-      "lifetime": 2.31,
+      "lifetime": 2.46,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -854,27 +856,27 @@
           0.5
         ],
         [
-          0.025974025974025972,
+          0.024390243902439025,
           1.12
         ],
         [
-          0.04329004329004329,
+          0.04065040650406505,
           0.97
         ],
         [
-          0.05627705627705628,
+          0.052845528455284556,
           1
         ],
         [
-          0.8874458874458876,
+          0.9146341463414634,
           1
         ],
         [
-          0.9393939393939396,
+          0.9634146341463415,
           0.95
         ],
         [
-          0.9826839826839827,
+          0.983739837398374,
           0.9
         ],
         [
@@ -920,22 +922,22 @@
         {
           "a": 1,
           "color": "#3f6a96",
-          "t": 0.8951965065502184
+          "t": 0.9221311475409836
         },
         {
           "a": 0.7,
           "color": "#3f6a96",
-          "t": 0.8951965065502184
+          "t": 0.9221311475409836
         },
         {
           "a": 0.7,
           "color": "#3f6a96",
-          "t": 0.9475982532751093
+          "t": 0.9713114754098361
         },
         {
           "a": 0.4,
           "color": "#26364c",
-          "t": 0.9475982532751093
+          "t": 0.9713114754098361
         },
         {
           "a": 0.4,
@@ -944,7 +946,7 @@
         }
       ],
       "id": "area",
-      "lifetime": 2.29,
+      "lifetime": 2.44,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -972,27 +974,27 @@
           0.5
         ],
         [
-          0.026200873362445413,
+          0.02459016393442623,
           1.12
         ],
         [
-          0.04366812227074236,
+          0.04098360655737705,
           0.97
         ],
         [
-          0.056768558951965066,
+          0.05327868852459017,
           1
         ],
         [
-          0.8951965065502184,
+          0.9221311475409836,
           1
         ],
         [
-          0.9475982532751093,
+          0.9713114754098361,
           0.95
         ],
         [
-          0.982532751091703,
+          0.9836065573770492,
           0.9
         ],
         [
@@ -1997,10 +1999,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2009,7 +2007,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2060,10 +2066,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2072,7 +2074,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2123,10 +2133,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2135,7 +2141,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2186,10 +2200,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2198,7 +2208,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2249,10 +2267,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2261,7 +2275,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2312,10 +2334,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2324,7 +2342,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2375,10 +2401,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2387,7 +2409,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2438,10 +2468,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2450,7 +2476,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2501,10 +2535,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2513,7 +2543,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2564,10 +2602,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2576,7 +2610,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2627,10 +2669,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2639,7 +2677,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2690,10 +2736,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2702,7 +2744,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2753,10 +2803,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2765,7 +2811,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2816,10 +2870,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2828,7 +2878,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2879,10 +2937,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "land_snap",
-          "trigger": "death"
-        },
-        {
           "emitter": "land_flash_back",
           "trigger": "death"
         },
@@ -2891,7 +2945,15 @@
           "trigger": "death"
         },
         {
-          "emitter": "land_spark",
+          "emitter": "land_ring_back",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_ring",
+          "trigger": "death"
+        },
+        {
+          "emitter": "land_star",
           "trigger": "death"
         }
       ],
@@ -2944,14 +3006,18 @@
         ],
         [
           0.05,
-          1.35
+          1.3
         ],
         [
-          0.1,
-          0.94
+          0.15,
+          1.27
         ],
         [
-          0.14,
+          0.21,
+          0.95
+        ],
+        [
+          0.25,
           1
         ],
         [
@@ -2960,7 +3026,7 @@
         ],
         [
           0.98,
-          1.12
+          1.04
         ],
         [
           1,
@@ -3014,14 +3080,18 @@
         ],
         [
           0.05050505050505051,
-          1.35
+          1.3
         ],
         [
-          0.10101010101010102,
-          0.94
+          0.15151515151515152,
+          1.27
         ],
         [
-          0.14141414141414144,
+          0.21212121212121213,
+          0.95
+        ],
+        [
+          0.25252525252525254,
           1
         ],
         [
@@ -3030,7 +3100,7 @@
         ],
         [
           0.98989898989899,
-          1.1
+          1.02
         ],
         [
           1,
@@ -3185,14 +3255,18 @@
         ],
         [
           0.05,
-          1.35
+          1.3
         ],
         [
-          0.1,
-          0.94
+          0.15,
+          1.27
         ],
         [
-          0.14,
+          0.21,
+          0.95
+        ],
+        [
+          0.25,
           1
         ],
         [
@@ -3201,7 +3275,7 @@
         ],
         [
           0.98,
-          1.14
+          1.04
         ],
         [
           1,
@@ -3230,105 +3304,17 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#e6f0fa",
-          "t": 0
-        },
-        {
-          "a": 1,
-          "color": "#e6f0fa",
-          "t": 0.35
-        },
-        {
-          "a": 1,
-          "color": "#8fb4d8",
-          "t": 0.35
-        },
-        {
-          "a": 1,
-          "color": "#8fb4d8",
-          "t": 0.7
-        },
-        {
-          "a": 0.85,
-          "color": "#3f6a96",
-          "t": 0.7
-        },
-        {
-          "a": 0.85,
-          "color": "#3f6a96",
-          "t": 1
-        }
-      ],
-      "id": "land_snap",
-      "lifetime": 0.24,
-      "loop": false,
-      "maxParticles": 17,
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "horizontal",
-        "order": 4,
-        "texture": "ring_hard"
-      },
-      "shape": {
-        "type": "point"
-      },
-      "size": 0.6,
-      "sizeOverLifetime": [
-        [
-          0,
-          0.6
-        ],
-        [
-          0.3,
-          0.88
-        ],
-        [
-          0.65,
-          0.97
-        ],
-        [
-          1,
-          1
-        ]
-      ],
-      "space": "world",
-      "speed": 0,
-      "sub": true
-    },
-    {
-      "anchor": "target",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0.9,
           "color": "#10141c",
           "t": 0
         },
         {
-          "a": 0.9,
+          "a": 1,
           "color": "#10141c",
-          "t": 0.55
-        },
-        {
-          "a": 0.8,
-          "color": "#26364c",
-          "t": 0.55
-        },
-        {
-          "a": 0.8,
-          "color": "#26364c",
           "t": 1
         }
       ],
       "id": "land_flash_back",
-      "lifetime": 0.16,
+      "lifetime": 0.4,
       "loop": false,
       "maxParticles": 17,
       "rate": 0,
@@ -3342,31 +3328,43 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.6400000000000001,
+      "size": 0.5,
       "sizeOverLifetime": [
         [
           0,
-          0.9
+          0.4
         ],
         [
-          0.18,
-          1.3
+          0.125,
+          1.35
         ],
         [
-          0.45,
-          1.12
+          0.325,
+          1.32
         ],
         [
-          0.62,
-          0.6
+          0.475,
+          0.95
         ],
         [
-          0.8,
-          0.25
+          0.575,
+          1
+        ],
+        [
+          0.7499999999999999,
+          1
+        ],
+        [
+          0.85,
+          0.65
+        ],
+        [
+          0.9249999999999999,
+          0.35
         ],
         [
           1,
-          0
+          0.1
         ]
       ],
       "space": "world",
@@ -3390,12 +3388,12 @@
         {
           "a": 1,
           "color": "#e6f0fa",
-          "t": 0.55
+          "t": 0.65
         },
         {
           "a": 1,
           "color": "#8fb4d8",
-          "t": 0.55
+          "t": 0.65
         },
         {
           "a": 1,
@@ -3404,7 +3402,7 @@
         }
       ],
       "id": "land_flash",
-      "lifetime": 0.16,
+      "lifetime": 0.4,
       "loop": false,
       "maxParticles": 17,
       "rate": 0,
@@ -3418,31 +3416,43 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.5599999999999999,
+      "size": 0.42,
       "sizeOverLifetime": [
         [
           0,
-          0.9
+          0.4
         ],
         [
-          0.18,
-          1.3
+          0.125,
+          1.35
         ],
         [
-          0.45,
-          1.12
+          0.325,
+          1.32
         ],
         [
-          0.62,
-          0.6
+          0.475,
+          0.95
         ],
         [
-          0.8,
-          0.25
+          0.575,
+          1
+        ],
+        [
+          0.7499999999999999,
+          1
+        ],
+        [
+          0.85,
+          0.65
+        ],
+        [
+          0.9249999999999999,
+          0.35
         ],
         [
           1,
-          0
+          0.1
         ]
       ],
       "space": "world",
@@ -3453,7 +3463,95 @@
       "anchor": "target",
       "bursts": [
         {
-          "count": 4,
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#10141c",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#10141c",
+          "t": 1
+        }
+      ],
+      "id": "land_ring_back",
+      "lifetime": 0.4,
+      "loop": false,
+      "maxParticles": 17,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "inner": 0.19,
+          "outer": 0.28,
+          "procedural": "ring",
+          "segments": 64
+        },
+        "mode": "mesh",
+        "order": 7,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.125,
+          1.3
+        ],
+        [
+          0.325,
+          1.27
+        ],
+        [
+          0.475,
+          1.05
+        ],
+        [
+          0.7499999999999999,
+          1.12
+        ],
+        [
+          0.85,
+          0.85
+        ],
+        [
+          0.9249999999999999,
+          0.55
+        ],
+        [
+          1,
+          0.3
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
           "time": 0
         }
       ],
@@ -3479,11 +3577,119 @@
           "t": 1
         }
       ],
-      "gravity": 9,
-      "id": "land_spark",
+      "id": "land_ring",
+      "lifetime": 0.39,
+      "loop": false,
+      "maxParticles": 17,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "inner": 0.205,
+          "outer": 0.265,
+          "procedural": "ring",
+          "segments": 64
+        },
+        "mode": "mesh",
+        "order": 8,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.125,
+          1.3
+        ],
+        [
+          0.325,
+          1.27
+        ],
+        [
+          0.475,
+          1.05
+        ],
+        [
+          0.7499999999999999,
+          1.12
+        ],
+        [
+          0.85,
+          0.85
+        ],
+        [
+          0.9249999999999999,
+          0.55
+        ],
+        [
+          1,
+          0.3
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 5,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#e6f0fa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#e6f0fa",
+          "t": 0.3
+        },
+        {
+          "a": 1,
+          "color": "#8fb4d8",
+          "t": 0.3
+        },
+        {
+          "a": 1,
+          "color": "#8fb4d8",
+          "t": 0.7
+        },
+        {
+          "a": 1,
+          "color": "#3f6a96",
+          "t": 0.7
+        },
+        {
+          "a": 1,
+          "color": "#3f6a96",
+          "t": 1
+        }
+      ],
+      "gravity": 8,
+      "id": "land_star",
       "lifetime": [
-        0.24,
-        0.3
+        0.3,
+        0.36000000000000004
       ],
       "loop": false,
       "maxParticles": 96,
@@ -3491,31 +3697,42 @@
       "render": {
         "blend": "alpha",
         "intensity": 1,
-        "mode": "stretched",
-        "order": 7,
-        "stretch": 0.06,
-        "texture": "streak"
+        "mode": "billboard",
+        "order": 9,
+        "texture": "star"
       },
+      "rotation": [
+        0,
+        360
+      ],
       "shape": {
-        "radius": 0.04,
+        "radius": 0.05,
         "type": "sphere"
       },
       "size": [
-        0.2,
-        0.25
+        0.15,
+        0.19
       ],
       "sizeOverLifetime": [
         [
           0,
+          0.4
+        ],
+        [
+          0.12,
+          1.3
+        ],
+        [
+          0.25,
           1
         ],
         [
-          0.6,
-          0.85
+          0.65,
+          0.9
         ],
         [
-          0.8,
-          0.5
+          0.82,
+          0.45
         ],
         [
           1,
@@ -3524,13 +3741,13 @@
       ],
       "space": "world",
       "speed": [
-        0.6,
-        0.9
+        0.7,
+        1
       ],
       "sub": true,
       "velocity": [
         0,
-        2,
+        1.3,
         0
       ]
     }
@@ -3552,7 +3769,7 @@
       "start": 1.1
     },
     {
-      "end": 2.5,
+      "end": 2.65,
       "name": "dissipation",
       "start": 2
     }

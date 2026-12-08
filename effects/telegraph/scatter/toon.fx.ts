@@ -1,10 +1,11 @@
 // telegraph/scatter, toon (neutral; idle): a coming barrage marked as many small target circles over an area, seen from
 // above (rigView elevated). A wide area ring snaps in first (dark outline under a slate band, over a faint ground disc).
-// Then small target circles pop in one after another all over the area (0.4 -> 1.35 -> 1): each is a dark outline disc,
-// a slate body and a light-slate ring (one band under the landing flash, so the hit is the brightest value). A mid-slate
-// fill grows inside every circle as its time runs out. On landing the circle flashes near-white, a ring snaps out
-// and a few clean sparks kick up; then the circle shrinks away in steps (fill and body under the flash, the ring, the
-// outline last). The landings follow the pop-in order, so the barrage sweeps the area; the area ring thins out last.
+// Then small target circles pop in one after another all over the area (0.4 -> 1.3 -> 1): each is a dark outline disc,
+// a slate body and a light-slate ring (one band under the landing core, so the hit is the brightest value). A mid-slate
+// fill grows inside every circle as its time runs out. On landing the circle is replaced by a near-white core that pops
+// (0.4 -> 1.35 -> 1) over a dark rim, a slate ring snaps out around it and star sparks kick up and fall back; stars,
+// core and ring then shrink away together. The landings follow the pop-in order, so the barrage sweeps the area; the
+// area ring thins out last.
 //
 // Positions: every circle and its landing are reached by unseen carriers (spec/src/bands.ts `carry`) that fire shared
 // sub emitters on their death, so all bands of one circle share its centre. Alpha-blended flat bands with dark outer
@@ -30,9 +31,9 @@ const hidden: Gradient = [{ t: 0, color: '#000000', a: 0 }, { t: 1, color: '#000
 const PHASES: { name: PhaseName; start: number; end: number }[] = [
   { name: 'telegraph', start: 0, end: 1.1 },
   { name: 'impact', start: 1.1, end: 2.0 },
-  { name: 'dissipation', start: 2.0, end: 2.5 },
+  { name: 'dissipation', start: 2.0, end: 2.65 },
 ];
-const T_END = 2.5;
+const T_END = 2.65;
 /** Phase and phase-relative time for a carrier born at absolute time `t` that lives `life` (a carrier fires its death
  * sub emitters only while its phase runs, so one that would outlive its phase moves to the next one). */
 const when = (t: number, life = 0): { phase: PhaseName; time: number } => {
@@ -78,14 +79,14 @@ const carrier = (id: string, t: number, to: Vec3, subs: string[]): Emitter => ({
 
 const AREA_SUBS = ['area_disc', 'area_back', 'area'];
 const SPOT_SUBS = ['spot_back', 'spot_body', 'spot_fill', 'spot_ring'];
-const LAND_SUBS = ['land_snap', 'land_flash_back', 'land_flash', 'land_spark'];
+const LAND_SUBS = ['land_flash_back', 'land_flash', 'land_ring_back', 'land_ring', 'land_star'];
 
 /** A curve over seconds, mapped onto a life of `life` seconds. */
 const secs = (life: number, pts: [number, number][]): Curve => pts.map(([s, v]) => [Math.min(1, s / life), v]);
 /** Pop in (0.4 -> 1.35 -> 1), hold to the landing, then a kick and a stepped shrink that ends at `end` s. */
 const spotSize = (life: number, kick: number): Curve => secs(life, ([
-  [0, 0.4], [0.05, 1.35], [0.1, 0.94], [0.14, 1], [WAIT - 0.001, 1], [WAIT + 0.03, kick], [life - 0.06, 0.75], [life - 0.03, 0.45], [life, 0.2],
-] as [number, number][]).filter(([s], i) => i < 6 || s > WAIT + 0.03));
+  [0, 0.4], [0.05, 1.3], [0.15, 1.27], [0.21, 0.95], [0.25, 1], [WAIT - 0.001, 1], [WAIT + 0.03, kick], [life - 0.06, 0.75], [life - 0.03, 0.45], [life, 0.2],
+] as [number, number][]).filter(([s], i) => i < 7 || s > WAIT + 0.03));
 /** The circle dies under its landing flash (the flash is wider than the circle until it shrinks away). */
 const BACK_LIFE = WAIT + 0.05;
 const RING_LIFE = WAIT + 0.05;
@@ -95,9 +96,13 @@ const FILL_SIZE: Curve = secs(BODY_LIFE, [
   [0, 0], [0.04, 0.3], [0.08, 0.26], [0.32, 0.4], [0.35, 0.44], [0.38, 0.4], [0.62, 0.66], [0.65, 0.74], [0.68, 0.7], [WAIT - 0.06, 0.94], [WAIT - 0.03, 1.04], [WAIT, 1], [BODY_LIFE, 1],
 ]);
 const fa = (s: number, life: number) => Math.min(0.999, s / life);
+/** A landing: the white core pops 0.4 -> 1.35 -> 1 and holds; the ring snaps out around it; stars die with the ring. */
+const HIT = 0.4;
+const HIT_CORE: Curve = secs(HIT, [[0, 0.4], [0.05, 1.35], [0.13, 1.32], [0.19, 0.95], [0.23, 1], [0.3, 1], [0.34, 0.65], [0.37, 0.35], [HIT, 0.1]]);
+const HIT_RING: Curve = secs(HIT, [[0, 0.4], [0.05, 1.3], [0.13, 1.27], [0.19, 1.05], [0.3, 1.12], [0.34, 0.85], [0.37, 0.55], [HIT, 0.3]]);
 /** The area holds until the last landing, then thins out in steps and is gone before the end. */
 const AREA_END = T_END - 0.12 - CL;
-const AREA_OUT = 2.1 - CL;
+const AREA_OUT = 2.3 - CL;
 const areaSize = (life: number, pop: number): Curve => secs(life, [
   [0, 0.5], [0.06, pop], [0.1, 0.97], [0.13, 1], [AREA_OUT, 1], [AREA_OUT + 0.12, 0.95], [life - 0.04, 0.9], [life, 0.86],
 ]);
@@ -111,10 +116,11 @@ const G: Record<string, Gradient> = {
   spot_body: bandsAt([[0, p[1], 0.92]]),
   spot_fill: bandsAt([[0, p[2], 1]]),
   spot_ring: bandsAt([[0, p[3], 1]]),
-  land_snap: bandsAt([[0, p[4], 1], [0.35, p[3], 1], [0.7, p[2], 0.85]]),
-  land_flash_back: bandsAt([[0, p[0], 0.9], [0.55, p[1], 0.8]]),
-  land_flash: bandsAt([[0, p[4], 1], [0.55, p[3], 1]]),
-  land_spark: bandsAt([[0, p[3], 1], [0.6, p[2], 1]]),
+  land_flash_back: bandsAt([[0, p[0], 1]]),
+  land_flash: bandsAt([[0, p[4], 1], [fa(0.26, HIT), p[3], 1]]),
+  land_ring_back: bandsAt([[0, p[0], 1]]),
+  land_ring: bandsAt([[0, p[3], 1], [fa(0.24, HIT), p[2], 1]]),
+  land_star: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 1]]),
 };
 
 const emitters: Emitter[] = [
@@ -127,26 +133,22 @@ const emitters: Emitter[] = [
   ...ORDER.map((s, k) => carrier(`spot_go_${k}`, POP(k), SPOTS[s]!, SPOT_SUBS)),
   ...ORDER.map((s, k) => carrier(`land_go_${k}`, POP(k) + WAIT, SPOTS[s]!, LAND_SUBS)),
   // A target circle: dark outline disc, slate body, growing fill, near-white ring on top.
-  sub({ id: 'spot_back', lifetime: BACK_LIFE, size: 0.66 * K, sizeOverLifetime: spotSize(BACK_LIFE, 1.12), render: hz('disc', 0) }),
-  sub({ id: 'spot_body', lifetime: BODY_LIFE, size: 0.5 * K, sizeOverLifetime: spotSize(BODY_LIFE, 1.1), render: hz('disc', 1) }),
+  sub({ id: 'spot_back', lifetime: BACK_LIFE, size: 0.66 * K, sizeOverLifetime: spotSize(BACK_LIFE, 1.04), render: hz('disc', 0) }),
+  sub({ id: 'spot_body', lifetime: BODY_LIFE, size: 0.5 * K, sizeOverLifetime: spotSize(BODY_LIFE, 1.02), render: hz('disc', 1) }),
   sub({ id: 'spot_fill', lifetime: BODY_LIFE, size: 0.46 * K, sizeOverLifetime: FILL_SIZE, render: hz('disc', 2) }),
-  sub({ id: 'spot_ring', lifetime: RING_LIFE, ...flatRing(0.2 * K - 0.005, 0.275 * K, 3), sizeOverLifetime: spotSize(RING_LIFE, 1.14) }),
-  // Landing: a ring snaps out, the circle flashes near-white, clean sparks kick up and fall back.
+  sub({ id: 'spot_ring', lifetime: RING_LIFE, ...flatRing(0.2 * K - 0.005, 0.275 * K, 3), sizeOverLifetime: spotSize(RING_LIFE, 1.04) }),
+  // Landing: a near-white core pops over a dark rim, a slate ring snaps out around it, star sparks kick up and fall back.
+  sub({ id: 'land_flash_back', lifetime: HIT, size: 0.5, render: hz('disc', 5), sizeOverLifetime: HIT_CORE }),
+  sub({ id: 'land_flash', lifetime: HIT, size: 0.42, render: hz('disc', 6), sizeOverLifetime: HIT_CORE }),
+  // Stays inside the area ring, also from the outermost circle (see R): 0.31 m at most.
+  sub({ id: 'land_ring_back', lifetime: HIT, ...flatRing(0.19, 0.28, 7), sizeOverLifetime: HIT_RING }),
+  sub({ id: 'land_ring', lifetime: HIT - 0.01, ...flatRing(0.205, 0.265, 8), sizeOverLifetime: HIT_RING }),
   sub({
-    id: 'land_snap', lifetime: 0.24, size: 0.6, render: hz('ring_hard', 4),
-    // Stays inside the area ring, also from the outermost circle (see R).
-    sizeOverLifetime: [[0, 0.6], [0.3, 0.88], [0.65, 0.97], [1, 1]],
-  }),
-  ...([['land_flash_back', 0.8, 5], ['land_flash', 0.7, 6]] as const).map(([id, size, order]) => sub({
-    id, lifetime: 0.16, size: size * K, render: hz('disc', order),
-    sizeOverLifetime: [[0, 0.9], [0.18, 1.3], [0.45, 1.12], [0.62, 0.6], [0.8, 0.25], [1, 0]],
-  })),
-  sub({
-    id: 'land_spark', lifetime: [0.24, 0.3], size: [0.2, 0.25], speed: [0.6, 0.9], maxParticles: 6 * (SPOTS.length + 1),
-    // Chunky shards in a short upward fountain: little sideways speed, so they stay over their circle.
-    bursts: [{ time: 0, count: 4 }], shape: { type: 'sphere', radius: 0.04 }, velocity: [0, 2.0, 0], gravity: 9,
-    sizeOverLifetime: [[0, 1], [0.6, 0.85], [0.8, 0.5], [1, 0]],
-    render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1, order: 7 },
+    id: 'land_star', lifetime: [0.3, HIT - 0.04], size: [0.15, 0.19], speed: [0.7, 1.0], rotation: [0, 360], maxParticles: 6 * (SPOTS.length + 1),
+    // A short fountain with little sideways speed, so the stars stay over their circle and die before its ring.
+    bursts: [{ time: 0, count: 5 }], shape: { type: 'sphere', radius: 0.05 }, velocity: [0, 1.3, 0], gravity: 8,
+    sizeOverLifetime: [[0, 0.4], [0.12, 1.3], [0.25, 1], [0.65, 0.9], [0.82, 0.45], [1, 0]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 9 },
   }),
 ];
 
