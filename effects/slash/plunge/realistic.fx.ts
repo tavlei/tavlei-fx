@@ -53,7 +53,7 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   haze: () => white([0, 0], [0.1, 0.9], [0.6, 0.5], [1, 0]),
   flash: (p) => g([0, '#ffffff', 1], [0.35, p.hot, 0.8], [1, p.light, 0]),
   burst: (p) => g([0, p.hot, 1], [0.3, p.light, 0.85], [0.7, p.mid, 0.4], [1, p.low, 0]),
-  shell: (p) => g([0, p.shell, 0.8], [0.5, p.dark[1], 0.5], [1, p.dark[0], 0]),
+  shell: (p) => g([0, p.shell, 0.95], [0.5, p.shell, 0.7], [1, p.dark[0], 0]),
   bite: (p) => g([0, p.bite, 0], [0.02, p.bite, 0.85], [0.75, p.bite, 0.7], [1, p.bite, 0]),
   // the dust materials map flipbook brightness to the element's dust ramp; these give alpha only
   kick: () => white([0, 0.9], [0.35, 0.75], [0.7, 0.3], [1, 0]),
@@ -206,8 +206,8 @@ const layers: Layer[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0 },
   },
   {
-    sub: true, id: 'shell', look: 'shell', anchor: 'target', loop: false, rate: 0, maxParticles: 5, bursts: [{ time: 0, count: 4 }],
-    speed: [1.2, 2.2], lifetime: [0.09, 0.13], size: [0.4, 0.55], rotation: [0, 360], shape: { type: 'cone', angle: 70, radius: 0.05 },
+    sub: true, id: 'shell', look: 'shell', anchor: 'target', loop: false, rate: 0, maxParticles: 8, bursts: [{ time: 0, count: 7 }],
+    speed: [1.4, 2.4], lifetime: [0.12, 0.16], size: [0.55, 0.8], rotation: [0, 360], shape: { type: 'cone', angle: 70, radius: 0.05 },
     space: 'world', colorOverLifetime: [], velocity: [0, 0.6, 0],
     render: { mode: 'stretched', stretch: 0.1, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'flare' },
   },

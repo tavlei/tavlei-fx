@@ -517,13 +517,13 @@
         ],
         "shell": [
           {
-            "a": 0.8,
+            "a": 0.95,
             "color": "#2e2c48",
             "t": 0
           },
           {
-            "a": 0.5,
-            "color": "#2a2660",
+            "a": 0.7,
+            "color": "#2e2c48",
             "t": 0.5
           },
           {
@@ -1158,13 +1158,13 @@
         ],
         "shell": [
           {
-            "a": 0.8,
+            "a": 0.95,
             "color": "#5a3a22",
             "t": 0
           },
           {
-            "a": 0.5,
-            "color": "#4a4c52",
+            "a": 0.7,
+            "color": "#5a3a22",
             "t": 0.5
           },
           {
@@ -2923,19 +2923,19 @@
       "anchor": "target",
       "bursts": [
         {
-          "count": 4,
+          "count": 7,
           "time": 0
         }
       ],
       "colorOverLifetime": [
         {
-          "a": 0.8,
+          "a": 0.95,
           "color": "#5a3a22",
           "t": 0
         },
         {
-          "a": 0.5,
-          "color": "#4a4c52",
+          "a": 0.7,
+          "color": "#5a3a22",
           "t": 0.5
         },
         {
@@ -2946,11 +2946,11 @@
       ],
       "id": "shell",
       "lifetime": [
-        0.09,
-        0.13
+        0.12,
+        0.16
       ],
       "loop": false,
-      "maxParticles": 5,
+      "maxParticles": 8,
       "rate": 0,
       "render": {
         "blend": "alpha",
@@ -2970,13 +2970,13 @@
         "type": "cone"
       },
       "size": [
-        0.4,
-        0.55
+        0.55,
+        0.8
       ],
       "space": "world",
       "speed": [
-        1.2,
-        2.2
+        1.4,
+        2.4
       ],
       "sub": true,
       "velocity": [
