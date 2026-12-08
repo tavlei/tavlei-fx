@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T16:35:40.858Z",
+  "critic": "opus",
+  "fxHash": "81a189438170c13a9916f844d23306aed8c886c6e22032220fcf9440a509e61c",
+  "key": {
+    "id": "beam/heal",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "beam/heal",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Clear arc: charge ring (1), lance extension (2), bloom-and-ring impact with sparkle burst (3-4), sustained beam with travelling pale nodes (4-9), beam dissolving source-to-target (10), lingering bloom and ring (11) and sparkles last (12), so layers die staggered. Weak points: the beam's near-white core line stays at full value through the whole sustain (3-9) and the wobbly outline plus pale nodes make the thin beam busy, while the target ring flickers between bright, dark and absent (3-8) and the outro bloom in 11 is as large and opaque as the impact in 3. On the light sheet the pale sparkles and leaves nearly vanish (4, 6, 9) but the outlined silhouette holds; water reads the same as nature.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer present)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

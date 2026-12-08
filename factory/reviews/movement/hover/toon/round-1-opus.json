@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T16:35:19.486Z",
+  "critic": "opus",
+  "fxHash": "72150bfba2b71b6b402ba4e48b5b23fa7c3d8dd76bc2068a5d69f044cc4ff2e5",
+  "key": {
+    "id": "movement/hover",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/hover",
+    "fixes": [
+      {
+        "change": "Hide the loop seam: frame 12 collapses the top ring to a tiny dark-outlined ellipse while the faded ground ring and puffs remain, and frame 1 shows a lone ring with no ground ring, so the loop jumps; offset spawn times or random start phases so frames 12->1->2 hold the same stacked-ring structure as frames 3-11.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Thin the dark outline shell around the newborn top ring: in frames 1 and 12 it is a fat navy/teal band several times wider than the ring itself (reads as a solid dark disc on the light sheet); keep it at a 1-2 px equivalent like the outline in frames 3-11.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Make the ground ring's value consistent through its life: it flips from saturated indigo (frames 3, 4, 6, 7, 10) to pale lavender (frames 5, 8) and back, which reads as flicker rather than a steady hover pulse; ramp it down in value/opacity monotonically as it ages.",
+        "criterion": "timing_weight",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Hover reads clearly as stacked toon rings with sparks, swoosh arcs and flat puffs on both backgrounds (frames 3, 4, 7, 10), and the wind tint is about as good as lightning, not worse. The loop is not seamless: frame 12 shrinks the top ring to a tiny heavily-outlined ellipse and frame 1 has no ground ring while frame 2 does, and the outline in frames 1 and 12 is far thicker than elsewhere (very dark disc on the light sheet). The ground ring alternates between saturated indigo (frames 3, 6, 10) and pale lavender (frames 5, 8), which flickers.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

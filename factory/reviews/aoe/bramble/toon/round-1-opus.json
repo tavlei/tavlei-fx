@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T16:35:18.562Z",
+  "critic": "opus",
+  "fxHash": "a8747bd4045d94d5417443a92d870500bc53b04e3fb8b19522928228b8ada073",
+  "key": {
+    "id": "aoe/bramble",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aoe/bramble",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear phase read: ground telegraph with crescents (1), star flash and ring pop (2), puffs then thorn eruption peaking (4-5), hold (6-9) and a staggered fade to decal and stray crescents (10-12), and it holds up on the light sheet with the dark ring outline (1-11). Weakest is value control: spikes, arcs and leaves all share one mid green with white tips scattered across many spikes (4-5), so the centre cluster turns into a busy green mass with no single focal point (5-9), and the light-green puffs almost disappear on the light background (3, 5). Hold frames 6-9 are nearly static before a fairly abrupt drop at 10-11; the poison element (bubbles, 3-11) is no worse than nature.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

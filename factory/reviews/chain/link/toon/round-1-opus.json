@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T16:35:40.553Z",
+  "critic": "opus",
+  "fxHash": "dea09ee45800088841f3eb8732a95b3c748ab4c608028cab0e9a1a93c8f75470",
+  "key": {
+    "id": "chain/link",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "chain/link",
+    "fixes": [
+      {
+        "change": "Stop the end rings and the fat lens core from strobing on/off every other frame (rings present in 6, 8, 10, absent in 5, 7, 9, 11): spawn each end ring once at link start with a scale pop, then let it shrink and fade over 2-3 frames instead of re-spawning.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Add a real dissipation: the beam holds full width and value through frame 11 and is gone in 12; thin the bolt and drop its value/alpha from about frame 9, kill rings first and the end sparks/orbs last so layers die at different times.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Shrink the white band of the lens-shaped core (frames 5, 7, 9 are mostly white along the whole length) to a thin centre line and lower the value/saturation of the large indigo rings (5, 6, 8, 10) so the contact points stay the brightest part; also add jagged kinks so the straight tube reads as lightning.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Clear source-to-target structure: charge (1), bolt travel (2-3), target impact with ring and star (4), sustained link (5-11), and it holds up on the light sheet thanks to the dark outline, but the link alternates every frame between a fat white lens (5, 7, 9) and a thin ribbon with big indigo rings (6, 8, 10), which reads as popping, and the saturated rings compete with the white core for focus. Dissipation is abrupt: full beam in 11, only scattered dots in 12, and the bolt is a straight tube with no zigzag, so it reads more as a beam than lightning (3-11). Poison (frames 5-12) is on par with the default and adds flat dark-green alpha smoke puffs that linger well into 12; it is not clearly worse.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

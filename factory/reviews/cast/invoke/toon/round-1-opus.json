@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T16:35:39.926Z",
+  "critic": "opus",
+  "fxHash": "5afb86e01c0aa15e4f0dda8a516d2b11d68327330940415c654a48d8ddca9cee",
+  "key": {
+    "id": "cast/invoke",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/invoke",
+    "fixes": [
+      {
+        "change": "Break the static hold in frames 2-10: pulse the orb scale (stepped, ~0.85-1.15) and make the bolt flicker/re-strike (swap or re-seed its zigzag every 2-3 frames) so the bolt is not the identical shape in frames 2-9; build up toward the release so frame 10 reads as a charge peak.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Give the release a scale pop: have the star burst overshoot (~1.3x) for 1-2 frames before settling, and keep the orb/bolt for one more frame shrinking into it instead of vanishing in the single cut between frames 10 and 11; let the ring in frame 12 keep expanding and fade more slowly.",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      },
+      {
+        "change": "Add a low-alpha banded glow/ground telegraph under the orb during channel (frames 2-10) and a few sparks thrown outward on release (frames 11-12); on lightning, raise the outer outline alpha of the orb so it reads on dark (frames 2-10).",
+        "criterion": "layering_richness",
+        "layer": "glow"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clean cel shapes and a clear value order (white core, periwinkle band, indigo ring) in frames 2-12, readable on both backgrounds except the faint anticipation teardrop on light in frame 1. The channel is a near-static hold: bolt shape is identical in frames 2-9 and orb size barely changes, then bolt and orb vanish in one cut at frame 11 with no overshoot on the star burst (frames 11-12), so there is no scale pop and little weight. Nature (leaf column, frames 2-10) is about as good as lightning and not clearly worse.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 5,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer present)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits a cast (release flash brighter than channel)",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
