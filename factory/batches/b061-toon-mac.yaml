@@ -56,7 +56,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 4.13% on light vs 4.38% on dark (need >=
+      - detail: "peak frame_03.png: coverage 4.30% on light vs 4.51% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -64,9 +64,9 @@ jobs:
     key:
       id: world_ui/hit_marker
       style: toon
-    renderedHash: dd93752d90479e04d8c17ed7be1a156fd5dddd1a6df2662bfd78f657ace7f567
+    renderedHash: 4290e9f5e9ee8f2951feae20defe23673a75c009f487c6a2c810416ce22783e0
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - world_ui/spawn_point:neutral:toon:idle
     checks:
@@ -120,7 +120,7 @@ jobs:
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_00.png: coverage 14.12% on light vs 8.63% on dark (need >=
+      - detail: "peak frame_00.png: coverage 18.26% on light vs 18.26% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -128,9 +128,9 @@ jobs:
     key:
       id: screen/dizzy
       style: toon
-    renderedHash: 604c876c87f3df796a66d10508d70dc0ec01c46c8479c03198f16115769faf24
+    renderedHash: dbd0083d2c04a75bc278fec8e139914e4e99d09cb9792c92ad05fcb1bfe907f3
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - celebration/balloons:neutral:toon:damage
     checks:
@@ -184,7 +184,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 4.04% on light vs 4.33% on dark (need >=
+      - detail: "peak frame_02.png: coverage 4.31% on light vs 4.42% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -192,8 +192,8 @@ jobs:
     key:
       id: celebration/coin_shower
       style: toon
-    renderedHash: 91bfee58ba5ab6ce56528a8cabb0f13227324fb1146cc126a3cd14cf23a4b364
+    renderedHash: 233d856e37f747496fd67aed24eab7bbe98feb92fa7da68342f155431deafcd0
     rounds: 2
-    state: briefed
+    state: critic
 localFilter: on
 style: toon
