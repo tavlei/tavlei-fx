@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:00:51.924Z",
+  "critic": "opus",
+  "fxHash": "939e17b0ca2702af256875292a6a941a33da48ed537b65de78215d25133a19c8",
+  "key": {
+    "id": "screen/low_health",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/low_health",
+    "fixes": [
+      {
+        "change": "On the fire beat frames drop the muddy brown/olive outermost band (frames 3, 4, 7, 8) or make it the dark maroon base value, so the vignette has at most 4 bands: maroon, deep red, orange, warm-light rim.",
+        "criterion": "value_colour",
+        "layer": "glow"
+      },
+      {
+        "change": "Widen the value gap between the stacked orange bands on the beat (frames 3, 7): the two mid oranges are near-equal in value, so merge them into one band and push the inner rim band toward warm near-white like the neutral pale-pink rim, so the beat has a clear brightest band.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Keep the teardrop sparks but lower the count of round yellow dots lingering in the hold frames (5, 9) so the beat frames read as the event and the hold stays calmer.",
+        "criterion": "readability",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Neutral is the stronger element: the pale-pink rim, dark outline and 4-point stars give a crisp double heartbeat on frames 3-4 and 7-8, with clean hold frames 5-6, 9-11 and a matching fade at 1 and 12 (seam fine), and it reads well on the light sheet. The default fire element is worse and is the one scored: on its beat frames 3, 4, 7, 8 the vignette stacks 5+ near-equal orange/brown bands with a muddy olive-brown outer band, so there is no clear brightest band and it reads as a flat orange donut rather than a punchy pulse. On the light sheet the fire vignette goes salmon and its brown band turns dark brown (frames 3, 7, 8), still readable but muddier than neutral.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

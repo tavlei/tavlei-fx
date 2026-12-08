@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:00:36.207Z",
+  "critic": "opus",
+  "fxHash": "137eb12d8d5e3800d97b31a0fb19d84d6842cffa023705cf5c0471173ea4a518",
+  "key": {
+    "id": "death/pop",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/pop",
+    "fixes": [
+      {
+        "change": "add a squash/stretch scale pop to the body capsule before it vanishes (e.g. squash wide over frames 1-2, then a 1-frame overshoot burst) instead of the capsule simply disappearing between frames 2 and 3; and shorten total duration or stretch smoke dissipation so frames 9-12 are not empty",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "drop the capsule body from pure white to a near-white warm/neutral top band with a second darker band, keeping pure white only for a 1-frame flash; the large pure-white area in frames 1-2 outshines everything after",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "raise spark value/contrast against the smoke (they read grey-on-grey in frames 3-6) and add a short bright flash/star burst at the pop moment (frame 2-3) so the impact beat is a distinct layer",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Frames 1-2 show a pure-white capsule with no squash or overshoot, and it just vanishes by frame 3 where the grey smoke takes over, so the pop lacks a punch beat; frames 9-12 are completely empty, a third of the clip dead. Smoke is flat, lobed, hard-edged and dissipates by shrinking nicely in frames 5-8, and the light sheet reads fine thanks to the dark outline (frames 1-4), but sparks are low-contrast grey on grey smoke (frames 3-6) and the ring in frame 4 looks soft rather than banded.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

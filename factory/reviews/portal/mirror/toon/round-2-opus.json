@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:00:51.603Z",
+  "critic": "opus",
+  "fxHash": "4d3a368b491a7b6f44c1e21bf57cd17c1baae2a4290b6c8aee559c66d68c28f1",
+  "key": {
+    "id": "portal/mirror",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "portal/mirror",
+    "fixes": [
+      {
+        "change": "Shrink the large white teardrop glint streaks (frames 2, 3, 7, 11) to about half length and drop them to the light-cyan rim band or a short 1-2 frame flash, so the rim/mirror surface, not a stray glint, is the brightest read; in water also tone the pure-white inner rings (frames 4, 5, 7) to light blue.",
+        "criterion": "value_colour",
+        "layer": null
+      },
+      {
+        "change": "Organise the interior swirl motifs (crescents, rings, sparkles) into one consistent rotation direction / inward spiral and cut their count by about a third, so frames 3, 4 and 12 read as a turning mirror vortex instead of random scattered glyphs.",
+        "criterion": "timing_weight",
+        "layer": null
+      },
+      {
+        "change": "Add a periodic rim pulse with a 2-3 frame scale overshoot (rim currently near-constant size, only slight growth in frames 7 and 12), and prewarm interior particles so frame 1 is not an empty disc with a plain centre dot compared with busy frame 12.",
+        "criterion": "timing_weight",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clean toon portal: hard-edged flat bands, dark outline holds on the light sheet in every frame (1-12), but the white teardrop glints (frames 2, 3, 7, 11) out-shine the portal and the interior motifs look randomly scattered rather than a coherent vortex (frames 3, 4, 12). Frame 1 shows an empty disc with a plain centre dot while frame 12 is busy, suggesting no prewarm, and no rim scale pop is visible across frames 1-12. Water is the weaker element: pure-white rings (frames 4, 5, 7) and bubbles escaping beyond the rim (frames 3, 6, 9, 10) add clutter, but it stays within the same scores.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer, n/a)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

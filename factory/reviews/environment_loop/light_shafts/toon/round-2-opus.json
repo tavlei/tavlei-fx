@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:00:17.953Z",
+  "critic": "opus",
+  "fxHash": "5da577a3b55d80b4403907b1fbe7a1b5791e12ad975bd8432aa11da8b3268f20",
+  "key": {
+    "id": "environment_loop/light_shafts",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/light_shafts",
+    "fixes": [
+      {
+        "change": "Shafts read as solid wooden posts (frames 1-12): make them translucent light, not opaque tan; drop the dark brown streak bands in favour of 2-3 pale warm-white bands that brighten toward the source, and fade/dissolve the top end in hard steps instead of a rounded opaque cap (frames 1, 5, 9).",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Floor pools are darker than the background and look like shadows (frames 1-4, 9-10 show a dark brown ellipse/ring): raise their value to a warm light band above the shaft base value, remove the dark outer ring.",
+        "criterion": "value_colour",
+        "layer": "glow"
+      },
+      {
+        "change": "Replace the wavy multi-streak texture (wood-grain look, frames 2, 6, 11) with a few straight hard-stop vertical bands so it reads as cel light, and lift saturation of the dominant warm hue so motes are not the only bright element.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.2,
+    "notes": "Across frames 1-12 the three shafts are opaque tan cones with wavy brown streaks and rounded caps, so they read as wooden logs rather than light; the brightest elements are the outlined motes and the star sparkle (frames 2, 9, 12), not the shafts. The base pools are darker than the background and gain a dark offset ring in frames 9-10, reading as cast shadows instead of light landing. The loop is seamless and motes drift with good toon outlines, and the light-bg sheet keeps the silhouette (frames 1-12), but the shafts wash out to pale beige there.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 4,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 4
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (n/a, no smoke)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present (n/a for loop)",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

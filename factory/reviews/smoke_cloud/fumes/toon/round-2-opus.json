@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:00:36.564Z",
+  "critic": "opus",
+  "fxHash": "456e62e336dd875f2bd8c365a1ff509780af5480d77e1d50165300c343040aaf",
+  "key": {
+    "id": "smoke_cloud/fumes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/fumes",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clean lobed toon cloud with 4 hard bands (dark outline, mid green, pale core, cream flash) that pops in frame 1, settles in frame 2, swells to a clear peak in frames 6-7 and breaks into darker shrinking puffs in frames 9-11, reading well on both backgrounds for poison. Weak spots: the pale bubble rings stay as bright as the core while the smoke darkens (frames 9-10) and a lone ring outlives everything in frame 12, and in the neutral element the white rings almost vanish on the light sheet (frames 4, 10-12). Frame 1 to 2 drops the cream core abruptly into three puffs, a slightly hard cut but acceptable as the scale pop.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}
