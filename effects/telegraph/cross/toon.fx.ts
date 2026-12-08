@@ -1,9 +1,9 @@
 // telegraph/cross, toon (neutral; idle): a plus-shaped ground marker whose four arms fill outward as time runs out.
-// The plus pops in from the centre outward as flat square tiles (a dark outline tile under a dark slate body tile), each
-// with a scale overshoot. A light fill then steps out along all four arms on a steady beat: each new fill tile pops in
-// near-white (the brightest value, the countdown front) and settles to the light fill band; a small diamond gem at the
-// centre kicks on every beat. When the attack lands the filled plus flashes near-white and kicks, a ring snaps out from
-// the centre and clean sparks shoot down the four arms; then the arms step out from the tips inward, the gem last.
+// The whole plus pops in as one clean shape (a dark outline under a dark slate body, scale 0.4 -> 1.35 -> 1). A light
+// fill then steps out along all four arms on a steady beat, each new fill tile popping in; a small warm diamond at the
+// centre kicks on every beat. When the attack lands the filled plus flashes near-white (the brightest moment) and kicks,
+// a ring pops out from the centre (0.4 -> 1.35 -> 1) and bold star shards fly down the four arms; the ring lingers and
+// darkens while the plus steps out layer by layer (fill, body, outline), the gem and ring last.
 //
 // Every tile is a procedural ring mesh of four segments (a flat square lying on the ground, turned 45 degrees to the
 // arms); tiles overlap so the arm reads as one solid bar. Off-centre tiles are placed by unseen carriers (`carry`,
@@ -42,10 +42,14 @@ const S_FILL = 0.5;
 /** Arm directions in the ground plane. */
 const DIRS: [string, number, number][] = [['e', 1, 0], ['w', -1, 0], ['n', 0, -1], ['s', 0, 1]];
 
-/** When each step's outline appears, its fill appears, and the whole step dies (tips first, centre last). */
-const OUT_AT = (k: number) => 0.02 + k * 0.05;
+/** The outline pops in all at once (one clean plus); the fill steps outward on a beat. */
+const OUT_AT = (k: number) => (k ? 0.02 : 0.02 + CL);
 const FILL_AT = (k: number) => 0.16 + k * 0.36;
-const DIE_AT = (k: number) => 2.12 - k * 0.07;
+/** The whole plus shrinks away as one shape, innermost layer first: fill, then body, then outline. */
+const DIE_FILL = 2.06;
+const DIE_AREA = 2.1;
+const DIE_BACK = 2.14;
+const SHRINK = 0.15;
 
 /** Solid UVs: the opaque middle of the disc mask (flat mesh fill). */
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
@@ -67,35 +71,33 @@ const asSub = (e: Emitter): Emitter => ({ ...e, phase: undefined, sub: true });
 const rel = (t: number, born: number, life: number) => Math.min(1, Math.max(0, (t - born) / life));
 
 /** Outline/body tiles: big overshoot on spawn, kick on the hit, shrink away over their last frames. */
-const outlineSol = (k: number): Curve => {
-  const born = OUT_AT(k) + (k ? CL : 0);
-  const life = DIE_AT(k) - born;
-  const r = (t: number) => rel(t, born, life);
+const BORN = 0.02 + CL;
+const outlineSol = (die: number, end: number): Curve => {
+  const r = (t: number) => rel(t, BORN, die - BORN);
   return [
-    [0, 0.4], [r(born + 0.07), 1.35], [r(born + 0.14), 0.92], [r(born + 0.2), 1],
-    [r(TELEGRAPH), 1], [r(TELEGRAPH + 0.05), 1.14], [r(TELEGRAPH + 0.12), 1], [r(DIE_AT(k) - 0.11), 1],
-    [r(DIE_AT(k) - 0.06), 0.62], [1, 0.25],
+    [0, 0.4], [r(BORN + 0.12), 1.35], [r(BORN + 0.22), 0.94], [r(BORN + 0.3), 1],
+    [r(TELEGRAPH), 1], [r(TELEGRAPH + 0.05), 1.16], [r(TELEGRAPH + 0.14), 1], [r(die - SHRINK), 1],
+    [r(die - SHRINK / 2), (1 + end) / 2], [1, end],
   ];
 };
 /** Fill tiles: pop in on their beat, kick on the hit, shrink away with their step. */
 const fillSol = (k: number): Curve => {
   const born = FILL_AT(k) + (k ? CL : 0);
-  const life = DIE_AT(k) - 0.02 - born;
+  const life = DIE_FILL - born;
   const r = (t: number) => rel(t, born, life);
   return [
     [0, 0.4], [r(born + 0.06), 1.28], [r(born + 0.12), 0.94], [r(born + 0.17), 1],
-    [r(TELEGRAPH), 1], [r(TELEGRAPH + 0.05), 1.16], [r(TELEGRAPH + 0.12), 1], [r(DIE_AT(k) - 0.13), 1],
-    [r(DIE_AT(k) - 0.08), 0.6], [1, 0.2],
+    [r(TELEGRAPH), 1], [r(TELEGRAPH + 0.05), 1.16], [r(TELEGRAPH + 0.14), 1], [r(DIE_FILL - SHRINK), 1],
+    [r(DIE_FILL - SHRINK / 2), 0.92], [1, 0.84],
   ];
 };
-const outlineLife = (k: number) => DIE_AT(k) - OUT_AT(k) - (k ? CL : 0);
-const fillLife = (k: number) => DIE_AT(k) - 0.02 - FILL_AT(k) - (k ? CL : 0);
+const fillLife = (k: number) => DIE_FILL - FILL_AT(k) - (k ? CL : 0);
 
 /** Tile emitters of one step: the centre step emits directly, the arm steps are sub emitters of the carriers. */
 const tilesOf = (k: number): Emitter[] => {
   const out = [
-    em({ id: `back_${k}`, lifetime: outlineLife(k), size: S_BACK, sizeOverLifetime: outlineSol(k), bursts: [{ time: OUT_AT(0), count: 1 }], ...tile(-1) }),
-    em({ id: `area_${k}`, lifetime: outlineLife(k), size: S_AREA, sizeOverLifetime: outlineSol(k), bursts: [{ time: OUT_AT(0), count: 1 }], ...tile(0) }),
+    em({ id: `back_${k}`, lifetime: DIE_BACK - BORN, size: S_BACK, sizeOverLifetime: outlineSol(DIE_BACK, 0.56), bursts: [{ time: BORN, count: 1 }], ...tile(-1) }),
+    em({ id: `area_${k}`, lifetime: DIE_AREA - BORN, size: S_AREA, sizeOverLifetime: outlineSol(DIE_AREA, 0.74), bursts: [{ time: BORN, count: 1 }], ...tile(0) }),
     em({ id: `fill_${k}`, lifetime: fillLife(k), size: S_FILL, sizeOverLifetime: fillSol(k), bursts: [{ time: FILL_AT(0), count: 1 }], ...tile(1) }),
   ];
   return k ? out.map((e) => asSub({ ...e, bursts: [{ time: 0, count: 1 }] })) : out;
@@ -138,16 +140,16 @@ const emitters: Emitter[] = [
   gem('gem', 0.34, 3),
   // The hit: a ring snaps out from the centre past the arm tips (dark under light).
   ...(['ring_back', 'ring'] as const).map((id, i) => em({
-    id, phase: 'impact', lifetime: 0.34, size: i ? 3.3 : 3.5, bursts: [{ time: 0.02, count: 1 }],
-    sizeOverLifetime: [[0, 0.25], [0.35, 0.9], [1, 1.12]],
+    id, phase: 'impact', lifetime: 0.6, size: i ? 2.7 : 2.88, bursts: [{ time: 0, count: 1 }],
+    sizeOverLifetime: [[0, 0.4], [0.12, 1.35], [0.26, 0.95], [0.36, 1], [0.84, 1], [0.92, 0.82], [1, 0.6]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: i ? 5 : 4 },
   })),
-  // Clean sparks shoot down the four arms and past the tips.
+  // Bold star shards fly out along the four arms past the tips, pop, then shrink away.
   ...DIRS.map(([d, x, z]) => em({
-    id: `spark_${d}`, phase: 'impact', lifetime: [0.24, 0.3], size: [0.22, 0.27], maxParticles: 3,
-    bursts: [{ time: 0.02, count: 1 }, { time: 0.06, count: 1 }], velocity: [x * 7, 0.4, z * 7],
-    shape: { type: 'sphere', radius: 0.06 }, sizeOverLifetime: [[0, 0.6], [0.2, 1.2], [0.7, 0.9], [1, 0.3]],
-    render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1, order: 6 },
+    id: `spark_${d}`, phase: 'impact', lifetime: [0.34, 0.4], size: [0.32, 0.38], maxParticles: 3, rotation: [0, 72],
+    bursts: [{ time: 0.01, count: 1 }, { time: 0.06, count: 1 }], velocity: [x * 4.2, 0.5, z * 4.2],
+    shape: { type: 'sphere', radius: 0.05 }, sizeOverLifetime: [[0, 0.4], [0.15, 1.35], [0.3, 1], [0.7, 0.85], [1, 0.25]],
+    render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 6 },
   })),
 ];
 
@@ -156,28 +158,24 @@ const look = (p: Palette): Record<string, Gradient> => {
     gem_back: bandsAt([[0, p[0], 1]]),
     gem: bandsAt([[0, p[4], 1], [g(0.24), ACCENT, 1], [g(TELEGRAPH), p[4], 1], [g(IMPACT + 0.04), ACCENT, 1]]),
     ring_back: bandsAt([[0, p[0], 1]]),
-    ring: bandsAt([[0, p[4], 1], [0.3, p[3], 1], [0.6, p[2], 1], [0.82, p[1], 1]]),
+    ring: bandsAt([[0, p[4], 1], [0.2, p[3], 1], [0.45, p[2], 1], [0.75, p[1], 1]]),
   };
   for (const [d] of DIRS) {
-    out[`spark_${d}`] = bandsAt([[0, p[4], 1], [0.4, ACCENT, 1]]);
+    out[`spark_${d}`] = bandsAt([[0, p[4], 1], [0.3, ACCENT, 1]]);
     for (const k of STEPS.slice(1)) {
       out[`go_${d}${k}`] = bandsAt([[0, p[0], 0]]);
       out[`gofill_${d}${k}`] = bandsAt([[0, p[0], 0]]);
     }
   }
   for (const k of STEPS) {
-    const ob = OUT_AT(k) + (k ? CL : 0);
-    const ol = outlineLife(k);
-    const o = (t: number) => rel(t, ob, ol);
+    const o = (t: number) => rel(t, BORN, DIE_AREA - BORN);
     const fb = FILL_AT(k) + (k ? CL : 0);
     const fl = fillLife(k);
     const f = (t: number) => rel(t, fb, fl);
     out[`back_${k}`] = bandsAt([[0, p[0], 1]]);
     out[`area_${k}`] = bandsAt([[0, p[1], 1], [o(TELEGRAPH), p[2], 1], [o(IMPACT), p[1], 1]]);
-    // The fill front pops near-white, settles to the light band; on the hit the whole fill flashes near-white.
-    out[`fill_${k}`] = bandsAt([
-      [0, p[4], 1], [f(fb + 0.14), p[3], 1], [f(TELEGRAPH), p[4], 1],       [f(IMPACT), p[2], 1],
-    ]);
+    // The charge fill is the light band; only the hit flashes near-white (the brightest moment).
+    out[`fill_${k}`] = bandsAt([[0, p[3], 1], [f(TELEGRAPH), p[4], 1], [f(IMPACT), p[2], 1]]);
   }
   return out;
 };
