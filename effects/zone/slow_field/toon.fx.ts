@@ -4,7 +4,7 @@
 // outlined by a dark-backed arch and a ring on the ground; a light arc crawls round the ring in stepped ticks like a
 // slow clock hand; specks (snowflakes for ice, leaves for wind) drift lazily inside, swirl lines of warped air flick
 // on and off at three heights, and puffs (frost mist, dust) swell and settle round the base. Outro: the specks stop,
-// the arch goes first, the dome sinks back into the ground, the ring shrinks away last in value steps. Defensive tier:
+// the arch goes first, the dome sinks back into the ground in steps, the ring shrinks away last in steps. Defensive tier:
 // muted, medium size. Elevated rig view. Numbers are art, tuned by eye on the renders; none is a target.
 //
 // Hold parts are one particle per loop period living a step longer (no seam); placed parts ride unseen carriers
@@ -22,10 +22,17 @@ function mute(hex: string, k: number): string {
 }
 const ramp = (p: string[]): Palette => p.map((c) => mute(c, 0.3)) as unknown as Palette;
 /** taxonomy/element.yaml ramps, dark to light, muted for the defensive tier. */
-const RAMPS: Record<string, Palette> = {
-  ice: ramp(['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff']),
-  wind: ramp(['#1a3a3c', '#4a8f94', '#8fd3d4', '#cdf1ee', '#f6fffd']),
+const RAW = {
+  ice: ['#0c2438', '#2a6f9c', '#5ec4e6', '#b5ebf7', '#f2fcff'],
+  wind: ['#1a3a3c', '#4a8f94', '#8fd3d4', '#cdf1ee', '#f6fffd'],
 };
+const RAMPS: Record<string, Palette> = { ice: ramp(RAW.ice), wind: ramp(RAW.wind) };
+/** Dome tint: the element's mid band, barely muted (a clean tint at low alpha, not a dark slate). */
+const mix = (a: string, b: string, k: number): string =>
+  '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+/** Between the mid and the dark band, so it still reads on a light ground. */
+const fill = (r: string[]) => mute(mix(r[2]!, r[1]!, 0.4), 0.05);
+const FILL: Record<string, string> = { ice: fill(RAW.ice), wind: fill(RAW.wind) };
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -39,7 +46,7 @@ const HIDDEN = bandsAt([[0, '#ffffff', 0]]);
 const INTRO = 0.45;
 const P = 1.6;
 const LOOP_END = INTRO + P;
-const OUT = 0.55;
+const OUT = 0.8;
 const END = LOOP_END + OUT;
 /** Dome / boundary radius (m). */
 const R = 1.25;
@@ -85,13 +92,13 @@ const phases: Ph[] = ['intro', 'loop', 'outro'];
 // ---- Floor tint under everything.
 for (const ph of phases)
   emitters.push(em({
-    id: `floor_${ph}`, ...held(ph), size: 2 * R, sizeOverLifetime: ph === 'intro' ? POP : ph === 'loop' ? still : sink(0.25, 0.45),
+    id: `floor_${ph}`, ...held(ph), size: 2 * R, sizeOverLifetime: ph === 'intro' ? POP : ph === 'loop' ? still : [[0, 1], [0.3, 1], [0.31, 0.6], [0.5, 0.55], [0.51, 0], [1, 0]],
     render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1, order: -2 },
   }));
 
 // ---- Boundary ring on the ground: wide ink band under a light band.
 for (const ph of phases) {
-  const soc = ph === 'intro' ? POP : ph === 'loop' ? still : sink(0.4, 0.55);
+  const soc: Curve = ph === 'intro' ? POP : ph === 'loop' ? still : [[0, 1], [0.45, 1.04], [0.46, 0.85], [0.62, 0.8], [0.63, 0.55], [0.76, 0.5], [0.77, 0], [1, 0]];
   emitters.push(
     em({ id: `ring_ink_${ph}`, ...held(ph), size: 1, sizeOverLifetime: soc, ...mesh(ringMesh(R - 0.13, R + 0.05), -1) }),
     em({ id: `ring_${ph}`, ...held(ph), size: 1, sizeOverLifetime: soc, ...mesh(ringMesh(R - 0.09, R), -1) }),
@@ -109,7 +116,7 @@ for (let k = 0; k < TICKS; k++)
 
 // ---- Dome: two nested flat tint shells (the overlap is a denser band low and in the middle).
 for (const ph of phases) {
-  const soc = ph === 'intro' ? POP : ph === 'loop' ? breathe : sink(0.12, 0.3);
+  const soc: Curve = ph === 'intro' ? POP : ph === 'loop' ? breathe : [[0, 1], [0.08, 1.05], [0.09, 0.84], [0.4, 0.8], [0.41, 0.55], [0.6, 0.5], [0.61, 0], [1, 0]];
   emitters.push(
     em({ id: `dome_${ph}`, ...held(ph), size: 1, sizeOverLifetime: soc, ...mesh(domeMesh(R), 0) }),
     em({ id: `dome_in_${ph}`, ...held(ph), size: 1, sizeOverLifetime: soc, ...mesh(domeMesh(R * 0.72), 0) }),
@@ -172,11 +179,10 @@ emitters.push(
 
 // ---- Arch outline on the dome silhouette (ink under light), drawn over the dome.
 for (const ph of phases) {
-  const soc = ph === 'intro' ? [[0, 0], [0.42, 0], [0.6, 1.1], [0.75, 0.96], [0.85, 1], [1, 1]] as Curve
-    : ph === 'loop' ? breathe : [[0, 1], [0.08, 1.05], [0.2, 0.75], [0.21, 0], [1, 0]] as Curve;
+  const soc = ph === 'intro' ? POP : ph === 'loop' ? breathe : [[0, 1], [0.08, 1.05], [0.09, 0.84], [0.2, 0.8], [0.21, 0], [1, 0]] as Curve;
   emitters.push(
-    em({ id: `arch_ink_${ph}`, ...held(ph), size: 1, rotation3d: ARCH_ROT, sizeOverLifetime: soc, ...mesh(archMesh(R + 0.04, 0.13), 3, 'none') }),
-    em({ id: `arch_${ph}`, ...held(ph), size: 1, rotation3d: ARCH_ROT, sizeOverLifetime: soc, ...mesh(archMesh(R, 0.07), 3, 'none') }),
+    em({ id: `arch_ink_${ph}`, ...held(ph), size: 1, rotation3d: ARCH_ROT, sizeOverLifetime: soc, ...mesh(archMesh(R + 0.03, 0.17), 3, 'none') }),
+    em({ id: `arch_${ph}`, ...held(ph), size: 1, rotation3d: ARCH_ROT, sizeOverLifetime: soc, ...mesh({ ...archMesh(R - 0.005, 0.07), arc: 140 }, 3, 'none') }),
   );
 }
 
@@ -190,29 +196,30 @@ for (let k = 0; k < PUFFS; k += 2) {
   }));
 }
 
-const look = (p: Palette, ice: boolean): Record<string, Gradient> => {
+const look = (p: Palette, ice: boolean, fc: string): Record<string, Gradient> => {
+  const f = [fc];
   const g: Record<string, Gradient> = {
-    floor_intro: bandsAt([[0, p[1], 0.1]]),
-    floor_loop: bandsAt([[0, p[1], 0.1]]),
-    floor_outro: bandsAt([[0, p[1], 0.1], [0.5, p[1], 0.05]]),
+    floor_intro: bandsAt([[0, f[0], 0.08]]),
+    floor_loop: bandsAt([[0, f[0], 0.08]]),
+    floor_outro: bandsAt([[0, f[0], 0.08], [0.3, f[0], 0.05]]),
     ring_ink_intro: bandsAt([[0, p[0], 1]]),
-    ring_intro: bandsAt([[0, p[4], 1], [0.4, p[3], 1]]),
+    ring_intro: bandsAt([[0, p[3], 1]]),
     ring_ink_loop: bandsAt([[0, p[0], 1]]),
     ring_loop: bandsAt([[0, p[3], 1]]),
     ring_ink_outro: bandsAt([[0, p[0], 1]]),
     ring_outro: bandsAt([[0, p[3], 1], [0.35, p[2], 1], [0.65, p[1], 1]]),
-    dome_intro: bandsAt([[0, p[2], 0.3], [0.35, p[1], 0.3]]),
-    dome_in_intro: bandsAt([[0, p[3], 0.2], [0.35, p[2], 0.16]]),
-    dome_loop: bandsAt([[0, p[1], 0.3]]),
-    dome_in_loop: bandsAt([[0, p[2], 0.16]]),
-    dome_outro: bandsAt([[0, p[1], 0.3]]),
-    dome_in_outro: bandsAt([[0, p[2], 0.16]]),
+    dome_intro: bandsAt([[0, f[0], 0.26]]),
+    dome_in_intro: bandsAt([[0, f[0], 0.15]]),
+    dome_loop: bandsAt([[0, f[0], 0.26]]),
+    dome_in_loop: bandsAt([[0, f[0], 0.15]]),
+    dome_outro: bandsAt([[0, f[0], 0.26]]),
+    dome_in_outro: bandsAt([[0, f[0], 0.15]]),
     puff: bandsAt([[0, p[3], 1], [0.12, p[2], 1], [0.71, p[1], 1]]),
     flake: ice ? bandsAt([[0, p[3], 1], [0.16, p[2], 1]]) : HIDDEN,
     leaf: ice ? HIDDEN : bandsAt([[0, p[2], 1], [0.71, p[1], 1]]),
     speck_seed: HIDDEN,
     arch_ink_intro: bandsAt([[0, p[0], 1]]),
-    arch_intro: bandsAt([[0, p[4], 1], [0.7, p[3], 1]]),
+    arch_intro: bandsAt([[0, p[3], 1]]),
     arch_ink_loop: bandsAt([[0, p[0], 1]]),
     arch_loop: bandsAt([[0, p[3], 1]]),
     arch_ink_outro: bandsAt([[0, p[0], 1]]),
@@ -228,7 +235,7 @@ const look = (p: Palette, ice: boolean): Record<string, Gradient> => {
   return g;
 };
 
-const LOOKS: Record<string, Record<string, Gradient>> = { ice: look(RAMPS.ice!, true), wind: look(RAMPS.wind!, false) };
+const LOOKS: Record<string, Record<string, Gradient>> = { ice: look(RAMPS.ice!, true, FILL.ice!), wind: look(RAMPS.wind!, false, FILL.wind!) };
 
 export default defineEffect({
   id: 'zone/slow_field',
