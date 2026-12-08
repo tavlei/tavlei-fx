@@ -50,7 +50,7 @@ const build = (p: Palette): Emitter[] => [
   em({
     id: 'ring', phase: 'impact', lifetime: 0.5, size: 1.1,
     colorOverLifetime: bandsAt([[0, p[3], 0.85], [0.15, p[2], 0.85], [0.4, p[1], 0.8], [0.85, p[1], 0.3]]),
-    sizeOverLifetime: [[0, 0.5], [0.12, 1.7], [0.5, 2.2], [1, 2.3]],
+    sizeOverLifetime: [[0, 0.5], [0.15, 1.6], [0.35, 2.6], [0.5, 2.2], [1, 2.3]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   // Flat puffs thrown outward and dropped at once.
@@ -74,13 +74,13 @@ const build = (p: Palette): Emitter[] => [
   em({
     id: 'flash_back', phase: 'impact', lifetime: 0.14, size: 1.25, rotation: 15,
     colorOverLifetime: bandsAt([[0, p[1], 1], [0.5, p[1], 0.9], [0.8, p[0], 0.5]]),
-    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1]],
+    sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.5, 1], [1, 1]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
   }),
   em({
     id: 'flash', phase: 'impact', lifetime: 0.14, size: 1.05, rotation: 15,
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 0.9], [0.8, p[2], 0.5]]),
-    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1]],
+    sizeOverLifetime: [[0, 0.5], [0.25, 1.2], [0.5, 1], [1, 1]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
   }),
 ];
