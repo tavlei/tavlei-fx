@@ -3,7 +3,7 @@
 // pop. On the pop the flag flips to its lit bands with a pale one-frame flash and an overshoot, a beacon (three
 // stacked puffs: outline, body, pale core; fire: the flame, neutral: a clean lamp) pops in on top of the post and
 // flickers on twos, a hard ring snaps up the post, a ground ring pulses out, and a few short sparks flick up. Motes
-// (fire: embers) climb the post while it holds. A faint two-step halo sits behind the beacon (the one soft-looking
+// (fire: embers) climb the post while it holds. A two-step orange halo sits behind the fire beacon (neutral has none: clean sparks and rings only) (the one soft-looking
 // part, for the idle tier's blurry read). It leaves with a small hop and two steps down. Idle tier: small and muted.
 // Elevated rig view (the rings lie flat). Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
@@ -32,11 +32,11 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 }
 
 /** Whole effect (s). */
-const END = 1.7;
+const END = 1.6;
 /** The pop: the flag lights at T_POP (s). */
 const T_POP = 0.14;
-/** Exit: hop up, then two steps down, gone at T_OUT. */
-const T_X0 = 0.83 * END, T_X1 = 0.865 * END, T_X2 = 0.935 * END;
+/** Exit: hop up, then three steps down (0.7, 0.4, gone at T_X2); the hold is short so the outro gets the time. */
+const T_X0 = 1.12, T_X1 = 1.16, T_XM = 1.28, T_X2 = 1.4;
 const SEED = 0.05;
 
 /** A curve written in seconds of the effect, for a particle born at `birth` s that lives `life` s. */
@@ -51,7 +51,7 @@ const appear = (t: number, from = 0.35): [number, number][] => [
   [t - 0.004, 0], [t, from], [t + 0.03, 1.22], [t + 0.07, 0.93], [t + 0.1, 1.04], [t + 0.14, 1],
 ];
 /** The exit: a hop up, two steps down, gone. */
-const EXIT: [number, number][] = [[T_X0, 1], [T_X0 + 0.03, 1.12], [T_X1, 1.12], [T_X1 + 0.005, 0.6], [T_X2 - 0.05, 0.6], [T_X2, 0]];
+const EXIT: [number, number][] = [[T_X0, 1], [T_X0 + 0.03, 1.12], [T_X1, 1.12], [T_X1 + 0.005, 0.7], [T_XM, 0.7], [T_XM + 0.005, 0.4], [T_X2, 0.4], [T_X2 + 0.005, 0]];
 
 /** Flat mesh texture: one inner cell of a 4 x 4 sheet over `disc` lies wholly inside the disc, so a mesh is one colour. */
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
@@ -118,28 +118,31 @@ const sub = (o: Partial<Emitter> & Pick<Emitter, 'id' | 'render' | 'size'>): Emi
 const flicker = (t0: number, t1: number, lo: number, hi: number, step = 0.1, ph = 0): [number, number][] => {
   const out: [number, number][] = [];
   let k = ph;
-  for (let t = t0; t < t1; t += step, k++) out.push([t, k % 2 ? hi : lo], [t + step - 0.004, k % 2 ? hi : lo]);
+  for (let t = t0; t < t1; t += step, k++) out.push([t, k % 2 ? hi : lo], [Math.min(t + step - 0.004, t1), k % 2 ? hi : lo]);
   return out;
 };
 
 const POP: [number, number][] = [[T_POP - 0.004, 0], [T_POP, 0.4], [T_POP + 0.03, 1.3], [T_POP + 0.07, 0.9], [T_POP + 0.1, 1.05], [T_POP + 0.14, 1]];
+/** Beacon and halo are carried by seeds that die at T_POP, so they are born at T_POP and live to the end. */
+const BL = END - T_POP;
 const beaconSize = (jit: number): Curve =>
-  cv(SEED, SL, [...POP, [T_POP + 0.26, 1], ...flicker(T_POP + 0.26, T_X0 - 0.02, 1 - jit, 1 + jit, 0.1, 0), ...EXIT]);
+  cv(T_POP, BL, [...POP.slice(1), [T_POP + 0.26, 1], ...flicker(T_POP + 0.26, T_X0 - 0.02, 1 - jit, 1 + jit, 0.1, 0), ...EXIT]);
+const haloSize = cv(T_POP, BL, [[T_POP, 0], [T_POP + 0.005, 1.15], [T_POP + 0.14, 1.15], [T_POP + 0.145, 1], ...EXIT]);
 
 const flagSize = cv(SEED, SL, [
   [0, 0], [0.06, 0], [0.065, 0.55], [0.1, 1], [T_POP - 0.004, 1], [T_POP, 0.9], [T_POP + 0.03, 1.14], [T_POP + 0.07, 0.96], [T_POP + 0.11, 1.03], [T_POP + 0.15, 1],
-  [0.62, 1], [0.625, 1.05], [0.68, 1.05], [0.685, 1], ...EXIT,
+  [T_POP + 0.3, 1], ...flicker(T_POP + 0.3, T_X0 - 0.02, 1, 1.07, 0.18, 0), ...EXIT,
 ]);
 
 const POST: Curve = cv(0, END, [[0, 0], [0.005, 0.4], [0.05, 1.08], [0.09, 0.97], [0.12, 1], [T_POP, 1], [T_POP + 0.03, 1.07], [T_POP + 0.08, 0.98], [T_POP + 0.12, 1], ...EXIT]);
-const BASE: Curve = cv(0, END, [[0, 0], [0.005, 0.5], [0.05, 1.1], [0.1, 1], [T_POP, 1], [T_POP + 0.03, 1.12], [T_POP + 0.1, 1], ...EXIT]);
+const BASE: Curve = cv(0, END, [[0, 0], [0.005, 0.5], [0.05, 1.1], [0.1, 1], [T_POP, 1], [T_POP + 0.03, 1.12], [T_POP + 0.1, 1], ...flicker(T_POP + 0.3, T_X0 - 0.02, 1, 1.06, 0.3, 1), ...EXIT]);
 
 const post = (id: string, top: number, len: number, wide: number): Emitter => base({ id, size: 1, sizeOverLifetime: POST, ...wedge(top, len, wide, UP) });
 
 const emitters: Emitter[] = [
   seed('halo_seed', 'anticipation', T_POP - SEED, [0, BY, 0], ['halo_out', 'halo_in']),
-  sub({ id: 'halo_out', size: 0.95, sizeOverLifetime: cv(SEED, SL, [[0, 0], [T_POP, 0], [T_POP + 0.005, 1.15], [T_POP + 0.14, 1.15], [T_POP + 0.145, 1], [T_X1, 1], [T_X1 + 0.005, 0.6], [T_X2 - 0.05, 0.6], [T_X2, 0]]), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -2 } }),
-  sub({ id: 'halo_in', size: 0.6, sizeOverLifetime: cv(SEED, SL, [[0, 0], [T_POP, 0], [T_POP + 0.005, 1.15], [T_POP + 0.14, 1.15], [T_POP + 0.145, 1], [T_X1, 1], [T_X1 + 0.005, 0.6], [T_X2 - 0.05, 0.6], [T_X2, 0]]), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -2 } }),
+  sub({ id: 'halo_out', lifetime: BL, size: 0.95, sizeOverLifetime: haloSize, render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -2 } }),
+  sub({ id: 'halo_in', lifetime: BL, size: 0.6, sizeOverLifetime: haloSize, render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -2 } }),
   // Ground: base disc (outline, body) and a ground ring that pulses out on the pop.
   base({ id: 'ground_ring', phase: 'impact', size: 0.7, lifetime: 0.34, sizeOverLifetime: [[0, 0.45], [0.3, 1.05], [1, 1.25]], render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 } }),
   base({ id: 'base_ink', sizeOverLifetime: BASE, ...flatDisc(0.62, -1) }),
@@ -155,9 +158,9 @@ const emitters: Emitter[] = [
   sub({ id: 'flag_core', size: 1, sizeOverLifetime: flagSize, ...wedge(FL * 0.8, FL * 0.55, FH * 0.3, FLAGROT) }),
   // The beacon, carried above the post: three stacked puffs.
   seed('beacon_seed', 'anticipation', T_POP - SEED, [0, BY, 0], ['b_ink', 'b_body', 'b_hi']),
-  sub({ id: 'b_ink', ...puff(0.34, 0), sizeOverLifetime: beaconSize(0.07) }),
-  sub({ id: 'b_body', ...puff(0.25, 0), sizeOverLifetime: beaconSize(0.1) }),
-  sub({ id: 'b_hi', ...puff(0.13, 0), sizeOverLifetime: beaconSize(0.14) }),
+  sub({ id: 'b_ink', lifetime: BL, ...puff(0.34, 0), sizeOverLifetime: beaconSize(0.07) }),
+  sub({ id: 'b_body', lifetime: BL, ...puff(0.25, 0), sizeOverLifetime: beaconSize(0.1) }),
+  sub({ id: 'b_hi', lifetime: BL, ...puff(0.13, 0), sizeOverLifetime: beaconSize(0.14) }),
   // The ring snaps up the post twice (second one smaller and weaker).
   base({ id: 'ring_up', phase: 'impact', size: 0.9, lifetime: 0.42, velocity: [0, 2.2, 0], bursts: [{ time: 0.02, count: 1 }], sizeOverLifetime: [[0, 0.7], [0.3, 1.05], [1, 0.8]], render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 1 } }),
   base({ id: 'ring_up2', phase: 'impact', size: 0.75, lifetime: 0.34, velocity: [0, 2.2, 0], bursts: [{ time: 0.12, count: 1 }], sizeOverLifetime: [[0, 0.7], [0.3, 1.05], [1, 0.8]], render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 1 } }),
@@ -168,27 +171,27 @@ const emitters: Emitter[] = [
   },
   // Motes (fire: embers) climb the post while it holds.
   base({ id: 'motes', phase: 'impact', size: [0.12, 0.16], lifetime: [0.7, 0.8], speed: [0.05, 0.12], maxParticles: 6, velocity: [0, 0.9, 0], rotation: [-20, 20],
-    bursts: [{ time: 0.08, count: 2 }, { time: 0.5, count: 2 }, { time: 0.85, count: 2 }], shape: { type: 'sphere', radius: 0.28 },
+    bursts: [{ time: 0.08, count: 2 }, { time: 0.4, count: 2 }, { time: 0.7, count: 2 }], shape: { type: 'sphere', radius: 0.28 },
     sizeOverLifetime: [[0, 0.2], [0.2, 1.15], [0.5, 1], [1, 0]], render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 } }),
 ];
 
 const look = (p: Palette, fire: boolean): Record<string, Gradient> => {
   const c = roles(p, fire);
   const lit = (dim: string, on: string, hot: string, t0 = T_POP) => bandsAt([[0, dim, 1], [(t0 - SEED) / SL, on, 1], [(t0 + 0.06 - SEED) / SL, hot, 1], [(t0 + 0.12 - SEED) / SL, on, 1]]);
-  const pop = (t: number) => (t - SEED) / SL;
+  const pop = (t: number) => (t - T_POP) / BL;
   const s = (id: string) => [id, bandsAt([[0, c.core, 0]])] as const;
   return {
     halo_seed: bandsAt([[0, c.core, 0]]), beacon_seed: bandsAt([[0, c.core, 0]]), flag_seed: bandsAt([[0, c.core, 0]]), spark_seed: bandsAt([[0, c.core, 0]]),
     ...Object.fromEntries([s('halo_seed')]),
-    halo_out: bandsAt([[0, c.shade, 0.16], [pop(T_POP + 0.15), c.shade, 0.1]]),
-    halo_in: bandsAt([[0, c.hi, 0.05], [pop(T_POP + 0.15), c.body, 0.03]]),
+    halo_out: bandsAt([[0, c.body, fire ? 0.4 : 0], [pop(T_POP + 0.15), c.body, fire ? 0.3 : 0]]),
+    halo_in: bandsAt([[0, c.hi, fire ? 0.3 : 0], [pop(T_POP + 0.15), c.hi, fire ? 0.22 : 0]]),
     ground_ring: bandsAt([[0, c.hi, 0.7], [0.4, c.body, 0.5], [0.7, c.body, 0.22]]),
     base_ink: bandsAt([[0, c.dimInk, 1]]),
     base: bandsAt([[0, c.dimBody, 1], [T_POP / END, c.body, 1]]),
     post_ink: bandsAt([[0, c.dimInk, 1]]),
     post: bandsAt([[0, c.dimBody, 1], [T_POP / END, c.body, 1]]),
     post_core: bandsAt([[0, c.dimBody, 1], [T_POP / END, c.core, 1], [(T_POP + 0.07) / END, c.hi, 1]]),
-    flag_ink: bandsAt([[0, c.dimInk, 1], [pop(T_POP), c.dimInk, 1]]),
+    flag_ink: bandsAt([[0, c.dimInk, 1]]),
     flag: lit(c.dimBody, c.body, c.hi),
     flag_core: lit(c.dimInk, c.hi, c.core),
     b_ink: bandsAt([[0, c.ink, 1]]),
