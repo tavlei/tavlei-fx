@@ -1,16 +1,16 @@
 // movement/wall_run, toon (earth, wind; basic): four running steps along a wall. The wall is the plane through the
 // anchor facing the camera (+z); the body runs along it toward +x, so each step lands a little further on and higher or
-// lower than the last. Each step: a near-white kick mark pops on the wall with overshoot inside a dark rim (the
-// brightest beat of the step), a capsule speed streak (dark band under a mid band) slides back along the wall behind
-// the foot, and three lobed dust puffs (dark band under a mid band) kick off the wall back and down. Flavour: earth
-// cracks the mark (a dark star) and knocks off a rock chip that hops back and drops; wind whirls a flat swirl crescent round the foot.
-// Steps fade in turn, each mark steps down band by band and shrinks to a dot, the last step's puffs go last. Basic
-// tier: small, low saturation, never over the body. Numbers are art, tuned by eye on the factory renders; none is a
-// target.
+// lower than the last. A long swoosh line (dark band under a mid band) runs along the wall under the feet with the run.
+// Each step: a near-white lobed kick mark pops alone at the contact point with overshoot inside a dark rim (the
+// brightest beat of the step); a flat crescent is kicked back behind the foot; three lobed dust puffs (dark band under
+// a mid band) burst below and behind it and fall away. Flavour: earth flicks short mid-brown crack points under the rim
+// and knocks off a rock chip that hops back and drops; wind adds a thin dark swirl line inside the crescent. Steps fade
+// in turn, each mark steps down band by band and shrinks away, the last step's puffs go last. Basic tier: low
+// saturation, never over the body. Numbers are art, tuned by eye on the factory renders; none is a target.
 //
-// Each step is one invisible carrier (`carry`) that flies to the foot and fires the step's parts there on death; the
-// puffs fly on fixed spokes, so each puff's two bands share one velocity and stay concentric. Each streak band has its
-// own carrier to its `capsule` head, so the dark band shows on every side of the mid band.
+// Each step fires three invisible carriers (`carry`): the mark at the foot, the crescent behind it, the dust below and
+// behind; the puffs fly on fixed spokes, so each puff's two bands share one velocity and stay concentric. Each swoosh
+// band has its own carrier to its `capsule` head, so the dark band shows on every side of the mid band.
 import { capsule, carry, type Vec3 } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -78,9 +78,6 @@ const SPOKES: [number, number, number, number, number][] = [
   [-0.75, -0.7, 0.9, 0.4, 0.4],
   [-0.1, -1, 0.75, 0.33, 0.32],
 ];
-/** The streak: a capsule from just behind the foot back along the wall. Width per band. */
-const STREAK_BACK = 0.15;
-const STREAK = 0.085;
 /** The run swoosh: one long capsule that runs along the wall with the feet, from the first step past the last. */
 const SWOOSH_Y = 0.58;
 const SWOOSH_LEN = 1.0;
@@ -111,7 +108,13 @@ const build = (el: El): Emitter[] => {
   return [...swoosh, ...STEPS.flatMap(([time, foot], i) => {
     const s = (id: string) => `${id}${i}`;
     const puffIds = SPOKES.flatMap((_, j) => [s(`puff${j}_back_`), s(`puff${j}_`)]);
-    const parts = [...puffIds, ...['mark_back', 'mark', 'fl_crack', 'fl_chip_back', 'fl_chip', 'swirl_back', 'swirl', 'fl_swirl'].map(s)];
+    const parts = ['mark_back', 'mark', 'fl_crack', 'fl_chip_back', 'fl_chip'].map(s);
+    const kickIds = ['swirl_back', 'swirl', 'fl_swirl'].map(s);
+    const at = (o: Vec3): Vec3 => [foot[0] + o[0], foot[1] + o[1], foot[2] + o[2]];
+    const seed = (id: string, pos: Vec3, subs: string[]) => em({
+      id: s(id), phase: 'release', lifetime: CL, size: 0.01, bursts: [{ time, count: 1 }],
+      velocity: carry(pos, CL), subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })), render: sprite('disc'),
+    });
     const puffs = SPOKES.flatMap(([dx, dy, k, life, size], j) => {
       const n = Math.hypot(dx, dy);
       const v: Vec3 = [(dx / n) * 1.25 * k - 0.45, (dy / n) * 1.25 * k - 0.2, 0.45];
@@ -122,32 +125,11 @@ const build = (el: El): Emitter[] => {
         sizeOverLifetime: PUFF_POP, render: sprite('puff', order),
       }));
     });
-    // The streak slides back along the wall behind the foot; each band gets its own carrier to its capsule head.
-    const dy = i % 2 ? 0.05 : -0.05;
-    const a: Vec3 = [foot[0] - 0.08, foot[1] + dy, 0.01];
-    const b: Vec3 = [foot[0] - 0.62, foot[1] + dy, 0.01];
-    const streaks = ([['streak_back', STREAK_BACK, back, 1], ['streak', STREAK, m3, 2]] as const).flatMap(([id, w, c, order]) => {
-      const cap = capsule(a, b, w, { drift: 1 });
-      return [
-        em({
-          id: s(`${id}_seed`), phase: 'release', lifetime: CL, size: 0.01, bursts: [{ time: time + 0.02, count: 1 }],
-          velocity: carry(cap.head, CL), subEmitters: [{ trigger: 'death', emitter: s(id) }], render: sprite('disc'),
-        }),
-        em({
-          id: s(id), sub: true, lifetime: 0.3, size: w, velocity: cap.velocity,
-          colorOverLifetime: id === 'streak' ? bandsAt([[0, c, 1], [0.4, m2, 1]]) : bandsAt([[0, c, 1]]),
-          sizeOverLifetime: [[0, 1], [0.6, 0.9], [0.85, 0.6], [1, 0.2]],
-          render: { mode: 'stretched', stretch: cap.stretch, texture: 'disc', blend: 'alpha', intensity: 1, order },
-        }),
-      ];
-    });
     return [
-      em({
-        id: s('seed'), phase: 'release', lifetime: CL, size: 0.01, bursts: [{ time, count: 1 }],
-        velocity: carry(foot, CL), subEmitters: parts.map((emitter) => ({ trigger: 'death' as const, emitter })),
-        render: sprite('disc'),
-      }),
-      ...streaks,
+      // The mark sits alone at the contact point; the kick crescent fires behind the foot, the dust below and behind.
+      seed('seed', foot, parts),
+      seed('kick_seed', at([-0.15, 0, -0.01]), kickIds),
+      seed('dust_seed', at([-0.18, -0.24, 0.02]), puffIds),
       ...puffs,
       // Core: the kick mark on the wall, a near-white lobed burst with a scale pop inside a dark rim; steps down band by band.
       em({
@@ -159,11 +141,11 @@ const build = (el: El): Emitter[] => {
         colorOverLifetime: bandsAt([[0, HOT[el], 1], [0.16, WARM[el], 1], [0.5, m3, 1], [0.78, m2, 1]]),
         sizeOverLifetime: MARK_POP, render: sprite('puff', 6),
       }),
-      // Earth: the wall cracks round the mark (dark star points poking out under the rim).
+      // Earth: short mid-brown crack points flick out under the rim, gone before the mark settles.
       em({
-        id: s('fl_crack'), sub: true, lifetime: MARK_LIFE, size: 1.0, rotation: 15 + i * 33,
-        colorOverLifetime: only(el, 'earth', bandsAt([[0, p[1], 1], [0.5, p[0], 1]])),
-        sizeOverLifetime: MARK_POP, render: sprite('star', 4),
+        id: s('fl_crack'), sub: true, lifetime: 0.2, size: 0.82, rotation: 15 + i * 33,
+        colorOverLifetime: only(el, 'earth', bandsAt([[0, m2, 1], [0.5, back, 1]])),
+        sizeOverLifetime: [[0, 0.6], [0.15, 1.3], [0.35, 1], [0.7, 0.9], [1, 0.6]], render: sprite('star', 4),
       }),
       // Earth: a rock chip knocked off the wall, hopping back and dropping (dark band under a mid band).
       ...([['fl_chip_back', 0.2, back, 3], ['fl_chip', 0.13, m2, 4]] as const).map(([id, sz, c, order]) => em({
@@ -172,19 +154,21 @@ const build = (el: El): Emitter[] => {
         colorOverLifetime: only(el, 'earth', bandsAt([[0, c, 1]])),
         sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.3, 1], [0.8, 0.9], [1, 0.4]], render: sprite('disc', order),
       })),
-      // The kick swoosh: a flat crescent whirls round the foot and opens out (dust-coloured on earth).
-      ...([['swirl_back', 0.15, back, 5], ['swirl', 0.085, m3, 6]] as const).map(([id, w, c, order]) => em({
-        id: s(id), sub: true, lifetime: 0.32, size: 1, textureSheet: FLAT, rotation3d: [90, 120 + i * 50, 0],
+      // The kick swoosh: a flat crescent kicked back behind the foot, opening out (dust-coloured on earth; a darker
+      // teal outline on wind so it holds on a light ground).
+      ...([['swirl_back', 0.17, el === 'wind' ? p[1] : back, 1], ['swirl', 0.085, m3, 2]] as const).map(([id, w, c, order]) => em({
+        id: s(id), sub: true, lifetime: 0.32, size: 1, textureSheet: FLAT, rotation3d: [90, 165 + (i % 2) * 20, 0],
+        velocity: [-0.5, 0, 0],
         colorOverLifetime: id === 'swirl' ? bandsAt([[0, c, 1], [0.4, m2, 1]]) : bandsAt([[0, c, 1]]),
         sizeOverLifetime: [[0, 0.6], [0.12, 1.2], [0.3, 1], [0.75, 1.1], [0.9, 0.8], [1, 0.3]],
         render: crescent(0.46, w, 150, order),
       })),
       // Wind: a second, thin swirl line whirls the other way inside the first.
       em({
-        id: s('fl_swirl'), sub: true, lifetime: 0.28, size: 1, textureSheet: FLAT, rotation3d: [90, 300 + i * 50, 0],
-        colorOverLifetime: only(el, 'wind', bandsAt([[0, m2, 1], [0.5, back, 1]])),
+        id: s('fl_swirl'), sub: true, lifetime: 0.28, size: 1, textureSheet: FLAT, rotation3d: [90, 175 + (i % 2) * 20, 0],
+        velocity: [-0.5, 0, 0], colorOverLifetime: only(el, 'wind', bandsAt([[0, p[1], 1]])),
         sizeOverLifetime: [[0, 0.6], [0.14, 1.2], [0.3, 1], [0.8, 1.1], [1, 0.4]],
-        render: crescent(0.38, 0.05, 120, 6),
+        render: crescent(0.3, 0.05, 120, 2),
       }),
     ];
   })];
