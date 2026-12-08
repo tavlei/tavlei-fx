@@ -1,16 +1,16 @@
 // projectile/fuse_bomb, realistic (damage; fire): a round black-powder bomb lobbed from `from` on a high arc that
-// bursts on `to`. Anticipation: the fuse is lit in the hand: a spit of sparks and a wisp of grey fuse smoke. Travel: a
+// bursts on `to`. Anticipation: the fuse is lit in the hand: a spit of sparks and a wisp of grey fuse smoke. The bomb is in the hand from the first frame. Travel: a
 // dark cast-iron ball (a cool grey sheen and a small glint kept to the light on its upper front) tumbling end over end:
 // its short cord fuse swings round it, about one and a half turns over the flight, its burning tip spitting short hot
 // sparks out along the fuse that fall away under gravity (white-hot at birth, cooling to orange and dull red), and a
 // thin thread of soot smoke (textures/procedural/smoke_plume.png on a soot ramp, small sprites, each its own frame
-// clip) left hanging on the arc, swelling and drifting. A faint heat-haze quad rides it. Impact (a powder burst): a
+// clip, over a thin continuous soot ribbon) left hanging on the arc, swelling and drifting. A faint heat-haze quad rides it. Impact (a powder burst): a
 // one-frame hot burst of uneven shards around a small core, a young fire core (procedural
 // textures/procedural/fireball_burst.png, luma to a hot ramp) that is the brightest value for two or three frames, a
 // sooty fireball behind it (same atlas, luma to a desaturated blackbody: white-yellow, orange, deep red, soot), hot
 // sparks in three uneven jets, dark iron shell fragments (faceted meshes) that arc out under gravity, land and fade,
-// embers riding the heat, a low dust skirt and a soot column (smoke_plume) that climbs and outlives the fire by
-// seconds, over a dark scorch that stays. No rings, no discs as flashes. Numbers are art, tuned by eye on the factory
+// embers riding the heat, and a soot column (smoke_plume on one dark soot ramp, each sprite playing the clip once) that
+// climbs, shears and outlives the fire by seconds. It is an air burst: no ground decal. No rings, no discs as flashes. Numbers are art, tuned by eye on the factory
 // renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import { STEP } from '../../../spec/src/bands';
@@ -48,9 +48,9 @@ const HOT: Gradient = [
 ];
 /** Plume brightness (its baked top light) -> warm soot greys, shaded undersides, lit tops. */
 const SOOT: Gradient = [
-  { t: 0, color: '#221e1b', a: 1 },
-  { t: 0.45, color: '#3c3530', a: 1 },
-  { t: 1, color: '#665d56', a: 1 },
+  { t: 0, color: '#2a2522', a: 1 },
+  { t: 0.45, color: '#4a423e', a: 1 },
+  { t: 1, color: '#847a74', a: 1 },
 ];
 /** Shell fragment mesh: a small faceted pyramid, so each chip turns a different face to the light. */
 const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, height: 0.55, segments: 5 };
@@ -62,7 +62,7 @@ const POSES = 14;
 const TRAVEL = POSES * POSE_STEPS * STEP; // 0.7
 const HIT = Math.round((ANTIC + TRAVEL) * 1e4) / 1e4;
 const T_LINGER = HIT + 0.45;
-const END = HIT + 2.55;
+const END = HIT + 2.6;
 /** Bomb body diameter (m). */
 const BODY = 0.28;
 
@@ -70,11 +70,10 @@ const look = (p: Palette): Record<string, Gradient> => {
   // Fuse sparks: white-hot at birth, cooling to orange and a dull red that still shows on a light ground.
   const spark = g([[0, '#ffffff', 1], [0.1, '#ffe8b0', 1], [0.3, '#e88a34', 1], [0.7, '#9a4014', 1], [1, '#5a220c', 0]]);
   return {
-    scorch: g([[0, '#1c1412', 0], [0.03, '#1c1412', 0.8], [0.8, '#1c1412', 0.65], [1, '#1c1412', 0]]),
     lit_smoke: w([[0, 0], [0.15, 0.55], [0.55, 0.35], [1, 0]]),
-    thread: w([[0, 0], [0.08, 0.45], [0.5, 0.3], [1, 0]]),
-    soot: w([[0, 0], [0.12, 0.85], [0.55, 0.7], [0.8, 0.3], [1, 0]]),
-    skirt: w([[0, 0], [0.12, 0.6], [0.5, 0.4], [1, 0]]),
+    thread: w([[0, 0], [0.12, 0.5], [0.5, 0.38], [1, 0]]),
+    ribbon: g([[0, '#4a423e', 0.6], [1, '#4a423e', 0.6]]),
+    soot: w([[0, 0], [0.15, 0.75], [0.6, 0.65], [0.85, 0.3], [1, 0]]),
     haze: w([[0, 0], [0.3, 0.8], [0.7, 0.8], [1, 0]]),
     lit_sparks: spark,
     fspark: spark,
@@ -99,7 +98,7 @@ L.sparks_b = L.sparks!;
 L.sparks_c = L.sparks!;
 const ELEMENTS = { fire: L };
 /** Emitters that share a look: `cord@3` takes `cord`. */
-const key = (id: string) => id.split('@')[0]!;
+const key = (id: string) => id.split('@')[0]!.replace(/_hand$/, '');
 
 /** Re-spawned every step on the projectile, so it rides the flight (screen plane, not aimed: the light stays put). */
 const ride = { phase: 'travel' as const, anchor: 'projectile' as const, loop: true, rate: 90, bursts: [], maxParticles: 6, lifetime: 0.03, speed: 0, shape: { type: 'point' as const }, space: 'local' as const };
@@ -116,29 +115,29 @@ const DRIFT = 0.01;
  * hot burning point at its tip, and short sparks spat out along it (born under the body, so only the ones past its
  * edge show, as if off the tip).
  */
-function pose(k: number, angle: number): Emitter[] {
+function pose(k: number, angle: number, phase: 'anticipation' | 'travel' = 'travel', anchor: 'source' | 'projectile' = 'projectile', steps = POSE_STEPS): Emitter[] {
   const a = (angle * Math.PI) / 180;
   const dir: Vec3 = [Math.cos(a), Math.sin(a), 0];
-  const time = k * POSE_STEPS * STEP;
-  const stepBursts = Array.from({ length: POSE_STEPS }, (_, j) => ({ time: at(time + j * STEP), count: 1 }));
+  const time = Math.max(0, k) * POSE_STEPS * STEP;
+  const stepBursts = Array.from({ length: steps }, (_, j) => ({ time: at(time + j * STEP), count: 1 }));
   const tipAt = CORD.l - 0.01;
   return [
     {
       // A stretched band keeps its head at the particle and grows back against its drift: drift toward the centre.
-      id: `cord@${k}`, phase: 'travel', anchor: 'projectile', loop: false, rate: 0, bursts: stepBursts, maxParticles: 3,
+      id: `cord@${k}`, phase, anchor, loop: false, rate: 0, bursts: stepBursts, maxParticles: 3,
       lifetime: 1.5 * STEP, speed: 0, size: CORD.w, shape: { type: 'point' }, space: 'local',
       velocity: [-dir[0] * DRIFT, -dir[1] * DRIFT, 0], colorOverLifetime: [],
       render: { mode: 'stretched', stretch: (CORD.l - CORD.w) / DRIFT, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
     },
     {
       // The burning tip: a small hot point re-spawned each step at the end of the cord.
-      id: `tip@${k}`, phase: 'travel', anchor: 'projectile', loop: false, rate: 0, bursts: stepBursts, maxParticles: 3,
+      id: `tip@${k}`, phase, anchor, loop: false, rate: 0, bursts: stepBursts, maxParticles: 3,
       lifetime: 1.5 * STEP, speed: 0, size: [0.06, 0.085], rotation: [0, 360], shape: { type: 'point' }, space: 'local',
       velocity: [dir[0] * tipAt / (0.75 * STEP), dir[1] * tipAt / (0.75 * STEP), 0], sizeOverLifetime: [[0, 0], [0.5, 1], [1, 1]], colorOverLifetime: [],
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.8, material: 'flash', order: 3 },
     },
     {
-      id: `fspark@${k}`, phase: 'travel', anchor: 'projectile', loop: false, rate: 0, maxParticles: 16,
+      id: `fspark@${k}`, phase, anchor, loop: false, rate: 0, maxParticles: 16,
       bursts: stepBursts.map((b) => ({ ...b, count: 4 })),
       lifetime: [0.12, 0.3], speed: [0.4, 1.4], size: [0.018, 0.03], shape: { type: 'sphere', radius: 0.02 },
       space: 'world', velocity: [dir[0] * 2.6, dir[1] * 2.6 + 0.3, 0], gravity: 6, colorOverLifetime: [],
@@ -158,15 +157,10 @@ const jet = (id: string, count: number, v: Vec3, spread: [number, number], life:
   render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1.25, order: 1 },
 });
 
-// Draw order: -2 the scorch; -1 the smoke (thread, skirt, column) and the haze; 1 the fuse cord and every hot streak,
+// Draw order: -1 the smoke (ribbon, thread, column) and the haze; 1 the fuse cord and every hot streak,
 // the shell fragments, the fireball; 2 the bomb body and the young core; 3 sheen, glint, fuse tip and the flash.
 const emitters: Emitter[] = [
   // ---- residue under everything ----
-  {
-    id: 'scorch', phase: 'impact', anchor: 'target', ...one(0.02), lifetime: END - HIT - 0.05, size: 1.5, rotation: [0, 360],
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.05, 1], [1, 1.05]],
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -2 },
-  },
   {
     // A wisp of fuse smoke at the hand as the fuse catches.
     id: 'lit_smoke', phase: 'anticipation', anchor: 'source', loop: false, rate: 0, bursts: [{ time: 0.03, count: 2 }], maxParticles: 3,
@@ -178,27 +172,26 @@ const emitters: Emitter[] = [
   {
     // The smoke thread left on the arc by the fuse: small soot sprites, each playing the plume clip once, swelling,
     // rising and drifting, so the thread thickens and breaks up behind the bomb instead of a row of round puffs.
-    id: 'thread', phase: 'travel', anchor: 'projectile', loop: true, rate: 170, bursts: [], maxParticles: 220,
-    lifetime: [0.9, 1.3], speed: [0.02, 0.08], size: [0.09, 0.15], rotation: [0, 360], shape: { type: 'sphere', radius: 0.03 },
-    space: 'world', velocity: [-0.15, 0.22, 0.05], noise: { strength: 0.06, frequency: 1, scrollSpeed: 0.3, octaves: 2 }, colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.4], [0.3, 1.2], [1, 2.8]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    id: 'thread', phase: 'travel', anchor: 'projectile', loop: true, rate: 130, bursts: [], maxParticles: 240,
+    lifetime: [1.4, 1.8], speed: [0.02, 0.06], size: [0.2, 0.28], rotation: [0, 360], shape: { type: 'sphere', radius: 0.03 },
+    space: 'world', velocity: [0.1, 0.22, 0], noise: { strength: 0.06, frequency: 1, scrollSpeed: 0.3, octaves: 2 }, colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.65], [0.3, 1], [1, 1.8]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
     render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
   },
   {
-    // A low dust and smoke skirt rolled out along the ground by the burst, thinning.
-    id: 'skirt', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 6, bursts: [{ time: 0.03, count: 4 }],
-    lifetime: [1.1, 1.5], speed: [0.1, 0.25], size: [0.7, 0.95], rotation: [-30, 30], shape: { type: 'sphere', radius: 0.15 },
-    space: 'world', velocity: [0, 0.12, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.35]],
-    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
-    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
+    // A thin continuous soot ribbon drawn by the fuse on the arc, under the plume sprites, so the thread never beads.
+    id: 'ribbon', phase: 'travel', anchor: 'projectile', loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time: 0, count: 1 }],
+    shape: { type: 'point' }, space: 'local', lifetime: TRAVEL + 0.5, size: 0.09, colorOverLifetime: [],
+    trail: { lifetime: 0.6 / (TRAVEL + 0.5), width: [[0, 0.5], [0.15, 1], [0.6, 1.4], [1, 0.6]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 0 }, { t: 0.1, color: '#ffffff', a: 0.8 }, { t: 0.6, color: '#ffffff', a: 0.5 }, { t: 1, color: '#ffffff', a: 0 }], minVertexDistance: 0 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
   },
   {
     // The soot column climbing out of the fireball, shearing with a light drift and outliving the fire by seconds.
-    id: 'soot', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
-    bursts: [{ time: 0.1, count: 2 }, { time: 0.25, count: 2 }, { time: 0.45, count: 1 }, { time: 0.7, count: 1 }],
-    lifetime: [1.9, 2.3], speed: [0.06, 0.2], size: [0.95, 1.25], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.18 },
-    space: 'world', velocity: [0.12, 0.5, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.55], [0.4, 1], [1, 1.35]],
-    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    id: 'soot', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
+    bursts: [{ time: 0.1, count: 3 }, { time: 0.3, count: 2 }, { time: 0.5, count: 2 }, { time: 0.75, count: 2 }],
+    lifetime: [2.0, 2.4], speed: [0.08, 0.2], size: [1.1, 1.45], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.2 },
+    space: 'world', velocity: [0.15, 0.75, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.55], [0.4, 1], [1, 1.35]],
+    textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
     render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
   },
   {
@@ -213,6 +206,12 @@ const emitters: Emitter[] = [
     velocity: [-0.6, 1.5, 0], gravity: 6, colorOverLifetime: [], sizeOverLifetime: [[0, 1], [1, 0.6]],
     render: { mode: 'stretched', stretch: 0.06, texture: 'soft_circle', blend: 'alpha', intensity: 1.3, order: 1 },
   },
+  // ---- the bomb in the hand, fuse up and back, from the first frame ----
+  ...pose(-1, 110, 'anticipation', 'source', Math.round(ANTIC / STEP)),
+  { id: 'body_hand', ...ride, phase: 'anticipation', anchor: 'source', colorOverLifetime: [], size: BODY,
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 2 } },
+  { id: 'sheen_hand', ...ride, phase: 'anticipation', anchor: 'source', size: BODY * 0.55, velocity: [1.5, 1.9, 0], colorOverLifetime: [],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 3 } },
   // ---- the tumbling fuse (under the body), its tip and its sparks ----
   ...tumble,
   // ---- the bomb: a dark iron ball, a cool sheen and a glint up front, kept to the light ----
@@ -288,13 +287,6 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, v]) => [k, { gradients: Object.fromEntries(emitters.map((e) => [e.id, v[key(e.id)]!])) }])),
   materials: {
-    // Tintable cloud (the scorch): a soft blob with warped, noise-eroded edges.
-    cloud: { nodes: [
-      { node: 'distortion', strength: 0.2, scale: 1, scroll: [0, 0] },
-      { node: 'noise', scale: 0.8, scroll: [0, 0], octaves: 3, seed: 9 },
-      { node: 'dissolve', from: 0, to: 0.3, edge: 0.3, edgeColor: '#2a221e' },
-      { node: 'soft', distance: 0.3 },
-    ] },
     // Ragged flash: a warped soft sprite, so it is never a clean disc.
     flash: { nodes: [{ node: 'distortion', strength: 0.18, scale: 1.1, scroll: [0, 0] }, { node: 'soft', distance: 0.2 }] },
     burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
@@ -305,7 +297,7 @@ export default defineEffect({
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: ELEMENTS.fire[key(e.id)]! })),
   lights: [
     { id: 'fuse', anchor: 'projectile', phase: 'travel', color: '#ffc890', intensity: [[0, 0.5], [0.25, 0.35], [0.5, 0.55], [0.75, 0.4], [1, 0.5]], range: 0.6 },
-    { id: 'blast', anchor: 'target', phase: 'impact', color: '#ffd8a0', intensity: [[0, 2.6], [0.3, 1], [1, 0]], range: 1.4 },
+    { id: 'blast', anchor: 'target', phase: 'impact', color: '#ffd8a0', intensity: [[0, 1.6], [0.3, 0.6], [1, 0]], range: 0.7 },
   ],
   feel: { shake: [{ phase: 'impact', amplitude: 0.04, frequency: 24, seconds: 0.2 }] },
 });
