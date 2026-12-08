@@ -30,15 +30,23 @@ const FLAME_SHEET = { cols: 8, rows: 8, mode: 'fps', fps: 28.981, startFrame: [0
 /** Flame clip brightness -> desaturated blackbody: soot-brown edges, red-brown, orange, pale yellow, white-yellow. */
 const BLACKBODY: Gradient = g([[0, '#2e1c14', 1], [0.12, '#62240e', 1], [0.28, '#b4542a', 1], [0.45, '#e2944c', 1], [0.62, '#fccb84', 1], [0.8, '#fff4dc', 1]]);
 /** Burst brightness -> blackbody that cools into soot: soot, red-brown, dull orange, pale yellow, white-yellow. */
-const BURST_RAMP: Gradient = g([[0, '#1c1816', 1], [0.1, '#2e2622', 1], [0.2, '#62341e', 1], [0.32, '#b0602a', 1], [0.48, '#eea458', 1], [0.65, '#fde0a4', 1], [0.85, '#fff8e8', 1]]);
+const BURST_RAMP: Gradient = g([[0, '#3a2418', 1], [0.12, '#62341e', 1], [0.22, '#b85e2c', 1], [0.36, '#e8984a', 1], [0.52, '#f8c070', 1], [0.72, '#fde0a4', 1], [0.9, '#fff8e8', 1]]);
 /** Plume brightness -> sooty warm greys, dark in the folds, lighter on the lit top. */
-const SOOT: Gradient = g([[0, '#1a1513', 1], [0.25, '#2c2420', 1], [0.5, '#4c443e', 1], [0.72, '#7a7068', 1], [0.9, '#aaa096', 1], [1, '#c4bab0', 1]]);
+const SOOT: Gradient = g([[0, '#161210', 1], [0.3, '#26201c', 1], [0.55, '#3c3530', 1], [0.75, '#5c544c', 1], [0.9, '#857b72', 1], [1, '#a0968c', 1]]);
 
 /** Impact: the fuel catches this long after the glass breaks. */
 const T = 0.12;
 
 // ---- one burning patch where a fuel drop lands (death sub emitters of `fuel`) ----
 const patch: Emitter[] = [
+  {
+    // Scorch: a small soft burn under the patch, staying to the end.
+    id: 'patch_scorch', sub: true, anchor: 'target', ...once, maxParticles: 14, lifetime: [3.9, 4.3], size: [0.7, 0.9],
+    bursts: [{ time: 0.1, count: 1 }], rotation: [0, 360], shape: { type: 'point' }, space: 'world',
+    colorOverLifetime: g([[0, '#120c0a', 0], [0.1, '#120c0a', 0.7], [0.85, '#120c0a', 0.6], [1, '#120c0a', 0]]),
+    sizeOverLifetime: [[0, 0.5], [0.1, 1], [1, 1.03]],
+    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -2 },
+  },
   {
     // Flames: a few copies of the fire clip coming and going on the patch, shorter and fewer as it burns down.
     id: 'patch_flames', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 64,
@@ -69,7 +77,7 @@ const BALL_FPS = 15;
 const ball = (id: string, time: number, life: number, size: number, v: [number, number, number], rot: number): Emitter => ({
   id, phase: 'impact', anchor: 'target', ...once, maxParticles: 1, lifetime: life, size, rotation: rot,
   bursts: [{ time, count: 1 }], shape: { type: 'point' }, space: 'world', velocity: v,
-  colorOverLifetime: white([[0, 1], [0.4, 0.95], [0.7, 0.4], [0.88, 0]]), sizeOverLifetime: [[0, 0.8], [0.25, 1], [1, 1.25]],
+  colorOverLifetime: white([[0, 1], [0.45, 0.95], [0.72, 0.4], [0.9, 0]]), sizeOverLifetime: [[0, 0.8], [0.25, 1], [1, 1.2]],
   // Starts a few frames in (the clip's first frames are a dot); the life ends before the clip does, so it never wraps.
   textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: BALL_FPS, startFrame: BALL_START },
   render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'burst' },
@@ -98,9 +106,9 @@ const emitters: Emitter[] = [
     // the late ones are smaller as the fire dies. The clip thins and breaks up at its end, so nothing pops.
     id: 'smoke', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 14, lifetime: [3.0, 3.5],
     speed: [0.05, 0.2], size: [1.3, 1.8], rotation: [-25, 25],
-    bursts: [0.15, 0.4, 0.65, 0.9, 1.15, 1.4, 1.65, 1.9, 2.15].map((time) => ({ time, count: 1 })),
+    bursts: [0.4, 0.62, 0.85, 1.1, 1.35, 1.6, 1.85, 2.1].map((time) => ({ time, count: 1 })),
     shape: { type: 'sphere', radius: 0.25 }, space: 'world', velocity: [0.2, 0.52, 0.05],
-    colorOverLifetime: white([[0, 0], [0.06, 0.95], [0.7, 0.85], [1, 0]]),
+    colorOverLifetime: white([[0, 0], [0.15, 0.95], [0.7, 0.85], [1, 0]]),
     sizeOverLifetime: [[0, 0.4], [0.35, 1], [1, 1.5]],
     textureSheet: plumeFrom(10, 3.5),
     render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
@@ -129,7 +137,7 @@ const emitters: Emitter[] = [
     // Scorch: one soft dark burn in the middle (no hard rim, no overlapping marks), laid under everything, to the end.
     id: 'scorch', phase: 'impact', anchor: 'target', ...once, maxParticles: 1, lifetime: 4.8, size: 2.8,
     bursts: [{ time: 0.02, count: 1 }], rotation: 25, shape: { type: 'point' }, space: 'world',
-    colorOverLifetime: g([[0, '#1a1210', 0], [0.08, '#1a1210', 0.7], [0.85, '#1a1210', 0.6], [1, '#1a1210', 0]]),
+    colorOverLifetime: g([[0, '#120c0a', 0], [0.08, '#120c0a', 0.85], [0.85, '#120c0a', 0.75], [1, '#120c0a', 0]]),
     sizeOverLifetime: [[0, 0.5], [0.08, 1], [1, 1.03]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -2 },
   },
@@ -179,9 +187,9 @@ const emitters: Emitter[] = [
   },
   // Fireball: the fuel vapour going up, low and wide. A big main ball climbing, a squat one rolling out to the left
   // along the ground, a smaller later one kicked to the right and toward the camera; all cool to soot and thin out.
-  ball('fireball_l', 0.01, 0.9, 1.9, [-0.8, 0.3, -0.15], 200),
-  ball('fireball_r', 0.07, 0.8, 1.5, [0.75, 0.45, 0.3], 110),
-  ball('fireball', 0, 1.15, 2.7, [0.1, 0.7, 0], 0),
+  ball('fireball_l', 0.01, 0.75, 1.9, [-0.8, 0.3, -0.15], 200),
+  ball('fireball_r', 0.07, 0.7, 1.5, [0.75, 0.45, 0.3], 110),
+  ball('fireball', 0, 0.95, 2.7, [0.1, 0.7, 0], 0),
   ...spread({
     // The main flames: the fuel in the middle burning on after the fireball, the last fire to go.
     id: 'flames', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 14,
@@ -253,7 +261,7 @@ export default defineEffect({
       { node: 'flipbook', blend: true },
       { node: 'noise', scale: 0.5, scroll: [0, 0.15], octaves: 3, seed: 31 },
       { node: 'ramp', input: 'luma', gradient: BURST_RAMP },
-      { node: 'dissolve', from: 0, to: 0.45, edge: 0.3, edgeColor: '#2e2622' },
+      { node: 'dissolve', from: 0, to: 0.45, edge: 0.3, edgeColor: '#4a2a1a' },
       { node: 'soft', distance: 0.35 },
     ] },
     // Flame clip: its brightness picks the blackbody ramp.
