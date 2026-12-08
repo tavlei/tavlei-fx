@@ -38,8 +38,12 @@ const look = (p: Palette): Record<string, Gradient> => ({
   decal_edge: bandsAt([[0, p[1], 1]]),
   decal: bandsAt([[0, p[2], 1], [0.7, p[1], 1]]),
   decal_inner: bandsAt([[0, p[3], 1]]),
+  tendrils: bandsAt([[0, p[2], 1]]),
   ring_back: bandsAt([[0, p[1], 1]]),
-  ring: bandsAt([[0, p[3], 1], [0.15, p[2], 1], [0.85, p[1], 1]]),
+  ring: bandsAt([[0, p[3], 1], [0.15, p[2], 1], [0.87, p[1], 1]]),
+  lobe_carrier: bandsAt([[0, p[2], 0]]),
+  lobe_edge: bandsAt([[0, p[1], 1]]),
+  lobe: bandsAt([[0, p[2], 1]]),
   dots: bandsAt([[0, p[2], 1]]),
   burst_rim: bandsAt([[0, p[1], 1]]),
   burst: bandsAt([[0, p[3], 1], [0.35, p[2], 1]]),
@@ -60,13 +64,26 @@ function em(o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Em
 
 const sub = { sub: true, phase: undefined } as const;
 const deathOf = (...ids: string[]) => ids.map((emitter) => ({ trigger: 'death' as const, emitter }));
-type Tex = 'disc' | 'puff' | 'flash' | 'ring_hard' | 'star';
+type Tex = 'disc' | 'puff' | 'flash' | 'ring_hard' | 'star' | 'streak';
 const sprite = (texture: Tex) => ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1 });
 const flat = (texture: Tex, order: number) => ({ mode: 'horizontal' as const, texture, blend: 'alpha' as const, intensity: 1, order });
-/** Ring size: fast out, then it keeps growing slowly until it dies (never shrinks). Its dark back band lives 0.75 of
- * the ring's life on the same curve in time, so the ring thins to one band before it goes. */
-const RING: [number, number][] = [[0, 0.25], [0.2, 0.75], [0.5, 0.92], [1, 1.1]];
-const RING_BACK: [number, number][] = [[0, 0.25], [0.267, 0.75], [0.667, 0.92], [1, 1.01]];
+/** Ring size over the main ring's life L: fast out, then it keeps growing with an ease-out until it dies (never
+ * shrinks). The ring is two concentric bands (main, dark back) on the same curve in time; `shell` cuts the
+ * curve for a band that lives `l` of the ring's `L`, so the bands drop one per frame and the ring thins before it goes. */
+const RING_L = 0.83;
+const RING: [number, number][] = [[0, 0.25], [0.15, 0.7], [0.4, 0.9], [0.7, 1.05], [1, 1.15]];
+function ringAt(t: number): number {
+  for (let i = 1; i < RING.length; i++) {
+    const [t0, v0] = RING[i - 1]!;
+    const [t1, v1] = RING[i]!;
+    if (t <= t1) return v0 + ((v1 - v0) * (t - t0)) / (t1 - t0);
+  }
+  return RING[RING.length - 1]![1];
+}
+const shell = (l: number): [number, number][] => {
+  const f = l / RING_L;
+  return [...RING.filter(([t]) => t < f).map(([t, v]): [number, number] => [t / f, v]), [1, ringAt(f)]];
+};
 const pop: [number, number][] = [[0, 0.5], [0.15, 1.2], [0.4, 1], [1, 0.3]];
 
 // Draw order: decal rays, edge and dots (-2) under the fill, its glossy lobe and the ring (-1); the burst body (1) over
@@ -75,31 +92,52 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   // Splat decal on the ground: spreads fast as the blobs land and holds. Every layer stays opaque; the rays, the dark
   // edge and the gloss shrink back under the fill and die first, then the fill alone fades in alpha steps.
   em({
-    id: 'decal_rim', phase: 'impact', lifetime: 0.8, size: 1.6, rotation: 12, bursts: [{ time: 0.08, count: 1 }],
+    id: 'decal_rim', phase: 'impact', lifetime: 0.8, size: 1.6, rotation: [0, 360], bursts: [{ time: 0.08, count: 1 }],
     sizeOverLifetime: [[0, 0.2], [0.16, 1.08], [0.3, 1], [0.7, 1.04], [1, 0.4]], render: flat('flash', -2),
   }),
   em({
-    id: 'decal_edge', phase: 'impact', lifetime: 0.92, size: 0.98, rotation: 30, bursts: [{ time: 0.08, count: 1 }],
+    id: 'decal_edge', phase: 'impact', lifetime: 0.92, size: 0.98, rotation: [0, 360], bursts: [{ time: 0.08, count: 1 }],
     sizeOverLifetime: [[0, 0.2], [0.16, 1.06], [0.3, 1], [0.7, 1.05], [1, 0.8]], render: flat('puff', -2),
   }),
   em({
-    id: 'decal', phase: 'impact', lifetime: 1.15, size: 0.85, rotation: 30, bursts: [{ time: 0.08, count: 1 }],
+    id: 'decal', phase: 'impact', lifetime: 1.15, size: 0.85, rotation: [0, 360], bursts: [{ time: 0.08, count: 1 }],
     sizeOverLifetime: [[0, 0.2], [0.12, 1.06], [0.25, 1], [0.55, 1.05], [0.75, 0.92], [1, 0]], render: flat('puff', -1),
+  }),
+  // Tendrils: four tapered paint tongues of different lengths and angles under the pool.
+  em({
+    id: 'tendrils', phase: 'impact', lifetime: [0.6, 0.72], size: [1.1, 1.75], rotation: [0, 360], maxParticles: 6,
+    bursts: [{ time: 0.08, count: 4 }], sizeOverLifetime: [[0, 0.2], [0.18, 1.08], [0.3, 1], [0.75, 0.95], [1, 0]],
+    render: flat('streak', -2),
   }),
   // Gloss: a lighter off-centre lobe on the wet paint, gone a little before the pool.
   em({
-    id: 'decal_inner', phase: 'impact', lifetime: 0.72, size: 0.4, rotation: 75, bursts: [{ time: 0.1, count: 1 }],
-    sizeOverLifetime: [[0, 0.2], [0.12, 1.1], [0.25, 1], [0.6, 0.85], [1, 0]], render: flat('puff', -1),
+    id: 'decal_inner', phase: 'impact', lifetime: 0.55, size: 0.42, rotation: [0, 360], bursts: [{ time: 0.1, count: 1 }],
+    sizeOverLifetime: [[0, 0.2], [0.15, 1.1], [0.3, 1], [0.7, 0.8], [1, 0]], render: flat('puff', -1),
   }),
-  // Ring: a flat ring with a dark outer band (its back copy, a little bigger) snaps out over the splat, keeps rolling
-  // outward, steps down a band, loses its outer band and goes before the pool.
+  // Ring: a mid band over a dark back band snaps out over the splat and keeps rolling outward; the back band goes,
+  // then the mid band steps down to dark and goes, one step per frame, before the pool.
   em({
-    id: 'ring_back', phase: 'impact', lifetime: 0.6, size: 1.62, bursts: [{ time: 0.08, count: 1 }],
-    sizeOverLifetime: RING_BACK, render: flat('ring_hard', -1),
+    id: 'ring_back', phase: 'impact', lifetime: 0.6, size: 1.58, bursts: [{ time: 0.08, count: 1 }],
+    sizeOverLifetime: shell(0.6), render: flat('ring_hard', -1),
   }),
   em({
-    id: 'ring', phase: 'impact', lifetime: 0.8, size: 1.5, bursts: [{ time: 0.08, count: 1 }],
+    id: 'ring', phase: 'impact', lifetime: RING_L, size: 1.5, bursts: [{ time: 0.08, count: 1 }],
     sizeOverLifetime: RING, render: flat('ring_hard', -1),
+  }),
+  // Lobes: invisible drops land at uneven distances and lay round paint lobes (dark edge, mid fill) that bulge the
+  // pool and break the ring into a lumpy splat edge; they shrink away before the pool.
+  em({
+    id: 'lobe_carrier', phase: 'impact', lifetime: 1, size: 0.01, speed: [1.9, 2.3], velocity: [0, 1.7, 0], gravity: 15, maxParticles: 8,
+    bursts: [{ time: 0.04, count: 6 }], shape: { type: 'sphere', radius: 0.05 },
+    collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 1 }, subEmitters: deathOf('lobe_edge', 'lobe'), render: sprite('disc'),
+  }),
+  em({
+    id: 'lobe_edge', ...sub, lifetime: 0.55, size: 0.3, maxParticles: 8,
+    sizeOverLifetime: [[0, 0.3], [0.12, 1.12], [0.25, 1], [0.7, 0.9], [1, 0]], render: flat('disc', -2),
+  }),
+  em({
+    id: 'lobe', ...sub, lifetime: 0.55, size: 0.23, maxParticles: 8,
+    sizeOverLifetime: [[0, 0.3], [0.12, 1.12], [0.25, 1], [0.7, 0.9], [1, 0]], render: flat('disc', -1),
   }),
   // Carrier: invisible, it puts the burst at the burst height.
   em({ id: 'carrier', phase: 'anticipation', lifetime: A, size: 0.01, velocity: [0, Y / A, 0], subEmitters: deathOf('burst_rim', 'burst', 'burst_heart', 'flash', 'blobs'), render: sprite('disc') }),
@@ -142,7 +180,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
 export default defineEffect({
   id: 'splash/paint',
   style: 'toon',
-  taxonomy: { role: 'splash', attach: ['point'], lifecycle: 'one_shot', intensity: 'basic', perf: 'mobile' },
+  taxonomy: { role: 'splash', attach: ['point'], lifecycle: 'one_shot', intensity: 'basic', perf: 'pc' },
   duration: 1.4,
   seed: 1,
   phases: [
