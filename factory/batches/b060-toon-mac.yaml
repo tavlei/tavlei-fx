@@ -226,8 +226,8 @@ jobs:
       id: telegraph/scatter
       style: toon
     renderedHash: c239d8aec78f8531f5495ce3e3f979bb9680fe6180c764b4226de043b1689c9c
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - telegraph/square:neutral:toon:idle
     checks:
