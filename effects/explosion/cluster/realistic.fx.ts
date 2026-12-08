@@ -27,10 +27,8 @@ const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
 const FIRE_RAMP: Gradient = g([[0, '#100a08', 1], [0.08, '#2a140e', 1], [0.16, '#6e2410', 1], [0.26, '#c64c16', 1], [0.38, '#ff8a26', 1], [0.52, '#ffc256', 1], [0.68, '#ffeaa8', 1], [0.85, '#ffffff', 1]]);
 /** Burst clip brightness -> desaturated blackbody: soot, deep red-brown, orange, pale yellow, white-yellow. */
 const BLACKBODY: Gradient = g([[0, '#1c1816', 1], [0.12, '#2e2622', 1], [0.25, '#5a3220', 1], [0.4, '#a85a26', 1], [0.58, '#e8a056', 1], [0.75, '#fce0a4', 1], [0.9, '#fff6e4', 1]]);
-/** Burst clip brightness -> dust: shadowed brown to sunlit tan (physical). */
-const DUSTBODY: Gradient = g([[0, '#2a221c', 1], [0.2, '#4a3c30', 1], [0.4, '#76604a', 1], [0.65, '#a88c6c', 1], [0.9, '#d8c0a0', 1]]);
 /** Plume brightness -> warm soot greys, a little lighter on the lit top. */
-const SOOT: Gradient = g([[0, '#1e1a18', 1], [0.45, '#3a3430', 1], [0.8, '#5a524c', 1], [1, '#6e6660', 1]]);
+const SOOT: Gradient = g([[0, '#1c1918', 1], [0.35, '#332e2b', 1], [0.6, '#4e4844', 1], [0.85, '#726a64', 1], [1, '#8e867e', 1]]);
 /** Dust bits, noise -> tan-brown dust: shadowed folds, sunlit tops. */
 const DUST_RAMP: Gradient = g([[0, '#3e3228', 1], [0.35, '#5c4a3a', 1], [0.6, '#7e6650', 1], [0.85, '#9c8266', 1], [1, '#b0967a', 1]]);
 
@@ -42,7 +40,7 @@ const BOMBLETS = [
   { x: 0.15, z: 0.7, t: 0.58, big: true },
   { x: 0.25, z: -0.85, t: 0.63, big: false },
   { x: -0.95, z: -0.8, t: 0.75, big: false },
-  { x: 1.1, z: 0.45, t: 0.88, big: true },
+  { x: 0.95, z: 0.4, t: 0.88, big: true },
 ];
 const N = BOMBLETS.length;
 const G = 9.8;
@@ -69,16 +67,17 @@ const look = (p: Palette, el: 'fire' | 'physical'): Record<string, Gradient> => 
     // Physical tints it warm, so it reads as brown dust.
     plume: fire
       ? g([[0, '#e4e0dc', 0], [0.08, '#e4e0dc', 0.9], [0.45, '#e4e0dc', 0.78], [0.8, '#e4e0dc', 0.4], [1, '#e4e0dc', 0]])
-      : g([[0, '#ffe2c2', 0], [0.08, '#ffe2c2', 0.9], [0.45, '#ffe2c2', 0.75], [0.8, '#ffe2c2', 0.38], [1, '#ffe2c2', 0]]),
+      : g([[0, '#f2e8dc', 0], [0.08, '#f2e8dc', 0.9], [0.45, '#f2e8dc', 0.75], [0.8, '#f2e8dc', 0.38], [1, '#f2e8dc', 0]]),
     soot: fire
       ? g([[0, '#a09890', 0], [0.06, '#a09890', 0.95], [0.5, '#a09890', 0.75], [1, '#a09890', 0]])
-      : g([[0, '#c0a888', 0], [0.06, '#c0a888', 0.95], [0.5, '#c0a888', 0.7], [1, '#c0a888', 0]]),
-    fireball: only(fire, g([[0, '#ffffff', 0], [0.05, '#ffffff', 1], [0.3, '#ffffff', 0.85], [0.65, '#ffffff', 0.55], [1, '#ffffff', 0]])),
+      : g([[0, '#b0a490', 0], [0.06, '#b0a490', 0.95], [0.5, '#b0a490', 0.7], [1, '#b0a490', 0]]),
     // Fireball (flipbook; the material ramps its brightness to blackbody): plays the whole burst to soot once.
     burst: only(fire, g([[0, '#ffffff', 1], [0.7, '#ffffff', 0.95], [1, '#ffffff', 0]])),
     // Physical: the same burst clip ramped to tan dust.
-    dustburst: only(!fire, g([[0, '#ffffff', 1], [0.7, '#ffffff', 0.9], [1, '#ffffff', 0]])),
-    core: only(fire, g([[0, '#ffffff', 1], [0.4, '#ffffff', 1], [0.75, '#ffffff', 0.8], [1, '#ffffff', 0]])),
+    dustburst: only(!fire, g([[0, '#ffffff', 0], [0.05, '#ffffff', 0.9], [0.4, '#ffffff', 0.7], [0.75, '#ffffff', 0.35], [1, '#ffffff', 0]])),
+    core: fire
+      ? g([[0, '#ffffff', 1], [0.4, '#ffffff', 1], [0.75, '#ffffff', 0.8], [1, '#ffffff', 0]])
+      : g([[0, '#fff4e4', 1], [0.3, '#fff0dc', 0.95], [0.7, '#f0d8b8', 0.6], [1, '#f0d8b8', 0]]),
     flash: fire ? g([[0, '#ffffff', 1], [0.4, p[4], 0.9], [1, p[3], 0]]) : g([[0, '#ffffff', 1], [0.4, p[4], 0.8], [1, p[3], 0]]),
     sparks: fire
       ? g([[0, '#ffffff', 1], [0.12, p[4], 1], [0.45, p[3], 1], [0.85, p[2], 0.9], [1, p[1], 0]])
@@ -125,49 +124,43 @@ const popLayers: Emitter[] = [
   // Smoke: each pop leaves two plume clips (born a beat apart, sizes and turns varied) that climb, shear downwind
   // (+x) and merge with the neighbours into one ragged bank; they thin and break up over seconds, never pop off.
   pop('plume', 2, {
-    lifetime: [2.5, 3.2], speed: [0.05, 0.2], size: [1.3, 1.9], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.15 },
-    velocity: [0.16, 0.5, 0], bursts: [{ time: 0.1, count: 1 }, { time: 0.32, count: 1 }],
-    sizeOverLifetime: [[0, 0.55], [0.3, 1], [1, 1.35]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    lifetime: [2.5, 3.2], speed: [0.05, 0.2], size: [1.0, 1.9], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.25 },
+    velocity: [0.1, 0.5, 0], bursts: [{ time: 0.1, count: 1 }, { time: 0.32, count: 1 }],
+    sizeOverLifetime: [[0, 0.55], [0.3, 1], [1, 1.35]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 0.85, startFrame: [0, 10] },
     render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
   }),
   // Soot: a darker, smaller plume born out of the fire first, so the bank has a dark heart under lighter billows.
   pop('soot', 1, {
-    lifetime: [1.9, 2.4], speed: [0.05, 0.15], size: [1.1, 1.4], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.1 },
+    lifetime: [1.9, 2.4], speed: [0.05, 0.15], size: [0.9, 1.5], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.1 },
     velocity: [0.12, 0.45, 0], bursts: [{ time: 0.05, count: 1 }],
-    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.3]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.3]], textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 0.85, startFrame: [0, 10] },
     render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
   }),
   // Fireball: one turbulent burst clip per pop (white-yellow heart, orange body, soot rim, rolling into smoke),
   // rising and slowing; sizes and turns vary per pop.
   pop('burst', 1, {
-    lifetime: [1.0, 1.3], speed: 0, size: [1.35, 1.75], rotation: [-18, 18], shape: { type: 'point' },
+    lifetime: [0.9, 1.15], speed: 0, size: [1.3, 1.8], rotation: [-18, 18], shape: { type: 'point' },
     velocity: [0.1, 0.85, 0], gravity: 0.7, sizeOverLifetime: [[0, 0.55], [0.2, 1], [1, 1.15]],
-    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
-    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'burst', order: 0 },
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 0.6 },
+    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1.2, material: 'burst', order: 0 },
   }),
-  // Physical: the same clip as a tan dust blast, two per pop, punched up and out.
-  pop('dustburst', 2, {
-    lifetime: [1.0, 1.4], speed: [0.2, 0.6], size: [1.1, 1.5], rotation: [-30, 30], shape: { type: 'sphere', radius: 0.12 },
-    velocity: [0.1, 0.7, 0], gravity: 0.6, sizeOverLifetime: [[0, 0.5], [0.2, 1], [1, 1.2]],
-    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
-    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'dustburst', order: 0 },
+  // Physical: a tan dust blast of soft, warped, noise-ramped dust bits (shadowed folds, lit curls) punched up and out;
+  // depth-faded, no cut-out edges.
+  pop('dustburst', 6, {
+    lifetime: [0.9, 1.4], speed: [0.35, 0.9], size: [0.55, 0.9], rotation: [0, 360], shape: { type: 'sphere', radius: 0.15 },
+    velocity: [0.08, 0.75, 0], gravity: 0.5, bursts: [{ time: 0, count: 4 }, { time: 0.04, count: 2 }],
+    sizeOverLifetime: [[0, 0.4], [0.15, 1], [1, 1.4]], render: bit('soft_circle', 'dust', 0),
   }),
   // Second lobe: only the bigger bomblets throw a smaller, upturned burst up and to the side a beat later.
   { ...pop('burst_b', 1, {
     lifetime: [0.8, 1.0], speed: 0, size: [0.85, 1.05], rotation: [150, 210], shape: { type: 'point' },
     velocity: [0.7, 1.5, 0.2], gravity: 1.2, bursts: [{ time: 0.05, count: 1 }], sizeOverLifetime: [[0, 0.5], [0.25, 1], [1, 1.15]],
-    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
-    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'burst', order: 0 },
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 0.6 },
+    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1.2, material: 'burst', order: 0 },
   }), maxParticles: 4 },
-  // Flame bits: a few warped, noise-eroded hot bits inside each burst for its first half second, so the fireball
-  // burns bright and lumpy before the clip rolls into smoke (dense middles white-yellow, rims soot).
-  pop('fireball', 3, {
-    lifetime: [0.35, 0.6], speed: [0.2, 0.6], size: [0.7, 0.95], rotation: [0, 360], shape: { type: 'sphere', radius: 0.12 },
-    velocity: [0.05, 0.8, 0], gravity: -0.4, sizeOverLifetime: [[0, 0.55], [0.15, 1], [1, 1.25]], render: bit('soft_circle', 'fire', 0),
-  }),
-  // Hot knots: small dense white-yellow bits inside each fireball, dying first.
+  // Hot knots: small dense white-yellow bits inside each fireball (a warm-white dust flash for physical), dying first.
   pop('core', 2, {
-    lifetime: [0.22, 0.4], speed: [0.2, 0.6], size: [0.5, 0.7], rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 },
+    lifetime: [0.15, 0.3], speed: [0.2, 0.5], size: [0.38, 0.55], rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 },
     velocity: [0, 0.7, 0], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 0.7]], render: bit('soft_circle', 'fire', 1),
   }),
   // Flash: two or three small noise-broken white-hot shards for a frame or two, not a disc.
@@ -176,8 +169,8 @@ const popLayers: Emitter[] = [
     velocity: [0, 0.6, 0], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.9]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.7, material: 'flash', order: 1 },
   }),
-  jet('sparks', 9, [0.6, 2.8, 0.3], [1.6, 3.4]),
-  jet('sparks_b', 6, [-1.4, 1.0, -0.6], [1.2, 2.6]),
+  jet('sparks', 9, [0.4, 2.8, 0.3], [1.3, 2.7]),
+  jet('sparks_b', 6, [-0.6, 1.0, -0.9], [1.0, 2.2]),
   // Debris: angular rock chips (a random cell each) thrown up at about 45 degrees, falling, bouncing once and settling.
   pop('debris', 6, {
     lifetime: [0.9, 1.3], speed: [1.4, 2.8], size: [0.05, 0.09], rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 },
@@ -187,8 +180,8 @@ const popLayers: Emitter[] = [
   }),
   // Embers: glowing flecks riding the heat up into the smoke and cooling.
   pop('embers', 3, {
-    lifetime: [1.0, 1.6], speed: [0.4, 1.0], size: [0.02, 0.032], shape: { type: 'sphere', radius: 0.3 },
-    velocity: [0.25, 0.9, 0], noise: { strength: 0.4, frequency: 1.5, scrollSpeed: 0.5, octaves: 2 }, bursts: [{ time: 0.06, count: 3 }],
+    lifetime: [1.0, 1.6], speed: [0.2, 0.6], size: [0.02, 0.032], shape: { type: 'sphere', radius: 0.3 },
+    velocity: [0.08, 0.9, 0], noise: { strength: 0.4, frequency: 1.5, scrollSpeed: 0.5, octaves: 2 }, bursts: [{ time: 0.06, count: 3 }],
     render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'additive', intensity: 1.6, order: 1 },
   }),
 ];
@@ -268,13 +261,23 @@ export default defineEffect({
       { node: 'soft', distance: 0.3 },
     ] },
     burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
-    dustburst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUSTBODY }, { node: 'soft', distance: 0.3 }] },
-    plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.5 }] },
+    // Plume: the clip's top-lit brightness picks soot greys (dark undersides, light crowns); noise erodes the edges as it
+    // thins so neighbouring plumes tear into one bank instead of stamped puffs.
+    plume: { nodes: [
+      { node: 'flipbook', blend: true },
+      { node: 'distortion', strength: 0.05, scale: 0.6, scroll: [0.03, 0.08] },
+      { node: 'noise', scale: 0.35, scroll: [0.02, 0.05], octaves: 3, seed: 13 },
+      { node: 'ramp', input: 'luma', gradient: SOOT },
+      { node: 'dissolve', from: 0, to: 0.35, edge: 0.3, edgeColor: '#3a3430' },
+      { node: 'soft', distance: 0.5 },
+    ] },
+    // Dust bits: the shipped cannonball cloud (strong warp, fine 3-octave noise eroding the edges), ramped on the noise
+    // to shadowed folds and lit tan curls.
     dust: { nodes: [
-      { node: 'distortion', strength: 0.08, scale: 0.55, scroll: [0.03, 0.08] },
-      { node: 'noise', scale: 0.3, scroll: [0.02, 0.04], octaves: 2, seed: 19 },
+      { node: 'distortion', strength: 0.12, scale: 0.8, scroll: [0.03, 0.1] },
+      { node: 'noise', scale: 0.6, scroll: [0.02, 0.05], octaves: 3, seed: 19 },
       { node: 'ramp', input: 'mask', gradient: DUST_RAMP },
-      { node: 'dissolve', from: 0, to: 0.3, edge: 0.3, edgeColor: '#5c4a3a' },
+      { node: 'dissolve', from: 0.02, to: 0.22, edge: 0.35, edgeColor: '#9c8266' },
       { node: 'soft', distance: 0.4 },
     ] },
     // Scorch: a dark burn whose rim is eaten by noise into an irregular blot.
