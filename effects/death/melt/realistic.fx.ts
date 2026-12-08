@@ -26,8 +26,8 @@ const POOL = { file: 'textures/procedural/zone_puddle_pool.png' } as const;
 const BUBBLE = { file: 'textures/procedural/zone_bubble.png' } as const;
 
 /** Plume brightness -> warm soot greys (fire, the meteor's SOOT) or dark sickly green gas (poison). */
-const SOOT: Gradient = g([[0, '#221e1c', 1], [0.55, '#3c3632', 1], [0.85, '#58504a', 1], [1, '#6e665e', 1]]);
-const GAS: Gradient = g([[0, '#1a2410', 1], [0.55, '#34482a', 1], [0.85, '#4e6438', 1], [1, '#667a46', 1]]);
+const SOOT: Gradient = g([[0, '#141110', 1], [0.6, '#262120', 1], [0.8, '#443c38', 1], [0.93, '#6a615a', 1], [1, '#8a8078', 1]]);
+const GAS: Gradient = g([[0, '#10160a', 1], [0.6, '#222e18', 1], [0.8, '#3a4a2a', 1], [0.93, '#5a6c40', 1], [1, '#788a56', 1]]);
 
 // Timing (s).
 const T_IMPACT = 0.3;
@@ -39,13 +39,13 @@ const END = 3.6;
 type Look = { crust: string; crustHot: string; seam: [string, string, string]; poolHot: string; poolMid: string; poolCool: string; glow: string; drip: [string, string, string] };
 const LOOKS: Record<El, Look> = {
   fire: {
-    crust: '#4e403a', crustHot: '#34241e', seam: ['#f0a050', '#c4501a', '#6a1c0a'],
-    poolHot: '#c87a40', poolMid: '#5e2814', poolCool: '#2a1c18', glow: '#c8501a',
+    crust: '#4e403a', crustHot: '#34241e', seam: ['#fff2c8', '#ffb23a', '#a3200c'],
+    poolHot: '#f0a050', poolMid: '#8a2a10', poolCool: '#2a1c18', glow: '#c8501a',
     drip: ['#ffdc9a', '#d86a24', '#4a2418'],
   },
   poison: {
-    crust: '#444a3a', crustHot: '#2e3a24', seam: ['#b8dc5a', '#6e9e24', '#2e5010'],
-    poolHot: '#a8c458', poolMid: '#4e6a22', poolCool: '#26321a', glow: '#6a9a22',
+    crust: '#444a3a', crustHot: '#2e3a24', seam: ['#f4fcc8', '#b4e040', '#3f6a14'],
+    poolHot: '#c4e060', poolMid: '#4e6a22', poolCool: '#26321a', glow: '#6a9a22',
     drip: ['#e2f29a', '#8cb42e', '#2e4418'],
   },
 };
@@ -82,29 +82,37 @@ const DRIPS: [number, number, number, number][] = [
 const build = (el: El): Emitter[] => {
   const L = LOOKS[el];
   const fire = el === 'fire';
-  const pool = g([[0, L.poolHot, 0], [0.06, L.poolHot, 0.95], [0.25, L.poolMid, 0.92], [0.6, L.poolCool, 0.88], [1, L.poolCool, 0]]);
+  // Hot at the melt peak, cooling through red to a dark residue that stays to the end.
+  const pool = g([[0, L.poolHot, 0], [0.04, L.poolHot, 0.95], [0.18, L.poolHot, 0.95], [0.35, L.poolMid, 0.92], [0.6, L.poolCool, 0.88], [1, L.poolCool, 0.7]]);
   return [
     // ---- ground: a faint stain, the hot under-glow, the pool ----
     em({
-      id: 'stain', phase: 'impact', lifetime: END - T_IMPACT - 0.02, size: 1.5, rotation: 35, bursts: [{ time: 0.1, count: 1 }],
+      id: 'stain', phase: 'impact', lifetime: END - T_IMPACT - 0.02, size: 1.9, rotation: 35, bursts: [{ time: 0.1, count: 1 }],
       colorOverLifetime: fire
-        ? g([[0, '#1c1412', 0], [0.2, '#1c1412', 0.35], [0.75, '#1c1412', 0.25], [1, '#1c1412', 0]])
-        : g([[0, '#1a2210', 0], [0.2, '#1a2210', 0.32], [0.75, '#1a2210', 0.22], [1, '#1a2210', 0]]),
+        ? g([[0, '#1c1412', 0], [0.2, '#1c1412', 0.5], [1, '#1c1412', 0.5]])
+        : g([[0, '#1a2210', 0], [0.2, '#1a2210', 0.45], [1, '#1a2210', 0.45]]),
       sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 0.85]],
       render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'stain', order: -3 },
     }),
     em({
-      id: 'pool', phase: 'impact', lifetime: 2.55, size: 1.35, rotation: 25, bursts: [{ time: 0.02, count: 1 }],
+      id: 'pool', phase: 'impact', lifetime: END - T_IMPACT - 0.03, size: 1.6, rotation: 25, bursts: [{ time: 0.02, count: 1 }],
       colorOverLifetime: pool,
-      sizeOverLifetime: [[0, 0.2], [0.35, 0.95], [0.55, 1], [1, 0.15]],
+      sizeOverLifetime: [[0, 0.2], [0.3, 0.95], [0.45, 1], [1, 0.8]],
       render: { mode: 'horizontal', texture: POOL, blend: 'alpha', intensity: 1, material: 'liquid', order: -2 },
     }),
     em({
-      id: 'pool_b', phase: 'impact', lifetime: 2.1, size: 0.95, rotation: 140, bursts: [{ time: 0.35, count: 1 }],
-      velocity: [0.12, 0, 0.1],
+      id: 'pool_b', phase: 'impact', lifetime: END - T_IMPACT - 0.38, size: 1.0, rotation: 140, bursts: [{ time: 0.35, count: 1 }],
+      velocity: [0.1, 0, 0.08],
       colorOverLifetime: pool,
-      sizeOverLifetime: [[0, 0.2], [0.35, 1], [1, 0.1]],
+      sizeOverLifetime: [[0, 0.2], [0.3, 1], [1, 0.75]],
       render: { mode: 'horizontal', texture: POOL, blend: 'alpha', intensity: 1, material: 'liquid', order: -2 },
+    }),
+    // The white-hot core of the melt at the feet: two or three frames near white, then orange and gone.
+    em({
+      id: 'pool_core', phase: 'anticipation', lifetime: 0.85, size: 0.5, rotation: 60, bursts: [{ time: 0.2, count: 1 }],
+      colorOverLifetime: g([[0, L.seam[0], 0], [0.1, L.seam[0], 0.95], [0.4, L.seam[0], 0.85], [0.65, L.seam[1], 0.6], [1, L.seam[2], 0]]),
+      sizeOverLifetime: [[0, 0.4], [0.35, 1], [1, 1.2]],
+      render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.1, material: 'glow', order: -1 },
     }),
     em({
       id: 'underglow', phase: 'anticipation', lifetime: 2.4, size: 1.3, rotation: 10, bursts: [{ time: 0.1, count: 1 }],
@@ -115,11 +123,11 @@ const build = (el: El): Emitter[] => {
     // ---- plume (fire soot / poison gas): few large pre-lit sprites, staggered, growing and shearing downwind ----
     ...(['soot', 'gas', 'soot_late', 'gas_late'] as const).map((id) => em({
       id, phase: id.endsWith('late') ? 'linger' : 'impact', maxParticles: 8,
-      bursts: id.endsWith('late') ? [{ time: 0.15, count: 1 }, { time: 0.7, count: 1 }] : [{ time: 0.05, count: 2 }, { time: 0.45, count: 1 }, { time: 0.85, count: 1 }],
-      lifetime: [1.7, 2.0], speed: [0.05, 0.15], size: [1.1, 1.45], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.3 },
+      bursts: id.endsWith('late') ? [{ time: 0.2, count: 1 }, { time: 0.75, count: 1 }] : [{ time: 0.05, count: 1 }, { time: 0.4, count: 1 }, { time: 0.8, count: 1 }],
+      lifetime: [1.8, 2.1], speed: [0.05, 0.15], size: [1.5, 1.9], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.3 },
       velocity: [0.3, 0.78, 0.04], noise: { strength: 0.18, frequency: 0.6, scrollSpeed: 0.3, octaves: 2 },
       colorOverLifetime: only(id.startsWith(fire ? 'soot' : 'gas'), w([[0, 0], [0.25, 0.62], [0.55, 0.55], [0.85, 0.2], [1, 0]])),
-      sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
+      sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.5]],
       textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
       render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: id.startsWith('soot') ? 'plume' : 'gas', order: -1 },
     })),
@@ -207,13 +215,8 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: { fire: { gradients: grads('fire') }, poison: { gradients: grads('poison') } },
   materials: {
-    // The body crust: warped, softly eroding edges that eat in as it melts.
-    crust: { nodes: [
-      { node: 'distortion', strength: 0.12, scale: 1.2, scroll: [0, -0.25] },
-      { node: 'noise', scale: 0.9, scroll: [0, -0.15], octaves: 3, seed: 9 },
-      { node: 'dissolve', from: 0, to: 0.45, edge: 0.3, edgeColor: '#241c18' },
-      { node: 'soft', distance: 0.2 },
-    ] },
+    // The body crust: soft overlapping parts, gently warped and running downward (no hard eroded cut).
+    crust: { nodes: [{ node: 'distortion', strength: 0.06, scale: 1.2, scroll: [0, -0.25] }, { node: 'soft', distance: 0.2 }] },
     // Hot seams: the noise cut into thin glowing patches that run downward.
     seams: { nodes: [
       { node: 'distortion', strength: 0.1, scale: 1.4, scroll: [0, -0.4] },
@@ -221,9 +224,9 @@ export default defineEffect({
       { node: 'dissolve', from: 0.42, to: 0.58, edge: 0.2, edgeColor: '#000000' },
     ] },
     // The pool sheet: ripples wobble and the edge creeps.
-    liquid: { nodes: [{ node: 'distortion', strength: 0.03, scale: 2.4, scroll: [0.03, 0.045] }, { node: 'soft', distance: 0.2 }] },
+    liquid: { nodes: [{ node: 'distortion', strength: 0.03, scale: 2.4, scroll: [0.03, 0.045] }] },
     // The stain: a soft, warped smudge (no hard eroded edge).
-    stain: { nodes: [{ node: 'distortion', strength: 0.25, scale: 1.3, scroll: [0, 0] }, { node: 'soft', distance: 0.2 }] },
+    stain: { nodes: [{ node: 'distortion', strength: 0.25, scale: 1.3, scroll: [0, 0] }] },
     glow: { nodes: [
       { node: 'distortion', strength: 0.2, scale: 1.1, scroll: [0, 0.15] },
       { node: 'noise', scale: 0.8, scroll: [0, 0.1], octaves: 3, seed: 3 },
