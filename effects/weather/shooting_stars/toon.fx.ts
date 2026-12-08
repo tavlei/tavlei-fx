@@ -2,9 +2,9 @@
 // from time to time. Neutral has no hue, so the effect brings its own: a gold meteor with an orange accent, deep-blue
 // outline bands, cool dim-blue sky stars. Behind it all, a sparse field of small four-point stars pops in, twinkles
 // once and shrinks away (pale-blue near stars over a dark-blue backing star, dimmer far stars). Every so often an
-// unseen carrier picks a spot in the upper part of the view and fires one shooting star there: a gold four-point star
-// pops on the head past full size and settles; the cream head (the brightest value) with its own scale pop races
-// down-left on a tapered ribbon tail (gold near the head, orange behind, a band darker as it burns out), all inside a
+// unseen carrier picks a spot in the upper part of the view and fires one shooting star there: the head (gold round a
+// cream core, the brightest value) pops past full size alone and settles, then races
+// down-left on a tapered ribbon tail (gold near the head, orange behind; it steps thinner and is gone, then the head flares and steps out), all inside a
 // wide deep-blue outline band, and three small gold glints (each over a blue backing star) fall off the tail, blink and
 // go out one after another after the head is gone. Small and sparse, so it never hides gameplay (idle).
 // Intro: the sky lights up, a first star falls. Loop: rates whose count per loop period is a whole number, every star
@@ -40,7 +40,7 @@ const FLIGHT = 0.75;
 /** Carrier: from a disc round the source it flies up and right, so stars light in the upper part of the view. */
 const CARRIER_LIFE = 0.1;
 const LIFT = carry([0.6, 1.15, 0], CARRIER_LIFE);
-const STAR_SUBS = ['pop_back', 'tail_back', 'head_back', 'glint_a_back', 'glint_b_back', 'glint_c_back', 'tail', 'glint_a', 'glint_b', 'glint_c', 'pop', 'head']
+const STAR_SUBS = ['tail_back', 'head_back', 'glint_a_back', 'glint_b_back', 'glint_c_back', 'tail', 'glint_a', 'glint_b', 'glint_c', 'head', 'core']
   .map((emitter) => ({ trigger: 'death' as const, emitter }));
 
 const one = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
@@ -51,16 +51,15 @@ const sprite = (texture: 'disc' | 'star' | 'ring_hard', order?: number) =>
   ({ mode: 'billboard' as const, texture, blend: 'alpha' as const, intensity: 1, ...(order ? { order } : {}) });
 /** Tail ribbon: thick behind the head, tapering to a point; gold near the head, then orange. */
 const TAIL_RIBBON: Emitter['trail'] = {
-  lifetime: 0.5, width: [[0, 1], [0.3, 0.75], [1, 0.05]], minVertexDistance: 0,
-  colorOverTrail: bandsAt([[0, G[3], 1], [0.18, G[2], 1], [0.55, ORANGE, 1]]),
+  lifetime: 0.5, width: [[0, 1], [0.4, 0.85], [1, 0.15]], minVertexDistance: 0,
+  colorOverTrail: bandsAt([[0, G[3], 1], [0.3, G[2], 1], [0.65, ORANGE, 1]]),
 };
 
-/** Spawn star pop: from small past full size, settles, shrinks away. */
-const POP: Curve = [[0, 0.4], [0.3, 1.4], [0.55, 1], [1, 0]];
-/** Head: pops past full size as it lights, holds, flares a little and is gone. */
-const HEAD: Curve = [[0, 0.4], [0.12, 1.4], [0.3, 1], [0.8, 1], [0.88, 1.15], [1, 0]];
+/** Head: pops past full size as it lights and settles, holds, flares as the tail goes, then steps down and is gone
+ * (no tiny leftover dot). */
+const HEAD: Curve = [[0, 0.4], [0.12, 1.4], [0.3, 1], [0.84, 1], [0.86, 1.3], [0.9, 1.3], [0.91, 0.6], [0.95, 0.6], [0.951, 0], [1, 0]];
 /** Tail width: opens with the head, then tapers away as the star burns out (the tail thins before the head goes). */
-const TAIL: Curve = [[0, 0.6], [0.1, 1.15], [0.22, 1], [0.6, 0.85], [0.92, 0], [1, 0]];
+const TAIL: Curve = [[0, 0.8], [0.18, 0.8], [0.22, 1.12], [0.32, 1], [0.76, 1], [0.77, 0.6], [0.85, 0.6], [0.851, 0], [1, 0]];
 /** A glint shed off the tail: hidden until the tail passes it, pops in, blinks once, shrinks away. */
 const GLINT: Curve = [[0, 0], [0.28, 0], [0.33, 1.4], [0.42, 1], [0.58, 1], [0.62, 0.4], [0.68, 1], [0.85, 0.85], [1, 0]];
 
@@ -121,7 +120,7 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'neutral',
   elements: { neutral: { gradients: {} } },
-  // Draw order: order 0 holds the sky and the dark outline bands; order 1 the bright tail, glints, pop and head on
+  // Draw order: order 0 holds the sky and the dark outline bands; order 1 the bright tail, glints and head on
   // top. Rates x 4 s loop period are whole numbers.
   emitters: [
     ...sky('stars_far', [0.05, 0.065], SKY[1], 6),
@@ -131,16 +130,10 @@ export default defineEffect({
     nearStar('star', 0.07, SKY[2], 1),
     carrier('spawn_in', 'intro', 0, [{ time: 0.05, count: 1 }]),
     carrier('spawn', 'loop', 1.5, []),
-    // Where a star lights: a four-point star pops on the head (gold over a deep-blue band), past full size, settles
-    // and is gone in a few frames; it rides with the head.
-    one({
-      id: 'pop_back', lifetime: 0.24, size: 0.34, velocity: V, rotation: [0, 0],
-      colorOverLifetime: bandsAt([[0, B[1], 1]]), sizeOverLifetime: POP, render: sprite('star'),
-    }),
     // Deep-blue outline band round the tail and the head: wide, so the star reads as a filled shape on light ground.
     one({
-      id: 'tail_back', lifetime: FLIGHT, size: 0.19, velocity: V, trail: { ...TAIL_RIBBON, colorOverTrail: bandsAt([[0, '#ffffff', 1]]) },
-      colorOverLifetime: bandsAt([[0, B[1], 0], [0.04, B[1], 1]]), sizeOverLifetime: TAIL, render: sprite('disc'),
+      id: 'tail_back', lifetime: FLIGHT, size: 0.21, velocity: V, trail: { ...TAIL_RIBBON, colorOverTrail: bandsAt([[0, '#ffffff', 1]]) },
+      colorOverLifetime: bandsAt([[0, B[1], 0], [0.18, B[1], 1]]), sizeOverLifetime: TAIL, render: sprite('disc'),
     }),
     one({
       id: 'head_back', lifetime: FLIGHT, size: 0.2, velocity: V,
@@ -148,21 +141,21 @@ export default defineEffect({
     }),
     // The tail: gold behind the head, orange further back (colours carried by the ribbon), a band darker as it burns out.
     one({
-      id: 'tail', lifetime: FLIGHT, size: 0.11, velocity: V, trail: TAIL_RIBBON,
-      colorOverLifetime: bandsAt([[0, '#ffffff', 0], [0.04, '#ffffff', 1], [0.62, '#d2c2b4', 1]]), sizeOverLifetime: TAIL, render: sprite('disc', 1),
+      id: 'tail', lifetime: FLIGHT, size: 0.13, velocity: V, trail: TAIL_RIBBON,
+      colorOverLifetime: bandsAt([[0, '#ffffff', 0], [0.18, '#ffffff', 1], [0.77, '#e6d8c8', 1]]), sizeOverLifetime: TAIL, render: sprite('disc', 1),
     }),
     // Glints shed off the tail at three points along it; they go out one after another.
     ...glint('glint_a', 0.3, 1.28, 10),
     ...glint('glint_b', 0.5, 1.1, 40),
     ...glint('glint_c', 0.7, 0.96, 70),
+    // The head: a gold disc round a cream core (the brightest value of the effect), so it reads filled on light ground.
     one({
-      id: 'pop', lifetime: 0.24, size: 0.25, velocity: V, rotation: [0, 0],
-      colorOverLifetime: bandsAt([[0, G[3], 1], [0.5, G[2], 1]]), sizeOverLifetime: POP, render: sprite('star', 1),
+      id: 'head', lifetime: FLIGHT, size: 0.125, velocity: V,
+      colorOverLifetime: bandsAt([[0, G[3], 1]]), sizeOverLifetime: HEAD, render: sprite('disc', 1),
     }),
-    // The head: warm cream, the brightest value of the effect.
     one({
-      id: 'head', lifetime: FLIGHT, size: 0.115, velocity: V,
-      colorOverLifetime: bandsAt([[0, G[4], 1], [0.82, G[3], 1]]), sizeOverLifetime: HEAD, render: sprite('disc', 1),
+      id: 'core', lifetime: FLIGHT, size: 0.07, velocity: V,
+      colorOverLifetime: bandsAt([[0, G[4], 1]]), sizeOverLifetime: HEAD, render: sprite('disc', 1),
     }),
   ],
 });

@@ -461,10 +461,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "pop_back",
-          "trigger": "death"
-        },
-        {
           "emitter": "tail_back",
           "trigger": "death"
         },
@@ -501,11 +497,11 @@
           "trigger": "death"
         },
         {
-          "emitter": "pop",
+          "emitter": "head",
           "trigger": "death"
         },
         {
-          "emitter": "head",
+          "emitter": "core",
           "trigger": "death"
         }
       ],
@@ -551,10 +547,6 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "pop_back",
-          "trigger": "death"
-        },
-        {
           "emitter": "tail_back",
           "trigger": "death"
         },
@@ -591,11 +583,11 @@
           "trigger": "death"
         },
         {
-          "emitter": "pop",
+          "emitter": "head",
           "trigger": "death"
         },
         {
-          "emitter": "head",
+          "emitter": "core",
           "trigger": "death"
         }
       ],
@@ -615,72 +607,6 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 1,
-          "color": "#1f2c66",
-          "t": 0
-        },
-        {
-          "a": 1,
-          "color": "#1f2c66",
-          "t": 1
-        }
-      ],
-      "id": "pop_back",
-      "lifetime": 0.24,
-      "loop": false,
-      "maxParticles": 8,
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "billboard",
-        "texture": "star"
-      },
-      "rotation": [
-        0,
-        0
-      ],
-      "shape": {
-        "type": "point"
-      },
-      "size": 0.34,
-      "sizeOverLifetime": [
-        [
-          0,
-          0.4
-        ],
-        [
-          0.3,
-          1.4
-        ],
-        [
-          0.55,
-          1
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "space": "world",
-      "speed": 0,
-      "sub": true,
-      "velocity": [
-        -2.1,
-        -0.85,
-        0
-      ]
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
           "a": 0,
           "color": "#1f2c66",
           "t": 0
@@ -688,12 +614,12 @@
         {
           "a": 0,
           "color": "#1f2c66",
-          "t": 0.04
+          "t": 0.18
         },
         {
           "a": 1,
           "color": "#1f2c66",
-          "t": 0.04
+          "t": 0.18
         },
         {
           "a": 1,
@@ -715,26 +641,38 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.19,
+      "size": 0.21,
       "sizeOverLifetime": [
         [
           0,
-          0.6
+          0.8
         ],
         [
-          0.1,
-          1.15
+          0.18,
+          0.8
         ],
         [
           0.22,
+          1.12
+        ],
+        [
+          0.32,
           1
         ],
         [
-          0.6,
-          0.85
+          0.76,
+          1
         ],
         [
-          0.92,
+          0.77,
+          0.6
+        ],
+        [
+          0.85,
+          0.6
+        ],
+        [
+          0.851,
           0
         ],
         [
@@ -766,12 +704,12 @@
             1
           ],
           [
-            0.3,
-            0.75
+            0.4,
+            0.85
           ],
           [
             1,
-            0.05
+            0.15
           ]
         ]
       },
@@ -830,12 +768,28 @@
           1
         ],
         [
-          0.8,
+          0.84,
           1
         ],
         [
-          0.88,
-          1.15
+          0.86,
+          1.3
+        ],
+        [
+          0.9,
+          1.3
+        ],
+        [
+          0.91,
+          0.6
+        ],
+        [
+          0.95,
+          0.6
+        ],
+        [
+          0.951,
+          0
         ],
         [
           1,
@@ -868,26 +822,26 @@
         {
           "a": 0,
           "color": "#ffffff",
-          "t": 0.04
+          "t": 0.18
         },
         {
           "a": 1,
           "color": "#ffffff",
-          "t": 0.04
+          "t": 0.18
         },
         {
           "a": 1,
           "color": "#ffffff",
-          "t": 0.62
+          "t": 0.77
         },
         {
           "a": 1,
-          "color": "#d2c2b4",
-          "t": 0.62
+          "color": "#e6d8c8",
+          "t": 0.77
         },
         {
           "a": 1,
-          "color": "#d2c2b4",
+          "color": "#e6d8c8",
           "t": 1
         }
       ],
@@ -906,26 +860,38 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.11,
+      "size": 0.13,
       "sizeOverLifetime": [
         [
           0,
-          0.6
+          0.8
         ],
         [
-          0.1,
-          1.15
+          0.18,
+          0.8
         ],
         [
           0.22,
+          1.12
+        ],
+        [
+          0.32,
           1
         ],
         [
-          0.6,
-          0.85
+          0.76,
+          1
         ],
         [
-          0.92,
+          0.77,
+          0.6
+        ],
+        [
+          0.85,
+          0.6
+        ],
+        [
+          0.851,
           0
         ],
         [
@@ -946,22 +912,22 @@
           {
             "a": 1,
             "color": "#ffe07a",
-            "t": 0.18
+            "t": 0.3
           },
           {
             "a": 1,
             "color": "#ffb02e",
-            "t": 0.18
+            "t": 0.3
           },
           {
             "a": 1,
             "color": "#ffb02e",
-            "t": 0.55
+            "t": 0.65
           },
           {
             "a": 1,
             "color": "#f0661a",
-            "t": 0.55
+            "t": 0.65
           },
           {
             "a": 1,
@@ -977,12 +943,12 @@
             1
           ],
           [
-            0.3,
-            0.75
+            0.4,
+            0.85
           ],
           [
             1,
-            0.05
+            0.15
           ]
         ]
       },
@@ -1558,21 +1524,11 @@
         {
           "a": 1,
           "color": "#ffe07a",
-          "t": 0.5
-        },
-        {
-          "a": 1,
-          "color": "#ffb02e",
-          "t": 0.5
-        },
-        {
-          "a": 1,
-          "color": "#ffb02e",
           "t": 1
         }
       ],
-      "id": "pop",
-      "lifetime": 0.24,
+      "id": "head",
+      "lifetime": 0.75,
       "loop": false,
       "maxParticles": 8,
       "rate": 0,
@@ -1581,28 +1537,48 @@
         "intensity": 1,
         "mode": "billboard",
         "order": 1,
-        "texture": "star"
+        "texture": "disc"
       },
-      "rotation": [
-        0,
-        0
-      ],
       "shape": {
         "type": "point"
       },
-      "size": 0.25,
+      "size": 0.125,
       "sizeOverLifetime": [
         [
           0,
           0.4
         ],
         [
-          0.3,
+          0.12,
           1.4
         ],
         [
-          0.55,
+          0.3,
           1
+        ],
+        [
+          0.84,
+          1
+        ],
+        [
+          0.86,
+          1.3
+        ],
+        [
+          0.9,
+          1.3
+        ],
+        [
+          0.91,
+          0.6
+        ],
+        [
+          0.95,
+          0.6
+        ],
+        [
+          0.951,
+          0
         ],
         [
           1,
@@ -1635,20 +1611,10 @@
         {
           "a": 1,
           "color": "#fff6d8",
-          "t": 0.82
-        },
-        {
-          "a": 1,
-          "color": "#ffe07a",
-          "t": 0.82
-        },
-        {
-          "a": 1,
-          "color": "#ffe07a",
           "t": 1
         }
       ],
-      "id": "head",
+      "id": "core",
       "lifetime": 0.75,
       "loop": false,
       "maxParticles": 8,
@@ -1663,7 +1629,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.115,
+      "size": 0.07,
       "sizeOverLifetime": [
         [
           0,
@@ -1678,12 +1644,28 @@
           1
         ],
         [
-          0.8,
+          0.84,
           1
         ],
         [
-          0.88,
-          1.15
+          0.86,
+          1.3
+        ],
+        [
+          0.9,
+          1.3
+        ],
+        [
+          0.91,
+          0.6
+        ],
+        [
+          0.95,
+          0.6
+        ],
+        [
+          0.951,
+          0
         ],
         [
           1,
