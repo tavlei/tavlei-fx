@@ -4,9 +4,10 @@
 // body, ochre facet, pale lit facet: four angular chip silhouettes) falls from above the frame with a dark-backed dust
 // streak, four smaller rocks follow it. Impact: the big rock lands with a pale four-point crunch over a dark backing
 // star, a fast shock ring, a spiky crack decal, rock chunks thrown up and a crown of lobed dust; it stays as the heap.
-// The smaller rocks land on the heap one after another (squash pop on landing, a small dust puff each). Linger: a lobed
+// The smaller rocks land on the heap one after another (squash pop on landing, a small dust puff each). Each pile
+// rock's lit facet flashes only on landing, then the pile sits one value band lower than the hit. Linger: a lobed
 // dust cloud (dark outline lobes behind pale sand lobes) rises behind the pile. Dissipation: the dust darkens a band and
-// cuts out lobe by lobe, the rocks shrink away one by one, the cracks go last.
+// cuts out lobe by lobe; the rocks shrink away in three steps, staggered, before the dust and cracks go.
 // Falls are ballistic: each rock is thrown up from the target, hidden until its apex above the frame, and lands on its
 // spot at its hit time; its pile copy is a death sub emitter, so it sits where the rock landed. Every layer is alpha,
 // with the ramp's darkest stops as outline (reads on the light background). Elevated rig view. Numbers are art, tuned
@@ -58,17 +59,17 @@ const hidden: Curve = [[0, 0], [HIDE, 0], [HIDE + 0.001, 0.6], [HIDE + 0.06, 1.1
 const streakIn: Curve = [[0, 0], [HIDE + 0.12, 0], [HIDE + 0.121, 1], [1, 1]];
 
 /** Main hit (s): the big rock lands, the impact phase starts. */
-const HIT = 1.0;
-const FALL = 1.0;
-const END = 2.8;
+const HIT = 0.72;
+const FALL = 0.72;
+const END = 2.6;
 type Rock = { id: string; x: number; y: number; z: number; hit: number; size: number; frames: [body: number, mid: number, lit: number]; rot: number; gone: number };
 /** The big rock first (the heap), then four smaller ones landing on its flanks. `gone`: when its pile copy cuts out. */
 const ROCKS: Rock[] = [
-  { id: 'r0', x: 0, y: 0.42, z: 0, hit: HIT, size: 1.0, frames: [3, 0, 7], rot: 8, gone: 2.62 },
-  { id: 'r1', x: -0.62, y: 0.26, z: 0.22, hit: 1.12, size: 0.62, frames: [1, 1, 9], rot: 40, gone: 2.3 },
-  { id: 'r2', x: 0.6, y: 0.28, z: 0.25, hit: 1.22, size: 0.64, frames: [15, 15, 6], rot: -20, gone: 2.5 },
-  { id: 'r3', x: -0.3, y: 0.62, z: -0.3, hit: 1.34, size: 0.54, frames: [10, 10, 0], rot: 70, gone: 2.16 },
-  { id: 'r4', x: 0.36, y: 0.6, z: -0.28, hit: 1.46, size: 0.52, frames: [9, 9, 15], rot: -50, gone: 2.4 },
+  { id: 'r0', x: 0, y: 0.42, z: 0, hit: HIT, size: 1.0, frames: [3, 0, 7], rot: 8, gone: 1.98 },
+  { id: 'r1', x: -0.62, y: 0.26, z: 0.22, hit: 0.8, size: 0.62, frames: [1, 1, 9], rot: 40, gone: 1.62 },
+  { id: 'r2', x: 0.6, y: 0.28, z: 0.25, hit: 0.88, size: 0.64, frames: [15, 15, 6], rot: -20, gone: 1.82 },
+  { id: 'r3', x: -0.3, y: 0.62, z: -0.3, hit: 0.96, size: 0.54, frames: [10, 10, 0], rot: 70, gone: 1.7 },
+  { id: 'r4', x: 0.36, y: 0.6, z: -0.28, hit: 1.04, size: 0.52, frames: [9, 9, 15], rot: -50, gone: 1.9 },
 ];
 /** Rock bands, back to front: [suffix, size ratio, index into the rock's `frames`, extra turn, material]. */
 const BANDS: [suffix: string, scale: number, frame: number, turn: number, material: string][] = [
@@ -79,11 +80,14 @@ const BANDS: [suffix: string, scale: number, frame: number, turn: number, materi
 ];
 const smallBands = BANDS.filter(([s]) => s !== 'mid');
 
-/** Pile copy: lands with a squash pop, holds, steps down once and cuts out. */
+/** Pile copy: lands with a squash pop, settles, then shrinks away in three steps (the dust and cracks outlive it). */
 const pileSize = (life: number): Curve => {
   const k = (s: number) => Math.min(0.99, s / life);
-  return [[0, 1.3], [k(0.05), 0.88], [k(0.1), 1.06], [k(0.15), 1], [1 - 0.14 / life, 1], [1 - 0.13 / life, 0.72], [1 - 0.03 / life, 0.72], [1, 0]];
+  return [[0, 1.3], [k(0.05), 0.88], [k(0.1), 1.06], [k(0.15), 1], [0.45, 1], [0.46, 0.82], [0.65, 0.82], [0.66, 0.62], [0.82, 0.62],
+    [0.83, 0.38], [0.97, 0.38], [1, 0]];
 };
+/** The lit facet only flashes on landing; the pile then shows its ochre facet (one value band lower than the hit). */
+const LIT_FLASH = 0.18;
 
 const rockEmitters = (r: Rock): Emitter[] => {
   const bands = r.id === 'r0' ? BANDS : smallBands;
@@ -107,25 +111,32 @@ const rockEmitters = (r: Rock): Emitter[] => {
       textureSheet: chipSheet(r.frames[frame]!), render: chip(material),
       ...(suffix === 'body' ? {
         subEmitters: [
-          ...bands.map(([sf]) => ({ trigger: 'death' as const, emitter: `${r.id}_pile_${sf}` })),
+          ...[...bands.map(([sf]) => sf), 'dim'].map((sf) => ({ trigger: 'death' as const, emitter: `${r.id}_pile_${sf}` })),
           ...(r.id === 'r0' ? [] : [{ trigger: 'death' as const, emitter: 'land_back' }, { trigger: 'death' as const, emitter: 'land' }]),
         ],
       } : {}),
     })),
-    // Pile copy: the same bands, sitting where the rock landed.
+    // Pile copy: the same bands, sitting where the rock landed; the lit facet drops to the ochre band after a flash.
     ...bands.map(([suffix, scale, frame, turn, material]) => em({
-      id: `${r.id}_pile_${suffix}`, sub: true, space: 'world', lifetime: life, size: r.size * scale, maxParticles: 1,
-      rotation: r.rot + turn, sizeOverLifetime: pileSize(life), colorOverLifetime: WHITE,
+      id: `${r.id}_pile_${suffix}`, sub: true, space: 'world', lifetime: suffix === 'lit' ? LIT_FLASH : life, size: r.size * scale,
+      maxParticles: 1, rotation: r.rot + turn, colorOverLifetime: WHITE,
+      sizeOverLifetime: suffix === 'lit' ? [[0, 1.3], [0.3, 0.88], [0.6, 1.06], [1, 1]] : pileSize(life),
       textureSheet: chipSheet(r.frames[frame]!), render: chip(material),
     })),
+    em({
+      id: `${r.id}_pile_dim`, sub: true, space: 'world', lifetime: life, size: r.size * 0.46, maxParticles: 1,
+      rotation: r.rot - 24, colorOverLifetime: WHITE,
+      sizeOverLifetime: [[0, 0], [LIT_FLASH / life - 0.001, 0], [LIT_FLASH / life, 1], ...pileSize(life).filter(([t]) => t > LIT_FLASH / life)],
+      textureSheet: chipSheet(r.frames[2]), render: chip(r.id === 'r0' ? 'shade' : 'rock'),
+    }),
   ];
 };
 
 /** Lead-in pebbles: small chips falling fast onto the ring before the rocks, each with a tiny puff. */
 const PEBBLES: [x: number, z: number, land: number, frame: number][] = [
-  [0.75, -0.2, 0.62, 2], [-0.85, -0.1, 0.72, 6], [0.25, 0.7, 0.8, 3], [-0.4, 0.55, 0.88, 9], [0.55, -0.7, 0.94, 1],
+  [0.75, -0.2, 0.4, 2], [-0.85, -0.1, 0.47, 6], [0.25, 0.7, 0.53, 3], [-0.4, 0.55, 0.59, 9], [0.55, -0.7, 0.65, 1],
 ];
-const PEB_FALL = 0.6;
+const PEB_FALL = 0.4;
 
 const DUST_EXIT: Curve = [[0, 0.3], [0.15, 1.12], [0.3, 1], [0.78, 1], [0.8, 0.74], [0.95, 0.74], [1, 0]];
 
@@ -163,12 +174,12 @@ const emitters: Emitter[] = [
   }),
   // ---- Order 0, back to front: dust (puffs), streaks, rocks (chips).
   em({
-    id: 'cloud_back', phase: 'impact', lifetime: [1.05, 1.45], size: [1.05, 1.3], maxParticles: 8, rotation: [0, 360],
+    id: 'cloud_back', phase: 'impact', lifetime: [1.25, 1.65], size: [1.05, 1.3], maxParticles: 8, rotation: [0, 360],
     bursts: [{ time: 0.05, count: 6 }], shape: { type: 'sphere', radius: 0.45 }, speed: [0.1, 0.3], space: 'world', velocity: [0, 0.6, 0],
     colorOverLifetime: FLAT(DUST[0]), sizeOverLifetime: DUST_EXIT, render: sprite('puff'),
   }),
   em({
-    id: 'cloud', phase: 'impact', lifetime: [1.0, 1.4], size: [0.85, 1.05], maxParticles: 8, rotation: [0, 360],
+    id: 'cloud', phase: 'impact', lifetime: [1.2, 1.6], size: [0.85, 1.05], maxParticles: 8, rotation: [0, 360],
     bursts: [{ time: 0.05, count: 6 }], shape: { type: 'sphere', radius: 0.4 }, speed: [0.1, 0.3], space: 'world', velocity: [0, 0.6, 0],
     colorOverLifetime: bandsAt([[0, DUST[2], 1], [0.5, DUST[1], 1]]), sizeOverLifetime: DUST_EXIT, render: sprite('puff'),
   }),
@@ -212,11 +223,11 @@ const emitters: Emitter[] = [
   }),
   // ---- Order 1: the crunch star over its dark backing.
   em({
-    id: 'crunch_back', phase: 'impact', lifetime: 0.15, size: 2.0,
+    id: 'crunch_back', phase: 'impact', lifetime: 0.17, size: 2.45,
     colorOverLifetime: FLAT(P[1]), sizeOverLifetime: [[0, 0.6], [0.25, 1.2], [0.6, 1], [1, 0.3]], render: sprite('star', 1),
   }),
   em({
-    id: 'crunch', phase: 'impact', lifetime: 0.15, size: 1.5,
+    id: 'crunch', phase: 'impact', lifetime: 0.17, size: 1.9,
     colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.35, P[4], 1], [0.7, P[3], 1]]),
     sizeOverLifetime: [[0, 0.6], [0.25, 1.2], [0.6, 1], [1, 0.3]], render: sprite('star', 1),
   }),
@@ -231,11 +242,11 @@ export default defineEffect({
   duration: END,
   seed: 1,
   phases: [
-    { name: 'telegraph', start: 0, end: 0.6 },
-    { name: 'travel', start: 0.6, end: HIT },
-    { name: 'impact', start: HIT, end: 1.5 },
-    { name: 'linger', start: 1.5, end: 2.15 },
-    { name: 'dissipation', start: 2.15, end: END },
+    { name: 'telegraph', start: 0, end: 0.4 },
+    { name: 'travel', start: 0.4, end: HIT },
+    { name: 'impact', start: HIT, end: 1.05 },
+    { name: 'linger', start: 1.05, end: 1.75 },
+    { name: 'dissipation', start: 1.75, end: END },
   ],
   motion: { kind: 'none' },
   defaultElement: 'earth',
