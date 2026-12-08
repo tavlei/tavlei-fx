@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T23:44:50.313Z",
+  "critic": "opus",
+  "fxHash": "f59eb42a3ed7a9e43ece5befe520e9a4e48bc2aea92a8ad3841a1c0e1af2148a",
+  "key": {
+    "id": "environment_loop/embers",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/embers",
+    "fixes": [
+      {
+        "change": "Replace the chain of small round puffs rising from the bed (frames 1, 2, 3, 7) with fewer, larger, overlapping sprites with turbulent eroded edges that grow faster with height, and spawn them at random intervals instead of an even cadence.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Light the smoke: warm orange underside tint near the fire fading to blue-grey higher up, brighter top side; it is a flat uniform mid-grey in every frame (4, 6, 10).",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add or raise a desaturated warm light flicker / ground glow around the bed (radius ~2-3x the flames); the flames in frames 1-12 are tiny and cast no visible light on the charred decal or smoke base.",
+        "criterion": "layering_richness",
+        "layer": "light"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Ember bed with glowing cracks, blackbody flames and streaked sparks reads well on both backgrounds (frames 1, 5, 10), but the flames are small and lack any light spill onto the surrounding decal or smoke (frames 2, 6, 12). Smoke emerges as a bead chain of evenly spaced round puffs (frames 1, 2, 3, 7) and stays flat unlit grey throughout (frames 4, 8, 11), which reads gamey rather than simulated. On the light sheet the char decal is a soft dark blotch with a visibly blurred sprite-like outline (light frames 1, 5, 9), acceptable but slightly muddy.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

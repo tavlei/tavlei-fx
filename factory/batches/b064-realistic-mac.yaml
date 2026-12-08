@@ -156,12 +156,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: aura/steam
       style: realistic
     renderedHash: 3deaaa1f90d8a6f6069bbeb31ca37c23bc2faac772090846e471d82c2e441d41
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - aura/wings:fire:realistic:defensive
     checks:
@@ -282,12 +283,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/burning_wreck
       style: realistic
     renderedHash: e9b9d8bd5afb0ce1772a69c8b9c65a1c0493f1ebadd4c7b8d88e8a4e3c5ea105
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - environment_loop/embers:fire:realistic:idle
     checks:
@@ -313,11 +315,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/embers
       style: realistic
     renderedHash: f59eb42a3ed7a9e43ece5befe520e9a4e48bc2aea92a8ad3841a1c0e1af2148a
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: realistic

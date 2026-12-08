@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T23:44:50.934Z",
+  "critic": "opus",
+  "fxHash": "3deaaa1f90d8a6f6069bbeb31ca37c23bc2faac772090846e471d82c2e441d41",
+  "key": {
+    "id": "aura/steam",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/steam",
+    "fixes": [
+      {
+        "change": "Spawn the steam at the body/ground (the faint shadow at the bottom of every frame) and let it rise and thin upward; now a dense cloud hovers detached in the top third of the frame (1-12) and, with the falling blue drops in the water tint (3, 5, 11), reads as a rain cloud, not a steam aura.",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "Make steam lighter and whiter with a lit top side and more wispy, stretched, erosion-faded sprites; replace the uniform dark blue-grey cauliflower puffs (1-12) and the small identical round puff stamps under the cloud (4, 5, 8, 10) with varied, larger, softer wisps.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add clear upward velocity with drag and growth over life so frames show rising, expanding, fading plumes; across 1-12 the mass barely moves and only reshuffles in place.",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.3,
+    "notes": "The steam sits as a static dark blue-grey cloud floating far above the ground shadow in all frames (1-12), and in the water tint the falling blue drops (3, 7, 11) make it read as a rain cloud rather than rising steam. Smoke looks unlit and flat with repeated small round puff stamps under the cloud (4, 5, 8, 10), and on the light sheet it becomes muddy grey stains (2, 7, 11). The fire tint (worst scored element is equal) adds a dull red under-glow and sparks (2, 5, 12) that help a little but still reads as smouldering smoke, not a steam aura.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
