@@ -32,14 +32,14 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   edge: (p) => g([0, '#ffffff', 1], [0.3, p.hot, 0.9], [0.7, p.light, 0.4], [1, p.mid, 0]),
   piece: () => white([0, 1], [0.35, 0.9], [1, 0]),
   hold: () => white([0, 1], [0.35, 0.85], [0.7, 0.45], [1, 0]),
-  body: (p) => g([0, p.dark[0], 0.55], [0.4, p.dark[1], 0.4], [1, p.dark[1], 0]),
+  body: (p) => g([0, p.dark[0], 0.75], [0.4, p.dark[1], 0.55], [1, p.dark[1], 0]),
   haze: () => white([0, 0], [0.1, 0.9], [0.6, 0.5], [1, 0]),
   carrier: () => white([0, 0], [1, 0]),
   flash: (p) => g([0, '#ffffff', 1], [0.35, p.hot, 0.8], [1, p.light, 0]),
   dull_flash: (p) => g([0, p.hot, 0.85], [0.35, p.light, 0.6], [1, p.mid, 0]),
   bite: (p) => g([0, p.mark, 0], [0.02, p.mark, 0.85], [0.75, p.mark, 0.7], [1, p.mark, 0]),
   sparks: (p) => g([0, p.spark[0], 1], [0.25, p.spark[1], 1], [0.6, p.spark[2], 1], [1, p.spark[3], 0]),
-  spark_tails: () => g([0, '#8a3a14', 0.7], [0.3, '#6a3018', 0.75], [0.7, '#4a3024', 0.45], [1, '#4a3024', 0]),
+  spark_tails: () => g([0, '#7a3412', 0.95], [0.3, '#5e2c16', 0.9], [0.7, '#4a3024', 0.55], [1, '#4a3024', 0]),
   chips: (p) => g([0, p.chips[0], 1], [0.85, p.chips[1], 1], [1, p.chips[1], 0]),
   kick: (p) => g([0, p.plume, 0], [0.06, p.plume, 0.8], [0.5, p.plume, 0.45], [1, p.plume, 0]),
   // the plume material maps the flipbook's lit value to a mid-dark dust grey; this only tints and fades it
@@ -143,7 +143,7 @@ const layers: Layer[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0 },
   },
   {
-    sub: true, id: 'burst', look: 'dull_flash', anchor: 'target', ...once(0), lifetime: 0.09, size: 1.3, rotation: [-14, 14],
+    sub: true, id: 'burst', look: 'dull_flash', anchor: 'target', ...once(0), lifetime: 0.09, size: 0.95, rotation: [-14, 14],
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.55], [0.25, 1], [1, 1.12]],
     render: { mode: 'billboard', texture: BURST, blend: 'additive', intensity: 1.3 },
   },
@@ -174,16 +174,16 @@ const layers: Layer[] = [
   // ---- physical: metal sparks skidding low forward, a few back; earth: a few dull grit flecks ----
   {
     id: 'sparks_f', look: 'sparks', only: 'physical', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 50,
-    bursts: [{ time: 0, count: 32 }, { time: 0.03, count: 14 }], lifetime: [0.35, 0.75], speed: [1.8, 4.0], size: [0.022, 0.04],
-    shape: { type: 'cone', angle: 35, radius: 0.04 }, space: 'world', colorOverLifetime: [], velocity: [2.4, 1.8, 0.3], gravity: 9.8,
+    bursts: [{ time: 0, count: 32 }, { time: 0.03, count: 14 }], lifetime: [0.35, 0.75], speed: [1.6, 3.3], size: [0.022, 0.04],
+    shape: { type: 'cone', angle: 35, radius: 0.04 }, space: 'world', colorOverLifetime: [], velocity: [2.0, 1.9, 0.3], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.35, dampen: 0.5, lifetimeLoss: 0.5 },
     render: { mode: 'stretched', stretch: 0.065, texture: 'spark', blend: 'additive', intensity: 2.8, order: 1 },
   },
   {
     // the sparks' dark warm bodies: the same throw, wider and alpha-blended, so they read on a light background
     id: 'spark_tails', look: 'spark_tails', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 50,
-    bursts: [{ time: 0, count: 32 }, { time: 0.03, count: 14 }], lifetime: [0.35, 0.75], speed: [1.8, 4.0], size: [0.04, 0.055],
-    shape: { type: 'cone', angle: 35, radius: 0.04 }, space: 'world', colorOverLifetime: [], velocity: [2.4, 1.8, 0.3], gravity: 9.8,
+    bursts: [{ time: 0, count: 32 }, { time: 0.03, count: 14 }], lifetime: [0.35, 0.75], speed: [1.6, 3.3], size: [0.05, 0.07],
+    shape: { type: 'cone', angle: 35, radius: 0.04 }, space: 'world', colorOverLifetime: [], velocity: [2.0, 1.9, 0.3], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.35, dampen: 0.5, lifetimeLoss: 0.5 },
     render: { mode: 'stretched', stretch: 0.07, texture: 'spark', blend: 'alpha', intensity: 1 },
   },
