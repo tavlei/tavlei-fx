@@ -28,12 +28,12 @@ const gradients = (p: Palette, lo = 0): Record<string, Gradient> => ({
 });
 
 /** Creep: pop to over-size, settle, a slow swell while spreading, then the lobes shrink away (toon dissipation). */
-const PUFF: [number, number][] = [[0, 0.25], [0.07, 1.2], [0.16, 1], [0.75, 1.3], [1, 0.2]];
+const PUFF: [number, number][] = [[0, 0.2], [0.04, 1.4], [0.12, 0.92], [0.7, 1.25], [1, 0.2]];
 
 const puffs = (id: string, size: Emitter['size'], speed: Emitter['speed'], count: number, up: number, order: number): Emitter => ({
   id, phase: 'impact', anchor: 'source', loop: false, maxParticles: 16,
   lifetime: [2.0, 2.3], speed, size, rate: 0, bursts: [{ time: 0, count }, { time: 0.08, count: 4 }],
-  shape: { type: 'circle', radius: 0.4 }, space: 'world', velocity: [0, up, 0], rotation: [0, 360],
+  shape: { type: 'circle', radius: 0.25 }, space: 'world', velocity: [0, up, 0], rotation: [0, 360],
   noise: { strength: 0.1, frequency: 0.5, scrollSpeed: 0.25, octaves: 1 },
   colorOverLifetime: [], sizeOverLifetime: PUFF,
   render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order },
@@ -41,14 +41,14 @@ const puffs = (id: string, size: Emitter['size'], speed: Emitter['speed'], count
 
 const emitters: Emitter[] = [
   // The bank of fumes: shadow lobes (wide, low), mid lobes, light lobes on top; lighter ones stay lower and nearer.
-  puffs('shade', [0.55, 0.68], [0.2, 0.35], 10, 0.08, 1),
-  puffs('fume', [0.45, 0.55], [0.14, 0.26], 10, 0.14, 2),
-  puffs('tops', [0.26, 0.34], [0.05, 0.14], 7, 0.22, 3),
+  puffs('shade', [0.55, 0.68], [0.06, 0.2], 10, 0.3, 1),
+  puffs('fume', [0.45, 0.55], [0.04, 0.16], 10, 0.4, 2),
+  puffs('tops', [0.28, 0.36], [0.02, 0.1], 7, 0.5, 3),
   {
     // Bubbles: small hard rings rising out of the bank and popping (scale out to nothing).
-    id: 'bubbles', phase: 'linger', anchor: 'source', loop: true, maxParticles: 8,
-    lifetime: [0.5, 0.7], speed: [0.05, 0.15], size: [0.14, 0.2], rate: 5, bursts: [{ time: 0.1, count: 2 }],
-    shape: { type: 'sphere', radius: 0.5 }, space: 'world', velocity: [0, 0.7, 0],
+    id: 'bubbles', phase: 'linger', anchor: 'source', loop: true, maxParticles: 6,
+    lifetime: [0.8, 1.1], speed: [0.05, 0.15], size: [0.38, 0.5], rate: 2.5, bursts: [{ time: 0.15, count: 2 }],
+    shape: { type: 'sphere', radius: 0.5 }, space: 'world', velocity: [0, 0.9, 0],
     colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.3], [0.2, 1], [0.85, 1.1], [0.9, 1.5], [1, 0]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 3 },
