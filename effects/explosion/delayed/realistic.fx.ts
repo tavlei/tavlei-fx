@@ -39,9 +39,9 @@ const FIRE_RAMP: Gradient = g([[0, '#100a08', 1], [0.08, '#2a140e', 1], [0.16, '
 /** Plasma bits, alpha -> cold discharge: indigo soot rim, slate-blue body, blue-white, white in the dense middle. */
 const PLASMA_RAMP: Gradient = g([[0, '#0c0e1c', 1], [0.08, '#161a34', 1], [0.18, '#2a3270', 1], [0.3, '#4a58b8', 1], [0.44, '#8296e8', 1], [0.6, '#c4d2ff', 1], [0.78, '#f2f6ff', 1], [0.9, '#ffffff', 1]]);
 /** Fireball clip brightness -> desaturated blackbody: soot shell, red-brown, dull orange, pale yellow, white-hot core. */
-const BLACKBODY: Gradient = g([[0, '#1e1814', 1], [0.06, '#36231a', 1], [0.11, '#6e3218', 1], [0.17, '#b8521c', 1], [0.25, '#ea8630', 1], [0.36, '#ffbc5c', 1], [0.5, '#ffe4ae', 1], [0.66, '#fff8ec', 1]]);
+const BLACKBODY: Gradient = g([[0, '#1a1614', 1], [0.07, '#241a16', 1], [0.12, '#5a1c10', 1], [0.17, '#a83414', 1], [0.23, '#e8701e', 1], [0.32, '#ffaa40', 1], [0.44, '#ffd890', 1], [0.6, '#fff6e4', 1]]);
 /** Fireball clip brightness -> cold discharge: indigo soot shell, slate-blue body, blue-white, white core. */
-const COLD: Gradient = g([[0, '#14162a', 1], [0.06, '#22284a', 1], [0.14, '#36407c', 1], [0.26, '#5a6ab8', 1], [0.4, '#9aaee8', 1], [0.55, '#dce6ff', 1], [0.72, '#ffffff', 1]]);
+const COLD: Gradient = g([[0, '#1a1c22', 1], [0.07, '#262a34', 1], [0.14, '#3a4052', 1], [0.24, '#5e6884', 1], [0.36, '#98a6c8', 1], [0.5, '#d4def4', 1], [0.66, '#ffffff', 1]]);
 /** Plume clip brightness -> soot greys: shaded underside dark, lit tops a light warm grey. */
 const SOOT: Gradient = g([[0, '#262220', 1], [0.45, '#48413d', 1], [1, '#8a817a', 1]]);
 const SOOT_DARK: Gradient = g([[0, '#1a1716', 1], [0.45, '#322d2a', 1], [1, '#5e5752', 1]]);
@@ -72,7 +72,7 @@ const look = (el: El): Record<string, Gradient> => {
   return {
     hop: g([[0, W, 0], [1, W, 0]]),
     // Charge: dark casing that dulls red-hot (fire) or slate-blue (lightning) in its last moment.
-    casing: g([[0, '#5a524c', 0], [0.04, '#5a524c', 1], [0.85, '#544c46', 1], [0.97, fire ? '#6a2a14' : '#2c3260', 1], [1, fire ? '#a3401a' : '#46529a', 1]]),
+    casing: g([[0, '#3a3430', 0], [0.04, '#3a3430', 1], [0.85, '#3a3430', 1], [0.97, fire ? '#6a2a14' : '#2c3260', 1], [1, fire ? '#a3401a' : '#46529a', 1]]),
     // The pulse's hot dot on the casing: alpha-blended, so it still reads on a light ground.
     dot: g([[0, W, 1], [0.3, p[4], 1], [0.7, p[3], 0.8], [1, p[2], 0]]),
     glow: pulse,
@@ -92,14 +92,13 @@ const look = (el: El): Record<string, Gradient> => {
       : g([[0, p[3], 0], [0.03, p[2], 0.7], [0.15, p[1], 0.3], [0.2, p[2], 0.6], [0.4, p[1], 0.2], [1, p[0], 0]]),
     skirt: g([[0, W, 0], [0.08, W, 0.8], [0.5, W, 0.55], [1, W, 0]]),
     // Smoke plumes: the material ramp carries the value; alpha sets the density and thins it out slowly.
-    smoke: g([[0, W, 0], [0.08, W, 0.95], [0.45, W, 0.85], [0.8, W, 0.45], [1, W, 0]]),
-    soot: g([[0, W, 0], [0.08, W, 0.9], [0.45, W, 0.75], [1, W, 0]]),
+    smoke: g([[0, W, 0], [0.14, W, 0.92], [0.45, W, 0.85], [0.8, W, 0.45], [1, W, 0]]),
+    soot: g([[0, W, 0], [0.15, W, 0.75], [0.45, W, 0.6], [1, W, 0]]),
     // Fire: alpha is the temperature (dense and hot at birth, cooling to soot).
-    fireball: only(fire, g([[0, W, 0], [0.03, W, 1], [0.5, W, 0.92], [0.8, W, 0.5], [1, W, 0]])),
-    lobes: only(fire, g([[0, W, 0], [0.06, W, 0.95], [0.45, W, 0.7], [0.8, W, 0.35], [1, W, 0]])),
+    fireball: only(fire, g([[0, W, 0], [0.03, W, 1], [0.4, W, 0.95], [0.52, W, 0.4], [0.62, W, 0.06], [0.68, W, 0]])),
     core: only(fire, g([[0, W, 1], [0.4, W, 1], [0.75, W, 0.85], [1, W, 0]])),
     // Lightning: the same structure in the plasma ramp, faster to cool.
-    plasma: only(!fire, g([[0, W, 0], [0.03, W, 1], [0.55, W, 0.9], [0.85, W, 0.5], [1, W, 0]])),
+    plasma: only(!fire, g([[0, W, 0], [0.03, W, 1], [0.35, W, 0.9], [0.47, W, 0.35], [0.58, W, 0.05], [0.64, W, 0]])),
     plasma_core: only(!fire, g([[0, W, 1], [0.35, W, 0.95], [0.7, W, 0.7], [1, W, 0]])),
     discharge: only(!fire, g([[0, W, 1], [0.7, W, 1], [1, W, 0]])),
     bolts: only(!fire, g([[0, p[4], 1], [0.5, p[3], 1], [1, p[2], 0.6]])),
@@ -132,11 +131,10 @@ const charge = (o: Partial<Emitter> & Pick<Emitter, 'id' | 'lifetime' | 'size' |
 });
 const PULSE_IDS = PULSES.map((_, k) => `glow_${k}`);
 const chargeLayers: Emitter[] = [
-  // Casing: a dark angular lump (one fixed chip) sitting on the ground; it heats in its last moment.
-  charge({ id: 'casing', lifetime: LEFT, size: 0.4, rotation: [20, 20],
-    textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [6, 6.5] },
+  // Casing: a soft, shaded dark lump sitting on the ground (warped edge, no hard outline); it heats in its last moment.
+  charge({ id: 'casing', lifetime: LEFT, size: 0.32, rotation: [0, 360],
     sizeOverLifetime: [[0, 0.8], [0.04, 1], [0.9, 1], [1, 1.12]],
-    render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, material: 'soft_edge', order: 1 } }),
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'soft_edge', order: 1 } }),
   // Each pulse: an additive glow round the charge, a little bigger each time, dying fast.
   ...PULSES.map((t, k) => charge({ id: PULSE_IDS[k]!, lifetime: 0.11, size: 0.55 * pulseScale(k), bursts: [{ time: t, count: 2 }],
     maxParticles: 3, rotation: [0, 360], shape: { type: 'sphere', radius: 0.03 }, sizeOverLifetime: [[0, 0.6], [0.2, 1], [1, 0.8]],
@@ -217,20 +215,15 @@ const blastLayers: Emitter[] = [
     id: 'fireball', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 6,
     bursts: [{ time: 0, count: 3 }, { time: 0.1, count: 2 }], lifetime: [1.2, 1.45], speed: [0.15, 0.45], size: [1.7, 2.1],
     rotation: [-25, 25], shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0.12, 0.6, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.65], [0.25, 1], [1, 1.2]], textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 0.6 },
+    sizeOverLifetime: [[0, 0.65], [0.25, 1], [1, 1.2]], textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 0.75 },
     render: { mode: 'billboard', texture: FIREBALL, blend: 'alpha', intensity: 1, material: 'burst_fire', order: 0 },
   },
-  // Fire tongues flung further out low and to one side: a ragged silhouette, not a ball.
-  bit('lobes', {
-    lifetime: [0.4, 0.65], speed: [1.6, 2.6], size: [0.5, 0.75], velocity: [0.7, 0.6, 0],
-    bursts: [{ time: 0, count: 6 }], shape: { type: 'sphere', radius: 0.15 }, sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.2]],
-  }, 'fire', 0, 7),
   // Lightning: the same fireball clip mapped to a cold discharge ramp, shorter.
   {
     id: 'plasma', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 5,
     bursts: [{ time: 0, count: 3 }, { time: 0.08, count: 1 }], lifetime: [0.95, 1.15], speed: [0.15, 0.45], size: [1.5, 1.9],
     rotation: [-25, 25], shape: { type: 'sphere', radius: 0.3 }, space: 'world', velocity: [0.1, 0.5, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.65], [0.25, 1], [1, 1.2]], textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 0.6 },
+    sizeOverLifetime: [[0, 0.65], [0.25, 1], [1, 1.2]], textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 0.75 },
     render: { mode: 'billboard', texture: FIREBALL, blend: 'alpha', intensity: 1, material: 'burst_cold', order: 0 },
   },
   // Lightning: the generated discharge (flash, then branching arcs crackling out and dying).
@@ -283,14 +276,14 @@ const blastLayers: Emitter[] = [
   {
     // Chips: dark angular casing pieces flung up at about 45 degrees, falling, bouncing once and settling.
     id: 'chips', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 18,
-    bursts: [{ time: 0.06, count: 16 }], lifetime: [1.4, 1.9], speed: [1.4, 2.8], size: [0.06, 0.12], rotation: [0, 360],
+    bursts: [{ time: 0.14, count: 16 }], lifetime: [1.4, 1.9], speed: [1.4, 2.8], size: [0.06, 0.12], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0.3, 2.6, 0], gravity: 9.8,
     collision: { plane: 'ground', bounce: 0.25, dampen: 0.65, lifetimeLoss: 0.15 }, colorOverLifetime: [],
     textureSheet: CHIP_SHEET, render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, order: 1 },
   },
   {
     // Smokers: a few burning pieces arcing out trailing thin smoke lines.
-    id: 'smokers', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 5, bursts: [{ time: 0.06, count: 3 }],
+    id: 'smokers', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 5, bursts: [{ time: 0.14, count: 3 }],
     lifetime: [1.0, 1.4], speed: [2.0, 3.0], size: [0.05, 0.07], shape: { type: 'sphere', radius: 0.1 },
     space: 'world', velocity: [0.2, 2.4, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.2, dampen: 0.6, lifetimeLoss: 0.6 },
     colorOverLifetime: [],
@@ -411,11 +404,9 @@ export default defineEffect({
     // Fireball clip: its brightness picks the blackbody (fire) or the cold ramp (lightning).
     burst_fire: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
     burst_cold: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: COLD }, { node: 'soft', distance: 0.3 }] },
-    // Plume clip: lit lobes mapped to soot greys, noise erosion eating it as it thins.
-    plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'noise', scale: 6, scroll: [0.03, 0.08], octaves: 3, seed: 4 },
-      { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'dissolve', from: 0, to: 0.14, edge: 0.3, edgeColor: '#48413d' }, { node: 'soft', distance: 0.5 }] },
-    plume_dark: { nodes: [{ node: 'flipbook', blend: true }, { node: 'noise', scale: 6.5, scroll: [-0.02, 0.06], octaves: 3, seed: 21 },
-      { node: 'ramp', input: 'luma', gradient: SOOT_DARK }, { node: 'dissolve', from: 0, to: 0.14, edge: 0.3, edgeColor: '#322d2a' }, { node: 'soft', distance: 0.5 }] },
+    // Plume clip: lit lobes mapped to soot greys; the clip's own thinning edges erode it (a dissolve cut holes).
+    plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.5 }] },
+    plume_dark: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT_DARK }, { node: 'soft', distance: 0.5 }] },
     dust: { nodes: [
       { node: 'distortion', strength: 0.12, scale: 1.0, scroll: [0.04, 0.1] },
       { node: 'noise', scale: 0.4, scroll: [0.02, 0.05], octaves: 3, seed: 3 },
