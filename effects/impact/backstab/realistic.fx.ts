@@ -117,8 +117,8 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.5, material: 'ragged', order: 1 },
   },
   // Metal sparks out the back: a dense high fan and a shorter low one, not mirrored.
-  sparks('sparks_high', 52, [-2.8, 3.4, 0.6], [0.6, 2.2], [0.55, 0.9], AT),
-  sparks('sparks_low', 28, [-2.4, 0.4, -0.5], [0.4, 1.6], [0.35, 0.6], AT + 0.015),
+  sparks('sparks_high', 52, [-1.7, 3.6, 0.6], [0.5, 1.5], [0.5, 0.75], AT),
+  sparks('sparks_low', 28, [-2.0, 0.6, -0.5], [0.3, 1.3], [0.35, 0.55], AT + 0.015),
   {
     // Burst: a small blackbody burst blown out the back of the wound (procedural burst flipbook), burning out in a few frames.
     ...at, id: 'burst', maxParticles: 3, bursts: [{ time: AT, count: 2 }], speed: [0.2, 0.5],
