@@ -36,7 +36,7 @@ const END = 1.6;
 /** The pop: the flag lights at T_POP (s). */
 const T_POP = 0.14;
 /** Exit: hop up, then three steps down (0.7, 0.4, gone at T_X2); the hold is short so the outro gets the time. */
-const T_X0 = 1.12, T_X1 = 1.16, T_XM = 1.28, T_X2 = 1.4;
+
 const SEED = 0.05;
 
 /** A curve written in seconds of the effect, for a particle born at `birth` s that lives `life` s. */
@@ -51,7 +51,9 @@ const appear = (t: number, from = 0.35): [number, number][] => [
   [t - 0.004, 0], [t, from], [t + 0.03, 1.22], [t + 0.07, 0.93], [t + 0.1, 1.04], [t + 0.14, 1],
 ];
 /** The exit: a hop up, two steps down, gone. */
-const EXIT: [number, number][] = [[T_X0, 1], [T_X0 + 0.03, 1.12], [T_X1, 1.12], [T_X1 + 0.005, 0.7], [T_XM, 0.7], [T_XM + 0.005, 0.4], [T_X2, 0.4], [T_X2 + 0.005, 0]];
+const exitAt = (t: number, hop = 1.12): [number, number][] => [[t, 1], [t + 0.03, hop], [t + 0.06, hop], [t + 0.065, 0.7], [t + 0.12, 0.7], [t + 0.125, 0.4], [t + 0.18, 0.4], [t + 0.185, 0]];
+/** The outro is staggered: glow first, then flower and flag, then the post, the base last. */
+const X_HALO = 1.0, X_TOP = 1.14, X_POST = 1.26, X_BASE = 1.36;
 
 /** Flat mesh texture: one inner cell of a 4 x 4 sheet over `disc` lies wholly inside the disc, so a mesh is one colour. */
 const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5 };
@@ -126,23 +128,25 @@ const POP: [number, number][] = [[T_POP - 0.004, 0], [T_POP, 0.4], [T_POP + 0.03
 /** Beacon and halo are carried by seeds that die at T_POP, so they are born at T_POP and live to the end. */
 const BL = END - T_POP;
 const beaconSize = (jit: number): Curve =>
-  cv(T_POP, BL, [...POP.slice(1), [T_POP + 0.26, 1], ...flicker(T_POP + 0.26, T_X0 - 0.02, 1 - jit, 1 + jit, 0.1, 0), ...EXIT]);
-const haloSize = cv(T_POP, BL, [[T_POP, 0], [T_POP + 0.005, 1.15], [T_POP + 0.14, 1.15], [T_POP + 0.145, 1], ...EXIT]);
+  cv(T_POP, BL, [...POP.slice(1), [T_POP + 0.26, 1], ...flicker(T_POP + 0.26, X_TOP - 0.02, 1 - jit, 1 + jit, 0.1, 0), ...exitAt(X_TOP)]);
+const haloSize = cv(T_POP, BL, [[T_POP, 0], [T_POP + 0.005, 1.15], [T_POP + 0.14, 1.15], [T_POP + 0.145, 1], ...exitAt(X_HALO, 1)]);
 
-const flagSize = cv(SEED, SL, [
+/** The flag does not scale out (it would drift off the post): its layers end in order, core, body, outline. */
+const FLAG_END = { flag_core: X_TOP + 0.02, flag: X_TOP + 0.09, flag_ink: X_TOP + 0.16 };
+const flagSize = (end: number) => cv(SEED, end - SEED, [
   [0, 0], [0.06, 0], [0.065, 0.55], [0.1, 1], [T_POP - 0.004, 1], [T_POP, 0.9], [T_POP + 0.03, 1.14], [T_POP + 0.07, 0.96], [T_POP + 0.11, 1.03], [T_POP + 0.15, 1],
-  [T_POP + 0.3, 1], ...flicker(T_POP + 0.3, T_X0 - 0.02, 1, 1.07, 0.18, 0), ...EXIT,
+  [T_POP + 0.3, 1], ...flicker(T_POP + 0.3, X_TOP - 0.04, 1, 1.07, 0.18, 0),
 ]);
 
-const POST: Curve = cv(0, END, [[0, 0], [0.005, 0.4], [0.05, 1.08], [0.09, 0.97], [0.12, 1], [T_POP, 1], [T_POP + 0.03, 1.07], [T_POP + 0.08, 0.98], [T_POP + 0.12, 1], ...EXIT]);
-const BASE: Curve = cv(0, END, [[0, 0], [0.005, 0.5], [0.05, 1.1], [0.1, 1], [T_POP, 1], [T_POP + 0.03, 1.12], [T_POP + 0.1, 1], ...flicker(T_POP + 0.3, T_X0 - 0.02, 1, 1.06, 0.3, 1), ...EXIT]);
+const POST: Curve = cv(0, END, [[0, 0], [0.005, 0.4], [0.05, 1.08], [0.09, 0.97], [0.12, 1], [T_POP, 1], [T_POP + 0.03, 1.07], [T_POP + 0.08, 0.98], [T_POP + 0.12, 1], ...exitAt(X_POST, 1)]);
+const BASE: Curve = cv(0, END, [[0, 0], [0.005, 0.5], [0.05, 1.1], [0.1, 1], [T_POP, 1], [T_POP + 0.03, 1.12], [T_POP + 0.1, 1], ...flicker(T_POP + 0.3, X_POST - 0.02, 1, 1.06, 0.3, 1), ...exitAt(X_BASE, 1)]);
 
 const post = (id: string, top: number, len: number, wide: number): Emitter => base({ id, size: 1, sizeOverLifetime: POST, ...wedge(top, len, wide, UP) });
 
 const emitters: Emitter[] = [
   seed('halo_seed', 'anticipation', T_POP - SEED, [0, BY, 0], ['halo_out', 'halo_in']),
-  sub({ id: 'halo_out', lifetime: BL, size: 0.95, sizeOverLifetime: haloSize, render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -2 } }),
-  sub({ id: 'halo_in', lifetime: BL, size: 0.6, sizeOverLifetime: haloSize, render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -2 } }),
+  sub({ id: 'halo_out', lifetime: BL, size: 0.6, sizeOverLifetime: haloSize, render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -2 } }),
+  sub({ id: 'halo_in', lifetime: BL, size: 0.38, sizeOverLifetime: haloSize, render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -2 } }),
   // Ground: base disc (outline, body) and a ground ring that pulses out on the pop.
   base({ id: 'ground_ring', phase: 'impact', size: 0.7, lifetime: 0.34, sizeOverLifetime: [[0, 0.45], [0.3, 1.05], [1, 1.25]], render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 } }),
   base({ id: 'base_ink', sizeOverLifetime: BASE, ...flatDisc(0.62, -1) }),
@@ -153,9 +157,9 @@ const emitters: Emitter[] = [
   post('post_core', TOP - 0.1, TOP * 0.55, PW * 0.3),
   // The flag, carried to its tip (outline shell, body, pale stripe).
   seed('flag_seed', 'anticipation', 0, [FX, FY, 0], ['flag_ink', 'flag', 'flag_core']),
-  sub({ id: 'flag_ink', size: 1, sizeOverLifetime: flagSize, ...wedge(FL + 0.03, FL + 0.03, FH + 0.06, FLAGROT) }),
-  sub({ id: 'flag', size: 1, sizeOverLifetime: flagSize, ...wedge(FL, FL, FH, FLAGROT) }),
-  sub({ id: 'flag_core', size: 1, sizeOverLifetime: flagSize, ...wedge(FL * 0.8, FL * 0.55, FH * 0.3, FLAGROT) }),
+  sub({ id: 'flag_ink', size: 1, lifetime: FLAG_END.flag_ink - SEED, sizeOverLifetime: flagSize(FLAG_END.flag_ink), ...wedge(FL + 0.03, FL + 0.03, FH + 0.06, FLAGROT) }),
+  sub({ id: 'flag', size: 1, lifetime: FLAG_END.flag - SEED, sizeOverLifetime: flagSize(FLAG_END.flag), ...wedge(FL, FL, FH, FLAGROT) }),
+  sub({ id: 'flag_core', size: 1, lifetime: FLAG_END.flag_core - SEED, sizeOverLifetime: flagSize(FLAG_END.flag_core), ...wedge(FL * 0.8, FL * 0.55, FH * 0.3, FLAGROT) }),
   // The beacon, carried above the post: three stacked puffs.
   seed('beacon_seed', 'anticipation', T_POP - SEED, [0, BY, 0], ['b_ink', 'b_body', 'b_hi']),
   sub({ id: 'b_ink', lifetime: BL, ...puff(0.34, 0), sizeOverLifetime: beaconSize(0.07) }),
@@ -177,14 +181,14 @@ const emitters: Emitter[] = [
 
 const look = (p: Palette, fire: boolean): Record<string, Gradient> => {
   const c = roles(p, fire);
-  const lit = (dim: string, on: string, hot: string, t0 = T_POP) => bandsAt([[0, dim, 1], [(t0 - SEED) / SL, on, 1], [(t0 + 0.06 - SEED) / SL, hot, 1], [(t0 + 0.12 - SEED) / SL, on, 1]]);
+    const lit = (dim: string, on: string, hot: string, end: number, t0 = T_POP) => { const L = end - SEED; return bandsAt([[0, dim, 1], [(t0 - SEED) / L, on, 1], [(t0 + 0.06 - SEED) / L, hot, 1], [(t0 + 0.12 - SEED) / L, on, 1]]); };
   const pop = (t: number) => (t - T_POP) / BL;
   const s = (id: string) => [id, bandsAt([[0, c.core, 0]])] as const;
   return {
     halo_seed: bandsAt([[0, c.core, 0]]), beacon_seed: bandsAt([[0, c.core, 0]]), flag_seed: bandsAt([[0, c.core, 0]]), spark_seed: bandsAt([[0, c.core, 0]]),
     ...Object.fromEntries([s('halo_seed')]),
-    halo_out: bandsAt([[0, c.body, fire ? 0.4 : 0], [pop(T_POP + 0.15), c.body, fire ? 0.3 : 0]]),
-    halo_in: bandsAt([[0, c.hi, fire ? 0.3 : 0], [pop(T_POP + 0.15), c.hi, fire ? 0.22 : 0]]),
+    halo_out: bandsAt([[0, c.body, fire ? 0.24 : 0], [pop(T_POP + 0.15), c.body, fire ? 0.18 : 0]]),
+    halo_in: bandsAt([[0, c.hi, fire ? 0.2 : 0], [pop(T_POP + 0.15), c.hi, fire ? 0.14 : 0]]),
     ground_ring: bandsAt([[0, c.hi, 0.7], [0.4, c.body, 0.5], [0.7, c.body, 0.22]]),
     base_ink: bandsAt([[0, c.dimInk, 1]]),
     base: bandsAt([[0, c.dimBody, 1], [T_POP / END, c.body, 1]]),
@@ -192,8 +196,8 @@ const look = (p: Palette, fire: boolean): Record<string, Gradient> => {
     post: bandsAt([[0, c.dimBody, 1], [T_POP / END, c.body, 1]]),
     post_core: bandsAt([[0, c.dimBody, 1], [T_POP / END, c.core, 1], [(T_POP + 0.07) / END, c.hi, 1]]),
     flag_ink: bandsAt([[0, c.dimInk, 1]]),
-    flag: lit(c.dimBody, c.body, c.hi),
-    flag_core: lit(c.dimInk, c.hi, c.core),
+    flag: lit(c.dimBody, c.body, c.hi, FLAG_END.flag),
+    flag_core: lit(c.dimInk, c.hi, c.core, FLAG_END.flag_core),
     b_ink: bandsAt([[0, c.ink, 1]]),
     b_body: bandsAt([[0, c.body, 1], [pop(T_POP + 0.05), c.body, 1]]),
     b_hi: bandsAt([[0, c.core, 1], [pop(T_POP + 0.07), c.hi, 1]]),
