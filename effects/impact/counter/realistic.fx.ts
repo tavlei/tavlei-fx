@@ -4,11 +4,12 @@
 // (the freeze-frame) and then gone; a fringe of short hot flecks kicks out unevenly around it instead of a ring. Then
 // the counter: three uneven jets of hot streaks are thrown back at the attacker, up and to the left, drooping under
 // gravity and skipping on the ground, with metal chips that arc out the same way, land, settle and fade. Dust is
-// shoved out toward the attacker as uneven lumps of lit smoke (noise-ramped bits: dark folds, lighter curls, no atlas),
-// born over 0.3 s, rising, shearing back and eroding over ~2 s, plus a lower darker tongue and a faint haze that hangs
-// last; a small heat-haze quad wobbles over the contact. Lightning keeps the shapes, swaps the chips for forked arcs
-// (storm_bolt channels, no dark rim) that crack back toward the attacker and re-strike weaker, and thins the dust to a
-// faint blue-grey ozone haze.
+// shoved out toward the attacker as several pre-lit plume sprites (procedural textures/procedural/smoke_plume.png, lit
+// tops and shaded undersides on a dust ramp), born over 0.3 s, each growing, turning and drifting on its own so the
+// mass keeps changing shape over ~2 s, with a faint haze that hangs last. A cooling ember glow and a faint dark dent
+// mark stay at the hit point after the flash; a small heat-haze quad wobbles over it. Lightning keeps the shapes,
+// swaps the chips for forked arcs (storm_bolt channels whose own glow is ramped to a thin dark-grey rim, so they read
+// on a light ground) that crack back toward the attacker and re-strike weaker, and thins the dust to a blue-grey haze.
 // No rings. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -53,11 +54,17 @@ const LIGHTNING: Look = {
   arcs: true,
 };
 
-/** Smoke bits, noise -> warm grey: dark folds, lighter lit curls (never near white, so no bright specks). */
-const SMOKE_RAMP: Gradient = [
-  { t: 0, color: '#3a3430', a: 1 }, { t: 0.35, color: '#4c4540', a: 1 }, { t: 0.6, color: '#665d56', a: 1 },
-  { t: 0.85, color: '#766c64', a: 1 }, { t: 1, color: '#82786f', a: 1 },
+/** Plume brightness (its baked top light) -> dust greys: shaded underside, body, lit top (never near white). */
+const DUST_RAMP: Gradient = [
+  { t: 0, color: '#2e2a27', a: 1 }, { t: 0.3, color: '#4a4440', a: 1 }, { t: 0.6, color: '#6e655e', a: 1 },
+  { t: 0.85, color: '#8e847a', a: 1 }, { t: 1, color: '#a09588', a: 1 },
 ];
+/** Bolt alpha -> colour: the faint glow at the channel's edge goes dark grey (a thin rim), the channel white-blue. */
+const BOLT_RAMP: Gradient = [
+  { t: 0, color: '#2a2c38', a: 1 }, { t: 0.3, color: '#40445c', a: 1 }, { t: 0.55, color: '#9aa8e8', a: 1 },
+  { t: 0.8, color: '#e4ecff', a: 1 }, { t: 1, color: '#ffffff', a: 1 },
+];
+const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
 const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const BURST = { file: 'textures/procedural/contact_burst.png' } as const;
 const BOLT = { file: 'textures/procedural/storm_bolt.png' } as const;
@@ -85,13 +92,13 @@ const build = (L: Look): Emitter[] => {
     render: { mode: 'stretched', stretch: 0.07, texture: 'soft_circle', blend: 'alpha', intensity: 1.5, order: 1 },
   });
 
-  /** Lit smoke bits: noise-ramped soft blobs, born staggered, rising, shearing back toward the attacker, eroding. */
-  const smoke = (id: string, o: Partial<Emitter> & Pick<Emitter, 'bursts' | 'lifetime' | 'size' | 'speed' | 'velocity'>, a: number, material: string): Emitter => ({
-    ...at, id, maxParticles: 16, rotation: [0, 360], shape: { type: 'sphere', radius: 0.18 }, space: 'world', gravity: -0.15,
-    colorOverLifetime: g([0, L.TINT, 0], [0.07, L.TINT, a * s], [0.4, L.TINT, 0.75 * a * s], [0.75, L.TINT, 0.35 * a * s], [1, L.TINT, 0]),
-    sizeOverLifetime: [[0, 0.4], [0.2, 0.9], [1, 1.5]],
-    noise: { strength: 0.14, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 },
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material, order: -1 },
+  /** Dust plume: pre-lit plume sprites (every atlas frame once), each growing, turning and drifting on its own. */
+  const plume = (id: string, o: Partial<Emitter> & Pick<Emitter, 'bursts' | 'lifetime' | 'size' | 'speed' | 'velocity'>, a: number): Emitter => ({
+    ...at, id, maxParticles: 8, rotation: [-35, 35], shape: { type: 'sphere', radius: 0.18 }, space: 'world', gravity: -0.1,
+    colorOverLifetime: g([0, L.TINT, 0], [0.06, L.TINT, a * s], [0.45, L.TINT, 0.8 * a * s], [0.8, L.TINT, 0.35 * a * s], [1, L.TINT, 0]),
+    sizeOverLifetime: [[0, 0.45], [0.25, 0.9], [1, 1.45]],
+    textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
     ...o,
   });
 
@@ -102,7 +109,7 @@ const build = (L: Look): Emitter[] => {
     shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: back(25, 3.2),
     colorOverLifetime: g([0, P[4], on(L.arcs, peak)], [0.3, P[3], on(L.arcs, 0.9 * peak)], [0.6, P[4], on(L.arcs, 0.8 * peak)], [1, P[3], 0]),
     textureSheet: { cols: 1, rows: 2, mode: 'fps', fps: 0.001, startFrame: [0, 1.99] },
-    render: { mode: 'stretched', stretch: 0.11, texture: BOLT, blend: 'additive', intensity: 2.2, order: 1 },
+    render: { mode: 'stretched', stretch: 0.11, texture: BOLT, blend: 'alpha', intensity: 1.6, material: 'bolt', order: 1 },
   });
   /** Carrier for one beat of arcs: shoots back toward the attacker and opens the beat where it dies. */
   const arcCarrier = (id: string, time: number, beat: string, out: number, up: number): Emitter => ({
@@ -121,17 +128,29 @@ const build = (L: Look): Emitter[] => {
       sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.3]],
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' },
     },
-    // Smoke: uneven lumps of lit dust shoved back and up toward the attacker, born over 0.3 s so the mass grows
-    // and changes shape; each bit rises, shears and erodes at its own rate.
-    smoke('smoke', {
-      bursts: [{ time: 0.03, count: 5 }, { time: 0.12, count: 4 }, { time: 0.24, count: 3 }],
-      lifetime: [1.5, 2.05], speed: [0.1, 0.5], size: [0.6, 1.0], velocity: back(35, 0.55),
-    }, 0.9, 'smoke'),
-    // A lower, darker tongue dragged out along the ground under the chips, so the mass is lopsided.
-    smoke('smoke_low', {
-      bursts: [{ time: 0.06, count: 3 }],
-      lifetime: [1.1, 1.5], speed: [0.1, 0.3], size: [0.5, 0.7], velocity: back(8, 0.7), gravity: 0,
-    }, 0.75, 'smoke_b'),
+    // Smoke: plume sprites shoved back and up toward the attacker, born over 0.3 s so the mass grows unevenly.
+    plume('smoke', {
+      bursts: [{ time: 0.03, count: 2 }, { time: 0.12, count: 1 }, { time: 0.22, count: 1 }],
+      lifetime: [1.6, 2.05], speed: [0.1, 0.4], size: [0.95, 1.25], velocity: back(40, 0.5),
+    }, 0.95),
+    // A lower, smaller pair dragged out along the ground under the chips, so the mass is lopsided.
+    plume('smoke_low', {
+      bursts: [{ time: 0.07, count: 2 }],
+      lifetime: [1.2, 1.5], speed: [0.1, 0.3], size: [0.6, 0.8], velocity: back(10, 0.65), gravity: 0,
+    }, 0.8),
+    {
+      // Dent: a faint dark scuffed mark left at the hit point, fading slowly after the rest (residue).
+      ...one, id: 'dent', lifetime: 1.6, size: 0.42, rotation: [0, 360], bursts: [{ time: 0.06, count: 1 }], space: 'world',
+      colorOverLifetime: g([0, P[0], 0], [0.08, P[0], 0.5], [0.6, P[0], 0.35], [1, P[0], 0]),
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -2 },
+    },
+    {
+      // Ember: the hit point cooling after the flash, hot amber to dull red over a few frames.
+      ...one, id: 'ember', lifetime: 0.55, size: 0.2, rotation: [0, 360], bursts: [{ time: 0.08, count: 1 }], space: 'world',
+      colorOverLifetime: g([0, HOT[1], 0.95], [0.3, HOT[2], 0.85], [0.7, HOT[3], 0.5], [1, HOT[3], 0]),
+      sizeOverLifetime: [[0, 1], [1, 0.6]],
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.3, material: 'flare', order: 1 },
+    },
     {
       // Heat haze: one small subtle quad wobbling over the contact.
       ...one, id: 'heat', lifetime: 0.6, size: 0.9, bursts: [{ time: 0.02, count: 1 }], space: 'world', velocity: [0, 0.35, 0],
@@ -213,22 +232,10 @@ export default defineEffect({
   elements: { physical: { gradients: grads(PHYSICAL) }, lightning: { gradients: grads(LIGHTNING) } },
   emitters: build(PHYSICAL),
   materials: {
-    // Billow: the lit flipbook, frame-blended, depth-faded.
-    // Lit smoke: noise picks the ramp (dark folds, lighter curls) and erodes the edge as the bit thins.
-    smoke: { nodes: [
-      { node: 'distortion', strength: 0.14, scale: 0.9, scroll: [-0.04, 0.1] },
-      { node: 'noise', scale: 0.45, scroll: [-0.02, 0.05], octaves: 2, seed: 7 },
-      { node: 'ramp', input: 'mask', gradient: SMOKE_RAMP },
-      { node: 'dissolve', from: 0, to: 0.25, edge: 0.35, edgeColor: '#4c4540' },
-      { node: 'soft', distance: 0.5 },
-    ] },
-    smoke_b: { nodes: [
-      { node: 'distortion', strength: 0.13, scale: 0.8, scroll: [-0.05, 0.05] },
-      { node: 'noise', scale: 0.5, scroll: [-0.03, 0.03], octaves: 2, seed: 29 },
-      { node: 'ramp', input: 'mask', gradient: SMOKE_RAMP },
-      { node: 'dissolve', from: 0, to: 0.25, edge: 0.35, edgeColor: '#3a3430' },
-      { node: 'soft', distance: 0.5 },
-    ] },
+    // Plume: the pre-lit atlas, frame-blended; its brightness picks the dust ramp; depth-faded.
+    plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST_RAMP }, { node: 'soft', distance: 0.5 }] },
+    // Bolt: the channel's own alpha picks white-blue in the core and a thin dark-grey rim at the glow's edge.
+    bolt: { nodes: [{ node: 'ramp', input: 'alpha', gradient: BOLT_RAMP }] },
     // Cloud: a soft blob warped and eaten by noise into a ragged, thinning wisp (never a clean puff).
     cloud: { nodes: [
       { node: 'distortion', strength: 0.16, scale: 1.2, scroll: [0.06, 0.04] },
@@ -240,6 +247,6 @@ export default defineEffect({
     flare: { nodes: [{ node: 'distortion', strength: 0.12, scale: 1.4, scroll: [0, 0.2] }, { node: 'soft', distance: 0.4 }] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.008, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
   },
-  lights: [{ id: 'contact', anchor: 'target', phase: 'impact', color: '#f2dcc0', intensity: [[0, 3.5], [0.5, 1], [1, 0]], range: 2.5 }],
+  lights: [{ id: 'contact', anchor: 'target', phase: 'impact', color: '#f2dcc0', intensity: [[0, 3.5], [0.5, 1], [1, 0]], range: 0.9 }],
   feel: { shake: [{ phase: 'impact', amplitude: 0.025, frequency: 28, seconds: 0.1 }], hitstop: { seconds: 0.07 } },
 });
