@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:37:32.232Z",
+  "critic": "opus",
+  "fxHash": "192d35d882c8865646e119a3ee7961e0763ff74975a6438e122138f6e009ff2c",
+  "key": {
+    "id": "status/shrink",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/shrink",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Clear cel read: white-core flash with fat ring (1), lobed lavender puff burst with stars (2), then a loop of double-banded rings travelling between flanking crescents (3-10) and a darker, lower-value outro ring with puffs (11) that clears by 12; it holds on the light sheet too. Weakest point is richness in the loop: frames 4 and 8 show only one ring plus two crescents, with very few sparks, so the sustained phase looks sparse and does not clearly say \"shrink\". Minor: a stray lone dot in frame 3 and tiny floating mini-rings in 5 and 9 read as noise, and the frame-1 puffs are low contrast against the white core.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

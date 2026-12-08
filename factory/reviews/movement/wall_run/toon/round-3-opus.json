@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:37:39.615Z",
+  "critic": "opus",
+  "fxHash": "911a42555a461454780826f3852481be2542eccab451fc55a850c2cd6a21a05b",
+  "key": {
+    "id": "movement/wall_run",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/wall_run",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Crescent kick arcs, outlined lobed puffs and a ground streak read clearly as a running trail on both backgrounds, with a scale pop from 1 to 2 and older puffs turning darker, lower-value tan in 4, 6 and 9-10. Timing is the weakest axis: every stride from 2 to 8 has the same layout with no stronger beat, and the last three puffs in 10 are still fully opaque and outlined before everything is gone in 11, which risks a pop at death and leaves 11-12 empty. Small brown spark tips show from behind the puffs in 2, 3 and 5 and read as clutter; wind has the same structure, with a weaker pale crescent band on light (2-3), and is not clearly worse than earth.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

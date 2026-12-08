@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:37:47.991Z",
+  "critic": "opus",
+  "fxHash": "13302fbbc8c12dac806c6573c64e8507f6d6feb4ee23ed7223005726ffe7c88c",
+  "key": {
+    "id": "weather/shooting_stars",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/shooting_stars",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.7,
+    "notes": "The meteor reads cleanly on both backgrounds: warm near-white head, then hard yellow/orange/red-orange trail bands inside a navy outline, with a star sparkle at the spawn point (frames 2, 5, 8, 11). The spawn orb pops in and settles (frames 1, 4, 7, 10), and orange embers linger after each streak while blue background stars twinkle at low value (frames 4, 7, 10, 12). Weak points: every meteor flies at the same angle with the same fixed-length trail on a strict 3-frame rhythm (frames 2-3, 5-6, 8-9, 11), which looks mechanical, and the outlined orb hanging in place before launch (frames 4, 7) reads a little like a static ball.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 8
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer; n/a)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact (ambient weather stays small)",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
