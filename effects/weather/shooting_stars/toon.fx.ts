@@ -1,10 +1,10 @@
 // weather/shooting_stars, toon (neutral; idle): a night sky over the whole view where a shooting star streaks across
 // from time to time. Behind it all, a sparse field of small four-point stars that pop in, twinkle once and shrink away
-// (dim mid-grey near stars, darker far stars that also read on light ground). Every so often an unseen carrier picks a
+// (mid-grey near stars inside a dark backing star, darker far stars; both read on light ground). Every so often an unseen carrier picks a
 // spot in the upper part of the view and fires one shooting star there: a thin ring pops open where it lights, a
 // white disc head (the brightest value) with a scale pop races down-left on a tapered ribbon tail (pale band, stepping
-// to mid grey as it burns out), both inside a dark outline band, and three small glints fall off the tail, blink and
-// go out one after another after the head is gone. Small and sparse, so it never hides gameplay (idle).
+// to mid grey as it burns out), both inside a dark outline band, and three small glints (each over a dark backing star) fall off
+// the tail, blink and go out one after another after the head is gone. Small and sparse, so it never hides gameplay (idle).
 // Intro: the sky lights up, a first star falls. Loop: rates whose count per loop period is a whole number, every star
 // alike, so the loop has no seam. Outro: nothing new; the last stars finish.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
@@ -32,7 +32,7 @@ const FLIGHT = 0.75;
 /** Carrier: from a disc round the source it flies up and right, so stars light in the upper part of the view. */
 const CARRIER_LIFE = 0.1;
 const LIFT = carry([0.6, 1.15, 0], CARRIER_LIFE);
-const STAR_SUBS = ['ring_back', 'ring', 'tail_back', 'head_back', 'tail', 'glint_a', 'glint_b', 'glint_c', 'head']
+const STAR_SUBS = ['ring_back', 'ring', 'tail_back', 'head_back', 'glint_a_back', 'glint_b_back', 'glint_c_back', 'tail', 'glint_a', 'glint_b', 'glint_c', 'head']
   .map((emitter) => ({ trigger: 'death' as const, emitter }));
 
 const one = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
@@ -54,10 +54,14 @@ const TAIL: Curve = [[0, 0.6], [0.1, 1.15], [0.22, 1], [0.6, 0.85], [0.92, 0], [
 /** A glint shed off the tail: hidden until the tail passes it, pops in, blinks once, shrinks away. */
 const GLINT: Curve = [[0, 0], [0.28, 0], [0.33, 1.4], [0.42, 1], [0.58, 1], [0.62, 0.4], [0.68, 1], [0.85, 0.85], [1, 0]];
 
-const glint = (id: string, k: number, life: [number, number]): Emitter => one({
-  id, lifetime: life, size: [0.085, 0.095], rotation: [0, 90], velocity: [V[0] * k, V[1] * k, 0],
-  colorOverLifetime: bandsAt([[0, P[3], 1], [0.7, P[2], 1]]), sizeOverLifetime: GLINT, render: sprite('star', 1),
-});
+/** A glint and its dark backing star (same spot, spin and life, so the band shows on every side; reads on light ground). */
+const glint = (id: string, k: number, life: number, spin: number): Emitter[] => {
+  const at = { lifetime: life, rotation: [spin, spin] as [number, number], velocity: [V[0] * k, V[1] * k, 0] as [number, number, number], sizeOverLifetime: GLINT };
+  return [
+    one({ id: `${id}_back`, ...at, size: 0.135, colorOverLifetime: bandsAt([[0, P[1], 1]]), render: sprite('star') }),
+    one({ id, ...at, size: 0.09, colorOverLifetime: bandsAt([[0, P[3], 1], [0.7, P[2], 1]]), render: sprite('star', 1) }),
+  ];
+};
 
 /** Background stars: pop in, twinkle once, shrink away. */
 const TWINKLE: Curve = [[0, 0], [0.1, 1.35], [0.2, 1], [0.48, 1], [0.53, 0.45], [0.6, 1], [0.86, 1], [1, 0]];
@@ -72,6 +76,19 @@ const sky = (id: string, size: [number, number], color: string, rate: number): E
     { ...base, phase: 'loop' },
   ];
 };
+
+/** Near sky stars: an unseen carrier marks a spot, then a pale star pops there over a dark backing star (same spot,
+ * spin and life), so the near stars read on light ground too. */
+const NEAR_LIFE = 1.4;
+const nearStar = (id: string, size: number, color: string, order?: number): Emitter => one({
+  id, lifetime: NEAR_LIFE, size, rotation: [30, 30], colorOverLifetime: bandsAt([[0, color, 1]]), sizeOverLifetime: TWINKLE,
+  render: sprite('star', order),
+});
+const nearSpawn = (id: string, phase: 'intro' | 'loop', rate: number, bursts: Emitter['bursts']): Emitter => ({
+  id, phase, anchor: 'source', loop: true, maxParticles: 16, lifetime: 0.05, speed: 0, size: 0.01, rate, bursts,
+  shape: { type: 'circle', radius: 2.0 }, space: 'world', subEmitters: [{ trigger: 'death', emitter: 'star_back' }, { trigger: 'death', emitter: 'star' }],
+  colorOverLifetime: bandsAt([[0, P[4], 0]]), render: sprite('disc'),
+});
 
 /** The unseen carrier that places a shooting star. */
 const carrier = (id: string, phase: 'intro' | 'loop', rate: number, bursts: Emitter['bursts']): Emitter => ({
@@ -98,7 +115,10 @@ export default defineEffect({
   // and head on top. Rates x 4 s loop period are whole numbers.
   emitters: [
     ...sky('stars_far', [0.05, 0.065], P[1], 6),
-    ...sky('stars', [0.06, 0.08], P[2], 6),
+    nearSpawn('stars_in', 'intro', 0, [{ time: 0, count: 5 }]),
+    nearSpawn('stars', 'loop', 6, []),
+    nearStar('star_back', 0.105, P[1]),
+    nearStar('star', 0.07, P[2], 1),
     carrier('spawn_in', 'intro', 0, [{ time: 0.05, count: 1 }]),
     carrier('spawn', 'loop', 1.5, []),
     // Where a star lights: a thin ring pops open (pale inside a dark band) and is gone before the head is far.
@@ -129,9 +149,9 @@ export default defineEffect({
       colorOverLifetime: bandsAt([[0, P[3], 0], [0.04, P[3], 1], [0.6, P[2], 1]]), sizeOverLifetime: TAIL, render: sprite('disc', 1),
     }),
     // Glints shed off the tail at three points along it; they go out one after another.
-    glint('glint_a', 0.3, [1.25, 1.3]),
-    glint('glint_b', 0.5, [1.08, 1.12]),
-    glint('glint_c', 0.7, [0.94, 0.98]),
+    ...glint('glint_a', 0.3, 1.28, 10),
+    ...glint('glint_b', 0.5, 1.1, 40),
+    ...glint('glint_c', 0.7, 0.96, 70),
     // The head: the brightest value of the effect.
     one({
       id: 'head', lifetime: FLIGHT, size: 0.105, velocity: V,
